@@ -465,7 +465,10 @@ public abstract class BlockEntityBase extends BlockEntity implements IMultiCellC
             Level world = this.getLevel();
             if (this.worldPosition != null) {
                 TickHandlerIU.requestSingleWorldTick(world, world1 -> {
-                    BlockEntityBase.this.onLoaded();
+                    if (loaded && !isRemoved() && getLevel() == world1
+                            && world1.getBlockEntity(worldPosition) == BlockEntityBase.this) {
+                        BlockEntityBase.this.onLoaded();
+                    }
                 });
             }
         }
