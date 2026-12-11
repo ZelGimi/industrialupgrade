@@ -86,7 +86,6 @@ public class CoolNetLocal {
         final LinkedList<ICoolTile> tileEntitiesToCheck = new LinkedList<>();
         tileEntitiesToCheck.add(tile);
         long id = WorldBaseGen.random.nextLong();
-        this.sourceToUpdateList = new LinkedList<>();
         while (!tileEntitiesToCheck.isEmpty()) {
             final ICoolTile currentTileEntity = tileEntitiesToCheck.pop();
             final List<InfoTile<ICoolTile>> validReceivers = this.getValidReceivers(currentTileEntity);
@@ -105,7 +104,6 @@ public class CoolNetLocal {
                 }
             }
         }
-        this.sourceToUpdateList = new ArrayList<>(sourceToUpdateList);
     }
 
 
