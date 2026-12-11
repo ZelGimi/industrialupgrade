@@ -622,7 +622,13 @@ public class BlockEntityMultiCable extends BlockEntityInventory implements IUpda
             }
             return false;
         } else if (stack.getItem() == IUItem.connect_item.getItem()) {
-            return super.onActivated(player, hand, side, vec3);
+            if (!this.getWorld().isClientSide) {
+                CableFaceTarget.select(this, player).ifPresent(selected -> {
+                    this.updateTileServer(player, selected.ordinal());
+                    this.setChanged();
+                });
+            }
+            return true;
         }
 
         if (this instanceof ITransportConductor conductor) {
