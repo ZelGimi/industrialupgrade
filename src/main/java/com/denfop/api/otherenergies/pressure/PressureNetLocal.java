@@ -328,7 +328,6 @@ public class PressureNetLocal implements IPressureNet {
         final LinkedList<IPressureTile> tileEntitiesToCheck = new LinkedList<>();
         tileEntitiesToCheck.add(tile);
         long id = WorldBaseGen.random.nextLong();
-        this.sourceToUpdateList = new LinkedList<>();
         while (!tileEntitiesToCheck.isEmpty()) {
             final IPressureTile currentTileEntity = tileEntitiesToCheck.pop();
             final List<InfoTile<IPressureTile>> validReceivers = currentTileEntity.getValidReceivers();
@@ -347,7 +346,6 @@ public class PressureNetLocal implements IPressureNet {
                 }
             }
         }
-        this.sourceToUpdateList = new ArrayList<>(sourceToUpdateList);
     }
 
 
