@@ -155,7 +155,8 @@ public class BlockEntityRocketLaunchPad extends BlockEntityInventory implements 
         super.onLoaded();
 
         if (this.getWorld().isClientSide) {
-            GlobalRenderManager.addRender(level, pos, createFunction(this));
+            structureRender = createFunction(this);
+            GlobalRenderManager.replaceRender(level, pos, structureRender);
         } else {
             if (!added) {
                 MinecraftForge.EVENT_BUS.post(new RocketPadLoadEvent(this.getWorld(), this));
@@ -164,9 +165,15 @@ public class BlockEntityRocketLaunchPad extends BlockEntityInventory implements 
         }
     }
 
+    private Function<RenderLevelStageEvent, Void> structureRender;
+
     @OnlyIn(Dist.CLIENT)
     public Function<RenderLevelStageEvent, Void> createFunction(BlockEntityRocketLaunchPad te) {
         Function<RenderLevelStageEvent, Void> function = event -> {
+            if (te.isRemoved()) {
+                return null;
+            }
+
             RenderSystem.setShader(GameRenderer::getPositionTexShader);
             PoseStack poseStack = event.getPoseStack();
             poseStack.pushPose();
@@ -189,7 +196,7 @@ public class BlockEntityRocketLaunchPad extends BlockEntityInventory implements 
             added = false;
         }
         if (this.getWorld().isClientSide) {
-            GlobalRenderManager.removeRender(level, pos);
+            GlobalRenderManager.removeRender(level, pos, structureRender);
         }
     }
 

@@ -265,13 +265,20 @@ public class BlockEntityMiniSmeltery extends BlockEntityInventory implements IHa
             new PacketUpdateFieldTile(this, "fluidtank", fluidTank1);
         }
         if (this.getWorld().isClientSide) {
-            GlobalRenderManager.addRender(level, worldPosition, createFunction(this));
+            structureRender = createFunction(this);
+            GlobalRenderManager.replaceRender(level, worldPosition, structureRender);
         }
     }
+
+    private Function<RenderLevelStageEvent, Void> structureRender;
 
     @OnlyIn(Dist.CLIENT)
     public Function<RenderLevelStageEvent, Void> createFunction(BlockEntityMiniSmeltery te) {
         Function<RenderLevelStageEvent, Void> function = o -> {
+            if (te.isRemoved()) {
+                return null;
+            }
+
             o.getPoseStack().pushPose();
             o.getPoseStack().translate(te.getPos().getX(), te.getPos().getY(),
                     te.getPos().getZ());
@@ -349,7 +356,7 @@ public class BlockEntityMiniSmeltery extends BlockEntityInventory implements IHa
     public void onUnloaded() {
         super.onUnloaded();
         if (this.getWorld().isClientSide) {
-            GlobalRenderManager.removeRender(level, worldPosition);
+            GlobalRenderManager.removeRender(level, worldPosition, structureRender);
         }
     }
 

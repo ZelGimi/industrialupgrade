@@ -51,6 +51,15 @@ public class GlobalRenderManager {
                 .putIfAbsent(pos.immutable(), globalRender);
     }
 
+    public static void replaceRender(Level world, BlockPos pos, Function<RenderLevelStageEvent, Void> globalRender) {
+        if (world == null || pos == null || globalRender == null || !world.isClientSide) {
+            return;
+        }
+
+        globalRenders.computeIfAbsent(world.dimension(), key -> new ConcurrentHashMap<>())
+                .put(pos.immutable(), globalRender);
+    }
+
     public static void removeRender(Level world, BlockPos pos) {
         if (world == null || pos == null) {
             return;
@@ -60,6 +69,18 @@ public class GlobalRenderManager {
 
         globalRenders.computeIfPresent(dimension, (key, renders) -> {
             renders.remove(pos);
+            return renders.isEmpty() ? null : renders;
+        });
+    }
+
+    public static void removeRender(Level world, BlockPos pos,
+                                    Function<RenderLevelStageEvent, Void> expectedRender) {
+        if (world == null || pos == null || expectedRender == null) {
+            return;
+        }
+
+        globalRenders.computeIfPresent(world.dimension(), (key, renders) -> {
+            renders.remove(pos, expectedRender);
             return renders.isEmpty() ? null : renders;
         });
     }

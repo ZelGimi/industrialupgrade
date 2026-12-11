@@ -65,6 +65,9 @@ public abstract class BlockEntityMultiBlockBase extends BlockEntityInventory imp
     @OnlyIn(Dist.CLIENT)
     public static Function<RenderLevelStageEvent, Void> createFunction(BlockEntityMultiBlockBase te) {
         Function<RenderLevelStageEvent, Void> function = o -> {
+            if (te.isRemoved()) {
+                return null;
+            }
             PoseStack poseStack = o.getPoseStack();
             poseStack.pushPose();
             poseStack.translate(te.getBlockPos().getX() + 0.5f, te.getBlockPos().getY(), te.getBlockPos().getZ() + 0.5f);
@@ -571,14 +574,14 @@ public abstract class BlockEntityMultiBlockBase extends BlockEntityInventory imp
         super.onLoaded();
         if (this.getLevel().isClientSide) {
             this.render = createFunction(this);
-            GlobalRenderManager.addRender(this.getWorld(), pos, render);
+            GlobalRenderManager.replaceRender(this.getWorld(), pos, render);
         }
     }
 
     @Override
     public void onUnloaded() {
         if (this.getLevel().isClientSide) {
-            GlobalRenderManager.removeRender(this.getWorld(), pos);
+            GlobalRenderManager.removeRender(this.getWorld(), pos, render);
         }
         if (this.isFull()) {
             if (this.multiBlockStructure != null) {
