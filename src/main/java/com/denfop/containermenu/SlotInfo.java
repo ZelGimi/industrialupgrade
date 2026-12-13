@@ -55,6 +55,7 @@ public class SlotInfo extends Inventory implements VirtualSlot {
                     }
                 }
             }
+            setFluidList(fluidStackList);
         }
     }
 
@@ -87,6 +88,7 @@ public class SlotInfo extends Inventory implements VirtualSlot {
                         .stream()
                         .filter(fluidStack -> !fluidStack.isEmpty())
                         .collect(Collectors.toList());
+        base.setChanged();
     }
 
     @Override

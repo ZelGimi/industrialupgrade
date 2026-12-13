@@ -373,6 +373,15 @@ public class TransportNetLocal {
         return result;
     }
 
+    private boolean allowsInputFluid(ITransportConductor conductor, FluidStack stack) {
+        for (Direction side : Direction.values()) {
+            if (!canInsertOrExtract(conductor, stack, side)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
     private boolean evaluateFluidFilter(final FluidFilterLists lists, final FluidStack stack) {
         for (FluidStack blocked : lists.blackList) {
             if (blocked.isFluidEqual(stack)) {
@@ -951,7 +960,7 @@ public class TransportNetLocal {
                     continue;
                 }
 
-                if (!canInsertOrExtract(transportPath.end, fluidStack, transportPath.targetDirection.getOpposite())) {
+                if (!allowsInputFluid(transportPath.end, fluidStack)) {
                     continue;
                 }
 
