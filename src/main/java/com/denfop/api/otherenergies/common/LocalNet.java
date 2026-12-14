@@ -538,7 +538,6 @@ public class LocalNet implements ILocalNet {
         final LinkedList<ITile> tileEntitiesToCheck = new LinkedList<>();
         tileEntitiesToCheck.add(tile);
         long id = WorldBaseGen.random.nextLong();
-        this.sourceToUpdateList = new LinkedList<>();
         while (!tileEntitiesToCheck.isEmpty()) {
             final ITile currentTileEntity = tileEntitiesToCheck.pop();
             final List<InfoTile<ITile>> validReceivers = currentTileEntity.getValidReceivers(energyType);
@@ -557,7 +556,6 @@ public class LocalNet implements ILocalNet {
                 }
             }
         }
-        this.sourceToUpdateList = new ArrayList<>(sourceToUpdateList);
     }
 
 

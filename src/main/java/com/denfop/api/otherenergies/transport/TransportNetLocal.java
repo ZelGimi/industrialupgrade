@@ -231,7 +231,6 @@ public class TransportNetLocal {
         tileEntitiesToCheck.addLast(tile);
 
         final long id = WorldBaseGen.random.nextLong();
-        this.sourceToUpdateList.clear();
 
         while (!tileEntitiesToCheck.isEmpty()) {
             final ITransportTile currentTileEntity = tileEntitiesToCheck.removeLast();
@@ -374,26 +373,32 @@ public class TransportNetLocal {
         return result;
     }
 
-    private boolean evaluateFluidFilter(final FluidFilterLists lists, final FluidStack stack) {
-        if (!lists.blackList.isEmpty()) {
-            for (int i = 0, size = lists.blackList.size(); i < size; i++) {
-                if (lists.blackList.get(i).isFluidEqual(stack)) {
-                    return false;
-                }
+    private boolean allowsInputFluid(ITransportConductor conductor, FluidStack stack) {
+        for (Direction side : Direction.values()) {
+            if (!canInsertOrExtract(conductor, stack, side)) {
+                return false;
             }
+        }
+        return true;
+    }
+
+    private boolean evaluateFluidFilter(final FluidFilterLists lists, final FluidStack stack) {
+        for (FluidStack blocked : lists.blackList) {
+            if (blocked.isFluidEqual(stack)) {
+                return false;
+            }
+        }
+
+        if (lists.whiteList.isEmpty()) {
             return true;
         }
 
-        if (!lists.whiteList.isEmpty()) {
-            for (int i = 0, size = lists.whiteList.size(); i < size; i++) {
-                if (lists.whiteList.get(i).isFluidEqual(stack)) {
-                    return true;
-                }
+        for (FluidStack allowed : lists.whiteList) {
+            if (allowed.isFluidEqual(stack)) {
+                return true;
             }
-            return false;
         }
-
-        return true;
+        return false;
     }
 
     private List<ItemStack> safeItemList(final List<ItemStack> list) {
@@ -951,11 +956,11 @@ public class TransportNetLocal {
                     continue;
                 }
 
-                if (!canInsertOrExtract(transportPath.first, fluidStack, transportPath.firstSide)) {
+                if (!canInsertOrExtract(transportPath.first, fluidStack, transportPath.firstSide.getOpposite())) {
                     continue;
                 }
 
-                if (!canInsertOrExtract(transportPath.end, fluidStack, transportPath.targetDirection)) {
+                if (!allowsInputFluid(transportPath.end, fluidStack)) {
                     continue;
                 }
 

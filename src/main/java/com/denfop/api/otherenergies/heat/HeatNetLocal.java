@@ -102,7 +102,6 @@ public class HeatNetLocal {
         final LinkedList<IHeatTile> tileEntitiesToCheck = new LinkedList<>();
         tileEntitiesToCheck.add(tile);
         long id = WorldBaseGen.random.nextLong();
-        this.sourceToUpdateList = new LinkedList<>();
         while (!tileEntitiesToCheck.isEmpty()) {
             final IHeatTile currentTileEntity = tileEntitiesToCheck.pop();
             final List<InfoTile<IHeatTile>> validReceivers = this.getValidReceivers(currentTileEntity);
@@ -121,7 +120,6 @@ public class HeatNetLocal {
                 }
             }
         }
-        this.sourceToUpdateList = new ArrayList<>(sourceToUpdateList);
     }
 
     private void updateRemove(BlockPos pos, IHeatTile tile) {
