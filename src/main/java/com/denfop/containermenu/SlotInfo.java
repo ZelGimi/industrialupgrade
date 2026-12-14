@@ -88,7 +88,9 @@ public class SlotInfo extends Inventory implements VirtualSlot {
                         .stream()
                         .filter(fluidStack -> !fluidStack.isEmpty())
                         .collect(Collectors.toList());
-        base.setChanged();
+        if (base.getWorld() != null) {
+            base.setChanged();
+        }
     }
 
     @Override
