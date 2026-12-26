@@ -96,7 +96,7 @@ dependencies {
     compileOnly "curse.maven:jade-324717:5427817"
     compileOnly "curse.maven:wireless-chargers-510656:5551798"
     compileOnly "curse.maven:flux-networks-248020:6089446"
-    implementation "curse.maven:jei-238222:6577302"
+    implementation "curse.maven:jei-238222:7391682"
     // runtime test
   //  runtimeOnly "curse.maven:jade-324717:5427817"
     runtimeOnly "curse.maven:crafttweaker-239197:6434161"
