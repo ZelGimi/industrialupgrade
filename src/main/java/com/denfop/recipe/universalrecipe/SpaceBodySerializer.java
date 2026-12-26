@@ -1,8 +1,5 @@
 package com.denfop.recipe.universalrecipe;
 
-import com.denfop.api.space.BaseResource;
-import com.denfop.api.space.SpaceNet;
-import com.denfop.api.space.rovers.enums.EnumTypeRovers;
 import com.denfop.recipe.IInputItemStack;
 import com.denfop.recipe.InputFluidStack;
 import com.denfop.recipe.InputItemStack;
@@ -20,9 +17,6 @@ import net.minecraftforge.registries.ForgeRegistries;
 
 import java.util.ArrayList;
 import java.util.List;
-
-import static com.denfop.IUCore.updateRecipe;
-import static com.denfop.api.space.SpaceInit.regBaseResource;
 
 public class SpaceBodySerializer implements RecipeSerializer<SpaceBodyRecipe> {
     public static final SpaceBodySerializer INSTANCE = new SpaceBodySerializer();
@@ -63,62 +57,11 @@ public class SpaceBodySerializer implements RecipeSerializer<SpaceBodyRecipe> {
                 }
             }
         }
-        String roverType = GsonHelper.getAsString(json, "typeRover");
-        String operationType = GsonHelper.getAsString(json, "typeOperation");
+        String roverType = GsonHelper.getAsString(json, "roverType");
         int percent = GsonHelper.getAsInt(json, "percent");
         int chance = GsonHelper.getAsInt(json, "chance");
 
-        if (operationType.equals("addAll")) {
-            switch (roverType) {
-                case "rover":
-                    for (IInputItemStack itemStack : input) {
-                        if (itemStack instanceof InputItemStack)
-                            regBaseResource.add(() -> new BaseResource(((InputItemStack) itemStack).input, chance, 100, percent, SpaceNet.instance.getBodyFromName(bodyName.toLowerCase()), EnumTypeRovers.ROVERS));
-                        if (itemStack instanceof InputFluidStack)
-                            regBaseResource.add(() -> new BaseResource(((InputFluidStack) itemStack).getFluid(), chance, 100, percent, SpaceNet.instance.getBodyFromName(bodyName.toLowerCase()), EnumTypeRovers.ROVERS));
-                        if (itemStack instanceof InputOreDict)
-                            regBaseResource.add(() -> new BaseResource(itemStack.getInputs().get(0), chance, 100, percent, SpaceNet.instance.getBodyFromName(bodyName.toLowerCase()), EnumTypeRovers.ROVERS));
-
-                    }
-                    break;
-                case "probe":
-                    for (IInputItemStack itemStack : input) {
-                        if (itemStack instanceof InputItemStack)
-                            regBaseResource.add(() -> new BaseResource(((InputItemStack) itemStack).input, chance, 100, percent, SpaceNet.instance.getBodyFromName(bodyName.toLowerCase()), EnumTypeRovers.PROBE));
-                        if (itemStack instanceof InputFluidStack)
-                            regBaseResource.add(() -> new BaseResource(((InputFluidStack) itemStack).getFluid(), chance, 100, percent, SpaceNet.instance.getBodyFromName(bodyName.toLowerCase()), EnumTypeRovers.PROBE));
-                        if (itemStack instanceof InputOreDict)
-                            regBaseResource.add(() -> new BaseResource(((InputOreDict) itemStack).getInputs().get(0), chance, 100, percent, SpaceNet.instance.getBodyFromName(bodyName.toLowerCase()), EnumTypeRovers.PROBE));
-
-                    }
-                    break;
-                case "satellite":
-                    for (IInputItemStack itemStack : input) {
-                        if (itemStack instanceof InputItemStack)
-                            regBaseResource.add(() -> new BaseResource(((InputItemStack) itemStack).input, chance, 100, percent, SpaceNet.instance.getBodyFromName(bodyName.toLowerCase()), EnumTypeRovers.SATELLITE));
-                        if (itemStack instanceof InputFluidStack)
-                            regBaseResource.add(() -> new BaseResource(((InputFluidStack) itemStack).getFluid(), chance, 100, percent, SpaceNet.instance.getBodyFromName(bodyName.toLowerCase()), EnumTypeRovers.SATELLITE));
-                        if (itemStack instanceof InputOreDict)
-                            regBaseResource.add(() -> new BaseResource(itemStack.getInputs().get(0), chance, 100, percent, SpaceNet.instance.getBodyFromName(bodyName.toLowerCase()), EnumTypeRovers.SATELLITE));
-
-                    }
-                    break;
-                case "rocket":
-                    for (IInputItemStack itemStack : input) {
-                        if (itemStack instanceof InputItemStack)
-                            regBaseResource.add(() -> new BaseResource(((InputItemStack) itemStack).input, chance, 100, percent, SpaceNet.instance.getBodyFromName(bodyName.toLowerCase()), EnumTypeRovers.ROCKET));
-                        if (itemStack instanceof InputFluidStack)
-                            regBaseResource.add(() -> new BaseResource(((InputFluidStack) itemStack).getFluid(), chance, 100, percent, SpaceNet.instance.getBodyFromName(bodyName.toLowerCase()), EnumTypeRovers.ROCKET));
-                        if (itemStack instanceof InputOreDict)
-                            regBaseResource.add(() -> new BaseResource(((InputOreDict) itemStack).getInputs().get(0), chance, 100, percent, SpaceNet.instance.getBodyFromName(bodyName.toLowerCase()), EnumTypeRovers.ROCKET));
-
-                    }
-                    break;
-            }
-        }
-
-
-        return new SpaceBodyRecipe(id, bodyName, percent, chance, roverType, operationType, input);
+        return new SpaceBodyRecipe(id, bodyName, percent, chance, roverType, "", input);
     }
 
     @Override
@@ -188,55 +131,6 @@ public class SpaceBodySerializer implements RecipeSerializer<SpaceBodyRecipe> {
                 default -> throw new IllegalArgumentException("Unknown input type: " + type);
             }
         }
-        if (!updateRecipe)
-            if (typeRover.equals("add")) {
-                switch (typeOperation) {
-                    case "rover":
-                        for (IInputItemStack itemStack : inputs) {
-                            if (itemStack instanceof InputItemStack)
-                                regBaseResource.add(() -> new BaseResource(((InputItemStack) itemStack).input, chance, 100, percent, SpaceNet.instance.getBodyFromName(bodyName.toLowerCase()), EnumTypeRovers.ROVERS));
-                            if (itemStack instanceof InputFluidStack)
-                                regBaseResource.add(() -> new BaseResource(((InputFluidStack) itemStack).getFluid(), chance, 100, percent, SpaceNet.instance.getBodyFromName(bodyName.toLowerCase()), EnumTypeRovers.ROVERS));
-                            if (itemStack instanceof InputOreDict)
-                                regBaseResource.add(() -> new BaseResource(itemStack.getInputs().get(0), chance, 100, percent, SpaceNet.instance.getBodyFromName(bodyName.toLowerCase()), EnumTypeRovers.ROVERS));
-
-                        }
-                        break;
-                    case "probe":
-                        for (IInputItemStack itemStack : inputs) {
-                            if (itemStack instanceof InputItemStack)
-                                regBaseResource.add(() -> new BaseResource(((InputItemStack) itemStack).input, chance, 100, percent, SpaceNet.instance.getBodyFromName(bodyName.toLowerCase()), EnumTypeRovers.PROBE));
-                            if (itemStack instanceof InputFluidStack)
-                                regBaseResource.add(() -> new BaseResource(((InputFluidStack) itemStack).getFluid(), chance, 100, percent, SpaceNet.instance.getBodyFromName(bodyName.toLowerCase()), EnumTypeRovers.PROBE));
-                            if (itemStack instanceof InputOreDict)
-                                regBaseResource.add(() -> new BaseResource(((InputOreDict) itemStack).getInputs().get(0), chance, 100, percent, SpaceNet.instance.getBodyFromName(bodyName.toLowerCase()), EnumTypeRovers.PROBE));
-
-                        }
-                        break;
-                    case "satellite":
-                        for (IInputItemStack itemStack : inputs) {
-                            if (itemStack instanceof InputItemStack)
-                                regBaseResource.add(() -> new BaseResource(((InputItemStack) itemStack).input, chance, 100, percent, SpaceNet.instance.getBodyFromName(bodyName.toLowerCase()), EnumTypeRovers.SATELLITE));
-                            if (itemStack instanceof InputFluidStack)
-                                regBaseResource.add(() -> new BaseResource(((InputFluidStack) itemStack).getFluid(), chance, 100, percent, SpaceNet.instance.getBodyFromName(bodyName.toLowerCase()), EnumTypeRovers.SATELLITE));
-                            if (itemStack instanceof InputOreDict)
-                                regBaseResource.add(() -> new BaseResource(itemStack.getInputs().get(0), chance, 100, percent, SpaceNet.instance.getBodyFromName(bodyName.toLowerCase()), EnumTypeRovers.SATELLITE));
-
-                        }
-                        break;
-                    case "rocket":
-                        for (IInputItemStack itemStack : inputs) {
-                            if (itemStack instanceof InputItemStack)
-                                regBaseResource.add(() -> new BaseResource(((InputItemStack) itemStack).input, chance, 100, percent, SpaceNet.instance.getBodyFromName(bodyName.toLowerCase()), EnumTypeRovers.ROCKET));
-                            if (itemStack instanceof InputFluidStack)
-                                regBaseResource.add(() -> new BaseResource(((InputFluidStack) itemStack).getFluid(), chance, 100, percent, SpaceNet.instance.getBodyFromName(bodyName.toLowerCase()), EnumTypeRovers.ROCKET));
-                            if (itemStack instanceof InputOreDict)
-                                regBaseResource.add(() -> new BaseResource(((InputOreDict) itemStack).getInputs().get(0), chance, 100, percent, SpaceNet.instance.getBodyFromName(bodyName.toLowerCase()), EnumTypeRovers.ROCKET));
-
-                        }
-                        break;
-                }
-            }
         return new SpaceBodyRecipe(id, bodyName, percent, chance, typeRover, typeOperation, inputs);
     }
 }

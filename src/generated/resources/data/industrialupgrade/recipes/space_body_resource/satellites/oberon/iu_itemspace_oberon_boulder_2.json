@@ -1,0 +1,15 @@
+{
+  "type": "industrialupgrade:body_resource",
+  "body": "oberon",
+  "chance": 40,
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 3,
+      "id": "industrialupgrade:itemspace/oberon_boulder"
+    }
+  ],
+  "maxChance": 100,
+  "percent": 20,
+  "roverType": "probe"
+}

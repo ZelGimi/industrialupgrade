@@ -23,8 +23,8 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Supplier;
 
 public class DataBlock<T extends Enum<T> & ISubEnum, E extends Block, F extends ItemBlockCore> {
-    public static List<RegistryObject<?>> objects =  Collections.synchronizedList(new LinkedList<>());
-    public static List<RegistryObject<?>> objectsBlock =  Collections.synchronizedList(new LinkedList<>());
+    public static List<RegistryObject<?>> objects = Collections.synchronizedList(new LinkedList<>());
+    public static List<RegistryObject<?>> objectsBlock = Collections.synchronizedList(new LinkedList<>());
     private final Map<T, RegistryObject<E>> block = new ConcurrentHashMap<>();
     private final Map<Integer, T> elementsMeta = new ConcurrentHashMap<>();
     private final T[] collections;
@@ -34,7 +34,8 @@ public class DataBlock<T extends Enum<T> & ISubEnum, E extends Block, F extends 
         this(typeClass, blockClass, itemClass, Register.BLOCKS, Register.ITEMS, Constants.MOD_ID);
     }
 
-    public DataBlock(Class<T> typeClass, Class<E> blockClass, Class<F> itemClass, DeferredRegister<Block> BLOCKS, DeferredRegister<Item> ITEMS, String id) {
+    public DataBlock(Class<T> typeClass, Class<E> blockClass, Class<F> itemClass, DeferredRegister<Block> BLOCKS,
+            DeferredRegister<Item> ITEMS, String id) {
         T[] collections = typeClass.getEnumConstants();
         T element = collections[0];
         this.collections = collections;
@@ -52,7 +53,8 @@ public class DataBlock<T extends Enum<T> & ISubEnum, E extends Block, F extends 
                         }
                     };
 
-                    final ResourceLocation key = new ResourceLocation(id, type.getMainPath() + "/" + type.getSerializedName().toLowerCase());
+                    final ResourceLocation key = new ResourceLocation(id, type.getMainPath() + "/" + type.getSerializedName()
+                            .toLowerCase());
 
                     RegistryObject<E> ret = RegistryObject.create(key, BLOCKS.getRegistryKey(), id);
                     objectsBlock.add((RegistryObject<Block>) ret);
@@ -65,7 +67,6 @@ public class DataBlock<T extends Enum<T> & ISubEnum, E extends Block, F extends 
                         registerBlockItem(type, ret, itemClass, ITEMS, id);
                     else
                         registerBlockItem(type, ret, itemClass, ITEMS, id);
-
                 } catch (Exception e) {
                     throw new RuntimeException(e);
                 }
@@ -73,7 +74,8 @@ public class DataBlock<T extends Enum<T> & ISubEnum, E extends Block, F extends 
         }
     }
 
-    private void registerBlockItem(T type, RegistryObject<E> block, Class<F> itemClass, DeferredRegister<Item> ITEMS, String id) {
+    private void registerBlockItem(T type, RegistryObject<E> block, Class<F> itemClass, DeferredRegister<Item> ITEMS,
+            String id) {
         int indexMax = 0;
         if (!type.register())
             return;
@@ -101,7 +103,6 @@ public class DataBlock<T extends Enum<T> & ISubEnum, E extends Block, F extends 
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
-
     }
 
     public T getElementFromID(int meta) {
@@ -117,7 +118,6 @@ public class DataBlock<T extends Enum<T> & ISubEnum, E extends Block, F extends 
     }
 
     public BlockState getBlockState(int meta) {
-
         return block.get(getElementFromID(meta)).get().defaultBlockState();
     }
 
@@ -132,7 +132,6 @@ public class DataBlock<T extends Enum<T> & ISubEnum, E extends Block, F extends 
     public BlockState getDefaultState() {
         return block.get(collections[0]).get().defaultBlockState();
     }
-
 
     public F getItem(T element) {
         return registryObjectList.get(element).get();

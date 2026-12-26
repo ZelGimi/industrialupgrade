@@ -21,7 +21,6 @@ import javax.annotation.Nonnull;
 import java.util.Set;
 
 public enum BlockCyclotronEntity implements MultiBlockEntity {
-
     cyclotron_controller(BlockEntityCyclotronController.class, 0),
     cyclotron_positrons(BlockEntityCyclotronPositrons.class, 1),
     cyclotron_cryogen(BlockEntityCyclotronCryogen.class, 2),
@@ -32,7 +31,6 @@ public enum BlockCyclotronEntity implements MultiBlockEntity {
     cyclotron_particle_accelerator(BlockEntityCyclotronParticleAccelerator.class, 7),
     cyclotron_electrostatic_deflector(BlockEntityCyclotronElectrostaticDeflector.class, 8),
     ;
-
 
     private final Class<? extends BlockEntityBase> teClass;
     private final int itemMeta;
@@ -46,7 +44,6 @@ public enum BlockCyclotronEntity implements MultiBlockEntity {
 
     BlockCyclotronEntity(final Class<? extends BlockEntityBase> teClass, final int itemMeta) {
         this(teClass, itemMeta, Rarity.UNCOMMON);
-
     }
 
     ;
@@ -55,8 +52,6 @@ public enum BlockCyclotronEntity implements MultiBlockEntity {
         this.teClass = teClass;
         this.itemMeta = itemMeta;
         this.rarity = rarity;
-
-
     }
 
     public int getIDBlock() {
@@ -74,14 +69,12 @@ public enum BlockCyclotronEntity implements MultiBlockEntity {
 
     public void buildDummies() {
         final ModContainer mc = ModLoadingContext.get().getActiveContainer();
-        if (mc == null || !Constants.MOD_ID.equals(mc.getModId())) {
-            throw new IllegalAccessError("Don't mess with this please.");
-        }
+
         if (this.getTeClass() != null) {
             try {
-                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO, defaultState);
+                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO,
+                        defaultState);
             } catch (Exception e) {
-
             }
         }
     }
@@ -106,7 +99,6 @@ public enum BlockCyclotronEntity implements MultiBlockEntity {
         return "cyclotron";
     }
 
-
     @Override
     public String getName() {
         return this.name();
@@ -116,7 +108,6 @@ public enum BlockCyclotronEntity implements MultiBlockEntity {
     public int getId() {
         return this.itemMeta;
     }
-
 
     @Override
     public boolean hasItem() {
@@ -130,7 +121,6 @@ public enum BlockCyclotronEntity implements MultiBlockEntity {
 
     @Override
     public boolean hasActive() {
-        // TODO Auto-generated method stub
         return true;
     }
 

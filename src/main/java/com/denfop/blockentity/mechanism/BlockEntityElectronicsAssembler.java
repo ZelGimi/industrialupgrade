@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.Recipes;
@@ -40,9 +39,8 @@ import java.util.EnumSet;
 import java.util.List;
 import java.util.Set;
 
-public class BlockEntityElectronicsAssembler extends BlockEntityElectricMachine implements IUpdateTick, IHasRecipe, BlockEntityUpgrade {
-
-
+public class BlockEntityElectronicsAssembler extends BlockEntityElectricMachine implements IUpdateTick, IHasRecipe,
+        BlockEntityUpgrade {
     public final Inventory input_slot;
 
     public final InventoryUpgrade upgradeSlot;
@@ -51,18 +49,20 @@ public class BlockEntityElectronicsAssembler extends BlockEntityElectricMachine 
     public final ComponentProcess componentProcess;
     private final ComponentUpgrade componentUpgrades;
 
-
     public InventoryRecipes inputSlotA;
     public MachineRecipe output;
 
     public BlockEntityElectronicsAssembler(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismDouble("electric_electronic_assembler_energy_storage", 300.0D), 1, 1, BlockBaseMachine3Entity.electronic_assembler, pos, state);
+        super(ModConfig.mechanismDouble("electric_electronic_assembler_energy_storage", 300.0D), 1, 1, BlockBaseMachine3Entity
+                .electronic_assembler, pos, state);
         this.inputSlotA = new InventoryRecipes(this, "electronics", this);
         this.upgradeSlot = new InventoryUpgrade(this, 4);
         this.output = null;
 
-        this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("electronics_assembly_table_soil_pollution_amount", 0.1D)));
-        this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("electronics_assembly_table_air_pollution_amount", 0.1D)));
+        this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("electronics_assembly_table_soil_pollution_amount",
+                0.1D)));
+        this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("electronics_assembly_table_air_pollution_amount",
+                0.1D)));
         this.componentUpgrade = this.addComponent(new ComponentUpgradeSlots(this, upgradeSlot));
         this.componentProgress = this.addComponent(new ComponentProgress(this, 1,
                 (short) 300
@@ -96,7 +96,6 @@ public class BlockEntityElectronicsAssembler extends BlockEntityElectricMachine 
                 return EnumTypeSlot.RECIPE_SCHEDULE;
             }
         };
-
     }
 
     public static int applyModifier(int base, int extra, double multiplier) {
@@ -117,8 +116,6 @@ public class BlockEntityElectronicsAssembler extends BlockEntityElectricMachine 
                         new RecipeOutput(null, output)
                 )
         );
-
-
     }
 
     @Override
@@ -143,7 +140,6 @@ public class BlockEntityElectronicsAssembler extends BlockEntityElectricMachine 
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     @Override
@@ -152,10 +148,10 @@ public class BlockEntityElectronicsAssembler extends BlockEntityElectricMachine 
             tooltip.add(Localization.translate("press.lshift"));
         }
         if (Keyboard.isKeyDown(Keyboard.KEY_LSHIFT)) {
-            tooltip.add(Localization.translate("iu.machines_work_energy") + this.componentProcess.getEnergyConsume() + Localization.translate(
+            tooltip.add(Localization.translate("iu.machines_work_energy") + this.componentProcess.getEnergyConsume()
+                    + Localization.translate(
                     "iu.machines_work_energy_type_eu"));
             tooltip.add(Localization.translate("iu.machines_work_length") + this.componentProcess.getDefaultOperationLength());
-
         }
         super.addInformation(stack, tooltip);
     }
@@ -167,7 +163,6 @@ public class BlockEntityElectronicsAssembler extends BlockEntityElectricMachine 
 
     public MachineRecipe getOutput() {
         this.output = this.inputSlotA.process();
-
 
         return this.output;
     }
@@ -263,7 +258,6 @@ public class BlockEntityElectronicsAssembler extends BlockEntityElectricMachine 
                 new ItemStack(IUItem.crafting_elements.getStack(546))
         );
 
-
         addRecipe(
                 new ItemStack(IUItem.crafting_elements.getStack(580)),
                 new ItemStack(IUItem.crafting_elements.getStack(576)),
@@ -332,7 +326,6 @@ public class BlockEntityElectronicsAssembler extends BlockEntityElectricMachine 
                 new ItemStack(IUItem.crafting_elements.getStack(574)),
                 new ItemStack(IUItem.crafting_elements.getStack(554))
         );
-
 
         addRecipe(
                 new ItemStack(IUItem.basecircuit.getStack(15)),
@@ -427,7 +420,6 @@ public class BlockEntityElectronicsAssembler extends BlockEntityElectricMachine 
 
     @Override
     public void onUpdate() {
-
     }
 
     @Override
@@ -440,13 +432,12 @@ public class BlockEntityElectronicsAssembler extends BlockEntityElectricMachine 
         this.output = output;
     }
 
-
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenElectricElectronicsAssembler((ContainerMenuElectricElectronicsAssembler) menu);
     }
-
 
     public float getWrenchDropRate() {
         return 0.85F;
@@ -457,5 +448,4 @@ public class BlockEntityElectronicsAssembler extends BlockEntityElectricMachine 
                 EnumBlockEntityUpgrade.EnergyStorage, EnumBlockEntityUpgrade.ItemExtract, EnumBlockEntityUpgrade.ItemInput
         );
     }
-
 }

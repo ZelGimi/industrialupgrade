@@ -3,8 +3,11 @@ package com.denfop.componets;
 import com.denfop.api.otherenergies.common.EnergyType;
 import com.denfop.blockentity.base.BlockEntityInventory;
 import com.denfop.blocks.FluidName;
+import com.denfop.effects.EffectsRegister;
 import com.denfop.utils.ModUtils;
 import net.minecraft.core.Direction;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.capability.IFluidHandler;
 import net.minecraftforge.fluids.capability.templates.FluidTank;
@@ -14,8 +17,8 @@ import java.util.List;
 import java.util.Set;
 
 public class ComponentBioFuelEnergy extends ComponentBaseEnergy {
-
-    FluidTank fluidTank;
+    public static int speedGeneration = 1;
+    Fluids.InternalFluidTank fluidTank;
 
     public ComponentBioFuelEnergy(EnergyType type, BlockEntityInventory parent, double capacity) {
         this(type, parent, capacity, Collections.emptySet(), Collections.emptySet(), 1);
@@ -60,7 +63,8 @@ public class ComponentBioFuelEnergy extends ComponentBaseEnergy {
     }
 
     public static ComponentBioFuelEnergy asBasicSink(BlockEntityInventory parent, double capacity, int tier) {
-        return new ComponentBioFuelEnergy(EnergyType.BIOFUEL, parent, capacity, ModUtils.allFacings, Collections.emptySet(), tier);
+        return new ComponentBioFuelEnergy(EnergyType.BIOFUEL, parent, capacity, ModUtils.allFacings, Collections.emptySet(),
+                tier);
     }
 
     public static ComponentBioFuelEnergy asBasicSource(BlockEntityInventory parent, double capacity) {
@@ -68,7 +72,50 @@ public class ComponentBioFuelEnergy extends ComponentBaseEnergy {
     }
 
     public static ComponentBioFuelEnergy asBasicSource(BlockEntityInventory parent, double capacity, int tier) {
-        return new ComponentBioFuelEnergy(EnergyType.BIOFUEL, parent, capacity, Collections.emptySet(), ModUtils.allFacings, tier);
+        return new ComponentBioFuelEnergy(EnergyType.BIOFUEL, parent, capacity, Collections.emptySet(), ModUtils.allFacings,
+                tier);
+    }
+
+    public FluidTank getFluidTank() {
+        return fluidTank;
+    }
+
+    public void setFluidTank(final FluidTank fluidTank) {
+        this.fluidTank = (Fluids.InternalFluidTank) fluidTank;
+        fluidTank.setCapacity((int) this.buffer.capacity);
+    }
+
+    @Override
+    public void onPlaced(ItemStack stack, LivingEntity placer, Direction facing) {
+        super.onPlaced(stack, placer, facing);
+    }
+    @Override
+    public void updateEntityServer() {
+        super.updateEntityServer();
+        if (this.buffer.storage != fluidTank.getFluid().getAmount()) {
+            if (fluidTank.modeFluid == 1) {
+                fluidTank.modeFluid = 0;
+                this.buffer.storage = fluidTank.getFluid().getAmount();
+            } else {
+                fluidTank.drain(fluidTank.getFluidAmount(), IFluidHandler.FluidAction.EXECUTE);
+                if (this.buffer.storage != 0)
+                    fluidTank.fill(new FluidStack(FluidName.fluidbiomass.getInstance().get(),(int) this.buffer.storage),
+                            IFluidHandler.FluidAction.EXECUTE);
+            }
+        }
+        this.buffer.storage = fluidTank.getFluid().getAmount();
+    }
+    @Override
+    public double addEnergy(final double amount) {
+        this.buffer.storage = fluidTank.getFluidAmount();
+        super.addEnergy(amount);
+        if (fluidTank.getFluid().isEmpty() && amount >= 1) {
+            fluidTank.fill(new FluidStack(FluidName.fluidbiomass.getInstance().get(),(int) this.buffer.storage),
+                    IFluidHandler.FluidAction.EXECUTE);
+        } else if (!fluidTank.getFluid().isEmpty()) {
+            fluidTank.getFluid().setAmount((int) this.buffer.storage);
+        }
+        return amount;
     }
 
     @Override
@@ -77,30 +124,8 @@ public class ComponentBioFuelEnergy extends ComponentBaseEnergy {
     }
 
     @Override
-    public void updateEntityServer() {
-        super.updateEntityServer();
-        if (fluidTank.getFluid().getAmount() != this.buffer.storage && (this.buffer.storage > fluidTank.getFluid().getAmount())) {
-            fluidTank.fill(new FluidStack(FluidName.fluidbiomass.getInstance().get(), (int) this.buffer.storage - fluidTank.getFluid().getAmount()), IFluidHandler.FluidAction.EXECUTE);
-        }
-        if (fluidTank.getFluid().getAmount() != this.buffer.storage && (this.buffer.storage < fluidTank.getFluid().getAmount())) {
-            fluidTank.drain(fluidTank.getFluid().getAmount() - (int) this.buffer.storage, IFluidHandler.FluidAction.EXECUTE);
-        }
-    }
-
-    @Override
-    public double addEnergy(final double amount) {
-        super.addEnergy(amount);
-        if (fluidTank.getFluid().isEmpty() && amount >= 1) {
-            fluidTank.fill(new FluidStack(FluidName.fluidbiomass.getInstance().get(), (int) this.buffer.storage), IFluidHandler.FluidAction.EXECUTE);
-        } else if (!fluidTank.getFluid().isEmpty()) {
-            fluidTank.getFluid().setAmount((int) this.buffer.storage);
-        }
-        return amount;
-    }
-
-    @Override
     public boolean isClient() {
-        return true;
+        return false;
     }
 
     @Override
@@ -113,13 +138,5 @@ public class ComponentBioFuelEnergy extends ComponentBaseEnergy {
             }
         }
         return true;
-    }
-
-    public FluidTank getFluidTank() {
-        return fluidTank;
-    }
-
-    public void setFluidTank(final FluidTank fluidTank) {
-        this.fluidTank = fluidTank;
     }
 }

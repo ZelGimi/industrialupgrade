@@ -1,8 +1,6 @@
 package com.denfop.api.gassensor;
 
-
 public final class GasSensorClientCache {
-
     private static GasSensorScanState state = GasSensorScanState.empty(4);
     private static String selectedVeinId = "";
     private static String followedVeinId = "";

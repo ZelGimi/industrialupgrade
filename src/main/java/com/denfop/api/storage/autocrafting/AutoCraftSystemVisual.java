@@ -1,6 +1,8 @@
 package com.denfop.api.storage.autocrafting;
 
 import com.denfop.api.storage.StorageStack;
+import com.denfop.api.storage.StorageNetwork;
+import com.denfop.api.storage.autocrafting.graph.*;
 import com.denfop.api.storage.cell.ICell;
 import com.denfop.utils.ModUtils;
 import com.mojang.datafixers.util.Pair;
@@ -16,19 +18,46 @@ import net.minecraftforge.fluids.FluidStack;
 import java.util.*;
 
 public class AutoCraftSystemVisual {
-
     private final SameStack output;
-    private final Map<Pair<PatternStack, PatternStack>, Boolean> cycleCache = new HashMap<>();
-    private final Map<PatternStack, Boolean> patternCycleCache = new HashMap<>();
     private final Map<ResourceLocation, List<PatternStack>> patternCacheItem = new HashMap<>();
     private final Map<ResourceLocation, List<PatternStack>> patternCacheFluid = new HashMap<>();
-    Map<PatternStack, AutoCraftStack> patternStackList = new HashMap<>();
+    Map<Pair<PatternStack, SameStack>, AutoCraftStack> patternStackList = new HashMap<>();
     boolean canAdd = true;
     AutoCraftOutput autoCraftOutput;
     List<AutoCraftVisualStep> visualSteps = new LinkedList<>();
     Map<SameStack, Integer> stacksForCraft = new HashMap<>();
-    Map<PatternStack, Set<PatternStack>> patternSource = new HashMap<>();
     Map<String, List<StorageStack>> storage;
+
+    private CraftPlanTrace graphTrace;
+    private CraftGraph craftGraph;
+    private CraftNode graphCurrent;
+
+    private record RecipePath(PatternStack pattern, RecipePath previous) {
+        boolean contains(PatternStack candidate) {
+            for (RecipePath p = this; p != null; p = p.previous)
+                if (p.pattern.equals(candidate))
+                    return true;
+            return false;
+        }
+    }
+
+    private record GraphDemand(Object resource, int multiplier, CraftNode owner, RecipePath path) {}
+
+    public CraftGraph getCraftGraph() {
+        return craftGraph;
+    }
+
+    public static AutoCraftSystemVisual createGraphPreview(StorageNetwork network, SameStack stack) {
+        AutoCraftSystemVisual plan = new AutoCraftSystemVisual(stack);
+        plan.create(network.getAllPatterns(), network.getAllItemCells(), network.getAllFluidCells(), true);
+        return plan;
+    }
+
+    private void recordVisualStep(AutoCraftVisualStep step) {
+        visualSteps.add(step);
+        if (graphTrace != null)
+            graphTrace.step(graphCurrent, getSameStack(step.stack()), step);
+    }
 
     public AutoCraftSystemVisual(SameStack stack) {
         this.output = stack;
@@ -41,7 +70,7 @@ public class AutoCraftSystemVisual {
         for (int i = 0; i < list.size(); i++) {
             CompoundTag stackTag = list.getCompound(i);
             AutoCraftStack stack = AutoCraftStack.readFromNBT(stackTag);
-            system.patternStackList.put(stack.getPatternStack(), stack);
+            system.patternStackList.put(Pair.of(stack.getPatternStack(), stack.getSameStack()), stack);
         }
 
         if (tag.contains("CanAdd")) {
@@ -70,7 +99,11 @@ public class AutoCraftSystemVisual {
         patternCacheFluid.clear();
 
         for (PatternStack ps : patterns) {
+            if (ps == null || ps.output() == null)
+                continue;
             for (SameStack s : ps.output()) {
+                if (s == null || s.isEmpty() || s.getAmount() <= 0)
+                    continue;
                 if (s.isItem()) {
                     ResourceLocation rl = Registry.ITEM.getKey(s.getStack().getItem());
                     patternCacheItem.computeIfAbsent(rl, k -> new ArrayList<>()).add(ps);
@@ -82,59 +115,34 @@ public class AutoCraftSystemVisual {
         }
     }
 
-    private void putPatternSource(PatternStack owner, List<PatternStack> dependencies) {
-        Set<PatternStack> current = patternSource.computeIfAbsent(owner, k -> new LinkedHashSet<>());
-
-        if (dependencies == null || dependencies.isEmpty()) {
-            return;
-        }
-
-        boolean changed = false;
-        for (PatternStack dependency : dependencies) {
-            if (dependency != null && current.add(dependency)) {
-                changed = true;
-            }
-        }
-
-        if (changed) {
-            cycleCache.clear();
-            patternCycleCache.clear();
-        }
+    public void create(List<PatternStack> patterns, List<ICell> itemCells, List<ICell> fluidCells) {
+        create(patterns, itemCells, fluidCells, false);
     }
 
-    private boolean hasCycleCached(PatternStack start, PatternStack target) {
-        Pair<PatternStack, PatternStack> key = Pair.of(start, target);
-        Boolean cached = cycleCache.get(key);
-        if (cached != null) {
-            return cached;
-        }
-
-        boolean result = hasCycle(start, target, new HashSet<>());
-        cycleCache.put(key, result);
-        return result;
-    }
-
-    private boolean hasCycleForPattern(PatternStack pattern) {
-        Boolean cached = patternCycleCache.get(pattern);
-        if (cached != null) {
-            return cached;
-        }
-
-        Set<PatternStack> dependencies = patternSource.getOrDefault(pattern, Collections.emptySet());
-        for (PatternStack dep : dependencies) {
-            if (hasCycleCached(dep, pattern)) {
-                patternCycleCache.put(pattern, true);
-                return true;
-            }
-        }
-
-        patternCycleCache.put(pattern, false);
-        return false;
-    }
-
-    public void create(List<PatternStack> patterns, List<ICell> cellItemStack, List<ICell> cellFluidStack) {
+    private void create(List<PatternStack> patterns, List<ICell> itemCells, List<ICell> fluidCells, boolean capture) {
+        canAdd = true;
+        autoCraftOutput = null;
+        visualSteps.clear();
+        patternStackList.clear();
+        stacksForCraft.clear();
         buildPatternCache(patterns);
-        resolveCraft(output, output.getAmount(), cellItemStack, cellFluidStack);
+        graphTrace = capture ? new CraftPlanTrace(output, itemCells, fluidCells) : null;
+        craftGraph = graphTrace == null ? null : graphTrace.graph();
+        graphCurrent = graphTrace == null ? null : graphTrace.root();
+        try {
+            resolveCraft(output, output.getAmount(), itemCells, fluidCells);
+        }
+        catch (ArithmeticException overflow) {
+            canAdd = false;
+            if (craftGraph != null)
+                craftGraph.setIncomplete(true);
+        }
+        finally {
+            if (craftGraph != null)
+                craftGraph.setBlocked(!canAdd);
+            graphCurrent = null;
+            graphTrace = null;
+        }
     }
 
     public boolean canAddToProcessor() {
@@ -183,71 +191,52 @@ public class AutoCraftSystemVisual {
         return new ArrayList<>(patternStackList.values());
     }
 
-    private boolean hasCycle(PatternStack start, PatternStack target, Set<PatternStack> visited) {
-        if (start.equals(target)) {
-            return true;
-        }
-
-        if (!visited.add(start)) {
-            return false;
-        }
-
-        Set<PatternStack> nextSet = patternSource.get(start);
-        if (nextSet == null || nextSet.isEmpty()) {
-            return false;
-        }
-
-        for (PatternStack next : nextSet) {
-            if (hasCycle(next, target, visited)) {
-                return true;
-            }
-        }
-
-        return false;
-    }
-
     private void resolveCraft(SameStack target, int countMultiplier, List<ICell> cellItemStacks, List<ICell> cellFluidStacks) {
-        patternSource.clear();
-        cycleCache.clear();
-        patternCycleCache.clear();
         Tuple<PatternStack, SameStack> pattern = findPatternFor(target);
         if (pattern == null) {
             canAdd = false;
-            visualSteps.add(new AutoCraftVisualStep(target, 0, 0, target.getAmount() * countMultiplier, 0));
+            recordVisualStep(new AutoCraftVisualStep(target, 0, 0, countMultiplier, 0));
             return;
         }
 
-        Set<Tuple<PatternStack, SameStack>> checkPattern = new HashSet<>();
+        if (pattern.getB().getAmount() <= 0 || countMultiplier <= 0)
+            throw new ArithmeticException("Invalid craft amount");
         countMultiplier = (int) Math.ceil(countMultiplier / (1D * pattern.getB().getAmount()));
+        if (pattern.getB().getAmount() <= 0)
+            throw new ArithmeticException("Invalid recipe output");
+        Math.multiplyExact(countMultiplier, pattern.getB().getAmount());
         autoCraftOutput = new AutoCraftOutput(pattern, countMultiplier);
-        visualSteps.add(new AutoCraftVisualStep(target, 0, countMultiplier * pattern.getB().getAmount(), countMultiplier * pattern.getB().getAmount(), 0));
+        if (graphTrace != null)
+            graphTrace.recipe(graphCurrent, pattern.getA(), pattern.getB(), countMultiplier);
+        RecipePath rootPath = new RecipePath(pattern.getA(), null);
+        recordVisualStep(new AutoCraftVisualStep(target, 0, Math.multiplyExact(countMultiplier, pattern.getB().getAmount()),
+                Math.multiplyExact(countMultiplier, pattern.getB().getAmount()), 0));
         for (SameStack sameStack : pattern.getA().output()) {
             if (!sameStack.equals(pattern.getB())) {
-                visualSteps.add(new AutoCraftVisualStep(sameStack, 0, 0, 0, countMultiplier * sameStack.getAmount()));
-
+                recordVisualStep(new AutoCraftVisualStep(sameStack, 0, 0, 0, Math.multiplyExact(countMultiplier,
+                        sameStack.getAmount())));
             }
         }
-        checkPattern.add(pattern);
         storage = new HashMap<>();
         findAllStacks(cellItemStacks, cellFluidStacks);
-        Deque<Pair<Object, Integer>> stack = new ArrayDeque<>();
+        Deque<GraphDemand> stack = new ArrayDeque<>();
         for (SameStack sameStack : pattern.getA().inputs()) {
+            if (sameStack == null || sameStack.isEmpty())
+                continue;
             if (sameStack.isItem())
-                stack.push(new Pair<>(sameStack.getStack(), countMultiplier));
+                stack.push(new GraphDemand(sameStack.getStack(), countMultiplier, graphCurrent, rootPath));
             else
-                stack.push(new Pair<>(sameStack.getFluidStack(), countMultiplier));
-            List<PatternStack> patternStacks = new LinkedList<>();
-            Tuple<PatternStack, SameStack> patternInput = findPatternFor(sameStack);
-            if (patternInput != null) {
-                patternStacks.add(patternInput.getA());
-            }
-            putPatternSource(pattern.getA(), patternStacks);
+                stack.push(new GraphDemand(sameStack.getFluidStack(), countMultiplier, graphCurrent, rootPath));
         }
         cycle_main:
-        while (!stack.isEmpty()) {
-            Pair<Object, Integer> pair = stack.pop();
-            Object current = pair.getFirst();
-            int multiplier = pair.getSecond();
+                while (!stack.isEmpty()) {
+            GraphDemand pair = stack.pop();
+            Object current = pair.resource();
+            int multiplier = pair.multiplier();
+            if (graphTrace != null) {
+                SameStack traceResource = getSameStack(current);
+                graphCurrent = graphTrace.demand(pair.owner(), traceResource,(long) traceResource.getAmount() * multiplier);
+            }
 
             if (current instanceof ItemStack currentItem) {
                 Tuple<PatternStack, SameStack> ps = findPatternFor(currentItem);
@@ -255,8 +244,7 @@ public class AutoCraftSystemVisual {
                 if (ps == null) {
                     int availableCount = 0;
 
-
-                    int required = currentItem.getCount() * multiplier;
+                    int required = Math.multiplyExact(currentItem.getCount(), multiplier);
 
                     Tuple<Integer, Integer> tuple = getAvailableStacks(currentItem);
                     if (tuple != null) {
@@ -266,23 +254,18 @@ public class AutoCraftSystemVisual {
                         if (availableCount < required) {
                             canAdd = false;
                         }
-                        removeAvailableStacks(currentItem, new Tuple<>(Math.min(availableCount, required), tuple.getB()));
-                        visualSteps.add(new AutoCraftVisualStep(currentItem, Math.min(availableCount, required), 0, required, 0));
+                        removeAvailableStacks(currentItem, new Tuple<>(Math.min(availableCount, required),
+                                tuple.getB()));
+                        recordVisualStep(new AutoCraftVisualStep(currentItem, Math.min(availableCount, required),
+                                0, required, 0));
                     } else {
                         canAdd = false;
-                        visualSteps.add(new AutoCraftVisualStep(currentItem, 0, 0, required, 0));
+                        recordVisualStep(new AutoCraftVisualStep(currentItem, 0, 0, required, 0));
                     }
                     continue;
                 } else {
-                    if (!checkPattern.add(ps)) {
-                        if (hasCycleForPattern(ps.getA())) {
-                            canAdd = false;
-                            visualSteps.add(new AutoCraftVisualStep(currentItem, 0, 0, currentItem.getCount() * multiplier, 0));
-                            continue cycle_main;
-                        }
-                    }
                     int availableCount = 0;
-                    int required = currentItem.getCount() * multiplier;
+                    int required = Math.multiplyExact(currentItem.getCount(), multiplier);
                     Tuple<Integer, Integer> tuple = getAvailableStacks(currentItem);
 
                     if (tuple != null) {
@@ -290,20 +273,37 @@ public class AutoCraftSystemVisual {
                     }
 
                     if (required > availableCount) {
+                        if (pair.path().contains(ps.getA())) {
+                            canAdd = false;
+                            if (graphTrace != null)
+                                graphTrace.cycle(graphCurrent);
+                            int taken = Math.min(required, Math.max(0, availableCount));
+                            if (tuple != null && taken > 0)
+                                removeAvailableStacks(currentItem, new Tuple<>(taken, tuple.getB()));
+                            recordVisualStep(new AutoCraftVisualStep(currentItem, taken, 0, required, 0));
+                            continue cycle_main;
+                        }
+                        if (ps.getB().getAmount() <= 0)
+                            throw new ArithmeticException("Invalid recipe output");
                         craftsNeeded = (int) Math.ceil((required - availableCount) / (double) ps.getB().getAmount());
-                        AutoCraftStack autoCraftStack = patternStackList.get(ps.getA());
+                        int graphProduced = Math.multiplyExact(craftsNeeded, ps.getB().getAmount());
+                        if (graphTrace != null)
+                            graphTrace.recipe(graphCurrent, ps.getA(), ps.getB(), craftsNeeded);
+                        AutoCraftStack autoCraftStack = patternStackList.get(Pair.of(ps.getA(), ps.getB()));
                         if (autoCraftStack == null) {
                             autoCraftStack = new AutoCraftStack(ps, craftsNeeded);
-                            patternStackList.put(ps.getA(), autoCraftStack);
+                            patternStackList.put(Pair.of(ps.getA(), ps.getB()), autoCraftStack);
                         } else {
+                            Math.addExact(autoCraftStack.getAll(), graphProduced);
                             autoCraftStack.addAmountAll(craftsNeeded);
                         }
 
-                        visualSteps.add(new AutoCraftVisualStep(currentItem, availableCount, (required - availableCount), required, 0));
+                        recordVisualStep(new AutoCraftVisualStep(currentItem, availableCount,(required - availableCount),
+                                required, 0));
                         for (SameStack sameStack : ps.getA().output()) {
                             if (!sameStack.equals(ps.getB())) {
-                                visualSteps.add(new AutoCraftVisualStep(sameStack, 0, 0, 0, craftsNeeded * sameStack.getAmount()));
-
+                                recordVisualStep(new AutoCraftVisualStep(sameStack, 0, 0, 0, Math.multiplyExact(craftsNeeded,
+                                        sameStack.getAmount())));
                             }
                         }
                         if (tuple != null)
@@ -311,28 +311,24 @@ public class AutoCraftSystemVisual {
                     } else {
                         if (tuple != null) {
                             removeAvailableStacks(currentItem, new Tuple<>(required, tuple.getB()));
-                            visualSteps.add(new AutoCraftVisualStep(currentItem, required, 0, required, 0));
-
+                            recordVisualStep(new AutoCraftVisualStep(currentItem, required, 0, required, 0));
                         }
                         continue;
                     }
                 }
 
                 for (SameStack input : ps.getA().inputs()) {
+                    if (input == null || input.isEmpty())
+                        continue;
                     if (!input.getStack().isEmpty()) {
-                        stack.push(new Pair<>(input.getStack(), craftsNeeded));
+                        stack.push(new GraphDemand(input.getStack(), craftsNeeded, graphCurrent, new RecipePath(ps.getA(),
+                                pair.path())));
                     }
                     if (!input.getFluidStack().isEmpty()) {
-                        stack.push(new Pair<>(input.getFluidStack(), craftsNeeded));
+                        stack.push(new GraphDemand(input.getFluidStack(), craftsNeeded, graphCurrent, new RecipePath(ps
+                                .getA(), pair.path())));
                     }
-                    List<PatternStack> patternStacks = new LinkedList<>();
-                    Tuple<PatternStack, SameStack> patternInput = findPatternFor(input);
-                    if (patternInput != null) {
-                        patternStacks.add(patternInput.getA());
-                    }
-                    putPatternSource(ps.getA(), patternStacks);
                 }
-
             } else if (current instanceof FluidStack currentFluid) {
                 Tuple<PatternStack, SameStack> ps = findPatternFor(currentFluid);
                 int craftsNeeded;
@@ -343,48 +339,60 @@ public class AutoCraftSystemVisual {
                         availableAmount = tuple.getA();
                     }
 
-                    int required = currentFluid.getAmount() * multiplier;
+                    int required = Math.multiplyExact(currentFluid.getAmount(), multiplier);
                     if (availableAmount > 0) {
                         if (availableAmount < required) {
                             canAdd = false;
                         }
-                        removeAvailableStacks(currentFluid, new Tuple<>(Math.min(availableAmount, required), tuple.getB()));
-                        visualSteps.add(new AutoCraftVisualStep(currentFluid, Math.min(availableAmount, required), 0, required, 0));
+                        removeAvailableStacks(currentFluid, new Tuple<>(Math.min(availableAmount, required),
+                                tuple.getB()));
+                        recordVisualStep(new AutoCraftVisualStep(currentFluid, Math.min(availableAmount, required),
+                                0, required, 0));
                     } else {
                         canAdd = false;
-                        visualSteps.add(new AutoCraftVisualStep(currentFluid, 0, 0, required - availableAmount, 0));
-
+                        recordVisualStep(new AutoCraftVisualStep(currentFluid, 0, 0, required - availableAmount,
+                                0));
                     }
                     continue;
                 } else {
-                    if (!checkPattern.add(ps)) {
-                        if (hasCycleForPattern(ps.getA())) {
-                            canAdd = false;
-                            visualSteps.add(new AutoCraftVisualStep(currentFluid, 0, 0, currentFluid.getAmount() * multiplier, 0));
-                            continue cycle_main;
-                        }
-                    }
                     int availableCount = 0;
                     Tuple<Integer, Integer> tuple = getAvailableStacks(currentFluid.copy());
 
                     if (tuple != null) {
                         availableCount = tuple.getA();
                     }
-                    int required = currentFluid.getAmount() * multiplier;
+                    int required = Math.multiplyExact(currentFluid.getAmount(), multiplier);
                     if (required > availableCount) {
+                        if (pair.path().contains(ps.getA())) {
+                            canAdd = false;
+                            if (graphTrace != null)
+                                graphTrace.cycle(graphCurrent);
+                            int taken = Math.min(required, Math.max(0, availableCount));
+                            if (tuple != null && taken > 0)
+                                removeAvailableStacks(currentFluid, new Tuple<>(taken, tuple.getB()));
+                            recordVisualStep(new AutoCraftVisualStep(currentFluid, taken, 0, required, 0));
+                            continue cycle_main;
+                        }
+                        if (ps.getB().getAmount() <= 0)
+                            throw new ArithmeticException("Invalid recipe output");
                         craftsNeeded = (int) Math.ceil((required - availableCount) / (double) ps.getB().getAmount());
-                        AutoCraftStack autoCraftStack = patternStackList.get(ps.getA());
+                        int graphProduced = Math.multiplyExact(craftsNeeded, ps.getB().getAmount());
+                        if (graphTrace != null)
+                            graphTrace.recipe(graphCurrent, ps.getA(), ps.getB(), craftsNeeded);
+                        AutoCraftStack autoCraftStack = patternStackList.get(Pair.of(ps.getA(), ps.getB()));
                         if (autoCraftStack == null) {
                             autoCraftStack = new AutoCraftStack(ps, craftsNeeded);
-                            patternStackList.put(ps.getA(), autoCraftStack);
+                            patternStackList.put(Pair.of(ps.getA(), ps.getB()), autoCraftStack);
                         } else {
+                            Math.addExact(autoCraftStack.getAll(), graphProduced);
                             autoCraftStack.addAmountAll(craftsNeeded);
                         }
-                        visualSteps.add(new AutoCraftVisualStep(currentFluid, availableCount, required - availableCount, required, 0));
+                        recordVisualStep(new AutoCraftVisualStep(currentFluid, availableCount, required - availableCount,
+                                required, 0));
                         for (SameStack sameStack : ps.getA().output()) {
                             if (!sameStack.equals(ps.getB())) {
-                                visualSteps.add(new AutoCraftVisualStep(sameStack, 0, 0, 0, craftsNeeded * sameStack.getAmount()));
-
+                                recordVisualStep(new AutoCraftVisualStep(sameStack, 0, 0, 0, Math.multiplyExact(craftsNeeded,
+                                        sameStack.getAmount())));
                             }
                         }
                         if (tuple != null)
@@ -392,26 +400,23 @@ public class AutoCraftSystemVisual {
                     } else {
                         if (tuple != null) {
                             removeAvailableStacks(currentFluid, new Tuple<>(required, tuple.getB()));
-                            visualSteps.add(new AutoCraftVisualStep(currentFluid, required, 0, required, 0));
-
+                            recordVisualStep(new AutoCraftVisualStep(currentFluid, required, 0, required, 0));
                         }
                         continue;
                     }
                 }
 
                 for (SameStack input : ps.getA().inputs()) {
+                    if (input == null || input.isEmpty())
+                        continue;
                     if (!input.getStack().isEmpty()) {
-                        stack.push(new Pair<>(input.getStack(), craftsNeeded));
+                        stack.push(new GraphDemand(input.getStack(), craftsNeeded, graphCurrent, new RecipePath(ps.getA(),
+                                pair.path())));
                     }
                     if (!input.getFluidStack().isEmpty()) {
-                        stack.push(new Pair<>(input.getFluidStack(), craftsNeeded));
+                        stack.push(new GraphDemand(input.getFluidStack(), craftsNeeded, graphCurrent, new RecipePath(ps
+                                .getA(), pair.path())));
                     }
-                    List<PatternStack> patternStacks = new LinkedList<>();
-                    Tuple<PatternStack, SameStack> patternInput = findPatternFor(input);
-                    if (patternInput != null) {
-                        patternStacks.add(patternInput.getA());
-                    }
-                    putPatternSource(ps.getA(), patternStacks);
                 }
             }
         }
@@ -419,7 +424,8 @@ public class AutoCraftSystemVisual {
         visualSteps = mergeDuplicateSteps(visualSteps);
         for (AutoCraftVisualStep autoCraftVisualStep : visualSteps) {
             if (autoCraftVisualStep.have() != 0)
-                stacksForCraft.put(getSameStack(autoCraftVisualStep.stack()), Math.min(autoCraftVisualStep.have(), autoCraftVisualStep.need()));
+                stacksForCraft.put(getSameStack(autoCraftVisualStep.stack()), Math.min(autoCraftVisualStep.have(),
+                        autoCraftVisualStep.need()));
         }
         visualSteps.add(0, step);
     }
@@ -446,11 +452,12 @@ public class AutoCraftSystemVisual {
                 key = new SameStack((ItemStack) key);
             if (key instanceof FluidStack)
                 key = new SameStack((FluidStack) key);
-            merged.merge(key, step, (a, b) -> new AutoCraftVisualStep(
+            merged.merge(key, step,(a, b) -> new AutoCraftVisualStep(
                     a.stack(),
-                    a.have() + b.have(),
-                    Math.max(0, a.create() + b.create() - a.willBeCreate() - b.willBeCreate()),
-                    a.need() + b.need(), Math.max(0, a.willBeCreate() - a.create() + b.willBeCreate() - b.create())
+                    Math.addExact(a.have(), b.have()),
+                    Math.toIntExact(Math.max(0L,(long) a.create() + b.create() - a.willBeCreate() - b.willBeCreate())),
+                    Math.addExact(a.need(), b.need()), Math.toIntExact(Math.max(0L,(long) a.willBeCreate()
+                    - a.create() + b.willBeCreate() - b.create()))
             ));
         }
 
@@ -458,135 +465,89 @@ public class AutoCraftSystemVisual {
     }
 
     private Tuple<Integer, Integer> getAvailableStacks(ItemStack stack) {
-        ResourceLocation rl = Registry.ITEM.getKey(stack.getItem());
-        List<StorageStack> storages = storage.get(rl.toString());
-        if (storages == null) {
-            return null;
-        }
-        for (int i = 0; i < storages.size(); i++) {
-            StorageStack storageStack = storages.get(i);
-            if (storageStack.getTag() == null || storageStack.getTag().equals(stack.getTag())) {
-                return new Tuple<>(storageStack.getCount(), i);
-            }
-        }
-        return null;
-    }
-
-    private void removeAvailableStacks(ItemStack stack, Tuple<Integer, Integer> tuple) {
-        if (tuple.getA() == 0)
-            return;
-        ResourceLocation rl = Registry.ITEM.getKey(stack.getItem());
-        StorageStack storages = storage.get(rl.toString()).get(tuple.getB());
-        storages.removeCount(tuple.getA());
-        if (storages.getCount() <= 0) {
-            storage.get(rl.toString()).remove((int) tuple.getB());
-        }
+        return available("item:" + Registry.ITEM.getKey(stack.getItem()), entry -> SameStack.itemTagsEqual(entry.getTag(),
+                stack.getTag()));
     }
 
     private Tuple<Integer, Integer> getAvailableStacks(FluidStack stack) {
-        ResourceLocation rl = Registry.FLUID.getKey(stack.getFluid());
-        List<StorageStack> storages = storage.get(rl.toString());
-        if (storages == null) {
+        return available("fluid:" + Registry.FLUID.getKey(stack.getFluid()), entry -> SameStack.exactTagsEqual(entry.getTag(),
+                stack.getTag()));
+    }
+
+    private Tuple<Integer, Integer> available(String key, java.util.function.Predicate<StorageStack> match) {
+        List<StorageStack> entries = storage.get(key);
+        if (entries == null)
             return null;
-        }
-        for (int i = 0; i < storages.size(); i++) {
-            StorageStack storageStack = storages.get(i);
-            if (storageStack.getTag() == null || storageStack.getTag().equals(stack.getTag())) {
-                return new Tuple<>(storageStack.getCount(), i);
+        long count = 0;
+        int first = -1;
+        for (int i = 0; i < entries.size(); i++) {
+            StorageStack entry = entries.get(i);
+            if (entry.getCount() > 0 && match.test(entry)) {
+                count += entry.getCount();
+                if (first < 0)
+                    first = i;
             }
         }
-        return null;
+        return first < 0 ? null : new Tuple<>((int) Math.min(Integer.MAX_VALUE, count), first);
     }
 
-    private void removeAvailableStacks(FluidStack stack, Tuple<Integer, Integer> tuple) {
-        if (tuple.getA() == 0)
+    private void removeAvailableStacks(ItemStack stack, Tuple<Integer, Integer> amount) {
+        consume("item:" + Registry.ITEM.getKey(stack.getItem()), amount.getA(), entry -> SameStack.itemTagsEqual(entry.getTag(),
+                stack.getTag()));
+    }
+
+    private void removeAvailableStacks(FluidStack stack, Tuple<Integer, Integer> amount) {
+        consume("fluid:" + Registry.FLUID.getKey(stack.getFluid()), amount.getA(), entry -> SameStack.exactTagsEqual(entry
+                .getTag(), stack.getTag()));
+    }
+
+    private void consume(String key, int left, java.util.function.Predicate<StorageStack> match) {
+        List<StorageStack> entries = storage.get(key);
+        if (entries == null)
             return;
-        ResourceLocation rl = Registry.FLUID.getKey(stack.getFluid());
-        StorageStack storages = storage.get(rl.toString()).get(tuple.getB());
-        storages.removeCount(tuple.getA());
-        if (storages.getCount() <= 0) {
-            storage.get(rl.toString()).remove((int) tuple.getB());
+        Iterator<StorageStack> it = entries.iterator();
+        while (left > 0 && it.hasNext()) {
+            StorageStack entry = it.next();
+            if (!match.test(entry))
+                continue;
+            int take = Math.min(left, Math.max(0, entry.getCount()));
+            entry.removeCount(take);
+            left -= take;
+            if (entry.getCount() <= 0)
+                it.remove();
         }
     }
 
-    private void findAllStacks(List<ICell> cellItemStacks, List<ICell> cellFluidStacks) {
-        for (ICell cell : cellItemStacks) {
-            Map<String, List<StorageStack>> cellStorage = cell.getStorageStack();
-            for (Map.Entry<String, List<StorageStack>> entry : cellStorage.entrySet()) {
-                if (!storage.containsKey(entry.getKey())) {
-                    List<StorageStack> storageStackList = new ArrayList<>();
-                    entry.getValue().forEach(storageStack -> {
-                        StorageStack stack = storageStack.copy();
-                        int toCraft = cell.getStacksForCraft().getOrDefault(stack.getSlot(), 0);
-                        stack.removeCount(toCraft);
-                        if (stack.getCount() != 0)
-                            storageStackList.add(stack);
-                    });
-                    storage.put(entry.getKey(), storageStackList);
-                } else {
-                    List<StorageStack> storageStackList = storage.get(entry.getKey());
-                    cycle:
-                    for (StorageStack stack : entry.getValue()) {
-                        for (StorageStack stack1 : storageStackList) {
-                            if (stack1.equals(stack)) {
-                                int toCraft = cell.getStacksForCraft().getOrDefault(stack.getSlot(), 0);
-                                stack1.addCount(stack.getCount() - toCraft);
-                                continue cycle;
-                            }
-                        }
-                        int toCraft = cell.getStacksForCraft().getOrDefault(stack.getSlot(), 0);
-                        StorageStack storageStack = stack.copy();
-                        storageStack.removeCount(toCraft);
-                        if (storageStack.getCount() != 0)
-                            storageStackList.add(storageStack);
-                    }
-
-                }
-            }
-        }
-        for (ICell cell : cellFluidStacks) {
-            Map<String, List<StorageStack>> cellStorage = cell.getStorageStack();
-            for (Map.Entry<String, List<StorageStack>> entry : cellStorage.entrySet()) {
-                if (!storage.containsKey(entry.getKey())) {
-                    List<StorageStack> storageStackList = new ArrayList<>();
-                    entry.getValue().forEach(storageStack -> {
-                        StorageStack stack = storageStack.copy();
-                        int toCraft = cell.getStacksForCraft().getOrDefault(stack.getSlot(), 0);
-                        stack.removeCount(toCraft);
-                        if (stack.getCount() != 0)
-                            storageStackList.add(stack);
-                    });
-                    storage.put(entry.getKey(), storageStackList);
-                } else {
-                    List<StorageStack> storageStackList = storage.get(entry.getKey());
-                    cycle:
-                    for (StorageStack stack : entry.getValue()) {
-                        for (StorageStack stack1 : storageStackList) {
-                            if (stack1.equals(stack)) {
-                                int toCraft = cell.getStacksForCraft().getOrDefault(stack.getSlot(), 0);
-                                stack1.addCount(stack.getCount() - toCraft);
-                                continue cycle;
-                            }
-                        }
-                        int toCraft = cell.getStacksForCraft().getOrDefault(stack.getSlot(), 0);
-                        StorageStack storageStack = stack.copy();
-                        storageStack.removeCount(toCraft);
-                        if (storageStack.getCount() != 0)
-                            storageStackList.add(storageStack);
-                    }
-                }
-            }
-        }
+    private void findAllStacks(List<ICell> itemCells, List<ICell> fluidCells) {
+        copyAvailable(itemCells, "item:");
+        copyAvailable(fluidCells, "fluid:");
     }
 
+    private void copyAvailable(List<ICell> cells, String prefix) {
+        for (ICell cell : cells)
+            for (Map.Entry<String, List<StorageStack>> entry : cell.getStorageStack().entrySet()) {
+                List<StorageStack> target = storage.computeIfAbsent(prefix + entry.getKey(), k -> new ArrayList<>());
+                for (StorageStack source : entry.getValue()) {
+                    int reserved = Math.max(0, cell.getStacksForCraft().getOrDefault(source.getSlot(), 0));
+                    int free = Math.max(0, source.getCount() - Math.min(Math.max(0, source.getCount()), reserved));
+                    if (free == 0)
+                        continue;
+                    StorageStack copy = source.copy();
+                    copy.removeCount(source.getCount() - free);
+                    target.add(copy);
+                }
+            }
+    }
 
     private Tuple<PatternStack, SameStack> findPatternFor(ItemStack stack) {
         List<PatternStack> list = patternCacheItem.get(Registry.ITEM.getKey(stack.getItem()));
-        if (list == null) return null;
+        if (list == null)
+            return null;
         for (PatternStack ps : list) {
             for (SameStack sameStack : ps.output())
                 if (sameStack.isItem())
-                    if (ModUtils.compareNbt(sameStack.getStack().getTag(), stack.getTag(), true))
+                    if (sameStack.getStack().is(stack.getItem()) && SameStack.itemTagsEqual(sameStack.getStack().getTag(),
+                            stack.getTag()))
                         return new Tuple<>(ps, sameStack);
         }
         return null;
@@ -595,22 +556,25 @@ public class AutoCraftSystemVisual {
     private Tuple<PatternStack, SameStack> findPatternFor(SameStack stack) {
         if (stack.isItem()) {
             List<PatternStack> list = patternCacheItem.get(Registry.ITEM.getKey(stack.getStack().getItem()));
-            if (list == null) return null;
+            if (list == null)
+                return null;
             for (PatternStack ps : list) {
                 for (SameStack sameStack : ps.output())
                     if (sameStack.isItem())
-                        if (sameStack.getStack().is(stack.getStack().getItem()) && ModUtils.compareNbt(sameStack.getStack().getTag(), stack.getStack().getTag(), true)) {
+                        if (sameStack.getStack().is(stack.getStack().getItem()) && SameStack.itemTagsEqual(sameStack.getStack()
+                                .getTag(), stack.getStack().getTag())) {
                             return new Tuple<>(ps, sameStack);
                         }
             }
         }
         if (stack.isFluid()) {
             List<PatternStack> list = patternCacheFluid.get(Registry.FLUID.getKey(stack.getFluidStack().getFluid()));
-            if (list == null) return null;
+            if (list == null)
+                return null;
             for (PatternStack ps : list) {
                 for (SameStack sameStack : ps.output())
                     if (sameStack.isFluid())
-                        if (sameStack.getFluidStack().isFluidEqual(stack.getFluidStack())) {
+                        if (sameStack.isCorrect(stack.getFluidStack())) {
                             return new Tuple<>(ps, sameStack);
                         }
             }
@@ -620,14 +584,14 @@ public class AutoCraftSystemVisual {
 
     private Tuple<PatternStack, SameStack> findPatternFor(FluidStack stack) {
         List<PatternStack> list = patternCacheFluid.get(Registry.FLUID.getKey(stack.getFluid()));
-        if (list == null) return null;
+        if (list == null)
+            return null;
         for (PatternStack ps : list) {
             for (SameStack sameStack : ps.output())
                 if (sameStack.isFluid())
-                    if (sameStack.getFluidStack().isFluidEqual(stack))
+                    if (sameStack.isCorrect(stack))
                         return new Tuple<>(ps, sameStack);
         }
         return null;
     }
-
 }

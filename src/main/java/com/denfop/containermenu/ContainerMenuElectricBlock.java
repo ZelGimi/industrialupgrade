@@ -1,6 +1,5 @@
 package com.denfop.containermenu;
 
-
 import com.denfop.blockentity.base.BlockEntityElectricBlock;
 import com.denfop.containermenu.slot.SlotInvSlot;
 import com.denfop.inventory.SlotArmor;
@@ -14,7 +13,6 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 public class ContainerMenuElectricBlock extends ContainerMenuFullInv<BlockEntityElectricBlock> {
-
     public ContainerMenuElectricBlock(Player entityPlayer, BlockEntityElectricBlock tileEntity) {
         super(null, tileEntity, 167);
         this.player = entityPlayer;
@@ -27,7 +25,8 @@ public class ContainerMenuElectricBlock extends ContainerMenuFullInv<BlockEntity
         Collections.reverse(list);
 
         for (int col = 0; col < list.size(); ++col) {
-            this.addSlotToContainer(new SlotArmor(entityPlayer.getInventory(), list.get(col), 8 + col * 18, 63));
+            this.addSlotToContainer(new SlotArmor(entityPlayer.getInventory(), list.get(col), 8 + col * 18,
+                    63));
         }
         final int width = 178;
         final int height = 167;
@@ -46,14 +45,12 @@ public class ContainerMenuElectricBlock extends ContainerMenuFullInv<BlockEntity
         }
 
         for (col = 0; col < 9; ++col) {
-            this.addSlotToContainer(new Slot(entityPlayer.getInventory(), col, xStart + col * 18, -1 + height + -24));
+            this.addSlotToContainer(new Slot(entityPlayer.getInventory(), col, xStart + col * 18, -1 + height
+                    + -24));
         }
         addSlotToContainer(new SlotInvSlot(tileEntity.inputslotA, 0, 35, 19));
         addSlotToContainer(new SlotInvSlot(tileEntity.inputslotB, 0, 35, 41));
         addSlotToContainer(new SlotInvSlot(tileEntity.inputslotC, 0, 134, 63));
         addSlotToContainer(new SlotInvSlot(tileEntity.inputslotC, 1, 152, 63));
-
     }
-
-
 }

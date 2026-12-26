@@ -6,12 +6,10 @@ import java.util.Collections;
 import java.util.List;
 
 public class RecipeInputFluidStack implements IRecipeInputFluidStack {
-
     private final List<FluidStack> input;
 
     public RecipeInputFluidStack(FluidStack input) {
         this.input = Collections.singletonList(input);
-
     }
 
     @Override
@@ -43,11 +41,8 @@ public class RecipeInputFluidStack implements IRecipeInputFluidStack {
                 if (input.isFluidEqual(input1)) {
                     return true;
                 }
-
             }
         }
         return false;
     }
-
-
 }

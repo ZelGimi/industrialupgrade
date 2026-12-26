@@ -1,7 +1,6 @@
 package com.denfop.api.space.colonies;
 
 public class DataItem<T> {
-
     private final short level;
     private final T element;
 
@@ -17,5 +16,4 @@ public class DataItem<T> {
     public short getLevel() {
         return level;
     }
-
 }

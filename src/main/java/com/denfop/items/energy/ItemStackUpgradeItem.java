@@ -15,9 +15,7 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 import javax.annotation.Nonnull;
 
 public class ItemStackUpgradeItem extends ItemStackInventory {
-
     public final ItemStack itemStack1;
-
 
     public ItemStackUpgradeItem(Player player, ItemStack stack) {
         super(player, stack, 0);
@@ -28,22 +26,19 @@ public class ItemStackUpgradeItem extends ItemStackInventory {
         super.save();
     }
 
-
     public ContainerMenuBase<ItemStackUpgradeItem> getGuiContainer(Player player) {
         return new ContainerMenuHeldUpgradeItem(this, player);
     }
 
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player player, ContainerMenuBase<? extends CustomWorldContainer> isAdmin) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player player,
+            ContainerMenuBase<? extends CustomWorldContainer> isAdmin) {
         return new ScreenUpgradeItem((ContainerMenuHeldUpgradeItem) isAdmin, itemStack1);
     }
 
-
     @Override
     public void addInventorySlot(final Inventory var1) {
-
     }
-
 
     @Nonnull
     public String getName() {
@@ -54,10 +49,7 @@ public class ItemStackUpgradeItem extends ItemStackInventory {
         return false;
     }
 
-
     public int getStackSizeLimit() {
         return 64;
     }
-
-
 }

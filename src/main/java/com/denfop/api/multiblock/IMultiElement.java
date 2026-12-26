@@ -1,7 +1,6 @@
 package com.denfop.api.multiblock;
 
 public interface IMultiElement {
-
     IMainMultiBlock getMain();
 
     void setMainMultiElement(IMainMultiBlock main);
@@ -23,5 +22,4 @@ public interface IMultiElement {
     default boolean hasOwnInventory() {
         return false;
     }
-
 }

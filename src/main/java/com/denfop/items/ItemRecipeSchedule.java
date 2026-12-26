@@ -23,7 +23,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class ItemRecipeSchedule extends Item implements IProperties {
-
     private final String name;
 
     public ItemRecipeSchedule() {
@@ -54,7 +53,8 @@ public class ItemRecipeSchedule extends Item implements IProperties {
                 }
             }
             for (BagsDescription description : list) {
-                tooltip.add(Component.literal(ChatFormatting.GREEN + com.denfop.utils.ModUtils.cleanComponentString(description.getStack().getHoverName().getString())));
+                tooltip.add(Component.empty().withStyle(ChatFormatting.GREEN).append(description.getStack().getHoverName()
+                        .copy()));
             }
         }
     }
@@ -64,10 +64,10 @@ public class ItemRecipeSchedule extends Item implements IProperties {
         return new String[]{"mode"};
     }
 
-
     @OnlyIn(Dist.CLIENT)
     @Override
-    public float getItemProperty(ItemStack itemStack, ClientLevel level, LivingEntity entity, int p174679, String property) {
+    public float getItemProperty(ItemStack itemStack, ClientLevel level, LivingEntity entity, int p174679,
+            String property) {
         return ModUtils.nbt(itemStack).getBoolean("mode") ? 1 : 0;
     }
 
@@ -132,39 +132,6 @@ public class ItemRecipeSchedule extends Item implements IProperties {
                 }
             }
             return recipeArrayList;
-
-
         }
     }
-
-  /*  @Override
-    @SideOnly(Side.CLIENT)
-    public void addInformation(
-            final ItemStack stack,
-            @Nullable final World worldIn,
-            final List<String> tooltip,
-            final ITooltipFlag flagIn
-    ) {
-        if (!Keyboard.isKeyDown(Keyboard.KEY_LSHIFT)) {
-            tooltip.add(Localization.translate("press.lshift"));
-        } else {
-            final NBTTagCompound nbt = ModUtils.nbt(stack);
-            List<BagsDescription> list = new ArrayList<>();
-            for (int i = 0; i < 9; i++) {
-                if (!nbt.hasKey("recipe_" + i)) {
-                    continue;
-                }
-                ItemStack stack1 = new ItemStack(nbt.getCompoundTag("recipe_" + i));
-                if (!stack1.isEmpty()) {
-                    list.add(new BagsDescription(stack1));
-                }
-            }
-            for (BagsDescription description : list) {
-                tooltip.add(TextFormatting.GREEN + description.getStack().getDisplayName());
-            }
-        }
-        super.addInformation(stack, worldIn, tooltip, flagIn);
-    }*/
-
-
 }

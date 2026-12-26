@@ -31,7 +31,6 @@ import net.minecraftforge.common.MinecraftForge;
 import java.util.*;
 
 public class PollutionManager {
-
     private static final int CLIENT_SYNC_RADIUS = 5;
 
     private static final int TERRAIN_SPREAD_RADIUS_CHUNKS = 1;
@@ -216,6 +215,36 @@ public class PollutionManager {
         return pollutionSoil.get(chunkPos);
     }
 
+    public boolean purifySoil(Level world, ChunkPos pos, double soilAmount, double airAmount) {
+        if (world == null || world.isClientSide || world.dimension() != Level.OVERWORLD
+                || pos == null || !ModConfig.COMMON.soilPollution.get()) {
+            return false;
+        }
+        final ChunkLevel soil = pollutionSoil.get(pos);
+        if (soil == null) {
+            return false;
+        }
+
+        final double previousPollution = soil.getPollution();
+        final LevelPollution previousLevel = soil.getLevelPollution();
+        final boolean purified = soil.removePollution(soilAmount);
+
+        if (previousPollution != soil.getPollution() || previousLevel != soil.getLevelPollution()) {
+            markSoilDirty(pos);
+        }
+        if (!purified) {
+            return false;
+        }
+
+        if (ModConfig.COMMON.airPollution.get() && airAmount > 0) {
+            final ChunkLevel air = pollutionAir.computeIfAbsent(pos,
+                    key -> new ChunkLevel(key, LevelPollution.VERY_LOW, 0));
+            air.addPollution(airAmount);
+            markAirDirty(pos);
+        }
+        return true;
+    }
+
     public Map<ChunkPos, ChunkLevel> getPollutionAirMap() {
         return pollutionAir;
     }
@@ -317,7 +346,7 @@ public class PollutionManager {
                 if (canChange(windLevel) && distance <= 10) {
                     ChunkPos oldPos = entry.getKey();
                     pollutionAir.remove(oldPos);
-                    chunkLevel.addChunkPos((int) vector.x, (int) vector.y);
+                    chunkLevel.addChunkPos((int) vector.x,(int) vector.y);
                     pollutionAir.put(chunkLevel.getPos(), chunkLevel);
 
                     markAirDirty(oldPos);
@@ -486,7 +515,8 @@ public class PollutionManager {
 
             int intervalSteps = getVegetationDecayIntervalSteps(levelOrdinal);
             long stepTime = world.getGameTime() / 20L;
-            int chunkHash = Math.floorMod(chunkLevel.getPos().x * 43 + chunkLevel.getPos().z * 19, Math.max(1, intervalSteps));
+            int chunkHash = Math.floorMod(chunkLevel.getPos().x * 43 + chunkLevel.getPos().z * 19, Math.max(1,
+                    intervalSteps));
             if ((stepTime + chunkHash) % intervalSteps != 0) {
                 continue;
             }
@@ -525,7 +555,8 @@ public class PollutionManager {
 
             int intervalSteps = getLeafDecayIntervalSteps(levelOrdinal);
             long stepTime = world.getGameTime() / 20L;
-            int chunkHash = Math.floorMod(chunkLevel.getPos().x * 59 + chunkLevel.getPos().z * 23, Math.max(1, intervalSteps));
+            int chunkHash = Math.floorMod(chunkLevel.getPos().x * 59 + chunkLevel.getPos().z * 23, Math.max(1,
+                    intervalSteps));
             if ((stepTime + chunkHash) % intervalSteps != 0) {
                 continue;
             }
@@ -757,7 +788,7 @@ public class PollutionManager {
         }
 
         float level = chunkLevel.getLevelPollution().ordinal();
-        float withinLevel = Mth.clamp((float) (chunkLevel.getPollution() / 125.0D), 0.0F, 1.0F);
+        float withinLevel = Mth.clamp((float)(chunkLevel.getPollution() / 125.0D), 0.0F, 1.0F);
 
         if (level <= 0.0F && withinLevel < 0.05F) {
             return 0.0F;

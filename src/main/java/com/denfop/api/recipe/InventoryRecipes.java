@@ -19,18 +19,17 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.stream.Collectors;
 
 public class InventoryRecipes extends Inventory implements ITypeSlot {
-
     public final IUpdateTick tile;
     private final ConcurrentHashMap<Integer, RecipeArrayList<IRecipeInputStack>> map = new ConcurrentHashMap<>();
-    private final RecipeArrayList<IRecipeInputStack> default_accepts;
+    private RecipeArrayList<IRecipeInputStack> default_accepts;
     private IBaseRecipe recipe;
     private RecipeArrayList<IRecipeInputStack> accepts;
+    private ItemStack recipeSchedule = ItemStack.EMPTY;
     private List<BaseMachineRecipe> recipe_list;
     private Fluids.InternalFluidTank tank;
 
     private InventoryFluidByList invSlotConsumableLiquidByList = null;
     private int index;
-
 
     public InventoryRecipes(final BlockEntityInventory base, IBaseRecipe baseRecipe, IUpdateTick tile) {
         super(base, TypeItemSlot.INPUT, baseRecipe.getSize());
@@ -58,7 +57,6 @@ public class InventoryRecipes extends Inventory implements ITypeSlot {
 
     public InventoryRecipes(final BlockEntityInventory base, String baseRecipe, IUpdateTick tile) {
         this(base, Recipes.recipes.getRecipe(baseRecipe), tile);
-
     }
 
     public InventoryRecipes(final BlockEntityInventory base, String baseRecipe, IUpdateTick tile, Fluids.InternalFluidTank tank) {
@@ -75,11 +73,17 @@ public class InventoryRecipes extends Inventory implements ITypeSlot {
     }
 
     public void changeAccepts(ItemStack stack) {
-        if (stack.isEmpty()) {
-            this.accepts = this.default_accepts;
+        refreshRecipesIfNeeded();
+        this.recipeSchedule = stack == null || stack.isEmpty() ? ItemStack.EMPTY : stack.copy();
+        updateAccepts();
+    }
+
+    private void updateAccepts() {
+        this.default_accepts = Recipes.recipes.getMap_recipe_managers_itemStack(this.recipe.getName());
+        if (this.recipeSchedule.getItem() instanceof ItemRecipeSchedule schedule) {
+            this.accepts = schedule.getInputs(this.recipe, this.recipeSchedule);
         } else {
-            ItemRecipeSchedule itemRecipeSchedule = (ItemRecipeSchedule) stack.getItem();
-            this.accepts = itemRecipeSchedule.getInputs(this.recipe, stack);
+            this.accepts = this.default_accepts;
         }
     }
 
@@ -95,8 +99,16 @@ public class InventoryRecipes extends Inventory implements ITypeSlot {
         return tank;
     }
 
+    public boolean refreshRecipesIfNeeded() {
+        if (this.recipe_list == Recipes.recipes.getRecipeList(this.recipe.getName()))
+            return false;
+        this.load();
+        return true;
+    }
+
     public void load() {
         this.recipe_list = Recipes.recipes.getRecipeList(this.recipe.getName());
+        updateAccepts();
         this.map.clear();
         if (recipe_list != null) {
             for (BaseMachineRecipe baseMachineRecipe : this.recipe_list) {
@@ -114,12 +126,12 @@ public class InventoryRecipes extends Inventory implements ITypeSlot {
             }
         }
         if (this.invSlotConsumableLiquidByList != null) {
-            this.invSlotConsumableLiquidByList.setAcceptedFluids(new HashSet<>(Recipes.recipes.getInputFluidsFromRecipe(this.recipe.getName())));
+            this.invSlotConsumableLiquidByList.setAcceptedFluids(new HashSet<>(Recipes.recipes.getInputFluidsFromRecipe(this
+                    .recipe.getName())));
         }
         if (tank != null) {
             tank.setAcceptedFluids(Fluids.fluidPredicate(Recipes.recipes.getInputFluidsFromRecipe(this.recipe.getName())));
         }
-
     }
 
     @Override
@@ -137,7 +149,8 @@ public class InventoryRecipes extends Inventory implements ITypeSlot {
 
     @Override
     public boolean canPlaceItem(final int index, final ItemStack itemStack) {
-        if (index > this.recipe.getSize()) {
+        refreshRecipesIfNeeded();
+        if (index < 0 || index >= this.size()) {
             return false;
         }
         if (!this.recipe.require()) {
@@ -171,19 +184,13 @@ public class InventoryRecipes extends Inventory implements ITypeSlot {
     }
 
     public void consume(int number, int amount, boolean simulate) {
-
-
         ItemStack stack = this.get(number);
         if (!stack.isEmpty() && stack.getCount() >= 1) {
             int currentAmount = Math.min(amount, stack.getCount());
             if (!simulate) {
                 stack.shrink(currentAmount);
             }
-
-
         }
-
-
     }
 
     @Override
@@ -192,6 +199,7 @@ public class InventoryRecipes extends Inventory implements ITypeSlot {
     }
 
     public MachineRecipe process() {
+        refreshRecipesIfNeeded();
         if (!this.recipe.workbench()) {
             for (int i = 0; i < Math.min(this.size(), this.recipe.getSize()); i++) {
                 if (this.get(i).isEmpty()) {
@@ -227,14 +235,14 @@ public class InventoryRecipes extends Inventory implements ITypeSlot {
         }
 
         if (this.tank == null) {
-            return Recipes.recipes.getRecipeConsume(this.recipe, this.tile.getRecipeOutput(this.index), this.recipe.consume(), list);
+            return Recipes.recipes.getRecipeConsume(this.recipe, this.tile.getRecipeOutput(this.index), this.recipe.consume(),
+                    list);
         } else {
-            return Recipes.recipes.getRecipeOutputFluid(this.recipe, this.tile.getRecipeOutput(this.index), this.recipe.consume(), list,
+            return Recipes.recipes.getRecipeOutputFluid(this.recipe, this.tile.getRecipeOutput(this.index),
+                    this.recipe.consume(), list,
                     this.tank
             );
-
         }
-
     }
 
     public boolean continue_proccess(InventoryOutput slot) {
@@ -249,12 +257,12 @@ public class InventoryRecipes extends Inventory implements ITypeSlot {
                     .getRecipeOutput(index).getList().get(0);
         } else {
             return tile
-                    .getRecipeOutput(index) != null && slot.canAdd(tile.getRecipeOutput(index).getRecipe().output.items) && this.get(0).getCount() >= tile
+                    .getRecipeOutput(index) != null && slot.canAdd(tile.getRecipeOutput(index).getRecipe().output.items)
+                    && this.get(0).getCount() >= tile
                     .getRecipeOutput(index).getList().get(0) && this.tank.getFluidAmount() >= this.tile
                     .getRecipeOutput(index)
                     .getRecipe().input.getFluid().getAmount();
         }
-
     }
 
     private MachineRecipe getOutputFor() {
@@ -263,7 +271,8 @@ public class InventoryRecipes extends Inventory implements ITypeSlot {
         if (this.tank == null) {
             return Recipes.recipes.getRecipeMachineRecipeOutput(this.recipe, this.recipe_list, false, list);
         } else {
-            return Recipes.recipes.getRecipeOutputMachineFluid(this.recipe, this.recipe_list, false, list, this.tank);
+            return Recipes.recipes.getRecipeOutputMachineFluid(this.recipe, this.recipe_list, false, list,
+                    this.tank);
         }
     }
 
@@ -273,7 +282,8 @@ public class InventoryRecipes extends Inventory implements ITypeSlot {
 
     public void setRecipe(final IBaseRecipe recipe) {
         this.recipe = recipe;
-        this.accepts = Recipes.recipes.getMap_recipe_managers_itemStack(this.recipe.getName());
+        this.recipeSchedule = ItemStack.EMPTY;
+        this.default_accepts = this.accepts = Recipes.recipes.getMap_recipe_managers_itemStack(this.recipe.getName());
         this.load();
     }
 
@@ -282,6 +292,7 @@ public class InventoryRecipes extends Inventory implements ITypeSlot {
     }
 
     public List<BaseMachineRecipe> getRecipe_list() {
+        refreshRecipesIfNeeded();
         return recipe_list;
     }
 
@@ -312,7 +323,8 @@ public class InventoryRecipes extends Inventory implements ITypeSlot {
                     }
                 }
                 if (output.getRecipe().input.getFluid() != null) {
-                    this.getTank().drain(output.getRecipe().input.getFluid().getAmount() * size, IFluidHandler.FluidAction.EXECUTE);
+                    this.getTank().drain(output.getRecipe().input.getFluid().getAmount() * size, IFluidHandler.FluidAction
+                            .EXECUTE);
                 }
             } else {
                 for (int i = 0; i < output.getList().size(); i++) {
@@ -320,10 +332,10 @@ public class InventoryRecipes extends Inventory implements ITypeSlot {
                     stack.shrink(size * output.getList().get(i));
                 }
                 if (output.getRecipe().input.getFluid() != null) {
-                    this.getTank().drain(output.getRecipe().input.getFluid().getAmount() * size, IFluidHandler.FluidAction.EXECUTE);
+                    this.getTank().drain(output.getRecipe().input.getFluid().getAmount() * size, IFluidHandler.FluidAction
+                            .EXECUTE);
                 }
             }
         }
     }
-
 }

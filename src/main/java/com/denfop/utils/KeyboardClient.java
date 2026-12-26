@@ -16,10 +16,10 @@ import java.util.Set;
 
 @OnlyIn(Dist.CLIENT)
 public class KeyboardClient extends KeyboardIU {
-
     public static final KeyMapping changemode = new KeyMapping("Change mode key", InputConstants.KEY_G, "IndustrialUpgrade");
     public static final KeyMapping flymode = new KeyMapping("Fly Key", InputConstants.KEY_F, "IndustrialUpgrade");
-    public static final KeyMapping blacklistviewmode = new KeyMapping("BlackList View Key", InputConstants.KEY_X, "IndustrialUpgrade");
+    public static final KeyMapping blacklistviewmode = new KeyMapping("BlackList View Key", InputConstants.KEY_X,
+            "IndustrialUpgrade");
     public static final KeyMapping verticalmode = new KeyMapping("Vertical Key", InputConstants.KEY_K, "IndustrialUpgrade");
     public static final KeyMapping savemode = new KeyMapping("Save move Key", InputConstants.KEY_L, "IndustrialUpgrade");
     public static final KeyMapping blackmode = new KeyMapping("BlackList Key", InputConstants.KEY_J, "IndustrialUpgrade");
@@ -52,7 +52,6 @@ public class KeyboardClient extends KeyboardIU {
         ClientRegistry.register(altmode);
         ClientRegistry.register(abilitymode);
     }
-
 
     public void sendKeyUpdate() {
         Set<Key> keys = EnumSet.noneOf(Key.class);
@@ -99,13 +98,16 @@ public class KeyboardClient extends KeyboardIU {
             }
         }
 
+        if (com.denfop.events.ClientTickHandler.handleRadiationSoundKeys(
+                keys.contains(Key.CHANGE), keys.contains(Key.ARMOR))) {
+            keys.remove(Key.CHANGE);
+            keys.remove(Key.ARMOR);
+        }
         int currentKeyState = Key.toInt(keys);
         if (currentKeyState != this.lastKeyState) {
             new PacketKeys(currentKeyState);
             super.processKeyUpdate(IUCore.proxy.getPlayerInstance(), currentKeyState);
             this.lastKeyState = currentKeyState;
         }
-
     }
-
 }

@@ -5,7 +5,6 @@ import com.denfop.containermenu.slot.SlotInvSlot;
 import net.minecraft.world.entity.player.Player;
 
 public class ContainerMenuSiliconCrystalHandler extends ContainerMenuFullInv<BlockEntitySiliconCrystalHandler> {
-
     public ContainerMenuSiliconCrystalHandler(final Player player, final BlockEntitySiliconCrystalHandler base) {
         super(player, base);
         this.addSlotToContainer(new SlotInvSlot(base.inputSlotA, 0, 50, 35));
@@ -16,5 +15,4 @@ public class ContainerMenuSiliconCrystalHandler extends ContainerMenuFullInv<Blo
             addSlotToContainer(new SlotInvSlot(base.upgradeSlot, i, 152, 8 + i * 18));
         }
     }
-
 }

@@ -18,12 +18,10 @@ import javax.annotation.Nonnull;
 import java.util.Locale;
 
 public class BlockIngots2<T extends Enum<T> & ISubEnum> extends BlockCore<T> implements IBlockTag {
-
-
     public BlockIngots2(T[] elements, T element, DataBlock<T, ? extends BlockCore<T>, ? extends ItemBlockCore<T>> dataBlock) {
-        super(Properties.of(Material.STONE).destroyTime(3f).explosionResistance(5F).sound(SoundType.STONE).requiresCorrectToolForDrops(), elements, element, dataBlock);
+        super(Properties.of(Material.STONE).destroyTime(3f).explosionResistance(5F).sound(SoundType.STONE).requiresCorrectToolForDrops(),
+                elements, element, dataBlock);
         BlockTagsProvider.list.add(this);
-
     }
 
     @Override
@@ -31,19 +29,18 @@ public class BlockIngots2<T extends Enum<T> & ISubEnum> extends BlockCore<T> imp
         return getElement().getId();
     }
 
-
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> p_49915_) {
-
     }
 
     @Override
-    public <T extends Enum<T> & ISubEnum> BlockState getStateForPlacement(T element, BlockPlaceContext context) {
+    public<T extends Enum<T> & ISubEnum> BlockState getStateForPlacement(T element, BlockPlaceContext context) {
         return this.stateDefinition.any();
     }
 
     @Override
-    public <T extends Enum<T> & ISubEnum> void fillItemCategory(CreativeModeTab p40569, NonNullList<ItemStack> p40570, T element) {
+    public<T extends Enum<T> & ISubEnum> void fillItemCategory(CreativeModeTab p40569, NonNullList<ItemStack> p40570,
+            T element) {
         p40570.add(new ItemStack(this.stateDefinition.any().getBlock()));
     }
 
@@ -73,7 +70,8 @@ public class BlockIngots2<T extends Enum<T> & ISubEnum> extends BlockCore<T> imp
         strontium(12),
         thallium(13),
         zirconium(14),
-        ;;
+        ;
+        ;
 
         private final int metadata;
         private final String name;
@@ -114,7 +112,5 @@ public class BlockIngots2<T extends Enum<T> & ISubEnum> extends BlockCore<T> imp
         public int getLight() {
             return 0;
         }
-
-
     }
 }

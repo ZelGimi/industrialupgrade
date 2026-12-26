@@ -1,0 +1,32 @@
+{
+  "type": "industrialupgrade:inoculator",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:crops/crop",
+      "nbt": {
+        "crop_id": 40
+      },
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:crop_genome/crop_genomeyield_iii",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:crops/crop",
+      "nbt": {
+        "crop_id": 40
+      },
+      "toFluidRecipe": false
+    }
+  ]
+}

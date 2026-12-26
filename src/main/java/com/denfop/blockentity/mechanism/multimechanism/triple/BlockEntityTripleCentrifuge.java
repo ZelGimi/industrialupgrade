@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism.multimechanism.triple;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.blockentity.MultiBlockEntity;
@@ -14,18 +13,20 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityTripleCentrifuge extends BlockEntityMultiMachine {
-
     private final SoilPollutionComponent pollutionSoil;
     private final AirPollutionComponent pollutionAir;
 
     public BlockEntityTripleCentrifuge(BlockPos pos, BlockState state) {
         super(
                 EnumMultiMachine.TRIPLE_Centrifuge.usagePerTick,
-                EnumMultiMachine.TRIPLE_Centrifuge.lenghtOperation, BlockMoreMachine3Entity.triplecentrifuge, pos, state
+                EnumMultiMachine.TRIPLE_Centrifuge.lenghtOperation, BlockMoreMachine3Entity.triplecentrifuge,
+                pos, state
         );
 
-        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("triple_centrifuge_soil_pollution_amount", 0.05D)));
-        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("triple_centrifuge_air_pollution_amount", 0.075D)));
+        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("triple_centrifuge_soil_pollution_amount",
+                0.05D)));
+        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("triple_centrifuge_air_pollution_amount",
+                0.075D)));
     }
 
     @Override
@@ -54,15 +55,4 @@ public class BlockEntityTripleCentrifuge extends BlockEntityMultiMachine {
     public String getInterruptSoundFile() {
         return "Machines/InterruptOne.ogg";
     }
-
-
- /*   public String getStartSoundFile() {
-        return "Machines/MaceratorOp.ogg";
-    }
-
-    public String getInterruptSoundFile() {
-        return "Machines/InterruptOne.ogg";
-    }
-*/
-
 }

@@ -1,0 +1,38 @@
+{
+  "type": "industrialupgrade:handlerho",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:basaltheavyore1/coltan",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:baseore1/tantalum",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:baseore/manganese",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:baseore2/niobium",
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "input0": 50,
+    "input1": 25,
+    "input2": 25,
+    "temperature": 4000
+  }
+}

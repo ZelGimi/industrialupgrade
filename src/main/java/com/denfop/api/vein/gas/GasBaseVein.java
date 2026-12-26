@@ -7,7 +7,6 @@ import net.minecraft.world.level.ChunkPos;
 import java.util.Objects;
 
 public class GasBaseVein implements GasVein {
-
     private final ChunkPos chunk;
     boolean find;
     private TypeGas type;
@@ -22,7 +21,6 @@ public class GasBaseVein implements GasVein {
     }
 
     public GasBaseVein(CompoundTag tagCompound) {
-
         this.type = TypeGas.values()[tagCompound.getByte("type")];
         this.chunk = new ChunkPos(tagCompound.getShort("x"), tagCompound.getShort("z"));
         this.col = tagCompound.getInt("col");
@@ -34,7 +32,6 @@ public class GasBaseVein implements GasVein {
             }
         }
     }
-
 
     public GasBaseVein(CustomPacketBuffer is) {
         this.find = is.readBoolean();
@@ -99,7 +96,6 @@ public class GasBaseVein implements GasVein {
     public void removeCol(int col) {
         assert this.col - col >= 0;
         this.col -= col;
-
     }
 
     public boolean isFind() {
@@ -115,9 +111,9 @@ public class GasBaseVein implements GasVein {
     public CompoundTag writeTag() {
         CompoundTag tagCompound = new CompoundTag();
         tagCompound.putBoolean("find", find);
-        tagCompound.putShort("x", (short) chunk.x);
-        tagCompound.putShort("z", (short) chunk.z);
-        tagCompound.putByte("type", (byte) type.ordinal());
+        tagCompound.putShort("x",(short) chunk.x);
+        tagCompound.putShort("z",(short) chunk.z);
+        tagCompound.putByte("type",(byte) type.ordinal());
         tagCompound.putInt("col", this.col);
         tagCompound.putInt("maxcol", this.maxcol);
 
@@ -134,13 +130,10 @@ public class GasBaseVein implements GasVein {
         }
         GasBaseVein vein = (GasBaseVein) o;
         return vein.chunk.equals(this.chunk);
-
     }
 
     @Override
     public int hashCode() {
         return Objects.hash(chunk, find, type, col, maxcol);
     }
-
-
 }

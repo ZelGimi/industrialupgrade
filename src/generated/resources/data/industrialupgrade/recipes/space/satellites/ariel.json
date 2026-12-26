@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:satellite_add",
+  "angle": 1,
+  "colonies": true,
+  "distance": 0.4,
+  "level": "fourth",
+  "name": "ariel",
+  "oxygen": false,
+  "planet": "uranus",
+  "pressure": false,
+  "rotation": 2.4,
+  "size": 0.045,
+  "system": "solarsystem",
+  "temperature": -195,
+  "texture": "industrialupgrade:textures/planet/ariel.png",
+  "time": 1.4,
+  "type_body": "neutral"
+}

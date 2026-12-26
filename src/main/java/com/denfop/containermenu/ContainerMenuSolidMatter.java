@@ -6,7 +6,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.Slot;
 
 public class ContainerMenuSolidMatter extends ContainerMenuFullInv<BlockEntityMatterGenerator> {
-
     public ContainerMenuSolidMatter(Player entityPlayer, BlockEntityMatterGenerator tileEntity1) {
         this(entityPlayer, tileEntity1, 167, 152, 8);
     }
@@ -48,9 +47,8 @@ public class ContainerMenuSolidMatter extends ContainerMenuFullInv<BlockEntityMa
         }
 
         for (col = 0; col < 9; ++col) {
-            this.addSlotToContainer(new Slot(entityPlayer.getInventory(), col, xStart + col * 18, -1 + height + -24));
+            this.addSlotToContainer(new Slot(entityPlayer.getInventory(), col, xStart + col * 18, -1 + height
+                    + -24));
         }
     }
-
-
 }

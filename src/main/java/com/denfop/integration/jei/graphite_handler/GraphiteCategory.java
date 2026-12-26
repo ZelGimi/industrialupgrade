@@ -37,7 +37,6 @@ import java.util.Arrays;
 import java.util.List;
 
 public class GraphiteCategory extends ScreenMain implements IRecipeCategory<GraphiteHandler> {
-
     private final IDrawableStatic bg;
     private final JeiInform jeiInform;
     private final ContainerMenuGraphite container1;
@@ -48,7 +47,8 @@ public class GraphiteCategory extends ScreenMain implements IRecipeCategory<Grap
     public GraphiteCategory(
             IGuiHelper guiHelper, JeiInform jeiInform
     ) {
-        super(((BlockEntityGraphiteHandler) BlockBaseMachine3Entity.graphite_handler.getDummyTe()).getGuiContainer(Minecraft.getInstance().player));
+        super(((BlockEntityGraphiteHandler) BlockBaseMachine3Entity.graphite_handler.getDummyTe()).getGuiContainer(Minecraft
+                .getInstance().player));
         this.jeiInform = jeiInform;
         this.title = net.minecraft.network.chat.Component.literal(getTitles());
         bg = guiHelper.createDrawable(new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine" +
@@ -67,13 +67,11 @@ public class GraphiteCategory extends ScreenMain implements IRecipeCategory<Grap
         this.componentList.add(progress_bar);
     }
 
-
     @Nonnull
     @Override
     public String getTitles() {
         return Localization.translate(JEICompat.getBlockStack(BlockBaseMachine3Entity.graphite_handler).getDescriptionId());
     }
-
 
     @Nonnull
     @Override
@@ -82,7 +80,8 @@ public class GraphiteCategory extends ScreenMain implements IRecipeCategory<Grap
     }
 
     @Override
-    public void draw(GraphiteHandler recipe, IRecipeSlotsView recipeSlotsView, PoseStack stack, double mouseX, double mouseY) {
+    public void draw(GraphiteHandler recipe, IRecipeSlotsView recipeSlotsView, PoseStack stack, double mouseX,
+            double mouseY) {
         progress++;
         if (this.energy < 100) {
             energy++;
@@ -109,8 +108,8 @@ public class GraphiteCategory extends ScreenMain implements IRecipeCategory<Grap
         final List<ItemStack> inputs = Arrays.asList(recipe.getInput(), recipe.getInput1());
         int i = 0;
         for (; i < inputs.size(); i++) {
-            builder.addSlot(RecipeIngredientRole.INPUT, slots1.get(i).getJeiX(), slots1.get(i).getJeiY()).addItemStacks(JeiIngredientHelper.getInputVariants(recipe, i, inputs.get(i)));
-
+            builder.addSlot(RecipeIngredientRole.INPUT, slots1.get(i).getJeiX(), slots1.get(i).getJeiY()).addItemStacks(JeiIngredientHelper
+                    .getInputVariants(recipe, i, inputs.get(i)));
         }
         final SlotInvSlot outputSlot = container1.findClassSlot(InventoryOutput.class);
 
@@ -118,10 +117,7 @@ public class GraphiteCategory extends ScreenMain implements IRecipeCategory<Grap
         builder.addSlot(RecipeIngredientRole.INPUT, 30, 42).addItemStack(new ItemStack(Items.FLINT));
     }
 
-
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine.png");
     }
-
-
 }

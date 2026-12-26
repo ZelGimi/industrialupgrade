@@ -5,8 +5,6 @@ import com.denfop.containermenu.slot.SlotInvSlot;
 import net.minecraft.world.entity.player.Player;
 
 public class ContainerMenuImpAlloySmelter extends ContainerMenuFullInv<BlockEntityImpAlloySmelter> {
-
-
     public ContainerMenuImpAlloySmelter(
             Player entityPlayer,
             BlockEntityImpAlloySmelter tileEntity1
@@ -29,6 +27,4 @@ public class ContainerMenuImpAlloySmelter extends ContainerMenuFullInv<BlockEnti
                 0, 120, 35
         ));
     }
-
-
 }

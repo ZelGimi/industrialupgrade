@@ -13,7 +13,6 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class GlobalNet implements com.denfop.api.otherenergies.common.interfaces.GlobalNet {
-
     private final EnergyType type;
     Map<ResourceKey<Level>, LocalNet> worldILocalNetMap = new HashMap<>(3);
 
@@ -43,7 +42,6 @@ public class GlobalNet implements com.denfop.api.otherenergies.common.interfaces
         } else {
             localNet.addTile(var2);
         }
-
     }
 
     @Override
@@ -52,9 +50,7 @@ public class GlobalNet implements com.denfop.api.otherenergies.common.interfaces
         if (localNet != null) {
             localNet.removeTile(var2);
         }
-
     }
-
 
     @Override
     public LocalNet getLocalSystem(final Level world) {
@@ -95,5 +91,4 @@ public class GlobalNet implements com.denfop.api.otherenergies.common.interfaces
         }
         return null;
     }
-
 }

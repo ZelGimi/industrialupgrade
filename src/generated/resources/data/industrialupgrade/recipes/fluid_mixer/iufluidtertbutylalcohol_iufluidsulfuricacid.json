@@ -1,0 +1,32 @@
+{
+  "type": "industrialupgrade:fluid_mixer",
+  "inputs": [
+    {
+      "type": "fluid",
+      "amount": 400,
+      "id": "industrialupgrade:iufluidtertbutylsulfuricacid",
+      "toFluidRecipe": true
+    },
+    {
+      "type": "fluid",
+      "amount": 400,
+      "id": "minecraft:water",
+      "toFluidRecipe": true
+    }
+  ],
+  "isFluidRecipe": true,
+  "outputs": [
+    {
+      "type": "fluid",
+      "amount": 400,
+      "id": "industrialupgrade:iufluidtertbutylalcohol",
+      "toFluidRecipe": true
+    },
+    {
+      "type": "fluid",
+      "amount": 400,
+      "id": "industrialupgrade:iufluidsulfuricacid",
+      "toFluidRecipe": true
+    }
+  ]
+}

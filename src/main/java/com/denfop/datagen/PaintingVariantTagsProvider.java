@@ -9,8 +9,8 @@ import net.minecraft.tags.PaintingVariantTags;
 import net.minecraft.world.entity.decoration.PaintingVariant;
 
 public class PaintingVariantTagsProvider extends TagsProvider<PaintingVariant> {
-
-    public PaintingVariantTagsProvider(DataGenerator pOutput, @org.jetbrains.annotations.Nullable net.minecraftforge.common.data.ExistingFileHelper existingFileHelper) {
+    public PaintingVariantTagsProvider(DataGenerator pOutput, @org.jetbrains.annotations.Nullable net.minecraftforge.common
+            .data.ExistingFileHelper existingFileHelper) {
         super(pOutput, Registry.PAINTING_VARIANT, Constants.MOD_ID, existingFileHelper);
     }
 

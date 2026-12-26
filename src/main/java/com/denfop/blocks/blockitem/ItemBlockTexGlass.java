@@ -12,7 +12,6 @@ public class ItemBlockTexGlass extends ItemBlockCore<BlockTexGlass.Type> {
 
     public String getDescriptionId() {
         if (this.nameItem == null) {
-
             this.nameItem = "iu.glass";
         }
 

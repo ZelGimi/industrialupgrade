@@ -1,0 +1,20 @@
+{
+  "type": "industrialupgrade:compressor",
+  "inputs": [
+    {
+      "type": "tag",
+      "amount": 9,
+      "id": "forge:ingots/gold",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "forge:storage_blocks/gold",
+      "toFluidRecipe": false
+    }
+  ]
+}

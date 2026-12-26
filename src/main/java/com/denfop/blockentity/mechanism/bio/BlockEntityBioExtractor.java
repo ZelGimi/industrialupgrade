@@ -12,8 +12,6 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityBioExtractor extends BlockEntityBioMultiMachine {
-
-
     public BlockEntityBioExtractor(BlockPos pos, BlockState state) {
         super(
                 EnumMultiMachine.EXTRACTOR.usagePerTick,
@@ -35,10 +33,8 @@ public class BlockEntityBioExtractor extends BlockEntityBioMultiMachine {
         return EnumMultiMachine.EXTRACTOR;
     }
 
-
     @Override
     public SoundEvent getSound() {
         return EnumSound.steam.getSoundEvent();
     }
-
 }

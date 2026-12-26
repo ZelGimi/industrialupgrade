@@ -36,7 +36,6 @@ import java.util.Arrays;
 import java.util.List;
 
 public class BrewingCategory extends ScreenMain implements IRecipeCategory<BrewingHandler> {
-
     private final IDrawableStatic bg;
     private final ContainerMenuEnchanterBooks container1;
     private final ScreenWidget progress_bar;
@@ -47,7 +46,8 @@ public class BrewingCategory extends ScreenMain implements IRecipeCategory<Brewi
     public BrewingCategory(
             final IGuiHelper guiHelper, JeiInform jeiInform
     ) {
-        super(((BlockEntityEnchanterBooks) BlockBaseMachine3Entity.enchanter_books.getDummyTe()).getGuiContainer(Minecraft.getInstance().player));
+        super(((BlockEntityEnchanterBooks) BlockBaseMachine3Entity.enchanter_books.getDummyTe()).getGuiContainer(Minecraft
+                .getInstance().player));
         this.jeiInform = jeiInform;
         bg = guiHelper.createDrawable(new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine" +
                         ".png"), 3, 3, 140,
@@ -66,13 +66,11 @@ public class BrewingCategory extends ScreenMain implements IRecipeCategory<Brewi
         this.componentList.add(progress_bar);
     }
 
-
     @Nonnull
     @Override
     public String getTitles() {
         return Localization.translate(JEICompat.getBlockStack(BlockBaseMachine3Entity.electric_brewing).getDescriptionId());
     }
-
 
     @Override
     public RecipeType<BrewingHandler> getRecipeType() {
@@ -91,8 +89,8 @@ public class BrewingCategory extends ScreenMain implements IRecipeCategory<Brewi
         final List<ItemStack> inputs = Arrays.asList(recipes.getInput(), recipes.getInput1());
         int i = 0;
         for (; i < inputs.size(); i++) {
-            builder.addSlot(RecipeIngredientRole.INPUT, slots1.get(i).getJeiX(), slots1.get(i).getJeiY()).addItemStacks(JeiIngredientHelper.getInputVariants(recipes, i, inputs.get(i)));
-
+            builder.addSlot(RecipeIngredientRole.INPUT, slots1.get(i).getJeiX(), slots1.get(i).getJeiY()).addItemStacks(JeiIngredientHelper
+                    .getInputVariants(recipes, i, inputs.get(i)));
         }
 
         final SlotInvSlot outputSlot = container1.findClassSlot(InventoryOutput.class);
@@ -100,7 +98,8 @@ public class BrewingCategory extends ScreenMain implements IRecipeCategory<Brewi
     }
 
     @Override
-    public void draw(BrewingHandler recipe, IRecipeSlotsView recipeSlotsView, PoseStack stack, double mouseX, double mouseY) {
+    public void draw(BrewingHandler recipe, IRecipeSlotsView recipeSlotsView, PoseStack stack, double mouseX,
+            double mouseY) {
         progress++;
         if (this.energy < 100) {
             energy++;
@@ -116,10 +115,7 @@ public class BrewingCategory extends ScreenMain implements IRecipeCategory<Brewi
         bindTexture(getTexture());
     }
 
-
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guialloysmelter.png");
     }
-
-
 }

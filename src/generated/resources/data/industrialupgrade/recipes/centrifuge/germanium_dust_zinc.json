@@ -1,0 +1,29 @@
+{
+  "type": "industrialupgrade:centrifuge",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:purifiedcrushed/germanium",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:itemdust/germanium_dust",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:smalldust/zinc",
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "minHeat": 2000
+  }
+}

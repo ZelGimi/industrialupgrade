@@ -1,0 +1,20 @@
+{
+  "type": "industrialupgrade:macerator",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 16,
+      "id": "minecraft:pumpkin_seeds",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:crafting_elements/crafting_293_element",
+      "toFluidRecipe": false
+    }
+  ]
+}

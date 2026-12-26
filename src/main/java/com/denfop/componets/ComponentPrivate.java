@@ -24,7 +24,6 @@ import java.util.List;
 import java.util.UUID;
 
 public class ComponentPrivate extends AbstractComponent {
-
     private final List<String> players = new ArrayList<>();
     private final List<UUID> playersUUID = new ArrayList<>();
     boolean activate = false;
@@ -99,13 +98,13 @@ public class ComponentPrivate extends AbstractComponent {
     }
 
     public boolean canEntityDestroy(Entity entity) {
-        return !this.activate || (entity instanceof Player && (this.players.contains(entity.getName().getString()) || ((Player) entity).isCreative()));
+        return !this.activate || (entity instanceof Player && (this.players.contains(entity.getName().getString())
+                || ((Player) entity).isCreative()));
     }
 
     @Override
     public boolean wrenchCanRemove(final Player player) {
         return !this.activate || (player != null && (this.players.contains(player.getName().getString()) || player.isCreative()));
-
     }
 
     public TypePurifierJob getPurifierJob() {
@@ -205,5 +204,4 @@ public class ComponentPrivate extends AbstractComponent {
     public List<String> getPlayers() {
         return players;
     }
-
 }

@@ -8,7 +8,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityAdvGraphiteController extends BlockEntityGraphiteController {
-
     public BlockEntityAdvGraphiteController(BlockPos pos, BlockState state) {
         super(1, BlockHeatReactorEntity.heat_adv_graphite_controller, pos, state);
     }
@@ -22,5 +21,4 @@ public class BlockEntityAdvGraphiteController extends BlockEntityGraphiteControl
     public BlockTileEntity getBlock() {
         return IUItem.heat_reactor.getBlock(getTeBlock());
     }
-
 }

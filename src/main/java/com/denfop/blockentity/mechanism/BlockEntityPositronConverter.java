@@ -1,8 +1,8 @@
 package com.denfop.blockentity.mechanism;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
+import com.denfop.utils.Localization;
 import com.denfop.api.Recipes;
 import com.denfop.api.blockentity.MultiBlockEntity;
 import com.denfop.api.container.CustomWorldContainer;
@@ -32,11 +32,12 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
 import java.util.EnumSet;
+import java.util.List;
 import java.util.Set;
 
-public class BlockEntityPositronConverter extends BlockEntityElectricMachine implements BlockEntityUpgrade, IUpdateTick,
+public class BlockEntityPositronConverter extends BlockEntityElectricMachine implements BlockEntityUpgrade,
+        IUpdateTick,
         IUpdatableTileEvent, IHasRecipe {
-
     public final InventoryUpgrade upgradeSlot;
     public final ComponentUpgradeSlots componentUpgrade;
     public final ComponentProgress componentProgress;
@@ -46,11 +47,13 @@ public class BlockEntityPositronConverter extends BlockEntityElectricMachine imp
     public final ComponentBaseEnergy qe;
     public MachineRecipe output;
 
-
     public BlockEntityPositronConverter(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismDouble("electric_wilson_chamber_energy_storage", 500.0D), 8, 1, BlockBaseMachine3Entity.positronconverter, pos, state);
+        super(ModConfig.mechanismDouble("electric_wilson_chamber_energy_storage", 500.0D), 8, 1, BlockBaseMachine3Entity
+                .positronconverter, pos, state);
         this.upgradeSlot = new InventoryUpgrade(this, 4);
-        this.componentUpgrade = this.addComponent(new ComponentUpgradeSlots(this, upgradeSlot) {
+        this.componentUpgrade = this.addComponent(new ComponentUpgradeSlots(this, upgradeSlot)
+
+                {
             @Override
             public void onLoaded() {
                 super.onLoaded();
@@ -61,47 +64,47 @@ public class BlockEntityPositronConverter extends BlockEntityElectricMachine imp
                 (short) 100
         ));
         this.inputSlotA = new InventoryRecipes(this, "positrons", this);
-        this.componentProcess = this.addComponent(new ComponentProcess(this, 100, 1) {
-                                                      @Override
-                                                      public boolean checkRadiation(final boolean consume) {
-                                                          if (this.updateTick.getRecipeOutput() == null) {
-                                                              return false;
-                                                          } else {
-                                                              final int amount = 5;
-                                                              if (consume) {
-                                                                  qe.useEnergy(amount);
-                                                              }
-                                                              return qe.getEnergy() >= amount;
-                                                          }
-                                                      }
+        this.componentProcess = this.addComponent(new ComponentProcess(this, 100, 1)
 
-                                                      @Override
-                                                      public void consumeEnergy() {
-                                                          super.consumeEnergy();
-                                                          qe.useEnergy(5);
-                                                      }
+                {
+            @Override
+            public boolean checkRadiation(final boolean consume) {
+                if (this.updateTick.getRecipeOutput() == null) {
+                    return false;
+                } else {
+                    final int amount = 5;
+                    if (consume) {
+                        qe.useEnergy(amount);
+                    }
+                    return qe.getEnergy() >= amount;
+                }
+            }
 
-                                                      @Override
-                                                      protected int getRadiationSize(final int size) {
-                                                          final int amount = 5;
+            @Override
+            public void consumeEnergy() {
+                super.consumeEnergy();
+                qe.useEnergy(5);
+            }
 
-                                                          return (int) Math.min(size, qe.getEnergy() / amount);
-                                                      }
+            @Override
+            protected int getRadiationSize(final int size) {
+                final int amount = 5;
 
-                                                      @Override
-                                                      public void operateWithMax(final MachineRecipe output) {
-                                                          super.operateWithMax(output);
-                                                          ((BlockEntityPositronConverter) this.getParent()).positrons.addEnergy(2000);
+                return (int) Math.min(size, qe.getEnergy() / amount);
+            }
 
-                                                      }
+            @Override
+            public void operateWithMax(final MachineRecipe output) {
+                super.operateWithMax(output);
+                ((BlockEntityPositronConverter) this.getParent()).positrons.addEnergy(2000);
+            }
 
-                                                      @Override
-                                                      public void operateWithMax(final MachineRecipe output, final int size) {
-                                                          super.operateWithMax(output, size);
-                                                          ((BlockEntityPositronConverter) this.getParent()).positrons.addEnergy(2000);
-
-                                                      }
-                                                  }
+            @Override
+            public void operateWithMax(final MachineRecipe output, final int size) {
+                super.operateWithMax(output, size);
+                ((BlockEntityPositronConverter) this.getParent()).positrons.addEnergy(2000);
+            }
+        }
         );
         this.componentProcess.setHasAudio(false);
         this.componentProcess.setSlotOutput(outputSlot);
@@ -124,13 +127,24 @@ public class BlockEntityPositronConverter extends BlockEntityElectricMachine imp
     }
 
     @Override
+    public void addInformation(ItemStack stack, List<String> tooltip) {
+        super.addInformation(stack, tooltip);
+        tooltip.add(Localization.translate("iu.wilson_chamber.guide1"));
+        tooltip.add(Localization.translate("iu.wilson_chamber.guide2"));
+        tooltip.add(Localization.translate("iu.wilson_chamber.guide3"));
+        tooltip.add(Localization.translate("iu.wilson_chamber.guide4"));
+        tooltip.add(Localization.translate("iu.wilson_chamber.guide5"));
+    }
+
+    @Override
     public ContainerMenuPositronsConverter getGuiContainer(final Player var1) {
         return new ContainerMenuPositronsConverter(this, var1);
     }
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenPositronsConverter((ContainerMenuPositronsConverter) menu);
     }
 
@@ -141,12 +155,12 @@ public class BlockEntityPositronConverter extends BlockEntityElectricMachine imp
         Recipes.recipes.addRecipe(
                 "positrons",
                 new BaseMachineRecipe(
-                        new Input(
-                                input.getInput(new ItemStack(IUItem.crafting_elements.getStack(352), 1)),
-                                input.getInput(new ItemStack(IUItem.proton.getItem()))
-                        ),
-                        new RecipeOutput(null, ItemStack.EMPTY)
-                )
+                new Input(
+                input.getInput(new ItemStack(IUItem.crafting_elements.getStack(352), 1)),
+                input.getInput(new ItemStack(IUItem.proton.getItem()))
+        ),
+                new RecipeOutput(null, ItemStack.EMPTY)
+        )
         );
     }
 
@@ -156,14 +170,11 @@ public class BlockEntityPositronConverter extends BlockEntityElectricMachine imp
         if (!level.isClientSide) {
             inputSlotA.load();
             this.getOutput();
-
-
         }
     }
 
     @Override
     public void onUpdate() {
-
     }
 
     @Override
@@ -194,5 +205,4 @@ public class BlockEntityPositronConverter extends BlockEntityElectricMachine imp
                 EnumBlockEntityUpgrade.ItemInput
         );
     }
-
 }

@@ -32,10 +32,12 @@ public class GenMatterCategory extends ScreenMain implements IRecipeCategory<Gen
     public GenMatterCategory(
             IGuiHelper guiHelper, JeiInform jeiInform
     ) {
-        super(((BlockEntitySingleFluidAdapter) BlockBaseMachine3Entity.single_fluid_adapter.getDummyTe()).getGuiContainer(Minecraft.getInstance().player));
+        super(((BlockEntitySingleFluidAdapter) BlockBaseMachine3Entity.single_fluid_adapter.getDummyTe()).getGuiContainer(Minecraft
+                .getInstance().player));
         this.jeiInform = jeiInform;
         this.title = net.minecraft.network.chat.Component.literal(getTitles());
-        bg = guiHelper.createDrawable(new ResourceLocation(Constants.MOD_ID, "textures/gui/NeutronGeneratorGUI".toLowerCase() +
+        bg = guiHelper.createDrawable(new ResourceLocation(Constants.MOD_ID, "textures/gui/NeutronGeneratorGUI".toLowerCase()
+                +
                         ".png"), 5, 5, 140,
                 75
         );
@@ -52,18 +54,18 @@ public class GenMatterCategory extends ScreenMain implements IRecipeCategory<Gen
         return Localization.translate(JEICompat.getBlockStack(BlockSimpleMachineEntity.generator_matter).getDescriptionId());
     }
 
-
     @Nonnull
     @Override
     public IDrawable getBackground() {
         return bg;
     }
 
-
     @Override
-    public void draw(GenMatterHandler recipe, IRecipeSlotsView recipeSlotsView, PoseStack stack, double mouseX, double mouseY) {
+    public void draw(GenMatterHandler recipe, IRecipeSlotsView recipeSlotsView, PoseStack stack, double mouseX,
+            double mouseY) {
         drawSplitString(stack,
-                Localization.translate("cost.name") + " " + ModUtils.getString((double) recipe.getEnergy()) + "EF",
+                Localization.translate("cost.name") + " " + ModUtils.getString((double) recipe.getEnergy())
+                + "EF",
                 10,
                 30,
                 140 - 10,
@@ -73,14 +75,11 @@ public class GenMatterCategory extends ScreenMain implements IRecipeCategory<Gen
 
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, GenMatterHandler recipe, IFocusGroup focuses) {
-        builder.addSlot(RecipeIngredientRole.OUTPUT, 95, 21).setFluidRenderer(10000, true, 12, 47).addFluidStack(recipe.getOutput().getFluid(), recipe.getOutput().getAmount());
-
+        builder.addSlot(RecipeIngredientRole.OUTPUT, 95, 21).setFluidRenderer(10000, true, 12, 47).addFluidStack(recipe
+                .getOutput().getFluid(), recipe.getOutput().getAmount());
     }
-
 
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/NeutronGeneratorGUI.png".toLowerCase());
     }
-
-
 }

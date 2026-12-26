@@ -1,6 +1,5 @@
 package com.denfop.inventory;
 
-
 import com.denfop.blockentity.base.BlockEntityAutoSpawner;
 import com.denfop.items.modules.EnumSpawnerModules;
 import com.denfop.items.modules.EnumSpawnerType;
@@ -8,7 +7,6 @@ import com.denfop.items.modules.ItemSpawnerModules;
 import net.minecraft.world.item.ItemStack;
 
 public class InventoryUpgradeModule extends Inventory {
-
     private final BlockEntityAutoSpawner tile;
     private int stackSizeLimit;
 
@@ -29,7 +27,8 @@ public class InventoryUpgradeModule extends Inventory {
         for (int i = 0; i < this.size(); i++) {
             this.tile.lootContext[i] = null;
             if (!this.get(i).isEmpty()) {
-                EnumSpawnerModules module = EnumSpawnerModules.getFromID(((ItemSpawnerModules<?>) this.get(i).getItem()).getElement().getId());
+                EnumSpawnerModules module = EnumSpawnerModules.getFromID(((ItemSpawnerModules<?>) this.get(i).getItem())
+                        .getElement().getId());
                 EnumSpawnerType type = module.type;
                 switch (type) {
                     case SPAWN:
@@ -68,7 +67,6 @@ public class InventoryUpgradeModule extends Inventory {
         this.tile.speed = Math.min(80, speed);
         this.tile.experience = Math.min(100, experience);
         this.tile.fireAspect = Math.min(1, fireAspect);
-
     }
 
     @Override
@@ -83,7 +81,8 @@ public class InventoryUpgradeModule extends Inventory {
         for (int i = 0; i < this.size(); i++) {
             this.tile.lootContext[i] = null;
             if (!this.get(i).isEmpty()) {
-                EnumSpawnerModules module = EnumSpawnerModules.getFromID(((ItemSpawnerModules<?>) this.get(i).getItem()).getElement().getId());
+                EnumSpawnerModules module = EnumSpawnerModules.getFromID(((ItemSpawnerModules<?>) this.get(i).getItem())
+                        .getElement().getId());
                 EnumSpawnerType type = module.type;
                 switch (type) {
                     case SPAWN:
@@ -126,7 +125,6 @@ public class InventoryUpgradeModule extends Inventory {
     }
 
     public boolean canPlaceItem(final int index, ItemStack itemStack) {
-
         return itemStack.getItem() instanceof ItemSpawnerModules;
     }
 
@@ -137,5 +135,4 @@ public class InventoryUpgradeModule extends Inventory {
     public void setStackSizeLimit(int stackSizeLimit) {
         this.stackSizeLimit = stackSizeLimit;
     }
-
 }

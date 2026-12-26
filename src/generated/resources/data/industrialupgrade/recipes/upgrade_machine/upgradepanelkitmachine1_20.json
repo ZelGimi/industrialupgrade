@@ -1,0 +1,84 @@
+{
+  "type": "industrialupgrade:upgrade_machine",
+  "inputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "forge:doubleplate/vitalium",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:itemcore/admcore",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "forge:doubleplate/vitalium",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:circuit/quantumcircuit",
+      "nbt": {
+        "level": 7
+      },
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:upgradekitmachine/upgradepanelkitmachine1",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:circuit/quantumcircuit",
+      "nbt": {
+        "level": 7
+      },
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:quantumitems3",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:quantumitems3",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:quantumitems3",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:upgradekitmachine/upgradepanelkitmachine1",
+      "nbt": {
+        "input": {
+          "Count": 1,
+          "id": "industrialupgrade:basemachine/adv_matter"
+        },
+        "output": {
+          "Count": 1,
+          "id": "industrialupgrade:basemachine/imp_matter"
+        }
+      },
+      "toFluidRecipe": false
+    }
+  ]
+}

@@ -8,7 +8,6 @@ import java.util.Collections;
 import java.util.List;
 
 public interface IInteractiveJeiCategory<T> {
-
     default List<Component> getTooltipStrings(
             final T recipe,
             final IRecipeSlotsView recipeSlotsView,

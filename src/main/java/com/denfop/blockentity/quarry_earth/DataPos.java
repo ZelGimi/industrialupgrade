@@ -1,6 +1,5 @@
 package com.denfop.blockentity.quarry_earth;
 
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.block.state.BlockState;
@@ -8,7 +7,6 @@ import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraftforge.registries.ForgeRegistries;
 
 public class DataPos {
-
     public final BlockPos pos;
     public final BlockState state;
 
@@ -32,13 +30,13 @@ public class DataPos {
         return new DataPos(pos, state);
     }
 
-    private static <T extends Comparable<T>> String getName(BlockState state, Property<T> property) {
+    private static<T extends Comparable<T>> String getName(BlockState state, Property<T> property) {
         T value = state.getValue(property);
         return property.getName(value);
     }
 
     @SuppressWarnings("unchecked")
-    private static <T extends Comparable<T>> BlockState setValue(BlockState state, Property<T> property, String name) {
+    private static<T extends Comparable<T>> BlockState setValue(BlockState state, Property<T> property, String name) {
         return property.getValue(name).map(v -> state.setValue(property, v)).orElse(state);
     }
 

@@ -15,8 +15,6 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 import java.io.IOException;
 
 public class PacketAbstractComponent implements IPacket {
-
-
     public PacketAbstractComponent() {
     }
 
@@ -64,7 +62,6 @@ public class PacketAbstractComponent implements IPacket {
 
             if (component != null) {
                 try {
-
                     component.onNetworkUpdate(new CustomPacketBuffer(data));
                 } catch (IOException var6) {
                     throw new RuntimeException(var6);
@@ -77,5 +74,4 @@ public class PacketAbstractComponent implements IPacket {
     public EnumTypePacket getPacketType() {
         return EnumTypePacket.SERVER;
     }
-
 }

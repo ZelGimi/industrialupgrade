@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.blockentity.MultiBlockEntity;
@@ -35,7 +34,6 @@ import java.util.List;
 import java.util.Set;
 
 public class BlockEntityAutoOpenBox extends BlockEntityInventory implements BlockEntityUpgrade {
-
     public final Inventory slot;
     public final Inventory slot1;
     public final Energy energy;
@@ -65,9 +63,10 @@ public class BlockEntityAutoOpenBox extends BlockEntityInventory implements Bloc
         };
         this.energy = this.addComponent(Energy.asBasicSink(this, 100, 1));
         this.upgradeSlot = new InventoryUpgrade(this, 2);
-        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("box_unpacker_soil_pollution_amount", 0.1D)));
-        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("box_unpacker_air_pollution_amount", 0.1D)));
-
+        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("box_unpacker_soil_pollution_amount",
+                0.1D)));
+        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("box_unpacker_air_pollution_amount",
+                0.1D)));
     }
 
     @Override
@@ -90,12 +89,12 @@ public class BlockEntityAutoOpenBox extends BlockEntityInventory implements Bloc
             info.add(Localization.translate("iu.machines_work_length") + 1);
         }
         super.addInformation(itemStack, info);
-
     }
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenAutoOpenBox((ContainerMenuAutoOpenBox) menu);
     }
 
@@ -147,5 +146,4 @@ public class BlockEntityAutoOpenBox extends BlockEntityInventory implements Bloc
                 EnumBlockEntityUpgrade.Transformer
         );
     }
-
 }

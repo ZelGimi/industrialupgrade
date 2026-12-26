@@ -29,7 +29,6 @@ import javax.annotation.Nullable;
 import java.util.Map;
 
 public final class MultiBlockJeiRenderer {
-
     private static final int LAYER_INTERVAL_TICKS = 24;
     private static final int LAYER_DROP_ANIMATION_TICKS = 7;
     private static final float LAYER_DROP_DISTANCE = 0.75F;
@@ -179,7 +178,7 @@ public final class MultiBlockJeiRenderer {
                 result = new HoveredBlock(
                         pos.immutable(),
                         stack.copy(),
-                        structure.RotationMap.getOrDefault(pos, Direction.NORTH)
+                        getPreviewDirection(structure, pos)
                 );
             }
         }
@@ -207,7 +206,7 @@ public final class MultiBlockJeiRenderer {
         }
 
         final long ticks = getRenderTicks();
-        return (int) ((ticks / LAYER_INTERVAL_TICKS) % layerCount);
+        return (int)((ticks / LAYER_INTERVAL_TICKS) % layerCount);
     }
 
     private static boolean isLayerVisible(
@@ -248,7 +247,7 @@ public final class MultiBlockJeiRenderer {
                 continue;
             }
 
-            final Direction direction = structure.RotationMap.getOrDefault(pos, Direction.NORTH);
+            final Direction direction = getPreviewDirection(structure, pos);
             final BakedModel bakedModel = structure.bakedModelMap == null ? null : structure.bakedModelMap.get(pos);
 
             final float animatedYOffset = layerMode == LayerMode.AUTO && pos.getY() == visibleY
@@ -338,6 +337,15 @@ public final class MultiBlockJeiRenderer {
         }
 
         poseStack.popPose();
+    }
+
+    private static Direction getPreviewDirection(final MultiBlockStructure structure, final BlockPos pos) {
+        final Direction direction = structure.RotationMap.getOrDefault(pos, Direction.NORTH);
+        if (direction == null) {
+            return Direction.NORTH;
+        }
+        return direction == Direction.EAST || direction == Direction.WEST
+                ? direction.getOpposite() : direction;
     }
 
     private static BlockState applyDirectionToState(final BlockState state, final Direction direction) {
@@ -451,7 +459,7 @@ public final class MultiBlockJeiRenderer {
         final float safeWidth = Math.max(24.0F, width - 16.0F);
         final float safeHeight = Math.max(24.0F, height - 14.0F);
 
-        final float projectedWidth = Math.max(1.0F, (sizeX + sizeZ) * 0.72F);
+        final float projectedWidth = Math.max(1.0F,(sizeX + sizeZ) * 0.72F);
         final float projectedHeight = Math.max(1.0F, sizeY + (sizeX + sizeZ) * 0.26F);
 
         final float byWidth = safeWidth / projectedWidth;
@@ -531,8 +539,8 @@ public final class MultiBlockJeiRenderer {
 
         final int scissorX = (int) Math.floor(guiMinX * scale);
         final int scissorY = (int) Math.floor(minecraft.getWindow().getHeight() - guiMaxY * scale);
-        final int scissorW = Math.max(0, (int) Math.ceil((guiMaxX - guiMinX) * scale));
-        final int scissorH = Math.max(0, (int) Math.ceil((guiMaxY - guiMinY) * scale));
+        final int scissorW = Math.max(0,(int) Math.ceil((guiMaxX - guiMinX) * scale));
+        final int scissorH = Math.max(0,(int) Math.ceil((guiMaxY - guiMinY) * scale));
 
         if (scissorW > 0 && scissorH > 0) {
             RenderSystem.enableScissor(scissorX, scissorY, scissorW, scissorH);
@@ -622,7 +630,6 @@ public final class MultiBlockJeiRenderer {
             double maxY,
             double maxZ
     ) {
-
         boolean isMouseNear(final double mouseX, final double mouseY, final double padding) {
             return mouseX >= this.minX - padding
                     && mouseX <= this.maxX + padding

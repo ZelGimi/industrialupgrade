@@ -5,7 +5,6 @@ import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.capability.IFluidHandler;
 
 public class LogicGasReactor extends LogicReactor {
-
     private final IGasReactor gasReactor;
     public double temp_heat = 0;
 
@@ -28,9 +27,8 @@ public class LogicGasReactor extends LogicReactor {
         if (log == Double.NEGATIVE_INFINITY) {
             log = 1;
         }
-        double temp = this.generation * 1.175;
+        double temp = this.getEffectiveGeneration();
         if (this.rodsList.isEmpty()) {
-
             if (this.temp_heat >= 1) {
                 temp_heat -= rand.nextInt((int) this.temp_heat);
             }
@@ -40,17 +38,17 @@ public class LogicGasReactor extends LogicReactor {
             if (!this.gasReactor.isFull()) {
                 return;
             }
-            this.gasReactor.getHeliumTank().drain((int) (5 * log), IFluidHandler.FluidAction.EXECUTE);
+            this.gasReactor.getHeliumTank().drain((int)(5 * log), IFluidHandler.FluidAction.EXECUTE);
             if (temp_heat <= getMaxHeat()) {
-                temp_heat += rand.nextInt(Math.max((int) (getMaxHeat() - temp_heat), 4));
+                temp_heat += rand.nextInt(Math.max((int)(getMaxHeat() - temp_heat), 4));
                 if (temp_heat > getMaxHeat()) {
                     temp_heat = getMaxHeat();
                 }
             }
             if (rand.nextInt(100) >= 80) {
-                this.gasReactor.addHeliumToRegenerate((int) (5 * log));
+                this.gasReactor.addHeliumToRegenerate((int)(5 * log));
             } else {
-                this.gasReactor.addHeliumToRegenerate((int) (4 * log));
+                this.gasReactor.addHeliumToRegenerate((int)(4 * log));
             }
 
             for (int j = 0; j < this.gasReactor.getLengthCompressors(); j++) {
@@ -70,7 +68,6 @@ public class LogicGasReactor extends LogicReactor {
                     ), IFluidHandler.FluidAction.EXECUTE);
                     this.gasReactor.addHeliumToRegenerate(-col * this.gasReactor.getPressure(j));
                 }
-
             }
             if (this.gasReactor.hasPump()) {
                 for (int j = 0; j < this.gasReactor.getLengthPump(); j++) {
@@ -100,9 +97,11 @@ public class LogicGasReactor extends LogicReactor {
                                     2 * power
                                     , IFluidHandler.FluidAction.EXECUTE);
                             this.gasReactor
-                                    .getHydrogenTank(j).fill(new FluidStack(FluidName.fluidhydrogen.getInstance().get(), 2 * power), IFluidHandler.FluidAction.EXECUTE);
+                                    .getHydrogenTank(j).fill(new FluidStack(FluidName.fluidhydrogen.getInstance().get(),
+                                    2 * power), IFluidHandler.FluidAction.EXECUTE);
                             this.gasReactor
-                                    .getOxygenTank(j).fill(new FluidStack(FluidName.fluidoxygen.getInstance().get(), power), IFluidHandler.FluidAction.EXECUTE);
+                                    .getOxygenTank(j).fill(new FluidStack(FluidName.fluidoxygen.getInstance().get(),
+                                    power), IFluidHandler.FluidAction.EXECUTE);
                             this.gasReactor.damagePump(j);
                         }
                     }
@@ -121,9 +120,9 @@ public class LogicGasReactor extends LogicReactor {
                         int power = this.gasReactor.getPowerFan(j);
                         int col = 0;
                         for (int jj = 0; jj < this.gasReactor.getLengthPump() && col < power; jj++) {
-
                             if (this.gasReactor.getWaterTank(jj).getFluidAmount() > 0) {
-                                int temp1 = Math.min(this.gasReactor.getWaterTank(jj).getFluidAmount(), power - col);
+                                int temp1 = Math.min(this.gasReactor.getWaterTank(jj).getFluidAmount(), power
+                                        - col);
                                 this.gasReactor.getWaterTank(jj).drain(temp1, IFluidHandler.FluidAction.EXECUTE);
                                 col += temp1;
                             }
@@ -133,7 +132,6 @@ public class LogicGasReactor extends LogicReactor {
                             temp_heat = Math.max(1, temp_heat);
                             this.gasReactor.damageFan(j);
                         }
-
                     }
                 }
             }
@@ -152,8 +150,5 @@ public class LogicGasReactor extends LogicReactor {
         }
 
         this.gasReactor.setHeat(temp_heat);
-
-
     }
-
 }

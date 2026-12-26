@@ -17,7 +17,6 @@ import java.util.Iterator;
 import java.util.List;
 
 public class ScreenSteamCharger<T extends ContainerMenuSteamCharger> extends ScreenMain<ContainerMenuSteamCharger> {
-
     public final ContainerMenuSteamCharger container;
 
     public ScreenSteamCharger(ContainerMenuSteamCharger container1) {
@@ -38,13 +37,13 @@ public class ScreenSteamCharger<T extends ContainerMenuSteamCharger> extends Scr
                     @Override
                     public double getBar() {
                         return container.base.getProgress();
-                    }
-                })
+            }
+        })
         ));
     }
 
     private void handleUpgradeTooltip(int mouseX, int mouseY) {
-        if (mouseX >= 3 && mouseX <= 13 && mouseY >= 3 && mouseY <= 13) {
+        if (mouseX >= 3 && mouseX < 13 && mouseY >= 3 && mouseY < 13) {
             List<String> text = new ArrayList<>();
             text.add(Localization.translate("steam_machine.info"));
             List<String> compatibleUpgrades = new ArrayList<>();
@@ -77,16 +76,13 @@ public class ScreenSteamCharger<T extends ContainerMenuSteamCharger> extends Scr
         super.drawGuiContainerBackgroundLayer(poseStack, f, x, y);
         bindTexture(getTexture());
 
-
         String name = Localization.translate(this.container.base.getName());
         this.drawXCenteredString(poseStack, this.imageWidth / 2 + 15, 5, name, 4210752, false);
         bindTexture(new ResourceLocation("industrialupgrade", "textures/gui/infobutton.png"));
         this.drawTexturedRect(poseStack, 3.0D, 3.0D, 10.0D, 10.0D, 0.0D, 0.0D);
     }
 
-
     public ResourceLocation getTexture() {
         return new ResourceLocation(Constants.TEXTURES, "textures/gui/guimachine.png");
     }
-
 }

@@ -6,7 +6,6 @@ import com.denfop.api.pollution.component.ChunkLevel;
 import net.minecraft.world.entity.player.Player;
 
 public class PacketUpdatePollution implements IPacket {
-
     public PacketUpdatePollution() {
     }
 

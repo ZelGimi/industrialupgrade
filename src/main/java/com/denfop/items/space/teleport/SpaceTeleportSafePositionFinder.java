@@ -12,7 +12,6 @@ import net.minecraft.world.level.border.WorldBorder;
 import net.minecraft.world.level.levelgen.Heightmap;
 
 public final class SpaceTeleportSafePositionFinder {
-
     private SpaceTeleportSafePositionFinder() {
     }
 
@@ -60,7 +59,8 @@ public final class SpaceTeleportSafePositionFinder {
             return spawn;
         }
 
-        int fallbackY = Mth.clamp(level.getSharedSpawnPos().getY(), level.getMinBuildHeight() + 1, level.getMaxBuildHeight() - 2);
+        int fallbackY = Mth.clamp(level.getSharedSpawnPos().getY(), level.getMinBuildHeight() + 1, level.getMaxBuildHeight()
+                - 2);
         return new BlockPos(level.getSharedSpawnPos().getX(), fallbackY, level.getSharedSpawnPos().getZ());
     }
 

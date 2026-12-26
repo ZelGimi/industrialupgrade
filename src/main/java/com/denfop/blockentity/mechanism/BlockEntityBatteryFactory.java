@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.Recipes;
@@ -35,7 +34,6 @@ import java.util.Set;
 
 public class BlockEntityBatteryFactory extends BlockEntityElectricMachine implements
         BlockEntityUpgrade, IUpdateTick, IUpdatableTileEvent, IHasRecipe {
-
     public final InventoryUpgrade upgradeSlot;
     public final ComponentUpgradeSlots componentUpgrade;
     public final ComponentProgress componentProgress;
@@ -47,7 +45,8 @@ public class BlockEntityBatteryFactory extends BlockEntityElectricMachine implem
     public MachineRecipe output;
 
     public BlockEntityBatteryFactory(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismDouble("battery_factory_energy_storage", 400.0D), 1, 1, BlockBaseMachine3Entity.battery_factory, pos, state);
+        super(ModConfig.mechanismDouble("battery_factory_energy_storage", 400.0D), 1, 1, BlockBaseMachine3Entity.battery_factory,
+                pos, state);
         Recipes.recipes.addInitRecipes(this);
         this.upgradeSlot = new InventoryUpgrade(this, 4);
         this.componentUpgrade = this.addComponent(new ComponentUpgradeSlots(this, upgradeSlot));
@@ -61,8 +60,10 @@ public class BlockEntityBatteryFactory extends BlockEntityElectricMachine implem
         this.componentProcess.setInvSlotRecipes(this.inputSlotA);
 
         this.componentUpgrades = this.addComponent(new ComponentUpgrade(this, TypeUpgrade.INSTANT, TypeUpgrade.STACK));
-        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("battery_factory_soil_pollution_amount", 0.1D)));
-        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("battery_factory_air_pollution_amount", 0.1D)));
+        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("battery_factory_soil_pollution_amount",
+                0.1D)));
+        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("battery_factory_air_pollution_amount",
+                0.1D)));
     }
 
     public static void addRecipe(int container, int fill1, int output) {
@@ -76,7 +77,8 @@ public class BlockEntityBatteryFactory extends BlockEntityElectricMachine implem
                                 input.getInput(new ItemStack(IUItem.crafting_elements.getStack(340), 1))
                                 ,
                                 input.getInput(new ItemStack(IUItem.crafting_elements.getStack(340), 1)),
-                                input.getInput(new ItemStack(IUItem.crafting_elements.getStack(container), 1)),
+                                input.getInput(new ItemStack(IUItem.crafting_elements.getStack(container),
+                1)),
                                 input.getInput(new ItemStack(IUItem.crafting_elements.getStack(340), 1))
                                 ,
                                 input.getInput(new ItemStack(IUItem.crafting_elements.getStack(fill1), 1)),
@@ -106,18 +108,17 @@ public class BlockEntityBatteryFactory extends BlockEntityElectricMachine implem
         addRecipe(353, 350, 13);
     }
 
-
     public void addInformation(ItemStack stack, List<String> tooltip) {
         if (!Keyboard.isKeyDown(Keyboard.KEY_LSHIFT)) {
             tooltip.add(Localization.translate("press.lshift"));
         }
         if (Keyboard.isKeyDown(Keyboard.KEY_LSHIFT)) {
-            tooltip.add(Localization.translate("iu.machines_work_energy") + this.componentProcess.getEnergyConsume() + Localization.translate(
+            tooltip.add(Localization.translate("iu.machines_work_energy") + this.componentProcess.getEnergyConsume()
+                    + Localization.translate(
                     "iu.machines_work_energy_type_eu"));
             tooltip.add(Localization.translate("iu.machines_work_length") + this.componentProcess.getDefaultOperationLength());
         }
         super.addInformation(stack, tooltip);
-
     }
 
     @Override
@@ -127,8 +128,8 @@ public class BlockEntityBatteryFactory extends BlockEntityElectricMachine implem
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
-
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenBattery((ContainerMenuBattery) menu);
     }
 
@@ -144,7 +145,6 @@ public class BlockEntityBatteryFactory extends BlockEntityElectricMachine implem
 
     @Override
     public void onUpdate() {
-
     }
 
     public void onLoaded() {
@@ -153,8 +153,6 @@ public class BlockEntityBatteryFactory extends BlockEntityElectricMachine implem
             inputSlotA.load();
             this.getOutput();
         }
-
-
     }
 
     @Override
@@ -182,6 +180,4 @@ public class BlockEntityBatteryFactory extends BlockEntityElectricMachine implem
                 EnumBlockEntityUpgrade.ItemInput
         );
     }
-
-
 }

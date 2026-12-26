@@ -29,7 +29,8 @@ public class ItemsHeatSensor extends Item {
     }
 
     @Override
-    public void appendHoverText(ItemStack pStack, @Nullable Level pLevel, List<Component> pTooltipComponents, TooltipFlag pIsAdvanced) {
+    public void appendHoverText(ItemStack pStack, @Nullable Level pLevel, List<Component> pTooltipComponents,
+            TooltipFlag pIsAdvanced) {
         super.appendHoverText(pStack, pLevel, pTooltipComponents, pIsAdvanced);
         pTooltipComponents.add(Component.literal(Localization.translate("iu.heat_sensor.info")));
     }
@@ -79,5 +80,4 @@ public class ItemsHeatSensor extends Item {
         }
         return InteractionResult.PASS;
     }
-
 }

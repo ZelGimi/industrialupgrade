@@ -12,14 +12,12 @@ public class ItemSunnarium<T extends Enum<T> & ISubEnum> extends ItemMain<T> {
         super(new Item.Properties().tab(IUCore.RecourseTab), element);
     }
 
-
     public enum Types implements ISubEnum {
         sunnarium_enriched(0),
         sunnarium_enriched_plate(1),
         sunnarium_plate(2),
         sunnarium2(3),
         sunnariumpart(4);
-
 
         private final String name;
         private final int ID;
@@ -47,5 +45,4 @@ public class ItemSunnarium<T extends Enum<T> & ISubEnum> extends ItemMain<T> {
             return this.ID;
         }
     }
-
 }

@@ -1,767 +1,787 @@
 {
-  "machines.air_collector" : {
-    "category" : "block",
-    "sounds" : [
+  "machines.air_collector": {
+    "category": "block",
+    "sounds": [
       {
-        "name" : "industrialupgrade:machines/air_collector",
-        "stream" : false
+        "name": "industrialupgrade:machines/air_collector",
+        "stream": false
       }
     ]
   },
-  "machines.teleporter" : {
-    "category" : "block",
-    "sounds" : [
+  "machines.teleporter": {
+    "category": "block",
+    "sounds": [
       {
-        "name" : "industrialupgrade:machines/teleporter",
-        "stream" : false
+        "name": "industrialupgrade:machines/teleporter",
+        "stream": false
       }
     ]
   },
-  "machines.alloysmelter" : {
-    "category" : "block",
-    "sounds" : [
+  "machines.alloysmelter": {
+    "category": "block",
+    "sounds": [
       {
-        "name" : "industrialupgrade:machines/alloysmelter",
-        "stream" : false
+        "name": "industrialupgrade:machines/alloysmelter",
+        "stream": false
       }
     ]
   },
-  "machines.analyzer" : {
-    "category" : "block",
-    "sounds" : [
+  "machines.analyzer": {
+    "category": "block",
+    "sounds": [
       {
-        "name" : "industrialupgrade:machines/analyzer",
-        "stream" : false
+        "name": "industrialupgrade:machines/analyzer",
+        "stream": false
       }
     ]
   },
-  "machines.assamplerscrap" : {
-    "category" : "block",
-    "sounds" : [
+  "machines.assamplerscrap": {
+    "category": "block",
+    "sounds": [
       {
-        "name" : "industrialupgrade:machines/assamplerscrap",
-        "stream" : false
+        "name": "industrialupgrade:machines/assamplerscrap",
+        "stream": false
       }
     ]
   },
-  "machines.blast_furnace" : {
-    "category" : "block",
-    "sounds" : [
+  "machines.blast_furnace": {
+    "category": "block",
+    "sounds": [
       {
-        "name" : "industrialupgrade:machines/blast_furnace",
-        "stream" : false
+        "name": "industrialupgrade:machines/blast_furnace",
+        "stream": false
       }
     ]
   },
-  "machines.centrifuge" : {
-    "category" : "block",
-    "sounds" : [
+  "machines.centrifuge": {
+    "category": "block",
+    "sounds": [
       {
-        "name" : "industrialupgrade:machines/centrifuge",
-        "stream" : false
+        "name": "industrialupgrade:machines/centrifuge",
+        "stream": false
       }
     ]
   },
-  "machines.compressorop" : {
-    "category" : "block",
-    "sounds" : [
+  "machines.compressorop": {
+    "category": "block",
+    "sounds": [
       {
-        "name" : "industrialupgrade:machines/compressorop",
-        "stream" : false
+        "name": "industrialupgrade:machines/compressorop",
+        "stream": false
       }
     ]
   },
-  "machines.cooling" : {
-    "category" : "block",
-    "sounds" : [
+  "machines.cooling": {
+    "category": "block",
+    "sounds": [
       {
-        "name" : "industrialupgrade:machines/cooling",
-        "stream" : false
+        "name": "industrialupgrade:machines/cooling",
+        "stream": false
       }
     ]
   },
-  "machines.cutter" : {
-    "category" : "block",
-    "sounds" : [
+  "machines.cutter": {
+    "category": "block",
+    "sounds": [
       {
-        "name" : "industrialupgrade:machines/cutter",
-        "stream" : false
+        "name": "industrialupgrade:machines/cutter",
+        "stream": false
       }
     ]
   },
-  "machines.diesel_generator" : {
-    "category" : "block",
-    "sounds" : [
+  "machines.diesel_generator": {
+    "category": "block",
+    "sounds": [
       {
-        "name" : "industrialupgrade:machines/diesel_generator",
-        "stream" : false
+        "name": "industrialupgrade:machines/diesel_generator",
+        "stream": false
       }
     ]
   },
-  "machines.electrolyzer" : {
-    "category" : "block",
-    "sounds" : [
+  "machines.electrolyzer": {
+    "category": "block",
+    "sounds": [
       {
-        "name" : "industrialupgrade:machines/electrolyzer",
-        "stream" : false
+        "name": "industrialupgrade:machines/electrolyzer",
+        "stream": false
       }
     ]
   },
-  "machines.enrichment" : {
-    "category" : "block",
-    "sounds" : [
+  "machines.enrichment": {
+    "category": "block",
+    "sounds": [
       {
-        "name" : "industrialupgrade:machines/enrichment",
-        "stream" : false
+        "name": "industrialupgrade:machines/enrichment",
+        "stream": false
       }
     ]
   },
-  "machines.extractorop" : {
-    "category" : "block",
-    "sounds" : [
+  "machines.extractorop": {
+    "category": "block",
+    "sounds": [
       {
-        "name" : "industrialupgrade:machines/extractorop",
-        "stream" : false
+        "name": "industrialupgrade:machines/extractorop",
+        "stream": false
       }
     ]
   },
-  "machines.extruder" : {
-    "category" : "block",
-    "sounds" : [
+  "machines.extruder": {
+    "category": "block",
+    "sounds": [
       {
-        "name" : "industrialupgrade:machines/extruder",
-        "stream" : false
+        "name": "industrialupgrade:machines/extruder",
+        "stream": false
       }
     ]
   },
-  "machines.fermer" : {
-    "category" : "block",
-    "sounds" : [
+  "machines.fermer": {
+    "category": "block",
+    "sounds": [
       {
-        "name" : "industrialupgrade:machines/fermer",
-        "stream" : false
+        "name": "industrialupgrade:machines/fermer",
+        "stream": false
       }
     ]
   },
-  "machines.fisher" : {
-    "category" : "block",
-    "sounds" : [
+  "machines.fisher": {
+    "category": "block",
+    "sounds": [
       {
-        "name" : "industrialupgrade:machines/fisher",
-        "stream" : false
+        "name": "industrialupgrade:machines/fisher",
+        "stream": false
       }
     ]
   },
-  "machines.gas" : {
-    "category" : "block",
-    "sounds" : [
+  "machines.gas": {
+    "category": "block",
+    "sounds": [
       {
-        "name" : "industrialupgrade:machines/gas",
-        "stream" : false
+        "name": "industrialupgrade:machines/gas",
+        "stream": false
       }
     ]
   },
-  "machines.gen_cobblectone" : {
-    "category" : "block",
-    "sounds" : [
+  "machines.gen_cobblectone": {
+    "category": "block",
+    "sounds": [
       {
-        "name" : "industrialupgrade:machines/gen_cobblectone",
-        "stream" : false
+        "name": "industrialupgrade:machines/gen_cobblectone",
+        "stream": false
       }
     ]
   },
-  "machines.gen_lava" : {
-    "category" : "block",
-    "sounds" : [
+  "machines.gen_lava": {
+    "category": "block",
+    "sounds": [
       {
-        "name" : "industrialupgrade:machines/gen_lava",
-        "stream" : false
+        "name": "industrialupgrade:machines/gen_lava",
+        "stream": false
       }
     ]
   },
-  "machines.gen_obsidiant" : {
-    "category" : "block",
-    "sounds" : [
+  "machines.gen_obsidiant": {
+    "category": "block",
+    "sounds": [
       {
-        "name" : "industrialupgrade:machines/gen_obsidiant",
-        "stream" : false
+        "name": "industrialupgrade:machines/gen_obsidiant",
+        "stream": false
       }
     ]
   },
-  "machines.genmirc" : {
-    "category" : "block",
-    "sounds" : [
+  "machines.genmirc": {
+    "category": "block",
+    "sounds": [
       {
-        "name" : "industrialupgrade:machines/genmirc",
-        "stream" : false
+        "name": "industrialupgrade:machines/genmirc",
+        "stream": false
       }
     ]
   },
-  "machines.handlerho" : {
-    "category" : "block",
-    "sounds" : [
+  "machines.handlerho": {
+    "category": "block",
+    "sounds": [
       {
-        "name" : "industrialupgrade:machines/handlerho",
-        "stream" : false
+        "name": "industrialupgrade:machines/handlerho",
+        "stream": false
       }
     ]
   },
-  "machines.hydrogen_generator" : {
-    "category" : "block",
-    "sounds" : [
+  "machines.hydrogen_generator": {
+    "category": "block",
+    "sounds": [
       {
-        "name" : "industrialupgrade:machines/hydrogen_generator",
-        "stream" : false
+        "name": "industrialupgrade:machines/hydrogen_generator",
+        "stream": false
       }
     ]
   },
-  "machines.interruptone" : {
-    "category" : "block",
-    "sounds" : [
+  "machines.interruptone": {
+    "category": "block",
+    "sounds": [
       {
-        "name" : "industrialupgrade:machines/interruptone",
-        "stream" : false
+        "name": "industrialupgrade:machines/interruptone",
+        "stream": false
       }
     ]
   },
-  "machines.maceratorop" : {
-    "category" : "block",
-    "sounds" : [
+  "machines.maceratorop": {
+    "category": "block",
+    "sounds": [
       {
-        "name" : "industrialupgrade:machines/maceratorop",
-        "stream" : false
+        "name": "industrialupgrade:machines/maceratorop",
+        "stream": false
       }
     ]
   },
-  "machines.magnet" : {
-    "category" : "block",
-    "sounds" : [
+  "machines.magnet": {
+    "category": "block",
+    "sounds": [
       {
-        "name" : "industrialupgrade:machines/magnet",
-        "stream" : false
+        "name": "industrialupgrade:machines/magnet",
+        "stream": false
       }
     ]
   },
-  "machines.magnet_generator" : {
-    "category" : "block",
-    "sounds" : [
+  "machines.magnet_generator": {
+    "category": "block",
+    "sounds": [
       {
-        "name" : "industrialupgrade:machines/magnet_generator",
-        "stream" : false
+        "name": "industrialupgrade:machines/magnet_generator",
+        "stream": false
       }
     ]
   },
-  "machines.metalformer" : {
-    "category" : "block",
-    "sounds" : [
+  "machines.metalformer": {
+    "category": "block",
+    "sounds": [
       {
-        "name" : "industrialupgrade:machines/metalformer",
-        "stream" : false
+        "name": "industrialupgrade:machines/metalformer",
+        "stream": false
       }
     ]
   },
-  "machines.molecular" : {
-    "category" : "block",
-    "sounds" : [
+  "machines.molecular": {
+    "category": "block",
+    "sounds": [
       {
-        "name" : "industrialupgrade:machines/molecular",
-        "stream" : false
+        "name": "industrialupgrade:machines/molecular",
+        "stream": false
       }
     ]
   },
-  "machines.oilgetter" : {
-    "category" : "block",
-    "sounds" : [
+  "machines.oilgetter": {
+    "category": "block",
+    "sounds": [
       {
-        "name" : "industrialupgrade:machines/oilgetter",
-        "stream" : false
+        "name": "industrialupgrade:machines/oilgetter",
+        "stream": false
       }
     ]
   },
-  "machines.oilrefiner" : {
-    "category" : "block",
-    "sounds" : [
+  "machines.oilrefiner": {
+    "category": "block",
+    "sounds": [
       {
-        "name" : "industrialupgrade:machines/oilrefiner",
-        "stream" : false
+        "name": "industrialupgrade:machines/oilrefiner",
+        "stream": false
       }
     ]
   },
-  "machines.ore_washing" : {
-    "category" : "block",
-    "sounds" : [
+  "machines.ore_washing": {
+    "category": "block",
+    "sounds": [
       {
-        "name" : "industrialupgrade:machines/ore_washing",
-        "stream" : false
+        "name": "industrialupgrade:machines/ore_washing",
+        "stream": false
       }
     ]
   },
-  "machines.painting" : {
-    "category" : "block",
-    "sounds" : [
+  "machines.painting": {
+    "category": "block",
+    "sounds": [
       {
-        "name" : "industrialupgrade:machines/painting",
-        "stream" : false
+        "name": "industrialupgrade:machines/painting",
+        "stream": false
       }
     ]
   },
-  "machines.pen" : {
-    "category" : "block",
-    "sounds" : [
+  "machines.pen": {
+    "category": "block",
+    "sounds": [
       {
-        "name" : "industrialupgrade:machines/pen",
-        "stream" : false
+        "name": "industrialupgrade:machines/pen",
+        "stream": false
       }
     ]
   },
-  "machines.petrol_generator" : {
-    "category" : "block",
-    "sounds" : [
+  "machines.petrol_generator": {
+    "category": "block",
+    "sounds": [
       {
-        "name" : "industrialupgrade:machines/petrol_generator",
-        "stream" : false
+        "name": "industrialupgrade:machines/petrol_generator",
+        "stream": false
       }
     ]
   },
-  "machines.plastic" : {
-    "category" : "block",
-    "sounds" : [
+  "machines.plastic": {
+    "category": "block",
+    "sounds": [
       {
-        "name" : "industrialupgrade:machines/plastic",
-        "stream" : false
+        "name": "industrialupgrade:machines/plastic",
+        "stream": false
       }
     ]
   },
-  "machines.plastic_plate" : {
-    "category" : "block",
-    "sounds" : [
+  "machines.plastic_plate": {
+    "category": "block",
+    "sounds": [
       {
-        "name" : "industrialupgrade:machines/plastic_plate",
-        "stream" : false
+        "name": "industrialupgrade:machines/plastic_plate",
+        "stream": false
       }
     ]
   },
-  "machines.plate" : {
-    "category" : "block",
-    "sounds" : [
+  "machines.plate": {
+    "category": "block",
+    "sounds": [
       {
-        "name" : "industrialupgrade:machines/plate",
-        "stream" : false
+        "name": "industrialupgrade:machines/plate",
+        "stream": false
       }
     ]
   },
-  "machines.pumpop" : {
-    "category" : "block",
-    "sounds" : [
+  "machines.pumpop": {
+    "category": "block",
+    "sounds": [
       {
-        "name" : "industrialupgrade:machines/pumpop",
-        "stream" : false
+        "name": "industrialupgrade:machines/pumpop",
+        "stream": false
       }
     ]
   },
-  "machines.quarry" : {
-    "category" : "block",
-    "sounds" : [
+  "machines.quarry": {
+    "category": "block",
+    "sounds": [
       {
-        "name" : "industrialupgrade:machines/quarry",
-        "stream" : false
+        "name": "industrialupgrade:machines/quarry",
+        "stream": false
       }
     ]
   },
-  "machines.radiation" : {
-    "category" : "block",
-    "sounds" : [
+  "machines.radiation": {
+    "category": "block",
+    "sounds": [
       {
-        "name" : "industrialupgrade:machines/radiation",
-        "stream" : false
+        "name": "industrialupgrade:machines/radiation",
+        "stream": false
       }
     ]
   },
-  "machines.recyclerop" : {
-    "category" : "block",
-    "sounds" : [
+  "machines.recyclerop": {
+    "category": "block",
+    "sounds": [
       {
-        "name" : "industrialupgrade:machines/recyclerop",
-        "stream" : false
+        "name": "industrialupgrade:machines/recyclerop",
+        "stream": false
       }
     ]
   },
-  "machines.rig" : {
-    "category" : "block",
-    "sounds" : [
+  "machines.rig": {
+    "category": "block",
+    "sounds": [
       {
-        "name" : "industrialupgrade:machines/rig",
-        "stream" : false
+        "name": "industrialupgrade:machines/rig",
+        "stream": false
       }
     ]
   },
-  "machines.synthesys" : {
-    "category" : "block",
-    "sounds" : [
+  "machines.synthesys": {
+    "category": "block",
+    "sounds": [
       {
-        "name" : "industrialupgrade:machines/synthesys",
-        "stream" : false
+        "name": "industrialupgrade:machines/synthesys",
+        "stream": false
       }
     ]
   },
-  "machines.upgrade_block" : {
-    "category" : "block",
-    "sounds" : [
+  "machines.upgrade_block": {
+    "category": "block",
+    "sounds": [
       {
-        "name" : "industrialupgrade:machines/upgrade_block",
-        "stream" : false
+        "name": "industrialupgrade:machines/upgrade_block",
+        "stream": false
       }
     ]
   },
-  "machines.welding" : {
-    "category" : "block",
-    "sounds" : [
+  "machines.welding": {
+    "category": "block",
+    "sounds": [
       {
-        "name" : "industrialupgrade:machines/welding",
-        "stream" : false
+        "name": "industrialupgrade:machines/welding",
+        "stream": false
       }
     ]
   },
-  "machines.witherdeath1" : {
-    "category" : "block",
-    "sounds" : [
+  "machines.witherdeath1": {
+    "category": "block",
+    "sounds": [
       {
-        "name" : "industrialupgrade:machines/witherdeath1",
-        "stream" : false
+        "name": "industrialupgrade:machines/witherdeath1",
+        "stream": false
       }
     ]
   },
-  "machines.witherhurt3" : {
-    "category" : "block",
-    "sounds" : [
+  "machines.witherhurt3": {
+    "category": "block",
+    "sounds": [
       {
-        "name" : "industrialupgrade:machines/witherhurt3",
-        "stream" : false
+        "name": "industrialupgrade:machines/witherhurt3",
+        "stream": false
       }
     ]
   },
-  "machines.witheridle1" : {
-    "category" : "block",
-    "sounds" : [
+  "machines.witheridle1": {
+    "category": "block",
+    "sounds": [
       {
-        "name" : "industrialupgrade:machines/witheridle1",
-        "stream" : false
+        "name": "industrialupgrade:machines/witheridle1",
+        "stream": false
       }
     ]
   },
-  "machines.witherspawn1" : {
-    "category" : "block",
-    "sounds" : [
+  "machines.witherspawn1": {
+    "category": "block",
+    "sounds": [
       {
-        "name" : "industrialupgrade:machines/witherspawn1",
-        "stream" : false
+        "name": "industrialupgrade:machines/witherspawn1",
+        "stream": false
       }
     ]
   },
-  "machines.zab" : {
-    "category" : "block",
-    "sounds" : [
+  "machines.zab": {
+    "category": "block",
+    "sounds": [
       {
-        "name" : "industrialupgrade:machines/zab",
-        "stream" : false
+        "name": "industrialupgrade:machines/zab",
+        "stream": false
       }
     ]
   },
-  "machines.zap" : {
-    "category" : "block",
-    "sounds" : [
+  "machines.zap": {
+    "category": "block",
+    "sounds": [
       {
-        "name" : "industrialupgrade:machines/zap",
-        "stream" : false
+        "name": "industrialupgrade:machines/zap",
+        "stream": false
       }
     ]
   },
-  "machines.gas_combiner" : {
-    "category" : "block",
-    "sounds" : [
+  "machines.gas_combiner": {
+    "category": "block",
+    "sounds": [
       {
-        "name" : "industrialupgrade:machines/gas_combiner",
-        "stream" : false
+        "name": "industrialupgrade:machines/gas_combiner",
+        "stream": false
       }
     ]
   },
-  "machines.molot" : {
-    "category" : "block",
-    "sounds" : [
+  "machines.molot": {
+    "category": "block",
+    "sounds": [
       {
-        "name" : "industrialupgrade:machines/molot",
-        "stream" : false
+        "name": "industrialupgrade:machines/molot",
+        "stream": false
       }
     ]
   },
-  "machines.primal_macerator" : {
-    "category" : "block",
-    "sounds" : [
+  "machines.primal_macerator": {
+    "category": "block",
+    "sounds": [
       {
-        "name" : "industrialupgrade:machines/primal_macerator",
-        "stream" : false
+        "name": "industrialupgrade:machines/primal_macerator",
+        "stream": false
       }
     ]
   },
-  "machines.primal_compressor" : {
-    "category" : "block",
-    "sounds" : [
+  "machines.primal_compressor": {
+    "category": "block",
+    "sounds": [
       {
-        "name" : "industrialupgrade:machines/primal_compressor",
-        "stream" : false
+        "name": "industrialupgrade:machines/primal_compressor",
+        "stream": false
       }
     ]
   },
-  "machines.mixer" : {
-    "category" : "block",
-    "sounds" : [
+  "machines.mixer": {
+    "category": "block",
+    "sounds": [
       {
-        "name" : "industrialupgrade:machines/mixer",
-        "stream" : false
+        "name": "industrialupgrade:machines/mixer",
+        "stream": false
       }
     ]
   },
-  "machines.fluid_mixer" : {
-    "category" : "block",
-    "sounds" : [
+  "machines.fluid_mixer": {
+    "category": "block",
+    "sounds": [
       {
-        "name" : "industrialupgrade:machines/fluid_mixer",
-        "stream" : false
+        "name": "industrialupgrade:machines/fluid_mixer",
+        "stream": false
       }
     ]
   },
-  "machines.solid_mixer" : {
-    "category" : "block",
-    "sounds" : [
+  "machines.solid_mixer": {
+    "category": "block",
+    "sounds": [
       {
-        "name" : "industrialupgrade:machines/solid_mixer",
-        "stream" : false
+        "name": "industrialupgrade:machines/solid_mixer",
+        "stream": false
       }
     ]
   },
-  "machines.steam" : {
-    "category" : "block",
-    "sounds" : [
+  "machines.steam": {
+    "category": "block",
+    "sounds": [
       {
-        "name" : "industrialupgrade:machines/steam",
-        "stream" : false
+        "name": "industrialupgrade:machines/steam",
+        "stream": false
       }
     ]
   },
-  "machines.interruptone_steam" : {
-    "category" : "block",
-    "sounds" : [
+  "machines.interruptone_steam": {
+    "category": "block",
+    "sounds": [
       {
-        "name" : "industrialupgrade:machines/interruptone_steam",
-        "stream" : false
+        "name": "industrialupgrade:machines/interruptone_steam",
+        "stream": false
       }
     ]
   },
-  "machines.biomass_progress" : {
-    "category" : "block",
-    "sounds" : [
+  "machines.biomass_progress": {
+    "category": "block",
+    "sounds": [
       {
-        "name" : "industrialupgrade:machines/biomass_progress",
-        "stream" : false
+        "name": "industrialupgrade:machines/biomass_progress",
+        "stream": false
       }
     ]
   },
-  "machines.biomass_interrupt" : {
-    "category" : "block",
-    "sounds" : [
+  "machines.biomass_interrupt": {
+    "category": "block",
+    "sounds": [
       {
-        "name" : "industrialupgrade:machines/biomass_interrupt",
-        "stream" : false
+        "name": "industrialupgrade:machines/biomass_interrupt",
+        "stream": false
       }
     ]
   },
-  "machines.button" : {
-    "category" : "block",
-    "sounds" : [
+  "machines.button": {
+    "category": "block",
+    "sounds": [
       {
-        "name" : "industrialupgrade:machines/button",
-        "stream" : false
+        "name": "industrialupgrade:machines/button",
+        "stream": false
       }
     ]
   },
-  "machines.solid_electrolyzer" : {
-    "category" : "block",
-    "sounds" : [
+  "machines.solid_electrolyzer": {
+    "category": "block",
+    "sounds": [
       {
-        "name" : "industrialupgrade:machines/solid_electrolyzer",
-        "stream" : false
+        "name": "industrialupgrade:machines/solid_electrolyzer",
+        "stream": false
       }
     ]
   },
-  "machines.dryer" : {
-    "category" : "block",
-    "sounds" : [
+  "machines.dryer": {
+    "category": "block",
+    "sounds": [
       {
-        "name" : "industrialupgrade:machines/dryer",
-        "stream" : false
+        "name": "industrialupgrade:machines/dryer",
+        "stream": false
       }
     ]
   },
-  "machines.squeezer" : {
-    "category" : "block",
-    "sounds" : [
+  "machines.squeezer": {
+    "category": "block",
+    "sounds": [
       {
-        "name" : "industrialupgrade:machines/squeezer",
-        "stream" : false
+        "name": "industrialupgrade:machines/squeezer",
+        "stream": false
       }
     ]
   },
-  "tools.bow" : {
-    "category" : "player",
-    "sounds" : [
+  "tools.bow": {
+    "category": "player",
+    "sounds": [
       {
-        "name" : "industrialupgrade:tools/bow",
-        "stream" : false
+        "name": "industrialupgrade:tools/bow",
+        "stream": false
       }
     ]
   },
-  "tools.jetpackloop" : {
-    "category" : "player",
-    "sounds" : [
+  "tools.jetpackloop": {
+    "category": "player",
+    "sounds": [
       {
-        "name" : "industrialupgrade:tools/jetpackloop",
-        "stream" : false
+        "name": "industrialupgrade:tools/jetpackloop",
+        "stream": false
       }
     ]
   },
-  "tools.nanosabreidle" : {
-    "category" : "player",
-    "sounds" : [
+  "tools.nanosabreidle": {
+    "category": "player",
+    "sounds": [
       {
-        "name" : "industrialupgrade:tools/nanosabreidle",
-        "stream" : false
+        "name": "industrialupgrade:tools/nanosabreidle",
+        "stream": false
       }
     ]
   },
-  "tools.nanosabrepowerup" : {
-    "category" : "player",
-    "sounds" : [
+  "tools.nanosabrepowerup": {
+    "category": "player",
+    "sounds": [
       {
-        "name" : "industrialupgrade:tools/nanosabrepowerup",
-        "stream" : false
+        "name": "industrialupgrade:tools/nanosabrepowerup",
+        "stream": false
       }
     ]
   },
-  "tools.nanosabreswing1" : {
-    "category" : "player",
-    "sounds" : [
+  "tools.nanosabreswing1": {
+    "category": "player",
+    "sounds": [
       {
-        "name" : "industrialupgrade:tools/nanosabreswing1",
-        "stream" : false
+        "name": "industrialupgrade:tools/nanosabreswing1",
+        "stream": false
       }
     ]
   },
-  "tools.nanosabreswing2" : {
-    "category" : "player",
-    "sounds" : [
+  "tools.nanosabreswing2": {
+    "category": "player",
+    "sounds": [
       {
-        "name" : "industrialupgrade:tools/nanosabreswing2",
-        "stream" : false
+        "name": "industrialupgrade:tools/nanosabreswing2",
+        "stream": false
       }
     ]
   },
-  "tools.nanosabreswing3" : {
-    "category" : "player",
-    "sounds" : [
+  "tools.nanosabreswing3": {
+    "category": "player",
+    "sounds": [
       {
-        "name" : "industrialupgrade:tools/nanosabreswing3",
-        "stream" : false
+        "name": "industrialupgrade:tools/nanosabreswing3",
+        "stream": false
       }
     ]
   },
-  "tools.purifier" : {
-    "category" : "player",
-    "sounds" : [
+  "tools.purifier": {
+    "category": "player",
+    "sounds": [
       {
-        "name" : "industrialupgrade:tools/purifier",
-        "stream" : false
+        "name": "industrialupgrade:tools/purifier",
+        "stream": false
       }
     ]
   },
-  "tools.toolchange" : {
-    "category" : "player",
-    "sounds" : [
+  "tools.toolchange": {
+    "category": "player",
+    "sounds": [
       {
-        "name" : "industrialupgrade:tools/toolchange",
-        "stream" : false
+        "name": "industrialupgrade:tools/toolchange",
+        "stream": false
       }
     ]
   },
-  "tools.treetap" : {
-    "category" : "player",
-    "sounds" : [
+  "tools.treetap": {
+    "category": "player",
+    "sounds": [
       {
-        "name" : "industrialupgrade:tools/treetap",
-        "stream" : false
+        "name": "industrialupgrade:tools/treetap",
+        "stream": false
       }
     ]
   },
-  "tools.katana" : {
-    "category" : "player",
-    "sounds" : [
+  "tools.katana": {
+    "category": "player",
+    "sounds": [
       {
-        "name" : "industrialupgrade:tools/katana",
-        "stream" : false
+        "name": "industrialupgrade:tools/katana",
+        "stream": false
       }
     ]
   },
-  "radiation.low" : {
-    "category" : "player",
-    "sounds" : [
+  "radiation.low": {
+    "category": "player",
+    "sounds": [
       {
-        "name" : "industrialupgrade:radiation/low",
-        "stream" : false
+        "name": "industrialupgrade:radiation/low",
+        "stream": false
       }
     ]
   },
-  "radiation.default" : {
-    "category" : "player",
-    "sounds" : [
+  "radiation.default": {
+    "category": "player",
+    "sounds": [
       {
-        "name" : "industrialupgrade:radiation/default",
-        "stream" : false
+        "name": "industrialupgrade:radiation/default",
+        "stream": false
       }
     ]
   },
-  "radiation.medium" : {
-    "category" : "player",
-    "sounds" : [
+  "radiation.medium": {
+    "category": "player",
+    "sounds": [
       {
-        "name" : "industrialupgrade:radiation/medium",
-        "stream" : false
+        "name": "industrialupgrade:radiation/medium",
+        "stream": false
       }
     ]
   },
-  "radiation.high" : {
-    "category" : "player",
-    "sounds" : [
+  "radiation.high": {
+    "category": "player",
+    "sounds": [
       {
-        "name" : "industrialupgrade:radiation/high",
-        "stream" : false
+        "name": "industrialupgrade:radiation/high",
+        "stream": false
       }
     ]
   },
-  "radiation.very_high" : {
-    "category" : "player",
-    "sounds" : [
+  "radiation.very_high": {
+    "category": "player",
+    "sounds": [
       {
-        "name" : "industrialupgrade:radiation/very_high",
-        "stream" : false
+        "name": "industrialupgrade:radiation/very_high",
+        "stream": false
       }
     ]
   },
-  "tools.wrench" : {
-    "category" : "player",
-    "sounds" : [
+  "tools.wrench": {
+    "category": "player",
+    "sounds": [
       {
-        "name" : "industrialupgrade:tools/wrench",
-        "stream" : false
+        "name": "industrialupgrade:tools/wrench",
+        "stream": false
       }
+    ]
+  },
+  "teleport.charge": {
+    "sounds": [
+      "industrialupgrade:space/teleport/charge"
+    ]
+  },
+  "teleport.emergency": {
+    "sounds": [
+      "industrialupgrade:space/teleport/emergency"
+    ]
+  },
+  "teleport.transit": {
+    "sounds": [
+      "industrialupgrade:space/teleport/transit"
+    ]
+  },
+  "teleport.arrival": {
+    "sounds": [
+      "industrialupgrade:space/teleport/arrival"
     ]
   }
 }

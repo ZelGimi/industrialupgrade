@@ -1,6 +1,5 @@
 package com.denfop.integration.jei.fluidsolidmixer;
 
-
 import com.denfop.integration.jei.JeiIngredientHelper;
 import com.denfop.integration.jei.IJeiVariantRecipe;
 import com.denfop.api.Recipes;
@@ -13,7 +12,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class FluidSolidMixerHandler implements IJeiVariantRecipe {
-
     private static final List<FluidSolidMixerHandler> recipes = new ArrayList<>();
     private List<List<ItemStack>> inputVariants = new java.util.ArrayList<>();
 
@@ -21,7 +19,6 @@ public class FluidSolidMixerHandler implements IJeiVariantRecipe {
     private final FluidStack outputFluid1;
     private final FluidStack inputFluid;
     private final FluidStack outputFluid;
-
 
     public FluidSolidMixerHandler(ItemStack input, FluidStack inputFluid, FluidStack outputFluid, FluidStack outputFluid1) {
         this.input = input;
@@ -36,7 +33,6 @@ public class FluidSolidMixerHandler implements IJeiVariantRecipe {
         }
         return recipes;
     }
-
 
     public static FluidSolidMixerHandler getRecipe(ItemStack is) {
         if (is == null || is.isEmpty()) {
@@ -57,13 +53,10 @@ public class FluidSolidMixerHandler implements IJeiVariantRecipe {
             FluidStack outputFluid = baseFluidMachineRecipe.output_fluid.get(0);
             FluidStack outputFluid1 = baseFluidMachineRecipe.output_fluid.get(1);
 
-
             addRecipe(input,
                     inputFluid, outputFluid, outputFluid1
             );
         }
-
-
     }
 
     private static FluidSolidMixerHandler addRecipe(
@@ -77,7 +70,6 @@ public class FluidSolidMixerHandler implements IJeiVariantRecipe {
         recipes.add(recipe);
         return recipe;
     }
-
 
     public ItemStack getInput() {
         return input;
@@ -94,8 +86,6 @@ public class FluidSolidMixerHandler implements IJeiVariantRecipe {
     public FluidStack getOutputFluid() {
         return outputFluid;
     }
-
-
 
     @Override
     public void setInputVariants(final List<List<ItemStack>> inputVariants) {

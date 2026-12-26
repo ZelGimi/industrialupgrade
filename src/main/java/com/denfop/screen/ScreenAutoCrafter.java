@@ -12,7 +12,6 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.resources.ResourceLocation;
 
 public class ScreenAutoCrafter<T extends ContainerMenuAutoCrafter> extends ScreenMain<ContainerMenuAutoCrafter> {
-
     public ScreenAutoCrafter(ContainerMenuAutoCrafter guiContainer) {
         super(guiContainer);
         this.imageHeight = 200;
@@ -38,13 +37,14 @@ public class ScreenAutoCrafter<T extends ContainerMenuAutoCrafter> extends Scree
         super.drawForegroundLayer(poseStack, par1, par2);
         if (this.container.base.getRecipe() != null) {
             new TooltipWidget(this, 74, 52, 18, 18)
-                    .withTooltip(() -> com.denfop.utils.ModUtils.cleanComponentString(this.container.base.getRecipe().output.items.get(0).getDisplayName().getString()))
+                    .withTooltip(() -> this.container.base.getRecipe().output.items.get(0).getHoverName().getString())
                     .drawForeground(poseStack, par1, par2);
         }
     }
 
     @Override
-    protected void drawGuiContainerBackgroundLayer(PoseStack poseStack, final float partialTicks, final int mouseX, final int mouseY) {
+    protected void drawGuiContainerBackgroundLayer(PoseStack poseStack, final float partialTicks, final int mouseX,
+            final int mouseY) {
         super.drawGuiContainerBackgroundLayer(poseStack, partialTicks, mouseX, mouseY);
         if (this.container.base.getRecipe() != null) {
             this.drawItemStack(74, 52, this.container.base.getRecipe().output.items.get(0));
@@ -55,5 +55,4 @@ public class ScreenAutoCrafter<T extends ContainerMenuAutoCrafter> extends Scree
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine_main1.png");
     }
-
 }

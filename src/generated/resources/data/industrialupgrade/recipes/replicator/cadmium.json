@@ -1,0 +1,23 @@
+{
+  "type": "industrialupgrade:replicator",
+  "inputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "forge:ingots/cadmium",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:itemingots/cadmium",
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "matter": 0.025
+  }
+}

@@ -17,7 +17,6 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
 public class ScreenGenStone<T extends ContainerMenuGenStone> extends ScreenMain<ContainerMenuGenStone> {
-
     public final ContainerMenuGenStone container;
 
     public ScreenGenStone(ContainerMenuGenStone container1) {
@@ -50,11 +49,11 @@ public class ScreenGenStone<T extends ContainerMenuGenStone> extends ScreenMain<
         new TooltipWidget(this, 63, 64, 18, 18)
                 .withTooltip(Localization.translate("message.text.mode") + ": " +
                         (this.container.base.getMode() == BlockEntityBaseGenStone.Mode.SAND ?
-                                com.denfop.utils.ModUtils.cleanComponentString(new ItemStack(Blocks.SAND).getDisplayName().getString()) :
+                                new ItemStack(Blocks.SAND).getHoverName().getString() :
                                 this.container.base.getMode() == BlockEntityBaseGenStone.Mode.GRAVEL
                                         ?
-                                        com.denfop.utils.ModUtils.cleanComponentString(new ItemStack(Blocks.GRAVEL).getDisplayName().getString())
-                                        : com.denfop.utils.ModUtils.cleanComponentString(new ItemStack(Blocks.COBBLESTONE).getDisplayName().getString())
+                                        new ItemStack(Blocks.GRAVEL).getHoverName().getString()
+                                        : new ItemStack(Blocks.COBBLESTONE).getHoverName().getString()
                         ))
                 .drawForeground(poseStack, mouseX
                         , mouseY);
@@ -69,58 +68,52 @@ public class ScreenGenStone<T extends ContainerMenuGenStone> extends ScreenMain<
         super.renderBg(poseStack, f, x, y);
         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
 
-
         bindTexture(getTexture());
-
 
         if (this.container.base.output == null) {
             new ItemStackWidget(this, 64,
-                    28, () -> new ItemStack(Blocks.STONE)
+                    28,() -> new ItemStack(Blocks.STONE)
             ).drawBackground(poseStack, guiLeft(), guiTop());
         } else {
             switch (this.container.base.getMode()) {
                 case SAND:
                     new ItemStackWidget(this, 64,
-                            28, () -> new ItemStack(Blocks.SAND)
+                            28,() -> new ItemStack(Blocks.SAND)
                     ).drawBackground(poseStack, guiLeft(), guiTop());
                     break;
                 case GRAVEL:
                     new ItemStackWidget(this, 64,
-                            28, () -> new ItemStack(Blocks.GRAVEL)
+                            28,() -> new ItemStack(Blocks.GRAVEL)
                     ).drawBackground(poseStack, guiLeft(), guiTop());
                     break;
                 case COBBLESTONE:
                     new ItemStackWidget(this, 64,
-                            28, () -> new ItemStack(Blocks.COBBLESTONE)
+                            28,() -> new ItemStack(Blocks.COBBLESTONE)
                     ).drawBackground(poseStack, guiLeft(), guiTop());
                     break;
             }
         }
 
-
         switch (this.container.base.getMode()) {
             case SAND:
                 new ItemStackWidget(this, 63,
-                        64, () -> new ItemStack(Blocks.SAND)
+                        64,() -> new ItemStack(Blocks.SAND)
                 ).drawBackground(poseStack, guiLeft(), guiTop());
                 break;
             case GRAVEL:
                 new ItemStackWidget(this, 63,
-                        64, () -> new ItemStack(Blocks.GRAVEL)
+                        64,() -> new ItemStack(Blocks.GRAVEL)
                 ).drawBackground(poseStack, guiLeft(), guiTop());
                 break;
             case COBBLESTONE:
                 new ItemStackWidget(this, 63,
-                        64, () -> new ItemStack(Blocks.COBBLESTONE)
+                        64,() -> new ItemStack(Blocks.COBBLESTONE)
                 ).drawBackground(poseStack, guiLeft(), guiTop());
                 break;
         }
-
     }
-
 
     public ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/GuiGenStone.png".toLowerCase());
     }
-
 }

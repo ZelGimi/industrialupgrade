@@ -17,7 +17,6 @@ public class ItemBlockApatite extends ItemBlockCore<BlockApatite.Type> implement
         return this;
     }
 
-
     @Override
     public String[] getTags() {
         return new String[]{"forge:ores/" + getElement().getName().replace("_", "").replace("_", ""), "forge:ores"};

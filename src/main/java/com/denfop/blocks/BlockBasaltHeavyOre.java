@@ -29,22 +29,21 @@ import java.util.List;
 import java.util.Locale;
 
 public class BlockBasaltHeavyOre<T extends Enum<T> & ISubEnum> extends BlockCore<T> implements IBlockTag {
-
-
     public BlockBasaltHeavyOre(T[] elements, T element, DataBlock<T, ? extends BlockCore<T>, ? extends ItemBlockCore<T>> dataBlock) {
-        super(Properties.of(Material.STONE).destroyTime(1).explosionResistance(5).sound(SoundType.STONE).requiresCorrectToolForDrops(), elements, element, dataBlock);
+        super(Properties.of(Material.STONE).destroyTime(1).explosionResistance(5).sound(SoundType.STONE).requiresCorrectToolForDrops(),
+                elements, element, dataBlock);
         BlockTagsProvider.list.add(this);
-
     }
 
-
     @Override
-    public ItemStack getCloneItemStack(BlockState state, HitResult target, BlockGetter level, BlockPos pos, Player player) {
+    public ItemStack getCloneItemStack(BlockState state, HitResult target, BlockGetter level, BlockPos pos,
+            Player player) {
         return new ItemStack(IUItem.heavyore.getItem(getMetaFromState(state)));
     }
 
     @Override
-    public List<ItemStack> getDrops(@NotNull Level world, @NotNull BlockPos pos, @NotNull BlockState state, int fortune) {
+    public List<ItemStack> getDrops(@NotNull Level world, @NotNull BlockPos pos, @NotNull BlockState state,
+            int fortune) {
         List<ItemStack> drops = new ArrayList<>();
         drops.add(new ItemStack(IUItem.heavyore.getItem(this.getMetaFromState(state))));
         drops.add(new ItemStack(IUItem.basalts.getItem(0)));
@@ -55,7 +54,6 @@ public class BlockBasaltHeavyOre<T extends Enum<T> & ISubEnum> extends BlockCore
     public boolean canHarvestBlock(BlockState state, BlockGetter level, BlockPos pos, Player player) {
         int levelEnchant = EnchantmentHelper.getItemEnchantmentLevel(Enchantments.SILK_TOUCH, player.getMainHandItem());
         return levelEnchant == 0;
-
     }
 
     @Override
@@ -63,20 +61,19 @@ public class BlockBasaltHeavyOre<T extends Enum<T> & ISubEnum> extends BlockCore
         return getElement().getId();
     }
 
-
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> p_49915_) {
         super.createBlockStateDefinition(p_49915_);
-
     }
 
     @Override
-    public <T extends Enum<T> & ISubEnum> BlockState getStateForPlacement(T element, BlockPlaceContext context) {
+    public<T extends Enum<T> & ISubEnum> BlockState getStateForPlacement(T element, BlockPlaceContext context) {
         return this.stateDefinition.any();
     }
 
     @Override
-    public <T extends Enum<T> & ISubEnum> void fillItemCategory(CreativeModeTab p40569, NonNullList<ItemStack> p40570, T element) {
+    public<T extends Enum<T> & ISubEnum> void fillItemCategory(CreativeModeTab p40569, NonNullList<ItemStack> p40570,
+            T element) {
         p40570.add(new ItemStack(this.stateDefinition.any().getBlock()));
     }
 
@@ -116,7 +113,6 @@ public class BlockBasaltHeavyOre<T extends Enum<T> & ISubEnum> extends BlockCore
             this.name = this.name().toLowerCase(Locale.US);
         }
 
-
         public static Type getFromID(final int ID) {
             return values()[ID % values().length];
         }
@@ -148,7 +144,5 @@ public class BlockBasaltHeavyOre<T extends Enum<T> & ISubEnum> extends BlockCore
         public int getLight() {
             return 0;
         }
-
-
     }
 }

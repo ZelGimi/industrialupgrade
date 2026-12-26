@@ -6,23 +6,21 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 
 public class PacketSoundPlayer implements IPacket {
-
     public PacketSoundPlayer(String name, Player player) {
         final CustomPacketBuffer buffer = new CustomPacketBuffer();
         buffer.writeByte(this.getId());
         buffer.writeString(name);
-        IUCore.network.getServer().sendPacket(buffer, (ServerPlayer) player);
+        IUCore.network.getServer().sendPacket(buffer,(ServerPlayer) player);
     }
 
     public PacketSoundPlayer(EnumSound name, Player player) {
         final CustomPacketBuffer buffer = new CustomPacketBuffer();
         buffer.writeByte(this.getId());
         buffer.writeString(name.getNameSounds());
-        IUCore.network.getServer().sendPacket(buffer, (ServerPlayer) player);
+        IUCore.network.getServer().sendPacket(buffer,(ServerPlayer) player);
     }
 
     public PacketSoundPlayer() {
-
     }
 
     @Override
@@ -39,5 +37,4 @@ public class PacketSoundPlayer implements IPacket {
     public EnumTypePacket getPacketType() {
         return EnumTypePacket.SERVER;
     }
-
 }

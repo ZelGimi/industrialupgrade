@@ -9,16 +9,7 @@ import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.FormattedCharSequence;
 
-/**
- * Small compatibility layer for Minecraft Forge 1.19.2.
- * <p>
- * The original intro UI was written against the newer GuiGraphics API.
- * Minecraft 1.19.2 still renders screens with PoseStack, so this wrapper
- * exposes only the methods used by the intro screens without changing the
- * rest of the UI architecture.
- */
 public final class IntroGuiGraphics {
-
     private final PoseStack poseStack;
 
     public IntroGuiGraphics(PoseStack poseStack) {
@@ -63,7 +54,6 @@ public final class IntroGuiGraphics {
         GuiComponent.blit(poseStack, x, y, 0, uOffset, vOffset, width, height, textureWidth, textureHeight);
     }
 
-
     public void enableScissor(int x, int y, int endX, int endY) {
         Minecraft minecraft = Minecraft.getInstance();
         double scale = minecraft.getWindow().getGuiScale();
@@ -71,8 +61,8 @@ public final class IntroGuiGraphics {
 
         int scissorX = (int) Math.floor(x * scale);
         int scissorY = (int) Math.floor(framebufferHeight - endY * scale);
-        int scissorW = Math.max(0, (int) Math.ceil((endX - x) * scale));
-        int scissorH = Math.max(0, (int) Math.ceil((endY - y) * scale));
+        int scissorW = Math.max(0,(int) Math.ceil((endX - x) * scale));
+        int scissorH = Math.max(0,(int) Math.ceil((endY - y) * scale));
 
         RenderSystem.enableScissor(scissorX, scissorY, scissorW, scissorH);
     }

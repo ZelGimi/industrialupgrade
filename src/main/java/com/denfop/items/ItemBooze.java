@@ -33,7 +33,6 @@ import javax.annotation.Nullable;
 import java.util.List;
 
 public class ItemBooze extends Item implements IProperties {
-
     public int[] baseDuration = new int[]{300, 900, 1200, 1600, 2000, 2400};
     public float[] baseIntensity = new float[]{0.4F, 0.75F, 1.0F, 1.5F, 2.0F};
     private String nameItem;
@@ -42,7 +41,6 @@ public class ItemBooze extends Item implements IProperties {
         super(new Properties().stacksTo(1).setNoRepair().tab(IUCore.ItemTab));
         IUCore.proxy.addProperties(this);
     }
-
 
     @Override
     public void fillItemCategory(@Nonnull CreativeModeTab tab, @Nonnull NonNullList<ItemStack> items) {
@@ -56,10 +54,10 @@ public class ItemBooze extends Item implements IProperties {
                         CompoundTag nbt = stack.getOrCreateTag();
 
                         nbt.putBoolean("beer", true);
-                        nbt.putByte("waterVariety", (byte) waterVariety.ordinal());
-                        nbt.putByte("timeVariety", (byte) timeVariety.ordinal());
-                        nbt.putByte("beerVariety", (byte) beerVariety.ordinal());
-                        nbt.putByte("amount", (byte) 5);
+                        nbt.putByte("waterVariety",(byte) waterVariety.ordinal());
+                        nbt.putByte("timeVariety",(byte) timeVariety.ordinal());
+                        nbt.putByte("beerVariety",(byte) beerVariety.ordinal());
+                        nbt.putByte("amount",(byte) 5);
 
                         items.add(stack);
                     }
@@ -119,7 +117,7 @@ public class ItemBooze extends Item implements IProperties {
                 ((Player) living).getFoodData().eat(5 - level, solidRatio * 0.15F);
             }
 
-            int max = (int) (intensity * level * 0.5F);
+            int max = (int)(intensity * level * 0.5F);
             MobEffectInstance slow = living.getEffect(MobEffects.DIG_SLOWDOWN);
             level = -1;
 
@@ -127,7 +125,7 @@ public class ItemBooze extends Item implements IProperties {
                 level = slow.getAmplifier();
             }
 
-            nbtTagCompound.putByte("amount", (byte) (nbtTagCompound.getByte("amount") - 1));
+            nbtTagCompound.putByte("amount",(byte)(nbtTagCompound.getByte("amount") - 1));
             this.amplifyEffect(living, MobEffects.DIG_SLOWDOWN, max, intensity, duration);
 
             if (level > -1) {
@@ -161,7 +159,7 @@ public class ItemBooze extends Item implements IProperties {
             living.addEffect(new MobEffectInstance(effect, duration, 0));
         } else {
             int currentDuration = eff.getDuration();
-            int maxNewDuration = (int) ((duration * (1.0F + intensity * 2.0F) - currentDuration) / 2);
+            int maxNewDuration = (int)((duration * (1.0F + intensity * 2.0F) - currentDuration) / 2);
 
             if (maxNewDuration < 0) {
                 maxNewDuration = 0;
@@ -286,7 +284,8 @@ public class ItemBooze extends Item implements IProperties {
         return slow == null ? -1 : slow.getAmplifier();
     }
 
-    private MobEffectInstance predictAmplifiedEffect(@Nullable LivingEntity living, MobEffect effect, int max, float intensity, int duration) {
+    private MobEffectInstance predictAmplifiedEffect(@Nullable LivingEntity living, MobEffect effect, int max,
+            float intensity, int duration) {
         MobEffectInstance eff = living == null ? null : living.getEffect(effect);
 
         if (eff == null) {
@@ -294,7 +293,7 @@ public class ItemBooze extends Item implements IProperties {
         } else {
             int currentDuration = eff.getDuration();
             int extraDuration = duration;
-            int maxNewDuration = (int) ((duration * (1.0F + intensity * 2.0F) - currentDuration) / 2);
+            int maxNewDuration = (int)((duration * (1.0F + intensity * 2.0F) - currentDuration) / 2);
 
             if (maxNewDuration < 0) {
                 maxNewDuration = 0;
@@ -437,18 +436,23 @@ public class ItemBooze extends Item implements IProperties {
 
         int duration = this.baseDuration[waterVariety.ordinal()];
         float intensity = this.baseIntensity[timeVariety.ordinal()];
-        int max = (int) (intensity * beerVariety.ordinal() * 0.5F);
+        int max = (int)(intensity * beerVariety.ordinal() * 0.5F);
 
-        addPredictedEffectLine(tooltip, predictAmplifiedEffect(viewer, MobEffects.DIG_SLOWDOWN, max, intensity, duration));
+        addPredictedEffectLine(tooltip, predictAmplifiedEffect(viewer, MobEffects.DIG_SLOWDOWN, max, intensity,
+                duration));
 
         if (currentStage > -1) {
-            addPredictedEffectLine(tooltip, predictAmplifiedEffect(viewer, MobEffects.DAMAGE_BOOST, max, intensity, duration));
+            addPredictedEffectLine(tooltip, predictAmplifiedEffect(viewer, MobEffects.DAMAGE_BOOST, max, intensity,
+                    duration));
             if (currentStage > 0) {
-                addPredictedEffectLine(tooltip, predictAmplifiedEffect(viewer, MobEffects.MOVEMENT_SLOWDOWN, max / 2, intensity, duration));
+                addPredictedEffectLine(tooltip, predictAmplifiedEffect(viewer, MobEffects.MOVEMENT_SLOWDOWN,
+                        max / 2, intensity, duration));
                 if (currentStage > 1) {
-                    addPredictedEffectLine(tooltip, predictAmplifiedEffect(viewer, MobEffects.DAMAGE_RESISTANCE, max - 1, intensity, duration));
+                    addPredictedEffectLine(tooltip, predictAmplifiedEffect(viewer, MobEffects.DAMAGE_RESISTANCE,
+                            max - 1, intensity, duration));
                     if (currentStage > 2) {
-                        addPredictedEffectLine(tooltip, predictAmplifiedEffect(viewer, MobEffects.CONFUSION, 0, intensity, duration));
+                        addPredictedEffectLine(tooltip, predictAmplifiedEffect(viewer, MobEffects.CONFUSION,
+                                0, intensity, duration));
                         if (currentStage > 3) {
                             tooltip.add(Component.translatable(
                                     "iu.beer.effects.line_instant_random",
@@ -465,7 +469,8 @@ public class ItemBooze extends Item implements IProperties {
         }
     }
 
-    private void addRepeatedDrinkDescription(List<Component> tooltip, EnumWaterVariety waterVariety, EnumTimeVariety timeVariety, EnumBeerVariety beerVariety) {
+    private void addRepeatedDrinkDescription(List<Component> tooltip, EnumWaterVariety waterVariety, EnumTimeVariety timeVariety,
+            EnumBeerVariety beerVariety) {
         if (timeVariety == EnumTimeVariety.BLACK_STUFF
                 || waterVariety == EnumWaterVariety.BLACK_STUFF
                 || beerVariety == EnumBeerVariety.BLACKSTUFF) {
@@ -474,12 +479,18 @@ public class ItemBooze extends Item implements IProperties {
 
         tooltip.add(Component.literal(""));
         tooltip.add(Component.translatable("iu.beer.repeat.info").withStyle(ChatFormatting.GOLD));
-        tooltip.add(Component.translatable("iu.beer.repeat.base", MobEffects.DIG_SLOWDOWN.getDisplayName()).withStyle(ChatFormatting.DARK_GRAY));
-        tooltip.add(Component.translatable("iu.beer.repeat.2", MobEffects.DAMAGE_BOOST.getDisplayName()).withStyle(ChatFormatting.DARK_GRAY));
-        tooltip.add(Component.translatable("iu.beer.repeat.3", MobEffects.MOVEMENT_SLOWDOWN.getDisplayName()).withStyle(ChatFormatting.DARK_GRAY));
-        tooltip.add(Component.translatable("iu.beer.repeat.4", MobEffects.DAMAGE_RESISTANCE.getDisplayName()).withStyle(ChatFormatting.DARK_GRAY));
-        tooltip.add(Component.translatable("iu.beer.repeat.5", MobEffects.CONFUSION.getDisplayName()).withStyle(ChatFormatting.DARK_GRAY));
-        tooltip.add(Component.translatable("iu.beer.repeat.6", MobEffects.HARM.getDisplayName()).withStyle(ChatFormatting.DARK_GRAY));
+        tooltip.add(Component.translatable("iu.beer.repeat.base", MobEffects.DIG_SLOWDOWN.getDisplayName()).withStyle(ChatFormatting
+                .DARK_GRAY));
+        tooltip.add(Component.translatable("iu.beer.repeat.2", MobEffects.DAMAGE_BOOST.getDisplayName()).withStyle(ChatFormatting
+                .DARK_GRAY));
+        tooltip.add(Component.translatable("iu.beer.repeat.3", MobEffects.MOVEMENT_SLOWDOWN.getDisplayName()).withStyle(ChatFormatting
+                .DARK_GRAY));
+        tooltip.add(Component.translatable("iu.beer.repeat.4", MobEffects.DAMAGE_RESISTANCE.getDisplayName()).withStyle(ChatFormatting
+                .DARK_GRAY));
+        tooltip.add(Component.translatable("iu.beer.repeat.5", MobEffects.CONFUSION.getDisplayName()).withStyle(ChatFormatting
+                .DARK_GRAY));
+        tooltip.add(Component.translatable("iu.beer.repeat.6", MobEffects.HARM.getDisplayName()).withStyle(ChatFormatting
+                .DARK_GRAY));
         tooltip.add(Component.translatable("iu.beer.repeat.extra").withStyle(ChatFormatting.GRAY));
     }
 
@@ -500,10 +511,13 @@ public class ItemBooze extends Item implements IProperties {
 
             tooltip.add(Component.literal(Localization.translate("iu.beer.recipe.info")));
             tooltip.add(Component.literal(Localization.translate("iu.beer.recipe")));
-            tooltip.add(Component.literal(Localization.translate("iu.beer.recipe1") + " " + beerVariety.getRatioOfComponents().get(0).getB()));
-            tooltip.add(Component.literal(Localization.translate("iu.beer.recipe2") + " " + beerVariety.getRatioOfComponents().get(0).getA()));
+            tooltip.add(Component.literal(Localization.translate("iu.beer.recipe1") + " " + beerVariety.getRatioOfComponents()
+                    .get(0).getB()));
+            tooltip.add(Component.literal(Localization.translate("iu.beer.recipe2") + " " + beerVariety.getRatioOfComponents()
+                    .get(0).getA()));
             tooltip.add(Component.literal(Localization.translate("iu.beer.recipe3") + " " + waterVariety.getAmount().get(0)));
-            tooltip.add(Component.literal(Localization.translate("iu.beer.recipe4") + " " + new Timer((int) (timeVariety.getTime() * 60 * 60)).getDisplay()));
+            tooltip.add(Component.literal(Localization.translate("iu.beer.recipe4") + " " + new Timer((int)(timeVariety
+                    .getTime() * 60 * 60)).getDisplay()));
             tooltip.add(Component.translatable(
                     "iu.beer.recipe5_format",
                     getLocalizedWater(waterVariety),
@@ -525,7 +539,8 @@ public class ItemBooze extends Item implements IProperties {
     public Component getName(ItemStack stack) {
         CompoundTag nbtTagCompound = stack.getTag();
         if (nbtTagCompound == null || !nbtTagCompound.contains("beer")) {
-            return Component.literal(Localization.translate(this.getDescriptionId(stack).replace("item.", "iu.") + ".name"));
+            return Component.literal(Localization.translate(this.getDescriptionId(stack).replace("item.", "iu.")
+                    + ".name"));
         } else {
             EnumWaterVariety waterVariety = EnumWaterVariety.values()[nbtTagCompound.getByte("waterVariety")];
             EnumTimeVariety timeVariety = EnumTimeVariety.values()[nbtTagCompound.getByte("timeVariety")];
@@ -552,7 +567,8 @@ public class ItemBooze extends Item implements IProperties {
 
     @OnlyIn(Dist.CLIENT)
     @Override
-    public float getItemProperty(ItemStack itemStack, ClientLevel level, LivingEntity entity, int p174679, String property) {
+    public float getItemProperty(ItemStack itemStack, ClientLevel level, LivingEntity entity, int p174679,
+            String property) {
         final CompoundTag nbt = ModUtils.nbt(itemStack);
         boolean hasKey = nbt.contains("beer");
         if (!hasKey) {

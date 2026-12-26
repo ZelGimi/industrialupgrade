@@ -1,0 +1,20 @@
+{
+  "type": "industrialupgrade:compressor",
+  "inputs": [
+    {
+      "type": "tag",
+      "amount": 9,
+      "id": "forge:verysmalldust/titanium",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "forge:smalldust/titanium",
+      "toFluidRecipe": false
+    }
+  ]
+}

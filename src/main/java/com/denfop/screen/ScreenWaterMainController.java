@@ -25,7 +25,6 @@ import java.util.Iterator;
 import java.util.List;
 
 public class ScreenWaterMainController<T extends ContainerMenuWaterMainController> extends ScreenMain<ContainerMenuWaterMainController> {
-
     private boolean visible;
     private boolean visible1;
     private boolean visible2;
@@ -42,48 +41,48 @@ public class ScreenWaterMainController<T extends ContainerMenuWaterMainControlle
                     @Override
                     public String getText() {
                         return "+1";
-                    }
-                })
+            }
+        })
         ));
         this.addComponent(new ScreenWidget(this, 172, 117, 170 - 149, 138 - 117,
                 new WidgetDefault<>(new ComponentButton(this.container.base, 2) {
                     @Override
                     public String getText() {
                         return "-1";
-                    }
-                })
+            }
+        })
         ));
         this.addComponent(new ScreenWidget(this, 163, 41, 182 - 163, 60 - 41,
                 new WidgetDefault<>(new ComponentButton(this.container.base, -1) {
                     @Override
                     public String getText() {
                         return Localization.translate("iu.reactor_heat");
-                    }
-                })
+            }
+        })
         ));
         this.addComponent(new ScreenWidget(this, 163, 63, 182 - 163, 60 - 41,
                 new WidgetDefault<>(new ComponentButton(this.container.base, -2) {
                     @Override
                     public String getText() {
                         return Localization.translate("iu.reactor_stable");
-                    }
-                })
+            }
+        })
         ));
         this.componentList.add(new ScreenWidget(this, 160, 12, 186 - 160, 38 - 12,
                 new WidgetDefault<>(new ComponentButton(this.container.base, 0, "") {
                     @Override
                     public String getText() {
-                        return ((BlockEntityMainController) this.getEntityBlock()).work ? Localization.translate("turn_off") :
+                        return ((BlockEntityMainController) this.getEntityBlock()).work ? Localization.translate("turn_off")
+                        :
                                 Localization.translate("turn_on");
-                    }
+            }
 
                     @Override
                     public boolean active() {
                         return !((BlockEntityMainController) this.getEntityBlock()).work;
-                    }
-                })
+            }
+        })
         ));
-
     }
 
     @Override
@@ -136,7 +135,8 @@ public class ScreenWaterMainController<T extends ContainerMenuWaterMainControlle
 
         if (this.container.base.typeWork == EnumTypeWork.LEVEL_INCREASE) {
             new TooltipWidget(this, 201, 10, 15, 76)
-                    .withTooltip(Localization.translate("iu.reactor_info.energy") + ": " + ModUtils.getString(this.container.base.energy.getEnergy()) +
+                    .withTooltip(Localization.translate("iu.reactor_info.energy") + ": " + ModUtils.getString(this.container
+                    .base.energy.getEnergy()) +
                             "/" + ModUtils.getString(this.container.base.energy.getCapacity()))
                     .drawForeground(poseStack, par1, par2);
         } else {
@@ -148,7 +148,8 @@ public class ScreenWaterMainController<T extends ContainerMenuWaterMainControlle
                     );
         }
         new TooltipWidget(this, 26, 143, 120, 18)
-                .withTooltip(Localization.translate("iu.reactor_info.heat") + ": " + ModUtils.getString(this.container.base.getHeat()) +
+                .withTooltip(Localization.translate("iu.reactor_info.heat") + ": " + ModUtils.getString(this.container.base
+                .getHeat()) +
                         "/" + ModUtils.getString(this.container.base.getMaxHeat()) + "°C" + "\n" + Localization.translate(
                         "iu.reactor_info.stable_heat") + ": " + this.container.base.getStableMaxHeat() + "°C")
                 .drawForeground(
@@ -187,11 +188,13 @@ public class ScreenWaterMainController<T extends ContainerMenuWaterMainControlle
                                 if (slot instanceof SlotInvSlot) {
                                     SlotInvSlot slotInvSlot = (SlotInvSlot) slot;
                                     if (slotInvSlot.inventory == this.container.base.reactorsElements) {
-                                        if (slotInvSlot.index == component.getY() * this.container.base.getWidth() + component.getX()) {
+                                        if (slotInvSlot.index == component.getY() * this.container.base.getWidth()
+                                                + component.getX()) {
                                             if (this.container.base.heat_sensor) {
                                                 PoseStack pose = poseStack;
                                                 pose.pushPose();
-                                                pose.translate(slotInvSlot.x + 22 / 2 - getStringWidth(String.valueOf((int) component.getHeat())) / 2, slotInvSlot.y + 5, 0);
+                                                pose.translate(slotInvSlot.x + 22 / 2 - getStringWidth(String.valueOf((int) component
+                                                        .getHeat())) / 2, slotInvSlot.y + 5, 0);
                                                 pose.scale(0.75f, 0.75f, 1f);
                                                 drawString(poseStack,
                                                         String.valueOf((int) component.getHeat()),
@@ -208,7 +211,9 @@ public class ScreenWaterMainController<T extends ContainerMenuWaterMainControlle
                                                     .getType() != EnumTypeComponent.ROD) {
                                                 PoseStack pose = poseStack;
                                                 pose.pushPose();
-                                                pose.translate(slotInvSlot.x + 22 / 2 - getStringWidth(String.valueOf(-1 * component.getDamage())) / 2, slotInvSlot.y + 5, 0);
+                                                pose.translate(slotInvSlot.x + 22 / 2 - getStringWidth(String.valueOf(
+                                                        -1 * component.getDamage())) / 2, slotInvSlot.y + 5,
+                                                        0);
                                                 pose.scale(0.75f, 0.75f, 1f);
                                                 drawString(poseStack,
                                                         String.valueOf(-1 * component.getDamage()),
@@ -219,7 +224,6 @@ public class ScreenWaterMainController<T extends ContainerMenuWaterMainControlle
                                                         )
                                                 );
                                                 pose.popPose();
-
                                             }
                                         }
                                     }
@@ -232,9 +236,9 @@ public class ScreenWaterMainController<T extends ContainerMenuWaterMainControlle
         }
     }
 
-
     @Override
-    protected void drawGuiContainerBackgroundLayer(PoseStack poseStack, final float partialTicks, final int mouseX, final int mouseY) {
+    protected void drawGuiContainerBackgroundLayer(PoseStack poseStack, final float partialTicks, final int mouseX,
+            final int mouseY) {
         super.drawGuiContainerBackgroundLayer(poseStack, partialTicks, mouseX, mouseY);
         this.bindTexture();
         if (this.container.base.work) {
@@ -308,18 +312,16 @@ public class ScreenWaterMainController<T extends ContainerMenuWaterMainControlle
         if (this.container.base.typeWork == EnumTypeWork.LEVEL_INCREASE) {
             double bar = this.container.base.energy.getFillRatio();
             bar = Math.min(1, bar);
-            drawTexturedModalRect(poseStack, this.guiLeft + 204, (int) (this.guiTop + 84 - (bar * 70))
-                    , 228, (int) (72 - (bar * 70)), 9, (int) (bar * 70));
-
+            drawTexturedModalRect(poseStack, this.guiLeft + 204,(int)(this.guiTop + 84 - (bar * 70))
+                    , 228,(int)(72 - (bar * 70)), 9,(int)(bar * 70));
         }
         bindTexture(new ResourceLocation(Constants.MOD_ID, "textures/gui/common.png"));
         double bar = this.container.base.heat / this.container.base.getMaxHeat();
         bar = Math.min(bar, 1);
         drawTexturedModalRect(poseStack, this.guiLeft + 26, this.guiTop + 143
-                , 4, 218, (int) (bar * 120), 18);
+                , 4, 218,(int)(bar * 120), 18);
 
         bindTexture(new ResourceLocation(Constants.MOD_ID, "textures/gui/gui_progressbars.png"));
-
 
         bindTexture(new ResourceLocation("industrialupgrade", "textures/gui/infobutton.png"));
         drawTexturedModalRect(poseStack, this.guiLeft + 15, this.guiTop + 2, 0, 0, 10, 10);
@@ -333,14 +335,14 @@ public class ScreenWaterMainController<T extends ContainerMenuWaterMainControlle
         int x = i - xMin;
         int y = j - yMin;
 
-
         if (x >= 200 && x <= 217 && y >= 88 && y <= 105) {
             new PacketUpdateServerTile(this.container.base, 3);
         }
     }
 
     @Override
-    protected void drawBackgroundAndTitle(PoseStack poseStack, final float partialTicks, final int mouseX, final int mouseY) {
+    protected void drawBackgroundAndTitle(PoseStack poseStack, final float partialTicks, final int mouseX,
+            final int mouseY) {
         this.bindTexture();
         this.drawTexturedModalRect(poseStack, this.guiLeft, this.guiTop, 0, 0, this.imageWidth, this.imageHeight);
     }
@@ -356,9 +358,7 @@ public class ScreenWaterMainController<T extends ContainerMenuWaterMainControlle
                 return new ResourceLocation(Constants.MOD_ID, "textures/gui/guifluidreactor2.png");
             case 4:
                 return new ResourceLocation(Constants.MOD_ID, "textures/gui/guifluidreactor3.png");
-
         }
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guiwaterreactor5.png");
     }
-
 }

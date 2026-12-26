@@ -21,7 +21,6 @@ import java.util.Iterator;
 import java.util.List;
 
 public class ScreenSteamMultiMachine<T extends ContainerMenuSteamMultiMachine> extends ScreenMain<ContainerMenuSteamMultiMachine> {
-
     private final ContainerMenuSteamMultiMachine container;
     private final ScreenWidget process;
 
@@ -41,7 +40,7 @@ public class ScreenSteamMultiMachine<T extends ContainerMenuSteamMultiMachine> e
     }
 
     private void handleUpgradeTooltip(int mouseX, int mouseY) {
-        if (mouseX >= 3 && mouseX <= 13 && mouseY >= 3 && mouseY <= 13) {
+        if (mouseX >= 3 && mouseX < 13 && mouseY >= 3 && mouseY < 13) {
             List<String> text = new ArrayList<>();
             text.add(Localization.translate("steam_machine.info"));
             List<String> compatibleUpgrades = new ArrayList<>();
@@ -57,6 +56,21 @@ public class ScreenSteamMultiMachine<T extends ContainerMenuSteamMultiMachine> e
 
             this.drawTooltip(mouseX - 100, mouseY, text);
         }
+    }
+
+    @Override
+    protected boolean tryOpenJeiProcess(int mouseX, int mouseY) {
+        int index = 0;
+        for (Slot slot : this.container.slots) {
+            if (slot instanceof SlotInvSlot slotInv && slotInv.inventory instanceof InventorySteamMultiRecipes) {
+                this.process.setIndex(index++);
+                this.process.setX(slot.x);
+                this.process.setY(slot.y + 19);
+                if (this.process.tryOpenJei(mouseX, mouseY))
+                    return true;
+            }
+        }
+        return super.tryOpenJeiProcess(mouseX, mouseY);
     }
 
     @Override
@@ -76,14 +90,12 @@ public class ScreenSteamMultiMachine<T extends ContainerMenuSteamMultiMachine> e
                     this.process.drawForeground(poseStack, mouseX, mouseY);
                     i++;
                 }
-
             }
         }
         handleUpgradeTooltip(mouseX, mouseY);
     }
 
     protected void drawGuiContainerBackgroundLayer(PoseStack poseStack, float f, int x, int y) {
-
         super.drawGuiContainerBackgroundLayer(poseStack, f, x, y);
         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
         bindTexture(getTexture());
@@ -110,7 +122,8 @@ public class ScreenSteamMultiMachine<T extends ContainerMenuSteamMultiMachine> e
         }
         bindTexture(getTexture());
         if (!this.isBlack) {
-            this.drawXCenteredString(poseStack, 176 / 2, 6, Localization.translate(this.container.base.getName()), 4210752, false);
+            this.drawXCenteredString(poseStack, 176 / 2, 6, Localization.translate(this.container.base.getName()),
+                    4210752, false);
         } else {
             this.drawXCenteredString(poseStack,
                     176 / 2,
@@ -121,19 +134,15 @@ public class ScreenSteamMultiMachine<T extends ContainerMenuSteamMultiMachine> e
             );
         }
 
-
         for (final ScreenWidget guiElement : this.elements) {
             guiElement.drawBackground(poseStack, this.guiLeft, this.guiTop);
-
         }
 
         bindTexture(new ResourceLocation("industrialupgrade", "textures/gui/infobutton.png"));
         this.drawTexturedRect(poseStack, 3.0D, 3.0D, 10.0D, 10.0D, 0.0D, 0.0D);
     }
 
-
     public ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guisteam_machine.png");
     }
-
 }

@@ -7,7 +7,6 @@ import com.denfop.containermenu.slot.SlotInvSlot;
 import net.minecraft.world.entity.player.Player;
 
 public class ContainerMenuTripleElectricMachine extends ContainerMenuFullInv<BlockEntityTripleElectricMachine> {
-
     public ContainerMenuTripleElectricMachine(
             Player entityPlayer,
             BlockEntityTripleElectricMachine tileEntity1,
@@ -32,7 +31,6 @@ public class ContainerMenuTripleElectricMachine extends ContainerMenuFullInv<Blo
                 type.outputy
         );
     }
-
 
     public ContainerMenuTripleElectricMachine(
             Player entityPlayer,
@@ -83,6 +81,4 @@ public class ContainerMenuTripleElectricMachine extends ContainerMenuFullInv<Blo
                 0, -20, 84
         ));
     }
-
-
 }

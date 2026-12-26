@@ -1,6 +1,5 @@
 package com.denfop.integration.jei.smelterycasting;
 
-
 import com.denfop.IUItem;
 import com.denfop.api.Recipes;
 import com.denfop.api.recipe.BaseFluidMachineRecipe;
@@ -11,12 +10,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class SmelteryCastingHandler {
-
     private static final List<SmelteryCastingHandler> recipes = new ArrayList<>();
     private final ItemStack input;
     private final ItemStack output;
     private final FluidStack inputFluid;
-
 
     public SmelteryCastingHandler(ItemStack input, ItemStack output, FluidStack inputFluid) {
         this.input = input;
@@ -30,7 +27,6 @@ public class SmelteryCastingHandler {
         }
         return recipes;
     }
-
 
     public static SmelteryCastingHandler getRecipe(ItemStack is) {
         if (is == null || is.isEmpty()) {
@@ -47,7 +43,6 @@ public class SmelteryCastingHandler {
             FluidStack inputFluid = baseFluidMachineRecipe.input.getInputs().get(0);
             ItemStack output = baseFluidMachineRecipe.getOutput().items.get(0);
 
-
             addRecipe(input, output,
                     inputFluid
             );
@@ -58,12 +53,10 @@ public class SmelteryCastingHandler {
             FluidStack inputFluid = baseFluidMachineRecipe.input.getInputs().get(0);
             ItemStack output = baseFluidMachineRecipe.getOutput().items.get(0);
 
-
             addRecipe(input, output,
                     inputFluid
             );
         }
-
     }
 
     private static SmelteryCastingHandler addRecipe(ItemStack input, ItemStack output, FluidStack inputFluid) {
@@ -74,7 +67,6 @@ public class SmelteryCastingHandler {
         recipes.add(recipe);
         return recipe;
     }
-
 
     public ItemStack getInput() {
         return input;
@@ -87,6 +79,4 @@ public class SmelteryCastingHandler {
     public FluidStack getInputFluid() {
         return inputFluid;
     }
-
-
 }

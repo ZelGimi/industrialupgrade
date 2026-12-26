@@ -6,7 +6,6 @@ import org.spongepowered.asm.mixin.gen.Invoker;
 
 @Mixin(Particle.class)
 public interface ParticleInvoker {
-
     @Invoker("setAlpha")
     void invokeSetAlpha(float p_107272_);
 }

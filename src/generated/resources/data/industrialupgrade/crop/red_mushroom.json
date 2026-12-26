@@ -1,0 +1,52 @@
+{
+  "bee_combine": false,
+  "biome_groups": [
+    "biome"
+  ],
+  "chance": 4,
+  "combine": false,
+  "drops": [
+    {
+      "count": 1,
+      "item": "minecraft:red_mushroom"
+    }
+  ],
+  "growth_speed": 1.0,
+  "growth_ticks": 7000,
+  "ignore_soil": false,
+  "incompatible": [],
+  "light": 0,
+  "name": "red_mushroom",
+  "night": false,
+  "parents": [],
+  "pest_resistance": 40,
+  "planting_items": [],
+  "render": 1,
+  "seed_count": 1,
+  "soil": "mycelium",
+  "stage_count": 4,
+  "stages": [
+    {
+      "model": 1,
+      "texture": "industrialupgrade:blocks/crop/red_mushroom_0"
+    },
+    {
+      "model": 1,
+      "texture": "industrialupgrade:blocks/crop/red_mushroom_1"
+    },
+    {
+      "model": 1,
+      "texture": "industrialupgrade:blocks/crop/red_mushroom_2"
+    },
+    {
+      "model": 1,
+      "texture": "industrialupgrade:blocks/crop/red_mushroom_3"
+    }
+  ],
+  "sun": true,
+  "texture_base": "industrialupgrade:blocks/crop/red_mushroom",
+  "water_requirement": 0,
+  "weather_resistance": 2,
+  "weed_chance": 90,
+  "yield": 1
+}

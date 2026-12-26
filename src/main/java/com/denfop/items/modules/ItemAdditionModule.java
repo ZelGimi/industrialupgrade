@@ -77,7 +77,8 @@ public class ItemAdditionModule<T extends Enum<T> & ISubEnum> extends ItemMain<T
                 CompoundTag nbttagcompound = ModUtils.nbt(itemStack);
                 info.add(Component.literal(Localization.translate("iu.modules")));
                 info.add(Component.literal(Localization.translate("wirelles")));
-                info.add(Component.literal(Localization.translate("iu.World") + ": " + new ResourceLocation(nbttagcompound.getString("World")).getPath()));
+                info.add(Component.literal(Localization.translate("iu.World") + ": " + new ResourceLocation(nbttagcompound
+                        .getString("World")).getPath()));
 
                 info.add(Component.literal(Localization.translate("iu.tier") + nbttagcompound.getInt("tier")));
                 info.add(Component.literal(Localization.translate("iu.Xcoord") + ": " + nbttagcompound.getInt("Xcoord")));
@@ -85,10 +86,8 @@ public class ItemAdditionModule<T extends Enum<T> & ISubEnum> extends ItemMain<T
                 info.add(Component.literal(Localization.translate("iu.Zcoord") + ": " + nbttagcompound.getInt("Zcoord")));
                 if (nbttagcompound.getBoolean("change")) {
                     info.add(Component.literal(Localization.translate("mode.storage")));
-
                 } else {
                     info.add(Component.literal(Localization.translate("mode.panel")));
-
                 }
         }
     }
@@ -100,7 +99,6 @@ public class ItemAdditionModule<T extends Enum<T> & ISubEnum> extends ItemMain<T
         BlockPos pos = context.getClickedPos();
         Direction side = context.getClickedFace();
         InteractionHand hand = context.getHand();
-
 
         if (this.getElement().getId() == 10) {
             BlockEntity be = level.getBlockEntity(pos);

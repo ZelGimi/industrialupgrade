@@ -5,7 +5,6 @@ import com.denfop.containermenu.slot.SlotInvSlot;
 import net.minecraft.world.entity.player.Player;
 
 public class ContainerMenuRocketLaunchPad extends ContainerMenuFullInv<BlockEntityRocketLaunchPad> {
-
     public ContainerMenuRocketLaunchPad(BlockEntityRocketLaunchPad tileEntityRocketLaunchPad, Player var1) {
         super(var1, tileEntityRocketLaunchPad, 222);
         for (int i = 0; i < 27; i++) {
@@ -16,5 +15,4 @@ public class ContainerMenuRocketLaunchPad extends ContainerMenuFullInv<BlockEnti
         }
         this.addSlotToContainer(new SlotInvSlot(tileEntityRocketLaunchPad.roverSlot, 0, 80, 24));
     }
-
 }

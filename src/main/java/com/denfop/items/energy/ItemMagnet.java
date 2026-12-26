@@ -55,7 +55,6 @@ public class ItemMagnet extends BaseEnergyItem implements IItemStackInventory, I
 
     @Override
     public void updateField(final String name, final CustomPacketBuffer buffer, final ItemStack stack) {
-
     }
 
     protected String getOrCreateDescriptionId() {
@@ -101,17 +100,20 @@ public class ItemMagnet extends BaseEnergyItem implements IItemStackInventory, I
         if (mode != 0) {
             int radius1 = (UpgradeSystem.system.hasModules(EnumInfoUpgradeModules.SIZE, itemStack) ?
                     UpgradeSystem.system.getModules(EnumInfoUpgradeModules.SIZE, itemStack).number : 0);
-            double energy = 1 - (UpgradeSystem.system.hasModules(EnumInfoUpgradeModules.ENERGY, itemStack) ?
-                    UpgradeSystem.system.getModules(EnumInfoUpgradeModules.ENERGY, itemStack).number * 0.25 : 0);
+            double energy = 1 - (UpgradeSystem.system.hasModules(EnumInfoUpgradeModules.ENERGY, itemStack)
+                    ?
+                    UpgradeSystem.system.getModules(EnumInfoUpgradeModules.ENERGY, itemStack).number * 0.25
+                    : 0);
 
             int radius = this.radius + radius1;
             AABB axisalignedbb = new AABB(player.getX() - radius, player.getY() - radius,
-                    player.getZ() - radius, player.getX() + radius, p_77663_3_.getY() + radius, p_77663_3_.getZ() + radius
+                    player.getZ() - radius, player.getX() + radius, p_77663_3_.getY() + radius, p_77663_3_.getZ()
+                    + radius
             );
 
             LevelEntityGetter<Entity> list1 = ((LevelInvoker) p_77663_2_).getGetEntities();
             List<Entity> list = Lists.newArrayList();
-            list1.get(axisalignedbb, (p_151522_) -> {
+            list1.get(axisalignedbb,(p_151522_) -> {
                 if (p_151522_ instanceof ItemEntity) {
                     list.add(p_151522_);
                 }
@@ -125,26 +127,26 @@ public class ItemMagnet extends BaseEnergyItem implements IItemStackInventory, I
                             ((ItemEntity) entityinlist).getItem(), inventory
                     )) {
                         if (mode == 1) {
-
-                            item.absMoveTo(p_77663_3_.position().x, p_77663_3_.position().y, p_77663_3_.position().z, 0.0F, 0.0F);
+                            item.absMoveTo(p_77663_3_.position().x, p_77663_3_.position().y, p_77663_3_.position().z,
+                                    0.0F, 0.0F);
                             if (!player.getLevel().isClientSide) {
                                 ((ServerPlayer) player).connection.send(new ClientboundTeleportEntityPacket(item));
-
                             }
                             item.setPickUpDelay(0);
                             ElectricItem.manager.use(itemStack, 200 * energy, player);
                         } else if (mode == 2) {
-                            boolean xcoord = item.position().x + 2 >= p_77663_3_.position().x && item.position().x - 2 <= p_77663_3_.position().x;
-                            boolean zcoord = item.position().z + 2 >= p_77663_3_.position().z && item.position().z - 2 <= p_77663_3_.position().z;
+                            boolean xcoord = item.position().x + 2 >= p_77663_3_.position().x && item.position().x
+                                    - 2 <= p_77663_3_.position().x;
+                            boolean zcoord = item.position().z + 2 >= p_77663_3_.position().z && item.position().z
+                                    - 2 <= p_77663_3_.position().z;
 
                             if (!xcoord && !zcoord) {
-                                item.absMoveTo(p_77663_3_.position().x, p_77663_3_.position().y - 1, p_77663_3_.position().z);
+                                item.absMoveTo(p_77663_3_.position().x, p_77663_3_.position().y - 1, p_77663_3_.position()
+                                        .z);
                                 item.setPickUpDelay(10);
                             }
-
                         }
                     }
-
                 }
             }
         }
@@ -188,9 +190,7 @@ public class ItemMagnet extends BaseEnergyItem implements IItemStackInventory, I
 
     @Override
     public InteractionResultHolder<ItemStack> use(Level p_41432_, Player player, InteractionHand hand) {
-
         if (IUCore.keyboard.isChangeKeyDown(player) && !p_41432_.isClientSide) {
-
             int mode = ModUtils.NBTGetInteger(player.getItemInHand(hand), "mode");
             mode++;
             if (mode > 2 || mode < 0) {
@@ -204,7 +204,6 @@ public class ItemMagnet extends BaseEnergyItem implements IItemStackInventory, I
                             + Localization.translate("message.magnet.mode." + mode)
             );
 
-
             return new InteractionResultHolder<>(InteractionResult.SUCCESS, player.getItemInHand(hand));
         } else {
             if (!p_41432_.isClientSide) {
@@ -215,8 +214,8 @@ public class ItemMagnet extends BaseEnergyItem implements IItemStackInventory, I
                 growingBuffer.writeByte(1);
 
                 growingBuffer.flip();
-                NetworkHooks.openScreen((ServerPlayer) player, getInventory(player, player.getItemInHand(hand)), buf -> buf.writeBytes(growingBuffer));
-
+                NetworkHooks.openScreen((ServerPlayer) player, getInventory(player, player.getItemInHand(hand)),
+                        buf -> buf.writeBytes(growingBuffer));
 
                 return InteractionResultHolder.success(player.getItemInHand(hand));
             }
@@ -260,15 +259,19 @@ public class ItemMagnet extends BaseEnergyItem implements IItemStackInventory, I
         int radius1 = (UpgradeSystem.system.hasModules(EnumInfoUpgradeModules.SIZE, p_41421_) ?
                 UpgradeSystem.system.getModules(EnumInfoUpgradeModules.SIZE, p_41421_).number : 0);
 
-        p_41423_.add(Component.literal(Localization.translate("iu.magnet.info") + (radius + radius1) + "x" + (radius + radius1)));
+        p_41423_.add(Component.literal(Localization.translate("iu.magnet.info") + (radius + radius1)));
 
         if (!KeyboardIU.isKeyDown(InputConstants.KEY_LSHIFT)) {
             p_41423_.add(Component.literal(Localization.translate("press.lshift")));
         }
         if (KeyboardIU.isKeyDown(InputConstants.KEY_LSHIFT)) {
+            p_41423_.add(Component.literal(Localization.translate("iu.magnet.mode.info.0")));
+            p_41423_.add(Component.literal(Localization.translate("iu.magnet.mode.info.1")));
+            p_41423_.add(Component.literal(Localization.translate("iu.magnet.mode.info.2")));
+            p_41423_.add(Component.literal(Localization.translate("iu.magnet.mode.info.2energy")));
+            p_41423_.add(Component.literal(Localization.translate("iu.magnet.filter.info")));
             p_41423_.add(Component.literal(Localization.translate("iu.changemode_key") + Localization.translate(
-                    "iu.changemode_rcm1") + " + " + com.denfop.utils.ModUtils.cleanComponentString(KeyboardClient.changemode.getKey().getDisplayName().getString())));
-
+                    "iu.changemode_rcm1") + " + " + KeyboardClient.changemode.getKey().getDisplayName().getString()));
         }
         super.appendHoverText(p_41421_, p_41422_, p_41423_, p_41424_);
     }
@@ -282,7 +285,6 @@ public class ItemMagnet extends BaseEnergyItem implements IItemStackInventory, I
     public boolean isEnchantable(ItemStack p_41456_) {
         return false;
     }
-
 
     @Override
     public List<EnumInfoUpgradeModules> getUpgradeModules() {

@@ -11,7 +11,6 @@ import java.util.Locale;
 public class ItemCrushed<T extends Enum<T> & ISubEnum> extends ItemMain<T> implements IItemTag {
     public ItemCrushed(T element) {
         super(new Item.Properties().tab(IUCore.RecourseTab), element);
-
     }
 
     @Override
@@ -29,12 +28,9 @@ public class ItemCrushed<T extends Enum<T> & ISubEnum> extends ItemMain<T> imple
             case 2:
                 name = "vanadium";
                 break;
-
-
         }
         return new String[]{"forge:crushed/" + name, "forge:crushed"};
     }
-
 
     public enum Types implements ISubEnum {
         mikhail(0),

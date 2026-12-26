@@ -39,7 +39,6 @@ import java.io.IOException;
 import java.util.*;
 
 public class BlockEntityDryer extends BlockEntityInventory implements BlockEntityUpgrade, IHasRecipe {
-
     public final FluidHandlerRecipe fluid_handler;
     public final Fluids.InternalFluidTank fluidTank1;
     public InventoryOutput outputSlot;
@@ -61,7 +60,6 @@ public class BlockEntityDryer extends BlockEntityInventory implements BlockEntit
         this.fluidTank1.setAcceptedFluids(Fluids.fluidPredicate(this.fluid_handler.getFluids(0)));
 
         Recipes.recipes.getRecipeFluid().addInitRecipes(this);
-
     }
 
     public static int applyModifier(int base, int extra, double multiplier) {
@@ -71,7 +69,6 @@ public class BlockEntityDryer extends BlockEntityInventory implements BlockEntit
 
     public List<AABB> getAabbs(boolean forCollision) {
         return Collections.singletonList(new AABB(0.0D, 0.0D, 0.0D, 1.0D, 1.6D, 1.0D));
-
     }
 
     @Override
@@ -104,13 +101,11 @@ public class BlockEntityDryer extends BlockEntityInventory implements BlockEntit
                 null,
                 new ItemStack(IUItem.plant_mixture.getItem())
         )));
-
     }
 
     public void readFromNBT(CompoundTag nbttagcompound) {
         super.readFromNBT(nbttagcompound);
         this.progress = nbttagcompound.getShort("progress");
-
     }
 
     public CompoundTag writeToNBT(CompoundTag nbttagcompound) {
@@ -154,9 +149,8 @@ public class BlockEntityDryer extends BlockEntityInventory implements BlockEntit
                 ).orElse((IFluidHandlerItem) player
                         .getItemInHand(hand).getItem().initCapabilities(player
                                 .getItemInHand(hand), player
-                                .getItemInHand(hand).getTag())) != null && this.fluidTank1.getFluidAmount() + 1000 <= this.fluidTank1.getCapacity()) {
-
-
+                                .getItemInHand(hand).getTag())) != null && this.fluidTank1.getFluidAmount()
+                + 1000 <= this.fluidTank1.getCapacity()) {
             ModUtils.interactWithFluidHandler(player, hand,
                     this.getComp(Fluids.class).getCapability(ForgeCapabilities.FLUID_HANDLER, side)
             );
@@ -180,7 +174,7 @@ public class BlockEntityDryer extends BlockEntityInventory implements BlockEntit
     public void readPacket(final CustomPacketBuffer customPacketBuffer) {
         super.readPacket(customPacketBuffer);
         try {
-            outputSlot.readFromNbt(((Inventory) (DecoderHandler.decode(customPacketBuffer))).writeToNbt(new CompoundTag()));
+            outputSlot.readFromNbt(((Inventory)(DecoderHandler.decode(customPacketBuffer))).writeToNbt(new CompoundTag()));
             FluidTank fluidTank1 = (FluidTank) DecoderHandler.decode(customPacketBuffer);
             if (fluidTank1 != null) {
                 this.fluidTank1.readFromNBT(fluidTank1.writeToNBT(new CompoundTag()));
@@ -192,7 +186,6 @@ public class BlockEntityDryer extends BlockEntityInventory implements BlockEntit
 
     public void onUnloaded() {
         super.onUnloaded();
-
     }
 
     public void updateEntityServer() {
@@ -206,16 +199,15 @@ public class BlockEntityDryer extends BlockEntityInventory implements BlockEntit
             }
         }
 
-
         if (this.fluid_handler.output() != null && this.outputSlot.canAdd(this.fluid_handler
                 .output()
                 .getOutput().items) && this.fluid_handler.canOperate()) {
-
             if (!this.getActive()) {
                 setActive(true);
             }
 
-            this.progress = (short) (this.progress + 1 + (data.getOrDefault(getComponentPrivate().getPlayersUUID().get(0), 0.0) / 20));
+            this.progress = (short)(this.progress + 1 + (data.getOrDefault(getComponentPrivate().getPlayersUUID().get(0),
+                    0.0) / 20));
             double k = this.progress;
 
             if (this.progress >= 100) {
@@ -226,8 +218,6 @@ public class BlockEntityDryer extends BlockEntityInventory implements BlockEntit
                 this.progress = 0;
             }
         } else {
-
-
             if (this.fluid_handler.output() == null) {
                 this.progress = 0;
             }
@@ -263,7 +253,7 @@ public class BlockEntityDryer extends BlockEntityInventory implements BlockEntit
         super.updateField(name, is);
         if (name.equals("slot")) {
             try {
-                outputSlot.readFromNbt(((Inventory) (DecoderHandler.decode(is))).writeToNbt(new CompoundTag()));
+                outputSlot.readFromNbt(((Inventory)(DecoderHandler.decode(is))).writeToNbt(new CompoundTag()));
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
@@ -286,7 +276,6 @@ public class BlockEntityDryer extends BlockEntityInventory implements BlockEntit
         }
     }
 
-
     public void operate() {
         for (int i = 0; i < 1; i++) {
             operateOnce();
@@ -305,7 +294,6 @@ public class BlockEntityDryer extends BlockEntityInventory implements BlockEntit
         new PacketUpdateFieldTile(this, "fluidtank", fluidTank1);
     }
 
-
     public MultiBlockEntity getTeBlock() {
         return BlockDryerEntity.dryer;
     }
@@ -314,7 +302,6 @@ public class BlockEntityDryer extends BlockEntityInventory implements BlockEntit
         return IUItem.dryer.getBlock();
     }
 
-
     public Set<EnumBlockEntityUpgrade> getUpgradableProperties() {
         return EnumSet.of(EnumBlockEntityUpgrade.Processing, EnumBlockEntityUpgrade.Transformer,
                 EnumBlockEntityUpgrade.EnergyStorage, EnumBlockEntityUpgrade.FluidExtract,
@@ -322,5 +309,8 @@ public class BlockEntityDryer extends BlockEntityInventory implements BlockEntit
         );
     }
 
-
+    @Override
+    public net.minecraft.world.phys.AABB getRenderBoundingBox() {
+        return new net.minecraft.world.phys.AABB(getBlockPos()).inflate(1.0, 2.0, 1.0);
+    }
 }

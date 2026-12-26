@@ -1,0 +1,23 @@
+{
+  "type": "industrialupgrade:molecular",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:nuclearresource/plutonium",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:reactors/proton",
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "energy": 1.55E7
+  }
+}

@@ -14,7 +14,6 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.resources.ResourceLocation;
 
 public class ScreenEarthAnalyzer<T extends ContainerMenuEarthAnalyzer> extends ScreenMain<ContainerMenuEarthAnalyzer> {
-
     public ScreenEarthAnalyzer(ContainerMenuEarthAnalyzer guiContainer) {
         super(guiContainer);
         this.componentList.add(new ScreenWidget(this, 30, 30, EnumTypeComponent.WORK_BUTTON,
@@ -24,16 +23,15 @@ public class ScreenEarthAnalyzer<T extends ContainerMenuEarthAnalyzer> extends S
                         return ((BlockEntityEarthQuarryAnalyzer) this.getEntityBlock()).isAnalyzed() ? Localization.translate(
                                 "turn_off") :
                                 Localization.translate("turn_on");
-                    }
+            }
 
                     @Override
                     public boolean active() {
                         return !((BlockEntityEarthQuarryAnalyzer) this.getEntityBlock()).isAnalyzed();
-                    }
-                })
+            }
+        })
         ));
     }
-
 
     @Override
     protected void drawForegroundLayer(PoseStack poseStack, final int par1, final int par2) {
@@ -54,35 +52,36 @@ public class ScreenEarthAnalyzer<T extends ContainerMenuEarthAnalyzer> extends S
         poseStack.pushPose();
         poseStack.translate(10, 60, 10);
         poseStack.scale(0.75f, 0.75f, 1);
-        this.font.draw(poseStack, Localization.translate("earth_quarry.block_col") + container.base.blockCol, 0, 0,
+        this.font.draw(poseStack, Localization.translate("earth_quarry.block_col") + container.base.blockCol,
+                0, 0,
                 ModUtils.convertRGBcolorToInt(56, 56, 56)
         );
         poseStack.popPose();
         poseStack.pushPose();
         poseStack.translate(10, 70, 10);
         poseStack.scale(0.75f, 0.75f, 1);
-        this.font.draw(poseStack, Localization.translate("earth_quarry.block_ores") + container.base.blockOres, 0, 0,
+        this.font.draw(poseStack, Localization.translate("earth_quarry.block_ores") + container.base.blockOres,
+                0, 0,
                 ModUtils.convertRGBcolorToInt(56, 56, 56)
         );
         poseStack.popPose();
     }
 
     @Override
-    protected void drawGuiContainerBackgroundLayer(PoseStack poseStack, final float partialTicks, final int mouseX, final int mouseY) {
+    protected void drawGuiContainerBackgroundLayer(PoseStack poseStack, final float partialTicks, final int mouseX,
+            final int mouseY) {
         super.drawGuiContainerBackgroundLayer(poseStack, partialTicks, mouseX, mouseY);
-
     }
 
     @Override
-    protected void drawBackgroundAndTitle(PoseStack poseStack, final float partialTicks, final int mouseX, final int mouseY) {
+    protected void drawBackgroundAndTitle(PoseStack poseStack, final float partialTicks, final int mouseX,
+            final int mouseY) {
         super.drawBackgroundAndTitle(poseStack, partialTicks, mouseX, mouseY);
         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
-
     }
 
     @Override
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine.png");
     }
-
 }

@@ -4,7 +4,6 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.util.Mth;
 
 public class IntroImageBlock extends IntroMarkdownBlock {
-
     private static final int MIN_PLACEHOLDER_HEIGHT = 110;
     private static final int MIN_RENDER_HEIGHT = 80;
     private static final int MAX_RENDER_HEIGHT = 8192;
@@ -71,7 +70,8 @@ public class IntroImageBlock extends IntroMarkdownBlock {
         int textY = drawY + 10;
         int textW = Math.max(40, metrics.width() - 16);
 
-        textY += IntroDrawUtil.drawWrappedText(guiGraphics, font, status, textX, textY, textW, 0xFFFFC66D) + 6;
+        textY += IntroDrawUtil.drawWrappedText(guiGraphics, font, status, textX, textY, textW, 0xFFFFC66D)
+                + 6;
 
         if (!altText.isBlank()) {
             IntroDrawUtil.drawWrappedText(guiGraphics, font, altText, textX, textY, textW, 0xFFDDE6F4);

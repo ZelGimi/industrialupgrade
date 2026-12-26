@@ -93,7 +93,6 @@ public class ItemTagProvider extends ItemTagsProvider {
             return false;
         }
 
-
         if (actualTag.equals(requiredTag)) {
             return true;
         }
@@ -143,10 +142,14 @@ public class ItemTagProvider extends ItemTagsProvider {
         addGem("Curium", IUItem.radiationresources.getStack(2));
         addGem("Thorium", IUItem.toriy.getItem());
         addIngot("Uranium", IUItem.itemiu.getStack(2));
-        this.tag(TagKey.create(Registry.ITEM_REGISTRY, new ResourceLocation("forge:crystal/proton"))).add(IUItem.proton.getItem());
-        this.tag(TagKey.create(Registry.ITEM_REGISTRY, new ResourceLocation("forge:crystal/photon"))).add(IUItem.photoniy.getItem());
-        this.tag(TagKey.create(Registry.ITEM_REGISTRY, new ResourceLocation("forge:crystalingot/photon"))).add(IUItem.photoniy_ingot.getItem());
-        this.tag(TagKey.create(Registry.ITEM_REGISTRY, new ResourceLocation("forge:nuggets/neutron"))).add(IUItem.neutronium.getItem());
+        this.tag(TagKey.create(Registry.ITEM_REGISTRY, new ResourceLocation("forge:crystal/proton"))).add(IUItem.proton
+                .getItem());
+        this.tag(TagKey.create(Registry.ITEM_REGISTRY, new ResourceLocation("forge:crystal/photon"))).add(IUItem.photoniy
+                .getItem());
+        this.tag(TagKey.create(Registry.ITEM_REGISTRY, new ResourceLocation("forge:crystalingot/photon"))).add(IUItem.photoniy_ingot
+                .getItem());
+        this.tag(TagKey.create(Registry.ITEM_REGISTRY, new ResourceLocation("forge:nuggets/neutron"))).add(IUItem.neutronium
+                .getItem());
         TagKey<Item> logRubber = TagKey.create(Registry.ITEM_REGISTRY, ResourceLocation.tryParse("forge:logs/rubber"));
         this.tag(logRubber).add(IUItem.swampRubWood.getItem(0));
         this.tag(logRubber).add(IUItem.rubWood.getItem(0));

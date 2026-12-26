@@ -44,8 +44,6 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 public class BlockEntitySteamStorage extends BlockEntityInventory {
-
-
     public final Fluids fluids;
     protected final ComponentSteamEnergy steam;
     public FluidTank fluidTank;
@@ -64,14 +62,12 @@ public class BlockEntitySteamStorage extends BlockEntityInventory {
                 EnergyNetGlobal.instance.getTierFromPower(14), false
         )));
 
-
         this.fluids = this.addComponent(new Fluids(this));
-        this.fluidTank = this.fluids.addTank("fluidTank", 64 * 1000, Inventory.TypeItemSlot.NONE,
+        this.fluidTank = this.fluids.addTank("fluidTank", 64 * 1000, Inventory.TypeItemSlot.INPUT_OUTPUT,
                 Fluids.fluidPredicate(FluidName.fluidsteam.getInstance().get())
         );
         this.steam.setFluidTank(fluidTank);
     }
-
 
     @Override
     public int getLightValue() {
@@ -81,7 +77,6 @@ public class BlockEntitySteamStorage extends BlockEntityInventory {
             return this.fluidTank.getFluid().getFluid().getFluidType().getLightLevel();
         }
     }
-
 
     @Override
     public BlockTileEntity getBlock() {
@@ -101,7 +96,6 @@ public class BlockEntitySteamStorage extends BlockEntityInventory {
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     @Override
@@ -115,16 +109,14 @@ public class BlockEntitySteamStorage extends BlockEntityInventory {
         return packet;
     }
 
-
     @Override
     public void addInformation(final ItemStack stack, final List<String> tooltip) {
         tooltip.add(Localization.translate("iu.steam_storage.info"));
         if (stack.hasTag() && stack.getTag().contains("fluid")) {
             FluidStack fluidStack = FluidStack.loadFluidStackFromNBT((CompoundTag) stack.getTag().get("fluid"));
 
-            tooltip.add(Localization.translate("iu.fluid.info") + com.denfop.utils.ModUtils.cleanComponentString(fluidStack.getDisplayName().getString()));
+            tooltip.add(Localization.translate("iu.fluid.info") + fluidStack.getDisplayName().getString());
             tooltip.add(Localization.translate("iu.fluid.info1") + fluidStack.getAmount() / 1000 + " B");
-
         }
         super.addInformation(stack, tooltip);
     }
@@ -202,11 +194,9 @@ public class BlockEntitySteamStorage extends BlockEntityInventory {
             amount = fluidTank.getFluidAmount();
             new PacketUpdateFieldTile(this, "fluidTank", fluidTank);
         }
-
     }
 
     public void updateField(String name, CustomPacketBuffer is) {
-
         if (name.equals("fluidTank")) {
             try {
                 this.fluidTank.setFluid(((FluidTank) DecoderHandler.decode(is)).getFluid());
@@ -221,7 +211,6 @@ public class BlockEntitySteamStorage extends BlockEntityInventory {
         return true;
     }
 
-
     public boolean canDrain() {
         return true;
     }
@@ -230,18 +219,16 @@ public class BlockEntitySteamStorage extends BlockEntityInventory {
         return this.fluidTank;
     }
 
-
     public ContainerMenuSteamTank getGuiContainer(Player entityPlayer) {
         return new ContainerMenuSteamTank(entityPlayer, this);
     }
 
-
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenSteamTank((ContainerMenuSteamTank) menu);
     }
-
 
     public void onLoaded() {
         super.onLoaded();
@@ -257,13 +244,10 @@ public class BlockEntitySteamStorage extends BlockEntityInventory {
     public void setUpgradestat() {
     }
 
-
     public void setChanged() {
         super.setChanged();
         if (!level.isClientSide) {
             setUpgradestat();
         }
     }
-
-
 }

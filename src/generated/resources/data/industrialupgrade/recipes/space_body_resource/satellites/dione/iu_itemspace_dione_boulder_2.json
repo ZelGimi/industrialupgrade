@@ -1,0 +1,15 @@
+{
+  "type": "industrialupgrade:body_resource",
+  "body": "dione",
+  "chance": 40,
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 3,
+      "id": "industrialupgrade:itemspace/dione_boulder"
+    }
+  ],
+  "maxChance": 100,
+  "percent": 20,
+  "roverType": "probe"
+}

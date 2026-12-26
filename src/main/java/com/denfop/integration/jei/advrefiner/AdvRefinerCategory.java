@@ -26,7 +26,6 @@ import javax.annotation.Nonnull;
 import java.util.List;
 
 public class AdvRefinerCategory extends ScreenMain implements IRecipeCategory<AdvRefinerHandler> {
-
     private final IDrawableStatic bg;
     private final JeiInform<AdvRefinerCategory, AdvRefinerHandler> jeiInform;
     private int energy = 0;
@@ -34,7 +33,8 @@ public class AdvRefinerCategory extends ScreenMain implements IRecipeCategory<Ad
     public AdvRefinerCategory(
             final IGuiHelper guiHelper, JeiInform<AdvRefinerCategory, AdvRefinerHandler> jeiInform
     ) {
-        super(((BlockEntityAdvOilRefiner) BlockAdvRefinerEntity.adv_refiner.getDummyTe()).getGuiContainer(Minecraft.getInstance().player));
+        super(((BlockEntityAdvOilRefiner) BlockAdvRefinerEntity.adv_refiner.getDummyTe()).getGuiContainer(Minecraft.getInstance()
+                .player));
         this.jeiInform = jeiInform;
         this.title = net.minecraft.network.chat.Component.literal(getTitles());
         bg = guiHelper.createDrawable(new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine" +
@@ -42,12 +42,10 @@ public class AdvRefinerCategory extends ScreenMain implements IRecipeCategory<Ad
                 77
         );
         this.componentList.clear();
-        this.addWidget(TankWidget.createNormal(this, 12, 20, ((BlockEntityAdvOilRefiner) container.base).getFluidTank(0)));
-        this.addWidget(TankWidget.createNormal(this, 60, 20, ((BlockEntityAdvOilRefiner) container.base).getFluidTank(1)));
-        this.addWidget(TankWidget.createNormal(this, 108, 20, ((BlockEntityAdvOilRefiner) container.base).getFluidTank(2)));
-
+        this.addWidget(TankWidget.createNormal(this, 12, 20,((BlockEntityAdvOilRefiner) container.base).getFluidTank(0)));
+        this.addWidget(TankWidget.createNormal(this, 60, 20,((BlockEntityAdvOilRefiner) container.base).getFluidTank(1)));
+        this.addWidget(TankWidget.createNormal(this, 108, 20,((BlockEntityAdvOilRefiner) container.base).getFluidTank(2)));
     }
-
 
     @Override
     public RecipeType<AdvRefinerHandler> getRecipeType() {
@@ -59,7 +57,6 @@ public class AdvRefinerCategory extends ScreenMain implements IRecipeCategory<Ad
     public String getTitles() {
         return Localization.translate(new ItemStack(IUItem.oiladvrefiner.getItem()).getDescriptionId());
     }
-
 
     @Nonnull
     @Override
@@ -74,14 +71,17 @@ public class AdvRefinerCategory extends ScreenMain implements IRecipeCategory<Ad
 
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, AdvRefinerHandler recipes, IFocusGroup focuses) {
-        builder.addSlot(RecipeIngredientRole.INPUT, 16, 24).setFluidRenderer(10000, true, 12, 47).addFluidStack(recipes.getInput().getFluid(), recipes.getInput().getAmount());
-        builder.addSlot(RecipeIngredientRole.OUTPUT, 16 + 48, 24).setFluidRenderer(10000, true, 12, 47).addFluidStack(recipes.getOutput().getFluid(), recipes.getOutput().getAmount());
-        builder.addSlot(RecipeIngredientRole.OUTPUT, 16 + 96, 24).setFluidRenderer(10000, true, 12, 47).addFluidStack(recipes.getOutput1().getFluid(), recipes.getOutput1().getAmount());
+        builder.addSlot(RecipeIngredientRole.INPUT, 16, 24).setFluidRenderer(10000, true, 12, 47).addFluidStack(recipes
+                .getInput().getFluid(), recipes.getInput().getAmount());
+        builder.addSlot(RecipeIngredientRole.OUTPUT, 16 + 48, 24).setFluidRenderer(10000, true, 12, 47).addFluidStack(recipes
+                .getOutput().getFluid(), recipes.getOutput().getAmount());
+        builder.addSlot(RecipeIngredientRole.OUTPUT, 16 + 96, 24).setFluidRenderer(10000, true, 12, 47).addFluidStack(recipes
+                .getOutput1().getFluid(), recipes.getOutput1().getAmount());
     }
 
-
     @Override
-    public void draw(AdvRefinerHandler recipe, IRecipeSlotsView recipeSlotsView, PoseStack stack, double mouseX, double mouseY) {
+    public void draw(AdvRefinerHandler recipe, IRecipeSlotsView recipeSlotsView, PoseStack stack, double mouseX,
+            double mouseY) {
         new ScreenWidget(this, 35, 38, EnumTypeComponent.FLUID_PART1,
                 new WidgetDefault<>(new EmptyWidget())
         ).drawBackground(stack, this.guiLeft, this.guiTop);
@@ -93,10 +93,7 @@ public class AdvRefinerCategory extends ScreenMain implements IRecipeCategory<Ad
         }
     }
 
-
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guioilrefiner.png");
     }
-
-
 }

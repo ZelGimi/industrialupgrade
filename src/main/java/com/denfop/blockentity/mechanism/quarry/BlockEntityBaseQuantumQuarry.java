@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism.quarry;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUCore;
 import com.denfop.IUItem;
@@ -56,7 +55,6 @@ import java.util.*;
 
 public class BlockEntityBaseQuantumQuarry extends BlockEntityInventory implements AudioFixer,
         BlockEntityUpgrade, IType, IUpdatableTileEvent {
-
     public final Random rand = new Random();
     public final InventoryQuantumQuarry inputslotB;
     public final InventoryOutput outputSlot;
@@ -109,7 +107,6 @@ public class BlockEntityBaseQuantumQuarry extends BlockEntityInventory implement
     }
 
     public void updateField(String name, CustomPacketBuffer is) {
-
         if (name.equals("analyzer")) {
             try {
                 this.analyzer = (boolean) DecoderHandler.decode(is);
@@ -141,18 +138,20 @@ public class BlockEntityBaseQuantumQuarry extends BlockEntityInventory implement
         }
         if (Keyboard.isKeyDown(Keyboard.KEY_LSHIFT)) {
             tooltip.add(Localization.translate("iu.quarry_energy.info"));
+            tooltip.add(Localization.translate("iu.quarry.plasma.info"));
+            tooltip.add(Localization.translate("iu.quarry.plasma.info1"));
             tooltip.add(Localization.translate("iu.machines_work_energy") + this.energyconsume + Localization.translate(
                     "iu.machines_work_energy_type_qe"));
         }
         final CompoundTag nbt = ModUtils.nbt(stack);
         final double energy1 = nbt.getDouble("energy");
         if (energy1 != 0) {
-            tooltip.add(Localization.translate("iu.item.tooltip.Store") + " " + ModUtils.getString(energy1) + "/" + ModUtils.getString(
+            tooltip.add(Localization.translate("iu.item.tooltip.Store") + " " + ModUtils.getString(energy1)
+                    + "/" + ModUtils.getString(
                     energy.getCapacity())
                     + " QE");
         }
         super.addInformation(stack, tooltip);
-
     }
 
     @Override
@@ -167,7 +166,6 @@ public class BlockEntityBaseQuantumQuarry extends BlockEntityInventory implement
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     @Override
@@ -248,7 +246,8 @@ public class BlockEntityBaseQuantumQuarry extends BlockEntityInventory implement
                 this.getWorld().playSound(null, this.getBlockPos(), getSound(), SoundSource.BLOCKS, 1F, 1);
             } else if (soundEvent == 1) {
                 new PacketStopSound(getWorld(), this.getBlockPos());
-                this.getWorld().playSound(null, this.getBlockPos(), EnumSound.InterruptOne.getSoundEvent(), SoundSource.BLOCKS, 1F, 1);
+                this.getWorld().playSound(null, this.getBlockPos(), EnumSound.InterruptOne.getSoundEvent(),
+                        SoundSource.BLOCKS, 1F, 1);
             } else {
                 new PacketStopSound(getWorld(), this.getBlockPos());
             }
@@ -277,7 +276,6 @@ public class BlockEntityBaseQuantumQuarry extends BlockEntityInventory implement
         return nbttagcompound;
     }
 
-
     public void onLoaded() {
         super.onLoaded();
         this.inputslot.update();
@@ -302,7 +300,6 @@ public class BlockEntityBaseQuantumQuarry extends BlockEntityInventory implement
             new PacketUpdateFieldTile(this, "vein", this.vein);
         }
     }
-
 
     @Override
     public void onPlaced(final ItemStack stack, final LivingEntity placer, final Direction facing) {
@@ -329,7 +326,6 @@ public class BlockEntityBaseQuantumQuarry extends BlockEntityInventory implement
             }
             new PacketUpdateFieldTile(this, "vein", this.vein);
         }
-
     }
 
     public void updateEntityServer() {
@@ -346,6 +342,7 @@ public class BlockEntityBaseQuantumQuarry extends BlockEntityInventory implement
                         stack = new ItemStack(IUItem.mineral.getItem(vein.getMeta()), 1);
                     }
 
+                    this.can_dig_vein = !list(this.list_modules, stack);
                     if (this.can_dig_vein) {
                         if (!this.getActive()) {
                             this.setActive(true);
@@ -379,8 +376,8 @@ public class BlockEntityBaseQuantumQuarry extends BlockEntityInventory implement
                         return;
                     }
                     int chance1 = rand.nextInt(num);
-                    if (num != IUCore.list.size()) {
-                        int chance3 = rand.nextInt(IUCore.list.size());
+                    if (num != IUCore.list_quarry.size()) {
+                        int chance3 = rand.nextInt(IUCore.list_quarry.size());
                         if (!(chance3 <= chance1)) {
                             continue;
                         }
@@ -389,24 +386,18 @@ public class BlockEntityBaseQuantumQuarry extends BlockEntityInventory implement
                     if (this.original) {
                         Item item = stack.getStack().getItem();
                         if ((!stack.isGem() && !stack.isShard()
-                                && item != Items.REDSTONE && item != Items.LAPIS_LAZULI && item != Items.COAL && item != Items.GLOWSTONE_DUST) && chance2 >= 1) {
-
+                                && item != Items.REDSTONE && item != Items.LAPIS_LAZULI && item != Items.COAL
+                                && item != Items.GLOWSTONE_DUST) && chance2 >= 1) {
                             this.outputSlot.add(stack.getStack());
-
                         } else {
                             int k = this.level.random.nextInt(chance2 + 1);
                             for (int j = 0; j < k + 1; j++) {
                                 this.outputSlot.add(stack.getStack());
                             }
                         }
-
                     } else {
-
                         this.outputSlot.add(stack.getStack());
-
                     }
-
-
                 }
             }
             if (work) {
@@ -427,55 +418,39 @@ public class BlockEntityBaseQuantumQuarry extends BlockEntityInventory implement
             }
         }
 
-
         if (this.level.getGameTime() % 20 == 0 && !this.outputSlot.isEmpty()) {
             ModUtils.tick(this.outputSlot, this);
         }
-
     }
 
     public ContainerMenuQuantumQuarry getGuiContainer(Player player) {
         return new ContainerMenuQuantumQuarry(player, this);
-
     }
 
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player player, ContainerMenuBase<? extends CustomWorldContainer> containerMenuBase) {
-
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player player,
+            ContainerMenuBase<? extends CustomWorldContainer> containerMenuBase) {
         return new ScreenQuantumQuarry((ContainerMenuQuantumQuarry) containerMenuBase);
     }
 
     public boolean list(EnumQuarryModules type, ItemStack stack1) {
-        if (type == null) {
-            return false;
-        }
-        if (type.type == EnumQuarryType.BLACKLIST) {
-
-            return this.list.contains(new QuarryItem(stack1));
-
-
-        } else if (type.type == EnumQuarryType.WHITELIST) {
-
-            return !this.list.contains(new QuarryItem(stack1));
-
-        }
-        return false;
+        return rejects(type, stack1, null);
     }
 
     public boolean list(EnumQuarryModules type, QuarryItem stack1) {
-        if (type == null) {
+        return rejects(type, stack1.getStack(), stack1.getOreDict());
+    }
+
+    private boolean rejects(EnumQuarryModules type, ItemStack stack, net.minecraft.tags.TagKey<net.minecraft.world.item
+            .Item> sourceTag) {
+        if (type == null)
             return false;
-        }
-        if (type.type == EnumQuarryType.BLACKLIST) {
-
-            return this.list.contains(stack1);
-
-
-        } else if (type.type == EnumQuarryType.WHITELIST) {
-
-            return !this.list.contains(stack1);
-
-        }
+        boolean match = this.list != null && this.list.stream().anyMatch(filter ->
+                filter.getOreDict().equals(sourceTag) || (!stack.isEmpty() && stack.is(filter.getOreDict())));
+        if (type.type == EnumQuarryType.BLACKLIST)
+            return match;
+        if (type.type == EnumQuarryType.WHITELIST)
+            return !match;
         return false;
     }
 
@@ -498,9 +473,7 @@ public class BlockEntityBaseQuantumQuarry extends BlockEntityInventory implement
             if (this.getTypeAudio() == EnumTypeAudio.ON) {
                 setType(EnumTypeAudio.OFF);
                 initiate(2);
-
             }
         }
     }
-
 }

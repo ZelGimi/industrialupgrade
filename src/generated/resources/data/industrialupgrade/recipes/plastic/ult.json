@@ -1,0 +1,32 @@
+{
+  "type": "industrialupgrade:plastic",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:solar_panel_glass/ult",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:night_solar_panel_glass/ult",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "fluid",
+      "amount": 90,
+      "id": "industrialupgrade:iufluidtemperedglass",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:daynight_solar_panel_glass/ult",
+      "toFluidRecipe": false
+    }
+  ]
+}

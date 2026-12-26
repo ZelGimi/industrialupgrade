@@ -5,7 +5,6 @@ import com.denfop.containermenu.slot.SlotInvSlot;
 import net.minecraft.world.entity.player.Player;
 
 public class ContainerMenuGasCombiner extends ContainerMenuFullInv<BlockEntityGasCombiner> {
-
     public ContainerMenuGasCombiner(Player entityPlayer, BlockEntityGasCombiner tileEntity1) {
         super(entityPlayer, tileEntity1, 206);
 
@@ -20,8 +19,5 @@ public class ContainerMenuGasCombiner extends ContainerMenuFullInv<BlockEntityGa
                     i, 152, 21 + i * 18
             ));
         }
-
     }
-
-
 }

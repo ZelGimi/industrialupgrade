@@ -8,7 +8,6 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class LogicHeatReactor extends LogicReactor {
-
     private final IHeatReactor heatReactor;
     public double temp_heat = 0;
     private HashMap<Integer, Double> mapGraphiteConsume;
@@ -38,7 +37,6 @@ public class LogicHeatReactor extends LogicReactor {
     @Override
     public void onTick() {
         if (this.rodsList.isEmpty()) {
-
             if (this.temp_heat >= 1) {
                 temp_heat -= rand.nextInt((int) this.temp_heat);
             }
@@ -60,7 +58,7 @@ public class LogicHeatReactor extends LogicReactor {
                         col1 = 0;
                         if (this.heatReactor.getHeliumTank().getFluidAmount() >= col * level) {
                             this.heatReactor.addHeliumToRegenerate((col * level) / 2D);
-                            this.heatReactor.getHeliumTank().drain((int) (col * level), IFluidHandler.FluidAction.EXECUTE);
+                            this.heatReactor.getHeliumTank().drain((int)(col * level), IFluidHandler.FluidAction.EXECUTE);
                             temp_heat -= rand.nextInt(100);
                             if (temp_heat < 0) {
                                 temp_heat = 0;
@@ -79,7 +77,7 @@ public class LogicHeatReactor extends LogicReactor {
                             col1 = 0;
                             if (this.heatReactor.getHeliumTank().getFluidAmount() >= col * level) {
                                 this.heatReactor.addHeliumToRegenerate((col * level) / 2D);
-                                this.heatReactor.getHeliumTank().drain((int) (col * level), IFluidHandler.FluidAction.EXECUTE);
+                                this.heatReactor.getHeliumTank().drain((int)(col * level), IFluidHandler.FluidAction.EXECUTE);
                                 temp_heat -= rand.nextInt(100);
                                 if (temp_heat < 0) {
                                     temp_heat = 0;
@@ -93,7 +91,7 @@ public class LogicHeatReactor extends LogicReactor {
                     }
                 }
                 if (col1 > 0) {
-                    temp_heat += rand.nextInt((int) (50 * col));
+                    temp_heat += rand.nextInt((int)(50 * col));
                     can = false;
                     break;
                 }
@@ -101,7 +99,7 @@ public class LogicHeatReactor extends LogicReactor {
             if (temp_heat < 0) {
                 temp_heat = 0;
             }
-            int temp = (int) (this.generation * 1.05);
+            double temp = this.getEffectiveGeneration();
             if (can) {
                 super.onTick();
                 if (!this.heatReactor.isFull()) {
@@ -111,8 +109,7 @@ public class LogicHeatReactor extends LogicReactor {
                     temp_heat = 0;
                 }
                 if (this.temp_heat >= 0 && this.temp_heat < this.getMaxHeat() && this.getMaxHeat() > 1) {
-
-                    temp_heat += rand.nextInt((int) ((this.getMaxHeat() - this.temp_heat)));
+                    temp_heat += rand.nextInt((int)((this.getMaxHeat() - this.temp_heat)));
                 }
                 for (int j = 0; j < this.heatReactor.getLengthSimplePump(); j++) {
                     double col = Math.floor(this.heatReactor.getHeliumToRegenerate());
@@ -164,49 +161,30 @@ public class LogicHeatReactor extends LogicReactor {
                 }
                 for (int j = 0; j < this.heatReactor.getLengthPump(); j++) {
                     final int energy = this.heatReactor.getEnergyPump(j);
-                    if (energy <= 0) {
-                        continue;
-                    }
-                    if (temp >= energy) {
-                        temp -= energy;
-                    } else {
-                        continue;
-                    }
                     final int power = this.heatReactor.getPowerPump(j);
-                    if (this.heatReactor
-                            .getWaterTank()
-                            .getFluidAmount() > 15 * power) {
-                        if (this.heatReactor
-                                .getHydrogenTank()
-                                .getFluidAmount() + 10 * power < this.heatReactor
-                                .getHydrogenTank()
-                                .getCapacity() && this.heatReactor
-                                .getOxygenTank()
-                                .getFluidAmount() + 5 * power < this.heatReactor
-                                .getOxygenTank()
-                                .getCapacity()) {
-                            this.heatReactor
-                                    .getWaterTank().drain(15 * power, IFluidHandler.FluidAction.EXECUTE);
-                            this.heatReactor
-                                    .getHydrogenTank().fill(
-                                            new FluidStack(
-                                                    FluidName.fluidhydrogen.getInstance().get(),
-                                                    10 * power
-                                            ),
-                                            IFluidHandler.FluidAction.EXECUTE
-                                    );
-                            this.heatReactor
-                                    .getOxygenTank().fill(new FluidStack(
-                                            FluidName.fluidoxygen.getInstance().get(),
-                                            5 * power
-                                    ), IFluidHandler.FluidAction.EXECUTE);
-                            this.heatReactor.damagePump(j);
-                            this.temp_heat -= rand.nextInt(power * 20);
-                            if (temp_heat < 0) {
-                                temp_heat = 0;
-                            }
-                        }
+                    if (energy <= 0 || power <= 0 || temp < energy) {
+                        continue;
                     }
+
+                    final int water = 15 * power;
+                    final FluidStack hydrogen = new FluidStack(FluidName.fluidhydrogen.getInstance().get(),
+                            10 * power);
+                    final FluidStack oxygen = new FluidStack(FluidName.fluidoxygen.getInstance().get(), 5 * power);
+
+                    if (this.heatReactor.getWaterTank().drain(water, IFluidHandler.FluidAction.SIMULATE).getAmount() != water
+                            || this.heatReactor.getHydrogenTank().fill(hydrogen, IFluidHandler.FluidAction.SIMULATE) != hydrogen
+                            .getAmount()
+                            || this.heatReactor.getOxygenTank().fill(oxygen, IFluidHandler.FluidAction.SIMULATE) != oxygen
+                            .getAmount()) {
+                        continue;
+                    }
+
+                    this.heatReactor.getWaterTank().drain(water, IFluidHandler.FluidAction.EXECUTE);
+                    this.heatReactor.getHydrogenTank().fill(hydrogen, IFluidHandler.FluidAction.EXECUTE);
+                    this.heatReactor.getOxygenTank().fill(oxygen, IFluidHandler.FluidAction.EXECUTE);
+                    temp -= energy;
+                    this.heatReactor.damagePump(j);
+                    this.temp_heat = Math.max(0, this.temp_heat - rand.nextInt(power * 20));
                 }
 
                 heatReactor.setOutput(temp);
@@ -214,8 +192,6 @@ public class LogicHeatReactor extends LogicReactor {
                 temp_heat += rand.nextInt(200);
                 this.reactor.setOutput(0);
             }
-
-
         }
         heatReactor.setHeat(temp_heat);
     }
@@ -227,5 +203,4 @@ public class LogicHeatReactor extends LogicReactor {
     public void setTemp_heat(final double temp_heat) {
         this.temp_heat = temp_heat;
     }
-
 }

@@ -1,0 +1,29 @@
+{
+  "type": "industrialupgrade:radioactive_handler",
+  "inputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "forge:ores/thorium",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:nuclearresource/unprocessed_radioactive_thorium",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 4,
+      "id": "industrialupgrade:nuclearresource/neptunium_smalldust",
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "random": 10
+  }
+}

@@ -31,7 +31,6 @@ public class ItemGear<T extends Enum<T> & ISubEnum> extends ItemMain<T> implemen
             case 13:
                 name = "electrum";
                 break;
-
         }
         return new String[]{"forge:gears/" + name, "forge:gears"};
     }

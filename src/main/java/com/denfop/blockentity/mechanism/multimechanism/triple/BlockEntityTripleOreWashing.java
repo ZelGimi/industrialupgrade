@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism.multimechanism.triple;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.blockentity.MultiBlockEntity;
@@ -14,17 +13,19 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityTripleOreWashing extends BlockEntityMultiMachine {
-
     private final SoilPollutionComponent pollutionSoil;
     private final AirPollutionComponent pollutionAir;
 
     public BlockEntityTripleOreWashing(BlockPos pos, BlockState state) {
         super(
                 EnumMultiMachine.TRIPLE_OreWashing.usagePerTick,
-                EnumMultiMachine.TRIPLE_OreWashing.lenghtOperation, BlockMoreMachine3Entity.tripleorewashing, pos, state
+                EnumMultiMachine.TRIPLE_OreWashing.lenghtOperation, BlockMoreMachine3Entity.tripleorewashing,
+                pos, state
         );
-        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("triple_ore_washing_soil_pollution_amount", 0.05D)));
-        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("triple_ore_washing_air_pollution_amount", 0.075D)));
+        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("triple_ore_washing_soil_pollution_amount",
+                0.05D)));
+        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("triple_ore_washing_air_pollution_amount",
+                0.075D)));
     }
 
     public MultiBlockEntity getTeBlock() {
@@ -48,9 +49,7 @@ public class BlockEntityTripleOreWashing extends BlockEntityMultiMachine {
         return "Machines/InterruptOne.ogg";
     }
 
-
     public int getSize(int size) {
         return Math.min(size, this.tank.getFluidAmount() / 1000);
     }
-
 }

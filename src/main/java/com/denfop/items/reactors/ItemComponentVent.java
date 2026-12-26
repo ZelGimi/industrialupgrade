@@ -1,6 +1,5 @@
 package com.denfop.items.reactors;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.Constants;
 import com.denfop.IUCore;
@@ -21,12 +20,12 @@ import org.jetbrains.annotations.Nullable;
 import java.util.List;
 
 public class ItemComponentVent extends ItemDamage implements IReactorItem {
-
     private final int level;
     private final int autoRepair;
 
     public ItemComponentVent(int level, int autoRepair) {
-        super(new Item.Properties().tab(IUCore.ReactorsTab).stacksTo(1), ModConfig.itemInt("restores_nearby_durability_by_durability", 1));
+        super(new Item.Properties().tab(IUCore.ReactorsTab).stacksTo(1), ModConfig.itemInt("restores_nearby_durability_by_durability",
+                1));
         this.level = level;
         this.autoRepair = autoRepair;
     }
@@ -45,7 +44,8 @@ public class ItemComponentVent extends ItemDamage implements IReactorItem {
                     index = pathBuilder.indexOf(targetString, index + replacement.length());
                 }
             }
-            this.nameItem = res.getNamespace().startsWith(Constants.MOD_ID) ? "iu." + pathBuilder.toString().split("\\.")[2] : res.getNamespace() + "." + pathBuilder.toString().split("\\.")[2];
+            this.nameItem = res.getNamespace().startsWith(Constants.MOD_ID) ? "iu." + pathBuilder.toString().split("\\.")[2]
+                    : res.getNamespace() + "." + pathBuilder.toString().split("\\.")[2];
         }
 
         return this.nameItem;
@@ -58,9 +58,7 @@ public class ItemComponentVent extends ItemDamage implements IReactorItem {
         p_41423_.add(Component.literal(Localization.translate("reactor.component_vent") + this.autoRepair));
         p_41423_.add(Component.literal(Localization.translate("reactor.component_level") + this.level));
         p_41423_.add(Component.literal(Localization.translate("reactor.component_level1")));
-
     }
-
 
     @Override
     public boolean needClear(ItemStack stack) {
@@ -85,7 +83,7 @@ public class ItemComponentVent extends ItemDamage implements IReactorItem {
 
     @Override
     public int getRepairOther(final IAdvReactor reactor) {
-        return (int) (autoRepair * reactor.getModuleComponentVent());
+        return (int)(autoRepair * reactor.getModuleComponentVent());
     }
 
     @Override
@@ -123,5 +121,4 @@ public class ItemComponentVent extends ItemDamage implements IReactorItem {
     public double getEnergyProduction(final IAdvReactor reactor) {
         return 0;
     }
-
 }

@@ -40,9 +40,8 @@ public enum EnumTypeMachines {
     }
 
     public static void writeSound() {
-        Arrays.stream(EnumTypeMachines.values()).filter(types -> !types.soundName.isEmpty()).forEach(types -> {
-
-
+        Arrays.stream(EnumTypeMachines.values()).filter(types -> !types.soundName.isEmpty()).forEach(types
+                -> {
             if (types.soundName.equals("furnace")) {
                 types.setSound(SoundEvents.FURNACE_FIRE_CRACKLE);
             } else {
@@ -58,6 +57,4 @@ public enum EnumTypeMachines {
     public void setSound(final SoundEvent sound) {
         this.sound = sound;
     }
-
-
 }

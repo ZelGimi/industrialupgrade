@@ -9,7 +9,6 @@ public record AbilityActivationResult(
         int cooldownTicks,
         Component message
 ) {
-
     public static AbilityActivationResult success(
             final int brokenBlocks,
             final int foodCost,

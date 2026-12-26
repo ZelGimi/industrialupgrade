@@ -5,7 +5,6 @@ import com.denfop.containermenu.slot.SlotInvSlot;
 import net.minecraft.world.entity.player.Player;
 
 public class ContainerMenuFluidMixer extends ContainerMenuFullInv<BlockEntityFluidMixer> {
-
     public ContainerMenuFluidMixer(Player entityPlayer, BlockEntityFluidMixer tileEntity1) {
         super(entityPlayer, tileEntity1, 206);
 
@@ -22,8 +21,5 @@ public class ContainerMenuFluidMixer extends ContainerMenuFullInv<BlockEntityFlu
                     i, 152, 21 + i * 18
             ));
         }
-
     }
-
-
 }

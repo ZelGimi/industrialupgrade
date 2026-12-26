@@ -21,8 +21,6 @@ import javax.annotation.Nonnull;
 import java.util.Set;
 
 public enum BlockEarthQuarryEntity implements MultiBlockEntity {
-
-
     earth_controller(BlockEntityEarthQuarryController.class, 0),
     earth_analyzer(BlockEntityEarthQuarryAnalyzer.class, 1),
     earth_casing(BlockEntityCasing.class, 2),
@@ -30,7 +28,6 @@ public enum BlockEarthQuarryEntity implements MultiBlockEntity {
     earth_chest(BlockEntityChest.class, 4),
     earth_transport(BlockEntityEarthTransport.class, 5),
     ;
-
 
     private final Class<? extends BlockEntityBase> teClass;
     private final int itemMeta;
@@ -44,7 +41,6 @@ public enum BlockEarthQuarryEntity implements MultiBlockEntity {
 
     BlockEarthQuarryEntity(final Class<? extends BlockEntityBase> teClass, final int itemMeta) {
         this(teClass, itemMeta, Rarity.UNCOMMON);
-
     }
 
     ;
@@ -53,8 +49,6 @@ public enum BlockEarthQuarryEntity implements MultiBlockEntity {
         this.teClass = teClass;
         this.itemMeta = itemMeta;
         this.rarity = rarity;
-
-
     }
 
     public int getIDBlock() {
@@ -72,14 +66,12 @@ public enum BlockEarthQuarryEntity implements MultiBlockEntity {
 
     public void buildDummies() {
         final ModContainer mc = ModLoadingContext.get().getActiveContainer();
-        if (mc == null || !Constants.MOD_ID.equals(mc.getModId())) {
-            throw new IllegalAccessError("Don't mess with this please.");
-        }
+
         if (this.getTeClass() != null) {
             try {
-                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO, defaultState);
+                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO,
+                        defaultState);
             } catch (Exception e) {
-
             }
         }
     }
@@ -104,7 +96,6 @@ public enum BlockEarthQuarryEntity implements MultiBlockEntity {
         return "earth_quarry";
     }
 
-
     @Override
     public String getName() {
         return this.name();
@@ -114,7 +105,6 @@ public enum BlockEarthQuarryEntity implements MultiBlockEntity {
     public int getId() {
         return this.itemMeta;
     }
-
 
     @Override
     public boolean hasItem() {
@@ -128,7 +118,6 @@ public enum BlockEarthQuarryEntity implements MultiBlockEntity {
 
     @Override
     public boolean hasActive() {
-        // TODO Auto-generated method stub
         return true;
     }
 

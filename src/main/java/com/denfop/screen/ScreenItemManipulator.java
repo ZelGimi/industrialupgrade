@@ -12,9 +12,7 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
-
 public class ScreenItemManipulator<T extends ContainerMenuItemManipulator> extends ScreenMain<ContainerMenuItemManipulator> {
-
     public final ContainerMenuItemManipulator container;
 
     public ScreenItemManipulator(ContainerMenuItemManipulator container1) {
@@ -25,7 +23,6 @@ public class ScreenItemManipulator<T extends ContainerMenuItemManipulator> exten
         this.inventory.setX(7);
         this.inventory.setY(138);
         this.elements.add(new ImageInterfaceWidget(this, 0, 0, this.imageWidth, this.imageHeight));
-        //      this.addWidget(new CustomButton(this,103,15,68,14,container1.base,0,Localization.translate("button.write")));
     }
 
     private static List<String> getInformation() {
@@ -33,7 +30,6 @@ public class ScreenItemManipulator<T extends ContainerMenuItemManipulator> exten
         ret.add(Localization.translate("iu.moduleinformation1"));
         ret.add(Localization.translate("iu.moduleinformation2"));
         ret.add(Localization.translate("iu.moduleinformation3"));
-
 
         return ret;
     }
@@ -45,7 +41,6 @@ public class ScreenItemManipulator<T extends ContainerMenuItemManipulator> exten
         this.drawXCenteredString(poseStack, this.imageWidth / 2, 4, name, 4210752, false);
     }
 
-
     protected void drawGuiContainerBackgroundLayer(PoseStack poseStack, float f, int x, int y) {
         super.drawGuiContainerBackgroundLayer(poseStack, f, x, y);
         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
@@ -54,9 +49,7 @@ public class ScreenItemManipulator<T extends ContainerMenuItemManipulator> exten
         int yoffset = guiTop;
         String name = Localization.translate(this.container.base.getName());
         this.drawXCenteredString(poseStack, this.imageWidth / 2, 4, name, 4210752, false);
-
     }
-
 
     private void handleUpgradeTooltip(int mouseX, int mouseY) {
         if (mouseX >= 3 && mouseX <= 15 && mouseY >= 3 && mouseY <= 15) {
@@ -74,9 +67,7 @@ public class ScreenItemManipulator<T extends ContainerMenuItemManipulator> exten
         }
     }
 
-
     public ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine_main1.png");
     }
-
 }

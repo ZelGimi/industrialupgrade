@@ -55,8 +55,6 @@ import java.util.List;
 
 public class BlockEntityWindGenerator extends BlockEntityInventory implements IWindMechanism, IType,
         IUpdatableTileEvent {
-
-
     public final Energy energy;
     public final InventoryRotorBlades slot_blades;
     private final EnumLevelGenerators levelGenerators;
@@ -78,7 +76,7 @@ public class BlockEntityWindGenerator extends BlockEntityInventory implements IW
     private boolean min_level;
     private double addition_power;
     private double addition_efficient;
-    private int addition_strength;
+    private double addition_strength;
     private double coefficient;
     private EnumRotorSide rotorSide;
     private float speed;
@@ -88,7 +86,8 @@ public class BlockEntityWindGenerator extends BlockEntityInventory implements IW
     private int time;
     private boolean can_work = true;
 
-    public BlockEntityWindGenerator(EnumLevelGenerators levelGenerators, MultiBlockEntity block, BlockPos pos, BlockState state) {
+    public BlockEntityWindGenerator(EnumLevelGenerators levelGenerators, MultiBlockEntity block, BlockPos pos,
+            BlockState state) {
         super(block, pos, state);
         this.levelGenerators = levelGenerators;
         this.slot = new InventoryWindRotor(this);
@@ -104,8 +103,6 @@ public class BlockEntityWindGenerator extends BlockEntityInventory implements IW
         this.addition_strength = 0;
         this.tick = 0;
         visible = this.addComponent(new ComponentVisibleArea(this));
-
-
     }
 
     @Override
@@ -114,7 +111,7 @@ public class BlockEntityWindGenerator extends BlockEntityInventory implements IW
         try {
             coefficient = (double) DecoderHandler.decode(customPacketBuffer);
             speed = (float) DecoderHandler.decode(customPacketBuffer);
-            slot.readFromNbt(((Inventory) (DecoderHandler.decode(customPacketBuffer))).writeToNbt(new CompoundTag()));
+            slot.readFromNbt(((Inventory)(DecoderHandler.decode(customPacketBuffer))).writeToNbt(new CompoundTag()));
             rotorSide = EnumRotorSide.values()[(int) DecoderHandler.decode(customPacketBuffer)];
             generation = (double) DecoderHandler.decode(customPacketBuffer);
             timers = (int) DecoderHandler.decode(customPacketBuffer);
@@ -127,9 +124,7 @@ public class BlockEntityWindGenerator extends BlockEntityInventory implements IW
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
-
 
     @Override
     public CustomPacketBuffer writeContainerPacket() {
@@ -180,10 +175,10 @@ public class BlockEntityWindGenerator extends BlockEntityInventory implements IW
         ItemStack stack = player.getItemInHand(hand);
         if (this.getRotor() != null && stack.getItem() instanceof ItemWindRod) {
             ItemStack rotor = this.slot.get(0);
-            if (((ItemWindRod) stack.getItem()).getLevel(this.getRotor().getLevel(), ((ItemWindRod<?>) stack.getItem()).getElement().getId())) {
-
+            if (((ItemWindRod) stack.getItem()).getLevel(this.getRotor().getLevel(),((ItemWindRod<?>) stack.getItem()).getElement()
+                    .getId())) {
                 if (rotor.getDamageValue() >= rotor.getMaxDamage() * 0.25) {
-                    this.slot.damage((int) -(rotor.getMaxDamage() * 0.25), 0);
+                    this.slot.damage((int) - (rotor.getMaxDamage() * 0.25), 0);
                     stack.shrink(1);
                     return true;
                 }
@@ -191,7 +186,6 @@ public class BlockEntityWindGenerator extends BlockEntityInventory implements IW
         }
         return super.onActivated(player, hand, side, vec3);
     }
-
 
     public boolean checkSpace() {
         int box = this.getRotorDiameter() / 2;
@@ -229,7 +223,7 @@ public class BlockEntityWindGenerator extends BlockEntityInventory implements IW
 
     public boolean setFacingWrench(Direction facing, Player player) {
         boolean fac = super.setFacingWrench(facing, player);
-        new PacketUpdateFieldTile(this, "facing", (byte) this.facing);
+        new PacketUpdateFieldTile(this, "facing",(byte) this.facing);
         return fac;
     }
 
@@ -238,7 +232,6 @@ public class BlockEntityWindGenerator extends BlockEntityInventory implements IW
         for (int i = this.pos.getX() - 8; i <= this.pos.getX() + 8; i++) {
             for (int j = this.pos.getY() - 8; j <= this.pos.getY() + 8; j++) {
                 for (int k = this.pos.getZ() - 8; k <= this.pos.getZ() + 8; k++) {
-
                     if (pos.getX() == i && pos.getY() == j && pos.getZ() == k) {
                         continue;
                     }
@@ -310,7 +303,6 @@ public class BlockEntityWindGenerator extends BlockEntityInventory implements IW
             if (this.time != 0) {
                 if (this.level.getGameTime() % (this.time * 20L) == 0) {
                     this.slot.damage(-1, 0);
-
                 }
             }
         }
@@ -344,7 +336,6 @@ public class BlockEntityWindGenerator extends BlockEntityInventory implements IW
                 if (space) {
                     space = false;
                     new PacketUpdateFieldTile(this, "space", this.space);
-
                 }
                 return;
             }
@@ -407,7 +398,7 @@ public class BlockEntityWindGenerator extends BlockEntityInventory implements IW
         if (coefficient_power == 100) {
             return 1;
         }
-        return (int) ((int) (this.getRotor().getLevel() * this.coefficient_power / 100D) * Math.pow(
+        return (int)((int)(this.getRotor().getLevel() * this.coefficient_power / 100D) * Math.pow(
                 this.coefficient_power / 100D,
                 this.getRotor().getLevel() - 1
         ));
@@ -466,7 +457,8 @@ public class BlockEntityWindGenerator extends BlockEntityInventory implements IW
     }
 
     @Override
-    public boolean canPlace(final BlockEntityBase te, final BlockPos pos, final Level world, Direction direction, LivingEntity entity) {
+    public boolean canPlace(final BlockEntityBase te, final BlockPos pos, final Level world, Direction direction,
+            LivingEntity entity) {
         for (int i = pos.getX() - 8; i <= pos.getX() + 8; i++) {
             for (int j = pos.getY() - 8; j <= pos.getY() + 8; j++) {
                 for (int k = pos.getZ() - 8; k <= pos.getZ() + 8; k++) {
@@ -482,7 +474,6 @@ public class BlockEntityWindGenerator extends BlockEntityInventory implements IW
 
     @Override
     public void onBlockBreak(boolean wrench) {
-
         super.onBlockBreak(wrench);
     }
 
@@ -493,7 +484,6 @@ public class BlockEntityWindGenerator extends BlockEntityInventory implements IW
 
         super.setActive(active);
     }
-
 
     public CustomPacketBuffer writePacket() {
         final CustomPacketBuffer packet = super.writePacket();
@@ -508,7 +498,6 @@ public class BlockEntityWindGenerator extends BlockEntityInventory implements IW
             EncoderHandler.encode(packet, generation);
             EncoderHandler.encode(packet, work);
             EncoderHandler.encode(packet, coefficient_power);
-
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -543,14 +532,14 @@ public class BlockEntityWindGenerator extends BlockEntityInventory implements IW
                 .getItem()).getCustomDamage(this.slot.get(0)) > 0)) {
             final long k = (System.currentTimeMillis() - this.lastcheck);
             if (this.mind_wind != 0) {
-                this.angle += (float) ((float) k * WindSystem.windSystem.getSpeed(Math.min(
+                this.angle += (float)((float) k * WindSystem.windSystem.getSpeed(Math.min(
                         24.7 + this.mind_speed,
                         WindSystem.windSystem.getSpeedFromPower(this.getBlockPos(), this,
                                 this.generation
                         )
                 ) * this.getCoefficient()));
             } else {
-                this.angle += (float) ((float) k * this.speed * this.getCoefficient());
+                this.angle += (float)((float) k * this.speed * this.getCoefficient());
             }
             this.angle %= 360.0F;
         }
@@ -594,33 +583,38 @@ public class BlockEntityWindGenerator extends BlockEntityInventory implements IW
 
             this.min_level = RotorUpgradeSystem.instance.getModules(EnumInfoRotorUpgradeModules.MIN, list) != null;
             for (int i = 0; i < 3; i++) {
-                final RotorUpgradeItemInform modules = RotorUpgradeSystem.instance.getModules(EnumInfoRotorUpgradeModules.getFromID(
+                final RotorUpgradeItemInform modules = RotorUpgradeSystem.instance.getModules(EnumInfoRotorUpgradeModules
+                        .getFromID(
                         i), list);
-                this.addition_strength += modules == null ? 0 : (int) (modules.number * modules.upgrade.getCoef() * 100);
-
+                this.addition_strength += modules == null ? 0 : modules.number * modules.upgrade.getCoef();
             }
             for (int i = 3; i < 6; i++) {
-                final RotorUpgradeItemInform modules = RotorUpgradeSystem.instance.getModules(EnumInfoRotorUpgradeModules.getFromID(
+                final RotorUpgradeItemInform modules = RotorUpgradeSystem.instance.getModules(EnumInfoRotorUpgradeModules
+                        .getFromID(
                         i), list);
                 this.addition_efficient += modules == null ? 0 : modules.number * modules.upgrade.getCoef();
             }
             for (int i = 6; i < 9; i++) {
-                final RotorUpgradeItemInform modules = RotorUpgradeSystem.instance.getModules(EnumInfoRotorUpgradeModules.getFromID(
+                final RotorUpgradeItemInform modules = RotorUpgradeSystem.instance.getModules(EnumInfoRotorUpgradeModules
+                        .getFromID(
                         i), list);
                 this.addition_power += modules == null ? 0 : modules.number * modules.upgrade.getCoef();
             }
             for (int i = 17; i < 20; i++) {
-                final RotorUpgradeItemInform modules = RotorUpgradeSystem.instance.getModules(EnumInfoRotorUpgradeModules.getFromID(
+                final RotorUpgradeItemInform modules = RotorUpgradeSystem.instance.getModules(EnumInfoRotorUpgradeModules
+                        .getFromID(
                         i), list);
                 this.time = modules == null ? 0 : (int) modules.upgrade.getCoef();
             }
             for (int i = 11; i < 14; i++) {
-                final RotorUpgradeItemInform modules = RotorUpgradeSystem.instance.getModules(EnumInfoRotorUpgradeModules.getFromID(
+                final RotorUpgradeItemInform modules = RotorUpgradeSystem.instance.getModules(EnumInfoRotorUpgradeModules
+                        .getFromID(
                         i), list);
                 this.mind_wind = modules == null ? 0 : (int) modules.upgrade.getCoef();
             }
             for (int i = 14; i < 17; i++) {
-                final RotorUpgradeItemInform modules = RotorUpgradeSystem.instance.getModules(EnumInfoRotorUpgradeModules.getFromID(
+                final RotorUpgradeItemInform modules = RotorUpgradeSystem.instance.getModules(EnumInfoRotorUpgradeModules
+                        .getFromID(
                         i), list);
                 this.mind_speed = modules == null ? 0 : (int) modules.upgrade.getCoef();
             }
@@ -634,7 +628,6 @@ public class BlockEntityWindGenerator extends BlockEntityInventory implements IW
             WindSystem.windSystem.getNewPositionOfMechanism(this);
         }
     }
-
 
     public void updateField(String name, CustomPacketBuffer is) {
         super.updateField(name, is);
@@ -725,7 +718,6 @@ public class BlockEntityWindGenerator extends BlockEntityInventory implements IW
                 throw new RuntimeException(e);
             }
         }
-
     }
 
     @Override
@@ -790,11 +782,10 @@ public class BlockEntityWindGenerator extends BlockEntityInventory implements IW
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
-
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenWindGenerator((ContainerMenuWindGenerator) menu);
     }
-
 
     @Override
     public void updateTileServer(final Player entityPlayer, final double i) {
@@ -821,5 +812,4 @@ public class BlockEntityWindGenerator extends BlockEntityInventory implements IW
     public EnumTypeStyle getStyle() {
         return EnumTypeStyle.DEFAULT;
     }
-
 }

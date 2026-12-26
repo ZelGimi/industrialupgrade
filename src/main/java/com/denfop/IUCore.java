@@ -5,6 +5,9 @@ import com.denfop.api.bee.BeeAI;
 import com.denfop.api.blockentity.MultiBlockEntity;
 import com.denfop.api.crop.Crop;
 import com.denfop.api.crop.CropInit;
+import com.denfop.api.crop.CropRegistryData;
+import com.denfop.datagen.recipe.CropDefinitionProvider;
+import net.minecraftforge.event.server.ServerAboutToStartEvent;
 import com.denfop.api.energy.networking.EnergyNetGlobal;
 import com.denfop.api.guidebook.GuideBookCore;
 import com.denfop.api.item.upgrade.BaseUpgradeSystem;
@@ -25,6 +28,7 @@ import com.denfop.api.solar.SolarEnergySystem;
 import com.denfop.api.space.BaseSpaceSystem;
 import com.denfop.api.space.SpaceInit;
 import com.denfop.api.space.SpaceNet;
+import com.denfop.api.space.dimension.SpaceDatagenRegistryBuilder;
 import com.denfop.api.space.dimension.worldgen.SpaceWorldgenContent;
 import com.denfop.api.space.fakebody.EventHandlerPlanet;
 import com.denfop.api.space.upgrades.BaseSpaceUpgradeSystem;
@@ -37,16 +41,21 @@ import com.denfop.api.windsystem.upgrade.RotorUpgradeSystem;
 import com.denfop.blockentity.base.BlockEntityBase;
 import com.denfop.blockentity.base.IManufacturerBlock;
 import com.denfop.blockentity.bee.BlockEntityApiary;
-import com.denfop.blockentity.mechanism.BlockEntityPalletGenerator;
-import com.denfop.blockentity.mechanism.BlockEntitySolidCooling;
 import com.denfop.blockentity.mechanism.EnumTypeMachines;
 import com.denfop.blockentity.mechanism.quarry.QuarryItem;
 import com.denfop.blockentity.panels.entity.EnumSolarPanels;
+import com.denfop.blockentity.smeltery.BlockEntitySmelteryController;
 import com.denfop.blocks.FluidName;
 import com.denfop.blocks.TileBlockCreator;
 import com.denfop.config.ModConfig;
+import com.denfop.datagen.*;
+import com.denfop.datagen.blocktags.BlockTagsProvider;
+import com.denfop.datagen.furnace.FurnaceProvider;
 import com.denfop.datagen.itemtag.IItemTag;
 import com.denfop.datagen.itemtag.ItemTagProvider;
+import com.denfop.datagen.recipe.ColonyProvider;
+import com.denfop.datagen.recipe.SpaceBodyResourceProvider;
+import com.denfop.datagen.recipe.SpaceSystemProvider;
 import com.denfop.entity.SmallBee;
 import com.denfop.events.*;
 import com.denfop.integration.one_probe.RegisterProvider;
@@ -59,30 +68,27 @@ import com.denfop.items.relocator.RelocatorNetwork;
 import com.denfop.items.upgradekit.ItemUpgradePanelKit;
 import com.denfop.network.NetworkManager;
 import com.denfop.network.Sides;
-import com.denfop.network.packet.*;
+import com.denfop.network.packet.PacketUpdateInformationAboutQuestsPlayer;
+import com.denfop.network.packet.PacketUpdateRelocator;
+import com.denfop.network.packet.PacketUpdateVeinData;
 import com.denfop.proxy.ClientProxy;
 import com.denfop.proxy.CommonProxy;
 import com.denfop.recipe.IInputHandler;
-import com.denfop.recipes.*;
+import com.denfop.recipes.ScrapboxRecipeManager;
 import com.denfop.register.InitMultiBlockSystem;
 import com.denfop.register.Register;
-import com.denfop.register.RegisterOreDictionary;
 import com.denfop.render.streak.PlayerStreakInfo;
 import com.denfop.tabs.TabCore;
 import com.denfop.utils.*;
 import com.denfop.villager.TradingSystem;
 import com.denfop.world.WorldBaseGen;
 import com.mojang.logging.LogUtils;
-import net.minecraft.ChatFormatting;
-import net.minecraft.commands.CommandSourceStack;
-import net.minecraft.core.Holder;
-import net.minecraft.core.Registry;
+import net.minecraft.client.Minecraft;
+import net.minecraft.data.DataGenerator;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -92,8 +98,6 @@ import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.alchemy.Potion;
-import net.minecraft.world.item.alchemy.PotionUtils;
 import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.level.Level;
@@ -103,18 +107,14 @@ import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.client.event.RecipesUpdatedEvent;
-import net.minecraftforge.event.CommandEvent;
 import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.event.LootTableLoadEvent;
-import net.minecraftforge.event.OnDatapackSyncEvent;
-import net.minecraftforge.event.TagsUpdatedEvent;
-import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.data.event.GatherDataEvent;
+import net.minecraftforge.event.*;
 import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.event.level.LevelEvent;
 import net.minecraftforge.event.server.ServerStartedEvent;
-import net.minecraftforge.event.server.ServerStartingEvent;
 import net.minecraftforge.event.server.ServerStoppedEvent;
 import net.minecraftforge.event.server.ServerStoppingEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -134,11 +134,9 @@ import org.slf4j.Logger;
 import java.util.*;
 
 import static com.denfop.api.Recipes.inputFactory;
-import static com.denfop.api.crop.genetics.Genome.geneticBiomes;
 import static com.denfop.api.space.BaseSpaceSystem.fluidToLevel;
 import static com.denfop.utils.ListInformationUtils.mechanism_info;
 import static com.denfop.utils.ListInformationUtils.mechanism_info1;
-
 
 @Mod(IUCore.MODID)
 public class IUCore {
@@ -158,33 +156,16 @@ public class IUCore {
     public static final CreativeModeTab SpaceTab = new TabCore(14, "SpaceTab");
     public static final CreativeModeTab fluidCellTab = new TabCore(15, "fluidCellTab");
 
-    public static final String MODID = "industrialupgrade";
+    public static final String MODID = Constants.MOD_ID;
     public static final CommonProxy proxy;
     public static final Logger LOGGER = LogUtils.getLogger();
-    public static final List<ItemStack> list = new ArrayList<>();
-    public static final List<ItemStack> get_ore = new ArrayList<>();
-    public static final List<ItemStack> get_ingot = new ArrayList<>();
-    public static final List<ItemStack> get_crushed = new ArrayList<>();
-    public static final List<ItemStack> get_comb_crushed = new ArrayList<>();
     public static final List<RecipeInputStack> get_all_list = new ArrayList<>();
-    public static final List<ItemStack> fish_rodding = new ArrayList<>();
-    public static final List<ItemStack> list_adding = new ArrayList<>();
-    public static final List<ItemStack> list_removing = new ArrayList<>();
-    public static final List<ItemStack> list_furnace_adding = new ArrayList<>();
-    public static final List<ItemStack> list_furnace_removing = new ArrayList<>();
-    public static final List<ItemStack> list_crushed_adding = new ArrayList<>();
-    public static final List<ItemStack> list_crushed_removing = new ArrayList<>();
-    public static final List<ItemStack> list_comb_crushed_adding = new ArrayList<>();
-    public static final List<ItemStack> list_comb_crushed_removing = new ArrayList<>();
     public static final List<QuarryItem> list_quarry = new ArrayList<>();
     public static final List<QuarryItem> get_ingot_quarry = new ArrayList<>();
     public static final List<QuarryItem> get_crushed_quarry = new ArrayList<>();
     public static final List<QuarryItem> get_polisher_quarry = new ArrayList<>();
     public static final List<QuarryItem> get_separator_quarry = new ArrayList<>();
     public static final List<QuarryItem> get_comb_crushed_quarry = new ArrayList<>();
-    public static final List<List<ItemStack>> removing_list = new ArrayList<>();
-
-    public static final List<ItemStack> get_polisher = new ArrayList<>();
     public static final Map<String, PlayerStreakInfo> mapStreakInfo = new HashMap<>();
     public static final Map<String, LootTable> lootTables = new HashMap<>();
     public static Sides<NetworkManager> network;
@@ -193,30 +174,21 @@ public class IUCore {
     public static KeyboardIU keyboard;
     public static FMLJavaModLoadingContext context;
     public static List<Runnable> runnableListAfterRegisterItem = new ArrayList<>();
-    public static boolean update = false;
     public static IUCore instance;
     public static Map<Item, Crop> cropMap = new HashMap<>();
-    public static List<String> stringList = new ArrayList<>();
-    public static boolean register = false;
     public static LootTable VOLCANO_TABLE;
-    public static List<String> players = new LinkedList<>();
-    public static boolean updateRecipe = false;
-    static boolean change = false;
-    static boolean register1 = false;
 
     static {
-        proxy = DistExecutor.unsafeRunForDist(() -> ClientProxy::new, () -> CommonProxy::new);
+        proxy = DistExecutor.unsafeRunForDist(() -> ClientProxy::new,() -> CommonProxy::new);
         IUCore.network = new Sides<>("com.denfop.network.NetworkManager", "com.denfop.network.NetworkManagerClient");
-        keyboard = DistExecutor.unsafeRunForDist(() -> KeyboardClient::new, () -> KeyboardIU::new);
+        keyboard = DistExecutor.unsafeRunForDist(() -> KeyboardClient::new,() -> KeyboardIU::new);
         Keys.instance = IUCore.keyboard;
     }
-
-    boolean regData = false;
-    private boolean register2 = false;
 
     public IUCore() {
         this.context = FMLJavaModLoadingContext.get();
         ModLoadingContext.get().registerConfig(net.minecraftforge.fml.config.ModConfig.Type.COMMON, ModConfig.COMMON_SPEC);
+        ModLoadingContext.get().registerConfig(net.minecraftforge.fml.config.ModConfig.Type.CLIENT, ModConfig.CLIENT_SPEC);
 
         IUCore.instance = this;
         new TileBlockCreator();
@@ -238,14 +210,51 @@ public class IUCore {
 
         modEventBus.addListener(this::registerContent);
 
-
         modEventBus.addListener(this::preInit);
         modEventBus.addListener(this::init);
         modEventBus.addListener(this::postInit);
         modEventBus.addListener(this::onAttributeCreate);
+        modEventBus.addListener(this::gatherData);
 
         TradingSystem.init();
+    }
 
+    @SubscribeEvent
+    public void gatherData(GatherDataEvent event) {
+        DataGenerator gen = event.getGenerator();
+        gen.addProvider(event.includeServer(), new com.denfop.datagen.recipe.CropDefinitionProvider(gen));
+        gen.addProvider(event.includeServer(), new com.denfop.datagen.recipe.BeeDefinitionProvider(gen));
+        gen.addProvider(event.includeServer(), new com.denfop.datagen.recipe.VeinDataProvider(gen));
+
+        gen.addProvider(event.includeClient(), new RecipeProvider(gen));
+        gen.addProvider(event.includeClient(), new FurnaceProvider(gen));
+        BlockTagsProvider blockTags = new BlockTagsProvider(gen, event.getExistingFileHelper());
+        gen.addProvider(event.includeClient(), blockTags);
+        gen.addProvider(event.includeClient(), new ItemTagProvider(gen, blockTags, event.getExistingFileHelper()));
+
+        gen.addProvider(event.includeClient(), new IUPoiTypeTagsProvider(gen, event.getExistingFileHelper()));
+        gen.addProvider(event.includeClient(), new IULootTableProvider(gen));
+        gen.addProvider(event.includeClient(), new IULootModifierProvider(gen));
+        gen.addProvider(event.includeClient(), new PaintingVariantTagsProvider(gen, event.getExistingFileHelper()));
+
+        SpaceDatagenRegistryBuilder.addDataProviders(event);
+        gen.addProvider(event.includeClient(), new IndustrialRecipeDataProvider(gen));
+        gen.addProvider(
+                event.includeClient(),
+                new SpaceSystemProvider(
+                gen
+        )
+        );
+        gen.addProvider(
+                event.includeServer(),
+                new SpaceBodyResourceProvider(gen)
+        );
+        gen.addProvider(
+                event.includeServer(),
+                new ColonyProvider(
+                gen
+        )
+        );
     }
 
     @SubscribeEvent
@@ -265,45 +274,6 @@ public class IUCore {
         }
     }
 
-    @SubscribeEvent
-    public void onReloadCommand(CommandEvent event) {
-        String command = event.getParseResults().getReader().getString();
-        if (command == null) {
-            return;
-        }
-
-        command = command.trim();
-        while (command.startsWith("/")) {
-            command = command.substring(1);
-        }
-
-        if (!command.equals("reload") && !command.equals("minecraft:reload")) {
-            return;
-        }
-
-        CommandSourceStack source = event.getParseResults().getContext().getSource();
-        source.sendSuccess(
-                Component.translatable("iu.reload.restart_required")
-                        .withStyle(ChatFormatting.YELLOW),
-                false
-        );
-
-        IUCore.LOGGER.info(
-                "[IU reload] /reload was executed. Industrial Upgrade runtime systems are kept unchanged; restart the world/server to fully reload mod systems."
-        );
-    }
-
-    private boolean shouldRunInitialTagBootstrap(TagsUpdatedEvent event) {
-        if (register) {
-            IUCore.LOGGER.debug(
-                    "[IU reload] Skipping TagsUpdatedEvent bootstrap because Industrial Upgrade static runtime data is already initialized."
-            );
-            return false;
-        }
-
-        return true;
-    }
-
     public static void addrecipe(
             ItemStack stack,
             double matter,
@@ -317,12 +287,12 @@ public class IUCore {
     ) {
         CompoundTag nbt = new CompoundTag();
         double[] quantitysolid = {Precision.round(matter, 2),
-                Precision.round(sunmatter, 2), Precision.round(aquamatter, 2),
-                Precision.round(nethermatter, 2), Precision.round(nightmatter, 2),
-                Precision.round(earthmatter, 2),
-                Precision.round(endmatter, 2), Precision.round(aermatter, 2)};
+                    Precision.round(sunmatter, 2), Precision.round(aquamatter, 2),
+                    Precision.round(nethermatter, 2), Precision.round(nightmatter, 2),
+                    Precision.round(earthmatter, 2),
+                    Precision.round(endmatter, 2), Precision.round(aermatter, 2)};
         for (int i = 0; i < quantitysolid.length; i++) {
-            ModUtils.SetDoubleWithoutItem(nbt, ("quantitysolid_" + i), quantitysolid[i]);
+            ModUtils.SetDoubleWithoutItem(nbt,("quantitysolid_" + i), quantitysolid[i]);
         }
         final IInputHandler input = inputFactory;
         if (stack.isEmpty()) {
@@ -330,7 +300,8 @@ public class IUCore {
         }
         List<TagKey<Item>> list1 = stack.getItem().builtInRegistryHolder().tags().toList();
         if (list1.isEmpty()) {
-            Recipes.recipes.addRecipe("converter", new BaseMachineRecipe(new Input(input.getInput(stack)), new RecipeOutput(
+            Recipes.recipes.addRecipe("converter", new BaseMachineRecipe(new Input(input.getInput(stack)),
+                    new RecipeOutput(
                     nbt,
                     stack
             )));
@@ -338,12 +309,11 @@ public class IUCore {
             Recipes.recipes.addRecipe(
                     "converter",
                     new BaseMachineRecipe(new Input(input.getInput(list1)), new RecipeOutput(
-                            nbt,
-                            stack
-                    ))
+                    nbt,
+                    stack
+            ))
             );
         }
-
     }
 
     @SubscribeEvent
@@ -354,8 +324,7 @@ public class IUCore {
     @SubscribeEvent
     @OnlyIn(Dist.CLIENT)
     public void registerData(TickEvent.PlayerTickEvent event) {
-        if (event.player.getLevel() != null && event.player.getLevel().isClientSide && !this.regData) {
-            regData = true;
+        if (event.player.level != null) {
             if (mechanism_info.isEmpty()) {
                 ListInformationUtils.init();
                 List<MultiBlockEntity> tiles = TileBlockCreator.instance.getAllTiles();
@@ -363,191 +332,24 @@ public class IUCore {
 
                     if (tileBlock.getDummyTe() instanceof IManufacturerBlock) {
                         if (!mechanism_info1.containsKey(tileBlock)) {
-                            mechanism_info1.put(tileBlock, tileBlock.getDummyTe().getPickBlock(null, null).getDisplayName());
+                            mechanism_info1.put(tileBlock, tileBlock.getDummyTe().getPickBlock(null, null).getHoverName());
                         }
                     }
-
-
             }
         }
-        if (geneticBiomes.isEmpty() && event.player.getLevel().isClientSide)
-            CropInit.initBiomes(event.player.getLevel().registryAccess());
     }
 
     public void registerData(Level level) {
-        if (!register1) {
-            register1 = true;
-            ListInformationUtils.init();
-            List<MultiBlockEntity> tiles = TileBlockCreator.instance.getAllTiles();
+        ListInformationUtils.init();
+        List<MultiBlockEntity> tiles = TileBlockCreator.instance.getAllTiles();
+        if (!mechanism_info1.isEmpty())
             for (MultiBlockEntity tileBlock : tiles)
 
                 if (tileBlock.getDummyTe() instanceof IManufacturerBlock) {
                     if (!mechanism_info1.containsKey(tileBlock)) {
-                        mechanism_info1.put(tileBlock, tileBlock.getDummyTe().getPickBlock(null, null).getDisplayName());
+                        mechanism_info1.put(tileBlock, tileBlock.getDummyTe().getPickBlock(null, null).getHoverName());
                     }
                 }
-
-            CropInit.initBiomes(level.getServer().registryAccess());
-            RecipeManager recipeManager = level.getRecipeManager();
-
-
-            Collection<SmeltingRecipe> furnaceRecipes = recipeManager.getAllRecipesFor(RecipeType.SMELTING);
-
-            for (SmeltingRecipe recipe : furnaceRecipes) {
-                try {
-                    ItemStack input = recipe.getIngredients().get(0).getItems()[0];
-                    ItemStack output = recipe.getResultItem();
-                    if (input.isEmpty()) {
-                        continue;
-                    }
-                    CompoundTag nbt = new CompoundTag();
-                    try {
-                        nbt.putFloat("experience", recipe.getExperience());
-                    } catch (Exception e) {
-                        nbt.putFloat("experience", 0.1F);
-
-                    }
-                    Recipes.recipes.addRecipe(
-                            "furnace",
-                            new BaseMachineRecipe(
-                                    new Input(
-                                            inputFactory.getInput(input)
-                                    ),
-                                    new RecipeOutput(nbt, output)
-                            )
-                    );
-                } catch (Exception e) {
-                }
-            }
-
-            if (!change) {
-                change = true;
-                removeOre("forge:gems/Iridium");
-                removeOre("forge:gems/Americium");
-                removeOre("forge:gems/Neptunium");
-                removeOre("forge:gems/Curium");
-                removeOre("forge:gems/Thorium");
-                removeOre("forge:gems/Bor");
-                removeOre("forge:gems/CrystalFlux");
-                removeOre("forge:gems/Beryllium");
-                addOre1(new ItemStack(Items.REDSTONE));
-                addOre1(new ItemStack(Items.COAL));
-                for (String name : RegisterOreDictionary.list_heavyore) {
-                    removeOre("forge:ores/" + name);
-                }
-                for (String name : RegisterOreDictionary.list_mineral) {
-                    removeOre("forge:ores/" + name);
-                }
-                for (String name : RegisterOreDictionary.spaceElementList) {
-                    removeOre("forge:ores/" + name);
-                }
-                removeOre("forge:ores/Sulfur");
-                removeOre("forge:ores/Boron");
-                removeOre("forge:ores/Beryllium");
-                removeOre("forge:ores/Lithium");
-                removeOre("forge:ores/uranium");
-                removeOre("forge:ores/Thorium");
-                removeOre("forge:ores/Calcium");
-                removeOre("forge:ores/Coal");
-                removeOre("forge:ores/apatite");
-                removeOre("forge:raw_materials/uranium");
-                removeOre("forge:ores/Thorium");
-                removeOre("forge:ores/Redstone");
-                removeOre("forge:ores/sheelite");
-                removeOre("forge:ores/Draconium");
-                removeOre("forge:ores/netherite_scrap");
-                removeOre("forge:ores/saltpeter");
-                IUCore.list_furnace_adding.forEach(this::addOre2);
-                IUCore.list_furnace_removing.forEach(this::removeOre2);
-                IUCore.list_adding.forEach(this::addOre1);
-                IUCore.list_removing.forEach(this::removeOre);
-                IUCore.list_comb_crushed_adding.forEach(this::addOre4);
-                IUCore.list_comb_crushed_removing.forEach(this::removeOre4);
-                IUCore.list_crushed_adding.forEach(this::addOre3);
-                IUCore.list_crushed_removing.forEach(this::removeOre3);
-                IUCore.list.forEach(stack -> {
-
-                    get_all_list.add(new RecipeInputStack(stack));
-                });
-                get_all_list.removeIf(stack -> IUCore.get_ingot.contains(stack.getItemStack().get(0)));
-                IUCore.get_ingot.forEach(stack -> {
-
-                    get_all_list.add(new RecipeInputStack(stack));
-                });
-
-                get_all_list.removeIf(stack -> IUCore.get_comb_crushed.contains(stack.getItemStack().get(0)));
-                IUCore.get_comb_crushed.forEach(stack -> {
-
-                    get_all_list.add(new RecipeInputStack(stack));
-                });
-                get_all_list.removeIf(stack -> IUCore.get_crushed.contains(stack.getItemStack().get(0)));
-                IUCore.get_crushed.forEach(stack -> {
-
-                    get_all_list.add(new RecipeInputStack(stack));
-                });
-
-                IUCore.get_crushed.forEach(stack -> {
-                    if (!stack.isEmpty()) {
-                        get_crushed_quarry.add(new QuarryItem(stack));
-                    }
-                });
-                IUCore.get_polisher.forEach(stack -> {
-                    if (!stack.isEmpty()) {
-                        this.
-                                get_polisher_quarry.add(new QuarryItem(stack));
-                    }
-                });
-
-                IUCore.list.forEach(stack -> {
-                    if (!stack.isEmpty()) {
-                        this.
-                                list_quarry.add(new QuarryItem(stack));
-                    }
-                });
-                IUCore.get_ingot.forEach(stack -> {
-                    if (!stack.isEmpty()) {
-                        this.
-                                get_ingot_quarry.add(new QuarryItem(stack));
-                    }
-                });
-                IUCore.get_comb_crushed.forEach(stack -> {
-                    if (!stack.isEmpty()) {
-                        this.
-                                get_comb_crushed_quarry.add(new QuarryItem(stack));
-                    }
-                });
-            }
-            try {
-
-                PotionRecipes.init();
-                List<PotionRecipes.Mix<Potion>> potionMixes = PotionRecipes.potionMixes;
-                for (PotionRecipes.Mix<Potion> mix : potionMixes) {
-                    Holder<Potion> from = mix.from();
-                    Ingredient ingredient = mix.ingredient();
-                    Holder<Potion> to = mix.to();
-
-                    ItemStack inputPotion = PotionUtils.setPotion(new ItemStack(Items.POTION), from.value());
-                    ItemStack outputPotion = PotionUtils.setPotion(new ItemStack(Items.POTION), to.value());
-
-
-                    Recipes.recipes.addRecipe(
-                            "brewing",
-                            new BaseMachineRecipe(
-                                    new Input(
-                                            inputFactory.getInput(inputPotion),
-                                            inputFactory.getInput(ingredient.getItems()[0])
-                                    ),
-                                    new RecipeOutput(null, outputPotion)
-                            )
-                    );
-                }
-
-
-            } catch (Exception e) {
-                e.printStackTrace();
-            }
-            ;
-        }
     }
 
     @SubscribeEvent
@@ -589,7 +391,6 @@ public class IUCore {
                 StringBuilder builder = new StringBuilder(id);
                 builder.delete(colonIndex + 1, slashIndex + 1);
 
-
                 if (builder.toString().contains("sheep")) {
                     int index = builder.indexOf("/");
                     if (index >= 0) {
@@ -609,23 +410,21 @@ public class IUCore {
 
     @SubscribeEvent
     public void onPlayerLogout(PlayerEvent.PlayerLoggedOutEvent event) {
-        if (!event.getEntity().getLevel().isClientSide()) {
+        if (!event.getEntity().getLevel().isClientSide())
             IUCore.keyboard.removePlayerReferences(event.getEntity());
-            players.remove(event.getEntity().getName().getString());
-        }
-
     }
 
     private void registerContent(RegisterEvent event) {
         if (Objects.equals(event.getForgeRegistry(), ForgeRegistries.ITEMS)) {
             Register.writeItems();
-            CropInit.init();
         }
-
     }
 
     public void init(InterModEnqueueEvent setup) {
         proxy.init();
+        com.denfop.api.crop.CropNetwork.init();
+        com.denfop.api.bee.BeeNetwork.init();
+        com.denfop.api.bee.BeeInit.initAI();
         if (ModList.get().isLoaded("theoneprobe")) {
             RegisterProvider registerProvider = new RegisterProvider();
             registerProvider.registerIMC(setup);
@@ -636,18 +435,7 @@ public class IUCore {
 
     public void postInit(FMLLoadCompleteEvent setup) {
         ((RecipesCore) Recipes.recipes).setCanAdd(false);
-
         BlockEntityApiary.beeAI = BeeAI.beeAI;
-        cropMap.put(Items.WHEAT_SEEDS, CropInit.wheat_seed);
-        cropMap.put(Items.SUGAR_CANE, CropInit.reed_seed);
-        cropMap.put(Items.POTATO, CropInit.potato);
-        cropMap.put(Items.CARROT, CropInit.carrot);
-        cropMap.put(Items.MELON_SEEDS, CropInit.melon);
-        cropMap.put(Items.PUMPKIN_SEEDS, CropInit.pumpkin);
-        cropMap.put(Items.MELON, CropInit.melon);
-        cropMap.put(Items.PUMPKIN, CropInit.pumpkin);
-        cropMap.put(Items.BEETROOT, CropInit.beet);
-        cropMap.put(Items.NETHER_WART, CropInit.nether_wart);
         proxy.postInit();
         new GuideBookCore();
         GuideBookCore.init();
@@ -690,7 +478,6 @@ public class IUCore {
         addGem("Neptunium", IUItem.radiationresources.getStack(1));
         addGem("Curium", IUItem.radiationresources.getStack(2));
 
-
         addIngot("gold", Items.GOLD_INGOT);
         addIngot("iron", Items.IRON_INGOT);
         addIngot("copper", Items.COPPER_INGOT);
@@ -719,329 +506,80 @@ public class IUCore {
     public void addRawMaterials(String tag, Item item) {
         String[] stringTags = new String[]{"forge:raw_materials/" + tag};
         for (String stringTag : stringTags) {
-            ItemTagProvider.mapItems.computeIfAbsent(new ResourceLocation(stringTag.toLowerCase()), k -> new ArrayList<>()).add(new ItemStack(item));
-
+            ItemTagProvider.mapItems.computeIfAbsent(new ResourceLocation(stringTag.toLowerCase()), k -> new ArrayList<>())
+                    .add(new ItemStack(item));
         }
     }
 
     public void addStorageBlocks(String tag, Item item) {
         String[] stringTags = new String[]{"forge:storage_blocks/" + tag};
         for (String stringTag : stringTags) {
-            ItemTagProvider.mapItems.computeIfAbsent(new ResourceLocation(stringTag.toLowerCase()), k -> new ArrayList<>()).add(new ItemStack(item));
-
+            ItemTagProvider.mapItems.computeIfAbsent(new ResourceLocation(stringTag.toLowerCase()), k -> new ArrayList<>())
+                    .add(new ItemStack(item));
         }
     }
 
     public void addCustomMinecraft(String tag, Item item) {
         String[] stringTags = new String[]{"minecraft:" + tag};
         for (String stringTag : stringTags) {
-            ItemTagProvider.mapItems.computeIfAbsent(new ResourceLocation(stringTag.toLowerCase()), k -> new ArrayList<>()).add(new ItemStack(item));
-
+            ItemTagProvider.mapItems.computeIfAbsent(new ResourceLocation(stringTag.toLowerCase()), k -> new ArrayList<>())
+                    .add(new ItemStack(item));
         }
     }
 
     public void addCustom(String tag, Item item) {
         String[] stringTags = new String[]{"forge:" + tag};
         for (String stringTag : stringTags) {
-            ItemTagProvider.mapItems.computeIfAbsent(new ResourceLocation(stringTag.toLowerCase()), k -> new ArrayList<>()).add(new ItemStack(item));
-
+            ItemTagProvider.mapItems.computeIfAbsent(new ResourceLocation(stringTag.toLowerCase()), k -> new ArrayList<>())
+                    .add(new ItemStack(item));
         }
     }
 
     public void addPlate(String tag, Item item) {
         String[] stringTags = new String[]{"forge:plates/" + tag, "forge:plates"};
         for (String stringTag : stringTags) {
-            ItemTagProvider.mapItems.computeIfAbsent(new ResourceLocation(stringTag.toLowerCase()), k -> new ArrayList<>()).add(new ItemStack(item));
-
+            ItemTagProvider.mapItems.computeIfAbsent(new ResourceLocation(stringTag.toLowerCase()), k -> new ArrayList<>())
+                    .add(new ItemStack(item));
         }
     }
 
     public void addPlateDense(String tag, Item item) {
         String[] stringTags = new String[]{"forge:platedense/" + tag, "forge:platedense"};
         for (String stringTag : stringTags) {
-            ItemTagProvider.mapItems.computeIfAbsent(new ResourceLocation(stringTag.toLowerCase()), k -> new ArrayList<>()).add(new ItemStack(item));
-
+            ItemTagProvider.mapItems.computeIfAbsent(new ResourceLocation(stringTag.toLowerCase()), k -> new ArrayList<>())
+                    .add(new ItemStack(item));
         }
     }
 
     public void addIngot(String tag, Item item) {
         String[] stringTags = new String[]{"forge:ingots/" + tag, "forge:ingots"};
         for (String stringTag : stringTags) {
-            ItemTagProvider.mapItems.computeIfAbsent(new ResourceLocation(stringTag.toLowerCase()), k -> new ArrayList<>()).add(new ItemStack(item));
-
+            ItemTagProvider.mapItems.computeIfAbsent(new ResourceLocation(stringTag.toLowerCase()), k -> new ArrayList<>())
+                    .add(new ItemStack(item));
         }
     }
 
     public void addDust(String tag, Item item) {
         String[] stringTags = new String[]{"forge:dusts/" + tag, "forge:dusts"};
         for (String stringTag : stringTags) {
-            ItemTagProvider.mapItems.computeIfAbsent(new ResourceLocation(stringTag.toLowerCase()), k -> new ArrayList<>()).add(new ItemStack(item));
-
+            ItemTagProvider.mapItems.computeIfAbsent(new ResourceLocation(stringTag.toLowerCase()), k -> new ArrayList<>())
+                    .add(new ItemStack(item));
         }
     }
 
     public void addCasing(String tag, Item item) {
         String[] stringTags = new String[]{"forge:casings/" + tag, "forge:casings"};
         for (String stringTag : stringTags) {
-            ItemTagProvider.mapItems.computeIfAbsent(new ResourceLocation(stringTag.toLowerCase()), k -> new ArrayList<>()).add(new ItemStack(item));
-
+            ItemTagProvider.mapItems.computeIfAbsent(new ResourceLocation(stringTag.toLowerCase()), k -> new ArrayList<>())
+                    .add(new ItemStack(item));
         }
     }
 
     public void addGem(String tag, Item item) {
         String[] stringTags = new String[]{"forge:gems/" + tag, "forge:gems"};
         for (String stringTag : stringTags) {
-            ItemTagProvider.mapItems.computeIfAbsent(new ResourceLocation(stringTag.toLowerCase()), k -> new ArrayList<>()).add(new ItemStack(item));
-
-        }
-    }
-
-    @SubscribeEvent
-    public void updateRecipe(PlayerEvent.PlayerLoggedInEvent event) {
-        if (!update) {
-            update = true;
-
-            Map<List<List<ItemStack>>, MatterRecipe> itemStackMap1 = new HashMap<>();
-            long startTime = System.nanoTime();
-            List<CraftingRecipe> listRecipes = event.getEntity().getLevel().getRecipeManager().getAllRecipesFor(RecipeType.CRAFTING);
-            List<MatterRecipe> matterRecipeList = new ArrayList<>();
-            IUCore.LOGGER.debug("Checking recipes {} ", listRecipes.size());
-
-
-            for (CraftingRecipe r : listRecipes) {
-                List<List<ItemStack>> itemStackList = new ArrayList<>();
-                for (Ingredient ingredient : r.getIngredients()) {
-                    List<ItemStack> itemStackList1;
-                    itemStackList1 = Arrays.asList(ingredient.getItems());
-                    if (!itemStackList1.isEmpty()) {
-                        itemStackList.add(itemStackList1);
-                    }
-                }
-                ItemStack output = ItemStack.EMPTY;
-                output = r.getResultItem();
-                if (output == ItemStack.EMPTY)
-                    continue;
-                final CompoundTag nbt = ModUtils.nbtOrNull(output);
-
-                if ((nbt != null && nbt.contains("RSControl"))) {
-                    continue;
-                }
-                if (Recipes.recipes.getRecipeOutput("converter", false, output) != null) {
-                    continue;
-                }
-                MatterRecipe matterRecipe = new MatterRecipe(r.getResultItem());
-                matterRecipeList.add(matterRecipe);
-                itemStackMap1.put(itemStackList, matterRecipe);
-            }
-            IUCore.LOGGER.debug(
-                    "Finished checking recipes for converter matter after {} ms.",
-                    (System.nanoTime() - startTime) / 1000000L
-            );
-            startTime = System.nanoTime();
-            Map<List<List<ItemStack>>, MatterRecipe> itemStackMap3 = new HashMap<>();
-            final long startTime1 = System.nanoTime();
-            for (int i = 0; i < 1; i++) {
-                for (Map.Entry<List<List<ItemStack>>, MatterRecipe> entry : itemStackMap1.entrySet()) {
-                    List<List<ItemStack>> list = entry.getKey();
-                    final ItemStack output = entry.getValue().getStack();
-                    MatterRecipe matterRecipe = entry.getValue();
-                    if (matterRecipe.can()) {
-                        continue;
-                    }
-                    List<List<ItemStack>> list2 = new ArrayList<>();
-                    for (List<ItemStack> list1 : list) {
-                        boolean need_continue = false;
-                        for (ItemStack stack : list1) {
-                            BaseMachineRecipe recipe = Recipes.recipes.getRecipeOutput("converter", false, stack);
-                            if (recipe == null) {
-                                continue;
-                            }
-                            need_continue = true;
-                            matterRecipe.addMatter(stack.getCount() * recipe.output.metadata.getDouble("quantitysolid_0") / output.getCount());
-                            matterRecipe.addSun(stack.getCount() * recipe.output.metadata.getDouble("quantitysolid_1") / output.getCount());
-                            matterRecipe.addAqua(stack.getCount() * recipe.output.metadata.getDouble("quantitysolid_2") / output.getCount());
-                            matterRecipe.addNether(stack.getCount() * recipe.output.metadata.getDouble("quantitysolid_3") / output.getCount());
-                            matterRecipe.addNight(stack.getCount() * recipe.output.metadata.getDouble("quantitysolid_4") / output.getCount());
-                            matterRecipe.addEarth(stack.getCount() * recipe.output.metadata.getDouble("quantitysolid_5") / output.getCount());
-                            matterRecipe.addEnd(stack.getCount() * recipe.output.metadata.getDouble("quantitysolid_6") / output.getCount());
-                            matterRecipe.addAer(stack.getCount() * recipe.output.metadata.getDouble("quantitysolid_7") / output.getCount());
-                            list2.add(list1);
-                            break;
-                        }
-                        if (!need_continue) {
-                            break;
-                        }
-
-                    }
-                    list.removeIf(list2::contains);
-                    if (list.isEmpty()) {
-                        matterRecipe.setCan(true);
-                        itemStackMap3.put(list, matterRecipe);
-                    }
-
-                }
-                List<MatterRecipe> matterRecipeList1 = new ArrayList<>();
-                matterRecipeList.forEach(matterRecipe1 -> {
-                    if (matterRecipe1.can()) {
-                        try {
-                            addrecipe(matterRecipe1.getStack(),
-                                    Precision.round(matterRecipe1.getMatter(), 2),
-                                    Precision.round(matterRecipe1.getSun(), 2)
-                                    ,
-                                    Precision.round(matterRecipe1.getAqua(), 2),
-                                    Precision.round(matterRecipe1.getNether(), 2),
-                                    Precision.round(matterRecipe1.getNight(), 2),
-                                    Precision.round(matterRecipe1.getEarth(), 2),
-                                    Precision.round(matterRecipe1.getEnd(), 2),
-                                    Precision.round(matterRecipe1.getAer(), 2)
-                            );
-                            matterRecipeList1.add(matterRecipe1);
-                        } catch (Exception e) {
-                        }
-                        ;
-
-                    }
-
-                });
-                matterRecipeList.removeAll(matterRecipeList1);
-                itemStackMap3.forEach((key, value) -> itemStackMap1.remove(key));
-                IUCore.LOGGER.debug("Finished  %d stage recipes for converter matter after {} ms. ", i,
-                        (System.nanoTime() - startTime) / 1000000L
-                );
-                startTime = System.nanoTime();
-            }
-
-            IUCore.LOGGER.debug("Finished adding recipes for converter matter after {} ms.", (System.nanoTime() - startTime1) / 1000000L
-            );
-            matterRecipeList.clear();
-            itemStackMap1.clear();
-            IUItem.machineRecipe = Recipes.recipes.getRecipeStack("converter");
-            IUItem.fluidMatterRecipe = Recipes.recipes.getRecipeStack("replicator");
-        }
-    }
-
-    @SubscribeEvent
-    public void updateRecipe(ServerStartingEvent event) {
-        if (!update) {
-            update = true;
-
-
-            Map<List<List<ItemStack>>, MatterRecipe> itemStackMap1 = new HashMap<>();
-            long startTime = System.nanoTime();
-            List<CraftingRecipe> listRecipes = event.getServer().getRecipeManager().getAllRecipesFor(RecipeType.CRAFTING);
-            List<MatterRecipe> matterRecipeList = new ArrayList<>();
-            IUCore.LOGGER.debug("Checking recipes {} ", listRecipes.size());
-
-
-            for (CraftingRecipe r : listRecipes) {
-                List<List<ItemStack>> itemStackList = new ArrayList<>();
-                for (Ingredient ingredient : r.getIngredients()) {
-                    List<ItemStack> itemStackList1;
-                    itemStackList1 = Arrays.asList(ingredient.getItems());
-                    if (!itemStackList1.isEmpty()) {
-                        itemStackList.add(itemStackList1);
-                    }
-                }
-                ItemStack output = ItemStack.EMPTY;
-                output = r.getResultItem();
-                if (output == ItemStack.EMPTY)
-                    continue;
-                final CompoundTag nbt = ModUtils.nbtOrNull(output);
-
-                if ((nbt != null && nbt.contains("RSControl"))) {
-                    continue;
-                }
-                if (Recipes.recipes.getRecipeOutput("converter", false, output) != null) {
-                    continue;
-                }
-                MatterRecipe matterRecipe = new MatterRecipe(r.getResultItem());
-                matterRecipeList.add(matterRecipe);
-                itemStackMap1.put(itemStackList, matterRecipe);
-            }
-            IUCore.LOGGER.debug(
-                    "Finished checking recipes for converter matter after {} ms.",
-                    (System.nanoTime() - startTime) / 1000000L
-            );
-            startTime = System.nanoTime();
-            Map<List<List<ItemStack>>, MatterRecipe> itemStackMap3 = new HashMap<>();
-            final long startTime1 = System.nanoTime();
-            for (int i = 0; i < 1; i++) {
-                for (Map.Entry<List<List<ItemStack>>, MatterRecipe> entry : itemStackMap1.entrySet()) {
-                    List<List<ItemStack>> list = entry.getKey();
-                    final ItemStack output = entry.getValue().getStack();
-                    MatterRecipe matterRecipe = entry.getValue();
-                    if (matterRecipe.can()) {
-                        continue;
-                    }
-                    List<List<ItemStack>> list2 = new ArrayList<>();
-                    for (List<ItemStack> list1 : list) {
-                        boolean need_continue = false;
-                        for (ItemStack stack : list1) {
-                            BaseMachineRecipe recipe = Recipes.recipes.getRecipeOutput("converter", false, stack);
-                            if (recipe == null) {
-                                continue;
-                            }
-                            need_continue = true;
-                            matterRecipe.addMatter(stack.getCount() * recipe.output.metadata.getDouble("quantitysolid_0") / output.getCount());
-                            matterRecipe.addSun(stack.getCount() * recipe.output.metadata.getDouble("quantitysolid_1") / output.getCount());
-                            matterRecipe.addAqua(stack.getCount() * recipe.output.metadata.getDouble("quantitysolid_2") / output.getCount());
-                            matterRecipe.addNether(stack.getCount() * recipe.output.metadata.getDouble("quantitysolid_3") / output.getCount());
-                            matterRecipe.addNight(stack.getCount() * recipe.output.metadata.getDouble("quantitysolid_4") / output.getCount());
-                            matterRecipe.addEarth(stack.getCount() * recipe.output.metadata.getDouble("quantitysolid_5") / output.getCount());
-                            matterRecipe.addEnd(stack.getCount() * recipe.output.metadata.getDouble("quantitysolid_6") / output.getCount());
-                            matterRecipe.addAer(stack.getCount() * recipe.output.metadata.getDouble("quantitysolid_7") / output.getCount());
-                            list2.add(list1);
-                            break;
-                        }
-                        if (!need_continue) {
-                            break;
-                        }
-
-                    }
-                    list.removeIf(list2::contains);
-                    if (list.isEmpty()) {
-                        matterRecipe.setCan(true);
-                        itemStackMap3.put(list, matterRecipe);
-                    }
-
-                }
-                List<MatterRecipe> matterRecipeList1 = new ArrayList<>();
-                matterRecipeList.forEach(matterRecipe1 -> {
-                    if (matterRecipe1.can()) {
-                        try {
-                            addrecipe(matterRecipe1.getStack(),
-                                    Precision.round(matterRecipe1.getMatter(), 2),
-                                    Precision.round(matterRecipe1.getSun(), 2)
-                                    ,
-                                    Precision.round(matterRecipe1.getAqua(), 2),
-                                    Precision.round(matterRecipe1.getNether(), 2),
-                                    Precision.round(matterRecipe1.getNight(), 2),
-                                    Precision.round(matterRecipe1.getEarth(), 2),
-                                    Precision.round(matterRecipe1.getEnd(), 2),
-                                    Precision.round(matterRecipe1.getAer(), 2)
-                            );
-                            matterRecipeList1.add(matterRecipe1);
-                        } catch (Exception e) {
-                        }
-                        ;
-
-                    }
-
-                });
-                matterRecipeList.removeAll(matterRecipeList1);
-                itemStackMap3.forEach((key, value) -> itemStackMap1.remove(key));
-                IUCore.LOGGER.debug("Finished  %d stage recipes for converter matter after {} ms. ", i,
-                        (System.nanoTime() - startTime) / 1000000L
-                );
-                startTime = System.nanoTime();
-            }
-
-            IUCore.LOGGER.debug("Finished adding recipes for converter matter after {} ms.", (System.nanoTime() - startTime1) / 1000000L
-            );
-            matterRecipeList.clear();
-            itemStackMap1.clear();
-            IUItem.machineRecipe = Recipes.recipes.getRecipeStack("converter");
-            IUItem.fluidMatterRecipe = Recipes.recipes.getRecipeStack("replicator");
+            ItemTagProvider.mapItems.computeIfAbsent(new ResourceLocation(stringTag.toLowerCase()), k -> new ArrayList<>())
+                    .add(new ItemStack(item));
         }
     }
 
@@ -1072,8 +610,6 @@ public class IUCore {
         IUItem.register_mineral();
         EnumSolarPanels.registerTile();
         ItemUpgradePanelKit.EnumSolarPanelsKit.registerkit();
-
-
     }
 
     @SubscribeEvent
@@ -1082,12 +618,20 @@ public class IUCore {
         ServerLevel world = event.getServer().overworld();
 
         if (!world.isClientSide) {
-            EventHandlerPlanet.data = world.getDataStorage().computeIfAbsent(WorldSavedDataIU::new, WorldSavedDataIU::new, Constants.MOD_ID);
+            EventHandlerPlanet.data = world.getDataStorage().computeIfAbsent(WorldSavedDataIU::new, WorldSavedDataIU::new,
+                    Constants.MOD_ID);
 
             EventHandlerPlanet.data.setWorld((Level) world);
             EventHandlerPlanet.data.setDirty(true);
-
         }
+    }
+
+    @SubscribeEvent
+    public void tickQuestBook(net.minecraftforge.event.TickEvent.PlayerTickEvent event) {
+        if (event.phase != net.minecraftforge.event.TickEvent.Phase.END)
+            return;
+        if (event.player instanceof ServerPlayer player)
+            com.denfop.api.guidebook.QuestProgress.tick(player);
     }
 
     @SubscribeEvent
@@ -1101,266 +645,37 @@ public class IUCore {
             event.getEntity().addItem(new ItemStack(IUItem.veinsencor.getStack(0)));
         } else {
             GuideBookCore.instance.loadOrThrow(event.getEntity().getUUID());
-            new PacketUpdateInformationAboutQuestsPlayer(GuideBookCore.uuidGuideMap.get(event.getEntity().getUUID()), event.getEntity());
+            new PacketUpdateInformationAboutQuestsPlayer(GuideBookCore.uuidGuideMap.get(event.getEntity().getUUID()),
+                    event.getEntity());
         }
 
         new PacketUpdateRelocator(event.getEntity());
-        new PacketUpdateVeinData((ServerPlayer) event.getEntity());
     }
 
     @SubscribeEvent
     public void datapackSync(OnDatapackSyncEvent event) {
-        if (event.getPlayer() != null && !event.getPlayer().getLevel().isClientSide && IUCore.network.getClient() == null && IUCore.network.getServer() != null) {
-            if (!players.contains(event.getPlayer().getName().getString())) {
-                players.add(event.getPlayer().getName().getString());
-                for (String baseRecipe : Recipes.recipes.getMap_recipe_managers())
-                    new PacketUpdateRecipe(baseRecipe, false, event.getPlayer());
-                for (String baseRecipe : Recipes.recipes.getRecipeFluid().getRecipes())
-                    new PacketUpdateRecipe(baseRecipe, true, event.getPlayer());
-                new PacketFixerRecipe(event.getPlayer());
-            }
-        }
+        if (event.getPlayer() != null)
+            return;
+        var server = event.getPlayerList().getServer();
+        reloadRecipe(server.getRecipeManager());
     }
 
     @SubscribeEvent
     public void onServerStarting(ServerStartedEvent event) {
         registerData(event.getServer().overworld());
+        reloadRecipe(event.getServer().getRecipeManager());
     }
 
     @SubscribeEvent
-    public void getore(RecipesUpdatedEvent event) {
-        if (!updateRecipe) {
-            updateRecipe = true;
+    @OnlyIn(Dist.CLIENT)
+    public void onRecipesUpdated(
+            RecipesUpdatedEvent event
+    ) {
+        var minecraft = Minecraft.getInstance();
 
-
-            if (!change) {
-                change = true;
-                removeOre("forge:gems/Iridium");
-                removeOre("forge:gems/Americium");
-                removeOre("forge:gems/Neptunium");
-
-                removeOre("forge:ores/Redstone");
-                removeOre("forge:gems/Curium");
-                removeOre("forge:gems/Thorium");
-                removeOre("forge:gems/Bor");
-                removeOre("forge:gems/CrystalFlux");
-                removeOre("forge:gems/Beryllium");
-                removeOre("forge:ores/Coal");
-                removeOre("forge:ores/sheelite");
-                addOre1(new ItemStack(Items.REDSTONE));
-                addOre1(new ItemStack(Items.COAL));
-                for (String name : RegisterOreDictionary.list_heavyore) {
-                    removeOre("forge:ores/" + name);
-                }
-                for (String name : RegisterOreDictionary.list_mineral) {
-                    removeOre("forge:ores/" + name);
-                }
-                for (String name : RegisterOreDictionary.spaceElementList) {
-                    removeOre("forge:ores/" + name);
-                }
-
-                removeOre("forge:ores/apatite");
-                removeOre("forge:ores/uranium");
-                removeOre("forge:ores/Thorium");
-                removeOre("forge:ores/Sulfur");
-                removeOre("forge:ores/Boron");
-                removeOre("forge:ores/Beryllium");
-                removeOre("forge:ores/Lithium");
-                removeOre("forge:ores/Calcium");
-                removeOre("forge:ores/Draconium");
-                removeOre("forge:ores/netherite_scrap");
-                removeOre("forge:ores/saltpeter");
-                IUCore.list_furnace_adding.forEach(this::addOre2);
-                IUCore.list_furnace_removing.forEach(this::removeOre2);
-                IUCore.list_adding.forEach(this::addOre1);
-                IUCore.list_removing.forEach(this::removeOre);
-                IUCore.list_comb_crushed_adding.forEach(this::addOre4);
-                IUCore.list_comb_crushed_removing.forEach(this::removeOre4);
-                IUCore.list_crushed_adding.forEach(this::addOre3);
-                IUCore.list_crushed_removing.forEach(this::removeOre3);
-                IUCore.list.forEach(stack -> {
-
-                    get_all_list.add(new RecipeInputStack(stack));
-                });
-                get_all_list.removeIf(stack -> IUCore.get_ingot.contains(stack.getItemStack().get(0)));
-                IUCore.get_ingot.forEach(stack -> {
-
-                    get_all_list.add(new RecipeInputStack(stack));
-                });
-
-                get_all_list.removeIf(stack -> IUCore.get_comb_crushed.contains(stack.getItemStack().get(0)));
-                IUCore.get_comb_crushed.forEach(stack -> {
-
-                    get_all_list.add(new RecipeInputStack(stack));
-                });
-                get_all_list.removeIf(stack -> IUCore.get_crushed.contains(stack.getItemStack().get(0)));
-                IUCore.get_crushed.forEach(stack -> {
-
-                    get_all_list.add(new RecipeInputStack(stack));
-                });
-
-                IUCore.get_crushed.forEach(stack -> {
-                    if (!stack.isEmpty()) {
-                        get_crushed_quarry.add(new QuarryItem(stack));
-                    }
-                });
-                IUCore.get_polisher.forEach(stack -> {
-                    if (!stack.isEmpty()) {
-                        this.
-                                get_polisher_quarry.add(new QuarryItem(stack));
-                    }
-                });
-
-                IUCore.list.forEach(stack -> {
-                    if (!stack.isEmpty()) {
-                        this.
-                                list_quarry.add(new QuarryItem(stack));
-                    }
-                });
-                IUCore.get_ingot.forEach(stack -> {
-                    if (!stack.isEmpty()) {
-                        this.
-                                get_ingot_quarry.add(new QuarryItem(stack));
-                    }
-                });
-                IUCore.get_comb_crushed.forEach(stack -> {
-                    if (!stack.isEmpty()) {
-                        this.
-                                get_comb_crushed_quarry.add(new QuarryItem(stack));
-                    }
-                });
-            }
-        }
-    }
-
-    @SubscribeEvent
-    public void getore(TagsUpdatedEvent event) {
-        if (!shouldRunInitialTagBootstrap(event)) {
+        if (minecraft.getSingleplayerServer() != null)
             return;
-        }
-
-        register = true;
-        Iterable<Holder<Item>> tagOres = Registry.ITEM.getTagOrEmpty(ItemTags.create(new ResourceLocation("forge", "ores")));
-        MaceratorRecipe.recipe();
-        CompressorRecipe.recipe();
-        ExtractorRecipe.init();
-        OreWashingRecipe.init();
-        ReplicatorRecipe.init();
-        CentrifugeRecipe.init();
-        MetalFormerRecipe.init();
-        BlockEntityPalletGenerator.init();
-        BlockEntitySolidCooling.init();
-        SpaceInit.jsonInit();
-        Recipes.recipes.removeAllRecipesFromList();
-        Recipes.recipes.addAllRecipesFromList();
-        BaseSpaceUpgradeSystem.list.forEach(Runnable::run);
-        IUCore.runnableListAfterRegisterItem.forEach(Runnable::run);
-        new ScrapboxRecipeManager();
-        Recipes.recipes.initializationRecipes();
-        final IInputHandler input = com.denfop.api.Recipes.inputFactory;
-        for (int i = 0; i < 8; i++) {
-            Recipes.recipes.addRecipe(
-                    "matter",
-                    new BaseMachineRecipe(
-                            new Input(
-                                    input.getInput(new ItemStack(IUItem.matter.getStack(i), 1))
-                            ),
-                            new RecipeOutput(null, new ItemStack(IUItem.matter.getStack(i), 1))
-                    )
-            );
-        }
-        for (Holder<Item> holder : tagOres) {
-            get_ore.add(new ItemStack(holder));
-            Item item = holder.value();
-
-            List<TagKey<Item>> list1 = item.builtInRegistryHolder().tags().toList();
-            for (TagKey<Item> tagKey : list1) {
-                ResourceLocation resourceLocation = tagKey.location();
-                if (resourceLocation.getNamespace().equals("forge") && resourceLocation.getPath().startsWith("ores/")) {
-                    String name = resourceLocation.getPath();
-                    StringBuilder pathBuilder = new StringBuilder(name);
-                    String targetString = "ores/";
-                    String replacement = "";
-                    if (replacement != null) {
-                        int index = pathBuilder.indexOf(targetString);
-                        while (index != -1) {
-                            pathBuilder.replace(index, index + targetString.length(), replacement);
-                            index = pathBuilder.indexOf(targetString, index + replacement.length());
-                        }
-                    }
-                    name = pathBuilder.toString();
-                    if (stringList.contains(name))
-                        continue;
-                    TagKey<Item> tag = ItemTags.create(new ResourceLocation("forge", "gems/" + name));
-                    List<Holder<Item>> gemList = new ArrayList<>();
-                    Registry.ITEM.getTagOrEmpty(tag).forEach(gemList::add);
-                    TagKey<Item> tag1 = ItemTags.create(new ResourceLocation("forge", "raw_materials/" + name));
-                    List<Holder<Item>> rawList = new ArrayList<>();
-                    Registry.ITEM.getTagOrEmpty(tag1).forEach(rawList::add);
-                    if (!gemList.isEmpty()) {
-                        if (!stringList.contains(name)) {
-                            list.add(new ItemStack(gemList.get(0).get()));
-                            stringList.add(name);
-                            break;
-                        }
-
-                    } else {
-                        if (!rawList.isEmpty()) {
-                            if (!stringList.contains(name)) {
-                                list.add(new ItemStack(rawList.get(0).get()));
-                                stringList.add(name);
-                                break;
-                            }
-                        } else if (!stringList.contains(name)) {
-                            list.add(new ItemStack(item));
-                            stringList.add(name);
-                            break;
-                        }
-                    }
-                }
-            }
-        }
-
-
-    }
-
-    public void removeOre(String name) {
-        List<ItemStack> input = inputFactory.getInput(name).getInputs();
-        if (!input.isEmpty()) {
-            list.removeIf(stack -> stack.is(input.get(0).getItem()));
-        }
-    }
-
-    public void addOre1(ItemStack name) {
-        list.add(name);
-    }
-
-    public void removeOre(ItemStack name) {
-        list.removeIf(stack -> stack.is(name.getItem()));
-    }
-
-    public void addOre2(ItemStack name) {
-        get_ingot.add(name);
-    }
-
-    public void addOre3(ItemStack name) {
-        get_crushed.add(name);
-    }
-
-    public void addOre4(ItemStack name) {
-        get_comb_crushed.add(name);
-    }
-
-    public void removeOre2(ItemStack name) {
-        get_ingot.removeIf(stack -> stack.is(name.getItem()));
-    }
-
-    public void removeOre3(ItemStack name) {
-        get_crushed.removeIf(stack -> stack.is(name.getItem()));
-    }
-
-    public void removeOre4(ItemStack name) {
-        get_comb_crushed.removeIf(stack -> stack.is(name.getItem()));
+        reloadRecipe(event.getRecipeManager());
     }
 
     @SubscribeEvent
@@ -1370,8 +685,224 @@ public class IUCore {
             ++ItemSpectralSaber.ticker;
             ++ItemNanoSaber.ticker;
         }
-
     }
 
+    public void reloadRecipe(RecipeManager recipeManager) {
+        Recipes.recipes.reset();
+        new ScrapboxRecipeManager();
+        for (IBaseRecipe baseRecipe : Recipes.recipes.getAllBaseRecipe()) {
+            for (Recipe<?> recipe : recipeManager.getAllRecipesFor(baseRecipe.getType())) {
+                if (recipe instanceof IndustrialRecipe industrialRecipe) {
+                    if (industrialRecipe.getRecipe() != null)
+                        Recipes.recipes.addRecipe(industrialRecipe.getName(),
+                                industrialRecipe.getRecipe().reload()
+                        );
+                    if (industrialRecipe.getFluidRecipe() != null)
+                        Recipes.recipes.getRecipeFluid().addRecipe(industrialRecipe.getName(),
+                                industrialRecipe.getFluidRecipe().reload()
+                        );
+                }
+            }
+        }
 
+        updateRecipe(recipeManager);
+        updateRecipeQuarry();
+        BlockEntitySmelteryController.mapRecipes.clear();
+        BlockEntitySmelteryController.mapRecipes1.clear();
+        List<BaseFluidMachineRecipe> smelteryMix =
+                Recipes.recipes.getRecipeFluid()
+                .getRecipeList("smeltery_mix");
+        for (BaseFluidMachineRecipe baseMachineRecipe : smelteryMix) {
+            BlockEntitySmelteryController.mapRecipes.put(baseMachineRecipe.input.getInputs(), baseMachineRecipe.getOutput_fluid()
+                    .get(0));
+        }
+        List<BaseFluidMachineRecipe> smelterySeparate =
+                Recipes.recipes.getRecipeFluid()
+                .getRecipeList("smeltery_separate");
+        for (BaseFluidMachineRecipe baseMachineRecipe : smelterySeparate) {
+            BlockEntitySmelteryController.mapRecipes1.put(baseMachineRecipe.input.getInputs().get(0), baseMachineRecipe
+                    .getOutput_fluid());
+        }
+        Collection<SmeltingRecipe> furnaceRecipes = recipeManager.getAllRecipesFor(RecipeType.SMELTING);
+
+        for (SmeltingRecipe recipe : furnaceRecipes) {
+            try {
+                ItemStack input = recipe.getIngredients().get(0).getItems()[0];
+                ItemStack output = recipe.getResultItem();
+                if (input.isEmpty()) {
+                    continue;
+                }
+                CompoundTag nbt = new CompoundTag();
+                try {
+                    nbt.putFloat("experience", recipe.getExperience());
+                } catch (Exception e) {
+                    nbt.putFloat("experience", 0.1F);
+                }
+                Recipes.recipes.addRecipe(
+                        "furnace",
+                        new BaseMachineRecipe(
+                        new Input(
+                        inputFactory.getInput(input)
+                ),
+                        new RecipeOutput(nbt, output)
+                )
+                );
+            } catch (Exception ignored) {
+            }
+        }
+        SpaceInit.reset();
+        SpaceInit.jsonInit(recipeManager);
+        SpaceInit.initFromSpaceNet();
+    }
+
+    private void updateRecipeQuarry() {
+        List<List<QuarryItem>> list_for_quarry = List.of(list_quarry, get_ingot_quarry, get_crushed_quarry,
+                get_polisher_quarry, get_separator_quarry, get_comb_crushed_quarry);
+        list_for_quarry.forEach(List::clear);
+        get_all_list.clear();
+        List<String> list_recipes = List.of("quantum_quarry", "quantum_quarry_furnace", "quantum_quarry_macerator",
+                "quantum_quarry_polisher", "quantum_quarry_separator", "quantum_quarry_comb_macerator");
+        for (int i = 0; i < list_for_quarry.size(); i++) {
+            String recipe = list_recipes.get(i);
+            List<BaseMachineRecipe> quarryRecipes =
+                    Recipes.recipes
+                    .getRecipeList(recipe);
+            List<QuarryItem> quarryItems = list_for_quarry.get(i);
+            for (BaseMachineRecipe baseMachineRecipe : quarryRecipes) {
+                var inputKey = baseMachineRecipe.output.inputs.get(0);
+
+                if (inputKey.hasTag()) {
+                    quarryItems.add(new QuarryItem(inputKey.getTag(), inputKey.getAmount()));
+                } else {
+                    quarryItems.add(new QuarryItem(inputKey.getInputs().get(0)));
+                }
+                RecipeInputStack input = new RecipeInputStack(baseMachineRecipe.output.inputs.get(0));
+                if (!get_all_list.contains(input))
+                    get_all_list.add(input);
+            }
+        }
+    }
+
+    public void updateRecipe(RecipeManager manager) {
+        Map<List<List<ItemStack>>, MatterRecipe> itemStackMap1 = new HashMap<>();
+        long startTime = System.nanoTime();
+        List<CraftingRecipe> listRecipes = manager.getAllRecipesFor(RecipeType.CRAFTING);
+        List<MatterRecipe> matterRecipeList = new ArrayList<>();
+        IUCore.LOGGER.debug("Checking recipes {} ", listRecipes.size());
+
+        for (CraftingRecipe r : listRecipes) {
+            List<List<ItemStack>> itemStackList = new ArrayList<>();
+            for (Ingredient ingredient : r.getIngredients()) {
+                List<ItemStack> itemStackList1;
+                itemStackList1 = Arrays.asList(ingredient.getItems());
+                if (!itemStackList1.isEmpty()) {
+                    itemStackList.add(itemStackList1);
+                }
+            }
+            ItemStack output = ItemStack.EMPTY;
+            output = r.getResultItem();
+            if (output == ItemStack.EMPTY)
+                continue;
+            final CompoundTag nbt = ModUtils.nbtOrNull(output);
+
+            if ((nbt != null && nbt.contains("RSControl"))) {
+                continue;
+            }
+            if (Recipes.recipes.getRecipeOutput("converter", false, output) != null) {
+                continue;
+            }
+            MatterRecipe matterRecipe = new MatterRecipe(r.getResultItem());
+            matterRecipeList.add(matterRecipe);
+            itemStackMap1.put(itemStackList, matterRecipe);
+        }
+        IUCore.LOGGER.debug(
+                "Finished checking recipes for converter matter after {} ms.",
+                (System.nanoTime() - startTime) / 1000000L
+        );
+        startTime = System.nanoTime();
+        Map<List<List<ItemStack>>, MatterRecipe> itemStackMap3 = new HashMap<>();
+        final long startTime1 = System.nanoTime();
+        for (int i = 0; i < 1; i++) {
+            for (Map.Entry<List<List<ItemStack>>, MatterRecipe> entry : itemStackMap1.entrySet()) {
+                List<List<ItemStack>> list = entry.getKey();
+                final ItemStack output = entry.getValue().getStack();
+                MatterRecipe matterRecipe = entry.getValue();
+                if (matterRecipe.can()) {
+                    continue;
+                }
+                List<List<ItemStack>> list2 = new ArrayList<>();
+                for (List<ItemStack> list1 : list) {
+                    boolean need_continue = false;
+                    for (ItemStack stack : list1) {
+                        BaseMachineRecipe recipe = Recipes.recipes.getRecipeOutput("converter", false, stack);
+                        if (recipe == null) {
+                            continue;
+                        }
+                        need_continue = true;
+                        matterRecipe.addMatter(stack.getCount() * recipe.output.metadata.getDouble("quantitysolid_0") / output
+                                .getCount());
+                        matterRecipe.addSun(stack.getCount() * recipe.output.metadata.getDouble("quantitysolid_1") / output
+                                .getCount());
+                        matterRecipe.addAqua(stack.getCount() * recipe.output.metadata.getDouble("quantitysolid_2") / output
+                                .getCount());
+                        matterRecipe.addNether(stack.getCount() * recipe.output.metadata.getDouble("quantitysolid_3") / output
+                                .getCount());
+                        matterRecipe.addNight(stack.getCount() * recipe.output.metadata.getDouble("quantitysolid_4") / output
+                                .getCount());
+                        matterRecipe.addEarth(stack.getCount() * recipe.output.metadata.getDouble("quantitysolid_5") / output
+                                .getCount());
+                        matterRecipe.addEnd(stack.getCount() * recipe.output.metadata.getDouble("quantitysolid_6") / output
+                                .getCount());
+                        matterRecipe.addAer(stack.getCount() * recipe.output.metadata.getDouble("quantitysolid_7") / output
+                                .getCount());
+                        list2.add(list1);
+                        break;
+                    }
+                    if (!need_continue) {
+                        break;
+                    }
+                }
+                list.removeIf(list2::contains);
+                if (list.isEmpty()) {
+                    matterRecipe.setCan(true);
+                    itemStackMap3.put(list, matterRecipe);
+                }
+            }
+            List<MatterRecipe> matterRecipeList1 = new ArrayList<>();
+            matterRecipeList.forEach(matterRecipe1 -> {
+                if (matterRecipe1.can()) {
+                    try {
+                        addrecipe(matterRecipe1.getStack(),
+                                Precision.round(matterRecipe1.getMatter(), 2),
+                                Precision.round(matterRecipe1.getSun(), 2)
+                                ,
+                                Precision.round(matterRecipe1.getAqua(), 2),
+                                Precision.round(matterRecipe1.getNether(), 2),
+                                Precision.round(matterRecipe1.getNight(), 2),
+                                Precision.round(matterRecipe1.getEarth(), 2),
+                                Precision.round(matterRecipe1.getEnd(), 2),
+                                Precision.round(matterRecipe1.getAer(), 2)
+                        );
+                        matterRecipeList1.add(matterRecipe1);
+                    } catch (Exception e) {
+                    }
+                    ;
+                }
+            });
+            matterRecipeList.removeAll(matterRecipeList1);
+            itemStackMap3.forEach((key, value) -> itemStackMap1.remove(key));
+            IUCore.LOGGER.debug("Finished  %d stage recipes for converter matter after {} ms. ", i,
+                    (System.nanoTime() - startTime) / 1000000L
+            );
+            startTime = System.nanoTime();
+        }
+
+        IUCore.LOGGER.debug("Finished adding recipes for converter matter after {} ms.",(System.nanoTime()
+                - startTime1) / 1000000L
+        );
+        matterRecipeList.clear();
+        itemStackMap1.clear();
+        IUItem.machineRecipe = Recipes.recipes.getRecipeStack("converter");
+        IUItem.fluidMatterRecipe = Recipes.recipes.getRecipeStack("replicator");
+    }
 }

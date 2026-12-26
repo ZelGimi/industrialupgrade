@@ -35,21 +35,18 @@ import java.util.List;
 import java.util.Locale;
 
 public class BlockClassicOre<T extends Enum<T> & ISubEnum> extends BlockCore<T> implements IBlockTag {
-
-
     public static final BooleanProperty BOOL_PROPERTY = BooleanProperty.create("hasdamage");
 
     public BlockClassicOre(T[] elements, T element, DataBlock<T, ? extends BlockCore<T>, ? extends ItemBlockCore<T>> dataBlock) {
-        super(Properties.of(Material.STONE).destroyTime(1f).randomTicks().explosionResistance(5F).sound(SoundType.STONE).requiresCorrectToolForDrops(), elements, element, dataBlock);
+        super(Properties.of(Material.STONE).destroyTime(1f).randomTicks().explosionResistance(5F).sound(SoundType.STONE)
+                .requiresCorrectToolForDrops(), elements, element, dataBlock);
         BlockTagsProvider.list.add(this);
         if (element.getId() == 3)
             this.registerDefaultState(this.stateDefinition.any().setValue(BOOL_PROPERTY, false));
-
     }
 
     @Override
     public void randomTick(BlockState state, ServerLevel world, BlockPos pos, RandomSource random) {
-
         if (world.isClientSide || this.getElement() != Type.uranium) {
             return;
         }
@@ -59,14 +56,12 @@ public class BlockClassicOre<T extends Enum<T> & ISubEnum> extends BlockCore<T> 
             return;
         }
 
-
         ChunkPos chunkPos = new ChunkPos(pos);
         PacketUpdateRadiationValue packet = new PacketUpdateRadiationValue(chunkPos, 1);
         AABB axisAlignedBB = new AABB(
                 pos.getX() - 2, pos.getY() - 2, pos.getZ() - 2,
                 pos.getX() + 3, pos.getY() + 3, pos.getZ() + 3
         );
-
 
         List<Player> players = world.getEntitiesOfClass(Player.class, axisAlignedBB);
         for (Player player : players) {
@@ -83,7 +78,6 @@ public class BlockClassicOre<T extends Enum<T> & ISubEnum> extends BlockCore<T> 
         return getElement().getId();
     }
 
-
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> p_49915_) {
         super.createBlockStateDefinition(p_49915_);
@@ -91,17 +85,19 @@ public class BlockClassicOre<T extends Enum<T> & ISubEnum> extends BlockCore<T> 
     }
 
     @Override
-    public <T extends Enum<T> & ISubEnum> BlockState getStateForPlacement(T element, BlockPlaceContext context) {
+    public<T extends Enum<T> & ISubEnum> BlockState getStateForPlacement(T element, BlockPlaceContext context) {
         return this.stateDefinition.any().setValue(BOOL_PROPERTY, false);
     }
 
     @Override
-    public <T extends Enum<T> & ISubEnum> void fillItemCategory(CreativeModeTab p40569, NonNullList<ItemStack> p40570, T element) {
+    public<T extends Enum<T> & ISubEnum> void fillItemCategory(CreativeModeTab p40569, NonNullList<ItemStack> p40570,
+            T element) {
         p40570.add(new ItemStack(this.stateDefinition.any().getBlock()));
     }
 
     @Override
-    public List<ItemStack> getDrops(@NotNull Level world, @NotNull BlockPos pos, @NotNull BlockState state, int fortune) {
+    public List<ItemStack> getDrops(@NotNull Level world, @NotNull BlockPos pos, @NotNull BlockState state,
+            int fortune) {
         final int meta = getElement().getId();
         if (meta == 0) {
             return Collections.singletonList((new ItemStack(IUItem.rawMetals.getStack(16), 1 + getDrop(fortune))));

@@ -1,6 +1,23 @@
 package com.denfop.blocks.blockitem;
 
 import com.denfop.api.blockentity.MultiBlockEntity;
+import com.denfop.api.otherenergies.common.EnergyType;
+import com.denfop.componets.ComponentBaseEnergy;
+import com.denfop.blockentity.transport.tiles.BlockEntityUniversalCable;
+import com.denfop.blockentity.transport.tiles.BlockEntityRadPipes;
+import com.denfop.blockentity.mechanism.BlockEntityWirelessMineralQuarry;
+import com.denfop.blockentity.mechanism.BlockEntityWirelessGasPump;
+import com.denfop.blockentity.mechanism.BlockEntityWirelessOilPump;
+import com.denfop.blockentity.mechanism.BlockEntityWirelessControllerReactors;
+import com.denfop.blockentity.base.BlockEntityWirelessHeatController;
+import com.denfop.blockentity.base.BlockEntityWirelessGraphiteController;
+import com.denfop.blockentity.base.BlockEntityBase;
+import com.denfop.blockentity.geothermalpump.BlockEntityGeothermalController;
+import com.denfop.blockentity.gasturbine.BlockEntityGasTurbineController;
+import com.denfop.blockentity.chemicalplant.BlockEntityChemicalPlantController;
+import com.denfop.blockentity.cyclotron.BlockEntityCyclotronController;
+import com.denfop.blockentity.gaswell.BlockEntityGasWellController;
+import com.denfop.blockentity.quarry_earth.BlockEntityEarthQuarryController;
 import com.denfop.api.multiblock.IMainMultiBlock;
 import com.denfop.api.multiblock.preview.MultiblockPreviewScreens;
 import com.denfop.api.multiblock.preview.TestMultiblockStructures;
@@ -80,13 +97,89 @@ public class ItemBlockTileEntity<T extends Enum<T> & MultiBlockEntity> extends I
             block.getDummyTe().addInformation(p_40572_, stringList);
             for (String s : stringList)
                 p_40574_.add(Component.literal(s));
-        }
 
+            final BlockEntityBase tooltipTile = block.getDummyTe();
+            if (tooltipTile.getComponentList().stream().anyMatch(component ->
+                    component instanceof ComponentBaseEnergy energy && energy.getType() == EnergyType.RADIATION)) {
+                p_40574_.add(Component.translatable("iu.mechanics_tooltip.radiation.break")
+                        .withStyle(net.minecraft.ChatFormatting.RED));
+            } else if (tooltipTile instanceof BlockEntityRadPipes || tooltipTile instanceof BlockEntityUniversalCable) {
+                p_40574_.add(Component.translatable("iu.mechanics_tooltip.radiation.pipe"));
+            }
+
+            appendMultiblockOperationGuide(tooltipTile, p_40574_);
+
+            if (Keyboard.isKeyDown(Keyboard.KEY_LSHIFT)) {
+                if (tooltipTile instanceof BlockEntityWirelessOilPump
+                        || tooltipTile instanceof BlockEntityWirelessGasPump
+                        || tooltipTile instanceof BlockEntityWirelessMineralQuarry) {
+                    p_40574_.add(Component.translatable("iu.mechanics_tooltip.wireless.survey"));
+                    p_40574_.add(Component.translatable("iu.mechanics_tooltip.wireless.bind"));
+                    if (tooltipTile instanceof BlockEntityWirelessOilPump) {
+                        p_40574_.add(Component.translatable("iu.mechanics_tooltip.wireless.oil"));
+                    } else if (tooltipTile instanceof BlockEntityWirelessGasPump) {
+                        p_40574_.add(Component.translatable("iu.mechanics_tooltip.wireless.gas"));
+                    } else {
+                        p_40574_.add(Component.translatable("iu.mechanics_tooltip.wireless.mineral"));
+                    }
+                    p_40574_.add(Component.translatable("iu.mechanics_tooltip.wireless.start"));
+                } else if (tooltipTile instanceof BlockEntityWirelessControllerReactors
+                        || tooltipTile instanceof BlockEntityWirelessGraphiteController
+                        || tooltipTile instanceof BlockEntityWirelessHeatController) {
+                    p_40574_.add(Component.translatable("iu.mechanics_tooltip.reactor.bind"));
+                    if (tooltipTile instanceof BlockEntityWirelessControllerReactors) {
+                        p_40574_.add(Component.translatable("iu.mechanics_tooltip.reactor.general"));
+                        p_40574_.add(Component.translatable("iu.mechanics_tooltip.reactor.open"));
+                    } else if (tooltipTile instanceof BlockEntityWirelessGraphiteController) {
+                        p_40574_.add(Component.translatable("iu.mechanics_tooltip.reactor.graphite"));
+                        p_40574_.add(Component.translatable("iu.mechanics_tooltip.reactor.open_rod"));
+                    } else {
+                        p_40574_.add(Component.translatable("iu.mechanics_tooltip.reactor.heat"));
+                        p_40574_.add(Component.translatable("iu.mechanics_tooltip.reactor.open_rod"));
+                    }
+                    p_40574_.add(Component.translatable("iu.mechanics_tooltip.reactor.loaded"));
+                }
+            }
+        }
+    }
+
+    private static void appendMultiblockOperationGuide(BlockEntityBase tile, List<Component> tooltip) {
+        final String key;
+        final int lines;
+        if (tile instanceof BlockEntityEarthQuarryController) {
+            key = "quarry.guide.earth_quarry";
+            lines = 9;
+        } else if (tile instanceof BlockEntityGasWellController) {
+            key = "quarry.guide.gas_well";
+            lines = 6;
+        } else if (tile instanceof BlockEntityCyclotronController) {
+            key = "iu.cyclotron.info";
+            lines = 7;
+        } else if (tile instanceof BlockEntityChemicalPlantController) {
+            key = "guide.chemicalplant";
+            lines = 5;
+        } else if (tile instanceof BlockEntityGasTurbineController) {
+            key = "quarry.guide.gasturbine";
+            lines = 6;
+        } else if (tile instanceof BlockEntityGeothermalController) {
+            key = "guide.geothermalpump";
+            lines = 5;
+        } else {
+            return;
+        }
+        if (!Keyboard.isKeyDown(Keyboard.KEY_LSHIFT)) {
+            tooltip.add(Component.translatable("press.lshift"));
+            return;
+        }
+        tooltip.add(Component.translatable(key).withStyle(net.minecraft.ChatFormatting.GOLD));
+        for (int i = 1; i <= lines; i++) {
+            tooltip.add(Component.translatable(key + i).withStyle(net.minecraft.ChatFormatting.GRAY));
+        }
     }
 
     public MultiBlockEntity getTeBlock(ItemStack stack) {
         return stack == null ? null : (!((BlockTileEntity) this.getBlock()).teInfo.getIdMap().isEmpty()) ?
-                (MultiBlockEntity) ((BlockTileEntity) this.getBlock()).getValue() : null;
+                (MultiBlockEntity)((BlockTileEntity) this.getBlock()).getValue() : null;
     }
 
     @Nullable
@@ -98,7 +191,8 @@ public class ItemBlockTileEntity<T extends Enum<T> & MultiBlockEntity> extends I
         Block block = this.getBlock();
         MultiBlockEntity multiBlockEntity = getTeBlock(pContext.getItemInHand());
         Direction direction = pContext.getClickedFace();
-        if (!multiBlockEntity.getDummyTe().canPlace(multiBlockEntity.getDummyTe(), blockpos, level, direction, pContext.getPlayer()))
+        if (!multiBlockEntity.getDummyTe().canPlace(multiBlockEntity.getDummyTe(), blockpos, level, direction,
+                pContext.getPlayer()))
             return null;
         return super.updatePlacementContext(pContext);
     }
@@ -108,13 +202,14 @@ public class ItemBlockTileEntity<T extends Enum<T> & MultiBlockEntity> extends I
     protected BlockState getPlacementState(BlockPlaceContext p_40613_) {
         BlockState blockstate = this.getBlock().getStateForPlacement(p_40613_);
         return blockstate != null && this.canPlace(p_40613_, blockstate) ? blockstate : null;
-
     }
 
     protected boolean canPlace(BlockPlaceContext pContext, BlockState pState) {
         Player player = pContext.getPlayer();
         CollisionContext collisioncontext = player == null ? CollisionContext.empty() : CollisionContext.of(player);
-        return (!this.mustSurvive() || pContext.replacingClickedOnBlock() || pState.canSurvive(pContext.getLevel(), pContext.getClickedPos())) && pContext.getLevel().isUnobstructed(pState, pContext.getClickedPos(), collisioncontext);
+        return (!this.mustSurvive() || pContext.replacingClickedOnBlock() || pState.canSurvive(pContext.getLevel(),
+                pContext.getClickedPos())) && pContext.getLevel().isUnobstructed(pState, pContext.getClickedPos(),
+                collisioncontext);
     }
 
     public String getDescriptionId() {

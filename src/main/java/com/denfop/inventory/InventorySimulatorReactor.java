@@ -9,7 +9,6 @@ import java.util.Collections;
 import java.util.List;
 
 public class InventorySimulatorReactor extends Inventory implements VirtualSlot {
-
     public InventorySimulatorReactor(BlockEntitySimulatorReactor base, final TypeItemSlot typeItemSlot, final int count) {
         super(base, typeItemSlot, count);
     }
@@ -31,7 +30,5 @@ public class InventorySimulatorReactor extends Inventory implements VirtualSlot 
 
     @Override
     public void setFluidList(final List<FluidStack> fluidStackList) {
-
     }
-
 }

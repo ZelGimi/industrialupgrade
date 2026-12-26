@@ -9,6 +9,4 @@ public class ItemBlockOil extends ItemBlockCore<BlockOil.Type> {
     public ItemBlockOil(BlockCore p_40565_, BlockOil.Type element) {
         super(p_40565_, element, new Properties().tab(IUCore.OreTab));
     }
-
-
 }

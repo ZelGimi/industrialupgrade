@@ -1,7 +1,8 @@
 package com.denfop.network.packet;
 
-
 import com.denfop.IUCore;
+import com.denfop.containermenu.ContainerCraftMonitor;
+import com.denfop.containermenu.ContainerFluidMonitor;
 import com.denfop.containermenu.ContainerMonitor;
 import com.denfop.containermenu.ContainerPatternMonitor;
 import com.denfop.network.DecoderHandler;
@@ -13,11 +14,8 @@ import java.io.IOException;
 import java.util.UUID;
 
 public class PacketUpdateMonitorInterface implements IPacket {
-
     public PacketUpdateMonitorInterface() {
-
     }
-
 
     public PacketUpdateMonitorInterface(Player player, boolean type) {
         CustomPacketBuffer customPacketBuffer = new CustomPacketBuffer();
@@ -47,16 +45,19 @@ public class PacketUpdateMonitorInterface implements IPacket {
             if (entityPlayer instanceof ServerPlayer player && player.containerMenu instanceof ContainerPatternMonitor monitor) {
                 monitor.isActiveAllInventory = customPacketBuffer.readBoolean();
             }
+            if (entityPlayer instanceof ServerPlayer player && player.containerMenu instanceof ContainerFluidMonitor monitor) {
+                monitor.isActiveAllInventory = customPacketBuffer.readBoolean();
+            }
+            if (entityPlayer instanceof ServerPlayer player && player.containerMenu instanceof ContainerCraftMonitor monitor) {
+                monitor.isActiveAllInventory = customPacketBuffer.readBoolean();
+            }
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
-
 
     @Override
     public EnumTypePacket getPacketType() {
         return EnumTypePacket.CLIENT;
     }
 }
-

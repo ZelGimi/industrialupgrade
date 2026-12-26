@@ -1,0 +1,20 @@
+{
+  "type": "industrialupgrade:compressor",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 9,
+      "id": "industrialupgrade:crafting_elements/crafting_282_element",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:compresscarbon",
+      "toFluidRecipe": false
+    }
+  ]
+}

@@ -8,7 +8,8 @@ import java.util.List;
 import java.util.Map;
 
 public interface ISpaceNet {
-
+    void resetReload();
+    boolean isReloaded();
     IColonyNet getColonieNet();
 
     List<IPlanet> getPlanetList();
@@ -46,5 +47,6 @@ public interface ISpaceNet {
     List<IAsteroid> getAsteroidList();
 
     List<IBody> getBodyList();
-
+    List<IStar> getStarList();
+    void reset();
 }

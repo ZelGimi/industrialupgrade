@@ -12,8 +12,6 @@ import net.minecraft.world.item.ItemStack;
 import java.util.Objects;
 
 public class ContainerMenuVeinSensor extends ContainerMenuHandHeldInventory<ItemStackVeinSensor> {
-
-
     private final int current;
 
     public ContainerMenuVeinSensor(Player player, ItemStackVeinSensor Toolbox1) {
@@ -22,7 +20,6 @@ public class ContainerMenuVeinSensor extends ContainerMenuHandHeldInventory<Item
         this.player = player;
         this.current = player.getInventory().selected;
         ;
-
     }
 
     protected void addPlayerInventorySlots(Player player, int width, int height) {
@@ -40,7 +37,6 @@ public class ContainerMenuVeinSensor extends ContainerMenuHandHeldInventory<Item
         for (col = 0; col < 9; ++col) {
             this.addSlotToContainer(new Slot(player.getInventory(), col, xStart + col * 18, height + -24));
         }
-
     }
 
     @Override
@@ -77,7 +73,8 @@ public class ContainerMenuVeinSensor extends ContainerMenuHandHeldInventory<Item
                 }
                 assert this.getSlotFromInventory(player.getInventory(), button) != null;
 
-                boolean swapOut = this.base.isThisContainer(this.getSlotFromInventory(player.getInventory(), button).getItem());
+                boolean swapOut = this.base.isThisContainer(this.getSlotFromInventory(player.getInventory(),
+                        button).getItem());
                 boolean swapTo = this.base.isThisContainer(this.slots.get(slot).getItem());
                 if (swapOut || swapTo) {
                     for (int i = 0; i < 9; ++i) {
@@ -110,7 +107,6 @@ public class ContainerMenuVeinSensor extends ContainerMenuHandHeldInventory<Item
         this.setCarried(stack);
     }
 
-
     public ItemStack slotClick1(int slotId, int dragType, ClickType clickType, Player player) {
         super.clicked(
                 slotId,
@@ -120,5 +116,4 @@ public class ContainerMenuVeinSensor extends ContainerMenuHandHeldInventory<Item
         );
         return getCarried();
     }
-
 }

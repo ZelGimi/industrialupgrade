@@ -1,0 +1,45 @@
+{
+  "type": "industrialupgrade:enchanter_books",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "minecraft:enchanted_book",
+      "nbt": {
+        "StoredEnchantments": [
+          {
+            "id": "minecraft:power",
+            "lvl": 4
+          }
+        ]
+      },
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 32,
+      "id": "minecraft:quartz_block",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "minecraft:enchanted_book",
+      "nbt": {
+        "StoredEnchantments": [
+          {
+            "id": "minecraft:power",
+            "lvl": 5
+          }
+        ]
+      },
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "exp": 1200
+  }
+}

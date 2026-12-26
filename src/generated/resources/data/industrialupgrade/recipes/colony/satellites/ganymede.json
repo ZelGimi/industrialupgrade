@@ -1,0 +1,24 @@
+{
+  "type": "industrialupgrade:colony_resource_add",
+  "body": "ganymede",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:blockspace2/ganymede_calcium",
+      "level": 10
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:blockspace2/ganymede_beryllium",
+      "level": 25
+    },
+    {
+      "type": "fluid",
+      "amount": 1,
+      "id": "industrialupgrade:iufluidcarbonmonoxide",
+      "level": 17
+    }
+  ]
+}

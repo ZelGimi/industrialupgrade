@@ -12,11 +12,8 @@ import net.minecraftforge.network.PacketDistributor;
 
 @OnlyIn(Dist.CLIENT)
 public class NetworkManagerClient extends NetworkManager {
-
-
     public NetworkManagerClient() {
         super();
-
     }
 
     @Override
@@ -44,7 +41,6 @@ public class NetworkManagerClient extends NetworkManager {
     protected boolean isClient() {
         return true;
     }
-
 
     public void onTickEnd(WorldData worldData) {
     }

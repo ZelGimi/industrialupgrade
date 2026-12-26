@@ -4,9 +4,11 @@ import com.denfop.IUItem;
 import com.denfop.api.otherenergies.common.interfaces.Dual;
 import com.denfop.api.otherenergies.common.interfaces.Source;
 import com.denfop.api.recipe.IUpdateTick;
+import com.denfop.api.recipe.BaseMachineRecipe;
 import com.denfop.api.recipe.InventoryOutput;
 import com.denfop.api.recipe.InventoryRecipes;
 import com.denfop.api.recipe.MachineRecipe;
+import com.denfop.api.recipe.RecipeOutput;
 import com.denfop.api.sound.AudioFixer;
 import com.denfop.blockentity.base.BlockEntityInventory;
 import com.denfop.blocks.FluidName;
@@ -23,7 +25,6 @@ import net.minecraftforge.fluids.capability.IFluidHandlerItem;
 import java.util.List;
 
 public class ComponentProcess extends AbstractComponent {
-
     protected final double defaultEnergyConsume;
     protected final int defaultOperationLength;
     protected double energyConsume;
@@ -45,6 +46,7 @@ public class ComponentProcess extends AbstractComponent {
     private ComponentUpgrade componentUpgrade;
     private boolean instant;
     private boolean stack;
+    private List<BaseMachineRecipe> loadedRecipeList;
     private ComponentBaseEnergy componentRad;
     private boolean exp;
     private ComponentBaseEnergy componentExp;
@@ -60,11 +62,9 @@ public class ComponentProcess extends AbstractComponent {
         this.defaultEnergyConsume = this.energyConsume = energyConsume;
         this.defaultOperationLength = this.operationLength = operationLength;
         this.operationsPerTick = 1;
-
     }
 
     public void setOverclockRates(InventoryUpgrade invSlotUpgrade) {
-
         this.operationsPerTick = invSlotUpgrade.getOperationsPerTick1(this.defaultOperationLength);
         this.operationLength = invSlotUpgrade.getOperationLength1(this.defaultOperationLength);
         this.energyConsume = invSlotUpgrade.getEnergyDemand1(this.defaultEnergyConsume);
@@ -72,7 +72,6 @@ public class ComponentProcess extends AbstractComponent {
         if (this.operationLength < 1) {
             this.operationLength = 1;
         }
-
     }
 
     @Override
@@ -95,9 +94,11 @@ public class ComponentProcess extends AbstractComponent {
     public boolean onBlockActivated(final Player player, final InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
         if (stack.getItem().equals(IUItem.canister.getItem())) {
-            IFluidHandlerItem handler = stack.getCapability(ForgeCapabilities.FLUID_HANDLER_ITEM, null).orElse((IFluidHandlerItem) stack.getItem().initCapabilities(stack, stack.getTag()));
+            IFluidHandlerItem handler = stack.getCapability(ForgeCapabilities.FLUID_HANDLER_ITEM, null).orElse((IFluidHandlerItem) stack
+                    .getItem().initCapabilities(stack, stack.getTag()));
             FluidStack fluid = handler.getFluidInTank(0);
-            if (!fluid.isEmpty() && fluid.getFluid() == FluidName.fluidmotoroil.getInstance().get() && fluid.getAmount() >= 125 && (!timer1.canWork() || timer1.getBar() == 0) && (timer == null || !timer.canWork())) {
+            if (!fluid.isEmpty() && fluid.getFluid() == FluidName.fluidmotoroil.getInstance().get() && fluid.getAmount() >= 125
+                    && (!timer1.canWork() || timer1.getBar() == 0) && (timer == null || !timer.canWork())) {
                 this.timer = new Timer(0, 0, 35);
                 handler.drain(125, IFluidHandler.FluidAction.EXECUTE);
                 return true;
@@ -134,10 +135,15 @@ public class ComponentProcess extends AbstractComponent {
         this.hasAudio = hasAudio;
     }
 
+    public String getRecipeName() {
+        if (this.invSlotRecipes == null || this.invSlotRecipes.getRecipe() == null)
+            return null;
+        return this.invSlotRecipes.getRecipe().getName();
+    }
+
     public void setInvSlotRecipes(final InventoryRecipes invSlotRecipes) {
         this.invSlotRecipes = invSlotRecipes;
         this.updateTick = invSlotRecipes.getTile();
-
     }
 
     public MachineRecipe getOutput() {
@@ -167,9 +173,9 @@ public class ComponentProcess extends AbstractComponent {
                 .getFluid()
                 .getFluid()
                 .equals(this.updateTick.getRecipeOutput()
-                        .getRecipe().input
-                        .getFluid()
-                        .getFluid()) && this.invSlotRecipes.getTank().getFluidAmount() >= this.updateTick.getRecipeOutput()
+                .getRecipe().input
+                .getFluid()
+                .getFluid()) && this.invSlotRecipes.getTank().getFluidAmount() >= this.updateTick.getRecipeOutput()
                 .getRecipe().input
                 .getFluid().getAmount()));
     }
@@ -224,16 +230,51 @@ public class ComponentProcess extends AbstractComponent {
     }
 
     public void updateRecipe() {
-
     }
 
     public boolean checkRecipe() {
         return true;
     }
 
+    private boolean allowsNoItemResult() {
+        String name = this.invSlotRecipes.getRecipe().getName();
+        return "positrons".equals(name) || "waste_recycler".equals(name);
+    }
+
+    private boolean isUsableProcessRecipe(MachineRecipe output) {
+        if (output == null || output.getRecipe() == null || output.getRecipe().output == null
+                || output.getList() == null || output.getList().size() > this.invSlotRecipes.size())
+            return false;
+        var result = output.getRecipe().output;
+        if (RecipeOutput.hasUnresolvedItemTags(result.inputs))
+            return false;
+        if (!result.hasItemResults())
+            return allowsNoItemResult();
+        return result.items.get(0) != null && !result.items.get(0).isEmpty()
+                && this.outputSlot != null && this.outputSlot.size() > 0;
+    }
+
+    private boolean hasItemResult(MachineRecipe output) {
+        return output != null && output.getRecipe() != null && output.getRecipe().output != null
+                && output.getRecipe().output.hasItemResults();
+    }
+
     @Override
     public void updateEntityServer() {
         super.updateEntityServer();
+
+        var currentRecipeList = this.invSlotRecipes.getRecipe_list();
+        if (this.loadedRecipeList != currentRecipeList) {
+            if (this.loadedRecipeList != null && this.componentProgress != null) {
+                this.componentProgress.cancellationProgress();
+            }
+            this.loadedRecipeList = currentRecipeList;
+            getOutput();
+        }
+        updateRecipe();
+        if (this.updateTick.getRecipeOutput() != null && !isUsableProcessRecipe(this.updateTick.getRecipeOutput())) {
+            this.updateTick.setRecipeOutput(null);
+        }
         double energyConsume = this.energyConsume;
         int size = 64;
         if (this.componentUpgrade != null) {
@@ -246,10 +287,12 @@ public class ComponentProcess extends AbstractComponent {
         if (this.instant) {
             energyConsume *= this.operationLength;
         }
-        if (this.stack) {
+        if (this.stack && hasItemResult(this.updateTick.getRecipeOutput())) {
             if (this.updateTick.getRecipeOutput() != null) {
                 final List<Integer> list = this.updateTick.getRecipeOutput().getList();
                 for (int i = 0; i < list.size(); i++) {
+                    if (list.get(i) <= 0)
+                        continue;
                     size = Math.min(
                             size,
                             this.invSlotRecipes.get(i).getCount() / list.get(i)
@@ -279,12 +322,17 @@ public class ComponentProcess extends AbstractComponent {
             size = 1;
         }
         if (this.parent.getLevel().getGameTime() % 20 == 0)
-            if (this.updateTick.getRecipeOutput() != null && this.hasTank && this.updateTick.getRecipeOutput().getRecipe().input.getFluid() != null && !this.invSlotRecipes.getTank().isEmpty() && !this.invSlotRecipes.getTank().getFluid().isFluidEqual(this.updateTick.getRecipeOutput().getRecipe().input.getFluid())) {
+            if (this.updateTick.getRecipeOutput() != null && this.hasTank && this.updateTick.getRecipeOutput().getRecipe()
+                    .input.getFluid() != null && !this.invSlotRecipes.getTank().isEmpty() && !this.invSlotRecipes.getTank()
+                    .getFluid().isFluidEqual(this.updateTick.getRecipeOutput().getRecipe().input.getFluid())) {
                 getOutput();
             }
-        updateRecipe();
+        if (this.updateTick.getRecipeOutput() != null && !isUsableProcessRecipe(this.updateTick.getRecipeOutput())) {
+            this.updateTick.setRecipeOutput(null);
+        }
         energyConsume *= size;
-        if (this.updateTick.getRecipeOutput() != null && this.energy.canUseEnergy(energyConsume) && !this.invSlotRecipes.isEmpty() && canAddItemStack() && checkRecipe() && checkExp(
+        if (size > 0 && this.updateTick.getRecipeOutput() != null && this.energy.canUseEnergy(energyConsume)
+                && !this.invSlotRecipes.isEmpty() && canAddItemStack() && checkRecipe() && checkExp(
                 false) && checkFluidRecipe() && checkHeatRecipe() && checkSE() && checkRadiation(
                 false) && this.invSlotRecipes.continue_process(this.updateTick.getRecipeOutput())) {
             if (this.heatComponent != null) {
@@ -303,7 +351,6 @@ public class ComponentProcess extends AbstractComponent {
             this.componentProgress.addProgress();
             if (timer != null && timer.canWork()) {
                 this.componentProgress.addProgress();
-
             }
             if (action != null && action.needAction(TypeLoad.PROGRESS)) {
                 action.doAction();
@@ -323,6 +370,15 @@ public class ComponentProcess extends AbstractComponent {
             if (this.instant) {
                 this.componentProgress.setProgress((short) this.operationLength);
             }
+            if (this.parent instanceof com.denfop.blockentity.base.BlockEntitySunnariumMaker solar
+                    && this.componentProgress.getProgress() < this.operationLength) {
+                solar.energyMatterVisual.publish(solar, this.componentProgress.getProgress() / (double) Math.max(1,
+                        this.operationLength),
+                        true, false, this.updateTick.getRecipeOutput(), 0);
+            }
+            if (this.componentProgress.getProgress() < this.operationLength)
+                com.denfop.render.aerospace.AerospaceSync.publish(this.parent, this.componentProgress.getProgress() / (double) Math
+                        .max(1, this.operationLength), true, false, this.updateTick.getRecipeOutput());
             if (this.componentProgress.getProgress() >= this.operationLength) {
                 this.componentProgress.cancellationProgress();
                 this.consumeEnergy1();
@@ -339,7 +395,6 @@ public class ComponentProcess extends AbstractComponent {
                         ((AudioFixer) this.getParent()).initiate(2);
                     }
                 }
-
             }
         } else {
             if (this.heatComponent != null && this.updateTick.getRecipeOutput() == null) {
@@ -354,7 +409,6 @@ public class ComponentProcess extends AbstractComponent {
                 this.componentSE = this.getParent().getComp("com.denfop.componets.ComponentBaseEnergysolarium");
                 this.audoFix = this.getParent() instanceof AudioFixer;
                 this.componentUpgrade = this.getParent().getComp(ComponentUpgrade.class);
-
             }
             if (this.componentProgress.getProgress() != 0 && this.getParent().getActive() && this.hasAudio) {
                 if (this.audoFix) {
@@ -367,6 +421,13 @@ public class ComponentProcess extends AbstractComponent {
             if (this.getParent().getActive()) {
                 this.getParent().setActive(false);
             }
+            if (this.parent instanceof com.denfop.blockentity.base.BlockEntitySunnariumMaker solar) {
+                solar.energyMatterVisual.publish(solar, this.componentProgress.getProgress() / (double) Math.max(1,
+                        this.operationLength),
+                        false, false, this.updateTick.getRecipeOutput(), 0);
+            }
+            com.denfop.render.aerospace.AerospaceSync.publish(this.parent, this.componentProgress.getProgress() / (double) Math
+                    .max(1, this.operationLength), false, false, this.updateTick.getRecipeOutput());
         }
         if (action != null && action.needAction(TypeLoad.ALWAYS)) {
             action.doAction();
@@ -411,16 +472,20 @@ public class ComponentProcess extends AbstractComponent {
     }
 
     public boolean canAddItemStack() {
+        if (!isUsableProcessRecipe(this.updateTick.getRecipeOutput()))
+            return false;
+        if (!hasItemResult(this.updateTick.getRecipeOutput()))
+            return allowsNoItemResult();
         return this.updateTick.getRecipeOutput().getRecipe().output.items.size() < 2 ? this.outputSlot.canAdd(
                 this.updateTick
-                        .getRecipeOutput()
-                        .getRecipe()
-                        .getOutput().items) : outputSlot.addWithoutIgnoring(updateTick.getRecipeOutput().getRecipe().output.items, true);
+                .getRecipeOutput()
+                .getRecipe()
+                .getOutput().items) : outputSlot.addWithoutIgnoring(updateTick.getRecipeOutput().getRecipe().output.items,
+                true);
     }
 
     public void consumeEnergy() {
     }
-
 
     public void getOperationDefaultLength() {
         if (this.coldComponent == null) {
@@ -434,7 +499,7 @@ public class ComponentProcess extends AbstractComponent {
             this.operationLength = Integer.MAX_VALUE;
         }
         if (fillratio >= 0.5 && fillratio < 0.75) {
-            this.operationLength = (int) (this.defaultOperationLength * 1.5);
+            this.operationLength = (int)(this.defaultOperationLength * 1.5);
         }
     }
 
@@ -462,20 +527,32 @@ public class ComponentProcess extends AbstractComponent {
     }
 
     public void operateWithMax(MachineRecipe output, int size) {
-        if (output.getRecipe() == null) {
+        if (!isUsableProcessRecipe(output) || !this.invSlotRecipes.continue_process(output))
+            return;
+        if (!hasItemResult(output)) {
+            operateOnce(java.util.Collections.emptyList());
+            getOutput();
             return;
         }
         int maxSize = 64;
         final List<Integer> list = this.updateTick.getRecipeOutput().getList();
         for (int i = 0; i < list.size(); i++) {
+            if (list.get(i) <= 0)
+                continue;
             maxSize = Math.min(
                     maxSize,
                     this.invSlotRecipes.get(i).getCount() / list.get(i)
             );
         }
         size = Math.min(this.getSESize(size), this.getRadiationSize(size));
+        if (size <= 0)
+            return;
         this.invSlotRecipes.consume(size, output);
         this.outputSlot.add(output.getRecipe().getOutput().items, size);
+        com.denfop.render.aerospace.AerospaceSync.publish(this.parent, 1, true, true, output);
+        if (this.parent instanceof com.denfop.blockentity.base.BlockEntitySunnariumMaker solar) {
+            solar.energyMatterVisual.publish(solar, 1, true, true, output, 0);
+        }
         this.consumeSE(size);
         this.consumeRadiation(size);
         if (maxSize == size) {
@@ -484,7 +561,11 @@ public class ComponentProcess extends AbstractComponent {
     }
 
     public void operateWithMax(MachineRecipe output) {
-        if (output.getRecipe() == null) {
+        if (!isUsableProcessRecipe(output) || !this.invSlotRecipes.continue_process(output))
+            return;
+        if (!hasItemResult(output)) {
+            operateOnce(java.util.Collections.emptyList());
+            getOutput();
             return;
         }
         int size = 64;
@@ -494,7 +575,8 @@ public class ComponentProcess extends AbstractComponent {
             size = 1;
         } else {
             for (int i = 0; i < list.size(); i++) {
-
+                if (list.get(i) <= 0)
+                    continue;
                 size = Math.min(
                         size,
                         this.invSlotRecipes.get(i).getCount() / list.get(i)
@@ -502,7 +584,8 @@ public class ComponentProcess extends AbstractComponent {
             }
         }
         int maxSize = size;
-        int count = this.outputSlot.get(0).isEmpty() ? output.getRecipe().output.items.get(0).getMaxStackSize() :
+        int count = this.outputSlot.get(0).isEmpty() ? output.getRecipe().output.items.get(0).getMaxStackSize()
+                :
                 this.outputSlot.get(0).getMaxStackSize() - this.outputSlot.get(0).getCount();
         ItemStack outputStack = this.updateTick.getRecipeOutput().getRecipe().output.items.get(0);
         count = count / Math.max(outputStack.getCount(), 1);
@@ -516,8 +599,14 @@ public class ComponentProcess extends AbstractComponent {
         }
         size = Math.min(size, this.operationsPerTick);
         size = Math.min(this.getSESize(size), this.getRadiationSize(size));
+        if (size <= 0)
+            return;
         this.invSlotRecipes.consume(size, output);
         this.outputSlot.add(output.getRecipe().getOutput().items, size);
+        com.denfop.render.aerospace.AerospaceSync.publish(this.parent, 1, true, true, output);
+        if (this.parent instanceof com.denfop.blockentity.base.BlockEntitySunnariumMaker solar) {
+            solar.energyMatterVisual.publish(solar, 1, true, true, output, 0);
+        }
         this.consumeSE(size);
         this.consumeRadiation(size);
         if (maxSize == size) {
@@ -551,7 +640,7 @@ public class ComponentProcess extends AbstractComponent {
             return size;
         }
         if (this.componentRad.delegate instanceof Source) {
-            return (int) ((this.componentRad.getCapacity() - this.componentRad.getEnergy()) / 350);
+            return (int)((this.componentRad.getCapacity() - this.componentRad.getEnergy()) / 350);
         }
         final int amount = this.updateTick.getRecipeOutput().getRecipe().output.metadata.getInt("rad_amount");
 
@@ -563,19 +652,18 @@ public class ComponentProcess extends AbstractComponent {
             return size;
         }
 
-
         return (int) Math.min(size, this.componentSE.getEnergy() / 5);
     }
 
     public void operate(MachineRecipe output) {
-        if (output.getRecipe() == null) {
+        if (!isUsableProcessRecipe(output)) {
             return;
         }
         for (int i = 0; i < this.operationsPerTick; i++) {
-
             List<ItemStack> processResult = output.getRecipe().output.items;
             operateOnce(processResult);
-            if ((!this.invSlotRecipes.continue_process(this.updateTick.getRecipeOutput()) || !this.outputSlot.canAdd(output.getRecipe().output.items)) || !checkRadiation(
+            if ((!this.invSlotRecipes.continue_process(this.updateTick.getRecipeOutput()) || !this.outputSlot.canAdd(output
+                    .getRecipe().output.items)) || !checkRadiation(
                     false) || !checkExp(false)) {
                 getOutput();
                 break;
@@ -594,5 +682,4 @@ public class ComponentProcess extends AbstractComponent {
     public void setExpSource() {
         this.exp = true;
     }
-
 }

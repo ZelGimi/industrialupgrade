@@ -8,7 +8,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityAdvTank extends BlockEntityMainTank {
-
     public BlockEntityAdvTank(BlockPos pos, BlockState state) {
         super(25000, BlockWaterReactorsEntity.water_adv_tank, pos, state);
     }
@@ -27,5 +26,4 @@ public class BlockEntityAdvTank extends BlockEntityMainTank {
     public int getBlockLevel() {
         return 1;
     }
-
 }

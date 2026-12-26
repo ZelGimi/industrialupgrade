@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.blockentity.MultiBlockEntity;
@@ -28,12 +27,11 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 import java.util.Arrays;
 
 public class BlockEntityAmpereStorage extends BlockEntityElectricMachine implements IUpdatableTileEvent {
-
-
     public final ComponentBaseEnergy pressure;
 
     public BlockEntityAmpereStorage(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismDouble("ampere_storage_energy_storage", 0.0D), 0, 1, BlockBaseMachine3Entity.ampere_storage, pos, state);
+        super(ModConfig.mechanismDouble("ampere_storage_energy_storage", 0.0D), 0, 1, BlockBaseMachine3Entity.ampere_storage,
+                pos, state);
 
         this.pressure = this.addComponent((new ComponentBaseEnergy(EnergyType.AMPERE, this, 100000,
 
@@ -42,9 +40,7 @@ public class BlockEntityAmpereStorage extends BlockEntityElectricMachine impleme
                 EnergyNetGlobal.instance.getTierFromPower(14),
                 EnergyNetGlobal.instance.getTierFromPower(14)
         )));
-
     }
-
 
     @Override
     public MultiBlockEntity getTeBlock() {
@@ -69,16 +65,11 @@ public class BlockEntityAmpereStorage extends BlockEntityElectricMachine impleme
 
     @Override
     public void updateTileServer(final Player entityPlayer, final double i) {
-
     }
-
 
     public void updateEntityServer() {
         super.updateEntityServer();
-
-
     }
-
 
     @Override
     public ContainerMenuAmpereStorage getGuiContainer(final Player entityPlayer) {
@@ -87,15 +78,13 @@ public class BlockEntityAmpereStorage extends BlockEntityElectricMachine impleme
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
-
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenAmpereStorage((ContainerMenuAmpereStorage) menu);
     }
-
 
     @Override
     public SoundEvent getSound() {
         return null;
     }
-
 }

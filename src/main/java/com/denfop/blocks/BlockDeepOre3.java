@@ -24,9 +24,9 @@ import java.util.List;
 import java.util.Locale;
 
 public class BlockDeepOre3<T extends Enum<T> & ISubEnum> extends BlockCore<T> implements IBlockTag {
-
     public BlockDeepOre3(T[] elements, T element, DataBlock<T, ? extends BlockCore<T>, ? extends ItemBlockCore<T>> dataBlock) {
-        super(Properties.of(Material.STONE).destroyTime(1f).explosionResistance(5F).sound(SoundType.STONE).requiresCorrectToolForDrops(), elements, element, dataBlock);
+        super(Properties.of(Material.STONE).destroyTime(1f).explosionResistance(5F).sound(SoundType.STONE).requiresCorrectToolForDrops(),
+                elements, element, dataBlock);
         BlockTagsProvider.list.add(this);
     }
 
@@ -36,17 +36,21 @@ public class BlockDeepOre3<T extends Enum<T> & ISubEnum> extends BlockCore<T> im
     }
 
     @Override
-    public List<ItemStack> getDrops(@Nonnull final Level world, @Nonnull final BlockPos pos, @Nonnull final BlockState state, final int fortune) {
+    public List<ItemStack> getDrops(@Nonnull final Level world, @Nonnull final BlockPos pos, @Nonnull final BlockState state,
+            final int fortune) {
         Type type = (Type) this.getElement();
         int count = 1 + getDrop(fortune);
 
         switch (type.getDropType()) {
             case RAW:
-                return Collections.singletonList(new ItemStack(IUItem.rawMetals.getStack(type.getDropMeta()), count));
+                return Collections.singletonList(new ItemStack(IUItem.rawMetals.getStack(type.getDropMeta()),
+                        count));
             case DUST:
-                return Collections.singletonList(new ItemStack(IUItem.iudust.getStack(type.getDropMeta()), count));
+                return Collections.singletonList(new ItemStack(IUItem.iudust.getStack(type.getDropMeta()),
+                        count));
             case PRECIOUS:
-                return Collections.singletonList(new ItemStack(IUItem.preciousgem.getItemFromMeta(type.getDropMeta()), count));
+                return Collections.singletonList(new ItemStack(IUItem.preciousgem.getItemFromMeta(type.getDropMeta()),
+                        count));
             case QUARTZ:
                 return Collections.singletonList(new ItemStack(Items.QUARTZ, count));
             default:
@@ -73,12 +77,13 @@ public class BlockDeepOre3<T extends Enum<T> & ISubEnum> extends BlockCore<T> im
     }
 
     @Override
-    public <T extends Enum<T> & ISubEnum> BlockState getStateForPlacement(T element, BlockPlaceContext context) {
+    public<T extends Enum<T> & ISubEnum> BlockState getStateForPlacement(T element, BlockPlaceContext context) {
         return this.stateDefinition.any();
     }
 
     @Override
-    public <T extends Enum<T> & ISubEnum> void fillItemCategory(CreativeModeTab p40569, NonNullList<ItemStack> p40570, T element) {
+    public<T extends Enum<T> & ISubEnum> void fillItemCategory(CreativeModeTab p40569, NonNullList<ItemStack> p40570,
+            T element) {
         p40570.add(new ItemStack(this.stateDefinition.any().getBlock()));
     }
 

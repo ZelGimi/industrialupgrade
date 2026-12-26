@@ -1,0 +1,23 @@
+{
+  "type": "industrialupgrade:replicator",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "minecraft:glow_berries",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "minecraft:glow_berries",
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "matter": 0.01
+  }
+}

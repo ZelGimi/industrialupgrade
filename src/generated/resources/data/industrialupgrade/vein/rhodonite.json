@@ -1,0 +1,28 @@
+{
+  "type": "small",
+  "colors": [],
+  "deposit_meta": 8,
+  "enabled": true,
+  "heavy_ore": {
+    "id": "industrialupgrade:heavyore/rhodonite",
+    "meta": 8
+  },
+  "inputs": [
+    {
+      "chance": 44,
+      "id": "industrialupgrade:baseore/manganese",
+      "meta": 13
+    },
+    {
+      "chance": 28,
+      "id": "industrialupgrade:baseore/magnesium",
+      "meta": 5
+    },
+    {
+      "chance": 28,
+      "id": "industrialupgrade:baseore/mikhail",
+      "meta": 0
+    }
+  ],
+  "meta": 8
+}

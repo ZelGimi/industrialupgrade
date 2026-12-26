@@ -14,5 +14,4 @@ public class BufferEnergy {
         this.sourceTier = sourceTier;
         this.sinkTier = sinkTier;
     }
-
 }

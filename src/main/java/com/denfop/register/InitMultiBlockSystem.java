@@ -17,8 +17,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.item.ItemStack;
 
 public class InitMultiBlockSystem {
-
-
     public static MultiBlockStructure blastFurnaceMultiBlock;
     public static MultiBlockStructure WaterReactorMultiBlock;
     public static MultiBlockStructure AdvWaterReactorMultiBlock;
@@ -28,7 +26,6 @@ public class InitMultiBlockSystem {
     public static MultiBlockStructure advGasReactorMultiBlock;
     public static MultiBlockStructure impGasReactorMultiBlock;
     public static MultiBlockStructure perGasReactorMultiBlock;
-
 
     public static MultiBlockStructure GraphiteReactorMultiBlock;
     public static MultiBlockStructure advGraphiteReactorMultiBlock;
@@ -72,7 +69,8 @@ public class InitMultiBlockSystem {
                         .setIgnoreMetadata(true)
                         .setActivateItem(
                                 new ItemStack(IUItem.ForgeHammer.getItem()));
-        blastFurnaceMultiBlock.add(blastFurnaceMultiBlock.getPos(), IBlastMain.class, new ItemStack(IUItem.blastfurnace.getBlock(0)),
+        blastFurnaceMultiBlock.add(blastFurnaceMultiBlock.getPos(), IBlastMain.class, new ItemStack(IUItem.blastfurnace
+                .getBlock(0)),
                 Direction.NORTH
         );
         blastFurnaceMultiBlock.add(blastFurnaceMultiBlock.getPos().offset(0, 1, 1), IBlastInputItem.class,
@@ -84,7 +82,6 @@ public class InitMultiBlockSystem {
         blastFurnaceMultiBlock.add(blastFurnaceMultiBlock.getPos().offset(-1, 0, 1), IBlastOutputItem.class,
                 new ItemStack(IUItem.blastfurnace.getBlock(3)), Direction.EAST
         );
-
 
         blastFurnaceMultiBlock.add(blastFurnaceMultiBlock.getPos().offset(1, 0, 1), IBlastHeat.class,
                 new ItemStack(IUItem.blastfurnace.getBlock(2)), Direction.WEST
@@ -101,7 +98,6 @@ public class InitMultiBlockSystem {
                 }
             }
         }
-
 
         blastFurnaceMultiBlock.addReport(IBlastInputItem.class, "industrialupgrade.blastfurnace.blast_furnace_input");
         blastFurnaceMultiBlock.addReport(IBlastInputFluid.class, "industrialupgrade.blastfurnace.blast_furnace_input_fluid");
@@ -130,7 +126,6 @@ public class InitMultiBlockSystem {
                 new ItemStack(IUItem.cokeoven.getItem(3)), Direction.EAST
         );
 
-
         cokeOvenMultiBlock.add(cokeOvenMultiBlock.getPos().offset(1, 0, 1), IHeat.class,
                 new ItemStack(IUItem.cokeoven.getItem(2)), Direction.WEST
         );
@@ -151,18 +146,21 @@ public class InitMultiBlockSystem {
                 new ItemStack(IUItem.adv_cokeoven.getItem(0)),
                 Direction.NORTH
         );
-        advCokeOvenMultiBlock.add(advCokeOvenMultiBlock.getPos().offset(0, 2, 1), com.denfop.blockentity.adv_cokeoven.IInputItem.class,
+        advCokeOvenMultiBlock.add(advCokeOvenMultiBlock.getPos().offset(0, 2, 1), com.denfop.blockentity.adv_cokeoven.IInputItem
+                .class,
                 new ItemStack(IUItem.adv_cokeoven.getItem(1))
         );
-        advCokeOvenMultiBlock.add(advCokeOvenMultiBlock.getPos().offset(0, 0, 2), com.denfop.blockentity.adv_cokeoven.IInputFluid.class,
+        advCokeOvenMultiBlock.add(advCokeOvenMultiBlock.getPos().offset(0, 0, 2), com.denfop.blockentity.adv_cokeoven.IInputFluid
+                .class,
                 new ItemStack(IUItem.adv_cokeoven.getItem(4)), Direction.SOUTH
         );
-        advCokeOvenMultiBlock.add(advCokeOvenMultiBlock.getPos().offset(-1, 0, 1), com.denfop.blockentity.adv_cokeoven.IOutputFluid.class,
+        advCokeOvenMultiBlock.add(advCokeOvenMultiBlock.getPos().offset(-1, 0, 1), com.denfop.blockentity.adv_cokeoven.IOutputFluid
+                .class,
                 new ItemStack(IUItem.adv_cokeoven.getItem(3)), Direction.EAST
         );
 
-
-        advCokeOvenMultiBlock.add(advCokeOvenMultiBlock.getPos().offset(1, 0, 1), com.denfop.blockentity.adv_cokeoven.IHeat.class,
+        advCokeOvenMultiBlock.add(advCokeOvenMultiBlock.getPos().offset(1, 0, 1), com.denfop.blockentity.adv_cokeoven.IHeat
+                .class,
                 new ItemStack(IUItem.adv_cokeoven.getItem(2)), Direction.WEST
         );
         pos1 = advCokeOvenMultiBlock.getPos().offset(0, 0, 1);
@@ -177,7 +175,6 @@ public class InitMultiBlockSystem {
                 }
             }
         }
-
 
         ChemicalPlantMultiBlock = MultiBlockSystem.instance
                 .add("ChemicalPlantMultiBlock")
@@ -342,7 +339,6 @@ public class InitMultiBlockSystem {
         MultiBlockImpGraphiteReactor.init();
         MultiBlockPerGraphiteReactor.init();
 
-
         HeatReactorMultiBlock =
                 MultiBlockSystem.instance
                         .add("HeatReactorMultiBlock")
@@ -371,7 +367,5 @@ public class InitMultiBlockSystem {
         MultiBlockAdvHeatReactor.init();
         MultiBlockImpHeatReactor.init();
         MultiBlockPerHeatReactor.init();
-
     }
-
 }

@@ -1,0 +1,29 @@
+{
+  "type": "industrialupgrade:enrichment",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 4,
+      "id": "industrialupgrade:preciousgem/sapphire_gem",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "forge:storage_blocks/cobalt",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:crafting_elements/crafting_269_element",
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "rad_amount": 200
+  }
+}

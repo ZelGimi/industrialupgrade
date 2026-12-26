@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:planet_add",
+  "angle": 3,
+  "colonies": false,
+  "distance": 2.8,
+  "level": "none",
+  "name": "jupiter",
+  "oxygen": false,
+  "pressure": false,
+  "rotation": 3.2,
+  "size": 0.5,
+  "star": "sun",
+  "system": "solarsystem",
+  "temperature": -110,
+  "texture": "industrialupgrade:textures/planet/jupiter.png",
+  "time": 0.4,
+  "type_body": "dangerous"
+}

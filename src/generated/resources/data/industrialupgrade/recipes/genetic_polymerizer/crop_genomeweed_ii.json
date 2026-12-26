@@ -1,0 +1,50 @@
+{
+  "type": "industrialupgrade:genetic_polymerizer",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:crop_genome/crop_genomeweed_i",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "minecraft:glass_bottle",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:nether_star_ingot",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 8,
+      "id": "industrialupgrade:crafting_elements/crafting_446_element",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 2,
+      "id": "industrialupgrade:radiationresources/rad_toriy",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "fluid",
+      "amount": 500,
+      "id": "industrialupgrade:iufluidcropgenetic",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:crop_genome/crop_genomeweed_ii",
+      "toFluidRecipe": false
+    }
+  ]
+}

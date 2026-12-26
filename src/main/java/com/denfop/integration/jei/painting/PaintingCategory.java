@@ -29,7 +29,6 @@ import net.minecraft.world.item.ItemStack;
 import javax.annotation.Nonnull;
 
 public class PaintingCategory extends ScreenMain implements IRecipeCategory<PaintingHandler> {
-
     private final IDrawableStatic bg;
     private final JeiInform jeiInform;
     private int progress = 0;
@@ -43,19 +42,18 @@ public class PaintingCategory extends ScreenMain implements IRecipeCategory<Pain
         ));
         this.jeiInform = jeiInform;
         this.title = net.minecraft.network.chat.Component.literal(getTitles());
-        bg = guiHelper.createDrawable(new ResourceLocation(Constants.MOD_ID, "textures/gui/GUIPainter".toLowerCase() +
+        bg = guiHelper.createDrawable(new ResourceLocation(Constants.MOD_ID, "textures/gui/GUIPainter".toLowerCase()
+                +
                         ".png"), 3, 3, 140,
                 75
         );
     }
-
 
     @Nonnull
     @Override
     public String getTitles() {
         return Localization.translate(ItemStackHelper.fromData(IUItem.basemachine1, 1, 3).getDescriptionId());
     }
-
 
     @Nonnull
     @Override
@@ -64,25 +62,26 @@ public class PaintingCategory extends ScreenMain implements IRecipeCategory<Pain
     }
 
     @Override
-    public void draw(PaintingHandler recipe, IRecipeSlotsView recipeSlotsView, PoseStack stack, double mouseX, double mouseY) {
+    public void draw(PaintingHandler recipe, IRecipeSlotsView recipeSlotsView, PoseStack stack, double mouseX,
+            double mouseY) {
         progress++;
 
-
-        int xScale = (int) (9 * progress / 100D);
+        int xScale = (int)(9 * progress / 100D);
         if (xScale >= 9) {
             progress = 0;
         }
         Minecraft.getInstance().font.draw(stack, ModUtils.mode(recipe.metadata), 64, 59, 4210752);
         bindTexture(getTexture());
 
-
         drawTexturedModalRect(stack, 76, 35, 179, 34, xScale, 13);
     }
 
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, PaintingHandler recipe, IFocusGroup focuses) {
-        builder.addSlot(RecipeIngredientRole.INPUT, 26, 33).addItemStacks(JeiIngredientHelper.getInputVariants(recipe, 0, recipe.getInput()));
-        builder.addSlot(RecipeIngredientRole.INPUT, 48, 33).addItemStacks(JeiIngredientHelper.getInputVariants(recipe, 1, recipe.getInput1()));
+        builder.addSlot(RecipeIngredientRole.INPUT, 26, 33).addItemStacks(JeiIngredientHelper.getInputVariants(recipe,
+                0, recipe.getInput()));
+        builder.addSlot(RecipeIngredientRole.INPUT, 48, 33).addItemStacks(JeiIngredientHelper.getInputVariants(recipe,
+                1, recipe.getInput1()));
         builder.addSlot(RecipeIngredientRole.OUTPUT, 103, 33).addItemStack(recipe.getOutput());
         final ItemStack item = recipe.getOutput();
         final CompoundTag nbt = ModUtils.nbt(item);
@@ -98,6 +97,4 @@ public class PaintingCategory extends ScreenMain implements IRecipeCategory<Pain
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/GUIPainter.png".toLowerCase());
     }
-
-
 }

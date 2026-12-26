@@ -29,11 +29,11 @@ import java.util.Arrays;
 import java.util.List;
 
 public class BlockEntityRadiationStorage extends BlockEntityInventory implements IType {
-
     public final ComponentBaseEnergy radiation;
     private final EnumTypeStyle enumTypeStyle;
 
-    public BlockEntityRadiationStorage(double maxStorage1, EnumTypeStyle enumTypeStyle, MultiBlockEntity block, BlockPos pos, BlockState state) {
+    public BlockEntityRadiationStorage(double maxStorage1, EnumTypeStyle enumTypeStyle, MultiBlockEntity block,
+            BlockPos pos, BlockState state) {
         super(block, pos, state);
         this.radiation = this.addComponent((new ComponentBaseEnergy(EnergyType.RADIATION, this, maxStorage1,
 
@@ -47,11 +47,9 @@ public class BlockEntityRadiationStorage extends BlockEntityInventory implements
 
     @Override
     public void addInformation(final ItemStack stack, final List<String> tooltip) {
-
-        tooltip.add(Localization.translate("iu.item.tooltip.Capacity") + " " + ModUtils.getString(this.radiation.getCapacity()) + " " +
+        tooltip.add(Localization.translate("iu.item.tooltip.Capacity") + " " + ModUtils.getString(this.radiation.getCapacity())
+                + " " +
                 "☢");
-
-
     }
 
     public ItemStack adjustDrop(ItemStack drop, boolean wrench) {
@@ -78,10 +76,8 @@ public class BlockEntityRadiationStorage extends BlockEntityInventory implements
             }
         }
 
-
         return drop;
     }
-
 
     @Override
     public ContainerMenuRadiationStorage getGuiContainer(final Player entityPlayer) {
@@ -90,14 +86,13 @@ public class BlockEntityRadiationStorage extends BlockEntityInventory implements
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenRadiationStorage((ContainerMenuRadiationStorage) menu);
     }
-
 
     @Override
     public EnumTypeStyle getStyle() {
         return enumTypeStyle;
     }
-
 }

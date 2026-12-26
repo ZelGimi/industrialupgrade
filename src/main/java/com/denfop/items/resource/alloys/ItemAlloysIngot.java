@@ -22,7 +22,8 @@ public class ItemAlloysIngot<T extends Enum<T> & ISubEnum> extends ItemMain<T> i
 
     @Override
     public String[] getTags() {
-        return new String[]{"forge:ingots/" + getElement().getName().replace("_alloy", "").replace("_", ""), "forge:ingots"};
+        return new String[]{"forge:ingots/" + getElement().getName().replace("_alloy", "").replace("_", ""),
+                    "forge:ingots"};
     }
 
     protected String getOrCreateDescriptionId() {
@@ -93,7 +94,6 @@ public class ItemAlloysIngot<T extends Enum<T> & ISubEnum> extends ItemMain<T> i
         public String getName() {
             return this.name;
         }
-
 
         @Override
         public String getMainPath() {

@@ -1,0 +1,20 @@
+{
+  "type": "industrialupgrade:anvil",
+  "inputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "forge:plates/hafnium",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 2,
+      "id": "industrialupgrade:casing/hafnium",
+      "toFluidRecipe": false
+    }
+  ]
+}

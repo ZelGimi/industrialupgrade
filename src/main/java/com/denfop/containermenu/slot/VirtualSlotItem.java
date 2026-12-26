@@ -8,7 +8,6 @@ import java.util.Collections;
 import java.util.List;
 
 public class VirtualSlotItem implements VirtualSlot {
-
     private final ItemStack[] itemStacks;
     private final int length;
 
@@ -34,7 +33,6 @@ public class VirtualSlotItem implements VirtualSlot {
 
     @Override
     public void setFluidList(final List<FluidStack> fluidStackList) {
-
     }
 
     @Override
@@ -46,5 +44,4 @@ public class VirtualSlotItem implements VirtualSlot {
     public boolean canPlaceVirtualItem(final int index, final ItemStack stack) {
         return true;
     }
-
 }

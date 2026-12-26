@@ -1,0 +1,32 @@
+{
+  "type": "industrialupgrade:fluid_mixer",
+  "inputs": [
+    {
+      "type": "fluid",
+      "amount": 500,
+      "id": "industrialupgrade:iufluidnitrogenhydride",
+      "toFluidRecipe": true
+    },
+    {
+      "type": "fluid",
+      "amount": 250,
+      "id": "industrialupgrade:iufluidsodium_hypochlorite",
+      "toFluidRecipe": true
+    }
+  ],
+  "isFluidRecipe": true,
+  "outputs": [
+    {
+      "type": "fluid",
+      "amount": 250,
+      "id": "industrialupgrade:iufluidhydrazine",
+      "toFluidRecipe": true
+    },
+    {
+      "type": "fluid",
+      "amount": 250,
+      "id": "minecraft:water",
+      "toFluidRecipe": true
+    }
+  ]
+}

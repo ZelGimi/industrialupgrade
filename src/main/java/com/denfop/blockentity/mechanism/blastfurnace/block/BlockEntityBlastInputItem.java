@@ -20,8 +20,6 @@ import org.jetbrains.annotations.Nullable;
 import java.util.List;
 
 public class BlockEntityBlastInputItem extends BlockEntityMultiBlockElement implements IBlastInputItem {
-
-
     public BlockEntityBlastInputItem(BlockPos pos, BlockState state) {
         super(BlockBlastFurnaceEntity.blast_furnace_input, pos, state);
     }
@@ -34,19 +32,19 @@ public class BlockEntityBlastInputItem extends BlockEntityMultiBlockElement impl
                 IUItem.blastfurnace.getItem(0)
         ).getDescriptionId()));
         tooltip.add(Localization.translate("iu.blastfurnace.info4"));
-        tooltip.add(Localization.translate("iu.blastfurnace.info5") + com.denfop.utils.ModUtils.cleanComponentString(new ItemStack(IUItem.ForgeHammer.getItem()).getDisplayName().getString()));
+        tooltip.add(Localization.translate("iu.blastfurnace.info5") + new ItemStack(IUItem.ForgeHammer.getItem()).getHoverName()
+                .getString());
         tooltip.add(Localization.translate("iu.blastfurnace.info6"));
     }
 
-
     @Override
-    public @NotNull <T> LazyOptional<T> getCapability(@NotNull Capability<T> cap, @Nullable Direction facing) {
+    public @NotNull
+    <T> LazyOptional<T> getCapability(@NotNull Capability<T> cap, @Nullable Direction facing) {
         if (this.getMain() != null) {
             return ((BlockEntityMultiBlockBase) this.getMain()).getCapability(cap, facing);
         }
         return super.getCapability(cap, facing);
     }
-
 
     public MultiBlockEntity getTeBlock() {
         return BlockBlastFurnaceEntity.blast_furnace_input;

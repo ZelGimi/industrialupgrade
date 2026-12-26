@@ -21,8 +21,6 @@ import java.util.Set;
 import static com.denfop.api.space.dimension.worldgen.feature.SpaceVolcanoPlacementLogic.scheduleFluidAround;
 
 public class SpaceLakeBasinFeature extends Feature<SpaceBodyFeatureConfig> {
-
-
     private static final double FLUID_FILL_LIMIT = 0.76D;
     private static final double INNER_BOWL_LIMIT = 1.00D;
     private static final double RIM_LIMIT = 1.18D;
@@ -203,7 +201,7 @@ public class SpaceLakeBasinFeature extends Feature<SpaceBodyFeatureConfig> {
     }
 
     private static int localDepth(final double dist, final int depth) {
-        return Math.max(1, (int) Math.round((1.0D - Math.min(1.0D, dist)) * depth));
+        return Math.max(1,(int) Math.round((1.0D - Math.min(1.0D, dist)) * depth));
     }
 
     private static boolean insideBuildHeight(final WorldGenLevel level, final BlockPos pos) {
@@ -269,7 +267,6 @@ public class SpaceLakeBasinFeature extends Feature<SpaceBodyFeatureConfig> {
                 return false;
             }
 
-
             center = new BlockPos(context.origin().getX(), stableSurfaceY - 1, context.origin().getZ());
         } else {
             final int undergroundY = findStableUndergroundY(
@@ -287,7 +284,6 @@ public class SpaceLakeBasinFeature extends Feature<SpaceBodyFeatureConfig> {
         }
 
         boolean carved = false;
-
 
         for (int dx = -radiusX; dx <= radiusX; dx++) {
             for (int dz = -radiusZ; dz <= radiusZ; dz++) {
@@ -323,7 +319,6 @@ public class SpaceLakeBasinFeature extends Feature<SpaceBodyFeatureConfig> {
             return false;
         }
 
-
         for (int dx = -radiusX - 1; dx <= radiusX + 1; dx++) {
             for (int dz = -radiusZ - 1; dz <= radiusZ + 1; dz++) {
                 final double dist = ellipseDistance(dx, dz, radiusX, radiusZ);
@@ -354,13 +349,13 @@ public class SpaceLakeBasinFeature extends Feature<SpaceBodyFeatureConfig> {
                     }
 
                     final BlockState state = level.getBlockState(pos);
-                    if (state.isAir() || state.canBeReplaced(state.getFluidState().getType()) || !state.getFluidState().isEmpty()) {
+                    if (state.isAir() || state.canBeReplaced(state.getFluidState().getType()) || !state.getFluidState()
+                            .isEmpty()) {
                         safeSetBlock(level, pos, y >= center.getY() ? top : subsurface);
                     }
                 }
             }
         }
-
 
         final Set<BlockPos> fluidPositions = new LinkedHashSet<>();
 
@@ -388,12 +383,9 @@ public class SpaceLakeBasinFeature extends Feature<SpaceBodyFeatureConfig> {
             return false;
         }
 
-
         for (BlockPos pos : fluidPositions) {
-
             level.setBlock(pos, fluid, 2);
             scheduleFluidAround(level, pos, fluid);
-
         }
 
         return true;

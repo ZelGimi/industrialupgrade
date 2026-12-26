@@ -10,7 +10,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityGasTurbineSocket extends BlockEntityMultiBlockElement implements ISocket {
-
     private final Energy energy;
 
     public BlockEntityGasTurbineSocket(BlockPos pos, BlockState state) {
@@ -32,5 +31,4 @@ public class BlockEntityGasTurbineSocket extends BlockEntityMultiBlockElement im
     public Energy getEnergy() {
         return energy;
     }
-
 }

@@ -28,8 +28,6 @@ public class ItemRawIngot<T extends Enum<T> & ISubEnum> extends ItemMain<T> impl
             case 2:
                 name = "vanadium";
                 break;
-
-
         }
         return new String[]{"forge:raw_ingots/" + name, "forge:raw_ingots"};
     }
@@ -106,5 +104,4 @@ public class ItemRawIngot<T extends Enum<T> & ISubEnum> extends ItemMain<T> impl
             return this.ID;
         }
     }
-
 }

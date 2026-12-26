@@ -9,7 +9,6 @@ import net.minecraft.world.item.ItemStack;
 import static com.denfop.register.InitMultiBlockSystem.advGasReactorMultiBlock;
 
 public class MultiBlockAdvGasReactor {
-
     public static void init() {
         advGasReactorMultiBlock.add(advGasReactorMultiBlock.getPos(), IGasReactor.class,
                 new ItemStack(IUItem.gas_reactor.getItem(25)),
@@ -87,7 +86,6 @@ public class MultiBlockAdvGasReactor {
                 Direction.NORTH
         );
 
-
         advGasReactorMultiBlock.add(advGasReactorMultiBlock.getPos().offset(-4, 0, 2), IChamber.class,
                 new ItemStack(IUItem.gas_reactor.getItem(37)),
                 Direction.NORTH
@@ -136,5 +134,4 @@ public class MultiBlockAdvGasReactor {
             }
         }
     }
-
 }

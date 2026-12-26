@@ -11,7 +11,6 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.resources.ResourceLocation;
 
 public class ScreenSolidFluidMixer<T extends ContainerMenuSolidFluidMixer> extends ScreenMain<ContainerMenuSolidFluidMixer> {
-
     public final ContainerMenuSolidFluidMixer container;
 
     public ScreenSolidFluidMixer(ContainerMenuSolidFluidMixer container1) {
@@ -37,11 +36,10 @@ public class ScreenSolidFluidMixer<T extends ContainerMenuSolidFluidMixer> exten
                     @Override
                     public double getBar() {
                         return container.base.getProgress();
-                    }
-                })
+            }
+        })
         ));
     }
-
 
     protected void drawBackgroundAndTitle(PoseStack poseStack, float partialTicks, int mouseX, int mouseY) {
         this.bindTexture();
@@ -56,7 +54,7 @@ public class ScreenSolidFluidMixer<T extends ContainerMenuSolidFluidMixer> exten
             this.drawTexturedRect(poseStack, 3.0D, 3.0D, 10.0D, 10.0D, 0.0D, 0.0D);
         }
 
-        int progress = (int) (32 * this.container.base.getProgress());
+        int progress = (int)(32 * this.container.base.getProgress());
         int xoffset = guiLeft;
         int yoffset = guiTop;
 
@@ -65,12 +63,9 @@ public class ScreenSolidFluidMixer<T extends ContainerMenuSolidFluidMixer> exten
         }
         String name = Localization.translate(this.container.base.getName());
         this.drawXCenteredString(poseStack, this.imageWidth / 2 + 15, 5, name, 4210752, false);
-
     }
-
 
     public ResourceLocation getTexture() {
         return new ResourceLocation(Constants.TEXTURES, "textures/gui/guimachine.png");
     }
-
 }

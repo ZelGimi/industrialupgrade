@@ -31,7 +31,6 @@ import javax.annotation.Nonnull;
 import java.util.List;
 
 public class HeaterFluidsCategory extends ScreenMain implements IRecipeCategory<HeaterFluidsHandler> {
-
     private final IDrawableStatic bg;
     private final ContainerMenuImpOilRefiner container1;
     private final ScreenWidget progress_bar;
@@ -42,7 +41,8 @@ public class HeaterFluidsCategory extends ScreenMain implements IRecipeCategory<
     public HeaterFluidsCategory(
             final IGuiHelper guiHelper, JeiInform jeiInform
     ) {
-        super(((BlockEntityImpOilRefiner) BlockBaseMachine3Entity.imp_refiner.getDummyTe()).getGuiContainer(Minecraft.getInstance().player));
+        super(((BlockEntityImpOilRefiner) BlockBaseMachine3Entity.imp_refiner.getDummyTe()).getGuiContainer(Minecraft.getInstance()
+                .player));
         bg = guiHelper.createDrawable(new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine" +
                         ".png"), 3, 3, 140,
                 77
@@ -52,7 +52,7 @@ public class HeaterFluidsCategory extends ScreenMain implements IRecipeCategory<
         this.componentList.clear();
         this.container1 = (ContainerMenuImpOilRefiner) this.getContainer();
         progress_bar = new ScreenWidget(this, 70, 35, EnumTypeComponent.PROCESS,
-                new WidgetDefault<>(new ComponentProgress(this.container1.base, 1, (short) 100))
+                new WidgetDefault<>(new ComponentProgress(this.container1.base, 1,(short) 100))
         );
         this.componentList.add(progress_bar);
         this.addWidget(TankWidget.createNormal(this, 40, 4,
@@ -62,16 +62,13 @@ public class HeaterFluidsCategory extends ScreenMain implements IRecipeCategory<
         this.addWidget(TankWidget.createNormal(this, 100, 4,
                 ((BlockEntityRefrigeratorFluids) BlockBaseMachine3Entity.refrigerator_fluids.getDummyTe()).fluidTank2
         ));
-
     }
-
 
     @Nonnull
     @Override
     public String getTitles() {
         return Localization.translate(JEICompat.getBlockStack(BlockBaseMachine3Entity.fluid_heater).getDescriptionId());
     }
-
 
     @Nonnull
     @Override
@@ -80,7 +77,8 @@ public class HeaterFluidsCategory extends ScreenMain implements IRecipeCategory<
     }
 
     @Override
-    public void draw(HeaterFluidsHandler recipe, IRecipeSlotsView recipeSlotsView, PoseStack stack, double mouseX, double mouseY) {
+    public void draw(HeaterFluidsHandler recipe, IRecipeSlotsView recipeSlotsView, PoseStack stack, double mouseX,
+            double mouseY) {
         progress++;
         if (this.energy < 100) {
             energy++;
@@ -97,7 +95,6 @@ public class HeaterFluidsCategory extends ScreenMain implements IRecipeCategory<
         for (final ScreenWidget element : ((List<ScreenWidget>) this.elements)) {
             element.drawBackground(stack, this.guiLeft, this.guiTop);
         }
-
     }
 
     @Override
@@ -107,15 +104,13 @@ public class HeaterFluidsCategory extends ScreenMain implements IRecipeCategory<
 
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, HeaterFluidsHandler recipe, IFocusGroup focuses) {
-        builder.addSlot(RecipeIngredientRole.INPUT, 44, 8).setFluidRenderer(8000, true, 12, 47).addFluidStack(recipe.getInput().getFluid(), recipe.getInput().getAmount());
-        builder.addSlot(RecipeIngredientRole.OUTPUT, 104, 8).setFluidRenderer(8000, true, 12, 47).addFluidStack(recipe.getOutput().getFluid(), recipe.getOutput().getAmount());
-
+        builder.addSlot(RecipeIngredientRole.INPUT, 44, 8).setFluidRenderer(8000, true, 12, 47).addFluidStack(recipe.getInput()
+                .getFluid(), recipe.getInput().getAmount());
+        builder.addSlot(RecipeIngredientRole.OUTPUT, 104, 8).setFluidRenderer(8000, true, 12, 47).addFluidStack(recipe.getOutput()
+                .getFluid(), recipe.getOutput().getAmount());
     }
-
 
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine.png");
     }
-
-
 }

@@ -32,12 +32,10 @@ public class ItemBlockOre extends ItemBlockCore<BlockOre.Type> implements IItemT
         return this.nameItem + ".name";
     }
 
-
     @Override
     public Item getItem() {
         return this;
     }
-
 
     @Override
     public String[] getTags() {
@@ -49,7 +47,6 @@ public class ItemBlockOre extends ItemBlockCore<BlockOre.Type> implements IItemT
             case 2:
                 name = "vanadium";
                 break;
-
         }
         return new String[]{"forge:ores/" + name, "forge:ores"};
     }

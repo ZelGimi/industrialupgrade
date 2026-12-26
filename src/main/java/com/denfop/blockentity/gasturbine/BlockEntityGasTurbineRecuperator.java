@@ -21,7 +21,6 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
 public class BlockEntityGasTurbineRecuperator extends BlockEntityMultiBlockElement implements IRecuperator {
-
     private final Inventory inventory;
     double power;
 
@@ -71,8 +70,8 @@ public class BlockEntityGasTurbineRecuperator extends BlockEntityMultiBlockEleme
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
-
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenGasTurbineRecuperator((ContainerMenuGasTurbineRecuperator) menu);
     }
 
@@ -100,5 +99,4 @@ public class BlockEntityGasTurbineRecuperator extends BlockEntityMultiBlockEleme
     public double getPower() {
         return power;
     }
-
 }

@@ -1,0 +1,15 @@
+{
+  "type": "industrialupgrade:body_resource",
+  "body": "haumea",
+  "chance": 60,
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 2,
+      "id": "industrialupgrade:blockspace2/haumea_lithium"
+    }
+  ],
+  "maxChance": 100,
+  "percent": 80,
+  "roverType": "rocket"
+}

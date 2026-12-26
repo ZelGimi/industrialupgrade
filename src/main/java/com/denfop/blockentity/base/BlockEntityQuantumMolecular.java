@@ -1,6 +1,5 @@
 package com.denfop.blockentity.base;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.Recipes;
@@ -43,10 +42,8 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-
 public class BlockEntityQuantumMolecular extends BlockEntityElectricMachine implements
         IUpdatableTileEvent, IUpdateTick, IHasRecipe, IIsMolecular {
-
     public boolean need;
     public MachineRecipe output;
     public List<Double> time;
@@ -69,7 +66,8 @@ public class BlockEntityQuantumMolecular extends BlockEntityElectricMachine impl
     private BakedModel transformedModel;
 
     public BlockEntityQuantumMolecular(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismDouble("quantum_transformer_energy_storage", 0.0D), 14, 1, BlockBaseMachine3Entity.quantum_transformer, pos, state);
+        super(ModConfig.mechanismDouble("quantum_transformer_energy_storage", 0.0D), 14, 1, BlockBaseMachine3Entity.quantum_transformer,
+                pos, state);
         this.progress = 0;
         this.time = new ArrayList<>();
         this.queue = false;
@@ -176,8 +174,6 @@ public class BlockEntityQuantumMolecular extends BlockEntityElectricMachine impl
     }
 
     public void init() {
-
-
         addrecipe(
                 new ItemStack(IUItem.crafting_elements.getStack(352)),
                 new ItemStack(IUItem.crafting_elements.getStack(645)),
@@ -190,15 +186,12 @@ public class BlockEntityQuantumMolecular extends BlockEntityElectricMachine impl
                 new ItemStack(IUItem.crafting_elements.getStack(646)),
                 25000000
         );
-
     }
-
 
     @Override
     public ContainerMenuQuantumMolecular getGuiContainer(Player entityPlayer) {
         return new ContainerMenuQuantumMolecular(entityPlayer, this);
     }
-
 
     public CustomPacketBuffer writePacket() {
         final CustomPacketBuffer packet = super.writePacket();
@@ -245,7 +238,6 @@ public class BlockEntityQuantumMolecular extends BlockEntityElectricMachine impl
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     @Override
@@ -269,10 +261,8 @@ public class BlockEntityQuantumMolecular extends BlockEntityElectricMachine impl
     public void readFromNBT(CompoundTag nbttagcompound) {
         super.readFromNBT(nbttagcompound);
 
-
         this.queue = nbttagcompound.getBoolean("queue");
         this.progress = nbttagcompound.getDouble("progress");
-
     }
 
     public void onLoaded() {
@@ -281,9 +271,7 @@ public class BlockEntityQuantumMolecular extends BlockEntityElectricMachine impl
             inputSlot.load();
             this.setOverclockRates();
             this.onUpdate();
-
         }
-
     }
 
     @Override
@@ -297,19 +285,16 @@ public class BlockEntityQuantumMolecular extends BlockEntityElectricMachine impl
         nbttagcompound.putDouble("progress", this.progress);
         nbttagcompound.putBoolean("queue", this.queue);
         return nbttagcompound;
-
     }
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
-
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenQuantumTransformer((ContainerMenuQuantumMolecular) menu);
     }
 
-
     public void updateTileServer(Player player, double event) {
-
         if (event == 1) {
             this.queue = !this.queue;
             if (this.need) {
@@ -318,14 +303,14 @@ public class BlockEntityQuantumMolecular extends BlockEntityElectricMachine impl
             this.setOverclockRates();
         }
         if (event == 0) {
-            this.redstoneMode = (byte) (this.redstoneMode + 1);
+            this.redstoneMode = (byte)(this.redstoneMode + 1);
             if (this.redstoneMode >= 8) {
                 this.redstoneMode = 0;
             }
             new PacketUpdateFieldTile(this, "redstoneMode", this.redstoneMode);
         }
         if (event == -1) {
-            this.redstoneMode = (byte) (this.redstoneMode - 1);
+            this.redstoneMode = (byte)(this.redstoneMode - 1);
             if (this.redstoneMode < 0) {
                 this.redstoneMode = 7;
             }
@@ -467,8 +452,6 @@ public class BlockEntityQuantumMolecular extends BlockEntityElectricMachine impl
     }
 
     public void setOverclockRates() {
-
-
         MachineRecipe output = getOutput();
 
         this.output = output;
@@ -482,11 +465,9 @@ public class BlockEntityQuantumMolecular extends BlockEntityElectricMachine impl
                 this.energy.setCapacity(0);
             }
         } else {
-
             if (inputSlot.isEmpty()) {
                 this.energy.setCapacity(0);
             } else if (output != null) {
-
                 int size;
                 int size2;
                 ItemStack output1 = this.output.getRecipe().output.items.get(0);
@@ -506,8 +487,6 @@ public class BlockEntityQuantumMolecular extends BlockEntityElectricMachine impl
                 this.energy.setCapacity(0);
             }
         }
-
-
     }
 
     public void updateEntityServer() {
@@ -529,15 +508,12 @@ public class BlockEntityQuantumMolecular extends BlockEntityElectricMachine impl
                         ItemStack stack = this.inputSlot.get(1).copy();
                         stack.setCount(count);
                         this.inputSlot.set(0, stack);
-
                     }
                 }
             }
-
         }
         if (!queue) {
             if (output != null && this.outputSlot.canAdd(output.getRecipe().output.items)) {
-
                 this.differenceenergy = this.energy.getEnergy() - this.perenergy;
                 this.perenergy = this.energy.getEnergy();
                 if (!this.getActive()) {
@@ -545,7 +521,6 @@ public class BlockEntityQuantumMolecular extends BlockEntityElectricMachine impl
                     setActive(true);
                     setOverclockRates();
                 }
-
 
                 this.progress = this.energy.getEnergy();
                 double k = this.progress;
@@ -566,7 +541,6 @@ public class BlockEntityQuantumMolecular extends BlockEntityElectricMachine impl
                 this.energy.setCapacity(0);
                 setActive(false);
             }
-
         } else {
             if (output != null && this.outputSlot.canAdd(output.getRecipe().output.items)) {
                 if (!this.getActive()) {
@@ -595,7 +569,6 @@ public class BlockEntityQuantumMolecular extends BlockEntityElectricMachine impl
                 if (!is) {
                     size = this.output.getRecipe().input.getInputs().get(1).getInputs().get(0).getCount();
                     size2 = this.output.getRecipe().input.getInputs().get(0).getInputs().get(0).getCount();
-
                 }
                 size = (int) Math.floor((float) this.inputSlot.get(0).getCount() / size);
                 size2 = (int) Math.floor((float) this.inputSlot.get(1).getCount() / size2);
@@ -643,7 +616,6 @@ public class BlockEntityQuantumMolecular extends BlockEntityElectricMachine impl
     }
 
     public MachineRecipe getOutput() {
-
         this.output = this.inputSlot.process();
         if (this.output != null) {
             output_stack = this.output.getRecipe().output.items.get(0);
@@ -658,11 +630,9 @@ public class BlockEntityQuantumMolecular extends BlockEntityElectricMachine impl
         return Math.min(this.guiProgress, 1);
     }
 
-
     public String getStartSoundFile() {
         return "Machines/molecular.ogg";
     }
-
 
     @Override
     public void onUpdate() {
@@ -695,12 +665,10 @@ public class BlockEntityQuantumMolecular extends BlockEntityElectricMachine impl
 
         new PacketUpdateFieldTile(this, "output", this.output_stack);
         this.setOverclockRates();
-
     }
 
     @Override
     public int getMode() {
         return this.redstoneMode;
     }
-
 }

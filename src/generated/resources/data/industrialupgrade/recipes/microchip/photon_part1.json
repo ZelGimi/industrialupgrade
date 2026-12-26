@@ -1,0 +1,47 @@
+{
+  "type": "industrialupgrade:microchip",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:itemingots/polonium",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:itemingots/bismuth",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:itemingots/thallium",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:alloyingot/inconel",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:alloyingot/cobalt_chrome",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 2,
+      "id": "industrialupgrade:circuit/photon_part1",
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "temperature": 5000
+  }
+}

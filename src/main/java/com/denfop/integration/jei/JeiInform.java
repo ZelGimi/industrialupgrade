@@ -38,12 +38,9 @@ public class JeiInform<C extends IRecipeCategory, H> {
             } catch (Exception e) {
                 System.out.println(e.getMessage());
             }
-
-
         } catch (Exception e) {
             e.printStackTrace();
         }
-
     }
 
     public JeiInform<C, H> addObject(Object o) {

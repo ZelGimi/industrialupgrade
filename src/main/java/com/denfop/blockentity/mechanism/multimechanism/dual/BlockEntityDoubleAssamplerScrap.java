@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism.multimechanism.dual;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.blockentity.MultiBlockEntity;
@@ -16,17 +15,19 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityDoubleAssamplerScrap extends BlockEntityMultiMachine {
-
     private final SoilPollutionComponent pollutionSoil;
     private final AirPollutionComponent pollutionAir;
 
     public BlockEntityDoubleAssamplerScrap(BlockPos pos, BlockState state) {
         super(
                 EnumMultiMachine.DOUBLE_AssamplerScrap.usagePerTick,
-                EnumMultiMachine.DOUBLE_AssamplerScrap.lenghtOperation, BlockMoreMachine3Entity.double_assamplerscrap, pos, state
+                EnumMultiMachine.DOUBLE_AssamplerScrap.lenghtOperation, BlockMoreMachine3Entity.double_assamplerscrap,
+                pos, state
         );
-        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("double_assampler_scrap_soil_pollution_amount", 0.075D)));
-        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("double_assampler_scrap_air_pollution_amount", 0.1D)));
+        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("double_assampler_scrap_soil_pollution_amount",
+                0.075D)));
+        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("double_assampler_scrap_air_pollution_amount",
+                0.1D)));
     }
 
     public MultiBlockEntity getTeBlock() {
@@ -46,6 +47,4 @@ public class BlockEntityDoubleAssamplerScrap extends BlockEntityMultiMachine {
     public SoundEvent getSound() {
         return EnumSound.AssamplerScrap.getSoundEvent();
     }
-
-
 }

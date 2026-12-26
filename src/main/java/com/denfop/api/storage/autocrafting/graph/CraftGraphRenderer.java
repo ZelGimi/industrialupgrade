@@ -28,10 +28,29 @@ import static com.denfop.api.widget.ScreenWidget.getBlockTextureMap;
 import static net.minecraft.client.gui.GuiComponent.fill;
 
 public class CraftGraphRenderer {
-
     private static final String I18N_GRAPH = "iu.autocraft.graph";
 
     private final Minecraft mc;
+    private Set<Integer> visibleNodes;
+    private Set<Integer> collapsedNodes = java.util.Collections.emptySet();
+
+    public void setCollapsedNodes(Set<Integer> nodes) {
+        collapsedNodes = nodes;
+    }
+    private final CraftGraphRenderCache cache = new CraftGraphRenderCache();
+    private boolean filterActive;
+
+    public void setFilterActive(boolean active) {
+        filterActive = active;
+    }
+
+    public void setVisibleNodes(Set<Integer> nodes) {
+        visibleNodes = nodes;
+    }
+
+    private boolean visible(int id) {
+        return visibleNodes == null || visibleNodes.contains(id);
+    }
     private final Font font;
     @SuppressWarnings("unused")
     private final ScreenIndustrialUpgrade<?> gui;
@@ -43,59 +62,101 @@ public class CraftGraphRenderer {
     }
 
     public void render(PoseStack poseStack, CraftGraph graph, int panelX, int panelY, int panelWidth, int panelHeight,
-                       double cameraX, double cameraY, double zoom, int mouseX, int mouseY,
-                       Integer hoveredNodeId, Integer selectedNodeId, Set<Integer> highlightedNodes) {
+            double cameraX, double cameraY, double zoom, int mouseX, int mouseY,
+            Integer hoveredNodeId, Integer selectedNodeId, Set<Integer> highlightedNodes) {
         if (graph == null) {
             return;
         }
 
+        cache.ensure(graph);
         renderEdges(poseStack, graph, panelX, panelY, panelWidth, panelHeight, cameraX, cameraY, zoom, highlightedNodes);
         renderNodes(poseStack, graph, panelX, panelY, panelWidth, panelHeight, cameraX, cameraY, zoom,
                 hoveredNodeId, selectedNodeId, highlightedNodes);
     }
 
-    private void renderEdges(PoseStack poseStack, CraftGraph graph, int panelX, int panelY, int panelWidth, int panelHeight,
-                             double cameraX, double cameraY, double zoom, Set<Integer> highlightedNodes) {
-        if (zoom < 0.18D) {
-            return;
+    private record EdgeOnScreen(CraftEdge edge, CraftNode from, CraftNode to, ScreenPoint a, ScreenPoint b,
+            int color) {}
+
+    private record Segment(int x, int y, int w, int h, int color) {}
+
+    private void renderEdges(PoseStack poseStack, CraftGraph graph, int panelX, int panelY, int panelWidth,
+            int panelHeight, double cameraX, double cameraY, double zoom, Set<Integer> highlightedNodes) {
+        List<EdgeOnScreen> edges = new ArrayList<>();
+        List<Segment> segments = new ArrayList<>();
+        for (CraftGraphRenderCache.Route route : cache.routes()) {
+            CraftEdge edge = route.edge();
+            CraftNode from = route.from(), to = route.to();
+            if (!visible(from.getId()) || !visible(to.getId()) || collapsedNodes.contains(from.getId()))
+                continue;
+            ScreenPoint a = worldToScreen(route.x1(), route.y1(), panelX, panelY, panelWidth, panelHeight,
+                    cameraX, cameraY, zoom), b = worldToScreen(route.x2(), route.y2(), panelX, panelY, panelWidth,
+                    panelHeight, cameraX, cameraY, zoom);
+            if (!lineVisible(a.x, a.y, b.x, b.y, panelX, panelY, panelWidth, panelHeight))
+                continue;
+            boolean hi = highlightedNodes != null && highlightedNodes.contains(from.getId()) && highlightedNodes.contains(to
+                    .getId());
+            int color = hi ? 0xFF8BD5FF : edge.isByproduct() ? 0xFFB9A070 : highlightedNodes != null && !highlightedNodes
+                    .isEmpty() ? 0xFF586571 : 0xFF9BABB9;
+            edges.add(new EdgeOnScreen(edge, from, to, a, b, color));
+            int t = zoom >= 1.2 ? 2 : 1, mid = (a.y + b.y) / 2;
+            segments.add(new Segment(a.x, Math.min(a.y, mid), t, Math.abs(mid - a.y) + t, color));
+            segments.add(new Segment(Math.min(a.x, b.x), mid, Math.abs(b.x - a.x) + t, t, color));
+            segments.add(new Segment(b.x, Math.min(mid, b.y), t, Math.abs(b.y - mid) + t, color));
+            if (zoom >= .6) {
+                segments.add(new Segment(b.x - 2, b.y - 4, 5, 1, color));
+                segments.add(new Segment(b.x - 1, b.y - 3, 3, 1, color));
+            }
+            if (graph.isActive() && to.getPending() > 0 && zoom >= .45) {
+                int py = (int)(b.y + (mid - b.y) * ((System.nanoTime() / 40000000L % 30) / 30.0));
+                segments.add(new Segment(b.x - 1, py, 3, 3, 0xFFE1BDFF));
+            }
         }
-
-        for (CraftEdge edge : graph.getEdges()) {
-            CraftNode from = graph.getNode(edge.getFromNodeId());
-            CraftNode to = graph.getNode(edge.getToNodeId());
-            if (from == null || to == null) {
-                continue;
+        if (!segments.isEmpty()) {
+            RenderSystem.setShader(GameRenderer::getPositionColorShader);
+            RenderSystem.setShaderColor(1, 1, 1, 1);
+            BufferBuilder buffer = Tesselator.getInstance().getBuilder();
+            buffer.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR);
+            for (Segment s : segments) {
+                int left = s.x, top = s.y, right = s.x + s.w,
+                        bottom = s.y + s.h;
+                batchVertex(poseStack, buffer, left, bottom, s.color);
+                batchVertex(poseStack, buffer, right, bottom, s.color);
+                batchVertex(poseStack, buffer, right, top, s.color);
+                batchVertex(poseStack, buffer, left, top, s.color);
             }
-
-            ScreenPoint a = worldToScreen(from.getX(), from.getY() + 8.0f, panelX, panelY, panelWidth, panelHeight, cameraX, cameraY, zoom);
-            ScreenPoint b = worldToScreen(to.getX(), to.getY() - 8.0f, panelX, panelY, panelWidth, panelHeight, cameraX, cameraY, zoom);
-
-            if (!lineVisible(a.x, a.y, b.x, b.y, panelX, panelY, panelWidth, panelHeight)) {
-                continue;
+            BufferUploader.drawWithShader(buffer.end());
+        }
+        if (zoom >= .8) {
+            java.util.Set<Long> occupied = new java.util.HashSet<>();
+            for (EdgeOnScreen e : edges) {
+                CraftEdge edge = e.edge;
+                ScreenPoint a = e.a, b = e.b;
+                long cell = ((long) Math.floorDiv((a.x + b.x) / 2, 44) << 32) | (Math.floorDiv((a.y + b.y) / 2,
+                        14) & 0xffffffffL);
+                if (edge.getAmount() > 0 && occupied.add(cell)) {
+                    drawScaledText(poseStack, "×" + edge.getAmount(),(a.x + b.x) / 2 + 2,(a.y + b.y) / 2 - 9,
+                            .75f, 0xFFEDF0F5, false);
+                }
             }
-
-            boolean highlight = highlightedNodes != null
-                    && highlightedNodes.contains(from.getId())
-                    && highlightedNodes.contains(to.getId());
-
-            if (highlightedNodes != null && !highlightedNodes.isEmpty() && !highlight) {
-                continue;
-            }
-
-            int color = highlight ? 0xFF80D8FF : 0xFF5E6A73;
-            if (zoom < 0.32D) {
-                color = highlight ? 0xCC80D8FF : 0x885E6A73;
-            }
-
-            drawFastEdge(poseStack, a.x, a.y, b.x, b.y, color, zoom);
         }
     }
 
-    private void renderNodes(PoseStack poseStack, CraftGraph graph, int panelX, int panelY, int panelWidth, int panelHeight,
-                             double cameraX, double cameraY, double zoom,
-                             Integer hoveredNodeId, Integer selectedNodeId, Set<Integer> highlightedNodes) {
-        for (CraftNode node : graph.getNodes()) {
-            Rect rect = getNodeScreenRect(node, panelX, panelY, panelWidth, panelHeight, cameraX, cameraY, zoom);
+    private void batchVertex(PoseStack poseStack, BufferBuilder buffer, float x, float y, int color) {
+        int a = (color >>> 24) & 255, r = (color >>> 16) & 255,
+                g = (color >>> 8) & 255, b = color & 255;
+        buffer.vertex(poseStack.last().pose(), x, y, 0).color(r, g, b, a).endVertex();
+    }
+
+    private void renderNodes(PoseStack poseStack, CraftGraph graph, int panelX, int panelY, int panelWidth,
+            int panelHeight,
+            double cameraX, double cameraY, double zoom,
+            Integer hoveredNodeId, Integer selectedNodeId, Set<Integer> highlightedNodes) {
+        for (CraftNode node : cache.nodes(cameraX - panelWidth / (2 * zoom), cameraY - panelHeight / (2 * zoom),
+                cameraX + panelWidth / (2 * zoom), cameraY + panelHeight / (2 * zoom))) {
+            if (!visible(node.getId()))
+                continue;
+            Rect rect = getNodeScreenRect(node, panelX, panelY, panelWidth, panelHeight, cameraX, cameraY,
+                    zoom);
             if (!rect.intersects(panelX, panelY, panelWidth, panelHeight)) {
                 continue;
             }
@@ -109,33 +170,88 @@ public class CraftGraphRenderer {
     }
 
     private void renderNode(PoseStack poseStack, CraftNode node, Rect rect, double zoom,
-                            boolean hovered, boolean selected, boolean highlighted) {
-        int width = rect.right - rect.left;
-        int height = rect.bottom - rect.top;
-        if (width <= 2 || height <= 2) {
+            boolean hovered, boolean selected, boolean highlighted) {
+        int width = rect.right - rect.left, height = rect.bottom - rect.top;
+        if (width < 1 || height < 1)
+            return;
+        int color = CraftGraphStatus.color(node);
+        if (width < 6 || height < 6) {
+            fill(poseStack, rect.left, rect.top, rect.right, rect.bottom, color);
             return;
         }
+        if (filterActive && !highlighted && !selected && !hovered)
+            color = 0xFF89939D;
+        fill(poseStack, rect.left, rect.top, rect.right, rect.bottom, 0xFF56616D);
+        fillBorder(poseStack, rect.left, rect.top, rect.right, rect.bottom, selected || hovered ? 0xFFF1F8FF
+                : color, 1);
+        fillThinRect(poseStack, rect.left + 1, rect.top + 1, Math.max(1,(int)(3 * zoom)), Math.max(1, height
+                - 2), color);
 
-        int iconSize = Math.max(4, (int) Math.round(16 * zoom));
-        int iconX = rect.left + Math.max(0, (width - iconSize) / 2);
-        int iconY = rect.top + Math.max(0, (height - iconSize) / 2);
-
-        if (highlighted || selected || hovered) {
-            int outlineColor;
-            if (selected) {
-                outlineColor = 0xFFFFFFFF;
-            } else if (highlighted) {
-                outlineColor = 0xFF00E5FF;
-            } else {
-                outlineColor = 0xFFB0BEC5;
+        int pad = width < 42 ? 2 : Math.max(4,(int)(6 * zoom));
+        boolean operation = node.getType() == CraftNodeType.OPERATION;
+        int icon = Math.min(16, Math.min(Math.max(4,(int) Math.round(16 * zoom)), height - 2));
+        int ix = rect.left + pad, iy = rect.top + Math.max(1,(int)(5 * zoom));
+        int tx = ix + icon + (width < 42 ? 1 : 3);
+        int textWidth = rect.right - tx - 2;
+        int usableHeight = rect.bottom - iy - 1;
+        if (icon >= 3 && ix + icon < rect.right && iy + icon <= rect.bottom - 1)
+            renderScaledStack(poseStack, node.getStack(), 0, ix, iy, icon / 16.0);
+        long amountValue = node.getType() == CraftNodeType.BYPRODUCT ? node.getProduced() : operation ? node.getOperations()
+                : node.getRequiredLong();
+        String prefix = node.getType() == CraftNodeType.BYPRODUCT ? "+" : "×";
+        String unit = operation || node.isItem() ? "" : " mB";
+        String amount = prefix + amountValue + unit;
+        if (textWidth > 0 && usableHeight >= 5) {
+            float ts = (float) Math.min(1, Math.max(.5, zoom));
+            boolean twoLines = usableHeight >= Math.ceil(19 * ts);
+            if (twoLines) {
+                String title = CraftGraphStatus.title(node);
+                drawScaledText(poseStack, trimToWidth(title,(int)(textWidth / ts)), tx, iy, ts, 0xFFF4F6F8,
+                        false);
             }
-
-            int pad = Math.max(1, (int) Math.round(1 * zoom));
-            fill(poseStack, rect.left - pad, rect.top - pad, rect.right + pad, rect.bottom + pad, 0x44000000);
-            fillBorder(poseStack, rect.left - pad, rect.top - pad, rect.right + pad, rect.bottom + pad, outlineColor, 1);
+            int amountY = iy + (twoLines ? (int) Math.ceil(10 * ts) : Math.max(0,(usableHeight - (int) Math.ceil(9 * ts)) / 2));
+            float amountScale = Math.min(ts, textWidth / (float) Math.max(1, font.width(amount)));
+            if (amountScale < .5f) {
+                amount = prefix + compactAmount(amountValue) + unit;
+                amountScale = Math.min(ts, textWidth / (float) Math.max(1, font.width(amount)));
+            }
+            if (amountScale < .5f && !unit.isEmpty()) {
+                amount = prefix + compactAmount(amountValue);
+                amountScale = Math.min(ts, textWidth / (float) Math.max(1, font.width(amount)));
+            }
+            if (amountScale >= .4f && amountY + Math.ceil(9 * amountScale) <= rect.bottom - 1)
+                drawScaledText(poseStack, amount, tx, amountY, amountScale, 0xFFF4F6F8, false);
         }
+        float ts = (float) Math.min(1, Math.max(.5, zoom));
+        if (zoom >= .7) {
+            int ty = rect.top + (int)(29 * zoom);
+            drawScaledText(poseStack, trimToWidth(CraftGraphStatus.label(node),(int)((width - 12) / ts)), rect.left
+                    + 5, ty, ts, color, false);
+            if (node.getRequiredLong() > 0 && !node.isLive() && node.getType() != CraftNodeType.OPERATION) {
+                int bar = width - 10, bx = rect.left + 5, by = rect.bottom - 5;
+                fillThinRect(poseStack, bx, by, bar, 3, 0xFF733E3E);
+                int have = (int)(bar * Math.min(1, node.getAllocated() / (double) node.getRequiredLong()));
+                int craft = (int)(bar * Math.min(1, node.getToCraft() / (double) node.getRequiredLong()));
+                if (have > 0)
+                    fillThinRect(poseStack, bx, by, have, 3, 0xFF8FCB83);
+                if (craft > 0 && have < bar)
+                    fillThinRect(poseStack, bx + have, by, Math.min(bar - have, craft), 3, 0xFF96C7EA);
+            }
+        }
+    }
 
-        renderScaledStack(poseStack, node.getStack(), node.getRequiredAmount() + node.getAvailableAmount(), iconX, iconY, zoom);
+    private static String compactAmount(long value) {
+        if (value < 1000)
+            return Long.toString(value);
+        String[] suffix = {"", "K", "M", "B", "T", "Q", "E"};
+        long divisor = 1;
+        int index = 0;
+        while (index < suffix.length - 1 && value / divisor >= 1000) {
+            divisor *= 1000;
+            index++;
+        }
+        long whole = value / divisor, tenth = (value % divisor) / (divisor / 10);
+        return whole + (tenth == 0 ? "" : "." + tenth) + suffix[index];
     }
 
     private void renderScaledStack(PoseStack poseStack, SameStack sameStack, int count, int x, int y, double zoom) {
@@ -143,7 +259,7 @@ public class CraftGraphRenderer {
             return;
         }
 
-        float itemScale = (float) Mth.clamp(zoom, 0.22D, 1.0D);
+        float itemScale = (float) Mth.clamp(zoom, 0.0625D, 1.0D);
 
         if (sameStack.isItem()) {
             ItemStack renderStack = sameStack.getStack().copy();
@@ -223,10 +339,14 @@ public class CraftGraphRenderer {
         BufferBuilder buffer = Tesselator.getInstance().getBuilder();
         buffer.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
 
-        buffer.vertex(poseStack.last().pose(), left, bottom, z).uv(sprite.getU0(), sprite.getV1()).color(r, g, b, a).endVertex();
-        buffer.vertex(poseStack.last().pose(), right, bottom, z).uv(sprite.getU1(), sprite.getV1()).color(r, g, b, a).endVertex();
-        buffer.vertex(poseStack.last().pose(), right, top, z).uv(sprite.getU1(), sprite.getV0()).color(r, g, b, a).endVertex();
-        buffer.vertex(poseStack.last().pose(), left, top, z).uv(sprite.getU0(), sprite.getV0()).color(r, g, b, a).endVertex();
+        buffer.vertex(poseStack.last().pose(), left, bottom, z).uv(sprite.getU0(), sprite.getV1()).color(r,
+                g, b, a).endVertex();
+        buffer.vertex(poseStack.last().pose(), right, bottom, z).uv(sprite.getU1(), sprite.getV1()).color(r,
+                g, b, a).endVertex();
+        buffer.vertex(poseStack.last().pose(), right, top, z).uv(sprite.getU1(), sprite.getV0()).color(r, g,
+                b, a).endVertex();
+        buffer.vertex(poseStack.last().pose(), left, top, z).uv(sprite.getU0(), sprite.getV0()).color(r, g,
+                b, a).endVertex();
 
         BufferUploader.drawWithShader(buffer.end());
 
@@ -252,17 +372,22 @@ public class CraftGraphRenderer {
     }
 
     public Integer findHoveredNode(CraftGraph graph, int panelX, int panelY, int panelWidth, int panelHeight,
-                                   double cameraX, double cameraY, double zoom, double mouseX, double mouseY) {
+            double cameraX, double cameraY, double zoom, double mouseX, double mouseY) {
         if (graph == null) {
             return null;
         }
 
-        for (CraftNode node : graph.getNodes()) {
-            Rect rect = getNodeScreenRect(node, panelX, panelY, panelWidth, panelHeight, cameraX, cameraY, zoom);
+        cache.ensure(graph);
+        for (CraftNode node : cache.nodes(cameraX - panelWidth / (2 * zoom), cameraY - panelHeight / (2 * zoom),
+                cameraX + panelWidth / (2 * zoom), cameraY + panelHeight / (2 * zoom))) {
+            if (!visible(node.getId()))
+                continue;
+            Rect rect = getNodeScreenRect(node, panelX, panelY, panelWidth, panelHeight, cameraX, cameraY,
+                    zoom);
             if (!rect.intersects(panelX, panelY, panelWidth, panelHeight)) {
                 continue;
             }
-            if (rect.contains((int) mouseX, (int) mouseY)) {
+            if (rect.contains((int) mouseX,(int) mouseY)) {
                 return node.getId();
             }
         }
@@ -271,25 +396,7 @@ public class CraftGraphRenderer {
     }
 
     public List<Component> buildTooltip(CraftNode node) {
-        List<Component> lines = new ArrayList<>();
-        if (node == null) {
-            return lines;
-        }
-
-        lines.add(Component.literal(CraftGraphBuilder.getNodeTitle(node.getStack())));
-        lines.add(Component.translatable(I18N_GRAPH + ".tooltip.required", node.getRequiredAmount()));
-
-        if (node.getType() == CraftNodeType.CRAFTABLE || node.getType() == CraftNodeType.TARGET) {
-            lines.add(Component.translatable(I18N_GRAPH + ".tooltip.craft_amount", node.getCraftAmount()));
-        }
-
-        lines.add(Component.translatable(I18N_GRAPH + ".tooltip.type", getNodeTypeName(node.getType())));
-
-        if (node.getCraftTime() > 0) {
-            lines.add(Component.translatable(I18N_GRAPH + ".tooltip.craft_time", node.getCraftTime()));
-        }
-
-        return lines;
+        return CraftGraphStatus.details(node);
     }
 
     private Component getNodeTypeName(CraftNodeType type) {
@@ -297,14 +404,17 @@ public class CraftGraphRenderer {
     }
 
     private Rect getNodeScreenRect(CraftNode node, int panelX, int panelY, int panelWidth, int panelHeight,
-                                   double cameraX, double cameraY, double zoom) {
-        ScreenPoint center = worldToScreen(node.getX(), node.getY(), panelX, panelY, panelWidth, panelHeight, cameraX, cameraY, zoom);
-        int size = Math.max(6, (int) Math.round(16 * zoom));
-        return new Rect(center.x - size / 2, center.y - size / 2, center.x + size / 2, center.y + size / 2);
+            double cameraX, double cameraY, double zoom) {
+        ScreenPoint center = worldToScreen(node.getX(), node.getY(), panelX, panelY, panelWidth, panelHeight,
+                cameraX, cameraY, zoom);
+        int w = Math.max(1,(int) Math.round(CraftGraphLayout.NODE_WIDTH * zoom));
+        int h = Math.max(1,(int) Math.round(CraftGraphLayout.NODE_HEIGHT * zoom));
+        return new Rect(center.x - w / 2, center.y - h / 2, center.x + (w + 1) / 2, center.y + (h + 1) / 2);
     }
 
-    private ScreenPoint worldToScreen(double worldX, double worldY, int panelX, int panelY, int panelWidth, int panelHeight,
-                                      double cameraX, double cameraY, double zoom) {
+    private ScreenPoint worldToScreen(double worldX, double worldY, int panelX, int panelY, int panelWidth,
+            int panelHeight,
+            double cameraX, double cameraY, double zoom) {
         int sx = (int) Math.round(panelX + panelWidth / 2.0 + (worldX - cameraX) * zoom);
         int sy = (int) Math.round(panelY + panelHeight / 2.0 + (worldY - cameraY) * zoom);
         return new ScreenPoint(sx, sy);

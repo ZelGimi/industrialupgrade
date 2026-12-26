@@ -1,0 +1,20 @@
+{
+  "type": "industrialupgrade:macerator",
+  "inputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "forge:ingots/niobiumtitanium",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "forge:dusts/niobiumtitanium",
+      "toFluidRecipe": false
+    }
+  ]
+}

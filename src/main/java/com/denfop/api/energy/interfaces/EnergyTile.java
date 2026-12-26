@@ -26,7 +26,6 @@ public interface EnergyTile {
 
     void setHashCodeSource(int hashCode);
 
-
     default boolean isRemovedTile() {
         return false;
     }

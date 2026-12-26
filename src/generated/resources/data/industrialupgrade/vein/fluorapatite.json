@@ -1,0 +1,34 @@
+{
+  "type": "small",
+  "colors": [],
+  "deposit_meta": 33,
+  "enabled": true,
+  "inputs": [
+    {
+      "chance": 30,
+      "id": "industrialupgrade:apatite/fluorapatite",
+      "meta": 0
+    },
+    {
+      "chance": 30,
+      "id": "industrialupgrade:apatite/nepheline",
+      "meta": 1
+    },
+    {
+      "chance": 18,
+      "id": "industrialupgrade:apatite/calcium_phosphate",
+      "meta": 2
+    },
+    {
+      "chance": 11,
+      "id": "industrialupgrade:apatite/sodium_phosphate",
+      "meta": 3
+    },
+    {
+      "chance": 11,
+      "id": "industrialupgrade:apatite/potassium_phosphate",
+      "meta": 4
+    }
+  ],
+  "meta": 0
+}

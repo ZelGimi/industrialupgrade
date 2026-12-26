@@ -1,7 +1,5 @@
 package com.denfop.blockentity.mechanism;
 
-
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.blockentity.MultiBlockEntity;
@@ -32,15 +30,13 @@ import java.util.List;
 
 public class BlockEntityPrivatizer extends BlockEntityElectricMachine
         implements IUpdatableTileEvent {
-
-
     public final InventoryPrivatizer inputslot;
     public final InventoryPrivatizer inputslotA;
     public List<String> listItems = new ArrayList<>();
 
     public BlockEntityPrivatizer(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismDouble("privatizer_energy_storage", 0.0D), 10, 1, BlockBaseMachine3Entity.privatizer, pos, state);
-
+        super(ModConfig.mechanismDouble("privatizer_energy_storage", 0.0D), 10, 1, BlockBaseMachine3Entity.privatizer,
+                pos, state);
 
         this.inputslot = new InventoryPrivatizer(this, 0, 9);
         this.inputslotA = new InventoryPrivatizer(this, 1, 1);
@@ -60,18 +56,16 @@ public class BlockEntityPrivatizer extends BlockEntityElectricMachine
         return IUItem.basemachine2.getBlock(getTeBlock());
     }
 
-
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
-
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenPrivatizer((ContainerMenuPrivatizer) menu);
     }
 
     public ContainerMenuPrivatizer getGuiContainer(Player entityPlayer) {
         return new ContainerMenuPrivatizer(entityPlayer, this);
     }
-
 
     @Override
     public void onLoaded() {
@@ -84,7 +78,6 @@ public class BlockEntityPrivatizer extends BlockEntityElectricMachine
         return EnumSound.pen.getSoundEvent();
     }
 
-
     @Override
     public void updateTileServer(Player player, double event) {
         if (!this.inputslotA.isEmpty()) {
@@ -92,12 +85,8 @@ public class BlockEntityPrivatizer extends BlockEntityElectricMachine
             CompoundTag nbt = ModUtils.nbt(this.inputslotA.get(0));
             for (int i = 0; i < this.listItems.size(); i++) {
                 nbt.putString("player_" + i, this.listItems.get(i));
-
             }
             nbt.putInt("size", this.listItems.size());
         }
-
-
     }
-
 }

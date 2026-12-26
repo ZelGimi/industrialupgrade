@@ -5,7 +5,6 @@ import com.denfop.componets.Energy;
 import net.minecraftforge.fluids.capability.templates.FluidTank;
 
 public interface IGasReactor extends IAdvReactor, IMainMultiBlock {
-
     int getTemperatureRefrigerator();
 
     FluidTank getHeliumTank();
@@ -49,6 +48,4 @@ public interface IGasReactor extends IAdvReactor, IMainMultiBlock {
     int getEnergyPump(int i);
 
     void damagePump(int i);
-
-
 }

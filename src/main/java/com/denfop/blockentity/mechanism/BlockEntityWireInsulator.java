@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.Recipes;
@@ -37,7 +36,6 @@ import java.util.Set;
 
 public class BlockEntityWireInsulator extends BlockEntityElectricMachine implements
         BlockEntityUpgrade, IUpdateTick, IUpdatableTileEvent, IHasRecipe {
-
     public final InventoryUpgrade upgradeSlot;
     public final ComponentUpgradeSlots componentUpgrade;
     public final ComponentProgress componentProgress;
@@ -50,7 +48,8 @@ public class BlockEntityWireInsulator extends BlockEntityElectricMachine impleme
     public MachineRecipe output;
 
     public BlockEntityWireInsulator(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismDouble("electric_cable_insulator_energy_storage", 200.0D), 1, 1, BlockBaseMachine3Entity.electric_wire_insulator, pos, state);
+        super(ModConfig.mechanismDouble("electric_cable_insulator_energy_storage", 200.0D), 1, 1, BlockBaseMachine3Entity
+                .electric_wire_insulator, pos, state);
         Recipes.recipes.addInitRecipes(this);
         this.upgradeSlot = new InventoryUpgrade(this, 4);
         this.componentUpgrade = this.addComponent(new ComponentUpgradeSlots(this, upgradeSlot));
@@ -63,8 +62,10 @@ public class BlockEntityWireInsulator extends BlockEntityElectricMachine impleme
         this.componentProcess.setSlotOutput(outputSlot);
         this.componentProcess.setInvSlotRecipes(this.inputSlotA);
         this.componentUpgrades = this.addComponent(new ComponentUpgrade(this, TypeUpgrade.INSTANT, TypeUpgrade.STACK));
-        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("wire_insulator_soil_pollution_amount", 0.1D)));
-        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("wire_insulator_air_pollution_amount", 0.1D)));
+        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("wire_insulator_soil_pollution_amount",
+                0.1D)));
+        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("wire_insulator_air_pollution_amount",
+                0.1D)));
         this.input_slot = new Inventory(this, Inventory.TypeItemSlot.INPUT, 1) {
             @Override
             public ItemStack set(final int index, final ItemStack content) {
@@ -87,9 +88,7 @@ public class BlockEntityWireInsulator extends BlockEntityElectricMachine impleme
                 return EnumTypeSlot.RECIPE_SCHEDULE;
             }
         };
-
     }
-
 
     public static void addRecipe(ItemStack container, ItemStack container1, ItemStack output) {
         final IInputHandler input = com.denfop.api.Recipes.inputFactory;
@@ -103,18 +102,17 @@ public class BlockEntityWireInsulator extends BlockEntityElectricMachine impleme
         );
     }
 
-
     public void addInformation(ItemStack stack, List<String> tooltip) {
         if (!Keyboard.isKeyDown(Keyboard.KEY_LSHIFT)) {
             tooltip.add(Localization.translate("press.lshift"));
         }
         if (Keyboard.isKeyDown(Keyboard.KEY_LSHIFT)) {
-            tooltip.add(Localization.translate("iu.machines_work_energy") + this.componentProcess.getEnergyConsume() + Localization.translate(
+            tooltip.add(Localization.translate("iu.machines_work_energy") + this.componentProcess.getEnergyConsume()
+                    + Localization.translate(
                     "iu.machines_work_energy_type_eu"));
             tooltip.add(Localization.translate("iu.machines_work_length") + this.componentProcess.getDefaultOperationLength());
         }
         super.addInformation(stack, tooltip);
-
     }
 
     @Override
@@ -128,8 +126,8 @@ public class BlockEntityWireInsulator extends BlockEntityElectricMachine impleme
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
-
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenWireInsulator((ContainerMenuWireInsulator) menu);
     }
 
@@ -153,7 +151,6 @@ public class BlockEntityWireInsulator extends BlockEntityElectricMachine impleme
 
     @Override
     public void onUpdate() {
-
     }
 
     public void onLoaded() {
@@ -167,8 +164,6 @@ public class BlockEntityWireInsulator extends BlockEntityElectricMachine impleme
                 (this).inputSlotA.changeAccepts(this.input_slot.get(0));
             }
         }
-
-
     }
 
     @Override
@@ -196,6 +191,4 @@ public class BlockEntityWireInsulator extends BlockEntityElectricMachine impleme
                 EnumBlockEntityUpgrade.ItemInput
         );
     }
-
-
 }

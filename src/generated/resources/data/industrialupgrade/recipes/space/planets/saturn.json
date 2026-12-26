@@ -1,0 +1,19 @@
+{
+  "type": "industrialupgrade:planet_add",
+  "angle": 26,
+  "colonies": false,
+  "distance": 4.5,
+  "level": "none",
+  "name": "saturn",
+  "oxygen": false,
+  "pressure": false,
+  "ring": "HORIZONTAL",
+  "rotation": 2.8,
+  "size": 0.35,
+  "star": "sun",
+  "system": "solarsystem",
+  "temperature": -140,
+  "texture": "industrialupgrade:textures/planet/saturn.png",
+  "time": 0.3,
+  "type_body": "dangerous"
+}

@@ -1,0 +1,29 @@
+{
+  "type": "industrialupgrade:painter",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:energy_tools/spectralaxe",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 4,
+      "id": "industrialupgrade:paints/limepaint",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:energy_tools/spectralaxe",
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "mode": "Emerald"
+  }
+}

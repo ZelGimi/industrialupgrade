@@ -21,7 +21,6 @@ import java.util.Map;
 import java.util.Set;
 
 public final class SpaceVolcanoPlacementLogic {
-
     private SpaceVolcanoPlacementLogic() {
     }
 
@@ -162,7 +161,6 @@ public final class SpaceVolcanoPlacementLogic {
                     }
                 }
 
-
                 if (craterFluidColumn && craterFloorY > localSurfaceY) {
                     final int fillDepth = Math.max(2, Math.min(4, craterDepth));
 
@@ -180,7 +178,6 @@ public final class SpaceVolcanoPlacementLogic {
                 }
             }
         }
-
 
         SpaceTerrainSupportHelper.stitchUnsupportedColumnsDown(
                 level,

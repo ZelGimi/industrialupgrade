@@ -8,7 +8,6 @@ import java.util.List;
 import java.util.Map;
 
 public class EnergyBase {
-
     public static com.denfop.api.otherenergies.common.networking.GlobalNet QE;
     public static com.denfop.api.otherenergies.common.networking.GlobalNet EXP;
     public static List<GlobalNet> listGlobal = new ArrayList<>();
@@ -35,11 +34,9 @@ public class EnergyBase {
         ampere = new com.denfop.api.otherenergies.common.networking.GlobalNet(EnergyType.AMPERE);
         biofuel = new com.denfop.api.otherenergies.common.networking.GlobalNet(EnergyType.BIOFUEL);
         storage = new com.denfop.api.otherenergies.common.networking.GlobalNet(EnergyType.STORAGE);
-
     }
 
     public static GlobalNet getGlobal(EnergyType energyType) {
         return globalNetMap.get(energyType);
     }
-
 }

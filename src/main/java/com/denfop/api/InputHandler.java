@@ -1,6 +1,5 @@
 package com.denfop.api;
 
-
 import com.denfop.mixin.access.IngredientAccessor;
 import com.denfop.mixin.access.TagValueAccessor;
 import com.denfop.recipe.*;
@@ -9,12 +8,12 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.material.Fluid;
 
 import java.util.List;
 
 public class InputHandler implements IInputHandler {
-
     public InputHandler() {
     }
 
@@ -52,6 +51,8 @@ public class InputHandler implements IInputHandler {
             return this.getInput((Fluid) var1);
         if (var1 instanceof String)
             return this.getInput((String) var1);
+        if (var1 instanceof Block)
+            return this.getInput(new ItemStack((Block) var1));
         if (var1 instanceof Item)
             return this.getInput(new ItemStack((Item) var1));
         if (var1 instanceof TagKey)
@@ -59,7 +60,7 @@ public class InputHandler implements IInputHandler {
         if (var1 instanceof Ingredient) {
             Ingredient ingredient = (Ingredient) var1;
             if (((IngredientAccessor) ingredient).getValues()[0] instanceof Ingredient.TagValue) {
-                Ingredient.TagValue tagValue = (Ingredient.TagValue) ((IngredientAccessor) ingredient).getValues()[0];
+                Ingredient.TagValue tagValue = (Ingredient.TagValue)((IngredientAccessor) ingredient).getValues()[0];
                 return this.getInput(((TagValueAccessor) tagValue).getTag());
             } else {
                 return this.getInput(ingredient.getItems());
@@ -68,13 +69,11 @@ public class InputHandler implements IInputHandler {
         if (var1 instanceof List) {
             List<?> list = (List<?>) var1;
 
-
             boolean allItemStacks = list.stream().allMatch(e -> e instanceof ItemStack);
             if (allItemStacks) {
                 @SuppressWarnings("unchecked")
                 List<ItemStack> itemStacks = (List<ItemStack>) list;
                 return this.getInput(itemStacks.toArray(new ItemStack[0]));
-
             }
             List<TagKey<Item>> var2 = (List<TagKey<Item>>) var1;
             TagKey<Item> mainTag = var2.get(0);
@@ -115,17 +114,12 @@ public class InputHandler implements IInputHandler {
         return new InputItemStack(stack, amount);
     }
 
-
     public IInputItemStack getInput(String name) {
         return new InputOreDict(name);
     }
 
     public IInputItemStack getInput(String name, int amount) {
         return new InputOreDict(name, amount);
-    }
-
-    public IInputItemStack getInput(String name, int amount, int metaOverride) {
-        return new InputOreDict(name, amount, metaOverride);
     }
 
     public IInputItemStack getInput(Fluid fluid) {
@@ -135,5 +129,4 @@ public class InputHandler implements IInputHandler {
     public IInputItemStack getInput(Fluid fluid, int amount) {
         return new InputFluidStack(fluid, amount);
     }
-
 }

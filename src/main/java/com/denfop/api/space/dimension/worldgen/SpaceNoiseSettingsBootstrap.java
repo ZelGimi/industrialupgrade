@@ -18,7 +18,6 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 public final class SpaceNoiseSettingsBootstrap {
-
     private SpaceNoiseSettingsBootstrap() {
     }
 
@@ -56,7 +55,7 @@ public final class SpaceNoiseSettingsBootstrap {
                         profile.seaLevel(),
                         false,
                         base.aquifersEnabled(),
-                        false, // вимикає ванільні iron/copper ore veins
+                        false,
                         base.useLegacyRandomSource()
                 );
             }

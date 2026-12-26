@@ -17,7 +17,6 @@ public class ItemBlockPrecious extends ItemBlockCore<BlockPrecious.Type> impleme
         return this;
     }
 
-
     @Override
     public String[] getTags() {
         String name = getElement().getName();

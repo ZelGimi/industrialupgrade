@@ -19,7 +19,6 @@ import net.minecraftforge.items.IItemHandler;
 import java.util.*;
 
 public class TransportNetLocal {
-
     private static final Direction[] DIRECTIONS = Direction.values();
 
     final TransportTickList<TransportTick<ITransportSource, Path>> senderPath = new TransportTickList<>();
@@ -34,7 +33,7 @@ public class TransportNetLocal {
     private final Map<SinkDemandKey, List<Integer>> demandedSlotsCache = new HashMap<>();
     public int tickUpdate = 0;
     byte tick;
-    private long cacheGameTime = Long.MIN_VALUE;
+    private long cacheGameTime = 40;
 
     TransportNetLocal(Level world) {
         this.world = world;
@@ -432,12 +431,10 @@ public class TransportNetLocal {
         itemFilterResultCache.clear();
         fluidFilterResultCache.clear();
         demandedSlotsCache.clear();
-        cacheGameTime = Long.MIN_VALUE;
     }
 
     private void prepareTickCaches(final long gameTime) {
-        if (cacheGameTime != gameTime) {
-            cacheGameTime = gameTime;
+        if (cacheGameTime == gameTime) {
             itemFilterListsCache.clear();
             fluidFilterListsCache.clear();
             itemFilterResultCache.clear();
@@ -700,7 +697,7 @@ public class TransportNetLocal {
 
         try {
             final long gameTime = this.world.getGameTime();
-            prepareTickCaches(gameTime);
+            prepareTickCaches(gameTime % 40);
 
             final boolean updateWrappedTiles = gameTime % tickUpdate == 0L;
             final boolean validateBlockEntities = gameTime % 40L == 0L;
@@ -729,11 +726,11 @@ public class TransportNetLocal {
                 }
 
                 if (itemPhase && source.isItem()) {
-                    processItemSourceTick(tickData, (ITransportSource<ItemStack, IItemHandler>) source);
+                    processItemSourceTick(tickData,(ITransportSource<ItemStack, IItemHandler>) source);
                 }
 
                 if (source.isFluid()) {
-                    processFluidSourceTick(tickData, (ITransportSource<FluidStack, IFluidHandler>) source);
+                    processFluidSourceTick(tickData,(ITransportSource<FluidStack, IFluidHandler>) source);
                 }
             }
         } catch (Exception exception) {

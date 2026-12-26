@@ -38,7 +38,8 @@ public class ItemPlaner extends Item {
     }
 
     @Override
-    public void appendHoverText(ItemStack pStack, @Nullable Level pLevel, List<Component> pTooltipComponents, TooltipFlag pIsAdvanced) {
+    public void appendHoverText(ItemStack pStack, @Nullable Level pLevel, List<Component> pTooltipComponents,
+            TooltipFlag pIsAdvanced) {
         super.appendHoverText(pStack, pLevel, pTooltipComponents, pIsAdvanced);
         pTooltipComponents.add(Component.literal(Localization.translate("iu.planner.info")));
     }
@@ -84,15 +85,16 @@ public class ItemPlaner extends Item {
                     }
                     Direction rotation = mainMultiBlock.getMultiBlockStucture().RotationMap.get(entry.getKey());
 
-
                     pos1 = switch (((BlockEntityMultiBlockBase) mainMultiBlock).getFacing()) {
                         case NORTH -> new BlockPos(entry.getKey().getX(), entry.getKey().getY(), entry.getKey().getZ());
                         case EAST ->
                                 new BlockPos(entry.getKey().getZ() * -1, entry.getKey().getY(), entry.getKey().getX());
                         case WEST ->
-                                new BlockPos(entry.getKey().getZ(), entry.getKey().getY(), entry.getKey().getX() * -1);
+                                new BlockPos(entry.getKey().getZ(), entry.getKey().getY(), entry.getKey().getX() *
+                                -1);
                         case SOUTH ->
-                                new BlockPos(entry.getKey().getX() * -1, entry.getKey().getY(), entry.getKey().getZ() * -1);
+                                new BlockPos(entry.getKey().getX() * -1, entry.getKey().getY(), entry.getKey().getZ() *
+                                -1);
                         default -> throw new IllegalStateException("Unexpected value: ");
                     };
 
@@ -104,9 +106,12 @@ public class ItemPlaner extends Item {
                                 ItemBlockTileEntity item1 = (ItemBlockTileEntity) stack1.getItem();
                                 BlockEntity tileEntity = world.getBlockEntity(pos2);
                                 if (tileEntity == null && canPlace(world.getBlockState(pos2))) {
-                                    BlockPlaceContext placeContext = new BlockPlaceContext(context.getLevel(), context.getPlayer(), context.getHand(), stack1, new BlockHitResult(context.getClickLocation(), context.getClickedFace(), pos2, false));
+                                    BlockPlaceContext placeContext = new BlockPlaceContext(context.getLevel(),
+                                            context.getPlayer(), context.getHand(), stack1, new BlockHitResult(context.getClickLocation(),
+                                            context.getClickedFace(), pos2, false));
                                     if (item1.place(placeContext) == InteractionResult.CONSUME) {
-                                        BlockEntityMultiBlockElement tileEntity2 = (BlockEntityMultiBlockElement) world.getBlockEntity(pos2);
+                                        BlockEntityMultiBlockElement tileEntity2 = (BlockEntityMultiBlockElement) world
+                                                .getBlockEntity(pos2);
                                         Direction facing = ((BlockEntityMultiBlockBase) mainMultiBlock).getFacing();
                                         rotation = adjustRotation(facing, rotation);
                                         tileEntity2.setFacing(rotation.getOpposite());
@@ -120,7 +125,9 @@ public class ItemPlaner extends Item {
                         ItemBlockTileEntity item1 = (ItemBlockTileEntity) item.getItem();
                         BlockEntity tileEntity = world.getBlockEntity(pos2);
                         if (tileEntity == null && canPlace(world.getBlockState(pos2))) {
-                            BlockPlaceContext placeContext = new BlockPlaceContext(context.getLevel(), context.getPlayer(), context.getHand(), context.getItemInHand(), new BlockHitResult(context.getClickLocation(), context.getClickedFace(), pos2, false));
+                            BlockPlaceContext placeContext = new BlockPlaceContext(context.getLevel(), context.getPlayer(),
+                                    context.getHand(), context.getItemInHand(), new BlockHitResult(context.getClickLocation(),
+                                    context.getClickedFace(), pos2, false));
                             if (item1.place(placeContext) == InteractionResult.SUCCESS) {
                                 BlockEntityMultiBlockElement tileEntity2 = (BlockEntityMultiBlockElement) world.getBlockEntity(pos2);
                                 Direction facing = ((BlockEntityMultiBlockBase) mainMultiBlock).getFacing();
@@ -178,7 +185,7 @@ public class ItemPlaner extends Item {
     }
 
     private boolean canPlace(BlockState state) {
-        return state.getMaterial() == Material.AIR || state.getBlock() == Blocks.TALL_GRASS || state.getMaterial().isLiquid() || state.getMaterial().isReplaceable();
+        return state.getMaterial() == Material.AIR || state.getBlock() == Blocks.TALL_GRASS || state.getMaterial().isLiquid()
+                || state.getMaterial().isReplaceable();
     }
-
 }

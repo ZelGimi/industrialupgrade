@@ -9,7 +9,6 @@ import java.util.Map;
 
 @OnlyIn(Dist.CLIENT)
 public final class AbilityClientState {
-
     private static final EnumMap<EnumPlayerAbility, Long> CLIENT_END_TICKS = new EnumMap<>(EnumPlayerAbility.class);
 
     private AbilityClientState() {

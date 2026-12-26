@@ -1,6 +1,7 @@
 package com.denfop.items.energy;
 
-
+import com.denfop.items.RepairMaterial;
+import com.denfop.IUCore;
 import com.denfop.config.ModConfig;
 import com.denfop.items.energy.instruments.EnumTypeInstruments;
 import com.denfop.utils.ExperienceUtils;
@@ -42,13 +43,13 @@ import java.util.List;
 import java.util.Set;
 
 public class ItemIronHammer extends ItemToolIU {
-
     private final Set<BlockState> mineableBlocks;
     private final List<TagKey<Block>> item_tools;
     private final Set<Material> materials;
 
     public ItemIronHammer() {
-        super(ModConfig.itemDouble("hammer_durability", 2.0D), -3.0F, BlockTags.MINEABLE_WITH_PICKAXE);
+        super(ModConfig.itemDouble("hammer_durability", 2.0D), -3.0F, BlockTags.MINEABLE_WITH_PICKAXE, new Properties()
+                .tab(IUCore.EnergyTab).stacksTo(1), Tiers.IRON);
         this.materials = EnumTypeInstruments.DRILL.getMaterials();
         this.mineableBlocks = EnumTypeInstruments.DRILL.getMineableBlocks();
         this.item_tools = EnumTypeInstruments.DRILL.getListItems();
@@ -61,8 +62,10 @@ public class ItemIronHammer extends ItemToolIU {
     }
 
     @Override
-    public void appendHoverText(ItemStack pStack, @Nullable Level pLevel, List<Component> pTooltipComponents, TooltipFlag pIsAdvanced) {
+    public void appendHoverText(ItemStack pStack, @Nullable Level pLevel, List<Component> pTooltipComponents,
+            TooltipFlag pIsAdvanced) {
         super.appendHoverText(pStack, pLevel, pTooltipComponents, pIsAdvanced);
+        RepairMaterial.IRON_PLATE.appendTooltip(pTooltipComponents);
         pTooltipComponents.add(Component.literal(Localization.translate("iu.hammer.info")));
     }
 
@@ -84,7 +87,7 @@ public class ItemIronHammer extends ItemToolIU {
             }
         }
 
-        return breakBlock(world, block, mop, (byte) (1 + aoe), player, pos, stack);
+        return breakBlock(world, block, mop,(byte)(1 + aoe), player, pos, stack);
     }
 
     @Override
@@ -166,8 +169,6 @@ public class ItemIronHammer extends ItemToolIU {
             for (int xPos = x - xRange; xPos <= x + xRange; xPos++) {
                 for (int yPos = y - yRange + yOffset; yPos <= y + yRange + yOffset; yPos++) {
                     for (int zPos = z - zRange; zPos <= z + zRange; zPos++) {
-
-
                         if (stack.getDamageValue() < stack.getMaxDamage()) {
                             BlockPos blockPos = new BlockPos(xPos, yPos, zPos);
                             BlockState state = level.getBlockState(blockPos);
@@ -176,7 +177,6 @@ public class ItemIronHammer extends ItemToolIU {
                             if (localBlock != Blocks.AIR
                                     && isCorrectToolForDrops(stack, state)
                                     && state.getDestroySpeed(level, blockPos) >= 0.0F) {
-
                                 if (state.getDestroySpeed(level, blockPos) > 0.0F) {
                                     boolean mined = mineBlock(stack, level, state, blockPos, player);
                                     breakBlocks |= mined;
@@ -202,7 +202,6 @@ public class ItemIronHammer extends ItemToolIU {
             if ((localBlock != Blocks.AIR && isCorrectToolForDrops(stack, state)
                     && state.getDestroySpeed(level, pos) >= 0.0F)
                     || (block == Blocks.INFESTED_STONE)) {
-
                 if (state.getDestroySpeed(level, pos) >= 0.0F) {
                     breakBlocks = breakBlocks || mineBlock(stack, level, state, pos, player);
                 }
@@ -250,7 +249,8 @@ public class ItemIronHammer extends ItemToolIU {
             ServerLevel serverWorld = (ServerLevel) world;
             ServerPlayer serverPlayer = (ServerPlayer) player;
 
-            if (ForgeHooks.onBlockBreakEvent(serverWorld, serverPlayer.gameMode.getGameModeForPlayer(), serverPlayer, pos) == -1) {
+            if (ForgeHooks.onBlockBreakEvent(serverWorld, serverPlayer.gameMode.getGameModeForPlayer(), serverPlayer,
+                    pos) == -1) {
                 return false;
             }
 
@@ -296,5 +296,10 @@ public class ItemIronHammer extends ItemToolIU {
     @Override
     public int getEnchantmentValue() {
         return Tiers.IRON.getEnchantmentValue();
+    }
+
+    @Override
+    public boolean isValidRepairItem(ItemStack stack, ItemStack ingredient) {
+        return RepairMaterial.IRON_PLATE.matches(ingredient);
     }
 }

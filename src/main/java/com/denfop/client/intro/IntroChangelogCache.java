@@ -4,7 +4,6 @@ import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
 public final class IntroChangelogCache {
-
     private static CompletableFuture<IntroChangelogResult> future;
     private static IntroChangelogResult result;
 

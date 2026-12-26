@@ -15,7 +15,6 @@ import net.minecraft.resources.ResourceLocation;
 import java.util.List;
 
 public class ScreenMiniPanel<T extends ContainerMenuMiniPanels> extends ScreenIndustrialUpgrade<ContainerMenuMiniPanels> {
-
     private final BlockEntityMiniPanels tileentity;
 
     public ScreenMiniPanel(ContainerMenuMiniPanels guiContainer) {
@@ -86,18 +85,23 @@ public class ScreenMiniPanel<T extends ContainerMenuMiniPanels> extends ScreenIn
                 temptime = Time7;
                 break;
         }
-        new AdvancedTooltipWidget(this, 168, 19, 183, 111).withTooltip(temptime).drawForeground(poseStack, mouseX, mouseY);
-        new AdvancedTooltipWidget(this, 96, 135, 105, 143).withTooltip(tooltip2).drawForeground(poseStack, mouseX, mouseY);
-        new AdvancedTooltipWidget(this, 80, 111, 122, 132).withTooltip(tooltip).drawForeground(poseStack, mouseX, mouseY);
+        new AdvancedTooltipWidget(this, 168, 19, 183, 111).withTooltip(temptime).drawForeground(poseStack,
+                mouseX, mouseY);
+        new AdvancedTooltipWidget(this, 96, 135, 105, 143).withTooltip(tooltip2).drawForeground(poseStack,
+                mouseX, mouseY);
+        new AdvancedTooltipWidget(this, 80, 111, 122, 132).withTooltip(tooltip).drawForeground(poseStack, mouseX,
+                mouseY);
         if (!this.tileentity.invSlotGlass.isEmpty()) {
-            new AdvancedTooltipWidget(this, 18, 19, 32, 111).withTooltip(Localization.translate("iu.minipanel.stable_place") + Math.max(
+            new AdvancedTooltipWidget(this, 18, 19, 32, 111).withTooltip(Localization.translate("iu.minipanel.stable_place")
+                    + Math.max(
                     0,
                     100 - (int) this.tileentity.load
             ) + " %").drawForeground(poseStack, mouseX, mouseY);
         }
         if (this.tileentity.component.getBonusCapacity() != 0) {
             new TooltipWidget(this, 184, 20, 16, 16)
-                    .withTooltip(Localization.translate("iu.minipanel.bonus") + (int) (this.tileentity.component.getBonusCapacity() * 100) + " %")
+                    .withTooltip(Localization.translate("iu.minipanel.bonus") + (int)(this.tileentity.component.getBonusCapacity() * 100)
+                    + " %")
                     .drawForeground(
                             poseStack, mouseX,
                             mouseY
@@ -105,7 +109,8 @@ public class ScreenMiniPanel<T extends ContainerMenuMiniPanels> extends ScreenIn
         }
         if (this.tileentity.component.getBonusProdution() != 0) {
             new TooltipWidget(this, 184, 40, 16, 16)
-                    .withTooltip(Localization.translate("iu.minipanel.bonus") + (int) (this.tileentity.component.getBonusProdution() * 100) + " %")
+                    .withTooltip(Localization.translate("iu.minipanel.bonus") + (int)(this.tileentity.component.getBonusProdution() * 100)
+                    + " %")
                     .drawForeground(
                             poseStack, mouseX,
                             mouseY
@@ -113,14 +118,16 @@ public class ScreenMiniPanel<T extends ContainerMenuMiniPanels> extends ScreenIn
         }
         if (this.tileentity.bonusGeneration != 0) {
             new TooltipWidget(this, 184, 60, 16, 16)
-                    .withTooltip(Localization.translate("iu.minipanel.bonus") + (int) (this.tileentity.bonusGeneration * 100) + " %")
+                    .withTooltip(Localization.translate("iu.minipanel.bonus") + (int)(this.tileentity.bonusGeneration * 100)
+                    + " %")
                     .drawForeground(
                             poseStack, mouseX,
                             mouseY
                     );
         }
         if (this.tileentity.pollution.isActive()) {
-            new ItemStackWidget(this, 184, 93, this.tileentity.pollution::getStack).drawForeground(poseStack, mouseX, mouseY);
+            new ItemStackWidget(this, 184, 93, this.tileentity.pollution::getStack).drawForeground(poseStack,
+                    mouseX, mouseY);
         }
 
         for (int i = 0; i < this.tileentity.invSlotGlass.size(); i++) {
@@ -143,7 +150,6 @@ public class ScreenMiniPanel<T extends ContainerMenuMiniPanels> extends ScreenIn
                                 poseStack, mouseX,
                                 mouseY
                         );
-
             }
 
             if (i == 1) {
@@ -161,7 +167,6 @@ public class ScreenMiniPanel<T extends ContainerMenuMiniPanels> extends ScreenIn
                                 poseStack, mouseX,
                                 mouseY
                         );
-
             }
             if (i == 2) {
                 final BlockEntityMiniPanels.EnumState first = list.get(0);
@@ -171,8 +176,6 @@ public class ScreenMiniPanel<T extends ContainerMenuMiniPanels> extends ScreenIn
                                 poseStack, mouseX,
                                 mouseY
                         );
-
-
             }
             if (i == 3) {
                 final BlockEntityMiniPanels.EnumState first = list.get(0);
@@ -189,8 +192,6 @@ public class ScreenMiniPanel<T extends ContainerMenuMiniPanels> extends ScreenIn
                                 poseStack, mouseX,
                                 mouseY
                         );
-
-
             }
             if (i == 4) {
                 final BlockEntityMiniPanels.EnumState first = list.get(0);
@@ -207,8 +208,6 @@ public class ScreenMiniPanel<T extends ContainerMenuMiniPanels> extends ScreenIn
                                 poseStack, mouseX,
                                 mouseY
                         );
-
-
             }
             if (i == 5) {
                 final BlockEntityMiniPanels.EnumState first = list.get(0);
@@ -218,8 +217,6 @@ public class ScreenMiniPanel<T extends ContainerMenuMiniPanels> extends ScreenIn
                                 poseStack, mouseX,
                                 mouseY
                         );
-
-
             }
             if (i == 6) {
                 final BlockEntityMiniPanels.EnumState first = list.get(0);
@@ -229,8 +226,6 @@ public class ScreenMiniPanel<T extends ContainerMenuMiniPanels> extends ScreenIn
                                 poseStack, mouseX,
                                 mouseY
                         );
-
-
             }
             if (i == 7) {
                 final BlockEntityMiniPanels.EnumState first = list.get(0);
@@ -240,18 +235,14 @@ public class ScreenMiniPanel<T extends ContainerMenuMiniPanels> extends ScreenIn
                                 poseStack, mouseX,
                                 mouseY
                         );
-
-
             }
         }
-
     }
 
     private void DrawModel(PoseStack poseStack, int h, int k) {
         if (!this.tileentity.rain) {
             if (this.tileentity.sunIsUp) {
                 drawTexturedModalRect(poseStack, h + 96, k + 134, 213, 97, 10, 10);
-
             } else {
                 drawTexturedModalRect(poseStack, h + 96, k + 134, 223, 97, 10, 10);
             }
@@ -262,12 +253,9 @@ public class ScreenMiniPanel<T extends ContainerMenuMiniPanels> extends ScreenIn
                 drawTexturedModalRect(poseStack, h + 96, k + 134, 244, 97, 10, 10);
             }
         }
-
-
     }
 
     protected void renderBg(PoseStack poseStack, float partialTicks, int mouseX, int mouseY) {
-
         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
         bindTexture(getTexture());
         int h = guiLeft;
@@ -279,7 +267,7 @@ public class ScreenMiniPanel<T extends ContainerMenuMiniPanels> extends ScreenIn
         }
         if (this.tileentity.component.getEnergy() > 0) {
             double l = Math.min(1, this.tileentity.component.getFillRatio()) * 37;
-            drawTexturedModalRect(poseStack, h + 83, k + 114, 214, 112, (int) (l), 15);
+            drawTexturedModalRect(poseStack, h + 83, k + 114, 214, 112,(int)(l), 15);
         }
 
         int stable_level = (int) Math.min(85 * this.container.base.load
@@ -289,14 +277,14 @@ public class ScreenMiniPanel<T extends ContainerMenuMiniPanels> extends ScreenIn
                     6 + 85 - stable_level, 7, stable_level
             );
         }
-        int pollution = (int) Math.min(85 * (this.container.base.pollution.getAllTime() - this.container.base.pollution.getTime())
+        int pollution = (int) Math.min(85 * (this.container.base.pollution.getAllTime() - this.container.base.pollution
+                .getTime())
                 / (this.container.base.pollution.getAllTime() * 1D), 85);
         if (pollution > 0) {
             drawTexturedModalRect(poseStack, h + 173, k + 23 + 85 - pollution, 234,
                     6 + 85 - pollution, 7, pollution
             );
         }
-
 
         for (int i = 0; i < this.tileentity.invSlotGlass.size(); i++) {
             final List<BlockEntityMiniPanels.EnumState> list = this.tileentity.listStable.get(i);
@@ -306,197 +294,162 @@ public class ScreenMiniPanel<T extends ContainerMenuMiniPanels> extends ScreenIn
             if (i == 0) {
                 final BlockEntityMiniPanels.EnumState first = list.get(1);
                 if (first == BlockEntityMiniPanels.EnumState.STABLE) {
-
-                    drawTexturedModalRect(poseStack, (h + 74), (k + 51), 220, 135, 9, 6);
+                    drawTexturedModalRect(poseStack,(h + 74),(k + 51), 220, 135, 9, 6);
                 } else if (first == BlockEntityMiniPanels.EnumState.NORMAL) {
-
-                    drawTexturedModalRect(poseStack, (h + 74), (k + 51), 220, 144, 9, 6);
+                    drawTexturedModalRect(poseStack,(h + 74),(k + 51), 220, 144, 9, 6);
                 } else if (first == BlockEntityMiniPanels.EnumState.UNSTABLE) {
-
-                    drawTexturedModalRect(poseStack, (h + 74), (k + 51), 220, 153, 9, 6);
+                    drawTexturedModalRect(poseStack,(h + 74),(k + 51), 220, 153, 9, 6);
                 }
                 final BlockEntityMiniPanels.EnumState second = list.get(0);
                 if (second == BlockEntityMiniPanels.EnumState.STABLE) {
-
-                    drawTexturedModalRect(poseStack, (h + 87), (k + 38), 213, 135, 6, 9);
+                    drawTexturedModalRect(poseStack,(h + 87),(k + 38), 213, 135, 6, 9);
                 } else if (second == BlockEntityMiniPanels.EnumState.NORMAL) {
-
-                    drawTexturedModalRect(poseStack, (h + 87), (k + 38), 213, 144, 6, 9);
+                    drawTexturedModalRect(poseStack,(h + 87),(k + 38), 213, 144, 6, 9);
                 } else if (second == BlockEntityMiniPanels.EnumState.UNSTABLE) {
-
-                    drawTexturedModalRect(poseStack, (h + 87), (k + 38), 213, 153, 6, 9);
+                    drawTexturedModalRect(poseStack,(h + 87),(k + 38), 213, 153, 6, 9);
                 }
             }
 
             if (i == 1) {
                 final BlockEntityMiniPanels.EnumState first = list.get(0);
                 if (first == BlockEntityMiniPanels.EnumState.STABLE) {
-
-                    drawTexturedModalRect(poseStack, (h + 110), (k + 38), 213, 135, 6, 9);
+                    drawTexturedModalRect(poseStack,(h + 110),(k + 38), 213, 135, 6, 9);
                 } else if (first == BlockEntityMiniPanels.EnumState.NORMAL) {
-
-                    drawTexturedModalRect(poseStack, (h + 110), (k + 38), 213, 144, 6, 9);
+                    drawTexturedModalRect(poseStack,(h + 110),(k + 38), 213, 144, 6, 9);
                 } else if (first == BlockEntityMiniPanels.EnumState.UNSTABLE) {
-
-                    drawTexturedModalRect(poseStack, (h + 110), (k + 38), 213, 153, 6, 9);
+                    drawTexturedModalRect(poseStack,(h + 110),(k + 38), 213, 153, 6, 9);
                 }
                 final BlockEntityMiniPanels.EnumState second = list.get(1);
                 if (second == BlockEntityMiniPanels.EnumState.STABLE) {
-
-                    drawTexturedModalRect(poseStack, (h + 97), (k + 51), 220, 135, 9, 6);
+                    drawTexturedModalRect(poseStack,(h + 97),(k + 51), 220, 135, 9, 6);
                 } else if (second == BlockEntityMiniPanels.EnumState.NORMAL) {
-
-                    drawTexturedModalRect(poseStack, (h + 97), (k + 51), 220, 144, 9, 6);
+                    drawTexturedModalRect(poseStack,(h + 97),(k + 51), 220, 144, 9, 6);
                 } else if (second == BlockEntityMiniPanels.EnumState.UNSTABLE) {
-
-                    drawTexturedModalRect(poseStack, (h + 97), (k + 51), 220, 153, 9, 6);
+                    drawTexturedModalRect(poseStack,(h + 97),(k + 51), 220, 153, 9, 6);
                 }
             }
             if (i == 2) {
                 final BlockEntityMiniPanels.EnumState first = list.get(0);
                 if (first == BlockEntityMiniPanels.EnumState.STABLE) {
-
-                    drawTexturedModalRect(poseStack, (h + 120), (k + 51), 220, 135, 9, 6);
+                    drawTexturedModalRect(poseStack,(h + 120),(k + 51), 220, 135, 9, 6);
                 } else if (first == BlockEntityMiniPanels.EnumState.NORMAL) {
-
-                    drawTexturedModalRect(poseStack, (h + 120), (k + 51), 220, 144, 9, 6);
+                    drawTexturedModalRect(poseStack,(h + 120),(k + 51), 220, 144, 9, 6);
                 } else if (first == BlockEntityMiniPanels.EnumState.UNSTABLE) {
-
-                    drawTexturedModalRect(poseStack, (h + 120), (k + 51), 220, 153, 9, 6);
+                    drawTexturedModalRect(poseStack,(h + 120),(k + 51), 220, 153, 9, 6);
                 }
-
             }
             if (i == 3) {
                 final BlockEntityMiniPanels.EnumState first = list.get(0);
                 if (first == BlockEntityMiniPanels.EnumState.STABLE) {
-
-                    drawTexturedModalRect(poseStack, (h + 87), (k + 61), 213, 135, 6, 9);
+                    drawTexturedModalRect(poseStack,(h + 87),(k + 61), 213, 135, 6, 9);
                 } else if (first == BlockEntityMiniPanels.EnumState.NORMAL) {
-
-                    drawTexturedModalRect(poseStack, (h + 87), (k + 61), 213, 144, 6, 9);
+                    drawTexturedModalRect(poseStack,(h + 87),(k + 61), 213, 144, 6, 9);
                 } else if (first == BlockEntityMiniPanels.EnumState.UNSTABLE) {
-
-                    drawTexturedModalRect(poseStack, (h + 87), (k + 61), 213, 153, 6, 9);
+                    drawTexturedModalRect(poseStack,(h + 87),(k + 61), 213, 153, 6, 9);
                 }
                 final BlockEntityMiniPanels.EnumState second = list.get(1);
                 if (second == BlockEntityMiniPanels.EnumState.STABLE) {
-
                     drawTexturedModalRect(poseStack, h + 74, k + 74, 220, 135, 9, 6);
                 } else if (second == BlockEntityMiniPanels.EnumState.NORMAL) {
-
                     drawTexturedModalRect(poseStack, h + 74, k + 74, 220, 144, 9, 6);
                 } else if (second == BlockEntityMiniPanels.EnumState.UNSTABLE) {
-
                     drawTexturedModalRect(poseStack, h + 74, k + 74, 220, 153, 9, 6);
                 }
-
             }
             if (i == 4) {
                 final BlockEntityMiniPanels.EnumState first = list.get(0);
                 if (first == BlockEntityMiniPanels.EnumState.STABLE) {
-
-                    drawTexturedModalRect(poseStack, (h + 110), (k + 61), 213, 135, 6, 9);
+                    drawTexturedModalRect(poseStack,(h + 110),(k + 61), 213, 135, 6, 9);
                 } else if (first == BlockEntityMiniPanels.EnumState.NORMAL) {
-
-                    drawTexturedModalRect(poseStack, (h + 110), (k + 61), 213, 144, 6, 9);
+                    drawTexturedModalRect(poseStack,(h + 110),(k + 61), 213, 144, 6, 9);
                 } else if (first == BlockEntityMiniPanels.EnumState.UNSTABLE) {
-
-                    drawTexturedModalRect(poseStack, (h + 110), (k + 61), 213, 153, 6, 9);
+                    drawTexturedModalRect(poseStack,(h + 110),(k + 61), 213, 153, 6, 9);
                 }
                 final BlockEntityMiniPanels.EnumState second = list.get(1);
                 if (second == BlockEntityMiniPanels.EnumState.STABLE) {
-
                     drawTexturedModalRect(poseStack, h + 97, k + 74, 220, 135, 9, 6);
                 } else if (second == BlockEntityMiniPanels.EnumState.NORMAL) {
-
                     drawTexturedModalRect(poseStack, h + 97, k + 74, 220, 144, 9, 6);
                 } else if (second == BlockEntityMiniPanels.EnumState.UNSTABLE) {
-
                     drawTexturedModalRect(poseStack, h + 97, k + 74, 220, 153, 9, 6);
                 }
-
             }
             if (i == 5) {
                 final BlockEntityMiniPanels.EnumState first = list.get(0);
                 if (first == BlockEntityMiniPanels.EnumState.STABLE) {
-
                     drawTexturedModalRect(poseStack, h + 120, k + 74, 220, 135, 9, 6);
                 } else if (first == BlockEntityMiniPanels.EnumState.NORMAL) {
-
                     drawTexturedModalRect(poseStack, h + 120, k + 74, 220, 144, 9, 6);
                 } else if (first == BlockEntityMiniPanels.EnumState.UNSTABLE) {
-
                     drawTexturedModalRect(poseStack, h + 120, k + 74, 220, 153, 9, 6);
                 }
-
             }
             if (i == 6) {
                 final BlockEntityMiniPanels.EnumState first = list.get(0);
                 if (first == BlockEntityMiniPanels.EnumState.STABLE) {
-
-                    drawTexturedModalRect(poseStack, (h + 87), (k + 84), 213, 135, 6, 9);
+                    drawTexturedModalRect(poseStack,(h + 87),(k + 84), 213, 135, 6, 9);
                 } else if (first == BlockEntityMiniPanels.EnumState.NORMAL) {
-
-                    drawTexturedModalRect(poseStack, (h + 87), (k + 84), 213, 144, 6, 9);
+                    drawTexturedModalRect(poseStack,(h + 87),(k + 84), 213, 144, 6, 9);
                 } else if (first == BlockEntityMiniPanels.EnumState.UNSTABLE) {
-
-                    drawTexturedModalRect(poseStack, (h + 87), (k + 84), 213, 153, 6, 9);
+                    drawTexturedModalRect(poseStack,(h + 87),(k + 84), 213, 153, 6, 9);
                 }
-
             }
             if (i == 7) {
                 final BlockEntityMiniPanels.EnumState first = list.get(0);
                 if (first == BlockEntityMiniPanels.EnumState.STABLE) {
-
-                    drawTexturedModalRect(poseStack, (h + 110), (k + 84), 213, 135, 6, 9);
+                    drawTexturedModalRect(poseStack,(h + 110),(k + 84), 213, 135, 6, 9);
                 } else if (first == BlockEntityMiniPanels.EnumState.NORMAL) {
-
-                    drawTexturedModalRect(poseStack, (h + 110), (k + 84), 213, 144, 6, 9);
+                    drawTexturedModalRect(poseStack,(h + 110),(k + 84), 213, 144, 6, 9);
                 } else if (first == BlockEntityMiniPanels.EnumState.UNSTABLE) {
-
-                    drawTexturedModalRect(poseStack, (h + 110), (k + 84), 213, 153, 6, 9);
+                    drawTexturedModalRect(poseStack,(h + 110),(k + 84), 213, 153, 6, 9);
                 }
-
             }
         }
         if (this.tileentity.pollution.isActive()) {
-            new ItemStackWidget(this, 184, 93, this.tileentity.pollution::getStack).drawBackground(poseStack, h, k);
+            new ItemStackWidget(this, 184, 93, this.tileentity.pollution::getStack).drawBackground(poseStack,
+                    h, k);
         }
 
         this.bindTexture();
         poseStack.pushPose();
         poseStack.scale(0.75F, 0.75F, 0.75F);
-        drawTexturedModalRect(poseStack, (int) ((h + 25) / 0.75F), (int) ((k + 105) / 0.75F), 237, 134, 16, 16);
-        drawTexturedModalRect(poseStack, (int) ((h + 179) / 0.75F), (int) ((k + 105) / 0.75F), 237, 151, 16, 16);
+        drawTexturedModalRect(poseStack,(int)((h + 25) / 0.75F),(int)((k + 105) / 0.75F), 237, 134, 16, 16);
+        drawTexturedModalRect(poseStack,(int)((h + 179) / 0.75F),(int)((k + 105) / 0.75F), 237, 151, 16, 16);
 
         poseStack.popPose();
         if (tileentity.component.getBonusCapacity() > 0) {
-            new ItemStackWidget(this, 184, 20, () -> this.tileentity.invSlotStorage.get(0)).drawBackground(poseStack, h, k);
+            new ItemStackWidget(this, 184, 20,() -> this.tileentity.invSlotStorage.get(0)).drawBackground(poseStack,
+                    h, k);
             poseStack.pushPose();
             poseStack.scale(0.15F, 0.15F, 1F);
             bindTexture(getTexture());
             RenderSystem.disableDepthTest();
-            drawTexturedModalRect(poseStack, (int) ((h + 193) / 0.15F), (int) ((k + 28) / 0.15F), 192, 199, 250 - 192, 255 - 199);
+            drawTexturedModalRect(poseStack,(int)((h + 193) / 0.15F),(int)((k + 28) / 0.15F), 192, 199, 250
+                    - 192, 255 - 199);
             RenderSystem.enableDepthTest();
             poseStack.popPose();
         }
         if (tileentity.component.getBonusProdution() > 0) {
-            new ItemStackWidget(this, 184, 40, () -> this.tileentity.invSlotOutput.get(0)).drawBackground(poseStack, h, k);
+            new ItemStackWidget(this, 184, 40,() -> this.tileentity.invSlotOutput.get(0)).drawBackground(poseStack,
+                    h, k);
             poseStack.pushPose();
             poseStack.scale(0.15F, 0.15F, 1F);
             bindTexture(getTexture());
             RenderSystem.disableDepthTest();
-            drawTexturedModalRect(poseStack, (int) ((h + 193) / 0.15F), (int) ((k + 46) / 0.15F), 192, 199, 250 - 192, 255 - 199);
+            drawTexturedModalRect(poseStack,(int)((h + 193) / 0.15F),(int)((k + 46) / 0.15F), 192, 199, 250
+                    - 192, 255 - 199);
             RenderSystem.enableDepthTest();
             poseStack.popPose();
         }
         if (tileentity.bonusGeneration > 0) {
-            new ItemStackWidget(this, 184, 60, () -> this.tileentity.invSlotGlass.get(0)).drawBackground(poseStack, h, k);
+            new ItemStackWidget(this, 184, 60,() -> this.tileentity.invSlotGlass.get(0)).drawBackground(poseStack,
+                    h, k);
             poseStack.pushPose();
             poseStack.scale(0.15F, 0.15F, 1F);
             bindTexture(getTexture());
             RenderSystem.disableDepthTest();
-            drawTexturedModalRect(poseStack, (int) ((h + 193) / 0.15F), (int) ((k + 66) / 0.15F), 192, 199, 250 - 192, 255 - 199);
+            drawTexturedModalRect(poseStack,(int)((h + 193) / 0.15F),(int)((k + 66) / 0.15F), 192, 199, 250
+                    - 192, 255 - 199);
             RenderSystem.enableDepthTest();
             poseStack.popPose();
         }
@@ -505,7 +458,5 @@ public class ScreenMiniPanel<T extends ContainerMenuMiniPanels> extends ScreenIn
     @Override
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/gui_mini_panels.png");
-
     }
-
 }

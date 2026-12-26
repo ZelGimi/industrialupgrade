@@ -5,7 +5,6 @@ import com.denfop.containermenu.slot.SlotInvSlot;
 import net.minecraft.world.entity.player.Player;
 
 public class ContainerMenuPlantGardener extends ContainerMenuFullInv<BlockEntityPlantGardener> {
-
     public ContainerMenuPlantGardener(BlockEntityPlantGardener tileEntityChickenFarm, Player var1) {
         super(tileEntityChickenFarm, var1);
         for (int i = 0; i < 9; i++) {
@@ -15,5 +14,4 @@ public class ContainerMenuPlantGardener extends ContainerMenuFullInv<BlockEntity
             this.addSlotToContainer(new SlotInvSlot(tileEntityChickenFarm.upgradeSlot, i, 10 + i * 18, 65));
         }
     }
-
 }

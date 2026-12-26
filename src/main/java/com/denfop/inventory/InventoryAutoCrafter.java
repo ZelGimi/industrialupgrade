@@ -9,7 +9,6 @@ import java.util.Collections;
 import java.util.List;
 
 public class InventoryAutoCrafter extends Inventory implements VirtualSlot {
-
     public InventoryAutoCrafter(BlockEntityAutoCrafter base, final TypeItemSlot typeItemSlot, final int count) {
         super(base, typeItemSlot, count);
     }
@@ -38,7 +37,5 @@ public class InventoryAutoCrafter extends Inventory implements VirtualSlot {
 
     @Override
     public void setFluidList(final List<FluidStack> fluidStackList) {
-
     }
-
 }

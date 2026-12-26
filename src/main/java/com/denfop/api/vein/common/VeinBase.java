@@ -1,12 +1,14 @@
 package com.denfop.api.vein.common;
 
 import com.denfop.network.packet.CustomPacketBuffer;
+import net.minecraft.core.RegistryAccess;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.ChunkPos;
 
 import java.util.Objects;
 
 public class VeinBase implements Vein {
+    public static final int CURRENT_GENERATION_VERSION = 2;
 
     private final ChunkPos chunk;
     boolean find;
@@ -15,14 +17,35 @@ public class VeinBase implements Vein {
     private int meta;
     private int col;
     private int maxcol;
+    private VeinSize size;
+    private int fieldKey;
+    private int generationVersion;
+    private transient Runnable changeListener = () -> {};
+
+    void setChangeListener(Runnable listener) {
+        this.changeListener = listener == null ? () -> {}
+        : listener;
+    }
+
+    private void notifyChanged() {
+        changeListener.run();
+    }
 
     public VeinBase(Type type, int meta, ChunkPos chunk) {
-        this.type = type;
-        this.meta = meta;
+        this(type, meta, chunk, VeinSize.MEDIUM, -1);
+    }
+
+    public VeinBase(Type type, int meta, ChunkPos chunk, VeinSize size, int fieldKey) {
+        this.type = type == null ? Type.EMPTY : type;
+        this.meta = Math.max(0, meta);
         this.chunk = chunk;
         this.col = 0;
         this.maxcol = 0;
-        oldMineral = false;
+        this.oldMineral = false;
+        this.find = false;
+        this.size = size == null ? VeinSize.MEDIUM : size;
+        this.fieldKey = fieldKey;
+        this.generationVersion = CURRENT_GENERATION_VERSION;
     }
 
     public VeinBase(CompoundTag tagCompound) {
@@ -47,22 +70,32 @@ public class VeinBase implements Vein {
         data = data >> 2;
         this.meta = data & 15;
         this.type = Type.getID(type);
+        if (tagCompound.contains("chunkX")) {
+            x = tagCompound.getInt("chunkX");
+        }
+        if (tagCompound.contains("chunkZ")) {
+            z = tagCompound.getInt("chunkZ");
+        }
         this.chunk = new ChunkPos(x, z);
-        this.col = tagCompound.getInt("col");
-        this.maxcol = tagCompound.getInt("maxcol");
+        this.col = Math.max(0, tagCompound.getInt("col"));
+        this.maxcol = Math.max(0, tagCompound.getInt("maxcol"));
         this.find = find == 1;
-        if (!this.find) {
-            if (this.col != this.maxcol) {
-                this.find = true;
-            }
+        if (!this.find && this.col != this.maxcol) {
+            this.find = true;
         }
         int data1 = tagCompound.getInt("data1");
         this.oldMineral = data1 == 0;
+        this.size = tagCompound.contains("size")
+                ? VeinSize.byId(tagCompound.getInt("size"))
+                : VeinSize.inferLegacy(this.maxcol);
+        this.fieldKey = tagCompound.contains("field") ? tagCompound.getInt("field") : -1;
+        this.generationVersion = tagCompound.contains("veinGenVersion")
+                ? Math.max(0, tagCompound.getInt("veinGenVersion"))
+                : 0;
     }
 
-
-    public VeinBase(CustomPacketBuffer is) {
-        int data = is.readInt();
+    public VeinBase(CustomPacketBuffer buffer) {
+        int data = buffer.readInt();
         int z = data & 2047;
         data = data >> 11;
         int x = data & 2047;
@@ -83,39 +116,73 @@ public class VeinBase implements Vein {
         data = data >> 2;
         this.meta = data & 15;
         this.type = Type.getID(type);
-        this.chunk = new ChunkPos(x, z);
-        this.col = is.readInt();
-        this.maxcol = is.readInt();
+        this.col = Math.max(0, buffer.readInt());
+        this.maxcol = Math.max(0, buffer.readInt());
         this.find = find == 1;
-        if (!this.find) {
-            if (this.col != this.maxcol) {
-                this.find = true;
-            }
+        if (!this.find && this.col != this.maxcol) {
+            this.find = true;
         }
-        int data2 = is.readInt();
+        int data2 = buffer.readInt();
         this.oldMineral = data2 == 0;
+        this.size = VeinSize.byId(buffer.readInt());
+        this.fieldKey = buffer.readInt();
+        x = buffer.readInt();
+        z = buffer.readInt();
+        this.chunk = new ChunkPos(x, z);
+        this.generationVersion = CURRENT_GENERATION_VERSION;
     }
 
+    @Override
     public CustomPacketBuffer writePacket() {
-        CustomPacketBuffer customPacketBuffer = new CustomPacketBuffer(32);
+        CustomPacketBuffer buffer = new CustomPacketBuffer(48);
 
-        int m = 0;
-        m += this.meta;
-        m = (m << 2) + this.type.ordinal();
-        m = (m << 1) + (this.find ? 1 : 0);
-        boolean k = chunk.x >= 0;
-        boolean k1 = chunk.z >= 0;
-        m = (m << 1) + (k ? 1 : 0);
-        m = (m << 1) + (k1 ? 1 : 0);
+        int packed = this.meta;
+        packed = (packed << 2) + this.type.ordinal();
+        packed = (packed << 1) + (this.find ? 1 : 0);
+        boolean xPositive = chunk.x >= 0;
+        boolean zPositive = chunk.z >= 0;
+        packed = (packed << 1) + (xPositive ? 1 : 0);
+        packed = (packed << 1) + (zPositive ? 1 : 0);
         int x = Math.min(Math.abs(chunk.x), 2047);
         int z = Math.min(Math.abs(chunk.z), 2047);
-        m = (m << 11) + x;
-        m = (m << 11) + z;
-        customPacketBuffer.writeInt(m);
-        customPacketBuffer.writeInt(col);
-        customPacketBuffer.writeInt(maxcol);
-        customPacketBuffer.writeInt(this.oldMineral ? 0 : 1);
-        return customPacketBuffer;
+        packed = (packed << 11) + x;
+        packed = (packed << 11) + z;
+
+        buffer.writeInt(packed);
+        buffer.writeInt(col);
+        buffer.writeInt(maxcol);
+        buffer.writeInt(this.oldMineral ? 0 : 1);
+        buffer.writeInt(this.size.getId());
+        buffer.writeInt(this.fieldKey);
+        buffer.writeInt(chunk.x);
+        buffer.writeInt(chunk.z);
+        return buffer;
+    }
+
+    public void applyGeneratedData(VeinBase generated) {
+        if (generated == null || !this.chunk.equals(generated.chunk)) {
+            return;
+        }
+        setType(generated.getType());
+        setMeta(generated.getMeta());
+        setOldMineral(generated.isOldMineral());
+        setSize(generated.getSize());
+        setFieldKey(generated.getFieldKey());
+        setMaxCol(generated.getMaxCol());
+        setCol(generated.getCol());
+        setGenerationVersion(CURRENT_GENERATION_VERSION);
+    }
+
+    public int getGenerationVersion() {
+        return generationVersion;
+    }
+
+    public void setGenerationVersion(int generationVersion) {
+        int updated = Math.max(0, generationVersion);
+        if (this.generationVersion != updated) {
+            this.generationVersion = updated;
+            notifyChanged();
+        }
     }
 
     @Override
@@ -124,11 +191,11 @@ public class VeinBase implements Vein {
     }
 
     @Override
-    public void setMeta(final int meta) {
-        if (oldMineral) {
-            this.meta = meta;
-        } else {
-            this.meta = meta;
+    public void setMeta(int meta) {
+        int updated = Math.max(0, meta);
+        if (this.meta != updated) {
+            this.meta = updated;
+            notifyChanged();
         }
     }
 
@@ -138,8 +205,12 @@ public class VeinBase implements Vein {
     }
 
     @Override
-    public void setType(final Type type) {
-        this.type = type;
+    public void setType(Type type) {
+        Type updated = type == null ? Type.EMPTY : type;
+        if (this.type != updated) {
+            this.type = updated;
+            notifyChanged();
+        }
     }
 
     @Override
@@ -153,8 +224,12 @@ public class VeinBase implements Vein {
     }
 
     @Override
-    public void setCol(final int col) {
-        this.col = col;
+    public void setCol(int col) {
+        int updated = Math.max(0, col);
+        if (this.col != updated) {
+            this.col = updated;
+            notifyChanged();
+        }
     }
 
     @Override
@@ -164,14 +239,20 @@ public class VeinBase implements Vein {
 
     @Override
     public void setMaxCol(int maxcol) {
-        this.maxcol = maxcol;
+        int updated = Math.max(0, maxcol);
+        if (this.maxcol != updated) {
+            this.maxcol = updated;
+            notifyChanged();
+        }
     }
 
     @Override
     public void removeCol(int col) {
-        assert this.col - col >= 0;
-        this.col -= col;
-
+        int updated = Math.max(0, this.col - Math.max(0, col));
+        if (this.col != updated) {
+            this.col = updated;
+            notifyChanged();
+        }
     }
 
     public boolean isFind() {
@@ -179,16 +260,50 @@ public class VeinBase implements Vein {
     }
 
     @Override
-    public void setFind(final boolean find) {
-        this.find = find;
+    public void setFind(boolean find) {
+        if (this.find != find) {
+            this.find = find;
+            notifyChanged();
+        }
     }
 
+    @Override
     public boolean isOldMineral() {
         return oldMineral;
     }
 
-    public void setOldMineral(final boolean oldMineral) {
-        this.oldMineral = oldMineral;
+    public void setOldMineral(boolean oldMineral) {
+        if (this.oldMineral != oldMineral) {
+            this.oldMineral = oldMineral;
+            notifyChanged();
+        }
+    }
+
+    @Override
+    public VeinSize getSize() {
+        return size;
+    }
+
+    @Override
+    public void setSize(VeinSize size) {
+        VeinSize updated = size == null ? VeinSize.MEDIUM : size;
+        if (this.size != updated) {
+            this.size = updated;
+            notifyChanged();
+        }
+    }
+
+    @Override
+    public int getFieldKey() {
+        return fieldKey;
+    }
+
+    @Override
+    public void setFieldKey(int fieldKey) {
+        if (this.fieldKey != fieldKey) {
+            this.fieldKey = fieldKey;
+            notifyChanged();
+        }
     }
 
     @Override
@@ -198,30 +313,34 @@ public class VeinBase implements Vein {
 
     @Override
     public CompoundTag writeTag() {
-        CompoundTag tagCompound = new CompoundTag();
+        CompoundTag tag = new CompoundTag();
 
-        int m = 0;
-        m += this.meta;
-        m = (m << 2) + this.type.ordinal();
-        m = (m << 1) + (this.find ? 1 : 0);
-        boolean k = chunk.x >= 0;
-        boolean k1 = chunk.z >= 0;
-        m = (m << 1) + (k ? 1 : 0);
-        m = (m << 1) + (k1 ? 1 : 0);
+        int packed = this.meta;
+        packed = (packed << 2) + this.type.ordinal();
+        packed = (packed << 1) + (this.find ? 1 : 0);
+        boolean xPositive = chunk.x >= 0;
+        boolean zPositive = chunk.z >= 0;
+        packed = (packed << 1) + (xPositive ? 1 : 0);
+        packed = (packed << 1) + (zPositive ? 1 : 0);
         int x = Math.min(Math.abs(chunk.x), 2047);
         int z = Math.min(Math.abs(chunk.z), 2047);
-        m = (m << 11) + x;
-        m = (m << 11) + z;
-        tagCompound.putInt("data", m);
-        tagCompound.putInt("col", this.col);
-        tagCompound.putInt("maxcol", this.maxcol);
-        tagCompound.putInt("data1", this.oldMineral ? 0 : 1);
+        packed = (packed << 11) + x;
+        packed = (packed << 11) + z;
 
-        return tagCompound;
+        tag.putInt("data", packed);
+        tag.putInt("col", this.col);
+        tag.putInt("maxcol", this.maxcol);
+        tag.putInt("data1", this.oldMineral ? 0 : 1);
+        tag.putInt("size", this.size.getId());
+        tag.putInt("field", this.fieldKey);
+        tag.putInt("chunkX", chunk.x);
+        tag.putInt("chunkZ", chunk.z);
+        tag.putInt("veinGenVersion", this.generationVersion);
+        return tag;
     }
 
     @Override
-    public boolean equals(final Object o) {
+    public boolean equals(Object o) {
         if (this == o) {
             return true;
         }
@@ -230,18 +349,15 @@ public class VeinBase implements Vein {
         }
         VeinBase vein = (VeinBase) o;
         return vein.chunk.equals(this.chunk);
-
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(chunk, find, type, meta, col, maxcol);
+        return Objects.hash(chunk);
     }
 
     @Override
     public boolean get() {
         return this.find;
     }
-
-
 }

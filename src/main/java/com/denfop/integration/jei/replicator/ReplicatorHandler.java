@@ -1,6 +1,5 @@
 package com.denfop.integration.jei.replicator;
 
-
 import com.denfop.integration.jei.JeiIngredientHelper;
 import com.denfop.integration.jei.IJeiVariantRecipe;
 import com.denfop.api.Recipes;
@@ -11,13 +10,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class ReplicatorHandler implements IJeiVariantRecipe {
-
     private static final List<ReplicatorHandler> recipes = new ArrayList<>();
     private List<List<ItemStack>> inputVariants = new java.util.ArrayList<>();
 
     private final ItemStack input2;
     private final double input;
-
 
     public ReplicatorHandler(
             double input, ItemStack input2
@@ -56,19 +53,12 @@ public class ReplicatorHandler implements IJeiVariantRecipe {
 
     public static void initRecipes() {
         for (BaseMachineRecipe container : Recipes.recipes.getRecipeList("replicator")) {
-
-
             JeiIngredientHelper.attachInputVariants(addRecipe(
                     container.getOutput().metadata.getDouble("matter") * 1000,
                     container.input.getInputs().get(0).getInputs().get(0)
             ), container);
-
-
         }
-
-
     }
-
 
     public double getMatter() {
         return input;
@@ -77,8 +67,6 @@ public class ReplicatorHandler implements IJeiVariantRecipe {
     public ItemStack getOutput() {
         return input2;
     }
-
-
 
     @Override
     public void setInputVariants(final List<List<ItemStack>> inputVariants) {

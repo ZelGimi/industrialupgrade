@@ -11,7 +11,6 @@ import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 
 public class SpaceCavityFeature extends Feature<SpaceBodyFeatureConfig> {
-
     public SpaceCavityFeature(final Codec<SpaceBodyFeatureConfig> codec) {
         super(codec);
     }

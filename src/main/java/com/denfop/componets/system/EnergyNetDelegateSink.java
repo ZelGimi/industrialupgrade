@@ -8,21 +8,16 @@ import java.util.LinkedList;
 import java.util.List;
 
 public class EnergyNetDelegateSink extends EnergyNetDelegate implements Sink {
-
-
     List<Source> systemTicks = new LinkedList<>();
-
 
     public EnergyNetDelegateSink(ComponentBaseEnergy baseEnergy) {
         super(baseEnergy);
     }
 
-
     @Override
     public List<Source> getEnergyTickList() {
         return systemTicks;
     }
-
 
     public double getDemanded() {
         return !this.receivingDisabled && this.buffer.storage < this.buffer.capacity
@@ -30,9 +25,11 @@ public class EnergyNetDelegateSink extends EnergyNetDelegate implements Sink {
                 : 0.0D;
     }
 
-
     public void receivedEnergy(double amount) {
-        this.buffer.storage = this.buffer.storage + amount;
+        if (baseEnergy != null)
+            baseEnergy.addEnergy(amount);
+        else
+            this.buffer.storage = this.buffer.storage + amount;
     }
 
     @Override
@@ -69,6 +66,4 @@ public class EnergyNetDelegateSink extends EnergyNetDelegate implements Sink {
     public boolean isSink() {
         return true;
     }
-
-
 }

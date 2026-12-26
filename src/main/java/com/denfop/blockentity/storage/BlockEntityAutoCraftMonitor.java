@@ -46,7 +46,6 @@ import java.util.List;
 import java.util.Map;
 
 public class BlockEntityAutoCraftMonitor extends BlockEntityInventory implements IMonitor, IUpdatableTileEvent {
-
     private final ComponentBaseEnergy energy;
     public int processorId = -1;
     public int index = -1;
@@ -57,7 +56,6 @@ public class BlockEntityAutoCraftMonitor extends BlockEntityInventory implements
     public BlockEntityAutoCraftMonitor(BlockPos pos, BlockState state) {
         super(BlockStorageSystemEntity.autocraft_monitor, pos, state);
         this.energy = this.addComponent(ComponentStorageEnergy.asBasicSink(EnergyType.STORAGE, this, 0));
-
     }
 
     public MultiBlockEntity getTeBlock() {
@@ -68,7 +66,8 @@ public class BlockEntityAutoCraftMonitor extends BlockEntityInventory implements
         return IUItem.storageSystem.getBlock(getTeBlock());
     }
     @Override
-    public @NotNull <T> LazyOptional<T> getCapability(@NotNull Capability<T> cap, @Nullable Direction facing) {
+    public @NotNull
+    <T> LazyOptional<T> getCapability(@NotNull Capability<T> cap, @Nullable Direction facing) {
         if (ForgeCapabilities.ITEM_HANDLER == cap)
             return LazyOptional.empty();
         return super.getCapability(cap, facing);
@@ -96,7 +95,7 @@ public class BlockEntityAutoCraftMonitor extends BlockEntityInventory implements
                 }
 
                 CompoundTag rootTag = (CompoundTag) DecoderHandler.decode(customPacketBuffer);
-                ListTag processorList = rootTag.getList("list", 10); // 10 = CompoundTag
+                ListTag processorList = rootTag.getList("list", 10);
 
                 for (Tag processorTagRaw : processorList) {
                     if (!(processorTagRaw instanceof CompoundTag processorTag)) {
@@ -115,7 +114,6 @@ public class BlockEntityAutoCraftMonitor extends BlockEntityInventory implements
 
                     this.craftOutputs.put(processorId, outputs);
                 }
-
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
@@ -206,7 +204,6 @@ public class BlockEntityAutoCraftMonitor extends BlockEntityInventory implements
     public CompoundTag writeToNBT(CompoundTag nbt) {
         nbt = super.writeToNBT(nbt);
         return nbt;
-
     }
 
     public Processor getProcessor() {
@@ -216,17 +213,16 @@ public class BlockEntityAutoCraftMonitor extends BlockEntityInventory implements
     @Override
     public void readFromNBT(CompoundTag nbtTagCompound) {
         super.readFromNBT(nbtTagCompound);
-
     }
 
     @Override
     public ContainerAutoCraftMonitor getGuiContainer(Player var1) {
-
         return new ContainerAutoCraftMonitor(this, var1);
     }
 
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player entityPlayer, ContainerMenuBase<? extends CustomWorldContainer> isAdmin) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player entityPlayer,
+            ContainerMenuBase<? extends CustomWorldContainer> isAdmin) {
         return new ScreenAutoCraftMonitor(getGuiContainer(entityPlayer));
     }
     @Override
@@ -239,7 +235,7 @@ public class BlockEntityAutoCraftMonitor extends BlockEntityInventory implements
         tooltip.add("§8" + Localization.translate("iu.storage_system.tooltip.title"));
         tooltip.add("§7" + Localization.translate("iu.storage_system.tooltip.consumption") + ": §b" +
                 formatStorageSystemPower(this.getRequiredPower()) + " §7" +
-                Localization.translate("iu.storage_system.tooltip.energy_per_tick"));
+                Localization.translate("iu.storage_system.tooltip.unit"));
         tooltip.add("§8" + Localization.translate("iu.storage_system.tooltip.description"));
     }
 
@@ -249,9 +245,6 @@ public class BlockEntityAutoCraftMonitor extends BlockEntityInventory implements
         }
         return Double.toString(value);
     }
-
-
-
 
     @Override
     public double getRequiredPower() {
@@ -267,13 +260,11 @@ public class BlockEntityAutoCraftMonitor extends BlockEntityInventory implements
             this.network = null;
     }
 
-
     public void cancelAutoCraft(int idAutoCraft) {
         if (hasSystem && this.getProcessor() != null) {
             getProcessor().cancelAutoCraft(idAutoCraft);
         }
     }
-
 
     public void removeCraft(Integer b) {
         if (hasSystem && this.getProcessor() != null) {
@@ -285,7 +276,6 @@ public class BlockEntityAutoCraftMonitor extends BlockEntityInventory implements
         if (hasSystem && this.getProcessor() != null) {
             getProcessor().removeNetworkCraft(b);
         }
-
     }
 
     @Override
@@ -294,7 +284,7 @@ public class BlockEntityAutoCraftMonitor extends BlockEntityInventory implements
             if (var2 < 8)
                 this.index = (int) var2;
             else
-                this.processorId = (int) (var2 - 8);
+                this.processorId = (int)(var2 - 8);
         else {
             cancelAutoCraft((int) Math.abs(var2) - 1);
         }

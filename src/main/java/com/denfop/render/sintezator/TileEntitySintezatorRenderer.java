@@ -22,7 +22,6 @@ import java.util.List;
 import java.util.Map;
 
 public class TileEntitySintezatorRenderer implements BlockEntityRenderer<BlockEntitySintezator> {
-
     private final BlockRenderDispatcher blockRenderer;
     private final Map<BlockState, BakedModel> modelCache = new HashMap<>();
 
@@ -31,7 +30,8 @@ public class TileEntitySintezatorRenderer implements BlockEntityRenderer<BlockEn
     }
 
     @Override
-    public void render(BlockEntitySintezator tile, float partialTicks, PoseStack poseStack, MultiBufferSource bufferSource, int combinedLight, int combinedOverlay) {
+    public void render(BlockEntitySintezator tile, float partialTicks, PoseStack poseStack, MultiBufferSource bufferSource,
+            int combinedLight, int combinedOverlay) {
         poseStack.pushPose();
 
         for (int i = 0; i < 9; i++) {
@@ -46,9 +46,11 @@ public class TileEntitySintezatorRenderer implements BlockEntityRenderer<BlockEn
 
                 BakedModel model = modelCache.computeIfAbsent(state, blockRenderer::getBlockModel);
                 for (Direction direction : Direction.values()) {
-                    renderQuads(poseStack, bufferSource, model.getQuads(state, direction, tile.getLevel().getRandom()), combinedLight, combinedOverlay);
+                    renderQuads(poseStack, bufferSource, model.getQuads(state, direction, tile.getLevel().getRandom()),
+                            combinedLight, combinedOverlay);
                 }
-                renderQuads(poseStack, bufferSource, model.getQuads(state, null, tile.getLevel().getRandom()), combinedLight, combinedOverlay);
+                renderQuads(poseStack, bufferSource, model.getQuads(state, null, tile.getLevel().getRandom()),
+                        combinedLight, combinedOverlay);
 
                 poseStack.popPose();
             }
@@ -57,7 +59,8 @@ public class TileEntitySintezatorRenderer implements BlockEntityRenderer<BlockEn
         poseStack.popPose();
     }
 
-    private void renderQuads(PoseStack poseStack, MultiBufferSource bufferSource, List<BakedQuad> quads, int combinedLight, int combinedOverlay) {
+    private void renderQuads(PoseStack poseStack, MultiBufferSource bufferSource, List<BakedQuad> quads, int combinedLight,
+            int combinedOverlay) {
         var buffer = bufferSource.getBuffer(RenderType.solid());
         var pose = poseStack.last();
         for (BakedQuad quad : quads) {

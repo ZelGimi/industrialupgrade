@@ -1,0 +1,57 @@
+{
+  "bee_combine": false,
+  "biome_groups": [
+    "biome"
+  ],
+  "chance": 4,
+  "combine": true,
+  "drops": [
+    {
+      "count": 1,
+      "item": "minecraft:blaze_powder"
+    }
+  ],
+  "growth_speed": 1.0,
+  "growth_ticks": 4800,
+  "ignore_soil": false,
+  "incompatible": [],
+  "light": 10,
+  "name": "blaze_storm",
+  "night": false,
+  "parents": [
+    "industrialupgrade:nether_wart",
+    "industrialupgrade:germanite_wonders",
+    "industrialupgrade:wheat",
+    "industrialupgrade:red_fury"
+  ],
+  "pest_resistance": 65,
+  "planting_items": [],
+  "render": 1,
+  "seed_count": 1,
+  "soil": "soulsand",
+  "stage_count": 4,
+  "stages": [
+    {
+      "model": 1,
+      "texture": "industrialupgrade:blocks/crop/blaze_storm_0"
+    },
+    {
+      "model": 1,
+      "texture": "industrialupgrade:blocks/crop/blaze_storm_1"
+    },
+    {
+      "model": 1,
+      "texture": "industrialupgrade:blocks/crop/blaze_storm_2"
+    },
+    {
+      "model": 1,
+      "texture": "industrialupgrade:blocks/crop/blaze_storm_3"
+    }
+  ],
+  "sun": true,
+  "texture_base": "industrialupgrade:blocks/crop/blaze_storm",
+  "water_requirement": 1,
+  "weather_resistance": 0,
+  "weed_chance": 50,
+  "yield": 1
+}

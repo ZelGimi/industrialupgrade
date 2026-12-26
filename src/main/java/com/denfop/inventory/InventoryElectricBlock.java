@@ -15,7 +15,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class InventoryElectricBlock extends Inventory {
-
     private final int type;
 
     public InventoryElectricBlock(BlockEntityInventory base, int oldStartIndex1, int count) {
@@ -24,11 +23,13 @@ public class InventoryElectricBlock extends Inventory {
         this.setStackSizeLimit(1);
     }
 
-
     public boolean canPlaceItem(final int index, ItemStack itemStack) {
         if (type == 3) {
-            return ((itemStack.getItem() instanceof ItemAdditionModule && IUItem.module7.getMeta((ItemAdditionModule) itemStack.getItem()) > 4)
-                    || (itemStack.getItem() instanceof ItemBaseModules && EnumModule.getFromID(IUItem.basemodules.getMeta((ItemBaseModules) itemStack.getItem())) != null && EnumModule.getFromID(IUItem.basemodules.getMeta((ItemBaseModules) itemStack.getItem())) ==
+            return ((itemStack.getItem() instanceof ItemAdditionModule && IUItem.module7.getMeta((ItemAdditionModule) itemStack
+                    .getItem()) > 4)
+                    || (itemStack.getItem() instanceof ItemBaseModules && EnumModule.getFromID(IUItem.basemodules.getMeta((ItemBaseModules) itemStack
+                    .getItem())) != null && EnumModule.getFromID(IUItem.basemodules.getMeta((ItemBaseModules) itemStack
+                    .getItem())) ==
                     EnumModule.OUTPUT));
         }
         return false;
@@ -39,7 +40,6 @@ public class InventoryElectricBlock extends Inventory {
         return tile.movementcharge || tile.movementchargeitem;
     }
 
-
     public List<Boolean> getstats() {
         List<Boolean> list = new ArrayList<>();
         List<Boolean> list1 = new ArrayList<>();
@@ -49,8 +49,6 @@ public class InventoryElectricBlock extends Inventory {
             return list1;
         }
         for (int i = 0; i < this.size(); i++) {
-
-
             ItemStack stack = this.get(i);
             if (stack.getItem() instanceof ItemAdditionModule<?>) {
                 int meta = IUItem.module7.getMeta((ItemAdditionModule) stack.getItem());
@@ -68,8 +66,6 @@ public class InventoryElectricBlock extends Inventory {
                 list.add(false);
                 list.add(false);
             }
-
-
         }
         list1.add(gettrue(list.get(0), list.get(2)));
         list1.add(gettrue(list.get(1), list.get(3)));
@@ -80,7 +76,6 @@ public class InventoryElectricBlock extends Inventory {
     public boolean gettrue(boolean o, boolean j) {
         return (o || j);
     }
-
 
     @Override
     public ItemStack set(final int index, final ItemStack content) {
@@ -103,8 +98,8 @@ public class InventoryElectricBlock extends Inventory {
 
         tile.wirelessComponent.removeAll();
         for (int i = 0; i < this.size(); i++) {
-            if (!this.get(i).isEmpty() && this.get(i).getItem() instanceof ItemAdditionModule && IUItem.module7.getMeta((ItemAdditionModule) this.get(i).getItem()) == 10) {
-
+            if (!this.get(i).isEmpty() && this.get(i).getItem() instanceof ItemAdditionModule && IUItem.module7.getMeta((ItemAdditionModule) this
+                    .get(i).getItem()) == 10) {
                 int x;
                 int y;
                 int z;
@@ -119,10 +114,7 @@ public class InventoryElectricBlock extends Inventory {
                     tile.wirelessComponent.addConnect(pos);
                 }
             }
-
-
         }
-
     }
 
     public double output_plus(double l) {
@@ -132,11 +124,11 @@ public class InventoryElectricBlock extends Inventory {
                 continue;
             }
             ItemStack stack = this.get(i);
-            if (stack.getItem() instanceof ItemBaseModules && EnumModule.getFromID(IUItem.basemodules.getMeta((ItemBaseModules) stack.getItem())) != null) {
+            if (stack.getItem() instanceof ItemBaseModules && EnumModule.getFromID(IUItem.basemodules.getMeta((ItemBaseModules) stack
+                    .getItem())) != null) {
                 output += l * EnumModule.getFromID(IUItem.basemodules.getMeta((ItemBaseModules) stack.getItem())).percent;
             }
         }
         return output;
     }
-
 }

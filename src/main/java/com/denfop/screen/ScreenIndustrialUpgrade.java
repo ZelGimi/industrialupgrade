@@ -46,17 +46,18 @@ import java.util.Queue;
 import java.util.*;
 
 public abstract class ScreenIndustrialUpgrade<T extends ContainerMenuBase<? extends CustomWorldContainer>> extends AbstractContainerScreen<T> implements MenuAccess<T> {
-
     public final T container;
     protected final List<ScreenWidget> elements;
     private final Queue<Tooltip> queuedTooltips;
+    private final List<ItemStack> upgradeTooltipItems = new ArrayList<>();
+    private String upgradeTooltipTitle;
+    private int upgradeTooltipX, upgradeTooltipY;
     public int guiLeft;
     public int guiTop;
 
     public ScreenIndustrialUpgrade(T container) {
         this(container, 176, 166);
     }
-
 
     public ScreenIndustrialUpgrade(T container, int ySize) {
         this(container, 176, ySize);
@@ -69,7 +70,6 @@ public abstract class ScreenIndustrialUpgrade<T extends ContainerMenuBase<? exte
         this.elements = new ArrayList();
         this.imageHeight = n2;
         this.imageWidth = n;
-
     }
 
     private static List<ItemStack> getCompatibleUpgrades(BlockEntityUpgrade block) {
@@ -113,7 +113,6 @@ public abstract class ScreenIndustrialUpgrade<T extends ContainerMenuBase<? exte
     }
 
     public void changeParams() {
-
     }
 
     public float adjustTextScale(String text, int canvasWidth, int canvasHeight, float scale, float scaleStep) {
@@ -124,12 +123,14 @@ public abstract class ScreenIndustrialUpgrade<T extends ContainerMenuBase<? exte
         boolean prevScaleIncrease = false;
 
         while (true) {
-            if (newScale < min) min = newScale;
-            if (newScale > max) max = newScale;
+            if (newScale < min)
+                min = newScale;
+            if (newScale > max)
+                max = newScale;
 
             List<String> lines = splitTextToLines(text, canvasWidth, newScale);
 
-            int totalTextHeight = (int) (lines.size() * font.lineHeight * newScale);
+            int totalTextHeight = (int)(lines.size() * font.lineHeight * newScale);
 
             if (isTextTooLarge(lines, canvasWidth, canvasHeight, newScale)) {
                 newScale *= 1 - scaleStep;
@@ -154,11 +155,12 @@ public abstract class ScreenIndustrialUpgrade<T extends ContainerMenuBase<? exte
     }
 
     public boolean isTextTooLarge(List<String> lines, int canvasWidth, int canvasHeight, float scale) {
-        int totalHeight = (int) (lines.size() * font.lineHeight * scale);
+        int totalHeight = (int)(lines.size() * font.lineHeight * scale);
 
         for (String line : lines) {
-            int lineWidth = (int) (font.width(line) * scale);
-            if (lineWidth > canvasWidth) return true;
+            int lineWidth = (int)(font.width(line) * scale);
+            if (lineWidth > canvasWidth)
+                return true;
         }
 
         return totalHeight > canvasHeight;
@@ -201,15 +203,14 @@ public abstract class ScreenIndustrialUpgrade<T extends ContainerMenuBase<? exte
         return true;
     }
 
-    public void drawTextInCanvasWithScissor(PoseStack poseStack, String text, int canvasX, int canvasY, int canvasWidth, int canvasHeight, int scale) {
-        int maxWidth = (int) (canvasWidth / 1);
-        int lineHeight = (int) (10 * 1);
+    public void drawTextInCanvasWithScissor(PoseStack poseStack, String text, int canvasX, int canvasY, int canvasWidth,
+            int canvasHeight, int scale) {
+        int maxWidth = (int)(canvasWidth / 1);
+        int lineHeight = (int)(10 * 1);
         int x = canvasX;
         int y = canvasY;
 
-
         List<String> lines = splitTextToLines(text, maxWidth, 1);
-
 
         for (int i = scale - 1; i < lines.size(); i++) {
             String line = lines.get(i);
@@ -218,23 +219,25 @@ public abstract class ScreenIndustrialUpgrade<T extends ContainerMenuBase<? exte
             }
             poseStack.pushPose();
             poseStack.scale(1, 1, 1);
-            drawString(poseStack, line, (int) (x / 1), (int) (y / 1), 0xFFFFFF);
+            drawString(poseStack, line,(int)(x / 1),(int)(y / 1), 0xFFFFFF);
             poseStack.popPose();
 
             y += lineHeight;
         }
     }
 
-    public void drawTextInCanvas(PoseStack poseStack, String text, int canvasX, int canvasY, int canvasWidth, int canvasHeight, float scale) {
-        int maxWidth = (int) (canvasWidth / scale);
-        int lineHeight = (int) (font.lineHeight * scale);
+    public void drawTextInCanvas(PoseStack poseStack, String text, int canvasX, int canvasY, int canvasWidth,
+            int canvasHeight, float scale) {
+        int maxWidth = (int)(canvasWidth / scale);
+        int lineHeight = (int)(font.lineHeight * scale);
         int x = canvasX;
         int y = canvasY;
 
         List<String> lines = wrapTextWithNewlines(text, maxWidth);
 
         for (String line : lines) {
-            if (y + lineHeight > canvasY + canvasHeight) break;
+            if (y + lineHeight > canvasY + canvasHeight)
+                break;
 
             poseStack.pushPose();
             poseStack.scale(scale, scale, scale);
@@ -245,16 +248,18 @@ public abstract class ScreenIndustrialUpgrade<T extends ContainerMenuBase<? exte
         }
     }
 
-    public void drawTextInCanvas(PoseStack poseStack, String text, int canvasX, int canvasY, int canvasWidth, int canvasHeight, float scale, int color) {
-        int maxWidth = (int) (canvasWidth / scale);
-        int lineHeight = (int) (font.lineHeight * scale);
+    public void drawTextInCanvas(PoseStack poseStack, String text, int canvasX, int canvasY, int canvasWidth,
+            int canvasHeight, float scale, int color) {
+        int maxWidth = (int)(canvasWidth / scale);
+        int lineHeight = (int)(font.lineHeight * scale);
         int x = canvasX;
         int y = canvasY;
 
         List<String> lines = wrapTextWithNewlines(text, maxWidth);
 
         for (String line : lines) {
-            if (y + lineHeight > canvasY + canvasHeight) break;
+            if (y + lineHeight > canvasY + canvasHeight)
+                break;
 
             poseStack.pushPose();
             poseStack.scale(scale, scale, scale);
@@ -275,7 +280,7 @@ public abstract class ScreenIndustrialUpgrade<T extends ContainerMenuBase<? exte
 
             for (String word : words) {
                 String testLine = currentLine.length() == 0 ? word : currentLine + " " + word;
-                int lineWidth = (int) (font.width(testLine) * scale);
+                int lineWidth = (int)(font.width(testLine) * scale);
 
                 if (lineWidth > canvasWidth) {
                     lines.add(currentLine.toString());
@@ -319,10 +324,13 @@ public abstract class ScreenIndustrialUpgrade<T extends ContainerMenuBase<? exte
         RenderSystem.applyModelViewMatrix();
         this.setBlitOffset(200);
         this.itemRenderer.blitOffset = 200.0F;
-        var font = net.minecraftforge.client.extensions.common.IClientItemExtensions.of(p_97783_).getFont(p_97783_, net.minecraftforge.client.extensions.common.IClientItemExtensions.FontContext.ITEM_COUNT);
-        if (font == null) font = this.font;
+        var font = net.minecraftforge.client.extensions.common.IClientItemExtensions.of(p_97783_).getFont(p_97783_,
+                net.minecraftforge.client.extensions.common.IClientItemExtensions.FontContext.ITEM_COUNT);
+        if (font == null)
+            font = this.font;
         this.itemRenderer.renderAndDecorateItem(p_97783_, p_97784_, p_97785_);
-        this.itemRenderer.renderGuiItemDecorations(font, p_97783_, p_97784_, p_97785_ - (this.draggingItem.isEmpty() ? 0 : 8), p_97786_);
+        this.itemRenderer.renderGuiItemDecorations(font, p_97783_, p_97784_, p_97785_ - (this.draggingItem.isEmpty()
+                ? 0 : 8), p_97786_);
         this.setBlitOffset(0);
         this.itemRenderer.blitOffset = 0.0F;
     }
@@ -333,15 +341,18 @@ public abstract class ScreenIndustrialUpgrade<T extends ContainerMenuBase<? exte
         this.renderBackground(graphics);
         int i = this.leftPos;
         int j = this.topPos;
+        if (this instanceof ScreenMain<?> screenMain)
+            screenMain.drawMachineRecipeBook(graphics, mouseX, mouseY);
         this.renderBg(graphics, partialTick, mouseX, mouseY);
-        net.minecraftforge.common.MinecraftForge.EVENT_BUS.post(new net.minecraftforge.client.event.ContainerScreenEvent.Render.Background(this, graphics, mouseX, mouseY));
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.post(new net.minecraftforge.client.event.ContainerScreenEvent
+                .Render.Background(this, graphics, mouseX, mouseY));
         RenderSystem.disableDepthTest();
         for (Widget widget : this.renderables) {
             widget.render(graphics, mouseX, mouseY, partialTick);
         }
         PoseStack posestack = RenderSystem.getModelViewStack();
         posestack.pushPose();
-        posestack.translate((double) i, (double) j, 0.0D);
+        posestack.translate((double) i,(double) j, 0.0D);
         RenderSystem.applyModelViewMatrix();
         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
         this.hoveredSlot = null;
@@ -354,7 +365,7 @@ public abstract class ScreenIndustrialUpgrade<T extends ContainerMenuBase<? exte
                 this.renderSlot(graphics, slot);
             }
 
-            if (this.isHovering(slot, (double) mouseX, (double) mouseY) && slot.isActive()) {
+            if (this.isHovering(slot,(double) mouseX,(double) mouseY) && slot.isActive()) {
                 this.hoveredSlot = slot;
                 int l = slot.x;
                 int i1 = slot.y;
@@ -363,7 +374,8 @@ public abstract class ScreenIndustrialUpgrade<T extends ContainerMenuBase<? exte
         }
 
         this.renderLabels(graphics, mouseX, mouseY);
-        net.minecraftforge.common.MinecraftForge.EVENT_BUS.post(new net.minecraftforge.client.event.ContainerScreenEvent.Render.Foreground(this, graphics, mouseX, mouseY));
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.post(new net.minecraftforge.client.event.ContainerScreenEvent
+                .Render.Foreground(this, graphics, mouseX, mouseY));
         ItemStack itemstack = this.draggingItem.isEmpty() ? this.menu.getCarried() : this.draggingItem;
         if (!itemstack.isEmpty()) {
             int l1 = 8;
@@ -384,7 +396,7 @@ public abstract class ScreenIndustrialUpgrade<T extends ContainerMenuBase<? exte
         }
 
         if (!this.snapbackItem.isEmpty()) {
-            float f = (float) (Util.getMillis() - this.snapbackTime) / 100.0F;
+            float f = (float)(Util.getMillis() - this.snapbackTime) / 100.0F;
             if (f >= 1.0F) {
                 f = 1.0F;
                 this.snapbackItem = ItemStack.EMPTY;
@@ -392,9 +404,9 @@ public abstract class ScreenIndustrialUpgrade<T extends ContainerMenuBase<? exte
 
             int j2 = this.snapbackEnd.x - this.snapbackStartX;
             int k2 = this.snapbackEnd.y - this.snapbackStartY;
-            int j1 = this.snapbackStartX + (int) ((float) j2 * f);
-            int k1 = this.snapbackStartY + (int) ((float) k2 * f);
-            this.renderFloatingItem(this.snapbackItem, j1, k1, (String) null);
+            int j1 = this.snapbackStartX + (int)((float) j2 * f);
+            int k1 = this.snapbackStartY + (int)((float) k2 * f);
+            this.renderFloatingItem(this.snapbackItem, j1, k1,(String) null);
         }
 
         posestack.popPose();
@@ -403,6 +415,8 @@ public abstract class ScreenIndustrialUpgrade<T extends ContainerMenuBase<? exte
 
         this.renderTooltip(graphics, mouseX, mouseY);
         changeParams();
+        if (this instanceof ScreenMain<?> screenMain)
+            screenMain.drawMachineRecipeBookOverlays(graphics, mouseX, mouseY);
     }
 
     public void renderSlot(PoseStack p_97800_, Slot p_97801_) {
@@ -410,10 +424,12 @@ public abstract class ScreenIndustrialUpgrade<T extends ContainerMenuBase<? exte
         int j = p_97801_.y;
         ItemStack itemstack = p_97801_.getItem();
         boolean flag = false;
-        boolean flag1 = p_97801_ == ((AbstractContainerScreenAccessor) this).getClickedSlot() && !this.draggingItem.isEmpty() && !this.isSplittingStack;
+        boolean flag1 = p_97801_ == ((AbstractContainerScreenAccessor) this).getClickedSlot() && !this.draggingItem.isEmpty()
+                && !this.isSplittingStack;
         ItemStack itemstack1 = this.menu.getCarried();
         String s = null;
-        if (p_97801_ == ((AbstractContainerScreenAccessor) this).getClickedSlot() && !this.draggingItem.isEmpty() && this.isSplittingStack && !itemstack.isEmpty()) {
+        if (p_97801_ == ((AbstractContainerScreenAccessor) this).getClickedSlot() && !this.draggingItem.isEmpty()
+                && this.isSplittingStack && !itemstack.isEmpty()) {
             itemstack = itemstack.copy();
             itemstack.setCount(itemstack.getCount() / 2);
         } else if (this.isQuickCrafting && this.quickCraftSlots.contains(p_97801_) && !itemstack1.isEmpty()) {
@@ -424,7 +440,8 @@ public abstract class ScreenIndustrialUpgrade<T extends ContainerMenuBase<? exte
             if (AbstractContainerMenu.canItemQuickReplace(p_97801_, itemstack1, true) && this.menu.canDragTo(p_97801_)) {
                 itemstack = itemstack1.copy();
                 flag = true;
-                AbstractContainerMenu.getQuickCraftSlotCount(this.quickCraftSlots, ((AbstractContainerScreenAccessor) this).getQuickCraftingType(), itemstack, p_97801_.getItem().isEmpty() ? 0 : p_97801_.getItem().getCount());
+                AbstractContainerMenu.getQuickCraftSlotCount(this.quickCraftSlots,((AbstractContainerScreenAccessor) this)
+                        .getQuickCraftingType(), itemstack, p_97801_.getItem().isEmpty() ? 0 : p_97801_.getItem().getCount());
                 int k = Math.min(itemstack.getMaxStackSize(), p_97801_.getMaxStackSize(itemstack));
                 if (itemstack.getCount() > k) {
                     s = ChatFormatting.YELLOW.toString() + k;
@@ -454,7 +471,8 @@ public abstract class ScreenIndustrialUpgrade<T extends ContainerMenuBase<? exte
             }
 
             RenderSystem.enableDepthTest();
-            this.itemRenderer.renderAndDecorateItem(this.minecraft.player, itemstack, i, j, p_97801_.x + p_97801_.y * this.imageWidth);
+            this.itemRenderer.renderAndDecorateItem(this.minecraft.player, itemstack, i, j, p_97801_.x + p_97801_.y * this
+                    .imageWidth);
             this.itemRenderer.renderGuiItemDecorations(this.font, itemstack, i, j, s);
         }
 
@@ -474,7 +492,8 @@ public abstract class ScreenIndustrialUpgrade<T extends ContainerMenuBase<? exte
                     ItemStack itemstack1 = itemstack.copy();
                     ItemStack itemstack2 = slot.getItem();
                     int i = itemstack2.isEmpty() ? 0 : itemstack2.getCount();
-                    AbstractContainerMenu.getQuickCraftSlotCount(this.quickCraftSlots, ((AbstractContainerScreenAccessor) this).getQuickCraftingType(), itemstack1, i);
+                    AbstractContainerMenu.getQuickCraftSlotCount(this.quickCraftSlots,((AbstractContainerScreenAccessor) this)
+                            .getQuickCraftingType(), itemstack1, i);
                     int j = Math.min(itemstack1.getMaxStackSize(), slot.getMaxStackSize(itemstack1));
                     if (itemstack1.getCount() > j) {
                         itemstack1.setCount(j);
@@ -482,11 +501,9 @@ public abstract class ScreenIndustrialUpgrade<T extends ContainerMenuBase<? exte
 
                     this.quickCraftingRemainder -= itemstack1.getCount() - i;
                 }
-
             }
         }
     }
-
 
     protected void renderBg(@NotNull PoseStack graphics, float partialTick, int mouseX, int mouseY) {
         this.drawBackgroundAndTitle(graphics, partialTick, mouseX - this.leftPos, mouseY - this.topPos);
@@ -496,7 +513,6 @@ public abstract class ScreenIndustrialUpgrade<T extends ContainerMenuBase<? exte
                 guiElement.drawBackground(graphics, this.guiLeft, this.guiTop);
             }
         }
-
     }
 
     public void drawItemStack(int x, int y, ItemStack stack) {
@@ -531,46 +547,34 @@ public abstract class ScreenIndustrialUpgrade<T extends ContainerMenuBase<? exte
                 guiElement.drawForeground(graphics, mouseX, mouseY);
             }
         }
-
     }
 
     private void handleUpgradeTooltip(int n, int n2) {
-        if (n >= 0 && n <= 12 && n2 >= 0 && n2 <= 12) {
-            ArrayList<String> arrayList = new ArrayList();
-            arrayList.add(Localization.translate(Constants.ABBREVIATION + ".generic.text.upgrade"));
-
-            for (ItemStack itemStack : getCompatibleUpgrades((BlockEntityUpgrade) this.menu.base)) {
-                arrayList.add(com.denfop.utils.ModUtils.cleanComponentString(itemStack.getHoverName().getString()));
-            }
-
-            this.drawTooltip(n, n2, arrayList);
-        }
+        queueMachineUpgradeTooltip(n, n2);
     }
 
     public boolean mouseScrolled(double d, double d2, double d3) {
-        ScrollDirection scrollDirection = d3 != 0.0 ? (d3 < 0.0 ? ScrollDirection.down : ScrollDirection.up) : ScrollDirection.stopped;
-
+        ScrollDirection scrollDirection = d3 != 0.0 ? (d3 < 0.0 ? ScrollDirection.down : ScrollDirection.up)
+                : ScrollDirection.stopped;
 
         final List<Widget> listButton = this.renderables;
         for (Widget button : listButton) {
             if (button instanceof VerticalSliderListWidget) {
                 VerticalSliderListWidget slider = (VerticalSliderListWidget) button;
                 if (scrollDirection != ScrollDirection.stopped) {
-
-                    slider.handleMouseWheel(scrollDirection, (int) (d), (int) (d2));
+                    slider.handleMouseWheel(scrollDirection,(int)(d),(int)(d2));
                 }
             }
             if (button instanceof SliderWidget) {
                 SliderWidget slider = (SliderWidget) button;
                 if (scrollDirection != ScrollDirection.stopped) {
-
-                    slider.handleMouseWheel(scrollDirection, (int) (d), (int) (d2));
+                    slider.handleMouseWheel(scrollDirection,(int)(d),(int)(d2));
                 }
             }
             if (button instanceof VerticalSliderWidget) {
                 VerticalSliderWidget slider = (VerticalSliderWidget) button;
                 if (scrollDirection != ScrollDirection.stopped) {
-                    slider.handleMouseWheel(scrollDirection, (int) (d), (int) (d2));
+                    slider.handleMouseWheel(scrollDirection,(int)(d),(int)(d2));
                 }
             }
         }
@@ -595,7 +599,7 @@ public abstract class ScreenIndustrialUpgrade<T extends ContainerMenuBase<? exte
         for (ScreenWidget element : this.elements) {
             ScreenWidget guiElement = (ScreenWidget) element;
             if (guiElement.visible()) {
-                bl |= guiElement.onMouseClick((int) d, (int) d2, mouseButton);
+                bl |= guiElement.onMouseClick((int) d,(int) d2, mouseButton);
             }
         }
 
@@ -606,7 +610,7 @@ public abstract class ScreenIndustrialUpgrade<T extends ContainerMenuBase<? exte
         d += (double) this.leftPos;
         d2 += (double) this.topPos;
 
-        mouseClicked((int) d, (int) d2, n);
+        mouseClicked((int) d,(int) d2, n);
         return super.mouseClicked(d, d2, n);
     }
 
@@ -620,12 +624,13 @@ public abstract class ScreenIndustrialUpgrade<T extends ContainerMenuBase<? exte
         return super.mouseDragged(d, d2, n, d3, d4);
     }
 
-
-    public void drawTexturedRect(PoseStack graphics, double x, double y, double width, double height, double texX, double texY) {
+    public void drawTexturedRect(PoseStack graphics, double x, double y, double width, double height, double texX,
+            double texY) {
         this.drawTexturedRect(graphics, x, y, width, height, texX, texY, false);
     }
 
-    public void drawTexturedRect(PoseStack graphics, double x, double y, double width, double height, double texX, double texY, boolean mirrorX) {
+    public void drawTexturedRect(PoseStack graphics, double x, double y, double width, double height, double texX,
+            double texY, boolean mirrorX) {
         this.drawTexturedRect(graphics,
                 x,
                 y,
@@ -640,43 +645,40 @@ public abstract class ScreenIndustrialUpgrade<T extends ContainerMenuBase<? exte
     }
 
     public void drawTexturedRect(PoseStack graphics, double x,
-                                 double y,
-                                 double width,
-                                 double height,
-                                 double uS,
-                                 double vS,
-                                 double uE,
-                                 double vE,
-                                 boolean mirrorX) {
-
+            double y,
+            double width,
+            double height,
+            double uS,
+            double vS,
+            double uE,
+            double vE,
+            boolean mirrorX) {
         x += this.guiLeft();
         y += this.guiTop();
         double xE = x + width;
         double yE = y + height;
-
 
         if (mirrorX) {
             double tmp = uS;
             uS = uE;
             uE = tmp;
         }
-        blit(graphics, (int) x, (int) y, (int) uS, (int) vS, (int) width, (int) height);
+        blit(graphics,(int) x,(int) y,(int) uS,(int) vS,(int) width,(int) height);
 
         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
         Tesselator tessellator = Tesselator.getInstance();
         BufferBuilder bufferBuilder = tessellator.getBuilder();
         Matrix4f matrix = graphics.last().pose();
         bufferBuilder.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX);
-        bufferBuilder.vertex(matrix, (float) x, (float) y, 0).uv((float) uS, (float) vS).endVertex();
-        bufferBuilder.vertex(matrix, (float) x, (float) yE, 0).uv((float) uS, (float) vE).endVertex();
-        bufferBuilder.vertex(matrix, (float) xE, (float) yE, 0).uv((float) uE, (float) vE).endVertex();
-        bufferBuilder.vertex(matrix, (float) xE, (float) y, 0).uv((float) uE, (float) vS).endVertex();
+        bufferBuilder.vertex(matrix,(float) x,(float) y, 0).uv((float) uS,(float) vS).endVertex();
+        bufferBuilder.vertex(matrix,(float) x,(float) yE, 0).uv((float) uS,(float) vE).endVertex();
+        bufferBuilder.vertex(matrix,(float) xE,(float) yE, 0).uv((float) uE,(float) vE).endVertex();
+        bufferBuilder.vertex(matrix,(float) xE,(float) y, 0).uv((float) uE,(float) vS).endVertex();
         tessellator.end();
-
-
     }
 
-    public void drawSprite(PoseStack graphics, double x, double y, double width, double height, TextureAtlasSprite sprite, int color, double textureSize, boolean wrapX, boolean wrapY) {
+    public void drawSprite(PoseStack graphics, double x, double y, double width, double height, TextureAtlasSprite sprite,
+            int color, double textureSize, boolean wrapX, boolean wrapY) {
         if (sprite == null) {
             sprite = ((TextureAtlas) Minecraft.getInstance().getTextureAtlas(InventoryMenu.BLOCK_ATLAS))
                     .getSprite(MissingTextureAtlasSprite.getLocation());
@@ -707,7 +709,7 @@ public abstract class ScreenIndustrialUpgrade<T extends ContainerMenuBase<? exte
         double remX = width % tileSize;
         double remY = height % tileSize;
 
-        for (double tileX = startX; tileX < startX + width; ) {
+        for (double tileX = startX; tileX < startX + width;) {
             double tileWidth = tileSize;
             double uStart = u0;
 
@@ -725,7 +727,7 @@ public abstract class ScreenIndustrialUpgrade<T extends ContainerMenuBase<? exte
             double tileXEnd = tileX + tileWidth;
             double uEnd = uStart + (tileXEnd - tileX) / tileSize * uSize;
 
-            for (double tileY = startY; tileY < startY + height; ) {
+            for (double tileY = startY; tileY < startY + height;) {
                 double tileHeight = tileSize;
                 double vStart = v0;
 
@@ -741,31 +743,28 @@ public abstract class ScreenIndustrialUpgrade<T extends ContainerMenuBase<? exte
                 double tileYEnd = tileY + tileHeight;
                 double vEnd = vStart + (tileYEnd - tileY) / tileSize * vSize;
 
-                buffer.vertex(matrix, (float) tileX, (float) tileY, 0.0F)
-                        .uv((float) uStart, (float) vStart)
+                buffer.vertex(matrix,(float) tileX,(float) tileY, 0.0F)
+                        .uv((float) uStart,(float) vStart)
                         .color(red, green, blue, alpha)
                         .endVertex();
-                buffer.vertex(matrix, (float) tileX, (float) tileYEnd, 0.0F)
-                        .uv((float) uStart, (float) vEnd)
+                buffer.vertex(matrix,(float) tileX,(float) tileYEnd, 0.0F)
+                        .uv((float) uStart,(float) vEnd)
                         .color(red, green, blue, alpha)
                         .endVertex();
-                buffer.vertex(matrix, (float) tileXEnd, (float) tileYEnd, 0.0F)
-                        .uv((float) uEnd, (float) vEnd)
+                buffer.vertex(matrix,(float) tileXEnd,(float) tileYEnd, 0.0F)
+                        .uv((float) uEnd,(float) vEnd)
                         .color(red, green, blue, alpha)
                         .endVertex();
-                buffer.vertex(matrix, (float) tileXEnd, (float) tileY, 0.0F)
-                        .uv((float) uEnd, (float) vStart)
+                buffer.vertex(matrix,(float) tileXEnd,(float) tileY, 0.0F)
+                        .uv((float) uEnd,(float) vStart)
                         .color(red, green, blue, alpha)
                         .endVertex();
-
 
                 tileY += tileHeight;
             }
 
-
             tileX += tileWidth;
         }
-
 
         BufferUploader.drawWithShader(buffer.end());
     }
@@ -779,7 +778,6 @@ public abstract class ScreenIndustrialUpgrade<T extends ContainerMenuBase<? exte
         int alpha = color >>> 24;
         boolean translucent = alpha != 255 && alpha != 0;
 
-
         Matrix4f matrix4f = poseStack.last().pose();
 
         int x2 = (x += this.leftPos) + width;
@@ -787,17 +785,14 @@ public abstract class ScreenIndustrialUpgrade<T extends ContainerMenuBase<? exte
 
         int z = 0;
 
-
         if (translucent) {
             RenderSystem.enableBlend();
         }
 
-
-        bufferBuilder.vertex(matrix4f, (float) x, (float) y, (float) z).color(color).endVertex();
-        bufferBuilder.vertex(matrix4f, (float) x, (float) y2, (float) z).color(color).endVertex();
-        bufferBuilder.vertex(matrix4f, (float) x2, (float) y2, (float) z).color(color).endVertex();
-        bufferBuilder.vertex(matrix4f, (float) x2, (float) y, (float) z).color(color).endVertex();
-
+        bufferBuilder.vertex(matrix4f,(float) x,(float) y,(float) z).color(color).endVertex();
+        bufferBuilder.vertex(matrix4f,(float) x,(float) y2,(float) z).color(color).endVertex();
+        bufferBuilder.vertex(matrix4f,(float) x2,(float) y2,(float) z).color(color).endVertex();
+        bufferBuilder.vertex(matrix4f,(float) x2,(float) y,(float) z).color(color).endVertex();
 
         if (translucent) {
             RenderSystem.disableBlend();
@@ -848,7 +843,8 @@ public abstract class ScreenIndustrialUpgrade<T extends ContainerMenuBase<? exte
         this.drawCenteredString(graphics, n, n2, string, n3, bl, true, true);
     }
 
-    public void drawCenteredString(PoseStack graphics, int n, int n2, String string, int n3, boolean bl, boolean bl2, boolean bl3) {
+    public void drawCenteredString(PoseStack graphics, int n, int n2, String string, int n3, boolean bl, boolean bl2,
+            boolean bl3) {
         if (bl2) {
             n -= this.getStringWidth(string) / 2;
         }
@@ -860,7 +856,8 @@ public abstract class ScreenIndustrialUpgrade<T extends ContainerMenuBase<? exte
         this.font.draw(graphics, string, this.getGuiLeft() + n, this.getGuiTop() + n2, n3);
     }
 
-    public void drawCenteredString(PoseStack graphics, int n, int n2, Component component, int n3, boolean bl, boolean bl2, boolean bl3) {
+    public void drawCenteredString(PoseStack graphics, int n, int n2, Component component, int n3, boolean bl,
+            boolean bl2, boolean bl3) {
         if (bl2) {
             n -= this.getStringWidth(component) / 2;
         }
@@ -889,7 +886,7 @@ public abstract class ScreenIndustrialUpgrade<T extends ContainerMenuBase<? exte
     }
 
     public void drawTooltip(PoseStack poseStack, int x, int y, ItemStack stack) {
-        assert !ModUtils.isEmpty(stack);
+        assert!ModUtils.isEmpty(stack);
         this.renderTooltip(poseStack, stack, x, y);
     }
 
@@ -898,7 +895,7 @@ public abstract class ScreenIndustrialUpgrade<T extends ContainerMenuBase<? exte
             return;
         }
         List<Component> tooltipComponents = new ArrayList<>();
-        tooltipComponents.add(stack.getDisplayName());
+        tooltipComponents.add(stack.getHoverName());
         strings.forEach(s -> tooltipComponents.add(Component.literal(s)));
         this.renderComponentTooltip(poseStack, tooltipComponents, x, y);
     }
@@ -917,27 +914,110 @@ public abstract class ScreenIndustrialUpgrade<T extends ContainerMenuBase<? exte
         this.queuedTooltips.add(new Tooltip(list, n, n2));
     }
 
+    protected void queueMachineUpgradeTooltip(int x, int y) {
+        if (x >= 3 && x < 13 && y >= 3 && y < 13 && this.menu.base instanceof BlockEntityUpgrade block) {
+            queueUpgradeTooltip(x, y, Localization.translate(Constants.ABBREVIATION + ".generic.text.upgrade"),
+                    getCompatibleUpgrades(block));
+        }
+    }
+
+    protected void queueSolarUpgradeTooltip(int x, int y) {
+        if (x >= 3 && x < 13 && y >= 3 && y < 13) {
+            queueMachineUpgradeTooltip(x, y);
+            queueUpgradeTooltip(x, y, Localization.translate("iu.solar_generator_info"), com.denfop.inventory.InventoryGenSunarrium
+                    .getSupportedSolarModules());
+        }
+    }
+
+    protected void queueUpgradeTooltip(int x, int y, String title, List<ItemStack> items) {
+        if (items.isEmpty())
+            return;
+        if (upgradeTooltipItems.isEmpty()) {
+            upgradeTooltipTitle = title;
+            upgradeTooltipX = x;
+            upgradeTooltipY = y;
+        }
+        for (ItemStack stack : items) {
+            if (!stack.isEmpty() && upgradeTooltipItems.stream().noneMatch(old -> old.getItem() == stack.getItem()))
+                upgradeTooltipItems.add(stack);
+        }
+    }
+
+    private String clipUpgradeText(String text, int maxWidth) {
+        if (font.width(text) <= maxWidth)
+            return text;
+        return font.plainSubstrByWidth(text, Math.max(1, maxWidth - font.width("..."))) + "...";
+    }
+
+    private void renderUpgradeTooltip(PoseStack graphics) {
+        if (upgradeTooltipItems.isEmpty())
+            return;
+        final int rowHeight = 19;
+        final int availableWidth = Math.max(40, width - 12);
+        int preferredWidth = 90;
+        for (ItemStack stack : upgradeTooltipItems)
+            preferredWidth = Math.max(preferredWidth, font.width(stack.getHoverName().getString()) + 25);
+        int maxRows = Math.max(1,(height - 42) / rowHeight);
+        int columns = Math.min(Math.max(1, availableWidth / Math.min(preferredWidth, availableWidth)), Math.max(1,
+                (upgradeTooltipItems.size() + maxRows - 1) / maxRows));
+
+        if (upgradeTooltipItems.size() > maxRows && availableWidth >= 180)
+            columns = Math.max(2, columns);
+        int columnWidth = Math.min(preferredWidth, Math.max(25,(availableWidth - 10) / columns));
+        int capacity = Math.max(1, columns * maxRows);
+        int pages = (upgradeTooltipItems.size() + capacity - 1) / capacity;
+        int page = (int)((Util.getMillis() / 3000L) % pages);
+        int start = page * capacity, visible = Math.min(capacity, upgradeTooltipItems.size() - start);
+        int rows = Math.max(1, Math.min(maxRows,(visible + columns - 1) / columns));
+        int w = Math.min(availableWidth, Math.max(Math.min(availableWidth, font.width(upgradeTooltipTitle)
+                + 10), columns * columnWidth + 10));
+        int h = 20 + rows * rowHeight + (pages > 1 ? 10 : 0);
+        int absoluteX = Math.max(5, Math.min(leftPos + upgradeTooltipX + 12, width - w - 5));
+        int absoluteY = Math.max(5, Math.min(topPos + upgradeTooltipY - 8, height - h - 5));
+        int x = absoluteX - leftPos, y = absoluteY - topPos;
+        graphics.pushPose();
+        graphics.translate(0, 0, 400);
+        fill(graphics, x - 1, y - 1, x + w + 1, y + h + 1, 0xFF502080);
+        fill(graphics, x, y, x + w, y + h, 0xF0100010);
+        font.drawShadow(graphics, clipUpgradeText(upgradeTooltipTitle, w - 10), x + 5, y + 5, 0xFFFFFF);
+        float oldOffset = itemRenderer.blitOffset;
+        try {
+            itemRenderer.blitOffset = 400;
+            for (int i = 0; i < visible; i++) {
+                ItemStack stack = upgradeTooltipItems.get(start + i);
+                int ix = x + 5 + (i / rows) * columnWidth, iy = y + 18 + (i % rows) * rowHeight;
+                itemRenderer.renderAndDecorateItem(stack, ix, iy);
+                font.drawShadow(graphics, clipUpgradeText(stack.getHoverName().getString(), columnWidth - 21),
+                        ix + 19, iy + 4, 0xFFFFFF);
+            }
+            if (pages > 1)
+                font.drawShadow(graphics,(page + 1) + "/" + pages, x + 5, y + h - 10, 0xAAAAAA);
+        } finally {
+            itemRenderer.blitOffset = oldOffset;
+            graphics.popPose();
+        }
+        upgradeTooltipItems.clear();
+    }
+
     protected void flushTooltips(PoseStack graphics) {
         List<Tooltip> tooltips = new ArrayList<>(this.queuedTooltips);
         List<Tooltip> tooltipsToRender = new ArrayList<>();
         List<Rectangle> usedAreas = new ArrayList<>();
 
-
         for (int i = tooltips.size() - 1; i >= 0; i--) {
             Tooltip tooltip = tooltips.get(i);
-
 
             int maxWidth = 0;
             for (FormattedText line : tooltip.text) {
                 int lineWidth = Minecraft.getInstance().font.width(line);
-                if (lineWidth > maxWidth) maxWidth = lineWidth;
+                if (lineWidth > maxWidth)
+                    maxWidth = lineWidth;
             }
 
             int tooltipWidth = maxWidth + 8;
             int tooltipHeight = tooltip.text.size() * 10 + 8;
 
             Rectangle tooltipArea = new Rectangle(tooltip.x, tooltip.y, tooltipWidth, tooltipHeight);
-
 
             boolean overlaps = false;
             for (Rectangle area : usedAreas) {
@@ -953,19 +1033,17 @@ public abstract class ScreenIndustrialUpgrade<T extends ContainerMenuBase<? exte
             }
         }
 
-
         Collections.reverse(tooltipsToRender);
         for (Tooltip tooltip : tooltipsToRender) {
             this.renderTooltip(graphics, tooltip.text, Optional.empty(), tooltip.x, tooltip.y);
         }
 
         this.queuedTooltips.clear();
+        renderUpgradeTooltip(graphics);
     }
-
 
     protected void addWidget(ScreenWidget guiElement) {
         this.elements.add(guiElement);
-
     }
 
     public final void bindTexture() {
@@ -977,7 +1055,6 @@ public abstract class ScreenIndustrialUpgrade<T extends ContainerMenuBase<? exte
     public void drawTexturedModalRect(PoseStack poseStack, int i, int i1, int i2, int i3, int i4, int i5) {
         blit(poseStack, i, i1, i2, i3, i4, i5);
     }
-
 
     private static class Tooltip {
         final int x;

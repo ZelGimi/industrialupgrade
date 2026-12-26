@@ -1,6 +1,11 @@
 package com.denfop.api.space.colonies;
 
+import com.denfop.IUItem;
 import com.denfop.api.space.IBody;
+import com.denfop.api.space.IPlanet;
+import com.denfop.api.space.ISatellite;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.Item;
 import com.denfop.api.space.SpaceNet;
 import com.denfop.api.space.colonies.api.IBuildingItem;
 import com.denfop.api.space.colonies.api.IColony;
@@ -25,7 +30,6 @@ import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 
 public class ColonyNet implements IColonyNet {
-
     Map<UUID, List<IColony>> fakePlayerListMap;
     List<IColony> colonyList;
     List<UUID> fakePlayerList;
@@ -45,87 +49,72 @@ public class ColonyNet implements IColonyNet {
         return this.fakePlayerListMap;
     }
 
-    @Override
-    public boolean canAddColony(final IBody body, final Player player) {
-        final Data data = SpaceNet.instance
-                .getFakeSpaceSystem()
-                .getDataFromUUID(player.getUUID())
-                .get(body);
-        if (data == null) {
-            return false;
-        }
-        final IColonyBuilding houses = hasItemInInventory(player, ColonyHouse.class, 3);
-        if (houses == null) {
-            return false;
-        }
-        if (((ColonyHouse) houses).getLevel() != EnumHousesLevel.LOW) {
-            return false;
-        }
-        final IColonyBuilding oxygen = hasItemInInventory(player, OxygenFactory.class, 1);
-        if (oxygen == null) {
-            return false;
-        }
-        final IColonyBuilding factory = hasItemInInventory(player, Factory.class, 2);
-        if (factory == null) {
-            return false;
-        }
-        if (((Factory) factory).getType() != EnumTypeFactory.LOW) {
-            return false;
-        }
-        final IColonyBuilding protection = hasItemInInventory(player, ProtectionBuilding.class, 1);
-        if (protection == null) {
-            return false;
-        }
-        if (((ProtectionBuilding) protection).getProtectionBuilding() != EnumProtectionLevel.LOW) {
-            return false;
-        }
-        final IColonyBuilding panel = hasItemInInventory(player, ColonyPanelFactory.class, 1);
-        if (panel == null) {
-            return false;
-        }
-        if (((ColonyPanelFactory) panel).getType() != EnumTypeSolarPanel.LOW) {
-            return false;
-        }
-        List<IColony> list = fakePlayerListMap.get(player.getUUID());
-        if (list == null) {
-            return true;
-        }
-        for (IColony colony : list) {
-            if (colony.matched(body)) {
-                return false;
-            }
-        }
-        return true;
+    private static final int[] STARTER_IDS = {4, 19, 0, 16, 13};
+    private static final int[] STARTER_COUNTS = {3, 1, 1, 1, 2};
+
+    public static boolean supportsColony(IBody body) {
+        return (body instanceof IPlanet planet && planet.canHaveColonies())
+                || (body instanceof ISatellite satellite && satellite.canHaveColonies());
     }
 
-    private IColonyBuilding hasItemInInventory(Player player, Class<?> colonyClass, int count) {
-        final NonNullList<ItemStack> mainInventory = player.getInventory().items;
-        for (ItemStack stack : mainInventory) {
-            if (stack.getItem() instanceof IBuildingItem && stack.getCount() >= count) {
-                IBuildingItem buildingItem = (IBuildingItem) stack.getItem();
-                final IColonyBuilding building = buildingItem.getBuilding(null, stack, true);
-                if (colonyClass.isInstance(building)) {
-                    return building;
-                }
+    private static int countStarter(Player player, Item item) {
+        int total = 0;
+        for (ItemStack stack : player.getInventory().items) {
+            if (!stack.isEmpty() && stack.is(item))
+                total += stack.getCount();
+        }
+        return total;
+    }
+
+    public static Component starterFailure(IBody body, Player player, double research) {
+        if (!supportsColony(body))
+            return Component.translatable("iu.space.colony.create.unsupported");
+        if (!Double.isFinite(research) || research < 100D)
+            return Component.translatable("iu.space.colony.create.research");
+        for (int i = 0; i < STARTER_IDS.length; i++) {
+            Item item = IUItem.colonial_building.getStack(STARTER_IDS[i]);
+            int available = countStarter(player, item);
+            if (available < STARTER_COUNTS[i]) {
+                return Component.translatable("iu.space.colony.create.missing", new ItemStack(item).getHoverName(),
+                        available, STARTER_COUNTS[i]);
             }
         }
         return null;
     }
 
-    private void consumeItemInInventory(Player player, Class<?> colonyClass, int count, Colony colony) {
-        final NonNullList<ItemStack> mainInventory = player.getInventory().items;
-        for (ItemStack stack : mainInventory) {
-            if (stack.getItem() instanceof IBuildingItem && stack.getCount() >= count) {
-                IBuildingItem buildingItem = (IBuildingItem) stack.getItem();
-                final IColonyBuilding building = buildingItem.getBuilding(colony, stack, true);
-                if (colonyClass.isInstance(building)) {
-                    for (int i = 0; i < count; i++) {
-                        buildingItem.getBuilding(colony, stack, false);
-                    }
-                    stack.shrink(count);
-                }
-            }
+    public Component creationFailure(IBody body, Player player) {
+        if (!supportsColony(body))
+            return Component.translatable("iu.space.colony.create.unsupported");
+        List<IColony> existing = fakePlayerListMap.get(player.getUUID());
+        if (existing != null && existing.stream().anyMatch(colony -> colony.matched(body))) {
+            return Component.translatable("iu.space.colony.create.exists");
         }
+        double research = SpaceNet.instance.getFakeSpaceSystem().getDataFromUUID(player.getUUID())
+                .getOrDefault(body.getName(), 0D);
+        return starterFailure(body, player, research);
+    }
+
+    @Override
+    public boolean canAddColony(final IBody body, final Player player) {
+        return creationFailure(body, player) == null;
+    }
+
+    private void consumeStarter(Player player, Item item, int count, Colony colony) {
+        int remaining = count;
+        for (ItemStack stack : player.getInventory().items) {
+            if (remaining == 0)
+                break;
+            if (stack.isEmpty() || !stack.is(item))
+                continue;
+            int take = Math.min(stack.getCount(), remaining);
+            IBuildingItem buildingItem = (IBuildingItem) stack.getItem();
+            for (int i = 0; i < take; i++)
+                buildingItem.getBuilding(colony, stack, false);
+            stack.shrink(take);
+            remaining -= take;
+        }
+        if (remaining != 0)
+            throw new IllegalStateException("Starter inventory changed during colony creation");
     }
 
     public void addItemToColony(IBody body, Player player) {
@@ -155,20 +144,27 @@ public class ColonyNet implements IColonyNet {
 
     @Override
     public void addColony(final IBody body, final Player player) {
-        if (canAddColony(body, player)) {
+        Component failure = creationFailure(body, player);
+        if (failure != null) {
+            player.displayClientMessage(failure, false);
+            return;
+        }
+        {
             List<IColony> colonyList;
             final Colony colony = new Colony(body, player.getUUID());
-            consumeItemInInventory(player, ColonyHouse.class, 3, colony);
-            consumeItemInInventory(player, Factory.class, 2, colony);
-            consumeItemInInventory(player, OxygenFactory.class, 1, colony);
-            consumeItemInInventory(player, ProtectionBuilding.class, 1, colony);
-            consumeItemInInventory(player, ColonyPanelFactory.class, 1, colony);
+            for (int i = 0; i < STARTER_IDS.length; i++) {
+                consumeStarter(player, IUItem.colonial_building.getStack(STARTER_IDS[i]), STARTER_COUNTS[i],
+                        colony);
+            }
             colonyList = this.fakePlayerListMap.computeIfAbsent(player.getUUID(), l -> new LinkedList<>());
             if (colonyList.isEmpty()) {
                 this.fakePlayerList.add(player.getUUID());
             }
             colonyList.add(colony);
             this.colonyList.add(colony);
+            player.getInventory().setChanged();
+            player.containerMenu.broadcastChanges();
+            player.displayClientMessage(Component.translatable("iu.space.colony.create.success"), false);
         }
     }
 
@@ -220,7 +216,6 @@ public class ColonyNet implements IColonyNet {
         deleteList.clear();
     }
 
-
     @Override
     public List<IColony> getColonies() {
         return this.colonyList;
@@ -234,6 +229,16 @@ public class ColonyNet implements IColonyNet {
     public void addItemStack(IBody body, short level, ItemStack fluidStack) {
         List<DataItem<ItemStack>> list = bodyItemStackList.computeIfAbsent(body, k -> new ArrayList<>());
         list.add(new DataItem<>(level, fluidStack));
+    }
+
+    @Override
+    public Map<IBody, List<DataItem<FluidStack>>> getFluidsFromBody() {
+        return bodyFluidStackList;
+    }
+
+    @Override
+    public Map<IBody, List<DataItem<ItemStack>>> getItemsFromBody() {
+        return bodyItemStackList;
     }
 
     @Override
@@ -287,7 +292,6 @@ public class ColonyNet implements IColonyNet {
             IColony colonies = new Colony(nbt2, player);
             list.add(colonies);
             colonyList.add(colonies);
-
         }
         sends.put(player, list1);
         fakePlayerListMap.put(player, new ArrayList<>(list));
@@ -352,5 +356,4 @@ public class ColonyNet implements IColonyNet {
             }
         }
     }
-
 }

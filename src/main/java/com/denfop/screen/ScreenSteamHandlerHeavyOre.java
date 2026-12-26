@@ -15,7 +15,6 @@ import java.util.Iterator;
 import java.util.List;
 
 public class ScreenSteamHandlerHeavyOre<T extends ContainerMenuSteamHandlerHeavyOre> extends ScreenMain<ContainerMenuSteamHandlerHeavyOre> {
-
     public final ContainerMenuSteamHandlerHeavyOre container;
 
     public ScreenSteamHandlerHeavyOre(ContainerMenuSteamHandlerHeavyOre container1) {
@@ -44,7 +43,7 @@ public class ScreenSteamHandlerHeavyOre<T extends ContainerMenuSteamHandlerHeavy
     }
 
     private void handleUpgradeTooltip(int mouseX, int mouseY) {
-        if (mouseX >= 3 && mouseX <= 13 && mouseY >= 3 && mouseY <= 13) {
+        if (mouseX >= 3 && mouseX < 13 && mouseY >= 3 && mouseY < 13) {
             List<String> text = new ArrayList<>();
             text.add(Localization.translate("steam_machine.info"));
             List<String> compatibleUpgrades = new ArrayList<>();
@@ -65,25 +64,22 @@ public class ScreenSteamHandlerHeavyOre<T extends ContainerMenuSteamHandlerHeavy
     protected void drawForegroundLayer(PoseStack poseStack, int par1, int par2) {
         super.drawForegroundLayer(poseStack, par1, par2);
         handleUpgradeTooltip(par1, par2);
-
     }
 
     protected void drawGuiContainerBackgroundLayer(PoseStack poseStack, float f, int x, int y) {
         super.drawGuiContainerBackgroundLayer(poseStack, f, x, y);
         this.bindTexture();
 
-        int progress = (int) ((218 - 178) * this.container.base.componentProgress.getBar());
+        int progress = (int)((218 - 178) * this.container.base.componentProgress.getBar());
 
         if (progress > 0) {
             drawTexturedModalRect(poseStack, this.guiLeft + 62, this.guiTop + 37, 178, 34, progress + 1, 14);
         }
         bindTexture(new ResourceLocation("industrialupgrade", "textures/gui/infobutton.png"));
         this.drawTexturedRect(poseStack, 3.0D, 3.0D, 10.0D, 10.0D, 0.0D, 0.0D);
-
     }
 
     public ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guisteam_machine.png");
     }
-
 }

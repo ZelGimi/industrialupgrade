@@ -8,7 +8,6 @@ import net.minecraftforge.fml.common.Mod;
 
 @Mod.EventBusSubscriber(modid = IUCore.MODID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.MOD)
 public final class AbilityClientModEvents {
-
     private AbilityClientModEvents() {
     }
 

@@ -5,7 +5,6 @@ import com.denfop.containermenu.slot.SlotInvSlot;
 import net.minecraft.world.entity.player.Player;
 
 public class ContainerMenuSafe extends ContainerMenuFullInv<BlockEntitySafe> {
-
     public ContainerMenuSafe(BlockEntitySafe tileEntitySafe, Player var1) {
         super(var1, tileEntitySafe, 233);
         for (int i = 0; i < tileEntitySafe.slot.size(); i++) {
@@ -13,13 +12,10 @@ public class ContainerMenuSafe extends ContainerMenuFullInv<BlockEntitySafe> {
         }
     }
 
-
     @Override
     public void broadcastChanges() {
         super.broadcastChanges();
         this.base.setActive(true);
         this.base.timer = 5;
     }
-
-
 }

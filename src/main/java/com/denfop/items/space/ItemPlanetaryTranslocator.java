@@ -1,7 +1,5 @@
 package com.denfop.items.space;
 
-
-
 import com.denfop.config.ModConfig;
 import com.denfop.items.BaseEnergyItem;
 import com.denfop.items.space.teleport.SpaceTeleportController;
@@ -20,7 +18,6 @@ import org.jetbrains.annotations.Nullable;
 import java.util.List;
 
 public class ItemPlanetaryTranslocator extends BaseEnergyItem {
-
     public ItemPlanetaryTranslocator() {
         super(20_000_000D, ModConfig.itemDouble("planetary_translocator_transfer_limit", 8192.0D), 5);
     }
@@ -39,7 +36,8 @@ public class ItemPlanetaryTranslocator extends BaseEnergyItem {
     }
 
     @Override
-    public void appendHoverText(final ItemStack stack, @Nullable final Level level, final List<Component> tooltip, final TooltipFlag flag) {
+    public void appendHoverText(final ItemStack stack, @Nullable final Level level, final List<Component> tooltip,
+            final TooltipFlag flag) {
         super.appendHoverText(stack, level, tooltip, flag);
         tooltip.add(Component.literal(Localization.translate("iu.space.tp.item.info1")));
         tooltip.add(Component.literal(Localization.translate("iu.space.tp.item.info2")));

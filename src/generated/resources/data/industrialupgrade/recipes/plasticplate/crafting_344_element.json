@@ -1,0 +1,26 @@
+{
+  "type": "industrialupgrade:plasticplate",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 4,
+      "id": "minecraft:flint",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "fluid",
+      "amount": 500,
+      "id": "industrialupgrade:iufluidcarbondioxide",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:crafting_elements/crafting_344_element",
+      "toFluidRecipe": false
+    }
+  ]
+}

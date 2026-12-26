@@ -12,7 +12,6 @@ class Center {
         this.y = y;
     }
 
-
     public static ArrayList<Center> generateCenters(int maxCenters, double minDist, int width, int height) {
         Random rnd = new Random();
         LinkedList<Center> centers = new LinkedList<>();

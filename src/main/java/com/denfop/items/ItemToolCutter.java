@@ -1,6 +1,5 @@
 package com.denfop.items;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.utils.Localization;
 import net.minecraft.network.chat.Component;
@@ -12,9 +11,8 @@ import org.jetbrains.annotations.Nullable;
 import java.util.List;
 
 public class ItemToolCutter extends ItemToolCrafting {
-
     public ItemToolCutter() {
-        super(ModConfig.itemInt("tool_cutter_durability", 60));
+        super(ModConfig.itemInt("tool_cutter_durability", 60), RepairMaterial.IRON_PLATE);
     }
 
     @Override

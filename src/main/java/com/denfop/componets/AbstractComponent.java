@@ -30,7 +30,6 @@ enum TypePurifierJob {
 }
 
 public abstract class AbstractComponent {
-
     protected BlockEntityBase parent;
 
     public AbstractComponent(final BlockEntityBase parent) {
@@ -53,8 +52,6 @@ public abstract class AbstractComponent {
         return false;
     }
 
-    //  public void setOverclockRates(InvSlotUpgrade invSlotUpgrade) {}
-
     public boolean canEntityDestroy(Entity entity) {
         return true;
     }
@@ -64,7 +61,6 @@ public abstract class AbstractComponent {
     }
 
     public void ActionPurifier() {
-
     }
 
     public boolean onSneakingActivated(Player player, InteractionHand hand) {
@@ -76,7 +72,6 @@ public abstract class AbstractComponent {
     }
 
     public void markDirty() {
-
     }
 
     public boolean needWriteNBTToDrops() {
@@ -176,7 +171,7 @@ public abstract class AbstractComponent {
         return Collections.emptySet();
     }
 
-    public <T> T getCapability(Capability<T> cap, Direction side) {
+    public<T> T getCapability(Capability<T> cap, Direction side) {
         return null;
     }
 

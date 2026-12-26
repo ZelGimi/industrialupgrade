@@ -9,6 +9,4 @@ public enum EnumLevels {
     SIX,
     SEVEN,
     NONE
-
-
 }

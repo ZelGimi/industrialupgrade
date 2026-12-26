@@ -11,7 +11,6 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.resources.ResourceLocation;
 
 public class ScreenWaterSecurity<T extends ContainerMenuWaterSecurity> extends ScreenMain<ContainerMenuWaterSecurity> {
-
     public ScreenWaterSecurity(ContainerMenuWaterSecurity guiContainer) {
         super(guiContainer);
         this.componentList.clear();
@@ -23,7 +22,7 @@ public class ScreenWaterSecurity<T extends ContainerMenuWaterSecurity> extends S
         ISecurity security = (ISecurity) getContainer().base;
         String name = ((BlockEntityMultiBlockElement) security).active.equals("") ? "none" :
                 ((BlockEntityMultiBlockElement) security).active;
-        BlockEntityMainController controller = (BlockEntityMainController) ((BlockEntityMultiBlockElement) security).getMain();
+        BlockEntityMainController controller = (BlockEntityMainController)((BlockEntityMultiBlockElement) security).getMain();
         if (controller != null) {
             String time = "";
             if (name.equals("error")) {
@@ -32,14 +31,16 @@ public class ScreenWaterSecurity<T extends ContainerMenuWaterSecurity> extends S
             if (name.equals("unstable")) {
                 time = controller.getYellow_timer().getDisplay();
             }
-            new TooltipWidget(this, 40, 36, 10, 27).withTooltip(Localization.translate("waterreactor.security." + name) + (!time.isEmpty()
+            new TooltipWidget(this, 40, 36, 10, 27).withTooltip(Localization.translate("waterreactor.security."
+                    + name) + (!time.isEmpty()
                     ? ("\n" + time)
                     : time)).drawForeground(poseStack, par1, par2);
         }
     }
 
     @Override
-    protected void drawGuiContainerBackgroundLayer(PoseStack poseStack, final float partialTicks, final int mouseX, final int mouseY) {
+    protected void drawGuiContainerBackgroundLayer(PoseStack poseStack, final float partialTicks, final int mouseX,
+            final int mouseY) {
         super.drawGuiContainerBackgroundLayer(poseStack, partialTicks, mouseX, mouseY);
         ISecurity security = (ISecurity) getContainer().base;
         bindTexture(new ResourceLocation(
@@ -63,12 +64,12 @@ public class ScreenWaterSecurity<T extends ContainerMenuWaterSecurity> extends S
             }
         } else {
             this.drawTexturedModalRect(poseStack, this.guiLeft + 40, this.guiTop + 36, 36, 1, 10, 27);
-
         }
     }
 
     @Override
-    protected void drawBackgroundAndTitle(PoseStack poseStack, final float partialTicks, final int mouseX, final int mouseY) {
+    protected void drawBackgroundAndTitle(PoseStack poseStack, final float partialTicks, final int mouseX,
+            final int mouseY) {
         this.bindTexture();
         this.drawTexturedModalRect(poseStack, this.guiLeft, this.guiTop, 0, 0, this.imageWidth, this.imageHeight);
     }
@@ -77,5 +78,4 @@ public class ScreenWaterSecurity<T extends ContainerMenuWaterSecurity> extends S
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guifluidreactor4.png");
     }
-
 }

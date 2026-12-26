@@ -13,7 +13,6 @@ import java.io.IOException;
 
 public class PacketUpdateFieldContainerTile implements IPacket {
     public PacketUpdateFieldContainerTile() {
-
     }
 
     public PacketUpdateFieldContainerTile(BlockEntityBase te, ServerPlayer player) {
@@ -21,7 +20,6 @@ public class PacketUpdateFieldContainerTile implements IPacket {
     }
 
     public PacketUpdateFieldContainerTile(CustomPacketBuffer customPacketBuffer, ServerPlayer entityPlayer) {
-
         IUCore.network.getServer().sendPacket(customPacketBuffer, entityPlayer);
     }
 
@@ -33,7 +31,6 @@ public class PacketUpdateFieldContainerTile implements IPacket {
             if (te != null) {
                 ((BlockEntityBase) te).readContainerPacket(buf);
             }
-
         }
     }
 

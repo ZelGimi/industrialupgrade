@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.blockentity.MultiBlockEntity;
@@ -43,8 +42,6 @@ import java.util.List;
 import java.util.Set;
 
 public class BlockEntityPlantCollector extends BlockEntityInventory implements BlockEntityUpgrade {
-
-
     private static final int RADIUS = 8;
     public final Energy energy;
     public final InventoryOutput output;
@@ -66,13 +63,16 @@ public class BlockEntityPlantCollector extends BlockEntityInventory implements B
         this.energy = this.addComponent(Energy.asBasicSink(this, 1024, 4));
         this.upgradeSlot = new InventoryUpgrade(this, 4);
         this.componentUpgrade = this.addComponent(new ComponentUpgradeSlots(this, upgradeSlot));
-        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("plant_collector_soil_pollution_amount", 0.1D)));
-        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("plant_collector_air_pollution_amount", 0.2D)));
+        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("plant_collector_soil_pollution_amount",
+                0.1D)));
+        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("plant_collector_air_pollution_amount",
+                0.2D)));
         visible = this.addComponent(new ComponentVisibleArea(this));
     }
 
     public Set<EnumBlockEntityUpgrade> getUpgradableProperties() {
-        return EnumSet.of(EnumBlockEntityUpgrade.Transformer, EnumBlockEntityUpgrade.EnergyStorage, EnumBlockEntityUpgrade.ItemExtract
+        return EnumSet.of(EnumBlockEntityUpgrade.Transformer, EnumBlockEntityUpgrade.EnergyStorage, EnumBlockEntityUpgrade
+                .ItemExtract
         );
     }
 
@@ -132,8 +132,8 @@ public class BlockEntityPlantCollector extends BlockEntityInventory implements B
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
-
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenPlantCollector((ContainerMenuPlantCollector) menu);
     }
 
@@ -161,7 +161,8 @@ public class BlockEntityPlantCollector extends BlockEntityInventory implements B
                 for (TileEntityCrop crop : crops) {
                     if (this.energy.getEnergy() > 50) {
                         if (this.contains(crop.getPos())) {
-                            if (crop.getCrop() != null && crop.getCrop().getTick() == crop.getCrop().getMaxTick() && crop
+                            if (crop.getCrop() != null && crop.getCrop().getTick() == crop.getCrop().getMaxTick()
+                                    && crop
                                     .getCrop()
                                     .getId() != 3) {
                                 final List<ItemStack> listItems = crop.harvest(false);
@@ -171,7 +172,6 @@ public class BlockEntityPlantCollector extends BlockEntityInventory implements B
                                     this.output.add(ModUtils.setSize(crop.getCropItem(), crop.getCrop().getSizeSeed()));
                                 }
                             }
-
                         }
                     } else {
                         break cycle;
@@ -179,7 +179,6 @@ public class BlockEntityPlantCollector extends BlockEntityInventory implements B
                 }
             }
         }
-
     }
 
     private void updateCrop() {
@@ -188,5 +187,4 @@ public class BlockEntityPlantCollector extends BlockEntityInventory implements B
             this.list.add(CropNetwork.instance.getCropsFromChunk(level, chunk));
         }
     }
-
 }

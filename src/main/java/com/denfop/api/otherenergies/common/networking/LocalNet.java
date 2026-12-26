@@ -1,6 +1,5 @@
 package com.denfop.api.otherenergies.common.networking;
 
-
 import com.denfop.api.energy.SystemTick;
 import com.denfop.api.energy.networking.ConductorInfo;
 import com.denfop.api.energy.networking.NodeStats;
@@ -16,7 +15,6 @@ import net.minecraft.util.Tuple;
 import java.util.*;
 
 public class LocalNet implements com.denfop.api.otherenergies.common.interfaces.LocalNet {
-
     final SystemTickList<SystemTick<Source, Path>> senderPath = new SystemTickList<>();
     private final Map<BlockPos, Tile> chunkCoordinatesTileMap;
     private final EnergyType energyType;
@@ -33,7 +31,6 @@ public class LocalNet implements com.denfop.api.otherenergies.common.interfaces.
         this.senderPath.add(new SystemTick<>(par1, par2));
     }
 
-
     public boolean containsKey(final SystemTick<Source, Path> par1) {
         return this.senderPath.contains(par1);
     }
@@ -43,7 +40,6 @@ public class LocalNet implements com.denfop.api.otherenergies.common.interfaces.
     }
 
     public void remove1(final Source par1) {
-
         for (SystemTick<Source, Path> ticks : this.senderPath) {
             if (ticks.getSource() == par1) {
                 if (ticks.getList() != null) {
@@ -55,7 +51,6 @@ public class LocalNet implements com.denfop.api.otherenergies.common.interfaces.
                 break;
             }
         }
-
     }
 
     public void remove(final Source par1) {
@@ -67,7 +62,6 @@ public class LocalNet implements com.denfop.api.otherenergies.common.interfaces.
                 }
             }
     }
-
 
     public void removeAll(final List<SystemTick<Source, Path>> par1) {
         if (par1 == null) {
@@ -134,11 +128,9 @@ public class LocalNet implements com.denfop.api.otherenergies.common.interfaces.
         }
     }
 
-
     public void clear() {
         this.senderPath.clear();
     }
-
 
     public SystemTick<Source, Path> get(Source tileEntity) {
         for (SystemTick<Source, Path> entry : this.senderPath) {
@@ -166,7 +158,6 @@ public class LocalNet implements com.denfop.api.otherenergies.common.interfaces.
             energySource.setPastEnergy(energySource.getPerEnergy());
         } else if (energySource instanceof Dual && (energySource.isSource())) {
             ((Dual) energySource).setPastEnergy1(((Dual) energySource).getPerEnergy1());
-
         }
         if (amount > 0) {
             for (final Path energyPath : energyPaths) {
@@ -228,13 +219,10 @@ public class LocalNet implements com.denfop.api.otherenergies.common.interfaces.
                 }
                 double offer = entry.canProvideEnergy();
                 if (offer > 0) {
-
                     final double removed = offer - this.emitEnergyFrom(entry, offer, tick);
                     if (this.energyType.isDraw()) {
                         entry.extractEnergy(removed);
                     }
-
-
                 } else {
                     if (entry.isSource()) {
                         if (entry instanceof Dual) {
@@ -243,11 +231,9 @@ public class LocalNet implements com.denfop.api.otherenergies.common.interfaces.
                             entry.setPastEnergy(entry.getPerEnergy());
                         }
                     }
-
                 }
             }
         }
-
 
         this.tick++;
     }
@@ -263,17 +249,14 @@ public class LocalNet implements com.denfop.api.otherenergies.common.interfaces.
             Source advEnergySource = (Source) tileEntity;
             if (!(advEnergySource instanceof Dual) && advEnergySource.isSource()) {
                 ret = Math.max(0, advEnergySource.getPerEnergy() - advEnergySource.getPastEnergy());
-
             } else if ((advEnergySource instanceof Dual) && advEnergySource.isSource()) {
                 Dual dual = (Dual) advEnergySource;
 
                 ret = Math.max(0, dual.getPerEnergy1() - dual.getPastEnergy1());
-
             }
         }
         return col == 0 ? ret : ret / col;
     }
-
 
     public double getTotalAccepted(final Tile tileEntity) {
         double ret = 0.0;
@@ -290,12 +273,10 @@ public class LocalNet implements com.denfop.api.otherenergies.common.interfaces.
                 ) {
                     ret = Math.max(0, advEnergySink.getPerEnergy() - advEnergySink.getPastEnergy());
                 }
-
             }
         }
         return ret;
     }
-
 
     public NodeStats getNodeStats(final Tile tile) {
         final double emitted = this.getTotalEmitted(tile);
@@ -318,11 +299,8 @@ public class LocalNet implements com.denfop.api.otherenergies.common.interfaces.
         this.addTileEntity(tile1.getPos(), tile1);
     }
 
-
     public void removeTile(Tile tile1) {
-
         this.removeTileEntity(tile1);
-
     }
 
     private void updateRemove(BlockPos pos, Tile tile) {
@@ -333,7 +311,6 @@ public class LocalNet implements com.denfop.api.otherenergies.common.interfaces.
             if (tile1 != null) {
                 tile1.RemoveTile(energyType, tile, dir.getOpposite());
             }
-
         }
     }
 
@@ -348,12 +325,12 @@ public class LocalNet implements com.denfop.api.otherenergies.common.interfaces.
         }
         if (tile instanceof Source) {
             this.remove((Source) tile);
-
         }
         this.updateRemove(coord, tile);
     }
 
-    public Tuple<List<Path>, LinkedList<Conductor>> discover(final Source emitter, final SystemTick<Source, Path> tick) {
+    public Tuple<List<Path>, LinkedList<Conductor>> discover(final Source emitter, final SystemTick<Source,
+            Path> tick) {
         final LinkedList<Tile> tileEntitiesToCheck = new LinkedList<>();
         List<Path> energyPaths = new LinkedList<>();
         long id = WorldBaseGen.random.nextLong();
@@ -372,14 +349,12 @@ public class LocalNet implements com.denfop.api.otherenergies.common.interfaces.
                     validReceiver.tileEntity.setId(id);
                     if (validReceiver.tileEntity instanceof Sink) {
                         energyPaths.add(new Path((Sink) validReceiver.tileEntity, validReceiver.direction));
-                        continue;
                     }
 
                     if (validReceiver.tileEntity instanceof Conductor) {
                         Conductor conductor = (Conductor) validReceiver.tileEntity;
                         conductor.setCable(energyType, new InfoCable(conductor, validReceiver.direction, cable));
                         tileEntitiesToCheck.push(validReceiver.tileEntity);
-
                     }
                 }
             }
@@ -411,13 +386,11 @@ public class LocalNet implements com.denfop.api.otherenergies.common.interfaces.
                 }
             }
             energyPath.conductorList = new ArrayList<>(pathConductorsList);
-
         }
         return new Tuple<>(energyPaths, set);
     }
 
     public List<InfoTile<Tile>> getValidReceivers(final Tile emitter) {
-
         final BlockPos tile1;
         tile1 = emitter.getPos();
         if (tile1 != null) {
@@ -472,9 +445,7 @@ public class LocalNet implements com.denfop.api.otherenergies.common.interfaces.
                 }
                 return validReceivers;
             }
-
         }
-
 
         return Collections.emptyList();
     }
@@ -490,7 +461,6 @@ public class LocalNet implements com.denfop.api.otherenergies.common.interfaces.
         }
         if (tile instanceof Source) {
             senderPath.add(new SystemTick<>((Source) tile, null));
-
         }
     }
 
@@ -532,7 +502,6 @@ public class LocalNet implements com.denfop.api.otherenergies.common.interfaces.
                     }
                 }
             }
-
         }
     }
 
@@ -554,17 +523,10 @@ public class LocalNet implements com.denfop.api.otherenergies.common.interfaces.
 
                     if (validReceiver.tileEntity instanceof Conductor) {
                         tileEntitiesToCheck.push(validReceiver.tileEntity);
-
                     }
                 }
             }
         }
         this.sourceToUpdateList = new ArrayList<>(sourceToUpdateList);
     }
-
-
 }
-
-
-
-

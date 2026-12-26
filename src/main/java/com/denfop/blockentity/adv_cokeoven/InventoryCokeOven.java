@@ -4,10 +4,7 @@ import com.denfop.inventory.Inventory;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
-
 public class InventoryCokeOven extends Inventory {
-
-
     private int stackSizeLimit;
 
     public InventoryCokeOven(BlockEntityCokeOvenMain base1) {
@@ -15,9 +12,7 @@ public class InventoryCokeOven extends Inventory {
         this.setStackSizeLimit(64);
     }
 
-
     public boolean canPlaceItem(final int index, ItemStack itemStack) {
-
         return itemStack.getItem().equals(Items.COAL);
     }
 
@@ -28,6 +23,4 @@ public class InventoryCokeOven extends Inventory {
     public void setStackSizeLimit(int stackSizeLimit) {
         this.stackSizeLimit = stackSizeLimit;
     }
-
-
 }

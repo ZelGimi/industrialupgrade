@@ -9,8 +9,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityEarthTransport extends BlockEntityMultiBlockElement implements ITransport {
-
-
     public BlockEntityEarthTransport(BlockPos pos, BlockState state) {
         super(BlockEarthQuarryEntity.earth_transport, pos, state);
     }
@@ -24,5 +22,4 @@ public class BlockEntityEarthTransport extends BlockEntityMultiBlockElement impl
     public MultiBlockEntity getTeBlock() {
         return BlockEarthQuarryEntity.earth_transport;
     }
-
 }

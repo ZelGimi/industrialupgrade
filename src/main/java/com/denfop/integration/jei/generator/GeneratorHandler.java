@@ -1,6 +1,5 @@
 package com.denfop.integration.jei.generator;
 
-
 import com.denfop.componets.Fluids;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.fluids.FluidStack;
@@ -9,11 +8,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class GeneratorHandler {
-
     private static final List<GeneratorHandler> recipes = new ArrayList<>();
     private final FluidStack input2;
     private final double input;
-
 
     public GeneratorHandler(
             double input, FluidStack input2
@@ -51,12 +48,8 @@ public class GeneratorHandler {
     }
 
     public static void initRecipes() {
-
         addRecipe(10000, new FluidStack(Fluids.LAVA, 1000));
-
-
     }
-
 
     public double getEnergy() {
         return input;
@@ -65,5 +58,4 @@ public class GeneratorHandler {
     public FluidStack getOutput() {
         return input2;
     }
-
 }

@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.blockentity.MultiBlockEntity;
@@ -39,8 +38,8 @@ import java.util.EnumSet;
 import java.util.List;
 import java.util.Set;
 
-public class BlockEntityPrimalFluidHeater extends BlockEntityElectricMachine implements BlockEntityUpgrade, IHasRecipe {
-
+public class BlockEntityPrimalFluidHeater extends BlockEntityElectricMachine implements BlockEntityUpgrade,
+        IHasRecipe {
     public final FluidHandlerRecipe fluid_handler;
     public final Fluids.InternalFluidTank fluidTank2;
     public final Fluids.InternalFluidTank fluidTank1;
@@ -57,22 +56,20 @@ public class BlockEntityPrimalFluidHeater extends BlockEntityElectricMachine imp
     private int prevAmount1;
 
     public BlockEntityPrimalFluidHeater(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismDouble("primitive_fluid_heater_energy_storage", 0.0D), 0, 0, BlockPrimalFluidHeaterEntity.primal_fluid_heater, pos, state);
+        super(ModConfig.mechanismDouble("primitive_fluid_heater_energy_storage", 0.0D), 0, 0, BlockPrimalFluidHeaterEntity
+                .primal_fluid_heater, pos, state);
         this.progress = 0;
         this.defaultOperationLength = this.operationLength = 200;
 
         this.fluids = this.addComponent(new Fluids(this));
         this.fluidTank1 = fluids.addTank("fluidTank1", 12 * 1000, Inventory.TypeItemSlot.INPUT);
 
-
         this.fluidTank2 = fluids.addTank("fluidTank2", 12 * 1000, Inventory.TypeItemSlot.OUTPUT);
-
 
         this.fluid_handler = new FluidHandlerRecipe("heat", fluids);
         this.fluidTank1.setAcceptedFluids(Fluids.fluidPredicate(this.fluid_handler.getFluids(0)));
         this.fluidTank2.setAcceptedFluids(Fluids.fluidPredicate(this.fluid_handler.getOutputFluids(0)));
         this.heat = this.addComponent(HeatComponent.asBasicSink(this, 1000));
-
     }
 
     public static int applyModifier(int base, int extra, double multiplier) {
@@ -80,16 +77,13 @@ public class BlockEntityPrimalFluidHeater extends BlockEntityElectricMachine imp
         return (ret > 2.147483647E9D) ? Integer.MAX_VALUE : (int) ret;
     }
 
-
     @Override
     public void init() {
-
     }
 
     public void readFromNBT(CompoundTag nbttagcompound) {
         super.readFromNBT(nbttagcompound);
         this.progress = nbttagcompound.getShort("progress");
-
     }
 
     @Override
@@ -125,7 +119,6 @@ public class BlockEntityPrimalFluidHeater extends BlockEntityElectricMachine imp
         if (name.equals("guiProgress")) {
             try {
                 guiProgress = (double) DecoderHandler.decode(is);
-
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
@@ -176,7 +169,6 @@ public class BlockEntityPrimalFluidHeater extends BlockEntityElectricMachine imp
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     @Override
@@ -229,12 +221,12 @@ public class BlockEntityPrimalFluidHeater extends BlockEntityElectricMachine imp
             } else {
                 work = false;
             }
+            this.guiProgress = Math.max(0.0, Math.min(1.0, this.progress / (double) Math.max(1, this.operationLength)));
         }
     }
 
     public void onUnloaded() {
         super.onUnloaded();
-
     }
 
     @Override
@@ -247,18 +239,15 @@ public class BlockEntityPrimalFluidHeater extends BlockEntityElectricMachine imp
                 ).orElse((IFluidHandlerItem) player
                         .getItemInHand(hand).getItem().initCapabilities(player
                                 .getItemInHand(hand), player
-                                .getItemInHand(hand).getTag())) != null && this.fluidTank1.getFluidAmount() + 1000 <= this.fluidTank1.getCapacity()) {
-
-
+                                .getItemInHand(hand).getTag())) != null && this.fluidTank1.getFluidAmount()
+                + 1000 <= this.fluidTank1.getCapacity()) {
             return ModUtils.interactWithFluidHandler(player, hand,
                     fluids.getCapability(ForgeCapabilities.FLUID_HANDLER, side)
             );
         } else {
-
             return super.onActivated(player, hand, side, vec3);
         }
     }
-
 
     public void updateEntityServer() {
         super.updateEntityServer();
@@ -281,18 +270,16 @@ public class BlockEntityPrimalFluidHeater extends BlockEntityElectricMachine imp
             this.prevAmount1 = this.fluidTank2.getFluidAmount();
             new PacketUpdateFieldTile(this, "fluidtank1", this.fluidTank2);
         }
-        if (this.fluid_handler.output() != null && this.heat.getEnergy() > 500 && this.fluid_handler.canOperate() && this.fluid_handler.canFillFluid()) {
-
+        if (this.fluid_handler.output() != null && this.heat.getEnergy() > 500 && this.fluid_handler.canOperate()
+                && this.fluid_handler.canFillFluid()) {
             if (!this.getActive()) {
                 setActive(true);
             }
             if (this.progress == 0) {
                 initiate(0);
             }
-            this.progress = (short) (this.progress + 1);
-            double k = this.progress;
-
-            this.guiProgress = (k / this.operationLength);
+            this.progress = (short)(this.progress + 1);
+            this.guiProgress = Math.max(0.0, Math.min(1.0, this.progress / (double) Math.max(1, this.operationLength)));
             if (this.progress >= this.operationLength) {
                 this.guiProgress = 0;
                 operate();
@@ -303,10 +290,10 @@ public class BlockEntityPrimalFluidHeater extends BlockEntityElectricMachine imp
                 new PacketUpdateFieldTile(this, "guiProgress", this.guiProgress);
             }
         } else {
+            double previousGuiProgress = this.guiProgress;
             if (this.progress != 0 && getActive()) {
                 initiate(0);
                 this.progress = 0;
-
             }
             if (this.fluid_handler.output() == null) {
                 this.progress = 0;
@@ -314,16 +301,17 @@ public class BlockEntityPrimalFluidHeater extends BlockEntityElectricMachine imp
             if (this.getActive()) {
                 setActive(false);
             }
+            this.guiProgress = Math.max(0.0, Math.min(1.0, this.progress / (double) Math.max(1, this.operationLength)));
+            if (Double.compare(previousGuiProgress, this.guiProgress) != 0) {
+                new PacketUpdateFieldTile(this, "guiProgress", this.guiProgress);
+            }
         }
         if (this.level.getGameTime() % 20 == 0) {
             this.heat.useEnergy(1);
         }
-
-
     }
 
     public void setOverclockRates() {
-
         if (this.operationLength < 1) {
             this.operationLength = 1;
         }
@@ -345,7 +333,6 @@ public class BlockEntityPrimalFluidHeater extends BlockEntityElectricMachine imp
         this.fluid_handler.fillFluid();
     }
 
-
     public MultiBlockEntity getTeBlock() {
         return BlockPrimalFluidHeaterEntity.primal_fluid_heater;
     }
@@ -354,13 +341,10 @@ public class BlockEntityPrimalFluidHeater extends BlockEntityElectricMachine imp
         return IUItem.primalFluidHeater.getBlock();
     }
 
-
     public Set<EnumBlockEntityUpgrade> getUpgradableProperties() {
         return EnumSet.of(EnumBlockEntityUpgrade.Processing, EnumBlockEntityUpgrade.Transformer,
                 EnumBlockEntityUpgrade.EnergyStorage, EnumBlockEntityUpgrade.FluidExtract,
                 EnumBlockEntityUpgrade.FluidInput
         );
     }
-
-
 }

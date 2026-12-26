@@ -71,18 +71,15 @@ import java.util.Map;
 import static net.minecraft.tags.BiomeTags.IS_OCEAN;
 import static net.minecraft.tags.BiomeTags.IS_RIVER;
 
-public class BlockEntityHydroTurbineController extends BlockEntityMultiBlockBase implements IWindMechanism, IType,
+public class BlockEntityHydroTurbineController extends BlockEntityMultiBlockBase implements IWindMechanism,
+        IType,
         IUpdatableTileEvent {
-
-
     @OnlyIn(Dist.CLIENT)
     private static final class ClientRotorModels {
-
         private static final Map<Integer, WaterRotorModel> TURBINE_ROTOR_MODELS = new HashMap<>();
         private static WaterRotorModel getOrCreate(int rotorId) {
             return TURBINE_ROTOR_MODELS.computeIfAbsent(rotorId, WaterRotorModel::new);
         }
-
     }
     public final InventoryHydroTurbineRotorBlades slot_blades;
     private final EnumLevelGenerators levelGenerators;
@@ -114,7 +111,8 @@ public class BlockEntityHydroTurbineController extends BlockEntityMultiBlockBase
     private double biome;
 
     public BlockEntityHydroTurbineController(BlockPos pos, BlockState state) {
-        super(InitMultiBlockSystem.HydroTurbineMultiBlock, BlockHydroTurbineEntity.hydro_turbine_controller, pos, state);
+        super(InitMultiBlockSystem.HydroTurbineMultiBlock, BlockHydroTurbineEntity.hydro_turbine_controller,
+                pos, state);
         this.levelGenerators = EnumLevelGenerators.FOUR;
         this.slot = new InventoryHydroTurbineRotor(this);
         this.slot_blades = new InventoryHydroTurbineRotorBlades(this);
@@ -156,14 +154,14 @@ public class BlockEntityHydroTurbineController extends BlockEntityMultiBlockBase
         if (coefficient_power == 100) {
             return 1;
         }
-        return (int) ((int) (1 * this.coefficient_power / 100D) * Math.pow(
+        return (int)((int)(1 * this.coefficient_power / 100D) * Math.pow(
                 this.coefficient_power / 100D,
                 this.getRotor().getLevel() - 1
         )) * getCoefDamage();
     }
 
     private int getCoefDamage() {
-        switch ((int) (coefficient * 10)) {
+        switch ((int)(coefficient * 10)) {
             case 10:
                 return 1;
             case 7:
@@ -233,7 +231,7 @@ public class BlockEntityHydroTurbineController extends BlockEntityMultiBlockBase
         try {
             coefficient = (double) DecoderHandler.decode(customPacketBuffer);
             speed = (float) DecoderHandler.decode(customPacketBuffer);
-            slot.readFromNbt(((Inventory) (DecoderHandler.decode(customPacketBuffer))).writeToNbt(new CompoundTag()));
+            slot.readFromNbt(((Inventory)(DecoderHandler.decode(customPacketBuffer))).writeToNbt(new CompoundTag()));
             rotorSide = EnumRotorSide.values()[(int) DecoderHandler.decode(customPacketBuffer)];
             generation = (double) DecoderHandler.decode(customPacketBuffer);
             timers = (int) DecoderHandler.decode(customPacketBuffer);
@@ -249,7 +247,6 @@ public class BlockEntityHydroTurbineController extends BlockEntityMultiBlockBase
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     @Override
@@ -280,10 +277,10 @@ public class BlockEntityHydroTurbineController extends BlockEntityMultiBlockBase
         ItemStack stack = player.getItemInHand(hand);
         if (this.getRotor() != null && stack.getItem() instanceof ItemWindRod) {
             ItemStack rotor = this.slot.get(0);
-            if (((ItemWindRod) stack.getItem()).getLevel(this.getRotor().getLevel(), ((ItemWindRod<?>) stack.getItem()).getElement().getId())) {
-
+            if (((ItemWindRod) stack.getItem()).getLevel(this.getRotor().getLevel(),((ItemWindRod<?>) stack.getItem()).getElement()
+                    .getId())) {
                 if (rotor.getDamageValue() >= rotor.getMaxDamage() * 0.25) {
-                    this.slot.damage((int) -(rotor.getMaxDamage() * 0.25), 0);
+                    this.slot.damage((int) - (rotor.getMaxDamage() * 0.25), 0);
                     stack.shrink(1);
                     return true;
                 }
@@ -388,7 +385,6 @@ public class BlockEntityHydroTurbineController extends BlockEntityMultiBlockBase
             if (this.time != 0) {
                 if (this.level.getGameTime() % (this.time * 20L) == 0) {
                     this.slot.damage(-1, 0);
-
                 }
             }
         }
@@ -422,7 +418,6 @@ public class BlockEntityHydroTurbineController extends BlockEntityMultiBlockBase
                 if (space) {
                     space = false;
                     new PacketUpdateFieldTile(this, "space", this.space);
-
                 }
                 return;
             }
@@ -622,7 +617,6 @@ public class BlockEntityHydroTurbineController extends BlockEntityMultiBlockBase
                 throw new RuntimeException(e);
             }
         }
-
     }
 
     @Override
@@ -674,7 +668,8 @@ public class BlockEntityHydroTurbineController extends BlockEntityMultiBlockBase
     }
 
     @Override
-    public boolean canPlace(final BlockEntityBase te, final BlockPos pos, final Level world, Direction direction, LivingEntity entity) {
+    public boolean canPlace(final BlockEntityBase te, final BlockPos pos, final Level world, Direction direction,
+            LivingEntity entity) {
         for (int i = pos.getX() - 4; i <= pos.getX() + 4; i++) {
             for (int j = pos.getY() - 4; j <= pos.getY() + 4; j++) {
                 for (int k = pos.getZ() - 4; k <= pos.getZ() + 4; k++) {
@@ -760,19 +755,16 @@ public class BlockEntityHydroTurbineController extends BlockEntityMultiBlockBase
 
     @Override
     public void updateAfterAssembly() {
-
         List<BlockPos> pos1 = this
                 .getMultiBlockStucture()
                 .getPosFromClass(this.getFacing(), this.getBlockPos(),
                         ISocket.class
                 );
         this.energy = (ISocket) this.getWorld().getBlockEntity(pos1.get(0));
-
     }
 
     @Override
     public void usingBeforeGUI() {
-
     }
 
     @Override
@@ -781,8 +773,6 @@ public class BlockEntityHydroTurbineController extends BlockEntityMultiBlockBase
         if (!full) {
             energy = null;
         }
-
-
     }
 
     @Override
@@ -795,14 +785,14 @@ public class BlockEntityHydroTurbineController extends BlockEntityMultiBlockBase
                 .getItem()).getCustomDamage(this.slot.get(0)) <= DamageHandler.getDamage(this.slot.get(0)))) {
             final long k = (System.currentTimeMillis() - this.lastcheck);
             if (this.mind_wind != 0) {
-                this.angle += (float) ((float) k * WindSystem.windSystem.getSpeed(Math.min(
+                this.angle += (float)((float) k * WindSystem.windSystem.getSpeed(Math.min(
                         24.7 + this.mind_speed,
                         WindSystem.windSystem.getSpeedFromPower(this.getBlockPos(), this,
                                 this.generation
                         )
                 ) * this.getCoefficient()));
             } else {
-                this.angle += (float) ((float) k * this.speed * this.getCoefficient());
+                this.angle += (float)((float) k * this.speed * this.getCoefficient());
             }
             this.angle %= 360.0F;
         }
@@ -842,27 +832,32 @@ public class BlockEntityHydroTurbineController extends BlockEntityMultiBlockBase
                     this.getItemStack());
 
             for (int i = 0; i < 3; i++) {
-                final RotorUpgradeItemInform modules = RotorUpgradeSystem.instance.getModules(EnumInfoRotorUpgradeModules.getFromID(
+                final RotorUpgradeItemInform modules = RotorUpgradeSystem.instance.getModules(EnumInfoRotorUpgradeModules
+                        .getFromID(
                         i), list);
                 this.addition_strength += modules == null ? 0 : modules.number * modules.upgrade.getCoef();
             }
             for (int i = 3; i < 6; i++) {
-                final RotorUpgradeItemInform modules = RotorUpgradeSystem.instance.getModules(EnumInfoRotorUpgradeModules.getFromID(
+                final RotorUpgradeItemInform modules = RotorUpgradeSystem.instance.getModules(EnumInfoRotorUpgradeModules
+                        .getFromID(
                         i), list);
                 this.addition_efficient += modules == null ? 0 : modules.number * modules.upgrade.getCoef();
             }
             for (int i = 6; i < 9; i++) {
-                final RotorUpgradeItemInform modules = RotorUpgradeSystem.instance.getModules(EnumInfoRotorUpgradeModules.getFromID(
+                final RotorUpgradeItemInform modules = RotorUpgradeSystem.instance.getModules(EnumInfoRotorUpgradeModules
+                        .getFromID(
                         i), list);
                 this.addition_power += modules == null ? 0 : modules.number * modules.upgrade.getCoef();
             }
             for (int i = 13; i < 16; i++) {
-                final RotorUpgradeItemInform modules = RotorUpgradeSystem.instance.getModules(EnumInfoRotorUpgradeModules.getFromID(
+                final RotorUpgradeItemInform modules = RotorUpgradeSystem.instance.getModules(EnumInfoRotorUpgradeModules
+                        .getFromID(
                         i), list);
                 this.time = modules == null ? 0 : (int) modules.upgrade.getCoef();
             }
             for (int i = 10; i < 13; i++) {
-                final RotorUpgradeItemInform modules = RotorUpgradeSystem.instance.getModules(EnumInfoRotorUpgradeModules.getFromID(
+                final RotorUpgradeItemInform modules = RotorUpgradeSystem.instance.getModules(EnumInfoRotorUpgradeModules
+                        .getFromID(
                         i), list);
                 this.mind_wind = modules == null ? 0 : (int) modules.upgrade.getCoef();
             }
@@ -877,7 +872,6 @@ public class BlockEntityHydroTurbineController extends BlockEntityMultiBlockBase
         }
 
         new PacketUpdateFieldTile(this, "mind_wind", this.mind_wind);
-
     }
 
     @Override
@@ -933,21 +927,18 @@ public class BlockEntityHydroTurbineController extends BlockEntityMultiBlockBase
     @Override
     public ContainerMenuHydroTurbineController getGuiContainer(final Player entityPlayer) {
         return new ContainerMenuHydroTurbineController(this, entityPlayer);
-
     }
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenHydroTurbineController((ContainerMenuHydroTurbineController) menu);
-
     }
-
 
     @Override
     public void updateTileServer(final Player entityPlayer, final double i) {
         if (i == 0) {
-
         } else {
             this.coefficient_power = (int) i;
             if (this.coefficient_power < 100) {
@@ -963,5 +954,4 @@ public class BlockEntityHydroTurbineController extends BlockEntityMultiBlockBase
     public EnumTypeStyle getStyle() {
         return EnumTypeStyle.DEFAULT;
     }
-
 }

@@ -1,6 +1,5 @@
 package com.denfop.containermenu;
 
-
 import com.denfop.api.bee.genetics.Genome;
 import com.denfop.items.bee.ItemJarBees;
 import com.denfop.items.bee.ItemStackBeeAnalyzer;
@@ -16,8 +15,6 @@ import net.minecraft.world.item.ItemStack;
 import java.util.Objects;
 
 public class ContainerMenuBeeAnalyzer extends ContainerMenuHandHeldInventory<ItemStackBeeAnalyzer> {
-
-
     public final int inventorySize;
     private final int current;
 
@@ -28,7 +25,6 @@ public class ContainerMenuBeeAnalyzer extends ContainerMenuHandHeldInventory<Ite
         inventorySize = Toolbox1.inventorySize;
         int slots = Toolbox1.inventorySize;
         this.addSlotToContainer(new Slot(Toolbox1, 0, 180, 65) {
-
             @Override
             public boolean mayPlace(final ItemStack stack) {
                 return stack.getItem() instanceof ItemJarBees;
@@ -55,7 +51,6 @@ public class ContainerMenuBeeAnalyzer extends ContainerMenuHandHeldInventory<Ite
         });
         this.current = player.getInventory().selected;
         addPlayerInventorySlots(player.getInventory(), 166);
-
     }
 
     protected void addPlayerInventorySlots(Inventory inventory, int width, int height) {
@@ -66,7 +61,6 @@ public class ContainerMenuBeeAnalyzer extends ContainerMenuHandHeldInventory<Ite
         for (col = 0; col < 9; ++col) {
             this.addSlotToContainer(new Slot(player.getInventory(), col, xStart + col * 18, height + -24));
         }
-
     }
 
     @Override
@@ -103,7 +97,8 @@ public class ContainerMenuBeeAnalyzer extends ContainerMenuHandHeldInventory<Ite
                 }
                 assert this.getSlotFromInventory(player.getInventory(), button) != null;
 
-                boolean swapOut = this.base.isThisContainer(this.getSlotFromInventory(player.getInventory(), button).getItem());
+                boolean swapOut = this.base.isThisContainer(this.getSlotFromInventory(player.getInventory(),
+                        button).getItem());
                 boolean swapTo = this.base.isThisContainer(this.slots.get(slot).getItem());
                 if (swapOut || swapTo) {
                     for (int i = 0; i < 9; ++i) {
@@ -137,7 +132,6 @@ public class ContainerMenuBeeAnalyzer extends ContainerMenuHandHeldInventory<Ite
         this.setCarried(stack);
     }
 
-
     public ItemStack slotClick1(int slotId, int dragType, ClickType clickType, Player player) {
         super.clicked(
                 slotId,
@@ -147,5 +141,4 @@ public class ContainerMenuBeeAnalyzer extends ContainerMenuHandHeldInventory<Ite
         );
         return getCarried();
     }
-
 }

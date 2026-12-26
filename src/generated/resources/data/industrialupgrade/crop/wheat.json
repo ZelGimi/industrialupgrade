@@ -1,0 +1,70 @@
+{
+  "bee_combine": false,
+  "biome_groups": [
+    "biome"
+  ],
+  "chance": 2,
+  "combine": false,
+  "drops": [
+    {
+      "count": 1,
+      "item": "minecraft:wheat"
+    }
+  ],
+  "growth_speed": 1.0,
+  "growth_ticks": 4800,
+  "ignore_soil": false,
+  "incompatible": [],
+  "light": 10,
+  "name": "wheat",
+  "night": false,
+  "parents": [],
+  "pest_resistance": 90,
+  "planting_items": [
+    "minecraft:wheat_seeds"
+  ],
+  "render": 0,
+  "seed_count": 1,
+  "soil": "farmland",
+  "stage_count": 8,
+  "stages": [
+    {
+      "model": 0,
+      "texture": "industrialupgrade:blocks/crop/wheat_0"
+    },
+    {
+      "model": 0,
+      "texture": "industrialupgrade:blocks/crop/wheat_1"
+    },
+    {
+      "model": 0,
+      "texture": "industrialupgrade:blocks/crop/wheat_2"
+    },
+    {
+      "model": 0,
+      "texture": "industrialupgrade:blocks/crop/wheat_3"
+    },
+    {
+      "model": 0,
+      "texture": "industrialupgrade:blocks/crop/wheat_4"
+    },
+    {
+      "model": 0,
+      "texture": "industrialupgrade:blocks/crop/wheat_5"
+    },
+    {
+      "model": 0,
+      "texture": "industrialupgrade:blocks/crop/wheat_6"
+    },
+    {
+      "model": 0,
+      "texture": "industrialupgrade:blocks/crop/wheat_7"
+    }
+  ],
+  "sun": true,
+  "texture_base": "industrialupgrade:blocks/crop/wheat_stage",
+  "water_requirement": 4,
+  "weather_resistance": 0,
+  "weed_chance": 90,
+  "yield": 1
+}

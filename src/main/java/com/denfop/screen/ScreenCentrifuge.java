@@ -9,7 +9,6 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.resources.ResourceLocation;
 
 public class ScreenCentrifuge<T extends ContainerMenuCentrifuge> extends ScreenMain<ContainerMenuCentrifuge> {
-
     public ScreenCentrifuge(ContainerMenuCentrifuge guiContainer) {
         super(guiContainer);
         this.addComponent(new ScreenWidget(this, 130, 55, EnumTypeComponent.ENERGY,
@@ -27,12 +26,10 @@ public class ScreenCentrifuge<T extends ContainerMenuCentrifuge> extends ScreenM
                 68, 65,
                 0
         );
-
     }
 
     @Override
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine.png");
     }
-
 }

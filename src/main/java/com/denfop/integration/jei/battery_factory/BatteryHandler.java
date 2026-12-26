@@ -1,6 +1,5 @@
 package com.denfop.integration.jei.battery_factory;
 
-
 import com.denfop.integration.jei.JeiIngredientHelper;
 import com.denfop.integration.jei.IJeiVariantRecipe;
 import com.denfop.api.Recipes;
@@ -12,7 +11,6 @@ import java.util.Arrays;
 import java.util.List;
 
 public class BatteryHandler implements IJeiVariantRecipe {
-
     private static final List<BatteryHandler> recipes = new ArrayList<>();
     private List<List<ItemStack>> inputVariants = new java.util.ArrayList<>();
 
@@ -47,7 +45,8 @@ public class BatteryHandler implements IJeiVariantRecipe {
             ItemStack input4, ItemStack input5,
             ItemStack input6, ItemStack input7, ItemStack input8, ItemStack output
     ) {
-        BatteryHandler recipe = new BatteryHandler(input, input1, input2, input3, input4, input5, input6, input7, input8, output);
+        BatteryHandler recipe = new BatteryHandler(input, input1, input2, input3, input4, input5, input6, input7,
+                input8, output);
         if (recipes.contains(recipe)) {
             return null;
         }
@@ -81,8 +80,6 @@ public class BatteryHandler implements IJeiVariantRecipe {
                     container.input.getInputs().get(8).getInputs().get(0),
                     container.getOutput().items.get(0)
             ), container);
-
-
         }
     }
 
@@ -100,23 +97,23 @@ public class BatteryHandler implements IJeiVariantRecipe {
         );
     }
 
-    public ItemStack getInput() { // Получатель входного предмета рецепта.
+    public ItemStack getInput() {
         return input;
     }
 
-    public ItemStack getInput1() { // Получатель входного предмета рецепта.
+    public ItemStack getInput1() {
         return input1;
     }
 
-    public ItemStack getInput2() { // Получатель входного предмета рецепта.
+    public ItemStack getInput2() {
         return input2;
     }
 
-    public ItemStack getInput3() { // Получатель входного предмета рецепта.
+    public ItemStack getInput3() {
         return input3;
     }
 
-    public ItemStack getInput4() { // Получатель входного предмета рецепта.
+    public ItemStack getInput4() {
         return input4;
     }
 
@@ -136,15 +133,13 @@ public class BatteryHandler implements IJeiVariantRecipe {
         return input8;
     }
 
-    public ItemStack getOutput() { // Получатель выходного предмета рецепта.
+    public ItemStack getOutput() {
         return output.copy();
     }
 
     public boolean matchesInput(ItemStack is) {
         return true;
     }
-
-
 
     @Override
     public void setInputVariants(final List<List<ItemStack>> inputVariants) {

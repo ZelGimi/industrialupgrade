@@ -1,0 +1,29 @@
+{
+  "type": "industrialupgrade:alloysmelter",
+  "inputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "forge:ingots/tin",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "tag",
+      "amount": 3,
+      "id": "forge:ingots/copper",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 4,
+      "id": "industrialupgrade:itemingots/bronze_ingot",
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "temperature": 1000
+  }
+}

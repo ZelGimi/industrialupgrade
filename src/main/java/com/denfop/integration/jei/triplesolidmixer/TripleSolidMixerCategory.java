@@ -36,7 +36,6 @@ import javax.annotation.Nonnull;
 import java.util.List;
 
 public class TripleSolidMixerCategory extends ScreenMain implements IRecipeCategory<TripleSolidMixerHandler> {
-
     private final IDrawableStatic bg;
     private final ContainerMenuTripleSolidMixer container1;
     private final ScreenWidget progress_bar;
@@ -48,7 +47,8 @@ public class TripleSolidMixerCategory extends ScreenMain implements IRecipeCateg
     public TripleSolidMixerCategory(
             IGuiHelper guiHelper, JeiInform jeiInform
     ) {
-        super(((BlockEntityTripleSolidMixer) BlockBaseMachine3Entity.triple_solid_mixer.getDummyTe()).getGuiContainer(Minecraft.getInstance().player));
+        super(((BlockEntityTripleSolidMixer) BlockBaseMachine3Entity.triple_solid_mixer.getDummyTe()).getGuiContainer(Minecraft
+                .getInstance().player));
         bg = guiHelper.createDrawable(new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine" +
                         ".png"), 3, 3, 140,
                 77
@@ -82,7 +82,6 @@ public class TripleSolidMixerCategory extends ScreenMain implements IRecipeCateg
         return Localization.translate(JEICompat.getBlockStack(BlockBaseMachine3Entity.triple_solid_mixer).getDescriptionId());
     }
 
-
     @Nonnull
     @Override
     public IDrawable getBackground() {
@@ -90,7 +89,8 @@ public class TripleSolidMixerCategory extends ScreenMain implements IRecipeCateg
     }
 
     @Override
-    public void draw(TripleSolidMixerHandler recipe, IRecipeSlotsView recipeSlotsView, PoseStack stack, double mouseX, double mouseY) {
+    public void draw(TripleSolidMixerHandler recipe, IRecipeSlotsView recipeSlotsView, PoseStack stack, double mouseX,
+            double mouseY) {
         if (this.energy < 100) {
             energy++;
         }
@@ -113,24 +113,18 @@ public class TripleSolidMixerCategory extends ScreenMain implements IRecipeCateg
         final List<ItemStack> outputs = recipe.getOutputs();
         int i = 0;
         for (; i < inputs.size(); i++) {
-            builder.addSlot(RecipeIngredientRole.INPUT, slots1.get(i).getJeiX() - 8, slots1.get(i).getJeiY() - 10).addItemStacks(JeiIngredientHelper.getInputVariants(recipe, i, inputs.get(i)));
-
-
+            builder.addSlot(RecipeIngredientRole.INPUT, slots1.get(i).getJeiX() - 8, slots1.get(i).getJeiY()
+                    - 10).addItemStacks(JeiIngredientHelper.getInputVariants(recipe, i, inputs.get(i)));
         }
         final List<SlotInvSlot> outputSlot = container1.findClassSlots(InventoryOutput.class);
         i = 0;
         for (; i < outputSlot.size(); i++) {
-            builder.addSlot(RecipeIngredientRole.OUTPUT, outputSlot.get(i).getJeiX() - 8, outputSlot.get(i).getJeiY() - 10).addItemStack(outputs.get(i));
-
-
+            builder.addSlot(RecipeIngredientRole.OUTPUT, outputSlot.get(i).getJeiX() - 8, outputSlot.get(i).getJeiY()
+                    - 10).addItemStack(outputs.get(i));
         }
-
     }
-
 
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine.png");
     }
-
-
 }

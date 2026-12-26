@@ -22,7 +22,6 @@ import java.util.Collections;
 
 @OnlyIn(Dist.CLIENT)
 public class ScreenSynthesis<T extends ContainerMenuDoubleElectricMachine> extends ScreenMain<ContainerMenuDoubleElectricMachine> {
-
     public final ContainerMenuDoubleElectricMachine container;
 
     public ScreenSynthesis(ContainerMenuDoubleElectricMachine container1) {
@@ -55,17 +54,15 @@ public class ScreenSynthesis<T extends ContainerMenuDoubleElectricMachine> exten
     @Override
     protected void drawForegroundLayer(PoseStack stack, final int mouseX, final int mouseY) {
         super.drawForegroundLayer(stack, mouseX, mouseY);
-
     }
 
     protected void renderBg(PoseStack stack, float f, int x, int y) {
         super.renderBg(stack, f, x, y);
         bindTexture(getTexture());
-        int progress = (int) (13 * this.container.base.getProgress());
-        int progress1 = (int) (24 * this.container.base.getProgress());
+        int progress = (int)(13 * this.container.base.getProgress());
+        int progress1 = (int)(24 * this.container.base.getProgress());
         int xoffset = this.guiLeft();
         int yoffset = guiTop();
-
 
         if (progress > 0) {
             drawTexturedModalRect(stack, xoffset + 42, yoffset + 35, 177, 33, progress + 1, 14);
@@ -84,9 +81,7 @@ public class ScreenSynthesis<T extends ContainerMenuDoubleElectricMachine> exten
         }
     }
 
-
     public ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/GuiSynthesis.png".toLowerCase());
     }
-
 }

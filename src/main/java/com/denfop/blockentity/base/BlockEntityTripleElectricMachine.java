@@ -28,7 +28,6 @@ import java.util.Set;
 
 public abstract class BlockEntityTripleElectricMachine extends BlockEntityStandartMachine
         implements BlockEntityUpgrade, IUpdateTick {
-
     public final InventoryDischarge dischargeSlot;
     public final InventoryRecipes inputSlotA;
     public final InventoryUpgrade upgradeSlot;
@@ -43,7 +42,6 @@ public abstract class BlockEntityTripleElectricMachine extends BlockEntityStanda
     public int operationsPerTick;
     public MachineRecipe output;
     protected boolean sound = true;
-
 
     public BlockEntityTripleElectricMachine(
             int energyPerTick, int length, int outputSlots, String name,
@@ -64,10 +62,9 @@ public abstract class BlockEntityTripleElectricMachine extends BlockEntityStanda
         this.componentProcess.setSlotOutput(outputSlot);
         this.componentProcess.setInvSlotRecipes(inputSlotA);
         this.energy = this.addComponent(Energy
-                .asBasicSink(this, (double) energyPerTick * length, 1)
+                .asBasicSink(this,(double) energyPerTick * length, 1)
                 .addManagedSlot(this.dischargeSlot));
         this.componentUpgrades = this.addComponent(new ComponentUpgrade(this, TypeUpgrade.INSTANT, TypeUpgrade.STACK));
-
     }
 
     @Override
@@ -82,17 +79,18 @@ public abstract class BlockEntityTripleElectricMachine extends BlockEntityStanda
             }
             if (Keyboard.isKeyDown(Keyboard.KEY_LSHIFT)) {
                 tooltip.add(Localization.translate("iu.heatmachine.info"));
-                tooltip.add(Localization.translate("iu.machines_work_energy") + this.componentProcess.getEnergyConsume() + Localization.translate(
+                tooltip.add(Localization.translate("iu.machines_work_energy") + this.componentProcess.getEnergyConsume()
+                        + Localization.translate(
                         "iu.machines_work_energy_type_eu"));
                 tooltip.add(Localization.translate("iu.machines_work_length") + this.componentProcess.getOperationsPerTick());
-
             }
         } else {
             if (!Keyboard.isKeyDown(Keyboard.KEY_LSHIFT)) {
                 tooltip.add(Localization.translate("press.lshift"));
             }
             if (Keyboard.isKeyDown(Keyboard.KEY_LSHIFT)) {
-                tooltip.add(Localization.translate("iu.machines_work_energy") + this.componentProcess.getEnergyConsume() + Localization.translate(
+                tooltip.add(Localization.translate("iu.machines_work_energy") + this.componentProcess.getEnergyConsume()
+                        + Localization.translate(
                         "iu.machines_work_energy_type_eu"));
                 tooltip.add(Localization.translate("iu.machines_work_length") + this.componentProcess.getDefaultOperationLength());
             }
@@ -109,7 +107,6 @@ public abstract class BlockEntityTripleElectricMachine extends BlockEntityStanda
 
     @Override
     public void onUpdate() {
-
     }
 
     @Override
@@ -125,7 +122,6 @@ public abstract class BlockEntityTripleElectricMachine extends BlockEntityStanda
     public void readFromNBT(CompoundTag nbttagcompound) {
         super.readFromNBT(nbttagcompound);
         this.sound = nbttagcompound.getBoolean("sound");
-
     }
 
     public CompoundTag writeToNBT(CompoundTag nbttagcompound) {
@@ -134,21 +130,15 @@ public abstract class BlockEntityTripleElectricMachine extends BlockEntityStanda
         return nbttagcompound;
     }
 
-
     public void onLoaded() {
         super.onLoaded();
         if (!this.getWorld().isClientSide) {
             inputSlotA.load();
             this.getOutput();
-
         }
-
     }
 
-
     public MachineRecipe getOutput() {
-
-
         this.output = this.inputSlotA.process();
 
         return this.output;
@@ -157,7 +147,6 @@ public abstract class BlockEntityTripleElectricMachine extends BlockEntityStanda
     public ContainerMenuTripleElectricMachine getGuiContainer(Player entityPlayer) {
         return new ContainerMenuTripleElectricMachine(entityPlayer, this, type);
     }
-
 
     @Override
     public Set<EnumBlockEntityUpgrade> getUpgradableProperties() {
@@ -169,7 +158,6 @@ public abstract class BlockEntityTripleElectricMachine extends BlockEntityStanda
                 EnumBlockEntityUpgrade.ItemInput
         );
     }
-
 
     public void initiate(int soundEvent) {
         if (this.getTypeAudio() == valuesAudio[soundEvent % valuesAudio.length]) {
@@ -187,7 +175,8 @@ public abstract class BlockEntityTripleElectricMachine extends BlockEntityStanda
             this.getWorld().playSound(null, this.getBlockPos(), getSound(), SoundSource.BLOCKS, 1F, 1);
         } else if (soundEvent == 1) {
             new PacketStopSound(getWorld(), this.getBlockPos());
-            this.getWorld().playSound(null, this.getBlockPos(), EnumSound.InterruptOne.getSoundEvent(), SoundSource.BLOCKS, 1F, 1);
+            this.getWorld().playSound(null, this.getBlockPos(), EnumSound.InterruptOne.getSoundEvent(), SoundSource.BLOCKS,
+                    1F, 1);
         } else {
             new PacketStopSound(getWorld(), this.getBlockPos());
         }
@@ -197,10 +186,7 @@ public abstract class BlockEntityTripleElectricMachine extends BlockEntityStanda
         return Math.min((float) this.energy.getEnergy() / (float) this.energy.getCapacity(), 1);
     }
 
-
     public String getInventoryName() {
         return this.name;
     }
-
-
 }

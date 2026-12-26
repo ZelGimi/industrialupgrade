@@ -9,7 +9,6 @@ import java.util.Collections;
 import java.util.List;
 
 public class PollutionAnalyzerRecommendation {
-
     private static final String LITERAL_PREFIX = "literal:";
 
     private final int severity;

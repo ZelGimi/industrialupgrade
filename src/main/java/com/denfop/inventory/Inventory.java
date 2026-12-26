@@ -15,21 +15,17 @@ import java.util.Collections;
 import java.util.List;
 
 public class Inventory extends AbstractList<ItemStack> implements ITypeSlot, Container {
-
     public CustomWorldContainer base;
     protected TypeItemSlot typeItemSlot;
     protected NonNullList<ItemStack> contents;
     protected int stackSizeLimit;
 
-
     public Inventory(CustomWorldContainer base, TypeItemSlot typeItemSlot, int count) {
-
         this.contents = NonNullList.withSize(count, ItemStack.EMPTY);
         this.base = base;
         this.typeItemSlot = typeItemSlot;
         this.stackSizeLimit = 64;
         base.addInventorySlot(this);
-
     }
 
     public Inventory(int count) {
@@ -96,9 +92,7 @@ public class Inventory extends AbstractList<ItemStack> implements ITypeSlot, Con
     }
 
     public int addExperimental(ItemStack stack, boolean simulate) {
-
         if (stack != null && !stack.isEmpty()) {
-
             int count = stack.getCount();
             int minSlot = this.size();
 
@@ -120,7 +114,6 @@ public class Inventory extends AbstractList<ItemStack> implements ITypeSlot, Con
                                 if (ModUtils.checkNbtEquality(stack.getTag(), this.get(i).getTag())) {
                                     if (!simulate) {
                                         stack1.grow(count);
-
                                     }
                                     return 0;
                                 }
@@ -149,7 +142,6 @@ public class Inventory extends AbstractList<ItemStack> implements ITypeSlot, Con
             return count;
         }
         return 0;
-
     }
 
     public boolean canAdd(List<ItemStack> stacks) {
@@ -169,10 +161,8 @@ public class Inventory extends AbstractList<ItemStack> implements ITypeSlot, Con
     }
 
     public boolean add(List<ItemStack> stacks, boolean simulate) {
-
         if (stacks != null && !stacks.isEmpty()) {
             for (ItemStack stack : stacks) {
-
                 int minSlot = this.size();
                 for (int i = 0; i < this.size(); i++) {
                     if (this.get(i).isEmpty()) {
@@ -191,7 +181,6 @@ public class Inventory extends AbstractList<ItemStack> implements ITypeSlot, Con
                                     if (ModUtils.checkNbtEquality(stack.getTag(), this.get(i).getTag())) {
                                         if (!simulate) {
                                             this.get(i).grow(stack.getCount());
-
                                         }
                                         return true;
                                     }
@@ -203,7 +192,6 @@ public class Inventory extends AbstractList<ItemStack> implements ITypeSlot, Con
                 if (minSlot != this.size()) {
                     if (!simulate) {
                         this.set(minSlot, stack.copy());
-
                     }
                     return true;
                 }
@@ -213,13 +201,11 @@ public class Inventory extends AbstractList<ItemStack> implements ITypeSlot, Con
         return true;
     }
 
-
     public int size() {
         return this.contents.size();
     }
 
     public boolean isEmpty() {
-
         for (ItemStack stack : this.contents) {
             if (!ModUtils.isEmpty(stack)) {
                 return false;
@@ -229,11 +215,9 @@ public class Inventory extends AbstractList<ItemStack> implements ITypeSlot, Con
         return true;
     }
 
-
     public ItemStack get(int index) {
         return this.contents.get(index % this.size());
     }
-
 
     public void setChanged() {
     }
@@ -281,7 +265,6 @@ public class Inventory extends AbstractList<ItemStack> implements ITypeSlot, Con
     public void setItem(int pSlot, ItemStack pStack) {
         set(pSlot, pStack);
     }
-
 
     @Override
     public int getContainerSize() {
@@ -331,7 +314,6 @@ public class Inventory extends AbstractList<ItemStack> implements ITypeSlot, Con
     public void update() {
     }
 
-
     public enum TypeItemSlot {
         INPUT,
         OUTPUT,
@@ -349,5 +331,4 @@ public class Inventory extends AbstractList<ItemStack> implements ITypeSlot, Con
             return this == OUTPUT || this == INPUT_OUTPUT;
         }
     }
-
 }

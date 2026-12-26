@@ -16,7 +16,6 @@ import java.util.Iterator;
 import java.util.List;
 
 public class ScreenElectricBlock<T extends ContainerMenuElectricBlock> extends ScreenMain<ContainerMenuElectricBlock> {
-
     private static final ResourceLocation background = new ResourceLocation(
             Constants.MOD_ID,
             "textures/gui/GUIElectricBlockEuRf.png".toLowerCase()
@@ -34,7 +33,6 @@ public class ScreenElectricBlock<T extends ContainerMenuElectricBlock> extends S
         this.armorInv = Localization.translate("EUStorage.gui.info.armor");
         this.name = Localization.translate(container.base.getName());
     }
-
 
     @Override
     protected ResourceLocation getTexture() {
@@ -61,11 +59,10 @@ public class ScreenElectricBlock<T extends ContainerMenuElectricBlock> extends S
     protected void drawForegroundLayer(PoseStack poseStack, int par1, int par2) {
         super.drawForegroundLayer(poseStack, par1, par2);
 
-
         String tooltip =
-                "EF: " + ModUtils.getString(this.container.base.energy.getEnergy()) + "/" + ModUtils.getString(this.container.base.energy.getCapacity());
+                "EF: " + ModUtils.getString(this.container.base.energy.getEnergy()) + "/" + ModUtils.getString(this.container
+                .base.energy.getCapacity());
         new TooltipWidget(this, 62, 27, 79, 22).withTooltip(tooltip).drawForeground(poseStack, par1, par2);
-
 
         String output = Localization.translate(
                 "EUStorage.gui.info.output",
@@ -74,11 +71,8 @@ public class ScreenElectricBlock<T extends ContainerMenuElectricBlock> extends S
         );
         this.font.draw(poseStack, output, 77, 17, 4210752);
 
-
         handleUpgradeTooltip(par1, par2);
-
     }
-
 
     protected void drawBackgroundAndTitle(PoseStack poseStack, float partialTicks, int mouseX, int mouseY) {
         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
@@ -91,13 +85,12 @@ public class ScreenElectricBlock<T extends ContainerMenuElectricBlock> extends S
         drawTexturedModalRect(poseStack, j + 3, k + 3, 0, 0, 10, 10);
         bindTexture(getTexture());
         if (this.container.base.energy.getEnergy() > 0.0D) {
-            int i1 = (int) (78.0F * this.container.base.getChargeLevel());
+            int i1 = (int)(78.0F * this.container.base.getChargeLevel());
 
             drawTexturedModalRect(poseStack, j + 62, k + 27, 176, 0, i1 + 1, 22);
         }
         int textWidth = this.getStringWidth(name);
         float scale = 1.0f;
-
 
         if (textWidth > 120) {
             scale = 120f / textWidth;
@@ -107,10 +100,9 @@ public class ScreenElectricBlock<T extends ContainerMenuElectricBlock> extends S
         pose.pushPose();
         pose.scale(scale, scale, 1.0f);
 
-
         int centerX = this.guiLeft + this.imageWidth / 2;
-        int textX = (int) ((centerX / scale) - (textWidth / 2.0f));
-        int textY = (int) ((this.guiTop + 6) / scale);
+        int textX = (int)((centerX / scale) - (textWidth / 2.0f));
+        int textY = (int)((this.guiTop + 6) / scale);
 
         this.font.draw(poseStack, name, textX, textY, 4210752);
         pose.scale(1 / scale, 1 / scale, 1);
@@ -133,5 +125,4 @@ public class ScreenElectricBlock<T extends ContainerMenuElectricBlock> extends S
             this.drawTooltip(mouseX, mouseY, text);
         }
     }
-
 }

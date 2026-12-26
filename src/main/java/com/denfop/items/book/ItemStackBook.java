@@ -13,8 +13,6 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 import javax.annotation.Nonnull;
 
 public class ItemStackBook extends ItemStackInventory {
-
-
     public final ItemStack itemStack1;
 
     public ItemStackBook(Player player, ItemStack stack) {
@@ -26,18 +24,15 @@ public class ItemStackBook extends ItemStackInventory {
         return new ContainerMenuBook(this);
     }
 
-
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player player, ContainerMenuBase<? extends CustomWorldContainer> isAdmin) {
-        return new ScreenBook(player, itemStack1, (ContainerMenuBook) isAdmin);
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player player,
+            ContainerMenuBase<? extends CustomWorldContainer> isAdmin) {
+        return new ScreenBook(player, itemStack1,(ContainerMenuBook) isAdmin);
     }
-
 
     @Override
     public void addInventorySlot(final Inventory var1) {
-
     }
-
 
     @Nonnull
     public String getName() {
@@ -51,5 +46,4 @@ public class ItemStackBook extends ItemStackInventory {
     public boolean isItemValidForSlot(int i, ItemStack itemstack) {
         return false;
     }
-
 }

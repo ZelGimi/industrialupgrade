@@ -12,7 +12,6 @@ public class ItemSunnariumPanel<T extends Enum<T> & ISubEnum> extends ItemMain<T
         super(new Item.Properties().tab(IUCore.RecourseTab), element);
     }
 
-
     public enum Types implements ISubEnum {
         hsp(0),
         usp(1),
@@ -43,7 +42,6 @@ public class ItemSunnariumPanel<T extends Enum<T> & ISubEnum> extends ItemMain<T
         public String getName() {
             return this.name;
         }
-
 
         @Override
         public String getMainPath() {

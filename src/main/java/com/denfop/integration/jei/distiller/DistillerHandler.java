@@ -1,6 +1,5 @@
 package com.denfop.integration.jei.distiller;
 
-
 import com.denfop.blocks.FluidName;
 import com.denfop.componets.Fluids;
 import net.minecraftforge.fluids.FluidStack;
@@ -9,7 +8,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class DistillerHandler {
-
     private static final List<DistillerHandler> recipes = new ArrayList<>();
     private final FluidStack input;
     private final FluidStack output;
@@ -41,7 +39,6 @@ public class DistillerHandler {
         return recipe;
     }
 
-
     public static void initRecipes() {
         addRecipe(
                 new FluidStack(Fluids.WATER, 4000),
@@ -56,6 +53,4 @@ public class DistillerHandler {
     public FluidStack getOutput() {
         return output;
     }
-
-
 }

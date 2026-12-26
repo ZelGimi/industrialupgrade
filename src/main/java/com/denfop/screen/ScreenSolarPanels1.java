@@ -14,7 +14,8 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
-public class ScreenSolarPanels1<Y extends ContainerMenuSolarPanels1> extends ScreenMain<ContainerMenuSolarPanels1> implements ButtonListSliderWidget.WidgetResponder, SliderWidget.FormatHelper {
+public class ScreenSolarPanels1<Y extends ContainerMenuSolarPanels1> extends ScreenMain<ContainerMenuSolarPanels1> implements ButtonListSliderWidget
+        .WidgetResponder, SliderWidget.FormatHelper {
     public final BlockEntitySolarPanel tileentity;
     private SliderWidget slider;
 
@@ -29,28 +30,28 @@ public class ScreenSolarPanels1<Y extends ContainerMenuSolarPanels1> extends Scr
                     @Override
                     public double getFillRatio() {
                         return Math.min(1, tileentity.debt / tileentity.debtMax);
-                    }
+            }
 
                     @Override
                     public double getEnergy() {
                         return tileentity.debt;
-                    }
+            }
 
                     @Override
                     public double getCapacity() {
                         return tileentity.debtMax;
-                    }
-                })
+            }
+        })
         ));
     }
-
 
     @Override
     public void init() {
         super.init();
-        slider = new SliderWidget(this, 0, (this.width - this.imageWidth) / 2 + 33, (this.height - this.imageHeight) / 2 + 84,
+        slider = new SliderWidget(this, 0,(this.width - this.imageWidth) / 2 + 33,(this.height - this.imageHeight) / 2
+                + 84,
                 "",
-                (float) -50, (float) 100, (float) this.tileentity.deptPercent, this, 78
+                (float) -50,(float) 100,(float) this.tileentity.deptPercent, this, 78
         );
 
         this.addWidget(slider);
@@ -64,23 +65,20 @@ public class ScreenSolarPanels1<Y extends ContainerMenuSolarPanels1> extends Scr
 
     @Override
     public void setEntryValue(final int i, final boolean b) {
-
     }
 
     @Override
     public void setEntryValue(final int i, final float v) {
         new PacketUpdateServerTile(this.tileentity, v);
-
     }
 
     @Override
     public void setEntryValue(final int i, final String s) {
-
     }
 
     protected void drawForegroundLayer(PoseStack poseStack, int mouseX, int mouseY) {
         super.drawForegroundLayer(poseStack, mouseX, mouseY);
-        if (mouseX + 17 >= 0 && mouseX <= 12 + 17 && mouseY >= 41 && mouseY <= 12 + 41) {
+        if (mouseX >= 17 && mouseX < 27 && mouseY >= 41 && mouseY < 51) {
             List<String> text = new ArrayList<>();
             text.add(Localization.translate("iu.panel_upgrade.info"));
             List<String> compatibleUpgrades = new ArrayList<>();
@@ -102,11 +100,9 @@ public class ScreenSolarPanels1<Y extends ContainerMenuSolarPanels1> extends Scr
         super.drawGuiContainerBackgroundLayer(poseStack, partialTicks, mouseX, mouseY);
         bindTexture(new ResourceLocation("industrialupgrade", "textures/gui/infobutton.png"));
         drawTexturedModalRect(poseStack, this.guiLeft + 17, this.guiTop + 41, 0, 0, 10, 10);
-
     }
 
     public ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guisolarpanel1.png");
     }
-
 }

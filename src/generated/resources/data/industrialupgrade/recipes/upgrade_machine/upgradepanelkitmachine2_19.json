@@ -1,0 +1,84 @@
+{
+  "type": "industrialupgrade:upgrade_machine",
+  "inputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "forge:doubleplate/duralumin",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:itemcore/phocore",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "forge:doubleplate/duralumin",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:circuit/spectralcircuit",
+      "nbt": {
+        "level": 9
+      },
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:upgradekitmachine/upgradepanelkitmachine2",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:circuit/spectralcircuit",
+      "nbt": {
+        "level": 9
+      },
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:quantumitems3",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:quantumitems4",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:quantumitems3",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:upgradekitmachine/upgradepanelkitmachine2",
+      "nbt": {
+        "input": {
+          "Count": 1,
+          "id": "industrialupgrade:basemachine/imp_matter"
+        },
+        "output": {
+          "Count": 1,
+          "id": "industrialupgrade:basemachine/per_matter"
+        }
+      },
+      "toFluidRecipe": false
+    }
+  ]
+}

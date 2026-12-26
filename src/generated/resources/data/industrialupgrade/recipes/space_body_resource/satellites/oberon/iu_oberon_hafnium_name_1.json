@@ -1,0 +1,15 @@
+{
+  "type": "industrialupgrade:body_resource",
+  "body": "oberon",
+  "chance": 60,
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:blockspace3/oberon_hafnium"
+    }
+  ],
+  "maxChance": 100,
+  "percent": 80,
+  "roverType": "rocket"
+}

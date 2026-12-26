@@ -5,7 +5,6 @@ import com.denfop.containermenu.slot.SlotInvSlot;
 import net.minecraft.world.entity.player.Player;
 
 public class ContainerMenuBioMultiMachine extends ContainerMenuFullInv<BlockEntityBioMultiMachine> {
-
     public ContainerMenuBioMultiMachine(Player entityPlayer, BlockEntityBioMultiMachine tileEntity1, int sizeWorkingSlot) {
         super(entityPlayer, tileEntity1, 166);
         for (int i = 0; i < sizeWorkingSlot; i++) {
@@ -13,7 +12,6 @@ public class ContainerMenuBioMultiMachine extends ContainerMenuFullInv<BlockEnti
             addSlotToContainer(new SlotInvSlot(tileEntity1.multi_process.inputSlots, i,
                     xDisplayPosition1, 16
             ));
-
         }
 
         if (!tileEntity1.getMachine().output) {
@@ -46,7 +44,6 @@ public class ContainerMenuBioMultiMachine extends ContainerMenuFullInv<BlockEnti
             addSlotToContainer(new SlotInvSlot(tileEntity1.multi_process.inputSlots, i,
                     xDisplayPosition1, 16
             ));
-
         }
 
         if (!tileEntity1.getMachine().output) {
@@ -65,7 +62,5 @@ public class ContainerMenuBioMultiMachine extends ContainerMenuFullInv<BlockEnti
                 ));
             }
         }
-
     }
-
 }

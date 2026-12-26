@@ -1,6 +1,7 @@
 package com.denfop.blockentity.mechanism;
 
 import com.denfop.IUItem;
+import com.denfop.utils.Localization;
 import com.denfop.api.blockentity.MultiBlockEntity;
 import com.denfop.api.container.CustomWorldContainer;
 import com.denfop.api.otherenergies.common.EnergyType;
@@ -22,8 +23,9 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
-public class BlockEntityQuantumMiner extends BlockEntityInventory {
+import java.util.List;
 
+public class BlockEntityQuantumMiner extends BlockEntityInventory {
     public final InventoryOutput outputSlot;
     public final ComponentBaseEnergy qe;
     public final ComponentProgress progress;
@@ -51,16 +53,25 @@ public class BlockEntityQuantumMiner extends BlockEntityInventory {
         }
     }
 
+    @Override
+    public void addInformation(ItemStack stack, List<String> tooltip) {
+        super.addInformation(stack, tooltip);
+        tooltip.add(Localization.translate("iu.quantum_miner.guide1"));
+        tooltip.add(Localization.translate("iu.quantum_miner.guide2"));
+        tooltip.add(Localization.translate("iu.quantum_miner.guide3"));
+        tooltip.add(Localization.translate("iu.quantum_miner.guide4"));
+        tooltip.add(Localization.translate("iu.quantum_miner.guide5"));
+        tooltip.add(Localization.translate("iu.quantum_miner.guide6"));
+    }
 
     public ContainerMenuQuantumMiner getGuiContainer(Player player) {
         return new ContainerMenuQuantumMiner(player, this);
-
     }
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
-
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenQuantumMiner((ContainerMenuQuantumMiner) menu);
     }
 
@@ -73,5 +84,4 @@ public class BlockEntityQuantumMiner extends BlockEntityInventory {
     public MultiBlockEntity getTeBlock() {
         return BlockBaseMachine3Entity.quantum_miner;
     }
-
 }

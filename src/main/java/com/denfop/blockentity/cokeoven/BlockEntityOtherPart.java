@@ -13,8 +13,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import java.util.List;
 
 public class BlockEntityOtherPart extends BlockEntityMultiBlockElement implements IPart {
-
-
     public BlockEntityOtherPart(BlockPos pos, BlockState state) {
         super(BlockCokeOvenEntity.coke_oven_part, pos, state);
     }
@@ -23,8 +21,8 @@ public class BlockEntityOtherPart extends BlockEntityMultiBlockElement implement
     public void addInformation(final ItemStack stack, final List<String> tooltip) {
         super.addInformation(stack, tooltip);
 
-        tooltip.add(Localization.translate("iu.blastfurnace.info5") + com.denfop.utils.ModUtils.cleanComponentString(new ItemStack(IUItem.ForgeHammer.getItem()).getDisplayName().getString()));
-
+        tooltip.add(Localization.translate("iu.blastfurnace.info5") + new ItemStack(IUItem.ForgeHammer.getItem()).getHoverName()
+                .getString());
     }
 
     public MultiBlockEntity getTeBlock() {
@@ -34,5 +32,4 @@ public class BlockEntityOtherPart extends BlockEntityMultiBlockElement implement
     public BlockTileEntity getBlock() {
         return IUItem.cokeoven.getBlock(getTeBlock());
     }
-
 }

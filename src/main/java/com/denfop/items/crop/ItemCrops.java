@@ -35,7 +35,6 @@ public class ItemCrops<T extends Enum<T> & ISubEnum> extends ItemMain<T> impleme
         IUCore.proxy.addProperties(this);
     }
 
-
     protected String getOrCreateDescriptionId() {
         if (this.nameItem == null) {
             StringBuilder pathBuilder = new StringBuilder(Util.makeDescriptionId("iu", Registry.ITEM.getKey(this)));
@@ -60,7 +59,8 @@ public class ItemCrops<T extends Enum<T> & ISubEnum> extends ItemMain<T> impleme
     }
 
     @Override
-    public float getItemProperty(ItemStack itemStack, ClientLevel level, LivingEntity entity, int p174679, String property) {
+    public float getItemProperty(ItemStack itemStack, ClientLevel level, LivingEntity entity, int p174679,
+            String property) {
         Crop crop = getCrop(0, itemStack);
         if (Keyboard.isKeyDown(Keyboard.KEY_LSHIFT))
             return crop.getId() == 3 ? -1 : crop.getId();
@@ -74,11 +74,14 @@ public class ItemCrops<T extends Enum<T> & ISubEnum> extends ItemMain<T> impleme
             List<Component> tooltip,
             TooltipFlag flag
     ) {
-        tooltip.add(Component.translatable("iu.use_agriculture_analyzer").append(Component.translatable(IUItem.agricultural_analyzer.getItem().getDescriptionId())));
+        tooltip.add(Component.translatable("iu.use_agriculture_analyzer").append(Component.translatable(IUItem.agricultural_analyzer
+                .getItem().getDescriptionId())));
 
         super.appendHoverText(stack, level, tooltip, flag);
 
         Crop crop = getCrop(0, stack);
+        if (crop == null)
+            return;
         if (crop.getId() != 3) {
             ItemStack soil = crop.getSoil().getStack();
             if (!soil.isEmpty()) {
@@ -111,6 +114,8 @@ public class ItemCrops<T extends Enum<T> & ISubEnum> extends ItemMain<T> impleme
     public Component getName(ItemStack stack) {
         CompoundTag tag = ModUtils.nbt(stack);
         Crop crop = CropNetwork.instance.getCrop(tag.getInt("crop_id"));
+        if (crop == null)
+            return super.getName(stack);
         return Component.translatable(super.getDescriptionId(stack)).append(Component.literal(": "))
                 .append(Component.translatable("crop." + crop.getName()));
     }
@@ -129,7 +134,6 @@ public class ItemCrops<T extends Enum<T> & ISubEnum> extends ItemMain<T> impleme
             });
         }
     }
-
 
     public Crop getCrop(int meta, ItemStack stack) {
         CompoundTag tag = ModUtils.nbt(stack);

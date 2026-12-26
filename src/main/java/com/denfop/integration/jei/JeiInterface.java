@@ -16,7 +16,6 @@ import java.util.Collections;
 import java.util.List;
 
 public class JeiInterface<C extends ScreenMain & com.denfop.integration.jei.IRecipeCategory> implements IRecipeCategory {
-
     private final C instance;
 
     public JeiInterface(final C instance) {
@@ -34,13 +33,15 @@ public class JeiInterface<C extends ScreenMain & com.denfop.integration.jei.IRec
     }
 
     @Override
-    public @Nullable IDrawable getIcon() {
+    public @Nullable
+    IDrawable getIcon() {
         return this.instance.getIcon();
     }
 
     @SuppressWarnings("removal")
     @Override
-    public @Nullable IDrawable getBackground() {
+    public @Nullable
+    IDrawable getBackground() {
         return this.instance.getBackground();
     }
 

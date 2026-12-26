@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.Recipes;
@@ -42,7 +41,6 @@ import java.util.Set;
 
 public class BlockEntityMoonSpotter extends BlockEntityElectricMachine implements
         BlockEntityUpgrade, IUpdateTick, IUpdatableTileEvent, IHasRecipe, IManufacturerBlock {
-
     public final ComponentTimer timer;
     public final InventoryRecipes inputSlotA;
     public final InventoryUpgrade upgradeSlot;
@@ -50,7 +48,8 @@ public class BlockEntityMoonSpotter extends BlockEntityElectricMachine implement
     public int levelBlock;
 
     public BlockEntityMoonSpotter(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismDouble("moonlight_infuser_energy_storage", 0.0D), 14, 1, BlockBaseMachine3Entity.moon_spotter, pos, state);
+        super(ModConfig.mechanismDouble("moonlight_infuser_energy_storage", 0.0D), 14, 1, BlockBaseMachine3Entity.moon_spotter,
+                pos, state);
         Recipes.recipes.addInitRecipes(this);
         inputSlotA = new InventoryRecipes(this, "solar_glass_recipe", this);
         this.upgradeSlot = new InventoryUpgrade(this, 4);
@@ -62,9 +61,10 @@ public class BlockEntityMoonSpotter extends BlockEntityElectricMachine implement
             }
         });
         this.levelBlock = 0;
-        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("moonlight_infuser_soil_pollution_amount", 0.1D)));
-        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("moonlight_infuser_air_pollution_amount", 0.1D)));
-
+        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("moonlight_infuser_soil_pollution_amount",
+                0.1D)));
+        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("moonlight_infuser_air_pollution_amount",
+                0.1D)));
     }
 
     public static void addRecipe(int container) {
@@ -74,7 +74,8 @@ public class BlockEntityMoonSpotter extends BlockEntityElectricMachine implement
                 new BaseMachineRecipe(
                         new Input(
                                 input.getInput(new ItemStack(IUItem.solar_day_glass.getStack(container), 1))),
-                        new RecipeOutput(null, new ItemStack(IUItem.solar_night_glass.getStack(container), 1))
+                        new RecipeOutput(null, new ItemStack(IUItem.solar_night_glass.getStack(container),
+                1))
                 )
         );
     }
@@ -126,7 +127,6 @@ public class BlockEntityMoonSpotter extends BlockEntityElectricMachine implement
         }
     }
 
-
     public List<ItemStack> getWrenchDrops(Player player, int fortune) {
         List<ItemStack> ret = super.getWrenchDrops(player, fortune);
         if (this.levelBlock != 0) {
@@ -139,7 +139,8 @@ public class BlockEntityMoonSpotter extends BlockEntityElectricMachine implement
     @Override
     public void readFromNBT(final CompoundTag nbttagcompound) {
         super.readFromNBT(nbttagcompound);
-        this.levelBlock = Math.max(0, Math.min(10, nbttagcompound.contains("level") ? nbttagcompound.getInt("level") : nbttagcompound.getInt("levelMech")));
+        this.levelBlock = Math.max(0, Math.min(10, nbttagcompound.contains("level") ? nbttagcompound.getInt("level")
+                : nbttagcompound.getInt("levelMech")));
     }
 
     @Override
@@ -161,7 +162,6 @@ public class BlockEntityMoonSpotter extends BlockEntityElectricMachine implement
 
     @Override
     public void onUpdate() {
-
     }
 
     public void onLoaded() {
@@ -170,8 +170,6 @@ public class BlockEntityMoonSpotter extends BlockEntityElectricMachine implement
             inputSlotA.load();
             this.getOutput();
         }
-
-
     }
 
     @Override
@@ -223,7 +221,8 @@ public class BlockEntityMoonSpotter extends BlockEntityElectricMachine implement
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenMoonSpotter((ContainerMenuMoonSpotter) menu);
     }
 
@@ -236,6 +235,4 @@ public class BlockEntityMoonSpotter extends BlockEntityElectricMachine implement
                 EnumBlockEntityUpgrade.ItemInput
         );
     }
-
-
 }

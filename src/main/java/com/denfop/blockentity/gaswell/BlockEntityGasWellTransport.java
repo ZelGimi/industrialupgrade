@@ -9,8 +9,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityGasWellTransport extends BlockEntityMultiBlockElement implements ITransport {
-
-
     public BlockEntityGasWellTransport(BlockPos pos, BlockState state) {
         super(BlockGasWellEntity.gas_well_transport, pos, state);
     }
@@ -24,5 +22,4 @@ public class BlockEntityGasWellTransport extends BlockEntityMultiBlockElement im
     public BlockTileEntity getBlock() {
         return IUItem.gas_well.getBlock(getTeBlock());
     }
-
 }

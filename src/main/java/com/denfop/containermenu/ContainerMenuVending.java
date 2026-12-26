@@ -6,7 +6,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ClickType;
 
 public class ContainerMenuVending extends ContainerMenuFullInv<BlockEntityBaseVending> {
-
     public ContainerMenuVending(BlockEntityBaseVending tileEntityBaseVending, Player var1, final boolean b) {
         super(var1, tileEntityBaseVending, b ? 255 : 166);
         int sizeWorkingSlot = tileEntityBaseVending.getStyle().ordinal() + 1;
@@ -26,8 +25,10 @@ public class ContainerMenuVending extends ContainerMenuFullInv<BlockEntityBaseVe
             if (b) {
                 int xDisplayPosition2 = dop + (46 - sizeWorkingSlot) * i - sizeWorkingSlot * 10 + 20;
 
-                addSlotToContainer(new SlotInvSlot(tileEntityBaseVending.inventoryBuyPrivate, i, xDisplayPosition2, 16));
-                addSlotToContainer(new SlotInvSlot(tileEntityBaseVending.inventorySellPrivate, i, xDisplayPosition2, 60));
+                addSlotToContainer(new SlotInvSlot(tileEntityBaseVending.inventoryBuyPrivate, i, xDisplayPosition2,
+                        16));
+                addSlotToContainer(new SlotInvSlot(tileEntityBaseVending.inventorySellPrivate, i, xDisplayPosition2,
+                        60));
             }
         }
         if (b) {
@@ -35,13 +36,11 @@ public class ContainerMenuVending extends ContainerMenuFullInv<BlockEntityBaseVe
                 addSlotToContainer(new SlotInvSlot(tileEntityBaseVending.inventoryInventoryInput, i, 7 + (i % 9) * 18,
                         85 + (i / 9) * 18
                 ));
-
             }
             for (int i = 0; i < 18; i++) {
                 addSlotToContainer(new SlotInvSlot(tileEntityBaseVending.output, i, 7 + (i % 9) * 18,
                         125 + (i / 9) * 18
                 ));
-
             }
         }
     }
@@ -58,5 +57,4 @@ public class ContainerMenuVending extends ContainerMenuFullInv<BlockEntityBaseVe
         super.broadcastChanges();
         this.base.timer = 5;
     }
-
 }

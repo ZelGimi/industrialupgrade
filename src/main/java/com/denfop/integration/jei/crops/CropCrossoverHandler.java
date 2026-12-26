@@ -1,6 +1,5 @@
 package com.denfop.integration.jei.crops;
 
-
 import com.denfop.IUItem;
 import com.denfop.api.crop.Crop;
 import com.denfop.api.crop.CropNetwork;
@@ -12,11 +11,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class CropCrossoverHandler {
-
+    private static long loadedRevision = -1;
     private static final List<CropCrossoverHandler> recipes = new ArrayList<>();
     public final Crop output;
     public final List<Crop> inputs;
-
 
     public CropCrossoverHandler(
             Crop output, List<Crop> inputs
@@ -26,10 +24,13 @@ public class CropCrossoverHandler {
     }
 
     public static List<CropCrossoverHandler> getRecipes() {
-        if (recipes.isEmpty()) {
+        long revision = com.denfop.api.crop.CropRegistryData.revision();
+        if (loadedRevision != revision || recipes.isEmpty()) {
+            recipes.clear();
             initRecipes();
+            loadedRevision = revision;
         }
-        return recipes;
+        return List.copyOf(recipes);
     }
 
     public static CropCrossoverHandler addRecipe(
@@ -45,18 +46,16 @@ public class CropCrossoverHandler {
         if (is == null || is.isEmpty()) {
             return null;
         }
-        return recipes.get(0);
+        var current = getRecipes();
+        return current.isEmpty() ? null : current.get(0);
     }
 
     public static void initRecipes() {
-
         CropNetwork.instance.getCropMap().forEach((integer, crop) -> {
             if (crop.isCombine() && !crop.getCropCombine().isEmpty()) {
                 addRecipe(crop, crop.getCropCombine());
             }
         });
-
-
     }
 
     public ItemStack getOutputs() {
@@ -76,6 +75,4 @@ public class CropCrossoverHandler {
         });
         return itemStackList;
     }
-
-
 }

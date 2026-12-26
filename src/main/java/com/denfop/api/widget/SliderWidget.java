@@ -15,7 +15,6 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
 public class SliderWidget extends AbstractWidget {
-
     protected static final ResourceLocation TEXTURES = new ResourceLocation(Constants.MOD_ID, "textures/gui/slider.png");
     private final String name;
     private final float min;
@@ -75,7 +74,6 @@ public class SliderWidget extends AbstractWidget {
         if (p_175218_2_) {
             this.responder.setEntryValue(this.id, this.getSliderValue());
         }
-
     }
 
     @Override
@@ -127,9 +125,8 @@ public class SliderWidget extends AbstractWidget {
 
         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
 
-
-        this.blit(p_93661_, (this.x + (int) (this.sliderPosition * (float) (this.width - 3))),
-                (int) ((this.y - 2)), 12, 13
+        this.blit(p_93661_,(this.x + (int)(this.sliderPosition * (float)(this.width - 3))),
+                (int)((this.y - 2)), 12, 13
                 , 3, 5
         );
         int j = 14737632;
@@ -141,9 +138,8 @@ public class SliderWidget extends AbstractWidget {
         } else if (this.isHovered) {
             j = 16777120;
         }
-        drawCenteredString(p_93661_, Minecraft.getInstance().font, this.getDisplayString(), this.x + this.width / 2, this.y + (1 - 8) / 2 - 8, j);
-
-
+        drawCenteredString(p_93661_, Minecraft.getInstance().font, this.getDisplayString(), this.x + this.width / 2,
+                this.y + (1 - 8) / 2 - 8, j);
     }
 
     protected int getHoverState(boolean p_146114_1_) {
@@ -161,11 +157,10 @@ public class SliderWidget extends AbstractWidget {
             return false;
         }
         return false;
-
     }
 
     private void updateSliderPosition(double mouseX) {
-        this.sliderPosition = (float) (mouseX - (this.x + 4)) / (float) (this.width - 8);
+        this.sliderPosition = (float)(mouseX - (this.x + 4)) / (float)(this.width - 8);
         if (this.sliderPosition < 0.0F) {
             this.sliderPosition = 0.0F;
         }
@@ -173,7 +168,7 @@ public class SliderWidget extends AbstractWidget {
         if (this.sliderPosition > 1.0F) {
             this.sliderPosition = 1.0F;
         }
-        this.responder.setEntryValue(this.id, (float) Math.round(this.getSliderValue()));
+        this.responder.setEntryValue(this.id,(float) Math.round(this.getSliderValue()));
     }
 
     @Override
@@ -198,12 +193,9 @@ public class SliderWidget extends AbstractWidget {
 
     public boolean handleMouseWheel(ScrollDirection direction, int mouseX, int mouseY) {
         if (this.visible && this.active && isMouseOver(mouseX, mouseY)) {
-
             float step = 1.0F / (this.max - this.min);
 
-
             this.sliderPosition += direction == ScrollDirection.down ? step : -step;
-
 
             if (this.sliderPosition < 0.0F) {
                 this.sliderPosition = 0.0F;
@@ -212,9 +204,8 @@ public class SliderWidget extends AbstractWidget {
                 this.sliderPosition = 1.0F;
             }
 
-
             this.displayString1 = this.getDisplayString();
-            this.responder.setEntryValue(this.id, (float) Math.round(this.getSliderValue()));
+            this.responder.setEntryValue(this.id,(float) Math.round(this.getSliderValue()));
 
             return true;
         }
@@ -223,9 +214,6 @@ public class SliderWidget extends AbstractWidget {
 
     @OnlyIn(Dist.CLIENT)
     public interface FormatHelper {
-
         String getText(int var1, String var2, float var3);
-
     }
-
 }

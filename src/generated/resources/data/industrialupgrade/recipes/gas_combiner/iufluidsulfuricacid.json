@@ -1,0 +1,26 @@
+{
+  "type": "industrialupgrade:gas_combiner",
+  "inputs": [
+    {
+      "type": "fluid",
+      "amount": 500,
+      "id": "industrialupgrade:iufluidsulfurtrioxide",
+      "toFluidRecipe": true
+    },
+    {
+      "type": "fluid",
+      "amount": 500,
+      "id": "minecraft:water",
+      "toFluidRecipe": true
+    }
+  ],
+  "isFluidRecipe": true,
+  "outputs": [
+    {
+      "type": "fluid",
+      "amount": 500,
+      "id": "industrialupgrade:iufluidsulfuricacid",
+      "toFluidRecipe": true
+    }
+  ]
+}

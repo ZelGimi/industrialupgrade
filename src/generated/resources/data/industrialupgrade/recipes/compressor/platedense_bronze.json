@@ -1,0 +1,20 @@
+{
+  "type": "industrialupgrade:compressor",
+  "inputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "forge:storage_blocks/bronze",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "forge:platedense/bronze",
+      "toFluidRecipe": false
+    }
+  ]
+}

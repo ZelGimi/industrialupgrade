@@ -5,8 +5,6 @@ import net.minecraft.util.RandomSource;
 import java.util.*;
 
 public class EDTVoronoi {
-
-
     private static void edt1d(double[] f, int n, double[] d, int[] idx) {
         int[] v = new int[n];
         double[] z = new double[n + 1];
@@ -21,7 +19,8 @@ public class EDTVoronoi {
             while (true) {
                 int vk = v[k];
                 s = ((f[q] + q * (double) q) - (f[vk] + vk * (double) vk)) / (2.0 * (q - vk));
-                if (s > z[k]) break;
+                if (s > z[k])
+                    break;
                 if (--k < 0) {
                     k = 0;
                     break;
@@ -35,20 +34,20 @@ public class EDTVoronoi {
 
         k = 0;
         for (int q = 0; q < n; q++) {
-            while (z[k + 1] < q) k++;
+            while (z[k + 1] < q)
+                k++;
             int p = v[k];
-            d[q] = (q - p) * (double) (q - p) + f[p];
+            d[q] = (q - p) * (double)(q - p) + f[p];
             idx[q] = p;
         }
     }
 
-
     public static Result computeEDTWithLabels(List<Center> centers, int width, int height) {
         final double INF = 1e30;
 
-
         int[][] seedIndexByCoord = new int[height][width];
-        for (int y = 0; y < height; y++) Arrays.fill(seedIndexByCoord[y], -1);
+        for (int y = 0; y < height; y++)
+            Arrays.fill(seedIndexByCoord[y], -1);
 
         for (int i = 0; i < centers.size(); i++) {
             int xi = (int) Math.round(centers.get(i).x);
@@ -57,7 +56,6 @@ public class EDTVoronoi {
                 seedIndexByCoord[yi][xi] = i;
             }
         }
-
 
         double[][] vertDist = new double[height][width];
         int[][] vertIdxY = new int[height][width];
@@ -78,7 +76,6 @@ public class EDTVoronoi {
             }
         }
 
-
         double[][] distSq = new double[height][width];
         int[][] nearestIdx = new int[height][width];
 
@@ -87,7 +84,6 @@ public class EDTVoronoi {
         int[] ix = new int[width];
 
         for (int y = 0; y < height; y++) {
-
             for (int x = 0; x < width; x++) {
                 fx[x] = vertDist[y][x];
             }
@@ -110,7 +106,6 @@ public class EDTVoronoi {
         return new Result(distSq, nearestIdx);
     }
 
-
     public static Map<Integer, List<Pixel>> collectCenterPixels(
             Result edt, int width, int height, RandomSource random, double maxShellRadius) {
         Map<Integer, List<Pixel>> centerPixels = new HashMap<>();
@@ -120,7 +115,8 @@ public class EDTVoronoi {
         for (int y = 0; y < height; y++) {
             for (int x = 0; x < width; x++) {
                 int idx = nearest[y][x];
-                if (idx < 0) continue;
+                if (idx < 0)
+                    continue;
 
                 double minDistSq = distSq[y][x];
                 double shell = random.nextDouble() * maxShellRadius;
@@ -138,7 +134,6 @@ public class EDTVoronoi {
 
     public static Map<Integer, List<Pixel>> fastAssign(
             List<Center> centers, int width, int height, double maxShellRadius, RandomSource rnd) {
-
         Result edt = computeEDTWithLabels(centers, width, height);
         return collectCenterPixels(edt, width, height, rnd, maxShellRadius);
     }

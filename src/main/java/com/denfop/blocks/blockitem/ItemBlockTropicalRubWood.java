@@ -12,7 +12,6 @@ public class ItemBlockTropicalRubWood extends ItemBlockCore<BlockTropicalRubWood
 
     public String getDescriptionId() {
         if (this.nameItem == null) {
-
             this.nameItem = "iu.tropical_rubber_wood";
         }
 

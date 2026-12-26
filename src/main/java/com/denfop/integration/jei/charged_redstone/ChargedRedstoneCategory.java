@@ -25,7 +25,6 @@ import net.minecraft.resources.ResourceLocation;
 import javax.annotation.Nonnull;
 
 public class ChargedRedstoneCategory extends ScreenMain implements IRecipeCategory<ChargedRedstoneHandler> {
-
     private final IDrawableStatic bg;
     JeiInform jeiInform;
 
@@ -36,20 +35,18 @@ public class ChargedRedstoneCategory extends ScreenMain implements IRecipeCatego
                 ((BlockEntityCentrifuge) BlockMoreMachine3Entity.centrifuge_iu.getDummyTe()), 1, true
         ));
         this.jeiInform = jeiInform;
-        this.title = net.minecraft.network.chat.Component.literal(getTitles());
+        this.title = ItemStackHelper.fromData(IUItem.charged_redstone).getHoverName().copy();
         bg = guiHelper.createDrawable(new ResourceLocation(Constants.MOD_ID, "textures/gui/common3" +
                         ".png"), 3, 3, 140,
                 140
         );
     }
 
-
     @Nonnull
     @Override
     public String getTitles() {
-        return com.denfop.utils.ModUtils.cleanComponentString(ItemStackHelper.fromData(IUItem.charged_redstone).getDisplayName().getString());
+        return ItemStackHelper.fromData(IUItem.charged_redstone).getHoverName().getString();
     }
-
 
     @Override
     public RecipeType<ChargedRedstoneHandler> getRecipeType() {
@@ -63,12 +60,12 @@ public class ChargedRedstoneCategory extends ScreenMain implements IRecipeCatego
     }
 
     @Override
-    public void draw(ChargedRedstoneHandler recipe, IRecipeSlotsView recipeSlotsView, PoseStack stack, double mouseX, double mouseY) {
+    public void draw(ChargedRedstoneHandler recipe, IRecipeSlotsView recipeSlotsView, PoseStack stack, double mouseX,
+            double mouseY) {
         drawSplitString(stack, Localization.translate(recipe.output), 5, 3,
                 140 - 5, 4210752
         );
     }
-
 
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, ChargedRedstoneHandler recipe, IFocusGroup focuses) {
@@ -78,6 +75,4 @@ public class ChargedRedstoneCategory extends ScreenMain implements IRecipeCatego
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guivein.png");
     }
-
-
 }

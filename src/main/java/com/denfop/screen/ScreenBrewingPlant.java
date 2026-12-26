@@ -8,7 +8,6 @@ import com.denfop.containermenu.ContainerMenuBrewingPlant;
 import net.minecraft.resources.ResourceLocation;
 
 public class ScreenBrewingPlant<T extends ContainerMenuBrewingPlant> extends ScreenMain<ContainerMenuBrewingPlant> {
-
     public ScreenBrewingPlant(ContainerMenuBrewingPlant guiContainer) {
         super(guiContainer);
         this.addComponent(new ScreenWidget(this, 130, 55, EnumTypeComponent.ENERGY,
@@ -19,10 +18,8 @@ public class ScreenBrewingPlant<T extends ContainerMenuBrewingPlant> extends Scr
         ));
     }
 
-
     @Override
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine.png");
     }
-
 }

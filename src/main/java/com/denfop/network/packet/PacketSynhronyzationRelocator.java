@@ -11,7 +11,6 @@ import java.util.List;
 
 public class PacketSynhronyzationRelocator implements IPacket {
     public PacketSynhronyzationRelocator() {
-
     }
 
     public PacketSynhronyzationRelocator(Player player, List<Point> list) {

@@ -1,6 +1,5 @@
 package com.denfop.api.space;
 
-
 import net.minecraft.resources.ResourceLocation;
 
 import java.util.ArrayList;
@@ -10,7 +9,6 @@ import java.util.Objects;
 import static com.denfop.IUCore.random;
 
 public class Asteroid implements IAsteroid {
-
     private final String name;
     private final ISystem system;
     private final ResourceLocation textureLocation;
@@ -34,7 +32,6 @@ public class Asteroid implements IAsteroid {
             , double distance, EnumType type, boolean colonies, int angle, double time, double size, double rotation,
             double minLocation, double maxLocation, int amount
     ) {
-
         this.name = name;
         this.system = system;
         this.textureLocation = textureLocation;
@@ -53,17 +50,13 @@ public class Asteroid implements IAsteroid {
         this.maxLocation = maxLocation;
         this.miniAsteroids = new ArrayList<>();
         for (int i = 0; i < amount; i++) {
+            float radius1 = (float)(minLocation + (maxLocation - minLocation) * random.nextFloat());
 
-            float radius1 = (float) (minLocation + (maxLocation - minLocation) * random.nextFloat());
-
-            float angle1 = (float) (2 * Math.PI * random.nextFloat());
-
+            float angle1 = (float)(2 * Math.PI * random.nextFloat());
 
             float asteroidSize1 = 0.005f + random.nextFloat() * 0.01f;
 
-
             float orbitalSpeed1 = 0.1f + random.nextFloat() * 0.4f;
-
 
             miniAsteroids.add(new MiniAsteroid(asteroidSize1, radius1, angle1, 0.5f, orbitalSpeed1));
         }
@@ -186,6 +179,4 @@ public class Asteroid implements IAsteroid {
         Asteroid asteroid = (Asteroid) o;
         return Objects.equals(name, asteroid.name);
     }
-
-
 }

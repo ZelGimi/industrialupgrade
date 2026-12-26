@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.Recipes;
@@ -42,7 +41,6 @@ import java.util.Set;
 
 public class BlockEntityProgrammingTable extends BlockEntityElectricMachine implements
         BlockEntityUpgrade, IUpdateTick, IUpdatableTileEvent, IHasRecipe, IManufacturerBlock {
-
     public final ComponentTimer timer;
     public final InventoryRecipes inputSlotA;
     public final InventoryUpgrade upgradeSlot;
@@ -51,7 +49,8 @@ public class BlockEntityProgrammingTable extends BlockEntityElectricMachine impl
     public int levelBlock;
 
     public BlockEntityProgrammingTable(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismDouble("electric_programming_table_energy_storage", 100.0D), 1, 1, BlockBaseMachine3Entity.programming_table, pos, state);
+        super(ModConfig.mechanismDouble("electric_programming_table_energy_storage", 100.0D), 1, 1, BlockBaseMachine3Entity
+                .programming_table, pos, state);
         Recipes.recipes.addInitRecipes(this);
         inputSlotA = new InventoryRecipes(this, "programming", this);
         this.timer = this.addComponent(new ComponentTimer(this, new Timer(0, 2, 0)) {
@@ -61,14 +60,15 @@ public class BlockEntityProgrammingTable extends BlockEntityElectricMachine impl
             }
         });
         this.upgradeSlot = new InventoryUpgrade(this, 4);
-        this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("electric_programming_table_soil_pollution_amount", 0.1D)));
-        this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("electric_programming_table_air_pollution_amount", 0.1D)));
+        this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("electric_programming_table_soil_pollution_amount",
+                0.1D)));
+        this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("electric_programming_table_air_pollution_amount",
+                0.1D)));
         this.componentUpgrade = this.addComponent(new ComponentUpgradeSlots(this, upgradeSlot));
         this.levelBlock = 0;
     }
 
     public static void addRecipe(int container) {
-
     }
 
     @Override
@@ -113,11 +113,9 @@ public class BlockEntityProgrammingTable extends BlockEntityElectricMachine impl
                 return true;
             }
         } else {
-
             return super.onActivated(player, hand, side, vec3);
         }
     }
-
 
     public List<ItemStack> getWrenchDrops(Player player, int fortune) {
         List<ItemStack> ret = super.getWrenchDrops(player, fortune);
@@ -131,7 +129,8 @@ public class BlockEntityProgrammingTable extends BlockEntityElectricMachine impl
     @Override
     public void readFromNBT(final CompoundTag nbttagcompound) {
         super.readFromNBT(nbttagcompound);
-        this.levelBlock = Math.max(0, Math.min(10, nbttagcompound.contains("level") ? nbttagcompound.getInt("level") : nbttagcompound.getInt("levelMech")));
+        this.levelBlock = Math.max(0, Math.min(10, nbttagcompound.contains("level") ? nbttagcompound.getInt("level")
+                : nbttagcompound.getInt("levelMech")));
     }
 
     @Override
@@ -153,7 +152,6 @@ public class BlockEntityProgrammingTable extends BlockEntityElectricMachine impl
 
     @Override
     public void onUpdate() {
-
     }
 
     public void onLoaded() {
@@ -162,8 +160,6 @@ public class BlockEntityProgrammingTable extends BlockEntityElectricMachine impl
             inputSlotA.load();
             this.getOutput();
         }
-
-
     }
 
     @Override
@@ -212,7 +208,8 @@ public class BlockEntityProgrammingTable extends BlockEntityElectricMachine impl
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenProgrammingTable((ContainerMenuProgrammingTable) menu);
     }
 
@@ -225,6 +222,4 @@ public class BlockEntityProgrammingTable extends BlockEntityElectricMachine impl
                 EnumBlockEntityUpgrade.ItemInput
         );
     }
-
-
 }

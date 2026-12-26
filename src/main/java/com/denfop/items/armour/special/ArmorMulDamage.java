@@ -5,7 +5,6 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 public class ArmorMulDamage {
-
     private final List<Double> coefficientsList;
 
     public ArmorMulDamage(double... coefficients) {
@@ -32,5 +31,4 @@ public class ArmorMulDamage {
     public double getBootsMul() {
         return this.coefficientsList.get(3);
     }
-
 }

@@ -17,11 +17,8 @@ import java.util.Iterator;
 import java.util.List;
 
 public class ScreenWirelessControllerGraphiteReactors<T extends ContainerMenuWirelessControllerGraphiteReactors> extends ScreenMain<ContainerMenuWirelessControllerGraphiteReactors> {
-
-
     public ScreenWirelessControllerGraphiteReactors(ContainerMenuWirelessControllerGraphiteReactors guiContainer) {
         super(guiContainer);
-
     }
 
     @Override
@@ -40,11 +37,9 @@ public class ScreenWirelessControllerGraphiteReactors<T extends ContainerMenuWir
                     if (tileMultiBlockBase != null && tileMultiBlockBase.getMain() != null && tileMultiBlockBase
                             .getMain()
                             .isFull() && !tileMultiBlockBase.isRemoved()) {
-
                         new PacketUpdateServerTile(this.container.base, index);
                     }
                 }
-
             }
         }
     }
@@ -79,22 +74,25 @@ public class ScreenWirelessControllerGraphiteReactors<T extends ContainerMenuWir
                     final BlockEntityGraphiteController tileMultiBlockBase = this.container.base.graphiteControllers.get(
                             i);
                     BlockPos pos = tileMultiBlockBase.getPos();
-                    new TooltipWidget(this, 8 + i * 18, 25, 18, 18).withTooltip(com.denfop.utils.ModUtils.cleanComponentString(stack.getDisplayName().getString()) + "\n" + "x" +
-                            ": " + pos.getX() + " y: " + pos.getY() + " z: " + pos.getZ()).drawForeground(poseStack, par1, par2);
+                    new TooltipWidget(this, 8 + i * 18, 25, 18, 18).withTooltip(stack.getHoverName().getString()
+                            + "\n" + "x" +
+                            ": " + pos.getX() + " y: " + pos.getY() + " z: " + pos.getZ()).drawForeground(poseStack,
+                            par1, par2);
                 }
             }
         }
     }
 
     @Override
-    protected void drawGuiContainerBackgroundLayer(PoseStack poseStack, final float partialTicks, final int mouseX, final int mouseY) {
+    protected void drawGuiContainerBackgroundLayer(PoseStack poseStack, final float partialTicks, final int mouseX,
+            final int mouseY) {
         super.drawGuiContainerBackgroundLayer(poseStack, partialTicks, mouseX, mouseY);
         this.bindTexture();
         for (int i = 0; i < this.container.base.itemStacks.size(); i++) {
             if (!this.container.base.invslot.get(0).isEmpty()) {
                 ItemStack stack = this.container.base.itemStacks.get(i);
                 if (!stack.isEmpty()) {
-                    new ItemStackWidget(this, 8 + i * 18, 25, () -> stack).drawBackground(
+                    new ItemStackWidget(this, 8 + i * 18, 25,() -> stack).drawBackground(
                             poseStack, this.guiLeft,
                             this.guiTop
                     );
@@ -108,5 +106,4 @@ public class ScreenWirelessControllerGraphiteReactors<T extends ContainerMenuWir
     public ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine.png");
     }
-
 }

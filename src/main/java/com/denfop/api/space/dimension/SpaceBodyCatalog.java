@@ -11,7 +11,6 @@ import java.util.Comparator;
 import java.util.List;
 
 public final class SpaceBodyCatalog {
-
     private static volatile List<SpaceBodyRef> cache;
 
     private SpaceBodyCatalog() {

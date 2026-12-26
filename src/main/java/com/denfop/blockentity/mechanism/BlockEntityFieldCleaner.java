@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.blockentity.MultiBlockEntity;
@@ -45,8 +44,6 @@ import java.util.List;
 import java.util.Set;
 
 public class BlockEntityFieldCleaner extends BlockEntityInventory implements BlockEntityUpgrade {
-
-
     private static final int RADIUS = 8;
     public final Energy energy;
     public final Fluids.InternalFluidTank tank;
@@ -64,25 +61,28 @@ public class BlockEntityFieldCleaner extends BlockEntityInventory implements Blo
     public BlockEntityFieldCleaner(BlockPos pos, BlockState state) {
         super(BlockBaseMachine3Entity.field_cleaner, pos, state);
         this.fluids = this.addComponent(new Fluids(this));
-        this.tank = this.fluids.addTankInsert("tank", 10000, Fluids.fluidPredicate(FluidName.fluidweed_ex.getInstance().get()));
+        this.tank = this.fluids.addTankInsert("tank", 10000, Fluids.fluidPredicate(FluidName.fluidweed_ex.getInstance()
+                .get()));
         this.energy = this.addComponent(Energy.asBasicSink(this, 1024, 4));
         this.upgradeSlot = new InventoryUpgrade(this, 4);
         this.componentUpgrade = this.addComponent(new ComponentUpgradeSlots(this, upgradeSlot));
 
-        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("field_cleaner_soil_pollution_amount", 0.1D)));
-        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("field_cleaner_air_pollution_amount", 0.1D)));
+        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("field_cleaner_soil_pollution_amount",
+                0.1D)));
+        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("field_cleaner_air_pollution_amount",
+                0.1D)));
         visible = this.addComponent(new ComponentVisibleArea(this));
     }
 
     public Set<EnumBlockEntityUpgrade> getUpgradableProperties() {
-        return EnumSet.of(EnumBlockEntityUpgrade.Transformer, EnumBlockEntityUpgrade.EnergyStorage, EnumBlockEntityUpgrade.FluidInput
+        return EnumSet.of(EnumBlockEntityUpgrade.Transformer, EnumBlockEntityUpgrade.EnergyStorage, EnumBlockEntityUpgrade
+                .FluidInput
         );
     }
 
     @Override
     public boolean onActivated(Player player, InteractionHand hand, Direction side, Vec3 vec3) {
         if (!this.getWorld().isClientSide && FluidHandlerFix.hasFluidHandler(player.getItemInHand(hand))) {
-
             return ModUtils.interactWithFluidHandler(player, hand,
                     fluids.getCapability(ForgeCapabilities.FLUID_HANDLER, side)
             );
@@ -147,8 +147,8 @@ public class BlockEntityFieldCleaner extends BlockEntityInventory implements Blo
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
-
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenFieldCleaner((ContainerMenuFieldCleaner) menu);
     }
 
@@ -171,7 +171,6 @@ public class BlockEntityFieldCleaner extends BlockEntityInventory implements Blo
         }
     }
 
-
     @Override
     public void updateEntityServer() {
         super.updateEntityServer();
@@ -183,7 +182,8 @@ public class BlockEntityFieldCleaner extends BlockEntityInventory implements Blo
             for (List<TileEntityCrop> crops : list) {
                 for (TileEntityCrop crop : crops) {
                     if (this.energy.getEnergy() > 10 && tank.getFluidAmount() > 1) {
-                        if (crop.getCrop() != null && crop.getTickPest() == 0 && this.contains(crop.getPos()) && crop
+                        if (crop.getCrop() != null && crop.getTickPest() == 0 && this.contains(crop.getPos())
+                                && crop
                                 .getCrop()
                                 .getId() != 3) {
                             tank.drain(1, IFluidHandler.FluidAction.EXECUTE);
@@ -196,9 +196,5 @@ public class BlockEntityFieldCleaner extends BlockEntityInventory implements Blo
                 }
             }
         }
-
-
     }
-
-
 }

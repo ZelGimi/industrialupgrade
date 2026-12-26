@@ -5,7 +5,6 @@ import com.denfop.containermenu.slot.SlotInvSlot;
 import net.minecraft.world.entity.player.Player;
 
 public class ContainerMenuAutoCrafter extends ContainerMenuFullInv<BlockEntityAutoCrafter> {
-
     public ContainerMenuAutoCrafter(BlockEntityAutoCrafter tileEntityAutoCrafter, Player var1) {
         super(var1, tileEntityAutoCrafter, 202);
         for (int i = 0; i < 9; i++) {
@@ -22,5 +21,4 @@ public class ContainerMenuAutoCrafter extends ContainerMenuFullInv<BlockEntityAu
             ));
         }
     }
-
 }

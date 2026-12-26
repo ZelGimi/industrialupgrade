@@ -1,6 +1,5 @@
 package com.denfop.network.packet;
 
-
 import com.denfop.api.recipe.*;
 import com.denfop.api.vein.common.VeinBase;
 import com.denfop.componets.AbstractComponent;
@@ -48,15 +47,12 @@ public enum EncodedType {
     FluidStack(net.minecraftforge.fluids.FluidStack.class),
     FluidTank(net.minecraftforge.fluids.capability.templates.FluidTank.class),
     InvSlot(Inventory.class),
-    //    FAKE_PLANET(FakePlanet.class),
-    //   FAKE_SATELLITE(FakeSatellite.class),
-    //   FAKE_ASTEROID(FakeAsteroid.class),
+
     Component(AbstractComponent.class, false),
 
     Radiation(com.denfop.api.pollution.radiation.Radiation.class),
     Collection(java.util.Collection.class),
-    //   BaseLevelSystem(com.denfop.api.research.main.BaseLevelSystem.class),
-    //   BaseResearch(com.denfop.api.research.main.BaseResearch.class),
+
     RecipeInfo(com.denfop.api.recipe.RecipeInfo.class),
     PlayerStreakInfo(com.denfop.render.streak.PlayerStreakInfo.class),
     DataOre(com.denfop.blockentity.base.DataOre.class),
@@ -72,7 +68,6 @@ public enum EncodedType {
     public static final Map<Class<?>, EncodedType> classToTypeMap = new IdentityHashMap(types.length - 2);
 
     static {
-
         for (EncodedType type : types) {
             if (type.cls != null) {
                 classToTypeMap.put(type.cls, type);
@@ -96,4 +91,3 @@ public enum EncodedType {
         this.threadSafe = threadSafe;
     }
 }
-

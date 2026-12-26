@@ -61,8 +61,6 @@ import static net.minecraft.tags.BiomeTags.IS_RIVER;
 
 public class BlockEntityBaseWaterGenerator extends BlockEntityInventory implements IWindMechanism, IType,
         IUpdatableTileEvent {
-
-
     public final Energy energy;
     public final InventoryWaterRotorBlades slot_blades;
     private final EnumLevelGenerators levelGenerators;
@@ -95,7 +93,8 @@ public class BlockEntityBaseWaterGenerator extends BlockEntityInventory implemen
     private double biome;
     private ComponentVisibleArea visible;
 
-    public BlockEntityBaseWaterGenerator(EnumLevelGenerators levelGenerators, MultiBlockEntity block, BlockPos pos, BlockState state) {
+    public BlockEntityBaseWaterGenerator(EnumLevelGenerators levelGenerators, MultiBlockEntity block, BlockPos pos,
+            BlockState state) {
         super(block, pos, state);
         this.levelGenerators = levelGenerators;
         this.slot = new InventoryWaterRotor(this);
@@ -113,7 +112,6 @@ public class BlockEntityBaseWaterGenerator extends BlockEntityInventory implemen
         this.biome = 1;
         this.componentClientEffectRender = new ComponentClientEffectRender(this, EffectType.WATER_GENERATOR);
         visible = this.addComponent(new ComponentVisibleArea(this));
-
     }
 
     private int getDamageTimeFromWind() {
@@ -146,7 +144,7 @@ public class BlockEntityBaseWaterGenerator extends BlockEntityInventory implemen
         if (coefficient_power == 100) {
             return 1;
         }
-        return (int) ((int) (this.getRotor().getLevel() * this.coefficient_power / 100D) * Math.pow(
+        return (int)((int)(this.getRotor().getLevel() * this.coefficient_power / 100D) * Math.pow(
                 this.coefficient_power / 100D,
                 this.getRotor().getLevel() - 1
         ));
@@ -156,7 +154,6 @@ public class BlockEntityBaseWaterGenerator extends BlockEntityInventory implemen
     public boolean needUpdate() {
         return true;
     }
-
 
     @Override
     public CustomPacketBuffer writeUpdatePacket() {
@@ -200,7 +197,7 @@ public class BlockEntityBaseWaterGenerator extends BlockEntityInventory implemen
         try {
             coefficient = (double) DecoderHandler.decode(customPacketBuffer);
             speed = (float) DecoderHandler.decode(customPacketBuffer);
-            slot.readFromNbt(((Inventory) (DecoderHandler.decode(customPacketBuffer))).writeToNbt(new CompoundTag()));
+            slot.readFromNbt(((Inventory)(DecoderHandler.decode(customPacketBuffer))).writeToNbt(new CompoundTag()));
             rotorSide = EnumRotorSide.values()[(int) DecoderHandler.decode(customPacketBuffer)];
             generation = (double) DecoderHandler.decode(customPacketBuffer);
             timers = (int) DecoderHandler.decode(customPacketBuffer);
@@ -213,7 +210,6 @@ public class BlockEntityBaseWaterGenerator extends BlockEntityInventory implemen
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     @Override
@@ -243,10 +239,10 @@ public class BlockEntityBaseWaterGenerator extends BlockEntityInventory implemen
         ItemStack stack = player.getItemInHand(hand);
         if (this.getRotor() != null && stack.getItem() instanceof ItemWindRod) {
             ItemStack rotor = this.slot.get(0);
-            if (((ItemWindRod) stack.getItem()).getLevel(this.getRotor().getLevel(), ((ItemWindRod<?>) stack.getItem()).getElement().getId())) {
-
+            if (((ItemWindRod) stack.getItem()).getLevel(this.getRotor().getLevel(),((ItemWindRod<?>) stack.getItem()).getElement()
+                    .getId())) {
                 if (rotor.getDamageValue() >= rotor.getMaxDamage() * 0.25) {
-                    this.slot.damage((int) -(rotor.getMaxDamage() * 0.25), 0);
+                    this.slot.damage((int) - (rotor.getMaxDamage() * 0.25), 0);
                     stack.shrink(1);
                     return true;
                 }
@@ -254,7 +250,6 @@ public class BlockEntityBaseWaterGenerator extends BlockEntityInventory implemen
         }
         return super.onActivated(player, hand, side, vec3);
     }
-
 
     public boolean checkSpace() {
         int box = this.getRotorDiameter() / 2;
@@ -295,7 +290,6 @@ public class BlockEntityBaseWaterGenerator extends BlockEntityInventory implemen
         new PacketUpdateFieldTile(this, "facing", this.facing);
         return fac;
     }
-
 
     @Override
     public void setWork(final boolean work) {
@@ -358,7 +352,6 @@ public class BlockEntityBaseWaterGenerator extends BlockEntityInventory implemen
             if (this.time != 0) {
                 if (this.level.getGameTime() % (this.time * 20L) == 0) {
                     this.slot.damage(-1, 0);
-
                 }
             }
         }
@@ -392,7 +385,6 @@ public class BlockEntityBaseWaterGenerator extends BlockEntityInventory implemen
                 if (space) {
                     space = false;
                     new PacketUpdateFieldTile(this, "space", this.space);
-
                 }
                 return;
             }
@@ -507,7 +499,6 @@ public class BlockEntityBaseWaterGenerator extends BlockEntityInventory implemen
                 throw new RuntimeException(e);
             }
         }
-
     }
 
     @Override
@@ -567,7 +558,8 @@ public class BlockEntityBaseWaterGenerator extends BlockEntityInventory implemen
     }
 
     @Override
-    public boolean canPlace(final BlockEntityBase te, final BlockPos pos, final Level world, Direction direction, LivingEntity entity) {
+    public boolean canPlace(final BlockEntityBase te, final BlockPos pos, final Level world, Direction direction,
+            LivingEntity entity) {
         for (int i = pos.getX() - 4; i <= pos.getX() + 4; i++) {
             for (int j = pos.getY() - 4; j <= pos.getY() + 4; j++) {
                 for (int k = pos.getZ() - 4; k <= pos.getZ() + 4; k++) {
@@ -656,14 +648,14 @@ public class BlockEntityBaseWaterGenerator extends BlockEntityInventory implemen
                 .getItem()).getCustomDamage(this.slot.get(0)) > 0)) {
             final long k = (System.currentTimeMillis() - this.lastcheck);
             if (this.mind_wind != 0) {
-                this.angle += (float) ((float) k * WindSystem.windSystem.getSpeed(Math.min(
+                this.angle += (float)((float) k * WindSystem.windSystem.getSpeed(Math.min(
                         24.7 + this.mind_speed,
                         WindSystem.windSystem.getSpeedFromPower(this.getBlockPos(), this,
                                 this.generation
                         )
                 ) * this.getCoefficient()));
             } else {
-                this.angle += (float) ((float) k * this.speed * this.getCoefficient());
+                this.angle += (float)((float) k * this.speed * this.getCoefficient());
             }
             this.angle %= 360.0F;
         }
@@ -706,27 +698,32 @@ public class BlockEntityBaseWaterGenerator extends BlockEntityInventory implemen
             this.change_facing = RotorUpgradeSystem.instance.getModules(EnumInfoRotorUpgradeModules.AUTO, list) != null;
 
             for (int i = 0; i < 3; i++) {
-                final RotorUpgradeItemInform modules = RotorUpgradeSystem.instance.getModules(EnumInfoRotorUpgradeModules.getFromID(
+                final RotorUpgradeItemInform modules = RotorUpgradeSystem.instance.getModules(EnumInfoRotorUpgradeModules
+                        .getFromID(
                         i), list);
                 this.addition_strength += modules == null ? 0 : modules.number * modules.upgrade.getCoef();
             }
             for (int i = 3; i < 6; i++) {
-                final RotorUpgradeItemInform modules = RotorUpgradeSystem.instance.getModules(EnumInfoRotorUpgradeModules.getFromID(
+                final RotorUpgradeItemInform modules = RotorUpgradeSystem.instance.getModules(EnumInfoRotorUpgradeModules
+                        .getFromID(
                         i), list);
                 this.addition_efficient += modules == null ? 0 : modules.number * modules.upgrade.getCoef();
             }
             for (int i = 6; i < 9; i++) {
-                final RotorUpgradeItemInform modules = RotorUpgradeSystem.instance.getModules(EnumInfoRotorUpgradeModules.getFromID(
+                final RotorUpgradeItemInform modules = RotorUpgradeSystem.instance.getModules(EnumInfoRotorUpgradeModules
+                        .getFromID(
                         i), list);
                 this.addition_power += modules == null ? 0 : modules.number * modules.upgrade.getCoef();
             }
             for (int i = 13; i < 16; i++) {
-                final RotorUpgradeItemInform modules = RotorUpgradeSystem.instance.getModules(EnumInfoRotorUpgradeModules.getFromID(
+                final RotorUpgradeItemInform modules = RotorUpgradeSystem.instance.getModules(EnumInfoRotorUpgradeModules
+                        .getFromID(
                         i), list);
                 this.time = modules == null ? 0 : (int) modules.upgrade.getCoef();
             }
             for (int i = 10; i < 13; i++) {
-                final RotorUpgradeItemInform modules = RotorUpgradeSystem.instance.getModules(EnumInfoRotorUpgradeModules.getFromID(
+                final RotorUpgradeItemInform modules = RotorUpgradeSystem.instance.getModules(EnumInfoRotorUpgradeModules
+                        .getFromID(
                         i), list);
                 this.mind_wind = modules == null ? 0 : (int) modules.upgrade.getCoef();
             }
@@ -803,16 +800,14 @@ public class BlockEntityBaseWaterGenerator extends BlockEntityInventory implemen
     @Override
     public ContainerMenuBaseWaterGenerator getGuiContainer(final Player entityPlayer) {
         return new ContainerMenuBaseWaterGenerator(this, entityPlayer);
-
     }
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenBaseWaterGenerator((ContainerMenuBaseWaterGenerator) menu);
-
     }
-
 
     @Override
     public void updateTileServer(final Player entityPlayer, final double i) {
@@ -839,5 +834,4 @@ public class BlockEntityBaseWaterGenerator extends BlockEntityInventory implemen
     public EnumTypeStyle getStyle() {
         return EnumTypeStyle.DEFAULT;
     }
-
 }

@@ -27,7 +27,6 @@ import java.util.Iterator;
 import java.util.List;
 
 public class ScreenHydroTurbineController<T extends ContainerMenuHydroTurbineController> extends ScreenMain<ContainerMenuHydroTurbineController> {
-
     private static final int POWER_MIN = 100;
     private static final int POWER_MAX = 150;
     private static final int POWER_SLIDER_LEFT = 34;
@@ -47,16 +46,13 @@ public class ScreenHydroTurbineController<T extends ContainerMenuHydroTurbineCon
         this.imageWidth = 207;
         this.background = new ResourceLocation(Constants.MOD_ID, "textures/gui/guiwater_turbine.png");
 
-
         this.inventory.setY(159);
         this.inventory.setX(22);
     }
 
-
     @Override
     public void init() {
         super.init();
-
     }
 
     private boolean isOverPowerSlider(int mouseX, int mouseY) {
@@ -109,7 +105,7 @@ public class ScreenHydroTurbineController<T extends ContainerMenuHydroTurbineCon
     @Override
     public boolean mouseDragged(double mouseX, double mouseY, int button, double dragX, double dragY) {
         if (this.draggingPowerSlider && button == 0) {
-            int localMouseX = (int) (mouseX - this.guiLeft);
+            int localMouseX = (int)(mouseX - this.guiLeft);
             updatePowerSliderFromMouse(localMouseX);
             return true;
         }
@@ -125,18 +121,17 @@ public class ScreenHydroTurbineController<T extends ContainerMenuHydroTurbineCon
         return super.mouseReleased(mouseX, mouseY, button);
     }
 
-
     @Override
     public boolean mouseScrolled(double d, double d2, double d3) {
-        ScrollDirection scrollDirection = d3 != 0.0 ? (d3 < 0.0 ? ScrollDirection.down : ScrollDirection.up) : ScrollDirection.stopped;
-        int mouseX = (int) (d - this.guiLeft);
-        int mouseY = (int) (d2 - this.guiTop);
+        ScrollDirection scrollDirection = d3 != 0.0 ? (d3 < 0.0 ? ScrollDirection.down : ScrollDirection.up)
+                : ScrollDirection.stopped;
+        int mouseX = (int)(d - this.guiLeft);
+        int mouseY = (int)(d2 - this.guiTop);
         if (mouseX >= 35 && mouseX <= 171 && mouseY >= 118 && mouseY <= 124) {
             new PacketUpdateServerTile(this.container.base, this.container.base.coefficient_power + d3);
             hoverChangePower = true;
         }
         return super.mouseScrolled(d, d2, d3);
-
     }
 
     private void handleUpgradeTooltip(int mouseX, int mouseY) {
@@ -159,10 +154,9 @@ public class ScreenHydroTurbineController<T extends ContainerMenuHydroTurbineCon
     protected void drawBackgroundAndTitle(PoseStack poseStack, float partialTicks, int mouseX, int mouseY) {
         this.bindTexture();
         blit(poseStack, this.getGuiLeft(), this.getGuiTop(), 0, 0, this.getXSize(), this.getYSize());
-        String name = com.denfop.utils.ModUtils.cleanComponentString(this.container.base.getDisplayName().getString());
+        String name = this.container.base.getDisplayName().getString();
         int textWidth = this.getStringWidth(name);
         float scale = 1.0f;
-
 
         if (textWidth > 120) {
             scale = 120f / textWidth;
@@ -172,11 +166,9 @@ public class ScreenHydroTurbineController<T extends ContainerMenuHydroTurbineCon
         pose.pushPose();
         pose.scale(scale, scale, 1.0f);
 
-
         int centerX = this.guiLeft + this.imageWidth / 2;
-        int textX = (int) ((centerX / scale) - (textWidth / 2.0f));
-        int textY = (int) ((this.guiTop + 3) / scale);
-
+        int textX = (int)((centerX / scale) - (textWidth / 2.0f));
+        int textY = (int)((this.guiTop + 3) / scale);
 
         drawString(poseStack, Minecraft.getInstance().font, name, textX, textY, 4210752);
         pose.scale(1 / scale, 1 / scale, 1);
@@ -185,7 +177,8 @@ public class ScreenHydroTurbineController<T extends ContainerMenuHydroTurbineCon
     }
 
     @Override
-    protected void drawGuiContainerBackgroundLayer(PoseStack poseStack, final float partialTicks, final int mouseX, final int mouseY) {
+    protected void drawGuiContainerBackgroundLayer(PoseStack poseStack, final float partialTicks, final int mouseX,
+            final int mouseY) {
         super.drawGuiContainerBackgroundLayer(poseStack, partialTicks, mouseX, mouseY);
         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
         this.bindTexture();
@@ -194,33 +187,33 @@ public class ScreenHydroTurbineController<T extends ContainerMenuHydroTurbineCon
         bindTexture(new ResourceLocation(Constants.MOD_ID, "textures/gui/infobutton.png"));
         drawTexturedModalRect(poseStack, xoffset + 3, yoffset + 3, 0, 0, 10, 10);
         bindTexture();
-        int sliderX = (int) (xoffset + POWER_SLIDER_LEFT + ((this.container.base.coefficient_power - POWER_MIN) / (double) (POWER_MAX - POWER_MIN)) * POWER_SLIDER_TRAVEL);
+        int sliderX = (int)(xoffset + POWER_SLIDER_LEFT + ((this.container.base.coefficient_power - POWER_MIN) / (double)(POWER_MAX
+                - POWER_MIN)) * POWER_SLIDER_TRAVEL);
         drawTexturedModalRect(poseStack, sliderX, yoffset + POWER_SLIDER_TOP, 235, 0, POWER_SLIDER_WIDTH, POWER_SLIDER_HEIGHT);
 
         if (hoverChangePower || draggingPowerSlider) {
-            drawTexturedModalRect(poseStack, sliderX, yoffset + POWER_SLIDER_TOP, 246, 0, POWER_SLIDER_WIDTH, POWER_SLIDER_HEIGHT);
+            drawTexturedModalRect(poseStack, sliderX, yoffset + POWER_SLIDER_TOP, 246, 0, POWER_SLIDER_WIDTH,
+                    POWER_SLIDER_HEIGHT);
         }
         this.hoverChangePower = this.draggingPowerSlider || isOverPowerSlider(mouseX, mouseY);
         if (!this.container.base.slot.isEmpty()) {
             final List<ItemStack> list = RotorUpgradeSystem.instance.getListStack(this.container.base.slot.get(0));
             int i = 0;
             for (ItemStack stack : list) {
-
                 if (stack.isEmpty()) {
                     i++;
                     continue;
                 }
-                new ItemStackWidget(this, 80 + i * 18, 134, () -> stack).drawBackground(poseStack, xoffset, yoffset);
+                new ItemStackWidget(this, 80 + i * 18, 134,() -> stack).drawBackground(poseStack, xoffset,
+                        yoffset);
                 i++;
-
             }
-
         }
         bindTexture(getTexture());
         ItemStack rotor = container.base.slot.get(0);
         if (rotor.getDamageValue() >= rotor.getMaxDamage() * 0.25) {
-            drawTexturedModalRect(poseStack, this.guiLeft + 46, (int) (this.guiTop + 137)
-                    , 245, (int) 34, 11, (int) 11);
+            drawTexturedModalRect(poseStack, this.guiLeft + 46,(int)(this.guiTop + 137)
+                    , 245,(int) 34, 11,(int) 11);
         }
         ;
         if (this.container.base.getRotor() != null) {
@@ -236,18 +229,18 @@ public class ScreenHydroTurbineController<T extends ContainerMenuHydroTurbineCon
                     1.0D
             );
             double bar = renderHeight;
-            drawTexturedModalRect(poseStack, this.guiLeft + 11, (int) (this.guiTop + 15 + windHeight - (bar))
-                    , 236, (int) (120 - (bar)), 9, (int) (bar));
+            drawTexturedModalRect(poseStack, this.guiLeft + 11,(int)(this.guiTop + 15 + windHeight - (bar))
+                    , 236,(int)(120 - (bar)), 9,(int)(bar));
 
             windHeight = 74;
             renderHeight = (double) windHeight * this.container.base.energy.getEnergy().getFillRatio();
             bar = renderHeight;
-            drawTexturedModalRect(poseStack, this.guiLeft + 186, (int) (this.guiTop + 15 + windHeight - (bar))
-                    , 247, (int) (120 - (bar)), 9, (int) (bar));
+            drawTexturedModalRect(poseStack, this.guiLeft + 186,(int)(this.guiTop + 15 + windHeight - (bar))
+                    , 247,(int)(120 - (bar)), 9,(int)(bar));
 
             if (hoverChangeSide) {
-                drawTexturedModalRect(poseStack, this.guiLeft + 157, (int) (this.guiTop + 133)
-                        , 236, (int) 13, 20, (int) (20));
+                drawTexturedModalRect(poseStack, this.guiLeft + 157,(int)(this.guiTop + 133)
+                        , 236,(int) 13, 20,(int)(20));
             }
         }
     }
@@ -286,18 +279,16 @@ public class ScreenHydroTurbineController<T extends ContainerMenuHydroTurbineCon
             pose.popPose();
         }
 
-
         if (!this.container.base.slot.isEmpty()) {
             final List<ItemStack> list = RotorUpgradeSystem.instance.getListStack(this.container.base.slot.get(0));
             int i = 0;
             for (ItemStack stack : list) {
-
                 if (stack.isEmpty()) {
                     i++;
                     continue;
                 }
                 new AdvancedTooltipWidget(this, 80 + i * 18, 134, 80 + i * 18 + 18, 134 + 18)
-                        .withTooltip(com.denfop.utils.ModUtils.cleanComponentString(stack.getDisplayName().getString()))
+                        .withTooltip(stack.getHoverName().getString())
                         .drawForeground(poseStack, mouseX, mouseY);
                 i++;
             }
@@ -305,15 +296,16 @@ public class ScreenHydroTurbineController<T extends ContainerMenuHydroTurbineCon
         if (this.container.base.getRotor() != null) {
             if (container.base.wind_side == null)
                 return;
-            String fields = Localization.translate("iu.water_side") + Localization.translate(("iu.wind." + container.base.wind_side
+            String fields = Localization.translate("iu.water_side") + Localization.translate(("iu.wind." + container.base
+                    .wind_side
                     .name()
                     .toLowerCase()));
             if (this.container.base.getRotorSide() != null) {
-                fields += "\n" + Localization.translate("iu.wind_mec_side") + Localization.translate(("iu.wind." + this.container.base
+                fields += "\n" + Localization.translate("iu.wind_mec_side") + Localization.translate(("iu.wind."
+                        + this.container.base
                         .getRotorSide()
                         .name()
                         .toLowerCase()));
-
             }
             fields += "\n" + Localization.translate("iu.wind_gen") +
                     ModUtils.getString(this.container.base.generation) + " EF/t";
@@ -326,9 +318,9 @@ public class ScreenHydroTurbineController<T extends ContainerMenuHydroTurbineCon
                     this.container.base.getRotor().getLevel()
             );
             if (this.container.base.enumTypeWind != null) {
-                int meta = Math.min(this.container.base.enumTypeWind.ordinal() + this.container.base.getMinWind(), 9);
+                int meta = Math.min(this.container.base.enumTypeWind.ordinal() + this.container.base.getMinWind(),
+                        9);
                 EnumTypeWind enumTypeWinds = WindSystem.windSystem.getEnumTypeWind().values()[meta];
-
 
                 fields += "\n" + Localization.translate("iu.wind_level_info") + String.format(
                         "%d",
@@ -344,9 +336,12 @@ public class ScreenHydroTurbineController<T extends ContainerMenuHydroTurbineCon
                     minutes = time.get(1);
                     seconds = time.get(2);
                 }
-                String time1 = hours > 0 ? ModUtils.getString(hours) + Localization.translate("iu.hour") + "" : "";
-                String time2 = minutes > 0 ? ModUtils.getString(minutes) + Localization.translate("iu.minutes") + "" : "";
-                String time3 = seconds > 0 ? ModUtils.getString(seconds) + Localization.translate("iu.seconds") + "" : "";
+                String time1 = hours > 0 ? ModUtils.getString(hours) + Localization.translate("iu.hour") + ""
+                        : "";
+                String time2 = minutes > 0 ? ModUtils.getString(minutes) + Localization.translate("iu.minutes")
+                        + "" : "";
+                String time3 = seconds > 0 ? ModUtils.getString(seconds) + Localization.translate("iu.seconds")
+                        + "" : "";
                 fields += "\n" + Localization.translate("iu.wind_change_time") + time1 + time2 + time3;
                 String tooltip3 = Localization.translate("iu.wind_meter.info") +
                         String.format(
@@ -368,16 +363,17 @@ public class ScreenHydroTurbineController<T extends ContainerMenuHydroTurbineCon
                     .withTooltip(ModUtils.getString(Math.min(
                             this.container.base.energy.getEnergy().getEnergy(),
                             this.container.base.energy.getEnergy().getCapacity()
-                    )) + "/" + ModUtils.getString(this.container.base.energy.getEnergy().getCapacity()) + " " +
+                    )) + "/" + ModUtils.getString(this.container.base.energy.getEnergy().getCapacity()) + " "
+                    +
                             "EF" + "\n" + Localization.translate(
                             "EUStorage.gui.info.output",
-                            ModUtils.getString(EnergyNetGlobal.instance.getPowerFromTier(this.container.base.energy.getEnergy().getSourceTier())
+                            ModUtils.getString(EnergyNetGlobal.instance.getPowerFromTier(this.container.base.energy.getEnergy()
+                    .getSourceTier())
                             )
                     ))
                     .drawForeground(poseStack, mouseX, mouseY);
             ItemStack rotor = container.base.slot.get(0);
             if (rotor.getDamageValue() >= rotor.getMaxDamage() * 0.25) {
-
                 new TooltipWidget(this, 46, 137, 11, 11)
                         .withTooltip(Localization.translate("iu.wind.repair"))
                         .drawForeground(poseStack, mouseX, mouseY);
@@ -402,5 +398,4 @@ public class ScreenHydroTurbineController<T extends ContainerMenuHydroTurbineCon
     protected ResourceLocation getTexture() {
         return background;
     }
-
 }

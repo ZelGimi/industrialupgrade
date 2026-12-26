@@ -21,15 +21,12 @@ import javax.annotation.Nonnull;
 import java.util.Set;
 
 public enum BlockLightningRodEntity implements MultiBlockEntity {
-
-
     lightning_rod_controller(BlockEntityLightningRodController.class, 0),
     lightning_rod_casing(BlockEntityLightningRodCasing.class, 1),
     lightning_rod_grounding(BlockEntityLightningRodGrounding.class, 2),
     lightning_rod_poles(BlockEntityLightningRodPoles.class, 3),
     lightning_rod_antenna_mast(BlockEntityLightningRodAntennaMast.class, 4),
     lightning_rod_receiver(BlockEntityLightningRodReceiver.class, 5);
-
 
     private final Class<? extends BlockEntityBase> teClass;
     private final int itemMeta;
@@ -43,7 +40,6 @@ public enum BlockLightningRodEntity implements MultiBlockEntity {
 
     BlockLightningRodEntity(final Class<? extends BlockEntityBase> teClass, final int itemMeta) {
         this(teClass, itemMeta, Rarity.UNCOMMON);
-
     }
 
     ;
@@ -52,8 +48,6 @@ public enum BlockLightningRodEntity implements MultiBlockEntity {
         this.teClass = teClass;
         this.itemMeta = itemMeta;
         this.rarity = rarity;
-
-
     }
 
     public int getIDBlock() {
@@ -71,14 +65,12 @@ public enum BlockLightningRodEntity implements MultiBlockEntity {
 
     public void buildDummies() {
         final ModContainer mc = ModLoadingContext.get().getActiveContainer();
-        if (mc == null || !Constants.MOD_ID.equals(mc.getModId())) {
-            throw new IllegalAccessError("Don't mess with this please.");
-        }
+
         if (this.getTeClass() != null) {
             try {
-                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO, defaultState);
+                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO,
+                        defaultState);
             } catch (Exception e) {
-
             }
         }
     }
@@ -103,7 +95,6 @@ public enum BlockLightningRodEntity implements MultiBlockEntity {
         return "lightning_rod";
     }
 
-
     @Override
     public String getName() {
         return this.name();
@@ -113,7 +104,6 @@ public enum BlockLightningRodEntity implements MultiBlockEntity {
     public int getId() {
         return this.itemMeta;
     }
-
 
     @Override
     public boolean hasItem() {
@@ -127,7 +117,6 @@ public enum BlockLightningRodEntity implements MultiBlockEntity {
 
     @Override
     public boolean hasActive() {
-        // TODO Auto-generated method stub
         return true;
     }
 

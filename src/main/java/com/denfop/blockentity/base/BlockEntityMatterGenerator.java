@@ -31,7 +31,6 @@ import java.util.Set;
 
 public abstract class BlockEntityMatterGenerator extends BlockEntityInventory implements
         BlockEntityUpgrade {
-
     public final InventoryOutput outputSlot;
     public final ItemStack itemstack;
     public final InventoryUpgrade upgradeSlot;
@@ -39,7 +38,8 @@ public abstract class BlockEntityMatterGenerator extends BlockEntityInventory im
     private final String name;
     private double progress;
 
-    public BlockEntityMatterGenerator(ItemStack itemstack, String name, MultiBlockEntity block, BlockPos pos, BlockState state) {
+    public BlockEntityMatterGenerator(ItemStack itemstack, String name, MultiBlockEntity block, BlockPos pos,
+            BlockState state) {
         super(block, pos, state);
         this.itemstack = itemstack;
         this.outputSlot = new InventoryOutput(this, 1);
@@ -47,7 +47,6 @@ public abstract class BlockEntityMatterGenerator extends BlockEntityInventory im
         this.progress = 0;
         this.name = name;
         this.energy = this.addComponent(Energy.asBasicSink(this, 5E7D, 10));
-
     }
 
     private static int applyModifier(int extra) {
@@ -63,7 +62,6 @@ public abstract class BlockEntityMatterGenerator extends BlockEntityInventory im
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     @Override
@@ -76,7 +74,6 @@ public abstract class BlockEntityMatterGenerator extends BlockEntityInventory im
         }
         return packet;
     }
-
 
     public void addInformation(ItemStack stack, List<String> tooltip) {
         if (!Keyboard.isKeyDown(Keyboard.KEY_LSHIFT)) {
@@ -91,8 +88,6 @@ public abstract class BlockEntityMatterGenerator extends BlockEntityInventory im
         } else if (!energy.getSinkDirs().isEmpty()) {
             tooltip.add(Localization.translate("iu.item.tooltip.PowerTier", energy.getSinkTier()));
         }
-
-
     }
 
     public void readFromNBT(CompoundTag nbttagcompound) {
@@ -106,7 +101,6 @@ public abstract class BlockEntityMatterGenerator extends BlockEntityInventory im
         return nbttagcompound;
     }
 
-
     public void updateEntityServer() {
         super.updateEntityServer();
         boolean active = false;
@@ -117,22 +111,19 @@ public abstract class BlockEntityMatterGenerator extends BlockEntityInventory im
                 if (this.outputSlot.add(itemstack)) {
                     this.energy.useEnergy(this.energy.getCapacity());
                     this.progress = 0;
-
                 }
             }
-
         }
         this.setActive(active);
-
 
         if (this.upgradeSlot.tickNoMark()) {
             setUpgradestat();
         }
-
     }
 
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player entityPlayer, ContainerMenuBase<? extends CustomWorldContainer> isAdmin) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player entityPlayer,
+            ContainerMenuBase<? extends CustomWorldContainer> isAdmin) {
         return new ScreenSolidMatter((ContainerMenuSolidMatter) isAdmin);
     }
 
@@ -152,7 +143,6 @@ public abstract class BlockEntityMatterGenerator extends BlockEntityInventory im
         return null;
     }
 
-
     @Override
     public Set<EnumBlockEntityUpgrade> getUpgradableProperties() {
         return EnumSet.of(
@@ -161,7 +151,6 @@ public abstract class BlockEntityMatterGenerator extends BlockEntityInventory im
                 EnumBlockEntityUpgrade.ItemExtract
         );
     }
-
 
     public final float getChargeLevel() {
         return Math.min((float) this.energy.getEnergy() / (float) this.energy.getCapacity(), 1);
@@ -178,6 +167,4 @@ public abstract class BlockEntityMatterGenerator extends BlockEntityInventory im
     public String getInventoryName() {
         return this.name;
     }
-
-
 }

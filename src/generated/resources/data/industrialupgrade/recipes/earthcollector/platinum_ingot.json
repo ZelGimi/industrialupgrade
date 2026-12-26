@@ -1,0 +1,23 @@
+{
+  "type": "industrialupgrade:earthcollector",
+  "inputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "forge:ingots/gold",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:itemingots/platinum_ingot",
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "need": 3.2
+  }
+}

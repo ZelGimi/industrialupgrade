@@ -8,7 +8,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityImpReCirculationPump extends BlockEntityBaseReCirculationPump {
-
     public BlockEntityImpReCirculationPump(BlockPos pos, BlockState state) {
         super(2, BlockGasReactorEntity.imp_gas_recirculation_pump, pos, state);
     }
@@ -22,6 +21,4 @@ public class BlockEntityImpReCirculationPump extends BlockEntityBaseReCirculatio
     public BlockTileEntity getBlock() {
         return IUItem.gas_reactor.getBlock(getTeBlock());
     }
-
-
 }

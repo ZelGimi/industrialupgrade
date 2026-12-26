@@ -58,7 +58,8 @@ public class ItemModuleType<T extends Enum<T> & ISubEnum> extends ItemMain<T> {
         module54(3),
         module55(4),
         module56(5),
-        module57(6);;
+        module57(6);
+        ;
 
         private final String name;
         private final int ID;

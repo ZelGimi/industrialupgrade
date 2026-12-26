@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "A": {
+      "tag": "forge:casings/mithril"
+    },
+    "B": {
+      "tag": "forge:plates/steel"
+    },
+    "C": {
+      "item": "industrialupgrade:tools/frequency_transmitter"
+    }
+  },
+  "pattern": [
+    " AA",
+    "BCB",
+    "BBB"
+  ],
+  "result": {
+    "item": "industrialupgrade:storage/wireless_terminal"
+  }
+}

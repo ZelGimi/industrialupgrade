@@ -1,0 +1,32 @@
+{
+  "type": "industrialupgrade:brewing",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "minecraft:potion",
+      "nbt": {
+        "Potion": "minecraft:awkward"
+      },
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "minecraft:phantom_membrane",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "minecraft:potion",
+      "nbt": {
+        "Potion": "minecraft:slow_falling"
+      },
+      "toFluidRecipe": false
+    }
+  ]
+}

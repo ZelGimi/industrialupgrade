@@ -23,7 +23,7 @@ public class SatelliteSerializer implements RecipeSerializer<SatelliteRecipe> {
         int temperature = json.get("temperature").getAsInt();
         boolean pressure = json.get("pressure").getAsBoolean();
         double distance = json.get("distance").getAsDouble();
-        EnumType type = EnumType.valueOf(json.get("type").getAsString().toUpperCase());
+        EnumType type = EnumType.valueOf(json.get("type_body").getAsString().toUpperCase());
         boolean oxygen = json.get("oxygen").getAsBoolean();
         boolean colonies = json.get("colonies").getAsBoolean();
         int angle = json.get("angle").getAsInt();
@@ -31,16 +31,9 @@ public class SatelliteSerializer implements RecipeSerializer<SatelliteRecipe> {
         double size = json.get("size").getAsDouble();
         double rotation = json.get("rotation").getAsDouble();
         ResourceLocation texture = ResourceLocation.tryParse(textureStr + ".png");
-        if (!stringList.contains("satellite_" + name)) {
-            regSatellite.add(() -> new Satellite(name, SpaceNet.instance.getSystem().stream()
-                    .filter(s -> s.getName().equals(systemStr.toLowerCase()))
-                    .findFirst()
-                    .orElseThrow(() -> new IllegalArgumentException("System not found: " + systemStr)), texture, level, (IPlanet) SpaceNet.instance.getBodyFromName(planetStr), temperature, pressure, distance,
-                    type, oxygen, colonies, angle, time, size, rotation));
-            stringList.add("satellite_" + name);
-        }
-        return new SatelliteRecipe(id, name, systemStr, textureStr, level, planetStr, temperature, pressure, distance, type, oxygen, colonies, angle, time, size, rotation);
 
+        return new SatelliteRecipe(id, name, systemStr, textureStr, level, planetStr, temperature, pressure,
+                distance, type, oxygen, colonies, angle, time, size, rotation);
     }
 
     @Override
@@ -61,14 +54,7 @@ public class SatelliteSerializer implements RecipeSerializer<SatelliteRecipe> {
         double size = buf.readDouble();
         double rotation = buf.readDouble();
         ResourceLocation texture = ResourceLocation.tryParse(texturePath + ".png");
-        if (!stringList.contains("satellite_" + name)) {
-            regSatellite.add(() -> new Satellite(name, SpaceNet.instance.getSystem().stream()
-                    .filter(s -> s.getName().equals(systemName.toLowerCase()))
-                    .findFirst()
-                    .orElseThrow(() -> new IllegalArgumentException("System not found: " + systemName)), texture, level, (IPlanet) SpaceNet.instance.getBodyFromName(planetName), temperature, pressure, distance,
-                    type, oxygen, colonies, angle, time, size, rotation));
-            stringList.add("satellite_" + name);
-        }
+
         return new SatelliteRecipe(
                 id, name, systemName, texturePath, level, planetName,
                 temperature, pressure, distance, type, oxygen, colonies,

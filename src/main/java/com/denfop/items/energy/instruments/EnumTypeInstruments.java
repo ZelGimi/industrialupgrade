@@ -64,7 +64,8 @@ public enum EnumTypeInstruments {
     ), Sets.newHashSet(Material.METAL, Material.HEAVY_METAL,
             Material.STONE, Material.GRASS, Material.ICE, Material.ICE_SOLID, Material.GLASS
     ), ImmutableSet.of("pickaxe"),
-            Collections.singletonList(BlockTags.MINEABLE_WITH_PICKAXE), Arrays.asList(EnumOperations.DEFAULT, EnumOperations.BIGHOLES,
+            Collections.singletonList(BlockTags.MINEABLE_WITH_PICKAXE), Arrays.asList(EnumOperations.DEFAULT,
+            EnumOperations.BIGHOLES,
             EnumOperations.ORE, EnumOperations.TUNNEL
     )
     ),

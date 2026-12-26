@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "A": {
+      "item": "industrialupgrade:upgrades/overclockerupgrade2"
+    },
+    "B": {
+      "item": "industrialupgrade:module_schedule"
+    },
+    "C": {
+      "tag": "forge:plates/bloodstone"
+    }
+  },
+  "pattern": [
+    "CCC",
+    "ABA",
+    "   "
+  ],
+  "result": {
+    "item": "industrialupgrade:module_quickly"
+  }
+}

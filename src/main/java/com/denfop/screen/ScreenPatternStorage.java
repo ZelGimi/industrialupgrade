@@ -13,7 +13,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
 
 public class ScreenPatternStorage<T extends ContainerMenuPatternStorage> extends ScreenMain<ContainerMenuPatternStorage> {
-
     private static final ResourceLocation background = new ResourceLocation(
             Constants.MOD_ID,
             "textures/gui/GUIPatternStorage.png".toLowerCase()
@@ -21,14 +20,14 @@ public class ScreenPatternStorage<T extends ContainerMenuPatternStorage> extends
 
     public ScreenPatternStorage(final ContainerMenuPatternStorage container) {
         super(container);
-        this.addWidget(new ItemWidget(this, 151, 28, () -> container.base.pattern != null ? container.base.pattern.getStack()
+        this.addWidget(new ItemWidget(this, 151, 28,() -> container.base.pattern != null ? container.base.pattern.getStack()
                 : null));
         this.addComponent(new ScreenWidget(this, 7, 19, EnumTypeComponent.LEFT,
                 new WidgetDefault<>(new ComponentButton(container.base, 0) {
                     @Override
                     public String getText() {
                         return Localization.translate("PatternStorage.gui.info.last");
-                    }
+            }
 
                     @Override
                     public void ClickEvent() {
@@ -36,16 +35,15 @@ public class ScreenPatternStorage<T extends ContainerMenuPatternStorage> extends
                         Minecraft.getInstance().getSoundManager().play(
                                 SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F)
                         );
-
-                    }
-                })
+            }
+        })
         ));
         this.addComponent(new ScreenWidget(this, 36, 19, EnumTypeComponent.RIGHT,
                 new WidgetDefault<>(new ComponentButton(container.base, 1) {
                     @Override
                     public String getText() {
                         return Localization.translate("PatternStorage.gui.info.next");
-                    }
+            }
 
                     @Override
                     public void ClickEvent() {
@@ -53,16 +51,15 @@ public class ScreenPatternStorage<T extends ContainerMenuPatternStorage> extends
                         Minecraft.getInstance().getSoundManager().play(
                                 SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F)
                         );
-
-                    }
-                })
+            }
+        })
         ));
         this.addComponent(new ScreenWidget(this, 10, 37, EnumTypeComponent.TOP,
                 new WidgetDefault<>(new ComponentButton(container.base, 2) {
                     @Override
                     public String getText() {
                         return Localization.translate("PatternStorage.gui.info.export");
-                    }
+            }
 
                     @Override
                     public void ClickEvent() {
@@ -70,16 +67,15 @@ public class ScreenPatternStorage<T extends ContainerMenuPatternStorage> extends
                         Minecraft.getInstance().getSoundManager().play(
                                 SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F)
                         );
-
-                    }
-                })
+            }
+        })
         ));
         this.addComponent(new ScreenWidget(this, 26, 37, EnumTypeComponent.DOWN,
                 new WidgetDefault<>(new ComponentButton(container.base, 3) {
                     @Override
                     public String getText() {
                         return Localization.translate("PatternStorage.gui.info.import");
-                    }
+            }
 
                     @Override
                     public void ClickEvent() {
@@ -87,9 +83,8 @@ public class ScreenPatternStorage<T extends ContainerMenuPatternStorage> extends
                         Minecraft.getInstance().getSoundManager().play(
                                 SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F)
                         );
-
-                    }
-                })
+            }
+        })
         ));
         this.addWidget(new ImageScreenWidget(this, 7, 46, 167 - 6, 80 - 45));
         this.addWidget(new ImageScreenWidget(this, 150, 27, 18, 18));
@@ -100,8 +95,6 @@ public class ScreenPatternStorage<T extends ContainerMenuPatternStorage> extends
         super.mouseClicked(mouseX, mouseY, mouseButton);
         mouseX -= this.guiLeft;
         mouseY -= this.guiTop;
-
-
     }
 
     @Override
@@ -114,18 +107,20 @@ public class ScreenPatternStorage<T extends ContainerMenuPatternStorage> extends
                 , 4210752
         );
 
-
-        this.font.draw(poseStack, Localization.translate(Constants.ABBREVIATION + ".generic.text.Name"), 10, 48
+        this.font.draw(poseStack, Localization.translate(Constants.ABBREVIATION + ".generic.text.Name"), 10,
+                48
                 , 16777215
         );
-        this.font.draw(poseStack, Localization.translate(Constants.ABBREVIATION + ".generic.text.UUMatte"), 10, 59
+        this.font.draw(poseStack, Localization.translate(Constants.ABBREVIATION + ".generic.text.UUMatte"),
+                10, 59
                 , 16777215
         );
-        this.font.draw(poseStack, Localization.translate(Constants.ABBREVIATION + ".generic.text.Energy"), 10, 70
+        this.font.draw(poseStack, Localization.translate(Constants.ABBREVIATION + ".generic.text.Energy"),
+                10, 70
                 , 16777215
         );
         if (this.container.base.pattern != null) {
-            this.font.draw(poseStack, this.container.base.pattern.getStack().getDisplayName(), 80, 49
+            this.font.draw(poseStack, this.container.base.pattern.getStack().getHoverName(), 80, 49
                     , 16777215
             );
 
@@ -138,12 +133,10 @@ public class ScreenPatternStorage<T extends ContainerMenuPatternStorage> extends
         }
     }
 
-
     protected ResourceLocation getTexture() {
         return new ResourceLocation(
                 Constants.MOD_ID,
                 "textures/gui/guimachine.png"
         );
     }
-
 }

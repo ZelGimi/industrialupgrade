@@ -29,7 +29,6 @@ import org.jetbrains.annotations.Nullable;
 import java.util.List;
 
 public class ItemBattery extends BaseEnergyItem implements IProperties {
-
     private static final int maxLevel = 4;
     public final boolean wirelessCharge;
 
@@ -43,7 +42,6 @@ public class ItemBattery extends BaseEnergyItem implements IProperties {
         super(maxCharge, transferLimit, tier);
         this.wirelessCharge = false;
         IUCore.proxy.addProperties(this);
-
     }
 
     protected String getOrCreateDescriptionId() {
@@ -87,8 +85,8 @@ public class ItemBattery extends BaseEnergyItem implements IProperties {
             }
         }
         super.appendHoverText(stack, world, tooltip, flag);
+        tooltip.add(Component.literal(Localization.translate("iu.battery.energy_tier", this.getTierItem(stack))));
     }
-
 
     @Override
     public void fillItemCategory(CreativeModeTab tab, NonNullList<ItemStack> items) {
@@ -100,15 +98,16 @@ public class ItemBattery extends BaseEnergyItem implements IProperties {
         }
     }
 
-
     @Override
-    public void inventoryTick(ItemStack itemStack, Level world, net.minecraft.world.entity.Entity entity, int slot, boolean isSelected) {
+    public void inventoryTick(ItemStack itemStack, Level world, net.minecraft.world.entity.Entity entity, int slot,
+            boolean isSelected) {
         if (!(entity instanceof Player player) || world.isClientSide || !wirelessCharge) {
             return;
         }
 
         int mode = ModUtils.NBTGetInteger(itemStack, "mode");
-        if (mode < 1 || mode > 4) return;
+        if (mode < 1 || mode > 4)
+            return;
 
         if (world.getGameTime() % ((mode == 4) ? 40 : 10) == 0) {
             boolean transferred = false;
@@ -135,7 +134,8 @@ public class ItemBattery extends BaseEnergyItem implements IProperties {
         boolean transferred = false;
         for (ItemStack stack : inventory) {
             if (!stack.isEmpty() && stack.getItem() instanceof EnergyItem && !(stack.getItem() instanceof ItemBattery)) {
-                double transfer = ElectricItem.manager.discharge(battery, 2.0D * this.transferLimit, Integer.MAX_VALUE, true, true, true);
+                double transfer = ElectricItem.manager.discharge(battery, 2.0D * this.transferLimit, Integer.MAX_VALUE,
+                        true, true, true);
                 if (transfer > 0) {
                     transfer = ElectricItem.manager.charge(stack, transfer, Integer.MAX_VALUE, true, false);
                     if (transfer > 0) {
@@ -161,7 +161,8 @@ public class ItemBattery extends BaseEnergyItem implements IProperties {
 
             ModUtils.NBTSetInteger(stack, "mode", mode);
             player.displayClientMessage(
-                    Component.literal(ChatFormatting.GREEN + Localization.translate("message.text.mode") + ": " +
+                    Component.literal(ChatFormatting.GREEN + Localization.translate("message.text.mode") + ": "
+                    +
                             Localization.translate("message.battery.mode." + mode)), true);
         }
 
@@ -173,12 +174,15 @@ public class ItemBattery extends BaseEnergyItem implements IProperties {
                 for (int i = 0; i < 9; ++i) {
                     ItemStack target = player.getInventory().items.get(i);
                     if (!target.isEmpty() && target.getItem() instanceof EnergyItem && target != stack &&
-                            !(ElectricItem.manager.discharge(target, Double.POSITIVE_INFINITY, Integer.MAX_VALUE, true, true, true) > 0.0D)) {
-                        double transfer = ElectricItem.manager.discharge(stack, 2.0D * this.transferLimit, Integer.MAX_VALUE, true, true, true);
+                            !(ElectricItem.manager.discharge(target, Double.POSITIVE_INFINITY, Integer.MAX_VALUE,
+                            true, true, true) > 0.0D)) {
+                        double transfer = ElectricItem.manager.discharge(stack, 2.0D * this.transferLimit,
+                                Integer.MAX_VALUE, true, true, true);
                         if (transfer > 0.0D) {
                             transfer = ElectricItem.manager.charge(target, transfer, this.tier, true, false);
                             if (transfer > 0.0D) {
-                                ElectricItem.manager.discharge(stack, transfer, Integer.MAX_VALUE, true, true, false);
+                                ElectricItem.manager.discharge(stack, transfer, Integer.MAX_VALUE, true, true,
+                                        false);
                                 transferred = true;
                             }
                         }
@@ -196,7 +200,6 @@ public class ItemBattery extends BaseEnergyItem implements IProperties {
         }
     }
 
-
     @Override
     public String[] properties() {
         return new String[]{"level"};
@@ -207,6 +210,6 @@ public class ItemBattery extends BaseEnergyItem implements IProperties {
     public float getItemProperty(ItemStack stack, ClientLevel level, LivingEntity entity, int p174679, String property) {
         double damage = ElectricItem.manager.getCharge(stack);
         double maxDamage = ElectricItem.manager.getMaxCharge(stack);
-        return (float) ((int) (ItemBattery.maxLevel * damage / maxDamage) * 0.25);
+        return (float)((int)(ItemBattery.maxLevel * damage / maxDamage) * 0.25);
     }
 }

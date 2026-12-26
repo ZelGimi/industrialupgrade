@@ -1,6 +1,5 @@
 package com.denfop.integration.jei.smelteryfurnace;
 
-
 import com.denfop.integration.jei.JeiIngredientHelper;
 import com.denfop.integration.jei.IJeiVariantRecipe;
 import com.denfop.api.Recipes;
@@ -13,14 +12,12 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class SmelteryFurnaceHandler implements IJeiVariantRecipe {
-
     private static final List<SmelteryFurnaceHandler> recipes = new ArrayList<>();
     private List<List<ItemStack>> inputVariants = new java.util.ArrayList<>();
 
     private final ItemStack input;
     private final FluidStack outputFluid;
     private final BaseMachineRecipe container;
-
 
     public SmelteryFurnaceHandler(ItemStack input, FluidStack outputFluid, BaseMachineRecipe baseMachineRecipe) {
         this.input = input;
@@ -59,14 +56,11 @@ public class SmelteryFurnaceHandler implements IJeiVariantRecipe {
             }
             FluidStack outputFluid = baseFluidMachineRecipe.output_fluid.get(0);
 
-
             addRecipe(
                     input,
                     outputFluid, baseMachineRecipe
             );
         }
-
-
     }
 
     private static SmelteryFurnaceHandler addRecipe(ItemStack input, FluidStack outputFluid, BaseMachineRecipe baseMachineRecipe) {
@@ -86,12 +80,9 @@ public class SmelteryFurnaceHandler implements IJeiVariantRecipe {
         return input;
     }
 
-
     public FluidStack getOutputFluid() {
         return outputFluid;
     }
-
-
 
     @Override
     public void setInputVariants(final List<List<ItemStack>> inputVariants) {

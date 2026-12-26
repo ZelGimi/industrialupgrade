@@ -6,7 +6,6 @@ import com.denfop.containermenu.ContainerMenuSafe;
 import net.minecraft.resources.ResourceLocation;
 
 public class ScreenSafe<T extends ContainerMenuSafe> extends ScreenMain<ContainerMenuSafe> {
-
     public ScreenSafe(ContainerMenuSafe guiContainer) {
         super(guiContainer);
         this.imageHeight = 232;
@@ -18,5 +17,4 @@ public class ScreenSafe<T extends ContainerMenuSafe> extends ScreenMain<Containe
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guibags.png");
     }
-
 }

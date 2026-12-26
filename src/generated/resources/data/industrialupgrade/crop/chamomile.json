@@ -1,0 +1,52 @@
+{
+  "bee_combine": false,
+  "biome_groups": [
+    "biome"
+  ],
+  "chance": 5,
+  "combine": false,
+  "drops": [
+    {
+      "count": 1,
+      "item": "minecraft:oxeye_daisy"
+    }
+  ],
+  "growth_speed": 1.0,
+  "growth_ticks": 3000,
+  "ignore_soil": false,
+  "incompatible": [],
+  "light": 10,
+  "name": "chamomile",
+  "night": false,
+  "parents": [],
+  "pest_resistance": 60,
+  "planting_items": [],
+  "render": 1,
+  "seed_count": 1,
+  "soil": "farmland",
+  "stage_count": 4,
+  "stages": [
+    {
+      "model": 1,
+      "texture": "industrialupgrade:blocks/crop/chamomile_0"
+    },
+    {
+      "model": 1,
+      "texture": "industrialupgrade:blocks/crop/chamomile_1"
+    },
+    {
+      "model": 1,
+      "texture": "industrialupgrade:blocks/crop/chamomile_2"
+    },
+    {
+      "model": 1,
+      "texture": "industrialupgrade:blocks/crop/chamomile_3"
+    }
+  ],
+  "sun": true,
+  "texture_base": "industrialupgrade:blocks/crop/chamomile",
+  "water_requirement": 5,
+  "weather_resistance": 2,
+  "weed_chance": 60,
+  "yield": 1
+}

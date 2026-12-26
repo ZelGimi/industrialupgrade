@@ -13,7 +13,6 @@ import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import java.util.function.Predicate;
 
 public class SpacePorousCaveFeature extends Feature<SpaceCaveFeatureConfig> {
-
     public SpacePorousCaveFeature(final Codec<SpaceCaveFeatureConfig> codec) {
         super(codec);
     }
@@ -49,7 +48,8 @@ public class SpacePorousCaveFeature extends Feature<SpaceCaveFeatureConfig> {
                         random.nextInt(14) - 7
                 );
                 final int radius = Mth.nextInt(random, Math.max(1, cfg.minRadius() - 1), cfg.maxRadius());
-                SpaceFeatureUtils.carveSphere(level, pocket, radius, radius, radius, Blocks.AIR.defaultBlockState(), replaceable);
+                SpaceFeatureUtils.carveSphere(level, pocket, radius, radius, radius, Blocks.AIR.defaultBlockState(),
+                        replaceable);
             }
         }
 

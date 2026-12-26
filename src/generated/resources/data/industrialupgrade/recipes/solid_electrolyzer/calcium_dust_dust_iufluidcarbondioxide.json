@@ -1,0 +1,32 @@
+{
+  "type": "industrialupgrade:solid_electrolyzer",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "minecraft:calcite",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "minecraft:calcite",
+      "toFluidRecipe": true
+    }
+  ],
+  "isFluidRecipe": true,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:itemdust/calcium_dust_dust",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "fluid",
+      "amount": 20,
+      "id": "industrialupgrade:iufluidcarbondioxide",
+      "toFluidRecipe": true
+    }
+  ]
+}

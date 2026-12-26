@@ -5,7 +5,6 @@ import com.denfop.containermenu.slot.SlotInvSlot;
 import net.minecraft.world.entity.player.Player;
 
 public class ContainerMenuSatelliteAssembler extends ContainerMenuFullInv<BlockEntitySatelliteAssembler> {
-
     public ContainerMenuSatelliteAssembler(BlockEntitySatelliteAssembler tileEntityBatteryFactory, Player var1) {
         super(var1, tileEntityBatteryFactory, 178, 225);
         for (int i = 0; i < 4; i++) {
@@ -65,7 +64,6 @@ public class ContainerMenuSatelliteAssembler extends ContainerMenuFullInv<BlockE
             ));
         }
 
-
         this.addSlotToContainer(new SlotInvSlot(
                 tileEntityBatteryFactory.outputSlot,
                 0,
@@ -76,5 +74,4 @@ public class ContainerMenuSatelliteAssembler extends ContainerMenuFullInv<BlockE
             addSlotToContainer(new SlotInvSlot(tileEntityBatteryFactory.upgradeSlot, i, 179, 77 + i * 18));
         }
     }
-
 }

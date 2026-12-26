@@ -1,6 +1,5 @@
 package com.denfop.api.otherenergies.pressure;
 
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.Level;
@@ -9,7 +8,6 @@ import java.util.Map;
 import java.util.WeakHashMap;
 
 public class PressureNetGlobal implements IPressureNet {
-
     private static Map<ResourceKey<Level>, PressureNetLocal> worldToEnergyNetMap;
 
     static {
@@ -38,7 +36,6 @@ public class PressureNetGlobal implements IPressureNet {
         return PressureNetGlobal.worldToEnergyNetMap.get(world.dimension());
     }
 
-
     public static void onTickEnd(final Level world) {
         final PressureNetLocal energyNet = getForWorld(world);
         if (energyNet != null) {
@@ -54,6 +51,4 @@ public class PressureNetGlobal implements IPressureNet {
         }
         return null;
     }
-
-
 }

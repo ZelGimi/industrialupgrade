@@ -14,7 +14,6 @@ import java.io.IOException;
 import java.util.*;
 
 public class PacketRadiation implements IPacket {
-
     public PacketRadiation() {
     }
 
@@ -31,7 +30,7 @@ public class PacketRadiation implements IPacket {
         });
 
         buffer.flip();
-        IUCore.network.getServer().sendPacket(buffer, (ServerPlayer) player);
+        IUCore.network.getServer().sendPacket(buffer,(ServerPlayer) player);
     }
 
     private static boolean sameRadiation(Radiation a, Radiation b) {

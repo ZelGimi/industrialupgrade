@@ -1,0 +1,23 @@
+{
+  "type": "industrialupgrade:compressor",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "minecraft:wheat_seeds",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:crops/crop",
+      "nbt": {
+        "crop_id": 0
+      },
+      "toFluidRecipe": false
+    }
+  ]
+}

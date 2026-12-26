@@ -1,6 +1,5 @@
 package com.denfop.integration.jei.cyclotron;
 
-
 import com.denfop.integration.jei.JeiIngredientHelper;
 import com.denfop.integration.jei.IJeiVariantRecipe;
 import com.denfop.api.Recipes;
@@ -11,7 +10,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class CyclotronHandler implements IJeiVariantRecipe {
-
     private static final List<CyclotronHandler> recipes = new ArrayList<>();
     private List<List<ItemStack>> inputVariants = new java.util.ArrayList<>();
 
@@ -57,17 +55,12 @@ public class CyclotronHandler implements IJeiVariantRecipe {
                     container.getOutput().items.get(0),
                     container.getOutput().metadata.getInt("chance")
             ), container);
-
-
         }
-
     }
-
 
     public ItemStack getInput() {
         return input;
     }
-
 
     public ItemStack getOutput() {
         return output.copy();
@@ -76,9 +69,6 @@ public class CyclotronHandler implements IJeiVariantRecipe {
     public int getPercent() {
         return percent;
     }
-
-
-
 
     @Override
     public void setInputVariants(final List<List<ItemStack>> inputVariants) {

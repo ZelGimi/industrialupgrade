@@ -1,0 +1,47 @@
+{
+  "type": "industrialupgrade:water_rotor_assembler",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:waterrod/carbon_rotor_model8",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:waterrod/carbon_rotor_model8",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:waterrod/carbon_rotor_model8",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:waterrod/carbon_rotor_model8",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:corewater/core_wind12",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:water_rotor/water_adronrotor",
+      "nbt": {
+        "damage": 0
+      },
+      "toFluidRecipe": false
+    }
+  ]
+}

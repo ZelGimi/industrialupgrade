@@ -1,6 +1,5 @@
 package com.denfop.api.space;
 
-
 import net.minecraft.resources.ResourceLocation;
 
 import java.util.ArrayList;
@@ -8,7 +7,6 @@ import java.util.List;
 import java.util.Objects;
 
 public class Planet implements IPlanet {
-
     private final String name;
     private final ISystem system;
     private final ResourceLocation textureLocation;
@@ -30,16 +28,19 @@ public class Planet implements IPlanet {
 
     public Planet(
             String name, ISystem system, ResourceLocation textureLocation, EnumLevels levels, IStar star, int temperature
-            , boolean pressure, double distance, EnumType type, boolean oxygen, boolean colonies, int angle, double time,
+            , boolean pressure, double distance, EnumType type, boolean oxygen, boolean colonies, int angle,
+            double time,
             double size, double rotation
     ) {
-        this(name, system, textureLocation, levels, star, temperature, pressure, distance, type, oxygen, colonies, angle, time, size,
+        this(name, system, textureLocation, levels, star, temperature, pressure, distance, type, oxygen, colonies,
+                angle, time, size,
                 rotation, null);
     }
 
     public Planet(
             String name, ISystem system, ResourceLocation textureLocation, EnumLevels levels, IStar star, int temperature
-            , boolean pressure, double distance, EnumType type, boolean oxygen, boolean colonies, int angle, double time,
+            , boolean pressure, double distance, EnumType type, boolean oxygen, boolean colonies, int angle,
+            double time,
             double size, double rotation, EnumRing ring
     ) {
         this.name = name;
@@ -184,5 +185,4 @@ public class Planet implements IPlanet {
     public EnumRing getRing() {
         return ring;
     }
-
 }

@@ -1,6 +1,5 @@
 package com.denfop.integration.jei.gaswell;
 
-
 import com.denfop.blocks.FluidName;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.fluids.FluidStack;
@@ -10,7 +9,6 @@ import java.util.List;
 import java.util.Random;
 
 public class GasPumpHandler {
-
     private static final List<GasPumpHandler> recipes = new ArrayList<>();
     static Random rand = new Random();
     private final FluidStack input2;
@@ -21,7 +19,7 @@ public class GasPumpHandler {
         this.input2 = input2;
     }
 
-    public static List<GasPumpHandler> getRecipes() { // Получатель всех рецептов.
+    public static List<GasPumpHandler> getRecipes() {
         if (recipes.isEmpty()) {
             initRecipes();
         }
@@ -50,15 +48,10 @@ public class GasPumpHandler {
     }
 
     public static void initRecipes() {
-
         addRecipe(new FluidStack(FluidName.fluidgas.getInstance().get(), 1000 + rand.nextInt(9001)));
-
-
     }
-
 
     public FluidStack getOutput() {
         return input2;
     }
-
 }

@@ -16,8 +16,6 @@ import net.minecraft.world.item.ItemStack;
 import java.util.Objects;
 
 public class ContainerMenuMagnet extends ContainerMenuHandHeldInventory<ItemStackMagnet> {
-
-
     public final int inventorySize;
     private final ItemStackMagnet Toolbox1;
     private final int current;
@@ -30,14 +28,12 @@ public class ContainerMenuMagnet extends ContainerMenuHandHeldInventory<ItemStac
         this.current = player.getInventory().selected;
         slots = slots / 9;
 
-
         for (int i = 0; i < Toolbox1.list.length; i++) {
             addSlotToContainer(new SlotVirtual(Toolbox1, slots * 9 + i, 10 + (i) * 18, 50,
                     new VirtualSlotItem(Toolbox1.list, inventorySize)
             ));
         }
         addPlayerInventorySlots(player.getInventory(), 166);
-
     }
 
     protected void addPlayerInventorySlots(Player player, int width, int height) {
@@ -55,7 +51,6 @@ public class ContainerMenuMagnet extends ContainerMenuHandHeldInventory<ItemStac
         for (col = 0; col < 9; ++col) {
             this.addSlotToContainer(new Slot(player.getInventory(), col, xStart + col * 18, height + -24));
         }
-
     }
 
     @Override
@@ -92,7 +87,8 @@ public class ContainerMenuMagnet extends ContainerMenuHandHeldInventory<ItemStac
                 }
                 assert this.getSlotFromInventory(player.getInventory(), button) != null;
 
-                boolean swapOut = this.base.isThisContainer(this.getSlotFromInventory(player.getInventory(), button).getItem());
+                boolean swapOut = this.base.isThisContainer(this.getSlotFromInventory(player.getInventory(),
+                        button).getItem());
                 boolean swapTo = this.base.isThisContainer(this.slots.get(slot).getItem());
                 if (swapOut || swapTo) {
                     for (int i = 0; i < 9; ++i) {
@@ -125,7 +121,6 @@ public class ContainerMenuMagnet extends ContainerMenuHandHeldInventory<ItemStac
         this.setCarried(stack);
     }
 
-
     public ItemStack slotClick1(int slotId, int dragType, ClickType clickType, Player player) {
         super.clicked(
                 slotId,
@@ -141,9 +136,7 @@ public class ContainerMenuMagnet extends ContainerMenuHandHeldInventory<ItemStac
         super.broadcastChanges();
         if (getPlayer() instanceof ServerPlayer) {
             CompoundTag tagCompound = this.base.getNBT();
-            new PacketItemStackUpdate("type", tagCompound.getBoolean("type"), (ServerPlayer) getPlayer());
+            new PacketItemStackUpdate("type", tagCompound.getBoolean("type"),(ServerPlayer) getPlayer());
         }
     }
-
-
 }

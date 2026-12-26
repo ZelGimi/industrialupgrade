@@ -1,5 +1,6 @@
 package com.denfop.items.armour;
 
+import com.denfop.items.RepairMaterial;
 import com.denfop.Constants;
 import com.denfop.api.item.armor.HazmatLike;
 import com.denfop.damagesource.IUDamageSource;
@@ -29,14 +30,12 @@ import java.util.Arrays;
 import java.util.Iterator;
 
 public class ItemArmorHazmat extends ItemArmorUtility implements HazmatLike, ISpecialArmor {
-
     public ItemArmorHazmat(String name, EquipmentSlot type) {
-        super(ArmorMaterials.HAZMAT, name, type);
+        super(ArmorMaterials.HAZMAT, name, type, RepairMaterial.PROTECTIVE_FABRIC);
         if (type == EquipmentSlot.FEET) {
             MinecraftForge.EVENT_BUS.register(this);
         }
         this.armorName = name;
-
     }
 
     public static boolean hasCompleteHazmat(LivingEntity living) {
@@ -70,7 +69,8 @@ public class ItemArmorHazmat extends ItemArmorUtility implements HazmatLike, ISp
     }
 
     public static boolean hazmatAbsorbs(DamageSource source) {
-        return source == DamageSource.IN_FIRE || source == DamageSource.IN_WALL || source == DamageSource.LAVA || source == DamageSource.HOT_FLOOR || source == DamageSource.ON_FIRE || source == IUDamageSource.radiation;
+        return source == DamageSource.IN_FIRE || source == DamageSource.IN_WALL || source == DamageSource.LAVA
+                || source == DamageSource.HOT_FLOOR || source == DamageSource.ON_FIRE || source == IUDamageSource.radiation;
     }
 
     protected String getOrCreateDescriptionId() {
@@ -96,7 +96,6 @@ public class ItemArmorHazmat extends ItemArmorUtility implements HazmatLike, ISp
         return Constants.MOD_ID + ":textures/armor/" + "hazmat" + '_' + suffix1 + ".png";
     }
 
-
     public ISpecialArmor.ArmorProperties getProperties(
             LivingEntity player,
             ItemStack armor,
@@ -115,18 +114,19 @@ public class ItemArmorHazmat extends ItemArmorUtility implements HazmatLike, ISp
                     10,
                     damage < 8.0 ? 1.0 : 0.875,
                     (armor.getMaxDamage() - armor.getDamageValue() + 2) * 2 * 25, this
-            ) : new ISpecialArmor.ArmorProperties(0, 0.05, (armor.getMaxDamage() - armor.getDamageValue() + 2) / 2 * 25, this);
+            ) : new ISpecialArmor.ArmorProperties(0, 0.05,(armor.getMaxDamage() - armor.getDamageValue() + 2) / 2 * 25,
+                    this);
         }
     }
 
     public void damageArmor(LivingEntity entity, ItemStack stack, DamageSource source, float damage, int slot) {
         if (!hazmatAbsorbs(source) || !hasCompleteHazmat(entity)) {
-            int damageTotal = (int) (damage * 2);
+            int damageTotal = (int)(damage * 2);
             if (this.slot == EquipmentSlot.FEET && source == DamageSource.FALL) {
-                damageTotal = (int) ((damage + 1) / 2);
+                damageTotal = (int)((damage + 1) / 2);
             }
             if (entity instanceof ServerPlayer)
-                stack.hurt(damageTotal, entity.getRandom(), (ServerPlayer) entity);
+                stack.hurt(damageTotal, entity.getRandom(),(ServerPlayer) entity);
         }
     }
 
@@ -150,17 +150,11 @@ public class ItemArmorHazmat extends ItemArmorUtility implements HazmatLike, ISp
                 }
             }
         }
-
-    }
-
-    public boolean isRepairable() {
-        return true;
     }
 
     public int getArmorDisplay(Player player, ItemStack armor, int slot) {
         return 1;
     }
-
 
     public void onArmorTick(ItemStack stack, Level world, Player player) {
         if (!world.isClientSide && this.slot == EquipmentSlot.HEAD) {
@@ -171,10 +165,7 @@ public class ItemArmorHazmat extends ItemArmorUtility implements HazmatLike, ISp
 
                 player.clearFire();
             }
-
-
         }
-
     }
 
     public boolean isInLava(Player player) {
@@ -182,11 +173,12 @@ public class ItemArmorHazmat extends ItemArmorUtility implements HazmatLike, ISp
         int y = (int) Math.floor(player.getY() + 0.02);
         int z = (int) Math.floor(player.getZ());
         BlockState state = player.getLevel().getBlockState(new BlockPos(x, y, z));
-        if (state.getBlock() instanceof LiquidBlock && (state.getMaterial() == Material.LAVA || state.getMaterial() == Material.FIRE)) {
+        if (state.getBlock() instanceof LiquidBlock && (state.getMaterial() == Material.LAVA || state.getMaterial() == Material
+                .FIRE)) {
             Integer level = state.getValue(LiquidBlock.LEVEL);
             if (level > 8)
                 level = 0;
-            float height = (float) (y + 1) - level / 9F;
+            float height = (float)(y + 1) - level / 9F;
             return player.getY() < (double) height;
         } else {
             return false;
@@ -196,6 +188,4 @@ public class ItemArmorHazmat extends ItemArmorUtility implements HazmatLike, ISp
     public boolean addsProtection(LivingEntity entity, EquipmentSlot slot, ItemStack stack) {
         return true;
     }
-
-
 }

@@ -1,0 +1,20 @@
+{
+  "type": "industrialupgrade:strong_anvil",
+  "inputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "forge:raw_materials/neodymium",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 2,
+      "id": "industrialupgrade:crushed/neodymium",
+      "toFluidRecipe": false
+    }
+  ]
+}

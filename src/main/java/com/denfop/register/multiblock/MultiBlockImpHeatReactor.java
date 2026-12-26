@@ -9,7 +9,6 @@ import net.minecraft.world.item.ItemStack;
 import static com.denfop.register.InitMultiBlockSystem.impHeatReactorMultiBlock;
 
 public class MultiBlockImpHeatReactor {
-
     public static void init() {
         impHeatReactorMultiBlock.add(impHeatReactorMultiBlock.getPos(), IHeatReactor.class,
                 new ItemStack(IUItem.heat_reactor.getItem(6)),
@@ -231,5 +230,4 @@ public class MultiBlockImpHeatReactor {
             }
         }
     }
-
 }

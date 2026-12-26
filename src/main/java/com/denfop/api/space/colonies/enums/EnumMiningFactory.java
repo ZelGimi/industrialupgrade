@@ -47,5 +47,4 @@ public enum EnumMiningFactory {
     public int getNeedPeople() {
         return needPeople;
     }
-
 }

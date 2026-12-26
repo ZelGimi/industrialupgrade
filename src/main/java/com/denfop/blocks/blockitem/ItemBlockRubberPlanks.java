@@ -17,10 +17,8 @@ public class ItemBlockRubberPlanks extends ItemBlockCore<BlockPlanksRubberWood.T
         return this;
     }
 
-
     @Override
     public String[] getTags() {
-
         String name = getElement().getName();
         return new String[]{"logs"};
     }

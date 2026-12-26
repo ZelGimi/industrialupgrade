@@ -40,7 +40,8 @@ public class DataItem<T extends Enum<T> & ISubEnum, E extends Item> {
                     }
                 };
 
-                final ResourceLocation key = new ResourceLocation(location, type.getMainPath() + "/" + type.getSerializedName() + type.getOtherPart());
+                final ResourceLocation key = new ResourceLocation(location, type.getMainPath() + "/" + type.getSerializedName()
+                        + type.getOtherPart());
                 if (indexMax < type.getId())
                     indexMax = type.getId();
                 if (!type.register())
@@ -82,7 +83,6 @@ public class DataItem<T extends Enum<T> & ISubEnum, E extends Item> {
     }
 
     public RegistryObject<E> getRegistryObject(int meta) {
-
         return registryObjectList.get(meta % registryObjectList.size());
     }
 
@@ -114,5 +114,4 @@ public class DataItem<T extends Enum<T> & ISubEnum, E extends Item> {
     public E getItem(T meta) {
         return registryObjectList.get(meta.getId()).get();
     }
-
 }

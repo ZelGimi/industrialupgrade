@@ -5,7 +5,6 @@ import com.denfop.containermenu.slot.SlotInvSlot;
 import net.minecraft.world.entity.player.Player;
 
 public abstract class ContainerMenuBaseDoubleElectricMachine extends ContainerMenuFullInv<BlockEntityDoubleElectricMachine> {
-
     public ContainerMenuBaseDoubleElectricMachine(
             Player entityPlayer,
             BlockEntityDoubleElectricMachine base1,
@@ -19,6 +18,4 @@ public abstract class ContainerMenuBaseDoubleElectricMachine extends ContainerMe
             this.addSlotToContainer(new SlotInvSlot(base1.dischargeSlot, 0, dischargeX, dischargeY));
         }
     }
-
-
 }

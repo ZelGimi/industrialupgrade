@@ -17,8 +17,24 @@ import java.util.List;
 public class ItemToolCrafting extends Item {
     private String nameItem;
 
+    private final RepairMaterial repairMaterial;
+
     public ItemToolCrafting(int damage) {
-        super(new Properties().stacksTo(1).durability(damage - 1).setNoRepair().tab(IUCore.EnergyTab));
+        this(damage, null);
+    }
+
+    protected ItemToolCrafting(int damage, RepairMaterial repairMaterial) {
+        super(new Properties().stacksTo(1).durability(damage - 1).tab(IUCore.EnergyTab).setNoRepair());
+        this.repairMaterial = repairMaterial;
+    }
+
+    public boolean hasAnvilRepairMaterial() {
+        return this.repairMaterial != null;
+    }
+
+    @Override
+    public boolean isValidRepairItem(ItemStack stack, ItemStack ingredient) {
+        return this.repairMaterial != null && this.repairMaterial.matches(ingredient);
     }
 
     protected static int getRemainingUses(ItemStack stack) {
@@ -52,6 +68,8 @@ public class ItemToolCrafting extends Item {
     @Override
     public void appendHoverText(ItemStack p_41421_, @Nullable Level p_41422_, List<Component> p_41423_, TooltipFlag p_41424_) {
         p_41423_.add(Component.literal(Localization.translate("item.itemTool.tooltip.UsesLeft", getRemainingUses(p_41421_))));
+        if (this.repairMaterial != null)
+            this.repairMaterial.appendTooltip(p_41423_);
     }
 
     @Override

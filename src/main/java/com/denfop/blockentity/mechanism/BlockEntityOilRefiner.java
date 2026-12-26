@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.Recipes;
@@ -56,8 +55,8 @@ import org.apache.commons.lang3.mutable.MutableObject;
 import java.io.IOException;
 import java.util.*;
 
-public class BlockEntityOilRefiner extends BlockEntityElectricMachine implements IManufacturerBlock, BlockEntityUpgrade, IHasRecipe {
-
+public class BlockEntityOilRefiner extends BlockEntityElectricMachine implements IManufacturerBlock, BlockEntityUpgrade,
+        IHasRecipe {
     public final Fluids.InternalFluidTank fluidTank2;
     public final Fluids.InternalFluidTank fluidTank1;
     public final Fluids.InternalFluidTank fluidTank3;
@@ -74,15 +73,18 @@ public class BlockEntityOilRefiner extends BlockEntityElectricMachine implements
     private int levelMech;
 
     public BlockEntityOilRefiner(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismDouble("oil_refinery_energy_storage", 24000.0D), 14, 2, BlockRefinerEntity.refiner, pos, state);
+        super(ModConfig.mechanismDouble("oil_refinery_energy_storage", 24000.0D), 14, 2, BlockRefinerEntity.refiner,
+                pos, state);
         this.fluids = this.addComponent(new Fluids(this));
         this.fluidTank1 = fluids.addTank("fluidTank1", 12 * 1000, Inventory.TypeItemSlot.INPUT);
         this.needUpdate = false;
 
         this.fluidTank2 = fluids.addTank("fluidTank2", 12 * 1000, Inventory.TypeItemSlot.OUTPUT);
 
-        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("oil_refiner_soil_pollution_amount", 0.075D)));
-        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("oil_refiner_air_pollution_amount", 0.25D)));
+        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("oil_refiner_soil_pollution_amount",
+                0.075D)));
+        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("oil_refiner_air_pollution_amount",
+                0.25D)));
         this.fluidTank3 = fluids.addTank("fluidTank3", 12 * 1000, Inventory.TypeItemSlot.OUTPUT);
         this.fluid_handler = new FluidHandlerRecipe("oil_refiner", fluids);
         this.fluidTank1.setAcceptedFluids(Fluids.fluidPredicate(this.fluid_handler.getFluids(0)));
@@ -107,7 +109,8 @@ public class BlockEntityOilRefiner extends BlockEntityElectricMachine implements
     @Override
     public void readFromNBT(CompoundTag nbttagcompound) {
         super.readFromNBT(nbttagcompound);
-        levelMech = Math.max(0, Math.min(10, nbttagcompound.contains("levelMech") ? nbttagcompound.getInt("levelMech") : nbttagcompound.getInt("level")));
+        levelMech = Math.max(0, Math.min(10, nbttagcompound.contains("levelMech") ? nbttagcompound.getInt("levelMech")
+                : nbttagcompound.getInt("level")));
     }
 
     public List<ItemStack> getWrenchDrops(Player player, int fortune) {
@@ -132,11 +135,9 @@ public class BlockEntityOilRefiner extends BlockEntityElectricMachine implements
                 return true;
             }
         } else {
-
             return super.onActivated(player, hand, side, vec3);
         }
     }
-
 
     @Override
     public void updateField(final String name, final CustomPacketBuffer is) {
@@ -175,7 +176,6 @@ public class BlockEntityOilRefiner extends BlockEntityElectricMachine implements
 
     public List<AABB> getAabbs(boolean forCollision) {
         return Collections.singletonList(new AABB(0.0D, 0.0D, 0.0D, 1.0D, 2D, 1.0D));
-
     }
 
     @Override
@@ -217,10 +217,7 @@ public class BlockEntityOilRefiner extends BlockEntityElectricMachine implements
                         FluidName.fluidgasoline.getInstance().get(),
                         4
                 ), new FluidStack(FluidName.fluiddiesel.getInstance().get(), 2))));
-
-
     }
-
 
     public void onLoaded() {
         super.onLoaded();
@@ -270,7 +267,6 @@ public class BlockEntityOilRefiner extends BlockEntityElectricMachine implements
         world.addParticle(ParticleTypes.FLAME, x, y - 0.1, z, dx * 0.025, dy * 0.025, dz * 0.025);
     }
 
-
     public MultiBlockEntity getTeBlock() {
         return BlockRefinerEntity.refiner;
     }
@@ -296,11 +292,9 @@ public class BlockEntityOilRefiner extends BlockEntityElectricMachine implements
         this.setChanged();
     }
 
-
     @Override
     public ContainerMenuOilRefiner getGuiContainer(Player entityPlayer) {
         return new ContainerMenuOilRefiner(entityPlayer, this);
-
     }
 
     public FluidTank getFluidTank(int i) {
@@ -365,7 +359,8 @@ public class BlockEntityOilRefiner extends BlockEntityElectricMachine implements
                 this.fluid_handler.setOutput(null);
             }
         }
-        if (this.fluid_handler.output() != null && this.fluid_handler.canOperate() && this.fluid_handler.canFillFluid() && this.energy.canUseEnergy(
+        if (this.fluid_handler.output() != null && this.fluid_handler.canOperate() && this.fluid_handler.canFillFluid()
+                && this.energy.canUseEnergy(
                 5)) {
             final BaseFluidMachineRecipe output = this.fluid_handler.output();
             final FluidStack inputFluidStack = output.input.getInputs().get(0);
@@ -386,7 +381,6 @@ public class BlockEntityOilRefiner extends BlockEntityElectricMachine implements
                 );
                 this.fluidTank2.fill(fluidStack, IFluidHandler.FluidAction.EXECUTE);
                 drain = true;
-
             }
             if (this.getFluidTank(2).getCapacity() - this.getFluidTank(2).getFluidAmount() >= outputFluidStack1.getAmount()) {
                 FluidStack fluidStack = new FluidStack(
@@ -426,7 +420,6 @@ public class BlockEntityOilRefiner extends BlockEntityElectricMachine implements
         if (this.upgradeSlot.tickNoMark()) {
             setOverclockRates();
         }
-
     }
 
     public void setOverclockRates() {
@@ -449,16 +442,15 @@ public class BlockEntityOilRefiner extends BlockEntityElectricMachine implements
             tooltip.add(Localization.translate("press.lshift"));
         }
         if (Keyboard.isKeyDown(Keyboard.KEY_LSHIFT)) {
-            tooltip.add(Localization.translate("iu.machines_work_energy") + 5 + Localization.translate("iu" +
+            tooltip.add(Localization.translate("iu.machines_work_energy") + 5 + Localization.translate("iu"
+                    +
                     ".machines_work_energy_type_eu"));
         }
         super.addInformation(stack, tooltip);
-
     }
 
     @Override
     public SoundEvent getSound() {
         return EnumSound.oilrefiner.getSoundEvent();
     }
-
 }

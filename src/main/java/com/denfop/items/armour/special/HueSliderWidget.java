@@ -7,7 +7,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
 
 public class HueSliderWidget extends AbstractWidget {
-
     private final Listener listener;
     private float hue;
     private boolean dragging;
@@ -76,7 +75,7 @@ public class HueSliderWidget extends AbstractWidget {
     }
 
     private void updateFromMouse(double mouseY) {
-        float localY = (float) ((mouseY - (this.y + 1)) / (double) (this.height - 2));
+        float localY = (float)((mouseY - (this.y + 1)) / (double)(this.height - 2));
         this.hue = Mth.clamp(localY, 0.0F, 1.0F);
 
         if (this.listener != null) {

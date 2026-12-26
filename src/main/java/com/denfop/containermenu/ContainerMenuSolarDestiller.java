@@ -6,7 +6,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.Slot;
 
 public class ContainerMenuSolarDestiller extends ContainerMenuFullInv<BlockEntityBaseSolarDestiller> {
-
     public ContainerMenuSolarDestiller(Player player, BlockEntityBaseSolarDestiller tileEntite) {
         super(null, tileEntite, 171);
         this.player = player;
@@ -39,6 +38,4 @@ public class ContainerMenuSolarDestiller extends ContainerMenuFullInv<BlockEntit
             this.addSlotToContainer(new Slot(player.getInventory(), col, xStart + col * 18, height + -24));
         }
     }
-
-
 }

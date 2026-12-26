@@ -16,7 +16,6 @@ import java.util.Collections;
 import java.util.List;
 
 public class ItemStackStreakSettings extends ItemStackInventory {
-
     public final int inventorySize;
     public final ItemStack itemStack1;
 
@@ -24,25 +23,21 @@ public class ItemStackStreakSettings extends ItemStackInventory {
         super(player, stack, 0);
         this.inventorySize = 0;
         this.itemStack1 = stack;
-
     }
 
     public ContainerMenuBase<ItemStackStreakSettings> getGuiContainer(Player player) {
         return new ContainerMenuStreak(player, this);
     }
 
-
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player player, ContainerMenuBase<? extends CustomWorldContainer> isAdmin) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player player,
+            ContainerMenuBase<? extends CustomWorldContainer> isAdmin) {
         return new WidgetColorPicker((ContainerMenuStreak) isAdmin, itemStack1);
     }
 
-
     @Override
     public void addInventorySlot(final Inventory var1) {
-
     }
-
 
     @Nonnull
     public String getName() {
@@ -50,9 +45,7 @@ public class ItemStackStreakSettings extends ItemStackInventory {
     }
 
     public boolean hasCustomName() {
-
         return false;
-
     }
 
     @Override
@@ -69,7 +62,6 @@ public class ItemStackStreakSettings extends ItemStackInventory {
 
         this.save();
     }
-
 
     public ItemStack get(int index) {
         return this.inventory[index];
@@ -94,7 +86,6 @@ public class ItemStackStreakSettings extends ItemStackInventory {
 
     private boolean add(List<ItemStack> stacks, boolean simulate) {
         if (stacks != null && !stacks.isEmpty()) {
-
             for (ItemStack stack : stacks) {
                 for (int i = 0; i < this.inventory.length; i++) {
                     if (this.get(i) == null || this.get(i).isEmpty()) {
@@ -118,7 +109,6 @@ public class ItemStackStreakSettings extends ItemStackInventory {
                                         if (!simulate) {
                                             this.get(i).grow(stack.getCount());
                                             stack.setCount(0);
-
                                         }
                                         return true;
                                     }
@@ -141,7 +131,6 @@ public class ItemStackStreakSettings extends ItemStackInventory {
         }
     }
 
-
     public boolean canAdd(ItemStack stack) {
         if (stack == null) {
             throw new NullPointerException("null ItemStack");
@@ -151,9 +140,6 @@ public class ItemStackStreakSettings extends ItemStackInventory {
     }
 
     public boolean isItemValidForSlot(int i, ItemStack itemstack) {
-
-
         return false;
     }
-
 }

@@ -1,10 +1,8 @@
 package com.denfop.api;
 
-
 import net.minecraft.world.entity.player.Player;
 
 public interface IKeyboard {
-
     boolean isChangeKeyDown(final Player player);
 
     boolean isVerticalMode(final Player player);
@@ -28,6 +26,4 @@ public interface IKeyboard {
     boolean isBootsMode(Player player);
 
     boolean isLeggingsMode(Player player);
-
-
 }

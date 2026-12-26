@@ -1,0 +1,15 @@
+{
+  "type": "industrialupgrade:body_resource",
+  "body": "venus",
+  "chance": 100,
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 2,
+      "id": "industrialupgrade:blockspace4/venus_diamond_ore"
+    }
+  ],
+  "maxChance": 100,
+  "percent": 100,
+  "roverType": "rocket"
+}

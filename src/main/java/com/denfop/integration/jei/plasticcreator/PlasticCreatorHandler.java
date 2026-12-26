@@ -1,6 +1,5 @@
 package com.denfop.integration.jei.plasticcreator;
 
-
 import com.denfop.integration.jei.JeiIngredientHelper;
 import com.denfop.integration.jei.IJeiVariantRecipe;
 import com.denfop.api.Recipes;
@@ -12,7 +11,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class PlasticCreatorHandler implements IJeiVariantRecipe {
-
     private static final List<PlasticCreatorHandler> recipes = new ArrayList<>();
     private List<List<ItemStack>> inputVariants = new java.util.ArrayList<>();
 
@@ -83,27 +81,25 @@ public class PlasticCreatorHandler implements IJeiVariantRecipe {
         return container;
     }
 
-    public ItemStack getInput() { // Получатель входного предмета рецепта.
+    public ItemStack getInput() {
         return input;
     }
 
-    public ItemStack getInput1() { // Получатель входного предмета рецепта.
+    public ItemStack getInput1() {
         return input1;
     }
 
-    public FluidStack getInput2() { // Получатель входного предмета рецепта.
+    public FluidStack getInput2() {
         return input2;
     }
 
-    public ItemStack getOutput() { // Получатель выходного предмета рецепта.
+    public ItemStack getOutput() {
         return output.copy();
     }
 
     public boolean matchesInput(ItemStack is) {
         return true;
     }
-
-
 
     @Override
     public void setInputVariants(final List<List<ItemStack>> inputVariants) {

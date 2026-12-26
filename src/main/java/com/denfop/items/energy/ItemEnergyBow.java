@@ -75,7 +75,6 @@ public class ItemEnergyBow extends BowItem implements EnergyItem, UpgradeItem, I
         return Math.min(f, 1.5F);
     }
 
-
     public void inventoryTick(
             ItemStack stack,
             Level world,
@@ -290,11 +289,11 @@ public class ItemEnergyBow extends BowItem implements EnergyItem, UpgradeItem, I
         if (property.equals("pulling"))
             return entityIn != null && entityIn.isUsingItem() && entityIn.getUseItem() == stack ? 1.0F : 0.0F;
         if (property.equals("mode")) {
-
             final CompoundTag nbt = ModUtils.nbt(stack);
             if (nbt.getString("mode").isEmpty())
                 return -1;
-            String[] mode = {"Zelen", "Demon", "Dark", "Cold", "Ender", "Ukraine", "Fire", "Snow", "Taiga", "Desert", "Emerald"};
+            String[] mode = {"Zelen", "Demon", "Dark", "Cold", "Ender", "Ukraine", "Fire", "Snow", "Taiga",
+                        "Desert", "Emerald"};
             for (int i = 0; i < mode.length; i++)
                 if (nbt.getString("mode").equals(mode[i]))
                     return i;
@@ -302,7 +301,8 @@ public class ItemEnergyBow extends BowItem implements EnergyItem, UpgradeItem, I
         if (entityIn == null) {
             return 0.0F;
         } else {
-            return !(entityIn.getUseItem().getItem() instanceof BowItem) ? 0.0F : (float) (stack.getUseDuration() - entityIn.getUseItemRemainingTicks()) / 20.0F;
+            return !(entityIn.getUseItem().getItem() instanceof BowItem) ? 0.0F : (float)(stack.getUseDuration()
+                    - entityIn.getUseItemRemainingTicks()) / 20.0F;
         }
     }
 
@@ -339,12 +339,22 @@ public class ItemEnergyBow extends BowItem implements EnergyItem, UpgradeItem, I
             @Nonnull final List<Component> tooltip,
             @Nonnull final TooltipFlag flag
     ) {
+        int currentMode = Math.max(0, Math.min(MODE.length - 1, ModUtils.nbt(stack).getInt("bowMode")));
+        tooltip.add(Component.translatable("message.text.mode").append(": ")
+                .append(Component.translatable("info.nanobow." + MODE[currentMode])));
+        tooltip.add(Component.translatable("iu.bow.mode." + MODE[currentMode])
+                .append(Component.translatable("iu.bow.mode.cost", CHARGE[currentMode])));
         if (!Screen.hasShiftDown()) {
             tooltip.add(Component.translatable("press.lshift"));
         } else {
             tooltip.add(Component.translatable("iu.changemode_key")
                     .append(KeyboardClient.changemode.getKey().getDisplayName())
                     .append(Component.translatable("iu.changemode_rcm")));
+            for (int i = 0; i < MODE.length; i++) {
+                if (i != currentMode)
+                    tooltip.add(Component.translatable("iu.bow.mode." + MODE[i])
+                        .append(Component.translatable("iu.bow.mode.cost", CHARGE[i])));
+            }
         }
 
         switch (this.tier) {
@@ -372,8 +382,7 @@ public class ItemEnergyBow extends BowItem implements EnergyItem, UpgradeItem, I
     }
 
     public int getBarWidth(ItemStack stack) {
-
-        return 13 - (int) (13.0F * Math.min(
+        return 13 - (int)(13.0F * Math.min(
                 Math.max(
                         1 - ElectricItem.manager.getCharge(stack) / ElectricItem.manager.getMaxCharge(stack),
                         0.0

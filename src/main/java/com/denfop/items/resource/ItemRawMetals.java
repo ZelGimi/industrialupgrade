@@ -28,8 +28,6 @@ public class ItemRawMetals<T extends Enum<T> & ISubEnum> extends ItemMain<T> imp
             case 2:
                 name = "vanadium";
                 break;
-
-
         }
         return new String[]{"forge:raw_materials/" + name, "forge:raw_materials"};
     }
@@ -104,5 +102,4 @@ public class ItemRawMetals<T extends Enum<T> & ISubEnum> extends ItemMain<T> imp
             return this.ID;
         }
     }
-
 }

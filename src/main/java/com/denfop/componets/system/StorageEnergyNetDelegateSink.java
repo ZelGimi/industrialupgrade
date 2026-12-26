@@ -1,8 +1,7 @@
 package com.denfop.componets.system;
 
 import com.denfop.api.energy.networking.ConductorInfo;
-import com.denfop.api.otherenergies.common.EnergyType;
-import com.denfop.api.otherenergies.common.InfoCable;
+import com.denfop.api.otherenergies.common.*;
 import com.denfop.api.otherenergies.common.interfaces.*;
 import com.denfop.componets.ComponentBaseEnergy;
 import net.minecraft.core.Direction;
@@ -12,13 +11,10 @@ import java.util.LinkedList;
 import java.util.List;
 
 public class StorageEnergyNetDelegateSink extends EnergyNetDelegate implements Sink, Conductor {
-
-
     List<Source> systemTicks = new LinkedList<>();
 
     ConductorInfo conductorInfo;
     InfoCable infoCable;
-
 
     public StorageEnergyNetDelegateSink(ComponentBaseEnergy baseEnergy) {
         super(baseEnergy);
@@ -100,7 +96,6 @@ public class StorageEnergyNetDelegateSink extends EnergyNetDelegate implements S
 
     @Override
     public void removeConductor() {
-
     }
 
     @Override

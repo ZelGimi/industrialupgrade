@@ -1,0 +1,20 @@
+{
+  "type": "industrialupgrade:farmer",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "minecraft:jungle_sapling",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 2,
+      "id": "minecraft:jungle_log",
+      "toFluidRecipe": false
+    }
+  ]
+}

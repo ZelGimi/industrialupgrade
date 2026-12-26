@@ -9,7 +9,6 @@ import com.denfop.containermenu.ContainerMenuNightTransformer;
 import net.minecraft.resources.ResourceLocation;
 
 public class ScreenNightTransformer<T extends ContainerMenuNightTransformer> extends ScreenMain<ContainerMenuNightTransformer> {
-
     public ScreenNightTransformer(ContainerMenuNightTransformer guiContainer) {
         super(guiContainer);
         this.addComponent(new ScreenWidget(this, 10, 38, EnumTypeComponent.SOLARIUM_ENERGY_WEIGHT,
@@ -30,5 +29,4 @@ public class ScreenNightTransformer<T extends ContainerMenuNightTransformer> ext
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine.png");
     }
-
 }

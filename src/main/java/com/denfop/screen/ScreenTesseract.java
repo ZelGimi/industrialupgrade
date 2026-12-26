@@ -30,7 +30,6 @@ import java.util.stream.Collectors;
 import static com.denfop.recipes.BaseRecipes.getBlockStack;
 
 public class ScreenTesseract<T extends ContainerMenuTesseract> extends ScreenMain<ContainerMenuTesseract> {
-
     private final ItemStack stack;
     private final TankWidget fluid;
     boolean hoverShowPublicChannels;
@@ -71,11 +70,13 @@ public class ScreenTesseract<T extends ContainerMenuTesseract> extends ScreenMai
                 53,
                 container.base.getTank()
         ) {
-
             protected List<String> getToolTip() {
                 List<String> ret = new ArrayList<>();
                 FluidStack fs = container.base.getTank().getFluid();
-                if (Keyboard.isKeyDown(Keyboard.KEY_LSHIFT)) {
+                boolean canViewFluids = this.tank instanceof Fluids.InternalFluidTank availableTank
+                        && !availableTank.getFluidList().isEmpty();
+                boolean showFluids = canViewFluids && Keyboard.isKeyDown(Keyboard.KEY_LSHIFT);
+                if (showFluids) {
                     if (this.tank instanceof Fluids.InternalFluidTank) {
                         Fluids.InternalFluidTank tank1 = (Fluids.InternalFluidTank) this.tank;
                         ret.add(Localization.translate("iu.tank.fluids"));
@@ -84,7 +85,8 @@ public class ScreenTesseract<T extends ContainerMenuTesseract> extends ScreenMai
                 } else if (!fs.isEmpty() && fs.getAmount() > 0) {
                     Fluid fluid = fs.getFluid();
                     if (fluid != null) {
-                        ret.add(fluid.getFluidType().getDescription().getString() + ": " + fs.getAmount() + " " + Localization.translate("iu.generic.text.mb"));
+                        ret.add(fluid.getFluidType().getDescription().getString() + ": " + fs.getAmount() + " "
+                                + Localization.translate("iu.generic.text.mb"));
                     } else {
                         ret.add(Localization.translate("iu.tooltip.fluid.invalid"));
                     }
@@ -92,12 +94,14 @@ public class ScreenTesseract<T extends ContainerMenuTesseract> extends ScreenMai
                     ret.add(Localization.translate("iu.generic.text.empty"));
                 }
 
+                if (canViewFluids && !showFluids) {
+                    ret.add(Localization.translate("iu.tank.fluids.shift"));
+                }
                 return ret;
             }
 
             @Override
             public void drawBackground(PoseStack poseStack, final int mouseX, final int mouseY) {
-
                 FluidStack fs = container.base.getTank().getFluid();
                 if (!fs.isEmpty() && fs.getAmount() > 0) {
                     int fluidX = this.x;
@@ -121,7 +125,7 @@ public class ScreenTesseract<T extends ContainerMenuTesseract> extends ScreenMai
                     bindBlockTexture();
                     this.gui.drawSprite(poseStack, mouseX +
                                     fluidX,
-                            mouseY + (double) (fluidY + fluidHeight) - renderHeight,
+                            mouseY + (double)(fluidY + fluidHeight) - renderHeight,
                             fluidWidth,
                             renderHeight,
                             sprite,
@@ -132,11 +136,9 @@ public class ScreenTesseract<T extends ContainerMenuTesseract> extends ScreenMai
                     );
                     RenderSystem.setShaderColor(1, 1, 1, 1);
                     this.gui.bindTexture();
-                    this.gui.drawTexturedModalRect(poseStack, this.gui.guiLeft + 97, this.gui.guiTop + 14, 191, 5, 7, 46);
-
+                    this.gui.drawTexturedModalRect(poseStack, this.gui.guiLeft + 97, this.gui.guiTop + 14,
+                            191, 5, 7, 46);
                 }
-
-
             }
         };
     }
@@ -164,10 +166,9 @@ public class ScreenTesseract<T extends ContainerMenuTesseract> extends ScreenMai
     protected void drawBackgroundAndTitle(PoseStack poseStack, float partialTicks, int mouseX, int mouseY) {
         this.bindTexture();
         blit(poseStack, this.getGuiLeft(), this.getGuiTop(), 0, 0, this.getXSize(), this.getYSize());
-        String name = com.denfop.utils.ModUtils.cleanComponentString(this.container.base.getDisplayName().getString());
+        String name = this.container.base.getDisplayName().getString();
         int textWidth = this.getStringWidth(name);
         float scale = 1.0f;
-
 
         if (textWidth > 120) {
             scale = 120f / textWidth;
@@ -177,10 +178,9 @@ public class ScreenTesseract<T extends ContainerMenuTesseract> extends ScreenMai
         pose.pushPose();
         pose.scale(scale, scale, 1.0f);
 
-
         int centerX = this.guiLeft + this.imageWidth / 2;
-        int textX = (int) ((centerX / scale) - (textWidth / 2.0f));
-        int textY = (int) ((this.guiTop + 6) / scale);
+        int textX = (int)((centerX / scale) - (textWidth / 2.0f));
+        int textY = (int)((this.guiTop + 6) / scale);
 
         if (guiScreenID == 0)
             drawString(poseStack, Minecraft.getInstance().font, name, textX, textY, 4210752);
@@ -191,9 +191,10 @@ public class ScreenTesseract<T extends ContainerMenuTesseract> extends ScreenMai
 
     @Override
     public boolean mouseScrolled(double d, double d2, double d3) {
-        ScrollDirection scrollDirection = d3 != 0.0 ? (d3 < 0.0 ? ScrollDirection.down : ScrollDirection.up) : ScrollDirection.stopped;
-        int mouseX = (int) (d - this.guiLeft);
-        int mouseY = (int) (d2 - this.guiTop);
+        ScrollDirection scrollDirection = d3 != 0.0 ? (d3 < 0.0 ? ScrollDirection.down : ScrollDirection.up)
+                : ScrollDirection.stopped;
+        int mouseX = (int)(d - this.guiLeft);
+        int mouseY = (int)(d2 - this.guiTop);
         if (guiScreenID == 2) {
             if (mouseX >= 20 && mouseY >= 17 && mouseX <= 155 && mouseY <= 69) {
                 if (scrollDirection == ScrollDirection.down) {
@@ -214,7 +215,6 @@ public class ScreenTesseract<T extends ContainerMenuTesseract> extends ScreenMai
                         indexTesseract = 0;
                     indexMaxTesseract = indexTesseract * 7 + 21;
                     indexMaxTesseract = Math.min(indexMaxTesseract, this.container.base.getChannels().size());
-
                 }
             }
         }
@@ -231,7 +231,6 @@ public class ScreenTesseract<T extends ContainerMenuTesseract> extends ScreenMai
                         indexPublicTesseract--;
                     if (indexPublicTesseract < 0)
                         indexPublicTesseract = 0;
-
                 }
                 if (scrollDirection == ScrollDirection.up) {
                     indexPublicTesseract--;
@@ -239,7 +238,6 @@ public class ScreenTesseract<T extends ContainerMenuTesseract> extends ScreenMai
                         indexPublicTesseract = 0;
                     indexPublicMaxTesseract = indexPublicTesseract * 7 + 21;
                     indexPublicMaxTesseract = Math.min(indexPublicMaxTesseract, this.container.base.getPublicChannel().size());
-
                 }
             }
         }
@@ -266,18 +264,21 @@ public class ScreenTesseract<T extends ContainerMenuTesseract> extends ScreenMai
                 if (par1 >= 121 && par1 <= 164 && par2 >= 31 && par2 <= 54)
                     hoverShowInventory = true;
                 if (hoverShowCreateChannels) {
-                    new AdvancedTooltipWidget(this, 31, 31, 54, 54).withTooltip(Localization.translate("tesseract.create_channel")).drawForeground(poseStack, par1, par2);
+                    new AdvancedTooltipWidget(this, 31, 31, 54, 54).withTooltip(Localization.translate("tesseract.create_channel"))
+                            .drawForeground(poseStack, par1, par2);
                 }
                 if (hoverShowPublicChannels) {
-                    new AdvancedTooltipWidget(this, 91, 31, 124, 54).withTooltip(Localization.translate("tesseract.public_channel")).drawForeground(poseStack, par1, par2);
+                    new AdvancedTooltipWidget(this, 91, 31, 124, 54).withTooltip(Localization.translate("tesseract.public_channel"))
+                            .drawForeground(poseStack, par1, par2);
                 }
                 if (hoverShowInventory) {
-                    new AdvancedTooltipWidget(this, 121, 31, 164, 54).withTooltip(Localization.translate("tesseract.inventory")).drawForeground(poseStack, par1, par2);
+                    new AdvancedTooltipWidget(this, 121, 31, 164, 54).withTooltip(Localization.translate("tesseract.inventory"))
+                            .drawForeground(poseStack, par1, par2);
                 }
                 if (hoverShowOwnChannels) {
-                    new AdvancedTooltipWidget(this, 61, 31, 84, 54).withTooltip(Localization.translate("tesseract.lists")).drawForeground(poseStack, par1, par2);
+                    new AdvancedTooltipWidget(this, 61, 31, 84, 54).withTooltip(Localization.translate("tesseract.lists"))
+                            .drawForeground(poseStack, par1, par2);
                 }
-
 
                 break;
             case 1:
@@ -350,7 +351,9 @@ public class ScreenTesseract<T extends ContainerMenuTesseract> extends ScreenMai
                 if (par1 >= 149 && par2 >= 34 && par1 <= 149 + 19 && par2 <= 34 + 20) {
                     hoverPublicChannel = true;
                     new TooltipWidget(this, 149, 34, 19, 20)
-                            .withTooltip(Localization.translate("tesseract.player_channel") + "- " + this.container.base.channel.getTesseract().getPlayer() + "\n" + Localization.translate("tesseract.private") + (container.base.channel.isPrivate() ? Localization.translate("iu.yes") : Localization.translate("iu.no")))
+                            .withTooltip(Localization.translate("tesseract.player_channel") + "- " + this.container.base
+                            .channel.getTesseract().getPlayer() + "\n" + Localization.translate("tesseract.private")
+                            + (container.base.channel.isPrivate() ? Localization.translate("iu.yes") : Localization.translate("iu.no")))
                             .drawForeground(
                                     poseStack, par1,
                                     par2
@@ -359,7 +362,8 @@ public class ScreenTesseract<T extends ContainerMenuTesseract> extends ScreenMai
 
                 if (par1 >= 65 && par2 >= 35 && par1 <= 110 && par2 <= 50) {
                     hoverChangeModeChannel = true;
-                    new AdvancedTooltipWidget(this, 65, 35, 110, 50).withTooltip(Localization.translate("tesseract.activate")).drawForeground(
+                    new AdvancedTooltipWidget(this, 65, 35, 110, 50).withTooltip(Localization.translate("tesseract.activate"))
+                            .drawForeground(
                             poseStack, par1,
                             par2
                     );
@@ -373,7 +377,6 @@ public class ScreenTesseract<T extends ContainerMenuTesseract> extends ScreenMai
                 }
                 if (par1 >= 5 && par2 >= 5 && par1 <= 13 && par2 <= 16) {
                     hoverBack = true;
-
                 }
                 break;
             case 2:
@@ -385,21 +388,26 @@ public class ScreenTesseract<T extends ContainerMenuTesseract> extends ScreenMai
                 if (indexTesseract < 0)
                     indexTesseract = 0;
                 int j = 0;
-                for (int i = indexTesseract * 7; i < Math.min(this.container.base.getChannels().size(), indexMaxTesseract); i++, j++) {
+                for (int i = indexTesseract * 7; i < Math.min(this.container.base.getChannels().size(), indexMaxTesseract); i++,
+                        j++) {
                     final Channel channel = this.container.base.getChannel(i);
-                    new ItemStackTooltipWidget(this, 22 + ((j) % 7) * 17, 19 + ((j) / 7) * 17, () -> this.stack,
+                    new ItemStackTooltipWidget(this, 22 + ((j) % 7) * 17, 19 + ((j) / 7) * 17,() -> this.stack,
                             Localization.translate("tesseract.channel") + channel.getChannel() + "\n" +
-                                    Localization.translate("tesseract.private") + (channel.isPrivate() ? Localization.translate("iu.yes") : Localization.translate("iu.no")) + "\n" +
-                                    Localization.translate("tesseract.player") + channel.getTesseract().getPlayer() + "\n" +
-                                    Localization.translate("tesseract.type_channel") + channel.getTypeChannel().name() + "\n" +
-                                    Localization.translate("tesseract.mode") + channel.getMode().name() + "\n" +
-                                    Localization.translate("tesseract.private") + (channel.isActive() ? Localization.translate("iu.yes") : Localization.translate("iu.no")) + "\n"
+                                    Localization.translate("tesseract.private") + (channel.isPrivate() ? Localization.translate("iu.yes")
+                            : Localization.translate("iu.no")) + "\n" +
+                                    Localization.translate("tesseract.player") + channel.getTesseract().getPlayer()
+                            + "\n" +
+                                    Localization.translate("tesseract.type_channel") + channel.getTypeChannel().name()
+                            + "\n" +
+                                    Localization.translate("tesseract.mode") + channel.getMode().name() + "\n"
+                            +
+                                    Localization.translate("tesseract.private") + (channel.isActive() ? Localization.translate("iu.yes")
+                            : Localization.translate("iu.no")) + "\n"
 
                     ).drawForeground(poseStack, par1, par2);
                 }
                 if (par1 >= 5 && par2 >= 5 && par1 <= 13 && par2 <= 16) {
                     hoverBack = true;
-
                 }
                 break;
             case 3:
@@ -413,13 +421,12 @@ public class ScreenTesseract<T extends ContainerMenuTesseract> extends ScreenMai
                                 .toList();
                 for (int i = 0; i < itemStackList.size(); i++) {
                     final int finalI = i;
-                    new TooltipWidget(this, 35 + (i % 6) * 20, 11 + (i / 6) * 22, 18, 18).withTooltip(() ->  com.denfop.utils.ModUtils.cleanComponentString(itemStackList
-                          .get(finalI)
-                            .getDisplayName().getString())).drawForeground(poseStack, par1, par2);
+                    new TooltipWidget(this, 35 + (i % 6) * 20, 11 + (i / 6) * 22, 18, 18).withTooltip(() -> itemStackList
+                            .get(finalI)
+                            .getHoverName().getString()).drawForeground(poseStack, par1, par2);
                 }
                 if (par1 >= 5 && par2 >= 5 && par1 <= 13 && par2 <= 16) {
                     hoverBack = true;
-
                 }
 
                 new AdvancedTooltipWidget(this, 7, 68, 168, 79).withTooltip(ModUtils.getString(Math.min(
@@ -432,26 +439,32 @@ public class ScreenTesseract<T extends ContainerMenuTesseract> extends ScreenMai
                 hoverBack = false;
                 indexPublicMaxTesseract = indexPublicTesseract * 7 + 21;
                 indexPublicMaxTesseract = Math.min(indexPublicMaxTesseract, this.container.base.getPublicChannel().size());
-                if (indexPublicTesseract > Math.floor((double) this.container.base.getPublicChannel().size() / 7) - 2)
+                if (indexPublicTesseract > Math.floor((double) this.container.base.getPublicChannel().size() / 7)
+                        - 2)
                     indexPublicTesseract--;
                 if (indexPublicTesseract < 0)
                     indexPublicTesseract = 0;
                 j = 0;
-                for (int i = indexPublicTesseract * 7; i < Math.min(this.container.base.getPublicChannel().size(), indexPublicMaxTesseract); i++, j++) {
+                for (int i = indexPublicTesseract * 7; i < Math.min(this.container.base.getPublicChannel().size(),
+                        indexPublicMaxTesseract); i++, j++) {
                     final Channel channel = this.container.base.getPublicChannel().get(i);
-                    new ItemStackTooltipWidget(this, 22 + ((j) % 7) * 17, 19 + ((j) / 7) * 17, () -> this.stack,
+                    new ItemStackTooltipWidget(this, 22 + ((j) % 7) * 17, 19 + ((j) / 7) * 17,() -> this.stack,
                             Localization.translate("tesseract.channel") + channel.getChannel() + "\n" +
-                                    Localization.translate("tesseract.private") + (channel.isPrivate() ? Localization.translate("iu.yes") : Localization.translate("iu.no")) + "\n" +
-                                    Localization.translate("tesseract.player") + channel.getTesseract().getPlayer() + "\n" +
-                                    Localization.translate("tesseract.type_channel") + channel.getTypeChannel().name() + "\n" +
-                                    Localization.translate("tesseract.mode") + channel.getMode().name() + "\n" +
-                                    Localization.translate("tesseract.private") + (channel.isActive() ? Localization.translate("iu.yes") : Localization.translate("iu.no")) + "\n"
+                                    Localization.translate("tesseract.private") + (channel.isPrivate() ? Localization.translate("iu.yes")
+                            : Localization.translate("iu.no")) + "\n" +
+                                    Localization.translate("tesseract.player") + channel.getTesseract().getPlayer()
+                            + "\n" +
+                                    Localization.translate("tesseract.type_channel") + channel.getTypeChannel().name()
+                            + "\n" +
+                                    Localization.translate("tesseract.mode") + channel.getMode().name() + "\n"
+                            +
+                                    Localization.translate("tesseract.private") + (channel.isActive() ? Localization.translate("iu.yes")
+                            : Localization.translate("iu.no")) + "\n"
 
                     ).drawForeground(poseStack, par1, par2);
                 }
                 if (par1 >= 5 && par2 >= 5 && par1 <= 13 && par2 <= 16) {
                     hoverBack = true;
-
                 }
 
                 break;
@@ -459,7 +472,8 @@ public class ScreenTesseract<T extends ContainerMenuTesseract> extends ScreenMai
     }
 
     @Override
-    protected void drawGuiContainerBackgroundLayer(PoseStack poseStack, final float partialTicks, final int mouseX, final int mouseY) {
+    protected void drawGuiContainerBackgroundLayer(PoseStack poseStack, final float partialTicks, final int mouseX,
+            final int mouseY) {
         super.drawGuiContainerBackgroundLayer(poseStack, partialTicks, mouseX, mouseY);
         switch (guiScreenID) {
             case 0:
@@ -494,7 +508,6 @@ public class ScreenTesseract<T extends ContainerMenuTesseract> extends ScreenMai
                                 229, 34
                         ), false
                 );
-
 
                 this.bindTexture();
                 if (hoverReceiveChannel) {
@@ -546,13 +559,15 @@ public class ScreenTesseract<T extends ContainerMenuTesseract> extends ScreenMai
                             103, 15, 12
                     );
                 }
-                if (this.container.base.channel.getMode() == TypeMode.INOUT || this.container.base.channel.getMode() == TypeMode.INPUT) {
+                if (this.container.base.channel.getMode() == TypeMode.INOUT || this.container.base.channel.getMode() == TypeMode
+                        .INPUT) {
                     drawTexturedModalRect(poseStack, this.guiLeft + 67, this.guiTop + 57,
                             215,
                             22, 19, 20
                     );
                 }
-                if (this.container.base.channel.getMode() == TypeMode.INOUT || this.container.base.channel.getMode() == TypeMode.OUTPUT) {
+                if (this.container.base.channel.getMode() == TypeMode.INOUT || this.container.base.channel.getMode() == TypeMode
+                        .OUTPUT) {
                     drawTexturedModalRect(poseStack, this.guiLeft + 89, this.guiTop + 57,
                             236,
                             22, 19, 20
@@ -621,13 +636,15 @@ public class ScreenTesseract<T extends ContainerMenuTesseract> extends ScreenMai
             case 2:
                 this.bindTexture();
                 RenderSystem.setShaderColor(1, 1, 1, 1);
-                drawTexturedModalRect(poseStack, this.guiLeft + 145, (int) (this.guiTop + 18 + (50 - 18) * (indexTesseract / (Math.floor((double) this.container.base.getChannels().size() / 7D) - 2))),
+                drawTexturedModalRect(poseStack, this.guiLeft + 145,(int)(this.guiTop + 18 + (50 - 18) * (indexTesseract / (Math
+                        .floor((double) this.container.base.getChannels().size() / 7D) - 2))),
                         246,
                         0, 10, 19
                 );
                 int j = 0;
-                for (int i = indexTesseract * 7; i < Math.min(this.container.base.getChannels().size(), indexMaxTesseract); i++, j++) {
-                    new ItemWidget(this, 22 + ((j) % 7) * 17, 19 + ((j) / 7) * 17, () -> this.stack).drawBackground(
+                for (int i = indexTesseract * 7; i < Math.min(this.container.base.getChannels().size(), indexMaxTesseract); i++,
+                        j++) {
+                    new ItemWidget(this, 22 + ((j) % 7) * 17, 19 + ((j) / 7) * 17,() -> this.stack).drawBackground(
                             poseStack, this.guiLeft,
                             this.guiTop
                     );
@@ -657,7 +674,7 @@ public class ScreenTesseract<T extends ContainerMenuTesseract> extends ScreenMai
                 );
                 drawTexturedModalRect(poseStack, this.guiLeft + 10, this.guiTop + 71,
                         10,
-                        172, (int) (156 * container.base.getEnergy().getFillRatio()), 8
+                        172,(int)(156 * container.base.getEnergy().getFillRatio()), 8
                 );
                 List<ItemStack> itemStackList =
                         this.container.base
@@ -667,9 +684,7 @@ public class ScreenTesseract<T extends ContainerMenuTesseract> extends ScreenMai
                                 .collect(
                                         Collectors.toList());
                 for (int i = 0; i < itemStackList.size(); i++) {
-
                     this.drawItemStack(35 + (i % 6) * 20, 11 + (i / 6) * 22, itemStackList.get(i));
-
                 }
                 break;
             case 4:
@@ -677,13 +692,15 @@ public class ScreenTesseract<T extends ContainerMenuTesseract> extends ScreenMai
                 RenderSystem.setShaderColor(1, 1, 1, 1);
                 this.bindTexture();
                 RenderSystem.setShaderColor(1, 1, 1, 1);
-                drawTexturedModalRect(poseStack, this.guiLeft + 145, (int) (this.guiTop + 18 + (50 - 18) * ((indexPublicTesseract) / (Math.floor((double) this.container.base.getPublicChannel().size() / 7D) - 2))),
+                drawTexturedModalRect(poseStack, this.guiLeft + 145,(int)(this.guiTop + 18 + (50 - 18) * ((indexPublicTesseract) / (Math
+                        .floor((double) this.container.base.getPublicChannel().size() / 7D) - 2))),
                         246,
                         0, 10, 19
                 );
                 j = 0;
-                for (int i = indexPublicTesseract * 7; i < Math.min(this.container.base.getPublicChannel().size(), indexPublicMaxTesseract); i++, j++) {
-                    new ItemWidget(this, 22 + ((j) % 7) * 17, 19 + ((j) / 7) * 17, () -> this.stack).drawBackground(
+                for (int i = indexPublicTesseract * 7; i < Math.min(this.container.base.getPublicChannel().size(),
+                        indexPublicMaxTesseract); i++, j++) {
+                    new ItemWidget(this, 22 + ((j) % 7) * 17, 19 + ((j) / 7) * 17,() -> this.stack).drawBackground(
                             poseStack, this.guiLeft,
                             this.guiTop
                     );
@@ -697,7 +714,6 @@ public class ScreenTesseract<T extends ContainerMenuTesseract> extends ScreenMai
                 break;
         }
     }
-
 
     @Override
     protected void mouseClicked(final int i, final int j, final int k) {
@@ -772,7 +788,8 @@ public class ScreenTesseract<T extends ContainerMenuTesseract> extends ScreenMai
             case 2:
 
                 int jj = 0;
-                for (int ii = indexTesseract * 7; ii < Math.min(this.container.base.getChannels().size(), indexMaxTesseract); ii++, jj++) {
+                for (int ii = indexTesseract * 7; ii < Math.min(this.container.base.getChannels().size(), indexMaxTesseract); ii++,
+                        jj++) {
                     int x1 = 22 + ((jj) % 7) * 17;
                     int y1 = 19 + ((jj) / 7) * 17;
                     if (x >= x1 && x < x1 + 17 && y >= y1 && y < y1 + 17) {
@@ -806,11 +823,9 @@ public class ScreenTesseract<T extends ContainerMenuTesseract> extends ScreenMai
                     guiScreenID = 0;
                 }
                 if (index1 < this.container.base.getPublicChannel().size()) {
-
                     if (x >= 156 && y >= 97 && x <= 173 && y <= 109) {
                         index1 += 24;
                     }
-
                 }
                 if (index1 - 24 > 0) {
                     if (x >= 15 && y >= 97 && x <= 32 && y <= 109) {
@@ -833,8 +848,6 @@ public class ScreenTesseract<T extends ContainerMenuTesseract> extends ScreenMai
             case 2:
             case 4:
                 return new ResourceLocation(Constants.MOD_ID, "textures/gui/guitesseract_public_channels.png");
-
         }
     }
-
 }

@@ -15,7 +15,6 @@ import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import java.util.Locale;
 
 public final class SpaceDimensionKeys {
-
     private SpaceDimensionKeys() {
     }
 
@@ -56,9 +55,6 @@ public final class SpaceDimensionKeys {
         );
     }
 
-    /*
-     * LEGACY KEYS
-     */
     public static ResourceKey<ConfiguredFeature<?, ?>> craterConfiguredKey(final String bodyName) {
         return ResourceKey.create(
                 Registry.CONFIGURED_FEATURE_REGISTRY,

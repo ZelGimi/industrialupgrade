@@ -1,6 +1,5 @@
 package com.denfop.integration.jei.enchanter;
 
-
 import com.denfop.integration.jei.JeiIngredientHelper;
 import com.denfop.integration.jei.IJeiVariantRecipe;
 import com.denfop.api.Recipes;
@@ -12,7 +11,6 @@ import java.util.Arrays;
 import java.util.List;
 
 public class EnchantHandler implements IJeiVariantRecipe {
-
     private static final List<EnchantHandler> recipes = new ArrayList<>();
     private List<List<ItemStack>> inputVariants = new java.util.ArrayList<>();
 
@@ -64,11 +62,8 @@ public class EnchantHandler implements IJeiVariantRecipe {
                     container.input.getInputs().get(1).getInputs().get(0),
                     container.getOutput().items.get(0)
             ), container);
-
-
         }
     }
-
 
     public ItemStack getInput1() {
         return input1;
@@ -77,7 +72,6 @@ public class EnchantHandler implements IJeiVariantRecipe {
     public ItemStack getInput() {
         return input;
     }
-
 
     public ItemStack getOutput() {
         return output.copy();
@@ -90,8 +84,6 @@ public class EnchantHandler implements IJeiVariantRecipe {
     public boolean matchesInput(ItemStack is) {
         return true;
     }
-
-
 
     @Override
     public void setInputVariants(final List<List<ItemStack>> inputVariants) {

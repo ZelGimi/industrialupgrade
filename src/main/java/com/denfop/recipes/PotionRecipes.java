@@ -89,7 +89,6 @@ public class PotionRecipes {
     public static void addContainer(Item p_340911_) {
         expectPotion(p_340911_);
         containers.add(Ingredient.of(new ItemLike[]{p_340911_}));
-
     }
 
     public static void addMix(Potion p_341151_, Item p_341216_, Potion p_340841_) {
@@ -148,8 +147,6 @@ public class PotionRecipes {
             public boolean isValidInRegistry(Registry pRegistry) {
                 return false;
             }
-
-
         }, Ingredient.of(new ItemLike[]{p_341216_}), new Holder() {
             @Override
             public Object value() {
@@ -205,17 +202,12 @@ public class PotionRecipes {
             public boolean isValidInRegistry(Registry pRegistry) {
                 return false;
             }
-
         }));
-
     }
 
     public static void addStartMix(Item p_341103_, Potion p_341346_) {
-
         addMix(Potions.WATER, p_341103_, Potions.MUNDANE);
         addMix(Potions.AWKWARD, p_341103_, p_341346_);
-
-
     }
 
     public static record Mix<T>(Holder<T> from, Ingredient ingredient, Holder<T> to) {

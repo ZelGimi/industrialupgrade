@@ -20,13 +20,11 @@ import java.util.*;
 import static com.denfop.entity.SmallBee.containing;
 
 public class MultiBlockStructure {
-
     public final Map<BlockPos, Class<? extends IMultiElement>> blockPosMap = new HashMap<>();
     public final Map<BlockPos, ItemStack> ItemStackMap = new HashMap<>();
     public final List<ItemStack> itemStackList = new ArrayList<>();
 
     public final Map<BlockPos, Direction> RotationMap = new HashMap<>();
-
 
     public final Map<BlockPos, BakedModel> bakedModelMap = new HashMap<>();
 
@@ -171,7 +169,8 @@ public class MultiBlockStructure {
         this.addInternal(pos, class1, stack, null);
     }
 
-    public void add(final BlockPos pos, final Class<? extends IMultiElement> class1, final ItemStack stack, final Direction rotation) {
+    public void add(final BlockPos pos, final Class<? extends IMultiElement> class1, final ItemStack stack,
+            final Direction rotation) {
         this.addInternal(pos, class1, stack, rotation);
     }
 
@@ -234,7 +233,7 @@ public class MultiBlockStructure {
                     } else {
                         final ItemStack expectedStack = this.ItemStackMap.get(entry.getKey());
                         if (expectedStack != null && !expectedStack.isEmpty()) {
-                            expectedName = com.denfop.utils.ModUtils.cleanComponentString(expectedStack.getHoverName().getString());
+                            expectedName = expectedStack.getHoverName().getString();
                         } else {
                             expectedName = expectedClass.getSimpleName();
                         }
@@ -357,10 +356,10 @@ public class MultiBlockStructure {
         }
 
         tileMultiBlockBase.setChanged();
-
     }
 
-    private void addInternal(final BlockPos pos, final Class<? extends IMultiElement> class1, final ItemStack stack, final Direction rotation) {
+    private void addInternal(final BlockPos pos, final Class<? extends IMultiElement> class1, final ItemStack stack,
+            final Direction rotation) {
         if (pos == null || this.blockPosMap.containsKey(pos)) {
             return;
         }
@@ -441,5 +440,4 @@ public class MultiBlockStructure {
             default -> throw new IllegalStateException("Unexpected non-horizontal facing: " + facing);
         };
     }
-
 }

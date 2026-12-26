@@ -1,0 +1,23 @@
+{
+  "type": "industrialupgrade:molecular",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 4,
+      "id": "industrialupgrade:itemcore/sincore",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:itemcore/admcore",
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "energy": 1.8E8
+  }
+}

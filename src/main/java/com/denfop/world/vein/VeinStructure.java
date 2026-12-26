@@ -38,5 +38,4 @@ public class VeinStructure {
     public WorldGenLevel getLevel() {
         return level;
     }
-
 }

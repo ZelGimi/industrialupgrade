@@ -18,7 +18,8 @@ public final class SpaceCarvingSupport {
         return !state.isAir() && state.getFluidState().isEmpty() && !state.is(Blocks.BEDROCK);
     }
 
-    public static void carveEllipsoid(WorldGenLevel level, Vec3 center, double radiusX, double radiusY, double radiusZ, long seed, double roughness, BlockState fill) {
+    public static void carveEllipsoid(WorldGenLevel level, Vec3 center, double radiusX, double radiusY, double radiusZ,
+            long seed, double roughness, BlockState fill) {
         int minX = Mth.floor(center.x - radiusX - 2.0D);
         int maxX = Mth.ceil(center.x + radiusX + 2.0D);
         int minY = Mth.floor(center.y - radiusY - 2.0D);
@@ -50,7 +51,8 @@ public final class SpaceCarvingSupport {
         }
     }
 
-    public static void fillEllipsoid(WorldGenLevel level, Vec3 center, double radiusX, double radiusY, double radiusZ, long seed, double roughness, BlockState fill) {
+    public static void fillEllipsoid(WorldGenLevel level, Vec3 center, double radiusX, double radiusY, double radiusZ,
+            long seed, double roughness, BlockState fill) {
         int minX = Mth.floor(center.x - radiusX - 1.0D);
         int maxX = Mth.ceil(center.x + radiusX + 1.0D);
         int minY = Mth.floor(center.y - radiusY - 1.0D);
@@ -79,29 +81,34 @@ public final class SpaceCarvingSupport {
         }
     }
 
-    public static void traceCarve(WorldGenLevel level, Vec3 start, Vec3 end, double radius, long seed, double roughness, BlockState fill) {
+    public static void traceCarve(WorldGenLevel level, Vec3 start, Vec3 end, double radius, long seed, double roughness,
+            BlockState fill) {
         double distance = start.distanceTo(end);
         int steps = Math.max(2, Mth.ceil(distance * 1.5D));
         for (int i = 0; i <= steps; i++) {
             double progress = i / (double) steps;
             Vec3 pos = start.lerp(end, progress);
             double localRadius = radius * (0.7D + 0.3D * Math.sin(progress * Math.PI));
-            carveEllipsoid(level, pos, localRadius, localRadius * 0.85D, localRadius, SpaceShapeMath.mixSeed(seed, i), roughness, fill);
+            carveEllipsoid(level, pos, localRadius, localRadius * 0.85D, localRadius, SpaceShapeMath.mixSeed(seed,
+                    i), roughness, fill);
         }
     }
 
-    public static void traceFill(WorldGenLevel level, Vec3 start, Vec3 end, double radius, long seed, double roughness, BlockState fill) {
+    public static void traceFill(WorldGenLevel level, Vec3 start, Vec3 end, double radius, long seed, double roughness,
+            BlockState fill) {
         double distance = start.distanceTo(end);
         int steps = Math.max(2, Mth.ceil(distance * 1.5D));
         for (int i = 0; i <= steps; i++) {
             double progress = i / (double) steps;
             Vec3 pos = start.lerp(end, progress);
             double localRadius = radius * (0.8D + 0.2D * Math.sin(progress * Math.PI));
-            fillEllipsoid(level, pos, localRadius, localRadius * 0.9D, localRadius, SpaceShapeMath.mixSeed(seed, i), roughness, fill);
+            fillEllipsoid(level, pos, localRadius, localRadius * 0.9D, localRadius, SpaceShapeMath.mixSeed(seed,
+                    i), roughness, fill);
         }
     }
 
-    public static void fillPrism(WorldGenLevel level, BlockPos origin, int radiusX, int height, int radiusZ, BlockState state) {
+    public static void fillPrism(WorldGenLevel level, BlockPos origin, int radiusX, int height, int radiusZ,
+            BlockState state) {
         BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
         for (int x = -radiusX; x <= radiusX; x++) {
             for (int z = -radiusZ; z <= radiusZ; z++) {
@@ -146,13 +153,16 @@ public final class SpaceCarvingSupport {
         return positions;
     }
 
-    public static void scatterDebris(WorldGenLevel level, BlockPos center, int radius, int count, BlockState state, long seed) {
+    public static void scatterDebris(WorldGenLevel level, BlockPos center, int radius, int count, BlockState state,
+            long seed) {
         for (int i = 0; i < count; i++) {
             long localSeed = SpaceShapeMath.mixSeed(seed, i);
             int x = center.getX() + SpaceShapeMath.hashInt(localSeed, radius * 2 + 1) - radius;
             int z = center.getZ() + SpaceShapeMath.hashInt(localSeed ^ 0x55AAL, radius * 2 + 1) - radius;
-            int y = center.getY() + SpaceShapeMath.hashInt(localSeed ^ 0xAA55L, Math.max(1, radius / 2 + 1)) - Math.max(1, radius / 4);
-            fillEllipsoid(level, new Vec3(x + 0.5D, y + 0.5D, z + 0.5D), 0.8D + SpaceShapeMath.unit(localSeed) * 1.4D, 0.7D, 0.8D + SpaceShapeMath.unit(localSeed ^ 99L) * 1.4D, localSeed, 0.15D, state);
+            int y = center.getY() + SpaceShapeMath.hashInt(localSeed ^ 0xAA55L, Math.max(1, radius / 2 + 1))
+                    - Math.max(1, radius / 4);
+            fillEllipsoid(level, new Vec3(x + 0.5D, y + 0.5D, z + 0.5D), 0.8D + SpaceShapeMath.unit(localSeed) * 1.4D,
+                    0.7D, 0.8D + SpaceShapeMath.unit(localSeed ^ 99L) * 1.4D, localSeed, 0.15D, state);
         }
     }
 }

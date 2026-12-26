@@ -17,7 +17,6 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class TileEntityMiniPanelRender implements BlockEntityRenderer<BlockEntityMiniPanels> {
-
     private static final Map<Integer, ModelMiniPanelGlass> panelModels = new HashMap<>();
     private static final Map<Integer, BottomModel> bottomModels = new HashMap<>();
     private static final ResourceLocation bottomTextures = new ResourceLocation(

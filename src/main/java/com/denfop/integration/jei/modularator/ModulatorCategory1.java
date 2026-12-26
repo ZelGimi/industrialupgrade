@@ -31,7 +31,6 @@ import javax.annotation.Nonnull;
 import java.util.List;
 
 public class ModulatorCategory1 extends ScreenMain implements IRecipeCategory<ModulatorHandler> {
-
     private final IDrawableStatic bg;
     private final ContainerMenuModuleMachine container1;
     private final JeiInform jeiInform;
@@ -39,9 +38,11 @@ public class ModulatorCategory1 extends ScreenMain implements IRecipeCategory<Mo
     public ModulatorCategory1(
             IGuiHelper guiHelper, JeiInform jeiInform
     ) {
-        super(((BlockEntityModuleMachine) BlockBaseMachineEntity.modulator.getDummyTe()).getGuiContainer(Minecraft.getInstance().player));
+        super(((BlockEntityModuleMachine) BlockBaseMachineEntity.modulator.getDummyTe()).getGuiContainer(Minecraft.getInstance()
+                .player));
 
-        bg = guiHelper.createDrawable(new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine.png"), 3, 3, 174,
+        bg = guiHelper.createDrawable(new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine.png"),
+                3, 3, 174,
                 91
         );
         this.jeiInform = jeiInform;
@@ -54,13 +55,11 @@ public class ModulatorCategory1 extends ScreenMain implements IRecipeCategory<Mo
         this.componentList.add(slots);
     }
 
-
     @Nonnull
     @Override
     public String getTitles() {
         return Localization.translate(ItemStackHelper.fromData(IUItem.machines, 1, 9).getDescriptionId());
     }
-
 
     @Nonnull
     @Override
@@ -69,18 +68,18 @@ public class ModulatorCategory1 extends ScreenMain implements IRecipeCategory<Mo
     }
 
     @Override
-    public void draw(ModulatorHandler recipe, IRecipeSlotsView recipeSlotsView, PoseStack stack, double mouseX, double mouseY) {
+    public void draw(ModulatorHandler recipe, IRecipeSlotsView recipeSlotsView, PoseStack stack, double mouseX,
+            double mouseY) {
         this.slots.drawBackground(stack, 0, 0);
     }
 
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, ModulatorHandler recipe, IFocusGroup focuses) {
-
         final List<SlotInvSlot> slots1 = container1.getSlots();
-        builder.addSlot(RecipeIngredientRole.INPUT, slots1.get(0).getJeiX(), slots1.get(0).getJeiY()).addItemStack(ItemStackHelper.fromData(IUItem.module9, 1, 12));
-        builder.addSlot(RecipeIngredientRole.INPUT, slots1.get(1).getJeiX(), slots1.get(1).getJeiY()).addItemStack(recipe.getOutput());
-
-
+        builder.addSlot(RecipeIngredientRole.INPUT, slots1.get(0).getJeiX(), slots1.get(0).getJeiY()).addItemStack(ItemStackHelper
+                .fromData(IUItem.module9, 1, 12));
+        builder.addSlot(RecipeIngredientRole.INPUT, slots1.get(1).getJeiX(), slots1.get(1).getJeiY()).addItemStack(recipe
+                .getOutput());
     }
 
     @Override
@@ -91,6 +90,4 @@ public class ModulatorCategory1 extends ScreenMain implements IRecipeCategory<Mo
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guiquantumquerry.png");
     }
-
-
 }

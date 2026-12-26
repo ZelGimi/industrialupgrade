@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:satellite_add",
+  "angle": 1,
+  "colonies": true,
+  "distance": 0.325,
+  "level": "third",
+  "name": "mimas",
+  "oxygen": false,
+  "planet": "saturn",
+  "pressure": false,
+  "rotation": 2.8,
+  "size": 0.05,
+  "system": "solarsystem",
+  "temperature": -140,
+  "texture": "industrialupgrade:textures/planet/mimas.png",
+  "time": 1.2,
+  "type_body": "neutral"
+}

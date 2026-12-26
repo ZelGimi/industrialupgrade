@@ -25,17 +25,18 @@ import net.minecraft.resources.ResourceLocation;
 import javax.annotation.Nonnull;
 
 public class ReplicatorCategory extends ScreenMain implements IRecipeCategory<ReplicatorHandler> {
-
     private final IDrawableStatic bg;
     JeiInform jeiInform;
 
     public ReplicatorCategory(
             IGuiHelper guiHelper, JeiInform jeiInform
     ) {
-        super(((BlockEntityImpOilRefiner) BlockBaseMachine3Entity.imp_refiner.getDummyTe()).getGuiContainer(Minecraft.getInstance().player));
+        super(((BlockEntityImpOilRefiner) BlockBaseMachine3Entity.imp_refiner.getDummyTe()).getGuiContainer(Minecraft.getInstance()
+                .player));
         this.jeiInform = jeiInform;
         this.title = net.minecraft.network.chat.Component.literal(getTitles());
-        bg = guiHelper.createDrawable(new ResourceLocation(Constants.MOD_ID, "textures/gui/NeutronGeneratorGUI".toLowerCase() +
+        bg = guiHelper.createDrawable(new ResourceLocation(Constants.MOD_ID, "textures/gui/NeutronGeneratorGUI".toLowerCase()
+                +
                         ".png"), 5, 5, 140,
                 75
         );
@@ -52,7 +53,6 @@ public class ReplicatorCategory extends ScreenMain implements IRecipeCategory<Re
         return Localization.translate(JEICompat.getBlockStack(BlockBaseMachine3Entity.replicator_iu).getDescriptionId());
     }
 
-
     @Nonnull
     @Override
     public IDrawable getBackground() {
@@ -60,7 +60,8 @@ public class ReplicatorCategory extends ScreenMain implements IRecipeCategory<Re
     }
 
     @Override
-    public void draw(ReplicatorHandler recipe, IRecipeSlotsView recipeSlotsView, PoseStack stack, double mouseX, double mouseY) {
+    public void draw(ReplicatorHandler recipe, IRecipeSlotsView recipeSlotsView, PoseStack stack, double mouseX,
+            double mouseY) {
         drawSplitString(stack,
                 Localization.translate("cost.name") + "" + ModUtils.getString(recipe.getMatter() / 1000) + "b",
                 10,
@@ -72,14 +73,12 @@ public class ReplicatorCategory extends ScreenMain implements IRecipeCategory<Re
 
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, ReplicatorHandler recipe, IFocusGroup focuses) {
-        builder.addSlot(RecipeIngredientRole.INPUT, 95, 21).setFluidRenderer(10000, true, 12, 47).addFluidStack(FluidName.fluiduu_matter.getInstance().get(), (int) recipe.getMatter());
+        builder.addSlot(RecipeIngredientRole.INPUT, 95, 21).setFluidRenderer(10000, true, 12, 47).addFluidStack(FluidName
+                .fluiduu_matter.getInstance().get(),(int) recipe.getMatter());
         builder.addSlot(RecipeIngredientRole.OUTPUT, 31, 11).addItemStack(recipe.getOutput());
     }
-
 
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/NeutronGeneratorGUI.png".toLowerCase());
     }
-
-
 }

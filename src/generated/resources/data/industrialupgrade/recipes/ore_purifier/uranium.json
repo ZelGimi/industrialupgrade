@@ -1,0 +1,23 @@
+{
+  "type": "industrialupgrade:ore_purifier",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:nuclearresource/unprocessed_radioactive_uranium",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:crushed/uranium",
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "se": 1.0
+  }
+}

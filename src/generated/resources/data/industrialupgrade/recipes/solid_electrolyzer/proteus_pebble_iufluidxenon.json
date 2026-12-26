@@ -1,0 +1,32 @@
+{
+  "type": "industrialupgrade:solid_electrolyzer",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:spacestone1/proteus_stone",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:spacestone1/proteus_stone",
+      "toFluidRecipe": true
+    }
+  ],
+  "isFluidRecipe": true,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 3,
+      "id": "industrialupgrade:itemspace/proteus_pebble",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "fluid",
+      "amount": 80,
+      "id": "industrialupgrade:iufluidxenon",
+      "toFluidRecipe": true
+    }
+  ]
+}

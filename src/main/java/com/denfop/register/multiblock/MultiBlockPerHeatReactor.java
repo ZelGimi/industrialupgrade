@@ -9,7 +9,6 @@ import net.minecraft.world.item.ItemStack;
 import static com.denfop.register.InitMultiBlockSystem.perHeatReactorMultiBlock;
 
 public class MultiBlockPerHeatReactor {
-
     public static void init() {
         perHeatReactorMultiBlock.add(perHeatReactorMultiBlock.getPos(), IHeatReactor.class,
                 new ItemStack(IUItem.heat_reactor.getItem(7)),
@@ -188,7 +187,6 @@ public class MultiBlockPerHeatReactor {
                 Direction.SOUTH
         );
 
-
         perHeatReactorMultiBlock.add(perHeatReactorMultiBlock.getPos().offset(0, 0, 1), IChamber.class,
                 new ItemStack(IUItem.heat_reactor.getItem(11)),
                 Direction.SOUTH
@@ -289,7 +287,6 @@ public class MultiBlockPerHeatReactor {
                 Direction.SOUTH
         );
 
-
         perHeatReactorMultiBlock.add(perHeatReactorMultiBlock.getPos().offset(-2, 0, 2), IChamber.class,
                 new ItemStack(IUItem.heat_reactor.getItem(11)),
                 Direction.SOUTH
@@ -323,7 +320,6 @@ public class MultiBlockPerHeatReactor {
                 new ItemStack(IUItem.heat_reactor.getItem(23)),
                 Direction.SOUTH
         );
-
 
         perHeatReactorMultiBlock.add(perHeatReactorMultiBlock.getPos().offset(0, 0, 2), IReactor.class,
                 new ItemStack(IUItem.heat_reactor.getItem(15)),
@@ -387,5 +383,4 @@ public class MultiBlockPerHeatReactor {
             }
         }
     }
-
 }

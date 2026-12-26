@@ -5,7 +5,6 @@ import com.denfop.containermenu.slot.SlotInvSlot;
 import net.minecraft.world.entity.player.Player;
 
 public class ContainerMenuSawmill extends ContainerMenuFullInv<BlockEntitySawmill> {
-
     public ContainerMenuSawmill(final Player player, final BlockEntitySawmill base) {
         super(player, base);
         this.addSlotToContainer(new SlotInvSlot(base.inputSlotA, 0, 50, 35));
@@ -17,6 +16,4 @@ public class ContainerMenuSawmill extends ContainerMenuFullInv<BlockEntitySawmil
                 0, -20, 84
         ));
     }
-
-
 }

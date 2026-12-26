@@ -1,0 +1,23 @@
+{
+  "type": "industrialupgrade:defaultcollector",
+  "inputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "forge:ores/topaz",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 8,
+      "id": "industrialupgrade:preciousgem/topaz_gem",
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "need": 1.6E-5
+  }
+}

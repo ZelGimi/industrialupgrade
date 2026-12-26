@@ -8,11 +8,11 @@ import net.minecraft.util.Mth;
 import java.util.List;
 
 public final class IntroDrawUtil {
-
     private IntroDrawUtil() {
     }
 
-    public static void drawPanel(IntroGuiGraphics guiGraphics, int x, int y, int width, int height, int fillColor, int borderColor) {
+    public static void drawPanel(IntroGuiGraphics guiGraphics, int x, int y, int width, int height, int fillColor,
+            int borderColor) {
         guiGraphics.fill(x, y, x + width, y + height, fillColor);
         guiGraphics.fill(x, y, x + width, y + 1, borderColor);
         guiGraphics.fill(x, y + height - 1, x + width, y + height, borderColor);
@@ -24,7 +24,8 @@ public final class IntroDrawUtil {
         return mouseX >= x && mouseX < x + width && mouseY >= y && mouseY < y + height;
     }
 
-    public static void drawGeneratedBadge(IntroGuiGraphics guiGraphics, Font font, String label, int x, int y, int size) {
+    public static void drawGeneratedBadge(IntroGuiGraphics guiGraphics, Font font, String label, int x, int y,
+            int size) {
         int hash = label.hashCode();
         int base = 0xFF202A3A | (hash & 0x003F3F3F);
         int accent = 0xFF4F87FF | ((hash >> 3) & 0x000F0F0F);

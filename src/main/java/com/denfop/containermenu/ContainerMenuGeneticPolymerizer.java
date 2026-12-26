@@ -5,7 +5,6 @@ import com.denfop.containermenu.slot.SlotInvSlot;
 import net.minecraft.world.entity.player.Player;
 
 public class ContainerMenuGeneticPolymerizer extends ContainerMenuFullInv<BlockEntityGeneticPolymerizer> {
-
     public ContainerMenuGeneticPolymerizer(Player entityPlayer, BlockEntityGeneticPolymerizer tileEntity1) {
         this(entityPlayer, tileEntity1, 166, 56, 53, 56, 17, 116, 35, 152, 8);
     }
@@ -15,7 +14,6 @@ public class ContainerMenuGeneticPolymerizer extends ContainerMenuFullInv<BlockE
             int dischargeY, int inputX, int inputY, int outputX, int outputY, int upgradeX, int upgradeY
     ) {
         super(entityPlayer, tileEntity1, height);
-
 
         if (tileEntity1.inputSlotA != null) {
             addSlotToContainer(new SlotInvSlot(tileEntity1.inputSlotA,
@@ -53,6 +51,4 @@ public class ContainerMenuGeneticPolymerizer extends ContainerMenuFullInv<BlockE
             ));
         }
     }
-
-
 }

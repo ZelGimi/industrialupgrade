@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism.dual;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.Recipes;
@@ -53,9 +52,10 @@ import java.util.Set;
 import static com.denfop.events.IUEventHandler.getUpgradeItem;
 
 public class BlockEntityUpgradeBlock extends BlockEntityDoubleElectricMachine implements IHasRecipe {
-
     public BlockEntityUpgradeBlock(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismInt("update_energy_per_tick", 1), ModConfig.mechanismInt("update_operation_length", 300), 1, EnumDoubleElectricMachine.UPGRADE, false, BlockUpgradeBlockEntity.upgrade_block, pos, state);
+        super(ModConfig.mechanismInt("update_energy_per_tick", 1), ModConfig.mechanismInt("update_operation_length",
+                300), 1, EnumDoubleElectricMachine.UPGRADE, false, BlockUpgradeBlockEntity.upgrade_block, pos,
+                state);
         Recipes.recipes.addInitRecipes(this);
         this.componentUpgrade = this.addComponent(new ComponentUpgradeSlots(this, upgradeSlot) {
             @Override
@@ -68,7 +68,6 @@ public class BlockEntityUpgradeBlock extends BlockEntityDoubleElectricMachine im
                 (short) 300
         ));
         this.componentProcess = this.addComponent(new ComponentProcess(this, 300, 1) {
-
             @Override
             public void operateWithMax(final MachineRecipe output, final int size) {
                 this.operateWithMax(output);
@@ -78,7 +77,6 @@ public class BlockEntityUpgradeBlock extends BlockEntityDoubleElectricMachine im
             public void operateWithMax(final MachineRecipe output) {
                 final List<ItemStack> processResult = this.updateTick.getRecipeOutput().getRecipe().output.items;
                 if (this.updateTick.getRecipeOutput().getRecipe().output.metadata.getString("type").isEmpty()) {
-
                     ItemStack stack1 = getUpgradeItem(this.invSlotRecipes.get(0))
                             ? this.invSlotRecipes.get(0)
                             : this.invSlotRecipes.get(1);
@@ -89,7 +87,6 @@ public class BlockEntityUpgradeBlock extends BlockEntityDoubleElectricMachine im
                         return;
                     }
 
-
                     CompoundTag nbt1 = ModUtils.nbt(stack1);
                     module = module.copy();
                     if (module.getItem() instanceof ItemUpgradeModule) {
@@ -97,7 +94,8 @@ public class BlockEntityUpgradeBlock extends BlockEntityDoubleElectricMachine im
                             this.updateTick.setRecipeOutput(null);
                             return;
                         }
-                        EnumInfoUpgradeModules type = ItemUpgradeModule.getType(IUItem.upgrademodule.getMeta((ItemUpgradeModule) module.getItem()));
+                        EnumInfoUpgradeModules type = ItemUpgradeModule.getType(IUItem.upgrademodule.getMeta((ItemUpgradeModule) module
+                                .getItem()));
                         boolean should = UpgradeSystem.system.shouldUpdate(type, stack1);
                         if (!should) {
                             this.updateTick.setRecipeOutput(null);
@@ -119,8 +117,10 @@ public class BlockEntityUpgradeBlock extends BlockEntityDoubleElectricMachine im
                         ElectricItem.manager.charge(stack, 1, Integer.MAX_VALUE, true, false);
                         ElectricItem.manager.use(stack, 1, null);
                         EnchantmentHelper.setEnchantments(enchantmentMap, stack);
-                        MinecraftForge.EVENT_BUS.post(new EventItemLoad(level, (UpgradeItem) stack.getItem(), stack));
-                    } else if (module.getItem() instanceof ItemQuarryModule && IUItem.module9.getMeta((ItemQuarryModule) module.getItem()) == 12) {
+                        MinecraftForge.EVENT_BUS.post(new EventItemLoad(level,(UpgradeItem) stack.getItem(),
+                                stack));
+                    } else if (module.getItem() instanceof ItemQuarryModule && IUItem.module9.getMeta((ItemQuarryModule) module
+                            .getItem()) == 12) {
                         CompoundTag nbt2 = ModUtils.nbt(module);
                         double newCharge = ElectricItem.manager.getCharge(stack1);
                         final Map<Enchantment, Integer> enchantmentMap = EnchantmentHelper.getEnchantments(stack1);
@@ -148,7 +148,6 @@ public class BlockEntityUpgradeBlock extends BlockEntityDoubleElectricMachine im
                                 stack,
                                 nbt2
                         ));
-
                     }
                 } else {
                     ItemStack stack1 = getUpgradeItem(this.invSlotRecipes.get(0))
@@ -175,13 +174,11 @@ public class BlockEntityUpgradeBlock extends BlockEntityDoubleElectricMachine im
                         ElectricItem.manager.use(stack, 1, null);
                         EnchantmentHelper.setEnchantments(enchantmentMap, stack);
 
-                        MinecraftForge.EVENT_BUS.post(new EventItemLoad(level, (UpgradeItem) stack.getItem(), stack));
-
+                        MinecraftForge.EVENT_BUS.post(new EventItemLoad(level,(UpgradeItem) stack.getItem(),
+                                stack));
                     }
                 }
             }
-
-
         });
         this.componentProcess.setHasAudio(true);
         this.componentProcess.setSlotOutput(outputSlot);
@@ -189,7 +186,6 @@ public class BlockEntityUpgradeBlock extends BlockEntityDoubleElectricMachine im
     }
 
     public void init() {
-
     }
 
     public MultiBlockEntity getTeBlock() {
@@ -200,12 +196,10 @@ public class BlockEntityUpgradeBlock extends BlockEntityDoubleElectricMachine im
         return IUItem.upgradeblock.getBlock();
     }
 
-
     @Override
     public SoundEvent getSound() {
         return EnumSound.upgrade_block.getSoundEvent();
     }
-
 
     @OnlyIn(Dist.CLIENT)
     public ScreenIndustrialUpgrade<ContainerMenuBase<?>> getGui(Player entityPlayer, ContainerMenuBase<?> isAdmin) {
@@ -228,7 +222,8 @@ public class BlockEntityUpgradeBlock extends BlockEntityDoubleElectricMachine im
                     this.energy.addEnergy(this.componentProcess.getDefaultEnergyConsume() * this.componentProcess.getDefaultOperationLength());
                     return null;
                 }
-                EnumInfoUpgradeModules type = ItemUpgradeModule.getType(IUItem.upgrademodule.getMeta((ItemUpgradeModule) module.getItem()));
+                EnumInfoUpgradeModules type = ItemUpgradeModule.getType(IUItem.upgrademodule.getMeta((ItemUpgradeModule) module
+                        .getItem()));
                 boolean should = UpgradeSystem.system.shouldUpdate(type, stack1);
                 if (!should) {
                     this.energy.addEnergy(this.componentProcess.getDefaultEnergyConsume() * this.componentProcess.getDefaultOperationLength());
@@ -248,7 +243,6 @@ public class BlockEntityUpgradeBlock extends BlockEntityDoubleElectricMachine im
             }
         }
         return output;
-
     }
 
     public String getStartSoundFile() {
@@ -268,5 +262,4 @@ public class BlockEntityUpgradeBlock extends BlockEntityDoubleElectricMachine im
                 EnumBlockEntityUpgrade.EnergyStorage, EnumBlockEntityUpgrade.ItemExtract, EnumBlockEntityUpgrade.ItemInput
         );
     }
-
 }

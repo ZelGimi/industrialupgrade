@@ -1,0 +1,55 @@
+{
+  "bee_combine": false,
+  "biome_groups": [
+    "biome"
+  ],
+  "chance": 2,
+  "combine": true,
+  "drops": [
+    {
+      "count": 1,
+      "item": "industrialupgrade:smalldust/bismuth"
+    }
+  ],
+  "growth_speed": 1.0,
+  "growth_ticks": 4500,
+  "ignore_soil": false,
+  "incompatible": [],
+  "light": 10,
+  "name": "bismuth_garden",
+  "night": false,
+  "parents": [
+    "industrialupgrade:vanadium_dawn",
+    "industrialupgrade:cobalt_grapefruit"
+  ],
+  "pest_resistance": 60,
+  "planting_items": [],
+  "render": 1,
+  "seed_count": 1,
+  "soil": "bismuth",
+  "stage_count": 4,
+  "stages": [
+    {
+      "model": 1,
+      "texture": "industrialupgrade:blocks/crop/bismuth_garden_0"
+    },
+    {
+      "model": 1,
+      "texture": "industrialupgrade:blocks/crop/bismuth_garden_1"
+    },
+    {
+      "model": 1,
+      "texture": "industrialupgrade:blocks/crop/bismuth_garden_2"
+    },
+    {
+      "model": 1,
+      "texture": "industrialupgrade:blocks/crop/bismuth_garden_3"
+    }
+  ],
+  "sun": true,
+  "texture_base": "industrialupgrade:blocks/crop/bismuth_garden",
+  "water_requirement": 1,
+  "weather_resistance": 0,
+  "weed_chance": 50,
+  "yield": 1
+}

@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.Recipes;
@@ -51,7 +50,6 @@ import java.util.Set;
 
 public class BlockEntitySingleFluidAdapter extends BlockEntityElectricMachine implements
         BlockEntityUpgrade, IUpdateTick, IUpdatableTileEvent, IHasRecipe {
-
     public final InventoryUpgrade upgradeSlot;
     public final InventoryRecipes inputSlotA;
     public final Fluids.InternalFluidTank fluidTank1;
@@ -70,22 +68,24 @@ public class BlockEntitySingleFluidAdapter extends BlockEntityElectricMachine im
     public int operationsPerTick;
     public double guiProgress;
     protected short progress;
+    private List<BaseMachineRecipe> loadedItemRecipes;
 
     public BlockEntitySingleFluidAdapter(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismDouble("single_fluid_adapter_energy_storage", 200.0D), 1, 1, BlockBaseMachine3Entity.single_fluid_adapter, pos, state);
+        super(ModConfig.mechanismDouble("single_fluid_adapter_energy_storage", 200.0D), 1, 1, BlockBaseMachine3Entity.single_fluid_adapter,
+                pos, state);
         Recipes.recipes.addInitRecipes(this);
 
         this.progress = 0;
-        this.defaultEnergyConsume = this.energyConsume = ModConfig.mechanismInt("single_fluid_adapter_energy_use", 1);
+        this.defaultEnergyConsume = this.energyConsume = ModConfig.mechanismInt("single_fluid_adapter_energy_use",
+                1);
         this.defaultOperationLength = this.operationLength = 200;
         this.defaultTier = 1;
-        this.defaultEnergyStorage = 100;
+        this.defaultEnergyStorage = ModConfig.mechanismDouble("single_fluid_adapter_energy_storage", 200.0D);
         Fluids fluids = this.addComponent(new Fluids(this));
         this.fluidTank1 = fluids.addTankInsert("fluidTank1", 12 * 1000);
         this.output1 = new InventoryOutput(this, 2);
         this.fluidTank2 = fluids.addTank("fluidTank2", 12 * 1000, Inventory.TypeItemSlot.OUTPUT);
         this.inputSlotA = new InventoryRecipes(this, "single_fluid_adapter", this, fluidTank1);
-
 
         this.fluid_handler = new FluidHandlerRecipe("single_fluid_adapter", fluids);
         this.fluidTank1.setAcceptedFluids(Fluids.fluidPredicate(this.fluid_handler.getFluids(0)));
@@ -94,9 +94,10 @@ public class BlockEntitySingleFluidAdapter extends BlockEntityElectricMachine im
         this.fluidSlot2 = new InventoryFluidByList(this, 1, this.fluid_handler.getOutputFluids(0));
         this.fluidSlot2.setTypeFluidSlot(InventoryFluid.TypeFluidSlot.OUTPUT);
         this.upgradeSlot = new InventoryUpgrade(this, 4);
-        this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("single_fluid_adapter_soil_pollution_amount", 0.1D)));
-        this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("single_fluid_adapter_air_pollution_amount", 0.1D)));
-
+        this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("single_fluid_adapter_soil_pollution_amount",
+                0.1D)));
+        this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("single_fluid_adapter_air_pollution_amount",
+                0.1D)));
     }
 
     public static void addRecipe(ItemStack container, FluidStack fluidStack, FluidStack outputfluidStack) {
@@ -113,7 +114,6 @@ public class BlockEntitySingleFluidAdapter extends BlockEntityElectricMachine im
                 fluidStack
         ), Collections.singletonList(
                 outputfluidStack)));
-
     }
 
     public static void addRecipe(IInputItemStack container, FluidStack fluidStack, FluidStack outputfluidStack) {
@@ -130,7 +130,6 @@ public class BlockEntitySingleFluidAdapter extends BlockEntityElectricMachine im
                 fluidStack
         ), Collections.singletonList(
                 outputfluidStack)));
-
     }
 
     public void addInformation(ItemStack stack, List<String> tooltip) {
@@ -143,18 +142,16 @@ public class BlockEntitySingleFluidAdapter extends BlockEntityElectricMachine im
             tooltip.add(Localization.translate("iu.machines_work_length") + 200);
         }
         super.addInformation(stack, tooltip);
-
     }
 
     public ContainerMenuSingleFluidAdapter getGuiContainer(final Player var1) {
         return new ContainerMenuSingleFluidAdapter(var1, this);
-
     }
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
-
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenSingleFluidAdapter((ContainerMenuSingleFluidAdapter) menu);
     }
 
@@ -171,7 +168,6 @@ public class BlockEntitySingleFluidAdapter extends BlockEntityElectricMachine im
                 new FluidStack(FluidName.fluidtetraethyllead.getInstance().get()
                         , 250)
         );
-
 
         addRecipe(
                 Recipes.inputFactory.getInput("forge:dusts/coal"),
@@ -204,13 +200,13 @@ public class BlockEntitySingleFluidAdapter extends BlockEntityElectricMachine im
                 new FluidStack(FluidName.fluidapianroyaljelly.getInstance().get()
                         , 200)
         );
-        addRecipe(new ItemStack(Items.LAPIS_LAZULI, 16), new FluidStack(FluidName.fluiddistilled_water.getInstance().get(), 4000),
+        addRecipe(new ItemStack(Items.LAPIS_LAZULI, 16), new FluidStack(FluidName.fluiddistilled_water.getInstance().get(),
+                4000),
                 new FluidStack(FluidName.fluidcoolant.getInstance().get(), 1000)
         );
         addRecipe(IUItem.cfPowder, new FluidStack(Fluids.WATER, 1000),
                 new FluidStack(FluidName.fluidconstruction_foam.getInstance().get(), 1000)
         );
-
     }
 
     @Override
@@ -225,24 +221,22 @@ public class BlockEntitySingleFluidAdapter extends BlockEntityElectricMachine im
 
     @Override
     public void onUpdate() {
-
     }
 
     public void onLoaded() {
         super.onLoaded();
         if (!level.isClientSide) {
+            setOverclockRates();
             inputSlotA.load();
+            this.loadedItemRecipes = this.inputSlotA.getRecipe_list();
             this.fluid_handler.load();
             this.getOutput();
         }
-
-
     }
 
     public void readFromNBT(CompoundTag nbttagcompound) {
         super.readFromNBT(nbttagcompound);
         this.progress = nbttagcompound.getShort("progress");
-
     }
 
     public CompoundTag writeToNBT(CompoundTag nbttagcompound) {
@@ -259,7 +253,6 @@ public class BlockEntitySingleFluidAdapter extends BlockEntityElectricMachine im
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     @Override
@@ -292,6 +285,19 @@ public class BlockEntitySingleFluidAdapter extends BlockEntityElectricMachine im
 
     public void updateEntityServer() {
         super.updateEntityServer();
+        var currentItemRecipes = this.inputSlotA.getRecipe_list();
+        if (this.loadedItemRecipes != currentItemRecipes) {
+            this.loadedItemRecipes = currentItemRecipes;
+            this.progress = 0;
+            this.guiProgress = 0;
+            this.getOutput();
+        }
+        if (this.fluid_handler.refreshRecipesIfNeeded()) {
+            this.progress = 0;
+            this.guiProgress = 0;
+            this.fluidTank1.setAcceptedFluids(Fluids.fluidPredicate(this.fluid_handler.getFluids(0)));
+            this.fluidTank2.setAcceptedFluids(Fluids.fluidPredicate(this.fluid_handler.getOutputFluids(0)));
+        }
         MutableObject<ItemStack> output1 = new MutableObject<>();
         boolean check = false;
         if (this.fluidTank1.getCapacity() - this.fluidTank1.getFluidAmount() >= 1000 && this.fluidSlot1.transferToTank(
@@ -325,8 +331,9 @@ public class BlockEntitySingleFluidAdapter extends BlockEntityElectricMachine im
             }
         }
 
-
-        if (this.output != null && !this.inputSlotA.isEmpty() && this.inputSlotA.continue_process(this.output) && this.fluid_handler.output() != null && fluid_handler.canOperate() && this.fluid_handler.canFillFluid() && this.energy.canUseEnergy(
+        if (this.output != null && !this.inputSlotA.isEmpty() && this.inputSlotA.continue_process(this.output)
+                && this.fluid_handler.output() != null && fluid_handler.canOperate() && this.fluid_handler.canFillFluid()
+                && this.energy.canUseEnergy(
                 energyConsume)) {
             if (!this.getActive()) {
                 setActive(true);
@@ -334,7 +341,7 @@ public class BlockEntitySingleFluidAdapter extends BlockEntityElectricMachine im
             if (this.progress == 0) {
                 initiate(0);
             }
-            this.progress = (short) (this.progress + 1);
+            this.progress = (short)(this.progress + 1);
             this.energy.useEnergy(energyConsume);
             double k = this.progress;
 
@@ -360,7 +367,6 @@ public class BlockEntitySingleFluidAdapter extends BlockEntityElectricMachine im
         if (this.upgradeSlot.tickNoMark()) {
             setOverclockRates();
         }
-
     }
 
     public void setOverclockRates() {
@@ -375,7 +381,6 @@ public class BlockEntitySingleFluidAdapter extends BlockEntityElectricMachine im
         if (this.operationLength < 1) {
             this.operationLength = 1;
         }
-
     }
 
     public void operate() {
@@ -406,9 +411,7 @@ public class BlockEntitySingleFluidAdapter extends BlockEntityElectricMachine im
         );
     }
 
-
     public double getProgress() {
         return this.guiProgress;
     }
-
 }

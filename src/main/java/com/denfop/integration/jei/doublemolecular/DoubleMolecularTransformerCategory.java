@@ -25,7 +25,6 @@ import net.minecraft.resources.ResourceLocation;
 import javax.annotation.Nonnull;
 
 public class DoubleMolecularTransformerCategory extends ScreenMain implements IRecipeCategory<DoubleMolecularTransformerHandler> {
-
     private final IDrawableStatic bg;
     private final JeiInform jeiInform;
     private int progress = 0;
@@ -33,14 +32,15 @@ public class DoubleMolecularTransformerCategory extends ScreenMain implements IR
     public DoubleMolecularTransformerCategory(
             final IGuiHelper guiHelper, JeiInform jeiInform
     ) {
-        super(((BlockEntityImpOilRefiner) BlockBaseMachine3Entity.imp_refiner.getDummyTe()).getGuiContainer(Minecraft.getInstance().player));
-        bg = guiHelper.createDrawable(new ResourceLocation(Constants.MOD_ID, "textures/gui/guidoublemoleculartransformernew" +
+        super(((BlockEntityImpOilRefiner) BlockBaseMachine3Entity.imp_refiner.getDummyTe()).getGuiContainer(Minecraft.getInstance()
+                .player));
+        bg = guiHelper.createDrawable(new ResourceLocation(Constants.MOD_ID, "textures/gui/guidoublemoleculartransformernew"
+                +
                         ".png"), 10, 49, 216,
                 73
         );
         this.jeiInform = jeiInform;
         this.title = net.minecraft.network.chat.Component.literal(getTitles());
-
     }
 
     @Override
@@ -54,7 +54,6 @@ public class DoubleMolecularTransformerCategory extends ScreenMain implements IR
         return Localization.translate(ItemStackHelper.fromData(IUItem.blockdoublemolecular).getDescriptionId());
     }
 
-
     @Nonnull
     @Override
     public IDrawable getBackground() {
@@ -62,14 +61,15 @@ public class DoubleMolecularTransformerCategory extends ScreenMain implements IR
     }
 
     @Override
-    public void draw(DoubleMolecularTransformerHandler recipe, IRecipeSlotsView recipeSlotsView, PoseStack stack, double mouseX, double mouseY) {
+    public void draw(DoubleMolecularTransformerHandler recipe, IRecipeSlotsView recipeSlotsView, PoseStack stack,
+            double mouseX, double mouseY) {
         progress++;
         double xScale = 18.0D * progress / 100;
         if (xScale > 18) {
             progress = 0;
         }
         bindTexture(getTexture());
-        drawTexturedModalRect(stack, 31 - 11, 75 - 49, 43, 237, 14, (int) xScale);
+        drawTexturedModalRect(stack, 31 - 11, 75 - 49, 43, 237, 14,(int) xScale);
         int y = 5;
         int x = 65;
         drawSplitString(stack, recipe.inputText, x, y, 246 - x, 16777215);
@@ -79,20 +79,18 @@ public class DoubleMolecularTransformerCategory extends ScreenMain implements IR
         drawSplitString(stack, recipe.outputText, x, y, 246 - x, 16777215);
         y += 18 + 1;
         drawString(stack, recipe.totalEU, x, y, 16777215);
-
     }
 
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, DoubleMolecularTransformerHandler recipes, IFocusGroup focuses) {
-        builder.addSlot(RecipeIngredientRole.INPUT, 9, 8).addItemStacks(JeiIngredientHelper.getInputVariants(recipes, 0, recipes.getInput()));
-        builder.addSlot(RecipeIngredientRole.INPUT, 29, 8).addItemStacks(JeiIngredientHelper.getInputVariants(recipes, 1, recipes.getInput1()));
+        builder.addSlot(RecipeIngredientRole.INPUT, 9, 8).addItemStacks(JeiIngredientHelper.getInputVariants(recipes,
+                0, recipes.getInput()));
+        builder.addSlot(RecipeIngredientRole.INPUT, 29, 8).addItemStacks(JeiIngredientHelper.getInputVariants(recipes,
+                1, recipes.getInput1()));
         builder.addSlot(RecipeIngredientRole.OUTPUT, 19, 48).addItemStack(recipes.getOutput());
     }
-
 
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guidoublemoleculartransformernew.png");
     }
-
-
 }

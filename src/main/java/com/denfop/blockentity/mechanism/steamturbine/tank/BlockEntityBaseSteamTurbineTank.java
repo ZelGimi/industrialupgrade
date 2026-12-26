@@ -31,7 +31,6 @@ import net.minecraftforge.fluids.capability.templates.FluidTank;
 import java.io.IOException;
 
 public class BlockEntityBaseSteamTurbineTank extends BlockEntityMultiBlockElement implements ITank {
-
     private final int blockLevel;
     private final Fluids fluids;
     private final Fluids.InternalFluidTank tank;
@@ -51,18 +50,14 @@ public class BlockEntityBaseSteamTurbineTank extends BlockEntityMultiBlockElemen
             amount = tank.getFluidAmount();
             new PacketUpdateFieldTile(this, "fluidTank", tank);
         }
-
     }
-
 
     @Override
     public boolean hasOwnInventory() {
         return this.getMain() != null;
     }
 
-
     public void updateField(String name, CustomPacketBuffer is) {
-
         if (name.equals("fluidTank")) {
             try {
                 this.tank.setFluid(((FluidTank) DecoderHandler.decode(is)).getFluid());
@@ -75,8 +70,8 @@ public class BlockEntityBaseSteamTurbineTank extends BlockEntityMultiBlockElemen
 
     @Override
     public boolean onActivated(Player player, InteractionHand hand, Direction side, Vec3 vec3) {
-        if (!this.getWorld().isClientSide && FluidHandlerFix.getFluidHandler(player.getItemInHand(hand)) != null && this.getMain() != null) {
-
+        if (!this.getWorld().isClientSide && FluidHandlerFix.getFluidHandler(player.getItemInHand(hand)) != null
+                && this.getMain() != null) {
             return ModUtils.interactWithFluidHandler(player, hand,
                     fluids.getCapability(ForgeCapabilities.FLUID_HANDLER, side)
             );
@@ -85,10 +80,10 @@ public class BlockEntityBaseSteamTurbineTank extends BlockEntityMultiBlockElemen
         }
     }
 
-
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenSteamTurbineTank((ContainerMenuSteamTurbineTank) menu);
     }
 
@@ -115,7 +110,6 @@ public class BlockEntityBaseSteamTurbineTank extends BlockEntityMultiBlockElemen
 
     @Override
     public void setSteamTank() {
-
         this.tank.setAcceptedFluids(Fluids.fluidPredicate(FluidName.fluidsteam.getInstance().get()));
         this.tank.setTypeItemSlot(Inventory.TypeItemSlot.INPUT);
     }
@@ -123,14 +117,15 @@ public class BlockEntityBaseSteamTurbineTank extends BlockEntityMultiBlockElemen
     @Override
     public void clear(final boolean steam) {
         if (steam) {
-            if (!this.tank.getFluid().isEmpty() && this.tank.getFluid().getFluid() == net.minecraft.world.level.material.Fluids.WATER) {
+            if (!this.tank.getFluid().isEmpty() && this.tank.getFluid().getFluid() == net.minecraft.world.level.material
+                    .Fluids.WATER) {
                 this.tank.drain(this.tank.getFluidAmount(), IFluidHandler.FluidAction.EXECUTE);
             }
         } else {
-            if (!this.tank.getFluid().isEmpty() && this.tank.getFluid().getFluid() == FluidName.fluidsteam.getInstance().get()) {
+            if (!this.tank.getFluid().isEmpty() && this.tank.getFluid().getFluid() == FluidName.fluidsteam.getInstance()
+                    .get()) {
                 this.tank.drain(this.tank.getFluidAmount(), IFluidHandler.FluidAction.EXECUTE);
             }
         }
     }
-
 }

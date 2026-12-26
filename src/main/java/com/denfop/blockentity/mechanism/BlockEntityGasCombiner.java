@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.Recipes;
@@ -51,7 +50,6 @@ import java.util.List;
 import java.util.Set;
 
 public class BlockEntityGasCombiner extends BlockEntityElectricMachine implements BlockEntityUpgrade, IHasRecipe {
-
     public final FluidHandlerRecipe fluid_handler;
     public final Fluids.InternalFluidTank fluidTank2;
     public final Fluids.InternalFluidTank fluidTank1;
@@ -67,11 +65,13 @@ public class BlockEntityGasCombiner extends BlockEntityElectricMachine implement
     public double energyConsume;
     public int operationLength;
     public int operationsPerTick;
+    public final GasCombinerVisualState gasVisual = new GasCombinerVisualState();
     protected short progress;
     protected double guiProgress;
 
     public BlockEntityGasCombiner(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismDouble("gas_mixer_energy_storage", 100.0D), 1, 3, BlockBaseMachine3Entity.gas_combiner, pos, state);
+        super(ModConfig.mechanismDouble("gas_mixer_energy_storage", 100.0D), 1, 3, BlockBaseMachine3Entity.gas_combiner,
+                pos, state);
         this.progress = 0;
         this.defaultEnergyConsume = this.energyConsume = ModConfig.mechanismInt("gas_mixer_energy_use", 1);
         this.defaultOperationLength = this.operationLength = 100;
@@ -81,9 +81,7 @@ public class BlockEntityGasCombiner extends BlockEntityElectricMachine implement
         Fluids fluids = this.addComponent(new Fluids(this));
         this.fluidTank1 = fluids.addTankInsert("fluidTank1", 12 * 1000);
 
-
         this.fluidTank2 = fluids.addTankInsert("fluidTank2", 12 * 1000);
-
 
         this.fluidTank3 = fluids.addTank("fluidTank3", 12 * 1000, Inventory.TypeItemSlot.OUTPUT);
         this.fluid_handler = new FluidHandlerRecipe("gas_combiner", fluids);
@@ -97,9 +95,10 @@ public class BlockEntityGasCombiner extends BlockEntityElectricMachine implement
         this.fluidSlot3 = new InventoryFluidByList(this, 1, this.fluid_handler.getOutputFluids(0));
         this.fluidSlot3.setTypeFluidSlot(InventoryFluid.TypeFluidSlot.OUTPUT);
         Recipes.recipes.getRecipeFluid().addInitRecipes(this);
-        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("gas_mixer_soil_pollution_amount", 0.2D)));
-        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("gas_mixer_air_pollution_amount", 0.2D)));
-
+        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("gas_mixer_soil_pollution_amount",
+                0.2D)));
+        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("gas_mixer_air_pollution_amount",
+                0.2D)));
     }
 
     public static int applyModifier(int base, int extra, double multiplier) {
@@ -184,7 +183,6 @@ public class BlockEntityGasCombiner extends BlockEntityElectricMachine implement
                 )
         ), Collections.singletonList(new FluidStack(FluidName.fluidsulfuroxide.getInstance().get(), 200))));
 
-
         Recipes.recipes.getRecipeFluid().addRecipe("gas_combiner", new BaseFluidMachineRecipe(new InputFluid(
                 new FluidStack(FluidName.fluidsulfuroxide.getInstance().get(), 200),
                 new FluidStack(
@@ -240,7 +238,8 @@ public class BlockEntityGasCombiner extends BlockEntityElectricMachine implement
                 new FluidStack(FluidName.fluidpolybutadiene.getInstance().get(), 200), new FluidStack(
                 FluidName.fluidpolyacrylonitrile.getInstance().get(),
                 200
-        )), Collections.singletonList(new FluidStack(FluidName.fluidbutadiene_nitrile.getInstance().get(), 200))));
+        )), Collections.singletonList(new FluidStack(FluidName.fluidbutadiene_nitrile.getInstance().get(),
+                200))));
 
         Recipes.recipes.getRecipeFluid().addRecipe("gas_combiner", new BaseFluidMachineRecipe(new InputFluid(
                 new FluidStack(FluidName.fluidethylene.getInstance().get(), 200), new FluidStack(
@@ -251,7 +250,8 @@ public class BlockEntityGasCombiner extends BlockEntityElectricMachine implement
         Recipes.recipes.getRecipeFluid().addRecipe("gas_combiner", new BaseFluidMachineRecipe(new InputFluid(new FluidStack(
                 FluidName.fluidchlorum.getInstance().get(),
                 200
-        ), new FluidStack(FluidName.fluidhydrogen.getInstance().get(), 200)), Collections.singletonList(new FluidStack(FluidName.fluidhydrogenchloride.getInstance().get(), 400))));
+        ), new FluidStack(FluidName.fluidhydrogen.getInstance().get(), 200)), Collections.singletonList(new FluidStack(FluidName
+                .fluidhydrogenchloride.getInstance().get(), 400))));
 
         Recipes.recipes.getRecipeFluid().addRecipe("gas_combiner", new BaseFluidMachineRecipe(new InputFluid(
                 new FluidStack(FluidName.fluidgasoline.getInstance().get(), 500), new FluidStack(
@@ -265,7 +265,6 @@ public class BlockEntityGasCombiner extends BlockEntityElectricMachine implement
                 500
         )), Collections.singletonList(new FluidStack(FluidName.fluidpetrol95.getInstance().get(), 500))));
 
-
         Recipes.recipes.getRecipeFluid().addRecipe("gas_combiner", new BaseFluidMachineRecipe(new InputFluid(
                 new FluidStack(FluidName.fluidcarbonmonoxide.getInstance().get(), 200), new FluidStack(
                 FluidName.fluidhydrogen.getInstance().get(),
@@ -278,18 +277,19 @@ public class BlockEntityGasCombiner extends BlockEntityElectricMachine implement
                 200
         )), Collections.singletonList(new FluidStack(FluidName.fluidbutene.getInstance().get(), 200))));
 
-
         Recipes.recipes.getRecipeFluid().addRecipe("gas_combiner", new BaseFluidMachineRecipe(new InputFluid(
                 new FluidStack(FluidName.fluidbutene.getInstance().get(), 200), new FluidStack(
                 FluidName.fluidsulfuricacid.getInstance().get(),
                 200
-        )), Collections.singletonList(new FluidStack(FluidName.fluidtertbutylsulfuricacid.getInstance().get(), 200))));
+        )), Collections.singletonList(new FluidStack(FluidName.fluidtertbutylsulfuricacid.getInstance().get(),
+                200))));
 
         Recipes.recipes.getRecipeFluid().addRecipe("gas_combiner", new BaseFluidMachineRecipe(new InputFluid(
                 new FluidStack(FluidName.fluidisobutylene.getInstance().get(), 200), new FluidStack(
                 FluidName.fluidmethanol.getInstance().get(),
                 100
-        )), Collections.singletonList(new FluidStack(FluidName.fluidtertbutylmethylether.getInstance().get(), 100))));
+        )), Collections.singletonList(new FluidStack(FluidName.fluidtertbutylmethylether.getInstance().get(),
+                100))));
 
         Recipes.recipes.getRecipeFluid().addRecipe("gas_combiner", new BaseFluidMachineRecipe(new InputFluid(
                 new FluidStack(FluidName.fluidpetrol95.getInstance().get(), 500),
@@ -331,7 +331,6 @@ public class BlockEntityGasCombiner extends BlockEntityElectricMachine implement
                 )
         ), Collections.singletonList(new FluidStack(FluidName.fluidaa_diesel.getInstance().get(), 500))));
 
-
         Recipes.recipes.getRecipeFluid().addRecipe("gas_combiner", new BaseFluidMachineRecipe(new InputFluid(
                 new FluidStack(FluidName.fluidbenzene.getInstance().get(), 300),
                 new FluidStack(
@@ -346,8 +345,8 @@ public class BlockEntityGasCombiner extends BlockEntityElectricMachine implement
                         FluidName.fluidnitricacid.getInstance().get(),
                         300
                 )
-        ), Collections.singletonList(new FluidStack(FluidName.fluidmethylcyclohexylnitrate.getInstance().get(), 300))));
-
+        ), Collections.singletonList(new FluidStack(FluidName.fluidmethylcyclohexylnitrate.getInstance().get(),
+                300))));
 
         Recipes.recipes.getRecipeFluid().addRecipe("gas_combiner", new BaseFluidMachineRecipe(new InputFluid(
                 new FluidStack(FluidName.fluidethylhexylnitrate.getInstance().get(), 500),
@@ -364,13 +363,11 @@ public class BlockEntityGasCombiner extends BlockEntityElectricMachine implement
                         500
                 )
         ), Collections.singletonList(new FluidStack(FluidName.fluidaaaa_diesel.getInstance().get(), 500))));
-
     }
 
     public void readFromNBT(CompoundTag nbttagcompound) {
         super.readFromNBT(nbttagcompound);
         this.progress = nbttagcompound.getShort("progress");
-
     }
 
     public CompoundTag writeToNBT(CompoundTag nbttagcompound) {
@@ -387,7 +384,6 @@ public class BlockEntityGasCombiner extends BlockEntityElectricMachine implement
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     @Override
@@ -411,9 +407,7 @@ public class BlockEntityGasCombiner extends BlockEntityElectricMachine implement
             tooltip.add(Localization.translate("iu.machines_work_length") + this.defaultOperationLength);
         }
         super.addInformation(stack, tooltip);
-
     }
-
 
     public double getProgress() {
         return this.guiProgress;
@@ -429,7 +423,6 @@ public class BlockEntityGasCombiner extends BlockEntityElectricMachine implement
 
     public void onUnloaded() {
         super.onUnloaded();
-
     }
 
     public void updateEntityServer() {
@@ -476,8 +469,8 @@ public class BlockEntityGasCombiner extends BlockEntityElectricMachine implement
             }
         }
 
-
-        if (this.fluid_handler.output() != null && this.fluid_handler.canOperate() && this.fluid_handler.canFillFluid() && this.energy.canUseEnergy(
+        if (this.fluid_handler.output() != null && this.fluid_handler.canOperate() && this.fluid_handler.canFillFluid()
+                && this.energy.canUseEnergy(
                 energyConsume)) {
             if (!this.getActive()) {
                 setActive(true);
@@ -485,7 +478,8 @@ public class BlockEntityGasCombiner extends BlockEntityElectricMachine implement
             if (this.progress == 0) {
                 initiate(0);
             }
-            this.progress = (short) (this.progress + 1);
+            this.progress = (short)(this.progress + 1);
+            gasVisual.publish(this, true, this.progress, this.operationLength);
             this.energy.useEnergy(energyConsume);
             double k = this.progress;
 
@@ -506,11 +500,44 @@ public class BlockEntityGasCombiner extends BlockEntityElectricMachine implement
             if (this.getActive()) {
                 setActive(false);
             }
+            gasVisual.publish(this, false, this.progress, this.operationLength);
         }
         if (this.upgradeSlot.tickNoMark()) {
             setOverclockRates();
         }
+    }
 
+    @Override
+    public CustomPacketBuffer writePacket() {
+        CustomPacketBuffer buf = super.writePacket();
+        buf.writeNbt(gasVisual.snapshot());
+        return buf;
+    }
+
+    @Override
+    public void readPacket(final CustomPacketBuffer buf) {
+        super.readPacket(buf);
+        gasVisual.accept(buf.readNbt(), true);
+    }
+
+    @Override
+    public void updateField(String field, CustomPacketBuffer buf) {
+        if (GasCombinerVisualState.FIELD.equals(field)) {
+            try {
+                gasVisual.accept((CompoundTag) DecoderHandler.decode(buf), false);
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+            return;
+        }
+        super.updateField(field, buf);
+    }
+
+    @Override
+    @OnlyIn(Dist.CLIENT)
+    public void updateEntityClient() {
+        super.updateEntityClient();
+        gasVisual.tickClient();
     }
 
     public void setOverclockRates() {
@@ -543,7 +570,6 @@ public class BlockEntityGasCombiner extends BlockEntityElectricMachine implement
         this.fluid_handler.fillFluid();
     }
 
-
     public MultiBlockEntity getTeBlock() {
         return BlockBaseMachine3Entity.gas_combiner;
     }
@@ -558,8 +584,8 @@ public class BlockEntityGasCombiner extends BlockEntityElectricMachine implement
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
-
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenGasCombiner((ContainerMenuGasCombiner) menu);
     }
 
@@ -569,6 +595,4 @@ public class BlockEntityGasCombiner extends BlockEntityElectricMachine implement
                 EnumBlockEntityUpgrade.FluidInput
         );
     }
-
-
 }

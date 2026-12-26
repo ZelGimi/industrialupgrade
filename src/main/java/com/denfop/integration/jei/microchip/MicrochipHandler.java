@@ -1,6 +1,5 @@
 package com.denfop.integration.jei.microchip;
 
-
 import com.denfop.integration.jei.JeiIngredientHelper;
 import com.denfop.integration.jei.IJeiVariantRecipe;
 import com.denfop.api.Recipes;
@@ -11,7 +10,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class MicrochipHandler implements IJeiVariantRecipe {
-
     private static final List<MicrochipHandler> recipes = new ArrayList<>();
     private List<List<ItemStack>> inputVariants = new java.util.ArrayList<>();
 
@@ -46,7 +44,8 @@ public class MicrochipHandler implements IJeiVariantRecipe {
             ItemStack input, ItemStack input1, ItemStack input2, ItemStack input3,
             ItemStack input4, ItemStack output, short temperature,
             BaseMachineRecipe container) {
-        MicrochipHandler recipe = new MicrochipHandler(input, input1, input2, input3, input4, output, temperature, container);
+        MicrochipHandler recipe = new MicrochipHandler(input, input1, input2, input3, input4, output, temperature,
+                container);
         if (recipes.contains(recipe)) {
             return null;
         }
@@ -73,10 +72,9 @@ public class MicrochipHandler implements IJeiVariantRecipe {
                     container.input.getInputs().get(2).getInputs().get(0),
                     container.input.getInputs().get(3).getInputs().get(0),
                     container.input.getInputs().get(4).getInputs().get(0),
-                    container.getOutput().items.get(0), container.getOutput().metadata.getShort("temperature"), container
+                    container.getOutput().items.get(0), container.getOutput().metadata.getShort("temperature"),
+                    container
             );
-
-
         }
     }
 
@@ -84,39 +82,37 @@ public class MicrochipHandler implements IJeiVariantRecipe {
         return container;
     }
 
-    public short getTemperature() { // Получатель входного предмета рецепта.
+    public short getTemperature() {
         return temperature;
     }
 
-    public ItemStack getInput() { // Получатель входного предмета рецепта.
+    public ItemStack getInput() {
         return input;
     }
 
-    public ItemStack getInput1() { // Получатель входного предмета рецепта.
+    public ItemStack getInput1() {
         return input1;
     }
 
-    public ItemStack getInput2() { // Получатель входного предмета рецепта.
+    public ItemStack getInput2() {
         return input2;
     }
 
-    public ItemStack getInput3() { // Получатель входного предмета рецепта.
+    public ItemStack getInput3() {
         return input3;
     }
 
-    public ItemStack getInput4() { // Получатель входного предмета рецепта.
+    public ItemStack getInput4() {
         return input4;
     }
 
-    public ItemStack getOutput() { // Получатель выходного предмета рецепта.
+    public ItemStack getOutput() {
         return output.copy();
     }
 
     public boolean matchesInput(ItemStack is) {
         return true;
     }
-
-
 
     @Override
     public void setInputVariants(final List<List<ItemStack>> inputVariants) {

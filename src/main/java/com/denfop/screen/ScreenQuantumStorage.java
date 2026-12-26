@@ -9,7 +9,6 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.resources.ResourceLocation;
 
 public class ScreenQuantumStorage<T extends ContainerMenuQuantumStorage> extends ScreenMain<ContainerMenuQuantumStorage> {
-
     private final ContainerMenuQuantumStorage container;
 
     public ScreenQuantumStorage(ContainerMenuQuantumStorage container1) {
@@ -17,8 +16,6 @@ public class ScreenQuantumStorage<T extends ContainerMenuQuantumStorage> extends
         this.container = container1;
 
         this.componentList.clear();
-
-
     }
 
     @Override
@@ -32,21 +29,17 @@ public class ScreenQuantumStorage<T extends ContainerMenuQuantumStorage> extends
     }
 
     protected void drawGuiContainerBackgroundLayer(PoseStack poseStack, float f, int x, int y) {
-
         super.drawGuiContainerBackgroundLayer(poseStack, f, x, y);
         final int h = guiLeft;
         final int k = guiTop;
         this.bindTexture();
         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
-        int gauge = (int) (this.container.base.qe.getFillRatio() * 162);
+        int gauge = (int)(this.container.base.qe.getFillRatio() * 162);
         drawTexturedModalRect(poseStack, h + 7, k + 32, 7, 171, gauge, 19);
         this.drawBackground(poseStack);
     }
 
-
     public ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guiquantumstorage.png");
     }
-
-
 }

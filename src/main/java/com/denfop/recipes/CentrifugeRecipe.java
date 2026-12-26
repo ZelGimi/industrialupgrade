@@ -6,46 +6,69 @@ import com.denfop.api.recipe.BaseMachineRecipe;
 import com.denfop.api.recipe.Input;
 import com.denfop.api.recipe.RecipeOutput;
 import com.denfop.recipe.IInputHandler;
+import com.denfop.recipe.IInputItemStack;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
 
 public class CentrifugeRecipe {
-
     public static void init() {
+        addcentrifuge(IUItem.reactoramericiumDual.getItemStack(), new ItemStack(IUItem.radiationresources.getStack(0),
+                2));
+        addcentrifuge(IUItem.reactoramericiumQuad.getItemStack(), new ItemStack(IUItem.radiationresources.getStack(0),
+                4));
+        addcentrifuge(IUItem.reactoramericiumSimple.getItemStack(), new ItemStack(IUItem.radiationresources.getStack(0),
+                1));
 
-        addcentrifuge(IUItem.reactoramericiumDual.getItemStack(), new ItemStack(IUItem.radiationresources.getStack(0), 2));
-        addcentrifuge(IUItem.reactoramericiumQuad.getItemStack(), new ItemStack(IUItem.radiationresources.getStack(0), 4));
-        addcentrifuge(IUItem.reactoramericiumSimple.getItemStack(), new ItemStack(IUItem.radiationresources.getStack(0), 1));
+        addcentrifuge(IUItem.reactorneptuniumDual.getItemStack(), new ItemStack(IUItem.radiationresources.getStack(1),
+                2));
+        addcentrifuge(IUItem.reactorneptuniumQuad.getItemStack(), new ItemStack(IUItem.radiationresources.getStack(1),
+                4));
+        addcentrifuge(IUItem.reactorneptuniumSimple.getItemStack(), new ItemStack(IUItem.radiationresources.getStack(1),
+                1));
 
-        addcentrifuge(IUItem.reactorneptuniumDual.getItemStack(), new ItemStack(IUItem.radiationresources.getStack(1), 2));
-        addcentrifuge(IUItem.reactorneptuniumQuad.getItemStack(), new ItemStack(IUItem.radiationresources.getStack(1), 4));
-        addcentrifuge(IUItem.reactorneptuniumSimple.getItemStack(), new ItemStack(IUItem.radiationresources.getStack(1), 1));
+        addcentrifuge(IUItem.reactorcuriumDual.getItemStack(), new ItemStack(IUItem.radiationresources.getStack(2),
+                2));
+        addcentrifuge(IUItem.reactorcuriumQuad.getItemStack(), new ItemStack(IUItem.radiationresources.getStack(2),
+                4));
+        addcentrifuge(IUItem.reactorcuriumSimple.getItemStack(), new ItemStack(IUItem.radiationresources.getStack(2),
+                1));
 
-        addcentrifuge(IUItem.reactorcuriumDual.getItemStack(), new ItemStack(IUItem.radiationresources.getStack(2), 2));
-        addcentrifuge(IUItem.reactorcuriumQuad.getItemStack(), new ItemStack(IUItem.radiationresources.getStack(2), 4));
-        addcentrifuge(IUItem.reactorcuriumSimple.getItemStack(), new ItemStack(IUItem.radiationresources.getStack(2), 1));
+        addcentrifuge(IUItem.reactorcaliforniaDual.getItemStack(), new ItemStack(IUItem.radiationresources.getStack(3),
+                2));
+        addcentrifuge(IUItem.reactorcaliforniaQuad.getItemStack(), new ItemStack(IUItem.radiationresources.getStack(3),
+                4));
+        addcentrifuge(IUItem.reactorcaliforniaSimple.getItemStack(), new ItemStack(IUItem.radiationresources.getStack(3),
+                1));
 
-        addcentrifuge(IUItem.reactorcaliforniaDual.getItemStack(), new ItemStack(IUItem.radiationresources.getStack(3), 2));
-        addcentrifuge(IUItem.reactorcaliforniaQuad.getItemStack(), new ItemStack(IUItem.radiationresources.getStack(3), 4));
-        addcentrifuge(IUItem.reactorcaliforniaSimple.getItemStack(), new ItemStack(IUItem.radiationresources.getStack(3), 1));
+        addcentrifuge(IUItem.reactormendeleviumDual.getItemStack(), new ItemStack(IUItem.radiationresources.getStack(5),
+                2));
+        addcentrifuge(IUItem.reactormendeleviumQuad.getItemStack(), new ItemStack(IUItem.radiationresources.getStack(5),
+                4));
+        addcentrifuge(IUItem.reactormendeleviumSimple.getItemStack(), new ItemStack(IUItem.radiationresources.getStack(5),
+                1));
 
-        addcentrifuge(IUItem.reactormendeleviumDual.getItemStack(), new ItemStack(IUItem.radiationresources.getStack(5), 2));
-        addcentrifuge(IUItem.reactormendeleviumQuad.getItemStack(), new ItemStack(IUItem.radiationresources.getStack(5), 4));
-        addcentrifuge(IUItem.reactormendeleviumSimple.getItemStack(), new ItemStack(IUItem.radiationresources.getStack(5), 1));
+        addcentrifuge(IUItem.reactorberkeliumDual.getItemStack(), new ItemStack(IUItem.radiationresources.getStack(6),
+                2));
+        addcentrifuge(IUItem.reactorberkeliumQuad.getItemStack(), new ItemStack(IUItem.radiationresources.getStack(6),
+                4));
+        addcentrifuge(IUItem.reactorberkeliumSimple.getItemStack(), new ItemStack(IUItem.radiationresources.getStack(6),
+                1));
 
-        addcentrifuge(IUItem.reactorberkeliumDual.getItemStack(), new ItemStack(IUItem.radiationresources.getStack(6), 2));
-        addcentrifuge(IUItem.reactorberkeliumQuad.getItemStack(), new ItemStack(IUItem.radiationresources.getStack(6), 4));
-        addcentrifuge(IUItem.reactorberkeliumSimple.getItemStack(), new ItemStack(IUItem.radiationresources.getStack(6), 1));
+        addcentrifuge(IUItem.reactoreinsteiniumDual.getItemStack(), new ItemStack(IUItem.radiationresources.getStack(7),
+                2));
+        addcentrifuge(IUItem.reactoreinsteiniumQuad.getItemStack(), new ItemStack(IUItem.radiationresources.getStack(7),
+                4));
+        addcentrifuge(IUItem.reactoreinsteiniumSimple.getItemStack(), new ItemStack(IUItem.radiationresources.getStack(7),
+                1));
 
-        addcentrifuge(IUItem.reactoreinsteiniumDual.getItemStack(), new ItemStack(IUItem.radiationresources.getStack(7), 2));
-        addcentrifuge(IUItem.reactoreinsteiniumQuad.getItemStack(), new ItemStack(IUItem.radiationresources.getStack(7), 4));
-        addcentrifuge(IUItem.reactoreinsteiniumSimple.getItemStack(), new ItemStack(IUItem.radiationresources.getStack(7), 1));
-
-        addcentrifuge(IUItem.reactoruran233Dual.getItemStack(), new ItemStack(IUItem.radiationresources.getStack(8), 2));
-        addcentrifuge(IUItem.reactoruran233Quad.getItemStack(), new ItemStack(IUItem.radiationresources.getStack(8), 4));
-        addcentrifuge(IUItem.reactoruran233Simple.getItemStack(), new ItemStack(IUItem.radiationresources.getStack(8), 1));
+        addcentrifuge(IUItem.reactoruran233Dual.getItemStack(), new ItemStack(IUItem.radiationresources.getStack(8),
+                2));
+        addcentrifuge(IUItem.reactoruran233Quad.getItemStack(), new ItemStack(IUItem.radiationresources.getStack(8),
+                4));
+        addcentrifuge(IUItem.reactoruran233Simple.getItemStack(), new ItemStack(IUItem.radiationresources.getStack(8),
+                1));
 
         addcentrifuge(IUItem.reactortoriyDual.getItemStack(), new ItemStack(IUItem.toriy.getItem(), 2));
         addcentrifuge(IUItem.reactortoriyQuad.getItemStack(), new ItemStack(IUItem.toriy.getItem(), 4));
@@ -55,20 +78,26 @@ public class CentrifugeRecipe {
         addcentrifuge(IUItem.reactorprotonQuad.getItemStack(), new ItemStack(IUItem.proton.getItem(), 4));
         addcentrifuge(IUItem.reactorprotonSimple.getItemStack(), new ItemStack(IUItem.proton.getItem(), 1));
 
+        addcentrifuge(IUItem.reactorfermiumDual.getItemStack(), new ItemStack(IUItem.radiationresources.getStack(11),
+                2));
+        addcentrifuge(IUItem.reactorfermiumQuad.getItemStack(), new ItemStack(IUItem.radiationresources.getStack(11),
+                4));
+        addcentrifuge(IUItem.reactorfermiumSimple.getItemStack(), new ItemStack(IUItem.radiationresources.getStack(11),
+                1));
 
-        addcentrifuge(IUItem.reactorfermiumDual.getItemStack(), new ItemStack(IUItem.radiationresources.getStack(11), 2));
-        addcentrifuge(IUItem.reactorfermiumQuad.getItemStack(), new ItemStack(IUItem.radiationresources.getStack(11), 4));
-        addcentrifuge(IUItem.reactorfermiumSimple.getItemStack(), new ItemStack(IUItem.radiationresources.getStack(11), 1));
+        addcentrifuge(IUItem.reactornobeliumDual.getItemStack(), new ItemStack(IUItem.radiationresources.getStack(10),
+                2));
+        addcentrifuge(IUItem.reactornobeliumQuad.getItemStack(), new ItemStack(IUItem.radiationresources.getStack(10),
+                4));
+        addcentrifuge(IUItem.reactornobeliumSimple.getItemStack(), new ItemStack(IUItem.radiationresources.getStack(10),
+                1));
 
-
-        addcentrifuge(IUItem.reactornobeliumDual.getItemStack(), new ItemStack(IUItem.radiationresources.getStack(10), 2));
-        addcentrifuge(IUItem.reactornobeliumQuad.getItemStack(), new ItemStack(IUItem.radiationresources.getStack(10), 4));
-        addcentrifuge(IUItem.reactornobeliumSimple.getItemStack(), new ItemStack(IUItem.radiationresources.getStack(10), 1));
-
-
-        addcentrifuge(IUItem.reactorlawrenciumDual.getItemStack(), new ItemStack(IUItem.radiationresources.getStack(9), 2));
-        addcentrifuge(IUItem.reactorlawrenciumQuad.getItemStack(), new ItemStack(IUItem.radiationresources.getStack(9), 4));
-        addcentrifuge(IUItem.reactorlawrenciumSimple.getItemStack(), new ItemStack(IUItem.radiationresources.getStack(9), 1));
+        addcentrifuge(IUItem.reactorlawrenciumDual.getItemStack(), new ItemStack(IUItem.radiationresources.getStack(9),
+                2));
+        addcentrifuge(IUItem.reactorlawrenciumQuad.getItemStack(), new ItemStack(IUItem.radiationresources.getStack(9),
+                4));
+        addcentrifuge(IUItem.reactorlawrenciumSimple.getItemStack(), new ItemStack(IUItem.radiationresources.getStack(9),
+                1));
 
         addcentrifuge(0, null);
         addcentrifuge(1, new ItemStack(Blocks.SAND));
@@ -134,11 +163,10 @@ public class CentrifugeRecipe {
         addcentrifuges1(41, new ItemStack(IUItem.smalldust.getStack(14), 2));
         addcentrifuges1(42, new ItemStack(IUItem.smalldust.getStack(27), 2));
 
-
         addcentrifuge1("Gold", new ItemStack(IUItem.smalldust.getStack(14), 1));
         addcentrifuge("Gold", new ItemStack(IUItem.smalldust.getStack(14), 1));
 
-        addcentrifuge("Lead", null);
+        addcentrifuge("Lead", ItemStack.EMPTY);
         addcentrifuge1("Lead", IUItem.smallCopperDust);
         addcentrifuge("Tin", IUItem.smallIronDust);
         addcentrifuge("Copper", IUItem.smallTinDust);
@@ -146,7 +174,8 @@ public class CentrifugeRecipe {
         addcentrifuge1("Tin", IUItem.smallIronDust);
         addcentrifuge1("Iron", IUItem.smallGoldDust);
         addcentrifuge("Iron", IUItem.smallGoldDust);
-        addcentrifuge(new ItemStack(IUItem.iudust.getItemFromMeta(41), 1), new ItemStack(IUItem.crafting_elements.getItemFromMeta(481), 1));
+        addcentrifuge(new ItemStack(IUItem.iudust.getItemFromMeta(41), 1), new ItemStack(IUItem.crafting_elements.getItemFromMeta(481),
+                1));
 
         addcentrifuge("Osmium", new ItemStack(IUItem.smalldust.getItemFromMeta(17), 1));
         addcentrifuge1("Osmium", new ItemStack(IUItem.smalldust.getItemFromMeta(17), 1));
@@ -161,7 +190,6 @@ public class CentrifugeRecipe {
         );
 
         addcentrifuge(new ItemStack(Blocks.COBBLESTONE), IUItem.stoneDust);
-
 
         addcentrifuge(IUItem.mox_fuel_rod.getItemStack(), growCount(IUItem.Plutonium, 3),
                 growCount(IUItem.ironDust, 1)
@@ -192,9 +220,10 @@ public class CentrifugeRecipe {
         addcentrifuge(growCount(IUItem.UranFuel, 10), growCount(IUItem.Uran238, 56),
                 growCount(IUItem.Uran235, 3)
         );
-        addcentrifuge(new ItemStack(IUItem.apatite.getItem()), new ItemStack(IUItem.iudust.getStack(65), 1), new ItemStack(IUItem.iudust.getStack(66), 1));
+        addcentrifuge("forge:ores/fluorapatite", new ItemStack(IUItem.iudust.getStack(65), 1), new ItemStack(IUItem.iudust
+                .getStack(66), 1));
         addcentrifuge(
-                new ItemStack(IUItem.apatite.getItem(1), 1),
+                "forge:ores/nepheline",
                 new ItemStack(IUItem.iudust.getStack(60), 1),
                 new ItemStack(IUItem.iudust.getStack(68), 1),
                 new ItemStack(IUItem.smalldust.getStack(1), 4)
@@ -204,12 +233,13 @@ public class CentrifugeRecipe {
                 new ItemStack(IUItem.iudust.getStack(64), 1),
                 new ItemStack(IUItem.iudust.getStack(37), 1)
         );
-        addcentrifuge(new ItemStack(IUItem.white_phosphorus.getItem()), new ItemStack(IUItem.red_phosphorus.getItem(), 4));
+        addcentrifuge(new ItemStack(IUItem.white_phosphorus.getItem()), new ItemStack(IUItem.red_phosphorus.getItem(),
+                4));
     }
 
-    public static void addcentrifuge(ItemStack stack, ItemStack... output) {
+    public static void addcentrifuge(Object stack, ItemStack... output) {
         CompoundTag nbt = new CompoundTag();
-        nbt.putShort("minHeat", (short) 5000);
+        nbt.putShort("minHeat",(short) 5000);
         final IInputHandler input = Recipes.inputFactory;
         com.denfop.api.Recipes.recipes.addRecipe(
                 "centrifuge",
@@ -224,7 +254,7 @@ public class CentrifugeRecipe {
 
     public static void addcentrifuge(Item stack, ItemStack... output) {
         CompoundTag nbt = new CompoundTag();
-        nbt.putShort("minHeat", (short) 5000);
+        nbt.putShort("minHeat",(short) 5000);
         final IInputHandler input = Recipes.inputFactory;
         com.denfop.api.Recipes.recipes.addRecipe(
                 "centrifuge",
@@ -239,7 +269,7 @@ public class CentrifugeRecipe {
 
     public static void addcentrifuge1(String stack, ItemStack... output) {
         CompoundTag nbt = new CompoundTag();
-        nbt.putShort("minHeat", (short) 5000);
+        nbt.putShort("minHeat",(short) 5000);
         final IInputHandler input = Recipes.inputFactory;
         com.denfop.api.Recipes.recipes.addRecipe(
                 "centrifuge",
@@ -264,7 +294,7 @@ public class CentrifugeRecipe {
 
     public static void addcentrifuge(ItemStack stack, ItemStack output) {
         CompoundTag nbt = new CompoundTag();
-        nbt.putShort("minHeat", (short) 5000);
+        nbt.putShort("minHeat",(short) 5000);
         final IInputHandler input = Recipes.inputFactory;
         com.denfop.api.Recipes.recipes.addRecipe(
                 "centrifuge",
@@ -283,7 +313,6 @@ public class CentrifugeRecipe {
             stack = new ItemStack[3];
         } else {
             stack = new ItemStack[2];
-
         }
         stack[0] = new ItemStack(IUItem.iudust.getStack(meta), 1);
         stack[1] = IUItem.stoneDust;
@@ -291,7 +320,7 @@ public class CentrifugeRecipe {
             stack[2] = output;
         }
         CompoundTag nbt = new CompoundTag();
-        nbt.putShort("minHeat", (short) 2000);
+        nbt.putShort("minHeat",(short) 2000);
         final IInputHandler input = Recipes.inputFactory;
         com.denfop.api.Recipes.recipes.addRecipe(
                 "centrifuge",
@@ -310,7 +339,6 @@ public class CentrifugeRecipe {
             stack = new ItemStack[3];
         } else {
             stack = new ItemStack[2];
-
         }
         stack[0] = new ItemStack(IUItem.iudust.getStack(meta + 16), 1);
         stack[1] = IUItem.stoneDust;
@@ -318,7 +346,7 @@ public class CentrifugeRecipe {
             stack[2] = output;
         }
         CompoundTag nbt = new CompoundTag();
-        nbt.putShort("minHeat", (short) 2000);
+        nbt.putShort("minHeat",(short) 2000);
         final IInputHandler input = Recipes.inputFactory;
         com.denfop.api.Recipes.recipes.addRecipe(
                 "centrifuge",
@@ -332,21 +360,20 @@ public class CentrifugeRecipe {
     }
 
     public static void addcentrifuge(String meta, ItemStack output) {
-        ItemStack[] stack;
-        if (output != null) {
-            stack = new ItemStack[3];
+        IInputItemStack[] stack;
+        if (!output.isEmpty()) {
+            stack = new IInputItemStack[3];
         } else {
-            stack = new ItemStack[2];
-
+            stack = new IInputItemStack[2];
         }
         final IInputHandler input = Recipes.inputFactory;
-        stack[0] = input.getInput("forge:dusts/" + meta).getInputs().get(0).copy();
-        stack[1] = IUItem.stoneDust;
-        if (output != null) {
-            stack[2] = output;
+        stack[0] = input.getInput("forge:dusts/" + meta);
+        stack[1] = input.getInput(IUItem.stoneDust);
+        if (!output.isEmpty()) {
+            stack[2] = input.getInput(output);
         }
         CompoundTag nbt = new CompoundTag();
-        nbt.putShort("minHeat", (short) 2000);
+        nbt.putShort("minHeat",(short) 2000);
 
         com.denfop.api.Recipes.recipes.addRecipe(
                 "centrifuge",
@@ -360,21 +387,20 @@ public class CentrifugeRecipe {
     }
 
     public static void addcentrifuge1(String meta, ItemStack output) {
-        ItemStack[] stack;
+        IInputItemStack[] stack;
         if (output != null) {
-            stack = new ItemStack[2];
+            stack = new IInputItemStack[2];
         } else {
-            stack = new ItemStack[1];
-
+            stack = new IInputItemStack[1];
         }
         final IInputHandler input = Recipes.inputFactory;
-        stack[0] = input.getInput("forge:dusts/" + meta).getInputs().get(0).copy();
+        stack[0] = input.getInput("forge:dusts/" + meta);
 
         if (output != null) {
-            stack[1] = output;
+            stack[1] = input.getInput(output);
         }
         CompoundTag nbt = new CompoundTag();
-        nbt.putShort("minHeat", (short) 2000);
+        nbt.putShort("minHeat",(short) 2000);
         com.denfop.api.Recipes.recipes.addRecipe(
                 "centrifuge",
                 new BaseMachineRecipe(
@@ -392,7 +418,6 @@ public class CentrifugeRecipe {
             stack = new ItemStack[2];
         } else {
             stack = new ItemStack[1];
-
         }
         stack[0] = new ItemStack(IUItem.iudust.getStack(meta), 1);
 
@@ -400,7 +425,7 @@ public class CentrifugeRecipe {
             stack[1] = output;
         }
         CompoundTag nbt = new CompoundTag();
-        nbt.putShort("minHeat", (short) 2000);
+        nbt.putShort("minHeat",(short) 2000);
         final IInputHandler input = Recipes.inputFactory;
         com.denfop.api.Recipes.recipes.addRecipe(
                 "centrifuge",
@@ -419,7 +444,6 @@ public class CentrifugeRecipe {
             stack = new ItemStack[2];
         } else {
             stack = new ItemStack[1];
-
         }
         stack[0] = new ItemStack(IUItem.iudust.getStack(meta + 16), 1);
 
@@ -427,7 +451,7 @@ public class CentrifugeRecipe {
             stack[1] = output;
         }
         CompoundTag nbt = new CompoundTag();
-        nbt.putShort("minHeat", (short) 2000);
+        nbt.putShort("minHeat",(short) 2000);
         final IInputHandler input = Recipes.inputFactory;
         com.denfop.api.Recipes.recipes.addRecipe(
                 "centrifuge",
@@ -439,5 +463,4 @@ public class CentrifugeRecipe {
                 )
         );
     }
-
 }

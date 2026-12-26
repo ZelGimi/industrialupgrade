@@ -1,6 +1,5 @@
 package com.denfop.integration.jei.solidfluidintegrator;
 
-
 import com.denfop.api.Recipes;
 import com.denfop.api.recipe.BaseFluidMachineRecipe;
 import net.minecraft.world.item.ItemStack;
@@ -10,13 +9,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class SolidFluidIntegratorHandler {
-
     private static final List<SolidFluidIntegratorHandler> recipes = new ArrayList<>();
     private final FluidStack input;
     private final ItemStack output;
     private final FluidStack inputFluid;
     private final FluidStack outputFluid;
-
 
     public SolidFluidIntegratorHandler(FluidStack input, ItemStack output, FluidStack inputFluid, FluidStack outputFluid) {
         this.input = input;
@@ -31,7 +28,6 @@ public class SolidFluidIntegratorHandler {
         }
         return recipes;
     }
-
 
     public static SolidFluidIntegratorHandler getRecipe(ItemStack is) {
         if (is == null || is.isEmpty()) {
@@ -49,13 +45,10 @@ public class SolidFluidIntegratorHandler {
             FluidStack inputFluid = baseFluidMachineRecipe.input.getInputs().get(1);
             FluidStack outputFluid = baseFluidMachineRecipe.output_fluid.get(0);
 
-
             addRecipe(input, output,
                     inputFluid, outputFluid
             );
         }
-
-
     }
 
     private static SolidFluidIntegratorHandler addRecipe(
@@ -72,7 +65,6 @@ public class SolidFluidIntegratorHandler {
         return recipe;
     }
 
-
     public FluidStack getInput() {
         return input;
     }
@@ -88,5 +80,4 @@ public class SolidFluidIntegratorHandler {
     public FluidStack getOutputFluid() {
         return outputFluid;
     }
-
 }

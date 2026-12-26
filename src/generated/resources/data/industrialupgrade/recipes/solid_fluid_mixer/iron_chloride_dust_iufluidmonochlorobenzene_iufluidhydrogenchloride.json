@@ -1,0 +1,50 @@
+{
+  "type": "industrialupgrade:solid_fluid_mixer",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:itemdust/iron_chloride_dust",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "fluid",
+      "amount": 200,
+      "id": "industrialupgrade:iufluidbenzene",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:itemdust/iron_chloride_dust",
+      "toFluidRecipe": true
+    },
+    {
+      "type": "fluid",
+      "amount": 200,
+      "id": "industrialupgrade:iufluidbenzene",
+      "toFluidRecipe": true
+    }
+  ],
+  "isFluidRecipe": true,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:itemdust/iron_chloride_dust",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "fluid",
+      "amount": 150,
+      "id": "industrialupgrade:iufluidmonochlorobenzene",
+      "toFluidRecipe": true
+    },
+    {
+      "type": "fluid",
+      "amount": 50,
+      "id": "industrialupgrade:iufluidhydrogenchloride",
+      "toFluidRecipe": true
+    }
+  ]
+}

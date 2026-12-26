@@ -7,15 +7,12 @@ import net.minecraft.world.entity.player.Player;
 import javax.annotation.Nonnull;
 
 public class ContainerMenuCokeOven extends ContainerMenuFullInv<BlockEntityCokeOvenMain> {
-
     public ContainerMenuCokeOven(Player entityPlayer, BlockEntityCokeOvenMain tileEntityBlastFurnaceMain) {
         super(entityPlayer, tileEntityBlastFurnaceMain, 182);
-
 
         addSlotToContainer(new SlotInvSlot(tileEntityBlastFurnaceMain.invSlotBlastFurnace, 0,
                 63, 44
         ));
-
 
         addSlotToContainer(new SlotInvSlot(tileEntityBlastFurnaceMain.output1,
                 0, 32, 78
@@ -32,12 +29,9 @@ public class ContainerMenuCokeOven extends ContainerMenuFullInv<BlockEntityCokeO
         ));
     }
 
-
     @Override
     public void removed(@Nonnull final Player playerIn) {
         super.removed(playerIn);
         this.base.entityPlayerList.remove(playerIn);
     }
-
-
 }

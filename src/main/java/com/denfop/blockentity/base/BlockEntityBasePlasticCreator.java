@@ -1,6 +1,5 @@
 package com.denfop.blockentity.base;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.api.blockentity.MultiBlockEntity;
 import com.denfop.api.recipe.IUpdateTick;
@@ -27,7 +26,6 @@ import java.util.Set;
 
 public class BlockEntityBasePlasticCreator extends BlockEntityElectricLiquidTankInventory
         implements IUpdateTick, BlockEntityUpgrade {
-
     public final InventoryFluidByList fluidSlot;
 
     public final InventoryOutput outputSlot1;
@@ -40,8 +38,10 @@ public class BlockEntityBasePlasticCreator extends BlockEntityElectricLiquidTank
     public InventoryRecipes inputSlotA;
     public MachineRecipe output;
 
-    public BlockEntityBasePlasticCreator(int energyPerTick, int length, int aDefaultTier, MultiBlockEntity block, BlockPos pos, BlockState state) {
-        super(energyPerTick * length, aDefaultTier, ModConfig.mechanismInt("base_plastic_creator_tank_capacity", 12), Fluids.fluidPredicate(net.minecraft.world.level.material.Fluids.WATER), block, pos, state);
+    public BlockEntityBasePlasticCreator(int energyPerTick, int length, int aDefaultTier, MultiBlockEntity block,
+            BlockPos pos, BlockState state) {
+        super(energyPerTick * length, aDefaultTier, ModConfig.mechanismInt("base_plastic_creator_tank_capacity",
+                12), Fluids.fluidPredicate(net.minecraft.world.level.material.Fluids.WATER), block, pos, state);
         this.outputSlot1 = new InventoryOutput(this, 1);
         this.fluidSlot = new InventoryFluidByList(this, 1, net.minecraft.world.level.material.Fluids.WATER);
         this.upgradeSlot = new InventoryUpgrade(this, 4);
@@ -55,7 +55,6 @@ public class BlockEntityBasePlasticCreator extends BlockEntityElectricLiquidTank
         this.componentProcess.setHasTank(true);
         this.componentProcess.setSlotOutput(outputSlot);
         this.componentUpgrades = this.addComponent(new ComponentUpgrade(this, TypeUpgrade.INSTANT, TypeUpgrade.STACK));
-
     }
 
     public static int applyModifier(int base, int extra, double multiplier) {
@@ -68,23 +67,20 @@ public class BlockEntityBasePlasticCreator extends BlockEntityElectricLiquidTank
             tooltip.add(Localization.translate("press.lshift"));
         }
         if (Keyboard.isKeyDown(Keyboard.KEY_LSHIFT)) {
-            tooltip.add(Localization.translate("iu.machines_work_energy") + this.componentProcess.getEnergyConsume() + Localization.translate(
+            tooltip.add(Localization.translate("iu.machines_work_energy") + this.componentProcess.getEnergyConsume()
+                    + Localization.translate(
                     "iu.machines_work_energy_type_eu"));
             tooltip.add(Localization.translate("iu.machines_work_length") + this.componentProcess.getDefaultOperationLength());
         }
         super.addInformation(stack, tooltip);
-
     }
-
 
     public void onLoaded() {
         super.onLoaded();
 
-
         inputSlotA.load();
         this.getOutput();
     }
-
 
     public void updateEntityServer() {
         super.updateEntityServer();
@@ -99,9 +95,7 @@ public class BlockEntityBasePlasticCreator extends BlockEntityElectricLiquidTank
                 this.outputSlot1.add(output1.getValue());
             }
         }
-
     }
-
 
     public MachineRecipe getOutput() {
         this.output = this.inputSlotA.process();
@@ -126,10 +120,8 @@ public class BlockEntityBasePlasticCreator extends BlockEntityElectricLiquidTank
         );
     }
 
-
     @Override
     public void onUpdate() {
-
     }
 
     @Override
@@ -146,5 +138,4 @@ public class BlockEntityBasePlasticCreator extends BlockEntityElectricLiquidTank
     public SoundEvent getSound() {
         return EnumSound.plastic.getSoundEvent();
     }
-
 }

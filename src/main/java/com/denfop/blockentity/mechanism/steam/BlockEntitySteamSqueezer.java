@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism.steam;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.Recipes;
@@ -47,7 +46,6 @@ import java.util.List;
 import java.util.Set;
 
 public class BlockEntitySteamSqueezer extends BlockEntityElectricMachine implements IHasRecipe, IUpdateTick {
-
     public final FluidHandlerRecipe fluid_handler;
     public final Fluids.InternalFluidTank fluidTank1;
     public final double defaultEnergyConsume;
@@ -67,10 +65,12 @@ public class BlockEntitySteamSqueezer extends BlockEntityElectricMachine impleme
     private MachineRecipe output;
 
     public BlockEntitySteamSqueezer(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismDouble("steam_squeezer_energy_storage", 0.0D), 1, 0, BlockBaseMachine3Entity.steam_squeezer, pos, state);
+        super(ModConfig.mechanismDouble("steam_squeezer_energy_storage", 0.0D), 1, 0, BlockBaseMachine3Entity.steam_squeezer,
+                pos, state);
         this.progress = 0;
         this.inputSlotA = new InventoryRecipes(this, "squeezer", this);
-        this.defaultEnergyConsume = this.energyConsume = ModConfig.mechanismInt("steam_squeezer_energy_use", 2);
+        this.defaultEnergyConsume = this.energyConsume = ModConfig.mechanismInt("steam_squeezer_energy_use",
+                2);
         this.defaultOperationLength = this.operationLength = 100;
         operationsPerTick = 1;
         this.defaultTier = 1;
@@ -78,7 +78,7 @@ public class BlockEntitySteamSqueezer extends BlockEntityElectricMachine impleme
         this.fluids = this.addComponent(new Fluids(this));
         this.fluidTank1 = fluids.addTankExtract("fluidTank1", 4000);
         this.fluid_handler = new FluidHandlerRecipe("squeezer", fluids);
-        this.fluidTank = fluids.addTank("fluidTank2", 4000, Inventory.TypeItemSlot.NONE, Fluids.fluidPredicate(
+        this.fluidTank = fluids.addTank("fluidTank2", 4000, Inventory.TypeItemSlot.INPUT, Fluids.fluidPredicate(
                 FluidName.fluidsteam.getInstance().get()
         ));
         this.pressure = this.addComponent(PressureComponent.asBasicSink(this, 2));
@@ -86,7 +86,6 @@ public class BlockEntitySteamSqueezer extends BlockEntityElectricMachine impleme
         this.steam.setFluidTank(fluidTank);
         this.fluidTank1.setAcceptedFluids(Fluids.fluidPredicate(this.fluid_handler.getOutputFluids(0)));
         Recipes.recipes.getRecipeFluid().addInitRecipes(this);
-
     }
 
     public static int applyModifier(int base, int extra, double multiplier) {
@@ -96,7 +95,6 @@ public class BlockEntitySteamSqueezer extends BlockEntityElectricMachine impleme
 
     @Override
     public void init() {
-
     }
 
     @Override
@@ -107,7 +105,6 @@ public class BlockEntitySteamSqueezer extends BlockEntityElectricMachine impleme
     public void readFromNBT(CompoundTag nbttagcompound) {
         super.readFromNBT(nbttagcompound);
         this.progress = nbttagcompound.getShort("progress");
-
     }
 
     public void addInformation(ItemStack stack, List<String> tooltip) {
@@ -118,7 +115,6 @@ public class BlockEntitySteamSqueezer extends BlockEntityElectricMachine impleme
             tooltip.add(Localization.translate("iu.machines_work_length") + this.defaultOperationLength);
         }
         super.addInformation(stack, tooltip);
-
     }
 
     public CompoundTag writeToNBT(CompoundTag nbttagcompound) {
@@ -135,7 +131,6 @@ public class BlockEntitySteamSqueezer extends BlockEntityElectricMachine impleme
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     @Override
@@ -164,12 +159,10 @@ public class BlockEntitySteamSqueezer extends BlockEntityElectricMachine impleme
 
     public void onUnloaded() {
         super.onUnloaded();
-
     }
 
     @Override
     public void onUpdate() {
-
     }
 
     @Override
@@ -200,17 +193,16 @@ public class BlockEntitySteamSqueezer extends BlockEntityElectricMachine impleme
             }
         }
 
-
-        if (this.output != null && this.fluid_handler.output() != null && pressure.getEnergy() >= 2 && this.fluid_handler.canFillFluid() && this.steam.canUseEnergy(
+        if (this.output != null && this.fluid_handler.output() != null && pressure.getEnergy() >= 2 && this.fluid_handler
+                .canFillFluid() && this.steam.canUseEnergy(
                 energyConsume)) {
-
             if (!this.getActive()) {
                 setActive(true);
             }
             if (this.progress == 0) {
                 initiate(0);
             }
-            this.progress = (short) (this.progress + 1);
+            this.progress = (short)(this.progress + 1);
             this.steam.useEnergy(energyConsume);
             double k = this.progress;
 
@@ -222,7 +214,6 @@ public class BlockEntitySteamSqueezer extends BlockEntityElectricMachine impleme
                 initiate(2);
             }
         } else {
-
             if (this.progress != 0 && getActive()) {
                 initiate(0);
             }
@@ -233,8 +224,6 @@ public class BlockEntitySteamSqueezer extends BlockEntityElectricMachine impleme
                 setActive(false);
             }
         }
-
-
     }
 
     public void setOverclockRates() {
@@ -259,7 +248,6 @@ public class BlockEntitySteamSqueezer extends BlockEntityElectricMachine impleme
         this.inputSlotA.consume();
     }
 
-
     public MultiBlockEntity getTeBlock() {
         return BlockBaseMachine3Entity.steam_squeezer;
     }
@@ -274,7 +262,8 @@ public class BlockEntitySteamSqueezer extends BlockEntityElectricMachine impleme
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenSteamSqueezer((ContainerMenuSteamSqueezer) menu);
     }
 
@@ -288,7 +277,6 @@ public class BlockEntitySteamSqueezer extends BlockEntityElectricMachine impleme
     @Override
     public boolean onActivated(Player player, InteractionHand hand, Direction side, Vec3 vec3) {
         if (!this.getWorld().isClientSide && FluidHandlerFix.hasFluidHandler(player.getItemInHand(hand))) {
-
             return ModUtils.interactWithFluidHandler(player, hand,
                     fluids.getCapability(ForgeCapabilities.FLUID_HANDLER, side)
             );
@@ -296,6 +284,4 @@ public class BlockEntitySteamSqueezer extends BlockEntityElectricMachine impleme
             return super.onActivated(player, hand, side, vec3);
         }
     }
-
-
 }

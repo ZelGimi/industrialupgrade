@@ -3,7 +3,6 @@ package com.denfop.api.multiblock.preview;
 import net.minecraft.util.Mth;
 
 public class PreviewAnimation {
-
     private final int durationTicks;
     private int tick;
 

@@ -10,9 +10,7 @@ import com.denfop.utils.Localization;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.resources.ResourceLocation;
 
-
 public class ScreenReverseTransriptor<T extends ContainerMenuReverseTransriptor> extends ScreenMain<ContainerMenuReverseTransriptor> {
-
     public final ContainerMenuReverseTransriptor container;
 
     public ScreenReverseTransriptor(ContainerMenuReverseTransriptor container1) {
@@ -43,11 +41,10 @@ public class ScreenReverseTransriptor<T extends ContainerMenuReverseTransriptor>
                     @Override
                     public double getBar() {
                         return container.base.getProgress();
-                    }
-                })
+            }
+        })
         ));
     }
-
 
     protected void drawBackgroundAndTitle(PoseStack poseStack, float partialTicks, int mouseX, int mouseY) {
         this.bindTexture();
@@ -62,7 +59,7 @@ public class ScreenReverseTransriptor<T extends ContainerMenuReverseTransriptor>
         }
         bindTexture(getTexture());
 
-        int progress = (int) (32 * this.container.base.getProgress());
+        int progress = (int)(32 * this.container.base.getProgress());
         int xoffset = guiLeft;
         int yoffset = guiTop;
 
@@ -71,12 +68,9 @@ public class ScreenReverseTransriptor<T extends ContainerMenuReverseTransriptor>
         }
         String name = Localization.translate(this.container.base.getName());
         this.drawXCenteredString(poseStack, this.imageWidth / 2 + 15, 5, name, 4210752, false);
-
     }
-
 
     public ResourceLocation getTexture() {
         return new ResourceLocation(Constants.TEXTURES, "textures/gui/guimachine.png");
     }
-
 }

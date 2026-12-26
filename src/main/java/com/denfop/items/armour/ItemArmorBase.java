@@ -16,12 +16,18 @@ public class ItemArmorBase extends ArmorItem {
     String nameItem;
 
     public ItemArmorBase(ArmorMaterial p_40386_, String armorName, EquipmentSlot p_40387_) {
-        super(p_40386_, p_40387_, new Properties().tab(IUCore.EnergyTab).stacksTo(1).setNoRepair());
+        this(p_40386_, armorName, p_40387_, false);
+    }
+
+    protected ItemArmorBase(ArmorMaterial p_40386_, String armorName, EquipmentSlot p_40387_, boolean repairable) {
+        super(p_40386_, p_40387_, repairable ? new Properties().tab(IUCore.EnergyTab).stacksTo(1) : new Properties().tab(IUCore
+                .EnergyTab).stacksTo(1).setNoRepair());
         this.armorName = armorName;
     }
 
     @Override
-    public @Nullable String getArmorTexture(ItemStack stack, Entity entity, EquipmentSlot slot, String type) {
+    public @Nullable
+    String getArmorTexture(ItemStack stack, Entity entity, EquipmentSlot slot, String type) {
         int suffix1 = slot == EquipmentSlot.LEGS ? 2 : 1;
         return Constants.MOD_ID + ":textures/armor/" + this.armorName + '_' + suffix1 + ".png";
     }

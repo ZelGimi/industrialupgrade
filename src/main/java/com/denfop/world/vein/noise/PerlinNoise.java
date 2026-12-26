@@ -8,7 +8,8 @@ public class PerlinNoise {
     public PerlinNoise(long seed) {
         permutation = new int[512];
         Integer[] p = new Integer[256];
-        for (int i = 0; i < 256; i++) p[i] = i;
+        for (int i = 0; i < 256; i++)
+            p[i] = i;
 
         Random random = new Random(seed);
 
@@ -27,7 +28,6 @@ public class PerlinNoise {
     public PerlinNoise() {
         this(System.currentTimeMillis());
     }
-
 
     public double noise(double x, double y) {
         int X = (int) Math.floor(x) & 255;

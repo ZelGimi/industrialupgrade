@@ -24,7 +24,6 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 import java.io.IOException;
 
 public class BlockEntityImpSecurity extends BlockEntityMultiBlockElement implements ISecurity {
-
     public EnumTypeSecurity security;
     private Timer red_timer = new Timer(0, 2, 30);
     private Timer yellow_timer = new Timer(0, 5, 0);
@@ -93,10 +92,10 @@ public class BlockEntityImpSecurity extends BlockEntityMultiBlockElement impleme
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenWaterSecurity((ContainerMenuWaterSecurity) menu);
     }
-
 
     @Override
     public ContainerMenuWaterSecurity getGuiContainer(final Player var1) {
@@ -111,5 +110,4 @@ public class BlockEntityImpSecurity extends BlockEntityMultiBlockElement impleme
     public void setSecurity(final EnumTypeSecurity typeSecurity) {
         this.security = typeSecurity;
     }
-
 }

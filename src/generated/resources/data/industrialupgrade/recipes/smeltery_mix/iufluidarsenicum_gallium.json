@@ -1,0 +1,26 @@
+{
+  "type": "industrialupgrade:smeltery_mix",
+  "inputs": [
+    {
+      "type": "fluid",
+      "amount": 270,
+      "id": "industrialupgrade:iufluidarsenicum",
+      "toFluidRecipe": true
+    },
+    {
+      "type": "fluid",
+      "amount": 180,
+      "id": "industrialupgrade:iufluidgallium",
+      "toFluidRecipe": true
+    }
+  ],
+  "isFluidRecipe": true,
+  "outputs": [
+    {
+      "type": "fluid",
+      "amount": 90,
+      "id": "industrialupgrade:iufluidarsenicum_gallium",
+      "toFluidRecipe": true
+    }
+  ]
+}

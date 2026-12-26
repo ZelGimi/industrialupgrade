@@ -7,7 +7,6 @@ import net.minecraft.nbt.CompoundTag;
 import java.util.Objects;
 
 public class Channel {
-
     private final int channel;
     private TypeMode mode;
     private TypeChannel typeChannel;
@@ -141,5 +140,4 @@ public class Channel {
     public void setMode(final TypeMode mode) {
         this.mode = mode;
     }
-
 }

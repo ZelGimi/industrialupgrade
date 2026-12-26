@@ -5,7 +5,6 @@ import com.denfop.containermenu.slot.SlotInvSlot;
 import net.minecraft.world.entity.player.Player;
 
 public class ContainerMenuAutoSpawner extends ContainerMenuFullInv<BlockEntityAutoSpawner> {
-
     public ContainerMenuAutoSpawner(Player entityPlayer, BlockEntityAutoSpawner tileEntity1) {
         super(entityPlayer, tileEntity1, 177);
         if (tileEntity1.outputSlot != null) {
@@ -20,13 +19,8 @@ public class ContainerMenuAutoSpawner extends ContainerMenuFullInv<BlockEntityAu
             addSlotToContainer(new SlotInvSlot(tileEntity1.module_slot, i, 191, 18 + i * 18));
         }
 
-
         for (int i = 0; i < 4; i++) {
             addSlotToContainer(new SlotInvSlot(tileEntity1.module_upgrade, i, 191, 99 + i * 18));
         }
-
-
     }
-
-
 }

@@ -1,0 +1,35 @@
+{
+  "type": "industrialupgrade:orewashing",
+  "inputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "forge:crushed/tantalum",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "forge:purifiedcrushed/tantalum",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:itemdust/stone_dust",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:smalldust/chromium",
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "amount": 1000
+  }
+}

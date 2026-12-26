@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism.multimechanism.quad;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.blockentity.MultiBlockEntity;
@@ -15,17 +14,19 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityQuadElectricFurnace extends BlockEntityMultiMachine {
-
     private final SoilPollutionComponent pollutionSoil;
     private final AirPollutionComponent pollutionAir;
 
     public BlockEntityQuadElectricFurnace(BlockPos pos, BlockState state) {
         super(
                 EnumMultiMachine.QUAD_ELECTRIC_FURNACE.usagePerTick,
-                EnumMultiMachine.QUAD_ELECTRIC_FURNACE.lenghtOperation, BlockMoreMachineEntity.quad_furnace, pos, state
+                EnumMultiMachine.QUAD_ELECTRIC_FURNACE.lenghtOperation, BlockMoreMachineEntity.quad_furnace,
+                pos, state
         );
-        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("quad_electric_furnace_soil_pollution_amount", 0.025D)));
-        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("quad_electric_furnace_air_pollution_amount", 0.05D)));
+        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("quad_electric_furnace_soil_pollution_amount",
+                0.025D)));
+        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("quad_electric_furnace_air_pollution_amount",
+                0.05D)));
     }
 
     public MultiBlockEntity getTeBlock() {
@@ -52,6 +53,4 @@ public class BlockEntityQuadElectricFurnace extends BlockEntityMultiMachine {
     public String getInterruptSoundFile() {
         return null;
     }
-
-
 }

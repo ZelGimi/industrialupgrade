@@ -12,7 +12,6 @@ public class ItemBlockHumus extends ItemBlockCore<BlockHumus.Type> {
 
     public String getDescriptionId() {
         if (this.nameItem == null) {
-
             this.nameItem = "iu.humus_block.name";
         }
 

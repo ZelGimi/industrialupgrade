@@ -9,7 +9,6 @@ import com.denfop.containermenu.ContainerMenuNeutronSeparator;
 import net.minecraft.resources.ResourceLocation;
 
 public class ScreenNeutronSeparator<T extends ContainerMenuNeutronSeparator> extends ScreenMain<ContainerMenuNeutronSeparator> {
-
     public ScreenNeutronSeparator(ContainerMenuNeutronSeparator guiContainer) {
         super(guiContainer);
         this.addComponent(new ScreenWidget(this, 60, 55, EnumTypeComponent.QUANTUM_ENERGY_WEIGHT,
@@ -20,15 +19,13 @@ public class ScreenNeutronSeparator<T extends ContainerMenuNeutronSeparator> ext
                     @Override
                     public double getBar() {
                         return container.base.getProgress();
-                    }
-                })
+            }
+        })
         ));
     }
-
 
     @Override
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine.png");
     }
-
 }

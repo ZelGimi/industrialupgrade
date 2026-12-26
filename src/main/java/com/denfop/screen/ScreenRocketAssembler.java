@@ -10,7 +10,6 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.resources.ResourceLocation;
 
 public class ScreenRocketAssembler<T extends ContainerMenuRocketAssembler> extends ScreenMain<ContainerMenuRocketAssembler> {
-
     public ScreenRocketAssembler(ContainerMenuRocketAssembler guiContainer) {
         super(guiContainer, EnumTypeStyle.SPACE);
         this.imageWidth = 176;
@@ -24,16 +23,17 @@ public class ScreenRocketAssembler<T extends ContainerMenuRocketAssembler> exten
         ));
     }
 
-
     @Override
-    protected void drawGuiContainerBackgroundLayer(PoseStack poseStack, final float partialTicks, final int mouseX, final int mouseY) {
+    protected void drawGuiContainerBackgroundLayer(PoseStack poseStack, final float partialTicks, final int mouseX,
+            final int mouseY) {
         super.drawGuiContainerBackgroundLayer(poseStack, partialTicks, mouseX, mouseY);
         bindTexture(new ResourceLocation("industrialupgrade", "textures/gui/infobutton.png"));
         this.drawTexturedRect(poseStack, 3.0D, 3.0D, 10.0D, 10.0D, 0.0D, 0.0D);
     }
 
     @Override
-    protected void drawBackgroundAndTitle(PoseStack poseStack, final float partialTicks, final int mouseX, final int mouseY) {
+    protected void drawBackgroundAndTitle(PoseStack poseStack, final float partialTicks, final int mouseX,
+            final int mouseY) {
         this.bindTexture();
         this.drawTexturedModalRect(poseStack, this.guiLeft, this.guiTop, 0, 0, this.imageWidth, this.imageHeight);
     }
@@ -42,5 +42,4 @@ public class ScreenRocketAssembler<T extends ContainerMenuRocketAssembler> exten
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guirocket_assembler.png");
     }
-
 }

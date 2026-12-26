@@ -8,7 +8,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityPerCompressor extends BlockEntityBaseCompressor {
-
     public BlockEntityPerCompressor(BlockPos pos, BlockState state) {
         super(3, BlockGasReactorEntity.per_gas_compressor, pos, state);
     }
@@ -22,6 +21,4 @@ public class BlockEntityPerCompressor extends BlockEntityBaseCompressor {
     public BlockTileEntity getBlock() {
         return IUItem.gas_reactor.getBlock(getTeBlock());
     }
-
-
 }

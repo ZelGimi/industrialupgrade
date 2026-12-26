@@ -35,8 +35,7 @@ public class PrimalFluidIntegratorRenderer implements BlockEntityRenderer<BlockE
 
     @Override
     public void render(BlockEntityPrimalFluidIntegrator tile, float partialTicks, PoseStack poseStack,
-                       MultiBufferSource bufferSource, int packedLight, int packedOverlay) {
-
+            MultiBufferSource bufferSource, int packedLight, int packedOverlay) {
         renderTanks(tile, poseStack, bufferSource, packedLight, packedOverlay);
 
         ItemStack itemStack = tile.inputSlotA.get(0);
@@ -57,7 +56,8 @@ public class PrimalFluidIntegratorRenderer implements BlockEntityRenderer<BlockE
 
             poseStack.scale(0.9f, 0.9f, 0.9f);
 
-            itemRenderer.renderStatic(itemStack, net.minecraft.client.renderer.block.model.ItemTransforms.TransformType.GROUND,
+            itemRenderer.renderStatic(itemStack, net.minecraft.client.renderer.block.model.ItemTransforms.TransformType
+                    .GROUND,
                     packedLight, packedOverlay, poseStack, bufferSource, 0);
 
             poseStack.popPose();
@@ -67,8 +67,7 @@ public class PrimalFluidIntegratorRenderer implements BlockEntityRenderer<BlockE
         HitResult hitResult = Minecraft.getInstance().hitResult;
         if (hitResult instanceof BlockHitResult blockHit &&
                 (cameraPos.equals(blockHit.getBlockPos()) || cameraPos.above().equals(blockHit.getBlockPos()))) {
-
-            String text = (int) (tile.getProgress() * 100) + "%";
+            String text = (int)(tile.getProgress() * 100) + "%";
             poseStack.pushPose();
             poseStack.translate(0.5, 1.5, 0.5);
 
@@ -106,7 +105,8 @@ public class PrimalFluidIntegratorRenderer implements BlockEntityRenderer<BlockE
         rotation += 0.25f;
     }
 
-    private void renderTanks(BlockEntityPrimalFluidIntegrator tile, PoseStack poseStack, MultiBufferSource bufferSource, int packedLight, int packedOverlay) {
+    private void renderTanks(BlockEntityPrimalFluidIntegrator tile, PoseStack poseStack, MultiBufferSource bufferSource,
+            int packedLight, int packedOverlay) {
         if (!tile.fluidTank1.getFluid().isEmpty()) {
             poseStack.pushPose();
             final float scale = tile.fluidTank1.getFluidAmount() * 0.75F / tile.fluidTank1.getCapacity();
@@ -124,7 +124,8 @@ public class PrimalFluidIntegratorRenderer implements BlockEntityRenderer<BlockE
                     poseStack.translate(0.19 + 0.19, 0.3, +0.44 + 0.19);
                     break;
             }
-            RenderFluidBlock.renderFluid(tile.fluidTank1.getFluid(), bufferSource, tile.getLevel(), tile.getPos(), poseStack, scale, 0.62f);
+            RenderFluidBlock.renderFluid(tile.fluidTank1.getFluid(), bufferSource, tile.getLevel(), tile.getPos(),
+                    poseStack, scale, 0.62f);
             poseStack.popPose();
         }
         if (!tile.fluidTank2.getFluid().isEmpty()) {
@@ -144,7 +145,8 @@ public class PrimalFluidIntegratorRenderer implements BlockEntityRenderer<BlockE
                     poseStack.translate(+0.26 + 0.25, +0.15, -0.24 + 0.25);
                     break;
             }
-            RenderFluidBlock.renderFluid(tile.fluidTank2.getFluid(), bufferSource, tile.getLevel(), tile.getPos(), poseStack, scale, 0.49f);
+            RenderFluidBlock.renderFluid(tile.fluidTank2.getFluid(), bufferSource, tile.getLevel(), tile.getPos(),
+                    poseStack, scale, 0.49f);
             poseStack.popPose();
         }
     }
@@ -155,12 +157,12 @@ public class PrimalFluidIntegratorRenderer implements BlockEntityRenderer<BlockE
         poseStack.scale(-0.025F, -0.025F, 0.025F);
         Matrix4f matrix4f = poseStack.last().pose();
         float f1 = Minecraft.getInstance().options.getBackgroundOpacity(0.25F);
-        int j = (int) (f1 * 255.0F) << 24;
+        int j = (int)(f1 * 255.0F) << 24;
         Font font = contex.getFont();
-        float f2 = (float) (-font.width(text) / 2);
-        font.drawInBatch(text, f2, (float) 0, 553648127, false, matrix4f, buffer, false, j, packedLight);
+        float f2 = (float)(-font.width(text) / 2);
+        font.drawInBatch(text, f2,(float) 0, 553648127, false, matrix4f, buffer, false, j, packedLight);
         if (true) {
-            font.drawInBatch(text, f2, (float) 0, -1, false, matrix4f, buffer, false, 0, packedLight);
+            font.drawInBatch(text, f2,(float) 0, -1, false, matrix4f, buffer, false, 0, packedLight);
         }
         poseStack.popPose();
     }

@@ -7,17 +7,14 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 
 public class PacketStopSoundPlayer implements IPacket {
-
     public PacketStopSoundPlayer(EnumSound name, Player player) {
         final CustomPacketBuffer buffer = new CustomPacketBuffer();
         buffer.writeByte(this.getId());
         buffer.writeInt(name.ordinal());
-        IUCore.network.getServer().sendPacket(buffer, (ServerPlayer) player);
+        IUCore.network.getServer().sendPacket(buffer,(ServerPlayer) player);
     }
 
-
     public PacketStopSoundPlayer() {
-
     }
 
     @Override
@@ -34,5 +31,4 @@ public class PacketStopSoundPlayer implements IPacket {
     public EnumTypePacket getPacketType() {
         return EnumTypePacket.SERVER;
     }
-
 }

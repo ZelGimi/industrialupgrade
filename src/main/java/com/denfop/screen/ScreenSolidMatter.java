@@ -15,7 +15,6 @@ import java.util.List;
 
 @OnlyIn(Dist.CLIENT)
 public class ScreenSolidMatter<T extends ContainerMenuSolidMatter> extends ScreenIndustrialUpgrade<ContainerMenuSolidMatter> {
-
     public final ContainerMenuSolidMatter container;
 
     public ScreenSolidMatter(ContainerMenuSolidMatter container1) {
@@ -33,7 +32,7 @@ public class ScreenSolidMatter<T extends ContainerMenuSolidMatter> extends Scree
     protected void renderBg(PoseStack poseStack, float f, int x, int y) {
         super.renderBg(poseStack, f, x, y);
         bindTexture(getTexture());
-        int progress = (int) (54.0D * (this.container.base).getChargeLevel());
+        int progress = (int)(54.0D * (this.container.base).getChargeLevel());
         int xoffset = (this.width - this.imageWidth) / 2;
         int yoffset = (this.height - this.imageHeight) / 2;
         int index = 0;
@@ -73,8 +72,6 @@ public class ScreenSolidMatter<T extends ContainerMenuSolidMatter> extends Scree
                     6
             );
         }
-
-
     }
 
     public String getName() {
@@ -84,5 +81,4 @@ public class ScreenSolidMatter<T extends ContainerMenuSolidMatter> extends Scree
     public ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/GuiSolidMatter.png".toLowerCase());
     }
-
 }

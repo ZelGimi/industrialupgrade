@@ -1,6 +1,5 @@
 package com.denfop.integration.jei.recycler;
 
-
 import com.denfop.IUItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -11,7 +10,6 @@ import java.util.Collections;
 import java.util.List;
 
 public class RecyclerHandler {
-
     private static final List<RecyclerHandler> recipes = new ArrayList<>();
     private final List<ItemStack> inputs;
     private final ItemStack output;
@@ -91,8 +89,7 @@ public class RecyclerHandler {
         addRecipe(inputs, IUItem.scrap);
     }
 
-
-    public ItemStack getInput() { // Получатель входного предмета рецепта.
+    public ItemStack getInput() {
         if (inputs.isEmpty()) {
             return ItemStack.EMPTY;
         }
@@ -103,7 +100,7 @@ public class RecyclerHandler {
         return inputs;
     }
 
-    public ItemStack getOutput() { // Получатель выходного предмета рецепта.
+    public ItemStack getOutput() {
         return output.copy();
     }
 
@@ -115,5 +112,4 @@ public class RecyclerHandler {
         }
         return false;
     }
-
 }

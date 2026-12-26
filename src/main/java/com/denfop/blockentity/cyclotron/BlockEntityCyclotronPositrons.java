@@ -19,8 +19,6 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
 public class BlockEntityCyclotronPositrons extends BlockEntityMultiBlockElement implements IPositrons {
-
-
     private final ComponentBaseEnergy positrons;
 
     public BlockEntityCyclotronPositrons(BlockPos pos, BlockState state) {
@@ -40,7 +38,8 @@ public class BlockEntityCyclotronPositrons extends BlockEntityMultiBlockElement 
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenCyclotronPositrons((ContainerMenuPositrons) menu);
     }
 
@@ -54,10 +53,8 @@ public class BlockEntityCyclotronPositrons extends BlockEntityMultiBlockElement 
         return IUItem.cyclotron.getBlock(getTeBlock());
     }
 
-
     @Override
     public ComponentBaseEnergy getPositrons() {
         return positrons;
     }
-
 }

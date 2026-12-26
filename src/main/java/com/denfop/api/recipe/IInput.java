@@ -8,7 +8,6 @@ import net.minecraftforge.fluids.FluidStack;
 import java.util.List;
 
 public interface IInput {
-
     List<IInputItemStack> getInputs();
 
     CompoundTag writeNBT();

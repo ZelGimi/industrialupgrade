@@ -1,6 +1,5 @@
 package com.denfop.api.energy.networking;
 
-
 import com.denfop.api.energy.EventHandler;
 import com.denfop.api.energy.SunCoef;
 import com.denfop.api.energy.interfaces.EnergyNet;
@@ -18,13 +17,10 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-
 public class EnergyNetGlobal implements EnergyNet {
-
     public static EnergyNet instance;
     public static long tick = 0;
     public static EnergyTile EMPTY = new com.denfop.api.energy.EnergyTile() {
-
     };
     private static Map<ResourceKey<Level>, EnergyNetLocal> worldToEnergyNetMap;
 
@@ -59,14 +55,12 @@ public class EnergyNetGlobal implements EnergyNet {
         return worldToEnergyNetMap.getOrDefault(id, EnergyNetLocal.EMPTY);
     }
 
-
     public static void onTickEnd(final Level world) {
         final EnergyNetLocal energyNet = getForWorld(world);
         if (energyNet != EnergyNetLocal.EMPTY) {
             energyNet.onTickEnd();
         }
     }
-
 
     public static EnergyNetGlobal initialize() {
         new EventHandler();
@@ -81,7 +75,6 @@ public class EnergyNetGlobal implements EnergyNet {
             local.onUnload();
             worldToEnergyNetMap.remove(world.dimension());
         }
-
     }
 
     public EnergyTile getTileEntity(final Level world, final int x, final int y, final int z) {
@@ -100,7 +93,6 @@ public class EnergyNetGlobal implements EnergyNet {
         return EMPTY;
     }
 
-
     @Override
     public EnergyTile getTile(final Level world, final BlockPos blockPos) {
         final EnergyNetLocal local = getForWorld(world);
@@ -109,7 +101,6 @@ public class EnergyNetGlobal implements EnergyNet {
         }
         return EMPTY;
     }
-
 
     @Override
     public NodeStats getNodeStats(final EnergyTile te, Level level) {
@@ -120,21 +111,16 @@ public class EnergyNetGlobal implements EnergyNet {
         return local.getNodeStats(te);
     }
 
-
     public double getPowerFromTier(final int tier) {
-
-
         return tier < 14 ? 8.0D * Math.pow(4.0D, tier) : 9.223372036854776E18D;
-
     }
 
     public int getTierFromPower(final double power) {
         if (power <= 0.0) {
             return 0;
         }
-        return Math.min(14, (int) Math.ceil(Math.log(power / 8.0) / Math.log(4.0)));
+        return Math.min(14,(int) Math.ceil(Math.log(power / 8.0) / Math.log(4.0)));
     }
-
 
     @Override
     public SunCoef getSunCoefficient(final Level world) {
@@ -179,7 +165,6 @@ public class EnergyNetGlobal implements EnergyNet {
         } else {
             return null;
         }
-
     }
 
     @Override
@@ -200,5 +185,4 @@ public class EnergyNetGlobal implements EnergyNet {
         this.explosing = ModConfig.COMMON.enableExplosion.get();
         this.hasrestrictions = !ModConfig.COMMON.cableEasyMode.get();
     }
-
 }

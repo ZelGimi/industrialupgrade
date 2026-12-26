@@ -1,6 +1,7 @@
 package com.denfop.events.client;
 
 import com.denfop.mixin.access.LevelRendererAccessor;
+import com.denfop.render.rocketpad.RocketLaunchHigh;
 import com.denfop.screen.ScreenMain;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -27,8 +28,8 @@ import java.util.function.Function;
 
 @OnlyIn(Dist.CLIENT)
 public class GlobalRenderManager {
-
-    private static final Map<ResourceKey<Level>, Map<BlockPos, Function<RenderLevelStageEvent, Void>>> globalRenders =
+    private static final Map<ResourceKey<Level>, Map<BlockPos, Function<RenderLevelStageEvent, Void>>> globalRenders
+            =
             new ConcurrentHashMap<>();
 
     public static long tick = 0;
@@ -42,7 +43,6 @@ public class GlobalRenderManager {
             return;
         }
 
-        // Рендери мають існувати тільки на logical client.
         if (!world.isClientSide) {
             return;
         }
@@ -59,13 +59,14 @@ public class GlobalRenderManager {
 
         ResourceKey<Level> dimension = world.dimension();
 
-        globalRenders.computeIfPresent(dimension, (key, renders) -> {
+        globalRenders.computeIfPresent(dimension,(key, renders) -> {
             renders.remove(pos);
             return renders.isEmpty() ? null : renders;
         });
     }
 
     public static void clearAllRenders() {
+        RocketLaunchHigh.clear();
         globalRenders.clear();
         tick = 0;
     }
@@ -75,6 +76,7 @@ public class GlobalRenderManager {
             return;
         }
 
+        RocketLaunchHigh.clear(level);
         globalRenders.remove(level.dimension());
 
         if (globalRenders.isEmpty()) {
@@ -88,7 +90,7 @@ public class GlobalRenderManager {
             return;
         }
 
-       if (!level.isClientSide) {
+        if (!level.isClientSide) {
             return;
         }
 
@@ -122,6 +124,7 @@ public class GlobalRenderManager {
         }
 
         tick = gameTime;
+        RocketLaunchHigh.tick(Minecraft.getInstance().level);
 
         Screen guiScreen = Minecraft.getInstance().screen;
 
@@ -152,7 +155,7 @@ public class GlobalRenderManager {
 
         Map<BlockPos, Function<RenderLevelStageEvent, Void>> renders = globalRenders.get(mc.level.dimension());
 
-        if (renders == null || renders.isEmpty()) {
+        if ((renders == null || renders.isEmpty()) && !RocketLaunchHigh.hasFlights()) {
             return;
         }
 
@@ -166,9 +169,12 @@ public class GlobalRenderManager {
 
             RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
 
-            for (Function<RenderLevelStageEvent, Void> function : new ArrayList<>(renders.values())) {
-                if (function != null) {
-                    function.apply(event);
+            RocketLaunchHigh.render(event);
+            if (renders != null) {
+                for (Function<RenderLevelStageEvent, Void> function : new ArrayList<>(renders.values())) {
+                    if (function != null) {
+                        function.apply(event);
+                    }
                 }
             }
 
@@ -176,7 +182,6 @@ public class GlobalRenderManager {
                     .getRenderBuffers()
                     .bufferSource()
                     .endBatch();
-
         } catch (Exception e) {
             e.printStackTrace();
         } finally {

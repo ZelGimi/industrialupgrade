@@ -10,7 +10,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityImpCasing extends BlockEntityMultiBlockElement implements ICasing {
-
     public BlockEntityImpCasing(BlockPos pos, BlockState state) {
         super(BlocksGraphiteReactors.graphite_imp_casing, pos, state);
     }
@@ -29,5 +28,4 @@ public class BlockEntityImpCasing extends BlockEntityMultiBlockElement implement
     public int getBlockLevel() {
         return 2;
     }
-
 }

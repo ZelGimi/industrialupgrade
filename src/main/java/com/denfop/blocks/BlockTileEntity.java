@@ -6,6 +6,7 @@ import com.denfop.api.collision.IMultiCellCollisionProvider;
 import com.denfop.api.collision.MultiCellCollisionShapeHelper;
 import com.denfop.blockentity.base.BlockEntityBase;
 import com.denfop.blocks.blockitem.ItemBlockTileEntity;
+import com.denfop.blocks.mechanism.BlockCropEntity;
 import com.denfop.blocks.state.HarvestTool;
 import com.denfop.blocks.state.TypeProperty;
 import com.denfop.datagen.blocktags.BlockTagsProvider;
@@ -21,6 +22,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.ItemTags;
+import net.minecraftforge.common.ToolActions;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
@@ -67,10 +69,14 @@ import java.util.*;
 
 import static com.denfop.api.blockentity.MultiBlockEntity.CABLE;
 
-public class BlockTileEntity<T extends Enum<T> & MultiBlockEntity> extends Block implements EntityBlock, Wrenchable, IPlantable, IBlockTag {
+public class BlockTileEntity<T extends Enum<T> & MultiBlockEntity> extends Block implements EntityBlock, Wrenchable,
+        IPlantable, IBlockTag {
+    private static final VoxelShape CROP_SELECTION_SHAPE =
+            Shapes.box(0.2D, 0.0D, 0.2D, 0.8D, 0.85D, 0.8D);
 
     public static final Property<Direction> ALL_FACING_PROPERTY = DirectionProperty.create("facing", ModUtils.allFacings);
-    public static final Property<Direction> HORIZONTAL_FACING_PROPERTY = DirectionProperty.create("facing", ModUtils.horizontalFacings);
+    public static final Property<Direction> HORIZONTAL_FACING_PROPERTY = DirectionProperty.create("facing",
+            ModUtils.horizontalFacings);
     public static final Property<Direction> VERTICAL_FACING_PROPERTY = DirectionProperty.create("facing", ModUtils.verticalFacings);
     public static final Property<Direction> DOWN_FACING_PROPERTY = DirectionProperty.create("facing", ModUtils.downSideFacings);
     public static final BooleanProperty NORTH = BlockStateProperties.NORTH;
@@ -79,7 +85,8 @@ public class BlockTileEntity<T extends Enum<T> & MultiBlockEntity> extends Block
     public static final BooleanProperty WEST = BlockStateProperties.WEST;
     public static final BooleanProperty UP = BlockStateProperties.UP;
     public static final BooleanProperty DOWN = BlockStateProperties.DOWN;
-    public static final Map<Direction, BooleanProperty> PROPERTY_BY_DIRECTION = ImmutableMap.copyOf(Util.make(Maps.newEnumMap(Direction.class), (p_55164_) -> {
+    public static final Map<Direction, BooleanProperty> PROPERTY_BY_DIRECTION = ImmutableMap.copyOf(Util.make(Maps.newEnumMap(Direction
+            .class),(p_55164_) -> {
         p_55164_.put(Direction.NORTH, NORTH);
         p_55164_.put(Direction.EAST, EAST);
         p_55164_.put(Direction.SOUTH, SOUTH);
@@ -87,7 +94,8 @@ public class BlockTileEntity<T extends Enum<T> & MultiBlockEntity> extends Block
         p_55164_.put(Direction.UP, UP);
         p_55164_.put(Direction.DOWN, DOWN);
     }));
-    private static final BlockEntityTicker<BlockEntityBase> TICKER = (level, blockPos, blockState, tileEntityBlock) -> {
+    private static final BlockEntityTicker<BlockEntityBase> TICKER = (level, blockPos, blockState, tileEntityBlock)
+            -> {
         tileEntityBlock.tick();
     };
 
@@ -101,8 +109,8 @@ public class BlockTileEntity<T extends Enum<T> & MultiBlockEntity> extends Block
     String descriptionId;
 
     public BlockTileEntity(BlockBehaviour.Properties properties, T value,
-                           ResourceLocation identifier,
-                           TileBlockCreator.InfoAboutTile<T> teInfo) {
+            ResourceLocation identifier,
+            TileBlockCreator.InfoAboutTile<T> teInfo) {
         super(properties);
         this.value = value;
         this.teInfo = teInfo;
@@ -126,14 +134,15 @@ public class BlockTileEntity<T extends Enum<T> & MultiBlockEntity> extends Block
         BlockTagsProvider.list.add(this);
     }
 
-    public static <T extends Enum<T> & MultiBlockEntity> BlockTileEntity<T> create(
+    public static<T extends Enum<T> & MultiBlockEntity> BlockTileEntity<T> create(
             T value,
             ResourceLocation identifier,
             TileBlockCreator.InfoAboutTile<T> infoAboutTile
     ) {
         currentTypeProperty = new TypeProperty(identifier, value);
         preValue = value;
-        Properties prop = Properties.of(value.getMaterial()).strength(value.getHardness()).isRedstoneConductor((p_61036_, p_61037_, p_61038_) -> {
+        Properties prop = Properties.of(value.getMaterial()).strength(value.getHardness()).isRedstoneConductor((p_61036_,
+                p_61037_, p_61038_) -> {
             BlockEntityBase te = getTe(p_61037_, p_61038_);
             return te != null && te.canConnectRedstone();
         }).noOcclusion().sound(value.getMaterial() == Material.WOOL ? SoundType.WOOL : SoundType.STONE);
@@ -216,16 +225,15 @@ public class BlockTileEntity<T extends Enum<T> & MultiBlockEntity> extends Block
     }
 
     public void entityInside(@NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos, @NotNull Entity entity) {
-
-
         BlockEntity blockEntity = level.getBlockEntity(pos);
         if (blockEntity instanceof BlockEntityBase te) {
             te.onEntityCollision(entity);
         }
+    }
+    public TypeProperty typeProperty = this.getTypeProperty();
 
-    }    public TypeProperty typeProperty = this.getTypeProperty();
-
-    public void setPlacedBy(@NotNull Level level, @NotNull BlockPos blockPos, @NotNull BlockState blockState, LivingEntity livingEntity, @NotNull ItemStack itemStack) {
+    public void setPlacedBy(@NotNull Level level, @NotNull BlockPos blockPos, @NotNull BlockState blockState,
+            LivingEntity livingEntity, @NotNull ItemStack itemStack) {
         BlockEntityBase blockEntityBase = getTe(level, blockPos);
         if (blockEntityBase != null) {
             blockEntityBase.onPlaced(itemStack, livingEntity, blockEntityBase.getFacing());
@@ -251,7 +259,11 @@ public class BlockTileEntity<T extends Enum<T> & MultiBlockEntity> extends Block
     }
 
     @Override
-    public @NotNull VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext collisionContext) {
+    public @NotNull
+    VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext collisionContext) {
+        if (BlockCropEntity.crop.equals(this.value)) {
+            return CROP_SELECTION_SHAPE;
+        }
         BlockEntityBase te = getTe(world, pos);
         if (te != null) {
             if (useMultiCellCollision(world, pos)) {
@@ -259,11 +271,7 @@ public class BlockTileEntity<T extends Enum<T> & MultiBlockEntity> extends Block
                 return local.isEmpty() ? Shapes.empty() : local;
             }
 
-            VoxelShape shape = Shapes.empty();
-            for (AABB box : te.getAabbs(false)) {
-                shape = Shapes.or(shape, Shapes.create(box));
-            }
-            return shape.optimize();
+            return te.getShape();
         }
         return super.getShape(state, world, pos, collisionContext);
     }
@@ -283,6 +291,9 @@ public class BlockTileEntity<T extends Enum<T> & MultiBlockEntity> extends Block
 
     @Override
     public VoxelShape getInteractionShape(BlockState state, BlockGetter world, BlockPos pos) {
+        if (BlockCropEntity.crop.equals(this.value)) {
+            return CROP_SELECTION_SHAPE;
+        }
         BlockEntityBase te = getTe(world, pos);
         if (te != null) {
             if (useMultiCellCollision(world, pos)) {
@@ -290,11 +301,7 @@ public class BlockTileEntity<T extends Enum<T> & MultiBlockEntity> extends Block
                 return local.isEmpty() ? Shapes.empty() : local;
             }
 
-            VoxelShape shape = Shapes.empty();
-            for (AABB box : te.getAabbs(false)) {
-                shape = Shapes.or(shape, Shapes.create(box));
-            }
-            return shape.optimize();
+            return te.getShape();
         }
         return super.getInteractionShape(state, world, pos);
     }
@@ -308,22 +315,18 @@ public class BlockTileEntity<T extends Enum<T> & MultiBlockEntity> extends Block
         BlockEntityBase te = getTe(world, pos);
         if (te != null) {
             if (useMultiCellCollision(world, pos)) {
-                VoxelShape local = MultiCellCollisionShapeHelper.buildClippedShapeForCell(te, pos, pos, true);
+                VoxelShape local = MultiCellCollisionShapeHelper.buildClippedShapeForCell(te, pos, pos, false);
                 return local.isEmpty() ? Shapes.empty() : local;
             }
 
-            VoxelShape shape = Shapes.empty();
-            for (AABB box : te.getAabbs(true)) {
-                shape = Shapes.or(shape, Shapes.create(box));
-            }
-            return shape.optimize();
+            return te.getShape();
         }
-
         return super.getCollisionShape(state, world, pos, context);
     }
 
     @Override
-    public @NotNull VoxelShape getOcclusionShape(@NotNull BlockState state, @NotNull BlockGetter world, @NotNull BlockPos pos) {
+    public @NotNull
+    VoxelShape getOcclusionShape(@NotNull BlockState state, @NotNull BlockGetter world, @NotNull BlockPos pos) {
         return Shapes.empty();
     }
 
@@ -333,19 +336,16 @@ public class BlockTileEntity<T extends Enum<T> & MultiBlockEntity> extends Block
     }
 
     @Override
-    public @NotNull VoxelShape getBlockSupportShape(BlockState state, BlockGetter world, BlockPos pos) {
+    public @NotNull
+    VoxelShape getBlockSupportShape(BlockState state, BlockGetter world, BlockPos pos) {
         BlockEntityBase te = getTe(world, pos);
         if (te != null) {
             if (useMultiCellCollision(world, pos)) {
-                VoxelShape local = MultiCellCollisionShapeHelper.buildClippedShapeForCell(te, pos, pos, true);
+                VoxelShape local = MultiCellCollisionShapeHelper.buildClippedShapeForCell(te, pos, pos, false);
                 return local.isEmpty() ? Shapes.empty() : local;
             }
 
-            VoxelShape shape = Shapes.empty();
-            for (AABB box : te.getAabbs(true)) {
-                shape = Shapes.or(shape, Shapes.create(box));
-            }
-            return shape.optimize();
+            return te.getShape();
         }
         return super.getBlockSupportShape(state, world, pos);
     }
@@ -370,8 +370,6 @@ public class BlockTileEntity<T extends Enum<T> & MultiBlockEntity> extends Block
         p_49915_.add(this.getTypeProperty());
         if (preValue.getMaterial() == CABLE)
             PROPERTY_BY_DIRECTION.values().forEach(p_49915_::add);
-
-
     }
 
     @Override
@@ -400,7 +398,8 @@ public class BlockTileEntity<T extends Enum<T> & MultiBlockEntity> extends Block
     }
 
     @Override
-    public List<ItemStack> getWrenchDrops(Level var1, BlockPos var2, BlockState var3, BlockEntity te, Player player, int fortune) {
+    public List<ItemStack> getWrenchDrops(Level var1, BlockPos var2, BlockState var3, BlockEntity te, Player player,
+            int fortune) {
         final List<ItemStack> list = ((BlockEntityBase) te).getWrenchDrops(
                 player,
                 fortune
@@ -420,23 +419,22 @@ public class BlockTileEntity<T extends Enum<T> & MultiBlockEntity> extends Block
     @Override
     public BlockEntity newBlockEntity(BlockPos blockPos, BlockState blockState) {
         try {
-            return Objects.requireNonNull(this.value.getTeClass()).getConstructor(BlockPos.class, BlockState.class).newInstance(blockPos, blockState);
+            return Objects.requireNonNull(this.value.getTeClass()).getConstructor(BlockPos.class, BlockState.class).newInstance(blockPos,
+                    blockState);
         } catch (InstantiationException | IllegalAccessException | InvocationTargetException |
-                 NoSuchMethodException e) {
+                NoSuchMethodException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     public void destroy(LevelAccessor p_49860_, BlockPos p_49861_, BlockState p_49862_) {
-
     }
 
     @Override
     public void playerWillDestroy(Level p_176208_1_, BlockPos p_176208_2_, BlockState p_176208_3_, Player p_176208_4_) {
         this.spawnDestroyParticles(p_176208_1_, p_176208_4_, p_176208_2_, p_176208_3_);
-        p_176208_1_.playSound(p_176208_4_, p_176208_2_, this.soundType.getBreakSound(), SoundSource.BLOCKS, this.soundType.getVolume() * 0.5F, this.soundType.getPitch() * 0.75F);
-
+        p_176208_1_.playSound(p_176208_4_, p_176208_2_, this.soundType.getBreakSound(), SoundSource.BLOCKS,
+                this.soundType.getVolume() * 0.5F, this.soundType.getPitch() * 0.75F);
     }
 
     @Override
@@ -454,12 +452,11 @@ public class BlockTileEntity<T extends Enum<T> & MultiBlockEntity> extends Block
     }
 
     @Override
-    public void playerDestroy(Level p_49827_, Player p_49828_, BlockPos p_49829_, BlockState p_49830_, @Nullable BlockEntity p_49831_, ItemStack p_49832_) {
+    public void playerDestroy(Level p_49827_, Player p_49828_, BlockPos p_49829_, BlockState p_49830_, @Nullable BlockEntity p_49831_,
+            ItemStack p_49832_) {
         super.playerDestroy(p_49827_, p_49828_, p_49829_, p_49830_, p_49831_, p_49832_);
         BlockEntityBase te = (BlockEntityBase) p_49831_;
         if (te != null) {
-
-
             List<ItemStack> ret = new ArrayList<>();
             boolean wasWrench = false;
             if (p_49828_ instanceof Player) {
@@ -479,7 +476,8 @@ public class BlockTileEntity<T extends Enum<T> & MultiBlockEntity> extends Block
         }
     }
 
-    public boolean onDestroyedByPlayer(BlockState state, Level world, BlockPos pos, Player player, boolean willHarvest, FluidState fluid) {
+    public boolean onDestroyedByPlayer(BlockState state, Level world, BlockPos pos, Player player, boolean willHarvest,
+            FluidState fluid) {
         BlockEntityBase te = getTe(world, pos);
         if (te != null) {
             if (!te.onRemovedByPlayer(player, willHarvest)) {
@@ -494,7 +492,8 @@ public class BlockTileEntity<T extends Enum<T> & MultiBlockEntity> extends Block
         return new ItemStack(this.item, 1);
     }
 
-    public void neighborChanged(@NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos, @NotNull Block block, @NotNull BlockPos neighbor, boolean p_60514_) {
+    public void neighborChanged(@NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos, @NotNull Block block,
+            @NotNull BlockPos neighbor, boolean p_60514_) {
         this.onNeighborChange(state, level, pos, neighbor);
     }
 
@@ -503,10 +502,10 @@ public class BlockTileEntity<T extends Enum<T> & MultiBlockEntity> extends Block
         if (blockEntity instanceof BlockEntityBase te) {
             te.onNeighborChange(level.getBlockState(neighbor), neighbor);
         }
-
     }
 
-    public <E extends BlockEntity> BlockEntityTicker<E> getTicker(@NotNull Level level, @NotNull BlockState blockState, @NotNull BlockEntityType<E> blockEntityType) {
+    public<E extends BlockEntity> BlockEntityTicker<E> getTicker(@NotNull Level level, @NotNull BlockState blockState,
+            @NotNull BlockEntityType<E> blockEntityType) {
         return (BlockEntityTicker<E>) TICKER;
     }
 
@@ -538,14 +537,16 @@ public class BlockTileEntity<T extends Enum<T> & MultiBlockEntity> extends Block
 
             return direction2;
         } else {
-            return direction != null && set.contains(direction.getOpposite()) ? direction.getOpposite() : (Direction) this.value.getSupportedFacings().iterator().next();
+            return direction != null && set.contains(direction.getOpposite()) ? direction.getOpposite() : (Direction) this
+                    .value.getSupportedFacings().iterator().next();
         }
     }
 
     public BlockState getStateForPlacement(@NotNull BlockPlaceContext blockPlaceContext) {
         BlockState blockState = super.getStateForPlacement(blockPlaceContext);
         if (facingProperty != null)
-            blockState = blockState.setValue(facingProperty, this.getPlacementFacing(blockPlaceContext.getPlayer(), blockPlaceContext.getNearestLookingDirection()));
+            blockState = blockState.setValue(facingProperty, this.getPlacementFacing(blockPlaceContext.getPlayer(),
+                    blockPlaceContext.getNearestLookingDirection()));
         blockState = blockState.setValue(typeProperty, typeProperty.getState(value));
         if (value.getMaterial() == CABLE) {
             blockState = blockState.setValue(NORTH, Boolean.valueOf(false))
@@ -563,18 +564,24 @@ public class BlockTileEntity<T extends Enum<T> & MultiBlockEntity> extends Block
         return stack.getItem() instanceof ItemToolWrench || stack.getItem() instanceof ItemGraviTool;
     }
 
-    public @NotNull InteractionResult use(@NotNull BlockState blockState, @NotNull Level level, @NotNull BlockPos blockPos, Player player, @NotNull InteractionHand interactionHand, @NotNull BlockHitResult blockHitResult) {
+    public @NotNull
+    InteractionResult use(@NotNull BlockState blockState, @NotNull Level level, @NotNull BlockPos blockPos,
+            Player player, @NotNull InteractionHand interactionHand, @NotNull BlockHitResult blockHitResult) {
         if (player.isSecondaryUseActive()) {
             BlockEntityBase te = getTe(level, blockPos);
-            return te == null || isWrench(player, interactionHand) ? InteractionResult.PASS : getResult(te.onSneakingActivated(player, interactionHand, blockHitResult.getDirection(), blockHitResult.getLocation()));
+            return te == null || isWrench(player, interactionHand) ? InteractionResult.PASS : getResult(te.onSneakingActivated(player,
+                    interactionHand, blockHitResult.getDirection(), blockHitResult.getLocation()));
         } else {
             BlockEntityBase te = getTe(level, blockPos);
-            return te == null || isWrench(player, interactionHand) ? InteractionResult.PASS : te.getCooldownTracker().getTick() == 0 ? getResult(te.onActivated(player, interactionHand, blockHitResult.getDirection(), blockHitResult.getLocation())) : InteractionResult.PASS;
+            return te == null || isWrench(player, interactionHand) ? InteractionResult.PASS : te.getCooldownTracker().getTick() == 0
+                    ? getResult(te.onActivated(player, interactionHand, blockHitResult.getDirection(), blockHitResult.getLocation()))
+                    : InteractionResult.PASS;
         }
     }
 
     @Override
-    public ItemStack getCloneItemStack(BlockState state, HitResult target, BlockGetter level, BlockPos pos, Player player) {
+    public ItemStack getCloneItemStack(BlockState state, HitResult target, BlockGetter level, BlockPos pos,
+            Player player) {
         BlockEntityBase te = getTe(level, pos);
 
         return te == null ? ModUtils.emptyStack : te.getPickBlock(player, target);
@@ -589,7 +596,8 @@ public class BlockTileEntity<T extends Enum<T> & MultiBlockEntity> extends Block
         }
         ;
         if (blockEntity == null)
-            return this.getDrops(p_60538_.getLevel(), new BlockPos(p_60538_.getParameter(LootContextParams.ORIGIN)), p_60537_, p_60538_.getParameter(LootContextParams.THIS_ENTITY));
+            return this.getDrops(p_60538_.getLevel(), new BlockPos(p_60538_.getParameter(LootContextParams.ORIGIN)),
+                    p_60537_, p_60538_.getParameter(LootContextParams.THIS_ENTITY));
 
         Entity entity = null;
         try {
@@ -598,7 +606,6 @@ public class BlockTileEntity<T extends Enum<T> & MultiBlockEntity> extends Block
         }
         ;
         return this.getDrops(p_60538_.getLevel(), blockEntity.getBlockPos(), p_60537_, entity);
-
     }
 
     @Override
@@ -616,19 +623,31 @@ public class BlockTileEntity<T extends Enum<T> & MultiBlockEntity> extends Block
                     case Axe:
                         ItemStack stack = player.getMainHandItem();
                         if (!stack.isEmpty()) {
-                            return stack.is(ItemTags.create(new ResourceLocation("forge", "tools/axes"))) && ret;
+                            return (stack.canPerformAction(ToolActions.AXE_DIG)
+                                    || stack.is(ItemTags.create(new ResourceLocation("minecraft", "axes")))
+                                    || stack.is(ItemTags.create(new ResourceLocation("forge", "tools/axes")))
+                                    || (state.is(net.minecraft.tags.BlockTags.MINEABLE_WITH_AXE)
+                                    && stack.isCorrectToolForDrops(state))) && ret;
                         }
                         break;
                     case Pickaxe:
                         stack = player.getMainHandItem();
                         if (!stack.isEmpty()) {
-                            return stack.is(ItemTags.create(new ResourceLocation("forge", "tools/pickaxes"))) && ret;
+                            return (stack.canPerformAction(ToolActions.PICKAXE_DIG)
+                                    || stack.is(ItemTags.create(new ResourceLocation("minecraft", "pickaxes")))
+                                    || stack.is(ItemTags.create(new ResourceLocation("forge", "tools/pickaxes")))
+                                    || (state.is(net.minecraft.tags.BlockTags.MINEABLE_WITH_PICKAXE)
+                                    && stack.isCorrectToolForDrops(state))) && ret;
                         }
                         break;
                     case Shovel:
                         stack = player.getMainHandItem();
                         if (!stack.isEmpty()) {
-                            return stack.is(ItemTags.create(new ResourceLocation("forge", "tools/shovels"))) && ret;
+                            return (stack.canPerformAction(ToolActions.SHOVEL_DIG)
+                                    || stack.is(ItemTags.create(new ResourceLocation("minecraft", "shovels")))
+                                    || stack.is(ItemTags.create(new ResourceLocation("forge", "tools/shovels")))
+                                    || (state.is(net.minecraft.tags.BlockTags.MINEABLE_WITH_SHOVEL)
+                                    && stack.isCorrectToolForDrops(state))) && ret;
                         }
                         break;
                     case Wrench:
@@ -665,7 +684,8 @@ public class BlockTileEntity<T extends Enum<T> & MultiBlockEntity> extends Block
         return ret;
     }
 
-    public void onRemove(BlockState blockState, @NotNull Level level, @NotNull BlockPos blockPos, BlockState blockState2, boolean b) {
+    public void onRemove(BlockState blockState, @NotNull Level level, @NotNull BlockPos blockPos, BlockState blockState2,
+            boolean b) {
         BlockEntityBase te = getTe(level, blockPos);
         if (te != null && blockState2.getBlock() != blockState.getBlock()) {
             te.onBlockBreak(false);
@@ -708,8 +728,4 @@ public class BlockTileEntity<T extends Enum<T> & MultiBlockEntity> extends Block
     public Pair<String, Integer> getHarvestLevel() {
         return new Pair<>(value.getHarvestTool().toolClass, 1);
     }
-
-
-
-
 }

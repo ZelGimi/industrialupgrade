@@ -5,11 +5,9 @@ import com.denfop.containermenu.slot.SlotInvSlot;
 import net.minecraft.world.entity.player.Player;
 
 public class ContainerMenuQuantumQuarry extends ContainerMenuFullInv<BlockEntityBaseQuantumQuarry> {
-
     public ContainerMenuQuantumQuarry(Player entityPlayer, BlockEntityBaseQuantumQuarry tileEntity1) {
         this(entityPlayer, tileEntity1, 166 + 60);
         if (tileEntity1.outputSlot != null) {
-
             for (int j = 0; j < 7; ++j) {
                 for (int i = 0; i < 7; ++i) {
                     addSlotToContainer(new SlotInvSlot(tileEntity1.outputSlot,
@@ -36,6 +34,4 @@ public class ContainerMenuQuantumQuarry extends ContainerMenuFullInv<BlockEntity
     public ContainerMenuQuantumQuarry(Player entityPlayer, BlockEntityBaseQuantumQuarry tileEntity1, int height) {
         super(entityPlayer, tileEntity1, height);
     }
-
-
 }

@@ -13,7 +13,6 @@ import java.util.List;
 public class EnergyNetDelegateDual extends EnergyNetDelegate implements Dual {
     List<Source> systemTicks = new LinkedList<>();
 
-
     public EnergyNetDelegateDual(ComponentBaseEnergy baseEnergy) {
         super(baseEnergy);
     }
@@ -25,7 +24,6 @@ public class EnergyNetDelegateDual extends EnergyNetDelegate implements Dual {
     public boolean emitsTo(Acceptor receiver, Direction dir) {
         return this.sourceDirections.contains(dir);
     }
-
 
     public double canProvideEnergy() {
         return !this.sendingSidabled && !this.sourceDirections.isEmpty()
@@ -49,7 +47,10 @@ public class EnergyNetDelegateDual extends EnergyNetDelegate implements Dual {
 
     @Override
     public void receivedEnergy(final double var2) {
-        this.buffer.storage = this.buffer.storage + var2;
+        if (baseEnergy != null)
+            baseEnergy.addEnergy(var2);
+        else
+            this.buffer.storage = this.buffer.storage + var2;
     }
 
     @Override
@@ -84,8 +85,10 @@ public class EnergyNetDelegateDual extends EnergyNetDelegate implements Dual {
 
     public void extractEnergy(double amount) {
         assert amount <= this.buffer.storage;
-
-        this.buffer.storage -= amount;
+        if (baseEnergy != null)
+            baseEnergy.useEnergy(amount);
+        else
+            this.buffer.storage -= amount;
     }
 
     @Override
@@ -132,6 +135,4 @@ public class EnergyNetDelegateDual extends EnergyNetDelegate implements Dual {
     public List<Source> getEnergyTickList() {
         return systemTicks;
     }
-
-
 }

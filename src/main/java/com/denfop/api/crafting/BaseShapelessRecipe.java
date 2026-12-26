@@ -28,7 +28,6 @@ import java.util.Iterator;
 import java.util.List;
 
 public class BaseShapelessRecipe extends ShapelessRecipe {
-
     final NonNullList<Ingredient> listIngridient;
     private final ItemStack output;
     private final List<IInputItemStack> recipeInputList;
@@ -43,12 +42,9 @@ public class BaseShapelessRecipe extends ShapelessRecipe {
         this.recipeInputList = recipeInputList;
         this.listIngridient = NonNullList.create();
 
-
         for (IInputItemStack input : this.recipeInputList) {
             this.listIngridient.add(new IngredientInput(input).getInput());
-
         }
-
     }
 
     public BaseShapelessRecipe(ItemStack output, List<IInputItemStack> recipeInputList) {
@@ -57,10 +53,8 @@ public class BaseShapelessRecipe extends ShapelessRecipe {
         this.recipeInputList = recipeInputList;
         listIngridient = NonNullList.create();
 
-
         for (IInputItemStack input : this.recipeInputList) {
             listIngridient.add(new IngredientInput(input).getInput());
-
         }
 
         this.id = Recipes.registerRecipe(this);
@@ -70,7 +64,6 @@ public class BaseShapelessRecipe extends ShapelessRecipe {
         try {
             String group = (String) DecoderHandler.decode(customPacketBuffer);
             ItemStack output = (ItemStack) DecoderHandler.decode(customPacketBuffer);
-
 
             List<IInputItemStack> recipeInputList = new ArrayList<>();
             int size = customPacketBuffer.readInt();
@@ -92,7 +85,6 @@ public class BaseShapelessRecipe extends ShapelessRecipe {
     }
 
     public ItemStack matches(final CraftingContainer inv) {
-
         for (int i = 0; i < recipeInputList.size(); i++) {
             IInputItemStack input = this.recipeInputList.get(i);
             if (input instanceof InputOreDict && input.hasTag() && input.getInputs().isEmpty())
@@ -163,11 +155,9 @@ public class BaseShapelessRecipe extends ShapelessRecipe {
 
     @Override
     public NonNullList<Ingredient> getIngredients() {
-
         NonNullList<Ingredient> ingredients = NonNullList.create();
         for (IInputItemStack input : recipeInputList) {
             ingredients.add(input.hasTag() ? Ingredient.of(input.getTag()) : Ingredient.of(input.getInputs().get(0)));
-
         }
         return ingredients;
     }

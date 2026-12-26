@@ -31,7 +31,6 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class BlockEntityBaseVending extends BlockEntityInventory implements IType {
-
     public final EnumTypeStyle style;
     public final Inventory inventoryInventoryInput;
     public final InventoryOutput output;
@@ -77,7 +76,6 @@ public class BlockEntityBaseVending extends BlockEntityInventory implements ITyp
         timer += 5;
         return super.onActivated(player, hand, side, vec3);
     }
-
 
     public void updateItems() {
         mapValues.clear();
@@ -127,17 +125,16 @@ public class BlockEntityBaseVending extends BlockEntityInventory implements ITyp
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
-        return new ScreenVending((ContainerMenuVending) menu, this.getComponentPrivate().getPlayers().contains(var1.getName().getString()));
-
-
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
+        return new ScreenVending((ContainerMenuVending) menu, this.getComponentPrivate().getPlayers().contains(var1.getName()
+                .getString()));
     }
 
     @Override
     public ContainerMenuVending getGuiContainer(final Player var1) {
         return new ContainerMenuVending(this, var1, this.getComponentPrivate().getPlayers().contains(var1.getName().getString()));
     }
-
 
     @Override
     public void updateEntityServer() {
@@ -191,9 +188,7 @@ public class BlockEntityBaseVending extends BlockEntityInventory implements ITyp
                     }
                 }
 
-
                 int maxByOutput = totalFreeSpace / privateStack.getCount();
-
 
                 final double countCan1 = Math.min(maxByOutput, countCan);
                 if (countCan1 == 0) {
@@ -205,28 +200,20 @@ public class BlockEntityBaseVending extends BlockEntityInventory implements ITyp
                     }
                     if (stack1.is(privateSell.getItem())) {
                         double shrink = Math.min(countCan, 1D * stack1.getCount() / privateSell.getCount());
-                        stack1.shrink((int) (shrink * privateSell.getCount()));
+                        stack1.shrink((int)(shrink * privateSell.getCount()));
                         countCan -= shrink;
                     }
                 }
                 stack.shrink((int) countCan1 * privateStack.getCount());
-                this.output.add(ModUtils.setSize(privateStack, (int) countCan1 * privateStack.getCount()));
-                this.inventorySell.add(ModUtils.setSize(privateSell, (int) countCan1 * privateSell.getCount()));
+                this.output.add(ModUtils.setSize(privateStack,(int) countCan1 * privateStack.getCount()));
+                this.inventorySell.add(ModUtils.setSize(privateSell,(int) countCan1 * privateSell.getCount()));
                 this.updateItems();
             }
         }
-
-
     }
-
 
     @Override
     public EnumTypeStyle getStyle() {
         return style;
     }
-
 }
-
-
-
-

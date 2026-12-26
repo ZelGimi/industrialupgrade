@@ -7,7 +7,6 @@ import com.denfop.items.ItemWaterRotor;
 import net.minecraft.world.item.ItemStack;
 
 public class InventoryRotorWater extends Inventory implements ITypeSlot {
-
     private final InventoryWaterUpgrade slotUpgrade;
 
     public InventoryRotorWater(InventoryWaterUpgrade slotUpgrade) {
@@ -42,5 +41,4 @@ public class InventoryRotorWater extends Inventory implements ITypeSlot {
         }
         return content;
     }
-
 }

@@ -11,7 +11,6 @@ import java.io.IOException;
 import java.util.UUID;
 
 public class PacketSendResourceToEarth implements IPacket {
-
     public PacketSendResourceToEarth() {
     }
 
@@ -58,7 +57,4 @@ public class PacketSendResourceToEarth implements IPacket {
     public EnumTypePacket getPacketType() {
         return EnumTypePacket.CLIENT;
     }
-
-
 }
-

@@ -5,7 +5,6 @@ import com.denfop.containermenu.slot.SlotInvSlot;
 import net.minecraft.world.entity.player.Player;
 
 public class ContainerMenuSmelteryCasting extends ContainerMenuFullInv<BlockEntitySmelteryCasting> {
-
     public ContainerMenuSmelteryCasting(
             BlockEntitySmelteryCasting tileEntityGeothermalExchanger,
             Player var1
@@ -14,5 +13,4 @@ public class ContainerMenuSmelteryCasting extends ContainerMenuFullInv<BlockEnti
         this.addSlotToContainer(new SlotInvSlot(tileEntityGeothermalExchanger.getOutputSlot(), 0, 107, 35));
         this.addSlotToContainer(new SlotInvSlot(tileEntityGeothermalExchanger.getInputSlotB(), 0, 28, 35));
     }
-
 }

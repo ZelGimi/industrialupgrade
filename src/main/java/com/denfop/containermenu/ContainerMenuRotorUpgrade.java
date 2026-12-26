@@ -5,7 +5,6 @@ import com.denfop.containermenu.slot.SlotInvSlot;
 import net.minecraft.world.entity.player.Player;
 
 public class ContainerMenuRotorUpgrade extends ContainerMenuFullInv<BlockEntityRotorModifier> {
-
     public ContainerMenuRotorUpgrade(BlockEntityRotorModifier tileEntityRotorModifier, Player entityPlayer) {
         super(entityPlayer, tileEntityRotorModifier);
         addSlotToContainer(new SlotInvSlot(tileEntityRotorModifier.slot,
@@ -24,6 +23,4 @@ public class ContainerMenuRotorUpgrade extends ContainerMenuFullInv<BlockEntityR
                 0, 80, 36
         ));
     }
-
-
 }

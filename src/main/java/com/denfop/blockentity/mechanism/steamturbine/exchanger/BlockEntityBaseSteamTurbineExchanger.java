@@ -21,7 +21,6 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
 public class BlockEntityBaseSteamTurbineExchanger extends BlockEntityMultiBlockElement implements IExchanger {
-
     private final int levelBlock;
     private final Inventory slot;
     public double percent = 1;
@@ -31,7 +30,6 @@ public class BlockEntityBaseSteamTurbineExchanger extends BlockEntityMultiBlockE
         super(block, pos, state);
         this.levelBlock = levelBlock;
         this.slot = new Inventory(this, Inventory.TypeItemSlot.INPUT, 1) {
-
             @Override
             public EnumTypeSlot getTypeSlot() {
                 return EnumTypeSlot.EXCHANGE;
@@ -39,7 +37,8 @@ public class BlockEntityBaseSteamTurbineExchanger extends BlockEntityMultiBlockE
 
             @Override
             public boolean canPlaceItem(final int index, final ItemStack stack) {
-                return stack.getItem() instanceof IExchangerItem && ((IExchangerItem) stack.getItem()).getLevelExchanger() <= ((IController) getMain()).getBlockLevel();
+                return stack.getItem() instanceof IExchangerItem && ((IExchangerItem) stack.getItem()).getLevelExchanger() <= ((IController) getMain())
+                        .getBlockLevel();
             }
 
             @Override
@@ -49,7 +48,8 @@ public class BlockEntityBaseSteamTurbineExchanger extends BlockEntityMultiBlockE
                     if (content.isEmpty()) {
                         ((BlockEntityBaseSteamTurbineExchanger) this.base).percent = 0;
                     } else {
-                        ((BlockEntityBaseSteamTurbineExchanger) this.base).percent = ((IExchangerItem) content.getItem()).getPercent();
+                        ((BlockEntityBaseSteamTurbineExchanger) this.base).percent = ((IExchangerItem) content.getItem())
+                                .getPercent();
                         item = (IExchangerItem) content.getItem();
                     }
                 }
@@ -87,7 +87,8 @@ public class BlockEntityBaseSteamTurbineExchanger extends BlockEntityMultiBlockE
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenBaseSteamTurbineExchanger((ContainerMenuBaseSteamTurbineExchanger) menu);
     }
 
@@ -125,6 +126,4 @@ public class BlockEntityBaseSteamTurbineExchanger extends BlockEntityMultiBlockE
     public IExchangerItem getExchanger() {
         return item;
     }
-
-
 }

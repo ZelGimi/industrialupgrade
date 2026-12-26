@@ -14,16 +14,13 @@ import net.minecraftforge.fluids.capability.templates.FluidTank;
 import java.util.List;
 
 public abstract class BlockEntityLiquidTankInventory extends BlockEntityInventory {
-
     public final FluidTank fluidTank;
 
     public BlockEntityLiquidTankInventory(int tanksize, MultiBlockEntity block, BlockPos pos, BlockState state) {
         super(block, pos, state);
         Fluids fluids = this.addComponent(new Fluids(this));
         this.fluidTank = fluids.addTank("fluidTank", tanksize * 1000, Inventory.TypeItemSlot.INPUT);
-
     }
-
 
     public void addInformation(ItemStack stack, List<String> tooltip) {
         if (this.hasComponent(Energy.class)) {
@@ -64,6 +61,4 @@ public abstract class BlockEntityLiquidTankInventory extends BlockEntityInventor
     public boolean needsFluid() {
         return this.getFluidTank().getFluidAmount() <= this.getFluidTank().getCapacity();
     }
-
-
 }

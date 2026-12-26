@@ -6,8 +6,6 @@ import net.minecraft.world.level.material.FluidState;
 import net.minecraftforge.fluids.ForgeFlowingFluid;
 
 public class IUFluid extends ForgeFlowingFluid {
-
-
     private final boolean isSource;
     private final Properties fluidProperty = null;
 
@@ -17,7 +15,6 @@ public class IUFluid extends ForgeFlowingFluid {
             registerDefaultState(getStateDefinition().any().setValue(LEVEL, 7));
         }
         this.isSource = isSource;
-
     }
 
     protected void createFluidStateDefinition(StateDefinition.Builder<Fluid, FluidState> builder) {
@@ -40,6 +37,4 @@ public class IUFluid extends ForgeFlowingFluid {
     public Properties getFluidProperty() {
         return fluidProperty;
     }
-
-
 }

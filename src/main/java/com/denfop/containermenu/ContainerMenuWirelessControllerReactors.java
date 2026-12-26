@@ -5,7 +5,6 @@ import com.denfop.containermenu.slot.SlotInvSlot;
 import net.minecraft.world.entity.player.Player;
 
 public class ContainerMenuWirelessControllerReactors extends ContainerMenuFullInv<BlockEntityWirelessControllerReactors> {
-
     public ContainerMenuWirelessControllerReactors(
             BlockEntityWirelessControllerReactors tileEntityWirelessControllerReactors,
             Player var1
@@ -18,8 +17,6 @@ public class ContainerMenuWirelessControllerReactors extends ContainerMenuFullIn
                     10 + (i / 3) * 36,
                     28 + (i % 3) * 18
             ));
-
         }
     }
-
 }

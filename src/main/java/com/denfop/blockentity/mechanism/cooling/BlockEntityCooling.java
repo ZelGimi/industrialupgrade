@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism.cooling;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.blockentity.MultiBlockEntity;
@@ -37,8 +36,6 @@ import java.io.IOException;
 import java.util.List;
 
 public class BlockEntityCooling extends BlockEntityElectricMachine implements IUpdatableTileEvent {
-
-
     private final SoilPollutionComponent pollutionSoil;
     private final AirPollutionComponent pollutionAir;
     public CoolComponent cold;
@@ -47,12 +44,15 @@ public class BlockEntityCooling extends BlockEntityElectricMachine implements IU
     private int coef;
 
     public BlockEntityCooling(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismDouble("refrigerator_energy_storage", 10000.0D), 14, 1, BlockBaseMachine3Entity.cooling, pos, state);
+        super(ModConfig.mechanismDouble("refrigerator_energy_storage", 10000.0D), 14, 1, BlockBaseMachine3Entity.cooling,
+                pos, state);
         this.cold = this.addComponent(CoolComponent.asBasicSource(this, 4, tier));
         this.max = 4;
         this.componentClientEffectRender = new ComponentClientEffectRender(this, EffectType.REFRIGERATOR);
-        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("refrigerator_soil_pollution_amount", 0.05D)));
-        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("refrigerator_air_pollution_amount", 0.05D)));
+        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("refrigerator_soil_pollution_amount",
+                0.05D)));
+        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("refrigerator_air_pollution_amount",
+                0.05D)));
     }
 
     @Override
@@ -90,7 +90,6 @@ public class BlockEntityCooling extends BlockEntityElectricMachine implements IU
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     @Override
@@ -144,9 +143,7 @@ public class BlockEntityCooling extends BlockEntityElectricMachine implements IU
         nbttagcompound.putInt("max", this.max);
         nbttagcompound.putBoolean("work", this.work);
         return nbttagcompound;
-
     }
-
 
     @Override
     public void updateTileServer(final Player entityPlayer, final double i) {
@@ -154,7 +151,6 @@ public class BlockEntityCooling extends BlockEntityElectricMachine implements IU
             this.cold.setCapacity(this.max + 4);
             if (this.cold.getCapacity() > 64) {
                 this.cold.setCapacity(64);
-
             }
             this.max = (int) this.cold.getCapacity();
         }
@@ -162,7 +158,6 @@ public class BlockEntityCooling extends BlockEntityElectricMachine implements IU
             this.cold.setCapacity(this.max - 4);
             if (this.cold.getCapacity() < 4) {
                 this.cold.setCapacity(4);
-
             }
             this.max = (int) this.cold.getCapacity();
         }
@@ -174,14 +169,14 @@ public class BlockEntityCooling extends BlockEntityElectricMachine implements IU
         }
     }
 
-
     @Override
     public void addInformation(final ItemStack stack, final List<String> tooltip) {
         if (!Keyboard.isKeyDown(Keyboard.KEY_LSHIFT)) {
             tooltip.add(Localization.translate("press.lshift"));
         }
         if (Keyboard.isKeyDown(Keyboard.KEY_LSHIFT)) {
-            tooltip.add(Localization.translate("iu.machines_work_energy") + 30 + Localization.translate("iu" +
+            tooltip.add(Localization.translate("iu.machines_work_energy") + 30 + Localization.translate("iu"
+                    +
                     ".machines_work_energy_type_eu"));
         }
         super.addInformation(stack, tooltip);
@@ -201,7 +196,6 @@ public class BlockEntityCooling extends BlockEntityElectricMachine implements IU
                 this.energy.useEnergy(30 * this.coef);
                 initiate(0);
                 this.setActive(true);
-
             }
             if (this.level.getGameTime() % 400 == 0) {
                 initiate(2);
@@ -213,7 +207,6 @@ public class BlockEntityCooling extends BlockEntityElectricMachine implements IU
             } else {
                 initiate(0);
             }
-
         } else {
             initiate(2);
             this.setActive(false);
@@ -223,7 +216,6 @@ public class BlockEntityCooling extends BlockEntityElectricMachine implements IU
         }
     }
 
-
     @Override
     public ContainerMenuCoolMachine getGuiContainer(final Player entityPlayer) {
         return new ContainerMenuCoolMachine(entityPlayer, this);
@@ -231,15 +223,13 @@ public class BlockEntityCooling extends BlockEntityElectricMachine implements IU
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
-
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenCoolMachine((ContainerMenuCoolMachine) menu);
     }
-
 
     @Override
     public SoundEvent getSound() {
         return EnumSound.cooling.getSoundEvent();
     }
-
 }

@@ -5,7 +5,6 @@ import com.denfop.containermenu.slot.SlotInvSlot;
 import net.minecraft.world.entity.player.Player;
 
 public class ContainerMenuGraphite extends ContainerMenuFullInv<BlockEntityGraphiteHandler> {
-
     public ContainerMenuGraphite(final Player player, final BlockEntityGraphiteHandler base) {
         super(player, base);
         this.addSlotToContainer(new SlotInvSlot(base.inputSlotA, 0, 50, 35));
@@ -16,5 +15,4 @@ public class ContainerMenuGraphite extends ContainerMenuFullInv<BlockEntityGraph
             addSlotToContainer(new SlotInvSlot(base.upgradeSlot, i, 152, 8 + i * 18));
         }
     }
-
 }

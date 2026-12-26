@@ -9,14 +9,14 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
 public class ScreenPump<T extends ContainerMenuPump> extends ScreenMain<ContainerMenuPump> {
-
     public final ContainerMenuPump container;
 
     public ScreenPump(ContainerMenuPump container1) {
         super(container1, container1.base.getStyle());
         this.container = container1;
         this.addWidget(TankWidget.createNormal(this, 70, 16, container.base.fluidTank));
-        this.addComponent(new ScreenWidget(this, 10, 27, EnumTypeComponent.ENERGY, new WidgetDefault<>(this.container.base.energy)));
+        this.addComponent(new ScreenWidget(this, 10, 27, EnumTypeComponent.ENERGY, new WidgetDefault<>(this.container.base
+                .energy)));
         this.addComponent(new ScreenWidget(this, 36, 35, EnumTypeComponent.PROCESS2,
                 new WidgetDefault<>(this.container.base.componentProgress)
         ));
@@ -25,9 +25,7 @@ public class ScreenPump<T extends ContainerMenuPump> extends ScreenMain<Containe
         ));
     }
 
-
     public ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine.png");
     }
-
 }

@@ -8,13 +8,13 @@ import com.denfop.blocks.mechanism.BlockBaseMachine3Entity;
 import com.denfop.componets.Energy;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 
 import java.util.List;
 
 public class BlockEntityEnergyBarrier extends BlockEntityInventory {
-
     private final Energy energy;
 
     public BlockEntityEnergyBarrier(BlockPos pos, BlockState state) {
@@ -22,15 +22,21 @@ public class BlockEntityEnergyBarrier extends BlockEntityInventory {
         this.energy = this.addComponent(Energy.asBasicSink(this, 1000, 14));
     }
 
+    @Override
+    public void addInformation(ItemStack stack, List<String> tooltip) {
+        super.addInformation(stack, tooltip);
+        tooltip.add(com.denfop.utils.Localization.translate("iu.energy_barrier.info"));
+        tooltip.add(com.denfop.utils.Localization.translate("iu.energy_barrier.info1"));
+    }
 
     @Override
     public void updateEntityServer() {
         super.updateEntityServer();
 
-
         if (this.energy.getEnergy() > 10) {
             AABB aabb = new AABB(this.worldPosition.getX(), this.worldPosition.getY(), this.worldPosition.getZ(),
-                    this.worldPosition.getX() + 1, this.worldPosition.getY() + 1, this.worldPosition.getZ() + 1)
+                    this.worldPosition.getX() + 1, this.worldPosition.getY() + 1, this.worldPosition.getZ()
+                    + 1)
                     .inflate(0.1D, 0.1D, 0.1D);
 
             List<LivingEntity> targets = this.level.getEntitiesOfClass(LivingEntity.class, aabb);
@@ -45,10 +51,7 @@ public class BlockEntityEnergyBarrier extends BlockEntityInventory {
                 this.energy.useEnergy(10);
             }
         }
-
-
     }
-
 
     public MultiBlockEntity getTeBlock() {
         return BlockBaseMachine3Entity.energy_barrier;
@@ -57,5 +60,4 @@ public class BlockEntityEnergyBarrier extends BlockEntityInventory {
     public BlockTileEntity getBlock() {
         return IUItem.basemachine2.getBlock(getTeBlock());
     }
-
 }

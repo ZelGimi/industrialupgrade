@@ -10,7 +10,6 @@ import java.util.List;
 import java.util.function.IntConsumer;
 
 public class PresetColorScrollWidget extends AbstractWidget {
-
     private static final int SWATCH = 16;
     private static final int GAP = 4;
     private static final int VISIBLE_ROWS = 2;
@@ -22,9 +21,9 @@ public class PresetColorScrollWidget extends AbstractWidget {
     private int scrollRow;
 
     public PresetColorScrollWidget(int x, int y, int width, int height,
-                                   List<Integer> colors,
-                                   int selectedColor,
-                                   IntConsumer callback) {
+            List<Integer> colors,
+            int selectedColor,
+            IntConsumer callback) {
         super(x, y, width, height, Component.empty());
         this.colors = colors;
         this.selectedColor = selectedColor & 0xFFFFFF;
@@ -47,7 +46,7 @@ public class PresetColorScrollWidget extends AbstractWidget {
                 0xFF2D3542
         );
 
-        int cols = Math.max(1, (this.width - 8) / (SWATCH + GAP));
+        int cols = Math.max(1,(this.width - 8) / (SWATCH + GAP));
         int totalRows = (int) Math.ceil(this.colors.size() / (double) cols);
         int maxScroll = Math.max(0, totalRows - VISIBLE_ROWS);
         this.scrollRow = Mth.clamp(this.scrollRow, 0, maxScroll);
@@ -71,7 +70,8 @@ public class PresetColorScrollWidget extends AbstractWidget {
             ColorPickerRenderUtil.drawCheckerboard(poseStack, cellX + 1, cellY + 1, SWATCH - 2, SWATCH - 2);
             fill(poseStack, cellX + 1, cellY + 1, cellX + SWATCH - 1, cellY + SWATCH - 1, 0xFF000000 | rgb);
 
-            boolean hovered = mouseX >= cellX && mouseX < cellX + SWATCH && mouseY >= cellY && mouseY < cellY + SWATCH;
+            boolean hovered = mouseX >= cellX && mouseX < cellX + SWATCH && mouseY >= cellY && mouseY < cellY
+                    + SWATCH;
             if (hovered) {
                 ColorPickerRenderUtil.drawBorder(poseStack, cellX, cellY, SWATCH, SWATCH, 0xFFFFFFFF);
             } else if (rgb == this.selectedColor) {
@@ -98,7 +98,7 @@ public class PresetColorScrollWidget extends AbstractWidget {
             return false;
         }
 
-        int cols = Math.max(1, (this.width - 8) / (SWATCH + GAP));
+        int cols = Math.max(1,(this.width - 8) / (SWATCH + GAP));
         int startIndex = this.scrollRow * cols;
 
         int localX = (int) mouseX - (this.x + 4);
@@ -140,7 +140,7 @@ public class PresetColorScrollWidget extends AbstractWidget {
             return false;
         }
 
-        int cols = Math.max(1, (this.width - 8) / (SWATCH + GAP));
+        int cols = Math.max(1,(this.width - 8) / (SWATCH + GAP));
         int totalRows = (int) Math.ceil(this.colors.size() / (double) cols);
         int maxScroll = Math.max(0, totalRows - VISIBLE_ROWS);
 

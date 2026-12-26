@@ -1,10 +1,8 @@
 package com.denfop.blockentity.transport.types;
 
-
 import net.minecraft.resources.ResourceLocation;
 
 public interface ICableItem {
-
     String getNameCable();
 
     String getMainPath();
@@ -12,5 +10,4 @@ public interface ICableItem {
     float getThickness();
 
     ResourceLocation getRecourse();
-
 }

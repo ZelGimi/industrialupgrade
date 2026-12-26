@@ -18,10 +18,10 @@ import java.util.Iterator;
 import java.util.List;
 
 public class ScreenEarthController<T extends ContainerMenuEarthController> extends ScreenMain<ContainerMenuEarthController> {
-
     public ScreenEarthController(ContainerMenuEarthController guiContainer) {
         super(guiContainer);
-        this.addComponent(new ScreenWidget(this, 10, 65, EnumTypeComponent.ENERGY, new WidgetDefault<>(this.container.base.energy)));
+        this.addComponent(new ScreenWidget(this, 10, 65, EnumTypeComponent.ENERGY, new WidgetDefault<>(this.container.base
+                .energy)));
         this.componentList.add(new ScreenWidget(this, 30, 30, EnumTypeComponent.WORK_BUTTON,
                 new WidgetDefault<>(new ComponentButton(this.container.base, 0, "") {
                     @Override
@@ -30,13 +30,13 @@ public class ScreenEarthController<T extends ContainerMenuEarthController> exten
                                 ? Localization.translate("turn_off")
                                 :
                                 Localization.translate("turn_on");
-                    }
+            }
 
                     @Override
                     public boolean active() {
                         return !((BlockEntityEarthQuarryController) this.getEntityBlock()).work;
-                    }
-                })
+            }
+        })
         ));
     }
 
@@ -59,7 +59,6 @@ public class ScreenEarthController<T extends ContainerMenuEarthController> exten
         }
     }
 
-
     @Override
     protected void drawForegroundLayer(PoseStack poseStack, final int par1, final int par2) {
         super.drawForegroundLayer(poseStack, par1, par2);
@@ -75,15 +74,16 @@ public class ScreenEarthController<T extends ContainerMenuEarthController> exten
                     ModUtils.convertRGBcolorToInt(56, 56, 56)
             );
         }
-        this.font.draw(poseStack, Localization.translate("earth_quarry.block_ores") + container.base.block_Col, 40, 70,
+        this.font.draw(poseStack, Localization.translate("earth_quarry.block_ores") + container.base.block_Col,
+                40, 70,
                 ModUtils.convertRGBcolorToInt(56, 56, 56)
         );
         handleUpgradeTooltip(par1, par2);
     }
 
-
     @Override
-    protected void drawBackgroundAndTitle(PoseStack poseStack, final float partialTicks, final int mouseX, final int mouseY) {
+    protected void drawBackgroundAndTitle(PoseStack poseStack, final float partialTicks, final int mouseX,
+            final int mouseY) {
         super.drawBackgroundAndTitle(poseStack, partialTicks, mouseX, mouseY);
 
         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
@@ -96,5 +96,4 @@ public class ScreenEarthController<T extends ContainerMenuEarthController> exten
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine.png");
     }
-
 }

@@ -61,7 +61,6 @@ public class ItemEFReader extends Item implements IItemStackInventory, IUpdatabl
 
     @Override
     public void updateEvent(final int event, final ItemStack stack) {
-
     }
 
     @Override
@@ -76,7 +75,6 @@ public class ItemEFReader extends Item implements IItemStackInventory, IUpdatabl
         BlockPos pos = context.getClickedPos();
         InteractionHand hand = context.getHand();
         if (!world.isClientSide) {
-
             if (EnergyNetGlobal.instance.getTile(
                     world,
                     pos
@@ -91,8 +89,8 @@ public class ItemEFReader extends Item implements IItemStackInventory, IUpdatabl
                 growingBuffer.writeByte(1);
 
                 growingBuffer.flip();
-                NetworkHooks.openScreen((ServerPlayer) player, getInventory(player, player.getItemInHand(hand)), buf -> buf.writeBytes(growingBuffer));
-
+                NetworkHooks.openScreen((ServerPlayer) player, getInventory(player, player.getItemInHand(hand)),
+                        buf -> buf.writeBytes(growingBuffer));
 
                 return InteractionResult.SUCCESS;
             } else {

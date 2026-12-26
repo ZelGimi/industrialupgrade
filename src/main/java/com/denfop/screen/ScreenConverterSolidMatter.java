@@ -27,7 +27,6 @@ import java.util.Set;
 
 @OnlyIn(Dist.CLIENT)
 public class ScreenConverterSolidMatter<T extends ContainerMenuConverterSolidMatter> extends ScreenMain<ContainerMenuConverterSolidMatter> {
-
     private static final ResourceLocation background = new ResourceLocation(
             Constants.TEXTURES,
             "textures/gui/guiconvertersolidmatter1.png"
@@ -46,15 +45,14 @@ public class ScreenConverterSolidMatter<T extends ContainerMenuConverterSolidMat
                 new WidgetDefault<>(this.container.base.energy)
         ));
         for (int i = 0; i < container.base.quantitysolid.length; i++) {
-
             final int finalI = i;
             this.addWidget(new AdvancedTooltipWidget(this, 202, 6 + 18 * finalI, 245, 19 + 18 * finalI) {
                 @Override
                 protected List<String> getToolTip() {
-                    return Collections.singletonList(name[finalI] + "" + container.base.quantitysolid[finalI] + "/" + 100000);
+                    return Collections.singletonList(name[finalI] + "" + container.base.quantitysolid[finalI]
+                            + "/" + 100000);
                 }
             });
-
         }
         this.addWidget(new AdvancedTooltipWidget(this, 79,
                 11, 96, 44
@@ -85,7 +83,6 @@ public class ScreenConverterSolidMatter<T extends ContainerMenuConverterSolidMat
                 return Collections.singletonList(ModUtils.getString(container.base.getProgress() * 100) + "%");
             }
         });
-
     }
 
     private static List<ItemStack> getCompatibleUpgrades(BlockEntityUpgrade block) {
@@ -104,22 +101,10 @@ public class ScreenConverterSolidMatter<T extends ContainerMenuConverterSolidMat
 
     protected void drawForegroundLayer(PoseStack poseStack, int par1, int par2) {
         super.drawForegroundLayer(poseStack, par1, par2);
-
-
     }
 
     private void handleUpgradeTooltip1(int mouseX, int mouseY) {
-
-        if (mouseX >= 0 && mouseX <= 12 && mouseY >= 0 && mouseY <= 12) {
-            List<String> text = new ArrayList<>();
-            text.add(Localization.translate(Constants.ABBREVIATION + ".generic.text.upgrade"));
-
-            for (final ItemStack stack : getCompatibleUpgrades(this.container.base)) {
-                text.add(com.denfop.utils.ModUtils.cleanComponentString(stack.getDisplayName().getString()));
-            }
-
-            this.drawTooltip(mouseX, mouseY, text);
-        }
+        queueMachineUpgradeTooltip(mouseX, mouseY);
     }
 
     @Override
@@ -141,27 +126,21 @@ public class ScreenConverterSolidMatter<T extends ContainerMenuConverterSolidMat
         for (int i = 0; i < container.base.quantitysolid.length; i++) {
             double p = ((container.base.quantitysolid[i] / 100000) * 23);
 
-
-            drawTexturedModalRect(poseStack, j + 217, k + 11 + i * 18, 99, 194, (int) p, 4);
-
-
+            drawTexturedModalRect(poseStack, j + 217, k + 11 + i * 18, 99, 194,(int) p, 4);
         }
         double temp = container.base.getProgress();
         if (temp > 0) {
             temp *= 32;
-            drawTexturedModalRect(poseStack, j + 44, k + 48, 144, 194, (int) temp, 16);
-            drawTexturedModalRect(poseStack, (int) ((j + 133) - temp), k + 48, (int) (177 - temp), 194, (int) temp, 16);
+            drawTexturedModalRect(poseStack, j + 44, k + 48, 144, 194,(int) temp, 16);
+            drawTexturedModalRect(poseStack,(int)((j + 133) - temp), k + 48,(int)(177 - temp), 194,(int) temp,
+                    16);
 
-            drawTexturedModalRect(poseStack, j + 80, k + 12, 125, 194, 16, (int) temp);
+            drawTexturedModalRect(poseStack, j + 80, k + 12, 125, 194, 16,(int) temp);
 
-            drawTexturedModalRect(poseStack, j + 80, (int) (k + 101 - temp), 125, (int) (227 - temp), 16, (int) temp);
-
+            drawTexturedModalRect(poseStack, j + 80,(int)(k + 101 - temp), 125,(int)(227 - temp), 16,(int) temp);
         }
         drawBackground(poseStack);
         bindTexture(new ResourceLocation("industrialupgrade", "textures/gui/infobutton.png"));
         this.drawTexturedRect(poseStack, 3.0D, 3.0D, 10.0D, 10.0D, 0.0D, 0.0D);
-
     }
-
-
 }

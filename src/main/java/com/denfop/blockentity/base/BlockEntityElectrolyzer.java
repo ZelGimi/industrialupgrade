@@ -1,6 +1,5 @@
 package com.denfop.blockentity.base;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.Recipes;
@@ -51,8 +50,8 @@ import java.util.Set;
 
 ;
 
-public class BlockEntityElectrolyzer extends BlockEntityElectricMachine implements IManufacturerBlock, BlockEntityUpgrade, IHasRecipe {
-
+public class BlockEntityElectrolyzer extends BlockEntityElectricMachine implements IManufacturerBlock, BlockEntityUpgrade,
+        IHasRecipe {
     public final InventoryElectrolyzer cathodeslot;
     public final InventoryElectrolyzer anodeslot;
     public final Fluids.InternalFluidTank fluidTank2;
@@ -69,13 +68,12 @@ public class BlockEntityElectrolyzer extends BlockEntityElectricMachine implemen
     private int levelMech;
 
     public BlockEntityElectrolyzer(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismDouble("electrolyzer_energy_storage", 24000.0D), 1, 2, BlockBaseMachine2Entity.electrolyzer_iu, pos, state);
+        super(ModConfig.mechanismDouble("electrolyzer_energy_storage", 24000.0D), 1, 2, BlockBaseMachine2Entity.electrolyzer_iu,
+                pos, state);
         this.fluids = this.addComponent(new Fluids(this));
         this.fluidTank1 = fluids.addTank("fluidTank1", 12 * 1000, Inventory.TypeItemSlot.INPUT);
 
-
         this.fluidTank2 = fluids.addTank("fluidTank2", 12 * 1000, Inventory.TypeItemSlot.OUTPUT);
-
 
         this.fluidTank3 = fluids.addTank("fluidTank3", 12 * 1000, Inventory.TypeItemSlot.OUTPUT);
         this.fluid_handler = new FluidHandlerRecipe("electrolyzer", fluids);
@@ -91,8 +89,10 @@ public class BlockEntityElectrolyzer extends BlockEntityElectricMachine implemen
         this.anodeslot = new InventoryElectrolyzer(this, 0);
         this.upgradeSlot = new InventoryUpgrade(this, 4);
         Recipes.recipes.getRecipeFluid().addInitRecipes(this);
-        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("electrolyzer_soil_pollution_amount", 0.05D)));
-        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("electrolyzer_air_pollution_amount", 0.1D)));
+        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("electrolyzer_soil_pollution_amount",
+                0.05D)));
+        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("electrolyzer_air_pollution_amount",
+                0.1D)));
     }
 
     public static int applyModifier(int base, int extra, double multiplier) {
@@ -110,7 +110,8 @@ public class BlockEntityElectrolyzer extends BlockEntityElectricMachine implemen
     @Override
     public void readFromNBT(CompoundTag nbttagcompound) {
         super.readFromNBT(nbttagcompound);
-        levelMech = Math.max(0, Math.min(10, nbttagcompound.contains("levelMech") ? nbttagcompound.getInt("levelMech") : nbttagcompound.getInt("level")));
+        levelMech = Math.max(0, Math.min(10, nbttagcompound.contains("levelMech") ? nbttagcompound.getInt("levelMech")
+                : nbttagcompound.getInt("level")));
     }
 
     @Override
@@ -141,8 +142,6 @@ public class BlockEntityElectrolyzer extends BlockEntityElectricMachine implemen
                         FluidName.fluidsulfurtrioxide.getInstance().get(),
                         1
                 ), new FluidStack(net.minecraft.world.level.material.Fluids.WATER, 1))));
-
-
     }
 
     public MultiBlockEntity getTeBlock() {
@@ -156,7 +155,6 @@ public class BlockEntityElectrolyzer extends BlockEntityElectricMachine implemen
     @Override
     public ContainerMenuElectrolyzer getGuiContainer(Player entityPlayer) {
         return new ContainerMenuElectrolyzer(entityPlayer, this);
-
     }
 
     public void onLoaded() {
@@ -169,27 +167,24 @@ public class BlockEntityElectrolyzer extends BlockEntityElectricMachine implemen
 
     public void onUnloaded() {
         super.onUnloaded();
-
     }
-
 
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player entityPlayer, ContainerMenuBase<? extends CustomWorldContainer> isAdmin) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player entityPlayer,
+            ContainerMenuBase<? extends CustomWorldContainer> isAdmin) {
         return new ScreenElectrolyzer((ContainerMenuElectrolyzer) isAdmin);
-
     }
-
 
     public void addInformation(ItemStack stack, List<String> tooltip) {
         if (!Keyboard.isKeyDown(Keyboard.KEY_LSHIFT)) {
             tooltip.add(Localization.translate("press.lshift"));
         }
         if (Keyboard.isKeyDown(Keyboard.KEY_LSHIFT)) {
-            tooltip.add(Localization.translate("iu.machines_work_energy") + 25 + Localization.translate("iu" +
+            tooltip.add(Localization.translate("iu.machines_work_energy") + 25 + Localization.translate("iu"
+                    +
                     ".machines_work_energy_type_eu"));
         }
         super.addInformation(stack, tooltip);
-
     }
 
     public void updateEntityServer() {
@@ -244,13 +239,11 @@ public class BlockEntityElectrolyzer extends BlockEntityElectricMachine implemen
                 this.setActive(false);
                 initiate(2);
             }
-
         } else {
-
-
             boolean drain = false;
             boolean drain1 = false;
-            if (this.fluid_handler.output() != null && this.fluid_handler.canOperate() && this.fluid_handler.canFillFluid() && this.energy.canUseEnergy(
+            if (this.fluid_handler.output() != null && this.fluid_handler.canOperate() && this.fluid_handler.canFillFluid()
+                    && this.energy.canUseEnergy(
                     25)) {
                 final BaseFluidMachineRecipe output = this.fluid_handler.output();
                 final FluidStack inputFluidStack = output.input.getInputs().get(0);
@@ -271,7 +264,6 @@ public class BlockEntityElectrolyzer extends BlockEntityElectricMachine implemen
                     );
                     this.fluidTank2.fill(fluidStack, IFluidHandler.FluidAction.EXECUTE);
                     drain = true;
-
                 }
                 if (this.getFluidTank(2).getCapacity() - this.getFluidTank(2).getFluidAmount() >= outputFluidStack1.getAmount()) {
                     FluidStack fluidStack = new FluidStack(
@@ -289,7 +281,6 @@ public class BlockEntityElectrolyzer extends BlockEntityElectricMachine implemen
                         initiate(0);
                     }
                     this.energy.useEnergy(25);
-
 
                     setActive(true);
                     ItemStack cathode = this.cathodeslot.get(0);
@@ -309,8 +300,6 @@ public class BlockEntityElectrolyzer extends BlockEntityElectricMachine implemen
                 } else {
                     setActive(false);
                 }
-
-
             } else {
                 setActive(false);
             }
@@ -319,7 +308,6 @@ public class BlockEntityElectrolyzer extends BlockEntityElectricMachine implemen
         if (this.upgradeSlot.tickNoMark()) {
             setOverclockRates();
         }
-
     }
 
     public void setOverclockRates() {
@@ -391,5 +379,4 @@ public class BlockEntityElectrolyzer extends BlockEntityElectricMachine implemen
     public SoundEvent getSound() {
         return EnumSound.electrolyzer.getSoundEvent();
     }
-
 }

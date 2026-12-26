@@ -7,7 +7,6 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.resources.ResourceLocation;
 
 public class ScreenGasMainTank<T extends ContainerMenuGasTank> extends ScreenMain<ContainerMenuGasTank> {
-
     public ScreenGasMainTank(ContainerMenuGasTank guiContainer) {
         super(guiContainer);
         this.componentList.clear();
@@ -16,9 +15,9 @@ public class ScreenGasMainTank<T extends ContainerMenuGasTank> extends ScreenMai
         this.imageHeight = 211;
     }
 
-
     @Override
-    protected void drawBackgroundAndTitle(PoseStack poseStack, final float partialTicks, final int mouseX, final int mouseY) {
+    protected void drawBackgroundAndTitle(PoseStack poseStack, final float partialTicks, final int mouseX,
+            final int mouseY) {
         this.bindTexture();
         this.drawTexturedModalRect(poseStack, this.guiLeft, this.guiTop, 0, 0, this.imageWidth, this.imageHeight);
     }
@@ -27,5 +26,4 @@ public class ScreenGasMainTank<T extends ContainerMenuGasTank> extends ScreenMai
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guigasreactor5.png");
     }
-
 }

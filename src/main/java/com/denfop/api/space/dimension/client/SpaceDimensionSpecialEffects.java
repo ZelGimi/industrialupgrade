@@ -11,7 +11,6 @@ import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.world.phys.Vec3;
 
 public class SpaceDimensionSpecialEffects extends DimensionSpecialEffects {
-
     private final SpaceDimensionProfile profile;
 
     public SpaceDimensionSpecialEffects(final SpaceDimensionProfile profile) {
@@ -53,7 +52,8 @@ public class SpaceDimensionSpecialEffects extends DimensionSpecialEffects {
             final boolean isFoggy,
             final Runnable setupFog
     ) {
-        SpaceSkyRenderer.render(this.profile, level, ticks, partialTick, poseStack, camera, projectionMatrix, isFoggy, setupFog);
+        SpaceSkyRenderer.render(this.profile, level, ticks, partialTick, poseStack, camera, projectionMatrix,
+                isFoggy, setupFog);
         return true;
     }
 

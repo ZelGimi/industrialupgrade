@@ -1,0 +1,26 @@
+{
+  "type": "industrialupgrade:plasticplate",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:crafting_elements/crafting_295_element",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "fluid",
+      "amount": 1000,
+      "id": "industrialupgrade:iufluidhelium",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:crafting_elements/crafting_769_element",
+      "toFluidRecipe": false
+    }
+  ]
+}

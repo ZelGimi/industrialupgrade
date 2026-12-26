@@ -1,0 +1,20 @@
+{
+  "type": "industrialupgrade:compressor",
+  "inputs": [
+    {
+      "type": "tag",
+      "amount": 9,
+      "id": "forge:smalldust/manganese",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "forge:dusts/manganese",
+      "toFluidRecipe": false
+    }
+  ]
+}

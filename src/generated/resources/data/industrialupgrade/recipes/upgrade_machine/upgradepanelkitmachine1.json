@@ -1,0 +1,78 @@
+{
+  "type": "industrialupgrade:upgrade_machine",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:crafting_elements/crafting_139_element",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:itemcore/specore",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:crafting_elements/crafting_139_element",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "empty",
+      "amount": 1,
+      "id": "minecraft:air",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:upgradekitmachine/upgradepanelkitmachine1",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "empty",
+      "amount": 1,
+      "id": "minecraft:air",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:crafting_elements/crafting_139_element",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:crafting_elements/crafting_232_element",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:crafting_elements/crafting_139_element",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:upgradekitmachine/upgradepanelkitmachine1",
+      "nbt": {
+        "input": {
+          "Count": 1,
+          "id": "industrialupgrade:basemachine/adv_matter"
+        },
+        "output": {
+          "Count": 1,
+          "id": "industrialupgrade:basemachine/imp_matter"
+        }
+      },
+      "toFluidRecipe": false
+    }
+  ]
+}

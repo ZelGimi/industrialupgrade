@@ -10,8 +10,6 @@ import com.denfop.utils.Localization;
 import net.minecraft.resources.ResourceLocation;
 
 public class ScreenPeatGenerator<T extends ContainerMenuPeatGenerator> extends ScreenMain<ContainerMenuPeatGenerator> {
-
-
     public ContainerMenuPeatGenerator container;
     public String name;
 
@@ -20,24 +18,20 @@ public class ScreenPeatGenerator<T extends ContainerMenuPeatGenerator> extends S
         this.container = container1;
         this.name = Localization.translate(this.container.base.getName());
         this.addComponent(new ScreenWidget(this, 66, 36, EnumTypeComponent.FIRE,
-                new WidgetDefault<>(new ComponentProgress(this.container.base, 1, (short) 1) {
+                new WidgetDefault<>(new ComponentProgress(this.container.base, 1,(short) 1) {
                     @Override
                     public double getBar() {
                         return container.base.gaugeFuelScaled(12) / 12D;
-                    }
-
-                })
+            }
+        })
         ));
         this.addComponent(new ScreenWidget(this, 86, 36, EnumTypeComponent.ENERGY_WEIGHT_1,
                 new WidgetDefault<>(this.container.base.energy)
         ));
     }
 
-
     @Override
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine.png");
     }
-
-
 }

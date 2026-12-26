@@ -11,7 +11,6 @@ import java.util.Locale;
 import java.util.Set;
 
 public final class RadiationFoodHelper {
-
     public static final String FOOD_RADIATION_TAG = "iu_food_radiation_dose";
 
     private static final double MEAT_THRESHOLD = 6.0D;
@@ -155,20 +154,13 @@ public final class RadiationFoodHelper {
             return 0.0D;
         }
 
-        switch (level) {
-            case LOW:
-                return 0.01D;
-            case DEFAULT:
-                return 0.02D;
-            case MEDIUM:
-                return 0.08D;
-            case HIGH:
-                return 0.25D;
-            case VERY_HIGH:
-                return 1.5D;
-            default:
-                return 0.0D;
-        }
+        return switch (level) {
+            case LOW -> 0.0D;
+            case DEFAULT -> 0.01D;
+            case MEDIUM -> 0.04D;
+            case HIGH -> 0.12D;
+            case VERY_HIGH -> 0.5D;
+        };
     }
 
     public static double getContaminationIncrement(EnumLevelRadiation level, ItemStack stack) {

@@ -8,7 +8,6 @@ import net.minecraft.world.level.material.Fluid;
 import java.util.*;
 
 public class InventoryFluidByList extends InventoryFluid implements ITypeSlot {
-
     boolean usually = false;
     private Set<Fluid> acceptedFluids;
 
@@ -67,5 +66,4 @@ public class InventoryFluidByList extends InventoryFluid implements ITypeSlot {
     protected Iterable<Fluid> getPossibleFluids() {
         return this.acceptedFluids;
     }
-
 }

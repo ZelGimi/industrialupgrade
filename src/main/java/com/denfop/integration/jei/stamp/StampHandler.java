@@ -1,6 +1,5 @@
 package com.denfop.integration.jei.stamp;
 
-
 import com.denfop.integration.jei.JeiIngredientHelper;
 import com.denfop.integration.jei.IJeiVariantRecipe;
 import com.denfop.api.Recipes;
@@ -12,7 +11,6 @@ import java.util.Arrays;
 import java.util.List;
 
 public class StampHandler implements IJeiVariantRecipe {
-
     private static final List<StampHandler> recipes = new ArrayList<>();
     private List<List<ItemStack>> inputVariants = new java.util.ArrayList<>();
 
@@ -109,31 +107,29 @@ public class StampHandler implements IJeiVariantRecipe {
 
             ), container);
         }
-
     }
 
     public String getName() {
         return name;
     }
 
-    public ItemStack getInput() { // Получатель входного предмета рецепта.
+    public ItemStack getInput() {
         return input;
     }
 
-    public ItemStack getInput1() { // Получатель входного предмета рецепта.
+    public ItemStack getInput1() {
         return input1;
     }
 
-    public ItemStack getInput2() { // Получатель входного предмета рецепта.
+    public ItemStack getInput2() {
         return input2;
     }
 
-    public ItemStack getInput3() { // Получатель входного предмета рецепта.
+    public ItemStack getInput3() {
         return input3;
     }
 
-
-    public ItemStack getOutput() { // Получатель выходного предмета рецепта.
+    public ItemStack getOutput() {
         return output.copy();
     }
 
@@ -144,8 +140,6 @@ public class StampHandler implements IJeiVariantRecipe {
     public List<ItemStack> getInputs() {
         return Arrays.asList(input, input1, input2, input3);
     }
-
-
 
     @Override
     public void setInputVariants(final List<List<ItemStack>> inputVariants) {

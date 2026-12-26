@@ -1,0 +1,38 @@
+{
+  "type": "industrialupgrade:handlerho",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:heavyore/magnetite",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "minecraft:iron_ore",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "minecraft:gold_ore",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:baseore1/tantalum",
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "input0": 60,
+    "input1": 25,
+    "input2": 15,
+    "temperature": 1500
+  }
+}

@@ -14,7 +14,6 @@ import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import java.util.function.Predicate;
 
 public class SpaceTunnelSystemFeature extends Feature<SpaceCaveFeatureConfig> {
-
     private static final BlockState AIR = Blocks.AIR.defaultBlockState();
 
     public SpaceTunnelSystemFeature(final Codec<SpaceCaveFeatureConfig> codec) {
@@ -81,11 +80,13 @@ public class SpaceTunnelSystemFeature extends Feature<SpaceCaveFeatureConfig> {
                 );
 
                 final BlockPos carvedCenter = safeBox.clamp(current, radius);
-                carveLocalSphere(level, carvedCenter, radius, Math.max(1, radius - 1), radius, AIR, replaceable, safeBox);
+                carveLocalSphere(level, carvedCenter, radius, Math.max(1, radius - 1), radius, AIR, replaceable,
+                        safeBox);
 
                 if (step % 6 == 0 && random.nextBoolean()) {
                     final float branchYaw = yaw + (random.nextBoolean() ? 1.0F : -1.0F) * (0.7F + random.nextFloat() * 0.6F);
-                    carveShortBranch(level, carvedCenter, branchYaw, pitch * 0.5F, random, cfg, replaceable, safeBox);
+                    carveShortBranch(level, carvedCenter, branchYaw, pitch * 0.5F, random, cfg, replaceable,
+                            safeBox);
                 }
 
                 yaw += (random.nextFloat() - 0.5F) * 0.28F;
@@ -122,7 +123,8 @@ public class SpaceTunnelSystemFeature extends Feature<SpaceCaveFeatureConfig> {
 
         for (int i = 0; i < halls; i++) {
             final int radius = Mth.clamp(
-                    Mth.nextInt(random, Math.max(cfg.minRadius() + 1, cfg.maxRadius() - 1), cfg.maxRadius() + 1),
+                    Mth.nextInt(random, Math.max(cfg.minRadius() + 1, cfg.maxRadius() - 1), cfg.maxRadius()
+                    + 1),
                     Math.max(2, cfg.minRadius()),
                     Math.max(2, cfg.maxRadius() + 1)
             );
@@ -432,11 +434,11 @@ public class SpaceTunnelSystemFeature extends Feature<SpaceCaveFeatureConfig> {
         }
 
         public int safeRadiusX(final int preferred) {
-            return Math.min(preferred, Math.max(1, (maxX - minX) / 2 - 1));
+            return Math.min(preferred, Math.max(1,(maxX - minX) / 2 - 1));
         }
 
         public int safeRadiusZ(final int preferred) {
-            return Math.min(preferred, Math.max(1, (maxZ - minZ) / 2 - 1));
+            return Math.min(preferred, Math.max(1,(maxZ - minZ) / 2 - 1));
         }
     }
 }

@@ -5,7 +5,6 @@ import com.denfop.componets.ComponentSteamEnergy;
 import com.denfop.componets.Fluids;
 
 public interface ITank extends IMultiElement {
-
     Fluids.InternalFluidTank getTank();
 
     void setSteam();
@@ -13,5 +12,4 @@ public interface ITank extends IMultiElement {
     ComponentSteamEnergy getSteam();
 
     void setUnloaded();
-
 }

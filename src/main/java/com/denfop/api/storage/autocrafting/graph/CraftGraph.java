@@ -7,6 +7,8 @@ public class CraftGraph {
     private final List<CraftEdge> edges = new ArrayList<>();
     private int rootNodeId = -1;
     private boolean layoutDirty = true;
+    private boolean blocked, incomplete, active;
+    private final Map<Long, CraftEdge> quantityEdges = new HashMap<>();
 
     public void addNode(CraftNode node) {
         nodes.put(node.getId(), node);
@@ -88,5 +90,42 @@ public class CraftGraph {
             }
         }
         return visited;
+    }
+
+    public boolean isBlocked() {
+        return blocked;
+    }
+
+    public void setBlocked(boolean value) {
+        blocked = value;
+    }
+
+    public boolean isIncomplete() {
+        return incomplete;
+    }
+
+    public void setIncomplete(boolean value) {
+        incomplete = value;
+    }
+
+    public boolean isActive() {
+        return active;
+    }
+
+    public void setActive(boolean value) {
+        active = value;
+    }
+
+    public void addQuantityEdge(int from, int to, long quantity, boolean byproduct) {
+        if (from == to)
+            return;
+        long key = ((long) from << 32) | (to & 0xffffffffL);
+        CraftEdge edge = quantityEdges.get(key);
+        if (edge == null) {
+            edge = new CraftEdge(from, to);
+            quantityEdges.put(key, edge);
+            addEdge(edge);
+        }
+        edge.addAmount(quantity, byproduct);
     }
 }

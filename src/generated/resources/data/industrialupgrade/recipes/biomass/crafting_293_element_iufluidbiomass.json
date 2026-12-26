@@ -1,0 +1,32 @@
+{
+  "type": "industrialupgrade:biomass",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:crafting_elements/crafting_293_element",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:crafting_elements/crafting_293_element",
+      "toFluidRecipe": true
+    }
+  ],
+  "isFluidRecipe": true,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:crafting_elements/crafting_293_element",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "fluid",
+      "amount": 800,
+      "id": "industrialupgrade:iufluidbiomass",
+      "toFluidRecipe": true
+    }
+  ]
+}

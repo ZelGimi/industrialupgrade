@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:satellite_add",
+  "angle": 1,
+  "colonies": true,
+  "distance": 0.475,
+  "level": "fourth",
+  "name": "umbriel",
+  "oxygen": false,
+  "planet": "uranus",
+  "pressure": false,
+  "rotation": 2.4,
+  "size": 0.04,
+  "system": "solarsystem",
+  "temperature": -195,
+  "texture": "industrialupgrade:textures/planet/umbriel.png",
+  "time": 1.6,
+  "type_body": "neutral"
+}

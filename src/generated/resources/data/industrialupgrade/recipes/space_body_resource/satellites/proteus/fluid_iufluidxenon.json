@@ -1,0 +1,15 @@
+{
+  "type": "industrialupgrade:body_resource",
+  "body": "proteus",
+  "chance": 40,
+  "inputs": [
+    {
+      "type": "fluid",
+      "amount": 500,
+      "id": "industrialupgrade:iufluidxenon"
+    }
+  ],
+  "maxChance": 100,
+  "percent": 40,
+  "roverType": "probe"
+}

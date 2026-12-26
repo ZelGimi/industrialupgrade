@@ -4,10 +4,9 @@
   "compatibilityLevel": "JAVA_17",
   "refmap": "mixins.industrialupgrade.refmap.json",
   "mixins": [
-    "BlockEntityMixin",
     "ComposterBlockMixin",
+    "NoiseChunkOreVeinsMixin",
     "MixinInventory",
-    "MixinServerGamePacketListenerImpl",
     "access.AbstractContainerMenuAccessor",
     "access.BeeAccessor",
     "access.DeferredRegisterAccessor",
@@ -17,7 +16,8 @@
     "access.StructureTemplatePoolAccessor",
     "access.TagValueAccessor",
     "invoker.LevelInvoker",
-    "invoker.MaterialInvoker"
+    "invoker.MaterialInvoker",
+    "MixinMachineHeatOverlay"
   ],
   "client": [
     "MixinLevelRendererWeather",

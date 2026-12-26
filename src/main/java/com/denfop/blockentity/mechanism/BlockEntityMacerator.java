@@ -48,7 +48,6 @@ import java.util.Map;
 import java.util.UUID;
 
 public class BlockEntityMacerator extends BlockEntityInventory implements IUpdateTick, AudioFixer {
-
     private static final List<AABB> aabbs = Collections.singletonList(new AABB(0, 0.0D, 0, 1, 1.25D,
             1
     ));
@@ -61,14 +60,13 @@ public class BlockEntityMacerator extends BlockEntityInventory implements IUpdat
     ItemStack prevInput = ItemStack.EMPTY;
     ItemStack prevOutput = ItemStack.EMPTY;
 
-
     public BlockEntityMacerator(BlockPos pos, BlockState state) {
         super(BlockMaceratorEntity.macerator, pos, state);
         this.inputSlotA = new InventoryRecipes(this, "macerator", this) {
             @Override
             public boolean canPlaceItem(final int index, final ItemStack itemStack) {
-
-                List<TagKey<Item>> tags = itemStack.getTags().filter(itemTagKey -> itemTagKey.location().getPath().split("/").length > 1).toList();
+                List<TagKey<Item>> tags = itemStack.getTags().filter(itemTagKey -> itemTagKey.location().getPath().split("/")
+                        .length > 1).toList();
                 for (TagKey<Item> i : tags) {
                     String name = i.location().getPath();
                     if (name.startsWith("ores") || name.startsWith("raw_materials") || name.startsWith("storage_blocks/raw_")) {
@@ -76,7 +74,6 @@ public class BlockEntityMacerator extends BlockEntityInventory implements IUpdat
                     }
                 }
                 return super.canPlaceItem(0, itemStack);
-
             }
 
             @Override
@@ -92,8 +89,8 @@ public class BlockEntityMacerator extends BlockEntityInventory implements IUpdat
     }
 
     @Override
-    public @NotNull <T> LazyOptional<T> getCapability(@NotNull Capability<T> cap, @Nullable Direction facing) {
-
+    public @NotNull
+    <T> LazyOptional<T> getCapability(@NotNull Capability<T> cap, @Nullable Direction facing) {
         return super.getCapability(cap, facing);
     }
 
@@ -146,7 +143,6 @@ public class BlockEntityMacerator extends BlockEntityInventory implements IUpdat
 
     @Override
     public void setType(final EnumTypeAudio type) {
-
     }
 
     @Override
@@ -211,14 +207,14 @@ public class BlockEntityMacerator extends BlockEntityInventory implements IUpdat
         super.updateField(name, is);
         if (name.equals("slot")) {
             try {
-                inputSlotA.readFromNbt(((Inventory) (DecoderHandler.decode(is))).writeToNbt(new CompoundTag()));
+                inputSlotA.readFromNbt(((Inventory)(DecoderHandler.decode(is))).writeToNbt(new CompoundTag()));
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
         }
         if (name.equals("slot1")) {
             try {
-                outputSlot.readFromNbt(((Inventory) (DecoderHandler.decode(is))).writeToNbt(new CompoundTag()));
+                outputSlot.readFromNbt(((Inventory)(DecoderHandler.decode(is))).writeToNbt(new CompoundTag()));
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
@@ -235,8 +231,8 @@ public class BlockEntityMacerator extends BlockEntityInventory implements IUpdat
     public void readPacket(final CustomPacketBuffer customPacketBuffer) {
         super.readPacket(customPacketBuffer);
         try {
-            inputSlotA.readFromNbt(((Inventory) (DecoderHandler.decode(customPacketBuffer))).writeToNbt(new CompoundTag()));
-            outputSlot.readFromNbt(((Inventory) (DecoderHandler.decode(customPacketBuffer))).writeToNbt(new CompoundTag()));
+            inputSlotA.readFromNbt(((Inventory)(DecoderHandler.decode(customPacketBuffer))).writeToNbt(new CompoundTag()));
+            outputSlot.readFromNbt(((Inventory)(DecoderHandler.decode(customPacketBuffer))).writeToNbt(new CompoundTag()));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -261,7 +257,8 @@ public class BlockEntityMacerator extends BlockEntityInventory implements IUpdat
     @Override
     public boolean onSneakingActivated(Player player, InteractionHand hand, Direction side, Vec3 vec3) {
         ItemStack stack = player.getItemInHand(hand);
-        if (durability >= 0 && durability < 96 && stack.getItem() instanceof ItemCraftingElements<?> && ((ItemCraftingElements<?>) stack.getItem()).getElement().getId() == 41) {
+        if (durability >= 0 && durability < 96 && stack.getItem() instanceof ItemCraftingElements<?> && ((ItemCraftingElements<
+                ?>) stack.getItem()).getElement().getId() == 41) {
             durability = 96;
             stack.shrink(1);
             new PacketUpdateFieldTile(this, "durability", this.durability);
@@ -273,8 +270,10 @@ public class BlockEntityMacerator extends BlockEntityInventory implements IUpdat
     public boolean onActivated(Player player, InteractionHand hand, Direction side, Vec3 vec3) {
         ItemStack stack = player.getItemInHand(hand);
         if (!this.getWorld().isClientSide) {
-            if (stack.isEmpty() && this.output != null && this.outputSlot.isEmpty() && this.inputSlotA.continue_process(this.output) && durability > 0) {
-                progress += (int) (15 + (data.getOrDefault(player.getUUID(), 0.0) / 10d));
+            if (stack.isEmpty() && this.output != null && this.outputSlot.isEmpty() && this.inputSlotA.continue_process(this
+                    .output) && durability > 0) {
+                progress += (int)(15 + (data.getOrDefault(player.getUUID(), 0.0) / 10d));
+                sendPrimalVisualProgress(progress, 100);
                 this.getCooldownTracker().setTick(10);
                 this.setActive(!this.getActive());
                 if (!this.getWorld().isClientSide) {
@@ -345,20 +344,16 @@ public class BlockEntityMacerator extends BlockEntityInventory implements IUpdat
             }
         }
 
-
         return this.level.isClientSide;
     }
 
-
     @Override
     public void onUpdate() {
-
     }
 
     public void readFromNBT(CompoundTag nbttagcompound) {
         super.readFromNBT(nbttagcompound);
         this.durability = nbttagcompound.getInt("durability");
-
     }
 
     public CompoundTag writeToNBT(CompoundTag nbttagcompound) {
@@ -377,5 +372,8 @@ public class BlockEntityMacerator extends BlockEntityInventory implements IUpdat
         this.output = output;
     }
 
-
+    @Override
+    public net.minecraft.world.phys.AABB getRenderBoundingBox() {
+        return new net.minecraft.world.phys.AABB(getBlockPos()).inflate(1.0, 2.0, 1.0);
+    }
 }

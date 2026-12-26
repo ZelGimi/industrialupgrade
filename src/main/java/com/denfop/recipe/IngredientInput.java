@@ -19,7 +19,6 @@ import java.util.List;
 import java.util.stream.Stream;
 
 public class IngredientInput extends Ingredient {
-
     private final IInputItemStack input;
     private ItemStack[] items;
     private IntList list;
@@ -27,7 +26,6 @@ public class IngredientInput extends Ingredient {
     public IngredientInput(final IInputItemStack input) {
         super(Stream.of());
         this.input = input;
-
     }
 
     public ItemStack[] getItems() {
@@ -65,7 +63,6 @@ public class IngredientInput extends Ingredient {
     }
 
     public JsonElement toJson() {
-
         JsonArray jsonarray = new JsonArray();
         if (this.input.hasTag()) {
             jsonarray.add(new TagValue(this.input.getTag()).serialize());
@@ -73,13 +70,11 @@ public class IngredientInput extends Ingredient {
             jsonarray.add(new ItemValue(this.input.getInputs().get(0)).serialize());
         }
         return jsonarray;
-
     }
 
     public boolean test(@Nullable final ItemStack item) {
         return this.input.matches(item);
     }
-
 
     public IntList getStackingIds() {
         if (this.list == null) {

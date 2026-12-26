@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism.replicator;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.blockentity.MultiBlockEntity;
@@ -14,14 +13,16 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityImpReplicator extends BlockEntityBaseReplicator {
-
     private final SoilPollutionComponent pollutionSoil;
     private final AirPollutionComponent pollutionAir;
 
     public BlockEntityImpReplicator(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismDouble("advanced_replicator_efficiency", 0.85D), BlockBaseMachine3Entity.imp_replicator, pos, state);
-        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("advanced_replicator_soil_pollution_amount", 0.05D)));
-        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("advanced_replicator_air_pollution_amount", 0.1D)));
+        super(ModConfig.mechanismDouble("advanced_replicator_efficiency", 0.85D), BlockBaseMachine3Entity.imp_replicator,
+                pos, state);
+        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("advanced_replicator_soil_pollution_amount",
+                0.05D)));
+        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("advanced_replicator_air_pollution_amount",
+                0.1D)));
     }
 
     @Override
@@ -36,5 +37,4 @@ public class BlockEntityImpReplicator extends BlockEntityBaseReplicator {
     public BlockTileEntity getBlock() {
         return IUItem.basemachine2.getBlock(getTeBlock());
     }
-
 }

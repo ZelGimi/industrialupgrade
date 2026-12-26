@@ -8,7 +8,6 @@ import java.util.Collections;
 import java.util.List;
 
 public class PollutionAnalyzerTerrainColumn {
-
     private final int sampleX;
     private final int sampleZ;
     private final int groundHeight;

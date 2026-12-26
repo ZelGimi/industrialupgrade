@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class System implements ISystem {
-
     private final String name;
     private final int distance;
     List<IStar> stars = new ArrayList<>();
@@ -35,5 +34,4 @@ public class System implements ISystem {
     public int getDistanceFromSolar() {
         return distance;
     }
-
 }

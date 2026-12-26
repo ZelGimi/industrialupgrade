@@ -1,6 +1,5 @@
 package com.denfop.integration.jei.fluidadapter;
 
-
 import com.denfop.integration.jei.JeiIngredientHelper;
 import com.denfop.integration.jei.IJeiVariantRecipe;
 import com.denfop.api.Recipes;
@@ -13,7 +12,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class FluidAdapterHandler implements IJeiVariantRecipe {
-
     private static final List<FluidAdapterHandler> recipes = new ArrayList<>();
     private List<List<ItemStack>> inputVariants = new java.util.ArrayList<>();
 
@@ -23,8 +21,8 @@ public class FluidAdapterHandler implements IJeiVariantRecipe {
     private final FluidStack outputFluid;
     private final BaseMachineRecipe container;
 
-
-    public FluidAdapterHandler(ItemStack input, ItemStack output, FluidStack inputFluid, FluidStack outputFluid, BaseMachineRecipe baseMachineRecipe) {
+    public FluidAdapterHandler(ItemStack input, ItemStack output, FluidStack inputFluid, FluidStack outputFluid,
+            BaseMachineRecipe baseMachineRecipe) {
         this.input = input;
         this.output = output;
         this.inputFluid = inputFluid;
@@ -59,13 +57,10 @@ public class FluidAdapterHandler implements IJeiVariantRecipe {
             FluidStack inputFluid = baseMachineRecipe.input.getFluid();
             FluidStack outputFluid = baseFluidMachineRecipe.output_fluid.get(0);
 
-
             addRecipe(input, input1,
                     inputFluid, outputFluid, baseMachineRecipe
             );
         }
-
-
     }
 
     private static FluidAdapterHandler addRecipe(
@@ -101,8 +96,6 @@ public class FluidAdapterHandler implements IJeiVariantRecipe {
     public FluidStack getOutputFluid() {
         return outputFluid;
     }
-
-
 
     @Override
     public void setInputVariants(final List<List<ItemStack>> inputVariants) {

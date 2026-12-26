@@ -47,12 +47,12 @@ public class ItemReactorCapacitor extends ItemDamage implements IReactorItem {
     @Override
     public void appendHoverText(ItemStack p_41421_, @Nullable Level p_41422_, List<Component> p_41423_, TooltipFlag p_41424_) {
         super.appendHoverText(p_41421_, p_41422_, p_41423_, p_41424_);
-        p_41423_.add(Component.literal(Localization.translate("iu.reactoritem.durability") + " " + (this.getMaxCustomDamage(p_41421_) - this.getCustomDamage(
+        p_41423_.add(Component.literal(Localization.translate("iu.reactoritem.durability") + " " + (this.getMaxCustomDamage(p_41421_)
+                - this.getCustomDamage(
                 p_41421_)) + "/" + this.getMaxCustomDamage(p_41421_)));
         p_41423_.add(Component.literal(Localization.translate("reactor.vent1", 1, this.heat_to_damage)));
         p_41423_.add(Component.literal(Localization.translate("reactor.component_level") + this.level));
         p_41423_.add(Component.literal(Localization.translate("reactor.component_level1")));
-
     }
 
     @Override
@@ -83,7 +83,7 @@ public class ItemReactorCapacitor extends ItemDamage implements IReactorItem {
 
     @Override
     public int getDamageCFromHeat(final int heat, final IAdvReactor reactor) {
-        return (int) (heat_to_damage * reactor.getModuleCapacitor());
+        return (int)(heat_to_damage * reactor.getModuleCapacitor());
     }
 
     @Override

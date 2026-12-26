@@ -1,6 +1,5 @@
 package com.denfop.integration.jei.compressor;
 
-
 import com.denfop.integration.jei.JeiIngredientHelper;
 import com.denfop.integration.jei.IJeiVariantRecipe;
 import com.denfop.api.Recipes;
@@ -11,7 +10,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class CompressorHandler implements IJeiVariantRecipe {
-
     private static final List<CompressorHandler> recipes = new ArrayList<>();
     private List<List<ItemStack>> inputVariants = new java.util.ArrayList<>();
 
@@ -63,7 +61,6 @@ public class CompressorHandler implements IJeiVariantRecipe {
             } catch (Exception e) {
                 throw new RuntimeException();
             }
-
         }
     }
 
@@ -71,19 +68,17 @@ public class CompressorHandler implements IJeiVariantRecipe {
         return container;
     }
 
-    public ItemStack getInput() { // Получатель входного предмета рецепта.
+    public ItemStack getInput() {
         return input;
     }
 
-    public ItemStack getOutput() { // Получатель выходного предмета рецепта.
+    public ItemStack getOutput() {
         return output.copy();
     }
 
     public boolean matchesInput(ItemStack is) {
         return is.getItem() == input.getItem();
     }
-
-
 
     @Override
     public void setInputVariants(final List<List<ItemStack>> inputVariants) {

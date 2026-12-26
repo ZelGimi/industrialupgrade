@@ -18,8 +18,6 @@ import static net.minecraft.client.renderer.block.model.ItemTransforms.Transform
 import static net.minecraft.client.renderer.block.model.ItemTransforms.TransformType.GROUND;
 
 public class RenderItemAnvil implements BlockEntityRenderer<BlockEntityAnvil> {
-
-
     private final ItemRenderer itemRenderer;
     private float rotation;
     private float prevRotation;
@@ -31,13 +29,10 @@ public class RenderItemAnvil implements BlockEntityRenderer<BlockEntityAnvil> {
 
     private int transformModelCount(PoseStack poseStack, float partialTicks
     ) {
-
         int modelCount = 1;
         float offsetY = 1.0F;
 
-
         poseStack.translate(0.5, 0.25F * offsetY + 0.25, 0.5);
-
 
         poseStack.scale(0.4F, 0.4F, 0.4F);
 
@@ -48,11 +43,11 @@ public class RenderItemAnvil implements BlockEntityRenderer<BlockEntityAnvil> {
 
         poseStack.mulPose(Vector3f.YP.rotationDegrees(rotation));
 
-
         return modelCount;
     }
 
-    public void renderItem(ItemStack itemStack, Level level, PoseStack poseStack, MultiBufferSource buffer, int light, int overlay) {
+    public void renderItem(ItemStack itemStack, Level level, PoseStack poseStack, MultiBufferSource buffer,
+            int light, int overlay) {
         if (itemStack.isEmpty()) {
             return;
         }
@@ -100,7 +95,7 @@ public class RenderItemAnvil implements BlockEntityRenderer<BlockEntityAnvil> {
 
     @Override
     public void render(BlockEntityAnvil tile, float partialTicks, PoseStack poseStack,
-                       MultiBufferSource buffer, int combinedLight, int combinedOverlay) {
+            MultiBufferSource buffer, int combinedLight, int combinedOverlay) {
         ItemStack itemStack = tile.inputSlotA.get(0);
         poseStack.pushPose();
         if (!tile.active.isEmpty()) {
@@ -119,7 +114,6 @@ public class RenderItemAnvil implements BlockEntityRenderer<BlockEntityAnvil> {
                     combinedLight, combinedOverlay, poseStack, buffer, 0);
             if (tile.facing == 5 || tile.facing == 4) {
                 poseStack.translate(0, -1, -0.05);
-
             } else {
                 poseStack.translate(-1, 0, -0.05);
             }
@@ -139,7 +133,6 @@ public class RenderItemAnvil implements BlockEntityRenderer<BlockEntityAnvil> {
             poseStack.mulPose(com.mojang.math.Vector3f.XP.rotationDegrees(90));
             if (tile.facing == 5 || tile.facing == 4) {
                 poseStack.translate(-0.75, 1, 0.0);
-
             } else {
                 poseStack.translate(0, 0, 0.0);
             }
@@ -148,9 +141,7 @@ public class RenderItemAnvil implements BlockEntityRenderer<BlockEntityAnvil> {
                 poseStack.translate(0, 0, -0.0075);
                 itemRenderer.renderStatic(outputStack, GROUND,
                         combinedLight, combinedOverlay, poseStack, buffer, 0);
-
             }
-
 
             poseStack.popPose();
         }

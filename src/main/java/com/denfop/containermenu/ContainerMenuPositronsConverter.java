@@ -5,7 +5,6 @@ import com.denfop.containermenu.slot.SlotInvSlot;
 import net.minecraft.world.entity.player.Player;
 
 public class ContainerMenuPositronsConverter extends ContainerMenuFullInv<BlockEntityPositronConverter> {
-
     public ContainerMenuPositronsConverter(BlockEntityPositronConverter TileEntityPositronConverter, Player var1) {
         super(TileEntityPositronConverter, var1);
         this.addSlotToContainer(new SlotInvSlot(TileEntityPositronConverter.inputSlotA, 0, 25, 25));
@@ -14,5 +13,4 @@ public class ContainerMenuPositronsConverter extends ContainerMenuFullInv<BlockE
             addSlotToContainer(new SlotInvSlot(base.upgradeSlot, i, 152, 8 + i * 18));
         }
     }
-
 }

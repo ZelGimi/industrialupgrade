@@ -1,0 +1,24 @@
+{
+  "type": "industrialupgrade:colony_resource_add",
+  "body": "tethys",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:blockspace4/tethys_gallium",
+      "level": 15
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:blockspace4/tethys_molybdenum_ore",
+      "level": 20
+    },
+    {
+      "type": "fluid",
+      "amount": 1,
+      "id": "industrialupgrade:iufluiddecane",
+      "level": 25
+    }
+  ]
+}

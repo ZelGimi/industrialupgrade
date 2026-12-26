@@ -1,7 +1,6 @@
 package com.denfop.client.intro;
 
 public class IntroTeamMember {
-
     private final String role;
     private final String nickname;
     private final String displayName;

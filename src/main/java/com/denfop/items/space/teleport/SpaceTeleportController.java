@@ -30,7 +30,6 @@ import java.util.UUID;
 
 @Mod.EventBusSubscriber(modid = Constants.MOD_ID)
 public final class SpaceTeleportController {
-
     public static final String ITEM_UUID_TAG = "iu_space_translocator_uuid";
 
     public static final double TELEPORT_START_COST = 60_000D;
@@ -58,7 +57,7 @@ public final class SpaceTeleportController {
             final ServerPlayer player,
             final net.minecraft.world.item.ItemStack openedStack
     ) {
-        Map<IBody, Data> researchMap = SpaceNet.instance.getFakeSpaceSystem().getDataFromUUID(player.getUUID());
+        Map<String, Double> researchMap = SpaceNet.instance.getFakeSpaceSystem().getDataFromUUID(player.getUUID());
 
         java.util.List<SpaceTeleportScreenData.Entry> entries = new java.util.ArrayList<>();
         java.util.List<com.denfop.api.space.ISystem> systems = new java.util.ArrayList<>(SpaceNet.instance.getSystem());
@@ -164,12 +163,12 @@ public final class SpaceTeleportController {
 
     private static SpaceTeleportScreenData.Entry buildBodyEntry(
             final ServerPlayer player,
-            final Map<IBody, Data> researchMap,
+            final Map<String, Double> researchMap,
             final IBody body,
             final int indent
     ) {
-        Data data = researchMap == null ? null : researchMap.get(body);
-        double percent = data == null ? 0D : data.getPercent();
+        Double data = researchMap == null ? null : researchMap.get(body.getName());
+        double percent = data == null ? 0D : data;
         boolean dimensionExists = player.server.getLevel(SpaceDimensionKeys.levelKey(body.getName())) != null;
         EnumLevels level = resolveLevel(body);
 
@@ -231,9 +230,9 @@ public final class SpaceTeleportController {
             return;
         }
 
-        Map<IBody, Data> researchMap = SpaceNet.instance.getFakeSpaceSystem().getDataFromUUID(player.getUUID());
-        Data data = researchMap == null ? null : researchMap.get(body);
-        if (data == null || data.getPercent() < 100D) {
+        Map<String, Double> researchMap = SpaceNet.instance.getFakeSpaceSystem().getDataFromUUID(player.getUUID());
+        Double data = researchMap == null ? null : researchMap.get(body.getName());
+        if (data == null || data < 100D) {
             message(player, "iu.space.tp.need_full_research");
             return;
         }
@@ -274,7 +273,8 @@ public final class SpaceTeleportController {
         session.phaseEndGameTime = player.getLevel().getGameTime() + OUTBOUND_PREP_TICKS;
 
         saveSession(player, session);
-        new PacketSpaceTeleportFx(player, SpaceTeleportFxType.OUTBOUND_CHARGE, OUTBOUND_PREP_TICKS, body.getName(), false);
+        new PacketSpaceTeleportFx(player, SpaceTeleportFxType.OUTBOUND_CHARGE, OUTBOUND_PREP_TICKS, body.getName(),
+                false);
         sendSync(player);
         message(player, "iu.space.tp.preparing");
     }
@@ -295,7 +295,8 @@ public final class SpaceTeleportController {
         session.phaseEndGameTime = player.getLevel().getGameTime() + RETURN_PREP_TICKS;
         saveSession(player, session);
 
-        new PacketSpaceTeleportFx(player, SpaceTeleportFxType.RETURN_CHARGE, RETURN_PREP_TICKS, session.targetBodyName, true);
+        new PacketSpaceTeleportFx(player, SpaceTeleportFxType.RETURN_CHARGE, RETURN_PREP_TICKS, session.targetBodyName,
+                true);
         sendSync(player);
         message(player, "iu.space.tp.return_started");
     }
@@ -312,7 +313,8 @@ public final class SpaceTeleportController {
         session.reason = reason;
         session.phaseEndGameTime = player.getLevel().getGameTime() + EMERGENCY_PREP_TICKS;
         saveSession(player, session);
-        new PacketSpaceTeleportFx(player, SpaceTeleportFxType.RETURN_CHARGE, EMERGENCY_PREP_TICKS, session.targetBodyName, true);
+        new PacketSpaceTeleportFx(player, SpaceTeleportFxType.RETURN_CHARGE, EMERGENCY_PREP_TICKS, session.targetBodyName,
+                true);
         sendSync(player);
     }
 
@@ -320,6 +322,7 @@ public final class SpaceTeleportController {
         net.minecraft.world.item.ItemStack tracked = findTrackedItem(player, session.trackedItemUuid);
         if (tracked.isEmpty()) {
             clearSession(player);
+            new PacketSpaceTeleportFx(player, SpaceTeleportFxType.NONE, 1, "", false);
             sendSync(player);
             message(player, "iu.space.tp.item_missing");
             return;
@@ -328,6 +331,7 @@ public final class SpaceTeleportController {
         IBody body = SpaceNet.instance.getBodyFromName(session.targetBodyName);
         if (body == null || resolveLevel(body) == EnumLevels.NONE) {
             clearSession(player);
+            new PacketSpaceTeleportFx(player, SpaceTeleportFxType.NONE, 1, "", false);
             sendSync(player);
             message(player, "iu.space.tp.invalid_target");
             return;
@@ -336,6 +340,7 @@ public final class SpaceTeleportController {
         ServerLevel targetLevel = player.server.getLevel(SpaceDimensionKeys.levelKey(body.getName()));
         if (targetLevel == null) {
             clearSession(player);
+            new PacketSpaceTeleportFx(player, SpaceTeleportFxType.NONE, 1, "", false);
             sendSync(player);
             message(player, "iu.space.tp.dimension_missing");
             return;
@@ -354,7 +359,8 @@ public final class SpaceTeleportController {
         );
 
         new PacketSpaceTeleportFx(player, SpaceTeleportFxType.OUTBOUND_TUNNEL, 14, body.getName(), false);
-        player.teleportTo(targetLevel, safe.getX() + 0.5D, safe.getY(), safe.getZ() + 0.5D, session.originYaw, session.originPitch);
+        player.teleportTo(targetLevel, safe.getX() + 0.5D, safe.getY(), safe.getZ() + 0.5D, session.originYaw,
+                session.originPitch);
         player.fallDistance = 0F;
 
         session.phase = SpaceTeleportPhase.ACTIVE;
@@ -379,6 +385,7 @@ public final class SpaceTeleportController {
         }
         if (originLevel == null) {
             clearSession(player);
+            new PacketSpaceTeleportFx(player, SpaceTeleportFxType.NONE, 1, "", false);
             sendSync(player);
             return;
         }
@@ -396,7 +403,8 @@ public final class SpaceTeleportController {
         );
 
         new PacketSpaceTeleportFx(player, SpaceTeleportFxType.RETURN_TUNNEL, 14, session.targetBodyName, true);
-        player.teleportTo(originLevel, safe.getX() + 0.5D, safe.getY(), safe.getZ() + 0.5D, session.originYaw, session.originPitch);
+        player.teleportTo(originLevel, safe.getX() + 0.5D, safe.getY(), safe.getZ() + 0.5D, session.originYaw,
+                session.originPitch);
         player.fallDistance = 0F;
 
         clearSession(player);
@@ -500,7 +508,8 @@ public final class SpaceTeleportController {
         double charge = tracked.isEmpty() ? 0D : ElectricItem.manager.getCharge(tracked);
         double maxCharge = tracked.isEmpty() ? 0D : ElectricItem.manager.getMaxCharge(tracked);
         long ticksUntilCritical = getTicksUntilCritical(player, session);
-        long countdownTicks = session.isActive() ? session.getRemainingTicks(player.getLevel().getGameTime()) : 0L;
+        long countdownTicks = session.isActive() ? session.getRemainingTicks(player.getLevel().getGameTime())
+                : 0L;
         boolean itemPresent = !tracked.isEmpty();
 
         new PacketSpaceTeleportStateSync(
@@ -518,7 +527,8 @@ public final class SpaceTeleportController {
     }
 
     private static void message(final ServerPlayer player, final String key) {
-        player.displayClientMessage(net.minecraft.network.chat.Component.literal(Localization.translate(key)), true);
+        player.displayClientMessage(net.minecraft.network.chat.Component.literal(Localization.translate(key)),
+                true);
     }
 
     @SubscribeEvent
@@ -535,6 +545,7 @@ public final class SpaceTeleportController {
         long gameTime = player.getLevel().getGameTime();
 
         if (session.phase == SpaceTeleportPhase.OUTBOUND_PREP) {
+            TeleportWorldFx.chargeTick(player, session, session.phaseEndGameTime - gameTime);
             if (gameTime >= session.phaseEndGameTime) {
                 finishOutbound(player, session);
             } else if (player.tickCount % 10 == 0) {
@@ -580,6 +591,7 @@ public final class SpaceTeleportController {
         }
 
         if (session.phase == SpaceTeleportPhase.RETURN_PREP) {
+            TeleportWorldFx.chargeTick(player, session, session.phaseEndGameTime - gameTime);
             if (gameTime >= session.phaseEndGameTime) {
                 finishReturn(player, session);
             } else if (player.tickCount % 5 == 0) {

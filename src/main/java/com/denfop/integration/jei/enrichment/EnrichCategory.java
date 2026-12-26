@@ -25,7 +25,6 @@ import net.minecraft.resources.ResourceLocation;
 import javax.annotation.Nonnull;
 
 public class EnrichCategory extends ScreenMain implements IRecipeCategory<EnrichHandler> {
-
     private final IDrawableStatic bg;
     private final JeiInform jeiInform;
     private int progress = 0;
@@ -34,7 +33,8 @@ public class EnrichCategory extends ScreenMain implements IRecipeCategory<Enrich
     public EnrichCategory(
             final IGuiHelper guiHelper, JeiInform jeiInform
     ) {
-        super(((BlockEntityEnchanterBooks) BlockBaseMachine3Entity.enchanter_books.getDummyTe()).getGuiContainer(Minecraft.getInstance().player));
+        super(((BlockEntityEnchanterBooks) BlockBaseMachine3Entity.enchanter_books.getDummyTe()).getGuiContainer(Minecraft
+                .getInstance().player));
         this.jeiInform = jeiInform;
         this.title = net.minecraft.network.chat.Component.literal(getTitles());
         bg = guiHelper.createDrawable(new ResourceLocation(Constants.MOD_ID, "textures/gui/guenrichment" +
@@ -65,7 +65,8 @@ public class EnrichCategory extends ScreenMain implements IRecipeCategory<Enrich
     }
 
     @Override
-    public void draw(EnrichHandler recipe, IRecipeSlotsView recipeSlotsView, PoseStack stack, double mouseX, double mouseY) {
+    public void draw(EnrichHandler recipe, IRecipeSlotsView recipeSlotsView, PoseStack stack, double mouseX,
+            double mouseY) {
         progress++;
         energy++;
         double energylevel = Math.min(14.0F * energy / 100, 14);
@@ -75,7 +76,7 @@ public class EnrichCategory extends ScreenMain implements IRecipeCategory<Enrich
         }
 
         bindTexture(getTexture());
-        drawTexturedModalRect(stack, 64 + 2, +33, 177, 32, (int) xScale + 1, 15);
+        drawTexturedModalRect(stack, 64 + 2, +33, 177, 32,(int) xScale + 1, 15);
 
         drawSplitString(stack,
                 recipe.getRadAmount() + "☢", 53, 60,
@@ -85,16 +86,14 @@ public class EnrichCategory extends ScreenMain implements IRecipeCategory<Enrich
 
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, EnrichHandler recipes, IFocusGroup focuses) {
-        builder.addSlot(RecipeIngredientRole.INPUT, 13, 33).addItemStacks(JeiIngredientHelper.getInputVariants(recipes, 0, recipes.getInput()));
-        builder.addSlot(RecipeIngredientRole.INPUT, 35, 33).addItemStacks(JeiIngredientHelper.getInputVariants(recipes, 1, recipes.getInput1()));
+        builder.addSlot(RecipeIngredientRole.INPUT, 13, 33).addItemStacks(JeiIngredientHelper.getInputVariants(recipes,
+                0, recipes.getInput()));
+        builder.addSlot(RecipeIngredientRole.INPUT, 35, 33).addItemStacks(JeiIngredientHelper.getInputVariants(recipes,
+                1, recipes.getInput1()));
         builder.addSlot(RecipeIngredientRole.OUTPUT, 99, 33).addItemStack(recipes.getOutput());
-
     }
-
 
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guenrichment.png");
     }
-
-
 }

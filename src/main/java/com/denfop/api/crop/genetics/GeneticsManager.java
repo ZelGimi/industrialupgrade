@@ -13,13 +13,11 @@ import java.util.Map;
 import static com.denfop.api.crop.genetics.Genome.geneticBiomes;
 
 public class GeneticsManager {
-
     public static GeneticsManager instance;
     public static Map<EnumGenetic, List<GeneticTraits>> enumGeneticListMap = new HashMap<>();
     public static Map<GeneticTraits, GeneticTraits> geneticTraitsMap = new HashMap<>();
 
     public GeneticsManager() {
-
     }
 
     public static void init() {
@@ -34,6 +32,14 @@ public class GeneticsManager {
 
     public void loadGenomeToCrop(Genome genome, Crop crop) {
         genome.loadCrop(crop);
+    }
+
+    public static void applyPestBonus(Crop crop, int bonus) {
+        crop.setPestResistance(Math.max(0, Math.min(100, crop.getDefaultPestResistance() + bonus)));
+    }
+
+    public static void applyWeedBonus(Crop crop, int bonus) {
+        crop.setChanceWeed(Math.max(0, Math.min(100, crop.getDefaultChanceWeed() + bonus)));
     }
 
     public void deleteGenomeCrop(Crop crop, final GeneticTraits geneticTraits) {
@@ -70,7 +76,7 @@ public class GeneticsManager {
             case WEED_I:
             case WEED_II:
             case WEED_III:
-                crop.addChanceWeed(geneticTraits.getValue(Integer.class) * -1);
+                crop.setChanceWeed(crop.getDefaultChanceWeed());
                 break;
             case LIGHT_I:
             case LIGHT_II:
@@ -110,7 +116,7 @@ public class GeneticsManager {
             case GROW_SPEED_I:
             case GROW_SPEED_II:
             case GROW_SPEED_III:
-                crop.setGrowthSpeed(crop.getGrowthSpeed() - geneticTraits.getValue(Double.class));
+                crop.setGrowthSpeed(crop.getDefaultGrowthSpeed());
                 break;
             case WEATHER_I:
             case WEATHER_II:
@@ -128,7 +134,6 @@ public class GeneticsManager {
                 break;
         }
     }
-
 
     public void addGenomeCrop(Crop crop, GeneticTraits geneticTraits) {
         switch (geneticTraits) {
@@ -154,17 +159,17 @@ public class GeneticsManager {
                 crop.setSoilRequirements(geneticTraits.getValue(LevelPollution.class));
                 break;
             case WATER:
-                crop.setWaterRequirement(geneticTraits.getValue(Integer.class));
+                crop.setWaterRequirement(0);
                 break;
             case PEST_I:
             case PEST_II:
             case PEST_III:
-                crop.setPestResistance(geneticTraits.getValue(Integer.class));
+                applyPestBonus(crop, geneticTraits.getValue(Integer.class));
                 break;
             case WEED_I:
             case WEED_II:
             case WEED_III:
-                crop.addChanceWeed(geneticTraits.getValue(Integer.class));
+                applyWeedBonus(crop, geneticTraits.getValue(Integer.class));
                 break;
             case LIGHT_I:
             case LIGHT_II:
@@ -204,7 +209,7 @@ public class GeneticsManager {
             case GROW_SPEED_I:
             case GROW_SPEED_II:
             case GROW_SPEED_III:
-                crop.setGrowthSpeed(crop.getGrowthSpeed() + geneticTraits.getValue(Integer.class));
+                crop.setGrowthSpeed(geneticTraits.getValue(Double.class));
                 break;
             case WEATHER_I:
             case WEATHER_II:
@@ -222,6 +227,4 @@ public class GeneticsManager {
                 break;
         }
     }
-
 }
-

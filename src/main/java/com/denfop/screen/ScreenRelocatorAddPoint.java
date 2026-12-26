@@ -11,7 +11,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 
 public class ScreenRelocatorAddPoint<T extends ContainerMenuBase<ItemStackRelocator>> extends ScreenMain<ContainerMenuBase<ItemStackRelocator>> {
-
     public EditBox textField;
     boolean hoverAdd;
 
@@ -20,8 +19,6 @@ public class ScreenRelocatorAddPoint<T extends ContainerMenuBase<ItemStackReloca
         this.componentList.clear();
         this.imageWidth = 176;
         this.imageHeight = 77;
-
-
     }
 
     @Override
@@ -29,7 +26,6 @@ public class ScreenRelocatorAddPoint<T extends ContainerMenuBase<ItemStackReloca
         super.mouseClicked(i, j, k);
         if (hoverAdd) {
             new PacketAddRelocatorPoint(minecraft.player, new Point(textField.getValue(), minecraft.player.blockPosition()));
-
         }
     }
 
@@ -72,7 +68,6 @@ public class ScreenRelocatorAddPoint<T extends ContainerMenuBase<ItemStackReloca
         super.drawGuiContainerBackgroundLayer(poseStack, partialTicks, mouseX, mouseY);
         if (hoverAdd) {
             this.drawTexturedModalRect(poseStack, this.guiLeft + 79, this.guiTop + 40, 237, 0, 19, 20);
-
         }
     }
 
@@ -90,11 +85,11 @@ public class ScreenRelocatorAddPoint<T extends ContainerMenuBase<ItemStackReloca
             this.textField.keyPressed(keyCode, scanCode, modifiers);
             return true;
         }
-        return super.keyPressed(keyCode, scanCode, modifiers) || this.textField.keyPressed(keyCode, scanCode, modifiers);
+        return super.keyPressed(keyCode, scanCode, modifiers) || this.textField.keyPressed(keyCode, scanCode,
+                modifiers);
     }
 
     public ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guirelocator_add.png");
     }
-
 }

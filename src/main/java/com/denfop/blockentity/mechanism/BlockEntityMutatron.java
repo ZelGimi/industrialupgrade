@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.Recipes;
@@ -51,7 +50,6 @@ import java.util.List;
 import java.util.Set;
 
 public class BlockEntityMutatron extends BlockEntityElectricMachine implements BlockEntityUpgrade, IHasRecipe {
-
     public final FluidHandlerRecipe fluid_handler;
     public final Fluids.InternalFluidTank fluidTank2;
     public final Fluids.InternalFluidTank fluidTank1;
@@ -72,7 +70,8 @@ public class BlockEntityMutatron extends BlockEntityElectricMachine implements B
     protected double guiProgress;
 
     public BlockEntityMutatron(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismDouble("mutatron_energy_storage", 200.0D), 1, 3, BlockBaseMachine3Entity.mutatron, pos, state);
+        super(ModConfig.mechanismDouble("mutatron_energy_storage", 200.0D), 1, 3, BlockBaseMachine3Entity.mutatron,
+                pos, state);
         this.progress = 0;
         this.defaultEnergyConsume = this.energyConsume = ModConfig.mechanismInt("mutatron_energy_use", 1);
         this.defaultOperationLength = this.operationLength = 200;
@@ -81,7 +80,6 @@ public class BlockEntityMutatron extends BlockEntityElectricMachine implements B
 
         Fluids fluids = this.addComponent(new Fluids(this));
         this.fluidTank1 = fluids.addTankInsert("fluidTank1", 12 * 1000);
-
 
         this.fluidTank2 = fluids.addTankInsert("fluidTank2", 12 * 1000);
         this.qe = this.addComponent(ComponentBaseEnergy.asBasicSink(EnergyType.QUANTUM, this, 1000));
@@ -99,15 +97,16 @@ public class BlockEntityMutatron extends BlockEntityElectricMachine implements B
         this.fluidSlot3.setTypeFluidSlot(InventoryFluid.TypeFluidSlot.OUTPUT);
         Recipes.recipes.getRecipeFluid().addInitRecipes(this);
 
-        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("mutatron_soil_pollution_amount", 0.1D)));
-        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("mutatron_air_pollution_amount", 0.25D)));
+        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("mutatron_soil_pollution_amount",
+                0.1D)));
+        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("mutatron_air_pollution_amount",
+                0.25D)));
     }
 
     public static int applyModifier(int base, int extra, double multiplier) {
         double ret = Math.round((base + extra) * multiplier);
         return (ret > 2.147483647E9D) ? Integer.MAX_VALUE : (int) ret;
     }
-
 
     @Override
     public void init() {
@@ -121,13 +120,11 @@ public class BlockEntityMutatron extends BlockEntityElectricMachine implements B
                 FluidName.fluidcroprna.getInstance().get(),
                 250
         )), Collections.singletonList(new FluidStack(FluidName.fluidunstablemutagen.getInstance().get(), 500))));
-
     }
 
     public void readFromNBT(CompoundTag nbttagcompound) {
         super.readFromNBT(nbttagcompound);
         this.progress = nbttagcompound.getShort("progress");
-
     }
 
     public CompoundTag writeToNBT(CompoundTag nbttagcompound) {
@@ -144,7 +141,6 @@ public class BlockEntityMutatron extends BlockEntityElectricMachine implements B
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     @Override
@@ -168,9 +164,7 @@ public class BlockEntityMutatron extends BlockEntityElectricMachine implements B
             tooltip.add(Localization.translate("iu.machines_work_length") + this.defaultOperationLength);
         }
         super.addInformation(stack, tooltip);
-
     }
-
 
     public double getProgress() {
         return this.guiProgress;
@@ -186,7 +180,6 @@ public class BlockEntityMutatron extends BlockEntityElectricMachine implements B
 
     public void onUnloaded() {
         super.onUnloaded();
-
     }
 
     public void updateEntityServer() {
@@ -233,8 +226,8 @@ public class BlockEntityMutatron extends BlockEntityElectricMachine implements B
             }
         }
 
-
-        if (this.fluid_handler.output() != null && this.qe.getEnergy() >= 1 && this.fluid_handler.canOperate() && this.fluid_handler.canFillFluid() && this.energy.canUseEnergy(
+        if (this.fluid_handler.output() != null && this.qe.getEnergy() >= 1 && this.fluid_handler.canOperate()
+                && this.fluid_handler.canFillFluid() && this.energy.canUseEnergy(
                 energyConsume)) {
             if (!this.getActive()) {
                 setActive(true);
@@ -243,7 +236,7 @@ public class BlockEntityMutatron extends BlockEntityElectricMachine implements B
             if (this.progress == 0) {
                 initiate(0);
             }
-            this.progress = (short) (this.progress + 1);
+            this.progress = (short)(this.progress + 1);
             this.energy.useEnergy(energyConsume);
             double k = this.progress;
 
@@ -268,7 +261,6 @@ public class BlockEntityMutatron extends BlockEntityElectricMachine implements B
         if (this.upgradeSlot.tickNoMark()) {
             setOverclockRates();
         }
-
     }
 
     public void setOverclockRates() {
@@ -301,7 +293,6 @@ public class BlockEntityMutatron extends BlockEntityElectricMachine implements B
         this.fluid_handler.fillFluid();
     }
 
-
     public MultiBlockEntity getTeBlock() {
         return BlockBaseMachine3Entity.mutatron;
     }
@@ -316,8 +307,8 @@ public class BlockEntityMutatron extends BlockEntityElectricMachine implements B
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
-
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenMutatron((ContainerMenuMutatron) menu);
     }
 
@@ -327,6 +318,4 @@ public class BlockEntityMutatron extends BlockEntityElectricMachine implements B
                 EnumBlockEntityUpgrade.FluidInput
         );
     }
-
-
 }

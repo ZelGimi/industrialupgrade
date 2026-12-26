@@ -9,7 +9,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntitySimpleTank extends BlockEntityMainTank implements ITank {
-
     public BlockEntitySimpleTank(BlockPos pos, BlockState state) {
         super(10000, BlockWaterReactorsEntity.water_tank, pos, state);
     }
@@ -28,5 +27,4 @@ public class BlockEntitySimpleTank extends BlockEntityMainTank implements ITank 
     public int getBlockLevel() {
         return 0;
     }
-
 }

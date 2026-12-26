@@ -7,7 +7,6 @@ import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.network.chat.Component;
 
 public class PollutionAnalyzerButton extends AbstractWidget {
-
     private final PressAction pressAction;
     private final int accentColor;
     private boolean selected;
@@ -55,16 +54,21 @@ public class PollutionAnalyzerButton extends AbstractWidget {
         int textColor = this.active ? 0xFFF1F7FF : 0xFF7E8A9A;
 
         fill(graphics, this.getX(), this.getY(), this.getX() + this.width, this.getY() + this.height, outer);
-        fill(graphics, this.getX() + 1, this.getY() + 1, this.getX() + this.width - 1, this.getY() + this.height - 1, innerBottom);
-        fill(graphics, this.getX() + 2, this.getY() + 2, this.getX() + this.width - 2, this.getY() + this.height / 2, innerTop);
+        fill(graphics, this.getX() + 1, this.getY() + 1, this.getX() + this.width - 1, this.getY() + this.height
+                - 1, innerBottom);
+        fill(graphics, this.getX() + 2, this.getY() + 2, this.getX() + this.width - 2, this.getY() + this.height / 2,
+                innerTop);
 
-        fill(graphics, this.getX() + 3, this.getY() + this.height - 5, this.getX() + this.width - 3, this.getY() + this.height - 2,
+        fill(graphics, this.getX() + 3, this.getY() + this.height - 5, this.getX() + this.width - 3, this.getY()
+                + this.height - 2,
                 0xFF000000 | (accentColor & 0xFFFFFF));
 
         if (selected) {
-            fill(graphics, this.getX() + 2, this.getY() + 2, this.getX() + this.width - 2, this.getY() + 4, 0x60FFFFFF);
+            fill(graphics, this.getX() + 2, this.getY() + 2, this.getX() + this.width - 2, this.getY() + 4,
+                    0x60FFFFFF);
         } else if (hovered) {
-            fill(graphics, this.getX() + 2, this.getY() + 2, this.getX() + this.width - 2, this.getY() + 4, 0x30FFFFFF);
+            fill(graphics, this.getX() + 2, this.getY() + 2, this.getX() + this.width - 2, this.getY() + 4,
+                    0x30FFFFFF);
         }
 
         drawCenteredString(graphics,
@@ -84,6 +88,4 @@ public class PollutionAnalyzerButton extends AbstractWidget {
     public interface PressAction {
         void onPress(PollutionAnalyzerButton button);
     }
-
-
 }

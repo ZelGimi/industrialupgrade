@@ -11,7 +11,6 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.resources.ResourceLocation;
 
 public class ScreenFluidSeparator<T extends ContainerMenuFluidSeparator> extends ScreenMain<ContainerMenuFluidSeparator> {
-
     public final ContainerMenuFluidSeparator container;
 
     public ScreenFluidSeparator(ContainerMenuFluidSeparator container1) {
@@ -39,11 +38,10 @@ public class ScreenFluidSeparator<T extends ContainerMenuFluidSeparator> extends
                     @Override
                     public double getBar() {
                         return container.base.getProgress();
-                    }
-                })
+            }
+        })
         ));
     }
-
 
     protected void drawBackgroundAndTitle(PoseStack poseStack, float partialTicks, int mouseX, int mouseY) {
         this.bindTexture();
@@ -58,7 +56,7 @@ public class ScreenFluidSeparator<T extends ContainerMenuFluidSeparator> extends
         }
         bindTexture(getTexture());
 
-        int progress = (int) (32 * this.container.base.getProgress());
+        int progress = (int)(32 * this.container.base.getProgress());
         int xoffset = guiLeft;
         int yoffset = guiTop;
 
@@ -67,12 +65,9 @@ public class ScreenFluidSeparator<T extends ContainerMenuFluidSeparator> extends
         }
         String name = Localization.translate(this.container.base.getName());
         this.drawXCenteredString(poseStack, this.imageWidth / 2 + 15, 5, name, 4210752, false);
-
     }
-
 
     public ResourceLocation getTexture() {
         return new ResourceLocation(Constants.TEXTURES, "textures/gui/guimachine.png");
     }
-
 }

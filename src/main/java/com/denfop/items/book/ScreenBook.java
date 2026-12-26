@@ -29,10 +29,8 @@ import java.net.URI;
 import java.net.URISyntaxException;
 import java.util.*;
 
-
 @OnlyIn(Dist.CLIENT)
 public class ScreenBook<T extends ContainerMenuBook> extends ScreenMain<ContainerMenuBook> {
-
     public static final ResourceLocation background = new ResourceLocation(Constants.TEXTURES, "textures/gui/guidebook.png");
     public static final ResourceLocation sprites = new ResourceLocation(Constants.TEXTURES, "textures/gui/sprites.png");
     public static final ResourceLocation sprites_lines = new ResourceLocation(Constants.TEXTURES, "textures/gui/slider_guide.png");
@@ -131,7 +129,7 @@ public class ScreenBook<T extends ContainerMenuBook> extends ScreenMain<Containe
         }
 
         if (nbt.contains("book_zoom")) {
-            this.targetZoom = Mth.clamp(nbt.getFloat("book_zoom"), (float) MIN_ZOOM, (float) MAX_ZOOM);
+            this.targetZoom = Mth.clamp(nbt.getFloat("book_zoom"),(float) MIN_ZOOM,(float) MAX_ZOOM);
             this.renderZoom = this.targetZoom;
         }
 
@@ -141,6 +139,21 @@ public class ScreenBook<T extends ContainerMenuBook> extends ScreenMain<Containe
             listBookMark.add(new Tuple<>(nbt1.getInt("tab"), nbt1.getInt("id")));
         }
 
+        if (containerBook.hudTab >= 0 && containerBook.hudTab < GuideBookCore.instance.getGuideTabs().size()) {
+            List<Quest> hudQuests = GuideBookCore.instance.getQuests(containerBook.hudTab);
+            if (containerBook.hudQuest >= 0 && containerBook.hudQuest < hudQuests.size()) {
+                this.tab = containerBook.hudTab;
+                this.bookMark = false;
+                Quest quest = hudQuests.get(containerBook.hudQuest);
+                this.map = com.denfop.api.guidebook.QuestProgress.clientData(player.getUUID());
+                boolean previousCompleted = com.denfop.api.guidebook.QuestProgress.technology(quest) ? !com.denfop.api.guidebook
+                        .QuestProgress.dependenciesMet(quest, map) : (quest.hasPrev && getCompletedQuests(GuideBookCore
+                        .instance.getGuideTabs().get(tab).unLocalized).contains(quest.prevName));
+                this.guideQuests.add(new GuideQuest(quest, player, previousCompleted, tab, containerBook.hudQuest));
+                this.targetOffsetX = this.renderOffsetX = -quest.x * this.targetZoom + 80;
+                this.targetOffsetY = this.renderOffsetY = -quest.y * this.targetZoom + 50;
+            }
+        }
         this.bookMarksSize = calculateGrid(listBookMark.size());
         clampOffsetsImmediately(false);
 
@@ -276,7 +289,7 @@ public class ScreenBook<T extends ContainerMenuBook> extends ScreenMain<Containe
         this.leftPos = (this.width - this.imageWidth) / 2;
         this.topPos = (this.height - this.imageHeight) / 2;
 
-        this.map = GuideBookCore.uuidGuideMap.get(player.getUUID());
+        this.map = com.denfop.api.guidebook.QuestProgress.clientData(player.getUUID());
         updateSmoothState();
 
         if (this.searchBox != null) {
@@ -321,6 +334,8 @@ public class ScreenBook<T extends ContainerMenuBook> extends ScreenMain<Containe
 
         for (GuideQuest guideQuest : new ArrayList<>(guideQuests)) {
             if (guideQuest.is(localX, localY)) {
+                if (button == 1 && guideQuest.openQuestJei(localX, localY, hasShiftDown()))
+                    return;
                 if (guideQuest.isRemove(localX, localY)) {
                     guideQuests.remove(guideQuest);
                 } else if (guideQuest.isComplete(player, tab)) {
@@ -366,8 +381,8 @@ public class ScreenBook<T extends ContainerMenuBook> extends ScreenMain<Containe
 
     @Override
     public boolean mouseScrolled(double mouseX, double mouseY, double delta) {
-        int localMouseX = (int) (mouseX - this.guiLeft);
-        int localMouseY = (int) (mouseY - this.guiTop);
+        int localMouseX = (int)(mouseX - this.guiLeft);
+        int localMouseY = (int)(mouseY - this.guiTop);
         ScrollDirection direction = delta != 0.0D
                 ? (delta < 0.0D ? ScrollDirection.down : ScrollDirection.up)
                 : ScrollDirection.stopped;
@@ -673,183 +688,58 @@ public class ScreenBook<T extends ContainerMenuBook> extends ScreenMain<Containe
     }
 
     public void renderLines(PoseStack poseStack, Quest current, Lines lines) {
-        int x = current.x + 3;
-        int y = current.y + 3;
-        int prevX = current.prevX + 3;
-        int prevY = current.prevY + 3;
-        Shape shape = current.shape;
-        Shape prevShape = current.prevShape;
-        int startPosRender = 24;
-
-        switch (prevShape) {
-            case DEFAULT:
-            case UNIQUE:
-                startPosRender = 24;
-                break;
-            case EPIC:
-                startPosRender = 26;
-                break;
-        }
-
-        int dx = Math.abs(prevX - x);
-        int dy = Math.abs(prevY - y);
-        if (prevY < 0 && y < 0) {
-            dy = Math.abs(-prevY + y);
-        }
-
-        boolean firstHorizontal = dx < dy;
-
-        if (firstHorizontal) {
-            if (prevX < x) {
-                drawHorizontalLine(
-                        poseStack,
-                        prevX + startPosRender,
-                        prevY + startPosRender / 2 - 1,
-                        x + startPosRender / 2 + 1,
-                        prevY,
-                        lines
-                );
-
-                if (y - 1 > 0) {
-                    drawVerticalLine(poseStack, x + startPosRender / 2 - 1, prevY + startPosRender / 2, x, y, lines);
-                } else {
-                    drawVerticalLine(poseStack, x + startPosRender / 2 - 1, y + startPosRender, x, prevY + startPosRender / 2, lines);
-                }
-            } else {
-                drawHorizontalLine(
-                        poseStack,
-                        x + startPosRender,
-                        prevY + startPosRender / 2 - 1,
-                        prevX + startPosRender / 2 + 1,
-                        prevY,
-                        lines
-                );
-
-                if (y > prevY) {
-                    if (y - 1 > 0) {
-                        drawVerticalLine(poseStack, x + startPosRender / 2 - 1, prevY + startPosRender, x, y, lines);
-                    } else {
-                        drawVerticalLine(poseStack, x + startPosRender / 2 - 1, y + startPosRender, x, prevY + startPosRender / 2, lines);
-                    }
-                } else {
-                    if (y - 1 > 0) {
-                        drawVerticalLine(poseStack, x + startPosRender / 2 - 1, y + startPosRender, x, prevY, lines);
-                    } else {
-                        drawVerticalLine(poseStack, x + startPosRender / 2 - 1, y + startPosRender, x, prevY, lines);
-                    }
-                }
+        int pr = getShapeSize(current.prevShape) / 2;
+        int r = getShapeSize(current.shape) / 2;
+        int px = current.prevX + getShapePadding(current.prevShape) + pr;
+        int py = current.prevY + getShapePadding(current.prevShape) + pr;
+        int x = current.x + getNodeRenderPadding(current) + r;
+        int y = current.y + getNodeRenderPadding(current) + r;
+        int dx = x - px;
+        int dy = y - py;
+        int sx = Integer.signum(dx);
+        int sy = Integer.signum(dy);
+        if (dy == 0) {
+            if (Math.abs(dx) > pr + r) {
+                drawHorizontalLine(poseStack, px + sx * pr, py - 1, x - sx * r, py - 1, lines);
             }
-        } else {
-            if (y - 1 > 0) {
-                if (y > prevY) {
-                    drawVerticalLine(
-                            poseStack,
-                            prevX + startPosRender / 2 - 1,
-                            prevY + startPosRender,
-                            prevX + startPosRender,
-                            y + startPosRender / 2 + 1,
-                            lines
-                    );
-
-                    if (prevX < x) {
-                        drawHorizontalLine(poseStack, prevX + startPosRender / 2, y + startPosRender / 2 - 1, x, y, lines);
-                    } else {
-                        drawHorizontalLine(
-                                poseStack,
-                                x + startPosRender,
-                                y + startPosRender / 2 - 1,
-                                prevX + startPosRender / 2,
-                                y,
-                                lines
-                        );
-                    }
-                } else {
-                    drawVerticalLine(
-                            poseStack,
-                            prevX + startPosRender / 2 - 1,
-                            y + startPosRender / 2 - 1,
-                            prevX + startPosRender,
-                            prevY,
-                            lines
-                    );
-
-                    if (prevX < x) {
-                        drawHorizontalLine(poseStack, prevX + startPosRender, y + startPosRender / 2 - 1, x, y, lines);
-                    } else {
-                        if (y == prevY) {
-                            drawHorizontalLine(poseStack, x + startPosRender, y + startPosRender / 2 - 1, prevX, y, lines);
-                        } else {
-                            drawHorizontalLine(
-                                    poseStack,
-                                    x + startPosRender,
-                                    y + startPosRender / 2 - 1,
-                                    prevX + startPosRender / 2,
-                                    y,
-                                    lines
-                            );
-                        }
-                    }
-                }
-            } else {
-                if ((prevY > 0 && y < 0) || (prevY < 0 && y > 0)) {
-                    drawVerticalLine(
-                            poseStack,
-                            prevX + startPosRender / 2 - 1,
-                            y + startPosRender / 2 - 1,
-                            prevX + startPosRender,
-                            prevY,
-                            lines
-                    );
-
-                    if (prevX < x) {
-                        drawHorizontalLine(poseStack, prevX + startPosRender / 2, y + startPosRender / 2 - 1, x, y, lines);
-                    } else {
-                        drawHorizontalLine(poseStack, x + startPosRender / 2, y + startPosRender / 2 - 1, prevX, y, lines);
-                    }
-                } else {
-                    drawVerticalLine(
-                            poseStack,
-                            prevX + startPosRender / 2 - 1,
-                            prevY + startPosRender,
-                            prevX + startPosRender,
-                            y + startPosRender,
-                            lines
-                    );
-
-                    if (prevX < x) {
-                        drawHorizontalLine(poseStack, prevX + startPosRender, y + startPosRender / 2 - 1, x, y, lines);
-                    } else {
-                        drawHorizontalLine(poseStack, x + startPosRender, y + startPosRender / 2 - 1, prevX, y, lines);
-                    }
-                }
+        } else if (dx == 0) {
+            if (Math.abs(dy) > pr + r) {
+                drawVerticalLine(poseStack, px - 1, py + sy * pr, px - 1, y - sy * r, lines);
             }
+        } else if (Math.abs(dx) > pr && Math.abs(dy) > r &&
+                (Math.abs(dx) < Math.abs(dy) || Math.abs(dy) <= pr || Math.abs(dx) <= r)) {
+            drawHorizontalLine(poseStack, px + sx * pr, py - 1, x + sx, py - 1, lines);
+            drawVerticalLine(poseStack, x - 1, py - sy, x - 1, y - sy * r, lines);
+        } else if (Math.abs(dy) > pr && Math.abs(dx) > r) {
+            drawVerticalLine(poseStack, px - 1, py + sy * pr, px - 1, y + sy, lines);
+            drawHorizontalLine(poseStack, px - sx, y - 1, x - sx * r, y - 1, lines);
+        } else if (Math.abs(dx) > pr + r) {
+            int mid = px + dx / 2;
+            drawHorizontalLine(poseStack, px + sx * pr, py - 1, mid + sx, py - 1, lines);
+            drawVerticalLine(poseStack, mid - 1, py - sy, mid - 1, y + sy, lines);
+            drawHorizontalLine(poseStack, mid - sx, y - 1, x - sx * r, y - 1, lines);
+        } else if (Math.abs(dy) > pr + r) {
+            int mid = py + dy / 2;
+            drawVerticalLine(poseStack, px - 1, py + sy * pr, px - 1, mid + sy, lines);
+            drawHorizontalLine(poseStack, px - sx, mid - 1, x + sx, mid - 1, lines);
+            drawVerticalLine(poseStack, x - 1, mid - sy, x - 1, y - sy * r, lines);
         }
     }
 
     public void drawHorizontalLine(PoseStack poseStack, int startX, int startY, int endX, int endY, Lines line) {
+        int width = Math.abs(endX - startX);
+        if (width == 0) return;
         bindTexture(sprites_lines);
-        this.drawTexturedModalRect(
-                poseStack,
-                startX,
-                startY,
-                line.getHX(),
-                line.getHY(),
-                endX - startX,
-                2
-        );
+        this.drawTexturedModalRect(poseStack, Math.min(startX, endX), startY,
+                line.getHX(), line.getHY(), width, 2);
     }
 
     public void drawVerticalLine(PoseStack poseStack, int startX, int startY, int endX, int endY, Lines line) {
+        int height = Math.abs(endY - startY);
+        if (height == 0) return;
         bindTexture(sprites_lines);
-        this.drawTexturedModalRect(
-                poseStack,
-                startX,
-                startY,
-                line.getVX(),
-                line.getVY(),
-                2,
-                endY - startY
-        );
+        this.drawTexturedModalRect(poseStack, startX, Math.min(startY, endY),
+                line.getVX(), line.getVY(), 2, height);
     }
 
     private void drawTabs(PoseStack poseStack) {
@@ -865,8 +755,10 @@ public class ScreenBook<T extends ContainerMenuBook> extends ScreenMain<Containe
             bindTexture(sprites);
 
             if (isSelectedTab) {
-                this.drawTexturedModalRect(poseStack, guiLeft - 33, guiTop + y, 0, hasQuests ? 0 : 56, 33, 27);
-                new ItemWidget(this, -33 + 9, y + 6, () -> guideTab.icon).drawBackground(poseStack, guiLeft, guiTop);
+                this.drawTexturedModalRect(poseStack, guiLeft - 33, guiTop + y, 0, hasQuests ? 0 : 56, 33,
+                        27);
+                new ItemWidget(this, -33 + 9, y + 6,() -> guideTab.icon).drawBackground(poseStack, guiLeft,
+                        guiTop);
             } else {
                 int dx = hasQuests ? -28 : -33;
                 int u = hasQuests ? 5 : 0;
@@ -874,7 +766,8 @@ public class ScreenBook<T extends ContainerMenuBook> extends ScreenMain<Containe
                 int w = hasQuests ? 28 : 33;
 
                 drawTexturedModalRect(poseStack, guiLeft + dx, guiTop + y, u, v, w, 27);
-                new ItemWidget(this, dx + 8, y + 6, () -> guideTab.icon).drawBackground(poseStack, guiLeft, guiTop);
+                new ItemWidget(this, dx + 8, y + 6,() -> guideTab.icon).drawBackground(poseStack, guiLeft,
+                        guiTop);
             }
 
             y += 27;
@@ -890,7 +783,7 @@ public class ScreenBook<T extends ContainerMenuBook> extends ScreenMain<Containe
                     guiTop + CONTENT_ANCHOR_Y + this.renderOffsetY,
                     0.0F
             );
-            poseStack.scale((float) this.renderZoom, (float) this.renderZoom, 1.0F);
+            poseStack.scale((float) this.renderZoom,(float) this.renderZoom, 1.0F);
 
             if (!bookMark) {
                 renderQuestTreeTransformed(poseStack);
@@ -927,7 +820,8 @@ public class ScreenBook<T extends ContainerMenuBook> extends ScreenMain<Containe
             bindTexture(sprites);
 
             boolean hasPrev = quest.hasPrev;
-            boolean isUnlocked = hasPrev ? quests.contains(quest.prevName) : quests.contains(quest.unLocalizedName);
+            boolean isUnlocked = com.denfop.api.guidebook.QuestProgress.technology(quest) ? !com.denfop.api.guidebook.QuestProgress
+                    .dependenciesMet(quest, map) : (hasPrev ? quests.contains(quest.prevName) : quests.contains(quest.unLocalizedName));
             boolean matched = matchesSearch(quest);
 
             int xOffset = quest.x + getNodeRenderPadding(quest);
@@ -940,7 +834,9 @@ public class ScreenBook<T extends ContainerMenuBook> extends ScreenMain<Containe
             };
 
             int texY;
-            if (hasPrev) {
+            if (com.denfop.api.guidebook.QuestProgress.technology(quest)) {
+                texY = !quests.contains(quest.unLocalizedName) ? 57 : (isUnlocked ? 28 : 1);
+            } else if (hasPrev) {
                 texY = isUnlocked ? 28 : 1;
                 if (!quests.contains(quest.unLocalizedName)) {
                     texY = 57;
@@ -996,7 +892,8 @@ public class ScreenBook<T extends ContainerMenuBook> extends ScreenMain<Containe
 
             boolean hasPrev = quest.hasPrev;
             List<String> quests = getCompletedQuests(GuideBookCore.instance.getGuideTabs().get(tuple.getA()).unLocalized);
-            boolean isUnlocked = hasPrev ? quests.contains(quest.prevName) : quests.contains(quest.unLocalizedName);
+            boolean isUnlocked = com.denfop.api.guidebook.QuestProgress.technology(quest) ? !com.denfop.api.guidebook.QuestProgress
+                    .dependenciesMet(quest, map) : (hasPrev ? quests.contains(quest.prevName) : quests.contains(quest.unLocalizedName));
             boolean matched = matchesSearch(quest);
 
             int texX = switch (quest.shape) {
@@ -1006,7 +903,9 @@ public class ScreenBook<T extends ContainerMenuBook> extends ScreenMain<Containe
             };
 
             int texY;
-            if (hasPrev) {
+            if (com.denfop.api.guidebook.QuestProgress.technology(quest)) {
+                texY = !quests.contains(quest.unLocalizedName) ? 57 : (isUnlocked ? 28 : 1);
+            } else if (hasPrev) {
                 texY = isUnlocked ? 28 : 1;
                 if (!quests.contains(quest.unLocalizedName)) {
                     texY = 57;
@@ -1035,7 +934,7 @@ public class ScreenBook<T extends ContainerMenuBook> extends ScreenMain<Containe
             int localX = contentToLocalX(quest.x + 7);
             int localY = contentToLocalY(quest.y + 7);
 
-            int scaled = Math.max(1, (int) Math.round(16.0D * this.renderZoom));
+            int scaled = Math.max(1,(int) Math.round(16.0D * this.renderZoom));
             if (isRectVisibleInViewport(localX, localY, scaled, scaled)) {
                 renderItemScreenSpace(quest.icon, this.guiLeft + localX, this.guiTop + localY, this.renderZoom);
             }
@@ -1051,7 +950,7 @@ public class ScreenBook<T extends ContainerMenuBook> extends ScreenMain<Containe
             int localX = contentToLocalX(contentPos[0] + 4);
             int localY = contentToLocalY(contentPos[1] + 4);
 
-            int scaled = Math.max(1, (int) Math.round(16.0D * this.renderZoom));
+            int scaled = Math.max(1,(int) Math.round(16.0D * this.renderZoom));
             if (isRectVisibleInViewport(localX, localY, scaled, scaled)) {
                 renderItemScreenSpace(quest.icon, this.guiLeft + localX, this.guiTop + localY, this.renderZoom);
             }
@@ -1066,7 +965,7 @@ public class ScreenBook<T extends ContainerMenuBook> extends ScreenMain<Containe
         PoseStack modelView = RenderSystem.getModelViewStack();
         modelView.pushPose();
         modelView.translate(screenX, screenY, 30);
-        modelView.scale((float) zoom, (float) zoom, 1.0F);
+        modelView.scale((float) zoom,(float) zoom, 1.0F);
         RenderSystem.applyModelViewMatrix();
 
         RenderSystem.enableDepthTest();
@@ -1079,14 +978,15 @@ public class ScreenBook<T extends ContainerMenuBook> extends ScreenMain<Containe
         RenderSystem.applyModelViewMatrix();
     }
 
-    private void renderQuestItemScreenSpace(PoseStack poseStack, ItemStack stack, int screenX, int screenY, double zoom) {
+    private void renderQuestItemScreenSpace(PoseStack poseStack, ItemStack stack, int screenX, int screenY,
+                                            double zoom) {
         if (stack == null || stack.isEmpty()) {
             return;
         }
 
         poseStack.pushPose();
         poseStack.translate(screenX, screenY, 250.0D);
-        poseStack.scale((float) zoom, (float) zoom, 1.0F);
+        poseStack.scale((float) zoom,(float) zoom, 1.0F);
 
         RenderSystem.enableDepthTest();
         this.itemRenderer.blitOffset = 250.0F;
@@ -1240,7 +1140,9 @@ public class ScreenBook<T extends ContainerMenuBook> extends ScreenMain<Containe
             poseStack.pushPose();
             poseStack.translate(0.0F, 0.0F, 300.0F);
             guideQuest.drawBackgroundLayer(this, poseStack, guiLeft, guiTop,
-                    !currentCompleted.contains(guideQuest.getQuest().unLocalizedName));
+                    com.denfop.api.guidebook.QuestProgress.technology(guideQuest.getQuest())
+                            ? !com.denfop.api.guidebook.QuestProgress.clientPending(player, guideQuest.getQuest())
+                            : !currentCompleted.contains(guideQuest.getQuest().unLocalizedName));
             poseStack.popPose();
         }
     }
@@ -1335,11 +1237,11 @@ public class ScreenBook<T extends ContainerMenuBook> extends ScreenMain<Containe
             int nodeSize = getNodeSize(quest);
 
             boolean hasPrev = quest.hasPrev;
-            boolean isUnlocked = hasPrev ? quests.contains(quest.prevName) : false;
+            boolean isUnlocked = com.denfop.api.guidebook.QuestProgress.technology(quest) ? !com.denfop.api.guidebook.QuestProgress
+                    .dependenciesMet(quest, map) : (hasPrev ? quests.contains(quest.prevName) : false);
 
             if (contentX >= nodeX && contentX <= nodeX + nodeSize
                     && contentY >= nodeY && contentY <= nodeY + nodeSize) {
-
                 GuideQuest key = new GuideQuest(quest, tab, index);
 
                 if (this.guideQuests.contains(key)) {
@@ -1372,18 +1274,19 @@ public class ScreenBook<T extends ContainerMenuBook> extends ScreenMain<Containe
             GuideTab guideTab = GuideBookCore.instance.getGuideTabs().get(tuple.getA());
             List<String> quests = getCompletedQuests(guideTab.unLocalized);
             boolean hasPrev = quest.hasPrev;
-            boolean isUnlocked = hasPrev ? quests.contains(quest.prevName) : false;
+            boolean isUnlocked = com.denfop.api.guidebook.QuestProgress.technology(quest) ? !com.denfop.api.guidebook.QuestProgress
+                    .dependenciesMet(quest, map) : (hasPrev ? quests.contains(quest.prevName) : false);
             int nodeSize = getNodeSize(quest);
 
             if (contentX >= pos[0] && contentX <= pos[0] + nodeSize
                     && contentY >= pos[1] && contentY <= pos[1] + nodeSize) {
-
                 GuideQuest key = new GuideQuest(quest, tuple.getA(), tuple.getB());
 
                 if (this.guideQuests.contains(key)) {
                     this.guideQuests.removeIf(guideQuest -> guideQuest.getQuest().equals(quest));
                 } else if (guideQuests.size() <= 1) {
-                    this.guideQuests.add(new GuideQuest(quest, container.base.player, isUnlocked, tuple.getA(), tuple.getB()));
+                    this.guideQuests.add(new GuideQuest(quest, container.base.player, isUnlocked, tuple.getA(),
+                            tuple.getB()));
                 }
                 return true;
             }
@@ -1435,7 +1338,7 @@ public class ScreenBook<T extends ContainerMenuBook> extends ScreenMain<Containe
         this.targetOffsetY = clamp(bounds.minY, bounds.maxY, this.targetOffsetY);
 
         CompoundTag nbt = ModUtils.nbt(container.base.itemStack1);
-        nbt.putFloat("book_zoom", (float) this.targetZoom);
+        nbt.putFloat("book_zoom",(float) this.targetZoom);
 
         this.scrollStateDirty = true;
         flushScrollState();
@@ -1662,7 +1565,7 @@ public class ScreenBook<T extends ContainerMenuBook> extends ScreenMain<Containe
     }
 
     private int scaleSize(int value) {
-        return Math.max(1, (int) Math.round(value * this.renderZoom));
+        return Math.max(1,(int) Math.round(value * this.renderZoom));
     }
 
     private boolean isRectVisibleInViewport(int x, int y, int w, int h) {

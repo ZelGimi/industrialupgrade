@@ -10,11 +10,9 @@ import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 
 public class EventHandler {
-
     public EventHandler() {
         MinecraftForge.EVENT_BUS.register(this);
     }
-
 
     @SubscribeEvent(priority = EventPriority.HIGH)
     public void onEnergyTileLoad(final TransportTileLoadEvent event) {
@@ -28,7 +26,6 @@ public class EventHandler {
         }
     }
 
-
     @SubscribeEvent(priority = EventPriority.HIGH)
     public void onEnergyTileUnLoad(final TransportTileUnLoadEvent event) {
         if (event.getLevel().isClientSide()) {
@@ -41,7 +38,6 @@ public class EventHandler {
             local.removeTile(event.tile);
         }
     }
-
 
     @SubscribeEvent
     public void tick(final TickEvent.LevelTickEvent event) {
@@ -60,5 +56,4 @@ public class EventHandler {
         }
         TransportNetGlobal.onWorldUnload((Level) event.getLevel());
     }
-
 }

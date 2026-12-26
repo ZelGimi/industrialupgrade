@@ -26,7 +26,6 @@ import net.minecraft.resources.ResourceLocation;
 import javax.annotation.Nonnull;
 
 public class EarthCategory extends ScreenMain implements IRecipeCategory<EarthHandler> {
-
     private final IDrawableStatic bg;
     JeiInform jeiInform;
     private int progress = 0;
@@ -35,11 +34,13 @@ public class EarthCategory extends ScreenMain implements IRecipeCategory<EarthHa
     public EarthCategory(
             IGuiHelper guiHelper, JeiInform jeiInform
     ) {
-        super(((BlockEntityEnchanterBooks) BlockBaseMachine3Entity.enchanter_books.getDummyTe()).getGuiContainer(Minecraft.getInstance().player));
+        super(((BlockEntityEnchanterBooks) BlockBaseMachine3Entity.enchanter_books.getDummyTe()).getGuiContainer(Minecraft
+                .getInstance().player));
 
         this.jeiInform = jeiInform;
         this.title = net.minecraft.network.chat.Component.literal(getTitles());
-        bg = guiHelper.createDrawable(new ResourceLocation(Constants.MOD_ID, "textures/gui/guiearthassembler" +
+        bg = guiHelper.createDrawable(new ResourceLocation(Constants.MOD_ID, "textures/gui/guiearthassembler"
+                +
                         ".png"), 5, 5, 140,
                 75
         );
@@ -63,11 +64,12 @@ public class EarthCategory extends ScreenMain implements IRecipeCategory<EarthHa
     }
 
     @Override
-    public void draw(EarthHandler recipe, IRecipeSlotsView recipeSlotsView, PoseStack stack, double mouseX, double mouseY) {
+    public void draw(EarthHandler recipe, IRecipeSlotsView recipeSlotsView, PoseStack stack, double mouseX,
+            double mouseY) {
         progress++;
         energy++;
         int energylevel = (int) Math.min(51.0F * energy / 100, 51.0F);
-        int xScale = (int) (34 * progress / 100);
+        int xScale = (int)(34 * progress / 100);
 
         if (xScale > 34) {
             progress = 0;
@@ -75,16 +77,14 @@ public class EarthCategory extends ScreenMain implements IRecipeCategory<EarthHa
 
         bindTexture(getTexture());
 
-
         drawTexturedModalRect(stack,
                 25 + 1, 12 + 51 - energylevel, 179, 2 + 51 - energylevel,
                 5, energylevel
         );
 
-
         drawTexturedModalRect(stack, +66 - 5, +34 - 5, 177, 60, xScale, 18);
         drawSplitString(stack,
-                Localization.translate("iu.need_info") +ModUtils.getString(recipe.getNeed()) + Localization.translate("iu.need_info_matter"),
+                Localization.translate("iu.need_info") + ModUtils.getString(recipe.getNeed()) + Localization.translate("iu.need_info_matter"),
                 79,
                 54,
                 150 - 69,
@@ -94,13 +94,12 @@ public class EarthCategory extends ScreenMain implements IRecipeCategory<EarthHa
 
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, EarthHandler recipe, IFocusGroup focuses) {
-        builder.addSlot(RecipeIngredientRole.INPUT, 39, 19).addItemStacks(JeiIngredientHelper.getInputVariants(recipe, 0, recipe.getInput()));
+        builder.addSlot(RecipeIngredientRole.INPUT, 39, 19).addItemStacks(JeiIngredientHelper.getInputVariants(recipe,
+                0, recipe.getInput()));
         builder.addSlot(RecipeIngredientRole.OUTPUT, 105, 30).addItemStack(recipe.getOutput());
     }
 
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guiearthassembler.png");
     }
-
-
 }

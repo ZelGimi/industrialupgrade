@@ -1,11 +1,9 @@
 package com.denfop.items;
 
-
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.fluids.capability.templates.FluidHandlerItemStack;
 
 public class CapabilityFluidHandlerItem extends FluidHandlerItemStack {
-
     public CapabilityFluidHandlerItem(ItemStack container, int capacity) {
         super(container, capacity);
     }
@@ -15,7 +13,5 @@ public class CapabilityFluidHandlerItem extends FluidHandlerItemStack {
         if (this.container.getOrCreateTag().isEmpty()) {
             this.container.setTag(null);
         }
-
     }
-
 }

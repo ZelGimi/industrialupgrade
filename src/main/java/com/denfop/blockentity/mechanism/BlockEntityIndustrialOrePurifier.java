@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.Recipes;
@@ -44,7 +43,6 @@ import java.util.Set;
 
 public class BlockEntityIndustrialOrePurifier extends BlockEntityElectricMachine implements
         BlockEntityUpgrade, IUpdateTick, IUpdatableTileEvent, IHasRecipe {
-
     public final InventoryUpgrade upgradeSlot;
     public final InventoryRecipes inputSlotA;
     public final ComponentBaseEnergy se;
@@ -61,20 +59,23 @@ public class BlockEntityIndustrialOrePurifier extends BlockEntityElectricMachine
     protected short progress;
 
     public BlockEntityIndustrialOrePurifier(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismDouble("industrial_radioactive_element_purifier_energy_storage", 200.0D), 1, 1, BlockBaseMachine3Entity.industrial_ore_purifier, pos, state);
+        super(ModConfig.mechanismDouble("industrial_radioactive_element_purifier_energy_storage", 200.0D),
+                1, 1, BlockBaseMachine3Entity.industrial_ore_purifier, pos, state);
         Recipes.recipes.addInitRecipes(this);
 
-        this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("industrial_radioactive_element_purifier_soil_pollution_amount", 0.25D)));
-        this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("industrial_radioactive_element_purifier_air_pollution_amount", 0.25D)));
+        this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("industrial_radioactive_element_purifier_soil_pollution_amount",
+                0.25D)));
+        this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("industrial_radioactive_element_purifier_air_pollution_amount",
+                0.25D)));
         this.progress = 0;
-        this.defaultEnergyConsume = this.energyConsume = ModConfig.mechanismInt("industrial_radioactive_element_purifier_energy_use", 1);
+        this.defaultEnergyConsume = this.energyConsume = ModConfig.mechanismInt("industrial_radioactive_element_purifier_energy_use",
+                1);
         this.defaultOperationLength = this.operationLength = 200;
         this.defaultTier = 1;
         this.defaultEnergyStorage = 100;
         this.inputSlotA = new InventoryRecipes(this, "ore_purifier", this);
         this.se = this.addComponent(ComponentBaseEnergy.asBasicSink(EnergyType.SOLARIUM, this, 1500));
         this.upgradeSlot = new InventoryUpgrade(this, 4);
-
     }
 
     public static void addRecipe(ItemStack container, ItemStack container1, double se) {
@@ -88,8 +89,6 @@ public class BlockEntityIndustrialOrePurifier extends BlockEntityElectricMachine
                         new RecipeOutput(nbt, container1)
                 )
         );
-
-
     }
 
     public void addInformation(ItemStack stack, List<String> tooltip) {
@@ -102,30 +101,30 @@ public class BlockEntityIndustrialOrePurifier extends BlockEntityElectricMachine
             tooltip.add(Localization.translate("iu.machines_work_length") + 100);
         }
         super.addInformation(stack, tooltip);
-
     }
 
     public ContainerMenuIndustrialOrePurifier getGuiContainer(final Player var1) {
         return new ContainerMenuIndustrialOrePurifier(var1, this);
-
     }
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
-
-
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenIndustrialOrePurifier((ContainerMenuIndustrialOrePurifier) menu);
     }
 
     @Override
     public void init() {
-        addRecipe(new ItemStack(IUItem.nuclear_res.getStack(21)), new ItemStack(IUItem.crushed.getStack(24)), 1);
+        addRecipe(new ItemStack(IUItem.nuclear_res.getStack(21)), new ItemStack(IUItem.crushed.getStack(24)),
+                1);
         addRecipe(new ItemStack(IUItem.nuclear_res.getStack(19)), new ItemStack(IUItem.toriy.getItem()), 0);
-        addRecipe(new ItemStack(IUItem.nuclear_res.getStack(17)), new ItemStack(IUItem.radiationresources.getStack(0)), 10);
-        addRecipe(new ItemStack(IUItem.nuclear_res.getStack(18)), new ItemStack(IUItem.radiationresources.getStack(1)), 15);
-        addRecipe(new ItemStack(IUItem.nuclear_res.getStack(20)), new ItemStack(IUItem.radiationresources.getStack(2)), 20);
-
+        addRecipe(new ItemStack(IUItem.nuclear_res.getStack(17)), new ItemStack(IUItem.radiationresources.getStack(0)),
+                10);
+        addRecipe(new ItemStack(IUItem.nuclear_res.getStack(18)), new ItemStack(IUItem.radiationresources.getStack(1)),
+                15);
+        addRecipe(new ItemStack(IUItem.nuclear_res.getStack(20)), new ItemStack(IUItem.radiationresources.getStack(2)),
+                20);
     }
 
     @Override
@@ -140,7 +139,6 @@ public class BlockEntityIndustrialOrePurifier extends BlockEntityElectricMachine
 
     @Override
     public void onUpdate() {
-
     }
 
     public void onLoaded() {
@@ -149,14 +147,11 @@ public class BlockEntityIndustrialOrePurifier extends BlockEntityElectricMachine
             inputSlotA.load();
             this.getOutput();
         }
-
-
     }
 
     public void readFromNBT(CompoundTag nbttagcompound) {
         super.readFromNBT(nbttagcompound);
         this.progress = nbttagcompound.getShort("progress");
-
     }
 
     public CompoundTag writeToNBT(CompoundTag nbttagcompound) {
@@ -173,7 +168,6 @@ public class BlockEntityIndustrialOrePurifier extends BlockEntityElectricMachine
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     @Override
@@ -204,7 +198,8 @@ public class BlockEntityIndustrialOrePurifier extends BlockEntityElectricMachine
 
     public void updateEntityServer() {
         super.updateEntityServer();
-        if (this.output != null && !this.inputSlotA.isEmpty() && this.inputSlotA.continue_process(this.output) && this.outputSlot.canAdd(
+        if (this.output != null && !this.inputSlotA.isEmpty() && this.inputSlotA.continue_process(this.output)
+                && this.outputSlot.canAdd(
                 this.output.getRecipe().getOutput().items) && this.energy.canUseEnergy(energyConsume) && se.canUseEnergy(
                 getConsume())) {
             if (!this.getActive()) {
@@ -214,7 +209,7 @@ public class BlockEntityIndustrialOrePurifier extends BlockEntityElectricMachine
             if (this.progress == 0) {
                 initiate(0);
             }
-            this.progress = (short) (this.progress + 1);
+            this.progress = (short)(this.progress + 1);
             this.energy.useEnergy(energyConsume);
             double k = this.progress;
 
@@ -240,7 +235,6 @@ public class BlockEntityIndustrialOrePurifier extends BlockEntityElectricMachine
         if (this.upgradeSlot.tickNoMark()) {
             setOverclockRates();
         }
-
     }
 
     private double getConsume() {
@@ -262,7 +256,6 @@ public class BlockEntityIndustrialOrePurifier extends BlockEntityElectricMachine
         if (this.operationLength < 1) {
             this.operationLength = 1;
         }
-
     }
 
     public void operate() {
@@ -291,9 +284,7 @@ public class BlockEntityIndustrialOrePurifier extends BlockEntityElectricMachine
         );
     }
 
-
     public double getProgress() {
         return this.guiProgress;
     }
-
 }

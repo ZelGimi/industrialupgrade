@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.Recipes;
@@ -34,10 +33,9 @@ import net.minecraftforge.fluids.FluidStack;
 import java.util.EnumSet;
 import java.util.Set;
 
-public class BlockEntityGeneticPolymerizer extends BlockEntityElectricLiquidTankInventory implements IHasRecipe, IUpdateTick,
+public class BlockEntityGeneticPolymerizer extends BlockEntityElectricLiquidTankInventory implements IHasRecipe,
+        IUpdateTick,
         BlockEntityUpgrade {
-
-
     public final InventoryFluidByList fluidSlot;
     public final InventoryOutput outputSlot1;
     public final InventoryUpgrade upgradeSlot;
@@ -52,7 +50,9 @@ public class BlockEntityGeneticPolymerizer extends BlockEntityElectricLiquidTank
     public MachineRecipe output;
 
     public BlockEntityGeneticPolymerizer(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismDouble("genetic_polymerizer_energy_storage", 300.0D), 1, ModConfig.mechanismInt("genetic_polymerizer_tank_capacity", 12), Fluids.fluidPredicate(FluidName.fluidbeegenetic.getInstance().get(), FluidName.fluidcropgenetic.getInstance().get()), BlockBaseMachine3Entity.genetic_polymerizer, pos, state);
+        super(ModConfig.mechanismDouble("genetic_polymerizer_energy_storage", 300.0D), 1, ModConfig.mechanismInt("genetic_polymerizer_tank_capacity",
+                12), Fluids.fluidPredicate(FluidName.fluidbeegenetic.getInstance().get(), FluidName.fluidcropgenetic.getInstance()
+                .get()), BlockBaseMachine3Entity.genetic_polymerizer, pos, state);
         this.outputSlot1 = new InventoryOutput(this, 1);
         this.fluidSlot = new InventoryFluidByList(
                 this,
@@ -76,16 +76,16 @@ public class BlockEntityGeneticPolymerizer extends BlockEntityElectricLiquidTank
         this.componentProcess.setInvSlotRecipes(inputSlotA);
         this.inputSlotA.setInvSlotConsumableLiquidByList(this.fluidSlot);
         fluidTank.setTypeItemSlot(Inventory.TypeItemSlot.INPUT);
-        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("genetic_polymerizer_soil_pollution_amount", 0.1D)));
-        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("genetic_polymerizer_air_pollution_amount", 0.25D)));
+        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("genetic_polymerizer_soil_pollution_amount",
+                0.1D)));
+        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("genetic_polymerizer_air_pollution_amount",
+                0.25D)));
         Recipes.recipes.addInitRecipes(this);
     }
 
     public ContainerMenuGeneticPolymerizer getGuiContainer(Player entityPlayer) {
         return new ContainerMenuGeneticPolymerizer(entityPlayer, this);
-
     }
-
 
     @Override
     public void onLoaded() {
@@ -101,7 +101,6 @@ public class BlockEntityGeneticPolymerizer extends BlockEntityElectricLiquidTank
 
     @Override
     public void onUpdate() {
-
     }
 
     @Override
@@ -476,7 +475,6 @@ public class BlockEntityGeneticPolymerizer extends BlockEntityElectricLiquidTank
                 new RecipeOutput(null, new ItemStack(IUItem.genome_bee.getStack(49)))
         ));
 
-
         Recipes.recipes.addRecipe("genetic_polymerizer", new BaseMachineRecipe(
                 new Input(
                         new FluidStack(FluidName.fluidcropgenetic.getInstance().get(), 500),
@@ -557,7 +555,6 @@ public class BlockEntityGeneticPolymerizer extends BlockEntityElectricLiquidTank
                 new RecipeOutput(null, new ItemStack(IUItem.genome_crop.getStack(11)))
         ));
 
-
         Recipes.recipes.addRecipe("genetic_polymerizer", new BaseMachineRecipe(
                 new Input(
                         new FluidStack(FluidName.fluidcropgenetic.getInstance().get(), 500),
@@ -591,7 +588,6 @@ public class BlockEntityGeneticPolymerizer extends BlockEntityElectricLiquidTank
                 ),
                 new RecipeOutput(null, new ItemStack(IUItem.genome_crop.getStack(16)))
         ));
-
 
         Recipes.recipes.addRecipe("genetic_polymerizer", new BaseMachineRecipe(
                 new Input(
@@ -638,7 +634,6 @@ public class BlockEntityGeneticPolymerizer extends BlockEntityElectricLiquidTank
                 ),
                 new RecipeOutput(null, new ItemStack(IUItem.genome_crop.getStack(27)))
         ));
-
 
         Recipes.recipes.addRecipe("genetic_polymerizer", new BaseMachineRecipe(
                 new Input(
@@ -778,7 +773,6 @@ public class BlockEntityGeneticPolymerizer extends BlockEntityElectricLiquidTank
                 new RecipeOutput(null, new ItemStack(IUItem.genome_crop.getStack(48)))
         ));
 
-
         Recipes.recipes.addRecipe("genetic_polymerizer", new BaseMachineRecipe(
                 new Input(
                         new FluidStack(FluidName.fluidcropgenetic.getInstance().get(), 1000),
@@ -827,22 +821,18 @@ public class BlockEntityGeneticPolymerizer extends BlockEntityElectricLiquidTank
         ));
     }
 
-
     public int gaugeLiquidScaled(int i) {
         return this.getFluidTank().getFluidAmount() <= 0
                 ? 0
                 : this.getFluidTank().getFluidAmount() * i / this.getFluidTank().getCapacity();
     }
 
-
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
-
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenGeneticPolymerizer((ContainerMenuGeneticPolymerizer) menu);
-
     }
-
 
     public Set<EnumBlockEntityUpgrade> getUpgradableProperties() {
         return EnumSet.of(
@@ -854,5 +844,4 @@ public class BlockEntityGeneticPolymerizer extends BlockEntityElectricLiquidTank
                 EnumBlockEntityUpgrade.FluidExtract
         );
     }
-
 }

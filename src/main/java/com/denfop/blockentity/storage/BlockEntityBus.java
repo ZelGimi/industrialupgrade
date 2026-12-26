@@ -46,7 +46,6 @@ import java.util.Map;
 import static com.denfop.blocks.BlockTileEntity.*;
 
 public class BlockEntityBus extends BlockEntityInventory implements IUpdatableTileEvent {
-
     private final ComponentBaseEnergy energy;
     private final boolean isImport;
     private final boolean isFluid;
@@ -68,7 +67,8 @@ public class BlockEntityBus extends BlockEntityInventory implements IUpdatableTi
         this.redstone = this.addComponent(new Redstone(this));
     }
     @Override
-    public @NotNull <T> LazyOptional<T> getCapability(@NotNull Capability<T> cap, @Nullable Direction facing) {
+    public @NotNull
+    <T> LazyOptional<T> getCapability(@NotNull Capability<T> cap, @Nullable Direction facing) {
         if (ForgeCapabilities.ITEM_HANDLER == cap)
             return LazyOptional.empty();
         if (ForgeCapabilities.FLUID_HANDLER == cap)
@@ -183,7 +183,7 @@ public class BlockEntityBus extends BlockEntityInventory implements IUpdatableTi
         Direction[] var4 = Direction.values();
 
         for (Direction dir : var4) {
-            newConnectivity = (byte) (newConnectivity << 1);
+            newConnectivity = (byte)(newConnectivity << 1);
             Tile tile = energy.delegate.energyConductorMap.get(dir);
             if ((energy.delegate instanceof Emitter && tile instanceof Acceptor && ((Acceptor) tile).acceptsFrom(
                     (Emitter) energy.delegate,
@@ -192,13 +192,10 @@ public class BlockEntityBus extends BlockEntityInventory implements IUpdatableTi
                     (Acceptor) energy.delegate,
                     dir.getOpposite()
             ))) {
-                newConnectivity = (byte) (newConnectivity + 1);
+                newConnectivity = (byte)(newConnectivity + 1);
             }
-
-
         }
         setConnectivity(newConnectivity);
-
     }
 
     public void setConnectivity(final byte connectivity) {
@@ -270,7 +267,7 @@ public class BlockEntityBus extends BlockEntityInventory implements IUpdatableTi
         tooltip.add("§8" + Localization.translate("iu.storage_system.tooltip.title"));
         tooltip.add("§7" + Localization.translate("iu.storage_system.tooltip.consumption") + ": §b" +
                 formatStorageSystemPower(this.getRequiredPower()) + " §7" +
-                Localization.translate("iu.storage_system.tooltip.energy_per_tick"));
+                Localization.translate("iu.storage_system.tooltip.unit"));
         tooltip.add("§8" + Localization.translate("iu.storage_system.tooltip.description"));
     }
 
@@ -280,9 +277,6 @@ public class BlockEntityBus extends BlockEntityInventory implements IUpdatableTi
         }
         return Double.toString(value);
     }
-
-
-
 
     public double getRequiredPower() {
         return 1;
@@ -337,7 +331,6 @@ public class BlockEntityBus extends BlockEntityInventory implements IUpdatableTi
                 throw new RuntimeException(e);
             }
         }
-
     }
 
     @Override
@@ -347,12 +340,12 @@ public class BlockEntityBus extends BlockEntityInventory implements IUpdatableTi
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<?>> getGui(final Player var1, final ContainerMenuBase<?> var2) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<?>> getGui(final Player var1, final ContainerMenuBase<
+            ?> var2) {
         return new ScreenBus((ContainerBus) var2);
     }
 
     public void setStorageNetwork(StorageNetwork network) {
-
     }
 
     @Override
@@ -368,22 +361,18 @@ public class BlockEntityBus extends BlockEntityInventory implements IUpdatableTi
         super.onNeighborChange(neighbor, neighborPos);
         if (this.pos.offset(getFacing().getOpposite().getNormal()).equals(neighborPos)) {
             blockEntityDown = this.getLevel().getBlockEntity(neighborPos);
-
         }
         if (energy.delegate != null)
             this.updateConnectivity();
     }
 
-
     public TypeStack getTypeStack() {
         return isFluid ? TypeStack.FLUID : TypeStack.ITEM;
     }
 
-
     public List<ItemStack> getStacks() {
         return listSlot.getListBlack();
     }
-
 
     public List<FluidStack> getFluidStacks() {
         return listSlot.getFluidStackList();
@@ -396,7 +385,6 @@ public class BlockEntityBus extends BlockEntityInventory implements IUpdatableTi
     public BlockEntity getBlockEntityNeighbor() {
         return blockEntityDown;
     }
-
 
     public EnumTypeSlots getTypeSlots() {
         return !isImport ? EnumTypeSlots.WHITELIST : !listSlot.isEmpty() ? EnumTypeSlots.WHITELIST : EnumTypeSlots.BLACKLIST;
@@ -424,8 +412,6 @@ public class BlockEntityBus extends BlockEntityInventory implements IUpdatableTi
     }
 
     public List<AABB> getAabbs(boolean forCollision) {
-
-
         float th = 0.25f;
         float sp = (1.0F - th) / 2.0F;
 
@@ -444,7 +430,6 @@ public class BlockEntityBus extends BlockEntityInventory implements IUpdatableTi
                 }
 
             Direction facing = remapConnectivityDirection(rawFacing);
-
 
             float xS = sp;
             float yS = sp;
@@ -483,7 +468,6 @@ public class BlockEntityBus extends BlockEntityInventory implements IUpdatableTi
             ret.add(new AABB(xS, yS, zS, xE, yE, zE));
         }
 
-
         return ret;
     }
 
@@ -493,7 +477,8 @@ public class BlockEntityBus extends BlockEntityInventory implements IUpdatableTi
             if (var2 == 0) {
                 this.redstoneMode = TypeRedstone.values()[(this.redstoneMode.ordinal() + 1) % TypeRedstone.values().length];
             } else {
-                this.componentMode = TypeComponent.values()[(this.componentMode.ordinal() + 1) % TypeComponent.values().length];
+                this.componentMode = TypeComponent.values()[(this.componentMode.ordinal() + 1) % TypeComponent.values()
+                        .length];
             }
         } else {
             if (var2 == 0) {

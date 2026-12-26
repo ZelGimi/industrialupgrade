@@ -21,11 +21,9 @@ import javax.annotation.Nonnull;
 import java.util.Set;
 
 public enum BlockAdvRefinerEntity implements MultiBlockEntity, MultiBlockItem {
-
     adv_refiner(BlockEntityAdvOilRefiner.class, 0),
 
     ;
-
 
     private final Class<? extends BlockEntityBase> teClass;
     private final int itemMeta;
@@ -39,8 +37,6 @@ public enum BlockAdvRefinerEntity implements MultiBlockEntity, MultiBlockItem {
     BlockAdvRefinerEntity(final Class<? extends BlockEntityBase> teClass, final int itemMeta) {
         this.teClass = teClass;
         this.itemMeta = itemMeta;
-
-
     }
 
     ;
@@ -55,14 +51,12 @@ public enum BlockAdvRefinerEntity implements MultiBlockEntity, MultiBlockItem {
 
     public void buildDummies() {
         final ModContainer mc = ModLoadingContext.get().getActiveContainer();
-        if (mc == null || !Constants.MOD_ID.equals(mc.getModId())) {
-            throw new IllegalAccessError("Don't mess with this please.");
-        }
+
         if (this.teClass != null) {
             try {
-                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO, defaultState);
+                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO,
+                        defaultState);
             } catch (Exception e) {
-
             }
         }
     }
@@ -82,12 +76,10 @@ public enum BlockAdvRefinerEntity implements MultiBlockEntity, MultiBlockItem {
         this.blockType = blockEntityType;
     }
 
-
     @Override
     public String getName() {
         return this.name();
     }
-
 
     @Override
     public String getMainPath() {
@@ -98,7 +90,6 @@ public enum BlockAdvRefinerEntity implements MultiBlockEntity, MultiBlockItem {
     public int getId() {
         return this.itemMeta;
     }
-
 
     @Override
     public boolean hasItem() {
@@ -112,7 +103,6 @@ public enum BlockAdvRefinerEntity implements MultiBlockEntity, MultiBlockItem {
 
     @Override
     public boolean hasActive() {
-        // TODO Auto-generated method stub
         return false;
     }
 
@@ -148,7 +138,6 @@ public enum BlockAdvRefinerEntity implements MultiBlockEntity, MultiBlockItem {
     public BlockEntityBase getDummyTe() {
         return this.dummyTe;
     }
-
 
     @Override
     public boolean hasUniqueRender(ItemStack var1) {

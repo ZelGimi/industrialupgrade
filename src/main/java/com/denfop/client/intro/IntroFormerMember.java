@@ -1,7 +1,6 @@
 package com.denfop.client.intro;
 
 public class IntroFormerMember {
-
     public final String nickname;
     public final String displayName;
     public final String role;
@@ -35,6 +34,4 @@ public class IntroFormerMember {
     public String period() {
         return period;
     }
-
-
 }

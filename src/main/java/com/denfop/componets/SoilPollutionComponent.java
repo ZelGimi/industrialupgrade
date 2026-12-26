@@ -25,7 +25,6 @@ import java.io.IOException;
 import java.util.List;
 
 public class SoilPollutionComponent extends AbstractComponent {
-
     private PollutionMechanism pollution;
     private double default_pollution;
     private ChunkPos chunkPos;
@@ -38,12 +37,12 @@ public class SoilPollutionComponent extends AbstractComponent {
     }
 
     public static void spawnSoilPollution(Level level, BlockPos pos, RandomSource random) {
-        if (!(level instanceof ServerLevel server)) return;
+        if (!(level instanceof ServerLevel server))
+            return;
 
         double x = pos.getX() + 0.5;
         double y = pos.getY() + 0.1;
         double z = pos.getZ() + 0.5;
-
 
         if (random.nextFloat() < 0.3f) {
             Vector3f dirtyColor = new Vector3f(0.2f, 0.4f, 0.1f);
@@ -136,7 +135,6 @@ public class SoilPollutionComponent extends AbstractComponent {
 
     @Override
     public void updateEntityServer() {
-
         super.updateEntityServer();
         if (this.parent.getWorld().getGameTime() % 20 == 0 && this.parent.getActive()) {
             spawnSoilPollution(parent.getWorld(), parent.getPos(), parent.getWorld().random);
@@ -149,15 +147,9 @@ public class SoilPollutionComponent extends AbstractComponent {
     }
 
     public void onLoaded() {
-
-
         if (!this.parent.getLevel().isClientSide && this.parent.getLevel().dimension() == Level.OVERWORLD) {
-
             MinecraftForge.EVENT_BUS.post(new PollutionSoilLoadEvent(this.parent.getLevel(), pollution));
-
-
         }
-
     }
 
     public void onContainerUpdate(ServerPlayer player) {
@@ -178,11 +170,9 @@ public class SoilPollutionComponent extends AbstractComponent {
     }
 
     public void onNetworkUpdate(CustomPacketBuffer is) throws IOException {
-
         this.pollution.pollution = is.readDouble();
         this.default_pollution = is.readDouble();
         this.percent = is.readDouble();
-
     }
 
     public double getDefault_pollution() {
@@ -192,10 +182,7 @@ public class SoilPollutionComponent extends AbstractComponent {
     @Override
     public void onUnloaded() {
         if (!this.parent.getLevel().isClientSide && this.parent.getLevel().dimension() == Level.OVERWORLD) {
-
             MinecraftForge.EVENT_BUS.post(new PollutionSoilUnLoadEvent(this.parent.getLevel(), pollution));
-
-
         }
     }
 
@@ -212,16 +199,13 @@ public class SoilPollutionComponent extends AbstractComponent {
         return true;
     }
 
-
     public void setPollution(double pollution) {
         if (this.pollution.pollution != pollution) {
             if (!this.parent.getLevel().isClientSide && this.parent.getLevel().dimension() == Level.OVERWORLD) {
                 MinecraftForge.EVENT_BUS.post(new PollutionSoilUnLoadEvent(this.parent.getLevel(), this.pollution));
                 this.pollution.pollution = pollution * percent;
                 MinecraftForge.EVENT_BUS.post(new PollutionSoilLoadEvent(this.parent.getLevel(), this.pollution));
-
             }
         }
     }
-
 }

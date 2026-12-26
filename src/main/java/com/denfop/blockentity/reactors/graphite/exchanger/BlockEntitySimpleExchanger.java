@@ -8,7 +8,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntitySimpleExchanger extends BlockEntityExchanger {
-
     public BlockEntitySimpleExchanger(BlockPos pos, BlockState state) {
         super(0, BlocksGraphiteReactors.graphite_exchanger, pos, state);
     }
@@ -22,5 +21,4 @@ public class BlockEntitySimpleExchanger extends BlockEntityExchanger {
     public BlockTileEntity getBlock() {
         return IUItem.graphite_reactor.getBlock(getTeBlock());
     }
-
 }

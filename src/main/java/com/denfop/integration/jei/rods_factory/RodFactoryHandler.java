@@ -1,6 +1,5 @@
 package com.denfop.integration.jei.rods_factory;
 
-
 import com.denfop.api.Recipes;
 import com.denfop.api.recipe.BaseMachineRecipe;
 import net.minecraft.world.item.ItemStack;
@@ -9,7 +8,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class RodFactoryHandler {
-
     private static final List<RodFactoryHandler> recipes = new ArrayList<>();
     private final ItemStack output;
     private final List<ItemStack> inputs;
@@ -80,20 +78,17 @@ public class RodFactoryHandler {
         }
     }
 
-
     public List<ItemStack> getInputs() {
         return inputs;
     }
 
-    public ItemStack getOutput() { // Получатель выходного предмета рецепта.
+    public ItemStack getOutput() {
         return output.copy();
     }
 
     public boolean matchesInput(ItemStack is) {
         for (ItemStack input : this.getInputs()) {
-
         }
         return false;
     }
-
 }

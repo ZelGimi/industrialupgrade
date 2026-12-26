@@ -9,9 +9,7 @@ import com.denfop.utils.ModUtils;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.resources.ResourceLocation;
 
-
 public class ScreenStorageCells<T extends ContainerStorageCells> extends ScreenMain<ContainerStorageCells> {
-
     public final ContainerStorageCells container;
 
     public ScreenStorageCells(ContainerStorageCells container1) {
@@ -21,15 +19,13 @@ public class ScreenStorageCells<T extends ContainerStorageCells> extends ScreenM
         this.imageHeight = 186;
     }
 
-
     protected void drawForegroundLayer(PoseStack poseStack, int par1, int par2) {
         super.drawForegroundLayer(poseStack, par1, par2);
         if (container.base.maxValue != 0) {
-
-
-            new AdvancedTooltipWidget(this, 137, 10, 146, 99).withTooltip(Localization.translate("iu.item.tooltip.Store") + " " + ModUtils.getString(container.base.value) + "B" + "/" + ModUtils.getString(container.base.maxValue) + "B").drawForeground(poseStack, par1, par2);
+            new AdvancedTooltipWidget(this, 137, 10, 146, 99).withTooltip(Localization.translate("iu.item.tooltip.Store")
+                    + " " + ModUtils.getString(container.base.value) + "B" + "/" + ModUtils.getString(container.base.maxValue)
+                    + "B").drawForeground(poseStack, par1, par2);
         }
-
     }
 
     protected void drawBackgroundAndTitle(PoseStack poseStack, float partialTicks, int mouseX, int mouseY) {
@@ -41,7 +37,7 @@ public class ScreenStorageCells<T extends ContainerStorageCells> extends ScreenM
         super.drawGuiContainerBackgroundLayer(poseStack, f, x, y);
         if (container.base.maxValue != 0) {
             double scale = Math.min(container.base.value * 1D / container.base.maxValue, 1);
-            int chargeLevel = (int) (scale * 86);
+            int chargeLevel = (int)(scale * 86);
             this.drawTexturedModalRect(
                     poseStack, guiLeft + 139,
                     guiTop + 11 - chargeLevel + 87,
@@ -53,9 +49,7 @@ public class ScreenStorageCells<T extends ContainerStorageCells> extends ScreenM
         }
     }
 
-
     public ResourceLocation getTexture() {
         return new ResourceLocation(Constants.TEXTURES, "textures/gui/guistoragecells.png");
     }
-
 }

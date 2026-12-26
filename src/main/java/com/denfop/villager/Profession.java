@@ -8,10 +8,6 @@ public enum Profession {
     CHEMIST(),
     BOTANIST();
 
-
     Profession() {
-
     }
-
-
 }

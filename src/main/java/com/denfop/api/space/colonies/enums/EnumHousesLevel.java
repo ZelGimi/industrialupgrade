@@ -5,7 +5,6 @@ public enum EnumHousesLevel {
     MEDIUM(4),
     HIGH(14);
 
-
     private final byte level;
 
     EnumHousesLevel(int level) {

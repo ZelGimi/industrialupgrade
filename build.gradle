@@ -66,13 +66,12 @@ minecraft {
 
         data {
             workingDirectory project.file('run')
-			workingDirectory project.file('run-data')
-			arg "-mixin.config=industrialupgrade.mixins.json"
-			 property 'forge.logging.markers', 'REGISTRIES'
-
+            property 'mixin.env.remapRefMap', 'true'
+            arg "-mixin.config=industrialupgrade.mixins.json"
+            property 'mixin.env.refMapRemappingFile', "${projectDir}/build/createSrgToMcp/output.srg"
+            property 'forge.logging.markers', 'REGISTRIES'
             property 'forge.logging.console.level', 'debug'
-            args '--mod', archivesBaseName, '--all', '--output', file('src/generated/resources/'), '--existing', file('src/main/resources/')
-
+            args '--mod', 'industrialupgrade', '--all', '--output', file('src/generated/resources/'), '--existing', file('src/main/resources/')
             mods {
                 industrialupgrade {
                     source sourceSets.main

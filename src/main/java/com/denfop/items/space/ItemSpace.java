@@ -12,7 +12,6 @@ public class ItemSpace<T extends Enum<T> & ISubEnum> extends ItemMain<T> {
         super(new Item.Properties().tab(IUCore.SpaceTab), element);
     }
 
-
     public enum Types implements ISubEnum {
         ariel_boulder(),
         asteroids_boulder(),
@@ -101,5 +100,4 @@ public class ItemSpace<T extends Enum<T> & ISubEnum> extends ItemMain<T> {
             return this.ID;
         }
     }
-
 }

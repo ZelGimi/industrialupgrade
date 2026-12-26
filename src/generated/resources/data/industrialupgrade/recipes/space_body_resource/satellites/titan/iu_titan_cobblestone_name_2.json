@@ -1,0 +1,15 @@
+{
+  "type": "industrialupgrade:body_resource",
+  "body": "titan",
+  "chance": 20,
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 2,
+      "id": "industrialupgrade:spacecobblestone1/titan_cobblestone"
+    }
+  ],
+  "maxChance": 100,
+  "percent": 40,
+  "roverType": "probe"
+}

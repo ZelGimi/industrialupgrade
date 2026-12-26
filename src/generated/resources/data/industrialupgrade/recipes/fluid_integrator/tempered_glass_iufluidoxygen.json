@@ -1,0 +1,44 @@
+{
+  "type": "industrialupgrade:fluid_integrator",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:wolframite",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "fluid",
+      "amount": 90,
+      "id": "industrialupgrade:iufluidquartz",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:wolframite",
+      "toFluidRecipe": true
+    },
+    {
+      "type": "fluid",
+      "amount": 90,
+      "id": "industrialupgrade:iufluidquartz",
+      "toFluidRecipe": true
+    }
+  ],
+  "isFluidRecipe": true,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:blockresource/tempered_glass",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "fluid",
+      "amount": 20,
+      "id": "industrialupgrade:iufluidoxygen",
+      "toFluidRecipe": true
+    }
+  ]
+}

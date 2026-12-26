@@ -1,0 +1,86 @@
+{
+  "credit": "Made with Blockbench",
+  "textures": {
+    "0": "industrialupgrade:models/space/rocket_4",
+    "particle": "industrialupgrade:models/space/rocket_4"
+  },
+  "elements": [
+    {
+      "from": [
+        4.50587,
+        31.3847,
+        5.49923
+      ],
+      "to": [
+        5.49295,
+        31.96964,
+        6.48631
+      ],
+      "rotation": {
+        "angle": 0,
+        "axis": "y",
+        "origin": [
+          5.38328,
+          31.3847,
+          5.98667
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            10.25,
+            0.25,
+            10.375,
+            0.3125
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            10.25,
+            0.375,
+            10.375,
+            0.4375
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            10.25,
+            0.5,
+            10.375,
+            0.5625
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0.625,
+            10.25,
+            0.75,
+            10.3125
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            9.875,
+            9.25,
+            9.75,
+            9.125
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            9.375,
+            9.75,
+            9.25,
+            9.875
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

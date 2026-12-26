@@ -3,7 +3,6 @@ package com.denfop.utils;
 import java.util.Objects;
 
 public class Vector2 {
-
     private final int x;
     private final int z;
 
@@ -36,5 +35,4 @@ public class Vector2 {
     public int hashCode() {
         return Objects.hash(x, z);
     }
-
 }

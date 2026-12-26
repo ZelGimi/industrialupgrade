@@ -8,30 +8,23 @@ import java.util.LinkedList;
 import java.util.List;
 
 public class EnergyNetDelegateSink extends EnergyNetDelegate implements IHeatSink {
-
     List<IHeatSource> list = new LinkedList<>();
-
 
     public EnergyNetDelegateSink(HeatComponent block) {
         super(block);
     }
-
 
     @Override
     public List<IHeatSource> getEnergyTickList() {
         return list;
     }
 
-
     public double getDemandedHeat() {
-
         return this.buffer.capacity;
     }
 
-
     public void receivedHeat(double amount) {
         this.setHeatStored(amount);
-
     }
 
     @Override
@@ -44,6 +37,4 @@ public class EnergyNetDelegateSink extends EnergyNetDelegate implements IHeatSin
             this.buffer.storage = amount;
         }
     }
-
-
 }

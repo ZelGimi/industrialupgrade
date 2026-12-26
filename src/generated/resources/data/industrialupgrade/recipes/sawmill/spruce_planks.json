@@ -1,0 +1,20 @@
+{
+  "type": "industrialupgrade:sawmill",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "minecraft:spruce_log",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 6,
+      "id": "minecraft:spruce_planks",
+      "toFluidRecipe": false
+    }
+  ]
+}

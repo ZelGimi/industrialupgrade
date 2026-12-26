@@ -1,6 +1,5 @@
 package com.denfop.blockentity.cyclotron;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.blockentity.MultiBlockEntity;
@@ -21,9 +20,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
-public class BlockEntityCyclotronChamber extends BlockEntityMultiBlockElement implements IBombardmentChamber, IUpdateTick {
-
-
+public class BlockEntityCyclotronChamber extends BlockEntityMultiBlockElement implements IBombardmentChamber,
+        IUpdateTick {
     private final InventoryRecipes inputSlotA;
     private MachineRecipe output;
     private int chance;
@@ -42,7 +40,8 @@ public class BlockEntityCyclotronChamber extends BlockEntityMultiBlockElement im
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenCyclotronChamber((ContainerMenuCyclotronChamber) menu);
     }
 
@@ -61,9 +60,7 @@ public class BlockEntityCyclotronChamber extends BlockEntityMultiBlockElement im
         return IUItem.cyclotron.getBlock(getTeBlock());
     }
 
-
     public MachineRecipe getOutput() {
-
         this.output = this.inputSlotA.process();
         this.chance = ModConfig.mechanismInt("cyclotron_chamber_chance", 100);
         this.cryogen = 1;
@@ -79,7 +76,6 @@ public class BlockEntityCyclotronChamber extends BlockEntityMultiBlockElement im
             this.positrons = output.getRecipe().getOutput().metadata.contains("positrons") ?
                     output.getRecipe().getOutput().metadata.getInt(
                             "positrons") : 1;
-
         }
 
         return this.output;
@@ -107,7 +103,6 @@ public class BlockEntityCyclotronChamber extends BlockEntityMultiBlockElement im
 
     @Override
     public void onUpdate() {
-
     }
 
     @Override
@@ -132,7 +127,6 @@ public class BlockEntityCyclotronChamber extends BlockEntityMultiBlockElement im
             this.positrons = output.getRecipe().getOutput().metadata.contains("positrons") ?
                     output.getRecipe().getOutput().metadata.getInt(
                             "positrons") : 1;
-
         }
     }
 
@@ -140,5 +134,4 @@ public class BlockEntityCyclotronChamber extends BlockEntityMultiBlockElement im
     public InventoryRecipes getInputSlot() {
         return inputSlotA;
     }
-
 }

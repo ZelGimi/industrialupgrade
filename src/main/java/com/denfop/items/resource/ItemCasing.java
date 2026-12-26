@@ -40,7 +40,6 @@ public class ItemCasing<T extends Enum<T> & ISubEnum> extends ItemMain<T> implem
             case 48:
                 name = "mithril";
                 break;
-
         }
         return new String[]{"forge:casings/" + name, "forge:casings"};
     }
@@ -124,5 +123,4 @@ public class ItemCasing<T extends Enum<T> & ISubEnum> extends ItemMain<T> implem
             return this.ID;
         }
     }
-
 }

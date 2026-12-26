@@ -8,7 +8,6 @@ import com.denfop.containermenu.ContainerMenuSocket;
 import net.minecraft.resources.ResourceLocation;
 
 public class ScreenSocketFactory<T extends ContainerMenuSocket> extends ScreenMain<ContainerMenuSocket> {
-
     public ScreenSocketFactory(ContainerMenuSocket guiContainer) {
         super(guiContainer);
         this.addComponent(new ScreenWidget(this, 130, 55, EnumTypeComponent.ENERGY,
@@ -19,10 +18,8 @@ public class ScreenSocketFactory<T extends ContainerMenuSocket> extends ScreenMa
         ));
     }
 
-
     @Override
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine.png");
     }
-
 }

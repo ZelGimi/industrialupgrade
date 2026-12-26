@@ -25,7 +25,6 @@ import net.minecraft.world.item.ItemStack;
 import javax.annotation.Nonnull;
 
 public class CokeOvenCategory extends ScreenMain implements IRecipeCategory<CokeOvenHandler> {
-
     private final IDrawableStatic bg;
     JeiInform jeiInform;
     private int progress = 0;
@@ -33,7 +32,8 @@ public class CokeOvenCategory extends ScreenMain implements IRecipeCategory<Coke
     public CokeOvenCategory(
             final IGuiHelper guiHelper, JeiInform jeiInform
     ) {
-        super(((BlockEntityLaserPolisher) BlockBaseMachine3Entity.laser_polisher.getDummyTe()).getGuiContainer1(Minecraft.getInstance().player));
+        super(((BlockEntityLaserPolisher) BlockBaseMachine3Entity.laser_polisher.getDummyTe()).getGuiContainer1(Minecraft
+                .getInstance().player));
         this.jeiInform = jeiInform;
         this.title = net.minecraft.network.chat.Component.literal(getTitles());
         bg = guiHelper.createDrawable(new ResourceLocation(Constants.MOD_ID, "textures/gui/guicokeoven" +
@@ -53,7 +53,6 @@ public class CokeOvenCategory extends ScreenMain implements IRecipeCategory<Coke
         return Localization.translate(new ItemStack(IUItem.cokeoven.getItem(), 1).getDescriptionId());
     }
 
-
     @Nonnull
     @Override
     public IDrawable getBackground() {
@@ -61,9 +60,10 @@ public class CokeOvenCategory extends ScreenMain implements IRecipeCategory<Coke
     }
 
     @Override
-    public void draw(CokeOvenHandler recipe, IRecipeSlotsView recipeSlotsView, PoseStack stack, double mouseX, double mouseY) {
+    public void draw(CokeOvenHandler recipe, IRecipeSlotsView recipeSlotsView, PoseStack stack, double mouseX,
+            double mouseY) {
         progress++;
-        int xScale = (int) (38.0 * progress / 100D);
+        int xScale = (int)(38.0 * progress / 100D);
 
         if (xScale >= 38.0) {
             progress = 0;
@@ -76,14 +76,13 @@ public class CokeOvenCategory extends ScreenMain implements IRecipeCategory<Coke
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, CokeOvenHandler recipe, IFocusGroup focuses) {
         builder.addSlot(RecipeIngredientRole.INPUT, 57, 38).addItemStack(recipe.getStack());
-        builder.addSlot(RecipeIngredientRole.INPUT, 5, 17).setFluidRenderer(10000, true, 12, 47).addFluidStack(FluidName.fluidsteam.getInstance().get(), 1000);
-        builder.addSlot(RecipeIngredientRole.OUTPUT, 128, 17).setFluidRenderer(10000, true, 12, 47).addFluidStack(recipe.getOutput().getFluid(), recipe.getOutput().getAmount());
+        builder.addSlot(RecipeIngredientRole.INPUT, 5, 17).setFluidRenderer(10000, true, 12, 47).addFluidStack(FluidName
+                .fluidsteam.getInstance().get(), 1000);
+        builder.addSlot(RecipeIngredientRole.OUTPUT, 128, 17).setFluidRenderer(10000, true, 12, 47).addFluidStack(recipe
+                .getOutput().getFluid(), recipe.getOutput().getAmount());
     }
-
 
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guicokeoven.png");
     }
-
-
 }

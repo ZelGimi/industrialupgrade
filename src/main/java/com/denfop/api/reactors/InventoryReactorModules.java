@@ -5,7 +5,6 @@ import com.denfop.inventory.Inventory;
 import net.minecraft.world.item.ItemStack;
 
 public class InventoryReactorModules<T extends IAdvReactor & CustomWorldContainer> extends Inventory {
-
     private double stableHeat;
     private double radiation;
     private double generation;
@@ -44,7 +43,7 @@ public class InventoryReactorModules<T extends IAdvReactor & CustomWorldContaine
             IReactorModule module = (IReactorModule) stack.getItem();
             this.stableHeat *= module.getStableHeat(stack);
             this.radiation *= module.getRadiation(stack);
-            this.generation *= module.getGeneration(stack);
+            this.generation += module.getGeneration(stack) - 1.0D;
             this.componentVent *= module.getComponentVent(stack);
             this.vent *= module.getVent(stack);
             this.exchanger *= module.getExchanger(stack);
@@ -72,7 +71,7 @@ public class InventoryReactorModules<T extends IAdvReactor & CustomWorldContaine
             IReactorModule module = (IReactorModule) stack.getItem();
             this.stableHeat *= module.getStableHeat(stack);
             this.radiation *= module.getRadiation(stack);
-            this.generation *= module.getGeneration(stack);
+            this.generation += module.getGeneration(stack) - 1.0D;
             this.componentVent *= module.getComponentVent(stack);
             this.vent *= module.getVent(stack);
             this.exchanger *= module.getExchanger(stack);
@@ -108,5 +107,4 @@ public class InventoryReactorModules<T extends IAdvReactor & CustomWorldContaine
     public double getVent() {
         return vent;
     }
-
 }

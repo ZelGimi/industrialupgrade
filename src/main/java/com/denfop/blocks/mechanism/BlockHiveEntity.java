@@ -21,14 +21,12 @@ import javax.annotation.Nonnull;
 import java.util.Set;
 
 public enum BlockHiveEntity implements MultiBlockEntity {
-
     forest_hive(TileEntityForestHive.class, 0),
     plains_hive(TileEntityPlainsHive.class, 1),
     winter_hive(TileEntityWinterHive.class, 2),
     swamp_hive(TileEntitySwampHive.class, 3),
     tropical_hive(TileEntityTropicalHive.class, 4),
     ;
-
 
     private final Class<? extends BlockEntityBase> teClass;
     private final int itemMeta;
@@ -40,27 +38,22 @@ public enum BlockHiveEntity implements MultiBlockEntity {
 
     BlockHiveEntity(final Class<? extends BlockEntityBase> teClass, final int itemMeta) {
         this(teClass, itemMeta, Rarity.UNCOMMON);
-
     }
 
     BlockHiveEntity(final Class<? extends BlockEntityBase> teClass, final int itemMeta, final Rarity rarity) {
         this.teClass = teClass;
         this.itemMeta = itemMeta;
         this.rarity = rarity;
-
-
     }
 
     public void buildDummies() {
         final ModContainer mc = ModLoadingContext.get().getActiveContainer();
-        if (mc == null || !Constants.MOD_ID.equals(mc.getModId())) {
-            throw new IllegalAccessError("Don't mess with this please.");
-        }
+
         if (this.getTeClass() != null) {
             try {
-                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO, defaultState);
+                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO,
+                        defaultState);
             } catch (Exception e) {
-
             }
         }
     }
@@ -106,7 +99,6 @@ public enum BlockHiveEntity implements MultiBlockEntity {
     public int getId() {
         return this.itemMeta;
     }
-
 
     @Override
     public boolean hasItem() {
@@ -160,6 +152,4 @@ public enum BlockHiveEntity implements MultiBlockEntity {
     public BlockEntityBase getDummyTe() {
         return this.dummyTe;
     }
-
-
 }

@@ -28,7 +28,6 @@ import java.util.*;
 import java.util.stream.Collectors;
 
 public class BaseUpgradeSystem implements UpgradeBaseSystem {
-
     Map<Integer, List<UpgradeItemInform>> map;
     Map<Integer, List<UpgradeModificator>> map_modification;
     Map<Integer, ItemStack> map_stack;
@@ -50,14 +49,14 @@ public class BaseUpgradeSystem implements UpgradeBaseSystem {
         this.map_modification = new HashMap<>();
 
         MinecraftForge.EVENT_BUS.register(this);
-
     }
 
     public static void addupgrade(Item container, ItemStack fill) {
         CompoundTag nbt = ModUtils.nbt();
         nbt.putString(
                 "mode_module",
-                fill.getItem() instanceof ItemUpgradeModule ? ItemUpgradeModule.getType(IUItem.upgrademodule.getMeta((ItemUpgradeModule) fill.getItem())).name : "blacklist"
+                fill.getItem() instanceof ItemUpgradeModule ? ItemUpgradeModule.getType(IUItem.upgrademodule.getMeta((ItemUpgradeModule) fill
+                .getItem())).name : "blacklist"
         );
         final IInputHandler input = com.denfop.api.Recipes.inputFactory;
         Recipes.recipes.addRecipe(
@@ -141,8 +140,6 @@ public class BaseUpgradeSystem implements UpgradeBaseSystem {
                 break;
             }
         }
-
-
     }
 
     public boolean needModificate(ItemStack container, ItemStack fill) {
@@ -157,13 +154,11 @@ public class BaseUpgradeSystem implements UpgradeBaseSystem {
 
     @SubscribeEvent
     public void loadItem(EventItemLoad event) {
-
         this.updateListFromNBT(event.item, event.stack);
     }
 
     @SubscribeEvent
     public void loadItem(EventItemBlackListLoad event) {
-
         this.updateBlackListFromNBT(event.item, event.stack, event.nbt);
     }
 
@@ -215,7 +210,6 @@ public class BaseUpgradeSystem implements UpgradeBaseSystem {
         final int id = nbt.getInt("ID_Item");
         final List<String> list = this.map_blackList.get(id);
         return list != null ? list : Collections.emptyList();
-
     }
 
     @Override
@@ -237,20 +231,20 @@ public class BaseUpgradeSystem implements UpgradeBaseSystem {
             for (UpgradeItemInform upgradeItemInform : list) {
                 if (upgradeItemInform.upgrade.equals(enumInfoUpgradeModules)) {
                     if (upgradeItemInform.number < upgradeItemInform.upgrade.max) {
-                        stringList.add(ChatFormatting.GREEN + "" + (upgradeItemInform.upgrade.max - upgradeItemInform.number) + "x " + (com.denfop.utils.ModUtils.cleanComponentString(new ItemStack(
+                        stringList.add(ChatFormatting.GREEN + "" + (upgradeItemInform.upgrade.max - upgradeItemInform.number)
+                                + "x " + (new ItemStack(
                                 IUItem.upgrademodule.getItemFromMeta(enumInfoUpgradeModules.ordinal()),
                                 1
-                        ).getDisplayName().getString())));
+                        ).getHoverName().getString()));
                     }
                     continue cycle;
                 }
             }
-            stringList.add(ChatFormatting.GREEN + "" + (enumInfoUpgradeModules.max) + "x " + com.denfop.utils.ModUtils.cleanComponentString((new ItemStack(
+            stringList.add(ChatFormatting.GREEN + "" + (enumInfoUpgradeModules.max) + "x " + (new ItemStack(
                     IUItem.upgrademodule.getItemFromMeta(enumInfoUpgradeModules.ordinal()),
                     1
 
-            ).getDisplayName().getString())));
-
+            ).getHoverName().getString()));
         }
         return list != null ? stringList : Collections.emptyList();
     }
@@ -316,12 +310,10 @@ public class BaseUpgradeSystem implements UpgradeBaseSystem {
             nbt.putBoolean("hasID", true);
         }
 
-
         ListTag modificationsTagList = nbt.getList("modifications", 10);
         List<UpgradeModificator> list = new ArrayList<>();
 
         this.addModification();
-
 
         for (int i = 0; i < modificationsTagList.size(); i++) {
             CompoundTag modificationTag = modificationsTagList.getCompound(i);
@@ -331,7 +323,6 @@ public class BaseUpgradeSystem implements UpgradeBaseSystem {
             }
         }
 
-
         final List<UpgradeModificator> list1 = this.map_modification.get(id);
         if (list1 != null) {
             list1.clear();
@@ -339,7 +330,6 @@ public class BaseUpgradeSystem implements UpgradeBaseSystem {
         } else {
             this.map_modification.put(id, list);
         }
-
 
         ListTag modesTagList = nbt.getList("modes", 10);
         List<EnumInfoUpgradeModules> lst = new ArrayList<>();
@@ -365,7 +355,6 @@ public class BaseUpgradeSystem implements UpgradeBaseSystem {
         }
 
         this.setInformation(item, lst, stack);
-
     }
 
     public List<Integer> getLevel(ItemStack stack) {
@@ -432,10 +421,8 @@ public class BaseUpgradeSystem implements UpgradeBaseSystem {
                 .map(entry -> new UpgradeItemInform(entry.getKey(), entry.getValue()))
                 .collect(Collectors.toList());
 
-
         this.map.put(id, upgrades);
         this.map_stack.put(id, stack);
-
 
         Map<Enchantment, Integer> enchantmentMap = EnchantmentHelper.getEnchantments(stack);
 
@@ -475,7 +462,6 @@ public class BaseUpgradeSystem implements UpgradeBaseSystem {
                 calculateProjectileProtectionLevel(stack),
                 stack
         );
-
 
         EnchantmentHelper.setEnchantments(enchantmentMap, stack);
     }
@@ -536,7 +522,6 @@ public class BaseUpgradeSystem implements UpgradeBaseSystem {
         } else {
             this.map_blackList.put(id, blacklist);
         }
-
     }
 
     public void updateLevel(ItemStack stack) {
@@ -554,7 +539,6 @@ public class BaseUpgradeSystem implements UpgradeBaseSystem {
         CompoundTag nbt = ModUtils.nbt(stack);
         ListTag tagList = nbt.getList("blacklist", 8);
 
-
         for (int i = 0; i < tagList.size(); i++) {
             lst.add(tagList.getString(i));
         }
@@ -562,12 +546,9 @@ public class BaseUpgradeSystem implements UpgradeBaseSystem {
         lst = new ArrayList<>(lst);
         final int id = nbt.getInt("ID_Item");
 
-
         nbt.putBoolean("accept_blacklist", true);
 
-
         this.map_blackList.put(id, lst);
-
     }
 
     @Override
@@ -583,8 +564,7 @@ public class BaseUpgradeSystem implements UpgradeBaseSystem {
             }
         }
         modesTagList.remove(i);
-        MinecraftForge.EVENT_BUS.post(new EventItemLoad(world, (UpgradeItem) stack.getItem(), stack));
-
+        MinecraftForge.EVENT_BUS.post(new EventItemLoad(world,(UpgradeItem) stack.getItem(), stack));
     }
 
     @Override
@@ -603,11 +583,9 @@ public class BaseUpgradeSystem implements UpgradeBaseSystem {
     public void addRecipe(Item stack, List<EnumInfoUpgradeModules> lst) {
         for (EnumInfoUpgradeModules upgrades : lst) {
             addupgrade(stack, new ItemStack(IUItem.upgrademodule.getStack(upgrades.ordinal()), 1));
-
         }
         if (lst.contains(EnumInfoUpgradeModules.DIG_DEPTH)) {
             addupgrade(stack, new ItemStack(IUItem.module9.getStack(12), 1));
-
         }
         for (UpgradeModificator modificator : this.list_modificators) {
             addupgrade(stack, new ItemStack(modificator.itemstack.get()), modificator.type);
@@ -626,5 +604,4 @@ public class BaseUpgradeSystem implements UpgradeBaseSystem {
         }
         return true;
     }
-
 }

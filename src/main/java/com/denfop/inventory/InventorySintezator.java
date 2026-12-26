@@ -15,8 +15,6 @@ import java.util.List;
 import java.util.Map;
 
 public class InventorySintezator extends Inventory {
-
-
     public final int type;
     public final BlockEntitySintezator tile;
 
@@ -30,7 +28,6 @@ public class InventorySintezator extends Inventory {
         }
         this.tile = base1;
     }
-
 
     @Override
     public ItemStack set(final int index, final ItemStack content) {
@@ -74,8 +71,6 @@ public class InventorySintezator extends Inventory {
                     solar1 = IUItem.panel_list.get(stack.getDescriptionId());
 
                     if (solar1 != null) {
-
-
                         myArray1[0] += ((double) solar1.get(0) * p);
                         myArray1[1] += ((double) solar1.get(1) * p);
                         myArray1[2] += ((double) solar1.get(2) * p);
@@ -112,8 +107,8 @@ public class InventorySintezator extends Inventory {
         tile.wirelessComponent.removeAll();
         tile.wirelessComponent.setUpdate(false);
         for (int i = 0; i < this.size(); i++) {
-            if (!this.get(i).isEmpty() && this.get(i).getItem() instanceof ItemAdditionModule && IUItem.module7.getMeta(this.get(i)) == 10) {
-
+            if (!this.get(i).isEmpty() && this.get(i).getItem() instanceof ItemAdditionModule && IUItem.module7.getMeta(this
+                    .get(i)) == 10) {
                 int x;
                 int y;
                 int z;
@@ -128,10 +123,7 @@ public class InventorySintezator extends Inventory {
                     tile.wirelessComponent.addConnect(pos);
                 }
             }
-
-
         }
-
     }
 
     public boolean canPlaceItem(final int index, ItemStack itemStack) {
@@ -148,14 +140,12 @@ public class InventorySintezator extends Inventory {
         }
     }
 
-
     public int solartype() {
         BlockEntitySintezator tile = (BlockEntitySintezator) base;
 
         List<Integer> list1 = new ArrayList<>();
         for (int i = 0; i < tile.inputslotA.size(); i++) {
             if (!this.get(i).isEmpty() && this.get(i).getItem() instanceof ItemModuleType) {
-
                 list1.add(IUItem.module5.getMeta((ItemModuleType) get(i).getItem()) + 1);
             } else {
                 list1.add(0);
@@ -212,5 +202,4 @@ public class InventorySintezator extends Inventory {
         tile.maxStorage = temp_storage;
         tile.production = temp_producing;
     }
-
 }

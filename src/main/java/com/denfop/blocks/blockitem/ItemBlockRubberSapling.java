@@ -9,12 +9,11 @@ public class ItemBlockRubberSapling extends BlockItem {
     private String nameItem;
 
     public ItemBlockRubberSapling(Block p_40565_) {
-        super(p_40565_, (new Item.Properties()).tab(IUCore.IUTab));
+        super(p_40565_,(new Item.Properties()).tab(IUCore.IUTab));
     }
 
     public String getDescriptionId() {
         if (this.nameItem == null) {
-
             this.nameItem = "iu.sapling";
         }
 

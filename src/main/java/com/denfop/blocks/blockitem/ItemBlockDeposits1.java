@@ -14,6 +14,6 @@ public class ItemBlockDeposits1 extends ItemBlockCore<BlockDeposits1.Type> {
 
     @Override
     public Component getName(ItemStack pStack) {
-        return getBlock().getCloneItemStack(null, null, null).getDisplayName();
+        return getBlock().getCloneItemStack(null, null, null).getHoverName();
     }
 }

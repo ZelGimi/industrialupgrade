@@ -1,12 +1,10 @@
 package com.denfop.blocks.state;
 
-
 import com.denfop.api.blockentity.MultiBlockEntity;
 
 import java.util.Objects;
 
 public class State implements Comparable<State> {
-
     public final MultiBlockEntity teBlock;
     public final String state;
 
@@ -40,6 +38,4 @@ public class State implements Comparable<State> {
         int ret = this.teBlock.getId() - o.teBlock.getId();
         return ret != 0 ? ret : compare(this.state, o.state);
     }
-
-
 }

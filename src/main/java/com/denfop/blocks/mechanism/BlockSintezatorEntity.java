@@ -22,11 +22,9 @@ import javax.annotation.Nonnull;
 import java.util.Set;
 
 public enum BlockSintezatorEntity implements MultiBlockEntity, MultiBlockItem {
-
     sintezator(BlockEntitySintezator.class, 0),
 
     ;
-
 
     private final Class<? extends BlockEntityBase> teClass;
     private final int itemMeta;
@@ -38,7 +36,6 @@ public enum BlockSintezatorEntity implements MultiBlockEntity, MultiBlockItem {
 
     BlockSintezatorEntity(final Class<? extends BlockEntityBase> teClass, final int itemMeta) {
         this(teClass, itemMeta, Rarity.UNCOMMON);
-
     }
 
     ;
@@ -47,8 +44,6 @@ public enum BlockSintezatorEntity implements MultiBlockEntity, MultiBlockItem {
         this.teClass = teClass;
         this.itemMeta = itemMeta;
         this.rarity = rarity;
-
-
     }
 
     ;
@@ -63,14 +58,12 @@ public enum BlockSintezatorEntity implements MultiBlockEntity, MultiBlockItem {
 
     public void buildDummies() {
         final ModContainer mc = ModLoadingContext.get().getActiveContainer();
-        if (mc == null || !Constants.MOD_ID.equals(mc.getModId())) {
-            throw new IllegalAccessError("Don't mess with this please.");
-        }
+
         if (this.getTeClass() != null) {
             try {
-                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO, defaultState);
+                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO,
+                        defaultState);
             } catch (Exception e) {
-
             }
         }
     }
@@ -105,7 +98,6 @@ public enum BlockSintezatorEntity implements MultiBlockEntity, MultiBlockItem {
         return this.itemMeta;
     }
 
-
     @Override
     public boolean hasItem() {
         return true;
@@ -118,7 +110,6 @@ public enum BlockSintezatorEntity implements MultiBlockEntity, MultiBlockItem {
 
     @Override
     public boolean hasActive() {
-        // TODO Auto-generated method stub
         return true;
     }
 
@@ -159,5 +150,4 @@ public enum BlockSintezatorEntity implements MultiBlockEntity, MultiBlockItem {
     public boolean hasUniqueRender(final ItemStack itemStack) {
         return false;
     }
-
 }

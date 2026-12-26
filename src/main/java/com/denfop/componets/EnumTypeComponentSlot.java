@@ -1,7 +1,6 @@
 package com.denfop.componets;
 
 public enum EnumTypeComponentSlot {
-
     SLOT,
     DEFAULT,
     INVENTORY,
@@ -12,7 +11,6 @@ public enum EnumTypeComponentSlot {
     SLOTS_UPGRADE_JEI,
 
     SLOTS__JEI,
-
 
     SLOTS__JEI_INPUT,
 

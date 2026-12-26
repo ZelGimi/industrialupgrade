@@ -25,7 +25,6 @@ import net.minecraft.resources.ResourceLocation;
 import javax.annotation.Nonnull;
 
 public class UpgradeBlockCategory extends ScreenMain implements IRecipeCategory<UpgradeBlockHandler> {
-
     private final IDrawableStatic bg;
     JeiInform jeiInform;
     private int progress = 0;
@@ -34,9 +33,11 @@ public class UpgradeBlockCategory extends ScreenMain implements IRecipeCategory<
     public UpgradeBlockCategory(
             IGuiHelper guiHelper, JeiInform jeiInform
     ) {
-        super(((BlockEntityTunerWireless) BlockBaseMachine3Entity.tuner.getDummyTe()).getGuiContainer(Minecraft.getInstance().player));
+        super(((BlockEntityTunerWireless) BlockBaseMachine3Entity.tuner.getDummyTe()).getGuiContainer(Minecraft.getInstance()
+                .player));
 
-        bg = guiHelper.createDrawable(new ResourceLocation(Constants.MOD_ID, "textures/gui/GuiUpgradeBlock".toLowerCase() +
+        bg = guiHelper.createDrawable(new ResourceLocation(Constants.MOD_ID, "textures/gui/GuiUpgradeBlock".toLowerCase()
+                +
                         ".png"), 3, 3, 148,
                 80
         );
@@ -62,7 +63,8 @@ public class UpgradeBlockCategory extends ScreenMain implements IRecipeCategory<
     }
 
     @Override
-    public void draw(UpgradeBlockHandler recipe, IRecipeSlotsView recipeSlotsView, PoseStack stack, double mouseX, double mouseY) {
+    public void draw(UpgradeBlockHandler recipe, IRecipeSlotsView recipeSlotsView, PoseStack stack, double mouseX,
+            double mouseY) {
         progress++;
 
         int xScale = 27 * progress / 100;
@@ -81,21 +83,19 @@ public class UpgradeBlockCategory extends ScreenMain implements IRecipeCategory<
 
         drawTexturedModalRect(stack, +33, +35, 180, 7, xScale + 1, 16);
 
-
         drawTexturedModalRect(stack, +78, +35, 225, 7, xScale1 + 1, 16);
     }
 
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, UpgradeBlockHandler recipe, IFocusGroup focuses) {
-        builder.addSlot(RecipeIngredientRole.INPUT, 16, 35).addItemStacks(JeiIngredientHelper.getInputVariants(recipe, 0, recipe.getInput()));
-        builder.addSlot(RecipeIngredientRole.INPUT, 61, 35).addItemStacks(JeiIngredientHelper.getInputVariants(recipe, 1, recipe.getInput1()));
+        builder.addSlot(RecipeIngredientRole.INPUT, 16, 35).addItemStacks(JeiIngredientHelper.getInputVariants(recipe,
+                0, recipe.getInput()));
+        builder.addSlot(RecipeIngredientRole.INPUT, 61, 35).addItemStacks(JeiIngredientHelper.getInputVariants(recipe,
+                1, recipe.getInput1()));
         builder.addSlot(RecipeIngredientRole.OUTPUT, 110, 35).addItemStack(recipe.getOutput());
     }
-
 
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/GuiUpgradeBlock.png".toLowerCase());
     }
-
-
 }

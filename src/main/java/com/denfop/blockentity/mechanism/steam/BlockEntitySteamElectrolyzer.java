@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism.steam;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.blockentity.MultiBlockEntity;
@@ -42,7 +41,6 @@ import net.minecraftforge.fluids.capability.templates.FluidTank;
 import java.util.List;
 
 public class BlockEntitySteamElectrolyzer extends BlockEntityElectricMachine {
-
     public final Fluids.InternalFluidTank fluidTank2;
     public final Fluids.InternalFluidTank fluidTank1;
     public final Fluids.InternalFluidTank fluidTank3;
@@ -54,35 +52,30 @@ public class BlockEntitySteamElectrolyzer extends BlockEntityElectricMachine {
     private int levelBlock;
 
     public BlockEntitySteamElectrolyzer(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismDouble("steam_electrolyzer_energy_storage", 0.0D), 1, 0, BlockBaseMachine3Entity.steam_electrolyzer, pos, state);
+        super(ModConfig.mechanismDouble("steam_electrolyzer_energy_storage", 0.0D), 1, 0, BlockBaseMachine3Entity.steam_electrolyzer,
+                pos, state);
         this.fluids = this.addComponent(new Fluids(this));
         this.steam = this.addComponent(ComponentSteamEnergy.asBasicSink(this, 4000));
         this.ampere = this.addComponent(ComponentBaseEnergy.asBasicSink(EnergyType.AMPERE, this, 4000));
 
-
         this.fluidTank1 = fluids.addTank("fluidTank1", 4 * 1000, Inventory.TypeItemSlot.INPUT);
-
 
         this.fluidTank2 = fluids.addTank("fluidTank2", 4 * 1000, Inventory.TypeItemSlot.OUTPUT);
 
-
         this.fluidTank3 = fluids.addTank("fluidTank3", 4 * 1000, Inventory.TypeItemSlot.OUTPUT);
         this.fluid_handler = new FluidHandlerRecipe("electrolyzer", fluids);
-        this.fluidTank4 = fluids.addTank("fluidTank4", 4 * 1000, Inventory.TypeItemSlot.NONE, Fluids.fluidPredicate(
+        this.fluidTank4 = fluids.addTank("fluidTank4", 4 * 1000, Inventory.TypeItemSlot.INPUT, Fluids.fluidPredicate(
                 FluidName.fluidsteam.getInstance().get()));
         this.steam.setFluidTank(fluidTank4);
         this.fluidTank1.setAcceptedFluids(Fluids.fluidPredicate(this.fluid_handler.getFluids(0)));
         this.fluidTank2.setAcceptedFluids(Fluids.fluidPredicate(this.fluid_handler.getOutputFluids(0)));
         this.fluidTank3.setAcceptedFluids(Fluids.fluidPredicate(this.fluid_handler.getOutputFluids(1)));
-
-
     }
 
     public static int applyModifier(int base, int extra, double multiplier) {
         double ret = Math.round((base + extra) * multiplier);
         return (ret > 2.147483647E9D) ? Integer.MAX_VALUE : (int) ret;
     }
-
 
     public MultiBlockEntity getTeBlock() {
         return BlockBaseMachine3Entity.steam_electrolyzer;
@@ -95,13 +88,11 @@ public class BlockEntitySteamElectrolyzer extends BlockEntityElectricMachine {
     @Override
     public ContainerMenuSteamElectrolyzer getGuiContainer(Player entityPlayer) {
         return new ContainerMenuSteamElectrolyzer(entityPlayer, this);
-
     }
 
     @Override
     public boolean onActivated(Player player, InteractionHand hand, Direction side, Vec3 vec3) {
         if (!this.getWorld().isClientSide && FluidHandlerFix.hasFluidHandler(player.getItemInHand(hand))) {
-
             return ModUtils.interactWithFluidHandler(player, hand,
                     fluids.getCapability(ForgeCapabilities.FLUID_HANDLER, side)
             );
@@ -120,19 +111,16 @@ public class BlockEntitySteamElectrolyzer extends BlockEntityElectricMachine {
 
     public void onUnloaded() {
         super.onUnloaded();
-
     }
-
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenSteamElectrolyzer((ContainerMenuSteamElectrolyzer) menu);
-
     }
 
     public void addInformation(ItemStack stack, List<String> tooltip) {
-
         super.addInformation(stack, tooltip);
         tooltip.add(Localization.translate("iu.steam_electrolyzer.info"));
     }
@@ -148,10 +136,10 @@ public class BlockEntitySteamElectrolyzer extends BlockEntityElectricMachine {
             }
         }
 
-
         boolean drain = false;
         boolean drain1 = false;
-        if (this.fluid_handler.output() != null && this.fluid_handler.canOperate() && this.fluid_handler.canFillFluid() && this.steam.canUseEnergy(
+        if (this.fluid_handler.output() != null && this.fluid_handler.canOperate() && this.fluid_handler.canFillFluid()
+                && this.steam.canUseEnergy(
                 4) && this.ampere.canUseEnergy(2)) {
             final BaseFluidMachineRecipe output = this.fluid_handler.output();
             final FluidStack inputFluidStack = output.input.getInputs().get(0);
@@ -172,7 +160,6 @@ public class BlockEntitySteamElectrolyzer extends BlockEntityElectricMachine {
                 );
                 this.fluidTank2.fill(fluidStack, IFluidHandler.FluidAction.EXECUTE);
                 drain = true;
-
             }
             if (this.getFluidTank(2).getCapacity() - this.getFluidTank(2).getFluidAmount() >= outputFluidStack1.getAmount()) {
                 FluidStack fluidStack = new FluidStack(
@@ -192,17 +179,12 @@ public class BlockEntitySteamElectrolyzer extends BlockEntityElectricMachine {
                 this.steam.useEnergy(4);
                 this.ampere.useEnergy(2);
                 setActive(true);
-
             } else {
                 setActive(false);
             }
-
-
         } else {
             setActive(false);
         }
-
-
     }
 
     public void setOverclockRates() {
@@ -219,10 +201,8 @@ public class BlockEntitySteamElectrolyzer extends BlockEntityElectricMachine {
         }
     }
 
-
     @Override
     public SoundEvent getSound() {
         return EnumSound.electrolyzer.getSoundEvent();
     }
-
 }

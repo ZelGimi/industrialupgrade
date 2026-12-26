@@ -1,6 +1,5 @@
 package com.denfop.integration.jei.apiary;
 
-
 import com.denfop.blocks.FluidName;
 import com.denfop.utils.Localization;
 import net.minecraft.world.level.material.Fluid;
@@ -9,11 +8,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class ApiaryHandler {
-
     private static final List<ApiaryHandler> recipes = new ArrayList<>();
     public final Fluid input;
     public final String output;
-
 
     public ApiaryHandler(Fluid input, String output) {
         this.input = input;
@@ -48,6 +45,4 @@ public class ApiaryHandler {
                 Localization.translate("iu.apiary.royaljelly")
         );
     }
-
-
 }

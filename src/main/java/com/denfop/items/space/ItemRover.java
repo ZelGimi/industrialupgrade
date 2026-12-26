@@ -32,7 +32,6 @@ import java.util.List;
 import java.util.Map;
 
 public class ItemRover extends ItemFluidContainer implements IRoversItem, EnergyItem {
-
     private final EnumRoversLevel enumRoversLevel;
     private final EnumTypeRovers typeRovers;
     private final String name;
@@ -57,7 +56,6 @@ public class ItemRover extends ItemFluidContainer implements IRoversItem, Energy
         this.enumRoversLevel = enumRoversLevel;
         this.typeRovers = typeRovers;
         BaseSpaceUpgradeSystem.list.add(() -> SpaceUpgradeSystem.system.addRecipe(this, EnumTypeUpgrade.values()));
-
     }
 
     protected String getOrCreateDescriptionId() {
@@ -162,5 +160,4 @@ public class ItemRover extends ItemFluidContainer implements IRoversItem, Energy
     public List<EnumTypeUpgrade> getUpgradeModules() {
         return upgrades;
     }
-
 }

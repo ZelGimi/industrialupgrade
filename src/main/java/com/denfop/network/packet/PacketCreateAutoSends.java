@@ -11,9 +11,7 @@ import java.io.IOException;
 import java.util.UUID;
 
 public class PacketCreateAutoSends implements IPacket {
-
     public PacketCreateAutoSends() {
-
     }
 
     public PacketCreateAutoSends(Player player, IBody iBody) {
@@ -30,7 +28,7 @@ public class PacketCreateAutoSends implements IPacket {
 
     @Override
     public byte getId() {
-        return 49; // 51
+        return 49;
     }
 
     @Override
@@ -41,7 +39,6 @@ public class PacketCreateAutoSends implements IPacket {
                 String body = customPacketBuffer.readString();
                 IBody body1 = SpaceNet.instance.getBodyFromName(body);
                 SpaceNet.instance.getColonieNet().setAutoSends(entityPlayer.getUUID(), body1);
-
             }
         } catch (IOException e) {
             throw new RuntimeException(e);
@@ -52,5 +49,4 @@ public class PacketCreateAutoSends implements IPacket {
     public EnumTypePacket getPacketType() {
         return EnumTypePacket.CLIENT;
     }
-
 }

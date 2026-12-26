@@ -5,7 +5,6 @@ import com.denfop.containermenu.slot.SlotInvSlot;
 import net.minecraft.world.entity.player.Player;
 
 public class ContainerMenuGraphiteReactor extends ContainerMenuFullInv<BlockEntityMainController> {
-
     public ContainerMenuGraphiteReactor(BlockEntityMainController tileEntityMainController, Player entityPlayer) {
         super(entityPlayer, tileEntityMainController, 214, 250);
         addSlotToContainer(new SlotInvSlot(
@@ -71,8 +70,6 @@ public class ContainerMenuGraphiteReactor extends ContainerMenuFullInv<BlockEnti
                     203,
                     112 + i * 19
             ));
-
         }
     }
-
 }

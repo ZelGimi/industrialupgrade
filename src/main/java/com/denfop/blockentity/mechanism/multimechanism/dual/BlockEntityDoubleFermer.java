@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism.multimechanism.dual;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.blockentity.MultiBlockEntity;
@@ -20,14 +19,14 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityDoubleFermer extends BlockEntityMultiMachine implements IFarmer {
-
     private final Inventory fertilizerSlot;
     private final SoilPollutionComponent pollutionSoil;
     private final AirPollutionComponent pollutionAir;
     int col = 0;
 
     public BlockEntityDoubleFermer(BlockPos pos, BlockState state) {
-        super(EnumMultiMachine.DOUBLE_Fermer.usagePerTick, EnumMultiMachine.DOUBLE_Fermer.lenghtOperation, BlockMoreMachine3Entity.double_farmer, pos, state
+        super(EnumMultiMachine.DOUBLE_Fermer.usagePerTick, EnumMultiMachine.DOUBLE_Fermer.lenghtOperation,
+                BlockMoreMachine3Entity.double_farmer, pos, state
 
         );
         this.fertilizerSlot = new Inventory(this, Inventory.TypeItemSlot.INPUT, 1) {
@@ -40,8 +39,10 @@ public class BlockEntityDoubleFermer extends BlockEntityMultiMachine implements 
                 return EnumTypeSlot.FERTILIZER;
             }
         };
-        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("double_fermer_soil_pollution_amount", 0.075D)));
-        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("double_fermer_air_pollution_amount", 0.1D)));
+        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("double_fermer_soil_pollution_amount",
+                0.075D)));
+        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("double_fermer_air_pollution_amount",
+                0.1D)));
     }
 
     @Override
@@ -70,7 +71,6 @@ public class BlockEntityDoubleFermer extends BlockEntityMultiMachine implements 
     public int getSize(int size) {
         size = Math.min(super.getSize(size), fertilizerSlot.get(0).getCount() * 8 + col);
         return size;
-
     }
 
     @Override
@@ -94,7 +94,6 @@ public class BlockEntityDoubleFermer extends BlockEntityMultiMachine implements 
                 col = 0;
             }
         }
-
     }
 
     public MultiBlockEntity getTeBlock() {
@@ -120,6 +119,4 @@ public class BlockEntityDoubleFermer extends BlockEntityMultiMachine implements 
     public String getInterruptSoundFile() {
         return "Machines/InterruptOne.ogg";
     }
-
-
 }

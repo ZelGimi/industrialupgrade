@@ -1,0 +1,32 @@
+{
+  "type": "industrialupgrade:doublemolecular",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:module_schedule",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "minecraft:potion",
+      "nbt": {
+        "Potion": "minecraft:swiftness"
+      },
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:upgrademodules/upgrademodule14",
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "energy": 2500000.0
+  }
+}

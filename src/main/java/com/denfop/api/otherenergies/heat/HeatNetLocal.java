@@ -12,8 +12,6 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import java.util.*;
 
 public class HeatNetLocal {
-
-
     final HeatTickList<HeatTick<IHeatSource, Path>> senderPath = new HeatTickList<>();
     private final Map<BlockPos, IHeatTile> chunkCoordinatesIHeatTileMap;
     List<IHeatSource> sourceToUpdateList = new ArrayList<>();
@@ -22,17 +20,11 @@ public class HeatNetLocal {
         this.chunkCoordinatesIHeatTileMap = new HashMap<>();
     }
 
-
     public void addTile(IHeatTile tile1) {
-
-
         this.addTileEntity(tile1.getPos(), tile1);
-
-
     }
 
     public void addTile(IHeatTile tile, BlockEntity tileentity) {
-
         final BlockPos coords = tileentity.getBlockPos();
         if (this.chunkCoordinatesIHeatTileMap.containsKey(coords)) {
             return;
@@ -44,10 +36,7 @@ public class HeatNetLocal {
         }
         if (tile instanceof IHeatSource) {
             senderPath.add(new HeatTick<>((IHeatSource) tile, null));
-
         }
-
-
     }
 
     private void updateAdd(BlockPos pos, IHeatTile tile) {
@@ -79,7 +68,6 @@ public class HeatNetLocal {
                     }
                 }
             }
-
         }
     }
 
@@ -94,7 +82,6 @@ public class HeatNetLocal {
         }
         if (tile instanceof IHeatSource) {
             senderPath.add(new HeatTick<>((IHeatSource) tile, null));
-
         }
     }
 
@@ -116,7 +103,6 @@ public class HeatNetLocal {
 
                     if (validReceiver.tileEntity instanceof IHeatConductor) {
                         tileEntitiesToCheck.push(validReceiver.tileEntity);
-
                     }
                 }
             }
@@ -132,16 +118,12 @@ public class HeatNetLocal {
             if (tile1 != null) {
                 tile1.RemoveHeatTile(tile, dir.getOpposite());
             }
-
         }
     }
 
     public void removeTile(IHeatTile tile1) {
-
         this.removeTileEntity(tile1);
-
     }
-
 
     public void removeTileEntity(IHeatTile tile) {
         if (!this.chunkCoordinatesIHeatTileMap.containsKey(tile.getPos())) {
@@ -177,7 +159,6 @@ public class HeatNetLocal {
                 }
                 double adding;
 
-
                 adding = Math.min(amount, demandedHeat);
                 if (adding <= 0.0D) {
                     continue;
@@ -185,7 +166,6 @@ public class HeatNetLocal {
                 allow = allow || HeatSink.needTemperature();
 
                 HeatSink.receivedHeat(adding);
-
 
                 if (adding > HeatPath.min) {
                     for (ConductorInfo HeatConductor : HeatPath.conductors) {
@@ -196,8 +176,6 @@ public class HeatNetLocal {
                         }
                     }
                 }
-
-
             }
         }
 
@@ -205,7 +183,6 @@ public class HeatNetLocal {
             HeatSource.setAllowed(false);
         }
     }
-
 
     public BlockEntity getTileFromIHeat(IHeatTile tile) {
         if (tile == null) {
@@ -215,7 +192,7 @@ public class HeatNetLocal {
     }
 
     public Tuple<List<Path>, LinkedList<IHeatConductor>> discover(final IHeatSource emitter,
-                                                                  final HeatTick<IHeatSource, Path> tick) {
+            final HeatTick<IHeatSource, Path> tick) {
         final LinkedList<IHeatTile> tileEntitiesToCheck = new LinkedList<>();
         List<Path> energyPaths = new LinkedList<>();
         long id = WorldBaseGen.random.nextLong();
@@ -242,7 +219,6 @@ public class HeatNetLocal {
                         conductor.setHeatCable(new InfoCable(conductor, validReceiver.direction, cable));
 
                         tileEntitiesToCheck.push(validReceiver.tileEntity);
-
                     }
                 }
             }
@@ -260,7 +236,6 @@ public class HeatNetLocal {
             InfoCable cable = ((IHeatConductor) tileEntity).getHeatCable();
 
             while (cable != null) {
-
                 final IHeatConductor energyConductor = cable.getConductor();
                 energyPath.conductors.add(energyConductor.getHeatConductor());
                 if (energyConductor.getHashCodeSource() != id1) {
@@ -275,27 +250,19 @@ public class HeatNetLocal {
                     break;
                 }
             }
-
         }
         return new Tuple<>(energyPaths, set);
     }
 
-
     public List<InfoTile<IHeatTile>> getValidReceivers(final IHeatTile emitter) {
-
         final BlockPos tile1;
         tile1 = emitter.getPos();
         if (tile1 != null) {
-
             return emitter.getHeatValidReceivers();
-
-
         }
-
 
         return Collections.emptyList();
     }
-
 
     public void onTickEnd() {
         if (!sourceToUpdateList.isEmpty()) {
@@ -312,21 +279,14 @@ public class HeatNetLocal {
                     double offered = entry.getOfferedHeat();
 
                     if (entry.isAllowed()) {
-
                         this.emitHeatFrom(entry, offered, tick);
-
-
                     } else {
                         this.emitHeatFromNotAllowed(entry, offered, tick);
-
                     }
-
                 }
             }
         } catch (Exception ignored) {
         }
-
-
     }
 
     public void emitHeatFromNotAllowed(
@@ -355,15 +315,12 @@ public class HeatNetLocal {
 
             double adding;
 
-
             adding = Math.min(amount, demandedHeat);
             if (adding <= 0.0D) {
                 continue;
             }
 
-
             HeatSink.receivedHeat(adding);
-
 
             if (adding > HeatPath.min) {
                 for (ConductorInfo HeatConductor : HeatPath.conductors) {
@@ -374,22 +331,14 @@ public class HeatNetLocal {
                     }
                 }
             }
-
-
         }
-
-
     }
 
-
     public IHeatTile getTileEntity(BlockPos pos) {
-
         return this.chunkCoordinatesIHeatTileMap.get(pos);
     }
 
-
     public void remove1(final IHeatSource par1) {
-
         for (HeatTick<IHeatSource, Path> ticks : this.senderPath) {
             if (ticks.getSource() == par1) {
                 if (ticks.getList() != null) {
@@ -413,7 +362,6 @@ public class HeatNetLocal {
             }
     }
 
-
     public void removeAll(final List<HeatTick<IHeatSource, Path>> par1) {
         if (par1 == null) {
             return;
@@ -427,7 +375,6 @@ public class HeatNetLocal {
             iHeatSource.setList(null);
         }
     }
-
 
     public List<HeatTick<IHeatSource, Path>> getSources(final IHeatAcceptor par1) {
         if (par1 instanceof IHeatSink) {
@@ -452,11 +399,8 @@ public class HeatNetLocal {
         }
     }
 
-
     public void onUnload() {
         this.senderPath.clear();
         this.chunkCoordinatesIHeatTileMap.clear();
     }
-
-
 }

@@ -47,7 +47,6 @@ public class DataMultiBlock<T extends Enum<T> & ISubEnum, E extends Block, F ext
                 registerBlockItem(collections, ret, itemClass);
             else
                 registerBlockItem(collections[0], ret, itemClass);
-
         } catch (Exception e) {
             throw new RuntimeException(e);
         }

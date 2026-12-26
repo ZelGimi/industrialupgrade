@@ -72,9 +72,7 @@ public class ItemBlockCore<T extends Enum<T> & ISubEnum> extends BlockItem {
     @Nullable
     @Override
     protected BlockState getPlacementState(BlockPlaceContext p_40613_) {
-
         BlockState blockstate = ((BlockCore) this.getBlock()).getStateForPlacement(this.element, p_40613_);
         return blockstate != null && this.canPlace(p_40613_, blockstate) ? blockstate : null;
-
     }
 }

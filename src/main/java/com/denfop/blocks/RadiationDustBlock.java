@@ -25,7 +25,6 @@ import java.util.List;
 import java.util.Locale;
 
 public class RadiationDustBlock<T extends Enum<T> & ISubEnum> extends AbstractLayerDustBlock<T> {
-
     public RadiationDustBlock(
             T[] elements,
             T element,
@@ -50,7 +49,8 @@ public class RadiationDustBlock<T extends Enum<T> & ISubEnum> extends AbstractLa
     }
 
     @Override
-    protected void applyDustEffects(net.minecraft.world.level.block.state.BlockState state, Level level, net.minecraft.core.BlockPos pos, LivingEntity living, int layers) {
+    protected void applyDustEffects(net.minecraft.world.level.block.state.BlockState state, Level level, net.minecraft.core
+            .BlockPos pos, LivingEntity living, int layers) {
         if (living instanceof Player player) {
             if (player.isCreative() || player.isSpectator()) {
                 return;
@@ -108,7 +108,8 @@ public class RadiationDustBlock<T extends Enum<T> & ISubEnum> extends AbstractLa
     }
 
     @Override
-    public <E extends Enum<E> & ISubEnum> void fillItemCategory(CreativeModeTab tab, NonNullList<ItemStack> items, E element) {
+    public<E extends Enum<E> & ISubEnum> void fillItemCategory(CreativeModeTab tab, NonNullList<ItemStack> items,
+            E element) {
         items.add(new ItemStack(this));
     }
 

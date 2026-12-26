@@ -36,7 +36,6 @@ import java.util.Collections;
 import java.util.List;
 
 public class NeutronSeparatorCategory extends ScreenMain implements IRecipeCategory<NeutronSeparatorHandler> {
-
     private final IDrawableStatic bg;
     private final ContainerMenuLaserPolisher container1;
     private final ScreenWidget progress_bar;
@@ -47,7 +46,8 @@ public class NeutronSeparatorCategory extends ScreenMain implements IRecipeCateg
     public NeutronSeparatorCategory(
             IGuiHelper guiHelper, JeiInform jeiInform
     ) {
-        super(((BlockEntityLaserPolisher) BlockBaseMachine3Entity.laser_polisher.getDummyTe()).getGuiContainer1(Minecraft.getInstance().player));
+        super(((BlockEntityLaserPolisher) BlockBaseMachine3Entity.laser_polisher.getDummyTe()).getGuiContainer1(Minecraft
+                .getInstance().player));
         bg = guiHelper.createDrawable(new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine" +
                         ".png"), 3, 3, 140,
                 77
@@ -66,13 +66,11 @@ public class NeutronSeparatorCategory extends ScreenMain implements IRecipeCateg
         this.componentList.add(progress_bar);
     }
 
-
     @Nonnull
     @Override
     public String getTitles() {
         return Localization.translate(JEICompat.getBlockStack(BlockBaseMachine3Entity.neutronseparator).getDescriptionId());
     }
-
 
     @Nonnull
     @Override
@@ -81,7 +79,8 @@ public class NeutronSeparatorCategory extends ScreenMain implements IRecipeCateg
     }
 
     @Override
-    public void draw(NeutronSeparatorHandler recipe, IRecipeSlotsView recipeSlotsView, PoseStack stack, double mouseX, double mouseY) {
+    public void draw(NeutronSeparatorHandler recipe, IRecipeSlotsView recipeSlotsView, PoseStack stack, double mouseX,
+            double mouseY) {
         progress++;
         if (this.energy < 100) {
             energy++;
@@ -103,8 +102,8 @@ public class NeutronSeparatorCategory extends ScreenMain implements IRecipeCateg
         final List<ItemStack> inputs = Collections.singletonList(recipe.getInput());
         int i = 0;
         for (; i < inputs.size(); i++) {
-            builder.addSlot(RecipeIngredientRole.INPUT, slots1.get(i).getJeiX(), slots1.get(i).getJeiY()).addItemStacks(JeiIngredientHelper.getInputVariants(recipe, i, inputs.get(i)));
-
+            builder.addSlot(RecipeIngredientRole.INPUT, slots1.get(i).getJeiX(), slots1.get(i).getJeiY()).addItemStacks(JeiIngredientHelper
+                    .getInputVariants(recipe, i, inputs.get(i)));
         }
         final SlotInvSlot outputSlot = container1.findClassSlot(InventoryOutput.class);
 
@@ -119,6 +118,4 @@ public class NeutronSeparatorCategory extends ScreenMain implements IRecipeCateg
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine.png");
     }
-
-
 }

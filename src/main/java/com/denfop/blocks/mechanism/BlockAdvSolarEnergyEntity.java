@@ -21,11 +21,9 @@ import javax.annotation.Nonnull;
 import java.util.Set;
 
 public enum BlockAdvSolarEnergyEntity implements MultiBlockEntity, MultiBlockItem {
-
     adv_se_gen(BlockEntityAdvSolarGenerator.class, 0),
 
     ;
-
 
     private final Class<? extends BlockEntityBase> teClass;
     private final int itemMeta;
@@ -39,8 +37,6 @@ public enum BlockAdvSolarEnergyEntity implements MultiBlockEntity, MultiBlockIte
     BlockAdvSolarEnergyEntity(final Class<? extends BlockEntityBase> teClass, final int itemMeta) {
         this.teClass = teClass;
         this.itemMeta = itemMeta;
-
-
     }
 
     ;
@@ -55,14 +51,12 @@ public enum BlockAdvSolarEnergyEntity implements MultiBlockEntity, MultiBlockIte
 
     public void buildDummies() {
         final ModContainer mc = ModLoadingContext.get().getActiveContainer();
-        if (mc == null || !Constants.MOD_ID.equals(mc.getModId())) {
-            throw new IllegalAccessError("Don't mess with this please.");
-        }
+
         if (this.teClass != null) {
             try {
-                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO, defaultState);
+                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO,
+                        defaultState);
             } catch (Exception e) {
-
             }
         }
     }
@@ -87,7 +81,6 @@ public enum BlockAdvSolarEnergyEntity implements MultiBlockEntity, MultiBlockIte
         return "adv_se_gen";
     }
 
-
     @Override
     public String getName() {
         return this.name();
@@ -97,7 +90,6 @@ public enum BlockAdvSolarEnergyEntity implements MultiBlockEntity, MultiBlockIte
     public int getId() {
         return this.itemMeta;
     }
-
 
     @Override
     public boolean hasItem() {
@@ -151,5 +143,4 @@ public enum BlockAdvSolarEnergyEntity implements MultiBlockEntity, MultiBlockIte
     public boolean hasUniqueRender(final ItemStack itemStack) {
         return false;
     }
-
 }

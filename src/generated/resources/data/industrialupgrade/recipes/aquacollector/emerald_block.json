@@ -1,0 +1,23 @@
+{
+  "type": "industrialupgrade:aquacollector",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "minecraft:lime_wool",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "minecraft:emerald_block",
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "need": 128.0
+  }
+}

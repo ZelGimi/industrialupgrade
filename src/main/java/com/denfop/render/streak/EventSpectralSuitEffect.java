@@ -25,13 +25,21 @@ import java.util.Map;
 import static com.denfop.IUCore.mapStreakInfo;
 
 public class EventSpectralSuitEffect {
-
     public static final ResourceLocation texture = new ResourceLocation(Constants.TEXTURES_ITEMS + "effect.png");
     private static final Map<String, ArrayList<EventSpectralSuitEffect.StreakLocation>> playerLoc = new HashMap<>();
 
-    public final int[] red = {255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 240, 222, 186, 150, 124, 96, 67, 40, 27, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 18, 34, 56, 78, 102, 121, 145, 176, 201, 218, 230, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255};
-    public final int[] green = {0, 24, 36, 54, 72, 96, 120, 145, 172, 192, 216, 234, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 234, 214, 195, 176, 153, 137, 112, 94, 86, 55, 31, 15, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
-    public final int[] blue = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 18, 32, 45, 68, 78, 103, 118, 138, 151, 178, 205, 221, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 240, 228, 208, 186, 165, 149, 132, 115, 102, 97, 76, 53, 32, 15, 0};
+    public final int[] red = {255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 240, 222, 186,
+                150, 124, 96, 67, 40, 27, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                0, 0, 0, 0, 18, 34, 56, 78, 102, 121, 145, 176, 201, 218, 230, 255, 255, 255, 255, 255, 255,
+                255, 255, 255, 255, 255, 255, 255, 255, 255, 255};
+    public final int[] green = {0, 24, 36, 54, 72, 96, 120, 145, 172, 192, 216, 234, 255, 255, 255, 255, 255,
+                255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255,
+                255, 234, 214, 195, 176, 153, 137, 112, 94, 86, 55, 31, 15, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+    public final int[] blue = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 18,
+                32, 45, 68, 78, 103, 118, 138, 151, 178, 205, 221, 255, 255, 255, 255, 255, 255, 255, 255,
+                255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 240,
+                228, 208, 186, 165, 149, 132, 115, 102, 97, 76, 53, 32, 15, 0};
 
     public EventSpectralSuitEffect() {
     }
@@ -95,7 +103,7 @@ public class EventSpectralSuitEffect {
 
         PlayerStreakInfo playerStreak = mapStreakInfo.get(player.getName().getString());
         if (playerStreak == null) {
-            playerStreak = new PlayerStreakInfo(new RGB((short) 0, (short) 0, (short) 0), false);
+            playerStreak = new PlayerStreakInfo(new RGB((short) 0,(short) 0,(short) 0), false);
             mapStreakInfo.put(player.getName().getString(), playerStreak);
         }
 
@@ -105,9 +113,9 @@ public class EventSpectralSuitEffect {
         boolean rgb = playerStreak.isRainbow();
         if (rgb) {
             long worldTime = mc.level.getGameTime();
-            red = this.red[(int) (worldTime % this.red.length)] / 255f;
-            green = this.green[(int) (worldTime % this.green.length)] / 255f;
-            blue = this.blue[(int) (worldTime % this.blue.length)] / 255f;
+            red = this.red[(int)(worldTime % this.red.length)] / 255f;
+            green = this.green[(int)(worldTime % this.green.length)] / 255f;
+            blue = this.blue[(int)(worldTime % this.blue.length)] / 255f;
         }
 
         ScreenIndustrialUpgrade.bindTexture(texture);
@@ -126,7 +134,7 @@ public class EventSpectralSuitEffect {
         double camX = mc.gameRenderer.getMainCamera().getPosition().x;
         double camY = mc.gameRenderer.getMainCamera().getPosition().y;
         double camZ = mc.gameRenderer.getMainCamera().getPosition().z;
-
+        needRender = false;
         for (int i = 0; i < loc.size() - 1; i++) {
             StreakLocation infoStart = loc.get(i);
             StreakLocation infoEnd = loc.get(i + 1);
@@ -134,30 +142,30 @@ public class EventSpectralSuitEffect {
             if (mc.level.getGameTime() - infoStart.lastTick > 40L) {
                 continue;
             }
-
+            needRender = true;
             float startAlpha = (float) i < endGrad
                     ? clamp(0.8F * (float) i / endGrad, 0.0F, 0.8F)
-                    : ((float) i > (float) (loc.size() - 2) - startGrad
-                    ? clamp(0.8F * (float) (loc.size() - 2 - i) / startGrad, 0.0F, 0.8F)
+                    : ((float) i > (float)(loc.size() - 2) - startGrad
+                    ? clamp(0.8F * (float)(loc.size() - 2 - i) / startGrad, 0.0F, 0.8F)
                     : 0.8F);
 
             float endAlphaIndex = i + 1;
             float endAlpha = endAlphaIndex < endGrad
                     ? clamp(0.8F * endAlphaIndex / endGrad, 0.0F, 0.8F)
-                    : (endAlphaIndex > (float) (loc.size() - 1) - startGrad
-                    ? clamp(0.8F * ((float) (loc.size() - 1) - endAlphaIndex) / startGrad, 0.0F, 0.8F)
+                    : (endAlphaIndex > (float)(loc.size() - 1) - startGrad
+                    ? clamp(0.8F * ((float)(loc.size() - 1) - endAlphaIndex) / startGrad, 0.0F, 0.8F)
                     : 0.8F);
 
-            float x0 = (float) (infoStart.posX - camX);
-            float y0 = (float) (infoStart.posY - camY);
-            float z0 = (float) (infoStart.posZ - camZ);
+            float x0 = (float)(infoStart.posX - camX);
+            float y0 = (float)(infoStart.posY - camY);
+            float z0 = (float)(infoStart.posZ - camZ);
 
-            float x1 = (float) (infoEnd.posX - camX);
-            float y1 = (float) (infoEnd.posY - camY);
-            float z1 = (float) (infoEnd.posZ - camZ);
+            float x1 = (float)(infoEnd.posX - camX);
+            float y1 = (float)(infoEnd.posY - camY);
+            float z1 = (float)(infoEnd.posZ - camZ);
 
-            Color colorStart = new Color((float) red, (float) green, (float) blue, startAlpha);
-            Color colorEnd = new Color((float) red, (float) green, (float) blue, endAlpha);
+            Color colorStart = new Color((float) red,(float) green,(float) blue, startAlpha);
+            Color colorEnd = new Color((float) red,(float) green,(float) blue, endAlpha);
 
             buffer.vertex(matrix4f, x0, y0, z0)
                     .uv((float) infoStart.startU, 1.0f)
@@ -179,9 +187,11 @@ public class EventSpectralSuitEffect {
                     .color(colorEnd.getRed(), colorEnd.getGreen(), colorEnd.getBlue(), colorEnd.getAlpha())
                     .endVertex();
         }
-
-        BufferUploader.drawWithShader(buffer.end());
-
+        if (needRender)
+            BufferUploader.drawWithShader(buffer.end());
+        else {
+            buffer.end();
+        }
         RenderSystem.enableCull();
         RenderSystem.disableBlend();
         RenderSystem.disableDepthTest();
@@ -204,7 +214,8 @@ public class EventSpectralSuitEffect {
                 double distX = newest.posX - oldest.posX;
                 double distZ = newest.posZ - oldest.posZ;
 
-                for (newest.startU += Math.sqrt(distX * distX + distZ * distZ) / (double) newest.height; oldest.startU > 1.0D; --oldest.startU) {
+                for (newest.startU += Math.sqrt(distX * distX + distZ * distZ) / (double) newest.height; oldest.startU > 1.0D; --oldest
+                        .startU) {
                 }
             }
         }
@@ -216,7 +227,6 @@ public class EventSpectralSuitEffect {
     }
 
     public static class StreakLocation {
-
         public double posX;
         public double posY;
         public double posZ;
@@ -241,7 +251,7 @@ public class EventSpectralSuitEffect {
             this.rotationPitch = player.getViewXRot(Minecraft.getInstance().getPartialTick());
             this.isSprinting = player.isSprinting();
             this.lastTick = player.getLevel().getGameTime();
-            this.height = (float) (player.getBbHeight() * 2.0F);
+            this.height = (float)(player.getBbHeight() * 2.0F);
         }
 
         public boolean hasSameCoords(StreakLocation loc) {

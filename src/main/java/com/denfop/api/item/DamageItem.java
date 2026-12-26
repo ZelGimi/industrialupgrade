@@ -1,11 +1,9 @@
 package com.denfop.api.item;
 
-
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 
 public interface DamageItem {
-
     int getCustomDamage(ItemStack var1);
 
     int getMaxCustomDamage(ItemStack var1);
@@ -13,5 +11,4 @@ public interface DamageItem {
     void setCustomDamage(ItemStack var1, int var2);
 
     boolean applyCustomDamage(ItemStack var1, int var2, LivingEntity var3);
-
 }

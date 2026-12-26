@@ -20,24 +20,25 @@ import org.jetbrains.annotations.Nullable;
 import java.util.List;
 
 public class ItemCell extends Item implements ICellItem {
-
     public final CellInfo cellInfo;
     protected String nameItem;
 
     public ItemCell(CellInfo cellInfo) {
         super(new Properties().setNoRepair().stacksTo(1).tab(IUCore.ItemTab));
         this.cellInfo = cellInfo;
-
     }
 
     @Override
-    public void appendHoverText(ItemStack pStack, @Nullable Level pLevel, List<Component> pTooltipComponents, TooltipFlag pIsAdvanced) {
+    public void appendHoverText(ItemStack pStack, @Nullable Level pLevel, List<Component> pTooltipComponents,
+            TooltipFlag pIsAdvanced) {
         super.appendHoverText(pStack, pLevel, pTooltipComponents, pIsAdvanced);
         try {
             ItemStackCell stackCell = getCell(pStack);
             if (stackCell != null) {
-                pTooltipComponents.add(Component.literal(ModUtils.getString(stackCell.getStorage()) + "/" + ModUtils.getString(this.cellInfo.capacity())));
-
+                pTooltipComponents.add(Component.translatable(this.cellInfo.typeCell() == com.denfop.api.storage.cell.TypeCell
+                        .FLUID
+                        ? "iu.cell.capacity.fluid" : "iu.cell.capacity.bytes",
+                        ModUtils.getString(stackCell.getStorage()), ModUtils.getString(this.cellInfo.capacity())));
             }
         } catch (Exception e) {
         }
@@ -53,7 +54,6 @@ public class ItemCell extends Item implements ICellItem {
             p_41392_.add(new ItemStack(this, 1));
         }
     }
-
 
     protected String getOrCreateDescriptionId() {
         if (this.nameItem == null) {
@@ -73,7 +73,6 @@ public class ItemCell extends Item implements ICellItem {
         return this.nameItem;
     }
 
-
     @Override
     public CellInfo getCellInfo() {
         return cellInfo;
@@ -83,5 +82,4 @@ public class ItemCell extends Item implements ICellItem {
     public ItemStackCell getCell(ItemStack itemStack) {
         return new ItemStackCell(itemStack, cellInfo);
     }
-
 }

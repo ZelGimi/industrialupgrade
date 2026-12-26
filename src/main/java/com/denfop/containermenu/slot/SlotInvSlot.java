@@ -33,14 +33,14 @@ public class SlotInvSlot extends Slot {
         return this.y;
     }
 
-    public @NotNull ItemStack getItem() {
+    public @NotNull
+    ItemStack getItem() {
         return this.inventory.get(this.index);
     }
 
     @Override
     public void set(@NotNull ItemStack itemStack) {
         this.inventory.set(this.index, itemStack);
-
     }
 
     @Override
@@ -49,7 +49,8 @@ public class SlotInvSlot extends Slot {
     }
 
     @Override
-    public @NotNull ItemStack remove(int amount) {
+    public @NotNull
+    ItemStack remove(int amount) {
         if (amount <= 0) {
             return ItemStack.EMPTY;
         }
@@ -60,7 +61,6 @@ public class SlotInvSlot extends Slot {
         return stack.split(amount);
     }
 
-
     @Override
     public boolean isSameInventory(Slot other) {
         if (other.container != this.inventory) {
@@ -69,14 +69,12 @@ public class SlotInvSlot extends Slot {
         return this.index == other.index;
     }
 
-
     public int getMaxStackSize() {
         return this.inventory.getStackSizeLimit();
     }
 
     public void onTake(@NotNull Player player, @NotNull ItemStack itemStack) {
         super.onTake(player, itemStack);
-
     }
 
     public void setDragType(int dragType) {

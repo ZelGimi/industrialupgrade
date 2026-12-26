@@ -1,0 +1,32 @@
+{
+  "type": "industrialupgrade:plastic",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:crafting_elements/crafting_344_element",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "forge:doubleplate/titanium",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "fluid",
+      "amount": 500,
+      "id": "industrialupgrade:iufluidpolyeth",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:crafting_elements/crafting_340_element",
+      "toFluidRecipe": false
+    }
+  ]
+}

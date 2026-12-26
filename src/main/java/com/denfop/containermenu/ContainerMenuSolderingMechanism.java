@@ -6,7 +6,6 @@ import net.minecraft.world.entity.player.Player;
 
 public class ContainerMenuSolderingMechanism
         extends ContainerMenuFullInv<BlockEntityPrimalSolderingMechanism> {
-
     public ContainerMenuSolderingMechanism(Player entityPlayer, BlockEntityPrimalSolderingMechanism tileEntity1) {
         this(entityPlayer, tileEntity1, 166, 152, 8);
     }
@@ -40,8 +39,5 @@ public class ContainerMenuSolderingMechanism
         if ((tileEntity1).inputSlotA != null) {
             addSlotToContainer(new SlotInvSlot((tileEntity1).inputSlotA, 4, 48, 35));
         }
-
     }
-
-
 }

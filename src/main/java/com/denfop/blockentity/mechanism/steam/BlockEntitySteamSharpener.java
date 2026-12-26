@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism.steam;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.Recipes;
@@ -42,8 +41,6 @@ import java.util.List;
 
 public class BlockEntitySteamSharpener extends BlockEntityElectricMachine implements
         IUpdateTick, IUpdatableTileEvent, IHasRecipe {
-
-
     public final InventoryRecipes inputSlotA;
     public final PressureComponent pressure;
     public final ComponentSteamEnergy steam;
@@ -61,25 +58,25 @@ public class BlockEntitySteamSharpener extends BlockEntityElectricMachine implem
     protected short progress;
 
     public BlockEntitySteamSharpener(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismDouble("steam_sharpener_energy_storage", 0.0D), 1, 1, BlockBaseMachine3Entity.steam_sharpener, pos, state);
+        super(ModConfig.mechanismDouble("steam_sharpener_energy_storage", 0.0D), 1, 1, BlockBaseMachine3Entity.steam_sharpener,
+                pos, state);
         Recipes.recipes.addInitRecipes(this);
 
         this.progress = 0;
-        this.defaultEnergyConsume = this.energyConsume = ModConfig.mechanismInt("steam_sharpener_energy_use", 1);
+        this.defaultEnergyConsume = this.energyConsume = ModConfig.mechanismInt("steam_sharpener_energy_use",
+                1);
         this.defaultOperationLength = this.operationLength = 200;
         this.defaultTier = 1;
         this.defaultEnergyStorage = 100;
         fluids = this.addComponent(new Fluids(this));
         this.inputSlotA = new InventoryRecipes(this, "sharpener", this);
 
-
         this.pressure = this.addComponent(PressureComponent.asBasicSink(this, 1));
-        this.fluidTank = fluids.addTank("fluidTank6", 4000, Inventory.TypeItemSlot.NONE, Fluids.fluidPredicate(
+        this.fluidTank = fluids.addTank("fluidTank6", 4000, Inventory.TypeItemSlot.INPUT, Fluids.fluidPredicate(
                 FluidName.fluidsteam.getInstance().get()
         ));
         this.steam = this.addComponent(ComponentSteamEnergy.asBasicSink(this, 4000));
         this.steam.setFluidTank(fluidTank);
-
     }
 
     public static void addRecipe(ItemStack container, ItemStack output) {
@@ -91,8 +88,6 @@ public class BlockEntitySteamSharpener extends BlockEntityElectricMachine implem
                         new RecipeOutput(null, output)
                 )
         );
-
-
     }
 
     @Override
@@ -105,21 +100,18 @@ public class BlockEntitySteamSharpener extends BlockEntityElectricMachine implem
             tooltip.add(Localization.translate("press.lshift"));
         }
         if (Keyboard.isKeyDown(Keyboard.KEY_LSHIFT)) {
-
         }
         super.addInformation(stack, tooltip);
-
     }
 
     public ContainerMenuSteamSharpener getGuiContainer(final Player var1) {
         return new ContainerMenuSteamSharpener(var1, this);
-
     }
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
-
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenSteamSharpener((ContainerMenuSteamSharpener) menu);
     }
 
@@ -250,7 +242,6 @@ public class BlockEntitySteamSharpener extends BlockEntityElectricMachine implem
 
     @Override
     public void onUpdate() {
-
     }
 
     public void onLoaded() {
@@ -259,14 +250,11 @@ public class BlockEntitySteamSharpener extends BlockEntityElectricMachine implem
             inputSlotA.load();
             this.getOutput();
         }
-
-
     }
 
     public void readFromNBT(CompoundTag nbttagcompound) {
         super.readFromNBT(nbttagcompound);
         this.progress = nbttagcompound.getShort("progress");
-
     }
 
     public CompoundTag writeToNBT(CompoundTag nbttagcompound) {
@@ -283,7 +271,6 @@ public class BlockEntitySteamSharpener extends BlockEntityElectricMachine implem
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     @Override
@@ -315,17 +302,17 @@ public class BlockEntitySteamSharpener extends BlockEntityElectricMachine implem
     public void updateEntityServer() {
         super.updateEntityServer();
 
-
         if (this.output != null && !this.inputSlotA.isEmpty() && this.outputSlot.canAdd(this.output
                 .getRecipe()
-                .getOutput().items) && this.inputSlotA.continue_process(this.output) && this.steam.canUseEnergy(energyConsume) && this.pressure.getEnergy() == 1) {
+                .getOutput().items) && this.inputSlotA.continue_process(this.output) && this.steam.canUseEnergy(energyConsume)
+                && this.pressure.getEnergy() == 1) {
             if (!this.getActive()) {
                 setActive(true);
             }
             if (this.progress == 0) {
                 initiate(0);
             }
-            this.progress = (short) (this.progress + 1);
+            this.progress = (short)(this.progress + 1);
             this.steam.useEnergy(energyConsume);
             double k = this.progress;
 
@@ -348,10 +335,7 @@ public class BlockEntitySteamSharpener extends BlockEntityElectricMachine implem
                 setActive(false);
             }
         }
-
-
     }
-
 
     public void operate() {
         for (int i = 0; i < 1; i++) {
@@ -369,9 +353,7 @@ public class BlockEntitySteamSharpener extends BlockEntityElectricMachine implem
         this.outputSlot.add(this.output.getRecipe().getOutput().items);
     }
 
-
     public double getProgress() {
         return this.guiProgress;
     }
-
 }

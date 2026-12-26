@@ -26,7 +26,6 @@ import net.minecraft.resources.ResourceLocation;
 import javax.annotation.Nonnull;
 
 public class AerCategory extends ScreenMain implements IRecipeCategory<AerHandler> {
-
     private final IDrawableStatic bg;
     JeiInform jeiInform;
     private int progress = 0;
@@ -35,11 +34,13 @@ public class AerCategory extends ScreenMain implements IRecipeCategory<AerHandle
     public AerCategory(
             IGuiHelper guiHelper, JeiInform jeiInform
     ) {
-        super(((BlockEntityEnchanterBooks) BlockBaseMachine3Entity.enchanter_books.getDummyTe()).getGuiContainer(Minecraft.getInstance().player));
+        super(((BlockEntityEnchanterBooks) BlockBaseMachine3Entity.enchanter_books.getDummyTe()).getGuiContainer(Minecraft
+                .getInstance().player));
 
         this.jeiInform = jeiInform;
         this.title = net.minecraft.network.chat.Component.literal(getTitles());
-        bg = guiHelper.createDrawable(new ResourceLocation(Constants.MOD_ID, "textures/gui/guiaerassembler" +
+        bg = guiHelper.createDrawable(new ResourceLocation(Constants.MOD_ID, "textures/gui/guiaerassembler"
+                +
                         ".png"), 5, 5, 140,
                 75
         );
@@ -56,7 +57,6 @@ public class AerCategory extends ScreenMain implements IRecipeCategory<AerHandle
         return Localization.translate(ItemStackHelper.fromData(IUItem.basemachine2, 1, 34).getDescriptionId());
     }
 
-
     @Nonnull
     @Override
     public IDrawable getBackground() {
@@ -68,7 +68,7 @@ public class AerCategory extends ScreenMain implements IRecipeCategory<AerHandle
         progress++;
         energy++;
         int energylevel = (int) Math.min(51.0F * energy / 100, 51.0F);
-        int xScale = (int) (34 * progress / 100);
+        int xScale = (int)(34 * progress / 100);
 
         if (xScale > 34) {
             progress = 0;
@@ -76,12 +76,10 @@ public class AerCategory extends ScreenMain implements IRecipeCategory<AerHandle
 
         bindTexture(getTexture());
 
-
         drawTexturedModalRect(stack,
                 25 + 1, 12 + 51 - energylevel, 179, 2 + 51 - energylevel,
                 5, energylevel
         );
-
 
         drawTexturedModalRect(stack, +66 - 5, +34 - 5, 177, 60, xScale, 18);
         drawSplitString(stack,
@@ -95,15 +93,12 @@ public class AerCategory extends ScreenMain implements IRecipeCategory<AerHandle
 
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, AerHandler recipe, IFocusGroup focuses) {
-        builder.addSlot(RecipeIngredientRole.INPUT, 39, 19).addItemStacks(JeiIngredientHelper.getInputVariants(recipe, 0, recipe.getInput()));
+        builder.addSlot(RecipeIngredientRole.INPUT, 39, 19).addItemStacks(JeiIngredientHelper.getInputVariants(recipe,
+                0, recipe.getInput()));
         builder.addSlot(RecipeIngredientRole.OUTPUT, 105, 30).addItemStack(recipe.getOutput());
-
     }
-
 
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guiaerassembler.png");
     }
-
-
 }

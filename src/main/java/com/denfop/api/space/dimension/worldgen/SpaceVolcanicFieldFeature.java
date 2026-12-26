@@ -11,7 +11,6 @@ import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 
 public class SpaceVolcanicFieldFeature extends Feature<SpaceFormationFeatureConfig> {
-
     public SpaceVolcanicFieldFeature(final Codec<SpaceFormationFeatureConfig> codec) {
         super(codec);
     }
@@ -42,7 +41,8 @@ public class SpaceVolcanicFieldFeature extends Feature<SpaceFormationFeatureConf
 
         final BlockState primary = cfg.primary();
         final BlockState secondary = cfg.secondary();
-        final BlockState fluid = com.denfop.api.space.dimension.worldgen.feature.WorldgenSupport.toSourceFluidBlock(cfg.fluid());
+        final BlockState fluid = com.denfop.api.space.dimension.worldgen.feature.WorldgenSupport.toSourceFluidBlock(cfg
+                .fluid());
 
         boolean placedAny = false;
         final int vents = Mth.nextInt(random, 2, 5);
@@ -55,7 +55,6 @@ public class SpaceVolcanicFieldFeature extends Feature<SpaceFormationFeatureConf
             final int coneHeight = Mth.nextInt(random, cfg.minHeight(), cfg.maxHeight());
             final int coneRadius = Mth.nextInt(random, cfg.minRadius() + 1, cfg.maxRadius() + 2);
 
-
             for (int dx = -coneRadius; dx <= coneRadius; dx++) {
                 for (int dz = -coneRadius; dz <= coneRadius; dz++) {
                     if ((dx * dx + dz * dz) > coneRadius * coneRadius) {
@@ -66,7 +65,6 @@ public class SpaceVolcanicFieldFeature extends Feature<SpaceFormationFeatureConf
                     fillDownToGround(level, base, primary);
                 }
             }
-
 
             for (int dy = 0; dy < coneHeight; dy++) {
                 final int radius = Math.max(1, coneRadius - dy / 2);
@@ -88,7 +86,6 @@ public class SpaceVolcanicFieldFeature extends Feature<SpaceFormationFeatureConf
                 }
             }
 
-
             final int craterRadius = Math.max(1, coneRadius / 2);
             for (int dx = -craterRadius; dx <= craterRadius; dx++) {
                 for (int dz = -craterRadius; dz <= craterRadius; dz++) {
@@ -100,10 +97,10 @@ public class SpaceVolcanicFieldFeature extends Feature<SpaceFormationFeatureConf
                     level.setBlock(crater, Blocks.AIR.defaultBlockState(), 2);
 
                     final BlockPos lavaPos = crater.below();
-                    com.denfop.api.space.dimension.worldgen.feature.WorldgenSupport.placeSourceAndUpdate(level, lavaPos, fluid);
+                    com.denfop.api.space.dimension.worldgen.feature.WorldgenSupport.placeSourceAndUpdate(level,
+                            lavaPos, fluid);
                 }
             }
-
 
             final int flows = Mth.nextInt(random, 3, 7);
             for (int f = 0; f < flows; f++) {
@@ -127,7 +124,8 @@ public class SpaceVolcanicFieldFeature extends Feature<SpaceFormationFeatureConf
                     final BlockPos pos = new BlockPos(px, currentY, pz);
 
                     if (step < (len / 2)) {
-                        com.denfop.api.space.dimension.worldgen.feature.WorldgenSupport.placeSourceAndUpdate(level, pos, fluid);
+                        com.denfop.api.space.dimension.worldgen.feature.WorldgenSupport.placeSourceAndUpdate(level,
+                                pos, fluid);
                     } else {
                         level.setBlock(pos, secondary, 2);
                     }

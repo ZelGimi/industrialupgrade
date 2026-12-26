@@ -1,0 +1,20 @@
+{
+  "type": "industrialupgrade:furnace_test",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:blockspace/asteroid_cadmium_ore",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:itemingots/cadmium",
+      "toFluidRecipe": false
+    }
+  ]
+}

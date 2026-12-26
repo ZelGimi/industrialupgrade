@@ -37,7 +37,6 @@ import java.util.Set;
 
 public abstract class BlockEntityDoubleElectricMachine extends BlockEntityInventory implements
         AudioFixer, BlockEntityUpgrade, IUpdateTick, IUpdatableTileEvent {
-
     public final Energy energy;
     public final InventoryDischarge dischargeSlot;
     public final InventoryRecipes inputSlotA;
@@ -84,7 +83,7 @@ public abstract class BlockEntityDoubleElectricMachine extends BlockEntityInvent
         this.upgradeSlot = new InventoryUpgrade(this, 4);
         this.dischargeSlot = new InventoryDischarge(this, Inventory.TypeItemSlot.INPUT, aDefaultTier, false);
         this.energy = this.addComponent(Energy
-                .asBasicSink(this, (double) energyPerTick * length, aDefaultTier)
+                .asBasicSink(this,(double) energyPerTick * length, aDefaultTier)
                 .addManagedSlot(this.dischargeSlot));
         this.inputSlotA = new InventoryRecipes(this, type.recipe_name, this);
         this.type = type;
@@ -116,14 +115,11 @@ public abstract class BlockEntityDoubleElectricMachine extends BlockEntityInvent
             if (this.getTypeAudio() == EnumTypeAudio.ON) {
                 setType(EnumTypeAudio.OFF);
                 new PacketStopSound(getWorld(), this.getBlockPos());
-
-
             }
         }
     }
 
     public void updateField(String name, CustomPacketBuffer is) {
-
         if (name.equals("sound")) {
             try {
                 this.sound = (boolean) DecoderHandler.decode(is);
@@ -142,7 +138,6 @@ public abstract class BlockEntityDoubleElectricMachine extends BlockEntityInvent
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     @Override
@@ -158,7 +153,6 @@ public abstract class BlockEntityDoubleElectricMachine extends BlockEntityInvent
 
     @Override
     public void onNetworkEvent(final int var1) {
-
     }
 
     public void addInformation(ItemStack stack, List<String> tooltip) {
@@ -168,10 +162,10 @@ public abstract class BlockEntityDoubleElectricMachine extends BlockEntityInvent
             }
             if (Keyboard.isKeyDown(Keyboard.KEY_LSHIFT)) {
                 tooltip.add(Localization.translate("iu.heatmachine.info"));
-                tooltip.add(Localization.translate("iu.machines_work_energy") + this.componentProcess.getEnergyConsume() + Localization.translate(
+                tooltip.add(Localization.translate("iu.machines_work_energy") + this.componentProcess.getEnergyConsume()
+                        + Localization.translate(
                         "iu.machines_work_energy_type_eu"));
                 tooltip.add(Localization.translate("iu.machines_work_length") + this.componentProgress.getMaxValue());
-
             }
         } else if (EnumDoubleElectricMachine.SUNNARIUM_PANEL == type) {
             if (!Keyboard.isKeyDown(Keyboard.KEY_LSHIFT)) {
@@ -179,19 +173,21 @@ public abstract class BlockEntityDoubleElectricMachine extends BlockEntityInvent
             }
             if (Keyboard.isKeyDown(Keyboard.KEY_LSHIFT)) {
                 tooltip.add(Localization.translate("iu.solarium_energy_sink.info"));
-                tooltip.add(Localization.translate("iu.machines_work_energy") + this.componentProcess.getEnergyConsume() + Localization.translate(
+                tooltip.add(Localization.translate("iu.machines_work_energy") + this.componentProcess.getEnergyConsume()
+                        + Localization.translate(
                         "iu.machines_work_energy_type_eu"));
-                tooltip.add(Localization.translate("iu.machines_work_energy") + 5 + Localization.translate("iu" +
+                tooltip.add(Localization.translate("iu.machines_work_energy") + 5 + Localization.translate("iu"
+                        +
                         ".machines_work_energy_type_se"));
                 tooltip.add(Localization.translate("iu.machines_work_length") + this.componentProgress.getMaxValue());
-
             }
         } else {
             if (!Keyboard.isKeyDown(Keyboard.KEY_LSHIFT)) {
                 tooltip.add(Localization.translate("press.lshift"));
             }
             if (Keyboard.isKeyDown(Keyboard.KEY_LSHIFT)) {
-                tooltip.add(Localization.translate("iu.machines_work_energy") + this.componentProcess.getEnergyConsume() + Localization.translate(
+                tooltip.add(Localization.translate("iu.machines_work_energy") + this.componentProcess.getEnergyConsume()
+                        + Localization.translate(
                         "iu.machines_work_energy_type_eu"));
                 tooltip.add(Localization.translate("iu.machines_work_length") + this.componentProcess.getDefaultOperationLength());
             }
@@ -234,7 +230,8 @@ public abstract class BlockEntityDoubleElectricMachine extends BlockEntityInvent
                 this.getWorld().playSound(null, this.getBlockPos(), getSound(), SoundSource.BLOCKS, 1F, 1);
             } else if (soundEvent == 1) {
                 new PacketStopSound(getWorld(), this.getBlockPos());
-                this.getWorld().playSound(null, this.getBlockPos(), EnumSound.InterruptOne.getSoundEvent(), SoundSource.BLOCKS, 1F, 1);
+                this.getWorld().playSound(null, this.getBlockPos(), EnumSound.InterruptOne.getSoundEvent(),
+                        SoundSource.BLOCKS, 1F, 1);
             } else {
                 new PacketStopSound(getWorld(), this.getBlockPos());
             }
@@ -255,7 +252,6 @@ public abstract class BlockEntityDoubleElectricMachine extends BlockEntityInvent
     public void readFromNBT(CompoundTag nbttagcompound) {
         super.readFromNBT(nbttagcompound);
         this.sound = nbttagcompound.getBoolean("sound");
-
     }
 
     public CompoundTag writeToNBT(CompoundTag nbttagcompound) {
@@ -264,23 +260,17 @@ public abstract class BlockEntityDoubleElectricMachine extends BlockEntityInvent
         return nbttagcompound;
     }
 
-
     public void onLoaded() {
         super.onLoaded();
         if (!this.getWorld().isClientSide) {
             inputSlotA.load();
             this.getOutput();
         }
-
-
     }
 
     public void onUnloaded() {
         super.onUnloaded();
-
-
     }
-
 
     public MachineRecipe getOutput() {
         this.output = this.inputSlotA.process();
@@ -290,7 +280,6 @@ public abstract class BlockEntityDoubleElectricMachine extends BlockEntityInvent
     public ContainerMenuDoubleElectricMachine getGuiContainer(Player entityPlayer) {
         return new ContainerMenuDoubleElectricMachine(entityPlayer, this, type);
     }
-
 
     @Override
     public Set<EnumBlockEntityUpgrade> getUpgradableProperties() {
@@ -303,7 +292,6 @@ public abstract class BlockEntityDoubleElectricMachine extends BlockEntityInvent
         );
     }
 
-
     public final float getChargeLevel() {
         return Math.min((float) this.energy.getEnergy() / (float) this.energy.getCapacity(), 1);
     }
@@ -315,6 +303,4 @@ public abstract class BlockEntityDoubleElectricMachine extends BlockEntityInvent
     public int getMode() {
         return 0;
     }
-
-
 }

@@ -10,7 +10,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityChargepadHadrMFSU extends BlockEntityElectricBlock {
-
     public BlockEntityChargepadHadrMFSU(BlockPos pos, BlockState state) {
         super(EnumElectricBlock.HAD_MFSU_CHARGEPAD, BlockChargepadStorageEntity.had_mfsu_chargepad, pos, state);
     }

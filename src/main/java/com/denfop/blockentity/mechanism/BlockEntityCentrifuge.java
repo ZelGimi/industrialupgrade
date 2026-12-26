@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.Recipes;
@@ -38,7 +37,6 @@ import java.util.Set;
 
 public class BlockEntityCentrifuge extends BlockEntityElectricMachine implements
         BlockEntityUpgrade, IUpdateTick, IUpdatableTileEvent, IHasRecipe {
-
     public final InventoryUpgrade upgradeSlot;
     public final ComponentUpgradeSlots componentUpgrade;
     public final ComponentProgress componentProgress;
@@ -52,7 +50,8 @@ public class BlockEntityCentrifuge extends BlockEntityElectricMachine implements
     public short rpm = 0;
 
     public BlockEntityCentrifuge(BlockPos pos, BlockState state) {
-        super(200, ModConfig.mechanismInt("bee_product_centrifuge_energy_use", 1), 1, BlockBaseMachine3Entity.centrifuge, pos, state);
+        super(200, ModConfig.mechanismInt("bee_product_centrifuge_energy_use", 1), 1, BlockBaseMachine3Entity.centrifuge,
+                pos, state);
         this.upgradeSlot = new InventoryUpgrade(this, 4);
         this.componentUpgrade = this.addComponent(new ComponentUpgradeSlots(this, upgradeSlot) {
             @Override
@@ -86,8 +85,10 @@ public class BlockEntityCentrifuge extends BlockEntityElectricMachine implements
         this.componentProcess.setSlotOutput(outputSlot);
         this.componentProcess.setInvSlotRecipes(this.inputSlotA);
         this.componentUpgrades = this.addComponent(new ComponentUpgrade(this, TypeUpgrade.INSTANT, TypeUpgrade.STACK));
-        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("bee_product_centrifuge_soil_pollution_amount", 0.1D)));
-        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("bee_product_centrifuge_air_pollution_amount", 0.1D)));
+        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("bee_product_centrifuge_soil_pollution_amount",
+                0.1D)));
+        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("bee_product_centrifuge_air_pollution_amount",
+                0.1D)));
         this.input_slot = new Inventory(this, Inventory.TypeItemSlot.INPUT, 1) {
             @Override
             public ItemStack set(final int index, final ItemStack content) {
@@ -119,7 +120,8 @@ public class BlockEntityCentrifuge extends BlockEntityElectricMachine implements
                 "genetic_centrifuge",
                 new BaseMachineRecipe(
                         new Input(
-                                input.getInput(new ItemStack(IUItem.crafting_elements.getStack(container), 4))),
+                                input.getInput(new ItemStack(IUItem.crafting_elements.getStack(container),
+                4))),
                         new RecipeOutput(null, output)
                 )
         );
@@ -167,12 +169,12 @@ public class BlockEntityCentrifuge extends BlockEntityElectricMachine implements
             tooltip.add(Localization.translate("press.lshift"));
         }
         if (Keyboard.isKeyDown(Keyboard.KEY_LSHIFT)) {
-            tooltip.add(Localization.translate("iu.machines_work_energy") + this.componentProcess.getEnergyConsume() + Localization.translate(
+            tooltip.add(Localization.translate("iu.machines_work_energy") + this.componentProcess.getEnergyConsume()
+                    + Localization.translate(
                     "iu.machines_work_energy_type_eu"));
             tooltip.add(Localization.translate("iu.machines_work_length") + this.componentProcess.getDefaultOperationLength());
         }
         super.addInformation(stack, tooltip);
-
     }
 
     @Override
@@ -180,20 +182,17 @@ public class BlockEntityCentrifuge extends BlockEntityElectricMachine implements
         return new ContainerMenuCentrifuge(var1, this);
     }
 
-
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
-
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenCentrifuge((ContainerMenuCentrifuge) menu);
     }
 
     @Override
     public void init() {
-
         addRecipe(new ItemStack(IUItem.honeycomb.getItem()), new ItemStack(IUItem.honey_drop.getItem()));
         addRecipe(new ItemStack(IUItem.beeswax.getItem()), new ItemStack(IUItem.bee_pollen.getItem()));
-
     }
 
     @Override
@@ -208,7 +207,6 @@ public class BlockEntityCentrifuge extends BlockEntityElectricMachine implements
 
     @Override
     public void onUpdate() {
-
     }
 
     public void onLoaded() {
@@ -222,8 +220,6 @@ public class BlockEntityCentrifuge extends BlockEntityElectricMachine implements
                 (this).inputSlotA.changeAccepts(this.input_slot.get(0));
             }
         }
-
-
     }
 
     @Override
@@ -251,6 +247,4 @@ public class BlockEntityCentrifuge extends BlockEntityElectricMachine implements
                 EnumBlockEntityUpgrade.ItemInput
         );
     }
-
-
 }

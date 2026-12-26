@@ -9,7 +9,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityTransformerMV extends BlockEntityTransformer {
-
     public BlockEntityTransformerMV(BlockPos pos, BlockState state) {
         super(2, BlockTransformerEntity.mv, pos, state);
     }

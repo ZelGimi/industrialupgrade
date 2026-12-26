@@ -27,7 +27,6 @@ import java.util.List;
 import java.util.Map;
 
 public class BlockEntityLightningRodController extends BlockEntityMultiBlockBase implements IController, IUpdatableTileEvent {
-
     public static Map<BlockPos, IController> controllerMap = new HashMap<>();
     private final Timer timer;
     private final ComponentTimer componentTimer;
@@ -35,14 +34,13 @@ public class BlockEntityLightningRodController extends BlockEntityMultiBlockBase
     public BlockPos AntennaMasPos;
 
     public BlockEntityLightningRodController(BlockPos pos, BlockState state) {
-        super(InitMultiBlockSystem.LightningRodMultiBlock, BlockLightningRodEntity.lightning_rod_controller, pos, state);
+        super(InitMultiBlockSystem.LightningRodMultiBlock, BlockLightningRodEntity.lightning_rod_controller,
+                pos, state);
         this.energy = this.addComponent(Energy.asBasicSource(this, 500000, 2));
         this.timer = new Timer(0, 5, 0);
         this.componentTimer = this.addComponent(new ComponentTimer(this, timer));
         componentTimer.setCanWork(false);
-
     }
-
 
     @Override
     public void addInformation(ItemStack stack, List<String> tooltip) {
@@ -51,7 +49,8 @@ public class BlockEntityLightningRodController extends BlockEntityMultiBlockBase
     }
 
     @Override
-    public boolean canPlace(final BlockEntityBase te, final BlockPos pos, final Level world, Direction direction, LivingEntity entity) {
+    public boolean canPlace(final BlockEntityBase te, final BlockPos pos, final Level world, Direction direction,
+            LivingEntity entity) {
         for (int x = -7; x <= 7; x++) {
             for (int z = -7; z <= 7; z++) {
                 for (int y = -14; y <= 14; y++) {
@@ -103,7 +102,6 @@ public class BlockEntityLightningRodController extends BlockEntityMultiBlockBase
 
     @Override
     public void updateTileServer(final Player var1, final double var2) {
-
     }
 
     @Override
@@ -112,11 +110,9 @@ public class BlockEntityLightningRodController extends BlockEntityMultiBlockBase
         return customPacketBuffer;
     }
 
-
     @Override
     public void readContainerPacket(final CustomPacketBuffer customPacketBuffer) {
         super.readContainerPacket(customPacketBuffer);
-
     }
 
     @Override
@@ -125,8 +121,6 @@ public class BlockEntityLightningRodController extends BlockEntityMultiBlockBase
         if (!full) {
             this.AntennaMasPos = null;
         }
-
-
     }
 
     @Override
@@ -146,19 +140,15 @@ public class BlockEntityLightningRodController extends BlockEntityMultiBlockBase
 
     @Override
     public void updateAfterAssembly() {
-
         List<BlockPos> pos1 = this
                 .getMultiBlockStucture()
                 .getPosFromClass(this.getFacing(), this.getBlockPos(),
                         IAntennaMast.class
                 );
         this.AntennaMasPos = pos1.get(0);
-
     }
 
     @Override
     public void usingBeforeGUI() {
-
     }
-
 }

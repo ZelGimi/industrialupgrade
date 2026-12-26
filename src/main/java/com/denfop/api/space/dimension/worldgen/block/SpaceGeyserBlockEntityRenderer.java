@@ -28,10 +28,8 @@ import java.util.List;
 import java.util.Map;
 
 public class SpaceGeyserBlockEntityRenderer implements BlockEntityRenderer<SpaceGeyserBlockEntity> {
-
     public SpaceGeyserBlockEntityRenderer(final BlockEntityRendererProvider.Context context) {
     }
-
 
     @Override
     public void render(
@@ -54,8 +52,10 @@ public class SpaceGeyserBlockEntityRenderer implements BlockEntityRenderer<Space
 
         poseStack.pushPose();
 
-        if (!this.renderExactSourceModel(level, blockEntity.getBlockPos(), sourceState, poseStack, bufferSource, packedOverlay)) {
-            this.renderSpriteFallback(level, blockEntity.getBlockPos(), sourceState, poseStack, bufferSource, packedLight, packedOverlay);
+        if (!this.renderExactSourceModel(level, blockEntity.getBlockPos(), sourceState, poseStack, bufferSource,
+                packedOverlay)) {
+            this.renderSpriteFallback(level, blockEntity.getBlockPos(), sourceState, poseStack, bufferSource,
+                    packedLight, packedOverlay);
         }
 
         poseStack.popPose();
@@ -178,7 +178,8 @@ public class SpaceGeyserBlockEntityRenderer implements BlockEntityRenderer<Space
 
         for (final BakedQuad quad : allQuads) {
             if (quad.getDirection() == direction) {
-                return new FaceAppearance(quad.getSprite(), this.resolveTint(blockColors, level, pos, state, quad));
+                return new FaceAppearance(quad.getSprite(), this.resolveTint(blockColors, level, pos, state,
+                        quad));
             }
         }
 
@@ -222,10 +223,14 @@ public class SpaceGeyserBlockEntityRenderer implements BlockEntityRenderer<Space
         final int g = (face.color >> 8) & 255;
         final int b = face.color & 255;
 
-        this.vertex(consumer, matrix4f, matrix3f, 0.0F, 1.0F, 0.0F, r, g, b, u0, v0, packedLight, packedOverlay, 0.0F, 1.0F, 0.0F);
-        this.vertex(consumer, matrix4f, matrix3f, 0.0F, 1.0F, 1.0F, r, g, b, u0, v1, packedLight, packedOverlay, 0.0F, 1.0F, 0.0F);
-        this.vertex(consumer, matrix4f, matrix3f, 1.0F, 1.0F, 1.0F, r, g, b, u1, v1, packedLight, packedOverlay, 0.0F, 1.0F, 0.0F);
-        this.vertex(consumer, matrix4f, matrix3f, 1.0F, 1.0F, 0.0F, r, g, b, u1, v0, packedLight, packedOverlay, 0.0F, 1.0F, 0.0F);
+        this.vertex(consumer, matrix4f, matrix3f, 0.0F, 1.0F, 0.0F, r, g, b, u0, v0, packedLight, packedOverlay,
+                0.0F, 1.0F, 0.0F);
+        this.vertex(consumer, matrix4f, matrix3f, 0.0F, 1.0F, 1.0F, r, g, b, u0, v1, packedLight, packedOverlay,
+                0.0F, 1.0F, 0.0F);
+        this.vertex(consumer, matrix4f, matrix3f, 1.0F, 1.0F, 1.0F, r, g, b, u1, v1, packedLight, packedOverlay,
+                0.0F, 1.0F, 0.0F);
+        this.vertex(consumer, matrix4f, matrix3f, 1.0F, 1.0F, 0.0F, r, g, b, u1, v0, packedLight, packedOverlay,
+                0.0F, 1.0F, 0.0F);
     }
 
     private void renderFaceDown(
@@ -248,10 +253,14 @@ public class SpaceGeyserBlockEntityRenderer implements BlockEntityRenderer<Space
         final int g = (face.color >> 8) & 255;
         final int b = face.color & 255;
 
-        this.vertex(consumer, matrix4f, matrix3f, 0.0F, 0.0F, 0.0F, r, g, b, u0, v0, packedLight, packedOverlay, 0.0F, -1.0F, 0.0F);
-        this.vertex(consumer, matrix4f, matrix3f, 1.0F, 0.0F, 0.0F, r, g, b, u1, v0, packedLight, packedOverlay, 0.0F, -1.0F, 0.0F);
-        this.vertex(consumer, matrix4f, matrix3f, 1.0F, 0.0F, 1.0F, r, g, b, u1, v1, packedLight, packedOverlay, 0.0F, -1.0F, 0.0F);
-        this.vertex(consumer, matrix4f, matrix3f, 0.0F, 0.0F, 1.0F, r, g, b, u0, v1, packedLight, packedOverlay, 0.0F, -1.0F, 0.0F);
+        this.vertex(consumer, matrix4f, matrix3f, 0.0F, 0.0F, 0.0F, r, g, b, u0, v0, packedLight, packedOverlay,
+                0.0F, -1.0F, 0.0F);
+        this.vertex(consumer, matrix4f, matrix3f, 1.0F, 0.0F, 0.0F, r, g, b, u1, v0, packedLight, packedOverlay,
+                0.0F, -1.0F, 0.0F);
+        this.vertex(consumer, matrix4f, matrix3f, 1.0F, 0.0F, 1.0F, r, g, b, u1, v1, packedLight, packedOverlay,
+                0.0F, -1.0F, 0.0F);
+        this.vertex(consumer, matrix4f, matrix3f, 0.0F, 0.0F, 1.0F, r, g, b, u0, v1, packedLight, packedOverlay,
+                0.0F, -1.0F, 0.0F);
     }
 
     private void renderFaceNorth(
@@ -274,10 +283,14 @@ public class SpaceGeyserBlockEntityRenderer implements BlockEntityRenderer<Space
         final int g = (face.color >> 8) & 255;
         final int b = face.color & 255;
 
-        this.vertex(consumer, matrix4f, matrix3f, 0.0F, 0.0F, 0.0F, r, g, b, u0, v1, packedLight, packedOverlay, 0.0F, 0.0F, -1.0F);
-        this.vertex(consumer, matrix4f, matrix3f, 0.0F, 1.0F, 0.0F, r, g, b, u0, v0, packedLight, packedOverlay, 0.0F, 0.0F, -1.0F);
-        this.vertex(consumer, matrix4f, matrix3f, 1.0F, 1.0F, 0.0F, r, g, b, u1, v0, packedLight, packedOverlay, 0.0F, 0.0F, -1.0F);
-        this.vertex(consumer, matrix4f, matrix3f, 1.0F, 0.0F, 0.0F, r, g, b, u1, v1, packedLight, packedOverlay, 0.0F, 0.0F, -1.0F);
+        this.vertex(consumer, matrix4f, matrix3f, 0.0F, 0.0F, 0.0F, r, g, b, u0, v1, packedLight, packedOverlay,
+                0.0F, 0.0F, -1.0F);
+        this.vertex(consumer, matrix4f, matrix3f, 0.0F, 1.0F, 0.0F, r, g, b, u0, v0, packedLight, packedOverlay,
+                0.0F, 0.0F, -1.0F);
+        this.vertex(consumer, matrix4f, matrix3f, 1.0F, 1.0F, 0.0F, r, g, b, u1, v0, packedLight, packedOverlay,
+                0.0F, 0.0F, -1.0F);
+        this.vertex(consumer, matrix4f, matrix3f, 1.0F, 0.0F, 0.0F, r, g, b, u1, v1, packedLight, packedOverlay,
+                0.0F, 0.0F, -1.0F);
     }
 
     private void renderFaceSouth(
@@ -300,10 +313,14 @@ public class SpaceGeyserBlockEntityRenderer implements BlockEntityRenderer<Space
         final int g = (face.color >> 8) & 255;
         final int b = face.color & 255;
 
-        this.vertex(consumer, matrix4f, matrix3f, 0.0F, 0.0F, 1.0F, r, g, b, u0, v1, packedLight, packedOverlay, 0.0F, 0.0F, 1.0F);
-        this.vertex(consumer, matrix4f, matrix3f, 1.0F, 0.0F, 1.0F, r, g, b, u1, v1, packedLight, packedOverlay, 0.0F, 0.0F, 1.0F);
-        this.vertex(consumer, matrix4f, matrix3f, 1.0F, 1.0F, 1.0F, r, g, b, u1, v0, packedLight, packedOverlay, 0.0F, 0.0F, 1.0F);
-        this.vertex(consumer, matrix4f, matrix3f, 0.0F, 1.0F, 1.0F, r, g, b, u0, v0, packedLight, packedOverlay, 0.0F, 0.0F, 1.0F);
+        this.vertex(consumer, matrix4f, matrix3f, 0.0F, 0.0F, 1.0F, r, g, b, u0, v1, packedLight, packedOverlay,
+                0.0F, 0.0F, 1.0F);
+        this.vertex(consumer, matrix4f, matrix3f, 1.0F, 0.0F, 1.0F, r, g, b, u1, v1, packedLight, packedOverlay,
+                0.0F, 0.0F, 1.0F);
+        this.vertex(consumer, matrix4f, matrix3f, 1.0F, 1.0F, 1.0F, r, g, b, u1, v0, packedLight, packedOverlay,
+                0.0F, 0.0F, 1.0F);
+        this.vertex(consumer, matrix4f, matrix3f, 0.0F, 1.0F, 1.0F, r, g, b, u0, v0, packedLight, packedOverlay,
+                0.0F, 0.0F, 1.0F);
     }
 
     private void renderFaceWest(
@@ -326,10 +343,14 @@ public class SpaceGeyserBlockEntityRenderer implements BlockEntityRenderer<Space
         final int g = (face.color >> 8) & 255;
         final int b = face.color & 255;
 
-        this.vertex(consumer, matrix4f, matrix3f, 0.0F, 0.0F, 0.0F, r, g, b, u0, v1, packedLight, packedOverlay, -1.0F, 0.0F, 0.0F);
-        this.vertex(consumer, matrix4f, matrix3f, 0.0F, 0.0F, 1.0F, r, g, b, u1, v1, packedLight, packedOverlay, -1.0F, 0.0F, 0.0F);
-        this.vertex(consumer, matrix4f, matrix3f, 0.0F, 1.0F, 1.0F, r, g, b, u1, v0, packedLight, packedOverlay, -1.0F, 0.0F, 0.0F);
-        this.vertex(consumer, matrix4f, matrix3f, 0.0F, 1.0F, 0.0F, r, g, b, u0, v0, packedLight, packedOverlay, -1.0F, 0.0F, 0.0F);
+        this.vertex(consumer, matrix4f, matrix3f, 0.0F, 0.0F, 0.0F, r, g, b, u0, v1, packedLight, packedOverlay,
+                -1.0F, 0.0F, 0.0F);
+        this.vertex(consumer, matrix4f, matrix3f, 0.0F, 0.0F, 1.0F, r, g, b, u1, v1, packedLight, packedOverlay,
+                -1.0F, 0.0F, 0.0F);
+        this.vertex(consumer, matrix4f, matrix3f, 0.0F, 1.0F, 1.0F, r, g, b, u1, v0, packedLight, packedOverlay,
+                -1.0F, 0.0F, 0.0F);
+        this.vertex(consumer, matrix4f, matrix3f, 0.0F, 1.0F, 0.0F, r, g, b, u0, v0, packedLight, packedOverlay,
+                -1.0F, 0.0F, 0.0F);
     }
 
     private void renderFaceEast(
@@ -352,10 +373,14 @@ public class SpaceGeyserBlockEntityRenderer implements BlockEntityRenderer<Space
         final int g = (face.color >> 8) & 255;
         final int b = face.color & 255;
 
-        this.vertex(consumer, matrix4f, matrix3f, 1.0F, 0.0F, 0.0F, r, g, b, u0, v1, packedLight, packedOverlay, 1.0F, 0.0F, 0.0F);
-        this.vertex(consumer, matrix4f, matrix3f, 1.0F, 1.0F, 0.0F, r, g, b, u0, v0, packedLight, packedOverlay, 1.0F, 0.0F, 0.0F);
-        this.vertex(consumer, matrix4f, matrix3f, 1.0F, 1.0F, 1.0F, r, g, b, u1, v0, packedLight, packedOverlay, 1.0F, 0.0F, 0.0F);
-        this.vertex(consumer, matrix4f, matrix3f, 1.0F, 0.0F, 1.0F, r, g, b, u1, v1, packedLight, packedOverlay, 1.0F, 0.0F, 0.0F);
+        this.vertex(consumer, matrix4f, matrix3f, 1.0F, 0.0F, 0.0F, r, g, b, u0, v1, packedLight, packedOverlay,
+                1.0F, 0.0F, 0.0F);
+        this.vertex(consumer, matrix4f, matrix3f, 1.0F, 1.0F, 0.0F, r, g, b, u0, v0, packedLight, packedOverlay,
+                1.0F, 0.0F, 0.0F);
+        this.vertex(consumer, matrix4f, matrix3f, 1.0F, 1.0F, 1.0F, r, g, b, u1, v0, packedLight, packedOverlay,
+                1.0F, 0.0F, 0.0F);
+        this.vertex(consumer, matrix4f, matrix3f, 1.0F, 0.0F, 1.0F, r, g, b, u1, v1, packedLight, packedOverlay,
+                1.0F, 0.0F, 0.0F);
     }
 
     private void vertex(

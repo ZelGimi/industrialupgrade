@@ -53,11 +53,9 @@ import net.minecraftforge.common.MinecraftForge;
 import java.io.IOException;
 import java.util.*;
 
-
-public class BlockEntityUniversalCable extends BlockEntityMultiCable implements EnergyConductor, IHeatConductor, ICoolConductor,
+public class BlockEntityUniversalCable extends BlockEntityMultiCable implements EnergyConductor, IHeatConductor,
+        ICoolConductor,
         Conductor {
-
-
     private final ConductorInfo conductor;
     private final ConductorInfo conductorHeat;
     private final ConductorInfo conductorCool;
@@ -95,9 +93,9 @@ public class BlockEntityUniversalCable extends BlockEntityMultiCable implements 
     public BlockEntityUniversalCable(UniversalType cableType, MultiBlockEntity block, BlockPos pos, BlockState state) {
         super(cableType, block, pos, state);
         this.cableType = cableType;
-        this.conductor = new ConductorInfo(pos, (EnergyConductor) this);
-        this.conductorCool = new ConductorInfo(pos, (ICoolConductor) this);
-        this.conductorHeat = new ConductorInfo(pos, (IHeatConductor) this);
+        this.conductor = new ConductorInfo(pos,(EnergyConductor) this);
+        this.conductorCool = new ConductorInfo(pos,(ICoolConductor) this);
+        this.conductorHeat = new ConductorInfo(pos,(IHeatConductor) this);
     }
 
     @Override
@@ -132,13 +130,11 @@ public class BlockEntityUniversalCable extends BlockEntityMultiCable implements 
         capacity = type.capacity;
         loss = type.loss;
 
-
         info.add(Localization.translate("iu.universal_cable.info"));
         info.add(ModUtils.getString(capacity) + " " + Localization.translate("iu.generic.text.EUt"));
         info.add(Localization.translate("cable.tooltip.loss", lossFormat.format(loss)));
         info.add(Localization.translate("iu.transport.cold") + "-" + ModUtils.getString(64) + " °C");
         info.add(Localization.translate("iu.transport.heat") + ModUtils.getString(16000) + " °C");
-
     }
 
     @Override
@@ -265,7 +261,7 @@ public class BlockEntityUniversalCable extends BlockEntityMultiCable implements 
 
     public CompoundTag writeToNBT(CompoundTag nbt) {
         super.writeToNBT(nbt);
-        nbt.putByte("cableType", (byte) this.cableType.ordinal());
+        nbt.putByte("cableType",(byte) this.cableType.ordinal());
         nbt.putBoolean("Heat", heat);
         nbt.putBoolean("Quantum", quantum);
         nbt.putBoolean("Experience", experience);
@@ -287,16 +283,20 @@ public class BlockEntityUniversalCable extends BlockEntityMultiCable implements 
             MinecraftForge.EVENT_BUS.post(new CoolTileUnloadEvent(this, this.getWorld()));
         }
         if (quantum) {
-            MinecraftForge.EVENT_BUS.post(new EnergyEvent(this.getWorld(), EnumTypeEvent.UNLOAD, EnergyType.QUANTUM, this));
+            MinecraftForge.EVENT_BUS.post(new EnergyEvent(this.getWorld(), EnumTypeEvent.UNLOAD, EnergyType.QUANTUM,
+                    this));
         }
         if (experience) {
-            MinecraftForge.EVENT_BUS.post(new EnergyEvent(this.getWorld(), EnumTypeEvent.UNLOAD, EnergyType.EXPERIENCE, this));
+            MinecraftForge.EVENT_BUS.post(new EnergyEvent(this.getWorld(), EnumTypeEvent.UNLOAD, EnergyType.EXPERIENCE,
+                    this));
         }
         if (solarium) {
-            MinecraftForge.EVENT_BUS.post(new EnergyEvent(this.getWorld(), EnumTypeEvent.UNLOAD, EnergyType.SOLARIUM, this));
+            MinecraftForge.EVENT_BUS.post(new EnergyEvent(this.getWorld(), EnumTypeEvent.UNLOAD, EnergyType.SOLARIUM,
+                    this));
         }
         if (radiation) {
-            MinecraftForge.EVENT_BUS.post(new EnergyEvent(this.getWorld(), EnumTypeEvent.UNLOAD, EnergyType.RADIATION, this));
+            MinecraftForge.EVENT_BUS.post(new EnergyEvent(this.getWorld(), EnumTypeEvent.UNLOAD, EnergyType.RADIATION,
+                    this));
         }
         this.needUpdate = true;
     }
@@ -369,16 +369,20 @@ public class BlockEntityUniversalCable extends BlockEntityMultiCable implements 
                 MinecraftForge.EVENT_BUS.post(new CoolTileLoadEvent(this, this.getWorld()));
             }
             if (quantum) {
-                MinecraftForge.EVENT_BUS.post(new EnergyEvent(this.getWorld(), EnumTypeEvent.LOAD, EnergyType.QUANTUM, this));
+                MinecraftForge.EVENT_BUS.post(new EnergyEvent(this.getWorld(), EnumTypeEvent.LOAD, EnergyType.QUANTUM,
+                        this));
             }
             if (experience) {
-                MinecraftForge.EVENT_BUS.post(new EnergyEvent(this.getWorld(), EnumTypeEvent.LOAD, EnergyType.EXPERIENCE, this));
+                MinecraftForge.EVENT_BUS.post(new EnergyEvent(this.getWorld(), EnumTypeEvent.LOAD, EnergyType.EXPERIENCE,
+                        this));
             }
             if (solarium) {
-                MinecraftForge.EVENT_BUS.post(new EnergyEvent(this.getWorld(), EnumTypeEvent.LOAD, EnergyType.SOLARIUM, this));
+                MinecraftForge.EVENT_BUS.post(new EnergyEvent(this.getWorld(), EnumTypeEvent.LOAD, EnergyType.SOLARIUM,
+                        this));
             }
             if (radiation) {
-                MinecraftForge.EVENT_BUS.post(new EnergyEvent(this.getWorld(), EnumTypeEvent.LOAD, EnergyType.RADIATION, this));
+                MinecraftForge.EVENT_BUS.post(new EnergyEvent(this.getWorld(), EnumTypeEvent.LOAD, EnergyType.RADIATION,
+                        this));
             }
             this.needUpdate = false;
             this.updateConnectivity();
@@ -395,7 +399,8 @@ public class BlockEntityUniversalCable extends BlockEntityMultiCable implements 
                     break;
                 case QUANTUM:
                     this.quantum = true;
-                    MinecraftForge.EVENT_BUS.post(new EnergyEvent(this.getWorld(), EnumTypeEvent.LOAD, EnergyType.QUANTUM, this));
+                    MinecraftForge.EVENT_BUS.post(new EnergyEvent(this.getWorld(), EnumTypeEvent.LOAD, EnergyType.QUANTUM,
+                            this));
                     break;
                 case EXPERIENCE:
                     this.experience = true;
@@ -446,7 +451,6 @@ public class BlockEntityUniversalCable extends BlockEntityMultiCable implements 
     public void onLoaded() {
         super.onLoaded();
         if (!this.getWorld().isClientSide && !addedToEnergyNet) {
-
             this.energyConductorMap.clear();
             validReceivers.clear();
             this.energyTypeConductorMap.clear();
@@ -461,24 +465,25 @@ public class BlockEntityUniversalCable extends BlockEntityMultiCable implements 
                 MinecraftForge.EVENT_BUS.post(new CoolTileLoadEvent(this, this.getWorld()));
             }
             if (quantum) {
-                MinecraftForge.EVENT_BUS.post(new EnergyEvent(this.getWorld(), EnumTypeEvent.LOAD, EnergyType.QUANTUM, this));
+                MinecraftForge.EVENT_BUS.post(new EnergyEvent(this.getWorld(), EnumTypeEvent.LOAD, EnergyType.QUANTUM,
+                        this));
             }
             if (experience) {
-                MinecraftForge.EVENT_BUS.post(new EnergyEvent(this.getWorld(), EnumTypeEvent.LOAD, EnergyType.EXPERIENCE, this));
+                MinecraftForge.EVENT_BUS.post(new EnergyEvent(this.getWorld(), EnumTypeEvent.LOAD, EnergyType.EXPERIENCE,
+                        this));
             }
             if (solarium) {
-                MinecraftForge.EVENT_BUS.post(new EnergyEvent(this.getWorld(), EnumTypeEvent.LOAD, EnergyType.SOLARIUM, this));
+                MinecraftForge.EVENT_BUS.post(new EnergyEvent(this.getWorld(), EnumTypeEvent.LOAD, EnergyType.SOLARIUM,
+                        this));
             }
             if (radiation) {
-                MinecraftForge.EVENT_BUS.post(new EnergyEvent(this.getWorld(), EnumTypeEvent.LOAD, EnergyType.RADIATION, this));
+                MinecraftForge.EVENT_BUS.post(new EnergyEvent(this.getWorld(), EnumTypeEvent.LOAD, EnergyType.RADIATION,
+                        this));
             }
             this.addedToEnergyNet = true;
             this.updateConnectivity();
-
         }
-
     }
-
 
     public void onUnloaded() {
         if (!this.getWorld().isClientSide && this.addedToEnergyNet) {
@@ -490,7 +495,8 @@ public class BlockEntityUniversalCable extends BlockEntityMultiCable implements 
                 MinecraftForge.EVENT_BUS.post(new CoolTileUnloadEvent(this, this.getWorld()));
             }
             if (quantum) {
-                MinecraftForge.EVENT_BUS.post(new EnergyEvent(this.getWorld(), EnumTypeEvent.UNLOAD, EnergyType.QUANTUM, this));
+                MinecraftForge.EVENT_BUS.post(new EnergyEvent(this.getWorld(), EnumTypeEvent.UNLOAD, EnergyType.QUANTUM,
+                        this));
             }
             if (experience) {
                 MinecraftForge.EVENT_BUS.post(new EnergyEvent(
@@ -501,19 +507,19 @@ public class BlockEntityUniversalCable extends BlockEntityMultiCable implements 
                 ));
             }
             if (solarium) {
-                MinecraftForge.EVENT_BUS.post(new EnergyEvent(this.getWorld(), EnumTypeEvent.UNLOAD, EnergyType.SOLARIUM, this));
+                MinecraftForge.EVENT_BUS.post(new EnergyEvent(this.getWorld(), EnumTypeEvent.UNLOAD, EnergyType.SOLARIUM,
+                        this));
             }
             if (radiation) {
-                MinecraftForge.EVENT_BUS.post(new EnergyEvent(this.getWorld(), EnumTypeEvent.UNLOAD, EnergyType.RADIATION, this));
+                MinecraftForge.EVENT_BUS.post(new EnergyEvent(this.getWorld(), EnumTypeEvent.UNLOAD, EnergyType.RADIATION,
+                        this));
             }
 
             this.addedToEnergyNet = false;
         }
 
-
         super.onUnloaded();
     }
-
 
     public void updateConnectivity() {
         Level world = this.getWorld();
@@ -521,13 +527,13 @@ public class BlockEntityUniversalCable extends BlockEntityMultiCable implements 
         Direction[] var4 = Direction.values();
 
         for (Direction dir : var4) {
-            newConnectivity = (byte) (newConnectivity << 1);
+            newConnectivity = (byte)(newConnectivity << 1);
             if (getBlackList().contains(dir)) {
                 continue;
             }
             Object tile = energyConductorMap.get(dir);
             if (tile != null) {
-                newConnectivity = (byte) (newConnectivity + 1);
+                newConnectivity = (byte)(newConnectivity + 1);
             } else {
                 Map<Direction, Tile> map = this.energyTypeConductorMap.computeIfAbsent(
                         EnergyType.SOLARIUM,
@@ -536,17 +542,15 @@ public class BlockEntityUniversalCable extends BlockEntityMultiCable implements 
                 tile = map.get(dir);
 
                 if (tile != null) {
-                    newConnectivity = (byte) (newConnectivity + 1);
-
+                    newConnectivity = (byte)(newConnectivity + 1);
                 } else {
                     tile = energyHeatConductorMap.get(dir);
                     if (tile != null) {
-                        newConnectivity = (byte) (newConnectivity + 1);
+                        newConnectivity = (byte)(newConnectivity + 1);
                     } else {
                         tile = this.energyCoolConductorMap.get(dir);
                         if (tile != null) {
-                            newConnectivity = (byte) (newConnectivity + 1);
-
+                            newConnectivity = (byte)(newConnectivity + 1);
                         } else {
                             map = this.energyTypeConductorMap.computeIfAbsent(
                                     EnergyType.QUANTUM,
@@ -555,9 +559,7 @@ public class BlockEntityUniversalCable extends BlockEntityMultiCable implements 
                             tile = map.get(dir);
 
                             if (tile != null) {
-                                newConnectivity = (byte) (newConnectivity + 1);
-
-
+                                newConnectivity = (byte)(newConnectivity + 1);
                             } else {
                                 map = this.energyTypeConductorMap.computeIfAbsent(
                                         EnergyType.RADIATION,
@@ -566,9 +568,7 @@ public class BlockEntityUniversalCable extends BlockEntityMultiCable implements 
                                 tile = map.get(dir);
 
                                 if (tile != null) {
-                                    newConnectivity = (byte) (newConnectivity + 1);
-
-
+                                    newConnectivity = (byte)(newConnectivity + 1);
                                 } else {
                                     map = this.energyTypeConductorMap.computeIfAbsent(
                                             EnergyType.EXPERIENCE,
@@ -576,8 +576,7 @@ public class BlockEntityUniversalCable extends BlockEntityMultiCable implements 
                                     );
                                     tile = map.get(dir);
                                     if (tile != null) {
-                                        newConnectivity = (byte) (newConnectivity + 1);
-
+                                        newConnectivity = (byte)(newConnectivity + 1);
                                     }
                                 }
                             }
@@ -604,7 +603,6 @@ public class BlockEntityUniversalCable extends BlockEntityMultiCable implements 
     }
 
     public boolean canInteractWith() {
-
         return true;
     }
 
@@ -738,7 +736,6 @@ public class BlockEntityUniversalCable extends BlockEntityMultiCable implements 
         return 65;
     }
 
-
     public CustomPacketBuffer writePacket() {
         final CustomPacketBuffer packet = super.writePacket();
         try {
@@ -827,5 +824,4 @@ public class BlockEntityUniversalCable extends BlockEntityMultiCable implements 
     public BlockEntity getTile() {
         return this;
     }
-
 }

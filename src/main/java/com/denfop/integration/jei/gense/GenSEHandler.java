@@ -1,6 +1,5 @@
 package com.denfop.integration.jei.gense;
 
-
 import com.denfop.IUItem;
 import net.minecraft.world.item.ItemStack;
 
@@ -8,7 +7,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class GenSEHandler {
-
     private static final List<GenSEHandler> recipes = new ArrayList<>();
     private final ItemStack output;
 
@@ -44,13 +42,9 @@ public class GenSEHandler {
 
     public static void initRecipes() {
         addRecipe(new ItemStack(IUItem.sunnarium.getStack(4), 1));
-
-
     }
 
-
-    public ItemStack getOutput() { // Получатель выходного предмета рецепта.
+    public ItemStack getOutput() {
         return output.copy();
     }
-
 }

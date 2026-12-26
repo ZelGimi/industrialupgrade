@@ -21,7 +21,6 @@ import net.minecraft.resources.ResourceLocation;
 import javax.annotation.Nonnull;
 
 public class AntiUpgradeBlockCategory extends Gui implements IRecipeCategory<AntiUpgradeBlockHandler> {
-
     private final IDrawableStatic bg;
 
     JeiInform jeiInform;
@@ -32,11 +31,11 @@ public class AntiUpgradeBlockCategory extends Gui implements IRecipeCategory<Ant
         super(Minecraft.getInstance(), Minecraft.getInstance().getItemRenderer());
         this.jeiInform = jeiInform;
         this.title = net.minecraft.network.chat.Component.literal(getTitles());
-        bg = guiHelper.createDrawable(new ResourceLocation(Constants.MOD_ID, "textures/gui/guiantiupgrade.png"), 3, 3, 140,
+        bg = guiHelper.createDrawable(new ResourceLocation(Constants.MOD_ID, "textures/gui/guiantiupgrade.png"),
+                3, 3, 140,
                 80
         );
     }
-
 
     @Override
     public RecipeType<AntiUpgradeBlockHandler> getRecipeType() {
@@ -48,7 +47,6 @@ public class AntiUpgradeBlockCategory extends Gui implements IRecipeCategory<Ant
     public String getTitles() {
         return Localization.translate(ItemStackHelper.fromData(IUItem.basemachine2, 1, 8).getDescriptionId());
     }
-
 
     @Nonnull
     @Override
@@ -63,15 +61,12 @@ public class AntiUpgradeBlockCategory extends Gui implements IRecipeCategory<Ant
 
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, AntiUpgradeBlockHandler recipes, IFocusGroup focuses) {
-        builder.addSlot(RecipeIngredientRole.INPUT, 102, 31).addItemStacks(JeiIngredientHelper.getInputVariants(recipes, 0, recipes.getInput()));
+        builder.addSlot(RecipeIngredientRole.INPUT, 102, 31).addItemStacks(JeiIngredientHelper.getInputVariants(recipes,
+                0, recipes.getInput()));
         builder.addSlot(RecipeIngredientRole.OUTPUT, 89, 59).addItemStack(recipes.getOutput());
-
     }
-
 
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guiantiupgrade_jei.png");
     }
-
-
 }

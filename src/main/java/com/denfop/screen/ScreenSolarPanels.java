@@ -25,8 +25,6 @@ import java.util.List;
 
 @OnlyIn(Dist.CLIENT)
 public class ScreenSolarPanels<T extends ContainerMenuSolarPanels> extends ScreenMain<ContainerMenuSolarPanels> {
-
-
     public final BlockEntitySolarPanel tileentity;
 
     public ScreenSolarPanels(ContainerMenuSolarPanels container) {
@@ -39,16 +37,14 @@ public class ScreenSolarPanels<T extends ContainerMenuSolarPanels> extends Scree
                 new WidgetDefault<>(new ComponentButton(tileentity, 1000, "") {
                     @Override
                     public void ClickEvent() {
-                        BlockEntitySolarPanel tileSolarPanel = ((BlockEntitySolarPanel) Minecraft.getInstance().player.getLevel().getBlockEntity(tileentity.pos));
+                        BlockEntitySolarPanel tileSolarPanel = ((BlockEntitySolarPanel) Minecraft.getInstance().player.getLevel()
+                        .getBlockEntity(tileentity.pos));
                         tileSolarPanel.twoContainer = true;
                         super.ClickEvent();
-
-                    }
-                })
+            }
+        })
         ));
-
     }
-
 
     protected void drawForegroundLayer(PoseStack poseStack, int mouseX, int mouseY) {
         super.drawForegroundLayer(poseStack, mouseX, mouseY);
@@ -58,8 +54,8 @@ public class ScreenSolarPanels<T extends ContainerMenuSolarPanels> extends Scree
 
         String storageString = Localization.translate("gui.SuperSolarPanel.storage") + ": ";
 
-        new AdvancedTooltipWidget(this, 63, 97, 80, 113).withTooltip(Localization.translate("iu.panel_upgrade.info0")).drawForeground(poseStack, mouseX, mouseY);
-
+        new AdvancedTooltipWidget(this, 63, 97, 80, 113).withTooltip(Localization.translate("iu.panel_upgrade.info0")).drawForeground(poseStack,
+                mouseX, mouseY);
 
         String ModulesString6 = Localization.translate("iu.moduletype1");
         String ModulesString61 = Localization.translate("iu.moduletype2");
@@ -77,37 +73,39 @@ public class ScreenSolarPanels<T extends ContainerMenuSolarPanels> extends Scree
         String maxstorage_1 = ModUtils.getString(this.tileentity.maxStorage);
         String maxstorage_2 = ModUtils.getString(this.tileentity.storage);
 
-
         String tooltip = storageString + maxstorage_2 + "/" + maxstorage_1;
         if (this.tileentity.solarType != 0) {
-
             if (this.tileentity.solarType == 1) {
-                new AdvancedTooltipWidget(this, 167, 45, 191, 68).withTooltip(ModulesString6).drawForeground(poseStack, mouseX, mouseY);
+                new AdvancedTooltipWidget(this, 167, 45, 191, 68).withTooltip(ModulesString6).drawForeground(poseStack,
+                        mouseX, mouseY);
             }
             if (this.tileentity.solarType == 2) {
-                new AdvancedTooltipWidget(this, 167, 45, 191, 68).withTooltip(ModulesString61).drawForeground(poseStack, mouseX, mouseY);
+                new AdvancedTooltipWidget(this, 167, 45, 191, 68).withTooltip(ModulesString61).drawForeground(poseStack,
+                        mouseX, mouseY);
             }
             if (this.tileentity.solarType == 3) {
-                new AdvancedTooltipWidget(this, 167, 45, 191, 68).withTooltip(ModulesString62).drawForeground(poseStack, mouseX, mouseY);
+                new AdvancedTooltipWidget(this, 167, 45, 191, 68).withTooltip(ModulesString62).drawForeground(poseStack,
+                        mouseX, mouseY);
             }
             if (this.tileentity.solarType == 4) {
-                new AdvancedTooltipWidget(this, 167, 45, 191, 68).withTooltip(ModulesString63).drawForeground(poseStack, mouseX, mouseY);
+                new AdvancedTooltipWidget(this, 167, 45, 191, 68).withTooltip(ModulesString63).drawForeground(poseStack,
+                        mouseX, mouseY);
             }
             if (this.tileentity.solarType == 5) {
-                new AdvancedTooltipWidget(this, 167, 45, 191, 68).withTooltip(ModulesString64).drawForeground(poseStack, mouseX, mouseY);
+                new AdvancedTooltipWidget(this, 167, 45, 191, 68).withTooltip(ModulesString64).drawForeground(poseStack,
+                        mouseX, mouseY);
             }
             if (this.tileentity.solarType == 6) {
-                new AdvancedTooltipWidget(this, 167, 45, 191, 68).withTooltip(ModulesString65).drawForeground(poseStack, mouseX, mouseY);
+                new AdvancedTooltipWidget(this, 167, 45, 191, 68).withTooltip(ModulesString65).drawForeground(poseStack,
+                        mouseX, mouseY);
             }
             if (this.tileentity.solarType == 7) {
-                new AdvancedTooltipWidget(this, 167, 45, 191, 68).withTooltip(ModulesString66).drawForeground(poseStack, mouseX, mouseY);
+                new AdvancedTooltipWidget(this, 167, 45, 191, 68).withTooltip(ModulesString66).drawForeground(poseStack,
+                        mouseX, mouseY);
             }
-
         }
 
-
         String temptime = Localization.translate("pollutionpnale");
-
 
         switch (this.tileentity.timer.getIndexWork()) {
             case 0:
@@ -130,8 +128,6 @@ public class ScreenSolarPanels<T extends ContainerMenuSolarPanels> extends Scree
         new TooltipWidget(this, 181, 72, 10, 22).withTooltip(temptime).drawForeground(poseStack, mouseX, mouseY);
 
         new TooltipWidget(this, 28, 51, 84, 17).withTooltip(tooltip).drawForeground(poseStack, mouseX, mouseY);
-
-
     }
 
     private void handleUpgradeTooltip(int mouseX, int mouseY) {
@@ -167,7 +163,6 @@ public class ScreenSolarPanels<T extends ContainerMenuSolarPanels> extends Scree
     }
 
     protected void drawGuiContainerBackgroundLayer(PoseStack poseStack, float partialTicks, int mouseX, int mouseY) {
-
         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
         this.bindTexture();
         int h = guiLeft;
@@ -179,19 +174,19 @@ public class ScreenSolarPanels<T extends ContainerMenuSolarPanels> extends Scree
 
         if (this.tileentity.storage > 0) {
             double l = this.tileentity.gaugeEnergyScaled(84.0F);
-            drawTexturedModalRect(poseStack, h + 29, k + 52, 18, 238, (int) l, 16);
+            drawTexturedModalRect(poseStack, h + 29, k + 52, 18, 238,(int) l, 16);
         }
         if (this.tileentity.sunIsUp) {
-            drawTexturedModalRect(poseStack, h + 154, k + 45, 222, 14, (int) 12, 12);
-            drawTexturedModalRect(poseStack, h + 154, k + 58, 222, 1, (int) 12, 12);
+            drawTexturedModalRect(poseStack, h + 154, k + 45, 222, 14,(int) 12, 12);
+            drawTexturedModalRect(poseStack, h + 154, k + 58, 222, 1,(int) 12, 12);
             if (this.tileentity.rain) {
-                drawTexturedModalRect(poseStack, h + 141, k + 45, 209, 1, (int) 12, 12);
+                drawTexturedModalRect(poseStack, h + 141, k + 45, 209, 1,(int) 12, 12);
             }
         } else {
-            drawTexturedModalRect(poseStack, h + 154, k + 45, 222, 1, (int) 12, 12);
-            drawTexturedModalRect(poseStack, h + 154, k + 58, 222, 14, (int) 12, 12);
+            drawTexturedModalRect(poseStack, h + 154, k + 45, 222, 1,(int) 12, 12);
+            drawTexturedModalRect(poseStack, h + 154, k + 58, 222, 14,(int) 12, 12);
             if (this.tileentity.rain) {
-                drawTexturedModalRect(poseStack, h + 141, k + 58, 209, 14, (int) 12, 12);
+                drawTexturedModalRect(poseStack, h + 141, k + 58, 209, 14,(int) 12, 12);
             }
         }
         int pollution =
@@ -203,45 +198,41 @@ public class ScreenSolarPanels<T extends ContainerMenuSolarPanels> extends Scree
             );
         }
         if (this.tileentity.wirelessComponent.isHasUpdate()) {
-            drawTexturedModalRect(poseStack, h + 154, k + 84, 222, 14, (int) 12, 12);
+            drawTexturedModalRect(poseStack, h + 154, k + 84, 222, 14,(int) 12, 12);
         } else {
-            drawTexturedModalRect(poseStack, h + 154, k + 84, 222, 1, (int) 12, 12);
+            drawTexturedModalRect(poseStack, h + 154, k + 84, 222, 1,(int) 12, 12);
         }
         if (this.tileentity.pollution.isActive()) {
-            drawTexturedModalRect(poseStack, h + 154, k + 71, 222, 14, (int) 12, 12);
+            drawTexturedModalRect(poseStack, h + 154, k + 71, 222, 14,(int) 12, 12);
         } else {
-            drawTexturedModalRect(poseStack, h + 154, k + 71, 222, 1, (int) 12, 12);
+            drawTexturedModalRect(poseStack, h + 154, k + 71, 222, 1,(int) 12, 12);
         }
         if (this.tileentity.solarType != 0) {
-
             if (this.tileentity.solarType == 1) {
-                drawTexturedModalRect(poseStack, h + 167, k + 45, 209, 80, (int) 25, 25);
+                drawTexturedModalRect(poseStack, h + 167, k + 45, 209, 80,(int) 25, 25);
             }
             if (this.tileentity.solarType == 2) {
-                drawTexturedModalRect(poseStack, h + 167, k + 45, 209, 184, (int) 25, 25);
+                drawTexturedModalRect(poseStack, h + 167, k + 45, 209, 184,(int) 25, 25);
             }
             if (this.tileentity.solarType == 3) {
-                drawTexturedModalRect(poseStack, h + 167, k + 45, 209, 132, (int) 25, 25);
+                drawTexturedModalRect(poseStack, h + 167, k + 45, 209, 132,(int) 25, 25);
             }
             if (this.tileentity.solarType == 4) {
-                drawTexturedModalRect(poseStack, h + 167, k + 45, 209, 158, (int) 25, 25);
+                drawTexturedModalRect(poseStack, h + 167, k + 45, 209, 158,(int) 25, 25);
             }
             if (this.tileentity.solarType == 5) {
-                drawTexturedModalRect(poseStack, h + 167, k + 45, 209, 54, (int) 25, 25);
+                drawTexturedModalRect(poseStack, h + 167, k + 45, 209, 54,(int) 25, 25);
             }
             if (this.tileentity.solarType == 6) {
-                drawTexturedModalRect(poseStack, h + 167, k + 45, 209, 28, (int) 25, 25);
+                drawTexturedModalRect(poseStack, h + 167, k + 45, 209, 28,(int) 25, 25);
             }
             if (this.tileentity.solarType == 7) {
-                drawTexturedModalRect(poseStack, h + 167, k + 45, 209, 106, (int) 25, 25);
+                drawTexturedModalRect(poseStack, h + 167, k + 45, 209, 106,(int) 25, 25);
             }
-
         }
     }
 
     public ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guisolarpanel.png");
     }
-
-
 }

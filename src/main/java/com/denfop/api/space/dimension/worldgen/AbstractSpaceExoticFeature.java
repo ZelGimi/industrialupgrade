@@ -19,7 +19,6 @@ import java.util.Locale;
 import java.util.Map;
 
 public abstract class AbstractSpaceExoticFeature<C extends FeatureConfiguration> extends Feature<C> {
-
     static Map<ResourceLocation, SpaceBodyRef> spaceBodyRefMap = new HashMap<>();
 
     protected AbstractSpaceExoticFeature(Codec<C> codec) {

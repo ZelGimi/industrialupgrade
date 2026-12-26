@@ -1,5 +1,6 @@
 {
   "values": [
-    "industrialupgrade:blockspace2/io_emerald_ore"
+    "industrialupgrade:blockspace2/io_emerald_ore",
+    "industrialupgrade:asteroidore/asteroid_emerald_ore"
   ]
 }

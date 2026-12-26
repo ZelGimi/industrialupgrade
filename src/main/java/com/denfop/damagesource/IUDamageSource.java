@@ -1,10 +1,8 @@
 package com.denfop.damagesource;
 
-
 import net.minecraft.world.damagesource.DamageSource;
 
 public class IUDamageSource {
-
     public static final DamageSource current;
     public static final DamageSource radiation;
 
@@ -14,14 +12,10 @@ public class IUDamageSource {
     public static final DamageSource bee;
 
     static {
-
         current = new DamageSource(("current")).bypassArmor();
         radiation = new DamageSource(("radiation")).setIsFire();
         frostbite = new DamageSource(("frostbite")).bypassArmor();
         poison_gas = new DamageSource(("poison_gas")).bypassArmor();
         bee = new DamageSource(("bee")).bypassArmor();
-
     }
-
-
 }

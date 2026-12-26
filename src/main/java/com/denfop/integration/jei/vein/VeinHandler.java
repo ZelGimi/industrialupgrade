@@ -1,20 +1,16 @@
 package com.denfop.integration.jei.vein;
 
-
 import net.minecraft.world.item.ItemStack;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class VeinHandler {
-
     private static final List<VeinHandler> recipes = new ArrayList<>();
-
 
     public VeinHandler(
 
     ) {
-
     }
 
     public static List<VeinHandler> getRecipes() {
@@ -36,17 +32,12 @@ public class VeinHandler {
             return null;
         }
         for (VeinHandler recipe : recipes) {
-
             return recipe;
-
         }
         return null;
     }
 
     public static void initRecipes() {
         addRecipe();
-
     }
-
-
 }

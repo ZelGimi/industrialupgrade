@@ -23,22 +23,21 @@ import java.util.EnumSet;
 import java.util.List;
 
 public class CablePreviewRenderer {
-
     private static final float MODEL_Z = 220.0F;
     private static final int CENTER_Y_OFFSET = 6;
 
     public void render(PoseStack poseStack,
-                       int x,
-                       int y,
-                       int width,
-                       int height,
-                       CablePreviewStateFactory.PreparedPreview preview,
-                       EnumSet<Direction> blacklist,
-                       CablePreviewHitResult hovered,
-                       EnumMap<Direction, BlockState> neighborStates,
-                       float yaw,
-                       float pitch,
-                       float zoom) {
+            int x,
+            int y,
+            int width,
+            int height,
+            CablePreviewStateFactory.PreparedPreview preview,
+            EnumSet<Direction> blacklist,
+            CablePreviewHitResult hovered,
+            EnumMap<Direction, BlockState> neighborStates,
+            float yaw,
+            float pitch,
+            float zoom) {
         if (preview == null) {
             return;
         }
@@ -69,17 +68,17 @@ public class CablePreviewRenderer {
     }
 
     public void renderWithoutOutline(PoseStack poseStack,
-                                     int x,
-                                     int y,
-                                     int width,
-                                     int height,
-                                     CablePreviewStateFactory.PreparedPreview preview,
-                                     EnumSet<Direction> blacklist,
-                                     CablePreviewHitResult hovered,
-                                     EnumMap<Direction, BlockState> neighborStates,
-                                     float yaw,
-                                     float pitch,
-                                     float zoom) {
+            int x,
+            int y,
+            int width,
+            int height,
+            CablePreviewStateFactory.PreparedPreview preview,
+            EnumSet<Direction> blacklist,
+            CablePreviewHitResult hovered,
+            EnumMap<Direction, BlockState> neighborStates,
+            float yaw,
+            float pitch,
+            float zoom) {
         if (preview == null) {
             return;
         }
@@ -118,7 +117,6 @@ public class CablePreviewRenderer {
                 );
             }
 
-
             poseStack.popPose();
         }
         renderBlockModel(poseStack, bufferSource, preview);
@@ -134,8 +132,8 @@ public class CablePreviewRenderer {
     }
 
     protected void renderBlockModel(PoseStack poseStack,
-                                    MultiBufferSource.BufferSource bufferSource,
-                                    CablePreviewStateFactory.PreparedPreview preview) {
+            MultiBufferSource.BufferSource bufferSource,
+            CablePreviewStateFactory.PreparedPreview preview) {
         Minecraft minecraft = Minecraft.getInstance();
 
         minecraft.getBlockRenderer().renderSingleBlock(
@@ -148,8 +146,8 @@ public class CablePreviewRenderer {
     }
 
     private void renderNeighborBlocks(PoseStack poseStack,
-                                      MultiBufferSource.BufferSource bufferSource,
-                                      EnumMap<Direction, BlockState> neighborStates) {
+            MultiBufferSource.BufferSource bufferSource,
+            EnumMap<Direction, BlockState> neighborStates) {
         Minecraft minecraft = Minecraft.getInstance();
 
         for (Direction direction : Direction.values()) {
@@ -197,10 +195,10 @@ public class CablePreviewRenderer {
     }
 
     private void renderOutlineState(PoseStack poseStack,
-                                    MultiBufferSource.BufferSource bufferSource,
-                                    CablePreviewStateFactory.PreparedPreview preview,
-                                    EnumSet<Direction> blacklist,
-                                    CablePreviewHitResult hovered) {
+            MultiBufferSource.BufferSource bufferSource,
+            CablePreviewStateFactory.PreparedPreview preview,
+            EnumSet<Direction> blacklist,
+            CablePreviewHitResult hovered) {
         for (CablePreviewPart part : CablePreviewPart.values()) {
             List<AABB> boxes = preview.boxes(part);
             if (boxes.isEmpty()) {
@@ -255,15 +253,15 @@ public class CablePreviewRenderer {
     }
 
     public CablePreviewHitResult pick(int mouseX,
-                                      int mouseY,
-                                      int x,
-                                      int y,
-                                      int width,
-                                      int height,
-                                      CablePreviewStateFactory.PreparedPreview preview,
-                                      float yaw,
-                                      float pitch,
-                                      float zoom) {
+            int mouseY,
+            int x,
+            int y,
+            int width,
+            int height,
+            CablePreviewStateFactory.PreparedPreview preview,
+            float yaw,
+            float pitch,
+            float zoom) {
         if (preview == null) {
             return null;
         }
@@ -300,7 +298,8 @@ public class CablePreviewRenderer {
                     bestDepth = hit;
                     bestPart = part;
                     bestBox = box;
-                } else if (bestPart == CablePreviewPart.CENTER && part != CablePreviewPart.CENTER && Math.abs(hit - bestDepth) < 0.0001D) {
+                } else if (bestPart == CablePreviewPart.CENTER && part != CablePreviewPart.CENTER && Math.abs(hit
+                        - bestDepth) < 0.0001D) {
                     bestDepth = hit;
                     bestPart = part;
                     bestBox = box;
@@ -316,27 +315,27 @@ public class CablePreviewRenderer {
     }
 
     public ScreenProjection projectPoint(Vec3 point,
-                                         int x,
-                                         int y,
-                                         int width,
-                                         int height,
-                                         float yaw,
-                                         float pitch,
-                                         float zoom) {
+            int x,
+            int y,
+            int width,
+            int height,
+            float yaw,
+            float pitch,
+            float zoom) {
         Matrix4f matrix = buildMatrix(x, y, width, height, yaw, pitch, zoom);
-        Vector4f vec = new Vector4f((float) point.x, (float) point.y, (float) point.z, 1.0F);
+        Vector4f vec = new Vector4f((float) point.x,(float) point.y,(float) point.z, 1.0F);
         vec.transform(matrix);
         return new ScreenProjection(vec.x(), vec.y(), vec.z());
     }
 
     private void applyTransform(PoseStack poseStack,
-                                int x,
-                                int y,
-                                int width,
-                                int height,
-                                float yaw,
-                                float pitch,
-                                float zoom) {
+            int x,
+            int y,
+            int width,
+            int height,
+            float yaw,
+            float pitch,
+            float zoom) {
         int centerX = x + (width / 2);
         int centerY = y + (height / 2) + CENTER_Y_OFFSET;
         float scale = computeScale(width, height, zoom);
@@ -376,25 +375,28 @@ public class CablePreviewRenderer {
 
         tMin = intersectAxis(origin.x, direction.x, box.minX, box.maxX, tMin, true);
         tMax = intersectAxis(origin.x, direction.x, box.minX, box.maxX, tMax, false);
-        if (tMax < tMin) return Double.POSITIVE_INFINITY;
+        if (tMax < tMin)
+            return Double.POSITIVE_INFINITY;
 
         tMin = intersectAxis(origin.y, direction.y, box.minY, box.maxY, tMin, true);
         tMax = intersectAxis(origin.y, direction.y, box.minY, box.maxY, tMax, false);
-        if (tMax < tMin) return Double.POSITIVE_INFINITY;
+        if (tMax < tMin)
+            return Double.POSITIVE_INFINITY;
 
         tMin = intersectAxis(origin.z, direction.z, box.minZ, box.maxZ, tMin, true);
         tMax = intersectAxis(origin.z, direction.z, box.minZ, box.maxZ, tMax, false);
-        if (tMax < tMin) return Double.POSITIVE_INFINITY;
+        if (tMax < tMin)
+            return Double.POSITIVE_INFINITY;
 
         return tMin;
     }
 
     private double intersectAxis(double origin,
-                                 double direction,
-                                 double min,
-                                 double max,
-                                 double current,
-                                 boolean lowerBound) {
+            double direction,
+            double min,
+            double max,
+            double current,
+            boolean lowerBound) {
         if (Math.abs(direction) < 1.0E-7D) {
             if (origin < min || origin > max) {
                 return lowerBound ? Double.POSITIVE_INFINITY : Double.NEGATIVE_INFINITY;
@@ -411,7 +413,6 @@ public class CablePreviewRenderer {
 
         return lowerBound ? Math.max(current, enter) : Math.min(current, exit);
     }
-
 
     public record ScreenProjection(float x, float y, float z) {
     }

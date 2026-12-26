@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.Recipes;
@@ -22,17 +21,18 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityGenerationAdditionStone extends BlockEntityBaseAdditionGenStone implements IHasRecipe {
-
-
     private final SoilPollutionComponent pollutionSoil;
     private final AirPollutionComponent pollutionAir;
 
     public BlockEntityGenerationAdditionStone(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismInt("expanded_stone_generator_energy_per_tick", 1), ModConfig.mechanismInt("expanded_stone_generator_operation_length", 100), 12, BlockBaseMachine3Entity.gen_addition_stone, pos, state);
+        super(ModConfig.mechanismInt("expanded_stone_generator_energy_per_tick", 1), ModConfig.mechanismInt("expanded_stone_generator_operation_length",
+                100), 12, BlockBaseMachine3Entity.gen_addition_stone, pos, state);
         this.inputSlotA = new InventoryRecipes(this, "genadditionstone", this);
         Recipes.recipes.addInitRecipes(this);
-        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("generation_addition_stone_soil_pollution_amount", 0.05D)));
-        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("generation_addition_stone_air_pollution_amount", 0.075D)));
+        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("generation_addition_stone_soil_pollution_amount",
+                0.05D)));
+        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("generation_addition_stone_air_pollution_amount",
+                0.075D)));
     }
 
     public static void addGen(IInputItemStack container, IInputItemStack fill, ItemStack output) {
@@ -66,8 +66,5 @@ public class BlockEntityGenerationAdditionStone extends BlockEntityBaseAdditionG
                 input.getInput(ModUtils.getCellFromFluid(Fluids.LAVA)),
                 this.granite
         );
-
     }
-
-
 }

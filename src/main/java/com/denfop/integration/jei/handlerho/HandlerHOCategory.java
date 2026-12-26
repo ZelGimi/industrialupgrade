@@ -25,7 +25,6 @@ import net.minecraft.resources.ResourceLocation;
 import javax.annotation.Nonnull;
 
 public class HandlerHOCategory extends ScreenMain implements IRecipeCategory<HandlerHOHandler> {
-
     private final IDrawableStatic bg;
     private final JeiInform jeiInform;
     private int energy = 0;
@@ -34,7 +33,8 @@ public class HandlerHOCategory extends ScreenMain implements IRecipeCategory<Han
     public HandlerHOCategory(
             IGuiHelper guiHelper, JeiInform jeiInform
     ) {
-        super(((BlockEntityBaseHandlerHeavyOre) BlockBaseMachine1Entity.handler_ho.getDummyTe()).getGuiContainer(Minecraft.getInstance().player));
+        super(((BlockEntityBaseHandlerHeavyOre) BlockBaseMachine1Entity.handler_ho.getDummyTe()).getGuiContainer(Minecraft
+                .getInstance().player));
         this.jeiInform = jeiInform;
         this.title = net.minecraft.network.chat.Component.literal(getTitles());
 
@@ -44,13 +44,11 @@ public class HandlerHOCategory extends ScreenMain implements IRecipeCategory<Han
         );
     }
 
-
     @Nonnull
     @Override
     public String getTitles() {
         return Localization.translate(ItemStackHelper.fromData(IUItem.basemachine, 1, 12).getDescriptionId());
     }
-
 
     @Nonnull
     @Override
@@ -59,7 +57,8 @@ public class HandlerHOCategory extends ScreenMain implements IRecipeCategory<Han
     }
 
     @Override
-    public void draw(HandlerHOHandler recipe, IRecipeSlotsView recipeSlotsView, PoseStack stack, double mouseX, double mouseY) {
+    public void draw(HandlerHOHandler recipe, IRecipeSlotsView recipeSlotsView, PoseStack stack, double mouseX,
+            double mouseY) {
         progress++;
 
         energy++;
@@ -74,17 +73,14 @@ public class HandlerHOCategory extends ScreenMain implements IRecipeCategory<Han
 
         int temp = recipe.nbt.getShort("temperature");
 
-
         for (int i = 0; i < size; i++) {
             drawSplitString(stack, "" + recipe.nbt.getInt("input" + i) + "%", x, y, 140 - x, 4210752);
             y += 19;
         }
         Minecraft.getInstance().font.draw(stack, "" + temp + "°C", 62, 75, 4210752);
 
-
         bindTexture(getTexture());
         drawTexturedModalRect(stack, 59, 34, 178, 34, xScale + 1, 14);
-
     }
 
     @Override
@@ -97,17 +93,13 @@ public class HandlerHOCategory extends ScreenMain implements IRecipeCategory<Han
         builder.addSlot(RecipeIngredientRole.INPUT, 34, 33)
                 .addItemStacks(JeiIngredientHelper.getInputVariants(recipe, 0, recipe.getInput()));
 
-
         for (int i = 0; i < recipe.getOutput().size(); ++i) {
             builder.addSlot(RecipeIngredientRole.OUTPUT, 108, 15 + 18 * i)
                     .addItemStack(recipe.getOutput().get(i));
         }
     }
 
-
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guihandlerho.png");
     }
-
-
 }

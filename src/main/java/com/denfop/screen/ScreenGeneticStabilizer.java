@@ -10,9 +10,7 @@ import com.denfop.utils.Localization;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.resources.ResourceLocation;
 
-
 public class ScreenGeneticStabilizer<T extends ContainerMenuGeneticStabilizer> extends ScreenMain<ContainerMenuGeneticStabilizer> {
-
     public final ContainerMenuGeneticStabilizer container;
 
     public ScreenGeneticStabilizer(ContainerMenuGeneticStabilizer container1) {
@@ -40,11 +38,10 @@ public class ScreenGeneticStabilizer<T extends ContainerMenuGeneticStabilizer> e
                     @Override
                     public double getBar() {
                         return container.base.getProgress();
-                    }
-                })
+            }
+        })
         ));
     }
-
 
     protected void drawBackgroundAndTitle(PoseStack poseStack, float partialTicks, int mouseX, int mouseY) {
         this.bindTexture();
@@ -59,19 +56,14 @@ public class ScreenGeneticStabilizer<T extends ContainerMenuGeneticStabilizer> e
         }
         bindTexture(getTexture());
 
-
         int xoffset = guiLeft;
         int yoffset = guiTop;
 
-
         String name = Localization.translate(this.container.base.getName());
         this.drawXCenteredString(poseStack, this.imageWidth / 2 + 15, 5, name, 4210752, false);
-
     }
-
 
     public ResourceLocation getTexture() {
         return new ResourceLocation(Constants.TEXTURES, "textures/gui/guimachine.png");
     }
-
 }

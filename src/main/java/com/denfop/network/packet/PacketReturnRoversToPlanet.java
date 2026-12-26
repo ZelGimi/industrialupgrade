@@ -16,17 +16,15 @@ import java.io.IOException;
 import java.util.UUID;
 
 public class PacketReturnRoversToPlanet implements IPacket {
-
     public PacketReturnRoversToPlanet() {
-
     }
 
     public PacketReturnRoversToPlanet(IResearchTable base, Player player, IBody iBody) {
         CustomPacketBuffer customPacketBuffer = new CustomPacketBuffer();
         customPacketBuffer.writeByte(getId());
         try {
-            EncoderHandler.encode(customPacketBuffer, ((BlockEntityBase) base).getWorld());
-            EncoderHandler.encode(customPacketBuffer, ((BlockEntityBase) base).getPos());
+            EncoderHandler.encode(customPacketBuffer,((BlockEntityBase) base).getWorld());
+            EncoderHandler.encode(customPacketBuffer,((BlockEntityBase) base).getPos());
             EncoderHandler.encode(customPacketBuffer, player.getUUID());
             customPacketBuffer.writeBoolean(iBody != null);
             if (iBody != null) {
@@ -72,5 +70,4 @@ public class PacketReturnRoversToPlanet implements IPacket {
     public EnumTypePacket getPacketType() {
         return EnumTypePacket.CLIENT;
     }
-
 }

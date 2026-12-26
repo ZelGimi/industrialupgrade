@@ -26,8 +26,7 @@ import javax.annotation.Nonnull;
 import java.util.ArrayList;
 import java.util.List;
 
-public class EnvironmentalTransformationCategory extends ScreenMain implements IRecipeCategory<EnvironmentalTransformationHandler>{
-
+public class EnvironmentalTransformationCategory extends ScreenMain implements IRecipeCategory<EnvironmentalTransformationHandler> {
     private static final int WIDTH = 176;
     private static final int HEIGHT = 138;
 
@@ -53,7 +52,8 @@ public class EnvironmentalTransformationCategory extends ScreenMain implements I
             final IGuiHelper guiHelper,
             final JeiInform jeiInform
     ) {
-        super(((BlockEntityElectricDryer) BlockBaseMachine3Entity.electric_dryer.getDummyTe()).getGuiContainer(Minecraft.getInstance().player));
+        super(((BlockEntityElectricDryer) BlockBaseMachine3Entity.electric_dryer.getDummyTe()).getGuiContainer(Minecraft
+                .getInstance().player));
         this.jeiInform = jeiInform;
         this.title = Component.literal(getTitles());
         this.bg = guiHelper.createBlankDrawable(WIDTH, HEIGHT);
@@ -106,20 +106,27 @@ public class EnvironmentalTransformationCategory extends ScreenMain implements I
     ) {
         drawPanel(guiGraphics);
 
-        drawWrappedText(guiGraphics, Localization.translate(recipe.getTitleKey()), TEXT_X, TITLE_Y, TEXT_WIDTH, TEXT_COLOR, 1);
-        drawWrappedText(guiGraphics, Localization.translate(recipe.getDescriptionKey()), TEXT_X, DESCRIPTION_Y, TEXT_WIDTH, MUTED_TEXT_COLOR, 3);
+        drawWrappedText(guiGraphics, Localization.translate(recipe.getTitleKey()), TEXT_X, TITLE_Y, TEXT_WIDTH,
+                TEXT_COLOR, 1);
+        drawWrappedText(guiGraphics, Localization.translate(recipe.getDescriptionKey()), TEXT_X, DESCRIPTION_Y,
+                TEXT_WIDTH, MUTED_TEXT_COLOR, 3);
 
         if (recipe.getType() == EnvironmentalTransformationHandler.Type.PEAT_FROM_COMPOSTER) {
             drawArrow(guiGraphics, 67, SLOT_Y + 4, 58);
-            drawWrappedCenteredText(guiGraphics, Localization.translate("environmental_transformations.condition"), WIDTH / 2, BOTTOM_Y, TEXT_WIDTH, MUTED_TEXT_COLOR, 2);
-            drawWrappedCenteredText(guiGraphics, Localization.translate("environmental_transformations.peat.hint"), WIDTH / 2, BOTTOM_Y + 24, TEXT_WIDTH, MUTED_TEXT_COLOR, 2);
+            drawWrappedCenteredText(guiGraphics, Localization.translate("environmental_transformations.condition"),
+                    WIDTH / 2, BOTTOM_Y, TEXT_WIDTH, MUTED_TEXT_COLOR, 2);
+            drawWrappedCenteredText(guiGraphics, Localization.translate("environmental_transformations.peat.hint"),
+                    WIDTH / 2, BOTTOM_Y + 24, TEXT_WIDTH, MUTED_TEXT_COLOR, 2);
             return;
         }
 
         drawArrow(guiGraphics, 58, SLOT_Y + 4, 28);
         drawArrow(guiGraphics, 112, SLOT_Y + 4, 24);
-        drawWrappedCenteredText(guiGraphics, Localization.translate("environmental_transformations.stage_line"), WIDTH / 2, BOTTOM_Y, TEXT_WIDTH, MUTED_TEXT_COLOR, 2);
-        drawWrappedCenteredText(guiGraphics, Localization.translate("environmental_transformations.time") + " " + recipe.getTotalTimeSeconds() + "s", WIDTH / 2, BOTTOM_Y + 24, TEXT_WIDTH, MUTED_TEXT_COLOR, 1);
+        drawWrappedCenteredText(guiGraphics, Localization.translate("environmental_transformations.stage_line"),
+                WIDTH / 2, BOTTOM_Y, TEXT_WIDTH, MUTED_TEXT_COLOR, 2);
+        drawWrappedCenteredText(guiGraphics, Localization.translate("environmental_transformations.time") + " "
+                + recipe.getTotalTimeSeconds() + "s", WIDTH / 2, BOTTOM_Y + 24, TEXT_WIDTH, MUTED_TEXT_COLOR,
+                1);
     }
 
     @Override
@@ -140,24 +147,25 @@ public class EnvironmentalTransformationCategory extends ScreenMain implements I
 
         if (isInside(mouseX, mouseY, 7, BOTTOM_Y - 2, WIDTH - 14, 42)) {
             tooltips.add(Component.literal(Localization.translate("environmental_transformations.saltpeter.tooltip1")));
-            tooltips.add(Component.literal(Localization.translate("environmental_transformations.saltpeter.tooltip2") + " " + (BlockNitrateMud.STAGE_TIME / 20) + "s"));
+            tooltips.add(Component.literal(Localization.translate("environmental_transformations.saltpeter.tooltip2")
+                    + " " + (BlockNitrateMud.STAGE_TIME / 20) + "s"));
         }
 
         return tooltips;
     }
 
     private void drawPanel(PoseStack guiGraphics) {
-        fill(guiGraphics,0, 0, WIDTH, HEIGHT, PANEL_BORDER_DARK);
-        fill(guiGraphics,1, 1, WIDTH - 1, HEIGHT - 1, PANEL_BORDER_LIGHT);
-        fill(guiGraphics,3, 3, WIDTH - 3, HEIGHT - 3, PANEL_INNER_BORDER);
-        fill(guiGraphics,5, 5, WIDTH - 5, HEIGHT - 5, PANEL_COLOR);
+        fill(guiGraphics, 0, 0, WIDTH, HEIGHT, PANEL_BORDER_DARK);
+        fill(guiGraphics, 1, 1, WIDTH - 1, HEIGHT - 1, PANEL_BORDER_LIGHT);
+        fill(guiGraphics, 3, 3, WIDTH - 3, HEIGHT - 3, PANEL_INNER_BORDER);
+        fill(guiGraphics, 5, 5, WIDTH - 5, HEIGHT - 5, PANEL_COLOR);
     }
 
     private void drawArrow(PoseStack guiGraphics, int x, int y, int width) {
         Font font = Minecraft.getInstance().font;
         int centerY = y + 5;
-        hLine(guiGraphics,x, x + width - 8, centerY, 0xFF606060);
-        drawString(guiGraphics,font, ">", x + width - 7, y, MUTED_TEXT_COLOR);
+        hLine(guiGraphics, x, x + width - 8, centerY, 0xFF606060);
+        drawString(guiGraphics, font, ">", x + width - 7, y, MUTED_TEXT_COLOR);
     }
 
     private void drawWrappedText(
@@ -174,7 +182,7 @@ public class EnvironmentalTransformationCategory extends ScreenMain implements I
         int linesToDraw = Math.min(maxLines, lines.size());
 
         for (int i = 0; i < linesToDraw; i++) {
-            drawString(guiGraphics,font, lines.get(i), x, y + i * LINE_HEIGHT, color);
+            drawString(guiGraphics, font, lines.get(i), x, y + i * LINE_HEIGHT, color);
         }
     }
 
@@ -193,7 +201,7 @@ public class EnvironmentalTransformationCategory extends ScreenMain implements I
 
         for (int i = 0; i < linesToDraw; i++) {
             FormattedCharSequence line = lines.get(i);
-            drawString(guiGraphics,font, line, centerX - font.width(line) / 2, y + i * LINE_HEIGHT, color);
+            drawString(guiGraphics, font, line, centerX - font.width(line) / 2, y + i * LINE_HEIGHT, color);
         }
     }
 

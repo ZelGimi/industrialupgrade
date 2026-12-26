@@ -59,6 +59,7 @@ public class Builder {
     }
 
     public Material build() {
-        return new Material(this.color, this.liquid, this.solid, this.blocksMotion, this.solidBlocking, this.flammable, this.replaceable, this.pushReaction);
+        return new Material(this.color, this.liquid, this.solid, this.blocksMotion, this.solidBlocking, this.flammable,
+                this.replaceable, this.pushReaction);
     }
 }

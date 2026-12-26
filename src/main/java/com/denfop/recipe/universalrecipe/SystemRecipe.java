@@ -30,7 +30,6 @@ public class SystemRecipe implements Recipe<Container> {
         return ItemStack.EMPTY;
     }
 
-
     @Override
     public boolean canCraftInDimensions(int width, int height) {
         return true;
@@ -40,7 +39,6 @@ public class SystemRecipe implements Recipe<Container> {
     public ItemStack getResultItem() {
         return ItemStack.EMPTY;
     }
-
 
     @Override
     public ResourceLocation getId() {
@@ -54,7 +52,6 @@ public class SystemRecipe implements Recipe<Container> {
     public Integer getDistanceFromStar() {
         return this.distance;
     }
-
 
     @Override
     public RecipeSerializer<?> getSerializer() {

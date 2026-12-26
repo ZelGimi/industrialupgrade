@@ -11,7 +11,6 @@ import com.denfop.network.packet.CustomPacketBuffer;
 import net.minecraft.nbt.CompoundTag;
 
 public class ProtectionBuilding extends Building implements IProtectionBuilding {
-
     private final EnumProtectionLevel protection;
     byte people = 0;
 
@@ -51,11 +50,10 @@ public class ProtectionBuilding extends Building implements IProtectionBuilding 
         return this.protection;
     }
 
-
     @Override
     public CompoundTag writeTag(final CompoundTag tag) {
         super.writeTag(tag);
-        tag.putByte("id", (byte) protection.ordinal());
+        tag.putByte("id",(byte) protection.ordinal());
         tag.putByte("people", people);
         return tag;
     }
@@ -104,7 +102,7 @@ public class ProtectionBuilding extends Building implements IProtectionBuilding 
 
     @Override
     public short needWorkers() {
-        return (short) (protection.getPeople() - people);
+        return (short)(protection.getPeople() - people);
     }
 
     @Override
@@ -121,5 +119,4 @@ public class ProtectionBuilding extends Building implements IProtectionBuilding 
     public void removeWorkers(final int addWorkers) {
         this.people -= addWorkers;
     }
-
 }

@@ -5,7 +5,6 @@ import com.denfop.containermenu.slot.SlotInvSlot;
 import net.minecraft.world.entity.player.Player;
 
 public class ContainerMenuHeatReactor extends ContainerMenuFullInv<BlockEntityMainController> {
-
     public ContainerMenuHeatReactor(BlockEntityMainController tileEntityMainController, Player entityPlayer) {
         super(entityPlayer, tileEntityMainController, 214, 250);
         addSlotToContainer(new SlotInvSlot(
@@ -73,5 +72,4 @@ public class ContainerMenuHeatReactor extends ContainerMenuFullInv<BlockEntityMa
             ));
         }
     }
-
 }

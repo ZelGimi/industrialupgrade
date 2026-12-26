@@ -44,7 +44,8 @@ public class ItemEntityModule<T extends Enum<T> & ISubEnum> extends ItemMain<T> 
     }
 
     @Override
-    public void appendHoverText(@Nonnull ItemStack stack, @Nullable Level level, @Nonnull List<Component> tooltip, @Nonnull TooltipFlag flag) {
+    public void appendHoverText(@Nonnull ItemStack stack, @Nullable Level level, @Nonnull List<Component> tooltip,
+            @Nonnull TooltipFlag flag) {
         super.appendHoverText(stack, level, tooltip, flag);
 
         if (this.getElement().getId() != 1) {
@@ -53,10 +54,8 @@ public class ItemEntityModule<T extends Enum<T> & ISubEnum> extends ItemMain<T> 
                 tooltip.add(Component.literal(nbt.getString("name")));
             }
         } else {
-
         }
     }
-
 
     @Override
     public InteractionResult interactLivingEntity(
@@ -70,15 +69,16 @@ public class ItemEntityModule<T extends Enum<T> & ISubEnum> extends ItemMain<T> 
         }
 
         if (this.getElement().getId() == 1) {
-            if (entity instanceof Player) return InteractionResult.FAIL;
+            if (entity instanceof Player)
+                return InteractionResult.FAIL;
 
             ResourceLocation entityId = EntityType.getKey(entity.getType());
             CompoundTag tag = new CompoundTag();
             entity.save(tag);
 
-
             CapturedMobUtils captured = CapturedMobUtils.create(entity);
-            if (captured == null) return InteractionResult.FAIL;
+            if (captured == null)
+                return InteractionResult.FAIL;
 
             entity.discard();
             stack.shrink(1);
@@ -106,7 +106,7 @@ public class ItemEntityModule<T extends Enum<T> & ISubEnum> extends ItemMain<T> 
             if (entity instanceof Player) {
                 ItemStack stackCopy = stack.copy();
                 CompoundTag tag = new CompoundTag();
-                tag.putString("name", com.denfop.utils.ModUtils.cleanComponentString(entity.getDisplayName().getString()));
+                tag.putString("name", entity.getDisplayName().getString());
                 stack.shrink(1);
 
                 double dx = (player.getLevel().random.nextDouble() * 0.7D) + 0.15D;
@@ -130,7 +130,6 @@ public class ItemEntityModule<T extends Enum<T> & ISubEnum> extends ItemMain<T> 
 
         return InteractionResult.PASS;
     }
-
 
     public enum Types implements ISubEnum {
         module_player(0),

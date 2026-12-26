@@ -20,7 +20,8 @@ public class ItemAlloysGear<T extends Enum<T> & ISubEnum> extends ItemMain<T> im
 
     @Override
     public String[] getTags() {
-        return new String[]{"forge:gears/" + getElement().getName().replace("_alloy", "").replace("_", ""), "forge:gears"};
+        return new String[]{"forge:gears/" + getElement().getName().replace("_alloy", "").replace("_", ""),
+                    "forge:gears"};
     }
 
     public enum Types implements ISubEnum {

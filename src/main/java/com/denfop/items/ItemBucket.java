@@ -1,6 +1,5 @@
 package com.denfop.items;
 
-
 import com.denfop.IUCore;
 import com.denfop.blocks.FluidName;
 import net.minecraft.Util;
@@ -24,7 +23,6 @@ public class ItemBucket extends BucketItem {
         super(supplier, new Properties().setNoRepair().stacksTo(1).tab(IUCore.fluidCellTab));
         this.fluidName = fluidName;
     }
-
 
     @Override
     public ICapabilityProvider initCapabilities(@NotNull ItemStack stack, @Nullable CompoundTag nbt) {

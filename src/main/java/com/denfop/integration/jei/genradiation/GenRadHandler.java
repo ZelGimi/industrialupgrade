@@ -1,6 +1,5 @@
 package com.denfop.integration.jei.genradiation;
 
-
 import com.denfop.IUItem;
 import com.denfop.recipes.ItemStackHelper;
 import net.minecraft.world.item.ItemStack;
@@ -9,11 +8,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class GenRadHandler {
-
     private static final List<GenRadHandler> recipes = new ArrayList<>();
     private final ItemStack input2;
     private final double input;
-
 
     public GenRadHandler(
             double input, ItemStack input2
@@ -51,12 +48,8 @@ public class GenRadHandler {
     }
 
     public static void initRecipes() {
-
         addRecipe(350, ItemStackHelper.fromData(IUItem.crafting_elements, 1, 443));
-
-
     }
-
 
     public double getEnergy() {
         return input;
@@ -65,5 +58,4 @@ public class GenRadHandler {
     public ItemStack getOutput() {
         return input2;
     }
-
 }

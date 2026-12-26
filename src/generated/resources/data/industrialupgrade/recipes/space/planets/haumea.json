@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:planet_add",
+  "angle": 1,
+  "colonies": true,
+  "distance": 9.75,
+  "level": "seven",
+  "name": "haumea",
+  "oxygen": false,
+  "pressure": false,
+  "rotation": 0.85,
+  "size": 0.025,
+  "star": "sun",
+  "system": "solarsystem",
+  "temperature": -243,
+  "texture": "industrialupgrade:textures/planet/haumea.png",
+  "time": 0.05,
+  "type_body": "neutral"
+}

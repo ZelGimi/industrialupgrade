@@ -1,0 +1,29 @@
+{
+  "type": "industrialupgrade:centrifuge",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:reactors/quad_mox_fuel_rod",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 12,
+      "id": "industrialupgrade:nuclearresource/plutonium",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 7,
+      "id": "industrialupgrade:itemdust/iron_dust",
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "minHeat": 5000
+  }
+}

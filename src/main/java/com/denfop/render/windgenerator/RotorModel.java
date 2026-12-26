@@ -14,7 +14,6 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 
 public class RotorModel extends EntityModel<Entity> {
-
     private static final int BLADE_COUNT = 4;
 
     private static final float[] BASE_ROT_X = new float[]{0.0F, 3.1F, 4.7F, 1.5F};
@@ -273,7 +272,6 @@ public class RotorModel extends EntityModel<Entity> {
                 }
             }
             case STUMP, MISSING -> {
-
             }
         }
     }

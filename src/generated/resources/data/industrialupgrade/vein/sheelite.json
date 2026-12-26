@@ -1,0 +1,26 @@
+{
+  "type": "small",
+  "colors": [],
+  "deposit_meta": 15,
+  "enabled": true,
+  "heavy_ore": {
+    "id": "industrialupgrade:heavyore/sheelite",
+    "meta": 15
+  },
+  "inputs": [
+    {
+      "chance": 80,
+      "id": "industrialupgrade:baseore/tungsten",
+      "meta": 3
+    },
+    {
+      "chance": 20,
+      "id": "industrialupgrade:classicore/tin",
+      "meta": 1,
+      "properties": {
+        "hasdamage": "true"
+      }
+    }
+  ],
+  "meta": 15
+}

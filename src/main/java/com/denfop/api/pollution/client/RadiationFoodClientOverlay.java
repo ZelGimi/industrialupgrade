@@ -15,7 +15,6 @@ import static net.minecraft.client.gui.GuiComponent.fill;
 
 @Mod.EventBusSubscriber(modid = Constants.MOD_ID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public final class RadiationFoodClientOverlay {
-
     private static final int BAR_WIDTH = 13;
     private static final int BAR_HEIGHT = 2;
 

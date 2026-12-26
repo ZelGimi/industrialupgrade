@@ -6,8 +6,6 @@ import net.minecraft.core.Registry;
 import net.minecraft.world.item.Item;
 
 public class ItemRadioactive extends Item {
-
-
     private String nameItem;
 
     public ItemRadioactive() {

@@ -4,7 +4,6 @@ import com.denfop.api.crop.Crop;
 import net.minecraft.nbt.CompoundTag;
 
 public interface GenomeBase {
-
     boolean hasGenome(EnumGenetic genome);
 
     <T> T getLevelGenome(final EnumGenetic genome, Class<T> tClass);

@@ -1,6 +1,5 @@
 package com.denfop.blockentity.base;
 
-
 import com.denfop.IUItem;
 import com.denfop.api.blockentity.MultiBlockEntity;
 import com.denfop.blockentity.panels.entity.BlockEntitySolarPanel;
@@ -11,10 +10,10 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityAdminSolarPanel extends BlockEntitySolarPanel {
-
     public BlockEntityAdminSolarPanel(BlockPos pos, BlockState state) {
         super(14, EnumSolarPanels.QUARK_SOLAR_PANEL.genday * 4, EnumSolarPanels.QUARK_SOLAR_PANEL.producing * 4,
-                EnumSolarPanels.QUARK_SOLAR_PANEL.maxstorage * 16, null, BlockAdminPanelEntity.admpanel, pos, state
+                EnumSolarPanels.QUARK_SOLAR_PANEL.maxstorage * 16, null, BlockAdminPanelEntity.admpanel, pos,
+                state
         );
     }
 
@@ -30,5 +29,4 @@ public class BlockEntityAdminSolarPanel extends BlockEntitySolarPanel {
     public BlockTileEntity getBlock() {
         return IUItem.blockadmin.getBlock();
     }
-
 }

@@ -5,7 +5,6 @@ import com.denfop.containermenu.slot.SlotInvSlot;
 import net.minecraft.world.entity.player.Player;
 
 public class ContainerMenuCollectorProductBee extends ContainerMenuFullInv<BlockEntityCollectorProductBee> {
-
     public ContainerMenuCollectorProductBee(BlockEntityCollectorProductBee tileEntityChickenFarm, Player var1) {
         super(var1, tileEntityChickenFarm, 206);
         this.addSlotToContainer(new SlotInvSlot(tileEntityChickenFarm.fluidSlot, 0, 25, 79));
@@ -23,5 +22,4 @@ public class ContainerMenuCollectorProductBee extends ContainerMenuFullInv<Block
             ));
         }
     }
-
 }

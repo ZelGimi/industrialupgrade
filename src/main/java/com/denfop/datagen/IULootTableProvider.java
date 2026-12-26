@@ -18,7 +18,6 @@ import java.util.function.Consumer;
 import java.util.function.Supplier;
 
 public class IULootTableProvider extends LootTableProvider {
-
     public IULootTableProvider(DataGenerator generator) {
         super(generator);
     }

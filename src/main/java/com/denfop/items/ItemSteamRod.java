@@ -54,6 +54,12 @@ public class ItemSteamRod extends ItemDamage implements ISteamBlade {
             @Nonnull final TooltipFlag flag
     ) {
         super.appendHoverText(stack, world, tooltip, flag);
+
+        tooltip.add(Component.translatable("iu.steam_blade.output", String.format(java.util.Locale.ROOT, "%.2f",
+                this.percent * 15 * 1.5)));
+        tooltip.add(Component.translatable("iu.steam_blade.output_max", String.format(java.util.Locale.ROOT,
+                "%.2f", this.percent * 240 * 10 * 1.5)));
+        tooltip.add(Component.translatable("iu.steam_blade.operation"));
         double hours = 0;
         double minutes = 0;
         double seconds = 0;
@@ -75,5 +81,4 @@ public class ItemSteamRod extends ItemDamage implements ISteamBlade {
         tooltip.add(Component.translatable("reactor.component_level")
                 .append(String.valueOf(this.level + 1)));
     }
-
 }

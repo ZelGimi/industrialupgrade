@@ -23,7 +23,6 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
 
 public class BlockEntityMainTank extends BlockEntityMultiBlockElement implements ITank {
-
     public final Fluids fluids;
     public final Fluids.InternalFluidTank tank;
 
@@ -42,7 +41,8 @@ public class BlockEntityMainTank extends BlockEntityMultiBlockElement implements
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenHeatMainTank((ContainerMenuHeatTank) menu);
     }
 
@@ -50,7 +50,6 @@ public class BlockEntityMainTank extends BlockEntityMultiBlockElement implements
     public ContainerMenuHeatTank getGuiContainer(final Player var1) {
         return new ContainerMenuHeatTank(this, var1);
     }
-
 
     @Override
     public boolean hasOwnInventory() {
@@ -60,7 +59,6 @@ public class BlockEntityMainTank extends BlockEntityMultiBlockElement implements
     @Override
     public boolean onActivated(Player player, InteractionHand hand, Direction side, Vec3 vec3) {
         if (!this.getWorld().isClientSide && FluidHandlerFix.hasFluidHandler(player.getItemInHand(hand)) && this.getMain() != null) {
-
             return ModUtils.interactWithFluidHandler(player, hand,
                     fluids.getCapability(ForgeCapabilities.FLUID_HANDLER, side)
             );
@@ -68,7 +66,6 @@ public class BlockEntityMainTank extends BlockEntityMultiBlockElement implements
             return super.onActivated(player, hand, side, vec3);
         }
     }
-
 
     @Override
 
@@ -84,5 +81,4 @@ public class BlockEntityMainTank extends BlockEntityMultiBlockElement implements
     public void setFluid(final Fluid fluid) {
         tank.setAcceptedFluids(Fluids.fluidPredicate(fluid));
     }
-
 }

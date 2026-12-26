@@ -9,9 +9,7 @@ import com.denfop.utils.Localization;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.resources.ResourceLocation;
 
-
 public class ScreenGasCombiner<T extends ContainerMenuGasCombiner> extends ScreenMain<ContainerMenuGasCombiner> {
-
     public final ContainerMenuGasCombiner container;
 
     public ScreenGasCombiner(ContainerMenuGasCombiner container1) {
@@ -36,11 +34,10 @@ public class ScreenGasCombiner<T extends ContainerMenuGasCombiner> extends Scree
                     @Override
                     public double getBar() {
                         return container.base.getProgress();
-                    }
-                })
+            }
+        })
         ));
     }
-
 
     protected void drawBackgroundAndTitle(PoseStack poseStack, float partialTicks, int mouseX, int mouseY) {
         this.bindTexture();
@@ -51,7 +48,7 @@ public class ScreenGasCombiner<T extends ContainerMenuGasCombiner> extends Scree
         super.drawGuiContainerBackgroundLayer(poseStack, f, x, y);
         bindTexture(getTexture());
 
-        int progress = (int) (32 * this.container.base.getProgress());
+        int progress = (int)(32 * this.container.base.getProgress());
         int xoffset = guiLeft;
         int yoffset = guiTop;
 
@@ -59,13 +56,11 @@ public class ScreenGasCombiner<T extends ContainerMenuGasCombiner> extends Scree
             drawTexturedModalRect(poseStack, xoffset + 88, yoffset + 40, 177, 41, progress, 19);
         }
         String name = Localization.translate(this.container.base.getName());
-        this.drawXCenteredString(poseStack, this.imageWidth / 2 + 15, 5, net.minecraft.network.chat.Component.nullToEmpty(name), 4210752, false);
-
+        this.drawXCenteredString(poseStack, this.imageWidth / 2 + 15, 5, net.minecraft.network.chat.Component.nullToEmpty(name),
+                4210752, false);
     }
-
 
     public ResourceLocation getTexture() {
         return new ResourceLocation(Constants.TEXTURES, "textures/gui/guimachine.png");
     }
-
 }

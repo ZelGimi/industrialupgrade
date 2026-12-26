@@ -20,10 +20,9 @@ public class PrimalSiliconCrystalHandlerRender implements BlockEntityRenderer<Bl
 
     @Override
     public void render(BlockEntityPrimalSiliconCrystalHandler tile, float partialTicks, PoseStack poseStack,
-                       MultiBufferSource bufferSource, int packedLight, int combinedOverlay) {
+            MultiBufferSource bufferSource, int packedLight, int combinedOverlay) {
         if (Minecraft.getInstance().hitResult instanceof BlockHitResult hitResult
                 && tile.getBlockPos().equals(hitResult.getBlockPos())) {
-
             poseStack.pushPose();
             poseStack.translate(0.5, 1.5, 0.5);
 
@@ -42,12 +41,12 @@ public class PrimalSiliconCrystalHandlerRender implements BlockEntityRenderer<Bl
         poseStack.scale(-0.025F, -0.025F, 0.025F);
         Matrix4f matrix4f = poseStack.last().pose();
         float f1 = Minecraft.getInstance().options.getBackgroundOpacity(0.25F);
-        int j = (int) (f1 * 255.0F) << 24;
+        int j = (int)(f1 * 255.0F) << 24;
         Font font = contex.getFont();
-        float f2 = (float) (-font.width(text) / 2);
-        font.drawInBatch(text, f2, (float) 0, 553648127, false, matrix4f, buffer, false, j, packedLight);
+        float f2 = (float)(-font.width(text) / 2);
+        font.drawInBatch(text, f2,(float) 0, 553648127, false, matrix4f, buffer, false, j, packedLight);
         if (true) {
-            font.drawInBatch(text, f2, (float) 0, -1, false, matrix4f, buffer, false, 0, packedLight);
+            font.drawInBatch(text, f2,(float) 0, -1, false, matrix4f, buffer, false, 0, packedLight);
         }
         poseStack.popPose();
     }

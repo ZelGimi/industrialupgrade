@@ -15,13 +15,11 @@ import java.util.Iterator;
 import java.util.List;
 
 public class ScreenSteamQuarry<T extends ContainerMenuSteamQuarry> extends ScreenMain<ContainerMenuSteamQuarry> {
-
     public final ContainerMenuSteamQuarry container;
 
     public ScreenSteamQuarry(ContainerMenuSteamQuarry container1) {
         super(container1, EnumTypeStyle.STEAM);
         this.container = container1;
-
 
         this.addComponent(new ScreenWidget(this, 7, 64, EnumTypeComponent.STEAM_FLUID,
                 new WidgetDefault<>(this.container.base.steam)
@@ -31,19 +29,16 @@ public class ScreenSteamQuarry<T extends ContainerMenuSteamQuarry> extends Scree
     protected void drawForegroundLayer(PoseStack poseStack, int par1, int par2) {
         super.drawForegroundLayer(poseStack, par1, par2);
         handleUpgradeTooltip(par1, par2);
-
     }
 
     protected void drawGuiContainerBackgroundLayer(PoseStack poseStack, float f, int x, int y) {
         super.drawGuiContainerBackgroundLayer(poseStack, f, x, y);
         bindTexture(new ResourceLocation("industrialupgrade", "textures/gui/infobutton.png"));
         this.drawTexturedRect(poseStack, 3.0D, 3.0D, 10.0D, 10.0D, 0.0D, 0.0D);
-
-
     }
 
     private void handleUpgradeTooltip(int mouseX, int mouseY) {
-        if (mouseX >= 3 && mouseX <= 13 && mouseY >= 3 && mouseY <= 13) {
+        if (mouseX >= 3 && mouseX < 13 && mouseY >= 3 && mouseY < 13) {
             List<String> text = new ArrayList<>();
             text.add(Localization.translate("steam_machine.info"));
             List<String> compatibleUpgrades = new ArrayList<>();
@@ -64,5 +59,4 @@ public class ScreenSteamQuarry<T extends ContainerMenuSteamQuarry> extends Scree
     public ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guisteam_machine.png");
     }
-
 }

@@ -11,7 +11,6 @@ import com.denfop.network.packet.CustomPacketBuffer;
 import net.minecraft.nbt.CompoundTag;
 
 public class OxygenFactory extends Building implements IOxygenFactory {
-
     private final EnumTypeOxygenFactory type;
     private byte people;
 
@@ -127,10 +126,8 @@ public class OxygenFactory extends Building implements IOxygenFactory {
     @Override
     public CompoundTag writeTag(final CompoundTag tag) {
         super.writeTag(tag);
-        tag.putByte("id", (byte) this.type.ordinal());
+        tag.putByte("id",(byte) this.type.ordinal());
         tag.putByte("people", this.people);
         return tag;
     }
-
-
 }

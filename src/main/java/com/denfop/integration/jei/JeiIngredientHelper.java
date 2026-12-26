@@ -9,13 +9,11 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-
 public final class JeiIngredientHelper {
-
     private JeiIngredientHelper() {
     }
 
-    public static <T> T attachInputVariants(final T recipe, final BaseMachineRecipe container) {
+    public static<T> T attachInputVariants(final T recipe, final BaseMachineRecipe container) {
         if (recipe instanceof IJeiVariantRecipe variantRecipe) {
             variantRecipe.setInputVariants(collectInputVariants(container));
         }
@@ -123,5 +121,4 @@ public final class JeiIngredientHelper {
         }
         return result;
     }
-
 }

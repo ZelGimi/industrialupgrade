@@ -1,7 +1,6 @@
 package com.denfop.api.space.colonies.enums;
 
 public enum EnumProtectionLevel {
-
     LOW(50, 0, 5, 0),
     MEDIUM(100, 5, 8, 7),
     HIGH(200, 12, 15, 15),

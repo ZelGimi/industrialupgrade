@@ -10,8 +10,6 @@ import net.minecraft.world.item.ItemStack;
 import java.util.*;
 
 public class InventoryOutput extends Inventory {
-
-
     public InventoryOutput(CustomWorldContainer base1, int count) {
         super(base1, TypeItemSlot.OUTPUT, count);
     }
@@ -36,7 +34,8 @@ public class InventoryOutput extends Inventory {
         Set<Item> seen = new HashSet<>();
 
         for (ItemStack stack : stacks) {
-            if (stack == null || stack.isEmpty()) continue;
+            if (stack == null || stack.isEmpty())
+                continue;
 
             Item item = stack.getItem();
             if (seen.contains(item)) {
@@ -88,7 +87,6 @@ public class InventoryOutput extends Inventory {
                             }
                         }
                     }
-
                 }
             }
         }
@@ -103,10 +101,8 @@ public class InventoryOutput extends Inventory {
     }
 
     public boolean add(List<ItemStack> stacks, int size) {
-
         if (stacks != null && !stacks.isEmpty()) {
             for (ItemStack stack : stacks) {
-
                 int minSlot = this.size();
                 for (int i = 0; i < this.size(); i++) {
                     if (this.get(i).isEmpty()) {
@@ -143,10 +139,8 @@ public class InventoryOutput extends Inventory {
     }
 
     public boolean add(List<ItemStack> stacks, boolean simulate) {
-
         if (stacks != null && !stacks.isEmpty()) {
             for (ItemStack stack : stacks) {
-
                 int minSlot = this.size();
                 for (int i = 0; i < this.size(); i++) {
                     if (this.get(i).isEmpty()) {
@@ -164,7 +158,6 @@ public class InventoryOutput extends Inventory {
                                     if (NbtUtils.compareNbt(stack.getTag(), this.get(i).getTag(), true)) {
                                         if (!simulate) {
                                             this.get(i).grow(stack.getCount());
-
                                         }
                                         return true;
                                     }
@@ -176,7 +169,6 @@ public class InventoryOutput extends Inventory {
                 if (minSlot != this.size()) {
                     if (!simulate) {
                         this.set(minSlot, stack.copy());
-
                     }
                     return true;
                 }
@@ -220,7 +212,6 @@ public class InventoryOutput extends Inventory {
                                     if (ModUtils.checkNbtEquality(stack.getTag(), this.get(i).getTag())) {
                                         if (!simulate) {
                                             this.get(i).grow(stack.getCount());
-
                                         }
                                         col++;
                                         linkedList.add(i);
@@ -234,7 +225,6 @@ public class InventoryOutput extends Inventory {
                 if (minSlot != this.size()) {
                     if (!simulate) {
                         this.set(minSlot, stack.copy());
-
                     }
                     col++;
                     linkedList.add(minSlot);

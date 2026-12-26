@@ -1,0 +1,20 @@
+{
+  "type": "industrialupgrade:compressor",
+  "inputs": [
+    {
+      "type": "tag",
+      "amount": 9,
+      "id": "forge:plates/redbrass",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "forge:doubleplate/redbrass",
+      "toFluidRecipe": false
+    }
+  ]
+}

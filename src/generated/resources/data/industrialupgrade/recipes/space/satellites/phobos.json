@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:satellite_add",
+  "angle": 0,
+  "colonies": true,
+  "distance": 0.15,
+  "level": "first",
+  "name": "phobos",
+  "oxygen": false,
+  "planet": "mars",
+  "pressure": false,
+  "rotation": 7.1,
+  "size": 0.025,
+  "system": "solarsystem",
+  "temperature": -65,
+  "texture": "industrialupgrade:textures/planet/phobos.png",
+  "time": 0.8,
+  "type_body": "neutral"
+}

@@ -5,7 +5,6 @@ import com.denfop.containermenu.slot.SlotInvSlot;
 import net.minecraft.world.entity.player.Player;
 
 public class ContainerMenuLaserPolisher extends ContainerMenuFullInv<BlockEntityLaserPolisher> {
-
     public ContainerMenuLaserPolisher(final Player player, final BlockEntityLaserPolisher base) {
         super(player, base);
         this.addSlotToContainer(new SlotInvSlot(base.inputSlotA, 0, 50, 35));
@@ -26,5 +25,4 @@ public class ContainerMenuLaserPolisher extends ContainerMenuFullInv<BlockEntity
             addSlotToContainer(new SlotInvSlot(base.upgradeSlot, i, 152, 8 + i * 18));
         }
     }
-
 }

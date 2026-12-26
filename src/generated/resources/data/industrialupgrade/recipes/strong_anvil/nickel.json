@@ -1,0 +1,20 @@
+{
+  "type": "industrialupgrade:strong_anvil",
+  "inputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "forge:raw_materials/nickel",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 2,
+      "id": "industrialupgrade:crushed/nickel",
+      "toFluidRecipe": false
+    }
+  ]
+}

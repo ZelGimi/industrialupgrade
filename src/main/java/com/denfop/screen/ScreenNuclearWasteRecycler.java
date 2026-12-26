@@ -8,7 +8,6 @@ import com.denfop.containermenu.ContainerMenuNuclearWasteRecycler;
 import net.minecraft.resources.ResourceLocation;
 
 public class ScreenNuclearWasteRecycler<T extends ContainerMenuNuclearWasteRecycler> extends ScreenMain<ContainerMenuNuclearWasteRecycler> {
-
     public ScreenNuclearWasteRecycler(ContainerMenuNuclearWasteRecycler guiContainer) {
         super(guiContainer);
         this.addComponent(new ScreenWidget(this, 130, 55, EnumTypeComponent.ENERGY,
@@ -26,6 +25,4 @@ public class ScreenNuclearWasteRecycler<T extends ContainerMenuNuclearWasteRecyc
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine.png");
     }
-
-
 }

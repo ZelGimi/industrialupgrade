@@ -1,0 +1,23 @@
+{
+  "type": "small",
+  "colors": [],
+  "deposit_meta": 4,
+  "enabled": true,
+  "heavy_ore": {
+    "id": "industrialupgrade:heavyore/pyrite",
+    "meta": 4
+  },
+  "inputs": [
+    {
+      "chance": 80,
+      "id": "minecraft:iron_ore",
+      "meta": 0
+    },
+    {
+      "chance": 20,
+      "id": "industrialupgrade:baseore/cobalt",
+      "meta": 4
+    }
+  ],
+  "meta": 4
+}

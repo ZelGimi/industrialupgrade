@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.Recipes;
@@ -35,11 +34,12 @@ import java.util.EnumSet;
 import java.util.Set;
 
 public class BlockEntityWitherMaker extends BlockEntityBaseWitherMaker implements IHasRecipe {
-
-    public static SoundEvent[] soundEvents = new SoundEvent[]{EnumSound.WitherIdle1.getSoundEvent(), EnumSound.WitherHurt3.getSoundEvent()};
+    public static SoundEvent[] soundEvents = new SoundEvent[]{EnumSound.WitherIdle1.getSoundEvent(), EnumSound.WitherHurt3
+                .getSoundEvent()};
 
     public BlockEntityWitherMaker(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismInt("wither_manufacturer_energy_per_tick", 1), ModConfig.mechanismInt("wither_manufacturer_operation_length", 1500), 1, BlockBaseMachine1Entity.gen_wither, pos, state);
+        super(ModConfig.mechanismInt("wither_manufacturer_energy_per_tick", 1), ModConfig.mechanismInt("wither_manufacturer_operation_length",
+                1500), 1, BlockBaseMachine1Entity.gen_wither, pos, state);
         this.inputSlotA = new InventoryRecipes(this, "wither", this);
         Recipes.recipes.addInitRecipes(this);
         this.componentProcess.setInvSlotRecipes(inputSlotA);
@@ -56,7 +56,6 @@ public class BlockEntityWitherMaker extends BlockEntityBaseWitherMaker implement
                         output
                 )
         ));
-
     }
 
     @Override
@@ -85,10 +84,7 @@ public class BlockEntityWitherMaker extends BlockEntityBaseWitherMaker implement
                     1F,
                     1
             );
-
         } else {
-
-
             setType(valuesAudio[soundEvent % valuesAudio.length]);
             if (getSound() == null) {
                 return;
@@ -100,11 +96,12 @@ public class BlockEntityWitherMaker extends BlockEntityBaseWitherMaker implement
                 this.getWorld().playSound(null, this.getBlockPos(), getSound(), SoundSource.BLOCKS, 1F, 1);
             } else if (soundEvent == 1) {
                 new PacketStopSound(getWorld(), this.getBlockPos());
-                this.getWorld().playSound(null, this.getBlockPos(), EnumSound.InterruptOne.getSoundEvent(), SoundSource.BLOCKS, 1F, 1);
+                this.getWorld().playSound(null, this.getBlockPos(), EnumSound.InterruptOne.getSoundEvent(),
+                        SoundSource.BLOCKS, 1F, 1);
             } else {
                 new PacketStopSound(getWorld(), this.getBlockPos());
-                this.getWorld().playSound(null, this.getBlockPos(), EnumSound.WitherDeath1.getSoundEvent(), SoundSource.BLOCKS, 1F, 1);
-
+                this.getWorld().playSound(null, this.getBlockPos(), EnumSound.WitherDeath1.getSoundEvent(),
+                        SoundSource.BLOCKS, 1F, 1);
             }
         }
     }
@@ -124,12 +121,11 @@ public class BlockEntityWitherMaker extends BlockEntityBaseWitherMaker implement
                 input.getInput(new ItemStack(Blocks.SOUL_SAND), 1),
                 new ItemStack(Items.NETHER_STAR, 1)
         );
-
     }
 
-
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player entityPlayer, ContainerMenuBase<? extends CustomWorldContainer> isAdmin) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player entityPlayer,
+            ContainerMenuBase<? extends CustomWorldContainer> isAdmin) {
         return new ScreenWitherMaker((ContainerMenuBaseWitherMaker) isAdmin);
     }
 
@@ -137,7 +133,6 @@ public class BlockEntityWitherMaker extends BlockEntityBaseWitherMaker implement
         return new ContainerMenuBaseWitherMaker(
                 entityPlayer, this);
     }
-
 
     public Set<EnumBlockEntityUpgrade> getUpgradableProperties() {
         return EnumSet.of(EnumBlockEntityUpgrade.Processing, EnumBlockEntityUpgrade.Transformer,
@@ -147,7 +142,6 @@ public class BlockEntityWitherMaker extends BlockEntityBaseWitherMaker implement
 
     @Override
     public void onUpdate() {
-
     }
 
     @Override
@@ -159,5 +153,4 @@ public class BlockEntityWitherMaker extends BlockEntityBaseWitherMaker implement
     public void setRecipeOutput(final MachineRecipe output) {
         this.output = output;
     }
-
 }

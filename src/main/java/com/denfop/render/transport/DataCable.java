@@ -1,11 +1,9 @@
 package com.denfop.render.transport;
 
-
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.world.item.ItemStack;
 
 public class DataCable {
-
     private BakedModel bakedModel;
     private byte connect;
     private ItemStack itemStack;
@@ -39,6 +37,4 @@ public class DataCable {
     public void setItemStack(final ItemStack itemStack) {
         this.itemStack = itemStack;
     }
-
-
 }

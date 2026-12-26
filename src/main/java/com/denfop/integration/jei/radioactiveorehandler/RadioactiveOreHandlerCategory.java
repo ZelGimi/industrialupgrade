@@ -36,7 +36,6 @@ import java.util.Collections;
 import java.util.List;
 
 public class RadioactiveOreHandlerCategory extends ScreenMain implements IRecipeCategory<RadioactiveOreHandlerHandler> {
-
     private final IDrawableStatic bg;
     private final ContainerMenuLaserPolisher container1;
     private final ScreenWidget progress_bar;
@@ -47,7 +46,8 @@ public class RadioactiveOreHandlerCategory extends ScreenMain implements IRecipe
     public RadioactiveOreHandlerCategory(
             IGuiHelper guiHelper, JeiInform jeiInform
     ) {
-        super(((BlockEntityLaserPolisher) BlockBaseMachine3Entity.laser_polisher.getDummyTe()).getGuiContainer1(Minecraft.getInstance().player));
+        super(((BlockEntityLaserPolisher) BlockBaseMachine3Entity.laser_polisher.getDummyTe()).getGuiContainer1(Minecraft
+                .getInstance().player));
         bg = guiHelper.createDrawable(new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine" +
                         ".png"), 3, 3, 140,
                 77
@@ -77,7 +77,6 @@ public class RadioactiveOreHandlerCategory extends ScreenMain implements IRecipe
         return Localization.translate(JEICompat.getBlockStack(BlockBaseMachine3Entity.radioactive_handler_ore).getDescriptionId());
     }
 
-
     @Nonnull
     @Override
     public IDrawable getBackground() {
@@ -85,7 +84,8 @@ public class RadioactiveOreHandlerCategory extends ScreenMain implements IRecipe
     }
 
     @Override
-    public void draw(RadioactiveOreHandlerHandler recipe, IRecipeSlotsView recipeSlotsView, PoseStack stack, double mouseX, double mouseY) {
+    public void draw(RadioactiveOreHandlerHandler recipe, IRecipeSlotsView recipeSlotsView, PoseStack stack,
+            double mouseX, double mouseY) {
         progress++;
         if (this.energy < 100) {
             energy++;
@@ -104,7 +104,6 @@ public class RadioactiveOreHandlerCategory extends ScreenMain implements IRecipe
         int chance = recipe.chance;
 
         drawSplitString(stack, "" + chance + "%", x, y, 160 - x, 4210752);
-
     }
 
     @Override
@@ -113,20 +112,18 @@ public class RadioactiveOreHandlerCategory extends ScreenMain implements IRecipe
         final List<ItemStack> inputs = Collections.singletonList(recipe.getInput());
         int i = 0;
         for (; i < 1; i++) {
-            builder.addSlot(RecipeIngredientRole.INPUT, slots1.get(i).getJeiX(), slots1.get(i).getJeiY()).addItemStacks(JeiIngredientHelper.getInputVariants(recipe, i, inputs.get(i)));
-
+            builder.addSlot(RecipeIngredientRole.INPUT, slots1.get(i).getJeiX(), slots1.get(i).getJeiY()).addItemStacks(JeiIngredientHelper
+                    .getInputVariants(recipe, i, inputs.get(i)));
         }
 
         final SlotInvSlot outputSlot = container1.findClassSlot(InventoryOutput.class);
-        builder.addSlot(RecipeIngredientRole.OUTPUT, outputSlot.getJeiX(), outputSlot.getJeiY() + 20).addItemStack(recipe.getInput1());
+        builder.addSlot(RecipeIngredientRole.OUTPUT, outputSlot.getJeiX(), outputSlot.getJeiY() + 20).addItemStack(recipe
+                .getInput1());
 
         builder.addSlot(RecipeIngredientRole.OUTPUT, outputSlot.getJeiX(), outputSlot.getJeiY()).addItemStack(recipe.getOutput());
     }
 
-
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine.png");
     }
-
-
 }

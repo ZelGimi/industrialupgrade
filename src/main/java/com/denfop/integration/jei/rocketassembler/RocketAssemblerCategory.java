@@ -37,7 +37,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class RocketAssemblerCategory extends ScreenMain implements IRecipeCategory<RocketAssemblerHandler> {
-
     private final IDrawableStatic bg;
     private final ContainerMenuRocketAssembler container1;
     private final ScreenWidget progress_bar;
@@ -49,7 +48,8 @@ public class RocketAssemblerCategory extends ScreenMain implements IRecipeCatego
     public RocketAssemblerCategory(
             IGuiHelper guiHelper, JeiInform jeiInform
     ) {
-        super(((BlockEntityRocketAssembler) BlockBaseMachine3Entity.rocket_assembler.getDummyTe()).getGuiContainer(Minecraft.getInstance().player));
+        super(((BlockEntityRocketAssembler) BlockBaseMachine3Entity.rocket_assembler.getDummyTe()).getGuiContainer(Minecraft
+                .getInstance().player));
         this.jeiInform = jeiInform;
         this.title = net.minecraft.network.chat.Component.literal(getTitles());
         bg = guiHelper.createDrawable(new ResourceLocation(Constants.MOD_ID, "textures/gui/common3" +
@@ -72,13 +72,11 @@ public class RocketAssemblerCategory extends ScreenMain implements IRecipeCatego
         this.componentList.add(progress_bar);
     }
 
-
     @Nonnull
     @Override
     public String getTitles() {
         return Localization.translate(JEICompat.getBlockStack(BlockBaseMachine3Entity.rocket_assembler).getDescriptionId());
     }
-
 
     @Nonnull
     @Override
@@ -87,7 +85,8 @@ public class RocketAssemblerCategory extends ScreenMain implements IRecipeCatego
     }
 
     @Override
-    public void draw(RocketAssemblerHandler recipe, IRecipeSlotsView recipeSlotsView, PoseStack stack, double mouseX, double mouseY) {
+    public void draw(RocketAssemblerHandler recipe, IRecipeSlotsView recipeSlotsView, PoseStack stack, double mouseX,
+            double mouseY) {
         progress++;
         if (this.energy < 100) {
             energy++;
@@ -116,14 +115,12 @@ public class RocketAssemblerCategory extends ScreenMain implements IRecipeCatego
         final List<ItemStack> inputs = recipe.getInput();
         int i = 0;
         for (; i < inputs.size(); i++) {
-            builder.addSlot(RecipeIngredientRole.INPUT, list.get(i).getJeiX(), list.get(i).getJeiY()).addItemStacks(JeiIngredientHelper.getInputVariants(recipe, i, inputs.get(i)));
-
-
+            builder.addSlot(RecipeIngredientRole.INPUT, list.get(i).getJeiX(), list.get(i).getJeiY()).addItemStacks(JeiIngredientHelper
+                    .getInputVariants(recipe, i, inputs.get(i)));
         }
 
         final SlotInvSlot outputSlot = container1.findClassSlot(InventoryOutput.class);
         builder.addSlot(RecipeIngredientRole.OUTPUT, outputSlot.getJeiX(), outputSlot.getJeiY()).addItemStack(recipe.output);
-
     }
 
     @Override
@@ -134,6 +131,4 @@ public class RocketAssemblerCategory extends ScreenMain implements IRecipeCatego
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/common3.png");
     }
-
-
 }

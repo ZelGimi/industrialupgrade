@@ -6,7 +6,6 @@ import net.minecraft.world.entity.player.Player;
 
 public class ContainerMenuPrimalProgrammingTable
         extends ContainerMenuFullInv<BlockEntityPrimalProgrammingTable> {
-
     public ContainerMenuPrimalProgrammingTable(Player entityPlayer, BlockEntityPrimalProgrammingTable tileEntity1) {
         this(entityPlayer, tileEntity1, 166, 152, 8);
     }
@@ -25,8 +24,5 @@ public class ContainerMenuPrimalProgrammingTable
         if ((tileEntity1).outputSlot != null) {
             addSlotToContainer(new SlotInvSlot((tileEntity1).outputSlot, 0, 135, 26));
         }
-
     }
-
-
 }

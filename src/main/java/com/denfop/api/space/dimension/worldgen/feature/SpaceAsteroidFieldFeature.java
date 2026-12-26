@@ -24,7 +24,6 @@ import java.util.Comparator;
 import java.util.List;
 
 public class SpaceAsteroidFieldFeature extends Feature<SpaceAsteroidFieldFeatureConfig> {
-
     public SpaceAsteroidFieldFeature(final Codec<SpaceAsteroidFieldFeatureConfig> codec) {
         super(codec);
     }
@@ -76,7 +75,8 @@ public class SpaceAsteroidFieldFeature extends Feature<SpaceAsteroidFieldFeature
         final List<VoidPocket> pockets = createPockets(random, type, baseRadius);
         final List<ImpactCrater> craters = createCraters(random, type, baseRadius);
         final List<OreDeposit> deposits = createDeposits(profile.body().name(), random, type, baseRadius, shellThickness);
-        final List<AsteroidDescriptor> fragments = createFragments(profile, random, sizeClass, type, centerX, centerY, centerZ, baseRadius, yaw, pitch, shellThickness);
+        final List<AsteroidDescriptor> fragments = createFragments(profile, random, sizeClass, type, centerX,
+                centerY, centerZ, baseRadius, yaw, pitch, shellThickness);
 
         return new AsteroidDescriptor(
                 centerX,
@@ -100,7 +100,8 @@ public class SpaceAsteroidFieldFeature extends Feature<SpaceAsteroidFieldFeature
         );
     }
 
-    private static List<VoidPocket> createPockets(final RandomSource random, final AsteroidMaterialType type, final double baseRadius) {
+    private static List<VoidPocket> createPockets(final RandomSource random, final AsteroidMaterialType type,
+            final double baseRadius) {
         final List<VoidPocket> pockets = new ArrayList<>();
         int count = switch (type) {
             case POROUS -> 4 + random.nextInt(4);
@@ -122,7 +123,8 @@ public class SpaceAsteroidFieldFeature extends Feature<SpaceAsteroidFieldFeature
         return pockets;
     }
 
-    private static List<ImpactCrater> createCraters(final RandomSource random, final AsteroidMaterialType type, final double baseRadius) {
+    private static List<ImpactCrater> createCraters(final RandomSource random, final AsteroidMaterialType type,
+            final double baseRadius) {
         final List<ImpactCrater> craters = new ArrayList<>();
         final int count = switch (type) {
             case HOLLOW, POROUS -> 2 + random.nextInt(4);
@@ -174,16 +176,19 @@ public class SpaceAsteroidFieldFeature extends Feature<SpaceAsteroidFieldFeature
                 continue;
             }
 
-            final double depth = definition.minDepth() + random.nextDouble() * Math.max(0.01D, definition.maxDepth() - definition.minDepth());
+            final double depth = definition.minDepth() + random.nextDouble() * Math.max(0.01D, definition.maxDepth()
+                    - definition.minDepth());
             final Vec3 anchor = randomUnit(random).scale(baseRadius * depth);
-            final double size = definition.minVeinSize() + random.nextDouble() * Math.max(1.0D, definition.maxVeinSize() - definition.minVeinSize());
+            final double size = definition.minVeinSize() + random.nextDouble() * Math.max(1.0D, definition.maxVeinSize()
+                    - definition.minVeinSize());
             final Vec3 end = definition.shape() == DepositShape.VEIN
                     ? anchor.add(randomUnit(random).scale(size * randomRange(random, 1.2D, 2.2D)))
                     : anchor;
             final double shellMin = Math.max(0.0D, baseRadius - shellThickness - size * 0.5D);
             final double shellMax = Math.max(shellMin + 1.0D, baseRadius - shellThickness * 0.2D);
 
-            deposits.add(new OreDeposit(definition.state(), definition.shape(), anchor, end, size, shellMin, shellMax));
+            deposits.add(new OreDeposit(definition.state(), definition.shape(), anchor, end, size, shellMin,
+                    shellMax));
         }
         return deposits;
     }
@@ -211,7 +216,8 @@ public class SpaceAsteroidFieldFeature extends Feature<SpaceAsteroidFieldFeature
             final double scale = randomRange(random, 0.20D, 0.42D);
             final double radius = Math.max(2.4D, baseRadius * scale);
             final Vec3 offset = randomUnit(random).scale(baseRadius * randomRange(random, 1.4D, 2.4D));
-            final AsteroidMaterialType type = random.nextFloat() < 0.65F ? parentType : pickType(profile, random, SizeClass.SMALL);
+            final AsteroidMaterialType type = random.nextFloat() < 0.65F ? parentType : pickType(profile, random,
+                    SizeClass.SMALL);
             fragments.add(new AsteroidDescriptor(
                     centerX + offset.x,
                     centerY + offset.y,
@@ -236,7 +242,8 @@ public class SpaceAsteroidFieldFeature extends Feature<SpaceAsteroidFieldFeature
         return fragments;
     }
 
-    private static AsteroidMaterialType pickType(final SpaceDimensionProfile profile, final RandomSource random, final SizeClass sizeClass) {
+    private static AsteroidMaterialType pickType(final SpaceDimensionProfile profile, final RandomSource random,
+            final SizeClass sizeClass) {
         int rocky = 28;
         int metallic = 14;
         int mixed = 20;
@@ -248,13 +255,20 @@ public class SpaceAsteroidFieldFeature extends Feature<SpaceAsteroidFieldFeature
 
         final int total = rocky + metallic + mixed + porous + rich + hollow + icy + special;
         int pick = random.nextInt(total);
-        if ((pick -= rocky) < 0) return AsteroidMaterialType.ROCKY;
-        if ((pick -= metallic) < 0) return AsteroidMaterialType.METALLIC;
-        if ((pick -= mixed) < 0) return AsteroidMaterialType.MIXED;
-        if ((pick -= porous) < 0) return AsteroidMaterialType.POROUS;
-        if ((pick -= rich) < 0) return AsteroidMaterialType.ORE_RICH;
-        if ((pick -= hollow) < 0) return AsteroidMaterialType.HOLLOW;
-        if ((pick -= icy) < 0) return AsteroidMaterialType.ICY;
+        if ((pick -= rocky) < 0)
+            return AsteroidMaterialType.ROCKY;
+        if ((pick -= metallic) < 0)
+            return AsteroidMaterialType.METALLIC;
+        if ((pick -= mixed) < 0)
+            return AsteroidMaterialType.MIXED;
+        if ((pick -= porous) < 0)
+            return AsteroidMaterialType.POROUS;
+        if ((pick -= rich) < 0)
+            return AsteroidMaterialType.ORE_RICH;
+        if ((pick -= hollow) < 0)
+            return AsteroidMaterialType.HOLLOW;
+        if ((pick -= icy) < 0)
+            return AsteroidMaterialType.ICY;
         return AsteroidMaterialType.SPECIAL;
     }
 
@@ -278,19 +292,26 @@ public class SpaceAsteroidFieldFeature extends Feature<SpaceAsteroidFieldFeature
     private static AsteroidPalette selectPalette(final SpaceDimensionProfile profile, final AsteroidMaterialType type) {
         return switch (type) {
             case ROCKY ->
-                    new AsteroidPalette(profile.topBlock(), profile.subsurfaceBlock(), profile.defaultBlock(), profile.rimBlock());
+                    new AsteroidPalette(profile.topBlock(), profile.subsurfaceBlock(), profile.defaultBlock(),
+                    profile.rimBlock());
             case METALLIC ->
-                    new AsteroidPalette(profile.rimBlock(), profile.cobbleBlock(), Blocks.PACKED_ICE.defaultBlockState(), profile.defaultBlock());
+                    new AsteroidPalette(profile.rimBlock(), profile.cobbleBlock(), Blocks.PACKED_ICE.defaultBlockState(),
+                    profile.defaultBlock());
             case MIXED ->
-                    new AsteroidPalette(profile.topBlock(), profile.defaultBlock(), profile.subsurfaceBlock(), profile.rimBlock());
+                    new AsteroidPalette(profile.topBlock(), profile.defaultBlock(), profile.subsurfaceBlock(),
+                    profile.rimBlock());
             case POROUS ->
-                    new AsteroidPalette(profile.cobbleBlock(), profile.topBlock(), profile.defaultBlock(), profile.rimBlock());
+                    new AsteroidPalette(profile.cobbleBlock(), profile.topBlock(), profile.defaultBlock(),
+                    profile.rimBlock());
             case ORE_RICH ->
-                    new AsteroidPalette(profile.topBlock(), profile.subsurfaceBlock(), profile.rimBlock(), profile.defaultBlock());
+                    new AsteroidPalette(profile.topBlock(), profile.subsurfaceBlock(), profile.rimBlock(),
+                    profile.defaultBlock());
             case HOLLOW ->
-                    new AsteroidPalette(profile.topBlock(), profile.defaultBlock(), profile.subsurfaceBlock(), profile.cobbleBlock());
+                    new AsteroidPalette(profile.topBlock(), profile.defaultBlock(), profile.subsurfaceBlock(),
+                    profile.cobbleBlock());
             case ICY ->
-                    new AsteroidPalette(Blocks.PACKED_ICE.defaultBlockState(), Blocks.BLUE_ICE.defaultBlockState(), profile.topBlock(), Blocks.SNOW_BLOCK.defaultBlockState());
+                    new AsteroidPalette(Blocks.PACKED_ICE.defaultBlockState(), Blocks.BLUE_ICE.defaultBlockState(),
+                    profile.topBlock(), Blocks.SNOW_BLOCK.defaultBlockState());
             case SPECIAL ->
                     new AsteroidPalette(profile.topBlock(), profile.topBlock(), profile.cobbleBlock(), profile.cobbleBlock());
         };
@@ -346,8 +367,10 @@ public class SpaceAsteroidFieldFeature extends Feature<SpaceAsteroidFieldFeature
         return placedAny;
     }
 
-    private static LocalSample sampleAsteroid(final AsteroidDescriptor asteroid, final double worldX, final double worldY, final double worldZ) {
-        final Vec3 rotated = rotate(worldX - asteroid.centerX(), worldY - asteroid.centerY(), worldZ - asteroid.centerZ(), asteroid.yaw(), asteroid.pitch());
+    private static LocalSample sampleAsteroid(final AsteroidDescriptor asteroid, final double worldX, final double worldY,
+            final double worldZ) {
+        final Vec3 rotated = rotate(worldX - asteroid.centerX(), worldY - asteroid.centerY(), worldZ - asteroid.centerZ(),
+                asteroid.yaw(), asteroid.pitch());
         final double nx = rotated.x / asteroid.radiusX();
         final double ny = rotated.y / asteroid.radiusY();
         final double nz = rotated.z / asteroid.radiusZ();
@@ -355,9 +378,9 @@ public class SpaceAsteroidFieldFeature extends Feature<SpaceAsteroidFieldFeature
         final double base = nx * nx + ny * ny + nz * nz;
         final double rough = (
                 Math.sin((rotated.x * 0.19D) + asteroid.yaw() * 2.4D)
-                        + Math.sin((rotated.y * 0.24D) - asteroid.pitch() * 2.1D)
-                        + Math.sin((rotated.z * 0.17D) + asteroid.yaw() * 1.7D)
-                        + Math.sin(((rotated.x + rotated.z) * 0.11D) - asteroid.pitch() * 1.9D)
+                + Math.sin((rotated.y * 0.24D) - asteroid.pitch() * 2.1D)
+                + Math.sin((rotated.z * 0.17D) + asteroid.yaw() * 1.7D)
+                + Math.sin(((rotated.x + rotated.z) * 0.11D) - asteroid.pitch() * 1.9D)
         ) * 0.25D * asteroid.roughness();
 
         final double density = base + rough;
@@ -408,7 +431,8 @@ public class SpaceAsteroidFieldFeature extends Feature<SpaceAsteroidFieldFeature
         return asteroid.palette().core();
     }
 
-    private static BlockState pickOreState(final AsteroidDescriptor asteroid, final LocalSample sample, final int x, final int y, final int z) {
+    private static BlockState pickOreState(final AsteroidDescriptor asteroid, final LocalSample sample, final int x,
+            final int y, final int z) {
         for (OreDeposit deposit : asteroid.deposits()) {
             switch (deposit.shape()) {
                 case CORE -> {
@@ -433,7 +457,8 @@ public class SpaceAsteroidFieldFeature extends Feature<SpaceAsteroidFieldFeature
                     }
                 }
                 case SCATTER -> {
-                    if (sample.rotated().distanceTo(deposit.anchor()) <= deposit.radius() && scatterPass(x, y, z, deposit.state().getBlock().hashCode())) {
+                    if (sample.rotated().distanceTo(deposit.anchor()) <= deposit.radius() && scatterPass(x,
+                            y, z, deposit.state().getBlock().hashCode())) {
                         return deposit.state();
                     }
                 }
@@ -549,8 +574,10 @@ public class SpaceAsteroidFieldFeature extends Feature<SpaceAsteroidFieldFeature
         for (int cellX = minCellX; cellX <= maxCellX; cellX++) {
             for (int cellZ = minCellZ; cellZ <= maxCellZ; cellZ++) {
                 for (int cellY = minCellY; cellY <= maxCellY; cellY++) {
-                    final AsteroidDescriptor asteroid = createAsteroid(profile, config, seed, cellX, cellY, cellZ, minY, maxY);
-                    if (asteroid != null && asteroid.intersectsChunk(minChunkX, maxChunkX, minChunkZ, maxChunkZ, minY, maxY)) {
+                    final AsteroidDescriptor asteroid = createAsteroid(profile, config, seed, cellX, cellY,
+                            cellZ, minY, maxY);
+                    if (asteroid != null && asteroid.intersectsChunk(minChunkX, maxChunkX, minChunkZ, maxChunkZ,
+                            minY, maxY)) {
                         asteroids.add(asteroid);
                     }
                 }
@@ -562,10 +589,12 @@ public class SpaceAsteroidFieldFeature extends Feature<SpaceAsteroidFieldFeature
         boolean placedAny = false;
         final BlockPos.MutableBlockPos mutablePos = new BlockPos.MutableBlockPos();
         for (AsteroidDescriptor asteroid : asteroids) {
-            placedAny |= placeAsteroidSlice(level, profile, asteroid, minChunkX, maxChunkX, minChunkZ, maxChunkZ, minY, maxY, mutablePos);
+            placedAny |= placeAsteroidSlice(level, profile, asteroid, minChunkX, maxChunkX, minChunkZ, maxChunkZ,
+                    minY, maxY, mutablePos);
             for (AsteroidDescriptor fragment : asteroid.fragments()) {
                 if (fragment.intersectsChunk(minChunkX, maxChunkX, minChunkZ, maxChunkZ, minY, maxY)) {
-                    placedAny |= placeAsteroidSlice(level, profile, fragment, minChunkX, maxChunkX, minChunkZ, maxChunkZ, minY, maxY, mutablePos);
+                    placedAny |= placeAsteroidSlice(level, profile, fragment, minChunkX, maxChunkX, minChunkZ,
+                            maxChunkZ, minY, maxY, mutablePos);
                 }
             }
         }
@@ -575,10 +604,10 @@ public class SpaceAsteroidFieldFeature extends Feature<SpaceAsteroidFieldFeature
 
     private enum SizeClass {
         SMALL(3.4D, 6.0D),
-        MEDIUM(6.5D, 10.5D),
-        LARGE(11.0D, 16.0D),
-        HUGE(17.0D, 24.0D),
-        MASSIVE(26.0D, 34.0D);
+                MEDIUM(6.5D, 10.5D),
+                LARGE(11.0D, 16.0D),
+                HUGE(17.0D, 24.0D),
+                MASSIVE(26.0D, 34.0D);
 
         private final double radiusMin;
         private final double radiusMax;
@@ -599,7 +628,7 @@ public class SpaceAsteroidFieldFeature extends Feature<SpaceAsteroidFieldFeature
     }
 
     private record OreDeposit(BlockState state, DepositShape shape, Vec3 anchor, Vec3 end, double radius,
-                              double shellMin, double shellMax) {
+            double shellMin, double shellMax) {
     }
 
     private record LocalSample(boolean solid, Vec3 rotated, double radial, double shellDepth) {
@@ -626,7 +655,8 @@ public class SpaceAsteroidFieldFeature extends Feature<SpaceAsteroidFieldFeature
             List<OreDeposit> deposits,
             List<AsteroidDescriptor> fragments
     ) {
-        private boolean intersectsChunk(final int minX, final int maxX, final int minZ, final int maxZ, final int minY, final int maxY) {
+        private boolean intersectsChunk(final int minX, final int maxX, final int minZ, final int maxZ, final int minY,
+                final int maxY) {
             return this.centerX + this.radiusX >= minX
                     && this.centerX - this.radiusX <= maxX
                     && this.centerY + this.radiusY >= minY

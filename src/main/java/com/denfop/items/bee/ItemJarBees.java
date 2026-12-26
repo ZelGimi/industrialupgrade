@@ -28,15 +28,14 @@ import org.jetbrains.annotations.Nullable;
 import java.util.List;
 import java.util.Locale;
 
-public class ItemJarBees<T extends Enum<T> & ISubEnum> extends ItemMain<T> implements IProperties {
+public class ItemJarBees<T extends Enum<T> & ISubEnum> extends ItemMain<T> {
     public ItemJarBees(T element) {
         super(new Item.Properties().tab(IUCore.BeesTab), element);
-        IUCore.proxy.addProperties(this);
     }
 
     public static Bee getBee(final ItemStack stack) {
         final CompoundTag nbt = ModUtils.nbt(stack);
-        Bee bee = BeeNetwork.instance.getBee(nbt.getInt("bee_id"));
+        Bee bee = BeeNetwork.instance == null ? null : BeeNetwork.instance.getBee(nbt.getInt("bee_id"));
         if (bee == null) {
             return null;
         }
@@ -58,12 +57,13 @@ public class ItemJarBees<T extends Enum<T> & ISubEnum> extends ItemMain<T> imple
             List<Component> tooltip,
             TooltipFlag flag
     ) {
-        tooltip.add(Component.translatable("iu.use_bee_analyzer").append(Component.translatable(IUItem.bee_analyzer.getItem().getDescriptionId())));
+        tooltip.add(Component.translatable("iu.use_bee_analyzer").append(Component.translatable(IUItem.bee_analyzer.getItem()
+                .getDescriptionId())));
         Bee bee = getBee(stack);
 
-
         if (bee != null) {
-            tooltip.add(Component.literal(Localization.translate("iu.bee_analyzer.main_crop") + " " + Localization.translate("crop." + bee
+            tooltip.add(Component.literal(Localization.translate("iu.bee_analyzer.main_crop") + " " + Localization.translate("crop."
+                    + bee
                     .getCropFlower()
                     .getName())));
             tooltip.add(Component.translatable("iu.bee_negative"));
@@ -79,9 +79,8 @@ public class ItemJarBees<T extends Enum<T> & ISubEnum> extends ItemMain<T> imple
         Genome genome = new Genome(stack);
         if (!genome.getGeneticTraitsMap().isEmpty()) {
             tooltip.add(Component.literal(Localization.translate("iu.genomes.info")));
-            genome.getGeneticTraitsMap().values().forEach(value -> tooltip.add(Component.literal(Localization.translate("iu.info.bee_genome_" + value.name().toLowerCase()))));
-
-
+            genome.getGeneticTraitsMap().values().forEach(value -> tooltip.add(Component.literal(Localization.translate("iu.info.bee_genome_"
+                    + value.name().toLowerCase()))));
         }
     }
 
@@ -90,6 +89,8 @@ public class ItemJarBees<T extends Enum<T> & ISubEnum> extends ItemMain<T> imple
         CompoundTag tag = stack.getTag();
         if (tag != null && tag.contains("bee_id")) {
             Bee crop = BeeNetwork.instance.getBee(tag.getInt("bee_id"));
+            if (crop == null)
+                return Component.translatable(super.getDescriptionId(stack));
             return Component.translatable(super.getDescriptionId(stack))
                     .append(": ")
                     .append(Component.translatable("bee_" + crop.getName()));
@@ -97,7 +98,6 @@ public class ItemJarBees<T extends Enum<T> & ISubEnum> extends ItemMain<T> imple
             return Component.translatable(super.getDescriptionId(stack));
         }
     }
-
 
     @Override
     public void fillItemCategory(CreativeModeTab tab, NonNullList<ItemStack> items) {
@@ -115,24 +115,12 @@ public class ItemJarBees<T extends Enum<T> & ISubEnum> extends ItemMain<T> imple
         ItemStack stack = getStackFromId(meta);
         CompoundTag nbt = ModUtils.nbt(stack);
         Bee bee = getBee(stack);
-        nbt.putInt("swarm", WorldBaseGen.random.nextInt(bee.getMaxSwarm() / 2) + 15);
+        if (bee == null)
+            return ItemStack.EMPTY;
+        nbt.putInt("swarm", Math.min(bee.getMaxSwarm(), WorldBaseGen.random.nextInt(Math.max(1, bee.getMaxSwarm() / 2))
+                + 15));
         return stack;
     }
-
-    @Override
-    public String[] properties() {
-        return new String[]{"mode"};
-    }
-
-
-    @OnlyIn(Dist.CLIENT)
-    @Override
-    public float getItemProperty(ItemStack itemStack, ClientLevel level, LivingEntity entity, int p174679, String property) {
-        final CompoundTag nbt = ModUtils.nbt(itemStack);
-
-        return nbt.getInt("bee_id");
-    }
-
 
     public enum Types implements ISubEnum {
         bees;

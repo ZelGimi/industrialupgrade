@@ -6,11 +6,9 @@ import com.denfop.componets.Energy;
 import net.minecraft.core.BlockPos;
 
 public interface IController extends IMainMultiBlock {
-
     Energy getEnergy();
 
     BlockPos getBlockAntennaPos();
 
     ComponentTimer getTimer();
-
 }

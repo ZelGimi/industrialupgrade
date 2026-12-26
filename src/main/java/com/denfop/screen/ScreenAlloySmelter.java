@@ -1,6 +1,5 @@
 package com.denfop.screen;
 
-
 import com.denfop.Constants;
 import com.denfop.api.widget.EnumTypeComponent;
 import com.denfop.api.widget.ScreenWidget;
@@ -16,7 +15,6 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
 public class ScreenAlloySmelter<T extends ContainerMenuDoubleElectricMachine> extends ScreenMain<ContainerMenuDoubleElectricMachine> {
-
     public final ContainerMenuDoubleElectricMachine container;
 
     public ScreenAlloySmelter(ContainerMenuDoubleElectricMachine container1) {
@@ -39,7 +37,8 @@ public class ScreenAlloySmelter<T extends ContainerMenuDoubleElectricMachine> ex
         this.addComponent(new ScreenWidget(this, 100, 58, EnumTypeComponent.HEAT,
                 new WidgetDefault<>(this.container.base.heat)
         ));
-        this.addComponent(new ScreenWidget(this, 58, 35, EnumTypeComponent.ENERGY, new WidgetDefault<>(this.container.base.energy)));
+        this.addComponent(new ScreenWidget(this, 58, 35, EnumTypeComponent.ENERGY, new WidgetDefault<>(this.container.base
+                .energy)));
 
         this.addComponent(new ScreenWidget(this, 80, 35, EnumTypeComponent.PROCESS,
                 new WidgetDefault<>(this.container.base.componentProgress)
@@ -49,18 +48,14 @@ public class ScreenAlloySmelter<T extends ContainerMenuDoubleElectricMachine> ex
     @Override
     protected void drawForegroundLayer(PoseStack poseStack, final int mouseX, final int mouseY) {
         super.drawForegroundLayer(poseStack, mouseX, mouseY);
-
     }
 
     protected void renderBg(PoseStack poseStack, float f, int x, int y) {
         super.renderBg(poseStack, f, x, y);
-
     }
 
     @Override
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine.png");
     }
-
-
 }

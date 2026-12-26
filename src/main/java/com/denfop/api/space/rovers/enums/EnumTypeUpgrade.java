@@ -31,5 +31,4 @@ public enum EnumTypeUpgrade {
     public String getUpgrade() {
         return upgrade;
     }
-
 }

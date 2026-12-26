@@ -1,0 +1,45 @@
+{
+  "type": "industrialupgrade:enchanter_books",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "minecraft:enchanted_book",
+      "nbt": {
+        "StoredEnchantments": [
+          {
+            "id": "minecraft:feather_falling",
+            "lvl": 2
+          }
+        ]
+      },
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 8,
+      "id": "minecraft:shulker_shell",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "minecraft:enchanted_book",
+      "nbt": {
+        "StoredEnchantments": [
+          {
+            "id": "minecraft:feather_falling",
+            "lvl": 3
+          }
+        ]
+      },
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "exp": 800
+  }
+}

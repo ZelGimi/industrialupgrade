@@ -9,7 +9,6 @@ import net.minecraft.world.item.ItemStack;
 import static com.denfop.register.InitMultiBlockSystem.PerWaterReactorMultiBlock;
 
 public class MultiBlockPerWaterReactor {
-
     public static void init() {
         PerWaterReactorMultiBlock.add(PerWaterReactorMultiBlock.getPos(), IFluidReactor.class,
                 new ItemStack(IUItem.water_reactors_component.getItem(11)),
@@ -77,8 +76,6 @@ public class MultiBlockPerWaterReactor {
                 Direction.EAST
         );
 
-
-        ///
         PerWaterReactorMultiBlock.add(PerWaterReactorMultiBlock.getPos().offset(2, 0, 1), IOutput.class,
                 new ItemStack(IUItem.water_reactors_component.getItem(23)),
                 Direction.WEST
@@ -177,7 +174,6 @@ public class MultiBlockPerWaterReactor {
                 Direction.SOUTH
         );
 
-
         PerWaterReactorMultiBlock.add(PerWaterReactorMultiBlock.getPos().offset(0, 0, 1), IChamber.class,
                 new ItemStack(IUItem.water_reactors_component.getItem(7)),
                 Direction.NORTH
@@ -243,7 +239,6 @@ public class MultiBlockPerWaterReactor {
                 new ItemStack(IUItem.water_reactors_component.getItem(7)),
                 Direction.NORTH
         );
-
 
         PerWaterReactorMultiBlock.add(PerWaterReactorMultiBlock.getPos().offset(0, 0, 2), IReactor.class,
                 new ItemStack(IUItem.water_reactors_component.getItem(39)),
@@ -313,5 +308,4 @@ public class MultiBlockPerWaterReactor {
             }
         }
     }
-
 }

@@ -3,6 +3,7 @@ package com.denfop.render.squeezer;
 import com.denfop.blockentity.mechanism.BlockEntitySqueezer;
 import com.denfop.render.RenderFluidBlock;
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.denfop.render.animation.PrimalMachineAnimation;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
@@ -20,7 +21,8 @@ public class TileEntityRenderSqueezer implements BlockEntityRenderer<BlockEntity
 
     @Override
     public void render(BlockEntitySqueezer tile, float partialTicks, PoseStack poseStack,
-                       MultiBufferSource bufferSource, int packedLight, int combinedOverlay) {
+            MultiBufferSource bufferSource, int packedLight, int combinedOverlay) {
+        PrimalMachineAnimation.renderParts(tile, partialTicks, poseStack, bufferSource, packedLight, combinedOverlay);
         ItemStack itemStack = tile.inputSlotA.get(0);
         ItemRenderer itemRenderer = contex.getItemRenderer();
         if (!itemStack.isEmpty()) {
@@ -39,7 +41,8 @@ public class TileEntityRenderSqueezer implements BlockEntityRenderer<BlockEntity
             }
             poseStack.mulPose(com.mojang.math.Vector3f.XP.rotationDegrees(90));
 
-            itemRenderer.renderStatic(itemStack, net.minecraft.client.renderer.block.model.ItemTransforms.TransformType.GROUND,
+            itemRenderer.renderStatic(itemStack, net.minecraft.client.renderer.block.model.ItemTransforms.TransformType
+                    .GROUND,
                     packedLight, combinedOverlay, poseStack, bufferSource, 0);
             poseStack.popPose();
         }
@@ -62,7 +65,8 @@ public class TileEntityRenderSqueezer implements BlockEntityRenderer<BlockEntity
             if (tile.facing == 3) {
                 poseStack.translate(0.6 + 0.08, 0.18, 0.07 + 0.12);
             }
-            RenderFluidBlock.renderFluid(fluidStack, bufferSource, tile.getLevel(), tile.getPos(), poseStack, scale, 0.82f);
+            RenderFluidBlock.renderFluid(fluidStack, bufferSource, tile.getLevel(), tile.getPos(), poseStack,
+                    scale, 0.82f);
             poseStack.popPose();
         }
     }

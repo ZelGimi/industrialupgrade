@@ -18,7 +18,6 @@ import java.util.Map;
 import java.util.UUID;
 
 public final class JetpackVisualController {
-
     private static final Map<UUID, JetpackAnimationData> STATES = new HashMap<>();
 
     private static final Vec3 WORLD_UP = new Vec3(0.0D, 1.0D, 0.0D);
@@ -97,7 +96,8 @@ public final class JetpackVisualController {
         data.inactiveTicks = desiredState == JetpackVisualState.IDLE ? data.inactiveTicks + 1 : 0;
 
         final float energyFactor = 0.55F + context.energyRatio * 0.45F;
-        final float flicker = 0.92F + 0.08F * Mth.sin((context.player.tickCount + context.partialTicks) * (8.0F + data.thrust * 3.0F));
+        final float flicker = 0.92F + 0.08F * Mth.sin((context.player.tickCount + context.partialTicks) * (8.0F
+                + data.thrust * 3.0F));
         final float descentPulse = 0.55F + 0.45F * (0.5F + 0.5F * Mth.sin((context.player.tickCount + context.partialTicks) * 1.6F));
 
         float targetThrust;

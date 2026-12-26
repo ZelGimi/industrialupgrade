@@ -14,7 +14,6 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
 public class ScreenElectrolyzer<T extends ContainerMenuElectrolyzer> extends ScreenMain<ContainerMenuElectrolyzer> {
-
     private static final ResourceLocation background;
 
     static {
@@ -77,7 +76,6 @@ public class ScreenElectrolyzer<T extends ContainerMenuElectrolyzer> extends Scr
         this.imageHeight = 200;
     }
 
-
     @Override
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine_main1.png");
@@ -86,8 +84,6 @@ public class ScreenElectrolyzer<T extends ContainerMenuElectrolyzer> extends Scr
     protected void drawBackgroundAndTitle(PoseStack poseStack, float partialTicks, int mouseX, int mouseY) {
         this.bindTexture();
         this.drawTexturedModalRect(poseStack, this.guiLeft(), this.guiTop(), 0, 0, this.imageWidth, this.imageHeight);
-
-
     }
 
     protected void drawGuiContainerBackgroundLayer(PoseStack poseStack, float f, int x, int y) {
@@ -97,8 +93,5 @@ public class ScreenElectrolyzer<T extends ContainerMenuElectrolyzer> extends Scr
             bindTexture(new ResourceLocation("industrialupgrade", "textures/gui/infobutton.png"));
             this.drawTexturedRect(poseStack, 3.0D, 3.0D, 10.0D, 10.0D, 0.0D, 0.0D);
         }
-
-
     }
-
 }

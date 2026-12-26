@@ -5,7 +5,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 
 public class Point {
-
     private final String name;
     private final BlockPos pos;
 

@@ -1,7 +1,5 @@
 package com.denfop.items.relocator;
 
-
-
 import com.denfop.config.ModConfig;
 import com.denfop.network.packet.PacketSynhronyzationRelocator;
 import net.minecraft.resources.ResourceKey;
@@ -53,7 +51,6 @@ public class RelocatorNetwork {
                 k -> new ConcurrentHashMap<>()
         );
         map.put(player.getUUID(), points);
-
     }
 
     public void removePoint(Player player, Point point) {
@@ -66,16 +63,13 @@ public class RelocatorNetwork {
         new PacketSynhronyzationRelocator(player, list);
     }
 
-
     public void teleportPlayer(Player player, Point point) {
         if (!player.getLevel().isClientSide()) {
             double x = point.getPos().getX() + 0.5;
             double y = point.getPos().getY();
             double z = point.getPos().getZ() + 0.5;
 
-
             player.teleportTo(x, y, z);
-
 
             player.fallDistance = 0.0F;
         }

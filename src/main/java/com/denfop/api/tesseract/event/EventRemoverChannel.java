@@ -5,7 +5,6 @@ import net.minecraft.world.level.Level;
 import net.minecraftforge.event.level.LevelEvent;
 
 public class EventRemoverChannel extends LevelEvent {
-
     private final Channel channel;
 
     public EventRemoverChannel(Channel channel, final Level world) {
@@ -16,5 +15,4 @@ public class EventRemoverChannel extends LevelEvent {
     public Channel getChannel() {
         return channel;
     }
-
 }

@@ -1,0 +1,89 @@
+{
+  "texture_size": [
+    128,
+    128
+  ],
+  "textures": {
+    "0": "industrialupgrade:models/rocket_assembler",
+    "particle": "industrialupgrade:models/rocket_assembler"
+  },
+  "elements": [
+    {
+      "from": [
+        14.54,
+        15.62613,
+        -3.70656
+      ],
+      "to": [
+        15.78,
+        16.86613,
+        1.11344
+      ],
+      "rotation": {
+        "angle": -22.5,
+        "axis": "x",
+        "origin": [
+          15.51,
+          16.52493,
+          0.62698
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            9.75,
+            0.875,
+            9.875,
+            1
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            6.5,
+            4.375,
+            7.125,
+            4.5
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            1,
+            9.75,
+            1.125,
+            9.875
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            8.5,
+            4.875,
+            9.125,
+            5
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            4.625,
+            9.5,
+            4.5,
+            8.875
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            9,
+            5.25,
+            8.875,
+            5.875
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

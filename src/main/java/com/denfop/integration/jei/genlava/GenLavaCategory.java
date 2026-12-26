@@ -25,8 +25,6 @@ import net.minecraft.resources.ResourceLocation;
 import javax.annotation.Nonnull;
 
 public class GenLavaCategory extends ScreenMain implements IRecipeCategory<GenLavaHandler> {
-
-
     private final JeiInform jeiInform;
 
     private final IDrawableStatic bg;
@@ -34,23 +32,22 @@ public class GenLavaCategory extends ScreenMain implements IRecipeCategory<GenLa
     public GenLavaCategory(
             IGuiHelper guiHelper, JeiInform jeiInform
     ) {
-
-        super(((BlockEntitySingleFluidAdapter) BlockBaseMachine3Entity.single_fluid_adapter.getDummyTe()).getGuiContainer(Minecraft.getInstance().player));
+        super(((BlockEntitySingleFluidAdapter) BlockBaseMachine3Entity.single_fluid_adapter.getDummyTe()).getGuiContainer(Minecraft
+                .getInstance().player));
         this.jeiInform = jeiInform;
         this.title = net.minecraft.network.chat.Component.literal(getTitles());
-        bg = guiHelper.createDrawable(new ResourceLocation(Constants.MOD_ID, "textures/gui/NeutronGeneratorGUI".toLowerCase() +
+        bg = guiHelper.createDrawable(new ResourceLocation(Constants.MOD_ID, "textures/gui/NeutronGeneratorGUI".toLowerCase()
+                +
                         ".png"), 5, 5, 140,
                 75
         );
     }
-
 
     @Nonnull
     @Override
     public String getTitles() {
         return Localization.translate(ItemStackHelper.fromData(IUItem.basemachine1, 1, 12).getDescriptionId());
     }
-
 
     @Nonnull
     @Override
@@ -64,9 +61,11 @@ public class GenLavaCategory extends ScreenMain implements IRecipeCategory<GenLa
     }
 
     @Override
-    public void draw(GenLavaHandler recipe, IRecipeSlotsView recipeSlotsView, PoseStack stack, double mouseX, double mouseY) {
+    public void draw(GenLavaHandler recipe, IRecipeSlotsView recipeSlotsView, PoseStack stack, double mouseX,
+            double mouseY) {
         drawSplitString(stack,
-                Localization.translate("cost.name") + " " + ModUtils.getString((double) recipe.getEnergy()) + "EF",
+                Localization.translate("cost.name") + " " + ModUtils.getString((double) recipe.getEnergy())
+                + "EF",
                 10,
                 30,
                 140 - 10,
@@ -76,14 +75,11 @@ public class GenLavaCategory extends ScreenMain implements IRecipeCategory<GenLa
 
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, GenLavaHandler recipe, IFocusGroup focuses) {
-        builder.addSlot(RecipeIngredientRole.OUTPUT, 95, 21).setFluidRenderer(10000, true, 12, 47).addFluidStack(recipe.getOutput().getFluid(), recipe.getOutput().getAmount());
-
+        builder.addSlot(RecipeIngredientRole.OUTPUT, 95, 21).setFluidRenderer(10000, true, 12, 47).addFluidStack(recipe
+                .getOutput().getFluid(), recipe.getOutput().getAmount());
     }
-
 
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/NeutronGeneratorGUI.png".toLowerCase());
     }
-
-
 }

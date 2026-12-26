@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism.multimechanism.triple;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.blockentity.MultiBlockEntity;
@@ -15,17 +14,19 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityTripleRecycler extends BlockEntityMultiMachine {
-
     private final SoilPollutionComponent pollutionSoil;
     private final AirPollutionComponent pollutionAir;
 
     public BlockEntityTripleRecycler(BlockPos pos, BlockState state) {
         super(
                 EnumMultiMachine.TRIPLE_RECYCLER.usagePerTick,
-                EnumMultiMachine.TRIPLE_RECYCLER.lenghtOperation, BlockMoreMachine1Entity.triple_recycler, pos, state
+                EnumMultiMachine.TRIPLE_RECYCLER.lenghtOperation, BlockMoreMachine1Entity.triple_recycler,
+                pos, state
         );
-        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("advanced_recycler_soil_pollution_amount", 0.05D)));
-        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("advanced_recycler_air_pollution_amount", 0.075D)));
+        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("advanced_recycler_soil_pollution_amount",
+                0.05D)));
+        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("advanced_recycler_air_pollution_amount",
+                0.075D)));
     }
 
     public MultiBlockEntity getTeBlock() {
@@ -41,7 +42,6 @@ public class BlockEntityTripleRecycler extends BlockEntityMultiMachine {
             super.initiate(soundEvent);
         }
     }
-
 
     @Override
     public EnumMultiMachine getMachine() {
@@ -59,6 +59,4 @@ public class BlockEntityTripleRecycler extends BlockEntityMultiMachine {
     public String getInterruptSoundFile() {
         return "Machines/InterruptOne.ogg";
     }
-
-
 }

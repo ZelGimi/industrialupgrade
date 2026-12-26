@@ -1,0 +1,32 @@
+{
+  "type": "industrialupgrade:solid_electrolyzer",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:preciousgem/topaz_gem",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:preciousgem/topaz_gem",
+      "toFluidRecipe": true
+    }
+  ],
+  "isFluidRecipe": true,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 5,
+      "id": "industrialupgrade:smalldust/titanium",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "fluid",
+      "amount": 20,
+      "id": "industrialupgrade:iufluidoxygen",
+      "toFluidRecipe": true
+    }
+  ]
+}

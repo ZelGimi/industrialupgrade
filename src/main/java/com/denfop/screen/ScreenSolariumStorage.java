@@ -9,15 +9,12 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.resources.ResourceLocation;
 
 public class ScreenSolariumStorage<T extends ContainerMenuSolariumStorage> extends ScreenMain<ContainerMenuSolariumStorage> {
-
     private final ContainerMenuSolariumStorage container;
 
     public ScreenSolariumStorage(ContainerMenuSolariumStorage container1) {
         super(container1, container1.base.getStyle());
         this.container = container1;
         this.componentList.clear();
-
-
     }
 
     @Override
@@ -31,20 +28,16 @@ public class ScreenSolariumStorage<T extends ContainerMenuSolariumStorage> exten
     }
 
     protected void drawGuiContainerBackgroundLayer(PoseStack poseStack, float f, int x, int y) {
-
         super.drawGuiContainerBackgroundLayer(poseStack, f, x, y);
         final int h = guiLeft;
         final int k = guiTop;
         this.bindTexture();
         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
-        int gauge = (int) (this.container.base.se.getFillRatio() * 162);
+        int gauge = (int)(this.container.base.se.getFillRatio() * 162);
         drawTexturedModalRect(poseStack, h + 7, k + 32, 7, 171, gauge, 19);
-
     }
-
 
     public ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guisolariumstorage.png");
     }
-
 }

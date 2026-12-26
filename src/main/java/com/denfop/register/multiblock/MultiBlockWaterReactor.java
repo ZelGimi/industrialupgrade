@@ -9,7 +9,6 @@ import net.minecraft.world.item.ItemStack;
 import static com.denfop.register.InitMultiBlockSystem.WaterReactorMultiBlock;
 
 public class MultiBlockWaterReactor {
-
     public static void init() {
         WaterReactorMultiBlock.add(WaterReactorMultiBlock.getPos(), IFluidReactor.class,
                 new ItemStack(IUItem.water_reactors_component.getItem(8)),
@@ -166,5 +165,4 @@ public class MultiBlockWaterReactor {
                 Direction.SOUTH
         );
     }
-
 }

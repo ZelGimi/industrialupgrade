@@ -1,6 +1,5 @@
 package com.denfop.integration.jei.solidelectrolyzer;
 
-
 import com.denfop.integration.jei.JeiIngredientHelper;
 import com.denfop.integration.jei.IJeiVariantRecipe;
 import com.denfop.api.Recipes;
@@ -13,14 +12,12 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class SolidElectrolyzerHandler implements IJeiVariantRecipe {
-
     private static final List<SolidElectrolyzerHandler> recipes = new ArrayList<>();
     private List<List<ItemStack>> inputVariants = new java.util.ArrayList<>();
 
     private final ItemStack input;
     private final ItemStack output;
     private final FluidStack outputFluid;
-
 
     public SolidElectrolyzerHandler(ItemStack input, ItemStack output, FluidStack outputFluid) {
         this.input = input;
@@ -34,7 +31,6 @@ public class SolidElectrolyzerHandler implements IJeiVariantRecipe {
         }
         return recipes;
     }
-
 
     public static SolidElectrolyzerHandler getRecipe(ItemStack is) {
         if (is == null || is.isEmpty()) {
@@ -54,13 +50,10 @@ public class SolidElectrolyzerHandler implements IJeiVariantRecipe {
             ItemStack output = baseMachineRecipe.getOutput().items.get(0);
             FluidStack outputFluid = baseFluidMachineRecipe.output_fluid.get(0);
 
-
             addRecipe(input, output,
                     outputFluid
             );
         }
-
-
     }
 
     private static SolidElectrolyzerHandler addRecipe(ItemStack input, ItemStack output, FluidStack outputFluid) {
@@ -72,7 +65,6 @@ public class SolidElectrolyzerHandler implements IJeiVariantRecipe {
         return recipe;
     }
 
-
     public ItemStack getInput() {
         return input;
     }
@@ -81,12 +73,9 @@ public class SolidElectrolyzerHandler implements IJeiVariantRecipe {
         return output;
     }
 
-
     public FluidStack getOutputFluid() {
         return outputFluid;
     }
-
-
 
     @Override
     public void setInputVariants(final List<List<ItemStack>> inputVariants) {

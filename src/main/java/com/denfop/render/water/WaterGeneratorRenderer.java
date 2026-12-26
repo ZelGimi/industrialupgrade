@@ -19,7 +19,6 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class WaterGeneratorRenderer implements BlockEntityRenderer<BlockEntityBaseWaterGenerator> {
-
     private static final Map<Integer, WaterRotorModel> ROTOR_MODELS = new HashMap<>();
 
     public WaterGeneratorRenderer(BlockEntityRendererProvider.Context context) {

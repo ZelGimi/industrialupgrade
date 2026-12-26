@@ -1,26 +1,30 @@
 package com.denfop.utils;
 
-
 import com.denfop.api.IKeyboard;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.player.Player;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
 
 import java.util.*;
 
 public class KeyboardIU implements IKeyboard {
-
     private final Map<Player, Set<KeyboardIU.Key>> playerKeys = new WeakHashMap<>();
 
     public KeyboardIU() {
     }
 
+    @OnlyIn(Dist.CLIENT)
     public static boolean keyDown(KeyMapping keyMapping) {
+        if (keyMapping.isUnbound())
+            return false;
         return InputConstants.isKeyDown(Minecraft.getInstance().getWindow().getWindow(), keyMapping.getKey().getValue());
     }
 
+    @OnlyIn(Dist.CLIENT)
     public static boolean isKeyDown(int keyMapping) {
         return InputConstants.isKeyDown(Minecraft.getInstance().getWindow().getWindow(), keyMapping);
     }
@@ -61,7 +65,6 @@ public class KeyboardIU implements IKeyboard {
         return this.get(player, Key.LEGGINGS);
     }
 
-
     public boolean isFlyModeKeyDown(Player player) {
         return this.get(player, KeyboardIU.Key.FLYMODE);
     }
@@ -75,7 +78,6 @@ public class KeyboardIU implements IKeyboard {
     public boolean isBlackListModeViewKeyDown(final Player player) {
         return this.get(player, Key.BLACKLISTVIEWMODE);
     }
-
 
     public boolean isSaveModeKeyDown(Player player) {
         return this.get(player, Key.SAVEMODE);
@@ -105,7 +107,6 @@ public class KeyboardIU implements IKeyboard {
     public void register(RegisterKeyMappingsEvent event) {
     }
 
-
     public enum Key {
         CHANGE,
         BLACKLISTVIEWMODE,
@@ -121,7 +122,6 @@ public class KeyboardIU implements IKeyboard {
         BOOTS,
         LEGGINGS,
         ALT;
-
 
         public static final KeyboardIU.Key[] keys = values();
 
@@ -153,5 +153,4 @@ public class KeyboardIU implements IKeyboard {
             return ret;
         }
     }
-
 }

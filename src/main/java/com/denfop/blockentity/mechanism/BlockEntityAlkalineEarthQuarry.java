@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.blockentity.MultiBlockEntity;
@@ -44,7 +43,6 @@ import java.util.Set;
 
 public class BlockEntityAlkalineEarthQuarry extends BlockEntityElectricMachine implements
         BlockEntityUpgrade, IManufacturerBlock {
-
     public static ItemStack lithium;
     public static ItemStack beryllium;
     public static ItemStack boron;
@@ -57,9 +55,12 @@ public class BlockEntityAlkalineEarthQuarry extends BlockEntityElectricMachine i
     public int type_block;
 
     public BlockEntityAlkalineEarthQuarry(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismDouble("alkaline_earth_quarry_energy_storage", 100.0D), 14, 1, BlockBaseMachine3Entity.alkalineearthquarry, pos, state);
-        this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("alkaline_earth_quarry_soil_pollution_amount", 0.1D)));
-        this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("alkaline_earth_quarry_air_pollution_amount", 0.1D)));
+        super(ModConfig.mechanismDouble("alkaline_earth_quarry_energy_storage", 100.0D), 14, 1, BlockBaseMachine3Entity
+                .alkalineearthquarry, pos, state);
+        this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("alkaline_earth_quarry_soil_pollution_amount",
+                0.1D)));
+        this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("alkaline_earth_quarry_air_pollution_amount",
+                0.1D)));
         inputSlotA = new Inventory(this, Inventory.TypeItemSlot.INPUT, 1) {
             @Override
             public boolean canPlaceItem(final int index, final ItemStack stack) {
@@ -68,9 +69,9 @@ public class BlockEntityAlkalineEarthQuarry extends BlockEntityElectricMachine i
                     return false;
                 }
                 BlockItem itemBlock = (BlockItem) item;
-                return itemBlock.getBlock() == Blocks.DIRT || itemBlock.getBlock() == Blocks.GRAVEL || itemBlock.getBlock() == Blocks.SAND;
+                return itemBlock.getBlock() == Blocks.DIRT || itemBlock.getBlock() == Blocks.GRAVEL || itemBlock.getBlock() == Blocks
+                        .SAND;
             }
-
 
             @Override
             public ItemStack set(final int index, final ItemStack content) {
@@ -122,7 +123,6 @@ public class BlockEntityAlkalineEarthQuarry extends BlockEntityElectricMachine i
     }
 
     public static void addRecipe(int container) {
-
     }
 
     @Override
@@ -159,7 +159,6 @@ public class BlockEntityAlkalineEarthQuarry extends BlockEntityElectricMachine i
         }
     }
 
-
     public List<ItemStack> getWrenchDrops(Player player, int fortune) {
         List<ItemStack> ret = super.getWrenchDrops(player, fortune);
         if (this.levelBlock != 0) {
@@ -172,7 +171,8 @@ public class BlockEntityAlkalineEarthQuarry extends BlockEntityElectricMachine i
     @Override
     public void readFromNBT(final CompoundTag nbttagcompound) {
         super.readFromNBT(nbttagcompound);
-        this.levelBlock = Math.max(0, Math.min(10, nbttagcompound.contains("level") ? nbttagcompound.getInt("level") : nbttagcompound.getInt("levelMech")));
+        this.levelBlock = Math.max(0, Math.min(10, nbttagcompound.contains("level") ? nbttagcompound.getInt("level")
+                : nbttagcompound.getInt("levelMech")));
     }
 
     @Override
@@ -192,7 +192,6 @@ public class BlockEntityAlkalineEarthQuarry extends BlockEntityElectricMachine i
         return BlockBaseMachine3Entity.alkalineearthquarry;
     }
 
-
     public void onLoaded() {
         super.onLoaded();
         lithium = new ItemStack(IUItem.ore2.getItem());
@@ -200,7 +199,6 @@ public class BlockEntityAlkalineEarthQuarry extends BlockEntityElectricMachine i
         boron = new ItemStack(IUItem.ore2.getItem(2));
         if (this.inputSlotB.isEmpty()) {
             level_mesh = -1;
-
         } else {
             ItemMesh itemMesh = (ItemMesh) inputSlotB.get(0).getItem();
             level_mesh = itemMesh.getLevel();
@@ -227,7 +225,8 @@ public class BlockEntityAlkalineEarthQuarry extends BlockEntityElectricMachine i
         super.updateEntityServer();
         if (!this.inputSlotA
                 .get(0)
-                .isEmpty() && !this.inputSlotB.isEmpty() && this.energy.canUseEnergy(1) && canOperate() && this.outputSlot.canAdd(
+                .isEmpty() && !this.inputSlotB.isEmpty() && this.energy.canUseEnergy(1) && canOperate() && this.outputSlot
+                .canAdd(
                 getItemStack())) {
             this.setActive(true);
             if (!this.timer.isCanWork()) {
@@ -283,7 +282,6 @@ public class BlockEntityAlkalineEarthQuarry extends BlockEntityElectricMachine i
             if (type_block == 2) {
                 return WorldBaseGen.random.nextInt(100) < 3;
             }
-
         }
         if (level_mesh == 4) {
             if (type_block == 3) {
@@ -295,7 +293,6 @@ public class BlockEntityAlkalineEarthQuarry extends BlockEntityElectricMachine i
             if (type_block == 2) {
                 return WorldBaseGen.random.nextInt(100) < 7;
             }
-
         }
         if (level_mesh == 5) {
             if (type_block == 3) {
@@ -307,7 +304,6 @@ public class BlockEntityAlkalineEarthQuarry extends BlockEntityElectricMachine i
             if (type_block == 2) {
                 return WorldBaseGen.random.nextInt(100) < 11;
             }
-
         }
         return false;
     }
@@ -343,7 +339,6 @@ public class BlockEntityAlkalineEarthQuarry extends BlockEntityElectricMachine i
         return false;
     }
 
-
     @Override
     public ContainerMenuAlkalineEarthQuarry getGuiContainer(final Player var1) {
         return new ContainerMenuAlkalineEarthQuarry(this, var1);
@@ -351,10 +346,10 @@ public class BlockEntityAlkalineEarthQuarry extends BlockEntityElectricMachine i
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenAlkalineEarthQuarry((ContainerMenuAlkalineEarthQuarry) menu);
     }
-
 
     @Override
     public Set<EnumBlockEntityUpgrade> getUpgradableProperties() {
@@ -363,6 +358,4 @@ public class BlockEntityAlkalineEarthQuarry extends BlockEntityElectricMachine i
                 EnumBlockEntityUpgrade.ItemInput
         );
     }
-
-
 }

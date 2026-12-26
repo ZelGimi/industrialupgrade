@@ -41,8 +41,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class BlockEntityGasTurbineController extends BlockEntityMultiBlockBase implements IUpdatableTileEvent, IController, IHasRecipe {
-
+public class BlockEntityGasTurbineController extends BlockEntityMultiBlockBase implements IUpdatableTileEvent,
+        IController, IHasRecipe {
     public static Map<Fluid, Integer> gasMapValue = new HashMap<>();
     public ISocket energy;
     public ITank tank;
@@ -53,7 +53,8 @@ public class BlockEntityGasTurbineController extends BlockEntityMultiBlockBase i
     private List<BlockPos> posesBearings;
 
     public BlockEntityGasTurbineController(BlockPos pos, BlockState state) {
-        super(InitMultiBlockSystem.GasTurbineMultiBlock, BlockGasTurbineEntity.gas_turbine_controller, pos, state);
+        super(InitMultiBlockSystem.GasTurbineMultiBlock, BlockGasTurbineEntity.gas_turbine_controller, pos,
+                state);
         Recipes.recipes.addInitRecipes(this);
     }
 
@@ -91,7 +92,8 @@ public class BlockEntityGasTurbineController extends BlockEntityMultiBlockBase i
                                     .get(0), 1);
                         }
                     }
-                    energy.getEnergy().setSourceTier(EnergyNetGlobal.instance.getTierFromPower(generate * coef) + 1);
+                    energy.getEnergy().setSourceTier(EnergyNetGlobal.instance.getTierFromPower(generate * coef)
+                            + 1);
                 }
             }
         }
@@ -139,7 +141,6 @@ public class BlockEntityGasTurbineController extends BlockEntityMultiBlockBase i
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     @Override
@@ -149,7 +150,8 @@ public class BlockEntityGasTurbineController extends BlockEntityMultiBlockBase i
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenGasTurbine((ContainerMenuGasTurbineController) menu);
     }
 
@@ -199,7 +201,8 @@ public class BlockEntityGasTurbineController extends BlockEntityMultiBlockBase i
     }
 
     public void spawnExhaustParticles(Level level) {
-        if (!(level instanceof ServerLevel server)) return;
+        if (!(level instanceof ServerLevel server))
+            return;
         List<BlockPos> exhausts = posesBearings;
 
         for (BlockPos pos : exhausts) {
@@ -207,13 +210,11 @@ public class BlockEntityGasTurbineController extends BlockEntityMultiBlockBase i
             double y = pos.getY() + 0.5;
             double z = pos.getZ() + 0.5;
 
-
             Vec3 motion = Vec3.atLowerCornerOf(getFacing().getOpposite().getNormal());
 
             server.sendParticles(ParticleTypes.CLOUD, x, y, z, 0, motion.x, motion.y, motion.z, 0.2);
         }
     }
-
 
     @Override
     public void setFull(final boolean full) {
@@ -227,7 +228,6 @@ public class BlockEntityGasTurbineController extends BlockEntityMultiBlockBase i
 
     @Override
     public void usingBeforeGUI() {
-
     }
 
     @Override
@@ -246,5 +246,4 @@ public class BlockEntityGasTurbineController extends BlockEntityMultiBlockBase i
         gasMapValue.put(FluidName.fluidbutene.getInstance().get(), 120);
         gasMapValue.put(FluidName.fluidtertbutylmethylether.getInstance().get(), 250);
     }
-
 }

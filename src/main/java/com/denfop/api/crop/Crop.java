@@ -13,7 +13,6 @@ import net.minecraft.world.level.biome.Biome;
 import java.util.List;
 
 public interface Crop extends INetworkObject {
-
     int getYield();
 
     void setYield(int yield);
@@ -58,6 +57,10 @@ public interface Crop extends INetworkObject {
 
     int getDefaultPestResistance();
 
+    int getDefaultChanceWeed();
+
+    double getDefaultGrowthSpeed();
+
     int getDefaultWeatherResistance();
 
     int getGenomeResistance();
@@ -77,7 +80,6 @@ public interface Crop extends INetworkObject {
     int getDefaultWaterRequirement();
 
     int getWeatherResistance();
-
 
     void setWeatherResistance(int resistance);
 
@@ -123,6 +125,10 @@ public interface Crop extends INetworkObject {
 
     void addChanceWeed(int col);
 
+    default void setChanceWeed(int value) {
+        addChanceWeed(value);
+    }
+
     int getDefaultLightLevel();
 
     boolean canGrowInBiome(Holder<Biome> biomeName);
@@ -164,5 +170,4 @@ public interface Crop extends INetworkObject {
     int getRender();
 
     List<ResourceLocation> getTopTexture();
-
 }

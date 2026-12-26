@@ -24,7 +24,6 @@ import net.minecraft.world.phys.Vec3;
 import java.util.*;
 
 public final class SpaceSkyRenderer {
-
     private static final List<Vector3d> STARS = generateStars(900, 10842L);
     private static final ResourceLocation SUN_TEXTURE = new ResourceLocation(Constants.MOD_ID, "textures/planet/sun.png");
 
@@ -82,7 +81,7 @@ public final class SpaceSkyRenderer {
     private static float computeSunSize(final SpaceDimensionProfile profile) {
         double bodyDistance = Math.max(0.08D, profile.body().distanceFromStar());
         double scale = EARTH_SOLAR_DISTANCE / bodyDistance;
-        float size = (float) (EARTH_BASE_SUN_SIZE * profile.sunSize() * scale);
+        float size = (float)(EARTH_BASE_SUN_SIZE * profile.sunSize() * scale);
         return Mth.clamp(size, 0.0F, 64.0F);
     }
 
@@ -236,7 +235,7 @@ public final class SpaceSkyRenderer {
         float size = Mth.lerp(visibility, PLANET_BELOW_MIN_SIZE, PLANET_BELOW_MAX_SIZE);
         float alpha = 1.0F;
 
-        float rotation = (float) ((level.getGameTime() + partialTick) * 0.015D % 360.0D);
+        float rotation = (float)((level.getGameTime() + partialTick) * 0.015D % 360.0D);
         ResourceLocation surfaceTexture = resolvePlanetBelowTexture(profile);
 
         poseStack.pushPose();
@@ -381,15 +380,15 @@ public final class SpaceSkyRenderer {
                     continue;
                 }
 
-                final float x1o = (float) (Math.cos(angle1) * outerRadius);
-                final float y1o = (float) (Math.sin(angle1) * outerRadius);
-                final float x2o = (float) (Math.cos(angle2) * outerRadius);
-                final float y2o = (float) (Math.sin(angle2) * outerRadius);
+                final float x1o = (float)(Math.cos(angle1) * outerRadius);
+                final float y1o = (float)(Math.sin(angle1) * outerRadius);
+                final float x2o = (float)(Math.cos(angle2) * outerRadius);
+                final float y2o = (float)(Math.sin(angle2) * outerRadius);
 
-                final float x1i = (float) (Math.cos(angle1) * innerRadius);
-                final float y1i = (float) (Math.sin(angle1) * innerRadius);
-                final float x2i = (float) (Math.cos(angle2) * innerRadius);
-                final float y2i = (float) (Math.sin(angle2) * innerRadius);
+                final float x1i = (float)(Math.cos(angle1) * innerRadius);
+                final float y1i = (float)(Math.sin(angle1) * innerRadius);
+                final float x2i = (float)(Math.cos(angle2) * innerRadius);
+                final float y2i = (float)(Math.sin(angle2) * innerRadius);
 
                 buffer.vertex(matrix, x1o, y1o, 0.0F).color(band.red(), band.green(), band.blue(), outerAlpha).endVertex();
                 buffer.vertex(matrix, x2o, y2o, 0.0F).color(band.red(), band.green(), band.blue(), outerAlpha).endVertex();
@@ -466,31 +465,28 @@ public final class SpaceSkyRenderer {
     ) {
         final double orbitPeriod = Math.max(0.08D, other.orbitPeriod());
         final double cycle = skyTime / orbitPeriod * TWO_PI;
-        final float spin = (float) ((skyTime * 720.0D / orbitPeriod) % 360.0D);
-
+        final float spin = (float)((skyTime * 720.0D / orbitPeriod) % 360.0D);
 
         if (self.isSatellite() && other.name().equals(self.parentName())) {
-            final float yaw = (float) (self.rotationAngle() + Math.sin(skyTime / Math.max(0.08D, self.orbitPeriod())) * 18.0D);
+            final float yaw = (float)(self.rotationAngle() + Math.sin(skyTime / Math.max(0.08D, self.orbitPeriod())) * 18.0D);
             final float pitch = 30.0F + (float) Math.sin(skyTime * 1.4D) * 6.0F;
             final float size = (float) self.orbitDistance() * 64.0F;
 
             return buildParams(other, yaw, pitch, size, 0.98F, spin * 0.2F, BODY_DISTANCE_NORMAL, 600.0F);
         }
 
-
         if (!self.isSatellite() && other.isSatellite() && self.name().equals(other.parentName())) {
-            final float yaw = (float) (other.rotationAngle() + (skyTime * 360.0D / orbitPeriod));
+            final float yaw = (float)(other.rotationAngle() + (skyTime * 360.0D / orbitPeriod));
             final float pitch = 18.0F + (float) Math.sin(cycle * 0.35D) * 14.0F;
             final float size = (float) Mth.clamp(
                     other.size() / Math.max(0.05D, other.orbitDistance()) * 0.05D,
                     1.0D,
                     7.5D
             );
-            final float priority = (float) (1100.0D + 240.0D / Math.max(0.02D, other.orbitDistance()));
+            final float priority = (float)(1100.0D + 240.0D / Math.max(0.02D, other.orbitDistance()));
 
             return buildParams(other, yaw, pitch, size, 0.95F, spin, BODY_DISTANCE_NORMAL, priority);
         }
-
 
         if (self.isSatellite() && other.isSatellite()
                 && self.parentName() != null
@@ -498,17 +494,16 @@ public final class SpaceSkyRenderer {
             final double moonDelta = Math.abs(self.orbitDistance() - other.orbitDistance());
             final boolean closerToPlanet = other.orbitDistance() < self.orbitDistance();
 
-            final float yaw = (float) (other.rotationAngle() + 35.0F + Math.sin(cycle) * 12.0D);
+            final float yaw = (float)(other.rotationAngle() + 35.0F + Math.sin(cycle) * 12.0D);
             final float pitch = 16.0F + (float) Math.cos(cycle) * 10.0F;
             final float size = (float) moonDelta * 16.0F;
 
             final float distance = closerToPlanet ? BODY_DISTANCE_FRONT : BODY_DISTANCE_BACK;
             final float alpha = closerToPlanet ? 0.86F : 0.80F;
-            final float priority = (float) ((closerToPlanet ? 1400.0D : 700.0D) + 100.0D / Math.max(0.01D, moonDelta));
+            final float priority = (float)((closerToPlanet ? 1400.0D : 700.0D) + 100.0D / Math.max(0.01D, moonDelta));
 
             return buildParams(other, yaw, pitch, size, alpha, spin, distance, priority);
         }
-
 
         if (!other.isSatellite()) {
             final double selfStarDistance = getReferenceStarDistance(self);
@@ -530,11 +525,10 @@ public final class SpaceSkyRenderer {
             final float yaw = yawBase + (float) Math.sin(cycle) * 8.0F + other.rotationAngle() * 0.12F;
             final float pitch = 16.0F + (float) Math.cos(cycle * 0.7D) * (delta < 0.35D ? 8.0F : 5.0F);
             final float alpha = (float) Mth.clamp(0.95D - delta * 0.45D, 0.35D, 0.92D);
-            final float priority = (float) (320.0D + size * 10.0D - delta * 30.0D);
+            final float priority = (float)(320.0D + size * 10.0D - delta * 30.0D);
 
             return buildParams(other, yaw, pitch, size, alpha, spin * 0.35F, BODY_DISTANCE_NORMAL, priority);
         }
-
 
         return null;
     }
@@ -669,7 +663,7 @@ public final class SpaceSkyRenderer {
 
     private static float stableVerticalFactor(final SpaceBodyRef body) {
         final long seed = stableSeed(body) * 17L + 23L;
-        return (float) (((seed >>> 16) & 0xFFFFL) / 65535.0D);
+        return (float)(((seed >>> 16) & 0xFFFFL) / 65535.0D);
     }
 
     private static double stableInclinationRad(final SpaceBodyRef body) {
@@ -711,10 +705,10 @@ public final class SpaceSkyRenderer {
 
         buffer.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR);
         for (Vector3d star : STARS) {
-            float size = (float) (0.20F + (Math.abs(star.x) + Math.abs(star.y) + Math.abs(star.z)) * 0.06F);
-            float x = (float) (star.x * 100.0F);
-            float y = (float) (star.y * 100.0F);
-            float z = (float) (star.z * 100.0F);
+            float size = (float)(0.20F + (Math.abs(star.x) + Math.abs(star.y) + Math.abs(star.z)) * 0.06F);
+            float x = (float)(star.x * 100.0F);
+            float y = (float)(star.y * 100.0F);
+            float z = (float)(star.z * 100.0F);
             addStarQuad(buffer, matrix, x, y, z, size, brightness * twinkle);
         }
         BufferUploader.drawWithShader(buffer.end());
@@ -785,7 +779,7 @@ public final class SpaceSkyRenderer {
                 continue;
             }
 
-            stars.add(new Vector3d((float) (x / len), (float) (y / len), (float) (z / len)));
+            stars.add(new Vector3d((float)(x / len),(float)(y / len),(float)(z / len)));
         }
 
         return stars;

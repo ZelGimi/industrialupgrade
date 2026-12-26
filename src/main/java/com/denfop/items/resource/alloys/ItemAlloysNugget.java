@@ -20,7 +20,8 @@ public class ItemAlloysNugget<T extends Enum<T> & ISubEnum> extends ItemMain<T> 
 
     @Override
     public String[] getTags() {
-        return new String[]{"forge:nuggets/" + getElement().getName().replace("_alloy", "").replace("_", ""), "forge:nuggets"};
+        return new String[]{"forge:nuggets/" + getElement().getName().replace("_alloy", "").replace("_", ""),
+                    "forge:nuggets"};
     }
 
     public enum Types implements ISubEnum {
@@ -84,5 +85,4 @@ public class ItemAlloysNugget<T extends Enum<T> & ISubEnum> extends ItemMain<T> 
             return this.ID;
         }
     }
-
 }

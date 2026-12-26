@@ -1,6 +1,5 @@
 package com.denfop.network.packet;
 
-
 import com.denfop.IUCore;
 import com.denfop.api.storage.ElectricStorage;
 import com.denfop.blockentity.storage.BlockEntityController;
@@ -14,11 +13,8 @@ import java.io.IOException;
 import java.util.List;
 
 public class PacketUpdateNetworkSystem implements IPacket {
-
     public PacketUpdateNetworkSystem() {
-
     }
-
 
     public PacketUpdateNetworkSystem(Level level, List<BlockPos> poses, BlockPos pos, boolean remove) {
         CustomPacketBuffer customPacketBuffer = new CustomPacketBuffer();
@@ -61,18 +57,13 @@ public class PacketUpdateNetworkSystem implements IPacket {
                     }
                 }
             }
-
-
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
-
 
     @Override
     public EnumTypePacket getPacketType() {
         return EnumTypePacket.SERVER;
     }
 }
-

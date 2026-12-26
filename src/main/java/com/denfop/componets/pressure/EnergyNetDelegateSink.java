@@ -10,7 +10,6 @@ import java.util.LinkedList;
 import java.util.List;
 
 public class EnergyNetDelegateSink extends EnergyNetDelegate implements IPressureSink {
-
     List<IPressureSource> systemTicks = new LinkedList<>();
 
     public EnergyNetDelegateSink(PressureComponent block) {
@@ -26,13 +25,11 @@ public class EnergyNetDelegateSink extends EnergyNetDelegate implements IPressur
     }
 
     public double getDemandedPressure() {
-
         return this.buffer.capacity;
     }
 
     public void receivedPressure(double amount) {
         this.setPressureStored(amount);
-
     }
 
     @Override
@@ -50,6 +47,4 @@ public class EnergyNetDelegateSink extends EnergyNetDelegate implements IPressur
             this.buffer.storage = amount;
         }
     }
-
-
 }

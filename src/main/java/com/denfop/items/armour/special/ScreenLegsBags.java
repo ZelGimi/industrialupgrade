@@ -15,14 +15,14 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
 public class ScreenLegsBags<T extends ContainerMenuLegsBags> extends ScreenMain<ContainerMenuLegsBags> {
-
-    private static final ResourceLocation background = new ResourceLocation(Constants.TEXTURES, "textures/gui/GUIBags.png".toLowerCase());
+    private static final ResourceLocation background = new ResourceLocation(Constants.TEXTURES, "textures/gui/GUIBags.png"
+            .toLowerCase());
     private final String name;
 
     public ScreenLegsBags(ContainerMenuLegsBags container, final ItemStack itemStack1) {
         super(container);
 
-        this.name = com.denfop.utils.ModUtils.cleanComponentString(itemStack1.getDisplayName().getString());
+        this.name = itemStack1.getHoverName().getString();
         this.imageHeight = 232;
         this.componentList.clear();
         this.slots = new ScreenWidget(this, 0, 0, getComponent(),
@@ -35,7 +35,8 @@ public class ScreenLegsBags<T extends ContainerMenuLegsBags> extends ScreenMain<
 
     protected void drawForegroundLayer(PoseStack poseStack, int par1, int par2) {
         super.drawForegroundLayer(poseStack, par1, par2);
-        this.font.draw(poseStack, this.name, (this.imageWidth - this.getStringWidth(this.name)) / 2 - 10, 11, 0);
+        this.font.draw(poseStack, this.name,(this.imageWidth - this.getStringWidth(this.name)) / 2 - 10, 11,
+                0);
     }
 
     protected void drawBackgroundAndTitle(PoseStack poseStack, float partialTicks, int mouseX, int mouseY) {
@@ -47,7 +48,8 @@ public class ScreenLegsBags<T extends ContainerMenuLegsBags> extends ScreenMain<
         int col;
         for (col = 0; col < slots; ++col) {
             for (int col1 = 0; col1 < 9; ++col1) {
-                this.drawTexturedModalRect(poseStack, this.guiLeft + 7 + col1 * 18, this.guiTop + 23 + col * 18, 176, 0, 18, 18);
+                this.drawTexturedModalRect(poseStack, this.guiLeft + 7 + col1 * 18, this.guiTop + 23 + col * 18,
+                        176, 0, 18, 18);
             }
         }
     }
@@ -55,5 +57,4 @@ public class ScreenLegsBags<T extends ContainerMenuLegsBags> extends ScreenMain<
     protected ResourceLocation getTexture() {
         return background;
     }
-
 }

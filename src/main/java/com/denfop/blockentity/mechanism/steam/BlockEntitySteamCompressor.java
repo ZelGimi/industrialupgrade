@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism.steam;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.blockentity.MultiBlockEntity;
@@ -16,7 +15,6 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntitySteamCompressor extends BlockEntitySteamMultiMachine {
-
     private final SoilPollutionComponent pollutionSoil;
     private final AirPollutionComponent pollutionAir;
 
@@ -26,8 +24,10 @@ public class BlockEntitySteamCompressor extends BlockEntitySteamMultiMachine {
                 EnumMultiMachine.COMPRESSER.lenghtOperation,
                 4, BlockBaseMachine3Entity.steam_compressor, pos, state
         );
-        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("steam_compressor_soil_pollution_amount", 0.125D)));
-        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("steam_compressor_air_pollution_amount", 0.2D)));
+        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("steam_compressor_soil_pollution_amount",
+                0.125D)));
+        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("steam_compressor_air_pollution_amount",
+                0.2D)));
     }
 
     public MultiBlockEntity getTeBlock() {
@@ -43,11 +43,8 @@ public class BlockEntitySteamCompressor extends BlockEntitySteamMultiMachine {
         return EnumMultiMachine.COMPRESSER;
     }
 
-
     @Override
     public SoundEvent getSound() {
         return EnumSound.steam.getSoundEvent();
     }
-
-
 }

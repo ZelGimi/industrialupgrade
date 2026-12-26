@@ -5,7 +5,6 @@ import com.denfop.containermenu.slot.SlotInvSlot;
 import net.minecraft.world.entity.player.Player;
 
 public class ContainerMenuElectricRefractoryFurnace extends ContainerMenuFullInv<BlockEntityElectricRefractoryFurnace> {
-
     public ContainerMenuElectricRefractoryFurnace(Player entityPlayer, BlockEntityElectricRefractoryFurnace tileEntity1) {
         this(entityPlayer, tileEntity1, 166, 56, 53, 116, 35, 152, 8);
     }
@@ -15,7 +14,6 @@ public class ContainerMenuElectricRefractoryFurnace extends ContainerMenuFullInv
             int dischargeY, int outputX, int outputY, int upgradeX, int upgradeY
     ) {
         super(entityPlayer, tileEntity1, height);
-
 
         if (tileEntity1.inputSlotA != null) {
             addSlotToContainer(new SlotInvSlot(tileEntity1.inputSlotA,
@@ -42,6 +40,4 @@ public class ContainerMenuElectricRefractoryFurnace extends ContainerMenuFullInv
             ));
         }
     }
-
-
 }

@@ -41,7 +41,6 @@ public enum BlockChargepadStorageEntity implements MultiBlockEntity, IElectricBl
 
     ;
 
-
     private final Class<? extends BlockEntityBase> teClass;
     private final int itemMeta;
     private final Rarity rarity;
@@ -52,7 +51,6 @@ public enum BlockChargepadStorageEntity implements MultiBlockEntity, IElectricBl
 
     BlockChargepadStorageEntity(final Class<? extends BlockEntityBase> teClass, final int itemMeta) {
         this(teClass, itemMeta, Rarity.UNCOMMON);
-
     }
 
     ;
@@ -61,8 +59,6 @@ public enum BlockChargepadStorageEntity implements MultiBlockEntity, IElectricBl
         this.teClass = teClass;
         this.itemMeta = itemMeta;
         this.rarity = rarity;
-
-
     }
 
     ;
@@ -77,14 +73,12 @@ public enum BlockChargepadStorageEntity implements MultiBlockEntity, IElectricBl
 
     public void buildDummies() {
         final ModContainer mc = ModLoadingContext.get().getActiveContainer();
-        if (mc == null || !Constants.MOD_ID.equals(mc.getModId())) {
-            throw new IllegalAccessError("Don't mess with this please.");
-        }
+
         if (this.getTeClass() != null) {
             try {
-                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO, defaultState);
+                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO,
+                        defaultState);
             } catch (Exception e) {
-
             }
         }
     }
@@ -120,14 +114,15 @@ public enum BlockChargepadStorageEntity implements MultiBlockEntity, IElectricBl
         stack = stack.copy();
         if (this.dummyTe == null) {
             try {
-                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO, defaultState);
+                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO,
+                        defaultState);
             } catch (InstantiationException | IllegalAccessException | InvocationTargetException e) {
                 throw new RuntimeException(e);
             }
         }
         ModUtils.nbt(stack).putDouble(
                 "energy",
-                ((IStorage) (((IElectricBlock) this).getDummyElec())).getEUCapacity()
+                ((IStorage)(((IElectricBlock) this).getDummyElec())).getEUCapacity()
         );
         list.add(stack);
         return list;
@@ -143,7 +138,6 @@ public enum BlockChargepadStorageEntity implements MultiBlockEntity, IElectricBl
         return this.itemMeta;
     }
 
-
     @Override
     public boolean hasItem() {
         return true;
@@ -156,7 +150,6 @@ public enum BlockChargepadStorageEntity implements MultiBlockEntity, IElectricBl
 
     @Override
     public boolean hasActive() {
-        // TODO Auto-generated method stub
         return true;
     }
 

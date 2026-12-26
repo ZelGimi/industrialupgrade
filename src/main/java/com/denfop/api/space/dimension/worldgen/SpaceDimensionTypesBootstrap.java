@@ -14,7 +14,6 @@ import java.util.Map;
 import java.util.OptionalLong;
 
 public final class SpaceDimensionTypesBootstrap {
-
     private SpaceDimensionTypesBootstrap() {
     }
 
@@ -37,7 +36,8 @@ public final class SpaceDimensionTypesBootstrap {
                     profile.infiniburn(),
                     profile.effectsLocation(),
                     profile.ambientLight(),
-                    new DimensionType.MonsterSettings(profile.piglinSafe(), profile.hasRaids(), ConstantInt.of(profile.hasSkyLight() ? 7 : 0), profile.hasSkyLight() ? 0 : 15)
+                    new DimensionType.MonsterSettings(profile.piglinSafe(), profile.hasRaids(), ConstantInt.of(profile.hasSkyLight()
+                    ? 7 : 0), profile.hasSkyLight() ? 0 : 15)
             ));
         }
 
@@ -52,4 +52,3 @@ public final class SpaceDimensionTypesBootstrap {
         entries.put(key.location(), value);
     }
 }
-

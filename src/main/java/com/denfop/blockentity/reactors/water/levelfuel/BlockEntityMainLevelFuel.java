@@ -16,10 +16,8 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
 public class BlockEntityMainLevelFuel extends BlockEntityMultiBlockElement implements ILevelFuel {
-
     public BlockEntityMainLevelFuel(MultiBlockEntity tileBlock, BlockPos pos, BlockState state) {
         super(tileBlock, pos, state);
-
     }
 
     @Override
@@ -29,7 +27,8 @@ public class BlockEntityMainLevelFuel extends BlockEntityMultiBlockElement imple
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenLevelFuel((ContainerMenuLevelFuel) menu);
     }
 
@@ -37,5 +36,4 @@ public class BlockEntityMainLevelFuel extends BlockEntityMultiBlockElement imple
     public ContainerMenuLevelFuel getGuiContainer(final Player var1) {
         return new ContainerMenuLevelFuel((BlockEntityMainController) this.getMain(), var1);
     }
-
 }

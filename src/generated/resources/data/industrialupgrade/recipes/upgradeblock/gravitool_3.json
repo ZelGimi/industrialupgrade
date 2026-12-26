@@ -1,0 +1,35 @@
+{
+  "type": "industrialupgrade:upgradeblock",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:gravitool/gravitool",
+      "nbt": {
+        "Damage": 0
+      },
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:upgrademodules/upgrademodule16",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:gravitool/gravitool",
+      "nbt": {
+        "Damage": 0
+      },
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "mode_module": "energy"
+  }
+}

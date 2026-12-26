@@ -1,0 +1,48 @@
+{
+  "type": "industrialupgrade:colony_resource_add",
+  "body": "haumea",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:blockspace2/haumea_apatite",
+      "level": 25
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:blockspace2/haumea_diamond",
+      "level": 30
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:blockspace2/haumea_iridium",
+      "level": 15
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:blockspace2/haumea_lithium",
+      "level": 20
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:blockspace2/haumea_quartz",
+      "level": 10
+    },
+    {
+      "type": "fluid",
+      "amount": 1,
+      "id": "industrialupgrade:iufluiddecane",
+      "level": 35
+    },
+    {
+      "type": "fluid",
+      "amount": 1,
+      "id": "industrialupgrade:iufluidxenon",
+      "level": 50
+    }
+  ]
+}

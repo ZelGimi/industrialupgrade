@@ -9,10 +9,10 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityPerController extends BlockEntityMainController {
-
     public BlockEntityPerController(BlockPos pos, BlockState state
     ) {
-        super(InitMultiBlockSystem.perGraphiteReactorMultiBlock, EnumGraphiteReactors.P, BlocksGraphiteReactors.graphite_per_controller, pos, state);
+        super(InitMultiBlockSystem.perGraphiteReactorMultiBlock, EnumGraphiteReactors.P, BlocksGraphiteReactors.graphite_per_controller,
+                pos, state);
     }
 
     @Override
@@ -24,5 +24,4 @@ public class BlockEntityPerController extends BlockEntityMainController {
     public BlockTileEntity getBlock() {
         return IUItem.graphite_reactor.getBlock(getTeBlock());
     }
-
 }

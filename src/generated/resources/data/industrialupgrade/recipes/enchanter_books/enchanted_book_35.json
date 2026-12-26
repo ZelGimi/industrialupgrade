@@ -1,0 +1,45 @@
+{
+  "type": "industrialupgrade:enchanter_books",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "minecraft:enchanted_book",
+      "nbt": {
+        "StoredEnchantments": [
+          {
+            "id": "minecraft:sharpness",
+            "lvl": 3
+          }
+        ]
+      },
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 8,
+      "id": "minecraft:ghast_tear",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "minecraft:enchanted_book",
+      "nbt": {
+        "StoredEnchantments": [
+          {
+            "id": "minecraft:sharpness",
+            "lvl": 4
+          }
+        ]
+      },
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "exp": 1200
+  }
+}

@@ -1,6 +1,5 @@
 package com.denfop.integration.jei.fluidheater;
 
-
 import com.denfop.api.Recipes;
 import com.denfop.api.recipe.BaseFluidMachineRecipe;
 import net.minecraftforge.fluids.FluidStack;
@@ -9,7 +8,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class HeaterFluidsHandler {
-
     private static final List<HeaterFluidsHandler> recipes = new ArrayList<>();
     private final FluidStack input;
     private final FluidStack output;
@@ -41,15 +39,12 @@ public class HeaterFluidsHandler {
         return recipe;
     }
 
-
     public static void initRecipes() {
         for (BaseFluidMachineRecipe container : Recipes.recipes.getRecipeFluid().getRecipeList("heat")) {
-
             addRecipe(
                     container.input.getInputs().get(0),
                     container.getOutput_fluid().get(0)
             );
-
         }
     }
 
@@ -60,6 +55,4 @@ public class HeaterFluidsHandler {
     public FluidStack getOutput() {
         return output;
     }
-
-
 }

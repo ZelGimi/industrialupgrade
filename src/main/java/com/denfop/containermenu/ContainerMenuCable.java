@@ -10,8 +10,9 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.inventory.Slot;
 
-public class ContainerMenuCable extends ContainerMenuFullInv<BlockEntityMultiCable> {
+import javax.annotation.Nonnull;
 
+public class ContainerMenuCable extends ContainerMenuFullInv<BlockEntityMultiCable> {
     public static boolean inventorySlots = true;
     public Direction facing;
     private boolean connect_item;
@@ -19,16 +20,20 @@ public class ContainerMenuCable extends ContainerMenuFullInv<BlockEntityMultiCab
     public ContainerMenuCable(Player entityPlayer, BlockEntityMultiCable tileEntity1) {
         super(entityPlayer, tileEntity1, 166);
 
-
         facing = null;
     }
 
     public ContainerMenuCable(Player var1, BlockEntityItemPipes tileEntity1, boolean b) {
         super(var1, tileEntity1, 166);
-
-
     }
-
+    @Override
+    public void removed(@Nonnull final Player playerIn) {
+        if (!connect_item && this.facing != null) {
+            this.facing = null;
+            if (base instanceof BlockEntityItemPipes tileEntity1)
+                tileEntity1.facingSide = null;
+        }
+    }
     public ContainerMenuCable(Player entityPlayer, BlockEntityMultiCable tileEntity1, Direction facing) {
         super(entityPlayer, tileEntity1, 166);
 
@@ -77,7 +82,6 @@ public class ContainerMenuCable extends ContainerMenuFullInv<BlockEntityMultiCab
                     ));
                 }
             }
-
         }
     }
 
@@ -107,6 +111,4 @@ public class ContainerMenuCable extends ContainerMenuFullInv<BlockEntityMultiCab
             return;
         super.clicked(slotId, dragType, clickType, player);
     }
-
-
 }

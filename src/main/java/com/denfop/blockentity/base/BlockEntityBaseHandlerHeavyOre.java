@@ -1,6 +1,5 @@
 package com.denfop.blockentity.base;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.blockentity.MultiBlockEntity;
@@ -39,8 +38,6 @@ import java.util.Set;
 
 public abstract class BlockEntityBaseHandlerHeavyOre extends BlockEntityElectricMachine
         implements BlockEntityUpgrade, IUpdateTick, IType {
-
-
     public final InventoryOutput outputSlot;
     public final InventoryUpgrade upgradeSlot;
     public final HeatComponent heat;
@@ -56,11 +53,11 @@ public abstract class BlockEntityBaseHandlerHeavyOre extends BlockEntityElectric
     private boolean auto;
     private int[] col;
 
-
     public BlockEntityBaseHandlerHeavyOre(
             EnumTypeStyle enumTypeSlot, MultiBlockEntity block, BlockPos pos, BlockState state
     ) {
-        super(ModConfig.mechanismDouble("base_handler_heavy_ore_energy_storage", 300.0D), 1, 1, block, pos, state);
+        super(ModConfig.mechanismDouble("base_handler_heavy_ore_energy_storage", 300.0D), 1, 1, block, pos,
+                state);
         this.enumTypeSlot = enumTypeSlot;
         this.outputSlot = new InventoryOutput(this, 3 + 2 * Math.min(3, enumTypeSlot.ordinal()));
         this.upgradeSlot = new InventoryUpgrade(this, 4);
@@ -74,21 +71,18 @@ public abstract class BlockEntityBaseHandlerHeavyOre extends BlockEntityElectric
             public void onLoaded() {
                 super.onLoaded();
                 this.componentProcess = ((BlockEntityBaseHandlerHeavyOre) this.getParent()).componentProcess;
-
             }
         });
         this.componentProgress = this.addComponent(new ComponentProgress(this, 1,
-                (short) ((short) 300 / this.getSpeed())
+                (short)((short) 300 / this.getSpeed())
         ));
-        this.componentProcess = this.addComponent(new ComponentProcess(this, (int) (300 / this.getSpeed()), 1) {
+        this.componentProcess = this.addComponent(new ComponentProcess(this,(int)(300 / this.getSpeed()), 1) {
             @Override
             public void operateWithMax(final MachineRecipe output) {
                 operate(output);
-
             }
 
             public void operateWithMax(MachineRecipe output, int size) {
-
                 if (output.getRecipe() == null) {
                     return;
                 }
@@ -134,9 +128,7 @@ public abstract class BlockEntityBaseHandlerHeavyOre extends BlockEntityElectric
             }
         };
         this.componentUpgrades = this.addComponent(new ComponentUpgrade(this, TypeUpgrade.INSTANT, TypeUpgrade.STACK));
-
     }
-
 
     public static int applyModifier(int base, int extra, double multiplier) {
         double ret = Math.round((base + extra) * multiplier);
@@ -169,23 +161,20 @@ public abstract class BlockEntityBaseHandlerHeavyOre extends BlockEntityElectric
         return this.enumTypeSlot;
     }
 
-
     @Override
     public void addInformation(final ItemStack stack, final List<String> tooltip) {
-
         if (!Keyboard.isKeyDown(Keyboard.KEY_LSHIFT)) {
             tooltip.add(Localization.translate("press.lshift"));
         }
         if (Keyboard.isKeyDown(Keyboard.KEY_LSHIFT)) {
             tooltip.add(Localization.translate("iu.heatmachine.info"));
-            tooltip.add(Localization.translate("iu.machines_work_energy") + this.componentProcess.getEnergyConsume() + Localization.translate(
+            tooltip.add(Localization.translate("iu.machines_work_energy") + this.componentProcess.getEnergyConsume()
+                    + Localization.translate(
                     "iu.machines_work_energy_type_eu"));
             tooltip.add(Localization.translate("iu.machines_work_length") + this.componentProcess.getDefaultOperationLength());
-
         }
         super.addInformation(stack, tooltip);
     }
-
 
     public Set<EnumBlockEntityUpgrade> getUpgradableProperties() {
         return EnumSet.of(EnumBlockEntityUpgrade.Processing, EnumBlockEntityUpgrade.Transformer,
@@ -210,23 +199,19 @@ public abstract class BlockEntityBaseHandlerHeavyOre extends BlockEntityElectric
         super.onUnloaded();
     }
 
-
     @Override
     public ContainerMenuHandlerHeavyOre getGuiContainer(Player entityPlayer) {
         return new ContainerMenuHandlerHeavyOre(entityPlayer, this);
-
     }
 
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player entityPlayer, ContainerMenuBase<? extends CustomWorldContainer> isAdmin) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player entityPlayer,
+            ContainerMenuBase<? extends CustomWorldContainer> isAdmin) {
         return new ScreenHandlerHeavyOre((ContainerMenuHandlerHeavyOre) isAdmin);
     }
 
-
     public MachineRecipe getOutput() {
-
         this.output = this.inputSlotA.process();
-
 
         return this.output;
     }
@@ -238,7 +223,6 @@ public abstract class BlockEntityBaseHandlerHeavyOre extends BlockEntityElectric
 
     @Override
     public void onUpdate() {
-
     }
 
     private double getSpeed() {
@@ -267,10 +251,9 @@ public abstract class BlockEntityBaseHandlerHeavyOre extends BlockEntityElectric
         } else {
             this.col = new int[output.getRecipe().output.items.size()];
             for (int i = 0; i < col.length; i++) {
-                col[i] = (int) (output.getRecipe().output.metadata.getInt(("input" + i)) * this.coef);
+                col[i] = (int)(output.getRecipe().output.metadata.getInt(("input" + i)) * this.coef);
                 col[i] = Math.min(col[i], 95);
             }
         }
     }
-
 }

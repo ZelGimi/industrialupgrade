@@ -1,7 +1,6 @@
 package com.denfop.api.pollution.client;
 
 public final class PollutionLocalTintState {
-
     public static final PollutionLocalTintState NONE = new PollutionLocalTintState(
             0.0F,
             0.0F,

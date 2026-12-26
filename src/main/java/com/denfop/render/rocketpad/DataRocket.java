@@ -5,8 +5,6 @@ import com.denfop.api.space.rovers.api.IRoversItem;
 import net.minecraft.world.item.ItemStack;
 
 public class DataRocket {
-
-
     private double y;
     private ItemStack item;
 
@@ -39,5 +37,4 @@ public class DataRocket {
     public ItemStack getItem() {
         return item;
     }
-
 }

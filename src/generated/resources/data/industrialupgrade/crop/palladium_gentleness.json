@@ -1,0 +1,55 @@
+{
+  "bee_combine": false,
+  "biome_groups": [
+    "biome"
+  ],
+  "chance": 3,
+  "combine": true,
+  "drops": [
+    {
+      "count": 1,
+      "item": "industrialupgrade:smalldust/palladium"
+    }
+  ],
+  "growth_speed": 1.0,
+  "growth_ticks": 4000,
+  "ignore_soil": false,
+  "incompatible": [],
+  "light": 10,
+  "name": "palladium_gentleness",
+  "night": false,
+  "parents": [
+    "industrialupgrade:gadolinium_lotus",
+    "industrialupgrade:gallium_song"
+  ],
+  "pest_resistance": 55,
+  "planting_items": [],
+  "render": 1,
+  "seed_count": 1,
+  "soil": "palladium",
+  "stage_count": 4,
+  "stages": [
+    {
+      "model": 1,
+      "texture": "industrialupgrade:blocks/crop/palladium_gentleness_0"
+    },
+    {
+      "model": 1,
+      "texture": "industrialupgrade:blocks/crop/palladium_gentleness_1"
+    },
+    {
+      "model": 1,
+      "texture": "industrialupgrade:blocks/crop/palladium_gentleness_2"
+    },
+    {
+      "model": 1,
+      "texture": "industrialupgrade:blocks/crop/palladium_gentleness_3"
+    }
+  ],
+  "sun": true,
+  "texture_base": "industrialupgrade:blocks/crop/palladium_gentleness",
+  "water_requirement": 1,
+  "weather_resistance": 0,
+  "weed_chance": 40,
+  "yield": 1
+}

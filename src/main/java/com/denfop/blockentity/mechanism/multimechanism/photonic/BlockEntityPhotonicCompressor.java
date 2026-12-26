@@ -10,12 +10,10 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityPhotonicCompressor extends BlockEntityMultiMachine {
-
     public BlockEntityPhotonicCompressor(BlockPos pos, BlockState state) {
         super(
                 EnumMultiMachine.Pho_COMPRESSOR, BlocksPhotonicMachine.photonic_compressor, pos, state
         );
-
     }
 
     @Override
@@ -36,6 +34,4 @@ public class BlockEntityPhotonicCompressor extends BlockEntityMultiMachine {
     public EnumMultiMachine getMachine() {
         return EnumMultiMachine.Pho_COMPRESSOR;
     }
-
-
 }

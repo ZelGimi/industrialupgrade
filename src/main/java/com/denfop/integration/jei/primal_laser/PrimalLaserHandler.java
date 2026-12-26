@@ -1,6 +1,5 @@
 package com.denfop.integration.jei.primal_laser;
 
-
 import com.denfop.integration.jei.JeiIngredientHelper;
 import com.denfop.integration.jei.IJeiVariantRecipe;
 import com.denfop.api.Recipes;
@@ -11,7 +10,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class PrimalLaserHandler implements IJeiVariantRecipe {
-
     private static final List<PrimalLaserHandler> recipes = new ArrayList<>();
     private List<List<ItemStack>> inputVariants = new java.util.ArrayList<>();
 
@@ -61,16 +59,12 @@ public class PrimalLaserHandler implements IJeiVariantRecipe {
                     container.input.getInputs().get(0).getInputs().get(0),
                     container.getOutput().items.get(0)
             ), container);
-
-
         }
     }
-
 
     public ItemStack getInput() {
         return input;
     }
-
 
     public ItemStack getOutput() {
         return output.copy();
@@ -79,8 +73,6 @@ public class PrimalLaserHandler implements IJeiVariantRecipe {
     public boolean matchesInput(ItemStack is) {
         return true;
     }
-
-
 
     @Override
     public void setInputVariants(final List<List<ItemStack>> inputVariants) {

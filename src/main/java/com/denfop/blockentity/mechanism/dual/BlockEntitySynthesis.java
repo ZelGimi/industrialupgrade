@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism.dual;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.Recipes;
@@ -39,12 +38,13 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 import java.util.List;
 
 public class BlockEntitySynthesis extends BlockEntityDoubleElectricMachine implements IHasRecipe {
-
     public final ComponentBaseEnergy rad_energy;
     public final Inventory input_slot;
 
     public BlockEntitySynthesis(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismInt("nuclear_fusion_reactor_energy_per_tick", 1), ModConfig.mechanismInt("nuclear_fusion_reactor_operation_length", 300), 1, EnumDoubleElectricMachine.SYNTHESIS, false, BlockBaseMachine1Entity.synthesis, pos, state);
+        super(ModConfig.mechanismInt("nuclear_fusion_reactor_energy_per_tick", 1), ModConfig.mechanismInt("nuclear_fusion_reactor_operation_length",
+                300), 1, EnumDoubleElectricMachine.SYNTHESIS, false, BlockBaseMachine1Entity.synthesis, pos,
+                state);
         Recipes.recipes.addInitRecipes(this);
         this.componentUpgrade = this.addComponent(new ComponentUpgradeSlots(this, upgradeSlot) {
             @Override
@@ -61,11 +61,9 @@ public class BlockEntitySynthesis extends BlockEntityDoubleElectricMachine imple
             public void operateWithMax(final MachineRecipe output) {
                 consumeRadiation(1);
                 operate(output);
-
             }
 
             public void operateWithMax(MachineRecipe output, int size) {
-
                 if (output.getRecipe() == null) {
                     return;
                 }
@@ -88,9 +86,7 @@ public class BlockEntitySynthesis extends BlockEntityDoubleElectricMachine imple
                 RandomSource rand = this.getParent().getWorld().random;
                 if ((rand.nextInt(100) + 1) > (100 - procent)) {
                     this.outputSlot.add(this.updateTick.getRecipeOutput().getRecipe().output.items.get(0));
-
                 }
-
             }
         });
         this.rad_energy = this.addComponent(ComponentBaseEnergy.asBasicSink(EnergyType.RADIATION, this, 10000));
@@ -195,16 +191,15 @@ public class BlockEntitySynthesis extends BlockEntityDoubleElectricMachine imple
                 new ItemStack(IUItem.radiationresources.getItemFromMeta(11), 1), 750
         );
 
-        addsynthesis(IUItem.uraniumBlock, new ItemStack(IUItem.toriy.getItem()), 22, new ItemStack(IUItem.radiationresources.getItemFromMeta(8), 1), 150);
-        addsynthesis(new ItemStack(IUItem.radiationresources.getItemFromMeta(1), 1), new ItemStack(IUItem.toriy.getItem()), 100, new ItemStack(IUItem.Plutonium), 100);
-
+        addsynthesis(IUItem.uraniumBlock, new ItemStack(IUItem.toriy.getItem()), 22, new ItemStack(IUItem.radiationresources
+                .getItemFromMeta(8), 1), 150);
+        addsynthesis(new ItemStack(IUItem.radiationresources.getItemFromMeta(1), 1), new ItemStack(IUItem.toriy.getItem()),
+                100, new ItemStack(IUItem.Plutonium), 100);
     }
-
 
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player entityPlayer, ContainerMenuBase<? extends CustomWorldContainer> isAdmin) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player entityPlayer,
+            ContainerMenuBase<? extends CustomWorldContainer> isAdmin) {
         return new ScreenSynthesis((ContainerMenuDoubleElectricMachine) isAdmin);
     }
-
-
 }

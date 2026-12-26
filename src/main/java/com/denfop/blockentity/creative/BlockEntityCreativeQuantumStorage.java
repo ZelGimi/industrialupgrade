@@ -11,7 +11,8 @@ import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityCreativeQuantumStorage extends BlockEntityQuantumStorage {
     public BlockEntityCreativeQuantumStorage(BlockPos pos, BlockState state) {
-        super(Math.pow(10, 24), EnumTypeStyle.PERFECT, BlockCreativeBlocksEntity.creative_quantum_storage, pos, state);
+        super(Math.pow(10, 24), EnumTypeStyle.PERFECT, BlockCreativeBlocksEntity.creative_quantum_storage,
+                pos, state);
     }
 
     @Override

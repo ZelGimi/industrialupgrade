@@ -1,6 +1,5 @@
 package com.denfop.utils;
 
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
@@ -20,7 +19,6 @@ import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
 public final class CapturedMobUtils {
-
     @Nonnull
     private static final ResourceLocation PIG = new ResourceLocation("pig");
 
@@ -51,7 +49,6 @@ public final class CapturedMobUtils {
         if (entity instanceof Sheep) {
             this.color = ((Sheep) entity).getColor().getId();
             builder.append("_").append(((Sheep) entity).getColor().getName());
-
         }
         if (name != null && name.length() > 0) {
             this.customName = name;
@@ -60,7 +57,6 @@ public final class CapturedMobUtils {
         }
         this.resource = builder.toString();
         this.coefficient = entity.getMaxHealth() / 40;
-
     }
 
     private CapturedMobUtils(@Nonnull CompoundTag nbt) {
@@ -97,7 +93,8 @@ public final class CapturedMobUtils {
 
     @Nullable
     public static CapturedMobUtils create(@Nullable Entity entity) {
-        return entity instanceof LivingEntity && entity.isAlive() && !entity.getLevel().isClientSide() && !(entity instanceof Player) && !isBlacklisted(
+        return entity instanceof LivingEntity && entity.isAlive() && !entity.getLevel().isClientSide() && !(entity instanceof Player)
+                && !isBlacklisted(
                 entity) ? new CapturedMobUtils((LivingEntity) entity) : null;
     }
 
@@ -165,7 +162,6 @@ public final class CapturedMobUtils {
         ItemStack stack = new ItemStack(item, amount);
         stack.setTag(this.toNbt(null));
 
-
         return stack;
     }
 
@@ -224,7 +220,8 @@ public final class CapturedMobUtils {
                                 (float) pos.getZ(),
                                 null, MobSpawnType.NATURAL
                         ))) {
-                            ((Mob) entity).finalizeSpawn((ServerLevelAccessor) world, difficulty, MobSpawnType.NATURAL, null, null);
+                            ((Mob) entity).finalizeSpawn((ServerLevelAccessor) world, difficulty, MobSpawnType.NATURAL,
+                                    null, null);
                         }
                     }
                     if (entity instanceof Sheep) {
@@ -242,5 +239,4 @@ public final class CapturedMobUtils {
             }
         }
     }
-
 }

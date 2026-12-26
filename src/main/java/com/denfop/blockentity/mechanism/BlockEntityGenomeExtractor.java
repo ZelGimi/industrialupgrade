@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.blockentity.MultiBlockEntity;
@@ -32,7 +31,6 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
 public class BlockEntityGenomeExtractor extends BlockEntityInventory implements IUpdatableTileEvent {
-
     public final InventoryOutput slot;
     public final ComponentBaseEnergy energy;
     public final Inventory input;
@@ -69,8 +67,10 @@ public class BlockEntityGenomeExtractor extends BlockEntityInventory implements 
             }
         };
 
-        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("genome_extractor_soil_pollution_amount", 0.1D)));
-        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("genome_extractor_air_pollution_amount", 0.25D)));
+        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("genome_extractor_soil_pollution_amount",
+                0.1D)));
+        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("genome_extractor_air_pollution_amount",
+                0.25D)));
         energy = this.addComponent(ComponentBaseEnergy.asBasicSink(EnergyType.QUANTUM, this, 1000));
     }
 
@@ -82,14 +82,12 @@ public class BlockEntityGenomeExtractor extends BlockEntityInventory implements 
         if (hasGenCrop) {
             ItemStack stack = customPacketBuffer.readItem();
             genCrop = new Genome(stack);
-
         } else {
             genCrop = null;
         }
         if (hasGenBee) {
             ItemStack stack = customPacketBuffer.readItem();
             genBee = new com.denfop.api.bee.genetics.Genome(stack);
-
         } else {
             genBee = null;
         }
@@ -119,7 +117,6 @@ public class BlockEntityGenomeExtractor extends BlockEntityInventory implements 
         return BlockBaseMachine3Entity.genome_extractor;
     }
 
-
     @Override
     public ContainerMenuGenomeExtractor getGuiContainer(final Player var1) {
         return new ContainerMenuGenomeExtractor(this, var1);
@@ -127,11 +124,10 @@ public class BlockEntityGenomeExtractor extends BlockEntityInventory implements 
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
-
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenGenomeExtractor((ContainerMenuGenomeExtractor) menu);
     }
-
 
     @Override
     public void updateEntityServer() {
@@ -166,5 +162,4 @@ public class BlockEntityGenomeExtractor extends BlockEntityInventory implements 
             meta = (int) var2;
         }
     }
-
 }

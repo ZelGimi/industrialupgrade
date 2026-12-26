@@ -13,8 +13,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.phys.BlockHitResult;
 
 public class TileEntityRenderPump implements BlockEntityRenderer<BlockEntityPrimalPump> {
-
-
     private final BlockEntityRendererProvider.Context contex;
 
     public TileEntityRenderPump(BlockEntityRendererProvider.Context p_173636_) {
@@ -23,21 +21,19 @@ public class TileEntityRenderPump implements BlockEntityRenderer<BlockEntityPrim
 
     @Override
     public void render(BlockEntityPrimalPump tile, float partialTicks, PoseStack poseStack,
-                       MultiBufferSource bufferSource, int packedLight, int combinedOverlay) {
+            MultiBufferSource bufferSource, int packedLight, int combinedOverlay) {
         if (Minecraft.getInstance().hitResult instanceof BlockHitResult hitResult
                 && tile.getBlockPos().equals(hitResult.getBlockPos())) {
-
             poseStack.pushPose();
             poseStack.translate(0.5, 1.75, 0.5);
 
             Component text;
             if (tile.fluidTank.getFluid().isEmpty()) {
-                text = Component.literal(Localization.translate("iu.tooltip.fluid_tank") + "0/" + tile.fluidTank.getCapacity());
+                text = Component.translatable("iu.render.tank.empty", 1);
             } else {
-                text = Component.literal(com.denfop.utils.ModUtils.cleanComponentString(tile.fluidTank.getFluid().getDisplayName().getString()) + ": " +
+                text = Component.literal(tile.fluidTank.getFluid().getDisplayName().getString() + ": " +
                         tile.fluidTank.getFluidAmount() + "/" + tile.fluidTank.getCapacity());
             }
-
 
             renderFloatingText(text, poseStack, bufferSource, packedLight);
             poseStack.popPose();
@@ -50,12 +46,12 @@ public class TileEntityRenderPump implements BlockEntityRenderer<BlockEntityPrim
         poseStack.scale(-0.025F, -0.025F, 0.025F);
         Matrix4f matrix4f = poseStack.last().pose();
         float f1 = Minecraft.getInstance().options.getBackgroundOpacity(0.25F);
-        int j = (int) (f1 * 255.0F) << 24;
+        int j = (int)(f1 * 255.0F) << 24;
         Font font = contex.getFont();
-        float f2 = (float) (-font.width(text) / 2);
-        font.drawInBatch(text, f2, (float) 0, 553648127, false, matrix4f, buffer, false, j, packedLight);
+        float f2 = (float)(-font.width(text) / 2);
+        font.drawInBatch(text, f2,(float) 0, 553648127, false, matrix4f, buffer, false, j, packedLight);
         if (true) {
-            font.drawInBatch(text, f2, (float) 0, -1, false, matrix4f, buffer, false, 0, packedLight);
+            font.drawInBatch(text, f2,(float) 0, -1, false, matrix4f, buffer, false, 0, packedLight);
         }
         poseStack.popPose();
     }

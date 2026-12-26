@@ -1,0 +1,19 @@
+{
+  "type": "small",
+  "colors": [],
+  "deposit_meta": 16,
+  "enabled": true,
+  "inputs": [
+    {
+      "chance": 70,
+      "id": "industrialupgrade:baseore/iridium",
+      "meta": 14
+    },
+    {
+      "chance": 30,
+      "id": "industrialupgrade:baseore/platinum",
+      "meta": 7
+    }
+  ],
+  "meta": 16
+}

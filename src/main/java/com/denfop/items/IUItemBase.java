@@ -41,9 +41,7 @@ public class IUItemBase extends Item {
             }
             stack.shrink(1);
             return new InteractionResultHolder<>(InteractionResult.SUCCESS, player.getItemInHand(hand));
-
         }
-
     }
 
     protected String getOrCreateDescriptionId() {

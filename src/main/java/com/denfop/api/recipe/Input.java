@@ -1,6 +1,7 @@
 package com.denfop.api.recipe;
 
 import com.denfop.recipe.IInputItemStack;
+import com.denfop.recipe.InputFluidStack;
 import com.denfop.recipe.InputItemStack;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -14,7 +15,6 @@ import java.util.LinkedList;
 import java.util.List;
 
 public class Input implements IInput {
-
     private final List<IInputItemStack> list;
     private final boolean hasfluid;
     private final FluidStack fluid;
@@ -22,6 +22,7 @@ public class Input implements IInput {
 
     public Input(FluidStack fluid, IInputItemStack... inputs) {
         this.list = Arrays.asList(inputs);
+        list.removeIf(input -> input instanceof InputFluidStack);
         this.hasfluid = fluid != null;
         this.fluid = fluid;
         this.inputsfluid = null;
@@ -29,16 +30,15 @@ public class Input implements IInput {
 
     public Input(IInputItemStack... inputs) {
         this(null, inputs);
-
     }
 
     public Input(List<IInputItemStack> inputs) {
         this(null, inputs);
-
     }
 
     public Input(FluidStack fluid, List<IInputItemStack> inputs) {
         this.list = inputs;
+        list.removeIf(input -> input instanceof InputFluidStack);
         this.hasfluid = fluid != null;
         this.fluid = fluid;
         this.inputsfluid = null;
@@ -69,13 +69,11 @@ public class Input implements IInput {
     public CompoundTag writeNBT() {
         CompoundTag tag = new CompoundTag();
 
-
         ListTag itemsTag = new ListTag();
         for (IInputItemStack item : list) {
             itemsTag.add(item.writeNBT());
         }
         tag.put("Items", itemsTag);
-
 
         if (hasfluid && fluid != null && !fluid.isEmpty()) {
             CompoundTag fluidTag = new CompoundTag();

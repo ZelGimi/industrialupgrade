@@ -1,13 +1,10 @@
 package com.denfop.blocks;
 
-
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.Material;
 
 public interface ISubEnum extends StringRepresentable {
-
-
     int getId();
 
     default boolean register() {

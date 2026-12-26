@@ -22,14 +22,14 @@ import net.minecraft.resources.ResourceLocation;
 import javax.annotation.Nonnull;
 
 public class SpaceColonyCategory extends ScreenMain implements IRecipeCategory<SpaceColonyHandler> {
-
     private final IDrawableStatic bg;
     JeiInform jeiInform;
 
     public SpaceColonyCategory(
             final IGuiHelper guiHelper, JeiInform jeiInform
     ) {
-        super(((BlockEntityLaserPolisher) BlockBaseMachine3Entity.laser_polisher.getDummyTe()).getGuiContainer1(Minecraft.getInstance().player));
+        super(((BlockEntityLaserPolisher) BlockBaseMachine3Entity.laser_polisher.getDummyTe()).getGuiContainer1(Minecraft
+                .getInstance().player));
         this.jeiInform = jeiInform;
         bg = guiHelper.createDrawable(new ResourceLocation(Constants.MOD_ID, "textures/gui/common3" +
                         ".png"), 3, 3, 140,
@@ -38,13 +38,11 @@ public class SpaceColonyCategory extends ScreenMain implements IRecipeCategory<S
         this.title = net.minecraft.network.chat.Component.literal(getTitles());
     }
 
-
     @Nonnull
     @Override
     public String getTitles() {
         return Localization.translate("spacecolony_jei");
     }
-
 
     @Nonnull
     @Override
@@ -52,11 +50,12 @@ public class SpaceColonyCategory extends ScreenMain implements IRecipeCategory<S
         return bg;
     }
 
-
     @Override
-    public void draw(SpaceColonyHandler recipe, IRecipeSlotsView recipeSlotsView, PoseStack stack, double mouseX, double mouseY) {
+    public void draw(SpaceColonyHandler recipe, IRecipeSlotsView recipeSlotsView, PoseStack stack, double mouseX,
+            double mouseY) {
         drawSplitString(stack,
-                Localization.translate("iu.space_recipe.jei") + Localization.translate("iu.body." + recipe.body.getName().toLowerCase()),
+                Localization.translate("iu.space_recipe.jei") + Localization.translate("iu.body." + recipe.body.getName()
+                .toLowerCase()),
                 5,
                 3,
                 140 - 5,
@@ -77,9 +76,10 @@ public class SpaceColonyCategory extends ScreenMain implements IRecipeCategory<S
             if (i < recipes.getInput().size()) {
                 builder.addSlot(RecipeIngredientRole.OUTPUT, x, y).addItemStack(recipes.getInput().get(i));
             } else {
-                builder.addSlot(RecipeIngredientRole.OUTPUT, x, y).setFluidRenderer(1, true, 16, 16).addFluidStack(recipes.getOutput().get(i - recipes.getInput().size()).getFluid(), recipes.getOutput().get(i - recipes.getInput().size()).getAmount());
+                builder.addSlot(RecipeIngredientRole.OUTPUT, x, y).setFluidRenderer(1, true, 16, 16).addFluidStack(recipes
+                        .getOutput().get(i - recipes.getInput().size()).getFluid(), recipes.getOutput().get(i
+                        - recipes.getInput().size()).getAmount());
             }
-
         }
     }
 
@@ -91,6 +91,4 @@ public class SpaceColonyCategory extends ScreenMain implements IRecipeCategory<S
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guivein.png");
     }
-
-
 }

@@ -5,7 +5,6 @@ import com.denfop.containermenu.slot.SlotInvSlot;
 import net.minecraft.world.entity.player.Player;
 
 public class ContainerMenuSteamQuarry extends ContainerMenuFullInv<BlockEntitySteamQuarry> {
-
     public ContainerMenuSteamQuarry(Player entityPlayer, BlockEntitySteamQuarry tileEntity1) {
         super(entityPlayer, tileEntity1, 166);
         for (int i = 0; i < tileEntity1.output.size(); i++) {
@@ -20,6 +19,4 @@ public class ContainerMenuSteamQuarry extends ContainerMenuFullInv<BlockEntitySt
                 0, 8, 42
         ));
     }
-
-
 }

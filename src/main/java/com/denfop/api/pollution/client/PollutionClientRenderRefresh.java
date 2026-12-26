@@ -9,9 +9,9 @@ import net.minecraft.world.level.Level;
 import java.util.Collection;
 
 public final class PollutionClientRenderRefresh {
-
     private static final int SINGLE_UPDATE_RERENDER_RADIUS = PollutionLocalTintCache.MAX_DEPENDENCY_RADIUS_CHUNKS;
-    private static final int FALLBACK_PLAYER_AREA_RADIUS = PollutionLocalTintCache.MAX_DEPENDENCY_RADIUS_CHUNKS + 1;
+    private static final int FALLBACK_PLAYER_AREA_RADIUS = PollutionLocalTintCache.MAX_DEPENDENCY_RADIUS_CHUNKS
+            + 1;
     private static final int MAX_QUEUED_CHUNKS = 8;
     private static final int FLUSH_INTERVAL_TICKS = 4;
 
@@ -64,11 +64,9 @@ public final class PollutionClientRenderRefresh {
         queueSingleChunkPollutionUpdated(chunkPos);
     }
 
-
     public static void onFullPollutionSnapshotApplied(Collection<ChunkPos> changedChunks) {
         queueFullPollutionSnapshotApplied(changedChunks);
     }
-
 
     public static void flushIfNeeded(Minecraft minecraft) {
         clientTicks++;
@@ -203,6 +201,6 @@ public final class PollutionClientRenderRefresh {
     }
 
     private static int unpackChunkZ(long chunkKey) {
-        return (int) (chunkKey >>> 32);
+        return (int)(chunkKey >>> 32);
     }
 }

@@ -7,7 +7,6 @@ import net.minecraft.world.level.Level;
 import net.minecraftforge.event.level.LevelEvent;
 
 public class EventItemBlackListLoad extends LevelEvent {
-
     public final UpgradeWithBlackList item;
     public final ItemStack stack;
     public final CompoundTag nbt;
@@ -23,5 +22,4 @@ public class EventItemBlackListLoad extends LevelEvent {
         this.stack = stack;
         this.nbt = nbt2;
     }
-
 }

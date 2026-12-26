@@ -1,6 +1,5 @@
 package com.denfop.integration.jei.deposits;
 
-
 import com.denfop.world.WorldBaseGen;
 import com.denfop.world.vein.ChanceOre;
 import com.denfop.world.vein.VeinType;
@@ -10,7 +9,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class DepositsHandler {
-
+    private static long loadedRevision = -1;
     private static final List<DepositsHandler> recipes = new ArrayList<>();
     private final VeinType veinType;
 
@@ -19,10 +18,13 @@ public class DepositsHandler {
     }
 
     public static List<DepositsHandler> getRecipes() {
-        if (recipes.isEmpty()) {
+        long revision = com.denfop.datagen.loader.VeinDataLoader.revision();
+        if (loadedRevision != revision || recipes.isEmpty()) {
+            recipes.clear();
             initRecipes();
+            loadedRevision = revision;
         }
-        return recipes;
+        return List.copyOf(recipes);
     }
 
     public static DepositsHandler addRecipe(
@@ -39,13 +41,10 @@ public class DepositsHandler {
     public static void initRecipes() {
         for (VeinType veinType : WorldBaseGen.veinTypes) {
             addRecipe(veinType);
-
-
         }
     }
 
     public List<ItemStack> getInputs() {
-
         List<ItemStack> stack = new ArrayList<>();
         if (veinType.getHeavyOre() != null) {
             stack.add(new ItemStack(veinType.getHeavyOre().getBlock(), 1));
@@ -59,6 +58,4 @@ public class DepositsHandler {
     public VeinType getVeinType() {
         return veinType;
     }
-
-
 }

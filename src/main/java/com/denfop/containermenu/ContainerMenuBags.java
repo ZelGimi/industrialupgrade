@@ -15,8 +15,6 @@ import net.minecraft.world.item.ItemStack;
 import java.util.Objects;
 
 public class ContainerMenuBags extends ContainerMenuHandHeldInventory<ItemStackBags> {
-
-
     public final int inventorySize;
     private final ItemStackBags Toolbox1;
     private final int current;
@@ -106,7 +104,6 @@ public class ContainerMenuBags extends ContainerMenuHandHeldInventory<ItemStackB
             y = 238;
         }
         addPlayerInventorySlots(player.getInventory(), y);
-
     }
 
     protected void addPlayerInventorySlots(Player player, int width, int height) {
@@ -124,7 +121,6 @@ public class ContainerMenuBags extends ContainerMenuHandHeldInventory<ItemStackB
         for (col = 0; col < 9; ++col) {
             this.addSlotToContainer(new Slot(player.getInventory(), col, xStart + col * 18, height + -24));
         }
-
     }
 
     @Override
@@ -161,7 +157,8 @@ public class ContainerMenuBags extends ContainerMenuHandHeldInventory<ItemStackB
                 }
                 assert this.getSlotFromInventory(player.getInventory(), button) != null;
 
-                boolean swapOut = this.base.isThisContainer(this.getSlotFromInventory(player.getInventory(), button).getItem());
+                boolean swapOut = this.base.isThisContainer(this.getSlotFromInventory(player.getInventory(),
+                        button).getItem());
                 boolean swapTo = this.base.isThisContainer(this.slots.get(slot).getItem());
                 if (swapOut || swapTo) {
                     for (int i = 0; i < 9; ++i) {
@@ -195,7 +192,6 @@ public class ContainerMenuBags extends ContainerMenuHandHeldInventory<ItemStackB
         this.setCarried(stack);
     }
 
-
     public ItemStack slotClick1(int slotId, int dragType, ClickType clickType, Player player) {
         super.clicked(
                 slotId,
@@ -205,5 +201,4 @@ public class ContainerMenuBags extends ContainerMenuHandHeldInventory<ItemStackB
         );
         return getCarried();
     }
-
 }

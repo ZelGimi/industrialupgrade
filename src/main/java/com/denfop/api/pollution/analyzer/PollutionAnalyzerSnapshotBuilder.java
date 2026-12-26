@@ -26,7 +26,6 @@ import java.util.*;
 import java.util.stream.Collectors;
 
 public final class PollutionAnalyzerSnapshotBuilder {
-
     private static final int DISPLAY_RADIUS = 1;
     private static final int SIMULATION_RADIUS = 8;
 
@@ -101,8 +100,10 @@ public final class PollutionAnalyzerSnapshotBuilder {
 
             List<PollutionAnalyzerTerrainColumn> terrainColumns = buildTerrainColumns(level, pos);
 
-            double[] airTotalTickSeries = expandSecondSeriesToTicks(airSeverity, airForecast.getSeriesSeconds(), GRAPH_TICKS);
-            double[] soilTotalTickSeries = expandSecondSeriesToTicks(soilSeverity, soilForecast.getSeriesSeconds(), GRAPH_TICKS);
+            double[] airTotalTickSeries = expandSecondSeriesToTicks(airSeverity, airForecast.getSeriesSeconds(),
+                    GRAPH_TICKS);
+            double[] soilTotalTickSeries = expandSecondSeriesToTicks(soilSeverity, soilForecast.getSeriesSeconds(),
+                    GRAPH_TICKS);
 
             double[] airRateTickSeries = buildRateSeries(airTotalTickSeries);
             double[] soilRateTickSeries = buildRateSeries(soilTotalTickSeries);
@@ -261,13 +262,15 @@ public final class PollutionAnalyzerSnapshotBuilder {
         return result;
     }
 
-    private static Map<ChunkPos, ChunkLevel> collectNearby(Map<ChunkPos, ChunkLevel> source, ChunkPos center, int radius) {
+    private static Map<ChunkPos, ChunkLevel> collectNearby(Map<ChunkPos, ChunkLevel> source, ChunkPos center,
+            int radius) {
         Map<ChunkPos, ChunkLevel> result = new HashMap<>();
         for (Map.Entry<ChunkPos, ChunkLevel> entry : source.entrySet()) {
             ChunkPos pos = entry.getKey();
             if (Math.abs(pos.x - center.x) <= radius && Math.abs(pos.z - center.z) <= radius) {
                 ChunkLevel src = entry.getValue();
-                ChunkLevel copy = new ChunkLevel(new ChunkPos(src.getPos().x, src.getPos().z), src.getLevelPollution(), src.getPollution());
+                ChunkLevel copy = new ChunkLevel(new ChunkPos(src.getPos().x, src.getPos().z), src.getLevelPollution(),
+                        src.getPollution());
                 copy.setDefaultPos(new ChunkPos(src.getDefaultPos().x, src.getDefaultPos().z));
                 result.put(copy.getPos(), copy);
             }
@@ -323,7 +326,8 @@ public final class PollutionAnalyzerSnapshotBuilder {
         return result;
     }
 
-    private static List<PollutionAnalyzerSourceSnapshot> collectSources(ServerLevel level, ChunkPos center, int radius) {
+    private static List<PollutionAnalyzerSourceSnapshot> collectSources(ServerLevel level, ChunkPos center,
+            int radius) {
         List<PollutionAnalyzerSourceSnapshot> result = new ArrayList<>();
 
         for (int dz = -radius; dz <= radius; dz++) {
@@ -357,7 +361,6 @@ public final class PollutionAnalyzerSnapshotBuilder {
                     double soilCleaning = 0.0D;
 
                     if (blockEntity instanceof BlockEntityBase base) {
-
                         AirPollutionComponent air = base.getComp(AirPollutionComponent.class);
                         SoilPollutionComponent soil = base.getComp(SoilPollutionComponent.class);
 
@@ -382,10 +385,11 @@ public final class PollutionAnalyzerSnapshotBuilder {
                         cleaner = true;
                         cleanerMedium = "soil";
                         mechanismLevel = purifier.getLevelMechanism();
-                        soilCleaning += soilPercent > 0 ? getSoilPurifierCleaningPerSecond(mechanismLevel) : 0;
+                        soilCleaning += soilPercent > 0 ? getSoilPurifierCleaningPerSecond(mechanismLevel)
+                                : 0;
 
-
-                        airCurrent += soilPercent > 0 ? getSoilPurifierAirSideEffectPerSecond(mechanismLevel) : 0;
+                        airCurrent += soilPercent > 0 ? getSoilPurifierAirSideEffectPerSecond(mechanismLevel)
+                                : 0;
                     }
 
                     if (airCurrent <= 0.0D
@@ -428,7 +432,8 @@ public final class PollutionAnalyzerSnapshotBuilder {
         }
 
         result.sort(Comparator.comparingDouble(
-                source -> ((PollutionAnalyzerSourceSnapshot) source).getTotalCurrentContribution() + ((PollutionAnalyzerSourceSnapshot) source).getTotalCleaningPerSecond()
+                source -> ((PollutionAnalyzerSourceSnapshot) source).getTotalCurrentContribution() + ((PollutionAnalyzerSourceSnapshot) source)
+                .getTotalCleaningPerSecond()
         ).reversed());
 
         return result;
@@ -546,7 +551,8 @@ public final class PollutionAnalyzerSnapshotBuilder {
                         : "iu.pollution_analyzer.rec.soil_cleaner_plan.body_dual_only";
 
                 List<String> args = new ArrayList<>();
-                args.add(Localization.translate(IUItem.basemachine2.getItemStack(BlockBaseMachine3Entity.purifier_soil).getDescriptionId()));
+                args.add(Localization.translate(IUItem.basemachine2.getItemStack(BlockBaseMachine3Entity.purifier_soil)
+                        .getDescriptionId()));
                 args.add(String.valueOf(targetChunk.getChunkX()));
                 args.add(String.valueOf(targetChunk.getChunkZ()));
                 args.add(formatRate("soil", needCompensate));
@@ -724,7 +730,8 @@ public final class PollutionAnalyzerSnapshotBuilder {
             PollutionAnalyzerSourceSnapshot dominantSoil
     ) {
         double chunkRate = worstSoilChunk != null ? Math.max(0.0D, worstSoilChunk.getSoilRatePerSecond()) : 0.0D;
-        double sourceRate = dominantSoil != null ? Math.max(0.0D, dominantSoil.getSoilCurrentContribution()) : 0.0D;
+        double sourceRate = dominantSoil != null ? Math.max(0.0D, dominantSoil.getSoilCurrentContribution())
+                : 0.0D;
         return Math.max(chunkRate, sourceRate);
     }
 
@@ -798,8 +805,10 @@ public final class PollutionAnalyzerSnapshotBuilder {
 
     private static String formatRate(String medium, double value) {
         if ("air".equals(medium)) {
-            return String.format(Locale.ROOT, "%+.2f " + Localization.translate("iu.pollution_analyzer.kg_per_sec_unit"), value);
+            return String.format(Locale.ROOT, "%+.2f " + Localization.translate("iu.pollution_analyzer.kg_per_sec_unit"),
+                    value);
         }
-        return String.format(Locale.ROOT, "%+.2f " + Localization.translate("iu.pollution_analyzer.g_per_sec_unit"), value);
+        return String.format(Locale.ROOT, "%+.2f " + Localization.translate("iu.pollution_analyzer.g_per_sec_unit"),
+                value);
     }
 }

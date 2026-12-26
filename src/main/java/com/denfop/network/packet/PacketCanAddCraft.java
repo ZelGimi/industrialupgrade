@@ -1,7 +1,7 @@
 package com.denfop.network.packet;
 
-
 import com.denfop.IUCore;
+import com.denfop.blockentity.storage.BlockEntityCraftMonitor;
 import com.denfop.blockentity.storage.BlockEntityFluidMonitor;
 import com.denfop.blockentity.storage.BlockEntityMonitor;
 import com.denfop.blockentity.storage.BlockEntityPatternMonitor;
@@ -14,11 +14,8 @@ import java.io.IOException;
 import java.util.UUID;
 
 public class PacketCanAddCraft implements IPacket {
-
     public PacketCanAddCraft() {
-
     }
-
 
     public PacketCanAddCraft(Player player, BlockPos pos) {
         CustomPacketBuffer customPacketBuffer = new CustomPacketBuffer();
@@ -47,24 +44,28 @@ public class PacketCanAddCraft implements IPacket {
                     boolean canAdd = controller.network.hasAvailableProcessors();
                     new PacketCanAddCraftClient(entityPlayer, canAdd);
                 }
-            if (entityPlayer.getLevel().getBlockEntity(pos) instanceof BlockEntityPatternMonitor controller && controller.network != null) {
+            if (entityPlayer.getLevel().getBlockEntity(pos) instanceof BlockEntityPatternMonitor controller
+                    && controller.network != null) {
                 boolean canAdd = controller.network.hasAvailableProcessors();
                 new PacketCanAddCraftClient(entityPlayer, canAdd);
             }
-            if (entityPlayer.getLevel().getBlockEntity(pos) instanceof BlockEntityFluidMonitor controller && controller.network != null) {
+            if (entityPlayer.getLevel().getBlockEntity(pos) instanceof BlockEntityFluidMonitor controller && controller
+                    .network != null) {
+                boolean canAdd = controller.network.hasAvailableProcessors();
+                new PacketCanAddCraftClient(entityPlayer, canAdd);
+            }
+            if (entityPlayer.getLevel().getBlockEntity(pos) instanceof BlockEntityCraftMonitor controller && controller
+                    .network != null) {
                 boolean canAdd = controller.network.hasAvailableProcessors();
                 new PacketCanAddCraftClient(entityPlayer, canAdd);
             }
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
-
 
     @Override
     public EnumTypePacket getPacketType() {
         return EnumTypePacket.CLIENT;
     }
 }
-

@@ -37,7 +37,6 @@ import java.util.EnumSet;
 import java.util.Set;
 
 public class BlockEntityBaseSolarDestiller extends BlockEntityInventory implements BlockEntityUpgrade, IType {
-
     public final FluidTank inputTank;
     public final FluidTank outputTank;
     public final InventoryOutput wateroutputSlot;
@@ -54,7 +53,8 @@ public class BlockEntityBaseSolarDestiller extends BlockEntityInventory implemen
     public BlockEntityBaseSolarDestiller(EnumTypeStyle style, MultiBlockEntity block, BlockPos pos, BlockState state) {
         super(block, pos, state);
         this.style = style;
-        this.inputTank = this.fluids.addTankInsert("inputTank", 10000, Fluids.fluidPredicate(net.minecraft.world.level.material.Fluids.WATER));
+        this.inputTank = this.fluids.addTankInsert("inputTank", 10000, Fluids.fluidPredicate(net.minecraft.world.level.material
+                .Fluids.WATER));
         this.outputTank = this.fluids.addTankExtract(
                 "outputTank",
                 10000,
@@ -100,7 +100,6 @@ public class BlockEntityBaseSolarDestiller extends BlockEntityInventory implemen
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     @Override
@@ -119,33 +118,29 @@ public class BlockEntityBaseSolarDestiller extends BlockEntityInventory implemen
         this.waterinputSlot.processIntoTank(this.inputTank, this.wateroutputSlot);
         if (this.getWorld().getGameTime() % 40 == 0) {
             updateVisibility();
-
         }
         this.destiwaterinputSlot.processFromTank(this.outputTank, this.destiwateroutputSlott);
         if (!this.skyLight) {
             return;
         }
         if (this.getWorld().getGameTime() % this.tickrate == 0) {
-
             if (this.canWork()) {
                 this.inputTank.drain(getAmountWater(), IFluidHandler.FluidAction.EXECUTE);
-                this.outputTank.fill(new FluidStack(FluidName.fluiddistilled_water.getInstance().get(), 1), IFluidHandler.FluidAction.EXECUTE);
+                this.outputTank.fill(new FluidStack(FluidName.fluiddistilled_water.getInstance().get(), 1),
+                        IFluidHandler.FluidAction.EXECUTE);
             }
-
-
         }
-
 
         this.upgradeSlot.tickNoMark();
     }
-
 
     public ContainerMenuSolarDestiller getGuiContainer(Player player) {
         return new ContainerMenuSolarDestiller(player, this);
     }
 
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player player, ContainerMenuBase<? extends CustomWorldContainer> isAdmin) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player player,
+            ContainerMenuBase<? extends CustomWorldContainer> isAdmin) {
         return new ScreenSolarDestiller((ContainerMenuSolarDestiller) isAdmin);
     }
 
@@ -219,7 +214,8 @@ public class BlockEntityBaseSolarDestiller extends BlockEntityInventory implemen
     }
 
     public boolean canWork() {
-        return this.inputTank.getFluidAmount() >= getAmountWater() && this.outputTank.getFluidAmount() < this.outputTank.getCapacity() && this.skyLight;
+        return this.inputTank.getFluidAmount() >= getAmountWater() && this.outputTank.getFluidAmount() < this.outputTank
+                .getCapacity() && this.skyLight;
     }
 
     public Set<EnumBlockEntityUpgrade> getUpgradableProperties() {
@@ -231,5 +227,4 @@ public class BlockEntityBaseSolarDestiller extends BlockEntityInventory implemen
     public EnumTypeStyle getStyle() {
         return style;
     }
-
 }

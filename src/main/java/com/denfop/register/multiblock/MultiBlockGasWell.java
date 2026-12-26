@@ -8,7 +8,6 @@ import net.minecraft.world.item.ItemStack;
 import static com.denfop.register.InitMultiBlockSystem.GasWellMultiBlock;
 
 public class MultiBlockGasWell {
-
     public static void init() {
         GasWellMultiBlock.add(GasWellMultiBlock.getPos(), IController.class,
                 new ItemStack(IUItem.gas_well.getItem(0)),
@@ -74,5 +73,4 @@ public class MultiBlockGasWell {
                 Direction.SOUTH
         );
     }
-
 }

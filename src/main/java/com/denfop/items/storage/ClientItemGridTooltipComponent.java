@@ -18,7 +18,6 @@ import net.minecraftforge.fluids.FluidStack;
 import java.util.List;
 
 public class ClientItemGridTooltipComponent implements ClientTooltipComponent {
-
     private static final int CELL_SIZE = 18;
     private static final int COLUMNS = 9;
     private static final int ICON_SIZE = 16;
@@ -30,16 +29,16 @@ public class ClientItemGridTooltipComponent implements ClientTooltipComponent {
     }
 
     private static void drawTintedSprite(PoseStack poseStack,
-                                         TextureAtlasSprite sprite,
-                                         int x,
-                                         int y,
-                                         int z,
-                                         int width,
-                                         int height,
-                                         float red,
-                                         float green,
-                                         float blue,
-                                         float alpha) {
+            TextureAtlasSprite sprite,
+            int x,
+            int y,
+            int z,
+            int width,
+            int height,
+            float red,
+            float green,
+            float blue,
+            float alpha) {
         float u0 = sprite.getU0();
         float u1 = sprite.getU1();
         float v0 = sprite.getV0();
@@ -72,15 +71,18 @@ public class ClientItemGridTooltipComponent implements ClientTooltipComponent {
     }
 
     private static String formatCount(long value) {
-        if (value >= 1_000_000_000L) return String.format("%.1fB", value / 1_000_000_000.0);
-        if (value >= 1_000_000L) return String.format("%.1fM", value / 1_000_000.0);
-        if (value >= 1_000L) return String.format("%.1fK", value / 1_000.0);
+        if (value >= 1_000_000_000L)
+            return String.format("%.1fB", value / 1_000_000_000.0);
+        if (value >= 1_000_000L)
+            return String.format("%.1fM", value / 1_000_000.0);
+        if (value >= 1_000L)
+            return String.format("%.1fK", value / 1_000.0);
         return String.valueOf(value);
     }
 
     @Override
     public int getHeight() {
-        int rows = Math.max(1, (int) Math.ceil(entries.size() / (double) COLUMNS));
+        int rows = Math.max(1,(int) Math.ceil(entries.size() / (double) COLUMNS));
         return rows * CELL_SIZE;
     }
 
@@ -110,7 +112,7 @@ public class ClientItemGridTooltipComponent implements ClientTooltipComponent {
     }
 
     private void renderItemEntry(Font font, PoseStack poseStack, ItemRenderer itemRenderer, int x, int y,
-                                 ItemGridTooltipComponent.EntryItem entry) {
+            ItemGridTooltipComponent.EntryItem entry) {
         ItemStack stack = entry.stack();
 
         itemRenderer.renderAndDecorateItem(stack, x + 1, y + 1);
@@ -118,7 +120,7 @@ public class ClientItemGridTooltipComponent implements ClientTooltipComponent {
     }
 
     private void renderFluidEntry(Font font, PoseStack poseStack, int x, int y,
-                                  ItemGridTooltipComponent.EntryFluid entry, int blitOffset) {
+            ItemGridTooltipComponent.EntryFluid entry, int blitOffset) {
         FluidStack fluidStack = entry.stack();
         if (fluidStack.isEmpty()) {
             return;

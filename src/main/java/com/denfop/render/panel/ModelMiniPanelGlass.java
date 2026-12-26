@@ -16,7 +16,6 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
 public class ModelMiniPanelGlass<T extends Entity> extends EntityModel<T> {
-
     private final ModelPart glass;
 
     public ModelMiniPanelGlass(int number) {
@@ -129,13 +128,12 @@ public class ModelMiniPanelGlass<T extends Entity> extends EntityModel<T> {
 
     @Override
     public void setupAnim(T entity, float limbSwing, float limbSwingAmount, float ageInTicks,
-                          float netHeadYaw, float headPitch) {
-
+            float netHeadYaw, float headPitch) {
     }
 
     @Override
     public void renderToBuffer(PoseStack poseStack, VertexConsumer buffer, int packedLight,
-                               int packedOverlay, float red, float green, float blue, float alpha) {
+            int packedOverlay, float red, float green, float blue, float alpha) {
         glass.render(poseStack, buffer, packedLight, packedOverlay, red, green, blue, alpha);
     }
 }

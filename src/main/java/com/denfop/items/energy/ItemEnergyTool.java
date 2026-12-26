@@ -30,7 +30,6 @@ public abstract class ItemEnergyTool extends ItemToolIU implements EnergyItem {
         this(2.0F, -3.0F, operationEnergyCost, Tags.Blocks.GLASS);
     }
 
-
     public ItemEnergyTool(
             float damage,
             float speed,
@@ -68,8 +67,7 @@ public abstract class ItemEnergyTool extends ItemToolIU implements EnergyItem {
     }
 
     public int getBarWidth(ItemStack stack) {
-
-        return 13 - (int) (13.0F * Math.min(
+        return 13 - (int)(13.0F * Math.min(
                 Math.max(
                         1 - ElectricItem.manager.getCharge(stack) / ElectricItem.manager.getMaxCharge(stack),
                         0.0
@@ -80,7 +78,8 @@ public abstract class ItemEnergyTool extends ItemToolIU implements EnergyItem {
 
     @Override
     public float getDestroySpeed(ItemStack p_41004_, BlockState p_41005_) {
-        return !ElectricItem.manager.canUse(p_41004_, this.operationEnergyCost) ? 0.1F : super.getDestroySpeed(p_41004_, p_41005_);
+        return !ElectricItem.manager.canUse(p_41004_, this.operationEnergyCost) ? 0.1F : super.getDestroySpeed(p_41004_,
+                p_41005_);
     }
 
     public boolean canProvideEnergy(ItemStack stack) {

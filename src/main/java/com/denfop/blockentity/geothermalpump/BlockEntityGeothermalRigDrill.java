@@ -9,7 +9,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityGeothermalRigDrill extends BlockEntityMultiBlockElement implements IRig {
-
     public BlockEntityGeothermalRigDrill(BlockPos pos, BlockState state) {
         super(BlockGeothermalPumpEntity.geothermal_rig, pos, state);
     }
@@ -23,5 +22,4 @@ public class BlockEntityGeothermalRigDrill extends BlockEntityMultiBlockElement 
     public BlockTileEntity getBlock() {
         return IUItem.geothermalpump.getBlock(getTeBlock());
     }
-
 }

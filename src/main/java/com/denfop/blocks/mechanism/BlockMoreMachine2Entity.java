@@ -45,7 +45,6 @@ public enum BlockMoreMachine2Entity implements MultiBlockEntity {
 
     ;
 
-
     private final Class<? extends BlockEntityBase> teClass;
     private final int itemMeta;
     int idBlock;
@@ -58,8 +57,6 @@ public enum BlockMoreMachine2Entity implements MultiBlockEntity {
     BlockMoreMachine2Entity(final Class<? extends BlockEntityBase> teClass, final int itemMeta) {
         this.teClass = teClass;
         this.itemMeta = itemMeta;
-
-
     }
 
     ;
@@ -74,14 +71,12 @@ public enum BlockMoreMachine2Entity implements MultiBlockEntity {
 
     public void buildDummies() {
         final ModContainer mc = ModLoadingContext.get().getActiveContainer();
-        if (mc == null || !Constants.MOD_ID.equals(mc.getModId())) {
-            throw new IllegalAccessError("Don't mess with this please.");
-        }
+
         if (this.getTeClass() != null) {
             try {
-                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO, defaultState);
+                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO,
+                        defaultState);
             } catch (Exception e) {
-
             }
         }
     }
@@ -116,7 +111,6 @@ public enum BlockMoreMachine2Entity implements MultiBlockEntity {
         return this.itemMeta;
     }
 
-
     @Override
     public boolean hasItem() {
         return true;
@@ -129,7 +123,6 @@ public enum BlockMoreMachine2Entity implements MultiBlockEntity {
 
     @Override
     public boolean hasActive() {
-        // TODO Auto-generated method stub
         return true;
     }
 

@@ -54,6 +54,8 @@ import net.minecraft.world.level.chunk.ChunkStatus;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.common.MinecraftForge;
@@ -92,6 +94,40 @@ public abstract class BlockEntityBase extends BlockEntity implements IMultiCellC
     public SoilPollutionComponent pollutionSoil;
     public AirPollutionComponent pollutionAir;
     public String active = "";
+
+    public int primalVisualProgress;
+    public int primalVisualSequence;
+    public long primalVisualTick;
+
+    public com.denfop.render.animation.ManualWorkCycle<ItemStack> primalManualCycle;
+
+    protected void sendPrimalManualStroke(ItemStack input) {
+        if (getLevel() != null && !getLevel().isClientSide && !input.isEmpty()) {
+            ItemStack visual = input.copy();
+            visual.setCount(1);
+            new PacketUpdateFieldTile(this, "primal_manual_stroke", visual);
+        }
+    }
+
+    protected void receivePrimalManualStroke(CustomPacketBuffer is, int duration) {
+        try {
+            ItemStack input = (ItemStack) DecoderHandler.decode(is);
+            if (getLevel() != null && getLevel().isClientSide && !input.isEmpty()) {
+                if (primalManualCycle == null)
+                    primalManualCycle = new com.denfop.render.animation.ManualWorkCycle<>();
+                primalManualCycle.enqueue(getLevel().getGameTime(), duration, input.copy());
+            }
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    protected void sendPrimalVisualProgress(int progress, int maximum) {
+        if (getLevel() != null && !getLevel().isClientSide && maximum > 0) {
+            new PacketUpdateFieldTile(this, "primal_visual_progress",(int) Math.min(1000L, Math.max(0L, 1000L * progress / maximum)));
+        }
+    }
+
     public boolean isLoaded;
     public byte facing;
     boolean hasHashCode = false;
@@ -116,6 +152,9 @@ public abstract class BlockEntityBase extends BlockEntity implements IMultiCellC
         UNLOADING_LEVELS.clear();
     }
 
+    public boolean useMultiCellCollision() {
+        return needCollision();
+    }
     public static boolean isLifecycleUnloading(Level level) {
         if (serverStopping) {
             return true;
@@ -146,8 +185,6 @@ public abstract class BlockEntityBase extends BlockEntity implements IMultiCellC
         this.teBlock = getTeBlock();
         this.block = getBlock();
         this.pos = p_155229_;
-
-
     }
 
     public static boolean checkSide(List<AABB> aabbs, Direction side, boolean strict) {
@@ -212,7 +249,8 @@ public abstract class BlockEntityBase extends BlockEntity implements IMultiCellC
                 }
 
                 aabb = (AABB) var12.next();
-            } while (!(aabb.minX <= (double) xS) || !(aabb.minY <= (double) yS) || !(aabb.minZ <= (double) zS) || !(aabb.maxX >= (double) xE) || !(aabb.maxY >= (double) yE) || !(aabb.maxZ >= (double) zE));
+            } while (!(aabb.minX <= (double) xS) || !(aabb.minY <= (double) yS) || !(aabb.minZ <= (double) zS)
+                    || !(aabb.maxX >= (double) xE) || !(aabb.maxY >= (double) yE) || !(aabb.maxZ >= (double) zE));
 
             return true;
         }
@@ -248,8 +286,6 @@ public abstract class BlockEntityBase extends BlockEntity implements IMultiCellC
     }
 
     public void addInformation(ItemStack stack, List<String> tooltip) {
-
-
         if (level == null) {
             AirPollutionComponent air = this.getComp(AirPollutionComponent.class);
             SoilPollutionComponent soil = this.getComp(SoilPollutionComponent.class);
@@ -260,14 +296,11 @@ public abstract class BlockEntityBase extends BlockEntity implements IMultiCellC
                     tooltip.add(Localization.translate("iu.pollution.info3"));
                 }
                 tooltip.add(Localization.translate("iu.pollution.info"));
-
             }
-
         }
         for (AbstractComponent component : this.componentList) {
             component.addInformation(stack, tooltip);
         }
-
     }
 
     public Level getWorld() {
@@ -316,33 +349,83 @@ public abstract class BlockEntityBase extends BlockEntity implements IMultiCellC
                     BlockEntityBase.this.onLoaded();
                 });
             }
-
         }
-
     }
 
     @Override
     public void clearRemoved() {
         super.clearRemoved();
-
     }
 
     public void onLoaded() {
-        this.loaded = true;
         this.pos = worldPosition;
-        this.componentList.forEach(AbstractComponent::onLoaded);
+
+        this.componentList.forEach(
+                AbstractComponent::onLoaded
+        );
+
         this.rerender();
-        if (!this.getLevel().isClientSide && this.needUpdate()) {
-            IUCore.network.getServer().addTileToOvertimeUpdate(this);
+
+        if (this.getLevel() == null) {
+            return;
         }
-        if (!this.getLevel().isClientSide && needCollision()) {
-            MultiCellCollisionManager.refresh(this.getWorld(), this.getBlockPos());
+
+        if (!this.getLevel().isClientSide
+                && this.needUpdate()) {
+            IUCore.network
+                    .getServer()
+                    .addTileToOvertimeUpdate(this);
         }
+
+        if (!this.getLevel().isClientSide
+                && needCollision()) {
+            Level level = this.getLevel();
+            BlockPos masterPos = this.getBlockPos();
+            TickHandlerIU.requestSingleWorldTick(
+                    level,
+                    world -> MultiCellCollisionManager.refresh(
+                            world,
+                            masterPos
+                    )
+            );
+        }
+
         this.hashCode();
     }
-    public boolean needCollision(){
-        AABB aabb = this.getAabb(true);
-        return aabb.maxZ > 1 ||  aabb.maxX > 1 ||  aabb.maxY > 1 ||  aabb.minZ < 0 ||  aabb.minX < 0 ||  aabb.minY < 0;
+    boolean needCollision;
+    public boolean needCollision() {
+        if (shape == null || isChangeShape) {
+            AABB aabb = this.getAabb(true);
+            needCollision = aabb.maxZ > 1 || aabb.maxX > 1 || aabb.maxY > 1 || aabb.minZ < 0 || aabb.minX < 0
+                    || aabb.minY < 0;
+        }
+        return needCollision;
+    }
+    VoxelShape shape;
+    public boolean isChangeShape;
+
+    public VoxelShape getShape() {
+        if (this.isChangeShape || this.shape == null) {
+            this.needCollision();
+            shape = buildShapeFromAabbs(getAabbs(true));
+            isChangeShape = false;
+        }
+
+        return shape;
+    }
+    private VoxelShape buildShapeFromAabbs(@Nullable List<AABB> boxes) {
+        if (boxes == null || boxes.isEmpty()) {
+            return Shapes.empty();
+        }
+
+        VoxelShape shape = Shapes.empty();
+        for (AABB box : boxes) {
+            if (box == null) {
+                continue;
+            }
+            shape = Shapes.or(shape, Shapes.create(box));
+        }
+        return shape.optimize();
     }
     public CompoundTag writeToNBT(CompoundTag nbt) {
         nbt.putByte("facing", this.facing);
@@ -412,7 +495,6 @@ public abstract class BlockEntityBase extends BlockEntity implements IMultiCellC
         if (!this.getSupportedFacings().contains(getFacing())) {
             for (Property<?> property : blockState.getProperties()) {
                 if (property.getName().equals("facing")) {
-
                     Direction value = (Direction) blockState.getValue(property);
                     this.setFacing(value);
                     break;
@@ -438,8 +520,10 @@ public abstract class BlockEntityBase extends BlockEntity implements IMultiCellC
                     BlockPos neighborPos = pos.offset(direction.getNormal());
                     BlockEntity blockEntity = getLevel().getBlockEntity(neighborPos);
                     BlockState neighbor = getLevel().getBlockState(neighborPos);
-                    if ((this instanceof EnergyTile || this.getComp(Energy.class) != null) && (neighbor.getBlock() instanceof EntityBlock && !(neighbor.getBlock() instanceof BlockTileEntity<?>))) {
-                        IEnergyStorage storage = blockEntity.getCapability(ForgeCapabilities.ENERGY, ModUtils.getFacingFromTwoPositions(this.pos, neighborPos)).orElse(null);
+                    if ((this instanceof EnergyTile || this.getComp(Energy.class) != null) && (neighbor.getBlock() instanceof EntityBlock
+                            && !(neighbor.getBlock() instanceof BlockTileEntity<?>))) {
+                        IEnergyStorage storage = blockEntity.getCapability(ForgeCapabilities.ENERGY, ModUtils.getFacingFromTwoPositions(this
+                                .pos, neighborPos)).orElse(null);
                         if (storage != null && !blockEntity.isRemoved()) {
                             EnergyTile energyTile = EnergyNetGlobal.instance.getTile(level, neighborPos);
                             if (energyTile == EnergyNetGlobal.EMPTY) {
@@ -452,7 +536,8 @@ public abstract class BlockEntityBase extends BlockEntity implements IMultiCellC
                                     energyForge = new EnergyForgeSource(blockEntity);
                                 }
                                 if (energyForge != null) {
-                                    MinecraftForge.EVENT_BUS.post(new EnergyTileLoadEvent(this.getWorld(), energyForge));
+                                    MinecraftForge.EVENT_BUS.post(new EnergyTileLoadEvent(this.getWorld(),
+                                            energyForge));
                                 }
                             }
                         }
@@ -475,7 +560,6 @@ public abstract class BlockEntityBase extends BlockEntity implements IMultiCellC
     }
 
     public void onClicked(Player player) {
-
     }
 
     public void onNeighborChange(BlockState neighbor, BlockPos neighborPos) {
@@ -487,8 +571,10 @@ public abstract class BlockEntityBase extends BlockEntity implements IMultiCellC
         if (!this.getLevel().isClientSide) {
             BlockEntity blockEntity = getLevel().getBlockEntity(neighborPos);
 
-            if ((this instanceof EnergyTile || this.getComp(Energy.class) != null) && (neighbor.getBlock() instanceof EntityBlock && !(neighbor.getBlock() instanceof BlockTileEntity<?>)) && blockEntity != null) {
-                IEnergyStorage storage = blockEntity.getCapability(ForgeCapabilities.ENERGY, ModUtils.getFacingFromTwoPositions(this.pos, neighborPos)).orElse(null);
+            if ((this instanceof EnergyTile || this.getComp(Energy.class) != null) && (neighbor.getBlock() instanceof EntityBlock
+                    && !(neighbor.getBlock() instanceof BlockTileEntity<?>)) && blockEntity != null) {
+                IEnergyStorage storage = blockEntity.getCapability(ForgeCapabilities.ENERGY, ModUtils.getFacingFromTwoPositions(this
+                        .pos, neighborPos)).orElse(null);
                 if (storage != null && !blockEntity.isRemoved()) {
                     EnergyTile energyTile = EnergyNetGlobal.instance.getTile(level, neighborPos);
                     EnergyForge energyForge = null;
@@ -635,7 +721,6 @@ public abstract class BlockEntityBase extends BlockEntity implements IMultiCellC
         if (field.equals("active") || field.equals("facing")) {
             this.rerender();
         }
-
     }
 
     public boolean canEntityDestroy(final Entity entity) {
@@ -695,7 +780,6 @@ public abstract class BlockEntityBase extends BlockEntity implements IMultiCellC
             }
             component.onPlaced(stack, placer, facing);
         }
-
     }
 
     public AABB getVisualBoundingBox() {
@@ -721,7 +805,6 @@ public abstract class BlockEntityBase extends BlockEntity implements IMultiCellC
                 list.add(aabb.move(this.worldPosition));
             }
         }
-
     }
 
     public AABB getAabb(boolean forCollision) {
@@ -783,7 +866,6 @@ public abstract class BlockEntityBase extends BlockEntity implements IMultiCellC
     @Override
     public int hashCode() {
         if (!hasHashCode) {
-
             hasHashCode = true;
             this.hashCode = super.hashCode();
         }
@@ -794,7 +876,7 @@ public abstract class BlockEntityBase extends BlockEntity implements IMultiCellC
         return noCrop;
     }
 
-    public <T extends AbstractComponent> T getComp(String cls) {
+    public<T extends AbstractComponent> T getComp(String cls) {
         for (AbstractComponent component : this.componentList) {
             if (component.toString().trim().equals(cls)) {
                 return (T) component;
@@ -823,24 +905,24 @@ public abstract class BlockEntityBase extends BlockEntity implements IMultiCellC
         return componentList;
     }
 
-    public <T> @NotNull LazyOptional<T> getCapability(@NotNull Capability<T> cap, @Nullable Direction side) {
+    public<T> @NotNull
+    LazyOptional<T> getCapability(@NotNull Capability<T> cap, @Nullable Direction side) {
         if (this.capabilityComponents == null) {
             return super.getCapability(cap, side);
         } else {
-
             AbstractComponent comp = this.capabilityComponents.get(cap);
-            return comp == null ? super.getCapability(cap, side) : LazyOptional.of(() -> comp.getCapability(cap, side)).cast();
+            return comp == null ? super.getCapability(cap, side) : LazyOptional.of(() -> comp.getCapability(cap,
+                    side)).cast();
         }
     }
 
     public void onExploded(Explosion explosion) {
     }
 
-    public <T extends AbstractComponent> T addComponent(T component) {
+    public<T extends AbstractComponent> T addComponent(T component) {
         if (component == null) {
             throw new NullPointerException("null component");
         } else {
-
             componentList.add(component);
             advComponentMap.put(component.toString(), component);
             if (component.isClient()) {
@@ -855,15 +937,13 @@ public abstract class BlockEntityBase extends BlockEntity implements IMultiCellC
             }
 
             return component;
-
         }
     }
 
-    public <T extends AbstractComponent> void removeComponent(T component) {
+    public<T extends AbstractComponent> void removeComponent(T component) {
         if (component == null) {
             throw new NullPointerException("null component");
         } else {
-
             componentList.remove(component);
             advComponentMap.remove(component.toString(), component);
             if (component.isClient()) {
@@ -876,7 +956,6 @@ public abstract class BlockEntityBase extends BlockEntity implements IMultiCellC
             for (final Capability<?> capability : component.getProvidedCapabilities(null)) {
                 this.removeComponentCapability(capability, component);
             }
-
         }
     }
 
@@ -888,7 +967,6 @@ public abstract class BlockEntityBase extends BlockEntity implements IMultiCellC
         AbstractComponent prev = this.capabilityComponents.put(cap, component);
 
         assert prev == null;
-
     }
 
     public void removeComponentCapability(Capability<?> cap, AbstractComponent component) {
@@ -897,8 +975,6 @@ public abstract class BlockEntityBase extends BlockEntity implements IMultiCellC
         }
 
         this.capabilityComponents.remove(cap, component);
-
-
     }
 
     @Override
@@ -933,10 +1009,6 @@ public abstract class BlockEntityBase extends BlockEntity implements IMultiCellC
             } catch (Exception ignored) {
             }
         }
-
-        if (!lifecycleUnloading && level != null && !level.isClientSide && this.needCollision()) {
-            MultiCellCollisionManager.removeAll(level, this.getBlockPos());
-        }
     }
 
     public boolean onSneakingActivated(Player player, InteractionHand hand, Direction side, Vec3 vec3) {
@@ -954,6 +1026,9 @@ public abstract class BlockEntityBase extends BlockEntity implements IMultiCellC
     public void onBlockBreak(boolean wrench) {
         for (AbstractComponent component : this.componentList) {
             component.blockBreak();
+        }
+        if (level != null && !level.isClientSide) {
+            MultiCellCollisionManager.removeAll(level, this.getBlockPos());
         }
     }
 
@@ -991,15 +1066,14 @@ public abstract class BlockEntityBase extends BlockEntity implements IMultiCellC
             new PacketUpdateFieldTile(this, "active", this.active);
         }
         if (isChunkLoaded(this.level, pos))
-            this.getWorld().setBlock(this.worldPosition, this.getBlockState().setValue(this.block.typeProperty, this.block.typeProperty.getState(this.teBlock, this.active)), 3);
-
+            this.getWorld().setBlock(this.worldPosition, this.getBlockState().setValue(this.block.typeProperty,
+                    this.block.typeProperty.getState(this.teBlock, this.active)), 3);
     }
 
     public void setActive(boolean active) {
         if (!active && this.active.equals("")) {
             return;
         }
-
 
         if (active) {
             if (!this.active.equals("active")) {
@@ -1015,8 +1089,8 @@ public abstract class BlockEntityBase extends BlockEntity implements IMultiCellC
             }
         }
         if (isChunkLoaded(this.level, pos))
-            this.getWorld().setBlock(this.worldPosition, this.getBlockState().setValue(this.block.typeProperty, this.block.typeProperty.getState(this.teBlock, this.active)), 3);
-
+            this.getWorld().setBlock(this.worldPosition, this.getBlockState().setValue(this.block.typeProperty,
+                    this.block.typeProperty.getState(this.teBlock, this.active)), 3);
     }
 
     public Direction getFacing() {
@@ -1036,9 +1110,9 @@ public abstract class BlockEntityBase extends BlockEntity implements IMultiCellC
                 new PacketUpdateFieldTile(this, "facing", this.facing);
             }
             if (isChunkLoaded(this.level, pos))
-                this.getWorld().setBlock(this.worldPosition, this.getBlockState().setValue(this.block.facingProperty, this.getFacing()), 3);
-
-
+                this.getWorld().setBlock(this.worldPosition, this.getBlockState().setValue(this.block.facingProperty,
+                        this.getFacing()), 3);
+            isChangeShape = true;
         }
     }
 
@@ -1120,7 +1194,6 @@ public abstract class BlockEntityBase extends BlockEntity implements IMultiCellC
                 case AdvMachine:
 
                     return IUItem.blockResource.getItemStack(BlockResource.Type.advanced_machine);
-
             }
         } else {
             switch (this.teBlock.getDefaultDrop()) {
@@ -1165,10 +1238,22 @@ public abstract class BlockEntityBase extends BlockEntity implements IMultiCellC
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     public void updateField(String name, CustomPacketBuffer is) {
+        if (name.equals("primal_visual_progress")) {
+            try {
+                int progress = (Integer) DecoderHandler.decode(is);
+                if (getLevel() != null && getLevel().isClientSide) {
+                    this.primalVisualProgress = Math.max(0, Math.min(1000, progress));
+                    this.primalVisualSequence++;
+                    this.primalVisualTick = getLevel().getGameTime();
+                }
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+            return;
+        }
 
         if (name.equals("active")) {
             try {
@@ -1180,6 +1265,7 @@ public abstract class BlockEntityBase extends BlockEntity implements IMultiCellC
         if (name.equals("facing")) {
             is.readUnsignedByte();
             this.facing = is.readByte();
+            isChangeShape = true;
         }
         this.onNetworkUpdate(name);
     }
@@ -1188,15 +1274,13 @@ public abstract class BlockEntityBase extends BlockEntity implements IMultiCellC
         this.active = customPacketBuffer.readString();
         this.facing = customPacketBuffer.readByte();
         this.rerender();
-
     }
-
 
     public boolean doesSideBlockRendering(Direction side) {
         return checkSide(this.getAabbs(false), side, false);
     }
 
-    public <T extends AbstractComponent> T getComp(Class<T> cls) {
+    public<T extends AbstractComponent> T getComp(Class<T> cls) {
         for (final AbstractComponent component : componentList) {
             if (component.getClass() == cls) {
                 return (T) component;

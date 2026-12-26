@@ -14,7 +14,6 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.resources.ResourceLocation;
 
 public class ScreenSteamGenerator<T extends ContainerMenuSteamGenerator> extends ScreenMain<ContainerMenuSteamGenerator> {
-
     public ContainerMenuSteamGenerator container;
     public String name;
 
@@ -22,16 +21,14 @@ public class ScreenSteamGenerator<T extends ContainerMenuSteamGenerator> extends
         super(container1);
         this.container = container1;
         this.name = Localization.translate((container.base).getName());
-        this.addWidget(TankWidget.createNormal(this, 70, 20, (container.base).fluidTank1));
+        this.addWidget(TankWidget.createNormal(this, 70, 20,(container.base).fluidTank1));
         this.addComponent(new ScreenWidget(this, 3, 14, EnumTypeComponent.SOUND_BUTTON,
                 new WidgetDefault<>(new ComponentSoundButton(this.container.base, 10, this.container.base))
         ));
         this.addComponent(new ScreenWidget(this, 103, 36, EnumTypeComponent.ENERGY_WEIGHT,
                 new WidgetDefault<>(this.container.base.energy)
         ));
-
     }
-
 
     @Override
     protected ResourceLocation getTexture() {
@@ -45,9 +42,5 @@ public class ScreenSteamGenerator<T extends ContainerMenuSteamGenerator> extends
             bindTexture(new ResourceLocation("industrialupgrade", "textures/gui/infobutton.png"));
             this.drawTexturedRect(poseStack, 3.0D, 3.0D, 10.0D, 10.0D, 0.0D, 0.0D);
         }
-
-
     }
-
-
 }

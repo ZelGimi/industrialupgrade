@@ -5,7 +5,6 @@ import com.denfop.containermenu.slot.SlotInvSlot;
 import net.minecraft.world.entity.player.Player;
 
 public class ContainerMenuMutatron extends ContainerMenuFullInv<BlockEntityMutatron> {
-
     public ContainerMenuMutatron(Player entityPlayer, BlockEntityMutatron tileEntity1) {
         super(entityPlayer, tileEntity1, 206);
 
@@ -20,8 +19,5 @@ public class ContainerMenuMutatron extends ContainerMenuFullInv<BlockEntityMutat
                     i, 152, 21 + i * 18
             ));
         }
-
     }
-
-
 }

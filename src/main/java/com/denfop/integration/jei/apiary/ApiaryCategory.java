@@ -24,14 +24,14 @@ import net.minecraft.resources.ResourceLocation;
 import javax.annotation.Nonnull;
 
 public class ApiaryCategory extends ScreenMain implements IRecipeCategory<ApiaryHandler> {
-
     private final IDrawableStatic bg;
     JeiInform jeiInform;
 
     public ApiaryCategory(
             final IGuiHelper guiHelper, JeiInform jeiInform
     ) {
-        super(((BlockEntityAdvAlloySmelter) BlockBaseMachine1Entity.adv_alloy_smelter.getDummyTe()).getGuiContainer(Minecraft.getInstance().player));
+        super(((BlockEntityAdvAlloySmelter) BlockBaseMachine1Entity.adv_alloy_smelter.getDummyTe()).getGuiContainer(Minecraft
+                .getInstance().player));
         this.jeiInform = jeiInform;
         bg = guiHelper.createDrawable(new ResourceLocation(Constants.MOD_ID, "textures/gui/common3" +
                         ".png"), 3, 3, 140,
@@ -40,13 +40,11 @@ public class ApiaryCategory extends ScreenMain implements IRecipeCategory<Apiary
         this.title = net.minecraft.network.chat.Component.literal(getTitles());
     }
 
-
     @Nonnull
     @Override
     public String getTitles() {
         return Localization.translate(JEICompat.getBlockStack(BlockApiaryEntity.apiary).getDescriptionId());
     }
-
 
     @Override
     public RecipeType<ApiaryHandler> getRecipeType() {
@@ -65,16 +63,14 @@ public class ApiaryCategory extends ScreenMain implements IRecipeCategory<Apiary
     }
 
     @Override
-    public void draw(ApiaryHandler recipe, IRecipeSlotsView recipeSlotsView, PoseStack stack, double mouseX, double mouseY) {
+    public void draw(ApiaryHandler recipe, IRecipeSlotsView recipeSlotsView, PoseStack stack, double mouseX,
+            double mouseY) {
         this.drawSplitString(stack, recipe.output, 5, 3,
                 140 - 5, 4210752
         );
     }
 
-
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guivein.png");
     }
-
-
 }

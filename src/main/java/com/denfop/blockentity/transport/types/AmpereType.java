@@ -14,11 +14,9 @@ public enum AmpereType implements ISubEnum, ICableItem {
     private static final Map<String, AmpereType> nameMap = new HashMap<>();
 
     static {
-
         for (AmpereType type : values) {
             nameMap.put(type.getName(), type);
         }
-
     }
 
     public final int maxInsulation;
@@ -67,7 +65,6 @@ public enum AmpereType implements ISubEnum, ICableItem {
     public String getMainPath() {
         return "acable";
     }
-
 
     @Override
     public ResourceLocation getRecourse() {

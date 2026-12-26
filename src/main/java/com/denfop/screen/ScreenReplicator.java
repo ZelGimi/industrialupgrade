@@ -19,7 +19,6 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
 public class ScreenReplicator<T extends ContainerMenuReplicator> extends ScreenMain<ContainerMenuReplicator> {
-
     public ScreenReplicator(final ContainerMenuReplicator container) {
         super(container, container.base.getStyle());
         this.imageHeight = 184;
@@ -34,7 +33,7 @@ public class ScreenReplicator<T extends ContainerMenuReplicator> extends ScreenM
 
         componentList.add(inventory);
         componentList.add(slots);
-        this.addWidget(TankWidget.createNormal(this, 27, 30, (container.base).fluidTank));
+        this.addWidget(TankWidget.createNormal(this, 27, 30,(container.base).fluidTank));
         this.addWidget((new ItemWidget(this, 91, 17,
                 () -> container.base.pattern != null ? container.base.pattern.getStack() : null
         )).withTooltip(() -> {
@@ -44,7 +43,7 @@ public class ScreenReplicator<T extends ContainerMenuReplicator> extends ScreenM
             } else {
                 String uuReq = ModUtils.getString(te.patternUu) + Localization.translate("iu.generic.text.bucketUnit");
                 String euReq = ModUtils.getString(te.patternEu) + Localization.translate("iu.generic.text.EF");
-                return com.denfop.utils.ModUtils.cleanComponentString(te.pattern.getStack().getDisplayName().getString()) + " UU: " + uuReq + " EF: " + euReq;
+                return te.pattern.getStack().getHoverName().getString() + " UU: " + uuReq + " EF: " + euReq;
             }
         }));
         this.addComponent(new ScreenWidget(this, 136, 84, EnumTypeComponent.ENERGY,
@@ -58,27 +57,32 @@ public class ScreenReplicator<T extends ContainerMenuReplicator> extends ScreenM
         i -= this.guiLeft;
         j -= this.guiTop;
         if (i >= 80 && i <= 80 + 9 && j >= 16 && j <= 16 + 18) {
-            Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+            Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK,
+                    1.0F));
             new PacketUpdateServerTile(this.container.base, 1);
         }
 
         if (i >= 109 && i <= 109 + 9 && j >= 16 && j <= 16 + 18) {
-            Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+            Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK,
+                    1.0F));
             new PacketUpdateServerTile(this.container.base, 1);
         }
 
         if (i >= 75 && i <= 109 + 16 && j >= 82 && j <= 82 + 16) {
-            Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+            Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK,
+                    1.0F));
             new PacketUpdateServerTile(this.container.base, 3);
         }
 
         if (i >= 92 && i <= 109 + 16 && j >= 82 && j <= 82 + 16) {
-            Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+            Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK,
+                    1.0F));
             new PacketUpdateServerTile(this.container.base, 4);
         }
 
         if (i >= 109 && i <= 109 + 16 && j >= 82 && j <= 82 + 16) {
-            Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+            Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK,
+                    1.0F));
             new PacketUpdateServerTile(this.container.base, 5);
         }
     }
@@ -111,9 +115,12 @@ public class ScreenReplicator<T extends ContainerMenuReplicator> extends ScreenM
         this.font.draw(poseStack, data, 49,
                 36, container.base.getMode() == BlockEntityBaseReplicator.Mode.STOPPED ? 15461152 : 2157374
         );
-        new TooltipWidget(this, 80, 16, 9, 18).withTooltip(Localization.translate("Replicator.gui.info.last")).drawForeground(poseStack, par1, par2);
-        new TooltipWidget(this, 109, 16, 9, 18).withTooltip(Localization.translate("Replicator.gui.info.next")).drawForeground(poseStack, par1, par2);
-        new TooltipWidget(this, 75, 82, 16, 16).withTooltip(Localization.translate("Replicator.gui.info.Stop")).drawForeground(poseStack, par1, par2);
+        new TooltipWidget(this, 80, 16, 9, 18).withTooltip(Localization.translate("Replicator.gui.info.last")).drawForeground(poseStack,
+                par1, par2);
+        new TooltipWidget(this, 109, 16, 9, 18).withTooltip(Localization.translate("Replicator.gui.info.next")).drawForeground(poseStack,
+                par1, par2);
+        new TooltipWidget(this, 75, 82, 16, 16).withTooltip(Localization.translate("Replicator.gui.info.Stop")).drawForeground(poseStack,
+                par1, par2);
         new TooltipWidget(this, 92, 82, 16, 16).withTooltip(Localization.translate("Replicator.gui.info.single")).drawForeground(poseStack,
                 par1,
                 par2
@@ -122,7 +129,5 @@ public class ScreenReplicator<T extends ContainerMenuReplicator> extends ScreenM
                 par1,
                 par2
         );
-
     }
-
 }

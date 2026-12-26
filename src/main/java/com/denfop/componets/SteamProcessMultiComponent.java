@@ -28,7 +28,6 @@ import java.io.IOException;
 import java.util.List;
 
 public class SteamProcessMultiComponent extends AbstractComponent implements IMultiUpdateTick {
-
     public final InventorySteamMultiRecipes inputSlots;
     public final InventoryOutput outputSlot;
     private final ComponentSteamEnergy steam;
@@ -69,9 +68,10 @@ public class SteamProcessMultiComponent extends AbstractComponent implements IMu
         double coefenergy = 1;
         double speed = 1;
         this.mode = 0;
-        this.defaultEnergyConsume = this.energyConsume = Math.max((int) (enumMultiMachine.usagePerTick * coefenergy), 1);
+        this.defaultEnergyConsume = this.energyConsume = Math.max((int)(enumMultiMachine.usagePerTick * coefenergy),
+                1);
         this.defaultOperationLength = this.operationChange = this.operationLength =
-                Math.max((int) (enumMultiMachine.lenghtOperation * 1D / speed), 1);
+                Math.max((int)(enumMultiMachine.lenghtOperation * 1D / speed), 1);
         this.output = new MachineRecipe[sizeWorkingSlot];
         this.steam = ((BlockEntityBase) parent).getComp(ComponentSteamEnergy.class);
         this.pressure = ((BlockEntityBase) parent).getComp(PressureComponent.class);
@@ -82,6 +82,7 @@ public class SteamProcessMultiComponent extends AbstractComponent implements IMu
         super.onLoaded();
         if (!this.parent.getLevel().isClientSide()) {
             inputSlots.load();
+            this.loadedRecipeList = this.inputSlots.getRecipe_list();
             this.getsOutputs();
         }
     }
@@ -90,9 +91,12 @@ public class SteamProcessMultiComponent extends AbstractComponent implements IMu
     public boolean onBlockActivated(final Player player, final InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
         if (stack.getItem().equals(IUItem.canister.getItem())) {
-            IFluidHandlerItem handler = stack.getCapability(ForgeCapabilities.FLUID_HANDLER_ITEM, null).orElse((IFluidHandlerItem) stack.getItem().initCapabilities(stack, stack.getTag()));
+            IFluidHandlerItem handler = stack.getCapability(ForgeCapabilities.FLUID_HANDLER_ITEM, null).orElse((IFluidHandlerItem) stack
+                    .getItem().initCapabilities(stack, stack.getTag()));
             FluidStack fluid = handler.getFluidInTank(0);
-            if (fluid != FluidStack.EMPTY && fluid.getFluid() == FluidName.fluidsteam_oil.getInstance().get() && fluid.getAmount() >= 250 && (!timer1.canWork() || timer1.getBar() == 0) && (timer == null || !timer.canWork())) {
+            if (fluid != FluidStack.EMPTY && fluid.getFluid() == FluidName.fluidsteam_oil.getInstance().get()
+                    && fluid.getAmount() >= 250 && (!timer1.canWork() || timer1.getBar() == 0) && (timer == null
+                    || !timer.canWork())) {
                 this.timer = new Timer(0, 0, 40);
                 handler.drain(250, IFluidHandler.FluidAction.EXECUTE);
                 return true;
@@ -102,7 +106,6 @@ public class SteamProcessMultiComponent extends AbstractComponent implements IMu
     }
 
     public void setOverclockRates() {
-
     }
 
     @Override
@@ -144,7 +147,15 @@ public class SteamProcessMultiComponent extends AbstractComponent implements IMu
 
     @Override
     public void updateEntityServer() {
-
+        final Object currentRecipes = this.inputSlots.getRecipe_list();
+        if (this.loadedRecipeList != currentRecipes) {
+            if (this.loadedRecipeList != null) {
+                java.util.Arrays.fill(this.progress,(short) 0);
+                java.util.Arrays.fill(this.guiProgress, 0);
+            }
+            this.loadedRecipeList = currentRecipes;
+            this.getsOutputs();
+        }
 
         boolean active = false;
         int type = -1;
@@ -175,7 +186,8 @@ public class SteamProcessMultiComponent extends AbstractComponent implements IMu
                     this.guiProgress[i] = 0;
                     this.progress[i] = 0;
                     operate(i, output);
-                    if (this.operationLength > this.defaultOperationLength * 0.1 || (this.multimachine.getTypeAudio() != EnumTypeAudio.VALUES[2 % EnumTypeAudio.VALUES.length])) {
+                    if (this.operationLength > this.defaultOperationLength * 0.1 || (this.multimachine.getTypeAudio() != EnumTypeAudio
+                            .VALUES[2 % EnumTypeAudio.VALUES.length])) {
                         if (type == -1) {
                             this.multimachine.initiate(2);
                             type = 2;
@@ -184,7 +196,8 @@ public class SteamProcessMultiComponent extends AbstractComponent implements IMu
                 }
             } else {
                 if (this.progress[i] != 0 && this.parent.getActive()) {
-                    if (this.operationLength > this.defaultOperationLength * 0.1 || (this.multimachine.getTypeAudio() != EnumTypeAudio.VALUES[1 % EnumTypeAudio.VALUES.length])) {
+                    if (this.operationLength > this.defaultOperationLength * 0.1 || (this.multimachine.getTypeAudio() != EnumTypeAudio
+                            .VALUES[1 % EnumTypeAudio.VALUES.length])) {
                         if (type == -1) {
                             this.multimachine.initiate(1);
                             type = 1;
@@ -194,9 +207,7 @@ public class SteamProcessMultiComponent extends AbstractComponent implements IMu
                 if (output == null) {
                     this.progress[i] = 0;
                 }
-
             }
-
         }
         if (this.parent.getActive() != active) {
             this.parent.setActive(active);
@@ -224,14 +235,12 @@ public class SteamProcessMultiComponent extends AbstractComponent implements IMu
         this.output[slotId] = output;
     }
 
-
     public int getSizeWorkingSlot() {
         return sizeWorkingSlot;
     }
 
     @Override
     public void onUpdate() {
-
     }
 
     public MachineRecipe getRecipeOutput() {
@@ -242,6 +251,7 @@ public class SteamProcessMultiComponent extends AbstractComponent implements IMu
         this.output[0] = output;
     }
 
+    private Object loadedRecipeList;
 
     private void getsOutputs() {
         for (int i = 0; i < this.sizeWorkingSlot; i++) {
@@ -249,11 +259,8 @@ public class SteamProcessMultiComponent extends AbstractComponent implements IMu
         }
     }
 
-
     public void operate(int slotId, MachineRecipe output) {
-
         for (int i = 0; i < 1; i++) {
-
             operateOnce(slotId, output.getRecipe().output.items);
             if (!this.enumMultiMachine.recipe.equals("recycler")) {
                 if (this.inputSlots.get(slotId).isEmpty() || this.inputSlots
@@ -273,11 +280,8 @@ public class SteamProcessMultiComponent extends AbstractComponent implements IMu
                     }
                 }
             }
-
-
         }
     }
-
 
     @Override
     public boolean isServer() {
@@ -313,5 +317,4 @@ public class SteamProcessMultiComponent extends AbstractComponent implements IMu
     public double getProgress(int slotId) {
         return this.progress[slotId] * 1D / this.operationLength;
     }
-
 }

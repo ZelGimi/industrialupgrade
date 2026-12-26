@@ -2,6 +2,7 @@ package com.denfop.screen;
 
 import com.denfop.Constants;
 import com.denfop.api.storage.autocrafting.*;
+import com.denfop.api.storage.autocrafting.graph.*;
 import com.denfop.api.widget.FluidDefaultWidget;
 import com.denfop.api.widget.ScrollDirection;
 import com.denfop.api.widget.StorageButtonWidget;
@@ -20,8 +21,10 @@ import net.minecraft.world.inventory.Slot;
 import java.util.*;
 
 public class ScreenAutoCraftMonitor<T extends ContainerAutoCraftMonitor> extends ScreenMain<ContainerAutoCraftMonitor> {
-
     private final StorageButtonWidget cancelButton;
+    private CraftGraphWidget liveGraphWidget;
+    private AutoCraftSystem liveGraphSource;
+    private int liveGraphJob = -1, liveGraphProcessor = -1;
     Map<String, Map<SameStack, Integer>> fluids = new HashMap<>();
     Map<String, Map<SameStack, Integer>> items = new HashMap<>();
     Map<String, Map<SameStack, Integer>> fluidsCrafts = new HashMap<>();
@@ -47,7 +50,9 @@ public class ScreenAutoCraftMonitor<T extends ContainerAutoCraftMonitor> extends
         this.imageHeight = 169;
 
         this.addComponent(cancelButton = new StorageButtonWidget(
-                this, 199, 144, 175 - 126, 20, guiContainer.base, 0, Localization.translate("iu.autocraft.cancel")) {
+                this, 199, 144, 175 - 126, 20, guiContainer.base, 0, Localization.translate("iu.autocraft.cancel"))
+
+                {
             @Override
             public boolean visible() {
                 return container.base.index != -1;
@@ -58,7 +63,7 @@ public class ScreenAutoCraftMonitor<T extends ContainerAutoCraftMonitor> extends
                 if (this.visible() && this.contains(mouseX, mouseY) && container.base.index != -1) {
                     this.getGui().getMinecraft().getSoundManager()
                             .play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
-                    new PacketUpdateServerTile(container.base, (container.base.index + 1) * -1);
+                    new PacketUpdateServerTile(container.base,(container.base.index + 1) * -1);
                 }
             }
 
@@ -214,7 +219,8 @@ public class ScreenAutoCraftMonitor<T extends ContainerAutoCraftMonitor> extends
 
         if (container.base.index != -1 && container.base.autoCraftSystem != null) {
             recomputeOtherIfNeeded();
-            maxValue1 = ((container.base.autoCraftSystem.getAutoStacks().size() + cachedOtherSize + 1) / 3) - 5;
+            maxValue1 = ((container.base.autoCraftSystem.getAutoStacks().size() + cachedOtherSize + 1) / 3)
+                    - 5;
         } else {
             maxValue1 = 0;
         }
@@ -387,8 +393,13 @@ public class ScreenAutoCraftMonitor<T extends ContainerAutoCraftMonitor> extends
 
     @Override
     public boolean mouseScrolled(double d, double d2, double d3) {
-        int mouseX = (int) (d - this.guiLeft);
-        int mouseY = (int) (d2 - this.guiTop);
+        if (liveGraphWidget != null) {
+            liveGraphWidget.scroll(d, d2, d3);
+            return true;
+        }
+
+        int mouseX = (int)(d - this.guiLeft);
+        int mouseY = (int)(d2 - this.guiTop);
 
         if (this.container.base.index != -1L) {
             ScrollDirection direction = d3 != 0.0
@@ -458,7 +469,8 @@ public class ScreenAutoCraftMonitor<T extends ContainerAutoCraftMonitor> extends
             String mb = step.getSameStack().isItem() ? "" : "mb";
 
             lines.add(Localization.translate("iu.monitor.create") + ModUtils.getString(step.getAll()) + mb);
-            lines.add(Localization.translate("iu.monitor.require") + ModUtils.getString(step.getAmount() * step.getSameStack().getAmount()) + mb);
+            lines.add(Localization.translate("iu.monitor.require") + ModUtils.getString(step.getAmount() * step.getSameStack()
+                    .getAmount()) + mb);
             lines.add(Localization.translate("iu.autocraft.processor") + display.processorId());
 
             SameStack item = step.getSameStack();
@@ -501,8 +513,10 @@ public class ScreenAutoCraftMonitor<T extends ContainerAutoCraftMonitor> extends
                     List<String> lines = new LinkedList<>();
                     String mb = step.getSameStack().isItem() ? "" : "mb";
 
-                    lines.add(Localization.translate("iu.monitor.create") + ModUtils.getString(step.getAll()) + mb);
-                    lines.add(Localization.translate("iu.monitor.require") + ModUtils.getString(step.getAmount() * step.getSameStack().getAmount()) + mb);
+                    lines.add(Localization.translate("iu.monitor.create") + ModUtils.getString(step.getAll())
+                            + mb);
+                    lines.add(Localization.translate("iu.monitor.require") + ModUtils.getString(step.getAmount() * step
+                            .getSameStack().getAmount()) + mb);
 
                     SameStack item = step.getSameStack();
 
@@ -522,7 +536,6 @@ public class ScreenAutoCraftMonitor<T extends ContainerAutoCraftMonitor> extends
                             this.drawTooltipOnlyName(poseStack, par1, par2, item.getFluidStack(), lines);
                         }
                     }
-
                 } else if (steps.get(i) instanceof AutoCraftStack step) {
                     List<String> lines = new LinkedList<>();
                     String mb = "mb";
@@ -536,13 +549,16 @@ public class ScreenAutoCraftMonitor<T extends ContainerAutoCraftMonitor> extends
                     }
 
                     SameStack item = step.getSameStack();
-                    lines.add(Localization.translate("iu.monitor.create") + ModUtils.getString(step.getAll()) + mb);
-                    lines.add(Localization.translate("iu.monitor.will_create") + ModUtils.getString(step.getCreate()) + mb);
+                    lines.add(Localization.translate("iu.monitor.create") + ModUtils.getString(step.getAll())
+                            + mb);
+                    lines.add(Localization.translate("iu.monitor.will_create") + ModUtils.getString(step.getCreate())
+                            + mb);
 
                     if (map != null) {
                         int amount = map.getOrDefault(item, 0);
                         if (amount != 0) {
-                            lines.add(Localization.translate("iu.monitor.available") + ModUtils.getString(amount) + mb);
+                            lines.add(Localization.translate("iu.monitor.available") + ModUtils.getString(amount)
+                                    + mb);
                         }
                     }
 
@@ -562,13 +578,13 @@ public class ScreenAutoCraftMonitor<T extends ContainerAutoCraftMonitor> extends
                             this.drawTooltipOnlyName(poseStack, par1, par2, item.getFluidStack(), lines);
                         }
                     }
-
                 } else if (steps.get(i) instanceof AutoCraftStorage step) {
                     List<String> lines = new LinkedList<>();
                     String mb = step.getSameStack().isItem() ? "" : "mb";
 
                     SameStack item = step.getSameStack();
-                    lines.add(Localization.translate("iu.monitor.available") + ModUtils.getString(step.getAmount()) + mb);
+                    lines.add(Localization.translate("iu.monitor.available") + ModUtils.getString(step.getAmount())
+                            + mb);
 
                     int col = (i - startIndex) % cols;
                     int row = (i - startIndex) / cols;
@@ -595,6 +611,11 @@ public class ScreenAutoCraftMonitor<T extends ContainerAutoCraftMonitor> extends
 
     @Override
     public boolean mouseDragged(double mouseX, double mouseY, int button, double dragX, double dragY) {
+        if (liveGraphWidget != null) {
+            liveGraphWidget.drag(mouseX, mouseY, button, dragX, dragY);
+            return true;
+        }
+
         if (button == 0) {
             if (this.leftScrollbarDragging) {
                 this.updateLeftScrollFromMouse(mouseY - this.topPos);
@@ -612,6 +633,11 @@ public class ScreenAutoCraftMonitor<T extends ContainerAutoCraftMonitor> extends
 
     @Override
     public boolean mouseReleased(double mouseX, double mouseY, int button) {
+        if (liveGraphWidget != null) {
+            liveGraphWidget.release(button);
+            return true;
+        }
+
         boolean handled = false;
 
         if (button == 0) {
@@ -690,8 +716,10 @@ public class ScreenAutoCraftMonitor<T extends ContainerAutoCraftMonitor> extends
             return;
         }
 
-        drawTexturedModalRect(poseStack, guiLeft + 65, (int) (guiTop + 13 + (value * pointScroll)), 65, 170, 9, 13);
-        drawTexturedModalRect(poseStack, guiLeft + 240, (int) (guiTop + 14 + (value1 * pointScroll1)), 65, 170, 9, 13);
+        drawTexturedModalRect(poseStack, guiLeft + 65,(int)(guiTop + 13 + (value * pointScroll)), 65, 170,
+                9, 13);
+        drawTexturedModalRect(poseStack, guiLeft + 240,(int)(guiTop + 14 + (value1 * pointScroll1)), 65, 170,
+                9, 13);
 
         int startIndex = value;
         int endIndex = Math.min(startIndex + 6, outputs.size());
@@ -707,11 +735,13 @@ public class ScreenAutoCraftMonitor<T extends ContainerAutoCraftMonitor> extends
             x = 10;
             y = 18 + (i - startIndex) * 23;
 
-            drawTexturedModalRect(poseStack, guiLeft + 8, guiTop + 16 + (i - startIndex) * 23, 9, 170, 55, 23);
+            drawTexturedModalRect(poseStack, guiLeft + 8, guiTop + 16 + (i - startIndex) * 23, 9, 170, 55,
+                    23);
 
             if (autoCraftOutput.getIndex() == this.container.base.index
                     && display.processorId() == this.container.base.processorId) {
-                drawTexturedModalRect(poseStack, guiLeft + 8, guiTop + 16 + (i - startIndex) * 23, 9, 194, 55, 23);
+                drawTexturedModalRect(poseStack, guiLeft + 8, guiTop + 16 + (i - startIndex) * 23, 9, 194,
+                        55, 23);
             }
 
             SameStack stack = autoCraftOutput.getSameStack();
@@ -720,14 +750,17 @@ public class ScreenAutoCraftMonitor<T extends ContainerAutoCraftMonitor> extends
                 this.drawItem(x, y, stack.getStack());
             }
             if (stack.isFluid()) {
-                new FluidDefaultWidget(this, x, y, stack.getFluidStack()).drawBackground(poseStack, guiLeft, guiTop);
+                new FluidDefaultWidget(this, x, y, stack.getFluidStack()).drawBackground(poseStack, guiLeft,
+                        guiTop);
             }
 
             List<String> lines = new ArrayList<>();
             String mb = stack.isItem() ? "" : "mb";
 
-            lines.add(Localization.translate("iu.monitor.create") + ModUtils.getString(autoCraftOutput.getAll()) + mb);
-            lines.add(Localization.translate("iu.monitor.require") + ModUtils.getString(autoCraftOutput.getAmount() * stack.getAmount()) + mb);
+            lines.add(Localization.translate("iu.monitor.create") + ModUtils.getString(autoCraftOutput.getAll())
+                    + mb);
+            lines.add(Localization.translate("iu.monitor.require") + ModUtils.getString(autoCraftOutput.getAmount() * stack
+                    .getAmount()) + mb);
 
             float textX = guiLeft + 10 + 18;
             float textY = guiTop + y + 2 + 2 * (3 - lines.size());
@@ -786,21 +819,25 @@ public class ScreenAutoCraftMonitor<T extends ContainerAutoCraftMonitor> extends
                     if (step.getCreate() > 0) {
                         ScreenIndustrialUpgrade.bindTexture(new ResourceLocation("industrialupgrade", "textures/gui/guicreatecraft.png"));
                         RenderSystem.setShaderColor(1, 1, 1, 1);
-                        drawTexturedModalRect(poseStack, guiLeft + x1 - 1, guiTop + y2 - 1, 85, 170, slotSize, 20);
+                        drawTexturedModalRect(poseStack, guiLeft + x1 - 1, guiTop + y2 - 1, 85, 170, slotSize,
+                                20);
                     }
 
                     if (step.getSameStack().isItem()) {
                         this.drawItem(x, y1, step.getSameStack().getStack());
                     }
                     if (step.getSameStack().isFluid()) {
-                        new FluidDefaultWidget(this, x, y1, step.getSameStack().getFluidStack()).drawBackground(poseStack, guiLeft, guiTop);
+                        new FluidDefaultWidget(this, x, y1, step.getSameStack().getFluidStack()).drawBackground(poseStack,
+                                guiLeft, guiTop);
                     }
 
                     List<String> lines = new ArrayList<>();
                     String mb = step.getSameStack().isItem() ? "" : "mb";
 
-                    lines.add(Localization.translate("iu.monitor.create") + ModUtils.getString(step.getAll()) + mb);
-                    lines.add(Localization.translate("iu.monitor.require") + ModUtils.getString(step.getAmount() * step.getSameStack().getAmount()) + mb);
+                    lines.add(Localization.translate("iu.monitor.create") + ModUtils.getString(step.getAll())
+                            + mb);
+                    lines.add(Localization.translate("iu.monitor.require") + ModUtils.getString(step.getAmount() * step
+                            .getSameStack().getAmount()) + mb);
 
                     float textX = guiLeft + x1 + 20f;
                     float textY = guiTop + y2 + 4 + 2 * (3 - lines.size());
@@ -822,7 +859,6 @@ public class ScreenAutoCraftMonitor<T extends ContainerAutoCraftMonitor> extends
                     }
 
                     poseStack.popPose();
-
                 } else if (steps.get(i) instanceof AutoCraftStack step) {
                     int col = (i - startIndex) % cols;
                     int row = (i - startIndex) / cols;
@@ -837,14 +873,16 @@ public class ScreenAutoCraftMonitor<T extends ContainerAutoCraftMonitor> extends
                     if (step.getCreate() > 0) {
                         ScreenIndustrialUpgrade.bindTexture(new ResourceLocation("industrialupgrade", "textures/gui/guicreatecraft.png"));
                         RenderSystem.setShaderColor(1, 1, 1, 1);
-                        drawTexturedModalRect(poseStack, guiLeft + x1 - 1, guiTop + y2 - 1, 85, 170, slotSize, 20);
+                        drawTexturedModalRect(poseStack, guiLeft + x1 - 1, guiTop + y2 - 1, 85, 170, slotSize,
+                                20);
                     }
 
                     if (step.getSameStack().isItem()) {
                         this.drawItem(x, y1, step.getSameStack().getStack());
                     }
                     if (step.getSameStack().isFluid()) {
-                        new FluidDefaultWidget(this, x, y1, step.getSameStack().getFluidStack()).drawBackground(poseStack, guiLeft, guiTop);
+                        new FluidDefaultWidget(this, x, y1, step.getSameStack().getFluidStack()).drawBackground(poseStack,
+                                guiLeft, guiTop);
                     }
 
                     List<String> lines = new ArrayList<>();
@@ -859,13 +897,16 @@ public class ScreenAutoCraftMonitor<T extends ContainerAutoCraftMonitor> extends
                     }
 
                     SameStack item = step.getSameStack();
-                    lines.add(Localization.translate("iu.monitor.create") + ModUtils.getString(step.getAll()) + mb);
-                    lines.add(Localization.translate("iu.monitor.will_create") + ModUtils.getString(step.getCreate()) + mb);
+                    lines.add(Localization.translate("iu.monitor.create") + ModUtils.getString(step.getAll())
+                            + mb);
+                    lines.add(Localization.translate("iu.monitor.will_create") + ModUtils.getString(step.getCreate())
+                            + mb);
 
                     if (map != null) {
                         int amount = map.getOrDefault(item, 0);
                         if (amount != 0) {
-                            lines.add(Localization.translate("iu.monitor.available") + ModUtils.getString(amount) + mb);
+                            lines.add(Localization.translate("iu.monitor.available") + ModUtils.getString(amount)
+                                    + mb);
                         }
                     }
 
@@ -889,7 +930,6 @@ public class ScreenAutoCraftMonitor<T extends ContainerAutoCraftMonitor> extends
                     }
 
                     poseStack.popPose();
-
                 } else if (steps.get(i) instanceof AutoCraftStorage step) {
                     int col = (i - startIndex) % cols;
                     int row = (i - startIndex) / cols;
@@ -905,12 +945,14 @@ public class ScreenAutoCraftMonitor<T extends ContainerAutoCraftMonitor> extends
                         this.drawItem(x, y1, step.getSameStack().getStack());
                     }
                     if (step.getSameStack().isFluid()) {
-                        new FluidDefaultWidget(this, x, y1, step.getSameStack().getFluidStack()).drawBackground(poseStack, guiLeft, guiTop);
+                        new FluidDefaultWidget(this, x, y1, step.getSameStack().getFluidStack()).drawBackground(poseStack,
+                                guiLeft, guiTop);
                     }
 
                     List<String> lines = new ArrayList<>();
                     String mb = step.getSameStack().isItem() ? "" : "mb";
-                    lines.add(Localization.translate("iu.monitor.available") + ModUtils.getString(step.getAmount()) + mb);
+                    lines.add(Localization.translate("iu.monitor.available") + ModUtils.getString(step.getAmount())
+                            + mb);
 
                     float textX = guiLeft + x1 + 20f;
                     float textY = guiTop + y2 + 4 + 2 * (3 - lines.size());
@@ -945,5 +987,73 @@ public class ScreenAutoCraftMonitor<T extends ContainerAutoCraftMonitor> extends
     }
 
     private record DisplayCraftOutput(int processorId, AutoCraftOutput output) {
+    }
+
+    @Override
+    public void render(PoseStack graphics, int mouseX, int mouseY, float partialTick) {
+        if (liveGraphWidget != null) {
+            AutoCraftSystem system = container.base.autoCraftSystem;
+            if (system == null || container.base.index != liveGraphJob || container.base.processorId != liveGraphProcessor) {
+                liveGraphWidget = null;
+                liveGraphSource = null;
+            }
+            else {
+                if (system != liveGraphSource) {
+                    liveGraphSource = system;
+                    liveGraphWidget.update(CraftGraphViews.active(system));
+                }
+                liveGraphWidget.render(graphics, width, height, mouseX, mouseY);
+                return;
+            }
+        }
+        super.render(graphics, mouseX, mouseY, partialTick);
+        if (container.base.index != -1 && container.base.autoCraftSystem != null)
+            CraftGraphWidget.drawOpenButton(this, graphics, getGuiLeft() + 84, getGuiTop() + 144);
+    }
+
+    @Override
+    public boolean mouseClicked(double x, double y, int button) {
+        if (liveGraphWidget != null) {
+            if (liveGraphWidget.click(x, y, button)) {
+                liveGraphWidget = null;
+                liveGraphSource = null;
+            }
+            return true;
+        }
+        if (button == 0 && container.base.index != -1 && container.base.autoCraftSystem != null && x >= getGuiLeft()
+                + 84 && x < getGuiLeft() + 139 && y >= getGuiTop() + 144 && y < getGuiTop() + 164) {
+            liveGraphSource = container.base.autoCraftSystem;
+            liveGraphJob = container.base.index;
+            liveGraphProcessor = container.base.processorId;
+            liveGraphWidget = new CraftGraphWidget(this, CraftGraphViews.active(liveGraphSource));
+            liveGraphWidget.setProcessor(liveGraphProcessor);
+            return true;
+        }
+        return super.mouseClicked(x, y, button);
+    }
+
+    @Override
+    public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
+        if (liveGraphWidget != null) {
+            if (liveGraphWidget.key(keyCode, scanCode, modifiers)) {
+                liveGraphWidget = null;
+                liveGraphSource = null;
+            }
+            return true;
+        }
+        return super.keyPressed(keyCode, scanCode, modifiers);
+    }
+
+    @Override
+    public boolean charTyped(char codePoint, int modifiers) {
+        if (liveGraphWidget != null) {
+            liveGraphWidget.type(codePoint);
+            return true;
+        }
+        return super.charTyped(codePoint, modifiers);
+    }
+
+    public boolean isCraftGraphOpen() {
+        return liveGraphWidget != null;
     }
 }

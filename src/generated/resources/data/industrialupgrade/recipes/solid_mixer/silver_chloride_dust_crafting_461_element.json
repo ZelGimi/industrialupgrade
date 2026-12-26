@@ -1,0 +1,32 @@
+{
+  "type": "industrialupgrade:solid_mixer",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:itemdust/ammonium_chloride_dust",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:itemdust/silver_nitrate_dust",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:itemdust/silver_chloride_dust",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 3,
+      "id": "industrialupgrade:crafting_elements/crafting_461_element",
+      "toFluidRecipe": false
+    }
+  ]
+}

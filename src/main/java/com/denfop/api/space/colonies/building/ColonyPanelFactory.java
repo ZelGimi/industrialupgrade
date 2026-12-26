@@ -10,7 +10,6 @@ import com.denfop.network.packet.CustomPacketBuffer;
 import net.minecraft.nbt.CompoundTag;
 
 public class ColonyPanelFactory extends Building implements IColonyPanelFactory {
-
     private final EnumTypeSolarPanel type;
     private byte people;
 
@@ -54,7 +53,6 @@ public class ColonyPanelFactory extends Building implements IColonyPanelFactory 
     public int getPeople() {
         return people;
     }
-
 
     @Override
     public int needWorkers() {
@@ -106,7 +104,7 @@ public class ColonyPanelFactory extends Building implements IColonyPanelFactory 
     public CompoundTag writeTag(final CompoundTag tag) {
         super.writeTag(tag);
         tag.putByte("people", people);
-        tag.putByte("id", (byte) this.getType().ordinal());
+        tag.putByte("id",(byte) this.getType().ordinal());
         return tag;
     }
 
@@ -114,6 +112,4 @@ public class ColonyPanelFactory extends Building implements IColonyPanelFactory 
     public int getMinLevelColony() {
         return type.getLevel();
     }
-
-
 }

@@ -5,7 +5,6 @@ import com.denfop.containermenu.slot.SlotInvSlot;
 import net.minecraft.world.entity.player.Player;
 
 public class ContainerMenuStamp extends ContainerMenuFullInv<BlockEntityStampMechanism> {
-
     public ContainerMenuStamp(BlockEntityStampMechanism tleEntityMatterFactory, Player var1) {
         super(tleEntityMatterFactory, var1);
         this.addSlotToContainer(new SlotInvSlot(tleEntityMatterFactory.inputSlotA, 0, 30, 22));
@@ -18,5 +17,4 @@ public class ContainerMenuStamp extends ContainerMenuFullInv<BlockEntityStampMec
             addSlotToContainer(new SlotInvSlot(tleEntityMatterFactory.upgradeSlot, i, 152, 8 + i * 18));
         }
     }
-
 }

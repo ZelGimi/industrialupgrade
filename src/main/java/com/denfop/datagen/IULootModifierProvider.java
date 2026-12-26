@@ -10,7 +10,6 @@ import net.minecraftforge.common.data.GlobalLootModifierProvider;
 import net.minecraftforge.common.loot.LootTableIdCondition;
 
 public class IULootModifierProvider extends GlobalLootModifierProvider {
-
     public IULootModifierProvider(DataGenerator generator) {
         super(generator, Constants.MOD_ID);
     }

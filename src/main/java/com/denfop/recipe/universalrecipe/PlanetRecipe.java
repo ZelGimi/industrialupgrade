@@ -1,6 +1,7 @@
 package com.denfop.recipe.universalrecipe;
 
 import com.denfop.api.space.EnumLevels;
+import com.denfop.api.space.EnumRing;
 import com.denfop.api.space.EnumType;
 import com.denfop.register.Register;
 import net.minecraft.resources.ResourceLocation;
@@ -28,10 +29,21 @@ public class PlanetRecipe implements Recipe<Container> {
     public final double time;
     public final double size;
     public final double rotation;
+    public final EnumRing ring;
 
-    public PlanetRecipe(ResourceLocation id, String name, String system, ResourceLocation texture, EnumLevels level, String star,
+    public PlanetRecipe(ResourceLocation id, String name, String system, ResourceLocation texture, EnumLevels level,
+            String star,
                         int temperature, boolean pressure, double distance, EnumType type,
                         boolean oxygen, boolean colonies, int angle, double time, double size, double rotation) {
+        this(id, name, system, texture, level, star, temperature, pressure, distance, type, oxygen, colonies,
+                angle, time, size, rotation, null);
+    }
+
+    public PlanetRecipe(ResourceLocation id, String name, String system, ResourceLocation texture, EnumLevels level,
+            String star,
+                        int temperature, boolean pressure, double distance, EnumType type,
+                        boolean oxygen, boolean colonies, int angle, double time, double size, double rotation,
+            EnumRing ring) {
         this.id = id;
         this.name = name;
         this.system = system;
@@ -48,6 +60,11 @@ public class PlanetRecipe implements Recipe<Container> {
         this.time = time;
         this.size = size;
         this.rotation = rotation;
+        this.ring = ring;
+    }
+
+    public static EnumRing parseRing(String value) {
+        return value == null || value.isBlank() ? null : EnumRing.valueOf(value.trim().toUpperCase(java.util.Locale.ROOT));
     }
 
     @Override
@@ -60,7 +77,6 @@ public class PlanetRecipe implements Recipe<Container> {
         return ItemStack.EMPTY;
     }
 
-
     @Override
     public boolean canCraftInDimensions(int width, int height) {
         return true;
@@ -71,12 +87,10 @@ public class PlanetRecipe implements Recipe<Container> {
         return ItemStack.EMPTY;
     }
 
-
     @Override
     public ResourceLocation getId() {
         return id;
     }
-
 
     @Override
     public RecipeSerializer<?> getSerializer() {

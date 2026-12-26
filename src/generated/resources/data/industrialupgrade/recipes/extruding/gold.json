@@ -1,0 +1,20 @@
+{
+  "type": "industrialupgrade:extruding",
+  "inputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "forge:ingots/gold",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 4,
+      "id": "industrialupgrade:wiring/gold",
+      "toFluidRecipe": false
+    }
+  ]
+}

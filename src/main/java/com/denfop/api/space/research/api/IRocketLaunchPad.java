@@ -1,6 +1,5 @@
 package com.denfop.api.space.research.api;
 
-
 import com.denfop.api.recipe.InventoryOutput;
 import com.denfop.api.space.rovers.api.IRoversItem;
 import com.denfop.inventory.Inventory;
@@ -12,7 +11,6 @@ import net.minecraftforge.fluids.FluidStack;
 import java.util.UUID;
 
 public interface IRocketLaunchPad {
-
     void addDataRocket(ItemStack roversItem);
 
     InventoryOutput getSlotOutput();

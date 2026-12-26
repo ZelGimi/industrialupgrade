@@ -10,7 +10,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityPerChamber extends BlockEntityMultiBlockElement implements IChamber {
-
     public BlockEntityPerChamber(BlockPos pos, BlockState state) {
         super(BlockGasReactorEntity.per_gas_chamber, pos, state);
     }
@@ -29,5 +28,4 @@ public class BlockEntityPerChamber extends BlockEntityMultiBlockElement implemen
     public int getBlockLevel() {
         return 3;
     }
-
 }

@@ -6,7 +6,6 @@ import net.minecraft.nbt.CompoundTag;
 import java.io.IOException;
 
 public class Timer {
-
     boolean canWork = true;
     private int max;
     private int hour;
@@ -65,13 +64,12 @@ public class Timer {
 
     public CompoundTag writeNBT(CompoundTag tagCompound) {
         tagCompound.putInt("hour", this.hour);
-        tagCompound.putByte("minute", (byte) this.minute);
-        tagCompound.putByte("seconds", (byte) this.seconds);
+        tagCompound.putByte("minute",(byte) this.minute);
+        tagCompound.putByte("seconds",(byte) this.seconds);
         tagCompound.putBoolean("canWork", this.canWork);
         tagCompound.putInt("max", this.max);
         return tagCompound;
     }
-
 
     public String getDisplay() {
         String time = "";
@@ -92,7 +90,7 @@ public class Timer {
     }
 
     public double getProgressBar() {
-        return Math.min(1, (max - getBar()) / (max * 1d));
+        return Math.min(1,(max - getBar()) / (max * 1d));
     }
 
     public int getBar() {
@@ -190,5 +188,4 @@ public class Timer {
         this.max = hour * 3600 + minute * 60 + seconds;
         ;
     }
-
 }

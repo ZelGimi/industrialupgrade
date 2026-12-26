@@ -1,0 +1,47 @@
+{
+  "type": "industrialupgrade:rotor_assembler",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:windrod/carbon_rotor_model8",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:windrod/carbon_rotor_model8",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:windrod/carbon_rotor_model8",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:windrod/carbon_rotor_model8",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:corewind/core_wind12",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:rotor/adronrotor",
+      "nbt": {
+        "damage": 0
+      },
+      "toFluidRecipe": false
+    }
+  ]
+}

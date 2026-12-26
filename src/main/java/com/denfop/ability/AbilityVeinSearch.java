@@ -14,7 +14,6 @@ import net.minecraftforge.common.Tags;
 import java.util.*;
 
 public final class AbilityVeinSearch {
-
     static TagKey<Block> ORES = TagKey.create(Registry.BLOCK.key(), ResourceLocation.tryBuild("forge", "ores"));
 
     private AbilityVeinSearch() {
@@ -44,7 +43,6 @@ public final class AbilityVeinSearch {
         if (originState.isAir()) {
             return List.of();
         }
-
 
         if (!originState.is(ORES) && !originState.is(Tags.Blocks.ORES)) {
             return List.of();
@@ -82,7 +80,6 @@ public final class AbilityVeinSearch {
             if (state.isAir()) {
                 continue;
             }
-
 
             if (!state.is(ORES) && !state.is(Tags.Blocks.ORES)) {
                 continue;

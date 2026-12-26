@@ -2,6 +2,7 @@ package com.denfop.world.vein;
 
 import com.denfop.blocks.IMineral;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.resources.ResourceLocation;
 
 import java.util.Arrays;
 import java.util.HashMap;
@@ -9,8 +10,7 @@ import java.util.List;
 import java.util.Map;
 
 public class VeinType {
-
-    public static Map<Integer, VeinType> veinTypeMap = new HashMap<>();
+    public static volatile Map<Integer, VeinType> veinTypeMap = new HashMap<>();
     public static int maxId = 0;
     private final List<ChanceOre> ores;
     private final IMineral heavyOre;
@@ -18,6 +18,7 @@ public class VeinType {
     private final int meta;
     private TypeVein vein;
     private int id;
+    private final ResourceLocation identifier;
     private BlockState deposits = null;
 
     public VeinType(IMineral heavyOre, int meta, int deposits_meta, TypeVein vein, ChanceOre... ores) {
@@ -26,9 +27,8 @@ public class VeinType {
         this.meta = meta;
         this.deposits_meta = deposits_meta;
         this.ores = Arrays.asList(ores);
-        this.id = maxId;
-        veinTypeMap.put(id, this);
-        maxId++;
+        this.id = -1;
+        this.identifier = null;
     }
 
     public VeinType(IMineral heavyOre, int meta, TypeVein vein, ChanceOre... ores) {
@@ -37,9 +37,8 @@ public class VeinType {
         this.meta = meta;
         this.deposits_meta = meta;
         this.ores = Arrays.asList(ores);
-        this.id = maxId;
-        veinTypeMap.put(id, this);
-        maxId++;
+        this.id = -1;
+        this.identifier = null;
     }
 
     public VeinType(BlockState deposits, TypeVein vein, List<ChanceOre> ores) {
@@ -49,21 +48,32 @@ public class VeinType {
         this.deposits = deposits;
         this.deposits_meta = meta;
         this.ores = ores;
-        this.id = maxId;
-        veinTypeMap.put(id, this);
-        maxId++;
-    }
-
-    public int getId() {
-        return id;
-    }
-
-    public void setId(int id) {
-        this.id = id;
+        this.id = -1;
+        this.identifier = null;
     }
 
     public BlockState getDeposits() {
         return deposits;
+    }
+
+    public VeinType(ResourceLocation identifier, int id, IMineral heavyOre, int meta, int depositMeta,
+                    BlockState deposits, TypeVein type, List<ChanceOre> ores) {
+        this.identifier = java.util.Objects.requireNonNull(identifier);
+        this.id = id;
+        this.heavyOre = heavyOre;
+        this.meta = meta;
+        this.deposits_meta = depositMeta;
+        this.deposits = deposits;
+        this.vein = type;
+        this.ores = List.copyOf(ores);
+    }
+
+    public ResourceLocation getIdentifier() {
+        return identifier;
+    }
+
+    public int getId() {
+        return id;
     }
 
     public int getMeta() {
@@ -93,5 +103,4 @@ public class VeinType {
     public void setVein(final TypeVein vein) {
         this.vein = vein;
     }
-
 }

@@ -1,6 +1,5 @@
 package com.denfop.tabs;
 
-
 import com.denfop.IUItem;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
@@ -8,7 +7,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
 
 public class TabCore extends CreativeModeTab {
-
     private final int type;
     private final String name1;
     Component name = null;
@@ -47,5 +45,4 @@ public class TabCore extends CreativeModeTab {
         }
         return name;
     }
-
 }

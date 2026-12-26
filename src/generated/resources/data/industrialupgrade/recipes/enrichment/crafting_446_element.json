@@ -1,0 +1,29 @@
+{
+  "type": "industrialupgrade:enrichment",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 8,
+      "id": "minecraft:lapis_lazuli",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:nuclearresource/plutonium",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:crafting_elements/crafting_446_element",
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "rad_amount": 50
+  }
+}

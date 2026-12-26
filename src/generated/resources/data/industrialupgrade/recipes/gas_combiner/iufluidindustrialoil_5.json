@@ -1,0 +1,26 @@
+{
+  "type": "industrialupgrade:gas_combiner",
+  "inputs": [
+    {
+      "type": "fluid",
+      "amount": 1000,
+      "id": "industrialupgrade:iufluidcreosote",
+      "toFluidRecipe": true
+    },
+    {
+      "type": "fluid",
+      "amount": 1500,
+      "id": "industrialupgrade:iufluidsour_heavy_oil",
+      "toFluidRecipe": true
+    }
+  ],
+  "isFluidRecipe": true,
+  "outputs": [
+    {
+      "type": "fluid",
+      "amount": 1000,
+      "id": "industrialupgrade:iufluidindustrialoil",
+      "toFluidRecipe": true
+    }
+  ]
+}

@@ -1,6 +1,5 @@
 package com.denfop.api.otherenergies.heat;
 
-
 import com.denfop.api.otherenergies.heat.event.HeatTileLoadEvent;
 import com.denfop.api.otherenergies.heat.event.HeatTileUnloadEvent;
 import net.minecraft.world.level.Level;
@@ -11,11 +10,9 @@ import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 
 public class EventHandler {
-
     public EventHandler() {
         MinecraftForge.EVENT_BUS.register(this);
     }
-
 
     @SubscribeEvent(priority = EventPriority.HIGH)
     public void onEnergyTileLoad(final HeatTileLoadEvent event) {
@@ -52,11 +49,9 @@ public class EventHandler {
 
     @SubscribeEvent
     public void onWorldUnload(final LevelEvent.Unload event) {
-
         if (event.getLevel().isClientSide()) {
             return;
         }
         HeatNetGlobal.onWorldUnload((Level) event.getLevel());
     }
-
 }

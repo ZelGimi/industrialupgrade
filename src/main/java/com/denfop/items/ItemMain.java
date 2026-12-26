@@ -8,7 +8,6 @@ import net.minecraft.core.Registry;
 import net.minecraft.world.item.Item;
 
 public class ItemMain<T extends Enum<T> & ISubEnum> extends Item {
-
     private final T element;
     protected String nameItem;
 
@@ -41,5 +40,4 @@ public class ItemMain<T extends Enum<T> & ISubEnum> extends Item {
 
         return this.nameItem;
     }
-
 }

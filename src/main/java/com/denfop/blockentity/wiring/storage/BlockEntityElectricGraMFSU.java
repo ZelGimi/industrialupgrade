@@ -10,7 +10,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityElectricGraMFSU extends BlockEntityElectricBlock {
-
     public BlockEntityElectricGraMFSU(BlockPos pos, BlockState state) {
         super(EnumElectricBlock.GRA_MFSU, BlockEnergyStorageEntity.gra_mfsu, pos, state);
     }
@@ -22,5 +21,4 @@ public class BlockEntityElectricGraMFSU extends BlockEntityElectricBlock {
     public BlockTileEntity getBlock() {
         return IUItem.electricblock.getBlock(getTeBlock().getId());
     }
-
 }

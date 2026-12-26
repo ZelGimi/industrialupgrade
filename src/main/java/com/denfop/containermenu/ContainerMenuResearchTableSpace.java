@@ -7,7 +7,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.Slot;
 
 public class ContainerMenuResearchTableSpace extends ContainerMenuFullInv<BlockEntityResearchTableSpace> {
-
     public final Player player;
 
     public ContainerMenuResearchTableSpace(BlockEntityResearchTableSpace tileEntityResearchTableSpace, Player var1) {
@@ -21,11 +20,9 @@ public class ContainerMenuResearchTableSpace extends ContainerMenuFullInv<BlockE
 
         int n3;
 
-
         for (n3 = 0; n3 < 9; ++n3) {
             this.addSlot(new Slot(inventory, n3, n4 + n3 * 18 + 18, height + -22));
         }
-
     }
 
     @Override
@@ -33,6 +30,4 @@ public class ContainerMenuResearchTableSpace extends ContainerMenuFullInv<BlockE
         super.broadcastChanges();
         this.base.timer = 5;
     }
-
-
 }

@@ -33,7 +33,6 @@ import java.util.stream.Collectors;
 
 public abstract class BlockEntityTransformer extends BlockEntityInventory implements
         IUpdatableTileEvent, Transformer {
-
     private static final Mode defaultMode;
 
     static {
@@ -72,7 +71,6 @@ public abstract class BlockEntityTransformer extends BlockEntityInventory implem
         });
     }
 
-
     @Override
     public void readContainerPacket(final CustomPacketBuffer customPacketBuffer) {
         super.readContainerPacket(customPacketBuffer);
@@ -83,7 +81,6 @@ public abstract class BlockEntityTransformer extends BlockEntityInventory implem
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     @Override
@@ -107,7 +104,6 @@ public abstract class BlockEntityTransformer extends BlockEntityInventory implem
         } else {
             this.configuredMode = defaultMode;
         }
-
     }
 
     public CompoundTag writeToNBT(CompoundTag nbt) {
@@ -121,7 +117,6 @@ public abstract class BlockEntityTransformer extends BlockEntityInventory implem
         if (!this.getWorld().isClientSide) {
             this.updateRedstone(true);
         }
-
     }
 
     public Mode getMode() {
@@ -135,10 +130,7 @@ public abstract class BlockEntityTransformer extends BlockEntityInventory implem
         } else if (event == 3) {
             this.outputFlow = EnergyNetGlobal.instance.getPowerFromTier(this.energy.getSinkTier());
             this.inputFlow = EnergyNetGlobal.instance.getPowerFromTier(this.energy.getSinkTier());
-
-
         }
-
     }
 
     public void updateEntityServer() {
@@ -147,7 +139,7 @@ public abstract class BlockEntityTransformer extends BlockEntityInventory implem
     }
 
     private void updateRedstone(boolean force) {
-        assert !this.getWorld().isClientSide;
+        assert!this.getWorld().isClientSide;
 
         Mode newMode;
         switch (this.configuredMode) {
@@ -191,13 +183,11 @@ public abstract class BlockEntityTransformer extends BlockEntityInventory implem
                                 .filter(facing -> facing != this.getFacing())
                                 .collect(Collectors.toList())
                 );
-
             }
 
             this.outputFlow = EnergyNetGlobal.instance.getPowerFromTier(this.energy.getSourceTier());
             this.inputFlow = EnergyNetGlobal.instance.getPowerFromTier(this.energy.getSinkTier());
         }
-
     }
 
     public void setFacing(Direction facing) {
@@ -205,17 +195,18 @@ public abstract class BlockEntityTransformer extends BlockEntityInventory implem
         if (!this.getWorld().isClientSide) {
             this.updateRedstone(true);
         }
-
     }
 
     public void addInformation(ItemStack stack, List<String> tooltip) {
         super.addInformation(stack, tooltip);
-        tooltip.add(Localization.translate("iu.item.tooltip.High") + " " + +(int) EnergyNetGlobal.instance.getPowerFromTier(this.energy.getSinkTier() == this.energy.getSourceTier() ? this.energy.getSinkTier() + 1 : this.energy.getSinkTier()) + " "
-                + Localization.translate("iu.generic.text.EUt") + " " + Localization.translate("iu.item.tooltip.Low") + " " +
-                +(int) EnergyNetGlobal.instance.getPowerFromTier(this.energy.getSourceTier()) + " " + Localization.translate(
+        tooltip.add(Localization.translate("iu.item.tooltip.High") + " " + + (int) EnergyNetGlobal.instance.getPowerFromTier(this
+                .energy.getSinkTier() == this.energy.getSourceTier() ? this.energy.getSinkTier() + 1 : this.energy.getSinkTier())
+                + " "
+                + Localization.translate("iu.generic.text.EUt") + " " + Localization.translate("iu.item.tooltip.Low")
+                + " " +
+                + (int) EnergyNetGlobal.instance.getPowerFromTier(this.energy.getSourceTier()) + " " + Localization.translate(
                 "iu" +
                         ".generic.text.EUt"));
-
     }
 
     public ContainerMenuTransformer getGuiContainer(Player player) {
@@ -227,7 +218,6 @@ public abstract class BlockEntityTransformer extends BlockEntityInventory implem
         return new ScreenTransformer((ContainerMenuTransformer) isAdmin);
     }
 
-
     public double getinputflow() {
         return !this.isStepUp() ? this.inputFlow : this.inputFlow;
     }
@@ -236,10 +226,7 @@ public abstract class BlockEntityTransformer extends BlockEntityInventory implem
         return this.isStepUp() ? this.outputFlow : this.outputFlow;
     }
 
-
     public boolean isStepUp() {
         return this.transformMode == Mode.stepup;
     }
-
-
 }

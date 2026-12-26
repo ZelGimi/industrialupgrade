@@ -47,7 +47,8 @@ public class MatteryCategory extends ScreenMain implements IRecipeCategory<Matte
     public MatteryCategory(
             IGuiHelper guiHelper, JeiInform jeiInform
     ) {
-        super(((BlockEntityMatterFactory) BlockBaseMachine3Entity.matter_factory.getDummyTe()).getGuiContainer(Minecraft.getInstance().player));
+        super(((BlockEntityMatterFactory) BlockBaseMachine3Entity.matter_factory.getDummyTe()).getGuiContainer(Minecraft
+                .getInstance().player));
         bg = guiHelper.createDrawable(new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine" +
                         ".png"), 3, 3, 140,
                 77
@@ -66,13 +67,11 @@ public class MatteryCategory extends ScreenMain implements IRecipeCategory<Matte
         this.componentList.add(progress_bar);
     }
 
-
     @Nonnull
     @Override
     public String getTitles() {
         return Localization.translate(JEICompat.getBlockStack(BlockBaseMachine3Entity.matter_factory).getDescriptionId());
     }
-
 
     @Nonnull
     @Override
@@ -81,7 +80,8 @@ public class MatteryCategory extends ScreenMain implements IRecipeCategory<Matte
     }
 
     @Override
-    public void draw(MatteryHandler recipe, IRecipeSlotsView recipeSlotsView, PoseStack stack, double mouseX, double mouseY) {
+    public void draw(MatteryHandler recipe, IRecipeSlotsView recipeSlotsView, PoseStack stack, double mouseX,
+            double mouseY) {
         progress++;
         if (this.energy < 100) {
             energy++;
@@ -103,8 +103,8 @@ public class MatteryCategory extends ScreenMain implements IRecipeCategory<Matte
         final List<ItemStack> inputs = Collections.singletonList(recipe.getInput());
         int i = 0;
         for (; i < inputs.size(); i++) {
-            builder.addSlot(RecipeIngredientRole.INPUT, slots1.get(i).getJeiX(), slots1.get(i).getJeiY()).addItemStacks(JeiIngredientHelper.getInputVariants(recipe, i, inputs.get(i)));
-
+            builder.addSlot(RecipeIngredientRole.INPUT, slots1.get(i).getJeiX(), slots1.get(i).getJeiY()).addItemStacks(JeiIngredientHelper
+                    .getInputVariants(recipe, i, inputs.get(i)));
         }
         final SlotInvSlot outputSlot = container1.findClassSlot(InventoryOutput.class);
 
@@ -119,6 +119,4 @@ public class MatteryCategory extends ScreenMain implements IRecipeCategory<Matte
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine.png");
     }
-
-
 }

@@ -17,19 +17,17 @@ public class ItemNuclearResource<T extends Enum<T> & ISubEnum> extends ItemMain<
         super(new Item.Properties().tab(IUCore.ReactorsTab), element);
     }
 
-
     @Override
     public void inventoryTick(ItemStack stack, Level level, Entity entity, int slotIndex, boolean isCurrentItem) {
         if (entity instanceof LivingEntity) {
             LivingEntity entityLiving = (LivingEntity) entity;
             if (!HazmatLike.hasCompleteHazmat(entityLiving)) {
-                IUPotion.radiation.applyEffect(entityLiving, ((Types) getElement()).getRadiationDuration());
+                IUPotion.radiation.applyEffect(entityLiving,((Types) getElement()).getRadiationDuration());
             }
         }
     }
 
     public enum Types implements ISubEnum, IRadioactiveItemType {
-
         uranium(0, 60, 100),
         uranium_235(1, 150, 100),
         uranium_238(2, 150, 90),
@@ -88,6 +86,5 @@ public class ItemNuclearResource<T extends Enum<T> & ISubEnum> extends ItemMain<
         public int getRadiationAmplifier() {
             return this.radAmplifier;
         }
-
     }
 }

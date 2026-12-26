@@ -44,7 +44,6 @@ import java.util.Map;
 import java.util.UUID;
 
 public class BlockEntitySqueezer extends BlockEntityInventory implements IUpdateTick, IHasRecipe {
-
     private static final List<AABB> aabbs = Collections.singletonList(new AABB(0, 0.0D, -0.5, 1, 1.7D,
             1.5
     ));
@@ -55,6 +54,7 @@ public class BlockEntitySqueezer extends BlockEntityInventory implements IUpdate
     public final Fluids.InternalFluidTank fluidTank1;
     public final InventoryFluidByList fluidSlot1;
     public final FluidHandlerRecipe fluid_handler;
+    public static final int MAX_PROGRESS = 100;
     public short progress;
     public Map<UUID, Double> data;
     ItemStack prevInput = ItemStack.EMPTY;
@@ -66,9 +66,7 @@ public class BlockEntitySqueezer extends BlockEntityInventory implements IUpdate
         this.inputSlotA = new InventoryRecipes(this, "squeezer", this) {
             @Override
             public boolean canPlaceItem(final int index, final ItemStack itemStack) {
-
                 return super.canPlaceItem(0, itemStack);
-
             }
         };
         this.progress = 0;
@@ -95,7 +93,6 @@ public class BlockEntitySqueezer extends BlockEntityInventory implements IUpdate
         Recipes.recipes.getRecipeFluid().addRecipe("squeezer", new BaseFluidMachineRecipe(new InputFluid(
                 container), Collections.singletonList(
                 fluidStack)));
-
     }
 
     @Override
@@ -158,14 +155,11 @@ public class BlockEntitySqueezer extends BlockEntityInventory implements IUpdate
             new PacketUpdateFieldTile(this, "fluidtank", this.fluidTank1);
             data = PrimitiveHandler.getPlayersData(EnumPrimitive.SQUEEZER);
         }
-
-
     }
 
     public void readFromNBT(CompoundTag nbttagcompound) {
         super.readFromNBT(nbttagcompound);
         this.progress = nbttagcompound.getShort("progress");
-
     }
 
     public CompoundTag writeToNBT(CompoundTag nbttagcompound) {
@@ -176,7 +170,6 @@ public class BlockEntitySqueezer extends BlockEntityInventory implements IUpdate
 
     @Override
     public void onUpdate() {
-
     }
 
     @Override
@@ -200,7 +193,7 @@ public class BlockEntitySqueezer extends BlockEntityInventory implements IUpdate
     public void readPacket(final CustomPacketBuffer customPacketBuffer) {
         super.readPacket(customPacketBuffer);
         try {
-            inputSlotA.readFromNbt(((Inventory) (DecoderHandler.decode(customPacketBuffer))).writeToNbt(new CompoundTag()));
+            inputSlotA.readFromNbt(((Inventory)(DecoderHandler.decode(customPacketBuffer))).writeToNbt(new CompoundTag()));
             FluidTank fluidTank1 = (FluidTank) DecoderHandler.decode(customPacketBuffer);
             if (fluidTank1 != null) {
                 this.fluidTank1.readFromNBT(fluidTank1.writeToNBT(new CompoundTag()));
@@ -212,11 +205,15 @@ public class BlockEntitySqueezer extends BlockEntityInventory implements IUpdate
 
     @Override
     public void updateField(final String name, final CustomPacketBuffer is) {
+        if (name.equals("primal_manual_stroke")) {
+            receivePrimalManualStroke(is, 8);
+            return;
+        }
         super.updateField(name, is);
 
         if (name.equals("slot")) {
             try {
-                inputSlotA.readFromNbt(((Inventory) (DecoderHandler.decode(is))).writeToNbt(new CompoundTag()));
+                inputSlotA.readFromNbt(((Inventory)(DecoderHandler.decode(is))).writeToNbt(new CompoundTag()));
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
@@ -263,12 +260,14 @@ public class BlockEntitySqueezer extends BlockEntityInventory implements IUpdate
             return true;
         }
 
-        if (stack.getItem().equals(IUItem.treetap.getItem()) && !inputSlotA.isEmpty() && this.output != null && this.fluid_handler.output() != null && this.fluid_handler.canFillFluid()) {
-            progress += (short) (20 + (short) (data.getOrDefault(player.getUUID(), 0.0) / 15d));
+        if (stack.getItem().equals(IUItem.treetap.getItem()) && !inputSlotA.isEmpty() && this.output != null
+                && this.fluid_handler.output() != null && this.fluid_handler.canFillFluid()) {
+            progress += (short)(20 + (short)(data.getOrDefault(player.getUUID(), 0.0) / 15d));
+            sendPrimalManualStroke(this.inputSlotA.get(0));
 
             this.getCooldownTracker().setTick(8);
             this.setActive(String.valueOf(progress / 10));
-            if (progress >= 100) {
+            if (progress >= MAX_PROGRESS) {
                 this.progress = 0;
                 this.setActive("");
                 if (!this.getWorld().isClientSide)
@@ -300,7 +299,8 @@ public class BlockEntitySqueezer extends BlockEntityInventory implements IUpdate
                         .getCapability(
                                 ForgeCapabilities.FLUID_HANDLER_ITEM,
                                 null
-                        ).orElse((IFluidHandlerItem) stack.getItem().initCapabilities(stack, stack.getTag())) != null && this.fluidTank1.getFluidAmount() >= 1000) {
+                        ).orElse((IFluidHandlerItem) stack.getItem().initCapabilities(stack, stack.getTag())) != null
+                        && this.fluidTank1.getFluidAmount() >= 1000) {
                     ModUtils.interactWithFluidHandler(player, hand,
                             this.getComp(Fluids.class).getCapability(ForgeCapabilities.FLUID_HANDLER, side)
                     );
@@ -323,7 +323,6 @@ public class BlockEntitySqueezer extends BlockEntityInventory implements IUpdate
                 }
             }
         }
-
 
         return false;
     }
@@ -361,4 +360,8 @@ public class BlockEntitySqueezer extends BlockEntityInventory implements IUpdate
         }
     }
 
+    @Override
+    public net.minecraft.world.phys.AABB getRenderBoundingBox() {
+        return new net.minecraft.world.phys.AABB(getBlockPos()).inflate(1.0, 2.0, 1.0);
+    }
 }

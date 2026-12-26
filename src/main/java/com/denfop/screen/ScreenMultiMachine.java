@@ -21,7 +21,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class ScreenMultiMachine<T extends ContainerMenuMultiMachine> extends ScreenMain<ContainerMenuMultiMachine> {
-
     private final ContainerMenuMultiMachine container;
     private final ScreenWidget process;
     private final List<ItemStack> itemStackList = new ArrayList<>();
@@ -85,9 +84,22 @@ public class ScreenMultiMachine<T extends ContainerMenuMultiMachine> extends Scr
 
         if (this.container.base.cold.upgrade && this.container.base.getTypeMachine() != EnumTypeMachines.Centrifuge) {
             itemStackList.add(new ItemStack(IUItem.coolupgrade.getStack(this.container.base.cold.meta), 1));
-
         }
+    }
 
+    @Override
+    protected boolean tryOpenJeiProcess(int mouseX, int mouseY) {
+        int index = 0;
+        for (Slot slot : this.container.slots) {
+            if (slot instanceof SlotInvSlot slotInv && slotInv.inventory instanceof InventoryMultiRecipes) {
+                this.process.setIndex(index++);
+                this.process.setX(slot.x);
+                this.process.setY(slot.y + 19);
+                if (this.process.tryOpenJei(mouseX, mouseY))
+                    return true;
+            }
+        }
+        return super.tryOpenJeiProcess(mouseX, mouseY);
     }
 
     @Override
@@ -95,8 +107,11 @@ public class ScreenMultiMachine<T extends ContainerMenuMultiMachine> extends Scr
         super.drawForegroundLayer(poseStack, mouseX, mouseY);
         this.drawForeground(poseStack, mouseX, mouseY);
         if (this.container.base.getMachine().type == EnumTypeMachines.FARMER) {
-            draw(poseStack, String.valueOf(this.container.base.getFertilizer()), 12, 35, ModUtils.convertRGBcolorToInt(0, 0, 0));
-            new TooltipWidget(this, 10, 33, 10, 10).withTooltip(Localization.translate("iu.farmer.fertilizer.info") + "\n" + Localization.translate("iu.farmer.fertilizer.info1")).drawForeground(poseStack, mouseX, mouseY);
+            draw(poseStack, String.valueOf(this.container.base.getFertilizer()), 12, 35, ModUtils.convertRGBcolorToInt(0,
+                    0, 0));
+            new TooltipWidget(this, 10, 33, 10, 10).withTooltip(Localization.translate("iu.farmer.fertilizer.info")
+                    + "\n" + Localization.translate("iu.farmer.fertilizer.info1")).drawForeground(poseStack,
+                    mouseX, mouseY);
         }
         int i = 0;
         for (Slot slot : this.container.slots) {
@@ -111,18 +126,17 @@ public class ScreenMultiMachine<T extends ContainerMenuMultiMachine> extends Scr
                     this.process.drawForeground(poseStack, mouseX, mouseY);
                     i++;
                 }
-
             }
         }
         i = 0;
         for (ItemStack stack : this.itemStackList) {
-            new TooltipWidget(this, imageWidth, 5 + i * 18, 16, 16).withTooltip(com.denfop.utils.ModUtils.cleanComponentString(stack.getDisplayName().getString())).drawForeground(poseStack, mouseX, mouseY);
+            new TooltipWidget(this, imageWidth, 5 + i * 18, 16, 16).withTooltip(stack.getHoverName().getString()).drawForeground(poseStack,
+                    mouseX, mouseY);
             i++;
         }
     }
 
     protected void drawGuiContainerBackgroundLayer(PoseStack poseStack, float f, int x, int y) {
-
         super.drawGuiContainerBackgroundLayer(poseStack, f, x, y);
 
         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
@@ -132,7 +146,6 @@ public class ScreenMultiMachine<T extends ContainerMenuMultiMachine> extends Scr
         drawTexturedModalRect(poseStack, j, k, 0, 0, 176, this.imageHeight);
         for (final ScreenWidget guiElement : this.elements) {
             guiElement.drawBackground(poseStack, this.guiLeft, this.guiTop);
-
         }
         bindTexture(new ResourceLocation("industrialupgrade", "textures/gui/infobutton.png"));
         this.drawTexturedRect(poseStack, 3.0D, 3.0D, 10.0D, 10.0D, 0.0D, 0.0D);
@@ -160,37 +173,30 @@ public class ScreenMultiMachine<T extends ContainerMenuMultiMachine> extends Scr
         int textWidth = this.getStringWidth(name);
         float scale = 1.0f;
 
-
         if (textWidth > 120) {
             scale = 120f / textWidth;
         }
 
-
         poseStack.pushPose();
         poseStack.scale(scale, scale, 1.0f);
 
-
         int centerX = this.guiLeft + this.imageWidth / 2;
-        int textX = (int) ((centerX / scale) - (textWidth / 2.0f));
-        int textY = (int) ((this.guiTop + 6) / scale);
-
+        int textX = (int)((centerX / scale) - (textWidth / 2.0f));
+        int textY = (int)((this.guiTop + 6) / scale);
 
         this.font.draw(poseStack, name, textX, textY, 4210752);
-
 
         poseStack.popPose();
 
         i = 0;
         for (ItemStack stack : this.itemStackList) {
-            new ItemStackWidget(this, this.imageWidth, 5 + i * 18, () -> stack).drawBackground(poseStack, this.guiLeft, guiTop);
+            new ItemStackWidget(this, this.imageWidth, 5 + i * 18,() -> stack).drawBackground(poseStack, this.guiLeft,
+                    guiTop);
             i++;
         }
-
     }
-
 
     public ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine_main.png");
     }
-
 }

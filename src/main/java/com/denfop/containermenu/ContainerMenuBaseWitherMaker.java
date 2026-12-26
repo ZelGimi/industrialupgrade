@@ -7,7 +7,6 @@ import net.minecraft.world.inventory.Slot;
 
 public class ContainerMenuBaseWitherMaker
         extends ContainerMenuFullInv<BlockEntityBaseWitherMaker> {
-
     public ContainerMenuBaseWitherMaker(Player entityPlayer, BlockEntityBaseWitherMaker tileEntity1) {
         this(entityPlayer, tileEntity1, 166, 152, 8);
     }
@@ -67,9 +66,8 @@ public class ContainerMenuBaseWitherMaker
             }
         }
         for (col = 0; col < 9; ++col) {
-            this.addSlotToContainer(new Slot(entityPlayer.getInventory(), col, xStart + col * 18, height + -24));
+            this.addSlotToContainer(new Slot(entityPlayer.getInventory(), col, xStart + col * 18, height +
+                    -24));
         }
     }
-
-
 }

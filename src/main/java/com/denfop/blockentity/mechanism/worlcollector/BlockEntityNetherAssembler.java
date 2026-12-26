@@ -13,13 +13,11 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityNetherAssembler extends BlockEntityBaseWorldCollector {
-
     public BlockEntityNetherAssembler(BlockPos pos, BlockState state) {
         super(EnumTypeCollector.NETHER, BlockBaseMachine3Entity.nether_assembler, pos, state);
     }
 
     public void init() {
-
         addRecipe(new ItemStack(Blocks.SAND), 0.75, new ItemStack(Blocks.SOUL_SAND));
         addRecipe(new ItemStack(Items.IRON_INGOT), 16, new ItemStack(Items.QUARTZ));
         addRecipe(new ItemStack(Items.BONE), 16, new ItemStack(Items.BLAZE_ROD));
@@ -37,6 +35,4 @@ public class BlockEntityNetherAssembler extends BlockEntityBaseWorldCollector {
     public BlockTileEntity getBlock() {
         return IUItem.basemachine2.getBlock(getTeBlock());
     }
-
-
 }

@@ -10,7 +10,8 @@ public class RubberTreeGrower extends AbstractTreeGrower {
     public RubberTreeGrower() {
     }
 
-    protected @Nullable Holder<? extends ConfiguredFeature<?, ?>> getConfiguredFeature(RandomSource random, boolean largeHive) {
+    protected @Nullable
+    Holder<? extends ConfiguredFeature<?, ?>> getConfiguredFeature(RandomSource random, boolean largeHive) {
         return WorldBaseGen.RUB_TREE.getHolder().get();
     }
 }

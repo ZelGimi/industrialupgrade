@@ -1,6 +1,7 @@
 package com.denfop.client.ability;
 
 import com.denfop.IUCore;
+import com.denfop.config.ModConfig;
 import com.denfop.network.packet.PacketActivateAbility;
 import com.denfop.utils.KeyboardClient;
 import net.minecraft.client.Minecraft;
@@ -11,7 +12,6 @@ import net.minecraftforge.fml.common.Mod;
 
 @Mod.EventBusSubscriber(modid = IUCore.MODID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public final class AbilityKeyHandler {
-
     private AbilityKeyHandler() {
     }
 
@@ -25,9 +25,9 @@ public final class AbilityKeyHandler {
         if (mc.player == null || mc.level == null || mc.screen != null) {
             return;
         }
-
-        while (KeyboardClient.abilitymode.consumeClick()) {
+        if (ModConfig.COMMON.abilityAllow.get())
+            while (KeyboardClient.abilitymode.consumeClick()) {
             new PacketActivateAbility(mc.player);
-        }
+            }
     }
 }

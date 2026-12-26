@@ -10,13 +10,10 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityEntityEndSolidMatter extends BlockEntityMatterGenerator {
-
     static final ItemStack itemstack = new ItemStack(IUItem.matter.getStack(6));
 
     public BlockEntityEntityEndSolidMatter(BlockPos pos, BlockState state) {
         super(itemstack, "GenEnd_matter.name", BlockSolidMatterEntity.end_solidmatter, pos, state);
-
-
     }
 
     public MultiBlockEntity getTeBlock() {
@@ -26,5 +23,4 @@ public class BlockEntityEntityEndSolidMatter extends BlockEntityMatterGenerator 
     public BlockTileEntity getBlock() {
         return IUItem.solidmatter.getBlock(getTeBlock().getId());
     }
-
 }

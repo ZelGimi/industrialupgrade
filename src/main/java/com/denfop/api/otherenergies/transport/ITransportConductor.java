@@ -1,6 +1,5 @@
 package com.denfop.api.otherenergies.transport;
 
-
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.fluids.FluidStack;
@@ -8,8 +7,6 @@ import net.minecraftforge.fluids.FluidStack;
 import java.util.List;
 
 public interface ITransportConductor<T, E> extends ITransportAcceptor<T, E>, ITransportEmitter<T, E> {
-
-
     boolean isOutput();
 
     boolean isInput();
@@ -35,7 +32,4 @@ public interface ITransportConductor<T, E> extends ITransportAcceptor<T, E>, ITr
     void setMax(int value);
 
     int getMax(byte tick);
-
 }
-
-

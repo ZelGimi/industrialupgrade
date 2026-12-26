@@ -5,7 +5,6 @@ import com.denfop.containermenu.slot.SlotInvSlot;
 import net.minecraft.world.entity.player.Player;
 
 public class ContainerMenuPolymerizer extends ContainerMenuFullInv<BlockEntityPolymerizer> {
-
     public ContainerMenuPolymerizer(Player entityPlayer, BlockEntityPolymerizer tileEntity1) {
         super(entityPlayer, tileEntity1, 206);
 
@@ -18,8 +17,5 @@ public class ContainerMenuPolymerizer extends ContainerMenuFullInv<BlockEntityPo
                     i, 152, 21 + i * 18
             ));
         }
-
     }
-
-
 }

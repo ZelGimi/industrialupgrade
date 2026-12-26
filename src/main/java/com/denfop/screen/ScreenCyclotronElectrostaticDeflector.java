@@ -7,7 +7,6 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.resources.ResourceLocation;
 
 public class ScreenCyclotronElectrostaticDeflector<T extends ContainerMenuCyclotronElectrostaticDeflector> extends ScreenMain<ContainerMenuCyclotronElectrostaticDeflector> {
-
     public ScreenCyclotronElectrostaticDeflector(ContainerMenuCyclotronElectrostaticDeflector guiContainer) {
         super(guiContainer);
         this.componentList.clear();
@@ -19,12 +18,12 @@ public class ScreenCyclotronElectrostaticDeflector<T extends ContainerMenuCyclot
     }
 
     @Override
-    protected void drawGuiContainerBackgroundLayer(PoseStack poseStack, final float partialTicks, final int mouseX, final int mouseY) {
+    protected void drawGuiContainerBackgroundLayer(PoseStack poseStack, final float partialTicks, final int mouseX,
+            final int mouseY) {
         super.drawGuiContainerBackgroundLayer(poseStack, partialTicks, mouseX, mouseY);
 
         RenderSystem.setShaderColor(1, 1, 1, 1);
         this.bindTexture();
         this.drawTexturedModalRect(poseStack, this.guiLeft + 80, this.guiTop + 44, 237, 1, 18, 18);
     }
-
 }

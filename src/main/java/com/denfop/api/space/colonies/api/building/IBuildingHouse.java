@@ -5,7 +5,6 @@ import com.denfop.api.space.colonies.enums.EnumHouses;
 import com.denfop.api.space.colonies.enums.EnumHousesLevel;
 
 public interface IBuildingHouse extends IColonyBuilding {
-
     EnumHousesLevel getLevel();
 
     EnumHouses getHouses();
@@ -14,7 +13,6 @@ public interface IBuildingHouse extends IColonyBuilding {
 
     int getEnergy();
 
-
     int getFreeWorkers();
 
     int getMaxPeople();
@@ -22,7 +20,6 @@ public interface IBuildingHouse extends IColonyBuilding {
     void addPeople(int peoples);
 
     int getWorkers();
-
 
     void removeFreeWorkers(int workers);
 }

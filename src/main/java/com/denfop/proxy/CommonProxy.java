@@ -10,7 +10,6 @@ import com.denfop.blockentity.panels.entity.EnumSolarPanels;
 import com.denfop.blockentity.transport.tiles.BlockEntityMultiCable;
 import com.denfop.blocks.TileBlockCreator;
 import com.denfop.items.IProperties;
-import com.denfop.world.WorldBaseGen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
@@ -26,7 +25,6 @@ import java.util.Collections;
 import java.util.List;
 
 import static com.denfop.IUItem.panel_list;
-
 
 public class CommonProxy {
     public static void sendPlayerMessage(Player player, String text) {
@@ -45,14 +43,12 @@ public class CommonProxy {
         entity.removeEffect(potion);
     }
 
-
     public Level getWorld(ResourceKey<Level> dim) {
         MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
         return server != null && dim != null ? server.getLevel(dim) : null;
     }
 
     public void addProperties(IProperties properties) {
-
     }
 
     public List<IProperties> getPropertiesList() {
@@ -69,7 +65,6 @@ public class CommonProxy {
     }
 
     public void init() {
-        WorldBaseGen.initVein();
         List<Object> objectList = new ArrayList<>();
         objectList.add(EnumSolarPanels.QUARK_SOLAR_PANEL.genday * 4);
         objectList.add(EnumSolarPanels.QUARK_SOLAR_PANEL.gennight * 4);
@@ -77,19 +72,17 @@ public class CommonProxy {
         objectList.add(EnumSolarPanels.QUARK_SOLAR_PANEL.producing * 4);
         objectList.add(14);
         panel_list.put(new ItemStack(IUItem.blockadmin.getItem()).getDescriptionId(), objectList);
-
     }
 
     public void postInit() {
         BlockEntityMultiCable.list = null;
         BlockEntitySolarPanel.list = null;
 
-
+        SpaceInit.init();
     }
 
     public void preInit() {
         TileBlockCreator.instance.buildBlocks();
-        SpaceInit.init();
         UpgradeSystem.system.addModification();
     }
 }

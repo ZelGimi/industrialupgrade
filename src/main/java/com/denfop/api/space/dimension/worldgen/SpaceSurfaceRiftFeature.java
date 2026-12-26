@@ -9,7 +9,6 @@ import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 
 public class SpaceSurfaceRiftFeature extends Feature<SpaceFormationFeatureConfig> {
-
     public SpaceSurfaceRiftFeature(final Codec<SpaceFormationFeatureConfig> codec) {
         super(codec);
     }

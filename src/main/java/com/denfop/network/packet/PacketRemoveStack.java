@@ -1,7 +1,7 @@
 package com.denfop.network.packet;
 
-
 import com.denfop.IUCore;
+import com.denfop.blockentity.storage.BlockEntityCraftMonitor;
 import com.denfop.blockentity.storage.BlockEntityFluidMonitor;
 import com.denfop.blockentity.storage.BlockEntityMonitor;
 import com.denfop.blockentity.storage.BlockEntityPatternMonitor;
@@ -20,9 +20,7 @@ import java.io.IOException;
 import java.util.UUID;
 
 public class PacketRemoveStack implements IPacket {
-
     public PacketRemoveStack() {
-
     }
 
     public PacketRemoveStack(Player player, FluidStack stack, Level level, BlockPos pos) {
@@ -73,14 +71,24 @@ public class PacketRemoveStack implements IPacket {
                     controller.network.removeStack(stack);
                     entityPlayer.containerMenu.setCarried(stack);
                     new PackerUpdateClientRemoveStack(entityPlayer, stack);
-                } else if (entityPlayer.getLevel().getBlockEntity(pos) instanceof BlockEntityPatternMonitor controller && controller.network != null) {
+                } else if (entityPlayer.getLevel().getBlockEntity(pos) instanceof BlockEntityPatternMonitor controller
+                        && controller.network != null) {
                     ItemStack stack = (ItemStack) DecoderHandler.decode(customPacketBuffer);
                     int count = controller.network.canRemoveMonitor(stack);
                     stack.setCount(count);
                     controller.network.removeStack(stack);
                     entityPlayer.containerMenu.setCarried(stack);
                     new PackerUpdateClientRemoveStack(entityPlayer, stack);
-                } else if (entityPlayer.getLevel().getBlockEntity(pos) instanceof BlockEntityFluidMonitor controller && controller.network != null) {
+                } else if (entityPlayer.getLevel().getBlockEntity(pos) instanceof BlockEntityCraftMonitor controller
+                        && controller.network != null) {
+                    ItemStack stack = (ItemStack) DecoderHandler.decode(customPacketBuffer);
+                    int count = controller.network.canRemoveMonitor(stack);
+                    stack.setCount(count);
+                    controller.network.removeStack(stack);
+                    entityPlayer.containerMenu.setCarried(stack);
+                    new PackerUpdateClientRemoveStack(entityPlayer, stack);
+                } else if (entityPlayer.getLevel().getBlockEntity(pos) instanceof BlockEntityFluidMonitor controller
+                        && controller.network != null) {
                     FluidStack stack = (FluidStack) DecoderHandler.decode(customPacketBuffer);
                     int count = controller.network.canRemoveMonitor(stack);
                     stack.setAmount(count);
@@ -106,7 +114,6 @@ public class PacketRemoveStack implements IPacket {
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     @Override

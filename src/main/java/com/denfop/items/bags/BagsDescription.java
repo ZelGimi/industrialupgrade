@@ -1,13 +1,11 @@
 package com.denfop.items.bags;
 
-
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.ItemStack;
 
 import java.util.Objects;
 
 public class BagsDescription {
-
     private final ItemStack stack;
     int count;
 
@@ -55,5 +53,4 @@ public class BagsDescription {
     public int hashCode() {
         return Objects.hash(stack);
     }
-
 }

@@ -8,9 +8,7 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.resources.ResourceLocation;
 
-
 public class ScreenStorageExp<T extends ContainerMenuStorageExp> extends ScreenMain<ContainerMenuStorageExp> {
-
     public final ContainerMenuStorageExp container;
 
     public ScreenStorageExp(ContainerMenuStorageExp container1) {
@@ -18,16 +16,12 @@ public class ScreenStorageExp<T extends ContainerMenuStorageExp> extends ScreenM
         this.container = container1;
         this.addWidget(new ButtonWidget(this, 50, 61, 74, 16, container1.base, 0, Localization.translate("button.xpremove")));
         this.addWidget(new ButtonWidget(this, 50, 17, 74, 16, container1.base, 1, Localization.translate("button.xpadd")));
-
     }
-
 
     protected void drawForegroundLayer(PoseStack poseStack, int par1, int par2) {
         super.drawForegroundLayer(poseStack, par1, par2);
         this.font.draw(poseStack, "Lvl:" + this.container.base.expirencelevel, 100, 51 - 5, 4210752);
         this.font.draw(poseStack, "Lvl:" + this.container.base.expirencelevel1, 31, 51 - 5, 4210752);
-
-
     }
 
     protected void drawGuiContainerBackgroundLayer(PoseStack poseStack, float f, int x, int y) {
@@ -44,11 +38,11 @@ public class ScreenStorageExp<T extends ContainerMenuStorageExp> extends ScreenM
         drawTexturedModalRect(poseStack, xoffset + 7, yoffset + 22, 18,
                 34, 24, 55
         );
-        int chargeLevel = (int) (47.0F * Math.min(this.container.base.expirencelevel
+        int chargeLevel = (int)(47.0F * Math.min(this.container.base.expirencelevel
                 / 23926D, 1));
         int chargeLevel1 = 0;
         if (this.container.base.energy.getCapacity() > 2000000000) {
-            chargeLevel1 = (int) (47.0F * Math.min(this.container.base.expirencelevel1
+            chargeLevel1 = (int)(47.0F * Math.min(this.container.base.expirencelevel1
                     / 23926D, 1));
         }
         chargeLevel = Math.min(chargeLevel, 47);
@@ -66,12 +60,9 @@ public class ScreenStorageExp<T extends ContainerMenuStorageExp> extends ScreenM
                     85 - chargeLevel1, 12, chargeLevel1
             );
         }
-
     }
-
 
     public ResourceLocation getTexture() {
         return new ResourceLocation(Constants.TEXTURES, "textures/gui/guimachine.png");
     }
-
 }

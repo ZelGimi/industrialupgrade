@@ -5,7 +5,6 @@ import com.denfop.containermenu.slot.SlotInvSlot;
 import net.minecraft.world.entity.player.Player;
 
 public class ContainerMenuFluidAdapter extends ContainerMenuFullInv<BlockEntityFluidAdapter> {
-
     public ContainerMenuFluidAdapter(Player var1, BlockEntityFluidAdapter tileEntity1) {
         super(var1, tileEntity1, 206);
 
@@ -22,5 +21,4 @@ public class ContainerMenuFluidAdapter extends ContainerMenuFullInv<BlockEntityF
             ));
         }
     }
-
 }

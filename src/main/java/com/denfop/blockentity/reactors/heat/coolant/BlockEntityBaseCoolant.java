@@ -7,7 +7,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityBaseCoolant extends BlockEntityMultiBlockElement implements ICoolant {
-
     private final int levelBlock;
     private final int max;
     private int helium;
@@ -23,7 +22,6 @@ public class BlockEntityBaseCoolant extends BlockEntityMultiBlockElement impleme
         return levelBlock;
     }
 
-
     @Override
     public void addHeliumToRegenerate(final double col) {
         this.helium += col;
@@ -38,5 +36,4 @@ public class BlockEntityBaseCoolant extends BlockEntityMultiBlockElement impleme
     public double getHeliumToRegenerate() {
         return helium;
     }
-
 }

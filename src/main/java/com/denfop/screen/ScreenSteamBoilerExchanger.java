@@ -8,15 +8,14 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.resources.ResourceLocation;
 
 public class ScreenSteamBoilerExchanger<T extends ContainerMenuDefaultMultiElement> extends ScreenMain<ContainerMenuDefaultMultiElement> {
-
     public ScreenSteamBoilerExchanger(ContainerMenuDefaultMultiElement guiContainer) {
         super(guiContainer);
         this.componentList.clear();
-
     }
 
     @Override
-    protected void drawGuiContainerBackgroundLayer(PoseStack poseStack, final float partialTicks, final int mouseX, final int mouseY) {
+    protected void drawGuiContainerBackgroundLayer(PoseStack poseStack, final float partialTicks, final int mouseX,
+            final int mouseY) {
         super.drawGuiContainerBackgroundLayer(poseStack, partialTicks, mouseX, mouseY);
         RenderSystem.setShaderColor(1, 1, 1, 1);
         bindTexture();
@@ -29,5 +28,4 @@ public class ScreenSteamBoilerExchanger<T extends ContainerMenuDefaultMultiEleme
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guisteamboilerexchanger.png");
     }
-
 }

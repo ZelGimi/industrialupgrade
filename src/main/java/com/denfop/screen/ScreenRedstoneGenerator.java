@@ -14,7 +14,6 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
 public class ScreenRedstoneGenerator<T extends ContainerMenuRedstoneGenerator> extends ScreenMain<ContainerMenuRedstoneGenerator> {
-
     private static final ResourceLocation background;
 
     static {
@@ -29,13 +28,12 @@ public class ScreenRedstoneGenerator<T extends ContainerMenuRedstoneGenerator> e
         this.container = container1;
         this.name = Localization.translate(this.container.base.getName());
         this.addComponent(new ScreenWidget(this, 66, 36, EnumTypeComponent.FIRE,
-                new WidgetDefault<>(new ComponentProgress(this.container.base, 1, (short) 1) {
+                new WidgetDefault<>(new ComponentProgress(this.container.base, 1,(short) 1) {
                     @Override
                     public double getBar() {
                         return container.base.gaugeFuelScaled(12) / 12D;
-                    }
-
-                })
+            }
+        })
         ));
         this.addComponent(new ScreenWidget(this, 86, 36, EnumTypeComponent.ENERGY_WEIGHT_1,
                 new WidgetDefault<>(this.container.base.energy)
@@ -44,14 +42,10 @@ public class ScreenRedstoneGenerator<T extends ContainerMenuRedstoneGenerator> e
 
     protected void drawForegroundLayer(PoseStack poseStack, int par1, int par2) {
         super.drawForegroundLayer(poseStack, par1, par2);
-
-
     }
 
     @Override
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine.png");
     }
-
-
 }

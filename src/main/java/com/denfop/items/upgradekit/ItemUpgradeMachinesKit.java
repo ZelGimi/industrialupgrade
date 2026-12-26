@@ -86,7 +86,8 @@ public class ItemUpgradeMachinesKit<T extends Enum<T> & ISubEnum> extends ItemMa
             return InteractionResult.PASS;
         } else {
             boolean hooks = ForgeHooks.onRightClickBlock(player, hand, pos, new BlockHitResult(
-                    new Vec3(context.getClickLocation().x, context.getClickLocation().y, context.getClickLocation().z), context.getClickedFace(), pos, false)).isCanceled();
+                    new Vec3(context.getClickLocation().x, context.getClickLocation().y, context.getClickLocation().z),
+                    context.getClickedFace(), pos, false)).isCanceled();
             if (hooks) {
                 return InteractionResult.SUCCESS;
             }
@@ -146,5 +147,4 @@ public class ItemUpgradeMachinesKit<T extends Enum<T> & ISubEnum> extends ItemMa
             return this.ID;
         }
     }
-
 }

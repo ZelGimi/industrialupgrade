@@ -5,7 +5,6 @@ import com.denfop.blockentity.reactors.graphite.IExchangerItem;
 import com.denfop.inventory.Inventory;
 
 public interface IExchanger extends IMultiElement {
-
     Inventory getSlot();
 
     double getPower();

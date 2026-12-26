@@ -22,7 +22,6 @@ import javax.annotation.Nonnull;
 import java.util.Set;
 
 public enum BlockUniversalCableEntity implements MultiBlockEntity, MultiBlockItem {
-
     universal(BlockEntityGlassUniversalCable.class, 0),
     universal1(BlockEntityGlassUniversalCable1.class, 1),
     universal2(BlockEntityGlassUniversalCable2.class, 2),
@@ -36,7 +35,6 @@ public enum BlockUniversalCableEntity implements MultiBlockEntity, MultiBlockIte
     universal10(BlockEntityGlassUniversalCable10.class, 10),
 
     ;
-
 
     private static final String[] name = {
             "itemuniversalcable",
@@ -64,8 +62,6 @@ public enum BlockUniversalCableEntity implements MultiBlockEntity, MultiBlockIte
     BlockUniversalCableEntity(final Class<? extends BlockEntityBase> teClass, final int itemMeta) {
         this.teClass = teClass;
         this.itemMeta = itemMeta;
-
-
     }
 
     public int getIDBlock() {
@@ -78,14 +74,12 @@ public enum BlockUniversalCableEntity implements MultiBlockEntity, MultiBlockIte
 
     public void buildDummies() {
         final ModContainer mc = ModLoadingContext.get().getActiveContainer();
-        if (mc == null || !Constants.MOD_ID.equals(mc.getModId())) {
-            throw new IllegalAccessError("Don't mess with this please.");
-        }
+
         if (this.teClass != null) {
             try {
-                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO, defaultState);
+                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO,
+                        defaultState);
             } catch (Exception e) {
-
             }
         }
     }
@@ -115,7 +109,6 @@ public enum BlockUniversalCableEntity implements MultiBlockEntity, MultiBlockIte
         this.blockType = blockEntityType;
     }
 
-
     @Override
     public Material getMaterial() {
         return CABLE;
@@ -126,7 +119,6 @@ public enum BlockUniversalCableEntity implements MultiBlockEntity, MultiBlockIte
         return this.name();
     }
 
-
     @Override
     public String getMainPath() {
         return "wiring";
@@ -136,7 +128,6 @@ public enum BlockUniversalCableEntity implements MultiBlockEntity, MultiBlockIte
     public int getId() {
         return this.itemMeta;
     }
-
 
     @Override
     public boolean hasItem() {
@@ -186,11 +177,8 @@ public enum BlockUniversalCableEntity implements MultiBlockEntity, MultiBlockIte
         return this.dummyTe;
     }
 
-
     @Override
     public boolean hasUniqueRender(ItemStack var1) {
         return true;
     }
-
-
 }

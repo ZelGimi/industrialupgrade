@@ -9,8 +9,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityLightningRodAntennaMast extends BlockEntityMultiBlockElement implements IAntennaMast {
-
-
     public BlockEntityLightningRodAntennaMast(BlockPos pos, BlockState state) {
         super(BlockLightningRodEntity.lightning_rod_antenna_mast, pos, state);
     }
@@ -24,6 +22,4 @@ public class BlockEntityLightningRodAntennaMast extends BlockEntityMultiBlockEle
     public BlockTileEntity getBlock() {
         return IUItem.lightning_rod.getBlock(getTeBlock());
     }
-
-
 }

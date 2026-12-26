@@ -1,0 +1,86 @@
+{
+  "credit": "texnounits",
+  "textures": {
+    "0": "industrialupgrade:models/rolling",
+    "particle": "industrialupgrade:models/rolling"
+  },
+  "elements": [
+    {
+      "from": [
+        11.9,
+        13,
+        7
+      ],
+      "to": [
+        21.8,
+        14.9,
+        9
+      ],
+      "rotation": {
+        "angle": 0,
+        "axis": "y",
+        "origin": [
+          16,
+          0,
+          0
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            16,
+            11.9,
+            10.33333,
+            15.66667
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            2.43333,
+            10.33334,
+            0.76667,
+            15.66667
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            16,
+            12,
+            10.43333,
+            15.66667
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            2.43333,
+            10.23334,
+            0.66667,
+            15.66667
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            16,
+            11.9,
+            10.13333,
+            15.66667
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            16,
+            11.9,
+            10.13333,
+            15.66667
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

@@ -34,7 +34,6 @@ import net.minecraft.world.phys.Vec3;
 import java.util.*;
 
 public class SmallBee extends net.minecraft.world.entity.animal.Bee {
-
     private static final String TAG_CUSTOM_HIVE_POS = "IUCustomHivePos";
     private static final String TAG_LEGACY_HIVE_POS = "HivePos";
     private static final String TAG_HAS_CUSTOM_NECTAR = "HasCustomNectar";
@@ -258,7 +257,8 @@ public class SmallBee extends net.minecraft.world.entity.animal.Bee {
             return true;
         }
 
-        if (this.currentCropTarget != null && this.getLevel().hasChunkAt(this.currentCropTarget) && !this.isLoadedCropValid(this.currentCropTarget)) {
+        if (this.currentCropTarget != null && this.getLevel().hasChunkAt(this.currentCropTarget) && !this.isLoadedCropValid(this
+                .currentCropTarget)) {
             this.cropTargets.removeIf(pos -> pos.equals(this.currentCropTarget));
         }
 
@@ -750,7 +750,8 @@ public class SmallBee extends net.minecraft.world.entity.animal.Bee {
         this.lifeTicks = tag.getInt(TAG_LIFE_TICKS);
         this.stuckTicks = tag.getInt(TAG_STUCK_TICKS);
         this.repathCooldown = tag.getInt(TAG_REPATH_COOLDOWN);
-        this.recoveryTicks = tag.contains(TAG_RECOVERY_TICKS, Tag.TAG_INT) ? tag.getInt(TAG_RECOVERY_TICKS) : RECOVERY_GRACE_TICKS;
+        this.recoveryTicks = tag.contains(TAG_RECOVERY_TICKS, Tag.TAG_INT) ? tag.getInt(TAG_RECOVERY_TICKS)
+                : RECOVERY_GRACE_TICKS;
         this.needsRecovery = tag.contains(TAG_NEEDS_RECOVERY, Tag.TAG_BYTE)
                 ? tag.getBoolean(TAG_NEEDS_RECOVERY)
                 : true;
@@ -778,7 +779,6 @@ public class SmallBee extends net.minecraft.world.entity.animal.Bee {
 }
 
 class ReturnToHiveGoal extends Goal {
-
     private final SmallBee bee;
 
     public ReturnToHiveGoal(SmallBee bee) {
@@ -834,7 +834,6 @@ class ReturnToHiveGoal extends Goal {
 }
 
 class CollectCustomNectarGoal extends Goal {
-
     private final SmallBee bee;
 
     public CollectCustomNectarGoal(SmallBee bee) {

@@ -1,21 +1,18 @@
 package com.denfop.screen;
 
 import com.denfop.Constants;
-import com.denfop.IUItem;
 import com.denfop.api.vein.common.Type;
 import com.denfop.api.widget.*;
 import com.denfop.containermenu.ContainerMenuOilPump;
 import com.denfop.utils.Localization;
+import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
 public class ScreenOilPump<T extends ContainerMenuOilPump> extends ScreenMain<ContainerMenuOilPump> {
-
     public final ContainerMenuOilPump container;
-
 
     public ScreenOilPump(ContainerMenuOilPump container1) {
         super(container1);
@@ -25,40 +22,42 @@ public class ScreenOilPump<T extends ContainerMenuOilPump> extends ScreenMain<Co
                 new WidgetDefault<>(new EmptyWidget())
         ));
         this.componentList.add(new ScreenWidget(this, 43, 39, EnumTypeComponent.OIL,
-                new WidgetDefault(new EmptyWidget()) {
+                new WidgetDefault<>(new EmptyWidget()) {
+                    @Override
+                    public void drawBackground(PoseStack graphics, int guiX, int guiY, ScreenWidget widget) {
+                        if (!hasOilField())
+                    return;
+                        EnumTypeComponent type = widget.getType();
+                        double ratio = Math.max(0.0D, Math.min(1.0D,
+                                container.base.count / (double) container.base.maxcount));
+                        int filled = (int) Math.ceil(ratio * type.getHeight());
+                        if (filled <= 0)
+                    return;
+                        widget.getGui().drawTexturedModalRect(graphics,
+                                guiX + widget.getX() + type.getEndX(),
+                                guiY + widget.getY() + type.getEndY() + type.getHeight() - filled,
+                                type.getX1(), type.getY1() + type.getHeight() - filled,
+                                type.getWeight(), filled);
+            }
+
                     @Override
                     public String getText(final ScreenWidget screenWidget) {
-                        if (container.base.find && container.base.count > 0 && container.base.maxcount > 0 && container.base.type == Type.OIL.ordinal()) {
-
-
-                            int col = container.base.vein.getCol();
-                            int colmax = container.base.vein.getMaxCol();
-                            boolean isOil = container.base.vein.getType() == Type.OIL;
-                            int variety = container.base.vein.getMeta() / 3;
-                            int type = container.base.vein.getMeta() % 3;
-                            String varietyString = variety == 0 ? "iu.sweet_oil" : "iu.sour_oil";
-                            String typeString = type == 0 ? "iu.light_oil" : type == 1 ? "iu.medium_oil" : "iu.heavy_oil";
-                            String name_vein = Localization.translate(varietyString) + " " + Localization.translate(
-                                    typeString) + " " + Localization.translate(new ItemStack(IUItem.oilblock.getItem()).getDescriptionId());
-                            return
-                                    name_vein + " " + col + (isOil ? "mB" : "") + "/" + colmax + (
-                                            isOil
-                                                    ?
-                                                    "mB"
-                                                    : "");
-
-                        } else {
-                            return Localization.translate("iu.notfindoil");
-
-                        }
-                    }
-                }
+                        if (!hasOilField())
+                    return Localization.translate("iu.notfindoil");
+                        return Localization.oilName(container.base.vein.getMeta()) + " "
+                                + Math.max(0, container.base.count) + " mB / "
+                                + container.base.maxcount + " mB";
+            }
+        }
         ));
     }
 
+    private boolean hasOilField() {
+        return container.base.vein != null && container.base.find
+                && container.base.maxcount > 0 && container.base.type == Type.OIL.ordinal();
+    }
 
     public ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine.png");
     }
-
 }

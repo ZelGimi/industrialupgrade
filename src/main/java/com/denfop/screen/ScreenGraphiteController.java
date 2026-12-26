@@ -25,7 +25,6 @@ import java.util.Iterator;
 import java.util.List;
 
 public class ScreenGraphiteController<T extends ContainerMenuGraphiteReactor> extends ScreenMain<ContainerMenuGraphiteReactor> {
-
     private boolean visible;
     private boolean visible1;
     private boolean visible2;
@@ -40,31 +39,32 @@ public class ScreenGraphiteController<T extends ContainerMenuGraphiteReactor> ex
                 new WidgetDefault<>(new ComponentButton(this.container.base, 0, "") {
                     @Override
                     public String getText() {
-                        return ((BlockEntityMainController) this.getEntityBlock()).work ? Localization.translate("turn_off") :
+                        return ((BlockEntityMainController) this.getEntityBlock()).work ? Localization.translate("turn_off")
+                        :
                                 Localization.translate("turn_on");
-                    }
+            }
 
                     @Override
                     public boolean active() {
                         return !((BlockEntityMainController) this.getEntityBlock()).work;
-                    }
-                })
+            }
+        })
         ));
         this.addComponent(new ScreenWidget(this, 172, 109, 182 - 163, 60 - 41,
                 new WidgetDefault<>(new ComponentButton(this.container.base, -1) {
                     @Override
                     public String getText() {
                         return Localization.translate("iu.reactor_heat");
-                    }
-                })
+            }
+        })
         ));
         this.addComponent(new ScreenWidget(this, 20, 109, 182 - 163, 60 - 41,
                 new WidgetDefault<>(new ComponentButton(this.container.base, -2) {
                     @Override
                     public String getText() {
                         return Localization.translate("iu.reactor_stable");
-                    }
-                })
+            }
+        })
         ));
     }
 
@@ -86,7 +86,6 @@ public class ScreenGraphiteController<T extends ContainerMenuGraphiteReactor> ex
             this.drawTooltip(mouseX - 160, mouseY + 10, text);
         }
     }
-
 
     public void renderSlot(PoseStack p_97800_, Slot p_97801_) {
         if (this.container.base.heat_sensor || this.container.base.stable_sensor) {
@@ -134,11 +133,13 @@ public class ScreenGraphiteController<T extends ContainerMenuGraphiteReactor> ex
                                 if (slot instanceof SlotInvSlot) {
                                     SlotInvSlot slotInvSlot = (SlotInvSlot) slot;
                                     if (slotInvSlot.inventory == this.container.base.reactorsElements) {
-                                        if (slotInvSlot.index == component.getY() * this.container.base.getWidth() + component.getX()) {
+                                        if (slotInvSlot.index == component.getY() * this.container.base.getWidth()
+                                                + component.getX()) {
                                             if (this.container.base.heat_sensor) {
                                                 PoseStack pose = poseStack;
                                                 pose.pushPose();
-                                                pose.translate(slotInvSlot.x + 22 / 2 - getStringWidth(String.valueOf((int) component.getHeat())) / 2, slotInvSlot.y + 5, 0);
+                                                pose.translate(slotInvSlot.x + 22 / 2 - getStringWidth(String.valueOf((int) component
+                                                        .getHeat())) / 2, slotInvSlot.y + 5, 0);
                                                 pose.scale(0.75f, 0.75f, 1f);
                                                 drawString(poseStack,
                                                         String.valueOf((int) component.getHeat()),
@@ -155,7 +156,9 @@ public class ScreenGraphiteController<T extends ContainerMenuGraphiteReactor> ex
                                                     .getType() != EnumTypeComponent.ROD) {
                                                 PoseStack pose = poseStack;
                                                 pose.pushPose();
-                                                pose.translate(slotInvSlot.x + 22 / 2 - getStringWidth(String.valueOf(-1 * component.getDamage())) / 2, slotInvSlot.y + 5, 0);
+                                                pose.translate(slotInvSlot.x + 22 / 2 - getStringWidth(String.valueOf(
+                                                        -1 * component.getDamage())) / 2, slotInvSlot.y + 5,
+                                                        0);
                                                 pose.scale(0.75f, 0.75f, 1f);
                                                 drawString(poseStack,
                                                         String.valueOf(-1 * component.getDamage()),
@@ -166,7 +169,6 @@ public class ScreenGraphiteController<T extends ContainerMenuGraphiteReactor> ex
                                                         )
                                                 );
                                                 pose.popPose();
-
                                             }
                                         }
                                     }
@@ -186,18 +188,22 @@ public class ScreenGraphiteController<T extends ContainerMenuGraphiteReactor> ex
         if (this.container.base.security == EnumTypeSecurity.UNSTABLE) {
             time = this.container.base.yellow_timer.getDisplay();
         }
-        new AdvancedTooltipWidget(this, 94, 138, 122, 159).withTooltip(Localization.translate("iu.reactor_info.radiation") + ": " + ModUtils.getString(this.container.base
+        new AdvancedTooltipWidget(this, 94, 138, 122, 159).withTooltip(Localization.translate("iu.reactor_info.radiation")
+                + ": " + ModUtils.getString(this.container.base
                 .getRad()
                 .getEnergy()) +
-                "/" + ModUtils.getString(this.container.base.getRad().getCapacity()) + " ☢" + "\n" + Localization.translate(IUPotion.radiation.getDescriptionId()) + ": " + ModUtils.getString(
+                "/" + ModUtils.getString(this.container.base.getRad().getCapacity()) + " ☢" + "\n" + Localization.translate(IUPotion
+                .radiation.getDescriptionId()) + ": " + ModUtils.getString(
                 this.container.base
                         .getReactor()
-                        .getRadGeneration()) + " ☢/t \n" + ((this.container.base.getLevelReactor() < this.container.base.getMaxLevelReactor())
+                        .getRadGeneration()) + " ☢/t \n" + ((this.container.base.getLevelReactor() < this.container.base
+                .getMaxLevelReactor())
                 ?
                 Localization.translate("reactor.canupgrade")
                 : Localization.translate("reactor.notcanupgrade")) + "\n" + Localization.translate(
                 "gui.SuperSolarPanel.generating") + ": " + ModUtils.getString(
-                this.container.base.output) + " EF/t" + (!time.isEmpty() ? ("\n" + time) : time)).drawForeground(poseStack, par1, par2);
+                this.container.base.output) + " EF/t" + (!time.isEmpty() ? ("\n" + time) : time)).drawForeground(poseStack,
+                par1, par2);
         String name = this.container.base.security.name().toLowerCase().equals("") ? "none" :
                 this.container.base.security.name().toLowerCase();
         new AdvancedTooltipWidget(this, 200, 88, 217, 105)
@@ -207,12 +213,14 @@ public class ScreenGraphiteController<T extends ContainerMenuGraphiteReactor> ex
                         par2
                 );
 
-        new AdvancedTooltipWidget(this, 127, 134, 156, 162).withTooltip(Localization.translate("waterreactor.security." + name)).drawForeground(
+        new AdvancedTooltipWidget(this, 127, 134, 156, 162).withTooltip(Localization.translate("waterreactor.security."
+                + name)).drawForeground(
                 poseStack, par1,
                 par2
         );
         new AdvancedTooltipWidget(this, 47, 106, 169, 129)
-                .withTooltip(Localization.translate("iu.reactor_info.heat") + ": " + ModUtils.getString(this.container.base.getHeat()) +
+                .withTooltip(Localization.translate("iu.reactor_info.heat") + ": " + ModUtils.getString(this.container.base
+                .getHeat()) +
                         "/" + ModUtils.getString(this.container.base.getMaxHeat()) + "°C" + "\n" + Localization.translate(
                         "iu.reactor_info.stable_heat") + ": " + this.container.base.getStableMaxHeat() + "°C")
                 .drawForeground(
@@ -221,7 +229,8 @@ public class ScreenGraphiteController<T extends ContainerMenuGraphiteReactor> ex
                 );
         if (this.container.base.typeWork == EnumTypeWork.LEVEL_INCREASE) {
             new AdvancedTooltipWidget(this, 201, 10, 215, 85)
-                    .withTooltip(Localization.translate("iu.reactor_info.energy") + ": " + ModUtils.getString(this.container.base.energy.getEnergy()) +
+                    .withTooltip(Localization.translate("iu.reactor_info.energy") + ": " + ModUtils.getString(this.container
+                    .base.energy.getEnergy()) +
                             "/" + ModUtils.getString(this.container.base.energy.getCapacity()))
                     .drawForeground(poseStack, par1, par2);
         } else {
@@ -231,9 +240,9 @@ public class ScreenGraphiteController<T extends ContainerMenuGraphiteReactor> ex
         }
     }
 
-
     @Override
-    protected void drawBackgroundAndTitle(PoseStack poseStack, final float partialTicks, final int mouseX, final int mouseY) {
+    protected void drawBackgroundAndTitle(PoseStack poseStack, final float partialTicks, final int mouseX,
+            final int mouseY) {
         this.bindTexture();
         drawTexturedModalRect(poseStack, this.guiLeft, this.guiTop, 0, 0, this.imageWidth, this.imageHeight);
         if (this.visible) {
@@ -305,9 +314,8 @@ public class ScreenGraphiteController<T extends ContainerMenuGraphiteReactor> ex
         if (this.container.base.typeWork == EnumTypeWork.LEVEL_INCREASE) {
             double bar = this.container.base.energy.getFillRatio();
             bar = Math.min(1, bar);
-            drawTexturedModalRect(poseStack, this.guiLeft + 204, (int) (this.guiTop + 84 - (bar * 70))
-                    , 228, (int) (72 - (bar * 70)), 9, (int) (bar * 70));
-
+            drawTexturedModalRect(poseStack, this.guiLeft + 204,(int)(this.guiTop + 84 - (bar * 70))
+                    , 228,(int)(72 - (bar * 70)), 9,(int)(bar * 70));
         }
         switch (this.container.base.security) {
             case NONE:
@@ -327,8 +335,7 @@ public class ScreenGraphiteController<T extends ContainerMenuGraphiteReactor> ex
         double bar = this.container.base.heat / this.container.base.getMaxHeat();
         bar = Math.min(bar, 1);
         drawTexturedModalRect(poseStack, this.guiLeft + 47, this.guiTop + 110
-                , 6, 165, (int) (bar * 118), 16);
-
+                , 6, 165,(int)(bar * 118), 16);
     }
 
     @Override
@@ -342,9 +349,7 @@ public class ScreenGraphiteController<T extends ContainerMenuGraphiteReactor> ex
                 return new ResourceLocation(Constants.MOD_ID, "textures/gui/guigraphite2.png");
             case 4:
                 return new ResourceLocation(Constants.MOD_ID, "textures/gui/guigraphite3.png");
-
         }
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guigraphite4.png");
     }
-
 }

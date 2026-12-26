@@ -4,7 +4,6 @@ import net.minecraft.client.resources.language.I18n;
 import net.minecraft.network.chat.Component;
 
 public final class IntroLocalization {
-
     private static final String INTRO_PREFIX = "intro.";
 
     private IntroLocalization() {

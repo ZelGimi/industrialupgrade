@@ -1,5 +1,6 @@
 package com.denfop.ability;
 
+import com.denfop.config.ModConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -8,7 +9,6 @@ import net.minecraft.world.item.ItemStack;
 import java.util.List;
 
 public final class PickaxeVeinAbility implements IPlayerAbility {
-
     private static final int MAX_BLOCKS = 120;
     private static final int MAX_HORIZONTAL_RADIUS = 12;
     private static final int MAX_VERTICAL_RADIUS = 12;
@@ -29,6 +29,8 @@ public final class PickaxeVeinAbility implements IPlayerAbility {
             final ItemStack stack,
             final BlockPos origin
     ) {
+        if (!ModConfig.COMMON.abilityPickaxeAllow.get())
+            return AbilityActivationResult.fail(Component.translatable("iu.ability.vein.not_found"));
         final List<BlockPos> targets = AbilityVeinSearch.collectVein(
                 player,
                 stack,

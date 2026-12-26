@@ -40,23 +40,25 @@ import java.util.Locale;
 public class BlockNuclearBomb<T extends Enum<T> & ISubEnum> extends BlockCore<T> {
     public static final BooleanProperty UNSTABLE = BlockStateProperties.UNSTABLE;
 
-
     public BlockNuclearBomb(T[] elements, T element, DataBlock<T, ? extends BlockCore<T>, ? extends ItemBlockCore<T>> dataBlock) {
-        super(BlockBehaviour.Properties.of(Material.EXPLOSIVE).instabreak().sound(SoundType.GRASS), elements, element, dataBlock);
+        super(BlockBehaviour.Properties.of(Material.EXPLOSIVE).instabreak().sound(SoundType.GRASS), elements,
+                element, dataBlock);
         this.registerDefaultState(this.defaultBlockState().setValue(UNSTABLE, Boolean.valueOf(false)));
     }
 
     @Deprecated
     public static void explode(Level p_57434_, BlockPos p_57435_) {
-        explode(p_57434_, p_57435_, (LivingEntity) null);
+        explode(p_57434_, p_57435_,(LivingEntity) null);
     }
 
     @Deprecated
     private static void explode(Level p_57437_, BlockPos p_57438_, @Nullable LivingEntity p_57439_) {
         if (!p_57437_.isClientSide) {
-            EntityNuclearBombPrimed primedtnt = new EntityNuclearBombPrimed(p_57437_, (double) p_57438_.getX() + 0.5D, (double) p_57438_.getY(), (double) p_57438_.getZ() + 0.5D, p_57439_);
+            EntityNuclearBombPrimed primedtnt = new EntityNuclearBombPrimed(p_57437_,(double) p_57438_.getX()
+                    + 0.5D,(double) p_57438_.getY(),(double) p_57438_.getZ() + 0.5D, p_57439_);
             p_57437_.addFreshEntity(primedtnt);
-            p_57437_.playSound((Player) null, primedtnt.getX(), primedtnt.getY(), primedtnt.getZ(), SoundEvents.TNT_PRIMED, SoundSource.BLOCKS, 1.0F, 1.0F);
+            p_57437_.playSound((Player) null, primedtnt.getX(), primedtnt.getY(), primedtnt.getZ(), SoundEvents.TNT_PRIMED,
+                    SoundSource.BLOCKS, 1.0F, 1.0F);
             p_57437_.gameEvent(p_57439_, GameEvent.PRIME_FUSE, p_57438_);
         }
     }
@@ -66,7 +68,8 @@ public class BlockNuclearBomb<T extends Enum<T> & ISubEnum> extends BlockCore<T>
         return getElement().getId();
     }
 
-    public void onCaughtFire(BlockState state, Level world, BlockPos pos, @Nullable net.minecraft.core.Direction face, @Nullable LivingEntity igniter) {
+    public void onCaughtFire(BlockState state, Level world, BlockPos pos, @Nullable net.minecraft.core.Direction face,
+            @Nullable LivingEntity igniter) {
         explode(world, pos, igniter);
     }
 
@@ -76,16 +79,15 @@ public class BlockNuclearBomb<T extends Enum<T> & ISubEnum> extends BlockCore<T>
                 onCaughtFire(p_57466_, p_57467_, p_57468_, null, null);
                 p_57467_.removeBlock(p_57468_, false);
             }
-
         }
     }
 
-    public void neighborChanged(BlockState p_57457_, Level p_57458_, BlockPos p_57459_, Block p_57460_, BlockPos p_57461_, boolean p_57462_) {
+    public void neighborChanged(BlockState p_57457_, Level p_57458_, BlockPos p_57459_, Block p_57460_, BlockPos p_57461_,
+            boolean p_57462_) {
         if (p_57458_.hasNeighborSignal(p_57459_)) {
             onCaughtFire(p_57457_, p_57458_, p_57459_, null, null);
             p_57458_.removeBlock(p_57459_, false);
         }
-
     }
 
     public void playerWillDestroy(Level p_57445_, BlockPos p_57446_, BlockState p_57447_, Player p_57448_) {
@@ -98,14 +100,16 @@ public class BlockNuclearBomb<T extends Enum<T> & ISubEnum> extends BlockCore<T>
 
     public void wasExploded(Level p_57441_, BlockPos p_57442_, Explosion p_57443_) {
         if (!p_57441_.isClientSide) {
-            PrimedTnt primedtnt = new PrimedTnt(p_57441_, (double) p_57442_.getX() + 0.5D, (double) p_57442_.getY(), (double) p_57442_.getZ() + 0.5D, p_57443_.getSourceMob());
+            PrimedTnt primedtnt = new PrimedTnt(p_57441_,(double) p_57442_.getX() + 0.5D,(double) p_57442_.getY(),
+                    (double) p_57442_.getZ() + 0.5D, p_57443_.getSourceMob());
             int i = primedtnt.getFuse();
-            primedtnt.setFuse((short) (p_57441_.random.nextInt(i / 4) + i / 8));
+            primedtnt.setFuse((short)(p_57441_.random.nextInt(i / 4) + i / 8));
             p_57441_.addFreshEntity(primedtnt);
         }
     }
 
-    public InteractionResult use(BlockState p_57450_, Level p_57451_, BlockPos p_57452_, Player p_57453_, InteractionHand p_57454_, BlockHitResult p_57455_) {
+    public InteractionResult use(BlockState p_57450_, Level p_57451_, BlockPos p_57452_, Player p_57453_, InteractionHand p_57454_,
+            BlockHitResult p_57455_) {
         ItemStack itemstack = p_57453_.getItemInHand(p_57454_);
         if (!itemstack.is(Items.FLINT_AND_STEEL) && !itemstack.is(Items.FIRE_CHARGE)) {
             return super.use(p_57450_, p_57451_, p_57452_, p_57453_, p_57454_, p_57455_);
@@ -115,7 +119,7 @@ public class BlockNuclearBomb<T extends Enum<T> & ISubEnum> extends BlockCore<T>
             Item item = itemstack.getItem();
             if (!p_57453_.isCreative()) {
                 if (itemstack.is(Items.FLINT_AND_STEEL)) {
-                    itemstack.hurtAndBreak(1, p_57453_, (p_57425_) -> {
+                    itemstack.hurtAndBreak(1, p_57453_,(p_57425_) -> {
                         p_57425_.broadcastBreakEvent(p_57454_);
                     });
                 } else {
@@ -133,11 +137,11 @@ public class BlockNuclearBomb<T extends Enum<T> & ISubEnum> extends BlockCore<T>
             BlockPos blockpos = p_57431_.getBlockPos();
             Entity entity = p_57432_.getOwner();
             if (p_57432_.isOnFire() && p_57432_.mayInteract(p_57429_, blockpos)) {
-                onCaughtFire(p_57430_, p_57429_, blockpos, null, entity instanceof LivingEntity ? (LivingEntity) entity : null);
+                onCaughtFire(p_57430_, p_57429_, blockpos, null, entity instanceof LivingEntity ? (LivingEntity) entity
+                        : null);
                 p_57429_.removeBlock(blockpos, false);
             }
         }
-
     }
 
     public boolean dropFromExplosion(Explosion p_57427_) {
@@ -149,15 +153,15 @@ public class BlockNuclearBomb<T extends Enum<T> & ISubEnum> extends BlockCore<T>
     }
 
     @Override
-    public <T extends Enum<T> & ISubEnum> BlockState getStateForPlacement(T element, BlockPlaceContext context) {
+    public<T extends Enum<T> & ISubEnum> BlockState getStateForPlacement(T element, BlockPlaceContext context) {
         return this.defaultBlockState();
     }
 
     @Override
-    public <T extends Enum<T> & ISubEnum> void fillItemCategory(CreativeModeTab p40569, NonNullList<ItemStack> p40570, T element) {
+    public<T extends Enum<T> & ISubEnum> void fillItemCategory(CreativeModeTab p40569, NonNullList<ItemStack> p40570,
+            T element) {
         p40570.add(new ItemStack(this.stateDefinition.any().getBlock()));
     }
-
 
     public enum Type implements ISubEnum {
         nuclear_bomb(0),
@@ -184,7 +188,6 @@ public class BlockNuclearBomb<T extends Enum<T> & ISubEnum> extends BlockCore<T>
             return this.metadata;
         }
 
-
         @Override
         public String getOtherPart() {
             return "explode=";
@@ -203,7 +206,5 @@ public class BlockNuclearBomb<T extends Enum<T> & ISubEnum> extends BlockCore<T>
         public int getLight() {
             return 0;
         }
-
-
     }
 }

@@ -1,0 +1,29 @@
+{
+  "type": "industrialupgrade:upgradeblock",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:armour/imp_lappack",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:upgrademodules/upgrademodule43",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:armour/imp_lappack",
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "mode_module": "lappack_energy"
+  }
+}

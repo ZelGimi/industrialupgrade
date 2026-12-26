@@ -11,7 +11,6 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.resources.ResourceLocation;
 
 public class ScreenElectricSqueezer<T extends ContainerMenuElectricSqueezer> extends ScreenMain<ContainerMenuElectricSqueezer> {
-
     public final ContainerMenuElectricSqueezer container;
 
     public ScreenElectricSqueezer(ContainerMenuElectricSqueezer container1) {
@@ -35,11 +34,10 @@ public class ScreenElectricSqueezer<T extends ContainerMenuElectricSqueezer> ext
                     @Override
                     public double getBar() {
                         return container.base.getProgress();
-                    }
-                })
+            }
+        })
         ));
     }
-
 
     protected void drawBackgroundAndTitle(PoseStack poseStack, float partialTicks, int mouseX, int mouseY) {
         this.bindTexture();
@@ -54,7 +52,7 @@ public class ScreenElectricSqueezer<T extends ContainerMenuElectricSqueezer> ext
         }
         bindTexture(getTexture());
 
-        int progress = (int) (32 * this.container.base.getProgress());
+        int progress = (int)(32 * this.container.base.getProgress());
         int xoffset = guiLeft;
         int yoffset = guiTop;
 
@@ -63,12 +61,9 @@ public class ScreenElectricSqueezer<T extends ContainerMenuElectricSqueezer> ext
         }
         String name = Localization.translate(this.container.base.getName());
         this.drawXCenteredString(poseStack, this.imageWidth / 2 + 15, 5, name, 4210752, false);
-
     }
-
 
     public ResourceLocation getTexture() {
         return new ResourceLocation(Constants.TEXTURES, "textures/gui/guimachine.png");
     }
-
 }

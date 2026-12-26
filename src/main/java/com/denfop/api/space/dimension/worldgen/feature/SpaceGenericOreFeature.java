@@ -27,8 +27,6 @@ import java.util.Set;
 import java.util.function.Function;
 
 public class SpaceGenericOreFeature extends Feature<SpaceOreFeatureConfig> {
-
-
     private static final float COUNT_SCALE = 0.45F;
     private static final float SIZE_SCALE = 0.72F;
     private static final float CHANCE_SCALE = 0.75F;
@@ -77,7 +75,6 @@ public class SpaceGenericOreFeature extends Feature<SpaceOreFeatureConfig> {
         final Set<Block> replaceable = resolveReplaceable(config.replaceableBlockIds());
         final BlockState oreState = oreBlock.defaultBlockState();
 
-
         return placeCaveWall(level, origin, random, oreState, replaceable, config);
     }
 
@@ -115,7 +112,7 @@ public class SpaceGenericOreFeature extends Feature<SpaceOreFeatureConfig> {
     ) {
         final float angle = random.nextFloat() * (float) Math.PI;
 
-        final float reach = Math.max(1.1F, (config.pathLength() / 8.0F) * SIZE_SCALE);
+        final float reach = Math.max(1.1F,(config.pathLength() / 8.0F) * SIZE_SCALE);
         final int padding = Mth.ceil(((reach * 2.0F + 1.0F) / 2.0F));
 
         final double minX = origin.getX() + Math.sin(angle) * reach;
@@ -505,7 +502,8 @@ public class SpaceGenericOreFeature extends Feature<SpaceOreFeatureConfig> {
 
                 for (Direction direction : Direction.values()) {
                     final BlockPos attached = cursor.relative(direction);
-                    if (tryPlaceOreOnWall(level, bulkSectionAccess, attached, cursor, ore, replaceable, random, config)) {
+                    if (tryPlaceOreOnWall(level, bulkSectionAccess, attached, cursor, ore, replaceable, random,
+                            config)) {
                         placed++;
                     }
                 }

@@ -13,8 +13,6 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Consumer;
 
 public class Recipes {
-
-
     public static IInputHandler inputFactory;
     public static com.denfop.recipe.CraftingManager recipe;
     public static IRecipes recipes;
@@ -22,7 +20,6 @@ public class Recipes {
     private static int recipeID = 0;
 
     public static void registerWithSorter() {
-
     }
 
     public static void registerRecipe(Consumer<FinishedRecipe> consumer, RecipeBuilder recipe) {

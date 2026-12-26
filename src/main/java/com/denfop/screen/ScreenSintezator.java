@@ -10,7 +10,6 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.resources.ResourceLocation;
 
 public class ScreenSintezator<T extends ContainerMenuSinSolarPanel> extends ScreenIndustrialUpgrade<ContainerMenuSinSolarPanel> {
-
     private static ResourceLocation tex;
 
     static {
@@ -44,9 +43,10 @@ public class ScreenSintezator<T extends ContainerMenuSinSolarPanel> extends Scre
         String tooltip2 = generatingString + generation + " " + energyPerTickString;
         tooltip = storageString + maxstorage_2 + "/" + maxstorage_1;
 
-        new AdvancedTooltipWidget(this, 13, 17, 49, 32).withTooltip(tooltip).drawForeground(poseStack, par1, par2);
-        new AdvancedTooltipWidget(this, 26, 42, 35, 51).withTooltip(tooltip2).drawForeground(poseStack, par1, par2);
-
+        new AdvancedTooltipWidget(this, 13, 17, 49, 32).withTooltip(tooltip).drawForeground(poseStack, par1,
+                par2);
+        new AdvancedTooltipWidget(this, 26, 42, 35, 51).withTooltip(tooltip2).drawForeground(poseStack, par1,
+                par2);
     }
 
     @Override
@@ -55,7 +55,6 @@ public class ScreenSintezator<T extends ContainerMenuSinSolarPanel> extends Scre
     }
 
     protected void renderBg(PoseStack poseStack, final float f, final int i, final int j) {
-
         RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, 1.0f);
         bindTexture(ScreenSintezator.tex);
         final int h = guiLeft;
@@ -66,9 +65,8 @@ public class ScreenSintezator<T extends ContainerMenuSinSolarPanel> extends Scre
                 || this.container.tileentity.storage <= this.container.tileentity.maxStorage) {
             final double l = this.container.tileentity.gaugeEnergyScaled(37);
 
-            this.drawTexturedModalRect(poseStack, h + 13, k + 17, 177, 3, (int) (l), 16);
+            this.drawTexturedModalRect(poseStack, h + 13, k + 17, 177, 3,(int)(l), 16);
         }
-
 
         if (!this.container.tileentity.rain) {
             if (this.container.tileentity.sunIsUp) {
@@ -84,5 +82,4 @@ public class ScreenSintezator<T extends ContainerMenuSinSolarPanel> extends Scre
             }
         }
     }
-
 }

@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism.dual.heat;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.Recipes;
@@ -38,14 +37,14 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
 public class BlockEntityAlloySmelter extends BlockEntityDoubleElectricMachine implements IHasRecipe {
-
-
     public final Inventory input_slot;
     private final SoilPollutionComponent pollutionSoil;
     private final AirPollutionComponent pollutionAir;
 
     public BlockEntityAlloySmelter(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismInt("alloy_smelter_energy_per_tick", 1), ModConfig.mechanismInt("alloy_smelter_operation_length", 300), 1, EnumDoubleElectricMachine.ALLOY_SMELTER, BlockBaseMachineEntity.alloy_smelter, pos, state);
+        super(ModConfig.mechanismInt("alloy_smelter_energy_per_tick", 1), ModConfig.mechanismInt("alloy_smelter_operation_length",
+                300), 1, EnumDoubleElectricMachine.ALLOY_SMELTER, BlockBaseMachineEntity.alloy_smelter, pos,
+                state);
         Recipes.recipes.addInitRecipes(this);
         this.input_slot = new Inventory(this, Inventory.TypeItemSlot.INPUT, 1) {
             @Override
@@ -69,27 +68,29 @@ public class BlockEntityAlloySmelter extends BlockEntityDoubleElectricMachine im
                 return EnumTypeSlot.RECIPE_SCHEDULE;
             }
         };
-        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("alloy_smelter_soil_pollution_amount", 0.1D)));
-        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("alloy_smelter_air_pollution_amount", 0.2D)));
+        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("alloy_smelter_soil_pollution_amount",
+                0.1D)));
+        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("alloy_smelter_air_pollution_amount",
+                0.2D)));
     }
 
     public static void addAlloysmelter(IInputItemStack container, IInputItemStack fill, ItemStack output, int temperature) {
         final CompoundTag nbt = ModUtils.nbt();
-        nbt.putShort("temperature", (short) temperature);
+        nbt.putShort("temperature",(short) temperature);
         Recipes.recipes.addRecipe("alloysmelter", new BaseMachineRecipe(
                 new Input(container, fill),
                 new RecipeOutput(nbt, output)
         ));
     }
-
-    @Override
-    public void updateEntityServer() {
-        super.updateEntityServer();
-        if (this.getActive() && this.level.getGameTime() % 5 == 0) {
-            ParticleUtils.spawnAlloySmelterParticles(level, pos, level.random);
-        }
+    public static void addAlloysmelter(IInputItemStack container, IInputItemStack fill, IInputItemStack output,
+            int temperature) {
+        final CompoundTag nbt = ModUtils.nbt();
+        nbt.putShort("temperature",(short) temperature);
+        Recipes.recipes.addRecipe("alloysmelter", new BaseMachineRecipe(
+                new Input(container, fill),
+                new RecipeOutput(nbt, output)
+        ));
     }
-
     @Override
     public void onLoaded() {
         super.onLoaded();
@@ -110,8 +111,15 @@ public class BlockEntityAlloySmelter extends BlockEntityDoubleElectricMachine im
         return IUItem.machines.getBlock(getTeBlock().getId());
     }
 
-    public void init() {
+    @Override
+    public void updateEntityServer() {
+        super.updateEntityServer();
+        if (this.getActive() && this.level.getGameTime() % 5 == 0) {
+            ParticleUtils.spawnAlloySmelterParticles(level, pos, level.random);
+        }
+    }
 
+    public void init() {
         final IInputHandler input = com.denfop.api.Recipes.inputFactory;
         addAlloysmelter(
                 input.getInput("forge:ingots/iron", 2),
@@ -123,6 +131,12 @@ public class BlockEntityAlloySmelter extends BlockEntityDoubleElectricMachine im
                 input.getInput(new ItemStack(Items.NETHER_STAR), 1),
                 new ItemStack(IUItem.nether_star_ingot.getItem()), 2000
         );
+        addAlloysmelter(
+                input.getInput("forge:ingots/steel", 2),
+                input.getInput("forge:ingots/titanium", 3),
+                new ItemStack(IUItem.crafting_elements.getItemFromMeta(503), 1), 3000
+        );
+
         addAlloysmelter(
                 input.getInput("forge:ingots/tungsten", 2),
                 input.getInput("forge:ingots/nickel", 1),
@@ -139,12 +153,6 @@ public class BlockEntityAlloySmelter extends BlockEntityDoubleElectricMachine im
                 input.getInput(new ItemStack(IUItem.iudust.getItemFromMeta(28), 1)),
                 new ItemStack(IUItem.iudust.getItemFromMeta(73), 1), 1000
         );
-        addAlloysmelter(
-                input.getInput("forge:ingots/steel", 2),
-                input.getInput("forge:ingots/titanium", 3),
-                new ItemStack(IUItem.crafting_elements.getItemFromMeta(503), 1), 3000
-        );
-
         addAlloysmelter(
                 input.getInput(new ItemStack(IUItem.iuingot.getItemFromMeta(28), 2)),
                 input.getInput(new ItemStack(IUItem.iuingot.getItemFromMeta(32), 1)),
@@ -168,7 +176,7 @@ public class BlockEntityAlloySmelter extends BlockEntityDoubleElectricMachine im
         addAlloysmelter(
                 input.getInput("forge:ingots/nickel", 1),
                 input.getInput(new ItemStack(Items.IRON_INGOT), 2),
-                input.getInput("forge:ingots/Invar", 3).getInputs().get(0), 5000
+                input.getInput("forge:ingots/invar", 3), 5000
         );
 
         addAlloysmelter(
@@ -249,24 +257,20 @@ public class BlockEntityAlloySmelter extends BlockEntityDoubleElectricMachine im
                 input.getInput("forge:ingots/manganese", 1),
                 new ItemStack(IUItem.alloysingot.getItemFromMeta(9), 1), 4500
         );
-
-
     }
 
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player entityPlayer, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player entityPlayer,
+            ContainerMenuBase<? extends CustomWorldContainer> menu) {
         return new ScreenAlloySmelter((ContainerMenuDoubleElectricMachine) menu);
     }
-
 
     public float getWrenchDropRate() {
         return 0.85F;
     }
 
-
     @Override
     public SoundEvent getSound() {
         return EnumSound.alloysmelter.getSoundEvent();
     }
-
 }

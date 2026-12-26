@@ -9,7 +9,6 @@ import net.minecraft.world.item.ItemStack;
 import java.util.function.Supplier;
 
 public class ItemStackWidget extends ScreenWidget {
-
     private final Supplier<ItemStack> itemSupplier;
 
     public ItemStackWidget(ScreenIndustrialUpgrade<?> gui, int x, int y, Supplier<ItemStack> itemSupplier) {
@@ -28,7 +27,6 @@ public class ItemStackWidget extends ScreenWidget {
             this.gui.drawItemStack(this.x, this.y, stack);
             RenderSystem.disableBlend();
         }
-
     }
 
     public void drawForeground(PoseStack poseStack, int mouseX, int mouseY) {
@@ -41,7 +39,5 @@ public class ItemStackWidget extends ScreenWidget {
                 this.gui.drawTooltip(poseStack, mouseX, mouseY, stack);
             }
         }
-
     }
-
 }

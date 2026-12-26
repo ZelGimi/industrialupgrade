@@ -5,7 +5,6 @@ import com.denfop.api.pollution.component.LevelPollution;
 import net.minecraft.util.Mth;
 
 public final class PollutionAnalyzerMath {
-
     public static final double BAND_SIZE = 125.0D;
 
     private PollutionAnalyzerMath() {
@@ -26,7 +25,8 @@ public final class PollutionAnalyzerMath {
     }
 
     public static LevelPollution levelFromSeverity(double severity) {
-        int ordinal = Mth.clamp((int) Math.floor(Math.max(0.0D, severity) / BAND_SIZE), 0, LevelPollution.values().length - 1);
+        int ordinal = Mth.clamp((int) Math.floor(Math.max(0.0D, severity) / BAND_SIZE), 0, LevelPollution.values().length
+                - 1);
         return LevelPollution.values()[ordinal];
     }
 
@@ -60,15 +60,15 @@ public final class PollutionAnalyzerMath {
 
     public static float normalizedRisk(double severity, PollutionAnalyzerThresholds thresholds) {
         if (severity <= thresholds.getRecommendedMax()) {
-            return Mth.clamp((float) (severity / Math.max(1.0D, thresholds.getRecommendedMax())), 0.0F, 0.33F);
+            return Mth.clamp((float)(severity / Math.max(1.0D, thresholds.getRecommendedMax())), 0.0F, 0.33F);
         }
         if (severity < thresholds.getDangerFrom()) {
             double range = Math.max(1.0D, thresholds.getDangerFrom() - thresholds.getWarningFrom());
-            return 0.33F + Mth.clamp((float) ((severity - thresholds.getWarningFrom()) / range), 0.0F, 0.33F);
+            return 0.33F + Mth.clamp((float)((severity - thresholds.getWarningFrom()) / range), 0.0F, 0.33F);
         }
         if (severity < thresholds.getCriticalFrom()) {
             double range = Math.max(1.0D, thresholds.getCriticalFrom() - thresholds.getDangerFrom());
-            return 0.66F + Mth.clamp((float) ((severity - thresholds.getDangerFrom()) / range), 0.0F, 0.34F);
+            return 0.66F + Mth.clamp((float)((severity - thresholds.getDangerFrom()) / range), 0.0F, 0.34F);
         }
         return 1.0F;
     }

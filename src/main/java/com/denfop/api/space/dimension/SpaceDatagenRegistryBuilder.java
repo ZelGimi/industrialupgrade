@@ -20,7 +20,6 @@ import net.minecraftforge.data.event.GatherDataEvent;
 import java.util.Map;
 
 public final class SpaceDatagenRegistryBuilder {
-
     private SpaceDatagenRegistryBuilder() {
     }
 
@@ -111,14 +110,13 @@ public final class SpaceDatagenRegistryBuilder {
                 )
         );
 
-
         generator.addProvider(
                 event.includeServer(),
                 new SpaceLevelStemProvider(generator, IUCore.MODID, registryOps, levelStemEntries)
         );
     }
 
-    private static <T> void bindEntriesIfPresent(
+    private static<T> void bindEntriesIfPresent(
             final RegistryAccess registryAccess,
             final net.minecraft.resources.ResourceKey<? extends Registry<T>> registryKey,
             final Map<ResourceLocation, T> entries

@@ -28,7 +28,6 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 import java.util.*;
 
 public class BlockEntityEarthQuarryController extends BlockEntityMultiBlockBase implements IEarthQuarry, IUpdatableTileEvent {
-
     public static List<ChunkPos> chunkPos = new LinkedList<>();
     public static Random random = new Random();
     public final Energy energy;
@@ -52,7 +51,6 @@ public class BlockEntityEarthQuarryController extends BlockEntityMultiBlockBase 
     @Override
     public void onLoaded() {
         super.onLoaded();
-
     }
 
     @Override
@@ -116,7 +114,6 @@ public class BlockEntityEarthQuarryController extends BlockEntityMultiBlockBase 
             nodAddedDataPosList.add(dp.save());
         }
         nbttagcompound.put("nodAddedDataPosList", nodAddedDataPosList);
-
 
         ListTag chunkList = new ListTag();
         for (ChunkPos cp : chunkPosList) {
@@ -207,12 +204,10 @@ public class BlockEntityEarthQuarryController extends BlockEntityMultiBlockBase 
                                 this.dataPos.add(dataPos1);
                             }
                         } else if (dataPos1.state.getBlock() == Blocks.SAND) {
-
                             if (random.nextInt(100) >= 80) {
                                 level.setBlock(dataPos1.getPos(), IUItem.ore2.getStateFromMeta(0), 3);
                                 this.dataPos.add(dataPos1);
                             }
-
                         }
                     }
                     this.block_Col = this.dataPos.size();
@@ -222,7 +217,6 @@ public class BlockEntityEarthQuarryController extends BlockEntityMultiBlockBase 
                         quarry.startOperation(this.dataPos);
                         chunkPosList.clear();
                         this.work = false;
-
                     }
                 } else {
                     if (!notAddedPos.isEmpty()) {
@@ -244,12 +238,10 @@ public class BlockEntityEarthQuarryController extends BlockEntityMultiBlockBase 
                                     this.dataPos.add(dataPos1);
                                 }
                             } else if (dataPos1.state.getBlock() == Blocks.SAND) {
-
                                 if (random.nextInt(100) >= 80) {
                                     level.setBlock(dataPos1.getPos(), IUItem.ore2.getStateFromMeta(0), 3);
                                     this.dataPos.add(dataPos1);
                                 }
-
                             }
                             iter.remove();
                         }
@@ -262,7 +254,6 @@ public class BlockEntityEarthQuarryController extends BlockEntityMultiBlockBase 
                     }
                 }
             }
-
         }
     }
 
@@ -273,7 +264,8 @@ public class BlockEntityEarthQuarryController extends BlockEntityMultiBlockBase 
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenEarthController((ContainerMenuEarthController) menu);
     }
 
@@ -283,13 +275,10 @@ public class BlockEntityEarthQuarryController extends BlockEntityMultiBlockBase 
         if (!full) {
             this.earthChestList.clear();
         }
-
-
     }
 
     @Override
     public void updateAfterAssembly() {
-
         List<BlockPos> pos1 = this
                 .getMultiBlockStucture()
                 .getPosFromClass(this.getFacing(), this.getBlockPos(),
@@ -316,11 +305,9 @@ public class BlockEntityEarthQuarryController extends BlockEntityMultiBlockBase 
 
     @Override
     public void usingBeforeGUI() {
-
     }
 
     public Energy getEnergy() {
         return energy;
     }
-
 }

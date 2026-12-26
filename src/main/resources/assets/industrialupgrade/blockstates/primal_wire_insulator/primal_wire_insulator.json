@@ -1,233 +1,233 @@
 {
   "variants": {
     "facing=north,type=primal_wire_insulator": {
-      "model": "industrialupgrade:block/basemachine/primal_wire_insulator"
+      "model": "industrialupgrade:block/animation/primal/wire/body"
     },
     "facing=south,type=primal_wire_insulator": {
-      "model": "industrialupgrade:block/basemachine/primal_wire_insulator",
+      "model": "industrialupgrade:block/animation/primal/wire/body",
       "y": 180
     },
     "facing=west,type=primal_wire_insulator": {
-      "model": "industrialupgrade:block/basemachine/primal_wire_insulator",
+      "model": "industrialupgrade:block/animation/primal/wire/body",
       "y": 270
     },
     "facing=east,type=primal_wire_insulator": {
-      "model": "industrialupgrade:block/basemachine/primal_wire_insulator",
+      "model": "industrialupgrade:block/animation/primal/wire/body",
       "y": 90
     },
     "facing=north,type=primal_wire_insulator_active": {
-      "model": "industrialupgrade:block/basemachine/primal_wire_insulator"
+      "model": "industrialupgrade:block/animation/primal/wire/body"
     },
     "facing=south,type=primal_wire_insulator_active": {
-      "model": "industrialupgrade:block/basemachine/primal_wire_insulator",
+      "model": "industrialupgrade:block/animation/primal/wire/body",
       "y": 180
     },
     "facing=west,type=primal_wire_insulator_active": {
-      "model": "industrialupgrade:block/basemachine/primal_wire_insulator",
+      "model": "industrialupgrade:block/animation/primal/wire/body",
       "y": 270
     },
     "facing=east,type=primal_wire_insulator_active": {
-      "model": "industrialupgrade:block/basemachine/primal_wire_insulator",
+      "model": "industrialupgrade:block/animation/primal/wire/body",
       "y": 90
     },
     "facing=north,type=primal_wire_insulator_copper": {
-      "model": "industrialupgrade:block/basemachine/primal_wire_insulator_copper"
+      "model": "industrialupgrade:block/animation/primal/wire/body"
     },
     "facing=south,type=primal_wire_insulator_copper": {
-      "model": "industrialupgrade:block/basemachine/primal_wire_insulator_copper",
+      "model": "industrialupgrade:block/animation/primal/wire/body",
       "y": 180
     },
     "facing=west,type=primal_wire_insulator_copper": {
-      "model": "industrialupgrade:block/basemachine/primal_wire_insulator_copper",
+      "model": "industrialupgrade:block/animation/primal/wire/body",
       "y": 270
     },
     "facing=east,type=primal_wire_insulator_copper": {
-      "model": "industrialupgrade:block/basemachine/primal_wire_insulator_copper",
+      "model": "industrialupgrade:block/animation/primal/wire/body",
       "y": 90
     },
     "facing=north,type=primal_wire_insulator_gold": {
-      "model": "industrialupgrade:block/basemachine/primal_wire_insulator_gold"
+      "model": "industrialupgrade:block/animation/primal/wire/body"
     },
     "facing=south,type=primal_wire_insulator_gold": {
-      "model": "industrialupgrade:block/basemachine/primal_wire_insulator_gold",
+      "model": "industrialupgrade:block/animation/primal/wire/body",
       "y": 180
     },
     "facing=west,type=primal_wire_insulator_gold": {
-      "model": "industrialupgrade:block/basemachine/primal_wire_insulator_gold",
+      "model": "industrialupgrade:block/animation/primal/wire/body",
       "y": 270
     },
     "facing=east,type=primal_wire_insulator_gold": {
-      "model": "industrialupgrade:block/basemachine/primal_wire_insulator_gold",
+      "model": "industrialupgrade:block/animation/primal/wire/body",
       "y": 90
     },
     "facing=north,type=primal_wire_insulator_iron": {
-      "model": "industrialupgrade:block/basemachine/primal_wire_insulator_iron"
+      "model": "industrialupgrade:block/animation/primal/wire/body"
     },
     "facing=south,type=primal_wire_insulator_iron": {
-      "model": "industrialupgrade:block/basemachine/primal_wire_insulator_iron",
+      "model": "industrialupgrade:block/animation/primal/wire/body",
       "y": 180
     },
     "facing=west,type=primal_wire_insulator_iron": {
-      "model": "industrialupgrade:block/basemachine/primal_wire_insulator_iron",
+      "model": "industrialupgrade:block/animation/primal/wire/body",
       "y": 270
     },
     "facing=east,type=primal_wire_insulator_iron": {
-      "model": "industrialupgrade:block/basemachine/primal_wire_insulator_iron",
+      "model": "industrialupgrade:block/animation/primal/wire/body",
       "y": 90
     },
     "facing=north,type=primal_wire_insulator_tin": {
-      "model": "industrialupgrade:block/basemachine/primal_wire_insulator_tin"
+      "model": "industrialupgrade:block/animation/primal/wire/body"
     },
     "facing=south,type=primal_wire_insulator_tin": {
-      "model": "industrialupgrade:block/basemachine/primal_wire_insulator_tin",
+      "model": "industrialupgrade:block/animation/primal/wire/body",
       "y": 180
     },
     "facing=west,type=primal_wire_insulator_tin": {
-      "model": "industrialupgrade:block/basemachine/primal_wire_insulator_tin",
+      "model": "industrialupgrade:block/animation/primal/wire/body",
       "y": 270
     },
     "facing=east,type=primal_wire_insulator_tin": {
-      "model": "industrialupgrade:block/basemachine/primal_wire_insulator_tin",
+      "model": "industrialupgrade:block/animation/primal/wire/body",
       "y": 90
     },
     "facing=north,type=primal_wire_insulator_copper_final": {
-      "model": "industrialupgrade:block/basemachine/primal_wire_insulator_copper_final"
+      "model": "industrialupgrade:block/animation/primal/wire/body"
     },
     "facing=south,type=primal_wire_insulator_copper_final": {
-      "model": "industrialupgrade:block/basemachine/primal_wire_insulator_copper_final",
+      "model": "industrialupgrade:block/animation/primal/wire/body",
       "y": 180
     },
     "facing=west,type=primal_wire_insulator_copper_final": {
-      "model": "industrialupgrade:block/basemachine/primal_wire_insulator_copper_final",
+      "model": "industrialupgrade:block/animation/primal/wire/body",
       "y": 270
     },
     "facing=east,type=primal_wire_insulator_copper_final": {
-      "model": "industrialupgrade:block/basemachine/primal_wire_insulator_copper_final",
+      "model": "industrialupgrade:block/animation/primal/wire/body",
       "y": 90
     },
     "facing=north,type=primal_wire_insulator_gold_final": {
-      "model": "industrialupgrade:block/basemachine/primal_wire_insulator_gold_final"
+      "model": "industrialupgrade:block/animation/primal/wire/body"
     },
     "facing=south,type=primal_wire_insulator_gold_final": {
-      "model": "industrialupgrade:block/basemachine/primal_wire_insulator_gold_final",
+      "model": "industrialupgrade:block/animation/primal/wire/body",
       "y": 180
     },
     "facing=west,type=primal_wire_insulator_gold_final": {
-      "model": "industrialupgrade:block/basemachine/primal_wire_insulator_gold_final",
+      "model": "industrialupgrade:block/animation/primal/wire/body",
       "y": 270
     },
     "facing=east,type=primal_wire_insulator_gold_final": {
-      "model": "industrialupgrade:block/basemachine/primal_wire_insulator_gold_final",
+      "model": "industrialupgrade:block/animation/primal/wire/body",
       "y": 90
     },
     "facing=north,type=primal_wire_insulator_iron_final": {
-      "model": "industrialupgrade:block/basemachine/primal_wire_insulator_iron_final"
+      "model": "industrialupgrade:block/animation/primal/wire/body"
     },
     "facing=south,type=primal_wire_insulator_iron_final": {
-      "model": "industrialupgrade:block/basemachine/primal_wire_insulator_iron_final",
+      "model": "industrialupgrade:block/animation/primal/wire/body",
       "y": 180
     },
     "facing=west,type=primal_wire_insulator_iron_final": {
-      "model": "industrialupgrade:block/basemachine/primal_wire_insulator_iron_final",
+      "model": "industrialupgrade:block/animation/primal/wire/body",
       "y": 270
     },
     "facing=east,type=primal_wire_insulator_iron_final": {
-      "model": "industrialupgrade:block/basemachine/primal_wire_insulator_iron_final",
+      "model": "industrialupgrade:block/animation/primal/wire/body",
       "y": 90
     },
     "facing=north,type=primal_wire_insulator_tin_final": {
-      "model": "industrialupgrade:block/basemachine/primal_wire_insulator_tin_final"
+      "model": "industrialupgrade:block/animation/primal/wire/body"
     },
     "facing=south,type=primal_wire_insulator_tin_final": {
-      "model": "industrialupgrade:block/basemachine/primal_wire_insulator_tin_final",
+      "model": "industrialupgrade:block/animation/primal/wire/body",
       "y": 180
     },
     "facing=west,type=primal_wire_insulator_tin_final": {
-      "model": "industrialupgrade:block/basemachine/primal_wire_insulator_tin_final",
+      "model": "industrialupgrade:block/animation/primal/wire/body",
       "y": 270
     },
     "facing=east,type=primal_wire_insulator_tin_final": {
-      "model": "industrialupgrade:block/basemachine/primal_wire_insulator_tin_final",
+      "model": "industrialupgrade:block/animation/primal/wire/body",
       "y": 90
     },
     "facing=down,type=primal_wire_insulator_iron": {
-      "model": "industrialupgrade:block/basemachine/primal_wire_insulator_iron",
+      "model": "industrialupgrade:block/animation/primal/wire/body",
       "x": 90
     },
     "facing=down,type=primal_wire_insulator_tin": {
-      "model": "industrialupgrade:block/basemachine/primal_wire_insulator_tin",
+      "model": "industrialupgrade:block/animation/primal/wire/body",
       "x": 90
     },
     "facing=down,type=primal_wire_insulator_copper_final": {
-      "model": "industrialupgrade:block/basemachine/primal_wire_insulator_copper_final",
+      "model": "industrialupgrade:block/animation/primal/wire/body",
       "x": 90
     },
     "facing=down,type=primal_wire_insulator_gold_final": {
-      "model": "industrialupgrade:block/basemachine/primal_wire_insulator_gold_final",
+      "model": "industrialupgrade:block/animation/primal/wire/body",
       "x": 90
     },
     "facing=up,type=primal_wire_insulator_gold": {
-      "model": "industrialupgrade:block/basemachine/primal_wire_insulator_gold",
+      "model": "industrialupgrade:block/animation/primal/wire/body",
       "x": 270
     },
     "facing=up,type=primal_wire_insulator_iron": {
-      "model": "industrialupgrade:block/basemachine/primal_wire_insulator_iron",
+      "model": "industrialupgrade:block/animation/primal/wire/body",
       "x": 270
     },
     "facing=up,type=primal_wire_insulator_tin": {
-      "model": "industrialupgrade:block/basemachine/primal_wire_insulator_tin",
+      "model": "industrialupgrade:block/animation/primal/wire/body",
       "x": 270
     },
     "facing=down,type=primal_wire_insulator_iron_final": {
-      "model": "industrialupgrade:block/basemachine/primal_wire_insulator_iron_final",
+      "model": "industrialupgrade:block/animation/primal/wire/body",
       "x": 90
     },
     "facing=down,type=primal_wire_insulator": {
-      "model": "industrialupgrade:block/basemachine/primal_wire_insulator",
+      "model": "industrialupgrade:block/animation/primal/wire/body",
       "x": 90
     },
     "facing=down,type=primal_wire_insulator_active": {
-      "model": "industrialupgrade:block/basemachine/primal_wire_insulator",
+      "model": "industrialupgrade:block/animation/primal/wire/body",
       "x": 90
     },
     "facing=up,type=primal_wire_insulator_iron_final": {
-      "model": "industrialupgrade:block/basemachine/primal_wire_insulator_iron_final",
+      "model": "industrialupgrade:block/animation/primal/wire/body",
       "x": 270
     },
     "facing=up,type=primal_wire_insulator_tin_final": {
-      "model": "industrialupgrade:block/basemachine/primal_wire_insulator_tin_final",
+      "model": "industrialupgrade:block/animation/primal/wire/body",
       "x": 270
     },
     "facing=down,type=primal_wire_insulator_copper": {
-      "model": "industrialupgrade:block/basemachine/primal_wire_insulator_copper",
+      "model": "industrialupgrade:block/animation/primal/wire/body",
       "x": 90
     },
     "facing=up,type=primal_wire_insulator_active": {
-      "model": "industrialupgrade:block/basemachine/primal_wire_insulator",
+      "model": "industrialupgrade:block/animation/primal/wire/body",
       "x": 270
     },
     "facing=up,type=primal_wire_insulator": {
-      "model": "industrialupgrade:block/basemachine/primal_wire_insulator",
+      "model": "industrialupgrade:block/animation/primal/wire/body",
       "x": 270
     },
     "facing=up,type=primal_wire_insulator_copper_final": {
-      "model": "industrialupgrade:block/basemachine/primal_wire_insulator_copper_final",
+      "model": "industrialupgrade:block/animation/primal/wire/body",
       "x": 270
     },
     "facing=up,type=primal_wire_insulator_copper": {
-      "model": "industrialupgrade:block/basemachine/primal_wire_insulator_copper",
+      "model": "industrialupgrade:block/animation/primal/wire/body",
       "x": 270
     },
     "facing=up,type=primal_wire_insulator_gold_final": {
-      "model": "industrialupgrade:block/basemachine/primal_wire_insulator_gold_final",
+      "model": "industrialupgrade:block/animation/primal/wire/body",
       "x": 270
     },
     "facing=down,type=primal_wire_insulator_tin_final": {
-      "model": "industrialupgrade:block/basemachine/primal_wire_insulator_tin_final",
+      "model": "industrialupgrade:block/animation/primal/wire/body",
       "x": 90
     },
     "facing=down,type=primal_wire_insulator_gold": {
-      "model": "industrialupgrade:block/basemachine/primal_wire_insulator_gold",
+      "model": "industrialupgrade:block/animation/primal/wire/body",
       "x": 90
     }
   }

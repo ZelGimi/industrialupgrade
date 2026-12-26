@@ -1,6 +1,5 @@
 package com.denfop.sound;
 
-
 import com.denfop.IUCore;
 import com.denfop.mixin.access.SoundEngineAccess;
 import com.denfop.mixin.access.SoundManagerAccess;
@@ -20,13 +19,13 @@ import java.util.List;
 import java.util.Map;
 
 public class SoundHandler {
-
     @OnlyIn(Dist.CLIENT)
     public static void stopSound(BlockPos pos) {
         pos = pos.offset(0.5, 0.5, 0.5);
         SoundEngine soundEngine = ((SoundManagerAccess) Minecraft.getInstance().getSoundManager()).getSoundEngine();
         if (((SoundEngineAccess) soundEngine).getLoaded()) {
-            for (Map.Entry<SoundInstance, ChannelAccess.ChannelHandle> map : ((SoundEngineAccess) soundEngine).getInstanceToChannel().entrySet()) {
+            for (Map.Entry<SoundInstance, ChannelAccess.ChannelHandle> map : ((SoundEngineAccess) soundEngine).getInstanceToChannel()
+                    .entrySet()) {
                 BlockPos pos1 = new BlockPos(map.getKey().getX() - 0.5, map.getKey().getY() - 0.5,
                         map.getKey().getZ() - 0.5
                 );
@@ -48,8 +47,8 @@ public class SoundHandler {
     public static void stopSound() {
         SoundEngine soundEngine = ((SoundManagerAccess) Minecraft.getInstance().getSoundManager()).getSoundEngine();
         if (((SoundEngineAccess) soundEngine).getLoaded()) {
-            for (Map.Entry<SoundInstance, ChannelAccess.ChannelHandle> map : ((SoundEngineAccess) soundEngine).getInstanceToChannel().entrySet()) {
-
+            for (Map.Entry<SoundInstance, ChannelAccess.ChannelHandle> map : ((SoundEngineAccess) soundEngine).getInstanceToChannel()
+                    .entrySet()) {
                 if (map.getKey().getSource() == SoundSource.PLAYERS && map
                         .getKey()
                         .getLocation()
@@ -68,8 +67,8 @@ public class SoundHandler {
         SoundEngine soundEngine = ((SoundManagerAccess) Minecraft.getInstance().getSoundManager()).getSoundEngine();
         List<SoundInstance> sounds = new ArrayList<>();
         if (((SoundEngineAccess) soundEngine).getLoaded()) {
-            for (Map.Entry<SoundInstance, ChannelAccess.ChannelHandle> map : ((SoundEngineAccess) soundEngine).getInstanceToChannel().entrySet()) {
-
+            for (Map.Entry<SoundInstance, ChannelAccess.ChannelHandle> map : ((SoundEngineAccess) soundEngine).getInstanceToChannel()
+                    .entrySet()) {
                 if (map.getKey().getSource() == SoundSource.PLAYERS && map
                         .getKey()
                         .getLocation()
@@ -91,8 +90,8 @@ public class SoundHandler {
         SoundEngine soundEngine = ((SoundManagerAccess) Minecraft.getInstance().getSoundManager()).getSoundEngine();
         boolean can = true;
 
-        for (Map.Entry<SoundInstance, ChannelAccess.ChannelHandle> map : ((SoundEngineAccess) soundEngine).getInstanceToChannel().entrySet()) {
-
+        for (Map.Entry<SoundInstance, ChannelAccess.ChannelHandle> map : ((SoundEngineAccess) soundEngine).getInstanceToChannel()
+                .entrySet()) {
             if (map.getKey().getSource() == SoundSource.PLAYERS && map
                     .getKey()
                     .getLocation()
@@ -108,7 +107,6 @@ public class SoundHandler {
 
         if (can) {
             Minecraft.getInstance().getSoundManager().play(new PlayerSound(player, sound1.getSoundEvent()));
-
         }
     }
 
@@ -117,8 +115,8 @@ public class SoundHandler {
         SoundEngine soundEngine = ((SoundManagerAccess) Minecraft.getInstance().getSoundManager()).getSoundEngine();
         boolean can = true;
 
-        for (Map.Entry<SoundInstance, ChannelAccess.ChannelHandle> map : ((SoundEngineAccess) soundEngine).getInstanceToChannel().entrySet()) {
-
+        for (Map.Entry<SoundInstance, ChannelAccess.ChannelHandle> map : ((SoundEngineAccess) soundEngine).getInstanceToChannel()
+                .entrySet()) {
             if (map.getKey().getSource() == SoundSource.PLAYERS && map
                     .getKey()
                     .getLocation()
@@ -136,9 +134,6 @@ public class SoundHandler {
 
         if (can) {
             Minecraft.getInstance().getSoundManager().play(new PlayerSound(player, EnumSound.getSondFromString(sound1)));
-
-
         }
     }
-
 }

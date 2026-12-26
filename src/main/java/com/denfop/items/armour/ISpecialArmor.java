@@ -14,9 +14,7 @@ import javax.annotation.Nonnull;
 import java.util.ArrayList;
 import java.util.Arrays;
 
-
 public interface ISpecialArmor {
-
     public static float getDamageAfterAbsorb(float damage, float totalArmor, float toughnessAttribute) {
         float f = 2.0F + toughnessAttribute / 4.0F;
         float f1 = Mth.clamp(totalArmor - damage / f, totalArmor * 0.2F, 20.0F);
@@ -28,26 +26,26 @@ public interface ISpecialArmor {
         return damage * (1.0F - f / 25.0F);
     }
 
-    ArmorProperties getProperties(LivingEntity player, @Nonnull ItemStack armor, DamageSource source, double damage, int slot);
+    ArmorProperties getProperties(LivingEntity player, @Nonnull ItemStack armor, DamageSource source, double damage,
+            int slot);
 
     int getArmorDisplay(Player player, @Nonnull ItemStack armor, int slot);
 
     void damageArmor(LivingEntity entity, @Nonnull ItemStack stack, DamageSource source, float damage, int slot);
 
-    default boolean handleUnblockableDamage(LivingEntity entity, @Nonnull ItemStack armor, DamageSource source, double damage, int slot) {
+    default boolean handleUnblockableDamage(LivingEntity entity, @Nonnull ItemStack armor, DamageSource source,
+            double damage, int slot) {
         return false;
     }
 
     public static class ArmorProperties implements Comparable<ArmorProperties> {
-        private static final boolean DEBUG = false; //Only enable this if you wish to be spammed with debugging information.
+        private static final boolean DEBUG = false;
         public int Priority = 0;
         public int AbsorbMax = Integer.MAX_VALUE;
         public double AbsorbRatio = 0;
-        public double Armor = 0;        //Additional armor, separate from the armor added by vanilla attributes.
-        public double Toughness = 0;        //Additional toughness, separate from the armor added by vanilla attributes.
+        public double Armor = 0;
+        public double Toughness = 0;
         public int Slot = 0;
-        //Left it in because I figured it'd be useful for modders developing custom armor.
-
 
         public ArmorProperties(int priority, double ratio, int max, ArmorItem armorItem) {
             Priority = priority;
@@ -65,21 +63,10 @@ public interface ISpecialArmor {
             AbsorbMax = max;
         }
 
-        /**
-         * Gathers and applies armor reduction to damage being dealt to a entity.
-         *
-         * @param entity    The Entity being damage
-         * @param inventory An array of armor items
-         * @param source    The damage source type
-         * @param damage    The total damage being done
-         * @return The left over damage that has not been absorbed by the armor
-         */
-        public static float applyArmor(LivingEntity entity, NonNullList<ItemStack> inventory, DamageSource source, double damage) {
-
-
+        public static float applyArmor(LivingEntity entity, NonNullList<ItemStack> inventory, DamageSource source,
+                double damage) {
             double totalArmor = 0;
             double totalToughness = 0;
-
 
             ArrayList<ArmorProperties> dmgVals = new ArrayList<ArmorProperties>();
             for (int slot = 0; slot < inventory.size(); slot++) {
@@ -91,7 +78,8 @@ public interface ISpecialArmor {
 
                 ArmorProperties prop = null;
                 if (stack.getItem() instanceof ISpecialArmor) {
-                    if (!source.isBypassArmor() || ((ISpecialArmor) stack.getItem()).handleUnblockableDamage(entity, stack, source, damage, slot)) {
+                    if (!source.isBypassArmor() || ((ISpecialArmor) stack.getItem()).handleUnblockableDamage(entity,
+                            stack, source, damage, slot)) {
                         ISpecialArmor armor = (ISpecialArmor) stack.getItem();
                         prop = armor.getProperties(entity, stack, source, damage, slot).copy();
                         totalArmor += prop.Armor;
@@ -122,7 +110,8 @@ public interface ISpecialArmor {
                     if (absorb > 0) {
                         ItemStack stack = inventory.get(prop.Slot);
                         if (stack.getItem() instanceof ISpecialArmor) {
-                            ((ISpecialArmor) stack.getItem()).damageArmor(entity, stack, source, (float) absorb, prop.Slot);
+                            ((ISpecialArmor) stack.getItem()).damageArmor(entity, stack, source,(float) absorb,
+                                    prop.Slot);
                         }
                         if (stack.isEmpty()) {
                             inventory.set(prop.Slot, ItemStack.EMPTY);
@@ -136,21 +125,21 @@ public interface ISpecialArmor {
 
                 for (int i = 0; i < inventory.size(); i++) {
                     if (inventory.get(i).getItem() instanceof ArmorItem && inventory.get(i).getItem() instanceof ISpecialArmor) {
-                        inventory.get(i).hurt((int) armorDamage, IUCore.randomSource, entity instanceof ServerPlayer ? (ServerPlayer) entity : null);
+                        inventory.get(i).hurt((int) armorDamage, IUCore.randomSource, entity instanceof ServerPlayer
+                                ? (ServerPlayer) entity : null);
 
                         if (inventory.get(i).getCount() == 0) {
                             inventory.set(i, ItemStack.EMPTY);
                         }
                     }
                 }
-                damage = getDamageAfterAbsorb((float) damage, (float) totalArmor, (float) totalToughness);
+                damage = getDamageAfterAbsorb((float) damage,(float) totalArmor,(float) totalToughness);
             }
             if (DEBUG) {
-                System.out.println("Return: " + (int) (damage) + " " + damage);
+                System.out.println("Return: " + (int)(damage) + " " + damage);
             }
-            return (float) (damage);
+            return (float)(damage);
         }
-
 
         private static void StandardizeList(ArmorProperties[] armor, double damage) {
             Arrays.sort(armor);
@@ -248,12 +237,12 @@ public interface ISpecialArmor {
             }
             double left = (AbsorbRatio == 0 ? 0 : AbsorbMax * 100.0D / AbsorbRatio);
             double right = (o.AbsorbRatio == 0 ? 0 : o.AbsorbMax * 100.0D / o.AbsorbRatio);
-            return (int) (left - right);
+            return (int)(left - right);
         }
 
         @Override
         public String toString() {
-            return String.format("%d, %d, %f, %d", Priority, AbsorbMax, AbsorbRatio, (AbsorbRatio == 0 ? 0 : (int) (AbsorbMax * 100.0D / AbsorbRatio)));
+            return String.format("%d, %d, %f, %d", Priority, AbsorbMax, AbsorbRatio,(AbsorbRatio == 0 ? 0 : (int)(AbsorbMax * 100.0D / AbsorbRatio)));
         }
 
         public ArmorProperties copy() {

@@ -12,8 +12,6 @@ import net.minecraft.world.item.ItemStack;
 import java.util.Objects;
 
 public class ContainerMenuFacadeItem extends ContainerMenuHandHeldInventory<FacadeItemInventory> {
-
-
     private final int current;
 
     public ContainerMenuFacadeItem(Player player, FacadeItemInventory facadeItemInventory) {
@@ -23,7 +21,6 @@ public class ContainerMenuFacadeItem extends ContainerMenuHandHeldInventory<Faca
 
         this.current = player.getInventory().selected;
         addPlayerInventorySlots(player.getInventory(), 233);
-
     }
 
     protected void addPlayerInventorySlots(Player player, int width, int height) {
@@ -41,7 +38,6 @@ public class ContainerMenuFacadeItem extends ContainerMenuHandHeldInventory<Faca
         for (col = 0; col < 9; ++col) {
             this.addSlotToContainer(new Slot(player.getInventory(), col, xStart + col * 18, height + -24));
         }
-
     }
 
     @Override
@@ -78,7 +74,8 @@ public class ContainerMenuFacadeItem extends ContainerMenuHandHeldInventory<Faca
                 }
                 assert this.getSlotFromInventory(player.getInventory(), button) != null;
 
-                boolean swapOut = this.base.isThisContainer(this.getSlotFromInventory(player.getInventory(), button).getItem());
+                boolean swapOut = this.base.isThisContainer(this.getSlotFromInventory(player.getInventory(),
+                        button).getItem());
                 boolean swapTo = this.base.isThisContainer(this.slots.get(slot).getItem());
                 if (swapOut || swapTo) {
                     for (int i = 0; i < 9; ++i) {
@@ -112,7 +109,6 @@ public class ContainerMenuFacadeItem extends ContainerMenuHandHeldInventory<Faca
         this.setCarried(stack);
     }
 
-
     public ItemStack slotClick1(int slotId, int dragType, ClickType clickType, Player player) {
         super.clicked(
                 slotId,
@@ -122,5 +118,4 @@ public class ContainerMenuFacadeItem extends ContainerMenuHandHeldInventory<Faca
         );
         return getCarried();
     }
-
 }

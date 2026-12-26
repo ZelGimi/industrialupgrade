@@ -16,7 +16,6 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
 public class ComponentClientEffectRender extends AbstractComponent {
-
     private final EffectType effectType;
 
     public ComponentClientEffectRender(final BlockEntityInventory parent, EffectType effectType) {
@@ -35,7 +34,7 @@ public class ComponentClientEffectRender extends AbstractComponent {
 
                 RandomSource rnd = this.parent.getLevel().random;
                 if (rnd.nextInt(8) == 0) {
-                    int puffs = (int) (comp.getEnergy() / 10);
+                    int puffs = (int)(comp.getEnergy() / 10);
 
                     if (puffs > 0) {
                         puffs = rnd.nextInt(puffs);
@@ -221,7 +220,6 @@ public class ComponentClientEffectRender extends AbstractComponent {
                 }
                 break;
 
-
             case REFRIGERATOR:
                 comp = parent.getComp(CoolComponent.class);
                 if (comp == null) {
@@ -231,8 +229,7 @@ public class ComponentClientEffectRender extends AbstractComponent {
                 rnd = this.parent.getLevel().random;
 
                 if (rnd.nextInt(8) == 0) {
-
-                    int puffs = (int) (comp.getEnergy() / 4);
+                    int puffs = (int)(comp.getEnergy() / 4);
 
                     if (puffs > 0) {
                         puffs = rnd.nextInt(puffs);
@@ -252,6 +249,4 @@ public class ComponentClientEffectRender extends AbstractComponent {
                 break;
         }
     }
-
-
 }

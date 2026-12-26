@@ -4,7 +4,6 @@ import com.denfop.blockentity.base.BlockEntityInventory;
 import com.denfop.inventory.InventoryUpgrade;
 
 public class ComponentUpgradeSlots extends AbstractComponent {
-
     protected final InventoryUpgrade invSlot;
     public boolean update = false;
 
@@ -61,7 +60,5 @@ public class ComponentUpgradeSlots extends AbstractComponent {
         if (condition()) {
             invSlot.tickNoMark();
         }
-
     }
-
 }

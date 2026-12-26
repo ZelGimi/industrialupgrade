@@ -1,6 +1,5 @@
 package com.denfop.blockentity.base;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.blockentity.MultiBlockEntity;
@@ -33,14 +32,14 @@ import java.io.IOException;
 import java.util.List;
 
 public class BlockEntityAntiUpgradeBlock extends BlockEntityElectricMachine implements IUpdatableTileEvent {
-
     public final InventoryAntiUpgradeBlock input;
     public int index;
     public int progress;
     public boolean need;
 
     public BlockEntityAntiUpgradeBlock(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismDouble("module_removal_station_energy_storage", 1000.0D), 14, 4, BlockBaseMachine3Entity.antiupgradeblock, pos, state);
+        super(ModConfig.mechanismDouble("module_removal_station_energy_storage", 1000.0D), 14, 4, BlockBaseMachine3Entity
+                .antiupgradeblock, pos, state);
         this.need = false;
         this.progress = 0;
         this.input = new InventoryAntiUpgradeBlock(this);
@@ -55,13 +54,13 @@ public class BlockEntityAntiUpgradeBlock extends BlockEntityElectricMachine impl
         return IUItem.basemachine2.getBlock(getTeBlock());
     }
 
-
     public void addInformation(final ItemStack stack, final List<String> tooltip) {
         if (!Keyboard.isKeyDown(Keyboard.KEY_LSHIFT)) {
             tooltip.add(Localization.translate("press.lshift"));
         }
         if (Keyboard.isKeyDown(Keyboard.KEY_LSHIFT)) {
-            tooltip.add(Localization.translate("iu.machines_work_energy") + 5 + Localization.translate("iu" +
+            tooltip.add(Localization.translate("iu.machines_work_energy") + 5 + Localization.translate("iu"
+                    +
                     ".machines_work_energy_type_eu"));
         }
         super.addInformation(stack, tooltip);
@@ -76,7 +75,6 @@ public class BlockEntityAntiUpgradeBlock extends BlockEntityElectricMachine impl
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     @Override
@@ -90,7 +88,6 @@ public class BlockEntityAntiUpgradeBlock extends BlockEntityElectricMachine impl
         }
         return packet;
     }
-
 
     public void updateEntityServer() {
         super.updateEntityServer();
@@ -113,14 +110,12 @@ public class BlockEntityAntiUpgradeBlock extends BlockEntityElectricMachine impl
                         }
                         if (this.outputSlot.canAdd(list.get(this.index))) {
                             this.outputSlot.add(list.get(this.index));
-                            UpgradeSystem.system.removeUpdate(this.input.get(0), this.getWorld(), ((ItemUpgradeModule<?>) list.get(index).getItem()).getElement().getId());
-
+                            UpgradeSystem.system.removeUpdate(this.input.get(0), this.getWorld(),((ItemUpgradeModule<
+                                    ?>) list.get(index).getItem()).getElement().getId());
                         }
                         this.need = false;
                         this.progress = 0;
-
                     }
-
                 }
             }
         }
@@ -133,8 +128,8 @@ public class BlockEntityAntiUpgradeBlock extends BlockEntityElectricMachine impl
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
-
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenAntiUpgradeBlock((ContainerMenuAntiUpgrade) menu);
     }
 
@@ -169,8 +164,8 @@ public class BlockEntityAntiUpgradeBlock extends BlockEntityElectricMachine impl
         if (i >= 1) {
             final List<ItemStack> list = UpgradeSystem.system.getListStack(this.input.get(0));
             if (list != null && list.size() > i - 1)
-                if (!list.get((int) (i - 1)).isEmpty()) {
-                    this.index = (int) (i - 1);
+                if (!list.get((int)(i - 1)).isEmpty()) {
+                    this.index = (int)(i - 1);
                     return;
                 }
         }
@@ -187,13 +182,10 @@ public class BlockEntityAntiUpgradeBlock extends BlockEntityElectricMachine impl
             }
             this.need = need;
         }
-
-
     }
 
     @Override
     public SoundEvent getSound() {
         return null;
     }
-
 }

@@ -28,8 +28,6 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.fluids.FluidStack;
 
 public class BlockEntitySmelteryCasting extends BlockEntityMultiBlockElement implements ICasting, IHasRecipe {
-
-
     public final ComponentProgress progress;
     public final Inventory inputSlotB;
     public final FluidHandlerRecipe fluid_handler;
@@ -62,14 +60,16 @@ public class BlockEntitySmelteryCasting extends BlockEntityMultiBlockElement imp
                         if (damage == 496) {
                             ((BlockEntitySmelteryCasting) this.base).fluid_handler.setName("ingot_casting");
                             if (((BlockEntitySmelteryCasting) this.base).getMain() != null) {
-                                BlockEntitySmelteryController controller = (BlockEntitySmelteryController) ((BlockEntitySmelteryCasting) this.base).getMain();
+                                BlockEntitySmelteryController controller = (BlockEntitySmelteryController)((BlockEntitySmelteryCasting) this
+                                        .base).getMain();
                                 fluid_handler.load();
                                 ((BlockEntitySmelteryCasting) this.base).fluid_handler.getOutput(controller.getFirstTank());
                                 ;
                             }
                         } else if (damage == 497) {
                             ((BlockEntitySmelteryCasting) this.base).fluid_handler.setName("gear_casting");
-                            BlockEntitySmelteryController controller = (BlockEntitySmelteryController) ((BlockEntitySmelteryCasting) this.base).getMain();
+                            BlockEntitySmelteryController controller = (BlockEntitySmelteryController)((BlockEntitySmelteryCasting) this
+                                    .base).getMain();
                             fluid_handler.load();
                             ((BlockEntitySmelteryCasting) this.base).fluid_handler.getOutput(controller.getFirstTank());
                             ;
@@ -80,9 +80,7 @@ public class BlockEntitySmelteryCasting extends BlockEntityMultiBlockElement imp
             }
         };
 
-
         Recipes.recipes.getRecipeFluid().addInitRecipes(this);
-
     }
 
     @Override
@@ -129,8 +127,8 @@ public class BlockEntitySmelteryCasting extends BlockEntityMultiBlockElement imp
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
-
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenSmelteryCasting((ContainerMenuSmelteryCasting) menu);
     }
 
@@ -146,7 +144,6 @@ public class BlockEntitySmelteryCasting extends BlockEntityMultiBlockElement imp
                         BlockEntitySmelteryController controller = (BlockEntitySmelteryController) this.getMain();
                         fluid_handler.load();
                         this.fluid_handler.getOutput(controller.getFirstTank());
-
                     }
                 } else if (damage == 497) {
                     this.fluid_handler.setName("gear_casting");
@@ -154,7 +151,6 @@ public class BlockEntitySmelteryCasting extends BlockEntityMultiBlockElement imp
                         BlockEntitySmelteryController controller = (BlockEntitySmelteryController) this.getMain();
                         fluid_handler.load();
                         this.fluid_handler.getOutput(controller.getFirstTank());
-
                     }
                 } else {
                     fluid_handler.load();
@@ -163,8 +159,6 @@ public class BlockEntitySmelteryCasting extends BlockEntityMultiBlockElement imp
                 fluid_handler.load();
             }
         }
-
-
     }
 
     @Override
@@ -286,7 +280,6 @@ public class BlockEntitySmelteryCasting extends BlockEntityMultiBlockElement imp
                 new ItemStack(IUItem.crafting_elements.getStack(503))
         )));
 
-
         Recipes.recipes.getRecipeFluid().addRecipe("gear_casting", new BaseFluidMachineRecipe(new InputFluid(
                 new FluidStack(FluidName.fluidinvar.getInstance().get(), 90 * 4)), new RecipeOutput(
                 null,
@@ -358,5 +351,4 @@ public class BlockEntitySmelteryCasting extends BlockEntityMultiBlockElement imp
                 new ItemStack(IUItem.iuingot.getStack(11))
         )));
     }
-
 }

@@ -48,17 +48,15 @@ public class UpdateTileEntityPacket {
         }
         for (Map.Entry<BlockEntityBase, Map<Player, CustomPacketBuffer>> entry : worldData.mapUpdateContainer.entrySet()) {
             for (Map.Entry<Player, CustomPacketBuffer> entry1 : entry.getValue().entrySet()) {
-
                 final CustomPacketBuffer playerBuffer = new CustomPacketBuffer();
                 playerBuffer.writeByte(8);
                 EncoderHandler.encode(playerBuffer, entry.getKey().getBlockPos(), false);
                 playerBuffer.writeBytes(entry1.getValue());
-                new PacketUpdateFieldContainerTile(playerBuffer, (ServerPlayer) entry1.getKey());
+                new PacketUpdateFieldContainerTile(playerBuffer,(ServerPlayer) entry1.getKey());
             }
         }
 
         for (Map.Entry<BlockEntityBase, List<CustomPacketBuffer>> entry : worldData.mapUpdateField.entrySet()) {
-
             final BlockEntityBase te = entry.getKey();
 
             List<ServerPlayer> playersInRange = NetworkManager.getPlayersInRange(
@@ -80,6 +78,5 @@ public class UpdateTileEntityPacket {
         }
         worldData.mapUpdateField.clear();
         worldData.mapUpdateContainer.clear();
-        //  worldData.mapUpdateItemStackContainer.clear();
     }
 }

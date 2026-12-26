@@ -14,7 +14,6 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 import java.io.IOException;
 
 public class PacketPollutionAnalyzerSnapshot implements IPacket {
-
     public PacketPollutionAnalyzerSnapshot() {
     }
 

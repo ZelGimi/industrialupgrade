@@ -5,7 +5,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import java.util.*;
 
 public final class SpaceBodyDefinition {
-
     private final Map<String, BlockState> layers = new HashMap<>();
     private final List<SpaceOreEntry> ores = new ArrayList<>();
     private final List<SpaceFluidPocket> fluids = new ArrayList<>();

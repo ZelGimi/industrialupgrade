@@ -11,7 +11,6 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.resources.ResourceLocation;
 
 public class ScreenRefrigeratorFluids<T extends ContainerMenuRefrigeratorFluids> extends ScreenMain<ContainerMenuRefrigeratorFluids> {
-
     public final ContainerMenuRefrigeratorFluids container;
 
     public ScreenRefrigeratorFluids(ContainerMenuRefrigeratorFluids container1) {
@@ -39,16 +38,14 @@ public class ScreenRefrigeratorFluids<T extends ContainerMenuRefrigeratorFluids>
                     @Override
                     public double getBar() {
                         return container.base.getProgress();
-                    }
-                })
+            }
+        })
         ));
     }
-
 
     protected void drawBackgroundAndTitle(PoseStack poseStack, float partialTicks, int mouseX, int mouseY) {
         this.bindTexture();
         this.drawTexturedModalRect(poseStack, this.guiLeft, this.guiTop, 0, 0, this.imageWidth, this.imageHeight);
-
     }
 
     protected void drawGuiContainerBackgroundLayer(PoseStack poseStack, float f, int x, int y) {
@@ -59,7 +56,7 @@ public class ScreenRefrigeratorFluids<T extends ContainerMenuRefrigeratorFluids>
         }
         bindTexture(getTexture());
 
-        int progress = (int) (32 * this.container.base.getProgress());
+        int progress = (int)(32 * this.container.base.getProgress());
         int xoffset = guiLeft;
         int yoffset = guiTop;
 
@@ -68,12 +65,9 @@ public class ScreenRefrigeratorFluids<T extends ContainerMenuRefrigeratorFluids>
         }
         String name = Localization.translate(this.container.base.getName());
         this.drawXCenteredString(poseStack, this.imageWidth / 2 + 15, 5, name, 4210752, false);
-
     }
-
 
     public ResourceLocation getTexture() {
         return new ResourceLocation(Constants.TEXTURES, "textures/gui/guimachine.png");
     }
-
 }

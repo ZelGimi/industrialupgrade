@@ -5,11 +5,10 @@ import com.denfop.api.otherenergies.common.EnergyType;
 import com.denfop.api.otherenergies.common.interfaces.Conductor;
 import com.denfop.api.otherenergies.cool.ICoolConductor;
 import com.denfop.api.otherenergies.heat.IHeatConductor;
+import com.denfop.blockentity.transport.tiles.BlockEntityPressurePipes;
 import net.minecraft.core.BlockPos;
 
 public class ConductorInfo {
-
-
     private final double breakdownEnergy;
     private final BlockPos pos;
     private byte tick;
@@ -32,6 +31,11 @@ public class ConductorInfo {
 
     public ConductorInfo(BlockPos pos, IHeatConductor energyConductor) {
         this.breakdownEnergy = energyConductor.getConductorBreakdownHeat();
+        this.pos = pos;
+    }
+
+    public ConductorInfo(BlockPos pos, BlockEntityPressurePipes blockEntityPressurePipes) {
+        this.breakdownEnergy = 10;
         this.pos = pos;
     }
 
@@ -63,6 +67,4 @@ public class ConductorInfo {
     public double getBreakdownEnergy() {
         return breakdownEnergy;
     }
-
 }
-    

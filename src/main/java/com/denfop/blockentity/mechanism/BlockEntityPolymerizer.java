@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.Recipes;
@@ -51,7 +50,6 @@ import java.util.List;
 import java.util.Set;
 
 public class BlockEntityPolymerizer extends BlockEntityElectricMachine implements BlockEntityUpgrade, IHasRecipe {
-
     public final FluidHandlerRecipe fluid_handler;
     public final Fluids.InternalFluidTank fluidTank2;
     public final Fluids.InternalFluidTank fluidTank1;
@@ -70,21 +68,22 @@ public class BlockEntityPolymerizer extends BlockEntityElectricMachine implement
     protected double guiProgress;
 
     public BlockEntityPolymerizer(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismDouble("polymerizer_energy_storage", 100.0D), 1, 2, BlockBaseMachine3Entity.polymerizer, pos, state);
+        super(ModConfig.mechanismDouble("polymerizer_energy_storage", 100.0D), 1, 2, BlockBaseMachine3Entity.polymerizer,
+                pos, state);
         this.progress = 0;
         this.defaultEnergyConsume = this.energyConsume = ModConfig.mechanismInt("polymerizer_energy_use", 1);
         this.defaultOperationLength = this.operationLength = 100;
         this.defaultTier = 1;
         this.defaultEnergyStorage = 100;
-        this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("polymerizer_soil_pollution_amount", 0.1D)));
-        this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("polymerizer_air_pollution_amount", 0.1D)));
+        this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("polymerizer_soil_pollution_amount",
+                0.1D)));
+        this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("polymerizer_air_pollution_amount",
+                0.1D)));
 
         Fluids fluids = this.addComponent(new Fluids(this));
         this.fluidTank1 = fluids.addTankInsert("fluidTank1", 12 * 1000);
 
-
         this.fluidTank2 = fluids.addTank("fluidTank2", 12 * 1000, Inventory.TypeItemSlot.OUTPUT);
-
 
         this.fluid_handler = new FluidHandlerRecipe("polymerizer", fluids);
         this.fluidTank1.setAcceptedFluids(Fluids.fluidPredicate(this.fluid_handler.getFluids(0)));
@@ -96,7 +95,6 @@ public class BlockEntityPolymerizer extends BlockEntityElectricMachine implement
         this.upgradeSlot = new InventoryUpgrade(this, 4);
         this.se = this.addComponent(ComponentBaseEnergy.asBasicSink(EnergyType.SOLARIUM, this, 1000));
         Recipes.recipes.getRecipeFluid().addInitRecipes(this);
-
     }
 
     public static int applyModifier(int base, int extra, double multiplier) {
@@ -144,7 +142,6 @@ public class BlockEntityPolymerizer extends BlockEntityElectricMachine implement
     public void readFromNBT(CompoundTag nbttagcompound) {
         super.readFromNBT(nbttagcompound);
         this.progress = nbttagcompound.getShort("progress");
-
     }
 
     public void addInformation(ItemStack stack, List<String> tooltip) {
@@ -157,7 +154,6 @@ public class BlockEntityPolymerizer extends BlockEntityElectricMachine implement
             tooltip.add(Localization.translate("iu.machines_work_length") + this.defaultOperationLength);
         }
         super.addInformation(stack, tooltip);
-
     }
 
     public CompoundTag writeToNBT(CompoundTag nbttagcompound) {
@@ -174,7 +170,6 @@ public class BlockEntityPolymerizer extends BlockEntityElectricMachine implement
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     @Override
@@ -202,7 +197,6 @@ public class BlockEntityPolymerizer extends BlockEntityElectricMachine implement
 
     public void onUnloaded() {
         super.onUnloaded();
-
     }
 
     public void updateEntityServer() {
@@ -238,7 +232,6 @@ public class BlockEntityPolymerizer extends BlockEntityElectricMachine implement
             }
         }
 
-
         if (this.fluid_handler.output() != null && se.getEnergy() >= 5 &&
                 this.fluid_handler.canOperate() && this.fluid_handler.canFillFluid() && this.energy.canUseEnergy(energyConsume)) {
             se.useEnergy(5);
@@ -248,7 +241,7 @@ public class BlockEntityPolymerizer extends BlockEntityElectricMachine implement
             if (this.progress == 0) {
                 initiate(0);
             }
-            this.progress = (short) (this.progress + 1);
+            this.progress = (short)(this.progress + 1);
             this.energy.useEnergy(energyConsume);
             double k = this.progress;
 
@@ -260,7 +253,6 @@ public class BlockEntityPolymerizer extends BlockEntityElectricMachine implement
                 initiate(2);
             }
         } else {
-
             if (this.progress != 0 && getActive()) {
                 initiate(0);
             }
@@ -274,7 +266,6 @@ public class BlockEntityPolymerizer extends BlockEntityElectricMachine implement
         if (this.upgradeSlot.tickNoMark()) {
             setOverclockRates();
         }
-
     }
 
     public void setOverclockRates() {
@@ -307,7 +298,6 @@ public class BlockEntityPolymerizer extends BlockEntityElectricMachine implement
         this.fluid_handler.fillFluid();
     }
 
-
     public MultiBlockEntity getTeBlock() {
         return BlockBaseMachine3Entity.polymerizer;
     }
@@ -322,7 +312,8 @@ public class BlockEntityPolymerizer extends BlockEntityElectricMachine implement
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenPolymerizer((ContainerMenuPolymerizer) menu);
     }
 
@@ -332,6 +323,4 @@ public class BlockEntityPolymerizer extends BlockEntityElectricMachine implement
                 EnumBlockEntityUpgrade.FluidInput
         );
     }
-
-
 }

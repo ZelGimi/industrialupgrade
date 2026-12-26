@@ -17,9 +17,7 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
-
 public class ScreenQuantumQuarry<T extends ContainerMenuQuantumQuarry> extends ScreenMain<ContainerMenuQuantumQuarry> {
-
     public final ContainerMenuQuantumQuarry container;
 
     public ScreenQuantumQuarry(ContainerMenuQuantumQuarry container1) {
@@ -36,7 +34,6 @@ public class ScreenQuantumQuarry<T extends ContainerMenuQuantumQuarry> extends S
                 new WidgetDefault<>(this.container.base.energy)
         ));
     }
-
 
     private void handleUpgradeTooltip(int mouseX, int mouseY) {
         if (mouseX >= 3 && mouseX <= 15 && mouseY >= 3 && mouseY <= 15) {
@@ -57,14 +54,11 @@ public class ScreenQuantumQuarry<T extends ContainerMenuQuantumQuarry> extends S
     protected void drawForegroundLayer(PoseStack poseStack, int par1, int par2) {
         super.drawForegroundLayer(poseStack, par1, par2);
         handleUpgradeTooltip(par1, par2);
-
     }
 
     protected void drawBackgroundAndTitle(PoseStack poseStack, float partialTicks, int mouseX, int mouseY) {
         this.bindTexture();
         this.drawTexturedModalRect(poseStack, guiLeft(), this.guiTop(), 0, 0, this.imageWidth, this.imageHeight);
-
-
     }
 
     protected void renderBg(PoseStack poseStack, float f, int x, int y) {
@@ -78,12 +72,9 @@ public class ScreenQuantumQuarry<T extends ContainerMenuQuantumQuarry> extends S
                 ,
                 guiLeft() + 150 - getblock.length() + 15, guiTop() + 24, 4210752
         );
-
     }
-
 
     public ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine.png");
     }
-
 }

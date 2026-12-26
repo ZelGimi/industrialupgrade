@@ -1,6 +1,6 @@
 package com.denfop.items.energy;
 
-
+import com.denfop.items.RepairMaterial;
 import com.denfop.config.ModConfig;
 import com.denfop.IUCore;
 import com.denfop.items.energy.instruments.EnumTypeInstruments;
@@ -43,13 +43,13 @@ import java.util.List;
 import java.util.Set;
 
 public class ItemSteelHammer extends ItemToolIU {
-
     private final Set<BlockState> mineableBlocks;
     private final List<TagKey<Block>> item_tools;
     private final Set<Material> materials;
 
     public ItemSteelHammer() {
-        super(ModConfig.itemDouble("hammer_durability", 2.0D), -3.0F, BlockTags.MINEABLE_WITH_PICKAXE, new Properties().tab(IUCore.EnergyTab).stacksTo(1).setNoRepair().durability(IUTiers.IRON.getUses()), IUTiers.IRON);
+        super(ModConfig.itemDouble("hammer_durability", 2.0D), -3.0F, BlockTags.MINEABLE_WITH_PICKAXE, new Properties()
+                .tab(IUCore.EnergyTab).stacksTo(1).durability(IUTiers.IRON.getUses()), IUTiers.IRON);
         this.materials = EnumTypeInstruments.DRILL.getMaterials();
         this.mineableBlocks = EnumTypeInstruments.DRILL.getMineableBlocks();
         this.item_tools = EnumTypeInstruments.DRILL.getListItems();
@@ -72,8 +72,10 @@ public class ItemSteelHammer extends ItemToolIU {
     }
 
     @Override
-    public void appendHoverText(ItemStack pStack, @Nullable Level pLevel, List<Component> pTooltipComponents, TooltipFlag pIsAdvanced) {
+    public void appendHoverText(ItemStack pStack, @Nullable Level pLevel, List<Component> pTooltipComponents,
+            TooltipFlag pIsAdvanced) {
         super.appendHoverText(pStack, pLevel, pTooltipComponents, pIsAdvanced);
+        RepairMaterial.STEEL_PLATE.appendTooltip(pTooltipComponents);
         pTooltipComponents.add(Component.literal(Localization.translate("iu.hammer.info")));
     }
 
@@ -178,8 +180,6 @@ public class ItemSteelHammer extends ItemToolIU {
             for (int xPos = x - xRange; xPos <= x + xRange; xPos++) {
                 for (int yPos = y - yRange + yOffset; yPos <= y + yRange + yOffset; yPos++) {
                     for (int zPos = z - zRange; zPos <= z + zRange; zPos++) {
-
-
                         if (stack.getDamageValue() < stack.getMaxDamage()) {
                             BlockPos blockPos = new BlockPos(xPos, yPos, zPos);
                             BlockState state = level.getBlockState(blockPos);
@@ -188,7 +188,6 @@ public class ItemSteelHammer extends ItemToolIU {
                             if (localBlock != Blocks.AIR
                                     && isCorrectToolForDrops(stack, state)
                                     && state.getDestroySpeed(level, blockPos) >= 0.0F) {
-
                                 if (state.getDestroySpeed(level, blockPos) > 0.0F) {
                                     boolean mined = mineBlock(stack, level, state, blockPos, player);
                                     breakBlocks |= mined;
@@ -214,7 +213,6 @@ public class ItemSteelHammer extends ItemToolIU {
             if ((localBlock != Blocks.AIR && isCorrectToolForDrops(stack, state)
                     && state.getDestroySpeed(level, pos) >= 0.0F)
                     || (block == Blocks.INFESTED_STONE)) {
-
                 if (state.getDestroySpeed(level, pos) >= 0.0F) {
                     breakBlocks = breakBlocks || mineBlock(stack, level, state, pos, player);
                 }
@@ -262,7 +260,8 @@ public class ItemSteelHammer extends ItemToolIU {
             ServerLevel serverWorld = (ServerLevel) world;
             ServerPlayer serverPlayer = (ServerPlayer) player;
 
-            if (ForgeHooks.onBlockBreakEvent(serverWorld, serverPlayer.gameMode.getGameModeForPlayer(), serverPlayer, pos) == -1) {
+            if (ForgeHooks.onBlockBreakEvent(serverWorld, serverPlayer.gameMode.getGameModeForPlayer(), serverPlayer,
+                    pos) == -1) {
                 return false;
             }
 
@@ -298,5 +297,10 @@ public class ItemSteelHammer extends ItemToolIU {
         }
 
         return true;
+    }
+
+    @Override
+    public boolean isValidRepairItem(ItemStack stack, ItemStack ingredient) {
+        return RepairMaterial.STEEL_PLATE.matches(ingredient);
     }
 }

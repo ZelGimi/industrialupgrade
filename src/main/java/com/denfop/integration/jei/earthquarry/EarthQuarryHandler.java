@@ -1,6 +1,5 @@
 package com.denfop.integration.jei.earthquarry;
 
-
 import com.denfop.IUItem;
 import com.denfop.recipes.ItemStackHelper;
 import net.minecraft.world.item.ItemStack;
@@ -10,7 +9,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class EarthQuarryHandler {
-
     private static final List<EarthQuarryHandler> recipes = new ArrayList<>();
     public final double chance;
     private final ItemStack input;
@@ -57,6 +55,4 @@ public class EarthQuarryHandler {
     public ItemStack getOutput() {
         return output;
     }
-
-
 }

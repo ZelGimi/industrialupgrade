@@ -28,7 +28,6 @@ import org.jetbrains.annotations.Nullable;
 import java.util.List;
 
 public class ItemArmorNightvisionGoggles extends ItemArmorUtility implements EnergyItem {
-
     public ItemArmorNightvisionGoggles() {
         super("nightvision", EquipmentSlot.HEAD);
         this.armorName = "nightvision_goggles";
@@ -61,8 +60,7 @@ public class ItemArmorNightvisionGoggles extends ItemArmorUtility implements Ene
     }
 
     public int getBarWidth(ItemStack stack) {
-
-        return 13 - (int) (13.0F * Math.min(
+        return 13 - (int)(13.0F * Math.min(
                 Math.max(
                         1 - ElectricItem.manager.getCharge(stack) / ElectricItem.manager.getMaxCharge(stack),
                         0.0
@@ -76,7 +74,6 @@ public class ItemArmorNightvisionGoggles extends ItemArmorUtility implements Ene
         super.appendHoverText(p_41421_, p_41422_, p_41423_, p_41424_);
         p_41423_.add(Component.translatable("iu.tooltip.nightvision_key").append(KeyboardClient.armormode.getKey().getDisplayName()));
     }
-
 
     public boolean canProvideEnergy(ItemStack stack) {
         return false;
@@ -94,14 +91,13 @@ public class ItemArmorNightvisionGoggles extends ItemArmorUtility implements Ene
         return 200.0;
     }
 
-
     public String getArmorTexture(ItemStack stack, Entity entity, EquipmentSlot slot, String type) {
         int suffix = (slot == EquipmentSlot.LEGS) ? 2 : 1;
         CompoundTag nbtData = ModUtils.nbt(stack);
         if (!nbtData.getString("mode").isEmpty()) {
-            return Constants.TEXTURES + ":textures/armor/" + "armor" + slot.ordinal() + "_" + nbtData.getString("mode") + ".png";
+            return Constants.TEXTURES + ":textures/armor/" + "armor" + slot.ordinal() + "_" + nbtData.getString("mode")
+                    + ".png";
         }
-
 
         return Constants.TEXTURES + ":textures/armor/" + this.armorName + "_" + suffix + ".png";
     }
@@ -147,7 +143,6 @@ public class ItemArmorNightvisionGoggles extends ItemArmorUtility implements Ene
         if (ret) {
             player.containerMenu.broadcastChanges();
         }
-
     }
 
     @Override
@@ -156,6 +151,4 @@ public class ItemArmorNightvisionGoggles extends ItemArmorUtility implements Ene
             ElectricItemManager.addChargeVariants(this, subItems);
         }
     }
-
-
 }

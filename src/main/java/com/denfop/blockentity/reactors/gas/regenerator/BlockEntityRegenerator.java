@@ -7,7 +7,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityRegenerator extends BlockEntityMultiBlockElement implements IRegenerator {
-
     private final int level;
     private final int max;
     private int helium;
@@ -37,5 +36,4 @@ public class BlockEntityRegenerator extends BlockEntityMultiBlockElement impleme
     public void addHelium(final int helium) {
         this.helium += helium;
     }
-
 }

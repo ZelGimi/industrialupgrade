@@ -15,7 +15,8 @@ public class ScreenDefaultResearchTable {
     public int offsetX1 = 0, offsetY1 = 0;
     public int lastMouseX1, lastMouseY1;
 
-    public ScreenDefaultResearchTable(ScreenResearchTableSpace<ContainerMenuResearchTableSpace> tileEntityResearchTableSpace, int x, int y, int width, int height) {
+    public ScreenDefaultResearchTable(ScreenResearchTableSpace<ContainerMenuResearchTableSpace> tileEntityResearchTableSpace,
+            int x, int y, int width, int height) {
         this.tile = tileEntityResearchTableSpace;
         this.x = x;
         this.y = y;
@@ -44,16 +45,15 @@ public class ScreenDefaultResearchTable {
     }
 
     public void drawForegroundLayer(PoseStack poseStack, final int par1, final int par2) {
-
     }
 
-    public void drawGuiContainerBackgroundLayer(PoseStack poseStack, final float partialTicks, final int mouseX, final int mouseY) {
-
+    public void drawGuiContainerBackgroundLayer(PoseStack poseStack, final float partialTicks, final int mouseX,
+            final int mouseY) {
         RenderSystem.enableBlend();
-        new SpaceMainBlueInterfaceWidget(tile, x + offsetX1, y + offsetY1, width, height).drawBackground(poseStack, tile.guiLeft, tile.guiTop);
+        new SpaceMainBlueInterfaceWidget(tile, x + offsetX1, y + offsetY1, width, height).drawBackground(poseStack,
+                tile.guiLeft, tile.guiTop);
 
         RenderSystem.disableBlend();
-
     }
 
     public boolean is(int x, int y) {
@@ -63,9 +63,9 @@ public class ScreenDefaultResearchTable {
     }
 
     public boolean mouseDragged(double mouseX, double mouseY, double dragX, double dragY) {
-        if (is((int) mouseX, (int) mouseY)) {
-            this.setOffsetX1((int) (this.getOffsetX1() + dragX));
-            this.setOffsetY1((int) (this.getOffsetY1() + dragY));
+        if (is((int) mouseX,(int) mouseY)) {
+            this.setOffsetX1((int)(this.getOffsetX1() + dragX));
+            this.setOffsetY1((int)(this.getOffsetY1() + dragY));
             return true;
         }
         return false;

@@ -6,8 +6,6 @@ import com.denfop.componets.ComponentBaseEnergy;
 import net.minecraft.core.Direction;
 
 public class EnergyNetDelegateSource extends EnergyNetDelegate implements Source {
-
-
     public EnergyNetDelegateSource(ComponentBaseEnergy baseEnergy) {
         super(baseEnergy);
     }
@@ -20,16 +18,18 @@ public class EnergyNetDelegateSource extends EnergyNetDelegate implements Source
         return this.sourceDirections.contains(dir);
     }
 
-
     public double canProvideEnergy() {
-        assert !this.sourceDirections.isEmpty();
+        assert!this.sourceDirections.isEmpty();
 
         return !this.sendingSidabled ? this.getSourceEnergy() : 0.0D;
     }
 
     public void extractEnergy(double amount) {
         assert amount <= this.buffer.storage;
-        this.buffer.storage -= amount;
+        if (baseEnergy != null)
+            baseEnergy.useEnergy(amount);
+        else
+            this.buffer.storage -= amount;
     }
 
     @Override
@@ -56,6 +56,4 @@ public class EnergyNetDelegateSource extends EnergyNetDelegate implements Source
     public boolean isSource() {
         return true;
     }
-
-
 }

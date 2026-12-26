@@ -10,7 +10,6 @@ import java.util.Collections;
 import java.util.List;
 
 public class PollutionAnalyzerChunkSnapshot {
-
     private final int chunkX;
     private final int chunkZ;
 

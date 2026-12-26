@@ -6,7 +6,6 @@ import com.denfop.inventory.Inventory;
 import java.util.List;
 
 public interface StorageDeviceCell extends ElectricStorage {
-
     List<ICell> getItemCells();
 
     List<ICell> getFluidCells();

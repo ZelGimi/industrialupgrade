@@ -11,7 +11,6 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.client.event.RenderLevelStageEvent;
 
 public final class PollutionWeatherRenderer {
-
     private static final int WEATHER_RADIUS = 11;
     private static final float RAIN_MIN_ALPHA = 0.025F;
     private static final float SNOW_MIN_ALPHA = 0.020F;
@@ -81,7 +80,10 @@ public final class PollutionWeatherRenderer {
     ) {
         Minecraft minecraft = Minecraft.getInstance();
         int color = PollutionWeatherUtil.getPrecipitationColor(state, false);
-
+        PollutionWeatherColumnCache.ColumnEntry[] entries = COLUMN_CACHE.getEntries();
+        int count = COLUMN_CACHE.getEntryCount();
+        if (count == 0)
+            return;
         int cameraY = Mth.floor(cameraPos.y);
         float renderTime = event.getRenderTick() + event.getPartialTick();
         float thunder = minecraft.level.getThunderLevel(event.getPartialTick());
@@ -89,9 +91,6 @@ public final class PollutionWeatherRenderer {
         Tesselator tesselator = Tesselator.getInstance();
         BufferBuilder builder = tesselator.getBuilder();
         builder.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR);
-
-        PollutionWeatherColumnCache.ColumnEntry[] entries = COLUMN_CACHE.getEntries();
-        int count = COLUMN_CACHE.getEntryCount();
 
         for (int i = 0; i < count; i++) {
             PollutionWeatherColumnCache.ColumnEntry entry = entries[i];
@@ -169,12 +168,13 @@ public final class PollutionWeatherRenderer {
         int cameraY = Mth.floor(cameraPos.y);
         float renderTime = event.getRenderTick() + event.getPartialTick();
 
+        PollutionWeatherColumnCache.ColumnEntry[] entries = COLUMN_CACHE.getEntries();
+        int count = COLUMN_CACHE.getEntryCount();
+        if (count == 0)
+            return;
         Tesselator tesselator = Tesselator.getInstance();
         BufferBuilder builder = tesselator.getBuilder();
         builder.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR);
-
-        PollutionWeatherColumnCache.ColumnEntry[] entries = COLUMN_CACHE.getEntries();
-        int count = COLUMN_CACHE.getEntryCount();
 
         for (int i = 0; i < count; i++) {
             PollutionWeatherColumnCache.ColumnEntry entry = entries[i];

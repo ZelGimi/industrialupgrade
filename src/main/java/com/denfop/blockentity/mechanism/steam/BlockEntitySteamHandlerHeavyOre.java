@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism.steam;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.blockentity.MultiBlockEntity;
@@ -40,8 +39,6 @@ import java.util.Set;
 
 public class BlockEntitySteamHandlerHeavyOre extends BlockEntityElectricMachine
         implements IUpdateTick, IType {
-
-
     public final InventoryOutput outputSlot;
     public final ComponentSteamProcess componentProcess;
     public final ComponentProgress componentProgress;
@@ -57,10 +54,10 @@ public class BlockEntitySteamHandlerHeavyOre extends BlockEntityElectricMachine
     private int[] col;
     private boolean work = false;
 
-
     public BlockEntitySteamHandlerHeavyOre(
             BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismDouble("steam_ore_separator_energy_storage", 0.0D), 1, 1, BlockBaseMachine3Entity.steam_handler_ore, pos, state);
+        super(ModConfig.mechanismDouble("steam_ore_separator_energy_storage", 0.0D), 1, 1, BlockBaseMachine3Entity.steam_handler_ore,
+                pos, state);
         this.enumTypeSlot = EnumTypeStyle.DEFAULT;
         this.outputSlot = new InventoryOutput(this, 3 + 2 * enumTypeSlot.ordinal());
         this.inputSlotA = new InventoryRecipes(this, "handlerho", this);
@@ -70,7 +67,7 @@ public class BlockEntitySteamHandlerHeavyOre extends BlockEntityElectricMachine
                 (short) 300
         ));
         this.fluids = this.addComponent(new Fluids(this));
-        this.fluidTank = fluids.addTank("fluidTank2", 4000, Inventory.TypeItemSlot.NONE, Fluids.fluidPredicate(
+        this.fluidTank = fluids.addTank("fluidTank2", 4000, Inventory.TypeItemSlot.INPUT, Fluids.fluidPredicate(
                 FluidName.fluidsteam.getInstance().get()
         ));
         this.heat = this.addComponent(HeatComponent
@@ -78,7 +75,7 @@ public class BlockEntitySteamHandlerHeavyOre extends BlockEntityElectricMachine
         this.pressure = this.addComponent(PressureComponent.asBasicSink(this, 3));
         this.steam = this.addComponent(ComponentSteamEnergy.asBasicSink(this, 4000));
         this.steam.setFluidTank(fluidTank);
-        this.componentProcess = this.addComponent(new ComponentSteamProcess(this, (int) (300 / this.getSpeed()),
+        this.componentProcess = this.addComponent(new ComponentSteamProcess(this,(int)(300 / this.getSpeed()),
                 1, 3
         ) {
             @Override
@@ -89,7 +86,6 @@ public class BlockEntitySteamHandlerHeavyOre extends BlockEntityElectricMachine
                 for (int i = 0; i < 1; i++) {
                     operate(output);
                 }
-
             }
 
             @Override
@@ -106,7 +102,6 @@ public class BlockEntitySteamHandlerHeavyOre extends BlockEntityElectricMachine
 
         this.componentProcess.setSlotOutput(outputSlot);
         this.componentProcess.setInvSlotRecipes(this.inputSlotA);
-
     }
 
     public static int applyModifier(int base, int extra, double multiplier) {
@@ -142,21 +137,17 @@ public class BlockEntitySteamHandlerHeavyOre extends BlockEntityElectricMachine
         return this.enumTypeSlot;
     }
 
-
     @Override
     public void addInformation(final ItemStack stack, final List<String> tooltip) {
-
         if (!Keyboard.isKeyDown(Keyboard.KEY_LSHIFT)) {
             tooltip.add(Localization.translate("press.lshift"));
         }
         if (Keyboard.isKeyDown(Keyboard.KEY_LSHIFT)) {
             tooltip.add(Localization.translate("iu.heatmachine.info"));
-
         }
         tooltip.add(Localization.translate("iu.steam_separator"));
         super.addInformation(stack, tooltip);
     }
-
 
     public Set<EnumBlockEntityUpgrade> getUpgradableProperties() {
         return EnumSet.of(EnumBlockEntityUpgrade.Processing, EnumBlockEntityUpgrade.Transformer,
@@ -192,14 +183,12 @@ public class BlockEntitySteamHandlerHeavyOre extends BlockEntityElectricMachine
     public void onLoaded() {
         super.onLoaded();
         if (!this.getWorld().isClientSide) {
-
             FluidState blockState = level.getFluidState(this.pos.below());
             if (blockState.getType() != net.minecraft.world.level.material.Fluids.EMPTY) {
                 this.work = blockState.getType().isSame(Fluids.LAVA);
             } else {
                 work = false;
             }
-
         }
         if (!this.getWorld().isClientSide) {
             inputSlotA.load();
@@ -211,17 +200,15 @@ public class BlockEntitySteamHandlerHeavyOre extends BlockEntityElectricMachine
         super.onUnloaded();
     }
 
-
     @Override
     public ContainerMenuSteamHandlerHeavyOre getGuiContainer(Player entityPlayer) {
         return new ContainerMenuSteamHandlerHeavyOre(entityPlayer, this);
-
     }
-
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenSteamHandlerHeavyOre((ContainerMenuSteamHandlerHeavyOre) menu);
     }
 
@@ -236,9 +223,7 @@ public class BlockEntitySteamHandlerHeavyOre extends BlockEntityElectricMachine
     }
 
     public MachineRecipe getOutput() {
-
         this.output = this.inputSlotA.process();
-
 
         return this.output;
     }
@@ -254,7 +239,6 @@ public class BlockEntitySteamHandlerHeavyOre extends BlockEntityElectricMachine
         }
     }
 
-
     @Override
     public SoundEvent getSound() {
         return EnumSound.handlerho.getSoundEvent();
@@ -262,7 +246,6 @@ public class BlockEntitySteamHandlerHeavyOre extends BlockEntityElectricMachine
 
     @Override
     public void onUpdate() {
-
     }
 
     private double getSpeed() {
@@ -291,10 +274,9 @@ public class BlockEntitySteamHandlerHeavyOre extends BlockEntityElectricMachine
         } else {
             this.col = new int[output.getRecipe().output.items.size()];
             for (int i = 0; i < col.length; i++) {
-                col[i] = (int) (output.getRecipe().output.metadata.getInt(("input" + i)) * this.coef);
+                col[i] = (int)(output.getRecipe().output.metadata.getInt(("input" + i)) * this.coef);
                 col[i] = Math.max(0, Math.min(col[i], 95) - 5);
             }
         }
     }
-
 }

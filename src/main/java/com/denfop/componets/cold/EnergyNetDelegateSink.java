@@ -8,15 +8,11 @@ import java.util.LinkedList;
 import java.util.List;
 
 public class EnergyNetDelegateSink extends EnergyNetDelegate implements ICoolSink {
-
-
     List<ICoolSource> list = new LinkedList<>();
-
 
     public EnergyNetDelegateSink(CoolComponent coolComponent) {
         super(coolComponent);
     }
-
 
     public double getDemandedCool() {
         if (this.buffer.storage != 0) {
@@ -32,7 +28,6 @@ public class EnergyNetDelegateSink extends EnergyNetDelegate implements ICoolSin
             if (this.buffer.storage < 0)
                 this.buffer.storage = 0;
         }
-
     }
 
     @Override
@@ -44,6 +39,4 @@ public class EnergyNetDelegateSink extends EnergyNetDelegate implements ICoolSin
     public List<ICoolSource> getEnergyTickList() {
         return list;
     }
-
-
 }

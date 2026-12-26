@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.Recipes;
@@ -51,7 +50,6 @@ import java.util.Set;
 
 public class BlockEntityItemDividerFluids extends BlockEntityElectricMachine implements
         BlockEntityUpgrade, IUpdateTick, IUpdatableTileEvent, IHasRecipe {
-
     public final InventoryUpgrade upgradeSlot;
     public final InventoryRecipes inputSlotA;
     public final Fluids.InternalFluidTank fluidTank1;
@@ -72,23 +70,26 @@ public class BlockEntityItemDividerFluids extends BlockEntityElectricMachine imp
     protected short progress;
 
     public BlockEntityItemDividerFluids(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismDouble("item_to_fluid_divider_energy_storage", 200.0D), 1, 0, BlockBaseMachine3Entity.item_divider_to_fluid, pos, state);
+        super(ModConfig.mechanismDouble("item_to_fluid_divider_energy_storage", 200.0D), 1, 0, BlockBaseMachine3Entity.item_divider_to_fluid,
+                pos, state);
         Recipes.recipes.addInitRecipes(this);
         this.progress = 0;
-        this.defaultEnergyConsume = this.energyConsume = ModConfig.mechanismInt("item_divider_fluids_energy_use", 1);
+        this.defaultEnergyConsume = this.energyConsume = ModConfig.mechanismInt("item_divider_fluids_energy_use",
+                1);
         this.defaultOperationLength = this.operationLength = 100;
         this.defaultTier = 1;
         this.defaultEnergyStorage = 100;
 
-        this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("item_divider_fluids_soil_pollution_amount", 0.1D)));
-        this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("item_divider_fluids_air_pollution_amount", 0.1D)));
+        this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("item_divider_fluids_soil_pollution_amount",
+                0.1D)));
+        this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("item_divider_fluids_air_pollution_amount",
+                0.1D)));
         this.inputSlotA = new InventoryRecipes(this, "item_divider_fluid", this);
         Fluids fluids = this.addComponent(new Fluids(this));
         this.fluidTank1 = fluids.addTank("fluidTank1", 12 * 1000, Inventory.TypeItemSlot.OUTPUT);
         this.output1 = new InventoryOutput(this, 2);
 
         this.fluidTank2 = fluids.addTank("fluidTank2", 12 * 1000, Inventory.TypeItemSlot.OUTPUT);
-
 
         this.fluid_handler = new FluidHandlerRecipe("item_divider_fluid", fluids);
         this.fluidTank1.setAcceptedFluids(Fluids.fluidPredicate(this.fluid_handler.getOutputFluids(0)));
@@ -99,7 +100,6 @@ public class BlockEntityItemDividerFluids extends BlockEntityElectricMachine imp
         this.fluidSlot2.setTypeFluidSlot(InventoryFluid.TypeFluidSlot.OUTPUT);
 
         this.upgradeSlot = new InventoryUpgrade(this, 4);
-
     }
 
     public static void addRecipe(ItemStack container, FluidStack... fluidStack) {
@@ -115,7 +115,6 @@ public class BlockEntityItemDividerFluids extends BlockEntityElectricMachine imp
         Recipes.recipes.getRecipeFluid().addRecipe("item_divider_fluid", new BaseFluidMachineRecipe(new InputFluid(
                 container), Arrays.asList(
                 fluidStack)));
-
     }
 
     public void addInformation(ItemStack stack, List<String> tooltip) {
@@ -128,18 +127,16 @@ public class BlockEntityItemDividerFluids extends BlockEntityElectricMachine imp
             tooltip.add(Localization.translate("iu.machines_work_length") + 100);
         }
         super.addInformation(stack, tooltip);
-
     }
 
     public ContainerMenuItemDividerFluids getGuiContainer(final Player var1) {
         return new ContainerMenuItemDividerFluids(var1, this);
-
     }
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
-
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenItemDividerFluids((ContainerMenuItemDividerFluids) menu);
     }
 
@@ -255,7 +252,6 @@ public class BlockEntityItemDividerFluids extends BlockEntityElectricMachine imp
 
     @Override
     public void onUpdate() {
-
     }
 
     public void onLoaded() {
@@ -265,14 +261,11 @@ public class BlockEntityItemDividerFluids extends BlockEntityElectricMachine imp
             this.fluid_handler.load(this.inputSlotA.get(0));
             this.getOutput();
         }
-
-
     }
 
     public void readFromNBT(CompoundTag nbttagcompound) {
         super.readFromNBT(nbttagcompound);
         this.progress = nbttagcompound.getShort("progress");
-
     }
 
     public CompoundTag writeToNBT(CompoundTag nbttagcompound) {
@@ -289,7 +282,6 @@ public class BlockEntityItemDividerFluids extends BlockEntityElectricMachine imp
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     @Override
@@ -355,8 +347,8 @@ public class BlockEntityItemDividerFluids extends BlockEntityElectricMachine imp
             }
         }
 
-
-        if (this.output != null && !this.inputSlotA.isEmpty() && this.inputSlotA.continue_process(this.output) && this.fluid_handler.output() != null && this.fluid_handler.canFillFluid() && this.energy.canUseEnergy(
+        if (this.output != null && !this.inputSlotA.isEmpty() && this.inputSlotA.continue_process(this.output)
+                && this.fluid_handler.output() != null && this.fluid_handler.canFillFluid() && this.energy.canUseEnergy(
                 energyConsume)) {
             if (!this.getActive()) {
                 setActive(true);
@@ -364,7 +356,7 @@ public class BlockEntityItemDividerFluids extends BlockEntityElectricMachine imp
             if (this.progress == 0) {
                 initiate(0);
             }
-            this.progress = (short) (this.progress + 1);
+            this.progress = (short)(this.progress + 1);
             this.energy.useEnergy(energyConsume);
             double k = this.progress;
 
@@ -390,7 +382,6 @@ public class BlockEntityItemDividerFluids extends BlockEntityElectricMachine imp
         if (this.upgradeSlot.tickNoMark()) {
             setOverclockRates();
         }
-
     }
 
     public void setOverclockRates() {
@@ -405,7 +396,6 @@ public class BlockEntityItemDividerFluids extends BlockEntityElectricMachine imp
         if (this.operationLength < 1) {
             this.operationLength = 1;
         }
-
     }
 
     public void operate() {
@@ -435,9 +425,7 @@ public class BlockEntityItemDividerFluids extends BlockEntityElectricMachine imp
         );
     }
 
-
     public double getProgress() {
         return this.guiProgress;
     }
-
 }

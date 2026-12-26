@@ -15,7 +15,6 @@ import net.minecraftforge.fluids.FluidStack;
 import java.util.*;
 
 public final class SpaceBodyDefinitionRegistry {
-
     public static final String STONE = "stone";
     public static final String TOP = "top";
     public static final String SUBSURFACE = "subsurface";
@@ -70,7 +69,6 @@ public final class SpaceBodyDefinitionRegistry {
 
     public static void bootstrapDefaults() {
         clear();
-
 
         for (SpaceBodyRef body : SpaceBodyCatalog.allBodies()) {
             register(body.name(), SpaceBodyDefinition.create());

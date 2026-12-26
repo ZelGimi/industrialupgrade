@@ -26,15 +26,14 @@ import javax.annotation.Nonnull;
 import java.util.List;
 
 public class GeneticReplicatorCategory extends ScreenMain implements IRecipeCategory<GeneticReplicatorHandler> {
-
     private final IDrawableStatic bg;
     private final JeiInform jeiInform;
-
 
     public GeneticReplicatorCategory(
             IGuiHelper guiHelper, JeiInform jeiInform
     ) {
-        super(((BlockEntityOilRefiner) BlockRefinerEntity.refiner.getDummyTe()).getGuiContainer(Minecraft.getInstance().player));
+        super(((BlockEntityOilRefiner) BlockRefinerEntity.refiner.getDummyTe()).getGuiContainer(Minecraft.getInstance()
+                .player));
         this.jeiInform = jeiInform;
         this.title = net.minecraft.network.chat.Component.literal(getTitles());
         bg = guiHelper.createDrawable(new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine" +
@@ -42,10 +41,9 @@ public class GeneticReplicatorCategory extends ScreenMain implements IRecipeCate
                 77
         );
         this.componentList.clear();
-        this.addWidget(TankWidget.createNormal(this, 12, 20, ((BlockEntityOilRefiner) container.base).fluidTank1));
-        this.addWidget(TankWidget.createNormal(this, 60, 20, ((BlockEntityOilRefiner) container.base).fluidTank2));
-        this.addWidget(TankWidget.createNormal(this, 108, 20, ((BlockEntityOilRefiner) container.base).fluidTank2));
-
+        this.addWidget(TankWidget.createNormal(this, 12, 20,((BlockEntityOilRefiner) container.base).fluidTank1));
+        this.addWidget(TankWidget.createNormal(this, 60, 20,((BlockEntityOilRefiner) container.base).fluidTank2));
+        this.addWidget(TankWidget.createNormal(this, 108, 20,((BlockEntityOilRefiner) container.base).fluidTank2));
     }
 
     @Override
@@ -53,13 +51,11 @@ public class GeneticReplicatorCategory extends ScreenMain implements IRecipeCate
         return jeiInform.recipeType;
     }
 
-
     @Nonnull
     @Override
     public String getTitles() {
         return Localization.translate((JEICompat.getBlockStack(BlockBaseMachine3Entity.genetic_replicator)).getDescriptionId());
     }
-
 
     @Nonnull
     @Override
@@ -68,7 +64,8 @@ public class GeneticReplicatorCategory extends ScreenMain implements IRecipeCate
     }
 
     @Override
-    public void draw(GeneticReplicatorHandler recipe, IRecipeSlotsView recipeSlotsView, PoseStack stack, double mouseX, double mouseY) {
+    public void draw(GeneticReplicatorHandler recipe, IRecipeSlotsView recipeSlotsView, PoseStack stack, double mouseX,
+            double mouseY) {
         new ScreenWidget(this, 88, 40, EnumTypeComponent.FLUID_PART1,
                 new WidgetDefault<>(new EmptyWidget())
         ).drawBackground(stack, this.guiLeft, this.guiTop);
@@ -82,16 +79,15 @@ public class GeneticReplicatorCategory extends ScreenMain implements IRecipeCate
 
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, GeneticReplicatorHandler recipes, IFocusGroup focuses) {
-        builder.addSlot(RecipeIngredientRole.INPUT, 16, 24).setFluidRenderer(12000, true, 12, 47).addFluidStack(recipes.getInput().getFluid(), recipes.getInput().getAmount());
-        builder.addSlot(RecipeIngredientRole.INPUT, 16 + 48, 24).setFluidRenderer(12000, true, 12, 47).addFluidStack(recipes.getOutput().getFluid(), recipes.getOutput().getAmount());
-        builder.addSlot(RecipeIngredientRole.OUTPUT, 16 + 96, 24).setFluidRenderer(12000, true, 12, 47).addFluidStack(recipes.getOutput1().getFluid(), recipes.getOutput1().getAmount());
-
+        builder.addSlot(RecipeIngredientRole.INPUT, 16, 24).setFluidRenderer(12000, true, 12, 47).addFluidStack(recipes
+                .getInput().getFluid(), recipes.getInput().getAmount());
+        builder.addSlot(RecipeIngredientRole.INPUT, 16 + 48, 24).setFluidRenderer(12000, true, 12, 47).addFluidStack(recipes
+                .getOutput().getFluid(), recipes.getOutput().getAmount());
+        builder.addSlot(RecipeIngredientRole.OUTPUT, 16 + 96, 24).setFluidRenderer(12000, true, 12, 47).addFluidStack(recipes
+                .getOutput1().getFluid(), recipes.getOutput1().getAmount());
     }
-
 
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guioilrefiner.png");
     }
-
-
 }

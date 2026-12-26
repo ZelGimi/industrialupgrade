@@ -9,7 +9,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityGasTurbineBlower extends BlockEntityMultiBlockElement implements IBlower {
-
     public BlockEntityGasTurbineBlower(BlockPos pos, BlockState state) {
         super(BlockGasTurbineEntity.gas_turbine_blower, pos, state);
     }
@@ -23,5 +22,4 @@ public class BlockEntityGasTurbineBlower extends BlockEntityMultiBlockElement im
     public BlockTileEntity getBlock() {
         return IUItem.gasTurbine.getBlock(getTeBlock());
     }
-
 }

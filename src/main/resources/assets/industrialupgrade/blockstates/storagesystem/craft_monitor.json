@@ -1,0 +1,50 @@
+{
+  "variants": {
+    "facing=north,type=craft_monitor": {
+      "model": "industrialupgrade:block/storagesystem/craft_monitor"
+    },
+    "facing=east,type=craft_monitor": {
+      "model": "industrialupgrade:block/storagesystem/craft_monitor",
+      "y": 90
+    },
+    "facing=south,type=craft_monitor": {
+      "model": "industrialupgrade:block/storagesystem/craft_monitor",
+      "y": 180
+    },
+    "facing=west,type=craft_monitor": {
+      "model": "industrialupgrade:block/storagesystem/craft_monitor",
+      "y": 270
+    },
+    "facing=down,type=craft_monitor": {
+      "model": "industrialupgrade:block/storagesystem/craft_monitor",
+      "x": 90
+    },
+    "facing=up,type=craft_monitor": {
+      "model": "industrialupgrade:block/storagesystem/craft_monitor",
+      "x": 270
+    },
+    "facing=north,type=craft_monitor_active": {
+      "model": "industrialupgrade:block/storagesystem/craft_monitor_active"
+    },
+    "facing=east,type=craft_monitor_active": {
+      "model": "industrialupgrade:block/storagesystem/craft_monitor_active",
+      "y": 90
+    },
+    "facing=south,type=craft_monitor_active": {
+      "model": "industrialupgrade:block/storagesystem/craft_monitor_active",
+      "y": 180
+    },
+    "facing=west,type=craft_monitor_active": {
+      "model": "industrialupgrade:block/storagesystem/craft_monitor_active",
+      "y": 270
+    },
+    "facing=down,type=craft_monitor_active": {
+      "model": "industrialupgrade:block/storagesystem/craft_monitor_active",
+      "x": 90
+    },
+    "facing=up,type=craft_monitor_active": {
+      "model": "industrialupgrade:block/storagesystem/craft_monitor_active",
+      "x": 270
+    }
+  }
+}

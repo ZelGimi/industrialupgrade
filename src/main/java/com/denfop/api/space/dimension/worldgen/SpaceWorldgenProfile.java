@@ -31,7 +31,6 @@ public record SpaceWorldgenProfile(
         boolean cratered,
         boolean atmosphereSoft
 ) {
-
     public static SpaceWorldgenProfile of(final SpaceBodyRef body, final SpaceGenerationMode mode) {
         final SpaceBodyDefinition definition = SpaceBodyDefinitionRegistry.getOrBuild(body, mode);
         final String name = body.name().toLowerCase();
@@ -40,12 +39,17 @@ public record SpaceWorldgenProfile(
         final BlockState top = definition.getLayer(SpaceBodyDefinitionRegistry.TOP);
         final BlockState fluid = definition.getLayer(SpaceBodyDefinitionRegistry.FLUID);
 
-        final boolean volcanic = fluid != null && fluid.getBlock() == net.minecraft.world.level.material.Fluids.FLOWING_LAVA.defaultFluidState().createLegacyBlock().getBlock()
+        final boolean volcanic = fluid != null && fluid.getBlock() == net.minecraft.world.level.material.Fluids.FLOWING_LAVA
+                .defaultFluidState().createLegacyBlock().getBlock()
                 || stone != null && (stone.is(Blocks.BLACKSTONE) || stone.is(Blocks.BASALT) || top.is(Blocks.MAGMA_BLOCK));
-        final boolean icy = stone != null && (stone.is(Blocks.PACKED_ICE) || stone.is(Blocks.BLUE_ICE) || top.is(Blocks.SNOW_BLOCK) || top.is(Blocks.PACKED_ICE));
-        final boolean dusty = top != null && (top.is(Blocks.RED_SANDSTONE) || top.is(Blocks.RED_SAND) || top.is(Blocks.SANDSTONE) || top.is(Blocks.TERRACOTTA));
-        final boolean cratered = body.isSatellite() || mode == SpaceGenerationMode.AIRLESS_BARREN || mode == SpaceGenerationMode.AIRLESS_CRATERED || mode == SpaceGenerationMode.ASTEROID_FIELD;
-        final boolean atmosphereSoft = !body.isSatellite() && mode != SpaceGenerationMode.AIRLESS_BARREN && mode != SpaceGenerationMode.AIRLESS_CRATERED && mode != SpaceGenerationMode.ASTEROID_FIELD;
+        final boolean icy = stone != null && (stone.is(Blocks.PACKED_ICE) || stone.is(Blocks.BLUE_ICE) || top.is(Blocks
+                .SNOW_BLOCK) || top.is(Blocks.PACKED_ICE));
+        final boolean dusty = top != null && (top.is(Blocks.RED_SANDSTONE) || top.is(Blocks.RED_SAND) || top.is(Blocks.SANDSTONE)
+                || top.is(Blocks.TERRACOTTA));
+        final boolean cratered = body.isSatellite() || mode == SpaceGenerationMode.AIRLESS_BARREN || mode == SpaceGenerationMode
+                .AIRLESS_CRATERED || mode == SpaceGenerationMode.ASTEROID_FIELD;
+        final boolean atmosphereSoft = !body.isSatellite() && mode != SpaceGenerationMode.AIRLESS_BARREN && mode != SpaceGenerationMode
+                .AIRLESS_CRATERED && mode != SpaceGenerationMode.ASTEROID_FIELD;
 
         int tunnel = base(name, 1, 2, 5);
         int halls = base(name, 2, 1, 3);
@@ -64,7 +68,8 @@ public record SpaceWorldgenProfile(
         int volcanicFields = volcanic ? base(name, 14, 1, 3) : 0;
         int craters = cratered ? base(name, 15, 2, 5) : 0;
         int rifts = volcanic || dusty ? base(name, 16, 1, 3) : base(name, 16, 0, 1);
-        int crystals = icy ? base(name, 17, 2, 5) : (mode == SpaceGenerationMode.CRYO_CHEMICAL ? base(name, 17, 1, 3) : 0);
+        int crystals = icy ? base(name, 17, 2, 5) : (mode == SpaceGenerationMode.CRYO_CHEMICAL ? base(name,
+                17, 1, 3) : 0);
 
         if (name.equals("io")) {
             volcanicFields += 2;

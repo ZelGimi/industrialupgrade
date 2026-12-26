@@ -19,16 +19,14 @@ import java.util.List;
 
 @OnlyIn(Dist.CLIENT)
 public class ScreenUpgradeItem<T extends ContainerMenuHeldUpgradeItem> extends ScreenMain<ContainerMenuHeldUpgradeItem> {
-
     private static final ResourceLocation background = new ResourceLocation(Constants.TEXTURES, "textures/gui/guiblacklist.png");
     final List<ItemStack> list;
     private final String name;
 
-
     public ScreenUpgradeItem(ContainerMenuHeldUpgradeItem container, final ItemStack itemStack1) {
         super(container);
 
-        this.name = com.denfop.utils.ModUtils.cleanComponentString(itemStack1.getDisplayName().getString());
+        this.name = itemStack1.getHoverName().getString();
         this.imageHeight = 125;
         this.list = ModUtils.get_blacklist_block();
         final List<String> list2 = UpgradeSystem.system.getBlackList(itemStack1);
@@ -41,32 +39,28 @@ public class ScreenUpgradeItem<T extends ContainerMenuHeldUpgradeItem> extends S
             int y = i / 9;
             int x = i % 9;
             ItemStack stack = this.list.get(i);
-            this.addWidget(new ItemStackWidget(this, 8 + x * 18, 40 + y * 18, () -> stack));
+            this.addWidget(new ItemStackWidget(this, 8 + x * 18, 40 + y * 18,() -> stack));
         }
     }
 
     protected void drawForegroundLayer(PoseStack poseStack, int par1, int par2) {
         super.drawForegroundLayer(poseStack, par1, par2);
         RenderSystem.setShaderColor(1, 1, 1, 1);
-        this.font.draw(poseStack, this.name, (this.imageWidth - this.getStringWidth(this.name)) / 2, 11, 0);
+        this.font.draw(poseStack, this.name,(this.imageWidth - this.getStringWidth(this.name)) / 2, 11, 0);
         this.font.draw(poseStack,
                 Localization.translate("iu.blacklist_description"),
                 (this.imageWidth - this.getStringWidth(Localization.translate("iu.blacklist_description"))) / 2,
                 21,
                 0
         );
-
     }
 
     protected void drawBackgroundAndTitle(PoseStack poseStack, float partialTicks, int mouseX, int mouseY) {
         this.bindTexture();
         this.drawTexturedModalRect(poseStack, this.guiLeft, this.guiTop, 0, 0, this.imageWidth, this.imageHeight);
-
-
     }
 
     protected ResourceLocation getTexture() {
         return background;
     }
-
 }

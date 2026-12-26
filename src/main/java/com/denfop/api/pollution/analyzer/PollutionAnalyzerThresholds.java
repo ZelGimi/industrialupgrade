@@ -3,7 +3,6 @@ package com.denfop.api.pollution.analyzer;
 import net.minecraft.nbt.CompoundTag;
 
 public class PollutionAnalyzerThresholds {
-
     private final String medium;
     private final double recommendedMax;
     private final double warningFrom;

@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism.multimechanism.quad;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.blockentity.MultiBlockEntity;
@@ -14,7 +13,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityQuadOreWashing extends BlockEntityMultiMachine {
-
     private final SoilPollutionComponent pollutionSoil;
     private final AirPollutionComponent pollutionAir;
 
@@ -24,8 +22,10 @@ public class BlockEntityQuadOreWashing extends BlockEntityMultiMachine {
                 EnumMultiMachine.QUAD_OreWashing.lenghtOperation,
                 BlockMoreMachine3Entity.quadorewashing, pos, state
         );
-        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("quad_ore_washing_soil_pollution_amount", 0.025D)));
-        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("quad_ore_washing_air_pollution_amount", 0.05D)));
+        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("quad_ore_washing_soil_pollution_amount",
+                0.025D)));
+        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("quad_ore_washing_air_pollution_amount",
+                0.05D)));
     }
 
     public MultiBlockEntity getTeBlock() {
@@ -44,5 +44,4 @@ public class BlockEntityQuadOreWashing extends BlockEntityMultiMachine {
     public int getSize(int size) {
         return Math.min(size, this.tank.getFluidAmount() / 1000);
     }
-
 }

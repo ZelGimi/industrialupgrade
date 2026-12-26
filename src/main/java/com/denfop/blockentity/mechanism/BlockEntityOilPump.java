@@ -1,9 +1,11 @@
 package com.denfop.blockentity.mechanism;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.blockentity.MultiBlockEntity;
+import com.denfop.api.collision.MultiCellCollisionManager;
+import com.denfop.blockentity.collision.BlockEntityCollisionProxy;
+import com.denfop.events.TickHandlerIU;
 import com.denfop.api.container.CustomWorldContainer;
 import com.denfop.api.upgrades.BlockEntityUpgrade;
 import com.denfop.api.upgrades.EnumBlockEntityUpgrade;
@@ -53,20 +55,22 @@ import net.minecraftforge.fluids.capability.templates.FluidTank;
 import org.apache.commons.lang3.mutable.MutableObject;
 
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.EnumSet;
 import java.util.List;
 import java.util.Set;
 
-public class BlockEntityOilPump extends BlockEntityElectricLiquidTankInventory implements BlockEntityUpgrade, IManufacturerBlock {
-
-    private static final List<AABB> aabbs = Collections.singletonList(new AABB(0, 0.0D, -1.0, 1.0, 2.0D,
-            2.0
-    ));
+public class BlockEntityOilPump extends BlockEntityElectricLiquidTankInventory implements BlockEntityUpgrade,
+        IManufacturerBlock {
+    private static final List<AABB> AABBS_Z = Collections.singletonList(new AABB(0, 0, -1, 1, 2, 2));
+    private static final List<AABB> AABBS_X = Collections.singletonList(new AABB(-1, 0, 0, 2, 2, 1));
     public final int defaultTier;
     public final InventoryUpgrade upgradeSlot;
     public final InventoryFluid containerslot;
     public int levelMech;
+    private int animationSyncedLevel = -1;
     public boolean find;
     public int count;
     public int maxcount;
@@ -74,29 +78,40 @@ public class BlockEntityOilPump extends BlockEntityElectricLiquidTankInventory i
     public int type;
 
     public BlockEntityOilPump(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismDouble("pumpjack_energy_storage", 50000.0D), 14, ModConfig.mechanismInt("pumpjack_tank_capacity", 20), Fluids.fluidPredicate(FluidName.fluidpetroleum.getInstance().get(),
-                FluidName.fluidsour_light_oil.getInstance().get(), FluidName.fluidsour_heavy_oil.getInstance().get(),
-                FluidName.fluidsour_medium_oil.getInstance().get(), FluidName.fluidsweet_medium_oil.getInstance().get(),
-                FluidName.fluidsweet_heavy_oil.getInstance().get()
-        ), BlockPetrolQuarryEntity.petrol_quarry, pos, state);
+        super(ModConfig.mechanismDouble("pumpjack_energy_storage", 50000.0D), 14,
+                ModConfig.mechanismInt("pumpjack_tank_capacity", 20),
+                Fluids.fluidPredicate(FluidName.fluidpetroleum.getInstance().get(),
+                FluidName.fluidsour_light_oil.getInstance().get(),
+                FluidName.fluidsour_heavy_oil.getInstance().get(),
+                FluidName.fluidsour_medium_oil.getInstance().get(),
+                FluidName.fluidsweet_medium_oil.getInstance().get(),
+                FluidName.fluidsweet_heavy_oil.getInstance().get()),
+                BlockPetrolQuarryEntity.petrol_quarry, pos, state);
+
+        if (state != null && this.block.facingProperty != null && state.hasProperty(this.block.facingProperty)) {
+            Direction initialFacing = (Direction) state.getValue(this.block.facingProperty);
+            if (initialFacing.getAxis().isHorizontal()) {
+                this.facing = (byte) initialFacing.ordinal();
+            }
+        }
         this.containerslot = new InventoryFluidByList(this,
                 Inventory.TypeItemSlot.INPUT, 1, InventoryFluid.TypeFluidSlot.OUTPUT,
                 FluidName.fluidpetroleum.getInstance().get(),
-                FluidName.fluidsour_light_oil.getInstance().get(), FluidName.fluidsour_heavy_oil.getInstance().get(),
-                FluidName.fluidsour_medium_oil.getInstance().get(), FluidName.fluidsweet_medium_oil.getInstance().get(),
-                FluidName.fluidsweet_heavy_oil.getInstance().get()
-        );
+                FluidName.fluidsour_light_oil.getInstance().get(),
+                FluidName.fluidsour_heavy_oil.getInstance().get(),
+                FluidName.fluidsour_medium_oil.getInstance().get(),
+                FluidName.fluidsweet_medium_oil.getInstance().get(),
+                FluidName.fluidsweet_heavy_oil.getInstance().get());
         this.upgradeSlot = new InventoryUpgrade(this, 4);
         this.defaultTier = 14;
         this.levelMech = 0;
-
-        fluidTank.setTypeItemSlot(Inventory.TypeItemSlot.INPUT);
+        this.fluidTank.setTypeItemSlot(Inventory.TypeItemSlot.INPUT);
         this.fluidTank.setTypeItemSlot(Inventory.TypeItemSlot.OUTPUT);
     }
 
     private static int applyModifier(int extra) {
-        double ret = (double) Math.round(((double) 14 + (double) extra));
-        return ret > 2.147483647E9D ? 2147483647 : (int) ret;
+        double ret = Math.round(14.0D + extra);
+        return ret > 2.147483647E9D ? Integer.MAX_VALUE : (int) ret;
     }
 
     public MultiBlockEntity getTeBlock() {
@@ -113,72 +128,94 @@ public class BlockEntityOilPump extends BlockEntityElectricLiquidTankInventory i
     }
 
     @Override
-    public void setLevelMech(final int levelMech) {
+    public void setLevelMech(int levelMech) {
         this.levelMech = Math.max(0, Math.min(10, levelMech));
         this.setChanged();
     }
 
     @Override
-    public void removeLevel(final int level) {
+    public void removeLevel(int level) {
         this.levelMech = Math.max(0, this.levelMech - level);
         this.setChanged();
     }
 
-
     @Override
-    public void addInformation(final ItemStack stack, final List<String> tooltip) {
+    public void addInformation(ItemStack stack, List<String> tooltip) {
         tooltip.add(Localization.translate("iu.oil_quarry.info"));
         if (!Keyboard.isKeyDown(Keyboard.KEY_LSHIFT)) {
             tooltip.add(Localization.translate("press.lshift"));
         }
         if (Keyboard.isKeyDown(Keyboard.KEY_LSHIFT)) {
-            tooltip.add(Localization.translate("iu.machines_work_energy") + 1 + Localization.translate("iu" +
-                    ".machines_work_energy_type_eu"));
+            tooltip.add(Localization.translate("iu.machines_work_energy") + 1
+                    + Localization.translate("iu.machines_work_energy_type_eu"));
         }
         if (stack.hasTag() && stack.getTag().contains("fluid")) {
-            FluidStack fluidStack = FluidStack.loadFluidStackFromNBT((CompoundTag) stack.getTag().get("fluid"));
-
-            tooltip.add(Localization.translate("iu.fluid.info") + com.denfop.utils.ModUtils.cleanComponentString(fluidStack.getDisplayName().getString()));
+            FluidStack fluidStack = FluidStack.loadFluidStackFromNBT(stack.getTag().getCompound("fluid"));
+            tooltip.add(Localization.translate("iu.fluid.info")
+                    + fluidStack.getDisplayName().getString());
             tooltip.add(Localization.translate("iu.fluid.info1") + fluidStack.getAmount() / 1000 + " B");
-
         }
         super.addInformation(stack, tooltip);
     }
 
     @Override
-    public CompoundTag writeToNBT(final CompoundTag nbttagcompound) {
-        super.writeToNBT(nbttagcompound);
-        nbttagcompound.putInt("level", this.levelMech);
-        nbttagcompound.putBoolean("find", this.find);
-        return nbttagcompound;
+    public CompoundTag writeToNBT(CompoundTag tag) {
+        super.writeToNBT(tag);
+        tag.putInt("level", this.levelMech);
+        tag.putBoolean("find", this.find);
+        return tag;
     }
 
     @Override
-    public void readFromNBT(final CompoundTag nbttagcompound) {
-        super.readFromNBT(nbttagcompound);
-        this.levelMech = Math.max(0, Math.min(10, nbttagcompound.contains("level") ? nbttagcompound.getInt("level") : nbttagcompound.getInt("levelMech")));
-        this.find = nbttagcompound.getBoolean("find");
+    public void readFromNBT(CompoundTag tag) {
+        super.readFromNBT(tag);
+        this.levelMech = Math.max(0, Math.min(10,
+                tag.contains("level") ? tag.getInt("level") : tag.getInt("levelMech")));
+        this.find = tag.getBoolean("find");
     }
 
     @Override
-    public void readContainerPacket(final CustomPacketBuffer customPacketBuffer) {
-        super.readContainerPacket(customPacketBuffer);
+    public CustomPacketBuffer writePacket() {
+        CustomPacketBuffer packet = super.writePacket();
         try {
-            count = (int) DecoderHandler.decode(customPacketBuffer);
-            find = (boolean) DecoderHandler.decode(customPacketBuffer);
-            maxcount = (int) DecoderHandler.decode(customPacketBuffer);
-            levelMech = (int) DecoderHandler.decode(customPacketBuffer);
-            type = (int) DecoderHandler.decode(customPacketBuffer);
-            vein = (VeinBase) DecoderHandler.decode(customPacketBuffer);
+            EncoderHandler.encode(packet, levelMech);
+        }
+        catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        return packet;
+    }
+
+    @Override
+    public void readPacket(CustomPacketBuffer buffer) {
+        super.readPacket(buffer);
+        this.isChangeShape = true;
+        try {
+            levelMech = (int) DecoderHandler.decode(buffer);
+        }
+        catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    @Override
+    public void readContainerPacket(CustomPacketBuffer buffer) {
+        super.readContainerPacket(buffer);
+        try {
+            count = (int) DecoderHandler.decode(buffer);
+            find = (boolean) DecoderHandler.decode(buffer);
+            maxcount = (int) DecoderHandler.decode(buffer);
+            levelMech = (int) DecoderHandler.decode(buffer);
+            type = (int) DecoderHandler.decode(buffer);
+            vein = (VeinBase) DecoderHandler.decode(buffer);
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     @Override
     public CustomPacketBuffer writeContainerPacket() {
-        final CustomPacketBuffer packet = super.writeContainerPacket();
+        CustomPacketBuffer packet = super.writeContainerPacket();
         try {
             EncoderHandler.encode(packet, count);
             EncoderHandler.encode(packet, find);
@@ -197,54 +234,53 @@ public class BlockEntityOilPump extends BlockEntityElectricLiquidTankInventory i
     }
 
     @Override
-    public boolean onActivated(Player player, InteractionHand hand, Direction side, Vec3 vec3) {
+    public boolean onActivated(Player player, InteractionHand hand, Direction side, Vec3 hit) {
         if (levelMech < 10) {
             ItemStack stack = player.getItemInHand(hand);
             if (!stack.getItem().equals(IUItem.upgrade_speed_creation.getItem())) {
-                return super.onActivated(player, hand, side, vec3);
-            } else {
-                stack.shrink(1);
-                this.levelMech++;
-                this.setChanged();
-                return true;
+                return super.onActivated(player, hand, side, hit);
             }
-        } else {
-            return super.onActivated(player, hand, side, vec3);
+            stack.shrink(1);
+            this.levelMech++;
+            this.setChanged();
+            return true;
         }
+        return super.onActivated(player, hand, side, hit);
     }
 
-
     public List<ItemStack> getWrenchDrops(Player player, int fortune) {
-        List<ItemStack> ret = super.getWrenchDrops(player, fortune);
+        List<ItemStack> drops = super.getWrenchDrops(player, fortune);
         if (this.levelMech != 0) {
-            ret.add(new ItemStack(IUItem.upgrade_speed_creation.getItem(), this.levelMech));
+            drops.add(new ItemStack(IUItem.upgrade_speed_creation.getItem(), this.levelMech));
             this.levelMech = 0;
         }
-        return ret;
+        return drops;
     }
 
     private void updateTileEntityField() {
         new PacketUpdateFieldTile(this, "vein", vein);
+        new PacketUpdateFieldTile(this, "count", count);
+        new PacketUpdateFieldTile(this, "maxcount", maxcount);
+        new PacketUpdateFieldTile(this, "find", find);
+        new PacketUpdateFieldTile(this, "type", type);
     }
 
     public ItemStack adjustDrop(ItemStack drop, boolean wrench) {
         drop = super.adjustDrop(drop, wrench);
-        if (drop.is(this.getPickBlock(
-                null,
-                null
-        ).getItem()) && (wrench || this.teBlock.getDefaultDrop() == DefaultDrop.Self)) {
-            CompoundTag nbt = ModUtils.nbt(drop);
+        if (drop.is(this.getPickBlock(null, null).getItem())
+                && (wrench || this.teBlock.getDefaultDrop() == DefaultDrop.Self)) {
+            CompoundTag tag = ModUtils.nbt(drop);
             if (this.fluidTank.getFluidAmount() > 0) {
-                nbt.put("fluid", this.fluidTank.getFluid().writeToNBT(new CompoundTag()));
+                tag.put("fluid", this.fluidTank.getFluid().writeToNBT(new CompoundTag()));
             }
         }
         return drop;
     }
 
     @Override
-    public void onPlaced(final ItemStack stack, final LivingEntity placer, final Direction facing) {
+    public void onPlaced(ItemStack stack, LivingEntity placer, Direction facing) {
         super.onPlaced(stack, placer, facing);
-        if (this.getLevel().isClientSide) {
+        if (this.level.isClientSide) {
             return;
         }
         this.vein = VeinSystem.system.getVein(new ChunkPos(this.pos));
@@ -255,7 +291,7 @@ public class BlockEntityOilPump extends BlockEntityElectricLiquidTankInventory i
             this.type = this.vein.getType().ordinal();
         }
         if (stack.hasTag() && stack.getTag().contains("fluid")) {
-            FluidStack fluidStack = FluidStack.loadFluidStackFromNBT((CompoundTag) stack.getTag().get("fluid"));
+            FluidStack fluidStack = FluidStack.loadFluidStackFromNBT(stack.getTag().getCompound("fluid"));
             if (fluidStack != null) {
                 this.fluidTank.fill(fluidStack, IFluidHandler.FluidAction.EXECUTE);
             }
@@ -264,26 +300,60 @@ public class BlockEntityOilPump extends BlockEntityElectricLiquidTankInventory i
         updateTileEntityField();
     }
 
-    public void updateField(String name, CustomPacketBuffer is) {
-
+    public void updateField(String name, CustomPacketBuffer buffer) {
+        if (name.equals("animationLevel")) {
+            try {
+                levelMech = (int) DecoderHandler.decode(buffer);
+            }
+            catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+            return;
+        }
         if (name.equals("fluidTank")) {
             try {
-                FluidTank fluidTank = (FluidTank) DecoderHandler.decode(is);
-                this.fluidTank.readFromNBT(fluidTank.writeToNBT(new CompoundTag()));
+                FluidTank tank = (FluidTank) DecoderHandler.decode(buffer);
+                this.fluidTank.readFromNBT(tank.writeToNBT(new CompoundTag()));
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
         }
         if (name.equals("vein")) {
             try {
-                vein = (VeinBase) DecoderHandler.decode(is);
-
+                vein = (VeinBase) DecoderHandler.decode(buffer);
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
         }
-
-        super.updateField(name, is);
+        if (name.equals("count")) {
+            try {
+                count = (int) DecoderHandler.decode(buffer);
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+        }
+        if (name.equals("maxcount")) {
+            try {
+                maxcount = (int) DecoderHandler.decode(buffer);
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+        }
+        if (name.equals("find")) {
+            try {
+                find = (boolean) DecoderHandler.decode(buffer);
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+        }
+        if (name.equals("type")) {
+            try {
+                type = (int) DecoderHandler.decode(buffer);
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+        }
+        super.updateField(name, buffer);
     }
 
     @Override
@@ -292,27 +362,76 @@ public class BlockEntityOilPump extends BlockEntityElectricLiquidTankInventory i
         if (this.level.isClientSide) {
             return;
         }
-        this.vein = VeinSystem.system.getVein(new ChunkPos(pos));
+        this.vein = VeinSystem.system.getVein(new ChunkPos(this.pos));
         if (this.vein != VeinSystem.system.getEMPTY()) {
-            boolean find = this.vein.get();
-            if (this.find != find) {
-                this.vein.setFind(this.find);
+            if (this.find && !this.vein.get()) {
+                VeinSystem.system.markFieldFound(this.level, this.vein);
             }
-            this.count = this.vein.getCol();
-            this.maxcount = this.vein.getMaxCol();
+            this.find = this.vein.get();
+            refreshFieldStats(VeinSystem.system.getFieldMembers(this.level, this.vein.getChunk()));
             this.type = this.vein.getType().ordinal();
         }
         updateTileEntityField();
     }
 
-
+    @Override
     public List<AABB> getAabbs(boolean forCollision) {
-        return aabbs;
+        return getFacing().getAxis() == Direction.Axis.X ? AABBS_X : AABBS_Z;
     }
 
+    @Override
+    public boolean canSetFacingWrench(Direction facing, Player player) {
+        if (facing != null && facing.getAxis().isHorizontal()
+                && facing.getAxis() != getFacing().getAxis() && this.level != null) {
+            AABB box = (facing.getAxis() == Direction.Axis.X ? AABBS_X : AABBS_Z).get(0);
+            BlockPos origin = getBlockPos();
+            for (int x = (int) box.minX; x < (int) box.maxX; x++) {
+                for (int y = (int) box.minY; y < (int) box.maxY; y++) {
+                    for (int z = (int) box.minZ; z < (int) box.maxZ; z++) {
+                        BlockPos pos = origin.offset(x, y, z);
+                        if (pos.equals(origin))
+                            continue;
+                        if (!this.level.hasChunkAt(pos) || this.level.isOutsideBuildHeight(pos))
+                            return false;
+                        BlockState state = this.level.getBlockState(pos);
+                        if (state.is(IUItem.COLLISION_PROXY.get())) {
+                            if (!(this.level.getBlockEntity(pos) instanceof BlockEntityCollisionProxy proxy)
+                                    || !origin.equals(proxy.getMasterPos()))
+                                return false;
+                        } else if (!state.isAir() && !state.canBeReplaced(Fluids.EMPTY)) {
+                            return false;
+                        }
+                    }
+                }
+            }
+        }
+        return super.canSetFacingWrench(facing, player);
+    }
+
+    @Override
+    public void setFacing(Direction facing) {
+        Direction previous = getFacing();
+        super.setFacing(facing);
+        if (previous == getFacing())
+            return;
+        this.isChangeShape = true;
+        if (this.level != null && !this.level.isClientSide) {
+            this.setChanged();
+            BlockPos masterPos = getBlockPos();
+            TickHandlerIU.requestSingleWorldTick(this.level, world -> {
+                if (world.hasChunkAt(masterPos) && world.getBlockEntity(masterPos) == this) {
+                    MultiCellCollisionManager.refresh(world, masterPos);
+                }
+            });
+        }
+    }
 
     public void updateEntityServer() {
         super.updateEntityServer();
+        if (animationSyncedLevel != levelMech) {
+            animationSyncedLevel = levelMech;
+            new PacketUpdateFieldTile(this, "animationLevel", levelMech);
+        }
         if (this.vein == null || this.vein.getType() != Type.OIL) {
             return;
         }
@@ -321,75 +440,115 @@ public class BlockEntityOilPump extends BlockEntityElectricLiquidTankInventory i
         if (this.containerslot.transferFromTank(this.fluidTank, output, true)
                 && (output.getValue() == null || this.outputSlot.canAdd(output.getValue()))) {
             this.containerslot.transferFromTank(this.fluidTank, output, false);
-
             if (output.getValue() != null) {
                 this.outputSlot.add(output.getValue());
             }
         }
-        if (this.energy.getEnergy() >= 1 && this.find) {
-            get_oil();
+
+        List<VeinBase> members = VeinSystem.system.getFieldMembers(this.level, new ChunkPos(this.pos));
+        refreshFieldStats(members);
+        boolean produced = false;
+        if (this.energy.getEnergy() >= 1 && this.find
+                && this.fluidTank.getFluidAmount() < this.fluidTank.getCapacity()) {
+            produced = get_oil(members);
+        }
+
+        if (produced) {
             if (!this.getActive()) {
                 this.setActive(true);
                 initiate(0);
             }
-        } else {
-            if (this.getActive()) {
-                this.setActive(false);
-                initiate(2);
-            }
+        } else if (this.getActive()) {
+            this.setActive(false);
+            initiate(2);
         }
-
-
+        syncFieldStats();
     }
 
-    private void get_oil() {
-        if (vein.getCol() >= 1) {
-            int size = Math.min(this.levelMech * 15 + 5, vein.getCol());
-            size = Math.min(size, this.fluidTank.getCapacity() - this.fluidTank.getFluidAmount());
-            if (this.fluidTank.getFluidAmount() + size <= this.fluidTank.getCapacity()) {
-                int variety = this.vein.getMeta() / 3;
-                int type = this.vein.getMeta() % 3;
-                switch (variety) {
-                    case 0:
-                        switch (type) {
-                            case 0:
-                                this.fluidTank.fill(new FluidStack(FluidName.fluidpetroleum.getInstance().get(), size), IFluidHandler.FluidAction.EXECUTE);
-                                break;
-                            case 1:
-                                this.fluidTank.fill(new FluidStack(FluidName.fluidsweet_medium_oil.getInstance().get(), size), IFluidHandler.FluidAction.EXECUTE);
-                                break;
-                            case 2:
-                                this.fluidTank.fill(new FluidStack(FluidName.fluidsweet_heavy_oil.getInstance().get(), size), IFluidHandler.FluidAction.EXECUTE);
-                                break;
-                        }
-                        break;
-                    case 1:
-                        switch (type) {
-                            case 0:
-                                this.fluidTank.fill(new FluidStack(FluidName.fluidsour_light_oil.getInstance().get(), size), IFluidHandler.FluidAction.EXECUTE);
-                                break;
-                            case 1:
-                                this.fluidTank.fill(new FluidStack(FluidName.fluidsour_medium_oil.getInstance().get(), size), IFluidHandler.FluidAction.EXECUTE);
-                                break;
-                            case 2:
-                                this.fluidTank.fill(new FluidStack(FluidName.fluidsour_heavy_oil.getInstance().get(), size), IFluidHandler.FluidAction.EXECUTE);
-                                break;
-                        }
-                        break;
-                }
-
-
-                vein.removeCol(size);
-                this.count = vein.getCol();
-                this.energy.useEnergy(1);
-                updateTileEntityField();
-                if (this.upgradeSlot.tickNoMark()) {
-                    setUpgradestat();
-                }
+    private boolean get_oil(List<VeinBase> members) {
+        List<VeinBase> candidates = new ArrayList<>();
+        for (VeinBase member : members) {
+            if (member.getType() == Type.OIL && member.getCol() > 0) {
+                candidates.add(member);
             }
         }
+        ChunkPos origin = new ChunkPos(this.pos);
+        candidates.sort(Comparator
+                .comparingInt((VeinBase member) -> member.getSize().getId())
+                .thenComparingLong(member -> distanceSquared(member.getChunk(), origin)));
+
+        for (VeinBase source : candidates) {
+            int tankSpace = this.fluidTank.getCapacity() - this.fluidTank.getFluidAmount();
+            int configuredRate = Math.max(1, this.levelMech * 15 + 5);
+            int rate = Math.min(configuredRate, source.getSize().getMaxExtractionPerTick());
+            int amount = Math.min(Math.min(rate, source.getCol()), tankSpace);
+            if (amount <= 0) {
+                continue;
+            }
+
+            int variety = source.getMeta() / 3;
+            int oilType = source.getMeta() % 3;
+            net.minecraft.world.level.material.Fluid fluid;
+            if (variety == 0) {
+                fluid = switch (oilType) {
+                    case 1 -> FluidName.fluidsweet_medium_oil.getInstance().get();
+                    case 2 -> FluidName.fluidsweet_heavy_oil.getInstance().get();
+                    default -> FluidName.fluidpetroleum.getInstance().get();
+                };
+            } else {
+                fluid = switch (oilType) {
+                    case 0 -> FluidName.fluidsour_light_oil.getInstance().get();
+                    case 1 -> FluidName.fluidsour_medium_oil.getInstance().get();
+                    default -> FluidName.fluidsour_heavy_oil.getInstance().get();
+                };
+            }
+
+            int accepted = this.fluidTank.fill(new FluidStack(fluid, amount), IFluidHandler.FluidAction.EXECUTE);
+            if (accepted <= 0) {
+                continue;
+            }
+
+            source.removeCol(accepted);
+            this.energy.useEnergy(1);
+            if (this.upgradeSlot.tickNoMark()) {
+                setUpgradestat();
+            }
+            refreshFieldStats(members);
+            return true;
+        }
+        return false;
     }
 
+    private void refreshFieldStats(List<VeinBase> members) {
+        int remaining = 0;
+        int maximum = 0;
+        for (VeinBase member : members) {
+            if (member.getType() == Type.OIL) {
+                remaining += Math.max(0, member.getCol());
+                maximum += Math.max(0, member.getMaxCol());
+            }
+        }
+        this.count = remaining;
+        this.maxcount = maximum;
+        this.type = this.vein == null ? Type.EMPTY.ordinal() : this.vein.getType().ordinal();
+        this.find = this.vein != null && this.vein.get();
+    }
+
+    private void syncFieldStats() {
+        if (this.level == null || this.level.isClientSide || this.level.getGameTime() % 4 != 0) {
+            return;
+        }
+        new PacketUpdateFieldTile(this, "count", this.count);
+        new PacketUpdateFieldTile(this, "maxcount", this.maxcount);
+        new PacketUpdateFieldTile(this, "find", this.find);
+        new PacketUpdateFieldTile(this, "type", this.type);
+    }
+
+    private static long distanceSquared(ChunkPos a, ChunkPos b) {
+        long dx = (long) a.x - b.x;
+        long dz = (long) a.z - b.z;
+        return dx * dx + dz * dz;
+    }
 
     public void setChanged() {
         super.setChanged();
@@ -422,28 +581,31 @@ public class BlockEntityOilPump extends BlockEntityElectricLiquidTankInventory i
         return "Machines/InterruptOne.ogg";
     }
 
+    @Override
+    public ContainerMenuOilPump getGuiContainer(Player player) {
+        return new ContainerMenuOilPump(player, this);
+    }
 
     @Override
-    public ContainerMenuOilPump getGuiContainer(Player entityPlayer) {
-        return new ContainerMenuOilPump(entityPlayer, this);
-    }
-
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player entityPlayer, ContainerMenuBase<? extends CustomWorldContainer> isAdmin) {
-        return new ScreenOilPump((ContainerMenuOilPump) isAdmin);
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(
+            Player player, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+        return new ScreenOilPump((ContainerMenuOilPump) menu);
     }
-
 
     @Override
     public Set<EnumBlockEntityUpgrade> getUpgradableProperties() {
-        return EnumSet.of(EnumBlockEntityUpgrade.Transformer, EnumBlockEntityUpgrade.FluidExtract
-        );
+        return EnumSet.of(EnumBlockEntityUpgrade.Transformer, EnumBlockEntityUpgrade.FluidExtract);
     }
-
 
     @Override
     public SoundEvent getSound() {
         return EnumSound.oilgetter.getSoundEvent();
     }
 
+    @Override
+    public AABB getRenderBoundingBox() {
+        BlockPos p = getBlockPos();
+        return new AABB(p.getX() - 2, p.getY() - 2, p.getZ() - 2, p.getX() + 3, p.getY() + 3, p.getZ() + 3);
+    }
 }

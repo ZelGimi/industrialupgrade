@@ -9,8 +9,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityLightningRodReceiver extends BlockEntityMultiBlockElement implements IReceiver {
-
-
     public BlockEntityLightningRodReceiver(BlockPos pos, BlockState state) {
         super(BlockLightningRodEntity.lightning_rod_receiver, pos, state);
     }
@@ -24,6 +22,4 @@ public class BlockEntityLightningRodReceiver extends BlockEntityMultiBlockElemen
     public BlockTileEntity getBlock() {
         return IUItem.lightning_rod.getBlock(getTeBlock());
     }
-
-
 }

@@ -15,7 +15,6 @@ public class ItemIngots<T extends Enum<T> & ISubEnum> extends ItemMain<T> implem
         super(new Item.Properties().tab(IUCore.RecourseTab), element);
     }
 
-
     @Override
     public Item getItem() {
         return this;

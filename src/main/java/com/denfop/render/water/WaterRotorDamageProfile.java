@@ -1,6 +1,5 @@
 package com.denfop.render.water;
 
-
 import com.denfop.api.windsystem.WindRotor;
 import com.denfop.blockentity.hydroturbine.BlockEntityHydroTurbineController;
 import com.denfop.blockentity.mechanism.water.BlockEntityBaseWaterGenerator;
@@ -11,10 +10,8 @@ import java.util.HashMap;
 import java.util.Map;
 
 public final class WaterRotorDamageProfile {
-
     private static final int BLADE_COUNT = 4;
     private static final int CACHE_LIMIT = 2048;
-
 
     private static final int DAMAGE_STATES = 15;
 
@@ -126,7 +123,7 @@ public final class WaterRotorDamageProfile {
         BladeRenderState[] blades = new BladeRenderState[BLADE_COUNT];
         for (int i = 0; i < BLADE_COUNT; i++) {
             BladeRenderState state = new BladeRenderState();
-            state.phase = range(seed, 400 + i, 0.0F, (float) (Math.PI * 2.0));
+            state.phase = range(seed, 400 + i, 0.0F,(float)(Math.PI * 2.0));
             blades[i] = state;
         }
 
@@ -138,7 +135,6 @@ public final class WaterRotorDamageProfile {
 
         switch (damageState) {
             case 0 -> {
-                // Идеальный ротор.
             }
 
             case 1 -> {

@@ -36,7 +36,6 @@ import javax.annotation.Nonnull;
 import java.util.List;
 
 public class GeneticPolymizerCategory extends ScreenMain implements IRecipeCategory<GeneticPolymizerHandler> {
-
     private final IDrawableStatic bg;
     private final ContainerMenuGeneticPolymerizer container1;
     private final ScreenWidget progress_bar;
@@ -47,7 +46,8 @@ public class GeneticPolymizerCategory extends ScreenMain implements IRecipeCateg
     public GeneticPolymizerCategory(
             IGuiHelper guiHelper, JeiInform jeiInform
     ) {
-        super(((BlockEntityGeneticPolymerizer) BlockBaseMachine3Entity.genetic_polymerizer.getDummyTe()).getGuiContainer(Minecraft.getInstance().player));
+        super(((BlockEntityGeneticPolymerizer) BlockBaseMachine3Entity.genetic_polymerizer.getDummyTe()).getGuiContainer(Minecraft
+                .getInstance().player));
         this.jeiInform = jeiInform;
         this.title = net.minecraft.network.chat.Component.literal(getTitles());
         bg = guiHelper.createDrawable(new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine" +
@@ -67,7 +67,6 @@ public class GeneticPolymizerCategory extends ScreenMain implements IRecipeCateg
         this.addWidget(TankWidget.createNormal(this, 0, 4,
                 ((BlockEntityGeneticPolymerizer) BlockBaseMachine3Entity.genetic_polymerizer.getDummyTe()).fluidTank
         ));
-
     }
 
     @Override
@@ -81,7 +80,6 @@ public class GeneticPolymizerCategory extends ScreenMain implements IRecipeCateg
         return Localization.translate(JEICompat.getBlockStack(BlockBaseMachine3Entity.genetic_polymerizer).getDescriptionId());
     }
 
-
     @Nonnull
     @Override
     public IDrawable getBackground() {
@@ -89,7 +87,8 @@ public class GeneticPolymizerCategory extends ScreenMain implements IRecipeCateg
     }
 
     @Override
-    public void draw(GeneticPolymizerHandler recipe, IRecipeSlotsView recipeSlotsView, PoseStack stack, double mouseX, double mouseY) {
+    public void draw(GeneticPolymizerHandler recipe, IRecipeSlotsView recipeSlotsView, PoseStack stack, double mouseX,
+            double mouseY) {
         progress++;
         if (this.energy < 100) {
             energy++;
@@ -106,7 +105,6 @@ public class GeneticPolymizerCategory extends ScreenMain implements IRecipeCateg
         for (final ScreenWidget element : ((List<ScreenWidget>) this.elements)) {
             element.drawBackground(stack, this.guiLeft, this.guiTop);
         }
-
     }
 
     @Override
@@ -115,19 +113,18 @@ public class GeneticPolymizerCategory extends ScreenMain implements IRecipeCateg
         final List<ItemStack> inputs = recipes.getInputs();
         int i = 0;
         for (; i < inputs.size(); i++) {
-            builder.addSlot(RecipeIngredientRole.INPUT, slots1.get(i).getJeiX(), slots1.get(i).getJeiY()).addItemStacks(JeiIngredientHelper.getInputVariants(recipes, i, inputs.get(i)));
+            builder.addSlot(RecipeIngredientRole.INPUT, slots1.get(i).getJeiX(), slots1.get(i).getJeiY()).addItemStacks(JeiIngredientHelper
+                    .getInputVariants(recipes, i, inputs.get(i)));
         }
 
         final SlotInvSlot outputSlot = container1.findClassSlot(InventoryOutput.class);
         builder.addSlot(RecipeIngredientRole.OUTPUT, outputSlot.getJeiX(), outputSlot.getJeiY()).addItemStack(recipes.getOutput());
 
-        builder.addSlot(RecipeIngredientRole.INPUT, 4, 8).setFluidRenderer(12000, true, 12, 47).addFluidStack(recipes.getInput2().getFluid(), recipes.getInput2().getAmount());
+        builder.addSlot(RecipeIngredientRole.INPUT, 4, 8).setFluidRenderer(12000, true, 12, 47).addFluidStack(recipes.getInput2()
+                .getFluid(), recipes.getInput2().getAmount());
     }
-
 
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/GUIPlastic.png".toLowerCase());
     }
-
-
 }

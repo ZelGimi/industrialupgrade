@@ -9,7 +9,6 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.capability.templates.FluidTank;
 
-
 public class TileEntityRenderAutoLatexCollector implements BlockEntityRenderer<BlockEntityAutoLatexCollector> {
     private final BlockEntityRendererProvider.Context contex;
 
@@ -19,7 +18,7 @@ public class TileEntityRenderAutoLatexCollector implements BlockEntityRenderer<B
 
     @Override
     public void render(BlockEntityAutoLatexCollector te, float partialTicks, PoseStack poseStack,
-                       MultiBufferSource bufferSource, int packedLight, int combinedOverlay) {
+            MultiBufferSource bufferSource, int packedLight, int combinedOverlay) {
         FluidTank tank = te.tank;
         FluidStack fluidStack = tank.getFluid();
         if (!fluidStack.isEmpty()) {
@@ -30,9 +29,9 @@ public class TileEntityRenderAutoLatexCollector implements BlockEntityRenderer<B
             poseStack.pushPose();
             poseStack.translate(0.55, -0.38, 0.55);
             poseStack.translate(0.0, 0.4, 0.0);
-            RenderFluidBlock.renderFluid(fluidStack, bufferSource, te.getLevel(), te.getPos(), poseStack, scale * 0.5f, 0.45f, 0);
+            RenderFluidBlock.renderFluid(fluidStack, bufferSource, te.getLevel(), te.getPos(), poseStack, scale * 0.5f,
+                    0.45f, 0);
             poseStack.popPose();
         }
-
     }
 }

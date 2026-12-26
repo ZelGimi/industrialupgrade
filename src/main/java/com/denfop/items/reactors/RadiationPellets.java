@@ -28,7 +28,6 @@ public class RadiationPellets<T extends Enum<T> & ISubEnum> extends ItemMain<T> 
         }
     }
 
-
     @Override
     public int getRadiationDuration() {
         return 200;

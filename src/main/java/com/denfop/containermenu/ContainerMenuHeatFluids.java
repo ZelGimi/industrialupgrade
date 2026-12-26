@@ -5,7 +5,6 @@ import com.denfop.containermenu.slot.SlotInvSlot;
 import net.minecraft.world.entity.player.Player;
 
 public class ContainerMenuHeatFluids extends ContainerMenuFullInv<BlockEntityFluidHeater> {
-
     public ContainerMenuHeatFluids(Player entityPlayer, BlockEntityFluidHeater tileEntity1) {
         super(entityPlayer, tileEntity1, 206);
 
@@ -18,8 +17,5 @@ public class ContainerMenuHeatFluids extends ContainerMenuFullInv<BlockEntityFlu
                     i, 152, 21 + i * 18
             ));
         }
-
     }
-
-
 }

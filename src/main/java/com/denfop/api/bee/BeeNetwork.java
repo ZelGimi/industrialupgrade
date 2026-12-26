@@ -1,6 +1,5 @@
 package com.denfop.api.bee;
 
-
 import com.denfop.blockentity.bee.BlockEntityApiary;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.ChunkPos;
@@ -13,7 +12,8 @@ import java.util.Map;
 
 public class BeeNetwork {
     public static BeeNetwork instance;
-    Map<Integer, Bee> beeMap = new HashMap<>();
+    volatile Map<Integer, Bee> beeMap = new HashMap<>();
+    final ThreadLocal<Map<Integer, Bee>> definitionBuild = new ThreadLocal<>();
     Map<ResourceKey<Level>, Map<ChunkPos, List<BlockEntityApiary>>> mapWorldApiary = new HashMap<>();
 
     public static void init() {
@@ -60,6 +60,11 @@ public class BeeNetwork {
         }
     }
 
+    public Bee getBee(net.minecraft.resources.ResourceLocation key) {
+        Integer id = com.denfop.datagen.loader.SpeciesDataLoader.beeId(key);
+        return id == null ? null : getBee(id);
+    }
+
     public Bee getBee(int id) {
         return beeMap.get(id);
     }
@@ -69,8 +74,17 @@ public class BeeNetwork {
     }
 
     public void addBee(BeeBase beeBase) {
-        this.beeMap.putIfAbsent(beeBase.getId(), beeBase);
+        var target = definitionBuild.get();
+        if (target != null)
+            target.putIfAbsent(beeBase.getId(), beeBase);
+        else if (!beeMap.containsKey(beeBase.getId())) {
+            synchronized (this) {
+                if (!beeMap.containsKey(beeBase.getId())) {
+                    var next = new HashMap<>(beeMap);
+                    next.put(beeBase.getId(), beeBase);
+                    beeMap = next;
+                }
+            }
+        }
     }
-
-
 }

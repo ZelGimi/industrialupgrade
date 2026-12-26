@@ -11,7 +11,6 @@ import com.denfop.api.bee.genetics.Genome;
 import com.denfop.api.blockentity.MultiBlockEntity;
 import com.denfop.api.crop.Crop;
 import com.denfop.api.crop.CropNetwork;
-import com.denfop.api.item.DamageItem;
 import com.denfop.api.pollution.PollutionManager;
 import com.denfop.api.pollution.component.ChunkLevel;
 import com.denfop.api.pollution.component.LevelPollution;
@@ -69,9 +68,7 @@ import java.util.stream.Collectors;
 import static com.denfop.api.bee.genetics.GeneticsManager.enumGeneticListMap;
 import static com.denfop.api.bee.genetics.GeneticsManager.geneticTraitsMap;
 
-
 public class BlockEntityApiary extends BlockEntityInventory implements IApiaryTile {
-
     static final int percentAttackBee = 20;
     static final int percentDoctorBee = 20;
     static final int percentWorkersBee = 45;
@@ -132,12 +129,12 @@ public class BlockEntityApiary extends BlockEntityInventory implements IApiaryTi
     List<TileEntityCrop> passedCrops = new ArrayList<>();
     List<BlockEntityApiary> apiaries = new ArrayList<>();
     List<BlockEntityApiary> passedApiaries = new ArrayList<>();
-    double slowAging = 1;
-    double producing = 1;
-    double speedCrop = 1;
-    double speedBirthRate = 1;
+    double slowAging = 0;
+    double producing = 0;
+    double speedCrop = 0;
+    double speedBirthRate = 0;
     int chanceCrossing = 0;
-    double chanceHealing = 1;
+    double chanceHealing = 0;
     int generation = 0;
     Genome genome;
     List<LevelChunk> chunks = new ArrayList<>();
@@ -172,89 +169,89 @@ public class BlockEntityApiary extends BlockEntityInventory implements IApiaryTi
         this.invSlotProduct = new InventoryOutput(this, 7);
         this.invSlotFood = new InventoryOutput(this, 1);
         this.invSlotJelly = new InventoryOutput(this, 1);
-        this.foodCellSlot = new Inventory(this, Inventory.TypeItemSlot.INPUT, 1) {
+        this.foodCellSlot = new Inventory(this, Inventory.TypeItemSlot.INPUT, 1)
+
+        {
             @Override
             public boolean canPlaceItem(final int index, final ItemStack stack) {
                 return stack.getItem() instanceof ItemFluidCell;
             }
         };
-        this.jellyCellSlot = new Inventory(this, Inventory.TypeItemSlot.INPUT, 1) {
+        this.jellyCellSlot = new Inventory(this, Inventory.TypeItemSlot.INPUT, 1)
+
+        {
             @Override
             public boolean canPlaceItem(final int index, final ItemStack stack) {
                 return stack.getItem() instanceof ItemFluidCell;
             }
         };
-        this.frameSlot = new Inventory(this, Inventory.TypeItemSlot.INPUT, 4) {
+        this.frameSlot = new Inventory(this, Inventory.TypeItemSlot.INPUT, 4)
+
+        {
             @Override
             public boolean canPlaceItem(final int index, final ItemStack stack) {
                 return stack.getItem() instanceof FrameItem;
             }
 
             @Override
-            public ItemStack set(final int index, final ItemStack content) {
-                super.set(index, content);
+            public void setChanged() {
+                super.setChanged();
                 update();
-                return content;
             }
 
+            @Override
+            public ItemStack removeItemNoUpdate(int index) {
+                ItemStack result = super.removeItemNoUpdate(index);
+                update();
+                return result;
+            }
 
+            @Override
+            public void clear() {
+                super.clear();
+                update();
+            }
+
+            @Override
             public void update() {
-                reset();
+                slowAging = 0;
+                producing = 0;
+                speedCrop = 0;
+                speedBirthRate = 0;
+                chanceHealing = 0;
+                chanceCrossing = 0;
+                maxFood = maxDefaultFood;
+                maxJelly = maxDefaultJelly;
+
+                FrameAttributeLevel[] levels = FrameAttributeLevel.values();
+                int[] counts = new int[levels.length];
                 for (ItemStack stack : contents) {
-                    if (!stack.isEmpty()) {
-                        FrameItem frameItem = (FrameItem) stack.getItem();
-                        FrameAttributeLevel attributeLevel = frameItem.getAttribute(stack.getDamageValue());
-                        switch (attributeLevel.getAttribute()) {
-                            case STORAGE_FOOD:
-                                maxFood = (short) (maxDefaultFood * attributeLevel.getValue());
-                            case STORAGE_JELLY:
-                                maxJelly = (short) (maxDefaultJelly * attributeLevel.getValue());
-                            case PRODUCING:
-                                producing *= attributeLevel.getValue();
-                                break;
-                            case SLOW_AGING:
-                                slowAging *= attributeLevel.getValue();
-                                break;
-                            case SPEED_CROP:
-                                speedCrop *= attributeLevel.getValue();
-                                break;
-                            case CHANCE_HEALING:
-                                chanceHealing *= attributeLevel.getValue();
-                                break;
-                            case SPEED_BIRTH_RATE:
-                                speedBirthRate *= attributeLevel.getValue();
-                                break;
-                            case CHANCE_CROSSING:
-                                chanceCrossing = Math.max(chanceCrossing, (int) attributeLevel.getValue());
+                    if (!stack.isEmpty() && stack.getItem() instanceof FrameItem frame
+                            && frame.getCustomDamage(stack) < frame.getMaxCustomDamage(stack)) {
+                        FrameAttributeLevel attribute = frame.getAttribute(stack.getDamageValue());
+                        if (attribute != null) {
+                            counts[attribute.ordinal()]++;
                         }
                     }
                 }
-                if (chanceHealing == 1) {
-                    chanceCrossing = 0;
+                double remainingAgeSpeed = 1;
+                for (FrameAttributeLevel attribute : levels) {
+                    int count = counts[attribute.ordinal()];
+                    if (count == 0)
+                        continue;
+                    double value = attribute.getValue();
+                    switch (attribute.getAttribute()) {
+                        case STORAGE_FOOD -> maxFood = (short) Math.max(maxFood, maxDefaultFood * value);
+                        case STORAGE_JELLY -> maxJelly = (short) Math.max(maxJelly, maxDefaultJelly * value);
+                        case PRODUCING -> producing += value * count;
+                        case SLOW_AGING -> remainingAgeSpeed *= Math.pow(1 - value, count);
+                        case SPEED_CROP -> speedCrop += value * count;
+                        case CHANCE_HEALING -> chanceHealing += value * count;
+                        case SPEED_BIRTH_RATE -> speedBirthRate += value * count;
+                        case CHANCE_CROSSING -> chanceCrossing = Math.max(chanceCrossing,(int) value);
+                    }
                 }
-                if (speedBirthRate == 1) {
-                    speedBirthRate = 0;
-                }
-                if (speedCrop == 1) {
-                    speedCrop = 0;
-                }
-                if (slowAging == 1) {
-                    slowAging = 0;
-                }
-                if (producing == 1) {
-                    producing = 0;
-                }
-            }
-
-            public void reset() {
-                slowAging = 1;
-                producing = 1;
-                maxFood = maxDefaultFood;
-                maxJelly = maxDefaultJelly;
-                speedCrop = 1;
-                speedBirthRate = 1;
-                chanceCrossing = 0;
-                chanceHealing = 1;
+                slowAging = 1 - remainingAgeSpeed;
             }
         };
     }
@@ -268,7 +265,7 @@ public class BlockEntityApiary extends BlockEntityInventory implements IApiaryTi
     }
 
     public int getChanceCrossing() {
-        return queen != null ? queen.getChance() + chanceCrossing : 0;
+        return queen != null ? Math.max(0, Math.min(100, queen.getChance() + chanceCrossing)) : 0;
     }
 
     @Override
@@ -296,10 +293,8 @@ public class BlockEntityApiary extends BlockEntityInventory implements IApiaryTi
                 entityWeightMap.put(player, weight);
             }
 
-
         return entityWeightMap;
     }
-
 
     public void set() {
         if (genome == null) {
@@ -340,14 +335,12 @@ public class BlockEntityApiary extends BlockEntityInventory implements IApiaryTi
             this.mortalityGenome = genome.getLevelGenome(EnumGenetic.MORTALITY_RATE, Double.class);
         }
 
-
         if (genome.hasGenome(EnumGenetic.SUN)) {
             this.sunGenome = genome.getLevelGenome(EnumGenetic.SUN, Boolean.class);
         }
         if (genome.hasGenome(EnumGenetic.NIGHT)) {
             this.nightGenome = genome.getLevelGenome(EnumGenetic.NIGHT, Boolean.class);
         }
-
 
         if (genome.hasGenome(EnumGenetic.AIR)) {
             this.airPollution = genome.getLevelGenome(EnumGenetic.AIR, LevelPollution.class);
@@ -394,15 +387,15 @@ public class BlockEntityApiary extends BlockEntityInventory implements IApiaryTi
         this.coef = customPacketBuffer.readDouble();
         long packedData = customPacketBuffer.readLong();
 
-        this.task = (int) (packedData & 0x7F);
-        this.workers = (int) ((packedData >> 7) & 0x7F);
-        this.builders = (int) ((packedData >> 14) & 0x7F);
-        this.attacks = (int) ((packedData >> 21) & 0x7F);
-        this.bees = (int) ((packedData >> 28) & 0x7F);
-        this.doctors = (int) ((packedData >> 35) & 0x7F);
-        this.death = (int) ((packedData >> 42) & 0x7F);
-        this.birth = (int) ((packedData >> 49) & 0x7F);
-        this.ill = (int) ((packedData >> 56) & 0x7F);
+        this.task = (int)(packedData & 0x7F);
+        this.workers = (int)((packedData >> 7) & 0x7F);
+        this.builders = (int)((packedData >> 14) & 0x7F);
+        this.attacks = (int)((packedData >> 21) & 0x7F);
+        this.bees = (int)((packedData >> 28) & 0x7F);
+        this.doctors = (int)((packedData >> 35) & 0x7F);
+        this.death = (int)((packedData >> 42) & 0x7F);
+        this.birth = (int)((packedData >> 49) & 0x7F);
+        this.ill = (int)((packedData >> 56) & 0x7F);
         this.maxFood = customPacketBuffer.readShort();
         this.maxJelly = customPacketBuffer.readShort();
         this.food = customPacketBuffer.readDouble();
@@ -424,7 +417,6 @@ public class BlockEntityApiary extends BlockEntityInventory implements IApiaryTi
                 this.stack = (ItemStack) DecoderHandler.decode(customPacketBuffer);
                 this.genome = new Genome(stack);
             } catch (IOException e) {
-
             }
         } else {
             queen = null;
@@ -467,7 +459,6 @@ public class BlockEntityApiary extends BlockEntityInventory implements IApiaryTi
             try {
                 EncoderHandler.encode(buffer, this.stack);
             } catch (IOException e) {
-
             }
         }
         return buffer;
@@ -505,7 +496,8 @@ public class BlockEntityApiary extends BlockEntityInventory implements IApiaryTi
                 this.biome = this.getWorld().getBiome(pos).get();
                 reset();
                 set();
-                this.coef = this.queen.canWorkInBiome(biome, level) || genome.hasGenome(EnumGenetic.COEF_BIOME) ? 1 : 0.5;
+                this.coef = this.queen.canWorkInBiome(biome, level) || genome.hasGenome(EnumGenetic.COEF_BIOME)
+                        ? 1 : 0.5;
                 this.axisAlignedBB = new AABB(
                         pos.getX() + this.queen.getSizeTerritory().minX * radiusGenome,
                         pos.getY() + this.queen.getSizeTerritory().minY * radiusGenome,
@@ -539,7 +531,6 @@ public class BlockEntityApiary extends BlockEntityInventory implements IApiaryTi
                 int maxX = (int) Math.floor(axisAlignedBB.maxX) >> 4;
                 int minZ = (int) Math.floor(axisAlignedBB.minZ) >> 4;
                 int maxZ = (int) Math.floor(axisAlignedBB.maxZ) >> 4;
-
 
                 for (int chunkX = minX; chunkX <= maxX; chunkX++) {
                     for (int chunkZ = minZ; chunkZ <= maxZ; chunkZ++) {
@@ -575,7 +566,6 @@ public class BlockEntityApiary extends BlockEntityInventory implements IApiaryTi
                 products.forEach(product -> queen.addPercentProduct(product.getCrop(), product.getChance()));
             }
         }
-
     }
 
     @Override
@@ -616,34 +606,42 @@ public class BlockEntityApiary extends BlockEntityInventory implements IApiaryTi
                 this.coef = genome.hasGenome(EnumGenetic.COEF_BIOME) ? 1 : coef;
                 int totalBeeCount = nbt.getInt("swarm");
                 if (!nbt.contains("info")) {
-                    int attackBeeCount = (int) (totalBeeCount * (percentAttackBee / 100.0));
-                    int doctorBeeCount = (int) (totalBeeCount * (percentDoctorBee / 100.0));
-                    int workersBeeCount = (int) (totalBeeCount * (percentWorkersBee / 100.0));
+                    int attackBeeCount = (int)(totalBeeCount * (percentAttackBee / 100.0));
+                    int doctorBeeCount = (int)(totalBeeCount * (percentDoctorBee / 100.0));
+                    int workersBeeCount = (int)(totalBeeCount * (percentWorkersBee / 100.0));
                     int buildersBeeCount = totalBeeCount - (attackBeeCount + doctorBeeCount + workersBeeCount);
                     for (int i = 0; i < attackBeeCount; i++) {
-                        com.denfop.blockentity.bee.Bee bee = new com.denfop.blockentity.bee.Bee(EnumTypeBee.ATTACK, queen, EnumTypeLife.BEE, 25,
-                                WorldBaseGen.random.nextInt(queen.getTickLifecycles() - queen.getTickBirthRate()) + queen.getTickBirthRate()
+                        com.denfop.blockentity.bee.Bee bee = new com.denfop.blockentity.bee.Bee(EnumTypeBee.ATTACK,
+                                queen, EnumTypeLife.BEE, 25,
+                                WorldBaseGen.random.nextInt(queen.getTickLifecycles() - queen.getTickBirthRate())
+                                + queen.getTickBirthRate()
                         );
                         attackBeeList.add(bee);
                         apairyBeeList.add(bee);
                     }
                     for (int i = 0; i < doctorBeeCount; i++) {
-                        com.denfop.blockentity.bee.Bee bee = new com.denfop.blockentity.bee.Bee(EnumTypeBee.DOCTOR, queen, EnumTypeLife.BEE, 25,
-                                WorldBaseGen.random.nextInt(queen.getTickLifecycles() - queen.getTickBirthRate()) + queen.getTickBirthRate()
+                        com.denfop.blockentity.bee.Bee bee = new com.denfop.blockentity.bee.Bee(EnumTypeBee.DOCTOR,
+                                queen, EnumTypeLife.BEE, 25,
+                                WorldBaseGen.random.nextInt(queen.getTickLifecycles() - queen.getTickBirthRate())
+                                + queen.getTickBirthRate()
                         );
                         doctorBeeList.add(bee);
                         apairyBeeList.add(bee);
                     }
                     for (int i = 0; i < workersBeeCount; i++) {
-                        com.denfop.blockentity.bee.Bee bee = new com.denfop.blockentity.bee.Bee(EnumTypeBee.WORKER, queen, EnumTypeLife.BEE, 25,
-                                WorldBaseGen.random.nextInt(queen.getTickLifecycles() - queen.getTickBirthRate()) + queen.getTickBirthRate()
+                        com.denfop.blockentity.bee.Bee bee = new com.denfop.blockentity.bee.Bee(EnumTypeBee.WORKER,
+                                queen, EnumTypeLife.BEE, 25,
+                                WorldBaseGen.random.nextInt(queen.getTickLifecycles() - queen.getTickBirthRate())
+                                + queen.getTickBirthRate()
                         );
                         workersBeeList.add(bee);
                         apairyBeeList.add(bee);
                     }
                     for (int i = 0; i < buildersBeeCount; i++) {
-                        com.denfop.blockentity.bee.Bee bee = new com.denfop.blockentity.bee.Bee(EnumTypeBee.BUILDER, queen, EnumTypeLife.BEE, 25,
-                                WorldBaseGen.random.nextInt(queen.getTickLifecycles() - queen.getTickBirthRate()) + queen.getTickBirthRate()
+                        com.denfop.blockentity.bee.Bee bee = new com.denfop.blockentity.bee.Bee(EnumTypeBee.BUILDER,
+                                queen, EnumTypeLife.BEE, 25,
+                                WorldBaseGen.random.nextInt(queen.getTickLifecycles() - queen.getTickBirthRate())
+                                + queen.getTickBirthRate()
                         );
                         buildersBeeList.add(bee);
                         apairyBeeList.add(bee);
@@ -711,7 +709,6 @@ public class BlockEntityApiary extends BlockEntityInventory implements IApiaryTi
                     chunkPosListMap1.put(chunkPos, BeeNetwork.instance.getApiaryFromChunk(level, chunkPos));
                 }
 
-
                 stack.shrink(1);
             }
         } else if (queen != null && player
@@ -750,13 +747,13 @@ public class BlockEntityApiary extends BlockEntityInventory implements IApiaryTi
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<?>> getGui(final Player var1, final ContainerMenuBase<?> var2) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<?>> getGui(final Player var1, final ContainerMenuBase<
+            ?> var2) {
         return new ScreenApiary((ContainerMenuApiary) var2);
     }
 
     public void feedBees(List<com.denfop.blockentity.bee.Bee> beeList) {
         double totalRequiredFood = 0.0;
-
 
         for (com.denfop.blockentity.bee.Bee bee : beeList) {
             totalRequiredFood += 25 - bee.getFood();
@@ -779,11 +776,9 @@ public class BlockEntityApiary extends BlockEntityInventory implements IApiaryTi
 
         double totalRequiredJelly = 0.0;
 
-
         for (com.denfop.blockentity.bee.Bee bee : birthBeeList) {
             totalRequiredJelly += 2 - bee.getJelly();
         }
-
 
         if (this.royalJelly >= totalRequiredJelly) {
             for (com.denfop.blockentity.bee.Bee bee : birthBeeList) {
@@ -816,7 +811,7 @@ public class BlockEntityApiary extends BlockEntityInventory implements IApiaryTi
 
                 if (royalJelly >= 0.1) {
                     royalJelly -= 0.1;
-                    if (WorldBaseGen.random.nextDouble() < 0.25 + chanceHealing) {
+                    if (WorldBaseGen.random.nextDouble() < Math.min(1.0D, 0.25 + chanceHealing)) {
                         illBee.setIll(false);
                         recoveryList.add(illBee);
                     }
@@ -828,7 +823,6 @@ public class BlockEntityApiary extends BlockEntityInventory implements IApiaryTi
         illBeeList.removeAll(recoveryList);
     }
 
-
     @Override
     public CompoundTag writeToNBT(CompoundTag nbt) {
         nbt = super.writeToNBT(nbt);
@@ -837,7 +831,7 @@ public class BlockEntityApiary extends BlockEntityInventory implements IApiaryTi
             for (com.denfop.blockentity.bee.Bee bee : apairyBeeList) {
                 tagList.add(bee.writeToNBT());
             }
-            nbt.putByte("bee_id", (byte) queen.getId());
+            nbt.putByte("bee_id",(byte) queen.getId());
             nbt.put("bees", tagList);
             nbt.putLong("id_queen", id);
             nbt.put("stack", stack.serializeNBT());
@@ -851,9 +845,9 @@ public class BlockEntityApiary extends BlockEntityInventory implements IApiaryTi
             nbt.put("product", listTag);
         }
 
-        nbt.putShort("royalJelly", (short) (royalJelly * 10));
-        nbt.putShort("food", (short) (food * 10));
-        nbt.putByte("harvest", (byte) harvest);
+        nbt.putShort("royalJelly",(short)(royalJelly * 10));
+        nbt.putShort("food",(short)(food * 10));
+        nbt.putByte("harvest",(byte) harvest);
         nbt.putInt("birth", birth);
         nbt.putInt("generation", generation);
         nbt.putInt("death", death);
@@ -861,7 +855,7 @@ public class BlockEntityApiary extends BlockEntityInventory implements IApiaryTi
         statusMap.forEach((id, status) -> {
             final CompoundTag nbt1 = new CompoundTag();
             nbt1.putLong("id", id);
-            nbt1.putByte("status", (byte) status.ordinal());
+            nbt1.putByte("status",(byte) status.ordinal());
         });
         nbt.put("status", tagList);
 
@@ -1015,21 +1009,96 @@ public class BlockEntityApiary extends BlockEntityInventory implements IApiaryTi
         this.tickDrainJelly = tickDrainJelly;
     }
 
+    private long beeDefinitionRevision = -1;
+
+    private void refreshSpeciesTerritory() {
+        this.axisAlignedBB = new AABB(
+                pos.getX() + this.queen.getSizeTerritory().minX * radiusGenome,
+                pos.getY() + this.queen.getSizeTerritory().minY * radiusGenome,
+                pos.getZ() + this.queen.getSizeTerritory().minZ * radiusGenome,
+                pos.getX() + this.queen.getSizeTerritory().maxX * radiusGenome,
+                pos.getY() + this.queen.getSizeTerritory().maxY * radiusGenome,
+                pos.getZ() + this.queen.getSizeTerritory().maxZ * radiusGenome
+        );
+        this.center = new Vec3(
+                (axisAlignedBB.minX + axisAlignedBB.maxX) / 2,
+                (axisAlignedBB.minY + axisAlignedBB.maxY) / 2,
+                (axisAlignedBB.minZ + axisAlignedBB.maxZ) / 2
+        );
+        this.maxDistance = center.distanceTo(new Vec3(axisAlignedBB.maxX, axisAlignedBB.maxY, axisAlignedBB.maxZ));
+
+        int minX = (int) Math.floor(axisAlignedBB.minX) >> 4;
+        int maxX = (int) Math.floor(axisAlignedBB.maxX) >> 4;
+        int minZ = (int) Math.floor(axisAlignedBB.minZ) >> 4;
+        int maxZ = (int) Math.floor(axisAlignedBB.maxZ) >> 4;
+
+        chunkPositions.clear();
+        for (int chunkX = minX; chunkX <= maxX; chunkX++) {
+            for (int chunkZ = minZ; chunkZ <= maxZ; chunkZ++) {
+                chunkPositions.add(new ChunkPos(chunkX, chunkZ));
+            }
+        }
+        chunkPosListMap.clear();
+        chunkPosListMap1.clear();
+        for (ChunkPos chunkPos : chunkPositions) {
+            chunkPosListMap.put(chunkPos, CropNetwork.instance.getCropsFromChunk(level, chunkPos));
+        }
+        for (ChunkPos chunkPos : chunkPositions) {
+            chunkPosListMap1.put(chunkPos, BeeNetwork.instance.getApiaryFromChunk(level, chunkPos));
+        }
+        chunks.clear();
+        int minChunkX = Mth.floor((axisAlignedBB.minX - 2) / 16.0D);
+        int maxChunkX = Mth.ceil((axisAlignedBB.maxX + 2) / 16.0D);
+        int minChunkZ = Mth.floor((axisAlignedBB.minZ - 2) / 16.0D);
+        int maxChunkZ = Mth.ceil((axisAlignedBB.maxZ + 2) / 16.0D);
+        for (int x = minChunkX; x < maxChunkX; x++)
+            for (int z = minChunkZ; z < maxChunkZ; z++) {
+                chunks.add(level.getChunk(x, z));
+            }
+    }
+
     @Override
     public void updateEntityServer() {
         super.updateEntityServer();
+        long revision = com.denfop.api.bee.BeeRegistryData.revision();
+        if (beeDefinitionRevision != revision) {
+            beeDefinitionRevision = revision;
+            if (queen != null) {
+                var template = BeeNetwork.instance.getBee(queen.getId());
+                if (template != null) {
+                    var products = new ArrayList<>(queen.getProduct());
+                    queen = template.copy();
+                    for (Product product : products) {
+                        var crop = CropNetwork.instance.getCrop(product.getCrop().getId());
+                        if (crop != null)
+                            queen.addPercentProduct(crop, product.getChance());
+                    }
+                    if (genome != null)
+                        this.coef = queen.canWorkInBiome(biome, level) || genome.hasGenome(EnumGenetic.COEF_BIOME)
+                                ? 1 : 0.5;
+                    refreshSpeciesTerritory();
+                    setChanged();
+                }
+            }
+        }
         final boolean day = getWorld().isDay();
         if (!this.apairyBeeList.isEmpty() && this
                 .getWorld()
-                .getGameTime() % 20 == 0 && queen != null && (day && (queen.isSun() || sunGenome) || (!day && (queen.isNight() || nightGenome)))) {
+                .getGameTime() % 20 == 0 && queen != null && (day && (queen.isSun() || sunGenome) || (!day
+                && (queen.isNight() || nightGenome)))) {
+            boolean woreFrame = false;
             for (int i = 0; i < this.frameSlot.size(); i++) {
                 ItemStack stack = this.frameSlot.get(i);
-                if (!stack.isEmpty()) {
-                    if (((DamageItem) stack.getItem()).applyCustomDamage(stack, -20, null)) {
+                if (!stack.isEmpty() && stack.getItem() instanceof FrameItem frame) {
+                    woreFrame = true;
+                    if (frame.applyCustomDamage(stack, -20, null)) {
                         this.frameSlot.set(i, ItemStack.EMPTY);
                     }
                 }
             }
+            this.frameSlot.update();
+            if (woreFrame)
+                setChanged();
             if (this.getWorld().getGameTime() % 3600 == 0) {
                 generation++;
                 canAdaptationBee();
@@ -1117,20 +1186,23 @@ public class BlockEntityApiary extends BlockEntityInventory implements IApiaryTi
             List<com.denfop.blockentity.bee.Bee> iterator = new ArrayList<>(apairyBeeList);
             ChunkLevel airPollution = PollutionManager.pollutionManager.getChunkLevelAir(chunkPos);
             int totalBees = (apairyBeeList.size() - birthBeeList.size());
-            int targetWorkers = (int) (totalBees * (percentWorkersBee / 100.0));
-            int targetDoctors = (int) (totalBees * (percentDoctorBee / 100.0));
-            int targetAttackers = (int) (totalBees * (percentAttackBee / 100.0));
-            int targetBuilders = (int) (totalBees * (percentBuildersBee / 100.0));
-            boolean canChangeWork = targetWorkers > workers || targetDoctors > doctors || targetAttackers > attacks || targetBuilders > builders;
+            int targetWorkers = (int)(totalBees * (percentWorkersBee / 100.0));
+            int targetDoctors = (int)(totalBees * (percentDoctorBee / 100.0));
+            int targetAttackers = (int)(totalBees * (percentAttackBee / 100.0));
+            int targetBuilders = (int)(totalBees * (percentBuildersBee / 100.0));
+            boolean canChangeWork = targetWorkers > workers || targetDoctors > doctors || targetAttackers > attacks
+                    || targetBuilders > builders;
             boolean needChangeWorkers = targetWorkers < workers;
             boolean needChangeDoctors = targetDoctors < doctors;
             boolean needChangeAttacks = targetAttackers < attacks;
             boolean needChangeBuilders = targetBuilders < builders;
-            EnumTypeBee typeBee = needChangeWorkers ? EnumTypeBee.WORKER : needChangeDoctors ? EnumTypeBee.DOCTOR :
+            EnumTypeBee typeBee = needChangeWorkers ? EnumTypeBee.WORKER : needChangeDoctors ? EnumTypeBee.DOCTOR
+                    :
                     needChangeAttacks ? EnumTypeBee.ATTACK : needChangeBuilders ? EnumTypeBee.BUILDER : EnumTypeBee.NONE;
             for (com.denfop.blockentity.bee.Bee bee : iterator) {
                 boolean isChild = bee.isChild();
-                bee.addTick((int) (20 + (isChild ? speedBirthRate * 20 : -20 * slowAging)), populationGenome);
+                bee.addTick(Math.max(1,(int) Math.round(20 * (isChild ? 1 + speedBirthRate : 1 - slowAging))),
+                        populationGenome);
                 if (bee.isDead()) {
                     death(bee);
                 } else {
@@ -1198,25 +1270,26 @@ public class BlockEntityApiary extends BlockEntityInventory implements IApiaryTi
                             bee.setTypeBee(EnumTypeBee.ATTACK);
                         }
                         totalBees = (apairyBeeList.size() - birthBeeList.size() + 1);
-                        targetWorkers = (int) (totalBees * (percentWorkersBee / 100.0));
-                        targetDoctors = (int) (totalBees * (percentDoctorBee / 100.0));
-                        targetAttackers = (int) (totalBees * (percentAttackBee / 100.0));
-                        targetBuilders = (int) (totalBees * (percentBuildersBee / 100.0));
-                        canChangeWork = targetWorkers > workers || targetDoctors > doctors || targetAttackers > attacks || targetBuilders > builders;
+                        targetWorkers = (int)(totalBees * (percentWorkersBee / 100.0));
+                        targetDoctors = (int)(totalBees * (percentDoctorBee / 100.0));
+                        targetAttackers = (int)(totalBees * (percentAttackBee / 100.0));
+                        targetBuilders = (int)(totalBees * (percentBuildersBee / 100.0));
+                        canChangeWork = targetWorkers > workers || targetDoctors > doctors || targetAttackers > attacks
+                                || targetBuilders > builders;
                     }
 
                     if (!bee.isChild() && !bee.isIll()) {
                         int illnessChance =
                                 5 - (bee.getTypeBee() == EnumTypeBee.DOCTOR ? 2 : 0) + (chunkLevel
-                                        .getLevelPollution()
-                                        .ordinal() > this.soilPollution.ordinal()
-                                        ? 3 * (chunkLevel.getLevelPollution().ordinal() - this.soilPollution.ordinal())
-                                        : 0);
+                                .getLevelPollution()
+                                .ordinal() > this.soilPollution.ordinal()
+                                ? 3 * (chunkLevel.getLevelPollution().ordinal() - this.soilPollution.ordinal())
+                                : 0);
                         if (airPollution != null && airPollution.getLevelPollution().ordinal() > this.airPollution.ordinal()) {
                             illnessChance += (4 * (airPollution.getLevelPollution().ordinal() - this.airPollution.ordinal()));
                         }
                         if (bee.getTypeBee() == EnumTypeBee.DOCTOR) {
-                            illnessChance = (int) (illnessChance * 0.5);
+                            illnessChance = (int)(illnessChance * 0.5);
                         }
                         if (WorldBaseGen.random.nextInt(1500) < illnessChance * hardeningGenome) {
                             bee.setIll(true);
@@ -1232,9 +1305,7 @@ public class BlockEntityApiary extends BlockEntityInventory implements IApiaryTi
                             }
                         }
                     }
-
                 }
-
             }
             if (apairyBeeList.isEmpty()) {
                 queen = null;
@@ -1272,14 +1343,14 @@ public class BlockEntityApiary extends BlockEntityInventory implements IApiaryTi
     }
 
     private void canAdaptationBee() {
-        if (WorldBaseGen.random.nextInt(100) >= queen.getChance()) {
+        if (WorldBaseGen.random.nextInt(100) >= getChanceCrossing()) {
             return;
         }
         Genome genome = this.genome;
         int geneticAdaptive = genomeAdaptive != 0 ? genomeAdaptive : 5;
         int geneticResistance = genomeResistance != 0 ? genomeResistance : 5;
         cycle:
-        for (EnumGenetic enumGenetic : EnumGenetic.values()) {
+                for (EnumGenetic enumGenetic : EnumGenetic.values()) {
             final List<GeneticTraits> genetic = enumGeneticListMap.get(enumGenetic);
             if (WorldBaseGen.random.nextInt(100) <= geneticAdaptive) {
                 if (WorldBaseGen.random.nextInt(100) > geneticResistance) {
@@ -1332,7 +1403,6 @@ public class BlockEntityApiary extends BlockEntityInventory implements IApiaryTi
                                             } else {
                                                 genome.removeGenome(traits, this.stack);
                                             }
-
                                         } else {
                                             GeneticTraits traits1 = geneticTraitsMap.get(traits);
                                             if (traits1 != null) {
@@ -1354,8 +1424,8 @@ public class BlockEntityApiary extends BlockEntityInventory implements IApiaryTi
                                         LevelPollution levelPollution = traits.getValue(LevelPollution.class);
                                         boolean needDecrease =
                                                 WorldBaseGen.random.nextBoolean() && this.chunkLevel
-                                                        .getLevelPollution()
-                                                        .ordinal() < levelPollution.ordinal();
+                                                .getLevelPollution()
+                                                .ordinal() < levelPollution.ordinal();
                                         if (needDecrease) {
                                             if (traits.getPrev() != null) {
                                                 genome.removeGenome(traits, this.stack);
@@ -1370,8 +1440,6 @@ public class BlockEntityApiary extends BlockEntityInventory implements IApiaryTi
                                                 genome.addGenome(traits1, stack);
                                             }
                                         }
-
-
                                     }
                                     break cycle;
                                 case PEST:
@@ -1408,8 +1476,6 @@ public class BlockEntityApiary extends BlockEntityInventory implements IApiaryTi
                                                 genome.addGenome(traits1, stack);
                                             }
                                         }
-
-
                                     }
                                     break cycle;
                                 case RADIATION:
@@ -1424,8 +1490,8 @@ public class BlockEntityApiary extends BlockEntityInventory implements IApiaryTi
                                         EnumLevelRadiation levelPollution = traits.getValue(EnumLevelRadiation.class);
                                         boolean needDecrease =
                                                 WorldBaseGen.random.nextBoolean() && this.radLevel
-                                                        .getLevel()
-                                                        .ordinal() < levelPollution.ordinal();
+                                                .getLevel()
+                                                .ordinal() < levelPollution.ordinal();
                                         if (needDecrease) {
                                             if (traits.getPrev() != null) {
                                                 genome.removeGenome(traits, this.stack);
@@ -1440,8 +1506,6 @@ public class BlockEntityApiary extends BlockEntityInventory implements IApiaryTi
                                                 genome.addGenome(traits1, stack);
                                             }
                                         }
-
-
                                     }
                                     break cycle;
                             }
@@ -1456,12 +1520,14 @@ public class BlockEntityApiary extends BlockEntityInventory implements IApiaryTi
 
     private void lootApiary(BlockEntityApiary apiary) {
         double foodAmount = apiary.food;
-        double loot = (foodAmount * (0.3 + WorldBaseGen.random.nextDouble() * 0.2));
+        double loot = Math.max(0, Math.min(Math.min(foodAmount, maxFood - this.food),
+                foodAmount * (0.3 + WorldBaseGen.random.nextDouble() * 0.2)));
         this.food += loot;
         apiary.food -= loot;
         if (WorldBaseGen.random.nextDouble() < 0.5) {
             double royalJellyAmount = apiary.royalJelly;
-            double loot1 = (royalJellyAmount * (0.2 + WorldBaseGen.random.nextDouble() * 0.15));
+            double loot1 = Math.max(0, Math.min(Math.min(royalJellyAmount, maxJelly - this.royalJelly),
+                    royalJellyAmount * (0.2 + WorldBaseGen.random.nextDouble() * 0.15)));
             this.royalJelly += loot1;
             apiary.royalJelly -= loot1;
         }
@@ -1492,19 +1558,14 @@ public class BlockEntityApiary extends BlockEntityInventory implements IApiaryTi
         int attackerPower = attackers.size();
         int defenderPower = defenders.size();
 
-
         if (attackerPower > defenderPower) {
-
             for (com.denfop.blockentity.bee.Bee defender : defenders) {
                 if (WorldBaseGen.random.nextDouble() < 0.5) {
                     defender.setDead(true);
-
-
                 }
             }
             return false;
         } else {
-
             for (com.denfop.blockentity.bee.Bee attacker : attackers) {
                 if (WorldBaseGen.random.nextDouble() < 0.3) {
                     attacker.setDead(true);
@@ -1517,7 +1578,7 @@ public class BlockEntityApiary extends BlockEntityInventory implements IApiaryTi
     private void canHelpOtherBees() {
         boolean helped = false;
         cycle:
-        for (BlockEntityApiary apiary : bees_nearby.keySet()) {
+                for (BlockEntityApiary apiary : bees_nearby.keySet()) {
             EnumStatus status = getStatusMap().get(apiary.id);
             EnumStatus status1 = apiary.statusMap.get(id);
             if (status != EnumStatus.ANGRY && status1 != EnumStatus.ANGRY) {
@@ -1531,7 +1592,10 @@ public class BlockEntityApiary extends BlockEntityInventory implements IApiaryTi
                             case FOOD:
                                 double weight = massiveNeeds[0] - (0.3 - apiary.massiveNeeds[0]) - 0.3;
                                 if (weight >= 0.01) {
-                                    double canFood = 1000 * weight;
+                                    double canFood = Math.max(0, Math.min(Math.min(this.food, apiary.maxFood
+                                            - apiary.food), maxFood * weight));
+                                    if (canFood <= 0)
+                                        break;
                                     this.food -= canFood;
                                     apiary.food += canFood;
                                     helped = true;
@@ -1546,7 +1610,10 @@ public class BlockEntityApiary extends BlockEntityInventory implements IApiaryTi
                             case JELLY:
                                 weight = massiveNeeds[4] - (0.3 - apiary.massiveNeeds[4]) - 0.3;
                                 if (weight >= 0.01) {
-                                    double canFood = 200 * weight;
+                                    double canFood = Math.max(0, Math.min(Math.min(this.royalJelly, apiary.maxJelly
+                                            - apiary.royalJelly), maxJelly * weight));
+                                    if (canFood <= 0)
+                                        break;
                                     this.royalJelly -= canFood;
                                     apiary.royalJelly += canFood;
                                     helped = true;
@@ -1571,7 +1638,7 @@ public class BlockEntityApiary extends BlockEntityInventory implements IApiaryTi
                                         }
                                         if (royalJelly >= 0.1) {
                                             royalJelly -= 0.1;
-                                            if (WorldBaseGen.random.nextDouble() < 0.25 + chanceHealing) {
+                                            if (WorldBaseGen.random.nextDouble() < Math.min(1.0D, 0.25 + chanceHealing)) {
                                                 illBee.setIll(false);
                                                 recoveryList.add(illBee);
                                             }
@@ -1590,9 +1657,10 @@ public class BlockEntityApiary extends BlockEntityInventory implements IApiaryTi
                             case BEES:
                                 weight = massiveNeeds[3] - (0.3 - apiary.massiveNeeds[3]) - 0.3;
                                 if (weight >= 0.01) {
-                                    int col = (int) (weight * apairyBeeList.size());
+                                    int col = (int)(weight * apairyBeeList.size());
                                     for (int i = 0; i < col; i++) {
-                                        com.denfop.blockentity.bee.Bee bee = apairyBeeList.get(WorldBaseGen.random.nextInt(apairyBeeList.size()));
+                                        com.denfop.blockentity.bee.Bee bee = apairyBeeList.get(WorldBaseGen.random.nextInt(apairyBeeList
+                                                .size()));
                                         while (bee.isChild()) {
                                             bee = apairyBeeList.get(WorldBaseGen.random.nextInt(apairyBeeList.size()));
                                         }
@@ -1621,7 +1689,6 @@ public class BlockEntityApiary extends BlockEntityInventory implements IApiaryTi
                                             apiary.statusMap.replace(id, EnumStatus.FRIENDLY);
                                         }
                                     }
-
                                 }
 
                                 break;
@@ -1659,13 +1726,13 @@ public class BlockEntityApiary extends BlockEntityInventory implements IApiaryTi
             EnumStatus status = getStatusMap().get(apiary.id);
             if (status == null) {
                 status = EnumStatus.NORMAL;
-                if (this.queen.getUnCompatibleBees().contains(apiary.queen)) {
+                if (this.queen.getUnCompatibleBees().stream().anyMatch(b -> b.getId() == apiary.queen.getId())) {
                     status = EnumStatus.ANGRY;
                 }
                 statusMap.put(apiary.id, status);
             }
             EnumStatus status1 = statusMap1.computeIfAbsent(id, k -> {
-                if (apiary.queen.getUnCompatibleBees().contains(this.queen)) {
+                if (apiary.queen.getUnCompatibleBees().stream().anyMatch(b -> b.getId() == this.queen.getId())) {
                     return EnumStatus.ANGRY;
                 }
                 return EnumStatus.NORMAL;
@@ -1677,7 +1744,6 @@ public class BlockEntityApiary extends BlockEntityInventory implements IApiaryTi
                 double weight = calculateWeight(distance, maxDistance);
                 map.put(apiary, weight);
             }
-
         }
         return map;
     }
@@ -1686,7 +1752,7 @@ public class BlockEntityApiary extends BlockEntityInventory implements IApiaryTi
         double d0 = pos.getX() - vec.x;
         double d1 = pos.getY() - vec.y;
         double d2 = pos.getZ() - vec.z;
-        return (double) Mth.sqrt((float) (d0 * d0 + d1 * d1 + d2 * d2));
+        return (double) Mth.sqrt((float)(d0 * d0 + d1 * d1 + d2 * d2));
     }
 
     private void findWork(com.denfop.blockentity.bee.Bee bee) {
@@ -1715,15 +1781,16 @@ public class BlockEntityApiary extends BlockEntityInventory implements IApiaryTi
             bee.setDead(true);
             death(bee);
         }
-
     }
 
     private void birthBees() {
         for (com.denfop.blockentity.bee.Bee bee : workersBeeList) {
             if (!bee.isIll() && !bee.isDead()) {
-                for (int i = 0; i < WorldBaseGen.random.nextInt((int) (queen.getOffspring() * birthRateGenome)); i++) {
-                    if (this.apairyBeeList.size() < (this.queen.getMaxSwarm() * swarmGenome) && royalJelly >= 0.2 && food >= 2) {
-                        com.denfop.blockentity.bee.Bee bee1 = new com.denfop.blockentity.bee.Bee(EnumTypeBee.NONE, queen, EnumTypeLife.LARVA, 2, 0);
+                for (int i = 0; i < WorldBaseGen.random.nextInt((int)(queen.getOffspring() * birthRateGenome)); i++) {
+                    if (this.apairyBeeList.size() < (this.queen.getMaxSwarm() * swarmGenome) && royalJelly >= 0.2
+                            && food >= 2) {
+                        com.denfop.blockentity.bee.Bee bee1 = new com.denfop.blockentity.bee.Bee(EnumTypeBee.NONE,
+                                queen, EnumTypeLife.LARVA, 2, 0);
                         bee1.addJelly(0.2);
                         royalJelly -= 0.2;
                         this.food -= 2;
@@ -1772,26 +1839,27 @@ public class BlockEntityApiary extends BlockEntityInventory implements IApiaryTi
         crops = crops.stream()
                 .filter(crop -> crop.getCrop() != null)
                 .sorted(Comparator.comparing(
-                        crop -> !(crop.getCrop().getId() == this.queen.getCropFlower().getId())
-                ))
+                crop -> !(crop.getCrop().getId() == this.queen.getCropFlower().getId())
+        ))
                 .collect(Collectors.toList());
         boolean addFood = false;
         boolean addJelly = false;
         cycle:
-        for (com.denfop.blockentity.bee.Bee bee : this.workersBeeList) {
+                for (com.denfop.blockentity.bee.Bee bee : this.workersBeeList) {
             if (!bee.isIll() && !bee.isDead()) {
                 if (passedCrops.size() == crops.size()) {
                     break;
                 }
                 for (TileEntityCrop crop : crops) {
                     final long beeId = crop.getBeeId();
-                    if (crop.getCrop().getId() != 3 && contains(crop.getPos()) && !passedCrops.contains(crop) && beeId == 0) {
+                    if (crop.getCrop().getId() != 3 && contains(crop.getPos()) && !passedCrops.contains(crop)
+                            && beeId == 0) {
                         if (WorldBaseGen.random.nextDouble() < 0.5) {
                             passedCrops.add(crop);
                             crop.setBeeId(this.id);
                             int stage = crop.getCrop().getStage();
                             if (crop.getCrop().getTick() < crop.getCrop().getMaxTick()) {
-                                crop.getCrop().addTick((int) ((int) ((crop
+                                crop.getCrop().addTick((int)((int)((crop
                                         .getCrop()
                                         .getGrowthSpeed() * 10 + 10 * speedCrop)) * pestGenome));
                                 crop.setActive(crop.getCrop().getName().toLowerCase() + "_" + crop.getCrop().getStage());
@@ -1802,7 +1870,8 @@ public class BlockEntityApiary extends BlockEntityInventory implements IApiaryTi
                             }
                             if (this.queen.getCropFlower().getId() == crop.getCrop().getId()) {
                                 double canRoyalJelly = 0.15;
-                                if (!this.birthBeeList.isEmpty() || (!doctorBeeList.isEmpty() && doctorBeeList.size() * 1D / apiaries.size() > 0.2)) {
+                                if (!this.birthBeeList.isEmpty() || (!doctorBeeList.isEmpty() && doctorBeeList.size() * 1D / apiaries
+                                        .size() > 0.2)) {
                                     canRoyalJelly = 0.2;
                                 }
                                 this.royalJelly += canRoyalJelly * (1 + producing) * coef * jellyGenome;
@@ -1815,25 +1884,24 @@ public class BlockEntityApiary extends BlockEntityInventory implements IApiaryTi
                             }
                             this.food += 2 * (1 + producing) * coef * foodGenome;
                             addFood = true;
-                            if (food > 1000D) {
+                            if (food >= maxFood) {
+                                food = maxFood;
                                 break cycle;
                             }
                         }
                     }
                 }
-                int weatherResistance = queen.getWeatherResistance();
-                if (rain && weatherResistance < 1 && weatherGenome < 0) {
-                    if (WorldBaseGen.random.nextInt(100) < 5 * hardeningGenome) {
-                        bee.setIll(true);
-                        illTask = 1;
-                        illBeeList.add(bee);
-                    }
-                } else if (thundering && weatherResistance < 2 && weatherGenome < 1) {
-                    if (WorldBaseGen.random.nextInt(100) < 10 * hardeningGenome) {
-                        bee.setIll(true);
-                        illTask = 1;
-                        illBeeList.add(bee);
-                    }
+                int weatherResistance = Math.max(queen.getWeatherResistance(), this.weatherGenome);
+                double illnessChance = 0D;
+                if (thundering && weatherResistance < 2) {
+                    illnessChance = 10D * hardeningGenome;
+                } else if (!thundering && rain && weatherResistance < 1) {
+                    illnessChance = 5D * hardeningGenome;
+                }
+                if (illnessChance > 0D && WorldBaseGen.random.nextDouble() * 100D < illnessChance) {
+                    bee.setIll(true);
+                    illTask = 1;
+                    illBeeList.add(bee);
                 }
             }
         }
@@ -1869,9 +1937,7 @@ public class BlockEntityApiary extends BlockEntityInventory implements IApiaryTi
     }
 
     private void attackPlayers(Map<Player, Double> enemy) {
-
         enemy.forEach((key, value) -> {
-
             if (value >= 0.7) {
                 for (com.denfop.blockentity.bee.Bee bee : attackBeeList) {
                     if (!bee.isIll()) {
@@ -1882,7 +1948,6 @@ public class BlockEntityApiary extends BlockEntityInventory implements IApiaryTi
                 }
             }
         });
-
     }
 
     public Genome getGenome() {
@@ -1906,11 +1971,8 @@ public class BlockEntityApiary extends BlockEntityInventory implements IApiaryTi
             apothecaryBee.energy.useEnergy(50);
             illBee.setIll(false);
             recoveryList.add(illBee);
-
-
         }
 
         illBeeList.removeAll(recoveryList);
-
     }
 }

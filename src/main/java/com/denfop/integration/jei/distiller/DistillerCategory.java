@@ -31,7 +31,6 @@ import javax.annotation.Nonnull;
 import java.util.List;
 
 public class DistillerCategory extends ScreenMain implements IRecipeCategory<DistillerHandler> {
-
     private final IDrawableStatic bg;
     private final ContainerMenuImpOilRefiner container1;
     private final ScreenWidget progress_bar;
@@ -42,7 +41,8 @@ public class DistillerCategory extends ScreenMain implements IRecipeCategory<Dis
     public DistillerCategory(
             final IGuiHelper guiHelper, JeiInform jeiInform
     ) {
-        super(((BlockEntityImpOilRefiner) BlockBaseMachine3Entity.imp_refiner.getDummyTe()).getGuiContainer(Minecraft.getInstance().player));
+        super(((BlockEntityImpOilRefiner) BlockBaseMachine3Entity.imp_refiner.getDummyTe()).getGuiContainer(Minecraft.getInstance()
+                .player));
         bg = guiHelper.createDrawable(new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine" +
                         ".png"), 3, 3, 140,
                 77
@@ -52,7 +52,7 @@ public class DistillerCategory extends ScreenMain implements IRecipeCategory<Dis
         this.componentList.clear();
         this.container1 = (ContainerMenuImpOilRefiner) this.getContainer();
         progress_bar = new ScreenWidget(this, 70, 35, EnumTypeComponent.PROCESS,
-                new WidgetDefault<>(new ComponentProgress(this.container1.base, 1, (short) 100))
+                new WidgetDefault<>(new ComponentProgress(this.container1.base, 1,(short) 100))
         );
         this.componentList.add(progress_bar);
         this.addWidget(TankWidget.createNormal(this, 40, 4,
@@ -62,16 +62,13 @@ public class DistillerCategory extends ScreenMain implements IRecipeCategory<Dis
         this.addWidget(TankWidget.createNormal(this, 100, 4,
                 ((BlockEntityRefrigeratorFluids) BlockBaseMachine3Entity.refrigerator_fluids.getDummyTe()).fluidTank2
         ));
-
     }
-
 
     @Nonnull
     @Override
     public String getTitles() {
         return Localization.translate(JEICompat.getBlockStack(BlockBaseMachine3Entity.solardestiller).getDescriptionId());
     }
-
 
     @Nonnull
     @Override
@@ -80,7 +77,8 @@ public class DistillerCategory extends ScreenMain implements IRecipeCategory<Dis
     }
 
     @Override
-    public void draw(DistillerHandler recipe, IRecipeSlotsView recipeSlotsView, PoseStack stack, double mouseX, double mouseY) {
+    public void draw(DistillerHandler recipe, IRecipeSlotsView recipeSlotsView, PoseStack stack, double mouseX,
+            double mouseY) {
         progress++;
         if (this.energy < 100) {
             energy++;
@@ -99,12 +97,12 @@ public class DistillerCategory extends ScreenMain implements IRecipeCategory<Dis
         }
     }
 
-
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, DistillerHandler recipes, IFocusGroup focuses) {
-        builder.addSlot(RecipeIngredientRole.INPUT, 44, 8).setFluidRenderer(8000, true, 12, 47).addFluidStack(recipes.getInput().getFluid(), recipes.getInput().getAmount());
-        builder.addSlot(RecipeIngredientRole.OUTPUT, 104, 8).setFluidRenderer(8000, true, 12, 47).addFluidStack(recipes.getOutput().getFluid(), recipes.getOutput().getAmount());
-
+        builder.addSlot(RecipeIngredientRole.INPUT, 44, 8).setFluidRenderer(8000, true, 12, 47).addFluidStack(recipes.getInput()
+                .getFluid(), recipes.getInput().getAmount());
+        builder.addSlot(RecipeIngredientRole.OUTPUT, 104, 8).setFluidRenderer(8000, true, 12, 47).addFluidStack(recipes
+                .getOutput().getFluid(), recipes.getOutput().getAmount());
     }
 
     @Override
@@ -115,6 +113,4 @@ public class DistillerCategory extends ScreenMain implements IRecipeCategory<Dis
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine.png");
     }
-
-
 }

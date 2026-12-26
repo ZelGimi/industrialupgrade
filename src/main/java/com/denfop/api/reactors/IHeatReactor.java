@@ -5,7 +5,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.fluids.capability.templates.FluidTank;
 
 public interface IHeatReactor extends IAdvReactor, IMainMultiBlock {
-
     FluidTank getWaterTank();
 
     FluidTank getOxygenTank();
@@ -45,5 +44,4 @@ public interface IHeatReactor extends IAdvReactor, IMainMultiBlock {
     double getHeliumToRegenerate();
 
     void updateDataReactor();
-
 }

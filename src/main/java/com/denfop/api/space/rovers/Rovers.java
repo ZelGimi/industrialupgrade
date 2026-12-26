@@ -6,7 +6,6 @@ import com.denfop.api.space.rovers.enums.EnumTypeRovers;
 import net.minecraft.world.item.ItemStack;
 
 public class Rovers implements IRovers {
-
     private final IRoversItem item;
     private final ItemStack stack;
 
@@ -45,6 +44,4 @@ public class Rovers implements IRovers {
         Rovers rovers = (Rovers) o;
         return stack.is(rovers.stack.getItem());
     }
-
-
 }

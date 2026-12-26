@@ -18,24 +18,21 @@ import javax.annotation.Nonnull;
 import java.util.Locale;
 
 public class BlockRawSaltpeter<T extends Enum<T> & ISubEnum> extends BlockCore<T> implements IBlockTag {
-
-
     public BlockRawSaltpeter(T[] elements, T element, DataBlock<T, ? extends BlockCore<T>, ? extends ItemBlockCore<T>> dataBlock) {
         super(BlockBehaviour.Properties.copy(Blocks.CLAY)
                 .strength(0.6F)
                 .sound(SoundType.GRAVEL), elements, element, dataBlock);
         BlockTagsProvider.list.add(this);
-
     }
 
-
     @Override
-    public <T extends Enum<T> & ISubEnum> BlockState getStateForPlacement(T element, BlockPlaceContext context) {
+    public<T extends Enum<T> & ISubEnum> BlockState getStateForPlacement(T element, BlockPlaceContext context) {
         return this.stateDefinition.any();
     }
 
     @Override
-    public <T extends Enum<T> & ISubEnum> void fillItemCategory(CreativeModeTab p40569, NonNullList<ItemStack> p40570, T element) {
+    public<T extends Enum<T> & ISubEnum> void fillItemCategory(CreativeModeTab p40569, NonNullList<ItemStack> p40570,
+            T element) {
         p40570.add(new ItemStack(this.stateDefinition.any().getBlock()));
     }
 
@@ -74,7 +71,6 @@ public class BlockRawSaltpeter<T extends Enum<T> & ISubEnum> extends BlockCore<T
             return this.metadata;
         }
 
-
         @Override
         public String getOtherPart() {
             return "type=";
@@ -93,7 +89,5 @@ public class BlockRawSaltpeter<T extends Enum<T> & ISubEnum> extends BlockCore<T
         public int getLight() {
             return 0;
         }
-
-
     }
 }

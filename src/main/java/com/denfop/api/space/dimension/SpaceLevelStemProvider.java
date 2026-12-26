@@ -18,7 +18,6 @@ import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 
 public final class SpaceLevelStemProvider implements DataProvider {
-
     private final DataGenerator generator;
     private final String modId;
     private final RegistryOps<JsonElement> registryOps;
@@ -62,8 +61,6 @@ public final class SpaceLevelStemProvider implements DataProvider {
                 throw new RuntimeException(e);
             }
         }
-
-
     }
 
     @Override

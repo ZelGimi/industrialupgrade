@@ -1,6 +1,5 @@
 package com.denfop.integration.jei.geneticstabilizer;
 
-
 import com.denfop.integration.jei.JeiIngredientHelper;
 import com.denfop.integration.jei.IJeiVariantRecipe;
 import com.denfop.api.Recipes;
@@ -13,14 +12,12 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class GeneticStabilizerHandler implements IJeiVariantRecipe {
-
     private static final List<GeneticStabilizerHandler> recipes = new ArrayList<>();
     private List<List<ItemStack>> inputVariants = new java.util.ArrayList<>();
 
     private final ItemStack input;
     private final FluidStack inputFluid;
     private final FluidStack outputFluid;
-
 
     public GeneticStabilizerHandler(ItemStack input, FluidStack inputFluid, FluidStack outputFluid) {
         this.input = input;
@@ -34,7 +31,6 @@ public class GeneticStabilizerHandler implements IJeiVariantRecipe {
         }
         return recipes;
     }
-
 
     public static GeneticStabilizerHandler getRecipe(ItemStack is) {
         if (is == null || is.isEmpty()) {
@@ -54,13 +50,10 @@ public class GeneticStabilizerHandler implements IJeiVariantRecipe {
             FluidStack inputFluid = baseMachineRecipe.input.getFluid();
             FluidStack outputFluid = baseFluidMachineRecipe.output_fluid.get(0);
 
-
             addRecipe(input,
                     inputFluid, outputFluid
             );
         }
-
-
     }
 
     private static GeneticStabilizerHandler addRecipe(ItemStack input, FluidStack inputFluid, FluidStack outputFluid) {
@@ -72,11 +65,9 @@ public class GeneticStabilizerHandler implements IJeiVariantRecipe {
         return recipe;
     }
 
-
     public ItemStack getInput() {
         return input;
     }
-
 
     public FluidStack getInputFluid() {
         return inputFluid;
@@ -85,8 +76,6 @@ public class GeneticStabilizerHandler implements IJeiVariantRecipe {
     public FluidStack getOutputFluid() {
         return outputFluid;
     }
-
-
 
     @Override
     public void setInputVariants(final List<List<ItemStack>> inputVariants) {

@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "A": {
+      "item": "minecraft:redstone"
+    },
+    "B": {
+      "tag": "forge:plates/hafnium"
+    },
+    "C": {
+      "item": "industrialupgrade:storagesystem/autocraft_monitor"
+    },
+    "D": {
+      "item": "industrialupgrade:crafting_elements/crafting_42_element"
+    }
+  },
+  "pattern": [
+    " A ",
+    "BCB",
+    " D "
+  ],
+  "result": {
+    "item": "industrialupgrade:storagesystem/crafting_status_monitor"
+  }
+}

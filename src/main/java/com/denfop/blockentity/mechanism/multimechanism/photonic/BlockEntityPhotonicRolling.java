@@ -10,12 +10,10 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityPhotonicRolling extends BlockEntityMultiMachine {
-
     public BlockEntityPhotonicRolling(BlockPos pos, BlockState state) {
         super(
                 EnumMultiMachine.PHO_Rolling, BlocksPhotonicMachine.photonic_rolling, pos, state
         );
-
     }
 
     @Override
@@ -36,6 +34,4 @@ public class BlockEntityPhotonicRolling extends BlockEntityMultiMachine {
     public EnumMultiMachine getMachine() {
         return EnumMultiMachine.PHO_Rolling;
     }
-
-
 }

@@ -34,12 +34,16 @@ public class ItemModuleTypePanel<T extends Enum<T> & ISubEnum> extends ItemMain<
         super.appendHoverText(itemStack, worldIn, info, p_41424_);
         EnumSolarPanels solar = getSolarType(this.getElement().getId());
 
-        info.add(Component.literal(Localization.translate("supsolpans.iu.GenerationDay.tooltip") + " " + ModUtils.getString(solar.genday) + " EF/t "));
-        info.add(Component.literal(Localization.translate("supsolpans.iu.GenerationNight.tooltip") + " " + ModUtils.getString(solar.gennight)
+        info.add(Component.literal(Localization.translate("supsolpans.iu.GenerationDay.tooltip") + " " + ModUtils.getString(solar
+                .genday) + " EF/t "));
+        info.add(Component.literal(Localization.translate("supsolpans.iu.GenerationNight.tooltip") + " " + ModUtils.getString(solar
+                .gennight)
                 + " EF/t "));
 
-        info.add(Component.literal(Localization.translate("iu.item.tooltip.Output") + " " + ModUtils.getString(solar.producing) + " EF/t "));
-        info.add(Component.literal(Localization.translate("iu.item.tooltip.Capacity") + " " + ModUtils.getString(solar.maxstorage) + " EF "));
+        info.add(Component.literal(Localization.translate("iu.item.tooltip.Output") + " " + ModUtils.getString(solar.producing)
+                + " EF/t "));
+        info.add(Component.literal(Localization.translate("iu.item.tooltip.Capacity") + " " + ModUtils.getString(solar.maxstorage)
+                + " EF "));
         info.add(Component.literal(Localization.translate("iu.tier") + ModUtils.getString(solar.tier)));
         info.add(Component.literal(Localization.translate("iu.modules1")));
         info.add(Component.literal(Localization.translate("iu.modules2")));
@@ -52,7 +56,6 @@ public class ItemModuleTypePanel<T extends Enum<T> & ISubEnum> extends ItemMain<
                         .get(number % list.size())
                         .getDescriptionId())));
         } else {
-
             for (ItemStack name : IUItem.upgrades_panels) {
                 info.add(Component.literal(Localization.translate(name
                         .getDescriptionId())));
@@ -79,7 +82,8 @@ public class ItemModuleTypePanel<T extends Enum<T> & ISubEnum> extends ItemMain<
         module91(10),
         module92(11),
         module93(12),
-        module94(13);;
+        module94(13);
+        ;
 
         private final String name;
         private final int ID;

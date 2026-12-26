@@ -11,7 +11,6 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.resources.ResourceLocation;
 
 public class ScreenItemDividerFluids<T extends ContainerMenuItemDividerFluids> extends ScreenMain<ContainerMenuItemDividerFluids> {
-
     public final ContainerMenuItemDividerFluids container;
 
     public ScreenItemDividerFluids(ContainerMenuItemDividerFluids container1) {
@@ -36,8 +35,8 @@ public class ScreenItemDividerFluids<T extends ContainerMenuItemDividerFluids> e
                     @Override
                     public double getBar() {
                         return container.base.getProgress();
-                    }
-                })
+            }
+        })
         ));
     }
 
@@ -54,7 +53,7 @@ public class ScreenItemDividerFluids<T extends ContainerMenuItemDividerFluids> e
         }
         bindTexture(getTexture());
 
-        int progress = (int) (32 * this.container.base.getProgress());
+        int progress = (int)(32 * this.container.base.getProgress());
         int xoffset = guiLeft;
         int yoffset = guiTop;
 
@@ -63,12 +62,9 @@ public class ScreenItemDividerFluids<T extends ContainerMenuItemDividerFluids> e
         }
         String name = Localization.translate(this.container.base.getName());
         this.drawXCenteredString(poseStack, this.imageWidth / 2 + 15, 5, name, 4210752, false);
-
     }
-
 
     public ResourceLocation getTexture() {
         return new ResourceLocation(Constants.TEXTURES, "textures/gui/guimachine.png");
     }
-
 }

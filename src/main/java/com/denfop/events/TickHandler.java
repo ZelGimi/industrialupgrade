@@ -115,7 +115,7 @@ public class TickHandler {
         float f6 = f3 * f4;
         float f7 = f2 * f4;
         double d0 = p_41437_.getReachDistance();
-        Vec3 vec31 = vec3.add((double) f6 * d0, (double) f5 * d0, (double) f7 * d0);
+        Vec3 vec31 = vec3.add((double) f6 * d0,(double) f5 * d0,(double) f7 * d0);
         return p_41436_.clip(new ClipContext(vec3, vec31, ClipContext.Block.OUTLINE, p_41438_, p_41437_));
     }
 
@@ -435,7 +435,6 @@ public class TickHandler {
         return 0xFFFFFFFF;
     }
 
-
     @SubscribeEvent
     public void onGatherTooltipComponents(RenderTooltipEvent.GatherComponents event) {
         ItemStack hoveredStack = event.getItemStack();
@@ -468,11 +467,10 @@ public class TickHandler {
         ItemStack[] allStacks = cell.getStacks();
         FluidStack[] allFluids = cell.getFluids();
 
-
         List<Either<FormattedText, TooltipComponent>> elements = event.getTooltipElements();
 
-        elements.add(Either.<FormattedText, TooltipComponent>left(Component.literal(" ")));
-        elements.add(Either.<FormattedText, TooltipComponent>left(Component.translatable("tooltip.iu.cell_contents")));
+        elements.add(Either.<FormattedText, TooltipComponent> left(Component.literal(" ")));
+        elements.add(Either.<FormattedText, TooltipComponent> left(Component.translatable("tooltip.iu.cell_contents")));
 
         int maxLines = 81;
         int shown = 0;
@@ -512,7 +510,6 @@ public class TickHandler {
                     }
 
                     entries.add(new ItemGridTooltipComponent.EntryFluid(stored.copy(), storageStack.getCount()));
-
                 }
                 shown++;
 
@@ -533,7 +530,7 @@ public class TickHandler {
         int total = countTotalStacks(storageMap, allStacks);
         int left = total - shown;
         if (left > 0) {
-            elements.add(Either.<FormattedText, TooltipComponent>left(
+            elements.add(Either.<FormattedText, TooltipComponent> left(
                     Component.translatable("tooltip.iu.more_stacks", left)
             ));
         }
@@ -551,7 +548,6 @@ public class TickHandler {
     public void showRadiationEffects(LocalPlayer player, Level world, ChunkPos chunkPos, int tier) {
         ParticleEngine particleEngine = Minecraft.getInstance().particleEngine;
         int particleCount = clamp(tier * 30, 30, 120);
-
 
         double minX = chunkPos.getMinBlockX();
         double maxX = chunkPos.getMaxBlockX() + 1;
@@ -584,11 +580,12 @@ public class TickHandler {
 
             Vec3 position = new Vec3(x, y, z);
 
-
             boolean isPortal = rand.nextBoolean();
             Particle particle = isPortal
-                    ? particleEngine.createParticle(ParticleTypes.PORTAL, position.x, position.y, position.z, 0, 0, 0)
-                    : particleEngine.createParticle(ParticleTypes.SMOKE, position.x, position.y, position.z, 0, 0, 0);
+                    ? particleEngine.createParticle(ParticleTypes.PORTAL, position.x, position.y, position.z,
+                    0, 0, 0)
+                    : particleEngine.createParticle(ParticleTypes.SMOKE, position.x, position.y, position.z,
+                    0, 0, 0);
 
             if (particle != null) {
                 if (isPortal) {
@@ -614,9 +611,11 @@ public class TickHandler {
         Minecraft mc = Minecraft.getInstance();
         LocalPlayer player = mc.player;
 
-        if (player == null || mc.level == null) return;
+        if (player == null || mc.level == null)
+            return;
 
-        if (!(player.getMainHandItem().getItem() instanceof UpgradeItem upgradeItem)) return;
+        if (!(player.getMainHandItem().getItem() instanceof UpgradeItem upgradeItem))
+            return;
         if (!upgradeItem.isSuitableFor(player.getMainHandItem(), set)) {
             return;
         }
@@ -640,7 +639,6 @@ public class TickHandler {
             int yRange = 0;
             int zRange = 0;
 
-
             Vec3 camera = event.getCamera().getPosition();
 
             double x = camera.x;
@@ -661,16 +659,15 @@ public class TickHandler {
                     .getBuffer(RenderType.lines());
             RenderSystem.lineWidth(10F);
             Vec3 lookVec = player.getLookAngle();
-            for (int xPos = (int) (x - xRange); xPos <= x + xRange; xPos++) {
-                for (int yPos = (int) (y - yRange); yPos <= y + yRange; yPos++) {
-                    for (int zPos = (int) (z - zRange); zPos <= z + zRange; zPos++) {
+            for (int xPos = (int)(x - xRange); xPos <= x + xRange; xPos++) {
+                for (int yPos = (int)(y - yRange); yPos <= y + yRange; yPos++) {
+                    for (int zPos = (int)(z - zRange); zPos <= z + zRange; zPos++) {
                         BlockPos currentPos = new BlockPos(xPos, yPos, zPos);
                         Vec3 blockVec = new Vec3(
                                 currentPos.getX() + 0.5 - player.getX(),
                                 currentPos.getY() + 0.5 - player.getY(),
                                 currentPos.getZ() + 0.5 - player.getZ()
                         );
-
 
                         float p_109630_ = 1.0f;
                         float p_109635_ = 1.0f;
@@ -687,35 +684,57 @@ public class TickHandler {
                         int f3 = currentPos.getX() + 1;
                         int f4 = currentPos.getY() + 1;
                         int f5 = currentPos.getZ() + 1;
-                        p_109623_.vertex(matrix4f, f, f1, f2).color(p_109630_, p_109635_, p_109636_, p_109633_).normal(matrix3f, 1.0F, 0.0F, 0.0F).endVertex();
-                        p_109623_.vertex(matrix4f, f3, f1, f2).color(p_109630_, p_109635_, p_109636_, p_109633_).normal(matrix3f, 1.0F, 0.0F, 0.0F).endVertex();
-                        p_109623_.vertex(matrix4f, f, f1, f2).color(p_109634_, p_109631_, p_109636_, p_109633_).normal(matrix3f, 0.0F, 1.0F, 0.0F).endVertex();
-                        p_109623_.vertex(matrix4f, f, f4, f2).color(p_109634_, p_109631_, p_109636_, p_109633_).normal(matrix3f, 0.0F, 1.0F, 0.0F).endVertex();
-                        p_109623_.vertex(matrix4f, f, f1, f2).color(p_109634_, p_109635_, p_109632_, p_109633_).normal(matrix3f, 0.0F, 0.0F, 1.0F).endVertex();
-                        p_109623_.vertex(matrix4f, f, f1, f5).color(p_109634_, p_109635_, p_109632_, p_109633_).normal(matrix3f, 0.0F, 0.0F, 1.0F).endVertex();
-                        p_109623_.vertex(matrix4f, f3, f1, f2).color(p_109630_, p_109631_, p_109632_, p_109633_).normal(matrix3f, 0.0F, 1.0F, 0.0F).endVertex();
-                        p_109623_.vertex(matrix4f, f3, f4, f2).color(p_109630_, p_109631_, p_109632_, p_109633_).normal(matrix3f, 0.0F, 1.0F, 0.0F).endVertex();
-                        p_109623_.vertex(matrix4f, f3, f4, f2).color(p_109630_, p_109631_, p_109632_, p_109633_).normal(matrix3f, -1.0F, 0.0F, 0.0F).endVertex();
-                        p_109623_.vertex(matrix4f, f, f4, f2).color(p_109630_, p_109631_, p_109632_, p_109633_).normal(matrix3f, -1.0F, 0.0F, 0.0F).endVertex();
-                        p_109623_.vertex(matrix4f, f, f4, f2).color(p_109630_, p_109631_, p_109632_, p_109633_).normal(matrix3f, 0.0F, 0.0F, 1.0F).endVertex();
-                        p_109623_.vertex(matrix4f, f, f4, f5).color(p_109630_, p_109631_, p_109632_, p_109633_).normal(matrix3f, 0.0F, 0.0F, 1.0F).endVertex();
-                        p_109623_.vertex(matrix4f, f, f4, f5).color(p_109630_, p_109631_, p_109632_, p_109633_).normal(matrix3f, 0.0F, -1.0F, 0.0F).endVertex();
-                        p_109623_.vertex(matrix4f, f, f1, f5).color(p_109630_, p_109631_, p_109632_, p_109633_).normal(matrix3f, 0.0F, -1.0F, 0.0F).endVertex();
-                        p_109623_.vertex(matrix4f, f, f1, f5).color(p_109630_, p_109631_, p_109632_, p_109633_).normal(matrix3f, 1.0F, 0.0F, 0.0F).endVertex();
-                        p_109623_.vertex(matrix4f, f3, f1, f5).color(p_109630_, p_109631_, p_109632_, p_109633_).normal(matrix3f, 1.0F, 0.0F, 0.0F).endVertex();
-                        p_109623_.vertex(matrix4f, f3, f1, f5).color(p_109630_, p_109631_, p_109632_, p_109633_).normal(matrix3f, 0.0F, 0.0F, -1.0F).endVertex();
-                        p_109623_.vertex(matrix4f, f3, f1, f2).color(p_109630_, p_109631_, p_109632_, p_109633_).normal(matrix3f, 0.0F, 0.0F, -1.0F).endVertex();
-                        p_109623_.vertex(matrix4f, f, f4, f5).color(p_109630_, p_109631_, p_109632_, p_109633_).normal(matrix3f, 1.0F, 0.0F, 0.0F).endVertex();
-                        p_109623_.vertex(matrix4f, f3, f4, f5).color(p_109630_, p_109631_, p_109632_, p_109633_).normal(matrix3f, 1.0F, 0.0F, 0.0F).endVertex();
-                        p_109623_.vertex(matrix4f, f3, f1, f5).color(p_109630_, p_109631_, p_109632_, p_109633_).normal(matrix3f, 0.0F, 1.0F, 0.0F).endVertex();
-                        p_109623_.vertex(matrix4f, f3, f4, f5).color(p_109630_, p_109631_, p_109632_, p_109633_).normal(matrix3f, 0.0F, 1.0F, 0.0F).endVertex();
-                        p_109623_.vertex(matrix4f, f3, f4, f2).color(p_109630_, p_109631_, p_109632_, p_109633_).normal(matrix3f, 0.0F, 0.0F, 1.0F).endVertex();
-                        p_109623_.vertex(matrix4f, f3, f4, f5).color(p_109630_, p_109631_, p_109632_, p_109633_).normal(matrix3f, 0.0F, 0.0F, 1.0F).endVertex();
-
+                        p_109623_.vertex(matrix4f, f, f1, f2).color(p_109630_, p_109635_, p_109636_, p_109633_).normal(matrix3f,
+                                1.0F, 0.0F, 0.0F).endVertex();
+                        p_109623_.vertex(matrix4f, f3, f1, f2).color(p_109630_, p_109635_, p_109636_, p_109633_).normal(matrix3f,
+                                1.0F, 0.0F, 0.0F).endVertex();
+                        p_109623_.vertex(matrix4f, f, f1, f2).color(p_109634_, p_109631_, p_109636_, p_109633_).normal(matrix3f,
+                                0.0F, 1.0F, 0.0F).endVertex();
+                        p_109623_.vertex(matrix4f, f, f4, f2).color(p_109634_, p_109631_, p_109636_, p_109633_).normal(matrix3f,
+                                0.0F, 1.0F, 0.0F).endVertex();
+                        p_109623_.vertex(matrix4f, f, f1, f2).color(p_109634_, p_109635_, p_109632_, p_109633_).normal(matrix3f,
+                                0.0F, 0.0F, 1.0F).endVertex();
+                        p_109623_.vertex(matrix4f, f, f1, f5).color(p_109634_, p_109635_, p_109632_, p_109633_).normal(matrix3f,
+                                0.0F, 0.0F, 1.0F).endVertex();
+                        p_109623_.vertex(matrix4f, f3, f1, f2).color(p_109630_, p_109631_, p_109632_, p_109633_).normal(matrix3f,
+                                0.0F, 1.0F, 0.0F).endVertex();
+                        p_109623_.vertex(matrix4f, f3, f4, f2).color(p_109630_, p_109631_, p_109632_, p_109633_).normal(matrix3f,
+                                0.0F, 1.0F, 0.0F).endVertex();
+                        p_109623_.vertex(matrix4f, f3, f4, f2).color(p_109630_, p_109631_, p_109632_, p_109633_).normal(matrix3f,
+                                -1.0F, 0.0F, 0.0F).endVertex();
+                        p_109623_.vertex(matrix4f, f, f4, f2).color(p_109630_, p_109631_, p_109632_, p_109633_).normal(matrix3f,
+                                -1.0F, 0.0F, 0.0F).endVertex();
+                        p_109623_.vertex(matrix4f, f, f4, f2).color(p_109630_, p_109631_, p_109632_, p_109633_).normal(matrix3f,
+                                0.0F, 0.0F, 1.0F).endVertex();
+                        p_109623_.vertex(matrix4f, f, f4, f5).color(p_109630_, p_109631_, p_109632_, p_109633_).normal(matrix3f,
+                                0.0F, 0.0F, 1.0F).endVertex();
+                        p_109623_.vertex(matrix4f, f, f4, f5).color(p_109630_, p_109631_, p_109632_, p_109633_).normal(matrix3f,
+                                0.0F, -1.0F, 0.0F).endVertex();
+                        p_109623_.vertex(matrix4f, f, f1, f5).color(p_109630_, p_109631_, p_109632_, p_109633_).normal(matrix3f,
+                                0.0F, -1.0F, 0.0F).endVertex();
+                        p_109623_.vertex(matrix4f, f, f1, f5).color(p_109630_, p_109631_, p_109632_, p_109633_).normal(matrix3f,
+                                1.0F, 0.0F, 0.0F).endVertex();
+                        p_109623_.vertex(matrix4f, f3, f1, f5).color(p_109630_, p_109631_, p_109632_, p_109633_).normal(matrix3f,
+                                1.0F, 0.0F, 0.0F).endVertex();
+                        p_109623_.vertex(matrix4f, f3, f1, f5).color(p_109630_, p_109631_, p_109632_, p_109633_).normal(matrix3f,
+                                0.0F, 0.0F, -1.0F).endVertex();
+                        p_109623_.vertex(matrix4f, f3, f1, f2).color(p_109630_, p_109631_, p_109632_, p_109633_).normal(matrix3f,
+                                0.0F, 0.0F, -1.0F).endVertex();
+                        p_109623_.vertex(matrix4f, f, f4, f5).color(p_109630_, p_109631_, p_109632_, p_109633_).normal(matrix3f,
+                                1.0F, 0.0F, 0.0F).endVertex();
+                        p_109623_.vertex(matrix4f, f3, f4, f5).color(p_109630_, p_109631_, p_109632_, p_109633_).normal(matrix3f,
+                                1.0F, 0.0F, 0.0F).endVertex();
+                        p_109623_.vertex(matrix4f, f3, f1, f5).color(p_109630_, p_109631_, p_109632_, p_109633_).normal(matrix3f,
+                                0.0F, 1.0F, 0.0F).endVertex();
+                        p_109623_.vertex(matrix4f, f3, f4, f5).color(p_109630_, p_109631_, p_109632_, p_109633_).normal(matrix3f,
+                                0.0F, 1.0F, 0.0F).endVertex();
+                        p_109623_.vertex(matrix4f, f3, f4, f2).color(p_109630_, p_109631_, p_109632_, p_109633_).normal(matrix3f,
+                                0.0F, 0.0F, 1.0F).endVertex();
+                        p_109623_.vertex(matrix4f, f3, f4, f5).color(p_109630_, p_109631_, p_109632_, p_109633_).normal(matrix3f,
+                                0.0F, 0.0F, 1.0F).endVertex();
                     }
                 }
             }
-
 
             poseStack.popPose();
         } else {
@@ -724,7 +743,6 @@ public class TickHandler {
                 int xRange = 0;
                 int yRange = 0;
                 int zRange = 0;
-
 
                 Vec3 camera = event.getCamera().getPosition();
 
@@ -746,16 +764,15 @@ public class TickHandler {
                         .getBuffer(RenderType.lines());
                 RenderSystem.lineWidth(10F);
                 Vec3 lookVec = player.getLookAngle();
-                for (int xPos = (int) (x - xRange); xPos <= x + xRange; xPos++) {
-                    for (int yPos = (int) (y - yRange); yPos <= y + yRange; yPos++) {
-                        for (int zPos = (int) (z - zRange); zPos <= z + zRange; zPos++) {
+                for (int xPos = (int)(x - xRange); xPos <= x + xRange; xPos++) {
+                    for (int yPos = (int)(y - yRange); yPos <= y + yRange; yPos++) {
+                        for (int zPos = (int)(z - zRange); zPos <= z + zRange; zPos++) {
                             BlockPos currentPos = new BlockPos(xPos, yPos, zPos);
                             Vec3 blockVec = new Vec3(
                                     currentPos.getX() + 0.5 - player.getX(),
                                     currentPos.getY() + 0.5 - player.getY(),
                                     currentPos.getZ() + 0.5 - player.getZ()
                             );
-
 
                             float p_109630_ = 1.0f;
                             float p_109635_ = 1.0f;
@@ -772,41 +789,62 @@ public class TickHandler {
                             int f3 = currentPos.getX() + 1;
                             int f4 = currentPos.getY() + 1;
                             int f5 = currentPos.getZ() + 1;
-                            p_109623_.vertex(matrix4f, f, f1, f2).color(p_109630_, p_109635_, p_109636_, p_109633_).normal(matrix3f, 1.0F, 0.0F, 0.0F).endVertex();
-                            p_109623_.vertex(matrix4f, f3, f1, f2).color(p_109630_, p_109635_, p_109636_, p_109633_).normal(matrix3f, 1.0F, 0.0F, 0.0F).endVertex();
-                            p_109623_.vertex(matrix4f, f, f1, f2).color(p_109634_, p_109631_, p_109636_, p_109633_).normal(matrix3f, 0.0F, 1.0F, 0.0F).endVertex();
-                            p_109623_.vertex(matrix4f, f, f4, f2).color(p_109634_, p_109631_, p_109636_, p_109633_).normal(matrix3f, 0.0F, 1.0F, 0.0F).endVertex();
-                            p_109623_.vertex(matrix4f, f, f1, f2).color(p_109634_, p_109635_, p_109632_, p_109633_).normal(matrix3f, 0.0F, 0.0F, 1.0F).endVertex();
-                            p_109623_.vertex(matrix4f, f, f1, f5).color(p_109634_, p_109635_, p_109632_, p_109633_).normal(matrix3f, 0.0F, 0.0F, 1.0F).endVertex();
-                            p_109623_.vertex(matrix4f, f3, f1, f2).color(p_109630_, p_109631_, p_109632_, p_109633_).normal(matrix3f, 0.0F, 1.0F, 0.0F).endVertex();
-                            p_109623_.vertex(matrix4f, f3, f4, f2).color(p_109630_, p_109631_, p_109632_, p_109633_).normal(matrix3f, 0.0F, 1.0F, 0.0F).endVertex();
-                            p_109623_.vertex(matrix4f, f3, f4, f2).color(p_109630_, p_109631_, p_109632_, p_109633_).normal(matrix3f, -1.0F, 0.0F, 0.0F).endVertex();
-                            p_109623_.vertex(matrix4f, f, f4, f2).color(p_109630_, p_109631_, p_109632_, p_109633_).normal(matrix3f, -1.0F, 0.0F, 0.0F).endVertex();
-                            p_109623_.vertex(matrix4f, f, f4, f2).color(p_109630_, p_109631_, p_109632_, p_109633_).normal(matrix3f, 0.0F, 0.0F, 1.0F).endVertex();
-                            p_109623_.vertex(matrix4f, f, f4, f5).color(p_109630_, p_109631_, p_109632_, p_109633_).normal(matrix3f, 0.0F, 0.0F, 1.0F).endVertex();
-                            p_109623_.vertex(matrix4f, f, f4, f5).color(p_109630_, p_109631_, p_109632_, p_109633_).normal(matrix3f, 0.0F, -1.0F, 0.0F).endVertex();
-                            p_109623_.vertex(matrix4f, f, f1, f5).color(p_109630_, p_109631_, p_109632_, p_109633_).normal(matrix3f, 0.0F, -1.0F, 0.0F).endVertex();
-                            p_109623_.vertex(matrix4f, f, f1, f5).color(p_109630_, p_109631_, p_109632_, p_109633_).normal(matrix3f, 1.0F, 0.0F, 0.0F).endVertex();
-                            p_109623_.vertex(matrix4f, f3, f1, f5).color(p_109630_, p_109631_, p_109632_, p_109633_).normal(matrix3f, 1.0F, 0.0F, 0.0F).endVertex();
-                            p_109623_.vertex(matrix4f, f3, f1, f5).color(p_109630_, p_109631_, p_109632_, p_109633_).normal(matrix3f, 0.0F, 0.0F, -1.0F).endVertex();
-                            p_109623_.vertex(matrix4f, f3, f1, f2).color(p_109630_, p_109631_, p_109632_, p_109633_).normal(matrix3f, 0.0F, 0.0F, -1.0F).endVertex();
-                            p_109623_.vertex(matrix4f, f, f4, f5).color(p_109630_, p_109631_, p_109632_, p_109633_).normal(matrix3f, 1.0F, 0.0F, 0.0F).endVertex();
-                            p_109623_.vertex(matrix4f, f3, f4, f5).color(p_109630_, p_109631_, p_109632_, p_109633_).normal(matrix3f, 1.0F, 0.0F, 0.0F).endVertex();
-                            p_109623_.vertex(matrix4f, f3, f1, f5).color(p_109630_, p_109631_, p_109632_, p_109633_).normal(matrix3f, 0.0F, 1.0F, 0.0F).endVertex();
-                            p_109623_.vertex(matrix4f, f3, f4, f5).color(p_109630_, p_109631_, p_109632_, p_109633_).normal(matrix3f, 0.0F, 1.0F, 0.0F).endVertex();
-                            p_109623_.vertex(matrix4f, f3, f4, f2).color(p_109630_, p_109631_, p_109632_, p_109633_).normal(matrix3f, 0.0F, 0.0F, 1.0F).endVertex();
-                            p_109623_.vertex(matrix4f, f3, f4, f5).color(p_109630_, p_109631_, p_109632_, p_109633_).normal(matrix3f, 0.0F, 0.0F, 1.0F).endVertex();
-
+                            p_109623_.vertex(matrix4f, f, f1, f2).color(p_109630_, p_109635_, p_109636_, p_109633_).normal(matrix3f,
+                                    1.0F, 0.0F, 0.0F).endVertex();
+                            p_109623_.vertex(matrix4f, f3, f1, f2).color(p_109630_, p_109635_, p_109636_, p_109633_).normal(matrix3f,
+                                    1.0F, 0.0F, 0.0F).endVertex();
+                            p_109623_.vertex(matrix4f, f, f1, f2).color(p_109634_, p_109631_, p_109636_, p_109633_).normal(matrix3f,
+                                    0.0F, 1.0F, 0.0F).endVertex();
+                            p_109623_.vertex(matrix4f, f, f4, f2).color(p_109634_, p_109631_, p_109636_, p_109633_).normal(matrix3f,
+                                    0.0F, 1.0F, 0.0F).endVertex();
+                            p_109623_.vertex(matrix4f, f, f1, f2).color(p_109634_, p_109635_, p_109632_, p_109633_).normal(matrix3f,
+                                    0.0F, 0.0F, 1.0F).endVertex();
+                            p_109623_.vertex(matrix4f, f, f1, f5).color(p_109634_, p_109635_, p_109632_, p_109633_).normal(matrix3f,
+                                    0.0F, 0.0F, 1.0F).endVertex();
+                            p_109623_.vertex(matrix4f, f3, f1, f2).color(p_109630_, p_109631_, p_109632_, p_109633_).normal(matrix3f,
+                                    0.0F, 1.0F, 0.0F).endVertex();
+                            p_109623_.vertex(matrix4f, f3, f4, f2).color(p_109630_, p_109631_, p_109632_, p_109633_).normal(matrix3f,
+                                    0.0F, 1.0F, 0.0F).endVertex();
+                            p_109623_.vertex(matrix4f, f3, f4, f2).color(p_109630_, p_109631_, p_109632_, p_109633_).normal(matrix3f,
+                                    -1.0F, 0.0F, 0.0F).endVertex();
+                            p_109623_.vertex(matrix4f, f, f4, f2).color(p_109630_, p_109631_, p_109632_, p_109633_).normal(matrix3f,
+                                    -1.0F, 0.0F, 0.0F).endVertex();
+                            p_109623_.vertex(matrix4f, f, f4, f2).color(p_109630_, p_109631_, p_109632_, p_109633_).normal(matrix3f,
+                                    0.0F, 0.0F, 1.0F).endVertex();
+                            p_109623_.vertex(matrix4f, f, f4, f5).color(p_109630_, p_109631_, p_109632_, p_109633_).normal(matrix3f,
+                                    0.0F, 0.0F, 1.0F).endVertex();
+                            p_109623_.vertex(matrix4f, f, f4, f5).color(p_109630_, p_109631_, p_109632_, p_109633_).normal(matrix3f,
+                                    0.0F, -1.0F, 0.0F).endVertex();
+                            p_109623_.vertex(matrix4f, f, f1, f5).color(p_109630_, p_109631_, p_109632_, p_109633_).normal(matrix3f,
+                                    0.0F, -1.0F, 0.0F).endVertex();
+                            p_109623_.vertex(matrix4f, f, f1, f5).color(p_109630_, p_109631_, p_109632_, p_109633_).normal(matrix3f,
+                                    1.0F, 0.0F, 0.0F).endVertex();
+                            p_109623_.vertex(matrix4f, f3, f1, f5).color(p_109630_, p_109631_, p_109632_, p_109633_).normal(matrix3f,
+                                    1.0F, 0.0F, 0.0F).endVertex();
+                            p_109623_.vertex(matrix4f, f3, f1, f5).color(p_109630_, p_109631_, p_109632_, p_109633_).normal(matrix3f,
+                                    0.0F, 0.0F, -1.0F).endVertex();
+                            p_109623_.vertex(matrix4f, f3, f1, f2).color(p_109630_, p_109631_, p_109632_, p_109633_).normal(matrix3f,
+                                    0.0F, 0.0F, -1.0F).endVertex();
+                            p_109623_.vertex(matrix4f, f, f4, f5).color(p_109630_, p_109631_, p_109632_, p_109633_).normal(matrix3f,
+                                    1.0F, 0.0F, 0.0F).endVertex();
+                            p_109623_.vertex(matrix4f, f3, f4, f5).color(p_109630_, p_109631_, p_109632_, p_109633_).normal(matrix3f,
+                                    1.0F, 0.0F, 0.0F).endVertex();
+                            p_109623_.vertex(matrix4f, f3, f1, f5).color(p_109630_, p_109631_, p_109632_, p_109633_).normal(matrix3f,
+                                    0.0F, 1.0F, 0.0F).endVertex();
+                            p_109623_.vertex(matrix4f, f3, f4, f5).color(p_109630_, p_109631_, p_109632_, p_109633_).normal(matrix3f,
+                                    0.0F, 1.0F, 0.0F).endVertex();
+                            p_109623_.vertex(matrix4f, f3, f4, f2).color(p_109630_, p_109631_, p_109632_, p_109633_).normal(matrix3f,
+                                    0.0F, 0.0F, 1.0F).endVertex();
+                            p_109623_.vertex(matrix4f, f3, f4, f5).color(p_109630_, p_109631_, p_109632_, p_109633_).normal(matrix3f,
+                                    0.0F, 0.0F, 1.0F).endVertex();
                         }
                     }
                 }
-
 
                 poseStack.popPose();
             }
         }
     }
-
 
     @SubscribeEvent
     public void onRenderWorld(RenderLevelStageEvent event) {
@@ -840,11 +878,15 @@ public class TickHandler {
             List<Integer> list;
             switch (operations) {
                 case BIGHOLES:
-                    aoe = UpgradeSystem.system.hasModules(EnumInfoUpgradeModules.AOE_DIG, stack, upgradeItemInforms) ?
-                            UpgradeSystem.system.getModules(EnumInfoUpgradeModules.AOE_DIG, stack, upgradeItemInforms).number : 0;
+                    aoe = UpgradeSystem.system.hasModules(EnumInfoUpgradeModules.AOE_DIG, stack, upgradeItemInforms)
+                            ?
+                            UpgradeSystem.system.getModules(EnumInfoUpgradeModules.AOE_DIG, stack, upgradeItemInforms).number
+                            : 0;
                     aoe += 1;
-                    dig_depth = (UpgradeSystem.system.hasModules(EnumInfoUpgradeModules.DIG_DEPTH, stack, upgradeItemInforms) ?
-                            UpgradeSystem.system.getModules(EnumInfoUpgradeModules.DIG_DEPTH, stack, upgradeItemInforms).number : 0);
+                    dig_depth = (UpgradeSystem.system.hasModules(EnumInfoUpgradeModules.DIG_DEPTH, stack, upgradeItemInforms)
+                            ?
+                            UpgradeSystem.system.getModules(EnumInfoUpgradeModules.DIG_DEPTH, stack, upgradeItemInforms)
+                            .number : 0);
 
                     list = UpgradeSystem.system.getUpgradeFromList(stack);
                     if (list != null && list.size() >= 5) {
@@ -852,22 +894,30 @@ public class TickHandler {
                     }
                     break;
                 case MEGAHOLES:
-                    aoe = UpgradeSystem.system.hasModules(EnumInfoUpgradeModules.AOE_DIG, stack, upgradeItemInforms) ?
-                            UpgradeSystem.system.getModules(EnumInfoUpgradeModules.AOE_DIG, stack, upgradeItemInforms).number : 0;
+                    aoe = UpgradeSystem.system.hasModules(EnumInfoUpgradeModules.AOE_DIG, stack, upgradeItemInforms)
+                            ?
+                            UpgradeSystem.system.getModules(EnumInfoUpgradeModules.AOE_DIG, stack, upgradeItemInforms).number
+                            : 0;
                     aoe += 2;
-                    dig_depth = (UpgradeSystem.system.hasModules(EnumInfoUpgradeModules.DIG_DEPTH, stack, upgradeItemInforms) ?
-                            UpgradeSystem.system.getModules(EnumInfoUpgradeModules.DIG_DEPTH, stack, upgradeItemInforms).number : 0);
+                    dig_depth = (UpgradeSystem.system.hasModules(EnumInfoUpgradeModules.DIG_DEPTH, stack, upgradeItemInforms)
+                            ?
+                            UpgradeSystem.system.getModules(EnumInfoUpgradeModules.DIG_DEPTH, stack, upgradeItemInforms)
+                            .number : 0);
                     list = UpgradeSystem.system.getUpgradeFromList(stack);
                     if (list != null && list.size() >= 5) {
                         dig_depth += list.get(4);
                     }
                     break;
                 case ULTRAHOLES:
-                    aoe = UpgradeSystem.system.hasModules(EnumInfoUpgradeModules.AOE_DIG, stack, upgradeItemInforms) ?
-                            UpgradeSystem.system.getModules(EnumInfoUpgradeModules.AOE_DIG, stack, upgradeItemInforms).number : 0;
+                    aoe = UpgradeSystem.system.hasModules(EnumInfoUpgradeModules.AOE_DIG, stack, upgradeItemInforms)
+                            ?
+                            UpgradeSystem.system.getModules(EnumInfoUpgradeModules.AOE_DIG, stack, upgradeItemInforms).number
+                            : 0;
                     aoe += 3;
-                    dig_depth = (UpgradeSystem.system.hasModules(EnumInfoUpgradeModules.DIG_DEPTH, stack, upgradeItemInforms) ?
-                            UpgradeSystem.system.getModules(EnumInfoUpgradeModules.DIG_DEPTH, stack, upgradeItemInforms).number : 0);
+                    dig_depth = (UpgradeSystem.system.hasModules(EnumInfoUpgradeModules.DIG_DEPTH, stack, upgradeItemInforms)
+                            ?
+                            UpgradeSystem.system.getModules(EnumInfoUpgradeModules.DIG_DEPTH, stack, upgradeItemInforms)
+                            .number : 0);
                     list = UpgradeSystem.system.getUpgradeFromList(stack);
                     if (list != null && list.size() >= 5) {
                         dig_depth += list.get(4);
@@ -898,7 +948,6 @@ public class TickHandler {
             int Yy;
             Yy = yRange > 0 ? yRange - 1 : 0;
 
-
             poseStack.pushPose();
             double camX = mc.gameRenderer.getMainCamera().getPosition().x();
             double camY = mc.gameRenderer.getMainCamera().getPosition().y();
@@ -920,15 +969,14 @@ public class TickHandler {
                     .getBuffer(RenderType.lines());
             RenderSystem.lineWidth(10F);
             Vec3 lookVec = player.getLookAngle();
-            for (int xPos = (int) (x - xRange); xPos <= x + xRange; xPos++) {
-                for (int yPos = (int) (y - yRange + Yy); yPos <= y + yRange + Yy; yPos++) {
-                    for (int zPos = (int) (z - zRange); zPos <= z + zRange; zPos++) {
+            for (int xPos = (int)(x - xRange); xPos <= x + xRange; xPos++) {
+                for (int yPos = (int)(y - yRange + Yy); yPos <= y + yRange + Yy; yPos++) {
+                    for (int zPos = (int)(z - zRange); zPos <= z + zRange; zPos++) {
                         BlockPos currentPos = new BlockPos(xPos, yPos, zPos);
                         BlockState state = player.getLevel().getBlockState(currentPos);
                         if (state.getMaterial() == Material.AIR) {
                             continue;
                         }
-
 
                         float p_109630_ = 1.0f;
                         float p_109635_ = 1.0f;
@@ -945,48 +993,66 @@ public class TickHandler {
                         int f3 = currentPos.getX() + 1;
                         int f4 = currentPos.getY() + 1;
                         int f5 = currentPos.getZ() + 1;
-                        p_109623_.vertex(matrix4f, f, f1, f2).color(0, p_109635_, 0, p_109633_).normal(matrix3f, 1.0F, 0.0F, 0.0F).endVertex();
-                        p_109623_.vertex(matrix4f, f3, f1, f2).color(0, p_109635_, 0, p_109633_).normal(matrix3f, 1.0F, 0.0F, 0.0F).endVertex();
-                        p_109623_.vertex(matrix4f, f, f1, f2).color(0, p_109631_, 0, p_109633_).normal(matrix3f, 0.0F, 1.0F, 0.0F).endVertex();
-                        p_109623_.vertex(matrix4f, f, f4, f2).color(0, p_109631_, 0, p_109633_).normal(matrix3f, 0.0F, 1.0F, 0.0F).endVertex();
-                        p_109623_.vertex(matrix4f, f, f1, f2).color(0, p_109635_, 0, p_109633_).normal(matrix3f, 0.0F, 0.0F, 1.0F).endVertex();
-                        p_109623_.vertex(matrix4f, f, f1, f5).color(0, p_109635_, 0, p_109633_).normal(matrix3f, 0.0F, 0.0F, 1.0F).endVertex();
-                        p_109623_.vertex(matrix4f, f3, f1, f2).color(0, p_109631_, 0, p_109633_).normal(matrix3f, 0.0F, 1.0F, 0.0F).endVertex();
-                        p_109623_.vertex(matrix4f, f3, f4, f2).color(0, p_109631_, 0, p_109633_).normal(matrix3f, 0.0F, 1.0F, 0.0F).endVertex();
-                        p_109623_.vertex(matrix4f, f3, f4, f2).color(0, p_109631_, 0, p_109633_).normal(matrix3f, -1.0F, 0.0F, 0.0F).endVertex();
-                        p_109623_.vertex(matrix4f, f, f4, f2).color(0, p_109631_, 0, p_109633_).normal(matrix3f, -1.0F, 0.0F, 0.0F).endVertex();
-                        p_109623_.vertex(matrix4f, f, f4, f2).color(0, p_109631_, 0, p_109633_).normal(matrix3f, 0.0F, 0.0F, 1.0F).endVertex();
-                        p_109623_.vertex(matrix4f, f, f4, f5).color(0, p_109631_, 0, p_109633_).normal(matrix3f, 0.0F, 0.0F, 1.0F).endVertex();
-                        p_109623_.vertex(matrix4f, f, f4, f5).color(0, p_109631_, 0, p_109633_).normal(matrix3f, 0.0F, -1.0F, 0.0F).endVertex();
-                        p_109623_.vertex(matrix4f, f, f1, f5).color(0, p_109631_, 0, p_109633_).normal(matrix3f, 0.0F, -1.0F, 0.0F).endVertex();
-                        p_109623_.vertex(matrix4f, f, f1, f5).color(0, p_109631_, 0, p_109633_).normal(matrix3f, 1.0F, 0.0F, 0.0F).endVertex();
-                        p_109623_.vertex(matrix4f, f3, f1, f5).color(0, p_109631_, 0, p_109633_).normal(matrix3f, 1.0F, 0.0F, 0.0F).endVertex();
-                        p_109623_.vertex(matrix4f, f3, f1, f5).color(0, p_109631_, 0, p_109633_).normal(matrix3f, 0.0F, 0.0F, -1.0F).endVertex();
-                        p_109623_.vertex(matrix4f, f3, f1, f2).color(0, p_109631_, 0, p_109633_).normal(matrix3f, 0.0F, 0.0F, -1.0F).endVertex();
-                        p_109623_.vertex(matrix4f, f, f4, f5).color(0, p_109631_, 0, p_109633_).normal(matrix3f, 1.0F, 0.0F, 0.0F).endVertex();
-                        p_109623_.vertex(matrix4f, f3, f4, f5).color(0, p_109631_, 0, p_109633_).normal(matrix3f, 1.0F, 0.0F, 0.0F).endVertex();
-                        p_109623_.vertex(matrix4f, f3, f1, f5).color(0, p_109631_, 0, p_109633_).normal(matrix3f, 0.0F, 1.0F, 0.0F).endVertex();
-                        p_109623_.vertex(matrix4f, f3, f4, f5).color(0, p_109631_, 0, p_109633_).normal(matrix3f, 0.0F, 1.0F, 0.0F).endVertex();
-                        p_109623_.vertex(matrix4f, f3, f4, f2).color(0, p_109631_, 0, p_109633_).normal(matrix3f, 0.0F, 0.0F, 1.0F).endVertex();
-                        p_109623_.vertex(matrix4f, f3, f4, f5).color(0, p_109631_, 0, p_109633_).normal(matrix3f, 0.0F, 0.0F, 1.0F).endVertex();
-
+                        p_109623_.vertex(matrix4f, f, f1, f2).color(0, p_109635_, 0, p_109633_).normal(matrix3f,
+                                1.0F, 0.0F, 0.0F).endVertex();
+                        p_109623_.vertex(matrix4f, f3, f1, f2).color(0, p_109635_, 0, p_109633_).normal(matrix3f,
+                                1.0F, 0.0F, 0.0F).endVertex();
+                        p_109623_.vertex(matrix4f, f, f1, f2).color(0, p_109631_, 0, p_109633_).normal(matrix3f,
+                                0.0F, 1.0F, 0.0F).endVertex();
+                        p_109623_.vertex(matrix4f, f, f4, f2).color(0, p_109631_, 0, p_109633_).normal(matrix3f,
+                                0.0F, 1.0F, 0.0F).endVertex();
+                        p_109623_.vertex(matrix4f, f, f1, f2).color(0, p_109635_, 0, p_109633_).normal(matrix3f,
+                                0.0F, 0.0F, 1.0F).endVertex();
+                        p_109623_.vertex(matrix4f, f, f1, f5).color(0, p_109635_, 0, p_109633_).normal(matrix3f,
+                                0.0F, 0.0F, 1.0F).endVertex();
+                        p_109623_.vertex(matrix4f, f3, f1, f2).color(0, p_109631_, 0, p_109633_).normal(matrix3f,
+                                0.0F, 1.0F, 0.0F).endVertex();
+                        p_109623_.vertex(matrix4f, f3, f4, f2).color(0, p_109631_, 0, p_109633_).normal(matrix3f,
+                                0.0F, 1.0F, 0.0F).endVertex();
+                        p_109623_.vertex(matrix4f, f3, f4, f2).color(0, p_109631_, 0, p_109633_).normal(matrix3f,
+                                -1.0F, 0.0F, 0.0F).endVertex();
+                        p_109623_.vertex(matrix4f, f, f4, f2).color(0, p_109631_, 0, p_109633_).normal(matrix3f,
+                                -1.0F, 0.0F, 0.0F).endVertex();
+                        p_109623_.vertex(matrix4f, f, f4, f2).color(0, p_109631_, 0, p_109633_).normal(matrix3f,
+                                0.0F, 0.0F, 1.0F).endVertex();
+                        p_109623_.vertex(matrix4f, f, f4, f5).color(0, p_109631_, 0, p_109633_).normal(matrix3f,
+                                0.0F, 0.0F, 1.0F).endVertex();
+                        p_109623_.vertex(matrix4f, f, f4, f5).color(0, p_109631_, 0, p_109633_).normal(matrix3f,
+                                0.0F, -1.0F, 0.0F).endVertex();
+                        p_109623_.vertex(matrix4f, f, f1, f5).color(0, p_109631_, 0, p_109633_).normal(matrix3f,
+                                0.0F, -1.0F, 0.0F).endVertex();
+                        p_109623_.vertex(matrix4f, f, f1, f5).color(0, p_109631_, 0, p_109633_).normal(matrix3f,
+                                1.0F, 0.0F, 0.0F).endVertex();
+                        p_109623_.vertex(matrix4f, f3, f1, f5).color(0, p_109631_, 0, p_109633_).normal(matrix3f,
+                                1.0F, 0.0F, 0.0F).endVertex();
+                        p_109623_.vertex(matrix4f, f3, f1, f5).color(0, p_109631_, 0, p_109633_).normal(matrix3f,
+                                0.0F, 0.0F, -1.0F).endVertex();
+                        p_109623_.vertex(matrix4f, f3, f1, f2).color(0, p_109631_, 0, p_109633_).normal(matrix3f,
+                                0.0F, 0.0F, -1.0F).endVertex();
+                        p_109623_.vertex(matrix4f, f, f4, f5).color(0, p_109631_, 0, p_109633_).normal(matrix3f,
+                                1.0F, 0.0F, 0.0F).endVertex();
+                        p_109623_.vertex(matrix4f, f3, f4, f5).color(0, p_109631_, 0, p_109633_).normal(matrix3f,
+                                1.0F, 0.0F, 0.0F).endVertex();
+                        p_109623_.vertex(matrix4f, f3, f1, f5).color(0, p_109631_, 0, p_109633_).normal(matrix3f,
+                                0.0F, 1.0F, 0.0F).endVertex();
+                        p_109623_.vertex(matrix4f, f3, f4, f5).color(0, p_109631_, 0, p_109633_).normal(matrix3f,
+                                0.0F, 1.0F, 0.0F).endVertex();
+                        p_109623_.vertex(matrix4f, f3, f4, f2).color(0, p_109631_, 0, p_109633_).normal(matrix3f,
+                                0.0F, 0.0F, 1.0F).endVertex();
+                        p_109623_.vertex(matrix4f, f3, f4, f5).color(0, p_109631_, 0, p_109633_).normal(matrix3f,
+                                0.0F, 0.0F, 1.0F).endVertex();
                     }
                 }
             }
 
             RenderSystem.disableDepthTest();
 
-
             poseStack.popPose();
         }
-
     }
-
 
     @SubscribeEvent
     public void onRenderOres(RenderLevelStageEvent event) {
-
-
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null) {
             return;
@@ -1015,7 +1081,6 @@ public class TickHandler {
         }
 
         PoseStack poseStack = event.getPoseStack();
-
 
         BlockPos centerPos = blockRay.getBlockPos();
         double camX = mc.gameRenderer.getMainCamera().getPosition().x();
@@ -1047,11 +1112,10 @@ public class TickHandler {
                 }
             }
         }
-
     }
 
-    private void drawCircle(PoseStack poseStack, VertexConsumer bufferSource, BlockPos pos, float r, float g, float b, float alpha) {
-
+    private void drawCircle(PoseStack poseStack, VertexConsumer bufferSource, BlockPos pos, float r, float g,
+            float b, float alpha) {
         float x = pos.getX() + 0.5F;
         float y = pos.getY() + 0.5F;
         float z = pos.getZ() + 0.5F;
@@ -1060,37 +1124,37 @@ public class TickHandler {
         Matrix3f matrix3f = poseStack.last().normal();
         for (int i = 0; i < latitudeSegments; i++) {
             for (int j = 0; j < longitudeSegments; j++) {
-
-
                 double x1 = this.x1[i][j];
                 double y1 = this.y1[i][j];
                 double z1 = this.z1[i][j];
-
 
                 double x2 = this.x2[i][j];
                 double y2 = this.y2[i][j];
                 double z2 = this.z2[i][j];
 
-
                 double x3 = this.x3[i][j];
                 double y3 = this.y3[i][j];
                 double z3 = this.z3[i][j];
-
 
                 double x4 = this.x4[i][j];
                 double y4 = this.y4[i][j];
                 double z4 = this.z4[i][j];
 
                 RenderSystem.setShaderColor(1, 1, 1, 1);
-                bufferSource.vertex(matrix, (float) (x + x1 * radius), (float) (y + y1 * radius), (float) (z + z1 * radius)).color(r, g, b, 1f).endVertex();
-                bufferSource.vertex(matrix, (float) (x + x2 * radius), (float) (y + y2 * radius), (float) (z + z2 * radius)).color(r, g, b, 1f).endVertex();
-                bufferSource.vertex(matrix, (float) (x + x3 * radius), (float) (y + y3 * radius), (float) (z + z3 * radius)).color(r, g, b, 1f).endVertex();
+                bufferSource.vertex(matrix,(float)(x + x1 * radius),(float)(y + y1 * radius),(float)(z + z1 * radius)).color(r,
+                        g, b, 1f).endVertex();
+                bufferSource.vertex(matrix,(float)(x + x2 * radius),(float)(y + y2 * radius),(float)(z + z2 * radius)).color(r,
+                        g, b, 1f).endVertex();
+                bufferSource.vertex(matrix,(float)(x + x3 * radius),(float)(y + y3 * radius),(float)(z + z3 * radius)).color(r,
+                        g, b, 1f).endVertex();
 
-                bufferSource.vertex(matrix, (float) (x + x3 * radius), (float) (y + y3 * radius), (float) (z + z3 * radius)).color(r, g, b, 1f).endVertex();
-                bufferSource.vertex(matrix, (float) (x + x4 * radius), (float) (y + y4 * radius), (float) (z + z4 * radius)).color(r, g, b, 1f).endVertex();
-                bufferSource.vertex(matrix, (float) (x + x1 * radius), (float) (y + y1 * radius), (float) (z + z1 * radius)).color(r, g, b, 1f).endVertex();
+                bufferSource.vertex(matrix,(float)(x + x3 * radius),(float)(y + y3 * radius),(float)(z + z3 * radius)).color(r,
+                        g, b, 1f).endVertex();
+                bufferSource.vertex(matrix,(float)(x + x4 * radius),(float)(y + y4 * radius),(float)(z + z4 * radius)).color(r,
+                        g, b, 1f).endVertex();
+                bufferSource.vertex(matrix,(float)(x + x1 * radius),(float)(y + y1 * radius),(float)(z + z1 * radius)).color(r,
+                        g, b, 1f).endVertex();
             }
-
         }
     }
 
@@ -1102,7 +1166,6 @@ public class TickHandler {
             cosLat[i] = Math.cos(lat);
         }
 
-
         for (int j = 0; j <= longitudeSegments; j++) {
             double lng = 2 * Math.PI * j / longitudeSegments;
             sinLng[j] = Math.sin(lng);
@@ -1110,21 +1173,17 @@ public class TickHandler {
         }
         for (int i = 0; i < latitudeSegments; i++) {
             for (int j = 0; j < longitudeSegments; j++) {
-
                 x1[i][j] = cosLng[j] * cosLat[i];
                 y1[i][j] = sinLat[i];
                 z1[i][j] = sinLng[j] * cosLat[i];
-
 
                 x2[i][j] = cosLng[j] * cosLat[i + 1];
                 y2[i][j] = sinLat[i + 1];
                 z2[i][j] = sinLng[j] * cosLat[i + 1];
 
-
                 x3[i][j] = cosLng[j + 1] * cosLat[i + 1];
                 y3[i][j] = sinLat[i + 1];
                 z3[i][j] = sinLng[j + 1] * cosLat[i + 1];
-
 
                 x4[i][j] = cosLng[j + 1] * cosLat[i];
                 y4[i][j] = sinLat[i];
@@ -1141,8 +1200,6 @@ public class TickHandler {
     @SubscribeEvent
     public void renderTick(RenderGuiOverlayEvent.Post event) {
         ClientTickHandler.onTickRender1(event.getPoseStack());
-
-
     }
 
     @OnlyIn(Dist.CLIENT)
@@ -1153,14 +1210,11 @@ public class TickHandler {
             Level world = player.level;
             ChunkPos chunkPos = new ChunkPos(player.getOnPos());
 
-
             int tier = getRadiationTier(world, chunkPos);
-
 
             if (tier > 1) {
                 showRadiationEffects(player, world, chunkPos, tier);
             }
         }
     }
-
 }

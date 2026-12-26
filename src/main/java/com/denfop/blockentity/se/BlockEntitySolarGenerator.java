@@ -9,12 +9,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntitySolarGenerator extends BlockEntitySolarGeneratorEnergy {
-
-
     public BlockEntitySolarGenerator(BlockPos pos, BlockState state) {
-
         super(1, BlockSolarEnergyEntity.se_gen, pos, state);
-
     }
 
     public MultiBlockEntity getTeBlock() {
@@ -24,6 +20,4 @@ public class BlockEntitySolarGenerator extends BlockEntitySolarGeneratorEnergy {
     public BlockTileEntity getBlock() {
         return IUItem.blockSE.getBlock();
     }
-
-
 }

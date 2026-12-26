@@ -1,0 +1,15 @@
+{
+  "type": "industrialupgrade:body_resource",
+  "body": "deimos",
+  "chance": 40,
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:spacecobblestone/deimos_cobblestone"
+    }
+  ],
+  "maxChance": 100,
+  "percent": 10,
+  "roverType": "probe"
+}

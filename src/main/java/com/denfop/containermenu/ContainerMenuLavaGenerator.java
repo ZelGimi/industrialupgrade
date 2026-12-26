@@ -1,12 +1,10 @@
 package com.denfop.containermenu;
 
-
 import com.denfop.blockentity.mechanism.generator.things.fluid.BlockEntityLavaGenerator;
 import com.denfop.containermenu.slot.SlotInvSlot;
 import net.minecraft.world.entity.player.Player;
 
 public class ContainerMenuLavaGenerator extends ContainerMenuFullInv<BlockEntityLavaGenerator> {
-
     public ContainerMenuLavaGenerator(Player entityPlayer, BlockEntityLavaGenerator tileEntity1) {
         super(entityPlayer, tileEntity1, 166);
 
@@ -16,6 +14,4 @@ public class ContainerMenuLavaGenerator extends ContainerMenuFullInv<BlockEntity
             addSlotToContainer(new SlotInvSlot(tileEntity1.upgradeSlot, i, 152, 8 + i * 18));
         }
     }
-
-
 }

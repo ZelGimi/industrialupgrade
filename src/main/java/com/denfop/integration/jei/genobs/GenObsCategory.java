@@ -24,7 +24,6 @@ import net.minecraft.resources.ResourceLocation;
 import javax.annotation.Nonnull;
 
 public class GenObsCategory extends ScreenMain implements IRecipeCategory<GenObsHandler> {
-
     private final JeiInform jeiInform;
 
     private final IDrawableStatic bg;
@@ -34,22 +33,22 @@ public class GenObsCategory extends ScreenMain implements IRecipeCategory<GenObs
     public GenObsCategory(
             IGuiHelper guiHelper, JeiInform jeiInform
     ) {
-        super(((BlockEntitySingleFluidAdapter) BlockBaseMachine3Entity.single_fluid_adapter.getDummyTe()).getGuiContainer(Minecraft.getInstance().player));
+        super(((BlockEntitySingleFluidAdapter) BlockBaseMachine3Entity.single_fluid_adapter.getDummyTe()).getGuiContainer(Minecraft
+                .getInstance().player));
         this.jeiInform = jeiInform;
         this.title = net.minecraft.network.chat.Component.literal(getTitles());
-        bg = guiHelper.createDrawable(new ResourceLocation(Constants.MOD_ID, "textures/gui/guiobsidiangenerator" +
+        bg = guiHelper.createDrawable(new ResourceLocation(Constants.MOD_ID, "textures/gui/guiobsidiangenerator"
+                +
                         ".png"), 5, 5, 145,
                 78
         );
     }
-
 
     @Nonnull
     @Override
     public String getTitles() {
         return Localization.translate(ItemStackHelper.fromData(IUItem.basemachine1, 1, 10).getDescriptionId());
     }
-
 
     @Nonnull
     @Override
@@ -58,7 +57,8 @@ public class GenObsCategory extends ScreenMain implements IRecipeCategory<GenObs
     }
 
     @Override
-    public void draw(GenObsHandler recipe, IRecipeSlotsView recipeSlotsView, PoseStack stack, double mouseX, double mouseY) {
+    public void draw(GenObsHandler recipe, IRecipeSlotsView recipeSlotsView, PoseStack stack, double mouseX,
+            double mouseY) {
         progress++;
         energy++;
 
@@ -69,14 +69,15 @@ public class GenObsCategory extends ScreenMain implements IRecipeCategory<GenObs
 
         bindTexture(getTexture());
 
-
         drawTexturedModalRect(stack, 83, 35, 177, 41, xScale, 19);
     }
 
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, GenObsHandler recipe, IFocusGroup focuses) {
-        builder.addSlot(RecipeIngredientRole.INPUT, 42, 20).setFluidRenderer(10000, true, 12, 47).addFluidStack(recipe.getInput().getFluid(), recipe.getInput().getAmount());
-        builder.addSlot(RecipeIngredientRole.INPUT, 65, 20).setFluidRenderer(10000, true, 12, 47).addFluidStack(recipe.getInput1().getFluid(), recipe.getInput1().getAmount());
+        builder.addSlot(RecipeIngredientRole.INPUT, 42, 20).setFluidRenderer(10000, true, 12, 47).addFluidStack(recipe.getInput()
+                .getFluid(), recipe.getInput().getAmount());
+        builder.addSlot(RecipeIngredientRole.INPUT, 65, 20).setFluidRenderer(10000, true, 12, 47).addFluidStack(recipe.getInput1()
+                .getFluid(), recipe.getInput1().getAmount());
         builder.addSlot(RecipeIngredientRole.OUTPUT, 121, 35).addItemStack(recipe.getOutput());
     }
 
@@ -88,6 +89,4 @@ public class GenObsCategory extends ScreenMain implements IRecipeCategory<GenObs
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guiobsidiangenerator.png");
     }
-
-
 }

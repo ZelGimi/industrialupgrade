@@ -5,7 +5,6 @@ import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
 public class PrimitiveHandler {
-
     static Map<EnumPrimitive, Map<UUID, Double>> mapPrimitives = new ConcurrentHashMap<>();
 
     public static Map<UUID, Double> getPlayersData(EnumPrimitive enumPrimitive) {
@@ -13,7 +12,8 @@ public class PrimitiveHandler {
     }
 
     public static void addExperience(EnumPrimitive primitive, double experience, UUID player) {
-        Double exp = mapPrimitives.computeIfAbsent(primitive, k -> new ConcurrentHashMap<>()).putIfAbsent(player, 0.0);
+        Double exp = mapPrimitives.computeIfAbsent(primitive, k -> new ConcurrentHashMap<>()).putIfAbsent(player,
+                0.0);
         if (exp == null)
             exp = 0.0;
         exp += experience;
@@ -24,5 +24,4 @@ public class PrimitiveHandler {
     public static Map<EnumPrimitive, Map<UUID, Double>> getMapPrimitives() {
         return mapPrimitives;
     }
-
 }

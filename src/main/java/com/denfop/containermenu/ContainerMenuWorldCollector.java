@@ -6,7 +6,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.Slot;
 
 public class ContainerMenuWorldCollector extends ContainerMenuFullInv<BlockEntityBaseWorldCollector> {
-
     public ContainerMenuWorldCollector(BlockEntityBaseWorldCollector tileEntity1, Player entityPlayer) {
         super(null, tileEntity1, 166);
 
@@ -15,7 +14,6 @@ public class ContainerMenuWorldCollector extends ContainerMenuFullInv<BlockEntit
         addSlotToContainer(new SlotInvSlot(tileEntity1.inputSlot,
                 0, 44, 24
         ));
-
 
         addSlotToContainer(new SlotInvSlot(tileEntity1.outputSlot,
                 0, 110, 35
@@ -43,10 +41,8 @@ public class ContainerMenuWorldCollector extends ContainerMenuFullInv<BlockEntit
         }
 
         for (col = 0; col < 9; ++col) {
-            this.addSlotToContainer(new Slot(entityPlayer.getInventory(), col, xStart + col * 18, height + -24));
+            this.addSlotToContainer(new Slot(entityPlayer.getInventory(), col, xStart + col * 18, height +
+                    -24));
         }
-
     }
-
-
 }

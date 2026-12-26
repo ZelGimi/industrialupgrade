@@ -9,9 +9,7 @@ import net.minecraft.world.item.ItemStack;
 import static com.denfop.register.InitMultiBlockSystem.impGraphiteReactorMultiBlock;
 
 public class MultiBlockImpGraphiteReactor {
-
     public static void init() {
-
         impGraphiteReactorMultiBlock.add(impGraphiteReactorMultiBlock.getPos(), IGraphiteReactor.class,
                 new ItemStack(IUItem.graphite_reactor.getItem(2)),
                 Direction.NORTH
@@ -65,7 +63,6 @@ public class MultiBlockImpGraphiteReactor {
                 new ItemStack(IUItem.graphite_reactor.getItem(30)),
                 Direction.SOUTH
         );
-
 
         impGraphiteReactorMultiBlock.add(impGraphiteReactorMultiBlock.getPos().offset(0, 1, 0), ISocket.class,
                 new ItemStack(IUItem.graphite_reactor.getItem(34)),
@@ -280,7 +277,6 @@ public class MultiBlockImpGraphiteReactor {
                 Direction.NORTH
         );
 
-
         for (int x = -2; x < 3; x++) {
             for (int y = -1; y < 5; y++) {
                 impGraphiteReactorMultiBlock.add(impGraphiteReactorMultiBlock.getPos().offset(x, y, 0), ICasing.class,
@@ -330,5 +326,4 @@ public class MultiBlockImpGraphiteReactor {
             }
         }
     }
-
 }

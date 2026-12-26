@@ -26,7 +26,6 @@ import net.minecraft.resources.ResourceLocation;
 import javax.annotation.Nonnull;
 
 public class SynthesisCategory extends ScreenMain implements IRecipeCategory<SynthesisHandler> {
-
     private final IDrawableStatic bg;
     JeiInform jeiInform;
     private int progress = 0;
@@ -35,7 +34,8 @@ public class SynthesisCategory extends ScreenMain implements IRecipeCategory<Syn
     public SynthesisCategory(
             IGuiHelper guiHelper, JeiInform jeiInform
     ) {
-        super(((BlockEntityStampMechanism) BlockBaseMachine3Entity.stamp_mechanism.getDummyTe()).getGuiContainer(Minecraft.getInstance().player));
+        super(((BlockEntityStampMechanism) BlockBaseMachine3Entity.stamp_mechanism.getDummyTe()).getGuiContainer(Minecraft
+                .getInstance().player));
         this.jeiInform = jeiInform;
         this.title = net.minecraft.network.chat.Component.literal(getTitles());
         bg = guiHelper.createDrawable(new ResourceLocation(Constants.MOD_ID, "textures/gui/guisynthesis" +
@@ -62,7 +62,8 @@ public class SynthesisCategory extends ScreenMain implements IRecipeCategory<Syn
     }
 
     @Override
-    public void draw(SynthesisHandler recipe, IRecipeSlotsView recipeSlotsView, PoseStack stack, double mouseX, double mouseY) {
+    public void draw(SynthesisHandler recipe, IRecipeSlotsView recipeSlotsView, PoseStack stack, double mouseX,
+            double mouseY) {
         progress++;
         energy++;
         int energylevel = (int) Math.min(14.0F * energy / 100, 14);
@@ -78,7 +79,6 @@ public class SynthesisCategory extends ScreenMain implements IRecipeCategory<Syn
                 14, energylevel
         );
 
-
         drawTexturedModalRect(stack, +39, +32, 177, 33, xScale + 1, 14);
 
         drawTexturedModalRect(stack, +75, +30, 177, 52, xScale1 + 1, 23);
@@ -92,16 +92,14 @@ public class SynthesisCategory extends ScreenMain implements IRecipeCategory<Syn
 
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, SynthesisHandler recipe, IFocusGroup focuses) {
-        builder.addSlot(RecipeIngredientRole.INPUT, 20, 31).addItemStacks(JeiIngredientHelper.getInputVariants(recipe, 0, recipe.getInput()));
-        builder.addSlot(RecipeIngredientRole.INPUT, 56, 31).addItemStacks(JeiIngredientHelper.getInputVariants(recipe, 1, recipe.getInput1()));
+        builder.addSlot(RecipeIngredientRole.INPUT, 20, 31).addItemStacks(JeiIngredientHelper.getInputVariants(recipe,
+                0, recipe.getInput()));
+        builder.addSlot(RecipeIngredientRole.INPUT, 56, 31).addItemStacks(JeiIngredientHelper.getInputVariants(recipe,
+                1, recipe.getInput1()));
         builder.addSlot(RecipeIngredientRole.OUTPUT, 108, 31).addItemStack(recipe.getOutput());
-
     }
-
 
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guisynthesis.png");
     }
-
-
 }

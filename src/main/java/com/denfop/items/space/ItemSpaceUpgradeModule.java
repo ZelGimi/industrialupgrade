@@ -24,7 +24,6 @@ public class ItemSpaceUpgradeModule<T extends Enum<T> & ISubEnum> extends ItemMa
 
     public static EnumTypeUpgrade getType(int meta) {
         return EnumTypeUpgrade.getFromID(meta);
-
     }
 
     @Override
@@ -35,7 +34,8 @@ public class ItemSpaceUpgradeModule<T extends Enum<T> & ISubEnum> extends ItemMa
             List<Component> tooltip,
             TooltipFlag flagIn
     ) {
-        final SpaceUpgradeItemInform upgrade = new SpaceUpgradeItemInform(getType(this.getElement().getId()), 1);
+        final SpaceUpgradeItemInform upgrade = new SpaceUpgradeItemInform(getType(this.getElement().getId()),
+                1);
         tooltip.add(Component.translatable(upgrade.getName()));
         tooltip.add(Component.translatable("iu.upgrade_item.info").append(String.valueOf(upgrade.upgrade.getMax())));
         super.appendHoverText(stack, worldIn, tooltip, flagIn);
@@ -76,5 +76,4 @@ public class ItemSpaceUpgradeModule<T extends Enum<T> & ISubEnum> extends ItemMa
             return this.ID;
         }
     }
-
 }

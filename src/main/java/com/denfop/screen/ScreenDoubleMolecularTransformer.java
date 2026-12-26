@@ -16,7 +16,6 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
 public class ScreenDoubleMolecularTransformer<T extends ContainerMenuBaseDoubleMolecular> extends ScreenIndustrialUpgrade<ContainerMenuBaseDoubleMolecular> {
-
     public final ContainerMenuBaseDoubleMolecular container;
 
     public ScreenDoubleMolecularTransformer(ContainerMenuBaseDoubleMolecular container1) {
@@ -32,8 +31,10 @@ public class ScreenDoubleMolecularTransformer<T extends ContainerMenuBaseDoubleM
     @Override
     protected void drawForegroundLayer(PoseStack poseStack, final int mouseX, final int mouseY) {
         super.drawForegroundLayer(poseStack, mouseX, mouseY);
-        new AdvancedTooltipWidget(this, 21, 29, 58, 41).withTooltip(Localization.translate("iu.molecular_info") + "\n" + Localization.translate(
-                "iu.molecular_info3") + " " + (this.container.base.queue ? "x64" : "x1")).drawForeground(poseStack, mouseX, mouseY);
+        new AdvancedTooltipWidget(this, 21, 29, 58, 41).withTooltip(Localization.translate("iu.molecular_info")
+                + "\n" + Localization.translate(
+                "iu.molecular_info3") + " " + (this.container.base.queue ? "x64" : "x1")).drawForeground(poseStack,
+                mouseX, mouseY);
         new AdvancedTooltipWidget(this, 165, 22, 232, 47)
                 .withTooltip(Localization.translate("iu.molecular_info1") + "\n" + Localization.translate(
                         "iu.molecular_info2"))
@@ -41,14 +42,14 @@ public class ScreenDoubleMolecularTransformer<T extends ContainerMenuBaseDoubleM
                         mouseX,
                         mouseY
                 );
-
     }
 
     protected void drawBackgroundAndTitle(PoseStack poseStack, float partialTicks, int mouseX, int mouseY) {
         this.bindTexture();
         this.drawTexturedModalRect(poseStack, this.guiLeft, this.guiTop, 0, 0, this.imageWidth, this.imageHeight);
         String name = Localization.translate(this.container.base.getName());
-        this.drawXCenteredString(poseStack, (int) ((this.imageWidth / 2)), 5, Component.nullToEmpty(name), ModUtils.convertRGBcolorToInt(255, 255, 255), false);
+        this.drawXCenteredString(poseStack,(int)((this.imageWidth / 2)), 5, Component.nullToEmpty(name), ModUtils.convertRGBcolorToInt(255,
+                255, 255), false);
     }
 
     protected void renderBg(PoseStack poseStack, float f, int x, int y) {
@@ -63,27 +64,27 @@ public class ScreenDoubleMolecularTransformer<T extends ContainerMenuBaseDoubleM
         double chargeLevel = (20.0D * this.container.base.getProgress());
         if (!this.container.base.queue) {
             drawTexturedModalRect(poseStack, this.guiLeft + 22, this.guiTop + 30, 26, 245, 16, 11);
-
         } else {
             drawTexturedModalRect(poseStack, this.guiLeft + 42, this.guiTop + 30, 26, 245, 16, 11);
-
         }
         final MachineRecipe output3 = this.container.base.output;
-        if (chargeLevel > 0 && !this.container.base.inputSlot.isEmpty() && output3 != null && this.container.base.outputSlot.canAdd(
+        if (chargeLevel > 0 && !this.container.base.inputSlot.isEmpty() && output3 != null && this.container.base.outputSlot
+                .canAdd(
                 output3.getRecipe().getOutput().items)) {
             if (!this.container.base.queue) {
                 bindTexture(getTexture());
-                drawTexturedModalRect(poseStack, this.guiLeft + 30, this.guiTop + 75, 43, 237, 14, (int) chargeLevel);
+                drawTexturedModalRect(poseStack, this.guiLeft + 30, this.guiTop + 75, 43, 237, 14,(int) chargeLevel);
                 bindTexture(getTexture());
 
-                this.font.draw(poseStack, input + com.denfop.utils.ModUtils.cleanComponentString(this.container.base.inputSlot.get(0).getDisplayName().getString()),
+                this.font.draw(poseStack, input + this.container.base.inputSlot.get(0).getHoverName().getString(),
                         this.guiLeft + 73, this.guiTop + 55, ModUtils.convertRGBcolorToInt(255, 255, 255)
                 );
-                this.font.draw(poseStack, input + com.denfop.utils.ModUtils.cleanComponentString(this.container.base.inputSlot.get(1).getDisplayName().getString()),
+                this.font.draw(poseStack, input + this.container.base.inputSlot.get(1).getHoverName().getString(),
                         this.guiLeft + 73, this.guiTop + 65, ModUtils.convertRGBcolorToInt(255, 255, 255)
                 );
 
-                this.font.draw(poseStack, output + com.denfop.utils.ModUtils.cleanComponentString(output3.getRecipe().output.items.get(0).getDisplayName().getString()), this.guiLeft + 73,
+                this.font.draw(poseStack, output + output3.getRecipe().output.items.get(0).getHoverName().getString(),
+                        this.guiLeft + 73,
                         this.guiTop + 75, ModUtils.convertRGBcolorToInt(255, 255, 255)
                 );
                 this.font.draw(poseStack, energyPerOperation + ModUtils.getString(output3.getRecipe().output.metadata.getDouble(
@@ -101,7 +102,6 @@ public class ScreenDoubleMolecularTransformer<T extends ContainerMenuBaseDoubleM
                         "EF/t: " + ModUtils.getString(this.container.base.differenceenergy),
                         this.guiLeft + 73, this.guiTop + 105, ModUtils.convertRGBcolorToInt(255, 255, 255)
                 );
-
             } else {
                 int size;
                 int size2;
@@ -123,81 +123,70 @@ public class ScreenDoubleMolecularTransformer<T extends ContainerMenuBaseDoubleM
                 size = Math.min(size, output2.getMaxStackSize());
                 if (this.container.base.outputSlot.get(0).isEmpty() || this.container.base.outputSlot.get(0).getCount() < 64) {
                     bindTexture(getTexture());
-                    drawTexturedModalRect(poseStack, this.guiLeft + 30, this.guiTop + 75, 43, 237, 14, (int) chargeLevel);
+                    drawTexturedModalRect(poseStack, this.guiLeft + 30, this.guiTop + 75, 43, 237, 14,(int) chargeLevel);
                     bindTexture(getTexture());
-                    this.font.draw(poseStack, input + col * size + "x" + com.denfop.utils.ModUtils.cleanComponentString(this.container.base.inputSlot.get(0).getDisplayName().getString()),
+                    this.font.draw(poseStack, input + col * size + "x" + this.container.base.inputSlot.get(0).getHoverName()
+                            .getString(),
                             this.guiLeft + 73, this.guiTop + 55, ModUtils.convertRGBcolorToInt(255, 255, 255)
                     );
 
-                    this.font.draw(poseStack, input + col1 * size + "x" +   com.denfop.utils.ModUtils.cleanComponentString(this.container.base.inputSlot
-                                   .get(1)
-                                    .getDisplayName().getString()),
+                    this.font.draw(poseStack, input + col1 * size + "x" + this.container.base.inputSlot
+                            .get(1)
+                                    .getHoverName().getString(),
                             this.guiLeft + 73, this.guiTop + 65, ModUtils.convertRGBcolorToInt(255, 255, 255)
                     );
 
-                    this.font.draw(poseStack, output + output2.getCount() * size + "x" +   com.denfop.utils.ModUtils.cleanComponentString(output3.getRecipe().output.items
-                                 .get(0)
-                                    .getDisplayName().getString())
+                    this.font.draw(poseStack, output + output2.getCount() * size + "x" + output3.getRecipe().output.items
+                            .get(0)
+                                    .getHoverName().getString()
                             , this.guiLeft + 73,
                             this.guiTop + 75, ModUtils.convertRGBcolorToInt(255, 255, 255)
                     );
-                    this.font.draw(poseStack, energyPerOperation + ModUtils.getString(output3.getRecipe().output.metadata.getDouble(
+                    this.font.draw(poseStack, energyPerOperation + ModUtils.getString(output3.getRecipe().output.metadata
+                            .getDouble(
                                     "energy") * size) + " EF",
                             this.guiLeft + 73, this.guiTop + 85, ModUtils.convertRGBcolorToInt(255, 255, 255)
                     );
                     if (this.container.base.getProgress() * 100 <= 100) {
                         this.font.draw(poseStack,
                                 progress + floor_double(this.container.base.getProgress() * 100) + "%",
-                                this.guiLeft + 73, this.guiTop + 95, ModUtils.convertRGBcolorToInt(255, 255, 255)
+                                this.guiLeft + 73, this.guiTop + 95, ModUtils.convertRGBcolorToInt(255, 255,
+                                255)
                         );
                     }
-
 
                     this.font.draw(poseStack,
                             "EF/t: " + ModUtils.getString(this.container.base.differenceenergy),
                             this.guiLeft + 73, this.guiTop + 105, ModUtils.convertRGBcolorToInt(255, 255, 255)
                     );
-
                 }
             }
-
         }
     }
-
 
     public String getName() {
         return Localization.translate("blockMolecularTransformer.name");
     }
 
     public ResourceLocation getTexture() {
-
-
         if (this.container.base.redstoneMode == 1) {
-
             return new ResourceLocation(
                     Constants.TEXTURES,
                     "textures/gui/guiDoubleMolecularTransformerNew_chemical_green.png".toLowerCase()
             );
         } else if (this.container.base.redstoneMode == 2) {
-
             return new ResourceLocation(Constants.TEXTURES, "textures/gui/guiDoubleMolecularTransformerNew_gold.png".toLowerCase());
         } else if (this.container.base.redstoneMode == 3) {
-
             return new ResourceLocation(Constants.TEXTURES, "textures/gui/guiDoubleMolecularTransformerNew_red.png".toLowerCase());
         } else if (this.container.base.redstoneMode == 4) {
-
             return new ResourceLocation(Constants.TEXTURES, "textures/gui/guiDoubleMolecularTransformerNew_silver.png".toLowerCase());
         } else if (this.container.base.redstoneMode == 5) {
-
             return new ResourceLocation(Constants.TEXTURES, "textures/gui/guiDoubleMolecularTransformerNew_violet.png".toLowerCase());
         } else if (this.container.base.redstoneMode == 6) {
-
             return new ResourceLocation(Constants.TEXTURES, "textures/gui/guiDoubleMolecularTransformerNew_blue.png".toLowerCase());
         } else if (this.container.base.redstoneMode == 7) {
-
             return new ResourceLocation(Constants.TEXTURES, "textures/gui/guiDoubleMolecularTransformerNew_green.png".toLowerCase());
         } else {
-
             return new ResourceLocation(Constants.TEXTURES, "textures/gui/guiDoubleMolecularTransformerNew.png".toLowerCase());
         }
     }
@@ -217,7 +206,5 @@ public class ScreenDoubleMolecularTransformer<T extends ContainerMenuBaseDoubleM
         if (x >= 22 && x <= 57 && y >= 30 && y <= 40) {
             new PacketUpdateServerTile(this.container.base, 1);
         }
-
     }
-
 }

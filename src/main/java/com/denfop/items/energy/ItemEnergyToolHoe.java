@@ -1,6 +1,5 @@
 package com.denfop.items.energy;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.utils.ElectricItem;
 import net.minecraft.core.BlockPos;
@@ -18,7 +17,6 @@ import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.common.ToolAction;
 import net.minecraftforge.common.ToolActions;
-
 
 public class ItemEnergyToolHoe extends ItemEnergyTool {
     public ItemEnergyToolHoe() {
@@ -47,7 +45,6 @@ public class ItemEnergyToolHoe extends ItemEnergyTool {
         if (!ElectricItem.manager.canUse(stack, this.operationEnergyCost)) {
             return InteractionResult.PASS;
         }
-
 
         BlockState state = world.getBlockState(pos);
         Block block = state.getBlock();

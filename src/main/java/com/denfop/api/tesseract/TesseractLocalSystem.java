@@ -15,7 +15,6 @@ import java.util.List;
 import java.util.Map;
 
 public class TesseractLocalSystem {
-
     Map<BlockPos, ITesseract> tesseractMap = new HashMap<>();
     Map<Integer, ChannelHandler> inputChannels = new HashMap<>();
     Map<Integer, ChannelHandler> outputChannels = new HashMap<>();
@@ -176,7 +175,8 @@ public class TesseractLocalSystem {
                                         final int canFill = two.getCapacity() - two.getFluidAmount();
                                         final int canDrain = stack.getAmount();
                                         final int sent = Math.min(canFill, canDrain);
-                                        two.fill(new FluidStack(two.getFluid().getFluid(), sent), IFluidHandler.FluidAction.EXECUTE);
+                                        two.fill(new FluidStack(two.getFluid().getFluid(), sent), IFluidHandler.FluidAction
+                                                .EXECUTE);
                                         one.drain(sent, IFluidHandler.FluidAction.EXECUTE);
                                     }
                                 }
@@ -195,12 +195,12 @@ public class TesseractLocalSystem {
                                 two.fill(stack, IFluidHandler.FluidAction.EXECUTE);
                                 one.drain(stack.getAmount(), IFluidHandler.FluidAction.EXECUTE);
                             } else {
-
                                 if (two.getFluid().isFluidEqual(stack)) {
                                     final int canFill = two.getCapacity() - two.getFluidAmount();
                                     final int canDrain = stack.getAmount();
                                     final int sent = Math.min(canFill, canDrain);
-                                    two.fill(new FluidStack(two.getFluid().getFluid(), sent), IFluidHandler.FluidAction.EXECUTE);
+                                    two.fill(new FluidStack(two.getFluid().getFluid(), sent), IFluidHandler.FluidAction
+                                            .EXECUTE);
                                     one.drain(sent, IFluidHandler.FluidAction.EXECUTE);
                                 }
                             }
@@ -212,7 +212,6 @@ public class TesseractLocalSystem {
             for (Channel channel1 : handlerOutput.getListItem()) {
                 if (channel1.isActive()) {
                     for (Channel channel2 : handlerInput.getListItem()) {
-
                         if (!channel2.isActive() || channel1 == channel2) {
                             continue;
                         }
@@ -236,7 +235,6 @@ public class TesseractLocalSystem {
                                     } else {
                                         stack.setCount(countFill);
                                     }
-
                                 }
                             }
                         } else {
@@ -259,7 +257,6 @@ public class TesseractLocalSystem {
                                 } else {
                                     stack.setCount(countFill);
                                 }
-
                             }
                         }
                     }
@@ -278,5 +275,4 @@ public class TesseractLocalSystem {
     public List<Channel> getPublicChannels() {
         return this.publicChannelList;
     }
-
 }

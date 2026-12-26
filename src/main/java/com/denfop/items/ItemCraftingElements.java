@@ -50,14 +50,13 @@ public class ItemCraftingElements<T extends Enum<T> & ISubEnum> extends ItemMain
             }
             stack.shrink(1);
             return new InteractionResultHolder<>(InteractionResult.SUCCESS, player.getItemInHand(hand));
-
         }
-
     }
 
     @OnlyIn(Dist.CLIENT)
     @Override
-    public float getItemProperty(ItemStack itemStack, ClientLevel world, LivingEntity entity, int p174679, String property) {
+    public float getItemProperty(ItemStack itemStack, ClientLevel world, LivingEntity entity, int p174679,
+            String property) {
         final CompoundTag nbt = ModUtils.nbt(itemStack);
         int level = nbt.getInt("level");
         if (level == 0)
@@ -342,41 +341,41 @@ public class ItemCraftingElements<T extends Enum<T> & ISubEnum> extends ItemMain
         crafting_268_element(),
         crafting_269_element(),
         crafting_270_element(),
-        crafting_271_element(), // rubber
-        crafting_272_element(), // circuit
-        crafting_273_element(), // advanced_circuit
-        crafting_274_element(), // alloy
-        crafting_275_element(), // iridium
-        crafting_276_element(), // electric_motor
-        crafting_277_element(), // heat_conductor
-        crafting_278_element(), // small_power_unit
-        crafting_279_element(), // power_unit
-        crafting_280_element(), // carbon_fibre
-        crafting_281_element(), // carbon_mesh
-        crafting_282_element(), // carbon_plate
-        crafting_283_element(), // coal_ball
-        crafting_284_element(), // copperboiler
-        crafting_285_element(), // iridiumPlate
-        crafting_286_element(), // coal_chunk
-        crafting_287_element(), // scrap
-        crafting_288_element(), // scrap_box
-        crafting_289_element(), // cf_powder
-        crafting_290_element(), // latex
-        crafting_291_element(), // iridium shard
+        crafting_271_element(),
+        crafting_272_element(),
+        crafting_273_element(),
+        crafting_274_element(),
+        crafting_275_element(),
+        crafting_276_element(),
+        crafting_277_element(),
+        crafting_278_element(),
+        crafting_279_element(),
+        crafting_280_element(),
+        crafting_281_element(),
+        crafting_282_element(),
+        crafting_283_element(),
+        crafting_284_element(),
+        crafting_285_element(),
+        crafting_286_element(),
+        crafting_287_element(),
+        crafting_288_element(),
+        crafting_289_element(),
+        crafting_290_element(),
+        crafting_291_element(),
 
-        crafting_292_element(), // rawcrystalmemory
+        crafting_292_element(),
 
-        crafting_293_element(),  // biochaff
+        crafting_293_element(),
 
-        crafting_294_element(),  // coil
+        crafting_294_element(),
 
-        crafting_295_element(),  // plantBall
+        crafting_295_element(),
 
-        crafting_296_element(),  // tinCan
-        crafting_297_element(),   // compressedCoalBall
-        crafting_298_element(), // heat_storage
-        crafting_299_element(), // tri_heat_storage
-        crafting_300_element(), // six_heat_storage
+        crafting_296_element(),
+        crafting_297_element(),
+        crafting_298_element(),
+        crafting_299_element(),
+        crafting_300_element(),
         crafting_301_element(),
         crafting_302_element(),
         crafting_303_element(),
@@ -857,7 +856,6 @@ public class ItemCraftingElements<T extends Enum<T> & ISubEnum> extends ItemMain
         crafting_773_element(),
         crafting_774_element(),
         crafting_775_element(),
-
 
         crafting_776_element(),
         crafting_777_element(),

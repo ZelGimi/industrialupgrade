@@ -25,7 +25,6 @@ import javax.annotation.Nonnull;
 import java.util.List;
 
 public class CropCrossoverCategory extends ScreenMain implements IRecipeCategory<CropCrossoverHandler> {
-
     private final IDrawableStatic bg;
     private final JeiInform jeiInform;
 
@@ -54,20 +53,18 @@ public class CropCrossoverCategory extends ScreenMain implements IRecipeCategory
         return Localization.translate("crop.jei");
     }
 
-
     @Nonnull
     @Override
     public IDrawable getBackground() {
         return bg;
     }
 
-
     @Override
-    public void draw(CropCrossoverHandler recipe, IRecipeSlotsView recipeSlotsView, PoseStack stack, double mouseX, double mouseY) {
+    public void draw(CropCrossoverHandler recipe, IRecipeSlotsView recipeSlotsView, PoseStack stack, double mouseX,
+            double mouseY) {
         Minecraft.getInstance().font.draw(stack, "+", 45, 48, 4210752);
         Minecraft.getInstance().font.draw(stack, "->", 65, 48, 4210752);
         this.drawSplitString(stack, Localization.translate("iu.cop.crossing"), 15, 78, 140 - 5, 4210752);
-
     }
 
     @Override
@@ -76,17 +73,11 @@ public class CropCrossoverCategory extends ScreenMain implements IRecipeCategory
         for (int i = 0; i < list.size(); i++) {
             int yDisplayPosition1 = 60 + (30 - list.size()) * i - list.size() * 16;
             builder.addSlot(RecipeIngredientRole.INPUT, 60 - 21, yDisplayPosition1).addItemStack(list.get(i));
-
         }
         builder.addSlot(RecipeIngredientRole.OUTPUT, 85, 44).addItemStack(recipes.getOutputs());
-
-
     }
-
 
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guivein.png");
     }
-
-
 }

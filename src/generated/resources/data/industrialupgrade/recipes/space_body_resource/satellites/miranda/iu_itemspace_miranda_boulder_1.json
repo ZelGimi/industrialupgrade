@@ -1,0 +1,15 @@
+{
+  "type": "industrialupgrade:body_resource",
+  "body": "miranda",
+  "chance": 35,
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 2,
+      "id": "industrialupgrade:itemspace/miranda_boulder"
+    }
+  ],
+  "maxChance": 100,
+  "percent": 12,
+  "roverType": "rover"
+}

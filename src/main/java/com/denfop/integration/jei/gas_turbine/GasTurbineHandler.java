@@ -1,6 +1,5 @@
 package com.denfop.integration.jei.gas_turbine;
 
-
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraftforge.fluids.FluidStack;
@@ -12,18 +11,15 @@ import java.util.Map;
 import static com.denfop.blockentity.gasturbine.BlockEntityGasTurbineController.gasMapValue;
 
 public class GasTurbineHandler {
-
     private static final List<GasTurbineHandler> recipes = new ArrayList<>();
     private final FluidStack input2;
     private final double input;
-
 
     public GasTurbineHandler(
             double input, FluidStack input2
     ) {
         this.input = input;
         this.input2 = input2;
-
     }
 
     public static List<GasTurbineHandler> getRecipes() {
@@ -58,10 +54,7 @@ public class GasTurbineHandler {
         for (Map.Entry<Fluid, Integer> integerMap : gasMapValue.entrySet()) {
             addRecipe(integerMap.getValue() * 1000, new FluidStack(integerMap.getKey(), 1000));
         }
-
-
     }
-
 
     public double getEnergy() {
         return input;
@@ -70,5 +63,4 @@ public class GasTurbineHandler {
     public FluidStack getOutput() {
         return input2;
     }
-
 }

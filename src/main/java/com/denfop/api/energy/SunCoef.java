@@ -3,7 +3,6 @@ package com.denfop.api.energy;
 import net.minecraft.world.level.Level;
 
 public class SunCoef {
-
     private final Level world;
     private double coef;
 
@@ -17,8 +16,6 @@ public class SunCoef {
     }
 
     public void calculate() {
-
-
         float k = 0;
         float celestialAngle = ((this.getWorld().getDayTime() % 24000)) * 360 / 24000F;
         celestialAngle %= 360;
@@ -42,5 +39,4 @@ public class SunCoef {
     private Level getWorld() {
         return this.world;
     }
-
 }

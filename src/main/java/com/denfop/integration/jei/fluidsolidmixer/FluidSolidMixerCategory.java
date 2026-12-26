@@ -33,18 +33,17 @@ import javax.annotation.Nonnull;
 import java.util.List;
 
 public class FluidSolidMixerCategory extends ScreenMain implements IRecipeCategory<FluidSolidMixerHandler> {
-
     private final IDrawableStatic bg;
     private final ContainerMenuFluidIntegrator container1;
     private final ScreenWidget progress_bar;
     private final JeiInform jeiInform;
     private int progress;
 
-
     public FluidSolidMixerCategory(
             final IGuiHelper guiHelper, JeiInform jeiInform
     ) {
-        super(((BlockEntityFluidIntegrator) BlockBaseMachine3Entity.fluid_integrator.getDummyTe()).getGuiContainer(Minecraft.getInstance().player));
+        super(((BlockEntityFluidIntegrator) BlockBaseMachine3Entity.fluid_integrator.getDummyTe()).getGuiContainer(Minecraft
+                .getInstance().player));
         this.jeiInform = jeiInform;
         this.title = net.minecraft.network.chat.Component.literal(getTitles());
 
@@ -59,7 +58,7 @@ public class FluidSolidMixerCategory extends ScreenMain implements IRecipeCatego
 
         this.container1 = (ContainerMenuFluidIntegrator) this.getContainer();
         progress_bar = new ScreenWidget(this, 70, 35, EnumTypeComponent.PROCESS,
-                new WidgetDefault<>(new ComponentProgress(this.container1.base, 1, (short) 100))
+                new WidgetDefault<>(new ComponentProgress(this.container1.base, 1,(short) 100))
         );
         this.componentList.add(progress_bar);
         this.addWidget(TankWidget.createNormal(this, 10, 17, container1.base.fluidTank1));
@@ -67,13 +66,11 @@ public class FluidSolidMixerCategory extends ScreenMain implements IRecipeCatego
         this.addWidget(TankWidget.createNormal(this, 46 + 71 - 28, 17, container1.base.fluidTank2));
     }
 
-
     @Nonnull
     @Override
     public String getTitles() {
         return Localization.translate((JEICompat.getBlockStack(BlockBaseMachine3Entity.solid_fluid_mixer)).getDescriptionId());
     }
-
 
     @Nonnull
     @Override
@@ -82,7 +79,8 @@ public class FluidSolidMixerCategory extends ScreenMain implements IRecipeCatego
     }
 
     @Override
-    public void draw(FluidSolidMixerHandler recipe, IRecipeSlotsView recipeSlotsView, PoseStack stack, double mouseX, double mouseY) {
+    public void draw(FluidSolidMixerHandler recipe, IRecipeSlotsView recipeSlotsView, PoseStack stack, double mouseX,
+            double mouseY) {
         progress++;
         double xScale = progress / 100D;
         if (xScale >= 1) {
@@ -94,16 +92,18 @@ public class FluidSolidMixerCategory extends ScreenMain implements IRecipeCatego
         for (final ScreenWidget element : ((List<ScreenWidget>) this.elements)) {
             element.drawBackground(stack, this.guiLeft, this.guiTop);
         }
-
-
     }
 
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, FluidSolidMixerHandler recipe, IFocusGroup focuses) {
-        builder.addSlot(RecipeIngredientRole.INPUT, 14, 21).setFluidRenderer(10000, true, 12, 47).addFluidStack(recipe.getInputFluid().getFluid(), recipe.getInputFluid().getAmount());
-        builder.addSlot(RecipeIngredientRole.OUTPUT, 50 + 71, 21).setFluidRenderer(10000, true, 12, 47).addFluidStack(recipe.getOutputFluid().getFluid(), recipe.getOutputFluid().getAmount());
-        builder.addSlot(RecipeIngredientRole.OUTPUT, 50 + 71 - 28, 21).setFluidRenderer(10000, true, 12, 47).addFluidStack(recipe.getOutputFluid1().getFluid(), recipe.getOutputFluid1().getAmount());
-        builder.addSlot(RecipeIngredientRole.INPUT, 60 - 20, 44 - 0).addItemStacks(JeiIngredientHelper.getInputVariants(recipe, 0, recipe.getInput()));
+        builder.addSlot(RecipeIngredientRole.INPUT, 14, 21).setFluidRenderer(10000, true, 12, 47).addFluidStack(recipe.getInputFluid()
+                .getFluid(), recipe.getInputFluid().getAmount());
+        builder.addSlot(RecipeIngredientRole.OUTPUT, 50 + 71, 21).setFluidRenderer(10000, true, 12, 47).addFluidStack(recipe
+                .getOutputFluid().getFluid(), recipe.getOutputFluid().getAmount());
+        builder.addSlot(RecipeIngredientRole.OUTPUT, 50 + 71 - 28, 21).setFluidRenderer(10000, true, 12, 47).addFluidStack(recipe
+                .getOutputFluid1().getFluid(), recipe.getOutputFluid1().getAmount());
+        builder.addSlot(RecipeIngredientRole.INPUT, 60 - 20, 44 - 0).addItemStacks(JeiIngredientHelper.getInputVariants(recipe,
+                0, recipe.getInput()));
     }
 
     @Override
@@ -114,6 +114,4 @@ public class FluidSolidMixerCategory extends ScreenMain implements IRecipeCatego
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine.png");
     }
-
-
 }

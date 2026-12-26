@@ -8,7 +8,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntitySimpleTank extends BlockEntityMainTank {
-
     public BlockEntitySimpleTank(BlockPos pos, BlockState state) {
         super(10000, BlocksGraphiteReactors.graphite_tank, pos, state);
     }
@@ -22,5 +21,4 @@ public class BlockEntitySimpleTank extends BlockEntityMainTank {
     public BlockTileEntity getBlock() {
         return IUItem.graphite_reactor.getBlock(getTeBlock());
     }
-
 }

@@ -1,6 +1,5 @@
 package com.denfop.integration.jei.sunnariumpanel;
 
-
 import com.denfop.integration.jei.JeiIngredientHelper;
 import com.denfop.integration.jei.IJeiVariantRecipe;
 import com.denfop.api.Recipes;
@@ -11,7 +10,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class SannariumPanelHandler implements IJeiVariantRecipe {
-
     private static final List<SannariumPanelHandler> recipes = new ArrayList<>();
     private List<List<ItemStack>> inputVariants = new java.util.ArrayList<>();
 
@@ -61,8 +59,6 @@ public class SannariumPanelHandler implements IJeiVariantRecipe {
                     container.input.getInputs().get(1).getInputs().get(0),
                     container.getOutput().items.get(0), container
             );
-
-
         }
     }
 
@@ -70,23 +66,21 @@ public class SannariumPanelHandler implements IJeiVariantRecipe {
         return container;
     }
 
-    public ItemStack getInput() { // Получатель входного предмета рецепта.
+    public ItemStack getInput() {
         return input;
     }
 
-    public ItemStack getInput1() { // Получатель входного предмета рецепта.
+    public ItemStack getInput1() {
         return input1;
     }
 
-    public ItemStack getOutput() { // Получатель выходного предмета рецепта.
+    public ItemStack getOutput() {
         return output.copy();
     }
 
     public boolean matchesInput(ItemStack is) {
         return true;
     }
-
-
 
     @Override
     public void setInputVariants(final List<List<ItemStack>> inputVariants) {

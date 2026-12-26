@@ -8,7 +8,6 @@ import java.util.List;
 import java.util.Objects;
 
 public class Path {
-
     public final EnergySink target;
     final Direction targetDirection;
     public Direction sourceDirection;
@@ -46,7 +45,6 @@ public class Path {
         return Objects.hash(target);
     }
 
-
     public void setHasController(final boolean hasController) {
         this.hasController = hasController;
     }
@@ -60,7 +58,6 @@ public class Path {
     }
 
     public void tick(int tick, double adding) {
-
         if (this.target.isSink()) {
             if (this.target.getTick() != tick) {
                 this.target.addTick(tick);
@@ -68,11 +65,9 @@ public class Path {
             }
             this.target.addPerEnergy(adding);
         }
-
     }
 
     public List<ConductorInfo> getConductorList() {
         return conductorList;
     }
-
 }

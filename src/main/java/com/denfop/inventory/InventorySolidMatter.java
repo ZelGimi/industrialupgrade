@@ -1,6 +1,5 @@
 package com.denfop.inventory;
 
-
 import com.denfop.IUItem;
 import com.denfop.api.widget.EnumTypeSlot;
 import com.denfop.api.widget.ITypeSlot;
@@ -10,7 +9,6 @@ import com.denfop.items.ItemSolidMatter;
 import net.minecraft.world.item.ItemStack;
 
 public class InventorySolidMatter extends Inventory implements ITypeSlot {
-
     private final BlockEntityCombinerSolidMatter tile;
     private int stackSizeLimit;
 
@@ -61,9 +59,7 @@ public class InventorySolidMatter extends Inventory implements ITypeSlot {
     }
 
     public boolean canPlaceItem(final int index, ItemStack itemStack) {
-
         return IUItem.solidmatter.contains(itemStack);
-
     }
 
     public int getStackSizeLimit() {
@@ -80,9 +76,7 @@ public class InventorySolidMatter extends Inventory implements ITypeSlot {
             if (!get(i).isEmpty()) {
                 maxEnergy += (5E7D * this.get(i).getCount());
             }
-
         }
         return maxEnergy;
     }
-
 }

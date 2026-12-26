@@ -17,9 +17,6 @@ import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.renderer.GameRenderer;
-import net.minecraft.client.renderer.ItemBlockRenderTypes;
-import net.minecraft.client.renderer.LightTexture;
-import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.network.chat.Component;
@@ -36,9 +33,9 @@ import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.registries.ForgeRegistries;
 
 import java.util.*;
+import org.lwjgl.opengl.GL11;
 
 public class GasSensorScreen extends Screen {
-
     private static final int WINDOW_BG = 0xF0110C08;
     private static final int WINDOW_INNER = 0xF016100A;
     private static final int PANEL_BG = 0xD018120C;
@@ -95,15 +92,21 @@ public class GasSensorScreen extends Screen {
     private boolean listScrollbarDragging;
     private int listScrollbarGrabOffset;
 
-    private boolean detailDragging;
+    private int detailDragButton = -1;
+    private boolean detailPanDragging;
     private boolean mapDragging;
 
     private int radiusChunks = 4;
     private int listScroll;
 
     private float detailYaw = -32.0F;
-    private float detailPitch = 0.62F;
+    private float detailPitch = 35.36F;
     private float detailZoom = 1.0F;
+    private float detailPanX, detailPanY;
+    private VertexBuffer detailMesh;
+    private GasSensorVeinEntry detailMeshVein;
+    private FluidRenderData detailMeshFluid;
+    private final Matrix4f detailViewMatrix = new Matrix4f();
 
     private float mapZoom = 1.0F;
     private float mapPanX = 0.0F;
@@ -267,13 +270,15 @@ public class GasSensorScreen extends Screen {
     }
 
     private void setMode(Mode mode) {
+        this.detailDragButton = -1;
+        this.detailPanDragging = false;
+        if (mode != Mode.DETAIL)
+            closeDetailMesh();
         this.activeMode = mode;
         if (mode == Mode.MAP) {
             resetMapView();
         } else if (mode == Mode.DETAIL) {
-            this.detailYaw = -32.0F;
-            this.detailPitch = 0.62F;
-            this.detailZoom = 1.0F;
+            resetDetailCamera();
         }
     }
 
@@ -384,15 +389,21 @@ public class GasSensorScreen extends Screen {
     }
 
     private void renderFrames(PoseStack poseStack) {
-        GuiComponent.fill(poseStack, mainAreaX(), mainAreaY(), mainAreaX() + mainAreaW(), mainAreaY() + mainAreaH(), PANEL_BG);
-        GuiComponent.fill(poseStack, mainAreaX() + 1, mainAreaY() + 1, mainAreaX() + mainAreaW() - 1, mainAreaY() + mainAreaH() - 1, PANEL_INNER);
+        GuiComponent.fill(poseStack, mainAreaX(), mainAreaY(), mainAreaX() + mainAreaW(), mainAreaY() + mainAreaH(),
+                PANEL_BG);
+        GuiComponent.fill(poseStack, mainAreaX() + 1, mainAreaY() + 1, mainAreaX() + mainAreaW() - 1, mainAreaY()
+                + mainAreaH() - 1, PANEL_INNER);
 
-        GuiComponent.fill(poseStack, sideAreaX(), sideAreaY(), sideAreaX() + sideAreaW(), sideAreaY() + statusPanelH(), PANEL_BG);
-        GuiComponent.fill(poseStack, sideAreaX() + 1, sideAreaY() + 1, sideAreaX() + sideAreaW() - 1, sideAreaY() + statusPanelH() - 1, PANEL_INNER);
+        GuiComponent.fill(poseStack, sideAreaX(), sideAreaY(), sideAreaX() + sideAreaW(), sideAreaY() + statusPanelH(),
+                PANEL_BG);
+        GuiComponent.fill(poseStack, sideAreaX() + 1, sideAreaY() + 1, sideAreaX() + sideAreaW() - 1, sideAreaY()
+                + statusPanelH() - 1, PANEL_INNER);
 
         int selectedY = selectedPanelY();
-        GuiComponent.fill(poseStack, sideAreaX(), selectedY, sideAreaX() + sideAreaW(), selectedY + selectedPanelH(), PANEL_BG);
-        GuiComponent.fill(poseStack, sideAreaX() + 1, selectedY + 1, sideAreaX() + sideAreaW() - 1, selectedY + selectedPanelH() - 1, PANEL_INNER);
+        GuiComponent.fill(poseStack, sideAreaX(), selectedY, sideAreaX() + sideAreaW(), selectedY + selectedPanelH(),
+                PANEL_BG);
+        GuiComponent.fill(poseStack, sideAreaX() + 1, selectedY + 1, sideAreaX() + sideAreaW() - 1, selectedY
+                + selectedPanelH() - 1, PANEL_INNER);
     }
 
     private void renderMainPanel(PoseStack poseStack, GasSensorScanState state, int mouseX, int mouseY, float partialTick) {
@@ -412,7 +423,8 @@ public class GasSensorScreen extends Screen {
         beginGuiScissor(x, y, x + rowW, y + h);
 
         if (this.visibleVeins.isEmpty()) {
-            drawCenteredBoxText(poseStack, x, y, rowW, h, Component.translatable("iu.gas_sensor.list.empty"), TEXT_DIM);
+            drawCenteredBoxText(poseStack, x, y, rowW, h, Component.translatable("iu.gas_sensor.list.empty"),
+                    TEXT_DIM);
             endGuiScissor();
             renderListScrollbar(poseStack, listScrollbarX(), y, listScrollbarW(), h);
             return;
@@ -496,7 +508,8 @@ public class GasSensorScreen extends Screen {
         GuiComponent.fill(poseStack, x + 2, y + 11, x + w - 2, y + h - 2, color);
     }
 
-    private void drawTexturedSprite(PoseStack poseStack, TextureAtlasSprite sprite, int x, int y, int w, int h, int color) {
+    private void drawTexturedSprite(PoseStack poseStack, TextureAtlasSprite sprite, int x, int y, int w, int h,
+            int color) {
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
         RenderSystem.setShader(GameRenderer::getPositionTexColorShader);
@@ -521,7 +534,8 @@ public class GasSensorScreen extends Screen {
         RenderSystem.disableBlend();
     }
 
-    private void drawVeinRow(PoseStack poseStack, int x, int y, int w, int h, GasSensorVeinEntry vein, boolean selected, boolean hovered) {
+    private void drawVeinRow(PoseStack poseStack, int x, int y, int w, int h, GasSensorVeinEntry vein, boolean selected,
+            boolean hovered) {
         int fill = selected ? ROW_BG_SELECTED : hovered ? ROW_BG_HOVER : ROW_BG;
         GuiComponent.fill(poseStack, x, y, x + w, y + h, fill);
         GuiComponent.fill(poseStack, x + 1, y + 1, x + w - 1, y + h - 1, 0xFF21170F);
@@ -574,7 +588,7 @@ public class GasSensorScreen extends Screen {
         }
 
         int contentH = listContentHeight();
-        int thumbH = Math.max(22, (int) ((h / (float) contentH) * h));
+        int thumbH = Math.max(22,(int)((h / (float) contentH) * h));
         int movable = h - thumbH;
         int thumbY = y + Math.round((this.listScroll / (float) maxScroll) * movable);
 
@@ -599,385 +613,241 @@ public class GasSensorScreen extends Screen {
         GuiComponent.fill(poseStack, innerX + 1, infoY + 1, innerX + innerW - 1, infoY + infoH - 1, 0xFF1A130C);
 
         beginGuiScissor(innerX + 2, innerY + 2, innerX + innerW - 2, innerY + previewH - 2);
-        renderDetailPreview(poseStack, innerX, innerY, innerW, previewH);
-        endGuiScissor();
+        try {
+            renderDetailPreview(poseStack, innerX, innerY, innerW, previewH);
+        } finally {
+            endGuiScissor();
+        }
 
         renderDetailInfoBox(poseStack, infoY, innerX, innerW, infoH);
     }
 
     private void renderDetailPreview(PoseStack poseStack, int x, int y, int w, int h) {
         GasSensorVeinEntry vein = selectedVein().orElse(null);
-        if (vein == null) {
-            drawCenteredBoxText(poseStack, x, y, w, h, Component.translatable("iu.gas_sensor.selected.none.body"), TEXT_DIM);
+        if (vein == null || vein.getPreviewCells().isEmpty()) {
+            closeDetailMesh();
+            drawCenteredBoxText(poseStack, x, y, w, h, Component.translatable(vein == null
+                    ? "iu.gas_sensor.selected.none.body" : "iu.gas_sensor.detail.no_preview"), TEXT_DIM);
             return;
         }
-
-        List<GasSensorVeinEntry.PreviewCell> cells = vein.getPreviewCells();
-        if (cells.isEmpty()) {
-            drawCenteredBoxText(poseStack, x, y, w, h, Component.translatable("iu.gas_sensor.detail.no_preview"), TEXT_DIM);
+        if (w < 8 || h < 8)
             return;
-        }
+        Minecraft.getInstance().renderBuffers().bufferSource().endBatch();
 
         FluidRenderData fluid = resolveFluidRenderData(vein);
-        if (fluid == null) {
-            renderFallbackDetailPreview(poseStack, x, y, w, h, vein, cells);
+        if (detailMesh == null || detailMesh.isInvalid() || !sameDetailGeometry(vein, fluid)) {
+            rebuildDetailMesh(vein, fluid);
+        }
+        if (detailMesh == null)
             return;
-        }
 
-        renderFluidDetailPreview(poseStack, x, y, w, h, vein, cells, fluid);
-    }
-
-    private void renderFluidDetailPreview(
-            PoseStack poseStack,
-            int x,
-            int y,
-            int w,
-            int h,
-            GasSensorVeinEntry vein,
-            List<GasSensorVeinEntry.PreviewCell> cells,
-            FluidRenderData fluid
-    ) {
-        int minX = vein.getMinRelativeX();
-        int minY = vein.getMinRelativeY();
-        int minZ = vein.getMinRelativeZ();
-        int maxX = vein.getMaxRelativeX();
-        int maxY = vein.getMaxRelativeY();
-        int maxZ = vein.getMaxRelativeZ();
-
-        float spanX = vein.getSpanX();
-        float spanY = vein.getSpanY();
-        float spanZ = vein.getSpanZ();
-
-        float horizontalSpan = spanX + spanZ;
-        float baseScale = Math.min(
-                (w - 54.0F) / Math.max(5.0F, horizontalSpan),
-                (h - 48.0F) / Math.max(5.0F, spanY + horizontalSpan * 0.38F)
-        );
-        float scale = Mth.clamp(baseScale * this.detailZoom, 4.0F, 18.0F);
-
-        float centerX = x + w * 0.50F;
-        float centerY = y + h * 0.84F;
-        float pitchDegrees = 18.0F + this.detailPitch * 28.0F;
-
-        Set<Long> occupied = new HashSet<>();
-        for (GasSensorVeinEntry.PreviewCell cell : cells) {
-            occupied.add(previewCellKey(cell.relativeX(), cell.relativeY(), cell.relativeZ()));
-        }
-
+        double radius = Math.sqrt((double) vein.getSpanX() * vein.getSpanX()
+                + (double) vein.getSpanY() * vein.getSpanY()
+                + (double) vein.getSpanZ() * vein.getSpanZ()) * 0.5D;
+        float baseScale = (float)(Math.max(1.0F, Math.min(w, h) - 24.0F) / Math.max(1.0D, radius * 2.0D));
+        float scale = baseScale * detailZoom;
+        float depthScale = Math.min(scale,(float)(150.0D / Math.max(1.0D, radius)));
+        boolean previousDepth = GL11.glIsEnabled(GL11.GL_DEPTH_TEST);
+        boolean previousDepthWrite = GL11.glGetBoolean(GL11.GL_DEPTH_WRITEMASK);
+        int previousDepthFunc = GL11.glGetInteger(GL11.GL_DEPTH_FUNC);
+        boolean previousCull = GL11.glIsEnabled(GL11.GL_CULL_FACE);
+        boolean previousBlend = GL11.glIsEnabled(GL11.GL_BLEND);
+        float[] previousColor = RenderSystem.getShaderColor().clone();
+        var previousShader = RenderSystem.getShader();
+        int previousTexture = RenderSystem.getShaderTexture(0);
         poseStack.pushPose();
-        poseStack.translate(centerX, centerY, 240.0F);
-        poseStack.scale(scale, -scale, scale);
-        poseStack.mulPose(Vector3f.YP.rotationDegrees(this.detailYaw));
-        poseStack.mulPose(Vector3f.XP.rotationDegrees(-pitchDegrees));
-        poseStack.translate(
-                -((minX + maxX + 1) / 2.0F),
-                -(minY + spanY * 0.45F),
-                -((minZ + maxZ + 1) / 2.0F)
-        );
+        try {
+            clearDetailDepth();
+            RenderSystem.enableDepthTest();
+            RenderSystem.disableCull();
 
-        RenderSystem.enableDepthTest();
-        RenderSystem.enableBlend();
-        RenderSystem.defaultBlendFunc();
-        RenderSystem.disableCull();
-
-        MultiBufferSource.BufferSource bufferSource = Minecraft.getInstance().renderBuffers().bufferSource();
-
-        for (GasSensorVeinEntry.PreviewCell cell : cells) {
-            boolean northOpen = !occupied.contains(previewCellKey(cell.relativeX(), cell.relativeY(), cell.relativeZ() - 1));
-            boolean southOpen = !occupied.contains(previewCellKey(cell.relativeX(), cell.relativeY(), cell.relativeZ() + 1));
-            boolean westOpen = !occupied.contains(previewCellKey(cell.relativeX() - 1, cell.relativeY(), cell.relativeZ()));
-            boolean eastOpen = !occupied.contains(previewCellKey(cell.relativeX() + 1, cell.relativeY(), cell.relativeZ()));
-            boolean upOpen = !occupied.contains(previewCellKey(cell.relativeX(), cell.relativeY() + 1, cell.relativeZ()));
-
-            float fluidHeight = Mth.clamp(cell.amountMb() / 1000.0F, 0.18F, 1.0F);
-
-            renderFluidPreviewCell(
-                    poseStack,
-                    bufferSource,
-                    fluid,
-                    cell.relativeX(),
-                    cell.relativeY(),
-                    cell.relativeZ(),
-                    fluidHeight,
-                    northOpen,
-                    southOpen,
-                    westOpen,
-                    eastOpen,
-                    upOpen
-            );
-        }
-
-        bufferSource.endBatch();
-
-        poseStack.popPose();
-
-        RenderSystem.enableCull();
-        RenderSystem.disableDepthTest();
-        RenderSystem.disableBlend();
-    }
-
-    private void renderFallbackDetailPreview(
-            PoseStack poseStack,
-            int x,
-            int y,
-            int w,
-            int h,
-            GasSensorVeinEntry vein,
-            List<GasSensorVeinEntry.PreviewCell> cells
-    ) {
-        int minX = Integer.MAX_VALUE;
-        int minY = Integer.MAX_VALUE;
-        int minZ = Integer.MAX_VALUE;
-        int maxX = Integer.MIN_VALUE;
-        int maxY = Integer.MIN_VALUE;
-        int maxZ = Integer.MIN_VALUE;
-
-        for (GasSensorVeinEntry.PreviewCell cell : cells) {
-            minX = Math.min(minX, cell.relativeX());
-            minY = Math.min(minY, cell.relativeY());
-            minZ = Math.min(minZ, cell.relativeZ());
-            maxX = Math.max(maxX, cell.relativeX());
-            maxY = Math.max(maxY, cell.relativeY());
-            maxZ = Math.max(maxZ, cell.relativeZ());
-        }
-
-        float spanX = maxX - minX + 1;
-        float spanY = maxY - minY + 1;
-        float spanZ = maxZ - minZ + 1;
-        float baseScale = Math.min(
-                (w - 80.0F) / Math.max(6.0F, spanX + spanZ),
-                (h - 70.0F) / Math.max(6.0F, spanY + (spanX + spanZ) * 0.30F)
-        );
-        float cellSize = Mth.clamp(baseScale * this.detailZoom, 3.0F, 16.0F);
-
-        float centerX = x + w * 0.52F;
-        float centerY = y + h * 0.68F;
-        float yawRad = (float) Math.toRadians(this.detailYaw);
-
-        List<ProjectedCell> projected = new ArrayList<>(cells.size());
-        int baseVeinColor = veinColor(vein);
-
-        for (GasSensorVeinEntry.PreviewCell cell : cells) {
-            float lx = (cell.relativeX() - minX) - spanX / 2.0F;
-            float ly = (cell.relativeY() - minY);
-            float lz = (cell.relativeZ() - minZ) - spanZ / 2.0F;
-
-            float rx = (float) (lx * Math.cos(yawRad) - lz * Math.sin(yawRad));
-            float rz = (float) (lx * Math.sin(yawRad) + lz * Math.cos(yawRad));
-
-            float sx = centerX + rx * cellSize * 0.95F;
-            float sy = centerY + rz * cellSize * 0.30F - ly * cellSize * this.detailPitch;
-
-            float fullness = Mth.clamp(cell.amountMb() / 1000.0F, 0.35F, 1.0F);
-            int cellColor = multiplyColor(baseVeinColor, 0.70F + fullness * 0.30F);
-            float depthShade = Mth.clamp(0.78F + (rz / Math.max(1.0F, spanX + spanZ)) * 0.32F, 0.52F, 1.15F);
-
-            projected.add(new ProjectedCell(sx, sy, rz + ly * 0.5F, multiplyColor(cellColor, depthShade), cellSize));
-        }
-
-        projected.sort(Comparator.comparingDouble(ProjectedCell::depth));
-
-        for (ProjectedCell cell : projected) {
-            int size = Math.max(3, Math.round(cell.size()));
-            int sx = Math.round(cell.screenX());
-            int sy = Math.round(cell.screenY());
-            int color = multiplyColor(cell.color(), 0.85F);
-            int top = lighten(color, 0.22F);
-
-            GuiComponent.fill(poseStack, sx, sy, sx + size, sy + size, color);
-            GuiComponent.fill(poseStack, sx + 1, sy + 1, sx + size - 1, sy + Math.max(2, size / 3), top);
-            GuiComponent.fill(poseStack, sx, sy, sx + size, sy + 1, 0x60FFFFFF);
-            GuiComponent.fill(poseStack, sx, sy + size - 1, sx + size, sy + size, 0x44000000);
+            RenderSystem.disableBlend();
+            RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+            if (fluid != null) {
+                RenderSystem.setShader(GameRenderer::getPositionTexColorShader);
+                RenderSystem.setShaderTexture(0, InventoryMenu.BLOCK_ATLAS);
+            } else {
+                RenderSystem.setShader(GameRenderer::getPositionColorShader);
+            }
+            poseStack.translate(x + w * 0.5F + detailPanX, y + h * 0.5F + detailPanY, 320.0F);
+            poseStack.scale(scale, -scale, depthScale);
+            poseStack.mulPose(Vector3f.XP.rotationDegrees(detailPitch));
+            poseStack.mulPose(Vector3f.YP.rotationDegrees(detailYaw));
+            poseStack.translate(- (vein.getMinRelativeX() + vein.getSpanX() * 0.5F),
+                    - (vein.getMinRelativeY() + vein.getSpanY() * 0.5F),
+                    - (vein.getMinRelativeZ() + vein.getSpanZ() * 0.5F));
+            detailViewMatrix.load(RenderSystem.getModelViewMatrix());
+            detailViewMatrix.multiply(poseStack.last().pose());
+            detailMesh.bind();
+            detailMesh.drawWithShader(detailViewMatrix, RenderSystem.getProjectionMatrix(),
+                    Objects.requireNonNull(RenderSystem.getShader()));
+        } finally {
+            VertexBuffer.unbind();
+            poseStack.popPose();
+            clearDetailDepth();
+            RenderSystem.depthMask(previousDepthWrite);
+            RenderSystem.depthFunc(previousDepthFunc);
+            if (previousDepth)
+                RenderSystem.enableDepthTest();
+            else
+                RenderSystem.disableDepthTest();
+            if (previousCull)
+                RenderSystem.enableCull();
+            else
+                RenderSystem.disableCull();
+            if (previousBlend)
+                RenderSystem.enableBlend();
+            else
+                RenderSystem.disableBlend();
+            RenderSystem.setShaderColor(previousColor[0], previousColor[1], previousColor[2], previousColor[3]);
+            RenderSystem.setShader(() -> previousShader);
+            RenderSystem.setShaderTexture(0, previousTexture);
         }
     }
 
-    private void renderFluidPreviewCell(
-            PoseStack poseStack,
-            MultiBufferSource.BufferSource bufferSource,
-            FluidRenderData fluid,
-            float x,
-            float y,
-            float z,
-            float fluidHeight,
-            boolean northOpen,
-            boolean southOpen,
-            boolean westOpen,
-            boolean eastOpen,
-            boolean upOpen
-    ) {
-        VertexConsumer builder = bufferSource.getBuffer(ItemBlockRenderTypes.getRenderLayer(fluid.state()));
+    private static void clearDetailDepth() {
+        RenderSystem.depthMask(true);
+        RenderSystem.clearDepth(1.0D);
+        RenderSystem.clear(GL11.GL_DEPTH_BUFFER_BIT, Minecraft.ON_OSX);
+        RenderSystem.depthFunc(GL11.GL_LEQUAL);
+    }
 
-        float minX = x;
-        float maxX = x + 1.0F;
-        float minZ = z;
-        float maxZ = z + 1.0F;
-        float baseY = y;
-        float topY = y + fluidHeight;
+    private boolean sameDetailGeometry(GasSensorVeinEntry vein, FluidRenderData fluid) {
+        if (detailMeshVein == null || !sameDetailMaterial(detailMeshFluid, fluid))
+            return false;
+        if (detailMeshVein == vein)
+            return true;
+        if (!Objects.equals(detailMeshVein.getId(), vein.getId())
+                || !Objects.equals(detailMeshVein.getFluidRegistryName(), vein.getFluidRegistryName())
+                || !detailMeshVein.getPreviewCells().equals(vein.getPreviewCells()))
+            return false;
+        detailMeshVein = vein;
+        return true;
+    }
 
-        int packedLight = LightTexture.FULL_BRIGHT;
-        int tint = fluid.tint();
+    private static boolean sameDetailMaterial(FluidRenderData old, FluidRenderData current) {
+        if (old == current)
+            return true;
+        return old != null && current != null && old.still() == current.still()
+                && old.flow() == current.flow() && old.tint() == current.tint();
+    }
 
-        if (upOpen) {
-            drawFluidHorizontalQuad(
-                    builder,
-                    poseStack,
-                    minX, topY, minZ,
-                    maxX, topY, maxZ,
-                    fluid.still().getU0(), fluid.still().getV0(),
-                    fluid.still().getU1(), fluid.still().getV1(),
-                    packedLight,
-                    tint
-            );
+    private void rebuildDetailMesh(GasSensorVeinEntry vein, FluidRenderData fluid) {
+        closeDetailMesh();
+        Map<Long, Float> heights = new HashMap<>();
+        for (var cell : vein.getPreviewCells()) {
+            if (cell.amountMb() > 0) {
+                heights.merge(previewCellKey(cell.relativeX(), cell.relativeY(), cell.relativeZ()),
+                        Math.min(1.0F, cell.amountMb() / 1000.0F), Math::max);
+            }
         }
+        if (heights.isEmpty())
+            return;
+        VertexFormat format = fluid == null ? DefaultVertexFormat.POSITION_COLOR : DefaultVertexFormat.POSITION_TEX_COLOR;
+        BufferBuilder builder = Tesselator.getInstance().getBuilder();
+        builder.begin(VertexFormat.Mode.QUADS, format);
+        int color = fluid == null ? veinColor(vein) : fluid.tint();
+        TextureAtlasSprite still = fluid == null ? null : fluid.still();
+        TextureAtlasSprite flow = fluid == null ? null : fluid.flow();
 
-        if (northOpen) {
-            drawFluidVerticalQuadZ(
-                    builder,
-                    poseStack,
-                    minX, baseY, minZ,
-                    maxX, topY, minZ,
-                    fluid.flow().getU0(), fluid.flow().getV0(),
-                    fluid.flow().getU1(), fluid.flow().getV1(),
-                    packedLight,
-                    tint,
-                    true
-            );
+        Set<Long> emitted = new HashSet<>();
+        for (var cell : vein.getPreviewCells()) {
+            int x = cell.relativeX(), y = cell.relativeY(), z = cell.relativeZ();
+            long key = previewCellKey(x, y, z);
+            float height = heights.getOrDefault(key, 0.0F);
+            if (height <= 0.0F || !emitted.add(key))
+                continue;
+            emitDetailSurface(x, y, z, height, heights,
+                    (face, points) -> emitDetailQuad(builder, points, face == 0 || face == 1 ? still : flow,
+                    multiplyColor(color, detailFaceShade(face))));
         }
-
-        if (southOpen) {
-            drawFluidVerticalQuadZ(
-                    builder,
-                    poseStack,
-                    minX, baseY, maxZ,
-                    maxX, topY, maxZ,
-                    fluid.flow().getU0(), fluid.flow().getV0(),
-                    fluid.flow().getU1(), fluid.flow().getV1(),
-                    packedLight,
-                    tint,
-                    false
-            );
-        }
-
-        if (westOpen) {
-            drawFluidVerticalQuadX(
-                    builder,
-                    poseStack,
-                    minX,
-                    baseY, minZ,
-                    topY, maxZ,
-                    fluid.flow().getU0(), fluid.flow().getV0(),
-                    fluid.flow().getU1(), fluid.flow().getV1(),
-                    packedLight,
-                    tint,
-                    true
-            );
-        }
-
-        if (eastOpen) {
-            drawFluidVerticalQuadX(
-                    builder,
-                    poseStack,
-                    maxX,
-                    baseY, minZ,
-                    topY, maxZ,
-                    fluid.flow().getU0(), fluid.flow().getV0(),
-                    fluid.flow().getU1(), fluid.flow().getV1(),
-                    packedLight,
-                    tint,
-                    false
-            );
+        VertexBuffer next = new VertexBuffer();
+        try {
+            next.bind();
+            next.upload(builder.end());
+            detailMesh = next;
+            detailMeshVein = vein;
+            detailMeshFluid = fluid;
+        } catch (RuntimeException | Error failure) {
+            next.close();
+            throw failure;
+        } finally {
+            VertexBuffer.unbind();
         }
     }
 
-    private void drawFluidHorizontalQuad(
-            VertexConsumer builder,
-            PoseStack poseStack,
-            float x0, float y0, float z0,
-            float x1, float y1, float z1,
-            float u0, float v0, float u1, float v1,
-            int packedLight,
-            int color
-    ) {
-        int a = ((color >> 24) & 0xFF);
-        int r = ((color >> 16) & 0xFF);
-        int g = ((color >> 8) & 0xFF);
-        int b = (color & 0xFF);
-        if (a == 0) {
-            a = 180;
-        }
-
-        Matrix4f matrix = poseStack.last().pose();
-        builder.vertex(matrix, x0, y0, z0).color(r, g, b, a).uv(u0, v0).uv2(packedLight).normal(0.0F, 1.0F, 0.0F).endVertex();
-        builder.vertex(matrix, x0, y1, z1).color(r, g, b, a).uv(u0, v1).uv2(packedLight).normal(0.0F, 1.0F, 0.0F).endVertex();
-        builder.vertex(matrix, x1, y1, z1).color(r, g, b, a).uv(u1, v1).uv2(packedLight).normal(0.0F, 1.0F, 0.0F).endVertex();
-        builder.vertex(matrix, x1, y0, z0).color(r, g, b, a).uv(u1, v0).uv2(packedLight).normal(0.0F, 1.0F, 0.0F).endVertex();
+    @FunctionalInterface
+    private interface DetailQuadSink {
+        void quad(int face, float[] points);
     }
 
-    private void drawFluidVerticalQuadZ(
-            VertexConsumer builder,
-            PoseStack poseStack,
-            float x0, float y0, float z0,
-            float x1, float y1, float z1,
-            float u0, float v0, float u1, float v1,
-            int packedLight,
-            int color,
-            boolean north
-    ) {
-        int a = ((color >> 24) & 0xFF);
-        int r = ((color >> 16) & 0xFF);
-        int g = ((color >> 8) & 0xFF);
-        int b = (color & 0xFF);
-        if (a == 0) {
-            a = 180;
-        }
+    private static void emitDetailSurface(int x, int y, int z, float height,
+            Map<Long, Float> heights, DetailQuadSink sink) {
+        float top = y + height, x1 = x + 1.0F, z1 = z + 1.0F;
+        float above = heights.getOrDefault(previewCellKey(x, y + 1, z), 0.0F);
+        float below = heights.getOrDefault(previewCellKey(x, y - 1, z), 0.0F);
+        if (height < 1.0F || above <= 0.0F)
+            sink.quad(0, new float[]{x, top, z, x, top, z1, x1, top, z1, x1, top, z});
+        if (below < 1.0F)
+            sink.quad(1, new float[]{x, y, z1, x, y, z, x1, y, z, x1, y, z1});
+        float north = heights.getOrDefault(previewCellKey(x, y, z - 1), 0.0F);
+        float south = heights.getOrDefault(previewCellKey(x, y, z + 1), 0.0F);
+        float west = heights.getOrDefault(previewCellKey(x - 1, y, z), 0.0F);
+        float east = heights.getOrDefault(previewCellKey(x + 1, y, z), 0.0F);
+        if (north < height)
+            sink.quad(2, new float[]{x, y + north, z, x, top, z, x1, top, z, x1, y + north, z});
+        if (south < height)
+            sink.quad(3, new float[]{x1, y + south, z1, x1, top, z1, x, top, z1, x, y + south, z1});
+        if (west < height)
+            sink.quad(4, new float[]{x, y + west, z1, x, top, z1, x, top, z, x, y + west, z});
+        if (east < height)
+            sink.quad(5, new float[]{x1, y + east, z, x1, top, z, x1, top, z1, x1, y + east, z1});
+    }
 
-        Matrix4f matrix = poseStack.last().pose();
+    private static float detailFaceShade(int face) {
+        return switch (face) {
+            case 0 -> 1.0F;
+            case 1 -> 0.72F;
+            case 2, 3 -> 0.90F;
+            default -> 0.82F;
+        };
+    }
 
-        if (north) {
-            builder.vertex(matrix, x0, y0, z0).color(r, g, b, a).uv(u0, v1).uv2(packedLight).normal(0.0F, 1.0F, 0.0F).endVertex();
-            builder.vertex(matrix, x0, y1, z0).color(r, g, b, a).uv(u0, v0).uv2(packedLight).normal(0.0F, 1.0F, 0.0F).endVertex();
-            builder.vertex(matrix, x1, y1, z1).color(r, g, b, a).uv(u1, v0).uv2(packedLight).normal(0.0F, 1.0F, 0.0F).endVertex();
-            builder.vertex(matrix, x1, y0, z1).color(r, g, b, a).uv(u1, v1).uv2(packedLight).normal(0.0F, 1.0F, 0.0F).endVertex();
-        } else {
-            builder.vertex(matrix, x1, y0, z1).color(r, g, b, a).uv(u0, v1).uv2(packedLight).normal(0.0F, 1.0F, 0.0F).endVertex();
-            builder.vertex(matrix, x1, y1, z1).color(r, g, b, a).uv(u0, v0).uv2(packedLight).normal(0.0F, 1.0F, 0.0F).endVertex();
-            builder.vertex(matrix, x0, y1, z0).color(r, g, b, a).uv(u1, v0).uv2(packedLight).normal(0.0F, 1.0F, 0.0F).endVertex();
-            builder.vertex(matrix, x0, y0, z0).color(r, g, b, a).uv(u1, v1).uv2(packedLight).normal(0.0F, 1.0F, 0.0F).endVertex();
+    private static void emitDetailQuad(BufferBuilder builder, float[] points, TextureAtlasSprite sprite, int color) {
+        int r = (color >>> 16) & 255, g = (color >>> 8) & 255,
+                b = color & 255;
+        float u0 = sprite == null ? 0.0F : sprite.getU0(), u1 = sprite == null ? 1.0F : sprite.getU1();
+        float v0 = sprite == null ? 0.0F : sprite.getV0(), v1 = sprite == null ? 1.0F : sprite.getV1();
+        float[] u = {u0, u0, u1, u1}, v = {v1, v0, v0, v1};
+        for (int i = 0; i < 4; i++) {
+            VertexConsumer vertex = builder.vertex(points[i * 3], points[i * 3 + 1], points[i * 3 + 2]);
+            if (sprite != null)
+                vertex.uv(u[i], v[i]);
+            vertex.color(r, g, b, 255).endVertex();
         }
     }
 
-    private void drawFluidVerticalQuadX(
-            VertexConsumer builder,
-            PoseStack poseStack,
-            float x,
-            float y0, float z0,
-            float y1, float z1,
-            float u0, float v0, float u1, float v1,
-            int packedLight,
-            int color,
-            boolean west
-    ) {
-        int a = ((color >> 24) & 0xFF);
-        int r = ((color >> 16) & 0xFF);
-        int g = ((color >> 8) & 0xFF);
-        int b = (color & 0xFF);
-        if (a == 0) {
-            a = 180;
-        }
+    private void closeDetailMesh() {
+        if (detailMesh != null)
+            detailMesh.close();
+        detailMesh = null;
+        detailMeshVein = null;
+        detailMeshFluid = null;
+    }
 
-        Matrix4f matrix = poseStack.last().pose();
+    @Override
+    public void removed() {
+        closeDetailMesh();
+        detailDragButton = -1;
+        detailPanDragging = false;
+        super.removed();
+    }
 
-        if (west) {
-            builder.vertex(matrix, x, y0, z1).color(r, g, b, a).uv(u0, v1).uv2(packedLight).normal(0.0F, 1.0F, 0.0F).endVertex();
-            builder.vertex(matrix, x, y1, z1).color(r, g, b, a).uv(u0, v0).uv2(packedLight).normal(0.0F, 1.0F, 0.0F).endVertex();
-            builder.vertex(matrix, x, y1, z0).color(r, g, b, a).uv(u1, v0).uv2(packedLight).normal(0.0F, 1.0F, 0.0F).endVertex();
-            builder.vertex(matrix, x, y0, z0).color(r, g, b, a).uv(u1, v1).uv2(packedLight).normal(0.0F, 1.0F, 0.0F).endVertex();
-        } else {
-            builder.vertex(matrix, x, y0, z0).color(r, g, b, a).uv(u0, v1).uv2(packedLight).normal(0.0F, 1.0F, 0.0F).endVertex();
-            builder.vertex(matrix, x, y1, z0).color(r, g, b, a).uv(u0, v0).uv2(packedLight).normal(0.0F, 1.0F, 0.0F).endVertex();
-            builder.vertex(matrix, x, y1, z1).color(r, g, b, a).uv(u1, v0).uv2(packedLight).normal(0.0F, 1.0F, 0.0F).endVertex();
-            builder.vertex(matrix, x, y0, z1).color(r, g, b, a).uv(u1, v1).uv2(packedLight).normal(0.0F, 1.0F, 0.0F).endVertex();
-        }
+    private void resetDetailCamera() {
+        detailYaw = -32.0F;
+        detailPitch = 35.36F;
+        detailZoom = 1.0F;
+        detailPanX = detailPanY = 0.0F;
     }
 
     private FluidRenderData resolveFluidRenderData(GasSensorVeinEntry vein) {
@@ -1029,7 +899,7 @@ public class GasSensorScreen extends Screen {
         return new FluidRenderData(state, still, flow, tint);
     }
 
-    private long previewCellKey(int x, int y, int z) {
+    private static long previewCellKey(int x, int y, int z) {
         long xx = (((long) x) & 0x1FFFFFL) << 42;
         long yy = (((long) y) & 0x1FFFFFL) << 21;
         long zz = (((long) z) & 0x1FFFFFL);
@@ -1042,21 +912,28 @@ public class GasSensorScreen extends Screen {
         int maxY = y + h - 10;
         int yy = y + 10;
 
-        yy = drawWrappedComponent(poseStack, Component.translatable("iu.gas_sensor.detail.window.title"), contentX, yy, contentW, TEXT_MAIN, maxY);
+        yy = drawWrappedComponent(poseStack, Component.translatable("iu.gas_sensor.detail.window.title"), contentX,
+                yy, contentW, TEXT_MAIN, maxY);
         yy += 4;
-        yy = drawWrappedComponent(poseStack, Component.translatable("iu.gas_sensor.detail.controls"), contentX, yy, contentW, TEXT_DIM, maxY);
+        yy = drawWrappedComponent(poseStack, Component.translatable("iu.gas_sensor.detail.controls"), contentX,
+                yy, contentW, TEXT_DIM, maxY);
 
         GasSensorVeinEntry vein = selectedVein().orElse(null);
         if (vein == null) {
-            drawWrappedComponent(poseStack, Component.translatable("iu.gas_sensor.selected.none.body"), contentX, yy + 6, contentW, TEXT_MUTED, maxY);
+            drawWrappedComponent(poseStack, Component.translatable("iu.gas_sensor.selected.none.body"), contentX,
+                    yy + 6, contentW, TEXT_MUTED, maxY);
             return;
         }
 
         yy += 6;
-        yy = drawWrappedComponent(poseStack, Component.translatable("iu.gas_sensor.selected.name", veinName(vein)), contentX, yy, contentW, TEXT_MAIN, maxY);
-        yy = drawWrappedComponent(poseStack, Component.translatable("iu.gas_sensor.selected.type", veinType(vein)), contentX, yy, contentW, TEXT_DIM, maxY);
-        yy = drawWrappedComponent(poseStack, Component.translatable("iu.gas_sensor.selected.volume", formatBuckets(veinBuckets(vein))), contentX, yy, contentW, TEXT_HIGHLIGHT, maxY);
-        drawWrappedComponent(poseStack, Component.translatable("iu.gas_sensor.selected.preview_cells", vein.getPreviewCellCount()), contentX, yy, contentW, TEXT_HIGHLIGHT, maxY);
+        yy = drawWrappedComponent(poseStack, Component.translatable("iu.gas_sensor.selected.name", veinName(vein)),
+                contentX, yy, contentW, TEXT_MAIN, maxY);
+        yy = drawWrappedComponent(poseStack, Component.translatable("iu.gas_sensor.selected.type", veinType(vein)),
+                contentX, yy, contentW, TEXT_DIM, maxY);
+        yy = drawWrappedComponent(poseStack, Component.translatable("iu.gas_sensor.selected.volume", formatBuckets(veinBuckets(vein))),
+                contentX, yy, contentW, TEXT_HIGHLIGHT, maxY);
+        drawWrappedComponent(poseStack, Component.translatable("iu.gas_sensor.selected.preview_cells", vein.getPreviewCellCount()),
+                contentX, yy, contentW, TEXT_HIGHLIGHT, maxY);
     }
 
     private void renderMapMode(PoseStack poseStack, GasSensorScanState state, int mouseX, int mouseY) {
@@ -1074,16 +951,20 @@ public class GasSensorScreen extends Screen {
 
         GuiComponent.fill(poseStack, legendX, legendY, legendX + legendW, legendY + MAP_LEGEND_H, 0xAA140E09);
         GuiComponent.fill(poseStack, legendX, legendY, legendX + legendW, legendY + 1, BORDER);
-        GuiComponent.fill(poseStack, legendX, legendY + MAP_LEGEND_H - 1, legendX + legendW, legendY + MAP_LEGEND_H, BORDER_SOFT);
+        GuiComponent.fill(poseStack, legendX, legendY + MAP_LEGEND_H - 1, legendX + legendW, legendY + MAP_LEGEND_H,
+                BORDER_SOFT);
 
         int textX = legendX + 10;
         int textW = Math.max(60, legendW - 20);
         int maxY = legendY + MAP_LEGEND_H - 6;
 
         int legendTextY = legendY + 8;
-        legendTextY = drawWrappedComponent(poseStack, Component.translatable("iu.gas_sensor.map.legend.player"), textX, legendTextY, textW, TEXT_MAIN, maxY);
-        legendTextY = drawWrappedComponent(poseStack, Component.translatable("iu.gas_sensor.map.legend.veins"), textX, legendTextY + 2, textW, TEXT_DIM, maxY);
-        drawWrappedComponent(poseStack, Component.translatable("iu.gas_sensor.map.controls"), textX, legendTextY + 4, textW, TEXT_MUTED, maxY);
+        legendTextY = drawWrappedComponent(poseStack, Component.translatable("iu.gas_sensor.map.legend.player"),
+                textX, legendTextY, textW, TEXT_MAIN, maxY);
+        legendTextY = drawWrappedComponent(poseStack, Component.translatable("iu.gas_sensor.map.legend.veins"),
+                textX, legendTextY + 2, textW, TEXT_DIM, maxY);
+        drawWrappedComponent(poseStack, Component.translatable("iu.gas_sensor.map.controls"), textX, legendTextY
+                + 4, textW, TEXT_MUTED, maxY);
 
         String zoomText = Component.translatable("iu.gas_sensor.map.zoom", Math.round(this.mapZoom * 100.0F)).getString();
         this.font.draw(
@@ -1107,7 +988,8 @@ public class GasSensorScreen extends Screen {
         endGuiScissor();
     }
 
-    private void renderMapGrid(PoseStack poseStack, GasSensorScanState state, int x, int y, int w, int h, int mouseX, int mouseY) {
+    private void renderMapGrid(PoseStack poseStack, GasSensorScanState state, int x, int y, int w, int h, int mouseX,
+            int mouseY) {
         int radius = Math.max(1, this.radiusChunks);
         float cell = mapCellSize();
 
@@ -1219,8 +1101,10 @@ public class GasSensorScreen extends Screen {
         if (state != null && !state.isSupportedDimension()) {
             int maxY = y + h - 8;
             int yy = y + 20;
-            yy = drawWrappedComponent(poseStack, Component.translatable("iu.gas_sensor.status.unsupported"), x + 16, yy, w - 32, TEXT_MAIN, maxY);
-            drawWrappedComponent(poseStack, Component.translatable("iu.gas_sensor.status.unsupported_hint"), x + 16, yy + 6, w - 32, TEXT_DIM, maxY);
+            yy = drawWrappedComponent(poseStack, Component.translatable("iu.gas_sensor.status.unsupported"),
+                    x + 16, yy, w - 32, TEXT_MAIN, maxY);
+            drawWrappedComponent(poseStack, Component.translatable("iu.gas_sensor.status.unsupported_hint"),
+                    x + 16, yy + 6, w - 32, TEXT_DIM, maxY);
             return;
         }
 
@@ -1252,15 +1136,18 @@ public class GasSensorScreen extends Screen {
                 maxY
         );
         yy += 6;
-        yy = drawWrappedComponent(poseStack, Component.translatable("iu.gas_sensor.status.progress", percent), textX, yy, textW, TEXT_DIM, maxY);
-        yy = drawWrappedComponent(poseStack, Component.translatable("iu.gas_sensor.status.chunk", snapshotChunkX(state), snapshotChunkZ(state)), textX, yy, textW, TEXT_DIM, maxY);
-        drawWrappedComponent(poseStack, Component.translatable("iu.gas_sensor.status.found", snapshotFoundCount(state)), textX, yy, textW, TEXT_HIGHLIGHT, maxY);
+        yy = drawWrappedComponent(poseStack, Component.translatable("iu.gas_sensor.status.progress", percent),
+                textX, yy, textW, TEXT_DIM, maxY);
+        yy = drawWrappedComponent(poseStack, Component.translatable("iu.gas_sensor.status.chunk", snapshotChunkX(state),
+                snapshotChunkZ(state)), textX, yy, textW, TEXT_DIM, maxY);
+        drawWrappedComponent(poseStack, Component.translatable("iu.gas_sensor.status.found", snapshotFoundCount(state)),
+                textX, yy, textW, TEXT_HIGHLIGHT, maxY);
     }
 
     private void drawCircularProgress(PoseStack poseStack, int cx, int cy, int radius, float progress, int color) {
         int dots = 56;
         for (int i = 0; i < dots; i++) {
-            float a = (float) (-Math.PI / 2.0 + (Math.PI * 2.0 * i / dots));
+            float a = (float)(-Math.PI / 2.0 + (Math.PI * 2.0 * i / dots));
             int dx = Math.round(cx + Mth.cos(a) * radius);
             int dy = Math.round(cy + Mth.sin(a) * radius);
             boolean active = i < Math.round(progress * dots);
@@ -1286,22 +1173,37 @@ public class GasSensorScreen extends Screen {
 
         GasSensorVeinEntry vein = selectedVein().orElse(null);
         if (vein == null) {
-            drawWrappedComponent(poseStack, Component.translatable("iu.gas_sensor.selected.none.body"), contentX, yy, contentW, TEXT_DIM, maxY);
+            drawWrappedComponent(poseStack, Component.translatable("iu.gas_sensor.selected.none.body"), contentX,
+                    yy, contentW, TEXT_DIM, maxY);
             return;
         }
 
-        yy = drawWrappedComponent(poseStack, Component.translatable("iu.gas_sensor.selected.name", veinName(vein)), contentX, yy, contentW, TEXT_MAIN, maxY);
-        yy = drawWrappedComponent(poseStack, Component.translatable("iu.gas_sensor.selected.type", veinType(vein)), contentX, yy, contentW, TEXT_DIM, maxY);
-        yy = drawWrappedComponent(poseStack, Component.translatable("iu.gas_sensor.selected.coords", vein.getBlockX(), vein.getBlockY(), vein.getBlockZ()), contentX, yy, contentW, TEXT_DIM, maxY);
-        yy = drawWrappedComponent(poseStack, Component.translatable("iu.gas_sensor.selected.chunk", vein.getChunkX(), vein.getChunkZ()), contentX, yy, contentW, TEXT_DIM, maxY);
-        yy = drawWrappedComponent(poseStack, Component.translatable("iu.gas_sensor.selected.volume", formatBuckets(veinBuckets(vein))), contentX, yy, contentW, TEXT_HIGHLIGHT, maxY);
-        yy = drawWrappedComponent(poseStack, Component.translatable("iu.gas_sensor.selected.distance", formatDistance(veinDistanceMeters(vein))), contentX, yy, contentW, TEXT_DIM, maxY);
-        drawWrappedComponent(poseStack, Component.translatable("iu.gas_sensor.selected.preview_cells", vein.getPreviewCellCount()), contentX, yy, contentW, TEXT_HIGHLIGHT, maxY);
+        yy = drawWrappedComponent(poseStack, Component.translatable("iu.gas_sensor.selected.name", veinName(vein)),
+                contentX, yy, contentW, TEXT_MAIN, maxY);
+        yy = drawWrappedComponent(poseStack, Component.translatable("iu.gas_sensor.selected.type", veinType(vein)),
+                contentX, yy, contentW, TEXT_DIM, maxY);
+        yy = drawWrappedComponent(poseStack, Component.translatable("iu.gas_sensor.selected.coords", vein.getBlockX(),
+                vein.getBlockY(), vein.getBlockZ()), contentX, yy, contentW, TEXT_DIM, maxY);
+        yy = drawWrappedComponent(poseStack, Component.translatable("iu.gas_sensor.selected.chunk", vein.getChunkX(),
+                vein.getChunkZ()), contentX, yy, contentW, TEXT_DIM, maxY);
+        yy = drawWrappedComponent(poseStack, Component.translatable("iu.gas_sensor.selected.volume", formatBuckets(veinBuckets(vein))),
+                contentX, yy, contentW, TEXT_HIGHLIGHT, maxY);
+        yy = drawWrappedComponent(poseStack, Component.translatable("iu.gas_sensor.selected.distance", formatDistance(veinDistanceMeters(vein))),
+                contentX, yy, contentW, TEXT_DIM, maxY);
+        drawWrappedComponent(poseStack, Component.translatable("iu.gas_sensor.selected.preview_cells", vein.getPreviewCellCount()),
+                contentX, yy, contentW, TEXT_HIGHLIGHT, maxY);
     }
 
     @Override
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
         if (super.mouseClicked(mouseX, mouseY, button)) {
+            return true;
+        }
+
+        if (button >= 0 && button <= 2 && this.activeMode == Mode.DETAIL
+                && inside(mouseX, mouseY, detailPreviewX(), detailPreviewY(), detailPreviewW(), detailPreviewH())) {
+            this.detailDragButton = button;
+            this.detailPanDragging = button != 0 || Screen.hasShiftDown();
             return true;
         }
 
@@ -1315,7 +1217,8 @@ public class GasSensorScreen extends Screen {
             return true;
         }
 
-        if (this.activeMode == Mode.LIST && inside(mouseX, mouseY, listViewportX(), listViewportY(), listViewportW(), listViewportH())) {
+        if (this.activeMode == Mode.LIST && inside(mouseX, mouseY, listViewportX(), listViewportY(), listViewportW(),
+                listViewportH())) {
             if (inside(mouseX, mouseY, listScrollbarX(), listViewportY(), listScrollbarW(), listViewportH())) {
                 this.listScrollbarDragging = true;
                 this.listScrollbarGrabOffset = (int) mouseY - listScrollbarThumbY(listViewportY(), listViewportH());
@@ -1326,12 +1229,8 @@ public class GasSensorScreen extends Screen {
             return true;
         }
 
-        if (this.activeMode == Mode.DETAIL && inside(mouseX, mouseY, detailPreviewX(), detailPreviewY(), detailPreviewW(), detailPreviewH())) {
-            this.detailDragging = true;
-            return true;
-        }
-
-        if (this.activeMode == Mode.MAP && inside(mouseX, mouseY, mapViewportX(), mapViewportY(), mapViewportW(), mapViewportH())) {
+        if (this.activeMode == Mode.MAP && inside(mouseX, mouseY, mapViewportX(), mapViewportY(), mapViewportW(),
+                mapViewportH())) {
             if (!selectVeinFromMap(mouseX, mouseY)) {
                 this.mapDragging = true;
             }
@@ -1379,7 +1278,8 @@ public class GasSensorScreen extends Screen {
             float sy = centerY + dz * cell;
             int size = Math.max(8, Math.round(cell * 0.48F));
 
-            if (mouseX >= sx - size / 2.0F && mouseX < sx + size / 2.0F && mouseY >= sy - size / 2.0F && mouseY < sy + size / 2.0F) {
+            if (mouseX >= sx - size / 2.0F && mouseX < sx + size / 2.0F && mouseY >= sy - size / 2.0F && mouseY < sy
+                    + size / 2.0F) {
                 this.selectedVeinKey = vein.getId();
                 GasSensorClientCache.setSelectedVeinId(this.selectedVeinKey);
                 return true;
@@ -1392,13 +1292,28 @@ public class GasSensorScreen extends Screen {
     public boolean mouseReleased(double mouseX, double mouseY, int button) {
         this.sliderDragging = false;
         this.listScrollbarDragging = false;
-        this.detailDragging = false;
+        if (this.detailDragButton == button) {
+            this.detailDragButton = -1;
+            this.detailPanDragging = false;
+            return true;
+        }
         this.mapDragging = false;
         return super.mouseReleased(mouseX, mouseY, button);
     }
 
     @Override
     public boolean mouseDragged(double mouseX, double mouseY, int button, double dragX, double dragY) {
+        if (this.activeMode == Mode.DETAIL && this.detailDragButton == button) {
+            if (this.detailPanDragging) {
+                this.detailPanX += (float) dragX;
+                this.detailPanY += (float) dragY;
+            } else {
+                this.detailYaw = Mth.wrapDegrees(this.detailYaw + (float) dragX * 0.95F);
+                this.detailPitch = Mth.clamp(this.detailPitch - (float) dragY * 0.65F, -90.0F, 90.0F);
+            }
+            return true;
+        }
+
         if (button != 0) {
             return false;
         }
@@ -1410,12 +1325,6 @@ public class GasSensorScreen extends Screen {
 
         if (this.listScrollbarDragging) {
             updateListScrollFromMouse(mouseY);
-            return true;
-        }
-
-        if (this.detailDragging) {
-            this.detailYaw += (float) dragX * 0.95F;
-            this.detailPitch = Mth.clamp(this.detailPitch + (float) (-dragY * 0.006F), 0.28F, 1.22F);
             return true;
         }
 
@@ -1431,17 +1340,26 @@ public class GasSensorScreen extends Screen {
 
     @Override
     public boolean mouseScrolled(double mouseX, double mouseY, double delta) {
-        if (this.activeMode == Mode.LIST && inside(mouseX, mouseY, listViewportX(), listViewportY(), listViewportW(), listViewportH())) {
-            this.listScroll = Mth.clamp(this.listScroll - (int) (delta * 28.0), 0, listMaxScroll());
+        if (this.activeMode == Mode.LIST && inside(mouseX, mouseY, listViewportX(), listViewportY(), listViewportW(),
+                listViewportH())) {
+            this.listScroll = Mth.clamp(this.listScroll - (int)(delta * 28.0), 0, listMaxScroll());
             return true;
         }
 
-        if (this.activeMode == Mode.DETAIL && inside(mouseX, mouseY, detailPreviewX(), detailPreviewY(), detailPreviewW(), detailPreviewH())) {
-            this.detailZoom = Mth.clamp(this.detailZoom + (float) delta * 0.08F, 0.45F, 2.60F);
+        if (this.activeMode == Mode.DETAIL && inside(mouseX, mouseY, detailPreviewX(), detailPreviewY(), detailPreviewW(),
+                detailPreviewH())) {
+            float nextZoom = Mth.clamp((float)(this.detailZoom * Math.pow(1.15D, delta)), 0.25F, 8.0F);
+            float ratio = nextZoom / this.detailZoom;
+            float offsetX = (float) mouseX - (detailPreviewX() + detailPreviewW() * 0.5F);
+            float offsetY = (float) mouseY - (detailPreviewY() + detailPreviewH() * 0.5F);
+            this.detailPanX = offsetX + (this.detailPanX - offsetX) * ratio;
+            this.detailPanY = offsetY + (this.detailPanY - offsetY) * ratio;
+            this.detailZoom = nextZoom;
             return true;
         }
 
-        if (this.activeMode == Mode.MAP && inside(mouseX, mouseY, mapViewportX(), mapViewportY(), mapViewportW(), mapViewportH())) {
+        if (this.activeMode == Mode.MAP && inside(mouseX, mouseY, mapViewportX(), mapViewportY(), mapViewportW(),
+                mapViewportH())) {
             this.mapZoom = Mth.clamp(this.mapZoom + (float) delta * 0.08F, 0.02F, 3.20F);
             clampMapPan();
             return true;
@@ -1452,7 +1370,8 @@ public class GasSensorScreen extends Screen {
 
     @Override
     public boolean charTyped(char codePoint, int modifiers) {
-        return this.searchBox != null && this.searchBox.charTyped(codePoint, modifiers) || super.charTyped(codePoint, modifiers);
+        return this.searchBox != null && this.searchBox.charTyped(codePoint, modifiers) || super.charTyped(codePoint,
+                modifiers);
     }
 
     @Override
@@ -1461,6 +1380,10 @@ public class GasSensorScreen extends Screen {
             return true;
         }
 
+        if (keyCode == 268 && this.activeMode == Mode.DETAIL) {
+            resetDetailCamera();
+            return true;
+        }
         if (keyCode == 49) {
             setMode(Mode.LIST);
             return true;
@@ -1484,7 +1407,7 @@ public class GasSensorScreen extends Screen {
     private void updateRadiusFromMouse(double mouseX) {
         int x = radiusTrackX();
         int w = radiusTrackW();
-        float t = (float) ((mouseX - x) / Math.max(1.0, w));
+        float t = (float)((mouseX - x) / Math.max(1.0, w));
         t = Mth.clamp(t, 0.0F, 1.0F);
         this.radiusChunks = 1 + Math.round(t * 31.0F);
     }
@@ -1499,7 +1422,7 @@ public class GasSensorScreen extends Screen {
         }
 
         int contentH = listContentHeight();
-        int thumbH = Math.max(22, (int) ((h / (float) contentH) * h));
+        int thumbH = Math.max(22,(int)((h / (float) contentH) * h));
         int movable = Math.max(1, h - thumbH);
         int thumbY = (int) mouseY - y - this.listScrollbarGrabOffset;
         float t = Mth.clamp(thumbY / (float) movable, 0.0F, 1.0F);
@@ -1512,7 +1435,7 @@ public class GasSensorScreen extends Screen {
             return y;
         }
         int contentH = listContentHeight();
-        int thumbH = Math.max(22, (int) ((h / (float) contentH) * h));
+        int thumbH = Math.max(22,(int)((h / (float) contentH) * h));
         int movable = h - thumbH;
         return y + Math.round((this.listScroll / (float) maxScroll) * movable);
     }
@@ -1559,7 +1482,8 @@ public class GasSensorScreen extends Screen {
 
         List<GasSensorVeinEntry> out = new ArrayList<>();
         for (GasSensorVeinEntry vein : all) {
-            String hay = (veinName(vein) + " " + veinType(vein) + " " + vein.getFluidRegistryName()).toLowerCase(Locale.ROOT);
+            String hay = (veinName(vein) + " " + veinType(vein) + " " + vein.getFluidRegistryName()).toLowerCase(Locale
+                    .ROOT);
             if (query.isEmpty() || hay.contains(query)) {
                 out.add(vein);
             }
@@ -1589,13 +1513,15 @@ public class GasSensorScreen extends Screen {
     private List<Component> buildVeinTooltip(GasSensorVeinEntry vein) {
         List<Component> lines = new ArrayList<>();
         lines.add(Component.literal(veinName(vein)));
-        lines.add(Component.translatable("iu.gas_sensor.tooltip.coords", vein.getBlockX(), vein.getBlockY(), vein.getBlockZ()));
+        lines.add(Component.translatable("iu.gas_sensor.tooltip.coords", vein.getBlockX(), vein.getBlockY(),
+                vein.getBlockZ()));
         lines.add(Component.translatable("iu.gas_sensor.tooltip.volume", formatBuckets(veinBuckets(vein))));
         lines.add(Component.translatable("iu.gas_sensor.tooltip.distance", formatDistance(veinDistanceMeters(vein))));
         return lines;
     }
 
-    private int drawWrappedComponent(PoseStack poseStack, Component text, int x, int y, int width, int color, int maxY) {
+    private int drawWrappedComponent(PoseStack poseStack, Component text, int x, int y, int width, int color,
+            int maxY) {
         List<FormattedCharSequence> lines = this.font.split(text, Math.max(20, width));
         int yy = y;
         for (FormattedCharSequence line : lines) {
@@ -1728,7 +1654,7 @@ public class GasSensorScreen extends Screen {
     }
 
     private int statusPanelH() {
-        return Math.max(160, (int) (sideAreaH() * 0.40F));
+        return Math.max(160,(int)(sideAreaH() * 0.40F));
     }
 
     private int selectedPanelY() {
@@ -1814,9 +1740,9 @@ public class GasSensorScreen extends Screen {
     private void drawCenteredBoxText(PoseStack poseStack, int x, int y, int w, int h, Component text, int color) {
         List<FormattedCharSequence> lines = this.font.split(text, Math.max(40, w - 20));
         int totalH = lines.size() * (this.font.lineHeight + 2);
-        int yy = y + Math.max(0, (h - totalH) / 2);
+        int yy = y + Math.max(0,(h - totalH) / 2);
         for (FormattedCharSequence line : lines) {
-            this.font.draw(poseStack, line, x + Math.max(0, (w - this.font.width(line)) / 2), yy, color);
+            this.font.draw(poseStack, line, x + Math.max(0,(w - this.font.width(line)) / 2), yy, color);
             yy += this.font.lineHeight + 2;
         }
     }
@@ -1841,9 +1767,9 @@ public class GasSensorScreen extends Screen {
         int r = (color >> 16) & 0xFF;
         int g = (color >> 8) & 0xFF;
         int b = color & 0xFF;
-        r = Mth.clamp((int) (r + (255 - r) * amount), 0, 255);
-        g = Mth.clamp((int) (g + (255 - g) * amount), 0, 255);
-        b = Mth.clamp((int) (b + (255 - b) * amount), 0, 255);
+        r = Mth.clamp((int)(r + (255 - r) * amount), 0, 255);
+        g = Mth.clamp((int)(g + (255 - g) * amount), 0, 255);
+        b = Mth.clamp((int)(b + (255 - b) * amount), 0, 255);
         return 0xFF000000 | (r << 16) | (g << 8) | b;
     }
 
@@ -1852,18 +1778,20 @@ public class GasSensorScreen extends Screen {
         if (a == 0) {
             a = 0xFF;
         }
-        int r = Mth.clamp((int) (((color >> 16) & 0xFF) * mul), 0, 255);
-        int g = Mth.clamp((int) (((color >> 8) & 0xFF) * mul), 0, 255);
-        int b = Mth.clamp((int) ((color & 0xFF) * mul), 0, 255);
+        int r = Mth.clamp((int)(((color >> 16) & 0xFF) * mul), 0, 255);
+        int g = Mth.clamp((int)(((color >> 8) & 0xFF) * mul), 0, 255);
+        int b = Mth.clamp((int)((color & 0xFF) * mul), 0, 255);
         return (a << 24) | (r << 16) | (g << 8) | b;
     }
 
     private int playerChunkX() {
-        return this.minecraft != null && this.minecraft.player != null ? new ChunkPos(this.minecraft.player.blockPosition()).x : 0;
+        return this.minecraft != null && this.minecraft.player != null ? new ChunkPos(this.minecraft.player.blockPosition())
+                .x : 0;
     }
 
     private int playerChunkZ() {
-        return this.minecraft != null && this.minecraft.player != null ? new ChunkPos(this.minecraft.player.blockPosition()).z : 0;
+        return this.minecraft != null && this.minecraft.player != null ? new ChunkPos(this.minecraft.player.blockPosition())
+                .z : 0;
     }
 
     private double playerX() {
@@ -1912,11 +1840,16 @@ public class GasSensorScreen extends Screen {
 
     private int guessVeinColor(String type, String name) {
         String s = ((type == null ? "" : type) + " " + (name == null ? "" : name)).toLowerCase(Locale.ROOT);
-        if (s.contains("fluor") || s.contains("фтор")) return 0xFFE6D45C;
-        if (s.contains("iod") || s.contains("йод")) return 0xFFD03EF0;
-        if (s.contains("газ") || s.contains("gas")) return 0xFF38C8FF;
-        if (s.contains("chlor") || s.contains("хлор")) return 0xFF45C943;
-        if (s.contains("brom") || s.contains("бром")) return 0xFFE69546;
+        if (s.contains("fluor") || s.contains("фтор"))
+            return 0xFFE6D45C;
+        if (s.contains("iod") || s.contains("йод"))
+            return 0xFFD03EF0;
+        if (s.contains("газ") || s.contains("gas"))
+            return 0xFF38C8FF;
+        if (s.contains("chlor") || s.contains("хлор"))
+            return 0xFF45C943;
+        if (s.contains("brom") || s.contains("бром"))
+            return 0xFFE69546;
         return 0xFF8FB4FF;
     }
 
@@ -1936,8 +1869,8 @@ public class GasSensorScreen extends Screen {
         float contentW = chunksAcross * cell;
         float contentH = chunksAcross * cell;
 
-        float maxPanX = Math.max(0.0F, (contentW - (viewW - 12.0F)) * 0.5F);
-        float maxPanY = Math.max(0.0F, (contentH - (viewH - 12.0F)) * 0.5F);
+        float maxPanX = Math.max(0.0F,(contentW - (viewW - 12.0F)) * 0.5F);
+        float maxPanY = Math.max(0.0F,(contentH - (viewH - 12.0F)) * 0.5F);
 
         this.mapPanX = Mth.clamp(this.mapPanX, -maxPanX, maxPanX);
         this.mapPanY = Mth.clamp(this.mapPanY, -maxPanY, maxPanY);
@@ -1969,8 +1902,8 @@ public class GasSensorScreen extends Screen {
 
     private enum Mode {
         LIST,
-        DETAIL,
-        MAP
+                DETAIL,
+                MAP
     }
 
     private record FluidRenderData(
@@ -1981,44 +1914,7 @@ public class GasSensorScreen extends Screen {
     ) {
     }
 
-    private static final class ProjectedCell {
-        private final float screenX;
-        private final float screenY;
-        private final float depth;
-        private final int color;
-        private final float size;
-
-        private ProjectedCell(float screenX, float screenY, float depth, int color, float size) {
-            this.screenX = screenX;
-            this.screenY = screenY;
-            this.depth = depth;
-            this.color = color;
-            this.size = size;
-        }
-
-        public float screenX() {
-            return screenX;
-        }
-
-        public float screenY() {
-            return screenY;
-        }
-
-        public float depth() {
-            return depth;
-        }
-
-        public int color() {
-            return color;
-        }
-
-        public float size() {
-            return size;
-        }
-    }
-
     private static class OrangeButton extends AbstractWidget {
-
         private final int accent;
         private final PressAction pressAction;
         private boolean selected;
@@ -2054,9 +1950,12 @@ public class GasSensorScreen extends Screen {
             int top = selected ? 0xFF332014 : hovered ? 0xFF281A10 : 0xFF1D140C;
 
             GuiComponent.fill(poseStack, this.x, this.y, this.x + this.width, this.y + this.height, outer);
-            GuiComponent.fill(poseStack, this.x + 1, this.y + 1, this.x + this.width - 1, this.y + this.height - 1, inner);
-            GuiComponent.fill(poseStack, this.x + 2, this.y + 2, this.x + this.width - 2, this.y + this.height / 2, top);
-            GuiComponent.fill(poseStack, this.x + 4, this.y + this.height - 6, this.x + this.width - 4, this.y + this.height - 2, this.accent);
+            GuiComponent.fill(poseStack, this.x + 1, this.y + 1, this.x + this.width - 1, this.y + this.height
+                    - 1, inner);
+            GuiComponent.fill(poseStack, this.x + 2, this.y + 2, this.x + this.width - 2, this.y + this.height / 2,
+                    top);
+            GuiComponent.fill(poseStack, this.x + 4, this.y + this.height - 6, this.x + this.width - 4, this.y
+                    + this.height - 2, this.accent);
 
             if (hovered) {
                 GuiComponent.fill(poseStack, this.x + 2, this.y + 2, this.x + this.width - 2, this.y + 4, 0x30FFFFFF);
@@ -2074,26 +1973,25 @@ public class GasSensorScreen extends Screen {
         public interface PressAction {
             void onPress(OrangeButton button);
         }
-
-
     }
 
     private static class OrangeEditBox extends EditBox {
-
         public OrangeEditBox(Font font, int x, int y, int width, int height, Component hint) {
             super(font, x, y, width, height, hint);
-
         }
 
         @Override
         public void renderButton(PoseStack poseStack, int mouseX, int mouseY, float partialTick) {
             GuiComponent.fill(poseStack, this.x, this.y, this.x + this.width, this.y + this.height, 0xFF1A120B);
-            GuiComponent.fill(poseStack, this.x + 1, this.y + 1, this.x + this.width - 1, this.y + this.height - 1, 0xFF22170E);
+            GuiComponent.fill(poseStack, this.x + 1, this.y + 1, this.x + this.width - 1, this.y + this.height
+                    - 1, 0xFF22170E);
 
             GuiComponent.fill(poseStack, this.x, this.y, this.x + this.width, this.y + 1, 0xFF8A5A22);
-            GuiComponent.fill(poseStack, this.x, this.y + this.height - 1, this.x + this.width, this.y + this.height, 0xFF4B3116);
+            GuiComponent.fill(poseStack, this.x, this.y + this.height - 1, this.x + this.width, this.y + this.height,
+                    0xFF4B3116);
             GuiComponent.fill(poseStack, this.x, this.y, this.x + 1, this.y + this.height, 0xFF8A5A22);
-            GuiComponent.fill(poseStack, this.x + this.width - 1, this.y, this.x + this.width, this.y + this.height, 0xFF4B3116);
+            GuiComponent.fill(poseStack, this.x + this.width - 1, this.y, this.x + this.width, this.y + this.height,
+                    0xFF4B3116);
 
             int textInset = 5;
 

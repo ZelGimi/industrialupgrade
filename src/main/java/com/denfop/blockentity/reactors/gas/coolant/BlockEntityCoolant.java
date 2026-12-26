@@ -9,7 +9,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityCoolant extends BlockEntityMultiBlockElement implements ICoolant {
-
     public final CoolComponent cold;
     private final int Blocklevel;
     private IGasReactor gasReactor;
@@ -37,7 +36,6 @@ public class BlockEntityCoolant extends BlockEntityMultiBlockElement implements 
         }
     }
 
-
     @Override
     public int getBlockLevel() {
         return Blocklevel;
@@ -51,5 +49,4 @@ public class BlockEntityCoolant extends BlockEntityMultiBlockElement implements 
     public double getLevelRefrigerator() {
         return this.cold.getEnergy();
     }
-
 }

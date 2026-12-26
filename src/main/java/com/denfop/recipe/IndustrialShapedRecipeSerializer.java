@@ -23,7 +23,6 @@ import java.util.List;
 import java.util.Map;
 
 public class IndustrialShapedRecipeSerializer implements RecipeSerializer<BaseRecipe> {
-
     @Override
     public BaseRecipe fromJson(ResourceLocation id, JsonObject json) {
         String group = GsonHelper.getAsString(json, "group", "");
@@ -56,10 +55,9 @@ public class IndustrialShapedRecipeSerializer implements RecipeSerializer<BaseRe
         return new BaseRecipe(id, group, result, grid, partRecipes);
     }
 
-
     @Override
-    public @Nullable BaseRecipe fromNetwork(ResourceLocation id, FriendlyByteBuf pBuffer) {
-
+    public @Nullable
+    BaseRecipe fromNetwork(ResourceLocation id, FriendlyByteBuf pBuffer) {
         return BaseRecipe.create(id, new CustomPacketBuffer(pBuffer));
     }
 

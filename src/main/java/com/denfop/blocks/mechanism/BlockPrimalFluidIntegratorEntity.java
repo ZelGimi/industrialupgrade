@@ -21,10 +21,8 @@ import javax.annotation.Nonnull;
 import java.util.Set;
 
 public enum BlockPrimalFluidIntegratorEntity implements MultiBlockEntity {
-
     primal_fluid_integrator(BlockEntityPrimalFluidIntegrator.class, 0),
     ;
-
 
     private final Class<? extends BlockEntityBase> teClass;
     private final int itemMeta;
@@ -36,7 +34,6 @@ public enum BlockPrimalFluidIntegratorEntity implements MultiBlockEntity {
 
     BlockPrimalFluidIntegratorEntity(final Class<? extends BlockEntityBase> teClass, final int itemMeta) {
         this(teClass, itemMeta, Rarity.UNCOMMON);
-
     }
 
     ;
@@ -45,8 +42,6 @@ public enum BlockPrimalFluidIntegratorEntity implements MultiBlockEntity {
         this.teClass = teClass;
         this.itemMeta = itemMeta;
         this.rarity = rarity;
-
-
     }
 
     ;
@@ -61,14 +56,12 @@ public enum BlockPrimalFluidIntegratorEntity implements MultiBlockEntity {
 
     public void buildDummies() {
         final ModContainer mc = ModLoadingContext.get().getActiveContainer();
-        if (mc == null || !Constants.MOD_ID.equals(mc.getModId())) {
-            throw new IllegalAccessError("Don't mess with this please.");
-        }
+
         if (this.getTeClass() != null) {
             try {
-                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO, defaultState);
+                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO,
+                        defaultState);
             } catch (Exception e) {
-
             }
         }
     }
@@ -103,7 +96,6 @@ public enum BlockPrimalFluidIntegratorEntity implements MultiBlockEntity {
         return this.itemMeta;
     }
 
-
     @Override
     public boolean hasItem() {
         return true;
@@ -136,7 +128,6 @@ public enum BlockPrimalFluidIntegratorEntity implements MultiBlockEntity {
         return HarvestTool.Pickaxe;
     }
 
-
     @Override
     @Nonnull
     public DefaultDrop getDefaultDrop() {
@@ -157,6 +148,4 @@ public enum BlockPrimalFluidIntegratorEntity implements MultiBlockEntity {
     public BlockEntityBase getDummyTe() {
         return this.dummyTe;
     }
-
-
 }

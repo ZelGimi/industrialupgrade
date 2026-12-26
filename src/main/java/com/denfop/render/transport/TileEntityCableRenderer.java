@@ -13,7 +13,6 @@ import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class TileEntityCableRenderer implements BlockEntityRenderer<BlockEntityMultiCable> {
-
     private static final float FACADE_THICKNESS = 1.0F / 16.0F;
     private static final float SURFACE_EPSILON = 0.001F;
     private static final float EDGE_INSET = 0.001F;
@@ -23,12 +22,11 @@ public class TileEntityCableRenderer implements BlockEntityRenderer<BlockEntityM
 
     @Override
     public void render(BlockEntityMultiCable te,
-                       float partialTicks,
-                       PoseStack poseStack,
-                       MultiBufferSource bufferSource,
-                       int packedLight,
-                       int packedOverlay) {
-
+            float partialTicks,
+            PoseStack poseStack,
+            MultiBufferSource bufferSource,
+            int packedLight,
+            int packedOverlay) {
         if (te.getLevel() == null || !te.hasAnyFacade()) {
             return;
         }
@@ -57,11 +55,11 @@ public class TileEntityCableRenderer implements BlockEntityRenderer<BlockEntityM
     }
 
     private void renderFacadePlate(Direction side,
-                                   BlockState facadeState,
-                                   PoseStack poseStack,
-                                   MultiBufferSource bufferSource,
-                                   int packedLight,
-                                   int packedOverlay) {
+            BlockState facadeState,
+            PoseStack poseStack,
+            MultiBufferSource bufferSource,
+            int packedLight,
+            int packedOverlay) {
         poseStack.pushPose();
         this.applyPlateTransform(poseStack, side);
 

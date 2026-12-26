@@ -13,10 +13,8 @@ public class ItemResearchLens<T extends Enum<T> & ISubEnum> extends ItemMain<T> 
         super(new Item.Properties().tab(IUCore.SpaceTab), element);
     }
 
-
     public static EnumTypeUpgrade getType(int meta) {
         return EnumTypeUpgrade.getFromID(meta);
-
     }
 
     public enum Types implements ISubEnum {
@@ -54,5 +52,4 @@ public class ItemResearchLens<T extends Enum<T> & ISubEnum> extends ItemMain<T> 
             return this.ID;
         }
     }
-
 }

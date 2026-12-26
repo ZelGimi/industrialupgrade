@@ -1,6 +1,5 @@
 package com.denfop.items.bee;
 
-
 import com.denfop.api.bee.Bee;
 import com.denfop.api.bee.genetics.EnumGenetic;
 import com.denfop.api.bee.genetics.Genome;
@@ -23,7 +22,6 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 import javax.annotation.Nonnull;
 
 public class ItemStackBeeAnalyzer extends ItemStackInventory {
-
     public final int inventorySize;
     public final ItemStack itemStack1;
     public Genome genome;
@@ -47,7 +45,6 @@ public class ItemStackBeeAnalyzer extends ItemStackInventory {
     public LevelPollution soilPollution = LevelPollution.LOW;
     public EnumLevelRadiation radiationPollution = EnumLevelRadiation.LOW;
 
-
     public ItemStackBeeAnalyzer(Player player, ItemStack stack, int inventorySize) {
         super(player, stack, inventorySize);
         this.inventorySize = inventorySize;
@@ -55,7 +52,6 @@ public class ItemStackBeeAnalyzer extends ItemStackInventory {
     }
 
     public boolean isItemValidForSlot(int i, ItemStack itemstack) {
-
         return itemstack.getItem() instanceof ItemJarBees;
     }
 
@@ -99,14 +95,12 @@ public class ItemStackBeeAnalyzer extends ItemStackInventory {
             this.mortalityGenome = genome.getLevelGenome(EnumGenetic.MORTALITY_RATE, Double.class);
         }
 
-
         if (genome.hasGenome(EnumGenetic.SUN)) {
             this.sunGenome = genome.getLevelGenome(EnumGenetic.SUN, Boolean.class);
         }
         if (genome.hasGenome(EnumGenetic.NIGHT)) {
             this.nightGenome = genome.getLevelGenome(EnumGenetic.NIGHT, Boolean.class);
         }
-
 
         if (genome.hasGenome(EnumGenetic.AIR)) {
             this.airPollution = genome.getLevelGenome(EnumGenetic.AIR, LevelPollution.class);
@@ -125,7 +119,6 @@ public class ItemStackBeeAnalyzer extends ItemStackInventory {
             this.genomeAdaptive = genome.getLevelGenome(EnumGenetic.GENOME_ADAPTIVE, Integer.class);
         }
     }
-
 
     public void reset() {
         this.weatherGenome = 0;
@@ -158,7 +151,7 @@ public class ItemStackBeeAnalyzer extends ItemStackInventory {
         for (int i = 0; i < this.inventory.length; ++i) {
             if (!ModUtils.isEmpty(this.inventory[i])) {
                 CompoundTag nbt = new CompoundTag();
-                nbt.putByte("Slot", (byte) i);
+                nbt.putByte("Slot",(byte) i);
                 this.inventory[i].save(nbt);
                 contentList.add(nbt);
             }
@@ -177,12 +170,9 @@ public class ItemStackBeeAnalyzer extends ItemStackInventory {
         return new ScreenBeeAnalyzer((ContainerMenuBeeAnalyzer) isAdmin, itemStack1);
     }
 
-
     @Override
     public void addInventorySlot(final Inventory var1) {
-
     }
-
 
     public ItemStack get(int index) {
         return this.inventory[index];
@@ -193,7 +183,6 @@ public class ItemStackBeeAnalyzer extends ItemStackInventory {
             throw new IllegalArgumentException("invalid array size");
         } else {
             System.arraycopy(backup, 0, this.inventory, 0, this.inventory.length);
-
         }
     }
 
@@ -205,6 +194,4 @@ public class ItemStackBeeAnalyzer extends ItemStackInventory {
     public boolean hasCustomName() {
         return false;
     }
-
-
 }

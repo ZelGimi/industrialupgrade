@@ -1,0 +1,32 @@
+{
+  "type": "industrialupgrade:solid_electrolyzer",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "minecraft:clay",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "minecraft:clay",
+      "toFluidRecipe": true
+    }
+  ],
+  "isFluidRecipe": true,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:smalldust/aluminium",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "fluid",
+      "amount": 10,
+      "id": "industrialupgrade:iufluidcarbondioxide",
+      "toFluidRecipe": true
+    }
+  ]
+}

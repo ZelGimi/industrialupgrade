@@ -5,9 +5,7 @@ import com.denfop.render.streak.PlayerStreakInfo;
 import net.minecraft.world.entity.player.Player;
 
 public class PacketColorPicker implements IPacket {
-
     public PacketColorPicker() {
-
     }
 
     public PacketColorPicker(PlayerStreakInfo playerStreakInfo, String nick) {
@@ -37,5 +35,4 @@ public class PacketColorPicker implements IPacket {
     public EnumTypePacket getPacketType() {
         return EnumTypePacket.CLIENT;
     }
-
 }

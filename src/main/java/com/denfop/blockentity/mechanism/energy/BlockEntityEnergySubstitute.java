@@ -47,7 +47,6 @@ import java.util.*;
 
 public class BlockEntityEnergySubstitute extends BlockEntityInventory implements
         IUpdatableTileEvent, EnergyController {
-
     public final InventorySubstitute slot;
     public Set<EnergyConductor> conductorList = new HashSet<>();
     public boolean work = false;
@@ -61,7 +60,6 @@ public class BlockEntityEnergySubstitute extends BlockEntityInventory implements
     int hashCodeSource;
     private ChunkPos chunkPos;
     private long id;
-
 
     public BlockEntityEnergySubstitute(BlockPos pos, BlockState state) {
         super(BlockBaseMachine3Entity.substitute, pos, state);
@@ -124,7 +122,6 @@ public class BlockEntityEnergySubstitute extends BlockEntityInventory implements
         return IUItem.basemachine2.getBlock(getTeBlock());
     }
 
-
     public void addInformation(ItemStack stack, List<String> tooltip) {
         tooltip.add(Localization.translate("iu.controller_cables.info"));
         tooltip.add(Localization.translate("iu.controller_cables.info1"));
@@ -145,11 +142,10 @@ public class BlockEntityEnergySubstitute extends BlockEntityInventory implements
             this.energyConductorMap.clear();
             validReceivers.clear();
             MinecraftForge.EVENT_BUS.post(new EventLoadController(this, level));
-            fakePlayer = new FakePlayerSpawner(this.getWorld());
+            fakePlayer = FakePlayerSpawner.playerSpawner == null ? new FakePlayerSpawner(getWorld()) : FakePlayerSpawner
+                    .playerSpawner;
             this.slot.setChanged();
-
         }
-
     }
 
     @Override
@@ -160,7 +156,6 @@ public class BlockEntityEnergySubstitute extends BlockEntityInventory implements
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     @Override
@@ -173,7 +168,6 @@ public class BlockEntityEnergySubstitute extends BlockEntityInventory implements
         }
         return packet;
     }
-
 
     @Override
     public void onUnloaded() {
@@ -190,11 +184,10 @@ public class BlockEntityEnergySubstitute extends BlockEntityInventory implements
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
-
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenEnergySubstitute((ContainerMenuSubstitute) menu);
     }
-
 
     @Override
     public CompoundTag writeToNBT(final CompoundTag nbt) {
@@ -206,7 +199,6 @@ public class BlockEntityEnergySubstitute extends BlockEntityInventory implements
     public void readFromNBT(final CompoundTag nbtTagCompound) {
         super.readFromNBT(nbtTagCompound);
         this.work = nbtTagCompound.getBoolean("work");
-
     }
 
     public void discover() {
@@ -230,8 +222,6 @@ public class BlockEntityEnergySubstitute extends BlockEntityInventory implements
                     tileEntitiesToCheck.add(validReceiver.tileEntity);
                 }
             }
-
-
         }
         conductorList.addAll(reachedTileEntities);
         size = conductorList.size();
@@ -245,10 +235,9 @@ public class BlockEntityEnergySubstitute extends BlockEntityInventory implements
                 List<ItemStack> itemStackList = new ArrayList<>();
                 for (EnergyConductor conductor : this.conductorList) {
                     if (conductor.getConductorBreakdownEnergy() - 1 < this.main_cableItem.getProvider()) {
-
                         for (ItemStack stack : this.slot) {
-
-                            if (stack.is(main_cableItem.getStack().getItem()) && main_cableItem.getStack().getItem() instanceof ItemBlockTileEntity<?> && (ModUtils.nbt(main_cableItem.getStack()).equals(
+                            if (stack.is(main_cableItem.getStack().getItem()) && main_cableItem.getStack().getItem() instanceof ItemBlockTileEntity<
+                                    ?> && (ModUtils.nbt(main_cableItem.getStack()).equals(
                                     ModUtils.nbt(stack)))) {
                                 BlockEntityBase tile = (BlockEntityBase) EnergyNetGlobal.instance.getBlockPosFromEnergyTile(
                                         conductor, level);
@@ -263,7 +252,8 @@ public class BlockEntityEnergySubstitute extends BlockEntityInventory implements
                                 tile.onUnloaded();
                                 conductor.removeConductor();
                                 BlockPos pos = tile.getPos();
-                                ItemBlockTileEntity<?> itemBlockTileEntity = (ItemBlockTileEntity<?>) main_cableItem.getStack().getItem();
+                                ItemBlockTileEntity<?> itemBlockTileEntity = (ItemBlockTileEntity<?>) main_cableItem.getStack()
+                                        .getItem();
                                 if (itemBlockTileEntity.placeTeBlock(main_cableItem.getStack(),
                                         fakePlayer,
                                         this.getWorld(),
@@ -285,7 +275,6 @@ public class BlockEntityEnergySubstitute extends BlockEntityInventory implements
                             }
                         }
                     }
-
                 }
                 for (ItemStack stack : itemStackList) {
                     this.slot.add(stack);
@@ -310,8 +299,6 @@ public class BlockEntityEnergySubstitute extends BlockEntityInventory implements
             this.slot.setChanged();
         } else if (i == 1) {
             this.work = true;
-
-
         }
     }
 
@@ -324,7 +311,6 @@ public class BlockEntityEnergySubstitute extends BlockEntityInventory implements
     public void work() {
         if (this.getWork()) {
             discover();
-
         }
     }
 
@@ -334,12 +320,10 @@ public class BlockEntityEnergySubstitute extends BlockEntityInventory implements
         this.size = 0;
     }
 
-
     public void setMaxValue(int max_value, double provider, final CableItem cableItem) {
         if (provider > max_value) {
             this.max_value = (int) provider;
             this.main_cableItem = cableItem;
         }
     }
-
 }

@@ -40,7 +40,6 @@ import javax.annotation.Nonnull;
 import java.util.List;
 
 public class ItemAdvJetpack extends ItemArmorEnergy implements EnergyItem, ISpecialArmor, IProperties, UpgradeItem {
-
     private final String armorName;
     private final double maxStorage;
     private final double TransferLimit;
@@ -104,6 +103,11 @@ public class ItemAdvJetpack extends ItemArmorEnergy implements EnergyItem, ISpec
     @Override
     public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag flag) {
         super.appendHoverText(stack, level, tooltip, flag);
+        tooltip.add(Component.translatable("iu.jetpack.thrust"));
+        tooltip.add(Component.translatable("iu.jetpack.hover", KeyboardClient.verticalmode.getKey().getDisplayName()));
+        tooltip.add(Component.translatable(ModUtils.nbt(stack).getBoolean("hoverMode")
+                ? "iu.jetpack.hover.on" : "iu.jetpack.hover.off"));
+        tooltip.add(Component.translatable("iu.jetpack.energy"));
 
         CompoundTag nbtData = ModUtils.nbt(stack);
         if (UpgradeSystem.system.hasModules(EnumInfoUpgradeModules.FLY, stack)) {
@@ -115,7 +119,8 @@ public class ItemAdvJetpack extends ItemArmorEnergy implements EnergyItem, ISpec
             }
 
             if (KeyboardIU.isKeyDown(InputConstants.KEY_LSHIFT)) {
-                tooltip.add(Component.literal(Localization.translate("iu.changemode_fly") + com.denfop.utils.ModUtils.cleanComponentString(KeyboardClient.flymode.getKey().getDisplayName().getString())));
+                tooltip.add(Component.literal(Localization.translate("iu.changemode_fly") + KeyboardClient.flymode.getKey()
+                        .getDisplayName().getString()));
             }
         }
     }
@@ -140,7 +145,8 @@ public class ItemAdvJetpack extends ItemArmorEnergy implements EnergyItem, ISpec
         CompoundTag nbtData = ModUtils.nbt(stack);
 
         if (!nbtData.getString("mode").isEmpty()) {
-            return Constants.TEXTURES + ":textures/armor/" + this.armorName + "_" + nbtData.getString("mode") + "_" + suffix + ".png";
+            return Constants.TEXTURES + ":textures/armor/" + this.armorName + "_" + nbtData.getString("mode")
+                    + "_" + suffix + ".png";
         }
 
         return Constants.TEXTURES + ":textures/armor/" + this.armorName + "_" + suffix + ".png";
@@ -164,7 +170,7 @@ public class ItemAdvJetpack extends ItemArmorEnergy implements EnergyItem, ISpec
             float dropPercentage = 0.05F;
 
             if (this.getCharge(jetpack) / this.getMaxEnergy(jetpack) <= (double) dropPercentage) {
-                power = (float) ((double) power * (this.getCharge(jetpack) / (this.getMaxEnergy(jetpack) * (double) dropPercentage)));
+                power = (float)((double) power * (this.getCharge(jetpack) / (this.getMaxEnergy(jetpack) * (double) dropPercentage)));
             }
 
             if (IUCore.keyboard.isForwardKeyDown(player)) {
@@ -184,19 +190,19 @@ public class ItemAdvJetpack extends ItemArmorEnergy implements EnergyItem, ISpec
             }
 
             int worldHeight = player.getLevel().getHeight();
-            int maxFlightHeight = electric ? (int) ((float) worldHeight / 1.28F) : worldHeight;
+            int maxFlightHeight = electric ? (int)((float) worldHeight / 1.28F) : worldHeight;
             double y = player.getY();
-            if (y > (double) (maxFlightHeight - 25)) {
+            if (y > (double)(maxFlightHeight - 25)) {
                 if (y > (double) maxFlightHeight) {
                     y = maxFlightHeight;
                 }
 
-                power = (float) ((double) power * (((double) maxFlightHeight - y) / 25.0D));
+                power = (float)((double) power * (((double) maxFlightHeight - y) / 25.0D));
             }
 
             Vec3 affectedMotion = player.getDeltaMovement();
             double prevmotion = affectedMotion.y;
-            double moveY = Math.min(affectedMotion.y + (double) (power * 0.2F), 0.6000000238418579D);
+            double moveY = Math.min(affectedMotion.y + (double)(power * 0.2F), 0.6000000238418579D);
             player.setDeltaMovement(affectedMotion.x, moveY, affectedMotion.z);
 
             if (hoverMode) {
@@ -268,7 +274,7 @@ public class ItemAdvJetpack extends ItemArmorEnergy implements EnergyItem, ISpec
                 1.0D
         );
 
-        DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () ->
+        DistExecutor.unsafeRunWhenOn(Dist.CLIENT,() -> () ->
                 JetpackVisualClient.tick(
                         player,
                         thrustActive,
@@ -340,7 +346,6 @@ public class ItemAdvJetpack extends ItemArmorEnergy implements EnergyItem, ISpec
         boolean jetpack;
         if (nbtData.getBoolean("jetpack")) {
             player.fallDistance = 0.0F;
-
 
             nbtData.putBoolean("jump", false);
             nbtData.putBoolean("canFly", false);

@@ -36,7 +36,6 @@ import java.util.Arrays;
 import java.util.List;
 
 public class WireInsulatorCategory extends ScreenMain implements IRecipeCategory<WireInsulatorHandler> {
-
     private final IDrawableStatic bg;
     private final ContainerMenuEnchanterBooks container1;
     private final ScreenWidget progress_bar;
@@ -47,7 +46,8 @@ public class WireInsulatorCategory extends ScreenMain implements IRecipeCategory
     public WireInsulatorCategory(
             IGuiHelper guiHelper, JeiInform jeiInform
     ) {
-        super(((BlockEntityEnchanterBooks) BlockBaseMachine3Entity.enchanter_books.getDummyTe()).getGuiContainer(Minecraft.getInstance().player));
+        super(((BlockEntityEnchanterBooks) BlockBaseMachine3Entity.enchanter_books.getDummyTe()).getGuiContainer(Minecraft
+                .getInstance().player));
 
         bg = guiHelper.createDrawable(new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine" +
                         ".png"), 3, 3, 140,
@@ -78,7 +78,6 @@ public class WireInsulatorCategory extends ScreenMain implements IRecipeCategory
         return Localization.translate(JEICompat.getBlockStack(BlockBaseMachine3Entity.electric_wire_insulator).getDescriptionId());
     }
 
-
     @Nonnull
     @Override
     public IDrawable getBackground() {
@@ -86,7 +85,8 @@ public class WireInsulatorCategory extends ScreenMain implements IRecipeCategory
     }
 
     @Override
-    public void draw(WireInsulatorHandler recipe, IRecipeSlotsView recipeSlotsView, PoseStack stack, double mouseX, double mouseY) {
+    public void draw(WireInsulatorHandler recipe, IRecipeSlotsView recipeSlotsView, PoseStack stack, double mouseX,
+            double mouseY) {
         progress++;
         if (this.energy < 100) {
             energy++;
@@ -107,20 +107,15 @@ public class WireInsulatorCategory extends ScreenMain implements IRecipeCategory
         final List<ItemStack> inputs = Arrays.asList(recipe.getInput(), recipe.getInput1());
         int i = 0;
         for (; i < inputs.size(); i++) {
-            builder.addSlot(RecipeIngredientRole.INPUT, slots1.get(i).getJeiX(), slots1.get(i).getJeiY()).addItemStacks(JeiIngredientHelper.getInputVariants(recipe, i, inputs.get(i)));
-
-
+            builder.addSlot(RecipeIngredientRole.INPUT, slots1.get(i).getJeiX(), slots1.get(i).getJeiY()).addItemStacks(JeiIngredientHelper
+                    .getInputVariants(recipe, i, inputs.get(i)));
         }
 
         final SlotInvSlot outputSlot = container1.findClassSlot(InventoryOutput.class);
         builder.addSlot(RecipeIngredientRole.OUTPUT, outputSlot.getJeiX(), outputSlot.getJeiY()).addItemStack(recipe.output);
-
     }
-
 
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guialloysmelter.png");
     }
-
-
 }

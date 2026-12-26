@@ -1,0 +1,26 @@
+{
+  "type": "industrialupgrade:water_rotor_upgrade",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:water_rotor/water_rotor_bronze",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:water_rotors_upgrade/water_rotorupgrade15",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:water_rotor/water_rotor_bronze",
+      "toFluidRecipe": false
+    }
+  ]
+}

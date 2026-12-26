@@ -9,7 +9,6 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.resources.ResourceLocation;
 
 public class ScreenHeatSocket<T extends ContainerMenuHeatSocket> extends ScreenMain<ContainerMenuHeatSocket> {
-
     public ScreenHeatSocket(ContainerMenuHeatSocket guiContainer) {
         super(guiContainer);
         this.componentList.clear();
@@ -20,9 +19,9 @@ public class ScreenHeatSocket<T extends ContainerMenuHeatSocket> extends ScreenM
         this.imageHeight = 211;
     }
 
-
     @Override
-    protected void drawBackgroundAndTitle(PoseStack poseStack, final float partialTicks, final int mouseX, final int mouseY) {
+    protected void drawBackgroundAndTitle(PoseStack poseStack, final float partialTicks, final int mouseX,
+            final int mouseY) {
         this.bindTexture();
         this.drawTexturedModalRect(poseStack, this.guiLeft, this.guiTop, 0, 0, this.imageWidth, this.imageHeight);
     }
@@ -31,5 +30,4 @@ public class ScreenHeatSocket<T extends ContainerMenuHeatSocket> extends ScreenM
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guiheat4.png");
     }
-
 }

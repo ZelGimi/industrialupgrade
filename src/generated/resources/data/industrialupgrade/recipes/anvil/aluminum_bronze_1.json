@@ -1,0 +1,20 @@
+{
+  "type": "industrialupgrade:anvil",
+  "inputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "forge:plates/aluminumbronze",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 2,
+      "id": "industrialupgrade:alloycasing/aluminum_bronze",
+      "toFluidRecipe": false
+    }
+  ]
+}

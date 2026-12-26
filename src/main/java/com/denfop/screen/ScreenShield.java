@@ -11,7 +11,6 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.resources.ResourceLocation;
 
 public class ScreenShield<T extends ContainerMenuShield> extends ScreenMain<ContainerMenuShield> {
-
     public ScreenShield(ContainerMenuShield guiContainer) {
         super(guiContainer);
         this.componentList.add(new ScreenWidget(this, 30, 50, EnumTypeComponent.ACCEPT,
@@ -37,15 +36,16 @@ public class ScreenShield<T extends ContainerMenuShield> extends ScreenMain<Cont
         ));
     }
 
-
     @Override
     protected void drawForegroundLayer(PoseStack poseStack, final int par1, final int par2) {
         super.drawForegroundLayer(poseStack, par1, par2);
-        this.font.draw(poseStack, Localization.translate("iu.shield" + (container.base.visibleShield ? ".visible" :
+        this.font.draw(poseStack, Localization.translate("iu.shield" + (container.base.visibleShield ? ".visible"
+                :
                         ".invisible")),
                 10, 42, 0
         );
-        this.font.draw(poseStack, Localization.translate("iu.laser" + (container.base.visibleLaser ? ".visible" :
+        this.font.draw(poseStack, Localization.translate("iu.laser" + (container.base.visibleLaser ? ".visible"
+                :
                         ".invisible")),
                 93, 42, 0
         );
@@ -55,6 +55,4 @@ public class ScreenShield<T extends ContainerMenuShield> extends ScreenMain<Cont
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine.png");
     }
-
-
 }

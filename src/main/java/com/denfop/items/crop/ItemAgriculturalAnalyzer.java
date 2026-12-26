@@ -38,7 +38,8 @@ public class ItemAgriculturalAnalyzer extends Item implements IItemStackInventor
     }
 
     @Override
-    public void appendHoverText(ItemStack pStack, @Nullable Level pLevel, List<Component> pTooltipComponents, TooltipFlag pIsAdvanced) {
+    public void appendHoverText(ItemStack pStack, @Nullable Level pLevel, List<Component> pTooltipComponents,
+            TooltipFlag pIsAdvanced) {
         super.appendHoverText(pStack, pLevel, pTooltipComponents, pIsAdvanced);
         pTooltipComponents.add(Component.literal(Localization.translate("iu.crop_analyzer.info")));
     }
@@ -98,10 +99,7 @@ public class ItemAgriculturalAnalyzer extends Item implements IItemStackInventor
                 }
             }
         }
-
-
     }
-
 
     @Override
     public boolean onDroppedByPlayer(@Nonnull ItemStack stack, @Nonnull Player player) {
@@ -128,16 +126,14 @@ public class ItemAgriculturalAnalyzer extends Item implements IItemStackInventor
             growingBuffer.writeByte(1);
 
             growingBuffer.flip();
-            NetworkHooks.openScreen((ServerPlayer) player, getInventory(player, player.getItemInHand(hand)), buf -> buf.writeBytes(growingBuffer));
+            NetworkHooks.openScreen((ServerPlayer) player, getInventory(player, player.getItemInHand(hand)),
+                    buf -> buf.writeBytes(growingBuffer));
         }
 
         return InteractionResultHolder.success(player.getItemInHand(hand));
-
     }
 
     public boolean canInsert(Player player, ItemStack stack, ItemStack stack1) {
-
         return true;
     }
-
 }

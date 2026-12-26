@@ -1,0 +1,38 @@
+{
+  "type": "industrialupgrade:genadditionstone",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:itemcell/itemcell",
+      "nbt": {
+        "Fluid": {
+          "Amount": 1000,
+          "FluidName": "minecraft:water"
+        }
+      },
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:itemcell/itemcell",
+      "nbt": {
+        "Fluid": {
+          "Amount": 1000,
+          "FluidName": "minecraft:lava"
+        }
+      },
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "minecraft:granite",
+      "toFluidRecipe": false
+    }
+  ]
+}

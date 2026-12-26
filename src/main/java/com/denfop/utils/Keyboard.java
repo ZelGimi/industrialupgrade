@@ -14,12 +14,9 @@ public class Keyboard {
     public static final int KEY_LALT = InputConstants.KEY_LALT;
 
     public static boolean isKeyDown(int keyMapping) {
-
         if (FMLEnvironment.dist.isDedicatedServer()) {
-
             return true;
         } else {
-
             return clientIsKeyDown(keyMapping);
         }
     }

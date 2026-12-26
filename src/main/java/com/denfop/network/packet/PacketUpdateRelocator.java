@@ -13,7 +13,6 @@ import java.util.*;
 
 public class PacketUpdateRelocator implements IPacket {
     public PacketUpdateRelocator() {
-
     }
 
     public PacketUpdateRelocator(Player player) {
@@ -22,7 +21,8 @@ public class PacketUpdateRelocator implements IPacket {
             Map<ResourceKey<Level>, Map<UUID, List<Point>>> map = RelocatorNetwork.instance.getWorldDataPoints();
             Map<ResourceKey<Level>, List<Point>> playerData = new HashMap<>();
 
-            for (Map.Entry<ResourceKey<Level>, Map<UUID, List<Point>>> entry : RelocatorNetwork.instance.getWorldDataPoints().entrySet()) {
+            for (Map.Entry<ResourceKey<Level>, Map<UUID, List<Point>>> entry : RelocatorNetwork.instance.getWorldDataPoints()
+                    .entrySet()) {
                 List<Point> points = entry.getValue().get(serverPlayer.getUUID());
                 if (points != null) {
                     playerData.put(entry.getKey(), points);
@@ -63,7 +63,6 @@ public class PacketUpdateRelocator implements IPacket {
             }
             RelocatorNetwork.instance.addPoints(entityPlayer, levelKey, points);
         }
-
     }
 
     @Override

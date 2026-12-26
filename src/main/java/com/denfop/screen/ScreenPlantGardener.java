@@ -8,7 +8,6 @@ import com.denfop.containermenu.ContainerMenuPlantGardener;
 import net.minecraft.resources.ResourceLocation;
 
 public class ScreenPlantGardener<T extends ContainerMenuPlantGardener> extends ScreenMain<ContainerMenuPlantGardener> {
-
     public ScreenPlantGardener(ContainerMenuPlantGardener guiContainer) {
         super(guiContainer);
         this.addComponent(new ScreenWidget(this, 98, 65, EnumTypeComponent.ENERGY_WEIGHT,
@@ -20,5 +19,4 @@ public class ScreenPlantGardener<T extends ContainerMenuPlantGardener> extends S
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine.png");
     }
-
 }

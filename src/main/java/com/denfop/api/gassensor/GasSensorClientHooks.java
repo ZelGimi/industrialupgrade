@@ -1,12 +1,10 @@
 package com.denfop.api.gassensor;
 
-
 import com.denfop.screen.GasSensorScreen;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.item.ItemStack;
 
 public final class GasSensorClientHooks {
-
     private GasSensorClientHooks() {
     }
 

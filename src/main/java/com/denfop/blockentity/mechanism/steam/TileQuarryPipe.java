@@ -9,7 +9,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class TileQuarryPipe extends BlockEntityBase {
-
     public TileQuarryPipe(BlockPos p_155229_, BlockState p_155230_) {
         super(BlockBaseMachine3Entity.quarry_pipe, p_155229_, p_155230_);
     }
@@ -23,6 +22,4 @@ public class TileQuarryPipe extends BlockEntityBase {
     public BlockTileEntity getBlock() {
         return IUItem.basemachine2.getBlock(getTeBlock());
     }
-
-
 }

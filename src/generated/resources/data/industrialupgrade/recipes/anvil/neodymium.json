@@ -1,0 +1,20 @@
+{
+  "type": "industrialupgrade:anvil",
+  "inputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "forge:ingots/neodymium",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:itemplates/neodymium",
+      "toFluidRecipe": false
+    }
+  ]
+}

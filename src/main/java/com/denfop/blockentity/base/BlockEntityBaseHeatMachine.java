@@ -31,8 +31,6 @@ import org.apache.commons.lang3.mutable.MutableObject;
 import java.io.IOException;
 
 public class BlockEntityBaseHeatMachine extends BlockEntityElectricMachine implements IUpdatableTileEvent {
-
-
     public final boolean hasFluid;
     public final HeatComponent heat;
     public short maxtemperature;
@@ -73,7 +71,6 @@ public class BlockEntityBaseHeatMachine extends BlockEntityElectricMachine imple
         this.heat = this.addComponent(HeatComponent
                 .asBasicSource(this, 1000));
         this.auto = false;
-
     }
 
     @Override
@@ -86,7 +83,6 @@ public class BlockEntityBaseHeatMachine extends BlockEntityElectricMachine imple
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     @Override
@@ -111,15 +107,14 @@ public class BlockEntityBaseHeatMachine extends BlockEntityElectricMachine imple
     @Override
     public void updateTileServer(final Player entityPlayer, final double i) {
         if (i == 0) {
-            this.maxtemperature = (short) (this.maxtemperature + 1000);
+            this.maxtemperature = (short)(this.maxtemperature + 1000);
             if (this.maxtemperature > 10000) {
                 this.maxtemperature = 10000;
             }
             this.heat.setCapacity(this.maxtemperature);
-
         }
         if (i == 1) {
-            this.maxtemperature = (short) (this.maxtemperature - 1000);
+            this.maxtemperature = (short)(this.maxtemperature - 1000);
             if (this.maxtemperature < 1000) {
                 this.maxtemperature = 1000;
             }
@@ -129,7 +124,6 @@ public class BlockEntityBaseHeatMachine extends BlockEntityElectricMachine imple
             this.work = !this.work;
         }
     }
-
 
     public void readFromNBT(CompoundTag nbttagcompound) {
         super.readFromNBT(nbttagcompound);
@@ -152,7 +146,6 @@ public class BlockEntityBaseHeatMachine extends BlockEntityElectricMachine imple
         nbttagcompound.putBoolean("auto", this.auto);
         nbttagcompound.putBoolean("work", this.work);
         return nbttagcompound;
-
     }
 
     public boolean process() {
@@ -201,7 +194,6 @@ public class BlockEntityBaseHeatMachine extends BlockEntityElectricMachine imple
                     this.outputSlot.add(output.getValue());
                 }
             }
-
         }
         boolean active = process();
         if (active != this.getActive()) {
@@ -214,11 +206,9 @@ public class BlockEntityBaseHeatMachine extends BlockEntityElectricMachine imple
         }
     }
 
-
     public FluidTank getFluidTank() {
         return this.fluidTank;
     }
-
 
     @Override
     public ContainerMenuHeatMachine getGuiContainer(final Player entityPlayer) {
@@ -227,15 +217,13 @@ public class BlockEntityBaseHeatMachine extends BlockEntityElectricMachine imple
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
-
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenHeatMachine((ContainerMenuHeatMachine) menu);
     }
-
 
     @Override
     public SoundEvent getSound() {
         return null;
     }
-
 }

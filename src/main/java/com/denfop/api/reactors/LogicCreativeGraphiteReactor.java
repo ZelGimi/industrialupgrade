@@ -4,7 +4,6 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class LogicCreativeGraphiteReactor extends LogicCreativeReactor {
-
     public double temp_heat = 0;
     public int[] coolant = new int[]{2, 3, 4, 4};
     Map<Integer, Double> mapGraphiteConsume;
@@ -31,7 +30,6 @@ public class LogicCreativeGraphiteReactor extends LogicCreativeReactor {
     @Override
     public void onTick() {
         if (this.rodsList.isEmpty()) {
-
             if (this.temp_heat >= 1) {
                 temp_heat -= rand.nextInt((int) this.temp_heat);
             }
@@ -50,16 +48,15 @@ public class LogicCreativeGraphiteReactor extends LogicCreativeReactor {
                 }
                 double col = this.mapGraphiteConsume.get(i);
                 if (temp_heat > getMaxHeat()) {
-                    temp_heat -= rand.nextInt((int) (temp_heat - getMaxHeat()));
+                    temp_heat -= rand.nextInt((int)(temp_heat - getMaxHeat()));
                     if (temp_heat < 0) {
                         temp_heat = 0;
                     }
                 }
-                temp_heat -= rand.nextInt((int) (10 * col));
+                temp_heat -= rand.nextInt((int)(10 * col));
                 if (temp_heat < 0) {
                     temp_heat = 0;
                 }
-
             }
             if (temp_heat < 0) {
                 temp_heat = 0;
@@ -86,5 +83,4 @@ public class LogicCreativeGraphiteReactor extends LogicCreativeReactor {
     public void setTemp_heat(final double temp_heat) {
         this.temp_heat = temp_heat;
     }
-
 }

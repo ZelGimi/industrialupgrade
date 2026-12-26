@@ -33,7 +33,6 @@ import javax.annotation.Nonnull;
 import java.util.List;
 
 public class SolidElectrolyzerCategory extends ScreenMain implements IRecipeCategory<SolidElectrolyzerHandler> {
-
     private final IDrawableStatic bg;
     private final ContainerMenuFluidIntegrator container1;
     private final ScreenWidget slots1;
@@ -44,7 +43,8 @@ public class SolidElectrolyzerCategory extends ScreenMain implements IRecipeCate
     public SolidElectrolyzerCategory(
             IGuiHelper guiHelper, JeiInform jeiInform
     ) {
-        super(((BlockEntityFluidIntegrator) BlockBaseMachine3Entity.fluid_integrator.getDummyTe()).getGuiContainer(Minecraft.getInstance().player));
+        super(((BlockEntityFluidIntegrator) BlockBaseMachine3Entity.fluid_integrator.getDummyTe()).getGuiContainer(Minecraft
+                .getInstance().player));
 
         bg = guiHelper.createDrawable(new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine" +
                         ".png"), 3, 3, 140,
@@ -62,7 +62,7 @@ public class SolidElectrolyzerCategory extends ScreenMain implements IRecipeCate
 
         this.container1 = (ContainerMenuFluidIntegrator) this.getContainer();
         progress_bar = new ScreenWidget(this, 70, 35, EnumTypeComponent.PROCESS,
-                new WidgetDefault<>(new ComponentProgress(this.container1.base, 1, (short) 100))
+                new WidgetDefault<>(new ComponentProgress(this.container1.base, 1,(short) 100))
         );
         this.componentList.add(progress_bar);
         this.addWidget(TankWidget.createNormal(this, 46 + 71, 17, container1.base.fluidTank2));
@@ -79,7 +79,6 @@ public class SolidElectrolyzerCategory extends ScreenMain implements IRecipeCate
         return Localization.translate((JEICompat.getBlockStack(BlockBaseMachine3Entity.solid_state_electrolyzer)).getDescriptionId());
     }
 
-
     @Nonnull
     @Override
     public IDrawable getBackground() {
@@ -87,7 +86,8 @@ public class SolidElectrolyzerCategory extends ScreenMain implements IRecipeCate
     }
 
     @Override
-    public void draw(SolidElectrolyzerHandler recipe, IRecipeSlotsView recipeSlotsView, PoseStack stack, double mouseX, double mouseY) {
+    public void draw(SolidElectrolyzerHandler recipe, IRecipeSlotsView recipeSlotsView, PoseStack stack, double mouseX,
+            double mouseY) {
         progress++;
         double xScale = progress / 100D;
         if (xScale >= 1) {
@@ -104,15 +104,14 @@ public class SolidElectrolyzerCategory extends ScreenMain implements IRecipeCate
 
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, SolidElectrolyzerHandler recipe, IFocusGroup focuses) {
-        builder.addSlot(RecipeIngredientRole.OUTPUT, 50 + 71, 21).setFluidRenderer(10000, true, 12, 47).addFluidStack(recipe.getOutputFluid().getFluid(), recipe.getOutputFluid().getAmount());
-        builder.addSlot(RecipeIngredientRole.INPUT, 60 - 20, 44).addItemStacks(JeiIngredientHelper.getInputVariants(recipe, 0, recipe.getInput()));
+        builder.addSlot(RecipeIngredientRole.OUTPUT, 50 + 71, 21).setFluidRenderer(10000, true, 12, 47).addFluidStack(recipe
+                .getOutputFluid().getFluid(), recipe.getOutputFluid().getAmount());
+        builder.addSlot(RecipeIngredientRole.INPUT, 60 - 20, 44).addItemStacks(JeiIngredientHelper.getInputVariants(recipe,
+                0, recipe.getInput()));
         builder.addSlot(RecipeIngredientRole.INPUT, 115 - 25, 44).addItemStack(recipe.getOutput());
     }
-
 
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine.png");
     }
-
-
 }

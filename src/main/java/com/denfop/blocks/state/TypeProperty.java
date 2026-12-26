@@ -12,8 +12,6 @@ import java.util.List;
 import java.util.concurrent.ConcurrentHashMap;
 
 public class TypeProperty extends Property<State> {
-
-
     public final String resourceLocationName;
     private final ConcurrentHashMap<MultiBlockEntity, StatesBlocks> mapStates;
     public List<State> allowedValues;
@@ -48,7 +46,6 @@ public class TypeProperty extends Property<State> {
         return getState(teBlock, "");
     }
 
-
     public State getState(MultiBlockEntity teBlock, String active) {
         StatesBlocks state = mapStates.get(teBlock);
         return state == null ? null : state.getState(active);
@@ -58,14 +55,15 @@ public class TypeProperty extends Property<State> {
         return "type";
     }
 
-    public @NotNull Collection<State> getPossibleValues() {
+    public @NotNull
+    Collection<State> getPossibleValues() {
         return this.allowedValues;
     }
 
-    public @NotNull Class<State> getValueClass() {
+    public @NotNull
+    Class<State> getValueClass() {
         return State.class;
     }
-
 
     public java.util.Optional<State> getValue(String value) {
         for (State block : allowedValues) {
@@ -80,16 +78,13 @@ public class TypeProperty extends Property<State> {
         return !value.state.isEmpty() ? value.teBlock.getName() + "_" + value.state : value.teBlock.getName();
     }
 
-
     public String toString() {
         return "TypeProperty{For " + this.resourceLocationName + '}';
     }
 
     public static class StatesBlocks {
-
         public final boolean hasActive;
         public List<State> statesBlocks = new ArrayList<>();
-
 
         public StatesBlocks(MultiBlockEntity block, String state, String[] multiModels) {
             statesBlocks.add(new State(block, ""));
@@ -105,7 +100,6 @@ public class TypeProperty extends Property<State> {
                 }
             }
         }
-
 
         public MultiBlockEntity getBlock() {
             return this.statesBlocks.get(0).teBlock;
@@ -124,7 +118,6 @@ public class TypeProperty extends Property<State> {
             return this.hasActive;
         }
 
-
         public boolean hasItem() {
             return this.getBlock().hasItem();
         }
@@ -132,7 +125,5 @@ public class TypeProperty extends Property<State> {
         public String getName() {
             return this.getBlock().getName();
         }
-
     }
-
 }

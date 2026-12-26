@@ -5,7 +5,6 @@ import com.denfop.containermenu.slot.SlotInvSlot;
 import net.minecraft.world.entity.player.Player;
 
 public class ContainerMenuWaterRotorAssembler extends ContainerMenuFullInv<BlockEntityWaterRotorAssembler> {
-
     public ContainerMenuWaterRotorAssembler(
             final BlockEntityWaterRotorAssembler tileEntity1,
             Player entityPlayer
@@ -19,6 +18,4 @@ public class ContainerMenuWaterRotorAssembler extends ContainerMenuFullInv<Block
         addSlotToContainer(new SlotInvSlot((tileEntity1).inputSlotA, 4, 88, 71));
         addSlotToContainer(new SlotInvSlot((tileEntity1).outputSlot, 0, 183, 148));
     }
-
-
 }

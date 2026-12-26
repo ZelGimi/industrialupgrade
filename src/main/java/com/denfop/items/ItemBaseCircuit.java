@@ -20,7 +20,6 @@ public class ItemBaseCircuit<T extends Enum<T> & ISubEnum> extends ItemMain<T> i
             IUCore.proxy.addProperties(this);
     }
 
-
     @Override
     public String[] properties() {
         if (getElement().getId() != 9 && getElement().getId() != 10 && getElement().getId() != 11 && getElement().getId() != 21)
@@ -81,7 +80,6 @@ public class ItemBaseCircuit<T extends Enum<T> & ISubEnum> extends ItemMain<T> i
         public static Types getFromID(final int ID) {
             return values()[ID % values().length];
         }
-
 
         @Override
         public String getName() {

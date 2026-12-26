@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.Recipes;
@@ -39,10 +38,9 @@ import java.util.List;
 import java.util.Random;
 import java.util.Set;
 
-public class BlockEntityPrimalSolderingMechanism extends BlockEntityElectricMachine implements IUpdateTick, IHasRecipe,
+public class BlockEntityPrimalSolderingMechanism extends BlockEntityElectricMachine implements IUpdateTick,
+        IHasRecipe,
         IUpdatableTileEvent {
-
-
     private static final int RED = 0;
     private static final int GRAY = 1;
     private static final int GREEN = 2;
@@ -63,7 +61,8 @@ public class BlockEntityPrimalSolderingMechanism extends BlockEntityElectricMach
     private int YELLOW_PERCENT = 100 - RED_PERCENT - GREEN_PERCENT;
 
     public BlockEntityPrimalSolderingMechanism(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismDouble("soldering_table_energy_storage", 0.0D), 0, 1, BlockSolderingMechanismEntity.primal_soldering_mechanism, pos, state);
+        super(ModConfig.mechanismDouble("soldering_table_energy_storage", 0.0D), 0, 1, BlockSolderingMechanismEntity.primal_soldering_mechanism,
+                pos, state);
         this.output = null;
         solderingIronSlot = new Inventory(this, Inventory.TypeItemSlot.INPUT, 1) {
             @Override
@@ -75,7 +74,6 @@ public class BlockEntityPrimalSolderingMechanism extends BlockEntityElectricMach
                 (short) 300
         ));
 
-
         this.inputSlotA = new InventoryRecipes(this, "microchip", this);
         Recipes.recipes.addInitRecipes(this);
     }
@@ -84,7 +82,6 @@ public class BlockEntityPrimalSolderingMechanism extends BlockEntityElectricMach
         double ret = Math.round((base + extra) * multiplier);
         return (ret > 2.147483647E9D) ? Integer.MAX_VALUE : (int) ret;
     }
-
 
     private int[] generateColorStrip() {
         int[] data = new int[SIZE];
@@ -95,7 +92,6 @@ public class BlockEntityPrimalSolderingMechanism extends BlockEntityElectricMach
 
         createIslandsWithSpacing(data, RED, RED_PERCENT);
         createIslandsWithSpacing(data, GREEN, GREEN_PERCENT);
-
 
         return data;
     }
@@ -132,7 +128,6 @@ public class BlockEntityPrimalSolderingMechanism extends BlockEntityElectricMach
                 islandLength = totalColorCount;
             }
 
-
             boolean placed = false;
             int attempts = 0;
             while (!placed && attempts < MAX_ATTEMPTS) {
@@ -161,7 +156,6 @@ public class BlockEntityPrimalSolderingMechanism extends BlockEntityElectricMach
             }
         }
 
-
         if (startIndex > 0 && data[startIndex - 1] == color) {
             return false;
         }
@@ -174,32 +168,34 @@ public class BlockEntityPrimalSolderingMechanism extends BlockEntityElectricMach
 
     public void updateTileServer(Player var1, double var2) {
         if (start && var2 == 0) {
-            this.componentProgress.addProgress(0, (short) 8);
+            this.componentProgress.addProgress(0,(short) 8);
             if (componentProgress.getProgress(0) >= 300) {
                 componentProgress.setProgress((short) 300);
             }
-            this.solderingIronSlot.set(0, this.solderingIronSlot.get(0).getItem().getCraftingRemainingItem(this.solderingIronSlot.get(0)));
+            this.solderingIronSlot.set(0, this.solderingIronSlot.get(0).getItem().getCraftingRemainingItem(this.solderingIronSlot
+                    .get(0)));
         } else if (start && var2 == 1) {
-            this.componentProgress.addProgress(0, (short) -5);
+            this.componentProgress.addProgress(0,(short) -5);
             if (componentProgress.getProgress(0) < 0) {
                 componentProgress.setProgress((short) 0);
             }
-            this.solderingIronSlot.set(0, this.solderingIronSlot.get(0).getItem().getCraftingRemainingItem(this.solderingIronSlot.get(0)));
+            this.solderingIronSlot.set(0, this.solderingIronSlot.get(0).getItem().getCraftingRemainingItem(this.solderingIronSlot
+                    .get(0)));
             failed++;
         } else if (start && var2 == 2) {
-            this.componentProgress.addProgress(0, (short) -2);
+            this.componentProgress.addProgress(0,(short) -2);
             if (componentProgress.getProgress(0) < 0) {
                 componentProgress.setProgress((short) 0);
             }
-            this.solderingIronSlot.set(0, this.solderingIronSlot.get(0).getItem().getCraftingRemainingItem(this.solderingIronSlot.get(0)));
-
+            this.solderingIronSlot.set(0, this.solderingIronSlot.get(0).getItem().getCraftingRemainingItem(this.solderingIronSlot
+                    .get(0)));
         }
         if (failed >= 12) {
             failed = 0;
             if (WorldBaseGen.random.nextDouble() < 0.25) {
                 this.inputSlotA.consume();
             }
-            this.componentProgress.setProgress(0, (short) 0);
+            this.componentProgress.setProgress(0,(short) 0);
             start = false;
             this.getOutput();
         }
@@ -225,7 +221,6 @@ public class BlockEntityPrimalSolderingMechanism extends BlockEntityElectricMach
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     @Override
@@ -249,7 +244,6 @@ public class BlockEntityPrimalSolderingMechanism extends BlockEntityElectricMach
     public MachineRecipe getOutput() {
         this.output = this.inputSlotA.process();
 
-
         return this.output;
     }
 
@@ -258,7 +252,8 @@ public class BlockEntityPrimalSolderingMechanism extends BlockEntityElectricMach
         super.updateEntityServer();
         if (!start) {
             if (output != null) {
-                if (!this.solderingIronSlot.isEmpty() && this.inputSlotA.continue_process(this.output) && this.outputSlot.canAdd(
+                if (!this.solderingIronSlot.isEmpty() && this.inputSlotA.continue_process(this.output) && this.outputSlot
+                        .canAdd(
                         this.output.getRecipe().getOutput().items)) {
                     this.start = true;
                     this.data = generateColorStrip();
@@ -273,7 +268,7 @@ public class BlockEntityPrimalSolderingMechanism extends BlockEntityElectricMach
         }
         if (start && componentProgress.getBar() >= 1) {
             this.inputSlotA.consume();
-            this.componentProgress.setProgress(0, (short) 0);
+            this.componentProgress.setProgress(0,(short) 0);
             this.data = generateColorStrip();
             failed = 0;
             this.outputSlot.add(this.output.getRecipe().getOutput().items);
@@ -295,13 +290,10 @@ public class BlockEntityPrimalSolderingMechanism extends BlockEntityElectricMach
     }
 
     public void init() {
-
     }
-
 
     @Override
     public void onUpdate() {
-
     }
 
     @Override
@@ -314,9 +306,9 @@ public class BlockEntityPrimalSolderingMechanism extends BlockEntityElectricMach
         this.output = output;
     }
 
-
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player entityPlayer, ContainerMenuBase<? extends CustomWorldContainer> isAdmin) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player entityPlayer,
+            ContainerMenuBase<? extends CustomWorldContainer> isAdmin) {
         return new ScreenSolderingMechanism((ContainerMenuSolderingMechanism) isAdmin);
     }
 
@@ -337,5 +329,4 @@ public class BlockEntityPrimalSolderingMechanism extends BlockEntityElectricMach
                 EnumBlockEntityUpgrade.EnergyStorage, EnumBlockEntityUpgrade.ItemExtract, EnumBlockEntityUpgrade.ItemInput
         );
     }
-
 }

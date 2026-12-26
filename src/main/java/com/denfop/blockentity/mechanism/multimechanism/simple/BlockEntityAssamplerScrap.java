@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism.multimechanism.simple;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.Recipes;
@@ -22,18 +21,20 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityAssamplerScrap extends BlockEntityMultiMachine {
-
     private final SoilPollutionComponent pollutionSoil;
     private final AirPollutionComponent pollutionAir;
 
     public BlockEntityAssamplerScrap(BlockPos pos, BlockState state) {
         super(
                 EnumMultiMachine.AssamplerScrap.usagePerTick,
-                EnumMultiMachine.AssamplerScrap.lenghtOperation, BlockMoreMachine3Entity.assamplerscrap, pos, state
+                EnumMultiMachine.AssamplerScrap.lenghtOperation, BlockMoreMachine3Entity.assamplerscrap, pos,
+                state
         );
         Recipes.recipes.addInitRecipes(this);
-        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("assampler_scrap_soil_pollution_amount", 0.1D)));
-        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("assampler_scrap_air_pollution_amount", 0.15D)));
+        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("assampler_scrap_soil_pollution_amount",
+                0.1D)));
+        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("assampler_scrap_air_pollution_amount",
+                0.15D)));
     }
 
     public static void addrecipe(ItemStack input, ItemStack output) {
@@ -84,6 +85,4 @@ public class BlockEntityAssamplerScrap extends BlockEntityMultiMachine {
     public String getInterruptSoundFile() {
         return "Machines/InterruptOne.ogg";
     }
-
-
 }

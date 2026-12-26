@@ -3,6 +3,8 @@ package com.denfop.screen;
 import com.denfop.Constants;
 import com.denfop.IUItem;
 import com.denfop.api.space.IBody;
+import com.denfop.api.space.colonies.ColonyNet;
+import net.minecraft.network.chat.Component;
 import com.denfop.api.space.SpaceNet;
 import com.denfop.api.space.colonies.DataItem;
 import com.denfop.api.space.colonies.api.IColony;
@@ -37,7 +39,6 @@ import static com.denfop.api.widget.TankWidget.getSafeFluidSprite;
 import static com.denfop.screen.ScreenIndustrialUpgrade.bindTexture;
 
 public class ScreenColony extends ScreenDefaultResearchTable {
-
     boolean hoverDelete;
     boolean hoverCreate;
     double sliderPosition;
@@ -61,12 +62,12 @@ public class ScreenColony extends ScreenDefaultResearchTable {
         super(tileEntityResearchTableSpace, 25, 25, 150, 150);
     }
 
-    private static <T> List<T> snapshot(List<T> source) {
+    private static<T> List<T> snapshot(List<T> source) {
         return source == null || source.isEmpty() ? List.of() : new ArrayList<>(source);
     }
 
     private static int getPageCount(int total, int pageSize) {
-        return Math.max(1, (int) Math.ceil(total / (double) pageSize));
+        return Math.max(1,(int) Math.ceil(total / (double) pageSize));
     }
 
     @Override
@@ -97,7 +98,7 @@ public class ScreenColony extends ScreenDefaultResearchTable {
         if (colony == null) {
             for (int i = 0; i < listBuildings.size(); i++) {
                 ItemStack stack = listBuildings.get(i);
-                new ItemStackWidget(tile, this.x + offsetX1 + 33 + i * 18, this.y + offsetY1 + 40, () -> stack)
+                new ItemStackWidget(tile, this.x + offsetX1 + 33 + i * 18, this.y + offsetY1 + 40,() -> stack)
                         .drawForeground(poseStack, par1, par2);
             }
         }
@@ -106,34 +107,47 @@ public class ScreenColony extends ScreenDefaultResearchTable {
             int guiLeft = this.x + offsetX1;
             int guiTop = this.y + offsetY1;
 
-            new TooltipWidget(tile, guiLeft + 33, guiTop + 40 + 15 + 15 + 15, (int) (76 * 0.75), (int) (12 * 0.75))
-                    .withTooltip(Localization.translate("iu.space_colony_energy") + ModUtils.getString(colony.getEnergy()) + "/" + ModUtils.getString(
+            new TooltipWidget(tile, guiLeft + 33, guiTop + 40 + 15 + 15 + 15,(int)(76 * 0.75),(int)(12 * 0.75))
+                    .withTooltip(Localization.translate("iu.space_colony_energy") + ModUtils.getString(colony.getEnergy())
+                    + "/" + ModUtils.getString(
                             colony.getMaxEnergy()) + " EF"
-                            + "\n" + Localization.translate("iu.space_colony_using_energy") + ModUtils.getString(colony.getUsingEnergy()) + " EF/t"
-                            + "\n" + Localization.translate("iu.space_colony_generation_energy") + ModUtils.getString(colony.getGenerationEnergy()) + " EF/t")
+                            + "\n" + Localization.translate("iu.space_colony_using_energy") + ModUtils.getString(colony
+                    .getUsingEnergy()) + " EF/t"
+                            + "\n" + Localization.translate("iu.space_colony_generation_energy") + ModUtils.getString(colony
+                    .getGenerationEnergy()) + " EF/t")
                     .drawForeground(poseStack, par1, par2);
 
-            new TooltipWidget(tile, guiLeft + 33, guiTop + 40 + 15 + 15 + 15 + 15, (int) (76 * 0.75), (int) (12 * 0.75))
-                    .withTooltip(Localization.translate("iu.space_colony_food") + ModUtils.getString(colony.getFood()) +
+            new TooltipWidget(tile, guiLeft + 33, guiTop + 40 + 15 + 15 + 15 + 15,(int)(76 * 0.75),(int)(12 * 0.75))
+                    .withTooltip(Localization.translate("iu.space_colony_food") + ModUtils.getString(colony.getFood())
+                    +
                             "/" + ModUtils.getString((colony.getFreeWorkers() + colony.getWorkers()) * 15)
-                            + "\n" + Localization.translate("iu.space_colony_using_food") + ModUtils.getString(colony.getUsingFood()) + "t"
-                            + "\n" + Localization.translate("iu.space_colony_generation_food") + ModUtils.getString(colony.getGenerationFood()) + "t")
+                            + "\n" + Localization.translate("iu.space_colony_using_food") + ModUtils.getString(colony.getUsingFood())
+                    + "t"
+                            + "\n" + Localization.translate("iu.space_colony_generation_food") + ModUtils.getString(colony
+                    .getGenerationFood()) + "t")
                     .drawForeground(poseStack, par1, par2);
 
-            new TooltipWidget(tile, guiLeft + 33, guiTop + 40 + 15 + 15 + 15 + 15 + 15, (int) (76 * 0.75), (int) (12 * 0.75))
-                    .withTooltip(Localization.translate("iu.space_colony_oxygen") + ModUtils.getString(colony.getOxygen()) + "/" + ModUtils.getString(
+            new TooltipWidget(tile, guiLeft + 33, guiTop + 40 + 15 + 15 + 15 + 15 + 15,(int)(76 * 0.75),(int)(12 * 0.75))
+                    .withTooltip(Localization.translate("iu.space_colony_oxygen") + ModUtils.getString(colony.getOxygen())
+                    + "/" + ModUtils.getString(
                             colony.getMaxOxygen())
-                            + "\n" + Localization.translate("iu.space_colony_generation_oxygen") + ModUtils.getString(colony.getGenerationOxygen()) + "t"
-                            + "\n" + Localization.translate("iu.space_colony_using_oxygen") + ModUtils.getString(colony.getUsingOxygen()) + "t")
+                            + "\n" + Localization.translate("iu.space_colony_generation_oxygen") + ModUtils.getString(colony
+                    .getGenerationOxygen()) + "t"
+                            + "\n" + Localization.translate("iu.space_colony_using_oxygen") + ModUtils.getString(colony
+                    .getUsingOxygen()) + "t")
                     .drawForeground(poseStack, par1, par2);
 
-            new TooltipWidget(tile, guiLeft + 33, guiTop + 40 + 15 + 15 + 15 + 15 + 15 + 15, (int) (76 * 0.75), (int) (12 * 0.75))
-                    .withTooltip(Localization.translate("iu.space_colony_entertainment") + ModUtils.getString(colony.getPercentEntertainment() * 100) + "%")
+            new TooltipWidget(tile, guiLeft + 33, guiTop + 40 + 15 + 15 + 15 + 15 + 15 + 15,(int)(76 * 0.75),
+                    (int)(12 * 0.75))
+                    .withTooltip(Localization.translate("iu.space_colony_entertainment") + ModUtils.getString(colony.getPercentEntertainment() * 100)
+                    + "%")
                     .drawForeground(poseStack, par1, par2);
 
-            new TooltipWidget(tile, guiLeft + 33, guiTop + 40 + 15 + 15 + 15 + 15 + 15 + 15 + 30, (int) (76 * 0.75), (int) (12 * 0.75))
+            new TooltipWidget(tile, guiLeft + 33, guiTop + 40 + 15 + 15 + 15 + 15 + 15 + 15 + 30,(int)(76 * 0.75),
+                    (int)(12 * 0.75))
                     .withTooltip(Localization.translate("iu.space_colony_protection") + colony.getProtection()
-                            + "\n" + Localization.translate("iu.space_colony_need_protection") + colony.getBuildingList().size() * 2)
+                            + "\n" + Localization.translate("iu.space_colony_need_protection") + colony.getBuildingList()
+                    .size() * 2)
                     .drawForeground(poseStack, par1, par2);
 
             int j = 0;
@@ -193,7 +207,7 @@ public class ScreenColony extends ScreenDefaultResearchTable {
                 double avgOneFluidPerMinute =
                         (amountResourceByLevelFluid == 0) ? 0 : Math.min(totalFluidPerMinute, colony.getMaxAvailableFluid()) / amountResourceByLevelFluid;
 
-                int resourceStart = Math.max(0, (int) (sliderPosition * 8));
+                int resourceStart = Math.max(0,(int)(sliderPosition * 8));
                 int resourceEnd = Math.min(resourceList.size(), resourceStart + 8);
 
                 for (int i = resourceStart; i < resourceEnd; i++) {
@@ -206,25 +220,28 @@ public class ScreenColony extends ScreenDefaultResearchTable {
                         new ItemStackTooltipWidget(
                                 tile,
                                 ((25 + 32 + 53 + (j % 4) * 18)) + guiLeft,
-                                (int) ((41 + 15 + 15 + 15 + 11 + 18 * (j / 4))) + guiTop,
+                                (int)((41 + 15 + 15 + 15 + 11 + 18 * (j / 4))) + guiTop,
                                 () -> stack,
-                                Localization.translate("iu.space.colony_level") + " " + baseResource.getLevel() +
+                                Localization.translate("iu.space.colony_level") + " " + baseResource.getLevel()
+                                +
                                         (colony.getLevel() >= baseResource.getLevel()
-                                                ? ("\n" + Localization.translate("iu.tooltip.mode.mining") + " " + ModUtils.getString(avgOneItemPerMinute) + Localization.translate("iu.colony.mining.per_minute"))
+                                                ? ("\n" + Localization.translate("iu.tooltip.mode.mining")
+                                + " " + ModUtils.getString(avgOneItemPerMinute) + Localization.translate("iu.colony.mining.per_minute"))
                                                 : "")
                         ).drawForeground(poseStack, par1, par2);
 
                         RenderSystem.disableBlend();
-
                     } else if (baseResource.getElement() instanceof FluidStack) {
                         int fluidX = guiLeft + ((25 + 32 + 53 + (j % 4) * 18)) + 1;
                         int fluidY = guiTop + ((41 + 15 + 15 + 15 + 11 + 18 * (j / 4))) + 1;
                         FluidStack stack = (FluidStack) baseResource.getElement();
 
                         new FluidDefaultWidget(tile, fluidX, fluidY, stack)
-                                .withTooltip(() -> Localization.translate("iu.space.colony_level") + " " + baseResource.getLevel() +
+                                .withTooltip(() -> Localization.translate("iu.space.colony_level") + " " + baseResource
+                                .getLevel() +
                                         (colony.getLevel() >= baseResource.getLevel()
-                                                ? ("\n" + Localization.translate("iu.tooltip.mode.mining") + " " + ModUtils.getString(avgOneFluidPerMinute) + "mB" + Localization.translate("iu.colony.mining.per_minute"))
+                                                ? ("\n" + Localization.translate("iu.tooltip.mode.mining")
+                                + " " + ModUtils.getString(avgOneFluidPerMinute) + "mB" + Localization.translate("iu.colony.mining.per_minute"))
                                                 : ""))
                                 .drawForeground(poseStack, par1, par2);
                     }
@@ -240,7 +257,7 @@ public class ScreenColony extends ScreenDefaultResearchTable {
 
             int storageStacksSize = storageStacks.size();
             int storageTotalSize = storageStacksSize + storageFluids.size();
-            int storageStart = Math.max(0, (int) (sliderStoragePosition * 8));
+            int storageStart = Math.max(0,(int)(sliderStoragePosition * 8));
             int storageEnd = Math.min(storageTotalSize, storageStart + 8);
 
             for (int i = storageStart; i < storageEnd; i++) {
@@ -256,10 +273,9 @@ public class ScreenColony extends ScreenDefaultResearchTable {
                     new ItemStackWidget(
                             tile,
                             ((25 + 32 + 53 + (j % 4) * 18)) + guiLeft,
-                            (int) ((41 + 15 + 15 + 15 + 11 + 18 * (j / 4))) + guiTop + 50,
+                            (int)((41 + 15 + 15 + 15 + 11 + 18 * (j / 4))) + guiTop + 50,
                             () -> stack
                     ).drawForeground(poseStack, par1, par2);
-
                 } else if (baseResource instanceof FluidStack) {
                     FluidStack fluidStack = (FluidStack) baseResource;
                     if (fluidStack.isEmpty() || fluidStack.getFluid() == Fluids.EMPTY) {
@@ -268,7 +284,8 @@ public class ScreenColony extends ScreenDefaultResearchTable {
 
                     int fluidX = guiLeft + ((25 + 32 + 53 + (j % 4) * 18)) + 1;
                     int fluidY = guiTop + ((41 + 15 + 15 + 15 + 11 + 18 * (j / 4))) + 50 + 1;
-                    new FluidDefaultWidget(tile, fluidX, fluidY, fluidStack).drawForeground(poseStack, par1, par2);
+                    new FluidDefaultWidget(tile, fluidX, fluidY, fluidStack).drawForeground(poseStack, par1,
+                            par2);
                 }
 
                 j++;
@@ -283,7 +300,7 @@ public class ScreenColony extends ScreenDefaultResearchTable {
             if (getTile().container.base.getSends() != null) {
                 List<Timer> timers = getTile().container.base.getSends().getTimers();
                 if (timers != null && !timers.isEmpty()) {
-                    new TooltipWidget(getTile(), guiLeft + 108, guiTop + 55 - 17, (int) (103 * 0.75), (int) (20 * 0.75))
+                    new TooltipWidget(getTile(), guiLeft + 108, guiTop + 55 - 17,(int)(103 * 0.75),(int)(20 * 0.75))
                             .withTooltip(timers.get(0).getDisplay())
                             .drawForeground(poseStack, par1, par2);
                 }
@@ -328,27 +345,28 @@ public class ScreenColony extends ScreenDefaultResearchTable {
         pose.popPose();
 
         if (colony == null) {
-
-            Data data = getTile().getContainer().base.dataMap.get(planet);
-
-            if (SpaceNet.instance.getColonieNet().canAddColony(planet, getTile().container.player)) {
-                getTile().drawRect(poseStack, new ResourceLocation(Constants.MOD_ID, "textures/gui/gui_space_other.png"), guiLeft + 37, guiTop + 25, 0, 0.75f, 0.75f, 0, 125, 103, 20);
+            if (getTile().container.player.getUUID().equals(getTile().container.base.getPlayer())
+                    && ColonyNet.starterFailure(planet, getTile().container.player, getTile().container.base.getResearchPercent(planet)) == null) {
+                getTile().drawRect(poseStack, new ResourceLocation(Constants.MOD_ID, "textures/gui/gui_space_other.png"),
+                        guiLeft + 37, guiTop + 25, 0, 0.75f, 0.75f, 0, 125, 103, 20);
             } else {
-                getTile().drawRect(poseStack, new ResourceLocation(Constants.MOD_ID, "textures/gui/gui_space_other.png"), guiLeft + 37, guiTop + 25, 0, 0.75f, 0.75f, 0, 145, 103, 20);
+                getTile().drawRect(poseStack, new ResourceLocation(Constants.MOD_ID, "textures/gui/gui_space_other.png"),
+                        guiLeft + 37, guiTop + 25, 0, 0.75f, 0.75f, 0, 145, 103, 20);
             }
 
-            getTile().drawCenteredText(poseStack, Localization.translate("iu.space.createcolony"), (float) (guiLeft + width / 2), guiTop + 29, 20, 0.5f, ModUtils.convertRGBAcolorToInt(255, 255, 255));
+            getTile().drawCenteredText(poseStack, Localization.translate("iu.space.createcolony"),(float)(guiLeft
+                    + width / 2), guiTop + 29, 20, 0.5f, ModUtils.convertRGBAcolorToInt(255, 255, 255));
 
             for (int i = 0; i < listBuildings.size(); i++) {
                 ItemStack stack = listBuildings.get(i);
                 if (!ModUtils.isEmpty(stack)) {
                     RenderSystem.enableBlend();
                     getTile().getItemRenderer().renderGuiItem(stack, 33 + i * 18 + guiLeft, 40 + guiTop);
-                    getTile().getItemRenderer().renderGuiItemDecorations(Minecraft.getInstance().font, stack, 33 + i * 18 + guiLeft, 40 + guiTop);
+                    getTile().getItemRenderer().renderGuiItemDecorations(Minecraft.getInstance().font, stack,
+                            33 + i * 18 + guiLeft, 40 + guiTop);
                     RenderSystem.disableBlend();
                 }
             }
-
         } else {
             if (resourceList == null) {
                 resourceList = new ArrayList<>();
@@ -382,41 +400,75 @@ public class ScreenColony extends ScreenDefaultResearchTable {
                 xPos = 58;
             }
 
-            getTile().drawRect(poseStack, new ResourceLocation(Constants.MOD_ID, "textures/gui/gui_space_icons.png"), guiLeft + 15, guiTop + 15, 0, 0.75f, 0.75f, xPos, 22, 22, 22);
-            getTile().drawRect(poseStack, new ResourceLocation(Constants.MOD_ID, "textures/gui/gui_space_icons.png"), guiLeft + 33, guiTop + 18, 0, 0.75f, 0.75f, 1, 44, 76, 12);
-            getTile().drawRect(poseStack, new ResourceLocation(Constants.MOD_ID, "textures/gui/gui_space_icons.png"), guiLeft + 33, guiTop + 18, 0, 0.75f, 0.75f, 78, 44, (int) (76 * (colony.getExperience() * 1D / colony.getMaxExperience())), 12);
-            getTile().drawCenteredText(poseStack, String.valueOf(colony.getLevel()), (float) (guiLeft + 33) + 65, guiTop + 20, 20, 0.75f, ModUtils.convertRGBAcolorToInt(255, 255, 255));
-            getTile().drawCenteredText(poseStack, String.valueOf(colony.getExperience() + "/" + colony.getMaxExperience()), (float) (guiLeft + 33) + 76 * 0.75f / 2, guiTop + 30, 20, 0.75f, ModUtils.convertRGBAcolorToInt(255, 255, 255));
+            getTile().drawRect(poseStack, new ResourceLocation(Constants.MOD_ID, "textures/gui/gui_space_icons.png"),
+                    guiLeft + 15, guiTop + 15, 0, 0.75f, 0.75f, xPos, 22, 22, 22);
+            getTile().drawRect(poseStack, new ResourceLocation(Constants.MOD_ID, "textures/gui/gui_space_icons.png"),
+                    guiLeft + 33, guiTop + 18, 0, 0.75f, 0.75f, 1, 44, 76, 12);
+            getTile().drawRect(poseStack, new ResourceLocation(Constants.MOD_ID, "textures/gui/gui_space_icons.png"),
+                    guiLeft + 33, guiTop + 18, 0, 0.75f, 0.75f, 78, 44,(int)(76 * (colony.getExperience() * 1D / colony
+                    .getMaxExperience())), 12);
+            getTile().drawCenteredText(poseStack, String.valueOf(colony.getLevel()),(float)(guiLeft + 33) + 65,
+                    guiTop + 20, 20, 0.75f, ModUtils.convertRGBAcolorToInt(255, 255, 255));
+            getTile().drawCenteredText(poseStack, String.valueOf(colony.getExperience() + "/" + colony.getMaxExperience()),
+                    (float)(guiLeft + 33) + 76 * 0.75f / 2, guiTop + 30, 20, 0.75f, ModUtils.convertRGBAcolorToInt(255,
+                    255, 255));
 
-            getTile().drawRect(poseStack, new ResourceLocation(Constants.MOD_ID, "textures/gui/gui_space_icons.png"), guiLeft + 19, guiTop + 40, 0, 0.5f, 0.5f, 0, 57, 20, 20);
-            getTile().drawCenteredText(poseStack, Localization.translate("iu.space_colony_people") + (colony.getFreeWorkers() + colony.getWorkers()), (float) (guiLeft + 19) + 42, guiTop + 42, 20, 0.75f, ModUtils.convertRGBAcolorToInt(255, 255, 255));
+            getTile().drawRect(poseStack, new ResourceLocation(Constants.MOD_ID, "textures/gui/gui_space_icons.png"),
+                    guiLeft + 19, guiTop + 40, 0, 0.5f, 0.5f, 0, 57, 20, 20);
+            getTile().drawCenteredText(poseStack, Localization.translate("iu.space_colony_people") + (colony.getFreeWorkers()
+                    + colony.getWorkers()),(float)(guiLeft + 19) + 42, guiTop + 42, 20, 0.75f, ModUtils.convertRGBAcolorToInt(255,
+                    255, 255));
 
-            getTile().drawRect(poseStack, new ResourceLocation(Constants.MOD_ID, "textures/gui/gui_space_icons.png"), guiLeft + 19, guiTop + 55, 0, 0.6f, 0.6f, 21, 57, 22, 22);
-            getTile().drawCenteredText(poseStack, Localization.translate("iu.space_colony_need") + colony.getNeedWorkers(), (float) (guiLeft + 19) + 40, guiTop + 59, 20, 0.75f, ModUtils.convertRGBAcolorToInt(255, 255, 255));
+            getTile().drawRect(poseStack, new ResourceLocation(Constants.MOD_ID, "textures/gui/gui_space_icons.png"),
+                    guiLeft + 19, guiTop + 55, 0, 0.6f, 0.6f, 21, 57, 22, 22);
+            getTile().drawCenteredText(poseStack, Localization.translate("iu.space_colony_need") + colony.getNeedWorkers(),
+                    (float)(guiLeft + 19) + 40, guiTop + 59, 20, 0.75f, ModUtils.convertRGBAcolorToInt(255,
+                    255, 255));
 
-            getTile().drawRect(poseStack, new ResourceLocation(Constants.MOD_ID, "textures/gui/gui_space_icons.png"), guiLeft + 21, guiTop + 72, 0, 0.5f, 0.5f, 160, 59, 20, 20);
-            getTile().drawCenteredText(poseStack, Localization.translate("iu.space_colony_free") + colony.getFreeWorkers(), (float) (guiLeft + 19) + 44, guiTop + 74, 20, 0.75f, ModUtils.convertRGBAcolorToInt(255, 255, 255));
+            getTile().drawRect(poseStack, new ResourceLocation(Constants.MOD_ID, "textures/gui/gui_space_icons.png"),
+                    guiLeft + 21, guiTop + 72, 0, 0.5f, 0.5f, 160, 59, 20, 20);
+            getTile().drawCenteredText(poseStack, Localization.translate("iu.space_colony_free") + colony.getFreeWorkers(),
+                    (float)(guiLeft + 19) + 44, guiTop + 74, 20, 0.75f, ModUtils.convertRGBAcolorToInt(255,
+                    255, 255));
 
-            getTile().drawRect(poseStack, new ResourceLocation(Constants.MOD_ID, "textures/gui/gui_space_icons.png"), guiLeft + 21, guiTop + 85, 0, 0.6f, 0.6f, 62, 83, 17, 18);
-            getTile().drawRect(poseStack, new ResourceLocation(Constants.MOD_ID, "textures/gui/gui_space_icons.png"), guiLeft + 33, guiTop + 85, 0, 0.75f, 0.75f, 1, 44, 76, 12);
-            getTile().drawRect(poseStack, new ResourceLocation(Constants.MOD_ID, "textures/gui/gui_space_icons.png"), guiLeft + 33, guiTop + 85, 0, 0.75f, 0.75f, 78, 44, (int) (76 * (colony.getEnergy() * 1D / Math.max(1, colony.getMaxEnergy()))), 12);
+            getTile().drawRect(poseStack, new ResourceLocation(Constants.MOD_ID, "textures/gui/gui_space_icons.png"),
+                    guiLeft + 21, guiTop + 85, 0, 0.6f, 0.6f, 62, 83, 17, 18);
+            getTile().drawRect(poseStack, new ResourceLocation(Constants.MOD_ID, "textures/gui/gui_space_icons.png"),
+                    guiLeft + 33, guiTop + 85, 0, 0.75f, 0.75f, 1, 44, 76, 12);
+            getTile().drawRect(poseStack, new ResourceLocation(Constants.MOD_ID, "textures/gui/gui_space_icons.png"),
+                    guiLeft + 33, guiTop + 85, 0, 0.75f, 0.75f, 78, 44,(int)(76 * (colony.getEnergy() * 1D / Math.max(1,
+                    colony.getMaxEnergy()))), 12);
 
-            getTile().drawRect(poseStack, new ResourceLocation(Constants.MOD_ID, "textures/gui/gui_space_icons.png"), guiLeft + 21, guiTop + 100, 0, 0.6f, 0.6f, 118, 86, 18, 18);
-            getTile().drawRect(poseStack, new ResourceLocation(Constants.MOD_ID, "textures/gui/gui_space_icons.png"), guiLeft + 33, guiTop + 100, 0, 0.75f, 0.75f, 1, 44, 76, 12);
+            getTile().drawRect(poseStack, new ResourceLocation(Constants.MOD_ID, "textures/gui/gui_space_icons.png"),
+                    guiLeft + 21, guiTop + 100, 0, 0.6f, 0.6f, 118, 86, 18, 18);
+            getTile().drawRect(poseStack, new ResourceLocation(Constants.MOD_ID, "textures/gui/gui_space_icons.png"),
+                    guiLeft + 33, guiTop + 100, 0, 0.75f, 0.75f, 1, 44, 76, 12);
 
-            int maxFood = Math.max(1, (colony.getFreeWorkers() + colony.getWorkers()) * 15);
-            getTile().drawRect(poseStack, new ResourceLocation(Constants.MOD_ID, "textures/gui/gui_space_icons.png"), guiLeft + 33, guiTop + 100, 0, 0.75f, 0.75f, 78, 44, (int) (76 * (colony.getFood() * 1D / maxFood)), 12);
+            int maxFood = Math.max(1,(colony.getFreeWorkers() + colony.getWorkers()) * 15);
+            getTile().drawRect(poseStack, new ResourceLocation(Constants.MOD_ID, "textures/gui/gui_space_icons.png"),
+                    guiLeft + 33, guiTop + 100, 0, 0.75f, 0.75f, 78, 44,(int)(76 * (colony.getFood() * 1D / maxFood)),
+                    12);
 
-            getTile().drawRect(poseStack, new ResourceLocation(Constants.MOD_ID, "textures/gui/gui_space_icons.png"), guiLeft + 21, guiTop + 117, 0, 0.6f, 0.6f, 95, 81, 20, 22);
-            getTile().drawRect(poseStack, new ResourceLocation(Constants.MOD_ID, "textures/gui/gui_space_icons.png"), guiLeft + 33, guiTop + 115, 0, 0.75f, 0.75f, 1, 44, 76, 12);
-            getTile().drawRect(poseStack, new ResourceLocation(Constants.MOD_ID, "textures/gui/gui_space_icons.png"), guiLeft + 33, guiTop + 115, 0, 0.75f, 0.75f, 78, 44, (int) (76 * (colony.getOxygen() * 1D / Math.max(1, colony.getMaxoxygen()))), 12);
+            getTile().drawRect(poseStack, new ResourceLocation(Constants.MOD_ID, "textures/gui/gui_space_icons.png"),
+                    guiLeft + 21, guiTop + 117, 0, 0.6f, 0.6f, 95, 81, 20, 22);
+            getTile().drawRect(poseStack, new ResourceLocation(Constants.MOD_ID, "textures/gui/gui_space_icons.png"),
+                    guiLeft + 33, guiTop + 115, 0, 0.75f, 0.75f, 1, 44, 76, 12);
+            getTile().drawRect(poseStack, new ResourceLocation(Constants.MOD_ID, "textures/gui/gui_space_icons.png"),
+                    guiLeft + 33, guiTop + 115, 0, 0.75f, 0.75f, 78, 44,(int)(76 * (colony.getOxygen() * 1D / Math.max(1,
+                    colony.getMaxoxygen()))), 12);
 
-            getTile().drawRect(poseStack, new ResourceLocation(Constants.MOD_ID, "textures/gui/gui_space_icons.png"), guiLeft + 21, guiTop + 130, 0, 0.5f, 0.5f, 33, 81, 24, 24);
-            getTile().drawRect(poseStack, new ResourceLocation(Constants.MOD_ID, "textures/gui/gui_space_icons.png"), guiLeft + 33, guiTop + 130, 0, 0.75f, 0.75f, 1, 44, 76, 12);
-            getTile().drawRect(poseStack, new ResourceLocation(Constants.MOD_ID, "textures/gui/gui_space_icons.png"), guiLeft + 33, guiTop + 130, 0, 0.75f, 0.75f, 78, 44, (int) (76 * Math.max(0, (colony.getPercentEntertainment() - 0.8) / 0.7)), 12);
+            getTile().drawRect(poseStack, new ResourceLocation(Constants.MOD_ID, "textures/gui/gui_space_icons.png"),
+                    guiLeft + 21, guiTop + 130, 0, 0.5f, 0.5f, 33, 81, 24, 24);
+            getTile().drawRect(poseStack, new ResourceLocation(Constants.MOD_ID, "textures/gui/gui_space_icons.png"),
+                    guiLeft + 33, guiTop + 130, 0, 0.75f, 0.75f, 1, 44, 76, 12);
+            getTile().drawRect(poseStack, new ResourceLocation(Constants.MOD_ID, "textures/gui/gui_space_icons.png"),
+                    guiLeft + 33, guiTop + 130, 0, 0.75f, 0.75f, 78, 44,(int)(76 * Math.max(0,(colony.getPercentEntertainment()
+                    - 0.8) / 0.7)), 12);
 
-            getTile().drawRect(poseStack, new ResourceLocation(Constants.MOD_ID, "textures/gui/gui_space_icons.png"), guiLeft + 21, guiTop + 160, 0, 0.6f, 0.6f, 140, 84, 16, 18);
-            getTile().drawRect(poseStack, new ResourceLocation(Constants.MOD_ID, "textures/gui/gui_space_icons.png"), guiLeft + 33, guiTop + 160, 0, 0.75f, 0.75f, 1, 44, 76, 12);
+            getTile().drawRect(poseStack, new ResourceLocation(Constants.MOD_ID, "textures/gui/gui_space_icons.png"),
+                    guiLeft + 21, guiTop + 160, 0, 0.6f, 0.6f, 140, 84, 16, 18);
+            getTile().drawRect(poseStack, new ResourceLocation(Constants.MOD_ID, "textures/gui/gui_space_icons.png"),
+                    guiLeft + 33, guiTop + 160, 0, 0.75f, 0.75f, 1, 44, 76, 12);
             getTile().drawRect(
                     poseStack,
                     new ResourceLocation(Constants.MOD_ID, "textures/gui/gui_space_icons.png"),
@@ -427,26 +479,34 @@ public class ScreenColony extends ScreenDefaultResearchTable {
                     0.75f,
                     78,
                     44,
-                    (int) (76 * Math.min(1, colony.getProtection() * 1D / Math.max(1, colony.getBuildingList().size() * 2))),
+                    (int)(76 * Math.min(1, colony.getProtection() * 1D / Math.max(1, colony.getBuildingList().size() * 2))),
                     12
             );
 
-            getTile().drawRect(poseStack, new ResourceLocation(Constants.MOD_ID, "textures/gui/gui_space_icons.png"), guiLeft + 21, guiTop + 145, 0, 0.6f, 0.6f, 45, 61, 20, 18);
-            getTile().drawCenteredText(poseStack, Localization.translate("iu.space_colony_available_building") + colony.getAvailableBuilding(), (float) (guiLeft + 19) + 48, guiTop + 149, 20, 0.5f, ModUtils.convertRGBAcolorToInt(255, 255, 255));
+            getTile().drawRect(poseStack, new ResourceLocation(Constants.MOD_ID, "textures/gui/gui_space_icons.png"),
+                    guiLeft + 21, guiTop + 145, 0, 0.6f, 0.6f, 45, 61, 20, 18);
+            getTile().drawCenteredText(poseStack, Localization.translate("iu.space_colony_available_building")
+                    + colony.getAvailableBuilding(),(float)(guiLeft + 19) + 48, guiTop + 149, 20, 0.5f, ModUtils.convertRGBAcolorToInt(255,
+                    255, 255));
 
             RenderSystem.enableBlend();
-            new SpaceMainRedInterfaceWidget(getTile(), 21, 175, 80, 17).drawBackground(poseStack, guiLeft, guiTop);
+            new SpaceMainRedInterfaceWidget(getTile(), 21, 175, 80, 17).drawBackground(poseStack, guiLeft,
+                    guiTop);
             RenderSystem.disableBlend();
 
             RenderSystem.enableBlend();
-            new SpaceMainBlueInterfaceWidget(tile, (width / 2) - 40, 198, 80, 15).drawBackground(poseStack, guiLeft, guiTop);
+            new SpaceMainBlueInterfaceWidget(tile,(width / 2) - 40, 198, 80, 15).drawBackground(poseStack,
+                    guiLeft, guiTop);
             RenderSystem.disableBlend();
-            getTile().drawCenteredText(poseStack, Localization.translate("iu.space.deletecolony"), (float) (guiLeft + width / 2), guiTop + 203.5f, 20, 0.5f, ModUtils.convertRGBAcolorToInt(255, 255, 255));
+            getTile().drawCenteredText(poseStack, Localization.translate("iu.space.deletecolony"),(float)(guiLeft
+                    + width / 2), guiTop + 203.5f, 20, 0.5f, ModUtils.convertRGBAcolorToInt(255, 255, 255));
 
             List<EnumProblems> problems = colony.getProblems();
             for (int i = 0; i < problems.size(); i++) {
                 EnumProblems problem = problems.get(i);
-                getTile().drawRect(poseStack, new ResourceLocation(Constants.MOD_ID, "textures/gui/gui_space_icons.png"), guiLeft + 25 + 12 * i, guiTop + 178, 0, 0.6f, 0.6f, problem.getX(), problem.getY(), problem.getWidth(), problem.getHeight());
+                getTile().drawRect(poseStack, new ResourceLocation(Constants.MOD_ID, "textures/gui/gui_space_icons.png"),
+                        guiLeft + 25 + 12 * i, guiTop + 178, 0, 0.6f, 0.6f, problem.getX(), problem.getY(),
+                        problem.getWidth(), problem.getHeight());
             }
 
             RenderSystem.enableBlend();
@@ -457,48 +517,53 @@ public class ScreenColony extends ScreenDefaultResearchTable {
             new SpaceMainBlueInterfaceWidget(tile, 105, 93, 83, 40).drawBackground(poseStack, guiLeft, guiTop);
             RenderSystem.disableBlend();
 
-            getTile().drawRect(poseStack, new ResourceLocation(Constants.MOD_ID, "textures/gui/gui_space_slider.png"), guiLeft + 189, guiTop + 131, 0, 0.4f, 0.4f, 0, 0, 14, 124);
-            getTile().drawRect(poseStack, new ResourceLocation(Constants.MOD_ID, "textures/gui/gui_space_slider.png"), guiLeft + 189, guiTop + 175, 0, 0.4f, 0.4f, 0, 252, 14, 4);
+            getTile().drawRect(poseStack, new ResourceLocation(Constants.MOD_ID, "textures/gui/gui_space_slider.png"),
+                    guiLeft + 189, guiTop + 131, 0, 0.4f, 0.4f, 0, 0, 14, 124);
+            getTile().drawRect(poseStack, new ResourceLocation(Constants.MOD_ID, "textures/gui/gui_space_slider.png"),
+                    guiLeft + 189, guiTop + 175, 0, 0.4f, 0.4f, 0, 252, 14, 4);
 
-            getTile().drawRect(poseStack, new ResourceLocation(Constants.MOD_ID, "textures/gui/gui_space_slider.png"), guiLeft + 189, guiTop + 94, 0, 0.4f, 0.4f, 0, 0, 14, 94);
-            getTile().drawRect(poseStack, new ResourceLocation(Constants.MOD_ID, "textures/gui/gui_space_slider.png"), guiLeft + 189, guiTop + 127, 0, 0.4f, 0.4f, 0, 252, 14, 4);
+            getTile().drawRect(poseStack, new ResourceLocation(Constants.MOD_ID, "textures/gui/gui_space_slider.png"),
+                    guiLeft + 189, guiTop + 94, 0, 0.4f, 0.4f, 0, 0, 14, 94);
+            getTile().drawRect(poseStack, new ResourceLocation(Constants.MOD_ID, "textures/gui/gui_space_slider.png"),
+                    guiLeft + 189, guiTop + 127, 0, 0.4f, 0.4f, 0, 252, 14, 4);
 
             getTile().drawRect(
                     poseStack,
                     new ResourceLocation(Constants.MOD_ID, "textures/gui/gui_space_slider.png"),
-                    (float) (guiLeft + 190.25f),
-                    guiTop + 95.25f + (float) (sliderPosition * sliderVertex * 0.4f),
+                    (float)(guiLeft + 190.25f),
+                    guiTop + 95.25f + (float)(sliderPosition * sliderVertex * 0.4f),
                     0,
                     0.37f,
                     0.4f,
                     15,
                     3,
                     8,
-                    (int) (1 * sliderVertex)
+                    (int)(1 * sliderVertex)
             );
 
             getTile().drawRect(
                     poseStack,
                     new ResourceLocation(Constants.MOD_ID, "textures/gui/gui_space_slider.png"),
-                    (float) (guiLeft + 190.25f),
-                    guiTop + 132.25f + (float) (sliderStoragePosition * sliderStorageVertex * 0.4f),
+                    (float)(guiLeft + 190.25f),
+                    guiTop + 132.25f + (float)(sliderStoragePosition * sliderStorageVertex * 0.4f),
                     0,
                     0.37f,
                     0.4f,
                     15,
                     3,
                     8,
-                    (int) (1 * sliderStorageVertex)
+                    (int)(1 * sliderStorageVertex)
             );
 
             RenderSystem.enableBlend();
             new SpaceMainBlueInterfaceWidget(tile, 108, 21, 76, 14).drawBackground(poseStack, guiLeft, guiTop);
             RenderSystem.disableBlend();
 
-            getTile().drawRect(poseStack, new ResourceLocation(Constants.MOD_ID, "textures/gui/gui_space_icons.png"), (float) (guiLeft + 108) + 76 / 2 - 4, guiTop + 24, 0, 0.5f, 0.5f, 6, 83, 17, 17);
+            getTile().drawRect(poseStack, new ResourceLocation(Constants.MOD_ID, "textures/gui/gui_space_icons.png"),
+                    (float)(guiLeft + 108) + 76 / 2 - 4, guiTop + 24, 0, 0.5f, 0.5f, 6, 83, 17, 17);
 
             int j = 0;
-            int resourceStart = Math.max(0, (int) (sliderPosition * 8));
+            int resourceStart = Math.max(0,(int)(sliderPosition * 8));
             int resourceEnd = Math.min(resourceList.size(), resourceStart + 8);
 
             for (int i = resourceStart; i < resourceEnd; i++) {
@@ -508,11 +573,13 @@ public class ScreenColony extends ScreenDefaultResearchTable {
                     ItemStack stack = (ItemStack) baseResource.getElement();
                     RenderSystem.enableBlend();
                     pose.translate(0, 0, -100);
-                    getTile().getItemRenderer().renderGuiItem(stack, ((25 + 32 + 53 + (j % 4) * 18)) + guiLeft, (int) ((41 + 15 + 15 + 15 + 11 + 18 * (j / 4))) + guiTop);
-                    getTile().getItemRenderer().renderGuiItemDecorations(Minecraft.getInstance().font, stack, ((25 + 32 + 53 + (j % 4) * 18)) + guiLeft, (int) ((41 + 15 + 15 + 15 + 11 + 18 * (j / 4))) + guiTop);
+                    getTile().getItemRenderer().renderGuiItem(stack,((25 + 32 + 53 + (j % 4) * 18)) + guiLeft,
+                            (int)((41 + 15 + 15 + 15 + 11 + 18 * (j / 4))) + guiTop);
+                    getTile().getItemRenderer().renderGuiItemDecorations(Minecraft.getInstance().font, stack,
+                            ((25 + 32 + 53 + (j % 4) * 18)) + guiLeft,(int)((41 + 15 + 15 + 15 + 11 + 18 * (j / 4)))
+                            + guiTop);
                     RenderSystem.disableBlend();
                     pose.translate(0, 0, 100);
-
                 } else {
                     int fluidX = ((25 + 32 + 53 + (j % 4) * 18)) + 1;
                     int fluidY = ((41 + 15 + 15 + 15 + 11 + 18 * (j / 4))) + 1;
@@ -543,7 +610,7 @@ public class ScreenColony extends ScreenDefaultResearchTable {
             j = 0;
 
             int storageStacksSize = storageStacks.size();
-            int storageStart = Math.max(0, (int) (sliderStoragePosition * 8));
+            int storageStart = Math.max(0,(int)(sliderStoragePosition * 8));
             int storageEnd = Math.min(storageTotalSize, storageStart + 8);
 
             for (int i = storageStart; i < storageEnd; i++) {
@@ -558,11 +625,13 @@ public class ScreenColony extends ScreenDefaultResearchTable {
                     ItemStack stack = (ItemStack) baseResource;
                     RenderSystem.enableBlend();
                     pose.translate(0, 0, -100);
-                    getTile().getItemRenderer().renderGuiItem(stack, ((25 + 32 + 53 + (j % 4) * 18)) + guiLeft, (int) ((41 + 15 + 15 + 15 + 11 + 18 * (j / 4))) + guiTop + 50);
-                    getTile().getItemRenderer().renderGuiItemDecorations(Minecraft.getInstance().font, stack, ((25 + 32 + 53 + (j % 4) * 18)) + guiLeft, (int) ((41 + 15 + 15 + 15 + 11 + 18 * (j / 4))) + 50 + guiTop);
+                    getTile().getItemRenderer().renderGuiItem(stack,((25 + 32 + 53 + (j % 4) * 18)) + guiLeft,
+                            (int)((41 + 15 + 15 + 15 + 11 + 18 * (j / 4))) + guiTop + 50);
+                    getTile().getItemRenderer().renderGuiItemDecorations(Minecraft.getInstance().font, stack,
+                            ((25 + 32 + 53 + (j % 4) * 18)) + guiLeft,(int)((41 + 15 + 15 + 15 + 11 + 18 * (j / 4)))
+                            + 50 + guiTop);
                     pose.translate(0, 0, 100);
                     RenderSystem.disableBlend();
-
                 } else if (baseResource instanceof FluidStack) {
                     FluidStack fluidStack = (FluidStack) baseResource;
                     if (fluidStack.isEmpty() || fluidStack.getFluid() == Fluids.EMPTY) {
@@ -595,24 +664,37 @@ public class ScreenColony extends ScreenDefaultResearchTable {
                 j++;
             }
 
-            getTile().drawRect(poseStack, new ResourceLocation(Constants.MOD_ID, "textures/gui/gui_space_other.png"), guiLeft + 108, guiTop + 38, 0, 0.75f, 0.75f, 152, 121, 103, 20);
+            getTile().drawRect(poseStack, new ResourceLocation(Constants.MOD_ID, "textures/gui/gui_space_other.png"),
+                    guiLeft + 108, guiTop + 38, 0, 0.75f, 0.75f, 152, 121, 103, 20);
 
             if (getTile().container.base.getSends() != null) {
                 List<Timer> timers = getTile().container.base.getSends().getTimers();
                 if (timers != null && !timers.isEmpty()) {
-                    getTile().drawCenteredText(poseStack, Localization.translate("iu.space.operation_active"), guiLeft + 108 + (103 / 2f) * 0.75f, guiTop + 42, 20, 0.5f, ModUtils.convertRGBAcolorToInt(255, 255, 255));
+                    getTile().drawCenteredText(poseStack, Localization.translate("iu.space.operation_active"),
+                            guiLeft + 108 + (103 / 2f) * 0.75f, guiTop + 42, 20, 0.5f, ModUtils.convertRGBAcolorToInt(255,
+                            255, 255));
                 } else {
-                    getTile().drawCenteredText(poseStack, Localization.translate("iu.space.operation_inactive"), guiLeft + 108 + (103 / 2f) * 0.75f, guiTop + 42, 20, 0.5f, ModUtils.convertRGBAcolorToInt(255, 255, 255));
+                    getTile().drawCenteredText(poseStack, Localization.translate("iu.space.operation_inactive"),
+                            guiLeft + 108 + (103 / 2f) * 0.75f, guiTop + 42, 20, 0.5f, ModUtils.convertRGBAcolorToInt(255,
+                            255, 255));
                 }
             } else {
-                getTile().drawCenteredText(poseStack, Localization.translate("iu.space.operation_inactive"), guiLeft + 108 + (103 / 2f) * 0.75f, guiTop + 42, 20, 0.5f, ModUtils.convertRGBAcolorToInt(255, 255, 255));
+                getTile().drawCenteredText(poseStack, Localization.translate("iu.space.operation_inactive"),
+                        guiLeft + 108 + (103 / 2f) * 0.75f, guiTop + 42, 20, 0.5f, ModUtils.convertRGBAcolorToInt(255,
+                        255, 255));
             }
 
-            getTile().drawRect(poseStack, new ResourceLocation(Constants.MOD_ID, "textures/gui/gui_space_other.png"), guiLeft + 107, guiTop + 55, 0, 0.75f, 0.75f, 0, 105, 103, 20);
-            getTile().drawCenteredText(poseStack, Localization.translate("iu.space.send_item"), guiLeft + 107 + (103 / 2f) * 0.75f, guiTop + 59, 20, 0.63f, ModUtils.convertRGBAcolorToInt(255, 255, 255));
+            getTile().drawRect(poseStack, new ResourceLocation(Constants.MOD_ID, "textures/gui/gui_space_other.png"),
+                    guiLeft + 107, guiTop + 55, 0, 0.75f, 0.75f, 0, 105, 103, 20);
+            getTile().drawCenteredText(poseStack, Localization.translate("iu.space.send_item"), guiLeft + 107
+                    + (103 / 2f) * 0.75f, guiTop + 59, 20, 0.63f, ModUtils.convertRGBAcolorToInt(255, 255,
+                    255));
 
-            getTile().drawRect(poseStack, new ResourceLocation(Constants.MOD_ID, "textures/gui/gui_space_other.png"), guiLeft + 107, guiTop + 75, 0, 0.75f, 0.75f, 0, 105, 103, 20);
-            getTile().drawCenteredText(poseStack, Localization.translate("iu.space.auto_" + getTile().container.base.colony.isAuto()), guiLeft + 107 + (103 / 2f) * 0.75f, guiTop + 80, 20, 0.5f, ModUtils.convertRGBAcolorToInt(255, 255, 255));
+            getTile().drawRect(poseStack, new ResourceLocation(Constants.MOD_ID, "textures/gui/gui_space_other.png"),
+                    guiLeft + 107, guiTop + 75, 0, 0.75f, 0.75f, 0, 105, 103, 20);
+            getTile().drawCenteredText(poseStack, Localization.translate("iu.space.auto_" + getTile().container.base.colony
+                    .isAuto()), guiLeft + 107 + (103 / 2f) * 0.75f, guiTop + 80, 20, 0.5f, ModUtils.convertRGBAcolorToInt(255,
+                    255, 255));
         }
     }
 
@@ -664,11 +746,13 @@ public class ScreenColony extends ScreenDefaultResearchTable {
             return true;
         }
 
-        if (mouseX >= x + offsetX1 + 108 && mouseX <= x + offsetX1 + 108 + 76 && mouseY >= y + offsetY1 + 21 && mouseY <= y + offsetY1 + 21 + 14) {
+        if (mouseX >= x + offsetX1 + 108 && mouseX <= x + offsetX1 + 108 + 76 && mouseY >= y + offsetY1 + 21
+                && mouseY <= y + offsetY1 + 21 + 14) {
             new PacketAddBuildingToColony(this.getTile().container.base.colony);
         }
 
-        if (mouseX >= x + offsetX1 + (width / 2) - 40 && mouseX <= x + offsetX1 + (width / 2) + 80 && mouseY >= y + offsetY1 + 198 && mouseY <= y + offsetY1 + 198 + 15) {
+        if (mouseX >= x + offsetX1 + (width / 2) - 40 && mouseX <= x + offsetX1 + (width / 2) + 80 && mouseY >= y
+                + offsetY1 + 198 && mouseY <= y + offsetY1 + 198 + 15) {
             if (getTile().container.player.getUUID().equals(getTile().container.base.getPlayer())) {
                 new PacketDeleteColony(
                         getTile().container.player,
@@ -680,7 +764,8 @@ public class ScreenColony extends ScreenDefaultResearchTable {
             }
         }
 
-        if (mouseX >= x + offsetX1 + 100 + 7 && mouseX <= x + offsetX1 + 100 + 7 + 103 * 0.75 && mouseY >= y + offsetY1 + 55 && mouseY <= y + offsetY1 + 55 + 20 * 0.75) {
+        if (mouseX >= x + offsetX1 + 100 + 7 && mouseX <= x + offsetX1 + 100 + 7 + 103 * 0.75 && mouseY >= y
+                + offsetY1 + 55 && mouseY <= y + offsetY1 + 55 + 20 * 0.75) {
             if (getTile().container.player.getUUID().equals(getTile().container.base.getPlayer())) {
                 new PacketSendResourceToEarth(
                         getTile().container.player,
@@ -689,7 +774,8 @@ public class ScreenColony extends ScreenDefaultResearchTable {
             }
         }
 
-        if (mouseX >= x + offsetX1 + 100 + 7 && mouseX <= x + offsetX1 + 100 + 7 + 103 * 0.75 && mouseY >= y + offsetY1 + 75 && mouseY <= y + offsetY1 + 75 + 20 * 0.75) {
+        if (mouseX >= x + offsetX1 + 100 + 7 && mouseX <= x + offsetX1 + 100 + 7 + 103 * 0.75 && mouseY >= y
+                + offsetY1 + 75 && mouseY <= y + offsetY1 + 75 + 20 * 0.75) {
             if (getTile().container.player.getUUID().equals(getTile().container.base.getPlayer())) {
                 new PacketCreateAutoSends(
                         getTile().container.player,
@@ -698,12 +784,17 @@ public class ScreenColony extends ScreenDefaultResearchTable {
             }
         }
 
-        if (hoverCreate) {
+        if (getTile().container.base.colony == null && mouseX >= x + offsetX1 + 37
+                && mouseX < x + offsetX1 + 114 && mouseY >= y + offsetY1 + 25
+                && mouseY < y + offsetY1 + 40) {
             if (getTile().getContainer().player.getUUID().equals(getTile().getContainer().base.getPlayer())) {
                 new PacketCreateColony(
                         getTile().getContainer().player,
-                        getTile().getContainer().base.body
+                        getTile().focusedPlanet
                 );
+            } else {
+                getTile().getContainer().player.displayClientMessage(Component.translatable("iu.space.colony.create.owner"),
+                        false);
             }
             getTile().getContainer().player.playSound(EnumSound.button.getSoundEvent(), 0.5F, 1);
             return true;

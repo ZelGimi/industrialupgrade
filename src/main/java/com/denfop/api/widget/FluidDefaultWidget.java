@@ -1,6 +1,5 @@
 package com.denfop.api.widget;
 
-
 import com.denfop.screen.ScreenIndustrialUpgrade;
 import com.denfop.utils.Localization;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -15,7 +14,6 @@ import java.util.List;
 import static com.denfop.api.widget.TankWidget.getSafeFluidSprite;
 
 public class FluidDefaultWidget extends ScreenWidget {
-
     private final FluidStack fluid;
 
     public FluidDefaultWidget(ScreenIndustrialUpgrade<?> gui, int x, int y, FluidStack fluid) {
@@ -23,7 +21,6 @@ public class FluidDefaultWidget extends ScreenWidget {
 
         this.fluid = fluid;
     }
-
 
     @Override
     public void drawForeground(PoseStack poseStack, final int mouseX, final int mouseY) {
@@ -41,7 +38,6 @@ public class FluidDefaultWidget extends ScreenWidget {
                 this.gui.drawTooltip(mouseX, mouseY, lines);
             }
         }
-
     }
 
     protected List<String> getToolTipOnlyName() {
@@ -106,5 +102,4 @@ public class FluidDefaultWidget extends ScreenWidget {
 
         return ret;
     }
-
 }

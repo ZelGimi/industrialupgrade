@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.Recipes;
@@ -50,7 +49,6 @@ import java.util.List;
 import java.util.Set;
 
 public class BlockEntityFluidHeater extends BlockEntityElectricMachine implements BlockEntityUpgrade, IHasRecipe {
-
     public final FluidHandlerRecipe fluid_handler;
     public final Fluids.InternalFluidTank fluidTank2;
     public final Fluids.InternalFluidTank fluidTank1;
@@ -69,9 +67,11 @@ public class BlockEntityFluidHeater extends BlockEntityElectricMachine implement
     protected double guiProgress;
 
     public BlockEntityFluidHeater(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismDouble("fluid_heater_energy_storage", 100.0D), 1, 2, BlockBaseMachine3Entity.fluid_heater, pos, state);
+        super(ModConfig.mechanismDouble("fluid_heater_energy_storage", 100.0D), 1, 2, BlockBaseMachine3Entity.fluid_heater,
+                pos, state);
         this.progress = 0;
-        this.defaultEnergyConsume = this.energyConsume = ModConfig.mechanismInt("fluid_heater_energy_use", 1);
+        this.defaultEnergyConsume = this.energyConsume = ModConfig.mechanismInt("fluid_heater_energy_use",
+                1);
         this.defaultOperationLength = this.operationLength = 200;
         this.defaultTier = 1;
         this.defaultEnergyStorage = 100;
@@ -79,11 +79,12 @@ public class BlockEntityFluidHeater extends BlockEntityElectricMachine implement
         Fluids fluids = this.addComponent(new Fluids(this));
         this.fluidTank1 = fluids.addTankInsert("fluidTank1", 12 * 1000);
 
-        this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("fluid_heater_soil_pollution_amount", 0.1D)));
-        this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("fluid_heater_air_pollution_amount", 0.1D)));
+        this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("fluid_heater_soil_pollution_amount",
+                0.1D)));
+        this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("fluid_heater_air_pollution_amount",
+                0.1D)));
 
         this.fluidTank2 = fluids.addTank("fluidTank2", 12 * 1000, Inventory.TypeItemSlot.OUTPUT);
-
 
         this.fluid_handler = new FluidHandlerRecipe("heat", fluids);
         this.fluidTank1.setAcceptedFluids(Fluids.fluidPredicate(this.fluid_handler.getFluids(0)));
@@ -95,7 +96,6 @@ public class BlockEntityFluidHeater extends BlockEntityElectricMachine implement
         this.fluidSlot2.setTypeFluidSlot(InventoryFluid.TypeFluidSlot.OUTPUT);
         this.upgradeSlot = new InventoryUpgrade(this, 4);
         Recipes.recipes.getRecipeFluid().addInitRecipes(this);
-
     }
 
     public static int applyModifier(int base, int extra, double multiplier) {
@@ -120,13 +120,11 @@ public class BlockEntityFluidHeater extends BlockEntityElectricMachine implement
                 FluidName.fluidisobutylene.getInstance().get(),
                 100
         ))));
-
     }
 
     public void readFromNBT(CompoundTag nbttagcompound) {
         super.readFromNBT(nbttagcompound);
         this.progress = nbttagcompound.getShort("progress");
-
     }
 
     public void addInformation(ItemStack stack, List<String> tooltip) {
@@ -139,7 +137,6 @@ public class BlockEntityFluidHeater extends BlockEntityElectricMachine implement
             tooltip.add(Localization.translate("iu.machines_work_length") + this.defaultOperationLength);
         }
         super.addInformation(stack, tooltip);
-
     }
 
     public CompoundTag writeToNBT(CompoundTag nbttagcompound) {
@@ -156,7 +153,6 @@ public class BlockEntityFluidHeater extends BlockEntityElectricMachine implement
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     @Override
@@ -184,7 +180,6 @@ public class BlockEntityFluidHeater extends BlockEntityElectricMachine implement
 
     public void onUnloaded() {
         super.onUnloaded();
-
     }
 
     public void updateEntityServer() {
@@ -220,17 +215,16 @@ public class BlockEntityFluidHeater extends BlockEntityElectricMachine implement
             }
         }
 
-
-        if (this.fluid_handler.output() != null && this.heat.getEnergy() > 500 && this.fluid_handler.canOperate() && this.fluid_handler.canFillFluid() && this.energy.canUseEnergy(
+        if (this.fluid_handler.output() != null && this.heat.getEnergy() > 500 && this.fluid_handler.canOperate()
+                && this.fluid_handler.canFillFluid() && this.energy.canUseEnergy(
                 energyConsume)) {
-
             if (!this.getActive()) {
                 setActive(true);
             }
             if (this.progress == 0) {
                 initiate(0);
             }
-            this.progress = (short) (this.progress + 1);
+            this.progress = (short)(this.progress + 1);
             this.energy.useEnergy(energyConsume);
             double k = this.progress;
 
@@ -258,7 +252,6 @@ public class BlockEntityFluidHeater extends BlockEntityElectricMachine implement
         if (this.upgradeSlot.tickNoMark()) {
             setOverclockRates();
         }
-
     }
 
     public void setOverclockRates() {
@@ -291,7 +284,6 @@ public class BlockEntityFluidHeater extends BlockEntityElectricMachine implement
         this.fluid_handler.fillFluid();
     }
 
-
     public MultiBlockEntity getTeBlock() {
         return BlockBaseMachine3Entity.fluid_heater;
     }
@@ -306,7 +298,8 @@ public class BlockEntityFluidHeater extends BlockEntityElectricMachine implement
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenFluidHeater((ContainerMenuHeatFluids) menu);
     }
 
@@ -316,6 +309,4 @@ public class BlockEntityFluidHeater extends BlockEntityElectricMachine implement
                 EnumBlockEntityUpgrade.FluidInput
         );
     }
-
-
 }

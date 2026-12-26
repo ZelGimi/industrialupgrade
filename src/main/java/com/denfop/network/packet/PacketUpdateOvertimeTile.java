@@ -12,9 +12,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import java.io.IOException;
 
 public class PacketUpdateOvertimeTile implements IPacket {
-
     public PacketUpdateOvertimeTile() {
-
     }
 
     public PacketUpdateOvertimeTile(CustomPacketBuffer data, ServerPlayer player) {
@@ -29,7 +27,6 @@ public class PacketUpdateOvertimeTile implements IPacket {
             if (te != null) {
                 ((BlockEntityBase) te).readUpdatePacket(buf);
             }
-
         }
     }
 
@@ -49,12 +46,10 @@ public class PacketUpdateOvertimeTile implements IPacket {
         byte[] bytes = new byte[is.writerIndex() - is.readerIndex()];
         is.readBytes(bytes);
         apply(pos, entityPlayer.getLevel(), bytes);
-
     }
 
     @Override
     public EnumTypePacket getPacketType() {
         return EnumTypePacket.SERVER;
     }
-
 }

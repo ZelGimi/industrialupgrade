@@ -1,10 +1,8 @@
 package com.denfop.api.otherenergies.cool;
 
-
 import java.util.ArrayList;
 
 public class CoolTickList<T extends CoolTick<ICoolSource, Path>> extends ArrayList<T> {
-
     @Override
     public boolean contains(final Object o) {
         if (o instanceof ICoolSource) {

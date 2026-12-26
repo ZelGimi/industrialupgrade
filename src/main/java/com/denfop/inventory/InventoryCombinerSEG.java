@@ -1,6 +1,5 @@
 package com.denfop.inventory;
 
-
 import com.denfop.IUItem;
 import com.denfop.api.widget.EnumTypeSlot;
 import com.denfop.api.widget.ITypeSlot;
@@ -8,7 +7,6 @@ import com.denfop.blockentity.base.BlockEntityCombinerSEGenerators;
 import net.minecraft.world.item.ItemStack;
 
 public class InventoryCombinerSEG extends Inventory implements ITypeSlot {
-
     private final BlockEntityCombinerSEGenerators tile;
     private int stackSizeLimit;
 
@@ -39,7 +37,6 @@ public class InventoryCombinerSEG extends Inventory implements ITypeSlot {
                 }
             }
         }
-
     }
 
     @Override
@@ -63,7 +60,6 @@ public class InventoryCombinerSEG extends Inventory implements ITypeSlot {
         return content;
     }
 
-
     public boolean canPlaceItem(final int index, ItemStack itemStack) {
         return itemStack.is((IUItem.adv_se_generator.getItem()))
                 || itemStack.is((IUItem.blockSE.getItem()))
@@ -85,9 +81,7 @@ public class InventoryCombinerSEG extends Inventory implements ITypeSlot {
             if (!get(i).isEmpty()) {
                 maxEnergy += 10000 * Math.min(get(i).getCount(), 4);
             }
-
         }
         return maxEnergy;
     }
-
 }

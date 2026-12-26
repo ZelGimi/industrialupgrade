@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.blockentity.MultiBlockEntity;
@@ -37,17 +36,15 @@ import java.io.IOException;
 import java.util.List;
 
 public class BlockEntityPrimalPump extends BlockEntityElectricLiquidTankInventory {
-
-
     public ComponentProgress componentProgress;
     private int prevAmount;
 
     public BlockEntityPrimalPump(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismDouble("primal_pump_energy_storage", 0.0D), 1, ModConfig.mechanismInt("primal_pump_tank_capacity", 4), BlockPrimalPumpEntity.primal_pump, pos, state);
-        componentProgress = this.addComponent(new ComponentProgress(this, 1, (short) 25));
+        super(ModConfig.mechanismDouble("primal_pump_energy_storage", 0.0D), 1, ModConfig.mechanismInt("primal_pump_tank_capacity",
+                4), BlockPrimalPumpEntity.primal_pump, pos, state);
+        componentProgress = this.addComponent(new ComponentProgress(this, 1,(short) 25));
         this.fluidTank.setTypeItemSlot(Inventory.TypeItemSlot.OUTPUT);
     }
-
 
     @Override
     public MultiBlockEntity getTeBlock() {
@@ -62,8 +59,6 @@ public class BlockEntityPrimalPump extends BlockEntityElectricLiquidTankInventor
     @Override
     public void readContainerPacket(final CustomPacketBuffer customPacketBuffer) {
         super.readContainerPacket(customPacketBuffer);
-
-
     }
 
     @Override
@@ -92,14 +87,13 @@ public class BlockEntityPrimalPump extends BlockEntityElectricLiquidTankInventor
                 throw new RuntimeException(e);
             }
         }
-
     }
 
     @Override
     public boolean onSneakingActivated(Player player, InteractionHand hand, Direction side, Vec3 vec3) {
         if (!this.getWorld().isClientSide && this.fluidTank.getFluidAmount() + 1000 <= this.fluidTank.getCapacity()) {
             if (componentProgress.getProgress() < componentProgress.getMaxValue()) {
-                componentProgress.addProgress(0, (short) 4);
+                componentProgress.addProgress(0,(short) 4);
             } else {
                 if (this.canoperate()) {
                     componentProgress.setProgress((short) 0);
@@ -115,16 +109,13 @@ public class BlockEntityPrimalPump extends BlockEntityElectricLiquidTankInventor
     @Override
     public boolean onActivated(Player player, InteractionHand hand, Direction side, Vec3 vec3) {
         if (!this.getWorld().isClientSide && FluidHandlerFix.getFluidHandler(player.getItemInHand(hand)) != null) {
-
             return ModUtils.interactWithFluidHandler(player, hand,
                     fluids.getCapability(ForgeCapabilities.FLUID_HANDLER, side)
             );
         } else {
-
             return super.onActivated(player, hand, side, vec3);
         }
     }
-
 
     @Override
     public CustomPacketBuffer writeContainerPacket() {
@@ -139,7 +130,6 @@ public class BlockEntityPrimalPump extends BlockEntityElectricLiquidTankInventor
             tooltip.add(Localization.translate("primitive_pump.info" + i));
         }
     }
-
 
     public CustomPacketBuffer writePacket() {
         CustomPacketBuffer customPacketBuffer = super.writePacket();
@@ -173,7 +163,6 @@ public class BlockEntityPrimalPump extends BlockEntityElectricLiquidTankInventor
         for (int i = this.pos.getX() - 1; i <= this.pos.getX() + 1; i++) {
             for (int j = this.pos.getZ() - 1; j <= this.pos.getZ() + 1; j++) {
                 for (int k = this.pos.getY() - 1; k <= this.pos.getY() - 1; k++) {
-
                     if (this.fluidTank.getFluidAmount() >= this.fluidTank.getCapacity()) {
                         return false;
                     }
@@ -188,10 +177,8 @@ public class BlockEntityPrimalPump extends BlockEntityElectricLiquidTankInventor
                         canOperate = true;
                     }
                 }
-
             }
         }
-
 
         return canOperate;
     }
@@ -203,8 +190,6 @@ public class BlockEntityPrimalPump extends BlockEntityElectricLiquidTankInventor
         if (freespace >= 1000) {
             BlockState block = this.getWorld().getBlockState(pos);
             if (block.getMaterial().isLiquid()) {
-
-
                 if (block.getBlock() instanceof IFluidBlock) {
                     IFluidBlock liquid = (IFluidBlock) block.getBlock();
                     if ((this.fluidTank.getFluid().isEmpty() || this.fluidTank
@@ -237,17 +222,12 @@ public class BlockEntityPrimalPump extends BlockEntityElectricLiquidTankInventor
             }
         }
 
-
         return ret;
     }
 
-
     public void onLoaded() {
         super.onLoaded();
-
-
     }
-
 
     public double getEnergy() {
         return this.energy.getEnergy();
@@ -271,10 +251,8 @@ public class BlockEntityPrimalPump extends BlockEntityElectricLiquidTankInventor
         return nbttagcompound;
     }
 
-
     @Override
     public SoundEvent getSound() {
         return EnumSound.PumpOp.getSoundEvent();
     }
-
 }

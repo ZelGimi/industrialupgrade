@@ -17,7 +17,6 @@ import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
 
 public class ComponentPollution extends AbstractComponent {
-
     boolean active = false;
     private ComponentTimer timer;
     private ItemStack stack;
@@ -40,7 +39,6 @@ public class ComponentPollution extends AbstractComponent {
         if (this.active) {
             this.timer.setCanWork(false);
         }
-
     }
 
     public ChunkPos getChunkPos() {
@@ -87,7 +85,6 @@ public class ComponentPollution extends AbstractComponent {
             } else {
                 this.percent = 1;
             }
-
         }
         this.timer.percent = this.percent;
     }
@@ -121,7 +118,6 @@ public class ComponentPollution extends AbstractComponent {
     }
 
     public void onNetworkUpdate(CustomPacketBuffer is) throws IOException {
-
         this.active = is.readBoolean();
     }
 
@@ -174,5 +170,4 @@ public class ComponentPollution extends AbstractComponent {
         this.timer.setCanWork(true);
         return this.stack.copy();
     }
-
 }

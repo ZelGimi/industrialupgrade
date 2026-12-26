@@ -6,7 +6,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.fluids.FluidStack;
 
 public class BaseResource implements IBaseResource {
-
     private final FluidStack fluidStack;
     private final EnumTypeRovers typeRovers;
     private ItemStack stack;
@@ -26,7 +25,8 @@ public class BaseResource implements IBaseResource {
         SpaceNet.instance.addResource(this);
     }
 
-    public BaseResource(FluidStack fluidStack, int minchance, int maxchance, int percentplanet, IBody body, EnumTypeRovers typeRovers) {
+    public BaseResource(FluidStack fluidStack, int minchance, int maxchance, int percentplanet, IBody body,
+            EnumTypeRovers typeRovers) {
         this.stack = null;
         this.fluidStack = fluidStack;
         this.max = maxchance;
@@ -53,7 +53,6 @@ public class BaseResource implements IBaseResource {
         }
         typeRovers = EnumTypeRovers.values()[tagCompound.getByte("rovers")];
     }
-
 
     @Override
     public ItemStack getItemStack() {
@@ -92,10 +91,10 @@ public class BaseResource implements IBaseResource {
 
     @Override
     public CompoundTag writeNBTTag(final CompoundTag tagCompound) {
-        tagCompound.putByte("percentplanet", (byte) percentplanet);
-        tagCompound.putByte("min", (byte) min);
-        tagCompound.putByte("max", (byte) max);
-        tagCompound.putByte("rovers", (byte) typeRovers.ordinal());
+        tagCompound.putByte("percentplanet",(byte) percentplanet);
+        tagCompound.putByte("min",(byte) min);
+        tagCompound.putByte("max",(byte) max);
+        tagCompound.putByte("rovers",(byte) typeRovers.ordinal());
         tagCompound.putBoolean("hasItem", stack != null);
         if (stack != null) {
             tagCompound.put("stack", stack.save(new CompoundTag()));
@@ -111,5 +110,4 @@ public class BaseResource implements IBaseResource {
     public EnumTypeRovers getTypeRovers() {
         return typeRovers;
     }
-
 }

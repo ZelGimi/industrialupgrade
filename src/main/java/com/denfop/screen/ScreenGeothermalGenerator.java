@@ -20,11 +20,10 @@ import java.util.List;
 import static com.denfop.api.widget.TankWidget.getSafeFluidSprite;
 
 public class ScreenGeothermalGenerator<T extends ContainerMenuGeothermalgenerator> extends ScreenMain<ContainerMenuGeothermalgenerator> {
-
     public ScreenGeothermalGenerator(ContainerMenuGeothermalgenerator guiContainer) {
         super(guiContainer);
         this.componentList.clear();
-        this.addComponent(new ScreenWidget(this, 110, (this.imageHeight - 80) / 2, EnumTypeComponent.QUANTUM_ENERGY_WEIGHT,
+        this.addComponent(new ScreenWidget(this, 110,(this.imageHeight - 80) / 2, EnumTypeComponent.QUANTUM_ENERGY_WEIGHT,
                 new WidgetDefault<>(this.container.base.getEnergy())
         ));
         this.addWidget((new FluidDefaultWidget(this, this.imageWidth / 2 - 10, 20,
@@ -61,7 +60,8 @@ public class ScreenGeothermalGenerator<T extends ContainerMenuGeothermalgenerato
 
             @Override
             public void drawForeground(PoseStack poseStack, final int mouseX, final int mouseY) {
-                if (mouseX >= this.x - 4 && mouseX <= this.x + 15 && mouseY >= this.y - 4 && mouseY <= this.y + 51) {
+                if (mouseX >= this.x - 4 && mouseX <= this.x + 15 && mouseY >= this.y - 4 && mouseY <= this.y
+                        + 51) {
                     List<String> lines = this.getToolTip();
                     if (this.getTooltipProvider() != null) {
                         String tooltip = this.getTooltipProvider().get();
@@ -79,7 +79,8 @@ public class ScreenGeothermalGenerator<T extends ContainerMenuGeothermalgenerato
     }
 
     @Override
-    protected void drawGuiContainerBackgroundLayer(PoseStack poseStack, final float partialTicks, final int mouseX, final int mouseY) {
+    protected void drawGuiContainerBackgroundLayer(PoseStack poseStack, final float partialTicks, final int mouseX,
+            final int mouseY) {
         super.drawGuiContainerBackgroundLayer(poseStack, partialTicks, mouseX, mouseY);
         bindTexture();
         RenderSystem.setShaderColor(1, 1, 1, 1);
@@ -95,5 +96,4 @@ public class ScreenGeothermalGenerator<T extends ContainerMenuGeothermalgenerato
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guigeothermalpump.png");
     }
-
 }

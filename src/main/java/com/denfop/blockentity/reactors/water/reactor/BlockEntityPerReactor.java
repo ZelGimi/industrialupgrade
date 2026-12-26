@@ -10,7 +10,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityPerReactor extends BlockEntityMultiBlockElement implements IReactor {
-
     public BlockEntityPerReactor(BlockPos pos, BlockState state) {
         super(BlockWaterReactorsEntity.water_per_reactor, pos, state);
     }
@@ -29,5 +28,4 @@ public class BlockEntityPerReactor extends BlockEntityMultiBlockElement implemen
     public int getBlockLevel() {
         return 3;
     }
-
 }

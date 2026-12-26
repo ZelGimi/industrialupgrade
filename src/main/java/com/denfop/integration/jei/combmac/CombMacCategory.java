@@ -39,7 +39,6 @@ import java.util.Collections;
 import java.util.List;
 
 public class CombMacCategory extends ScreenMain implements IRecipeCategory<CombMacHandler> {
-
     private final IDrawableStatic bg;
     private final ContainerMenuMultiMachine container1;
     private final ScreenWidget progress_bar;
@@ -78,20 +77,17 @@ public class CombMacCategory extends ScreenMain implements IRecipeCategory<CombM
                     this.progress_bar.setX(xX);
                     this.progress_bar.setY(yY + 19);
                 }
-
             }
         }
 
         this.componentList.add(progress_bar);
     }
 
-
     @Nonnull
     @Override
     public String getTitles() {
         return Localization.translate(ItemStackHelper.fromData(IUItem.machines_base1, 1, 6).getDescriptionId());
     }
-
 
     @Nonnull
     @Override
@@ -100,7 +96,8 @@ public class CombMacCategory extends ScreenMain implements IRecipeCategory<CombM
     }
 
     @Override
-    public void draw(CombMacHandler recipe, IRecipeSlotsView recipeSlotsView, PoseStack stack, double mouseX, double mouseY) {
+    public void draw(CombMacHandler recipe, IRecipeSlotsView recipeSlotsView, PoseStack stack, double mouseX,
+            double mouseY) {
         progress++;
         if (this.energy < 100) {
             energy++;
@@ -122,8 +119,8 @@ public class CombMacCategory extends ScreenMain implements IRecipeCategory<CombM
         final List<ItemStack> inputs = Collections.singletonList(recipes.getInput());
         int i = 0;
         for (; i < inputs.size(); i++) {
-            builder.addSlot(RecipeIngredientRole.INPUT, slots1.get(i).getJeiX(), slots1.get(i).getJeiY()).addItemStacks(JeiIngredientHelper.getInputVariants(recipes, i, inputs.get(i)));
-
+            builder.addSlot(RecipeIngredientRole.INPUT, slots1.get(i).getJeiX(), slots1.get(i).getJeiY()).addItemStacks(JeiIngredientHelper
+                    .getInputVariants(recipes, i, inputs.get(i)));
         }
 
         final SlotInvSlot outputSlot = container1.findClassSlot(InventoryOutput.class);
@@ -138,6 +135,4 @@ public class CombMacCategory extends ScreenMain implements IRecipeCategory<CombM
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine.png");
     }
-
-
 }

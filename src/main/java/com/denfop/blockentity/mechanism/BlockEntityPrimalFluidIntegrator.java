@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.Recipes;
@@ -48,8 +47,6 @@ import java.util.Set;
 
 public class BlockEntityPrimalFluidIntegrator extends BlockEntityElectricMachine implements
         BlockEntityUpgrade, IUpdateTick, IUpdatableTileEvent, IHasRecipe {
-
-
     public final InventoryRecipes inputSlotA;
     public final Fluids.InternalFluidTank fluidTank1;
     public final Fluids.InternalFluidTank fluidTank2;
@@ -69,7 +66,8 @@ public class BlockEntityPrimalFluidIntegrator extends BlockEntityElectricMachine
     private int prevAmount1;
 
     public BlockEntityPrimalFluidIntegrator(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismDouble("primitive_fluid_integrator_energy_storage", 0.0D), 0, 1, BlockPrimalFluidIntegratorEntity.primal_fluid_integrator, pos, state);
+        super(ModConfig.mechanismDouble("primitive_fluid_integrator_energy_storage", 0.0D), 0, 1, BlockPrimalFluidIntegratorEntity
+                .primal_fluid_integrator, pos, state);
         Recipes.recipes.addInitRecipes(this);
 
         this.progress = 0;
@@ -80,9 +78,7 @@ public class BlockEntityPrimalFluidIntegrator extends BlockEntityElectricMachine
         this.inputSlotA = new InventoryRecipes(this, "primal_fluid_integrator", this, this.fluidTank1) {
             @Override
             public boolean canPlaceItem(final int index, final ItemStack itemStack) {
-
                 return super.canPlaceItem(0, itemStack);
-
             }
         };
 
@@ -90,7 +86,6 @@ public class BlockEntityPrimalFluidIntegrator extends BlockEntityElectricMachine
         this.fluid_handler = new FluidHandlerRecipe("primal_fluid_integrator", fluids);
         this.fluidTank1.setAcceptedFluids(Fluids.fluidPredicate(this.fluid_handler.getFluids(0)));
         this.fluidTank2.setAcceptedFluids(Fluids.fluidPredicate(this.fluid_handler.getOutputFluids(0)));
-
     }
 
     public static void addRecipe(ItemStack container, ItemStack output, FluidStack fluidStack, FluidStack outputfluidStack) {
@@ -105,7 +100,6 @@ public class BlockEntityPrimalFluidIntegrator extends BlockEntityElectricMachine
         Recipes.recipes.getRecipeFluid().addRecipe("primal_fluid_integrator", new BaseFluidMachineRecipe(new InputFluid(
                 container, fluidStack), Collections.singletonList(
                 outputfluidStack)));
-
     }
 
     public static void addRecipe(IInputItemStack container, ItemStack output, FluidStack fluidStack, FluidStack outputfluidStack) {
@@ -120,19 +114,16 @@ public class BlockEntityPrimalFluidIntegrator extends BlockEntityElectricMachine
         Recipes.recipes.getRecipeFluid().addRecipe("primal_fluid_integrator", new BaseFluidMachineRecipe(new InputFluid(
                 container, fluidStack), Collections.singletonList(
                 outputfluidStack)));
-
     }
 
     public void addInformation(ItemStack stack, List<String> tooltip) {
         for (int i = 1; i < 6; i++) {
             tooltip.add(Localization.translate("fluid_integrator.info" + i));
         }
-
     }
 
     public List<AABB> getAabbs(boolean forCollision) {
         return Collections.singletonList(new AABB(-0.2D, 0.0D, -0.2D, 1.2D, 1D, 1.2D));
-
     }
 
     @Override
@@ -148,16 +139,15 @@ public class BlockEntityPrimalFluidIntegrator extends BlockEntityElectricMachine
                 this.fluidTank2.readFromNBT(fluidTank2.writeToNBT(new CompoundTag()));
             }
             try {
-                inputSlotA.readFromNbt(((Inventory) (DecoderHandler.decode(customPacketBuffer))).writeToNbt(new CompoundTag()));
+                inputSlotA.readFromNbt(((Inventory)(DecoderHandler.decode(customPacketBuffer))).writeToNbt(new CompoundTag()));
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
             try {
-                outputSlot.readFromNbt(((Inventory) (DecoderHandler.decode(customPacketBuffer))).writeToNbt(new CompoundTag()));
+                outputSlot.readFromNbt(((Inventory)(DecoderHandler.decode(customPacketBuffer))).writeToNbt(new CompoundTag()));
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
-
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -179,7 +169,6 @@ public class BlockEntityPrimalFluidIntegrator extends BlockEntityElectricMachine
         if (name.equals("guiProgress")) {
             try {
                 guiProgress = (double) DecoderHandler.decode(is);
-
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
@@ -202,14 +191,14 @@ public class BlockEntityPrimalFluidIntegrator extends BlockEntityElectricMachine
         }
         if (name.equals("slot")) {
             try {
-                inputSlotA.readFromNbt(((Inventory) (DecoderHandler.decode(is))).writeToNbt(new CompoundTag()));
+                inputSlotA.readFromNbt(((Inventory)(DecoderHandler.decode(is))).writeToNbt(new CompoundTag()));
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
         }
         if (name.equals("slot1")) {
             try {
-                outputSlot.readFromNbt(((Inventory) (DecoderHandler.decode(is))).writeToNbt(new CompoundTag()));
+                outputSlot.readFromNbt(((Inventory)(DecoderHandler.decode(is))).writeToNbt(new CompoundTag()));
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
@@ -226,7 +215,6 @@ public class BlockEntityPrimalFluidIntegrator extends BlockEntityElectricMachine
     public boolean onActivated(Player player, InteractionHand hand, Direction side, Vec3 vec3) {
         if (!this.getWorld().isClientSide && FluidHandlerFix.getFluidHandler(player
                 .getItemInHand(hand)) != null) {
-
             return ModUtils.interactWithFluidHandler(player, hand,
                     fluids.getCapability(ForgeCapabilities.FLUID_HANDLER, side)
             );
@@ -287,13 +275,14 @@ public class BlockEntityPrimalFluidIntegrator extends BlockEntityElectricMachine
 
     @Override
     public void init() {
-
-        addRecipe(new ItemStack(IUItem.iuingot.getStack(15), 1), new ItemStack(IUItem.iudust.getStack(42), 1),
+        addRecipe(new ItemStack(IUItem.iuingot.getStack(15), 1), new ItemStack(IUItem.iudust.getStack(42),
+                1),
                 new FluidStack(FluidName.fluiddibromopropane.getInstance().get(), 200),
                 new FluidStack(FluidName.fluidpropylene.getInstance().get()
                         , 200)
         );
-        addRecipe(new ItemStack(IUItem.crafting_elements.getStack(482), 1), new ItemStack(IUItem.iudust.getStack(43), 1),
+        addRecipe(new ItemStack(IUItem.crafting_elements.getStack(482), 1), new ItemStack(IUItem.iudust.getStack(43),
+                1),
                 new FluidStack(net.minecraft.world.level.material.Fluids.WATER, 200),
                 new FluidStack(FluidName.fluidacetylene.getInstance().get()
                         , 200)
@@ -304,23 +293,27 @@ public class BlockEntityPrimalFluidIntegrator extends BlockEntityElectricMachine
                 new FluidStack(FluidName.fluidcoppersulfate.getInstance().get()
                         , 200)
         );
-        addRecipe(new ItemStack(IUItem.crafting_elements.getStack(489), 1), new ItemStack(IUItem.crafting_elements.getStack(487), 1),
+        addRecipe(new ItemStack(IUItem.crafting_elements.getStack(489), 1), new ItemStack(IUItem.crafting_elements.getStack(487),
+                1),
                 new FluidStack(FluidName.fluidcoppersulfate.getInstance().get(), 500),
                 new FluidStack(FluidName.fluidwastesulfuricacid.getInstance().get()
                         , 500)
         );
-        addRecipe(new ItemStack(IUItem.heavyore.getItemStack(4), 1), new ItemStack(IUItem.smalldust.getStack(22), 1),
+        addRecipe(new ItemStack(IUItem.heavyore.getItemStack(4), 1), new ItemStack(IUItem.smalldust.getStack(22),
+                1),
                 new FluidStack(net.minecraft.world.level.material.Fluids.WATER, 1000),
                 new FluidStack(FluidName.fluidsulfuroxide.getInstance().get()
                         , 200)
         );
-        addRecipe(new ItemStack(IUItem.crafting_elements.getStack(492), 1), new ItemStack(IUItem.crafting_elements.getStack(493), 1),
+        addRecipe(new ItemStack(IUItem.crafting_elements.getStack(492), 1), new ItemStack(IUItem.crafting_elements.getStack(493),
+                1),
                 new FluidStack(net.minecraft.world.level.material.Fluids.WATER, 500),
                 new FluidStack(FluidName.fluidhydrogen.getInstance().get()
                         , 50)
         );
 
-        addRecipe(Recipes.inputFactory.getInput("forge:dusts/coal"), new ItemStack(IUItem.crafting_elements.getStack(498), 1),
+        addRecipe(Recipes.inputFactory.getInput("forge:dusts/coal"), new ItemStack(IUItem.crafting_elements.getStack(498),
+                1),
                 new FluidStack(FluidName.fluidhydrogen.getInstance().get(), 200),
                 new FluidStack(net.minecraft.world.level.material.Fluids.WATER
                         , 100)
@@ -345,7 +338,6 @@ public class BlockEntityPrimalFluidIntegrator extends BlockEntityElectricMachine
 
     @Override
     public void onUpdate() {
-
     }
 
     public void onLoaded() {
@@ -356,15 +348,13 @@ public class BlockEntityPrimalFluidIntegrator extends BlockEntityElectricMachine
             this.getOutput();
             new PacketUpdateFieldTile(this, "slot", this.inputSlotA);
             new PacketUpdateFieldTile(this, "slot1", this.outputSlot);
+            this.guiProgress = Math.max(0.0, Math.min(1.0, this.progress / (double) Math.max(1, this.operationLength)));
         }
-
-
     }
 
     public void readFromNBT(CompoundTag nbttagcompound) {
         super.readFromNBT(nbttagcompound);
         this.progress = nbttagcompound.getShort("progress");
-
     }
 
     public CompoundTag writeToNBT(CompoundTag nbttagcompound) {
@@ -381,7 +371,6 @@ public class BlockEntityPrimalFluidIntegrator extends BlockEntityElectricMachine
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     @Override
@@ -462,19 +451,19 @@ public class BlockEntityPrimalFluidIntegrator extends BlockEntityElectricMachine
             }
         }
 
-        if (this.output != null && !this.inputSlotA.isEmpty() && this.outputSlot.isEmpty() && this.outputSlot.canAdd(this.output
+        if (this.output != null && !this.inputSlotA.isEmpty() && this.outputSlot.isEmpty() && this.outputSlot.canAdd(this
+                .output
                 .getRecipe()
-                .getOutput().items) && this.inputSlotA.continue_process(this.output) && this.fluid_handler.output() != null && fluid_handler.canOperate() && this.fluid_handler.canFillFluid()) {
+                .getOutput().items) && this.inputSlotA.continue_process(this.output) && this.fluid_handler.output() != null
+                && fluid_handler.canOperate() && this.fluid_handler.canFillFluid()) {
             if (!this.getActive()) {
                 setActive(true);
             }
             if (this.progress == 0) {
                 initiate(0);
             }
-            this.progress = (short) (this.progress + 1);
-            double k = this.progress;
-
-            this.guiProgress = (k / this.operationLength);
+            this.progress = (short)(this.progress + 1);
+            this.guiProgress = Math.max(0.0, Math.min(1.0, this.progress / (double) Math.max(1, this.operationLength)));
             if (this.progress >= this.operationLength) {
                 this.guiProgress = 0;
                 operate();
@@ -486,6 +475,7 @@ public class BlockEntityPrimalFluidIntegrator extends BlockEntityElectricMachine
                 new PacketUpdateFieldTile(this, "guiProgress", this.guiProgress);
             }
         } else {
+            double previousGuiProgress = this.guiProgress;
             if (this.progress != 0 && getActive()) {
                 initiate(0);
             }
@@ -496,9 +486,12 @@ public class BlockEntityPrimalFluidIntegrator extends BlockEntityElectricMachine
             if (this.getActive()) {
                 setActive(false);
             }
+            this.guiProgress = Math.max(0.0, Math.min(1.0, this.progress / (double) Math.max(1, this.operationLength)));
+            if (Double.compare(previousGuiProgress, this.guiProgress) != 0) {
+                new PacketUpdateFieldTile(this, "guiProgress", this.guiProgress);
+            }
         }
     }
-
 
     public void operate() {
         for (int i = 0; i < 1; i++) {
@@ -530,9 +523,7 @@ public class BlockEntityPrimalFluidIntegrator extends BlockEntityElectricMachine
         );
     }
 
-
     public double getProgress() {
         return this.guiProgress;
     }
-
 }

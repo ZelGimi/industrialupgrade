@@ -5,7 +5,6 @@ import com.denfop.containermenu.slot.SlotInvSlot;
 import net.minecraft.world.entity.player.Player;
 
 public class ContainerMenuWireInsulator extends ContainerMenuFullInv<BlockEntityWireInsulator> {
-
     public ContainerMenuWireInsulator(final Player player, final BlockEntityWireInsulator base) {
         super(player, base);
         this.addSlotToContainer(new SlotInvSlot(base.inputSlotA, 0, 50 - 30, 35));
@@ -28,5 +27,4 @@ public class ContainerMenuWireInsulator extends ContainerMenuFullInv<BlockEntity
             addSlotToContainer(new SlotInvSlot(base.upgradeSlot, i, 152, 8 + i * 18));
         }
     }
-
 }

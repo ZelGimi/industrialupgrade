@@ -36,7 +36,6 @@ import java.util.Collections;
 import java.util.List;
 
 public class BiomassCategory extends ScreenMain implements IRecipeCategory<BiomassHandler> {
-
     private final IDrawableStatic bg;
     private final ContainerMenuItemDivider container1;
     private final ScreenWidget progress_bar;
@@ -47,7 +46,8 @@ public class BiomassCategory extends ScreenMain implements IRecipeCategory<Bioma
     public BiomassCategory(
             final IGuiHelper guiHelper, JeiInform jeiInform
     ) {
-        super(((BlockEntityItemDivider) BlockBaseMachine3Entity.item_divider.getDummyTe()).getGuiContainer(Minecraft.getInstance().player));
+        super(((BlockEntityItemDivider) BlockBaseMachine3Entity.item_divider.getDummyTe()).getGuiContainer(Minecraft.getInstance()
+                .player));
         bg = guiHelper.createDrawable(new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine" +
                         ".png"), 3, 3, 140,
                 77
@@ -60,17 +60,14 @@ public class BiomassCategory extends ScreenMain implements IRecipeCategory<Bioma
         this.componentList.clear();
         this.container1 = (ContainerMenuItemDivider) this.getContainer();
         progress_bar = new ScreenWidget(this, 70, 35, EnumTypeComponent.PROCESS,
-                new WidgetDefault<>(new ComponentProgress(this.container1.base, 1, (short) 100))
+                new WidgetDefault<>(new ComponentProgress(this.container1.base, 1,(short) 100))
         );
         this.componentList.add(slots);
         this.componentList.add(progress_bar);
         this.addWidget(TankWidget.createNormal(this, 100, 4,
                 ((BlockEntityItemDivider) BlockBaseMachine3Entity.item_divider.getDummyTe()).fluidTank1
         ));
-
-
     }
-
 
     @Nonnull
     @Override
@@ -79,7 +76,8 @@ public class BiomassCategory extends ScreenMain implements IRecipeCategory<Bioma
     }
 
     @Override
-    public void draw(BiomassHandler recipe, IRecipeSlotsView recipeSlotsView, PoseStack stack, double mouseX, double mouseY) {
+    public void draw(BiomassHandler recipe, IRecipeSlotsView recipeSlotsView, PoseStack stack, double mouseX,
+            double mouseY) {
         progress++;
         if (this.energy < 100) {
             energy++;
@@ -104,7 +102,6 @@ public class BiomassCategory extends ScreenMain implements IRecipeCategory<Bioma
         return bg;
     }
 
-
     @Override
     public RecipeType<BiomassHandler> getRecipeType() {
         return jeiInform.recipeType;
@@ -116,17 +113,15 @@ public class BiomassCategory extends ScreenMain implements IRecipeCategory<Bioma
         final List<ItemStack> inputs = Collections.singletonList(recipes.getInput());
         int i = 0;
         for (; i < inputs.size(); i++) {
-            builder.addSlot(RecipeIngredientRole.INPUT, slots1.get(i).getJeiX(), slots1.get(i).getJeiY() - 10).addItemStack(inputs.get(i));
-
+            builder.addSlot(RecipeIngredientRole.INPUT, slots1.get(i).getJeiX(), slots1.get(i).getJeiY() - 10).addItemStack(inputs
+                    .get(i));
         }
 
-        builder.addSlot(RecipeIngredientRole.OUTPUT, 104, 8).setFluidRenderer(1000, true, 12, 47).addFluidStack(recipes.getOutput().getFluid(), recipes.getOutput().getAmount());
+        builder.addSlot(RecipeIngredientRole.OUTPUT, 104, 8).setFluidRenderer(1000, true, 12, 47).addFluidStack(recipes
+                .getOutput().getFluid(), recipes.getOutput().getAmount());
     }
-
 
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine.png");
     }
-
-
 }

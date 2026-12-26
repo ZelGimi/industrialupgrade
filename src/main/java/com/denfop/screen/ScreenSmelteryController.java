@@ -6,14 +6,17 @@ import com.denfop.api.widget.FluidDefaultWidget;
 import com.denfop.api.widget.ScreenWidget;
 import com.denfop.blockentity.smeltery.ITank;
 import com.denfop.containermenu.ContainerMenuSmelteryController;
+import com.denfop.integration.jei.JEICompat;
 import com.denfop.network.packet.PacketUpdateServerTile;
 import com.denfop.utils.Localization;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.capability.templates.FluidTank;
+import net.minecraftforge.fml.ModList;
 
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -21,7 +24,6 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 public class ScreenSmelteryController<T extends ContainerMenuSmelteryController> extends ScreenMain<ContainerMenuSmelteryController> {
-
     List<FluidTank> fluidTanks = new ArrayList<>();
     List<FluidTank> fluidTanks1 = new ArrayList<>();
     List<Integer> integerList = new ArrayList<>();
@@ -29,6 +31,7 @@ public class ScreenSmelteryController<T extends ContainerMenuSmelteryController>
     boolean hover2 = false;
     boolean hover3 = false;
 
+    private FluidStack hoveredJeiStack = FluidStack.EMPTY;
     public ScreenSmelteryController(ContainerMenuSmelteryController guiContainer) {
         super(guiContainer);
         this.componentList.clear();
@@ -57,7 +60,6 @@ public class ScreenSmelteryController<T extends ContainerMenuSmelteryController>
                     );
                 }
             }
-
         });
         this.addWidget(new ButtonWidget(this, 139, 9, 161 - 139, 31 - 9, container.base, -3, "") {
             @Override
@@ -97,7 +99,6 @@ public class ScreenSmelteryController<T extends ContainerMenuSmelteryController>
                             72, 161 - 139, 55 - 33
                     );
                 }
-
             }
         });
         this.addWidget(new ButtonWidget(this, 139, 57, 161 - 139, 79 - 57, container.base, -2, "") {
@@ -118,13 +119,12 @@ public class ScreenSmelteryController<T extends ContainerMenuSmelteryController>
                             49, 161 - 139, 55 - 33
                     );
                 }
-
             }
         });
     }
 
     private void handleUpgradeTooltip(int mouseX, int mouseY) {
-        if (mouseX >= 3 && mouseX <= 13 && mouseY >= 3 && mouseY <= 13) {
+        if (mouseX >= 3 && mouseX < 13 && mouseY >= 3 && mouseY < 13) {
             List<String> text = new ArrayList<>();
             text.add(Localization.translate("smeltery_info"));
             List<String> compatibleUpgrades = new ArrayList<>();
@@ -150,17 +150,27 @@ public class ScreenSmelteryController<T extends ContainerMenuSmelteryController>
         int x = i - xMin;
         int y = j - yMin;
         for (i = 0; i < fluidTanks1.size(); i++) {
-            if (x >= 21 + (i % 6) * 18 && x < 21 + ((i % 6) + 1) * 18 && y >= 17 + (i / 6) * 18 && y < 17 + ((i / 6) + 1) * 18) {
+            if (x >= 21 + (i % 6) * 18 && x < 21 + ((i % 6) + 1) * 18 && y >= 17 + (i / 6) * 18 && y < 17 + ((i / 6)
+                    + 1) * 18) {
                 new PacketUpdateServerTile(this.container.base, i);
             }
         }
     }
-
+    @Override
+    public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
+        if (!this.hoveredJeiStack.isEmpty()
+                && ModList.get().isLoaded("jei")
+                && JEICompat.handleFluidKeyPressed(keyCode, scanCode, modifiers, this.hoveredJeiStack)) {
+            return true;
+        }
+        return super.keyPressed(keyCode, scanCode, modifiers);
+    }
     @Override
     protected void drawForegroundLayer(PoseStack poseStack, final int par1, final int par2) {
         super.drawForegroundLayer(poseStack, par1, par2);
         tanksRefresh();
         handleUpgradeTooltip(par1, par2);
+        hoveredJeiStack = FluidStack.EMPTY;
         for (int i = 0; i < fluidTanks1.size(); i++) {
             final int finalI = i;
             (new FluidDefaultWidget(this, 21 + (finalI % 6) * 18, 17 + (finalI / 6) * 18, fluidTanks1.get(finalI).getFluid()) {
@@ -169,12 +179,14 @@ public class ScreenSmelteryController<T extends ContainerMenuSmelteryController>
                     FluidStack fs = fluidTanks1.get(finalI).getFluid();
                     if (!fs.isEmpty() && fs.getAmount() > 0) {
                         Fluid fluid = fs.getFluid();
+                        hoveredJeiStack = fs;
                         if (fluid != null) {
                             ret.add(Localization.translate(fluid.getFluidType().getDescriptionId()));
-                            ret.add(Localization.translate("iu.tooltip.fluid.amount") + fs.getAmount() + " " + Localization.translate("iu.generic.text.mb"));
+                            ret.add(Localization.translate("iu.tooltip.fluid.amount") + fs.getAmount() + " "
+                                    + Localization.translate("iu.generic.text.mb"));
                             String state = Localization.translate("iu.tooltip.fluid.type.liquid");
                             ret.add(Localization.translate("iu.tooltip.fluid.type") + state);
-                            ret.add(Localization.translate("iu.tooltip.fluid.ingots") + fs.getAmount() / 144);
+                            ret.add(Localization.translate("iu.tooltip.fluid.ingots") + fs.getAmount() / 90);
                         } else {
                             ret.add(Localization.translate("iu.tooltip.fluid.invalid"));
                         }
@@ -203,19 +215,18 @@ public class ScreenSmelteryController<T extends ContainerMenuSmelteryController>
                     boolean hasFluid2 = !fluid2.isEmpty() && fluid2.getAmount() > 0;
                     if (hasFluid1 && !hasFluid2) {
                         return -1;
-                    } else if (!hasFluid1 && hasFluid2) {
+            } else if (!hasFluid1 && hasFluid2) {
                         return 1;
-                    }
-
+            }
 
                     return 0;
-                })
+        })
                 .collect(Collectors.toList());
-
     }
 
     @Override
-    protected void drawGuiContainerBackgroundLayer(PoseStack poseStack, final float partialTicks, final int mouseX, final int mouseY) {
+    protected void drawGuiContainerBackgroundLayer(PoseStack poseStack, final float partialTicks, final int mouseX,
+            final int mouseY) {
         this.bindTexture();
         this.drawTexturedModalRect(poseStack, this.guiLeft, this.guiTop, 0, 0, this.imageWidth, this.imageHeight);
         for (ScreenWidget element : elements) {
@@ -234,18 +245,17 @@ public class ScreenSmelteryController<T extends ContainerMenuSmelteryController>
         bindTexture();
         for (int i = 0; i < container.base.list.size(); i++) {
             int index = container.base.list.get(i);
-            drawTexturedModalRect(poseStack, this.guiLeft + 21 + (index % 6) * 18, guiTop + 17 + (index / 6) * 18, 200,
+            drawTexturedModalRect(poseStack, this.guiLeft + 21 + (index % 6) * 18, guiTop + 17 + (index / 6) * 18,
+                    200,
                     1, 18, 18
             );
         }
         bindTexture(new ResourceLocation("industrialupgrade", "textures/gui/infobutton.png"));
         this.drawTexturedRect(poseStack, 3.0D, 3.0D, 10.0D, 10.0D, 0.0D, 0.0D);
-
     }
 
     @Override
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guismeltery.png");
     }
-
 }

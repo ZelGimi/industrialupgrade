@@ -11,6 +11,7 @@ import com.denfop.blockentity.reactors.graphite.controller.BlockEntityMainContro
 import com.denfop.containermenu.ContainerMenuBase;
 import com.denfop.containermenu.ContainerMenuCapacitor;
 import com.denfop.inventory.Inventory;
+import com.denfop.items.reactors.ItemDamage;
 import com.denfop.network.IUpdatableTileEvent;
 import com.denfop.network.packet.CustomPacketBuffer;
 import com.denfop.screen.ScreenCapacitor;
@@ -24,18 +25,15 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
 public class BlockEntityCapacitor extends BlockEntityMultiBlockElement implements ICapacitor, IUpdatableTileEvent {
-
     private final int levelBlock;
     private final Inventory slot;
     public double percent = 1;
     private int x = 0;
-    private ICapacitorItem item;
 
     public BlockEntityCapacitor(int levelBlock, MultiBlockEntity block, BlockPos pos, BlockState state) {
         super(block, pos, state);
         this.levelBlock = levelBlock;
         this.slot = new Inventory(this, Inventory.TypeItemSlot.INPUT, 1) {
-
             @Override
             public EnumTypeSlot getTypeSlot() {
                 return EnumTypeSlot.CAPACITOR;
@@ -43,18 +41,24 @@ public class BlockEntityCapacitor extends BlockEntityMultiBlockElement implement
 
             @Override
             public boolean canPlaceItem(final int index, final ItemStack stack) {
-                return stack.getItem() instanceof ICapacitorItem && ((ICapacitorItem) stack.getItem()).getLevelCapacitor() <= ((BlockEntityCapacitor) this.base).getBlockLevel();
+                return stack.getItem() instanceof ICapacitorItem && ((ICapacitorItem) stack.getItem()).getLevelCapacitor() <= ((BlockEntityCapacitor) this
+                        .base).getBlockLevel();
             }
 
             @Override
             public ItemStack set(final int index, final ItemStack content) {
                 super.set(index, content);
                 if (!level.isClientSide) {
+                    double oldPercent = BlockEntityCapacitor.this.percent;
                     if (content.isEmpty()) {
-                        ((BlockEntityCapacitor) this.base).percent = 1;
+                        BlockEntityCapacitor.this.percent = 1;
                     } else {
-                        ((BlockEntityCapacitor) this.base).percent = 1 - ((ICapacitorItem) content.getItem()).getPercent();
-                        item = (ICapacitorItem) content.getItem();
+                        BlockEntityCapacitor.this.percent = 1 - ((ICapacitorItem) content.getItem()).getPercent();
+                    }
+                    BlockEntityCapacitor.this.setChanged();
+                    if (Double.compare(oldPercent, BlockEntityCapacitor.this.percent) != 0
+                            && BlockEntityCapacitor.this.getMain() instanceof IGraphiteReactor reactor) {
+                        reactor.updateDataReactor();
                     }
                 }
                 return content;
@@ -87,6 +91,11 @@ public class BlockEntityCapacitor extends BlockEntityMultiBlockElement implement
     public void onLoaded() {
         super.onLoaded();
         if (!this.getWorld().isClientSide) {
+            ItemStack stack = this.slot.get(0);
+            if (!stack.isEmpty() && stack.getItem() instanceof ItemDamage damageItem
+                    && damageItem.getCustomDamage(stack) >= damageItem.getMaxCustomDamage(stack)) {
+                this.slot.set(0, ItemStack.EMPTY);
+            }
             if (this.getSlot().get(0).isEmpty()) {
                 this.percent = 1;
             } else {
@@ -101,10 +110,14 @@ public class BlockEntityCapacitor extends BlockEntityMultiBlockElement implement
         if (this.getMain() != null) {
             BlockEntityMainController controller = (BlockEntityMainController) this.getMain();
             if (controller.work && !this.slot.isEmpty() && level.getGameTime() % 20 == 0) {
-                if (item == null) {
-                    this.item = (ICapacitorItem) this.slot.get(0).getItem();
+                ItemStack stack = this.slot.get(0);
+                if (stack.getItem() instanceof ICapacitorItem item && stack.getItem() instanceof ItemDamage damageItem) {
+                    if (damageItem.getCustomDamage(stack) < damageItem.getMaxCustomDamage(stack)) {
+                        item.damageItem(stack, 1);
+                    }
+                    this.slot.set(0, damageItem.getCustomDamage(stack) >= damageItem.getMaxCustomDamage(stack)
+                            ? ItemStack.EMPTY : stack);
                 }
-                this.item.damageItem(this.slot.get(0), 1);
             }
         }
     }
@@ -127,7 +140,6 @@ public class BlockEntityCapacitor extends BlockEntityMultiBlockElement implement
         return levelBlock;
     }
 
-
     public Inventory getSlot() {
         return slot;
     }
@@ -138,7 +150,6 @@ public class BlockEntityCapacitor extends BlockEntityMultiBlockElement implement
             return 1;
         }
         return this.percent;
-
     }
 
     @Override
@@ -148,10 +159,10 @@ public class BlockEntityCapacitor extends BlockEntityMultiBlockElement implement
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenCapacitor((ContainerMenuCapacitor) menu);
     }
-
 
     public int getX() {
         return x;
@@ -171,5 +182,4 @@ public class BlockEntityCapacitor extends BlockEntityMultiBlockElement implement
             reactor.updateDataReactor();
         }
     }
-
 }

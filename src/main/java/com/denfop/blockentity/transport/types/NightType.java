@@ -14,11 +14,9 @@ public enum NightType implements ISubEnum, ICableItem {
     private static final Map<String, NightType> nameMap = new HashMap<>();
 
     static {
-
         for (NightType type : values) {
             nameMap.put(type.getName(), type);
         }
-
     }
 
     public final int maxInsulation;
@@ -48,7 +46,6 @@ public enum NightType implements ISubEnum, ICableItem {
     public String getName() {
         return this.name() + "_npipe";
     }
-
 
     public int getId() {
         return this.ordinal();

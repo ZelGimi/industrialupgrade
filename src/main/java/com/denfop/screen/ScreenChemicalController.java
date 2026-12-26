@@ -16,7 +16,6 @@ import java.util.Iterator;
 import java.util.List;
 
 public class ScreenChemicalController<T extends ContainerMenuChemicalController> extends ScreenMain<ContainerMenuChemicalController> {
-
     private boolean visible;
 
     public ScreenChemicalController(ContainerMenuChemicalController guiContainer) {
@@ -30,15 +29,14 @@ public class ScreenChemicalController<T extends ContainerMenuChemicalController>
                         return ((BlockEntityChemicalPlantController) this.getEntityBlock()).work ? Localization.translate(
                                 "turn_off") :
                                 Localization.translate("turn_on");
-                    }
+            }
 
                     @Override
                     public boolean active() {
                         return !((BlockEntityChemicalPlantController) this.getEntityBlock()).work;
-                    }
-                })
+            }
+        })
         ));
-
     }
 
     private void handleUpgradeTooltip(int mouseX, int mouseY) {
@@ -46,7 +44,7 @@ public class ScreenChemicalController<T extends ContainerMenuChemicalController>
             List<String> text = new ArrayList<>();
             text.add(Localization.translate("guide.chemicalplant"));
             List<String> compatibleUpgrades = new ArrayList<>();
-            for (int i = 1; i < 4; i++) {
+            for (int i = 1; i < 6; i++) {
                 compatibleUpgrades.add(Localization.translate("guide.chemicalplant" + i));
             }
             Iterator<String> var5 = compatibleUpgrades.iterator();
@@ -59,7 +57,6 @@ public class ScreenChemicalController<T extends ContainerMenuChemicalController>
             this.drawTooltip(mouseX, mouseY, text);
         }
     }
-
 
     @Override
     protected void drawForegroundLayer(PoseStack poseStack, final int par1, final int par2) {
@@ -74,13 +71,14 @@ public class ScreenChemicalController<T extends ContainerMenuChemicalController>
     }
 
     @Override
-    protected void drawGuiContainerBackgroundLayer(PoseStack poseStack, final float partialTicks, final int mouseX, final int mouseY) {
+    protected void drawGuiContainerBackgroundLayer(PoseStack poseStack, final float partialTicks, final int mouseX,
+            final int mouseY) {
         super.drawGuiContainerBackgroundLayer(poseStack, partialTicks, mouseX, mouseY);
-
     }
 
     @Override
-    protected void drawBackgroundAndTitle(PoseStack poseStack, final float partialTicks, final int mouseX, final int mouseY) {
+    protected void drawBackgroundAndTitle(PoseStack poseStack, final float partialTicks, final int mouseX,
+            final int mouseY) {
         super.drawBackgroundAndTitle(poseStack, partialTicks, mouseX, mouseY);
 
         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
@@ -103,12 +101,10 @@ public class ScreenChemicalController<T extends ContainerMenuChemicalController>
         }
         bindTexture(new ResourceLocation("industrialupgrade", "textures/gui/infobutton.png"));
         drawTexturedModalRect(poseStack, this.guiLeft, this.guiTop, 0, 0, 10, 10);
-
     }
 
     @Override
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guichemicalplant.png");
     }
-
 }

@@ -1,0 +1,15 @@
+{
+  "type": "industrialupgrade:body_resource",
+  "body": "europe",
+  "chance": 40,
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:blockspace2/ganymede_aluminium_ore"
+    }
+  ],
+  "maxChance": 100,
+  "percent": 70,
+  "roverType": "satellite"
+}

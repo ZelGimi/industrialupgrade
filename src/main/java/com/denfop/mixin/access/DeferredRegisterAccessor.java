@@ -10,7 +10,6 @@ import java.util.function.Supplier;
 
 @Mixin(DeferredRegister.class)
 public interface DeferredRegisterAccessor<T> {
-
     @Accessor
     Map<RegistryObject<T>, Supplier<? extends T>> getEntries();
 }

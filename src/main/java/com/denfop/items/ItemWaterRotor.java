@@ -1,6 +1,5 @@
 package com.denfop.items;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUCore;
 import com.denfop.IUItem;
@@ -67,7 +66,8 @@ public class ItemWaterRotor extends ItemDamage implements WindRotor, IRotorUpgra
                         new BaseMachineRecipe(
                                 new Input(
                                         input.getInput(new ItemStack(this, 1)),
-                                        input.getInput(new ItemStack(IUItem.water_rotors_upgrade.getStack(i), 1))
+                                        input.getInput(new ItemStack(IUItem.water_rotors_upgrade.getStack(i),
+                        1))
                                 ),
                                 new RecipeOutput(null, new ItemStack(this, 1))
                         )
@@ -101,7 +101,8 @@ public class ItemWaterRotor extends ItemDamage implements WindRotor, IRotorUpgra
 
     @OnlyIn(Dist.CLIENT)
     @Override
-    public void appendHoverText(@Nonnull ItemStack stack, @Nullable Level world, @Nonnull List<Component> tooltip, @Nonnull TooltipFlag flag) {
+    public void appendHoverText(@Nonnull ItemStack stack, @Nullable Level world, @Nonnull List<Component> tooltip,
+            @Nonnull TooltipFlag flag) {
         int windStrength = 10;
         int windStrength1 = 20;
         double KU = windStrength * this.getEfficiency(stack) * 25.0F * 0.9;
@@ -147,7 +148,8 @@ public class ItemWaterRotor extends ItemDamage implements WindRotor, IRotorUpgra
     }
 
     @Override
-    public void inventoryTick(@Nonnull ItemStack itemStack, @Nonnull Level world, @Nonnull Entity entity, int slot, boolean isSelected) {
+    public void inventoryTick(@Nonnull ItemStack itemStack, @Nonnull Level world, @Nonnull Entity entity, int slot,
+            boolean isSelected) {
         CompoundTag nbt = ModUtils.nbt(itemStack);
 
         if (!RotorUpgradeSystem.instance.hasInMap(itemStack)) {
@@ -158,7 +160,6 @@ public class ItemWaterRotor extends ItemDamage implements WindRotor, IRotorUpgra
             nbt.putInt("maxDamage", this.getMaxCustomDamage(itemStack));
         }
     }
-
 
     public int getDiameter(ItemStack stack) {
         return this.radius;

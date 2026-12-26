@@ -15,7 +15,6 @@ import static com.denfop.register.RegisterOreDictionary.list_baseore1;
 import static com.denfop.register.RegisterOreDictionary.list_string;
 
 public class ReplicatorRecipe {
-
     public static void init() {
         add(Items.IRON_INGOT, 1.066);
         add(Items.COAL, 0.9144);
@@ -120,7 +119,6 @@ public class ReplicatorRecipe {
         add(new ItemStack(Blocks.DARK_OAK_SAPLING), 235.6);
         add(IUItem.rubberSapling.getItemStack(), 3881);
 
-
         add(new ItemStack(Blocks.DANDELION), 370.8);
         add(new ItemStack(Blocks.POPPY), 639.3);
         add(new ItemStack(Blocks.BLUE_ORCHID), 12900);
@@ -138,7 +136,6 @@ public class ReplicatorRecipe {
         add(new ItemStack(Blocks.PUMPKIN, 1), 88320);
         add(new ItemStack(Blocks.MELON), 81490);
         add(new ItemStack(Blocks.LILY_PAD), 1704);
-
 
         add(new ItemStack(Blocks.SUNFLOWER), 4968);
         add(new ItemStack(Blocks.LILAC), 4737);
@@ -218,7 +215,6 @@ public class ReplicatorRecipe {
         add(Blocks.DEEPSLATE_BRICKS, 0.015);
         add(Blocks.CHISELED_DEEPSLATE, 0.015);
 
-
         add(Items.AMETHYST_SHARD, 30.04);
         add(Blocks.AMETHYST_BLOCK, 120.16);
         add(Blocks.BUDDING_AMETHYST, 150);
@@ -226,7 +222,6 @@ public class ReplicatorRecipe {
         add(Blocks.LARGE_AMETHYST_BUD, 70);
         add(Blocks.MEDIUM_AMETHYST_BUD, 50);
         add(Blocks.SMALL_AMETHYST_BUD, 30);
-
 
         add(Items.HONEYCOMB, 40.0);
         add(Items.HONEY_BOTTLE, 60.0);
@@ -251,7 +246,6 @@ public class ReplicatorRecipe {
         add(Blocks.RED_CANDLE, 5.0);
         add(Blocks.BLACK_CANDLE, 5.0);
 
-
         add(Blocks.AZALEA, 60.12);
         add(Blocks.FLOWERING_AZALEA, 80.0);
         add(Blocks.AZALEA_LEAVES, 5.0);
@@ -265,14 +259,11 @@ public class ReplicatorRecipe {
         add(Blocks.CAVE_VINES, 10.0);
         add(Items.GLOW_BERRIES, 25.0);
 
-
         add(Blocks.POWDER_SNOW, 11.6);
-
 
         add(Blocks.CALCITE, 30.0);
         add(Blocks.SMOOTH_BASALT, 20.0);
         add(Blocks.TUFF, 10.0);
-
 
         add(Blocks.SCULK, 50.0);
         add(Blocks.SCULK_CATALYST, 100.0);
@@ -293,11 +284,9 @@ public class ReplicatorRecipe {
         add(Blocks.PACKED_MUD, 0.3);
         add(Blocks.MUD_BRICKS, 0.31);
 
-
         add(Blocks.VERDANT_FROGLIGHT, 80.0);
         add(Blocks.OCHRE_FROGLIGHT, 80.0);
         add(Blocks.PEARLESCENT_FROGLIGHT, 80.0);
-
 
         add(Items.OAK_CHEST_BOAT, 70.0);
         add(Items.SPRUCE_CHEST_BOAT, 70.0);
@@ -306,7 +295,6 @@ public class ReplicatorRecipe {
         add(Items.ACACIA_CHEST_BOAT, 70.0);
         add(Items.DARK_OAK_CHEST_BOAT, 70.0);
         add(Items.MANGROVE_CHEST_BOAT, 70.0);
-
 
         add(Blocks.STRIPPED_MANGROVE_LOG, 10.0);
         add(Blocks.MANGROVE_WOOD, 10.0);
@@ -321,14 +309,11 @@ public class ReplicatorRecipe {
         add(Blocks.MANGROVE_STAIRS, 2.5);
         add(Items.MANGROVE_BOAT, 20.0);
 
-
         add(Blocks.MUD_BRICK_STAIRS, 3.0);
         add(Blocks.MUD_BRICK_SLAB, 1.5);
         add(Blocks.MUD_BRICK_WALL, 3.0);
 
-
         add(Blocks.ROOTED_DIRT, 2.0);
-
 
         add(Items.GLOW_ITEM_FRAME, 15.0);
 
@@ -407,7 +392,5 @@ public class ReplicatorRecipe {
                                 input1.getInput(stack)
                         ),
                         new RecipeOutput(tag, input1.getInput(stack).getInputs().get(0))));
-
     }
-
 }

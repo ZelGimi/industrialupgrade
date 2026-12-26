@@ -1,0 +1,15 @@
+{
+  "type": "industrialupgrade:body_resource",
+  "body": "europe",
+  "chance": 75,
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 3,
+      "id": "industrialupgrade:itemspace/europe_pebble"
+    }
+  ],
+  "maxChance": 100,
+  "percent": 3,
+  "roverType": "rover"
+}

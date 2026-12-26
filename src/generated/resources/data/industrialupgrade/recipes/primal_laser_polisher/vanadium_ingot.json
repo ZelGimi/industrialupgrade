@@ -1,0 +1,20 @@
+{
+  "type": "industrialupgrade:primal_laser_polisher",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:raw_ingot/raw_ingot_vanadium",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:itemingots/vanadium_ingot",
+      "toFluidRecipe": false
+    }
+  ]
+}

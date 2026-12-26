@@ -8,7 +8,6 @@ import net.minecraft.world.item.ItemStack;
 import static com.denfop.register.InitMultiBlockSystem.EarthQuarryMultiBlock;
 
 public class MultiBlockEarthQuarry {
-
     public static void init() {
         EarthQuarryMultiBlock.add(EarthQuarryMultiBlock.getPos(), IEarthQuarry.class,
                 new ItemStack(IUItem.earthQuarry.getItem(0), 1),
@@ -117,7 +116,6 @@ public class MultiBlockEarthQuarry {
                 Direction.NORTH
         );
 
-
         EarthQuarryMultiBlock.add(EarthQuarryMultiBlock.getPos().offset(-2, -1, 0), ICasing.class,
                 new ItemStack(IUItem.earthQuarry.getItem(2)),
                 Direction.NORTH
@@ -178,7 +176,6 @@ public class MultiBlockEarthQuarry {
                 Direction.NORTH
         );
 
-
         EarthQuarryMultiBlock.add(EarthQuarryMultiBlock.getPos().offset(-2, -2, 0), ICasing.class,
                 new ItemStack(IUItem.earthQuarry.getItem(2)),
                 Direction.NORTH
@@ -195,7 +192,6 @@ public class MultiBlockEarthQuarry {
                 new ItemStack(IUItem.earthQuarry.getItem(2)),
                 Direction.NORTH
         );
-
 
         EarthQuarryMultiBlock.add(EarthQuarryMultiBlock.getPos().offset(-2, -2, 2), ICasing.class,
                 new ItemStack(IUItem.earthQuarry.getItem(2)),
@@ -214,5 +210,4 @@ public class MultiBlockEarthQuarry {
                 Direction.NORTH
         );
     }
-
 }

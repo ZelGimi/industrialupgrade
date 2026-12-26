@@ -25,8 +25,6 @@ import java.util.Collections;
 import java.util.List;
 
 public class ItemStackUpgradeModules extends ItemStackInventory {
-
-
     public final ItemStack itemStack1;
     public final ItemStack[] list;
     public final int inventorySize;
@@ -54,7 +52,9 @@ public class ItemStackUpgradeModules extends ItemStackInventory {
         if (!(IUItem.ejectorUpgrade.is(itemStack1.getItem()) || IUItem.pullingUpgrade.is(itemStack1.getItem()))) {
             for (int i = 0; i < 9; i++) {
                 if (!this.list[i].isEmpty()) {
-                    IFluidHandlerItem handler = this.list[i].getCapability(ForgeCapabilities.FLUID_HANDLER_ITEM, null).orElse((CapabilityFluidHandlerItem) this.list[i].getItem().initCapabilities(this.list[i], this.list[i].getTag()));
+                    IFluidHandlerItem handler = this.list[i].getCapability(ForgeCapabilities.FLUID_HANDLER_ITEM,
+                            null).orElse((CapabilityFluidHandlerItem) this.list[i].getItem().initCapabilities(this.list[i],
+                            this.list[i].getTag()));
                     final FluidStack containerFluid = handler.drain(2147483647, IFluidHandler.FluidAction.SIMULATE);
                     if (!containerFluid.isEmpty() && containerFluid.getAmount() > 0) {
                         fluidStackList.set(i, new FluidStack(containerFluid.getFluid(), 1));
@@ -155,7 +155,7 @@ public class ItemStackUpgradeModules extends ItemStackInventory {
                 for (idx = 0; idx < this.list.length; ++idx) {
                     if (!ModUtils.isEmpty(this.list[idx])) {
                         CompoundTag nbt = new CompoundTag();
-                        nbt.putByte("Slot", (byte) idx);
+                        nbt.putByte("Slot",(byte) idx);
                         this.list[idx].save(nbt);
                         contentList.add(nbt);
                     }
@@ -178,7 +178,6 @@ public class ItemStackUpgradeModules extends ItemStackInventory {
                         this.player.getInventory().setItem(idx, this.containerStack);
                     }
                 }
-
             }
         }
     }
@@ -198,9 +197,7 @@ public class ItemStackUpgradeModules extends ItemStackInventory {
 
     @Override
     public void addInventorySlot(final Inventory var1) {
-
     }
-
 
     @Nonnull
     public String getName() {
@@ -214,5 +211,4 @@ public class ItemStackUpgradeModules extends ItemStackInventory {
     public boolean isItemValidForSlot(int i, ItemStack itemstack) {
         return true;
     }
-
 }

@@ -1,6 +1,5 @@
 package com.denfop.network.packet;
 
-
 import com.denfop.IUCore;
 import com.denfop.network.DecoderHandler;
 import com.denfop.network.EncoderHandler;
@@ -11,11 +10,8 @@ import net.minecraft.world.item.ItemStack;
 import java.io.IOException;
 
 public class PackerUpdateClientRemoveStack implements IPacket {
-
     public PackerUpdateClientRemoveStack() {
-
     }
-
 
     public PackerUpdateClientRemoveStack(Player player, ItemStack stack) {
         CustomPacketBuffer customPacketBuffer = new CustomPacketBuffer();
@@ -25,7 +21,7 @@ public class PackerUpdateClientRemoveStack implements IPacket {
             EncoderHandler.encode(customPacketBuffer, stack);
         } catch (IOException ignored) {
         }
-        IUCore.network.getServer().sendPacket(customPacketBuffer, (ServerPlayer) player);
+        IUCore.network.getServer().sendPacket(customPacketBuffer,(ServerPlayer) player);
     }
 
     @Override
@@ -41,7 +37,6 @@ public class PackerUpdateClientRemoveStack implements IPacket {
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     @Override
@@ -49,4 +44,3 @@ public class PackerUpdateClientRemoveStack implements IPacket {
         return EnumTypePacket.SERVER;
     }
 }
-

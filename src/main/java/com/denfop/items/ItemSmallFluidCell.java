@@ -1,7 +1,5 @@
 package com.denfop.items;
 
-
-
 import com.denfop.config.ModConfig;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
@@ -24,7 +22,8 @@ import static com.denfop.IUCore.fluidCellTab;
 
 public class ItemSmallFluidCell extends ItemFluidContainer {
     public ItemSmallFluidCell() {
-        super(new Properties().stacksTo(64).setNoRepair().tab(fluidCellTab), ModConfig.itemInt("small_fluid_cell_capacity", 500));
+        super(new Properties().stacksTo(64).setNoRepair().tab(fluidCellTab), ModConfig.itemInt("small_fluid_cell_capacity",
+                500));
     }
 
     public boolean canfill(Fluid fluid) {
@@ -35,15 +34,13 @@ public class ItemSmallFluidCell extends ItemFluidContainer {
     public void fillItemCategory(CreativeModeTab p_41391_, NonNullList<ItemStack> p_41392_) {
         if (this.allowedIn(p_41391_)) {
             p_41392_.addAll(getAllStacks());
-
         }
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, @org.jetbrains.annotations.Nullable Level level, List<Component> list, TooltipFlag tooltipFlag) {
+    public void appendHoverText(ItemStack stack, @org.jetbrains.annotations.Nullable Level level, List<Component> list,
+            TooltipFlag tooltipFlag) {
         super.appendHoverText(stack, level, list, tooltipFlag);
-
-
     }
 
     public ICapabilityProvider initCapabilities(@NotNull ItemStack stack, CompoundTag nbt) {
@@ -65,13 +62,14 @@ public class ItemSmallFluidCell extends ItemFluidContainer {
             }
 
             @Override
-            public @NotNull FluidStack drain(int maxDrain, FluidAction doDrain) {
-
+            public @NotNull
+            FluidStack drain(int maxDrain, FluidAction doDrain) {
                 return super.drain(maxDrain, doDrain);
             }
 
             @Override
-            public @NotNull FluidStack drain(FluidStack resource, FluidAction doDrain) {
+            public @NotNull
+            FluidStack drain(FluidStack resource, FluidAction doDrain) {
                 if (resource == FluidStack.EMPTY) {
                     return FluidStack.EMPTY;
                 }
@@ -88,9 +86,6 @@ public class ItemSmallFluidCell extends ItemFluidContainer {
 
     @Override
     public InteractionResultHolder<ItemStack> use(Level world, Player player, InteractionHand hand) {
-
         return InteractionResultHolder.pass(player.getItemInHand(hand));
     }
-
-
 }

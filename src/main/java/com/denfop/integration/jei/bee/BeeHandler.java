@@ -1,6 +1,5 @@
 package com.denfop.integration.jei.bee;
 
-
 import com.denfop.api.blockentity.MultiBlockEntity;
 import com.denfop.blocks.mechanism.BlockHiveEntity;
 import net.minecraft.world.item.ItemStack;
@@ -9,11 +8,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class BeeHandler {
-
+    private static long loadedRevision = -1;
     private static final List<BeeHandler> recipes = new ArrayList<>();
     private final ItemStack input;
     private final ItemStack output;
-
 
     public BeeHandler(ItemStack input, ItemStack output) {
         this.input = input;
@@ -21,10 +19,13 @@ public class BeeHandler {
     }
 
     public static List<BeeHandler> getRecipes() {
-        if (recipes.isEmpty()) {
+        long revision = com.denfop.api.bee.BeeRegistryData.revision();
+        if (loadedRevision != revision || recipes.isEmpty()) {
+            recipes.clear();
             initRecipes();
+            loadedRevision = revision;
         }
-        return recipes;
+        return List.copyOf(recipes);
     }
 
     public static BeeHandler addRecipe(
@@ -40,12 +41,9 @@ public class BeeHandler {
 
     public static void initRecipes() {
         for (MultiBlockEntity container : BlockHiveEntity.values()) {
-            addRecipe(
-                    container.getDummyTe().getPickBlock(null, null),
-                    container.getDummyTe().getSelfDrops(0, false).get(0)
-            );
-
-
+            var drops = container.getDummyTe().getSelfDrops(0, false);
+            if (!drops.isEmpty())
+                addRecipe(container.getDummyTe().getPickBlock(null, null), drops.get(0));
         }
     }
 
@@ -56,6 +54,4 @@ public class BeeHandler {
     public ItemStack getOutput() {
         return output;
     }
-
-
 }

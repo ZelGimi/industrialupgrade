@@ -1,6 +1,5 @@
 package com.denfop.integration.jei.handlerho;
 
-
 import com.denfop.integration.jei.JeiIngredientHelper;
 import com.denfop.integration.jei.IJeiVariantRecipe;
 import com.denfop.api.Recipes;
@@ -13,7 +12,6 @@ import java.util.List;
 
 public class HandlerHOHandler implements IJeiVariantRecipe {
     private List<List<ItemStack>> inputVariants = new java.util.ArrayList<>();
-
 
     protected static final List<HandlerHOHandler> recipes = new ArrayList<>();
     protected final List<ItemStack> output;
@@ -64,17 +62,14 @@ public class HandlerHOHandler implements IJeiVariantRecipe {
                     container.input.getInputs().get(0).getInputs().get(0),
                     container.getOutput().items, container.getOutput().metadata
             ), container);
-
-
         }
     }
 
-
-    public ItemStack getInput() { // Получатель входного предмета рецепта.
+    public ItemStack getInput() {
         return input;
     }
 
-    public List<ItemStack> getOutput() { // Получатель выходного предмета рецепта.
+    public List<ItemStack> getOutput() {
         return output;
     }
 
@@ -85,8 +80,6 @@ public class HandlerHOHandler implements IJeiVariantRecipe {
     public CompoundTag getNBT() {
         return this.nbt;
     }
-
-
 
     @Override
     public void setInputVariants(final List<List<ItemStack>> inputVariants) {

@@ -29,7 +29,9 @@ public class SatelliteRecipe implements Recipe<Container> {
     public Double size;
     public Double rotation;
 
-    public SatelliteRecipe(ResourceLocation id, String name, String systemName, String texturePath, EnumLevels level, String planetName, Integer temperature, Boolean pressure, Double distance, EnumType type, Boolean oxygen, Boolean colonies, Integer angle, Double time, Double size, Double rotation) {
+    public SatelliteRecipe(ResourceLocation id, String name, String systemName, String texturePath, EnumLevels level,
+            String planetName, Integer temperature, Boolean pressure, Double distance, EnumType type, Boolean oxygen,
+            Boolean colonies, Integer angle, Double time, Double size, Double rotation) {
         this.name = name;
         this.id = id;
         this.systemName = systemName;
@@ -58,7 +60,6 @@ public class SatelliteRecipe implements Recipe<Container> {
         return ItemStack.EMPTY;
     }
 
-
     @Override
     public boolean canCraftInDimensions(int width, int height) {
         return true;
@@ -69,12 +70,10 @@ public class SatelliteRecipe implements Recipe<Container> {
         return ItemStack.EMPTY;
     }
 
-
     @Override
     public ResourceLocation getId() {
         return id;
     }
-
 
     @Override
     public RecipeSerializer<?> getSerializer() {

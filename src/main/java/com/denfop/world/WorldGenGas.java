@@ -22,8 +22,6 @@ import java.util.Map;
 import java.util.Random;
 
 public class WorldGenGas extends Feature<NoneFeatureConfiguration> {
-
-
     public static Map<ChunkPos, GenData> gasMap = new HashMap<>();
     public static Map<TypeGas, FluidName> gasFluidMap = new HashMap<>();
     private BlockState block;
@@ -44,22 +42,19 @@ public class WorldGenGas extends Feature<NoneFeatureConfiguration> {
     @Override
     public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
         if (WorldBaseGen.random.nextInt(900) + 1 > 500) {
-
             WorldGenLevel level = context.level();
             ChunkPos chunkPos = new ChunkPos(context.origin());
 
-            // Generate a random position within the chunk
             int var3 = chunkPos.getMinBlockX() + WorldBaseGen.random.nextInt(16) + 8;
-            int var4 = WorldBaseGen.random.nextInt(WorldBaseGen.random.nextInt(WorldBaseGen.random.nextInt(30) + 20) + 8);
+            int var4 = WorldBaseGen.random.nextInt(WorldBaseGen.random.nextInt(WorldBaseGen.random.nextInt(30)
+                    + 20) + 8);
             int var5 = chunkPos.getMinBlockZ() + WorldBaseGen.random.nextInt(16) + 8;
 
-            // Get the biome at the position
-            int y = context.level().getHeight(Heightmap.Types.WORLD_SURFACE_WG, context.origin().getX(), context.origin().getZ());
+            int y = context.level().getHeight(Heightmap.Types.WORLD_SURFACE_WG, context.origin().getX(), context.origin()
+                    .getZ());
 
-            // Get the biome at the position
             Holder<Biome> biome = level.getBiome(new BlockPos(var3, y, var5));
 
-            // If the biome is ocean or river, choose a gas type
             if (biome.is(BiomeTags.IS_OCEAN) || biome.is(BiomeTags.IS_RIVER)) {
                 int rand = WorldBaseGen.random.nextInt(100);
                 if (rand < 33) {
@@ -71,9 +66,7 @@ public class WorldGenGas extends Feature<NoneFeatureConfiguration> {
                 }
                 block = gasFluidMap.get(typeGas).getInstance().get().getSource().defaultFluidState().createLegacyBlock();
                 return this.generate(level, WorldBaseGen.random, new BlockPos(var3, var4, var5));
-
             } else {
-                // For other biomes, choose from multiple gas types
                 int rand = WorldBaseGen.random.nextInt(100);
                 if (rand < 50) {
                     this.typeGas = TypeGas.GAS;
@@ -211,7 +204,8 @@ public class WorldGenGas extends Feature<NoneFeatureConfiguration> {
                     if (need
                             && (blockState.getBlock() == Blocks.DIRT || blockState.getBlock() == Blocks.WATER)
                             && world.getBrightness(LightLayer.SKY, new BlockPos(x + j, y + m - 1, z + k)) > 0) {
-                        world.setBlock(new BlockPos(x + j, y + m - 1, z + k), Blocks.GRASS_BLOCK.defaultBlockState(), 3);
+                        world.setBlock(new BlockPos(x + j, y + m - 1, z + k), Blocks.GRASS_BLOCK.defaultBlockState(),
+                                3);
                     }
                 }
             }
@@ -282,5 +276,4 @@ public class WorldGenGas extends Feature<NoneFeatureConfiguration> {
         }
         return can;
     }
-
 }

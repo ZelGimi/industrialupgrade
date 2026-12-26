@@ -66,19 +66,15 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-
-public class BlockEntityWindTurbineController extends BlockEntityMultiBlockBase implements IWindMechanism, IType,
+public class BlockEntityWindTurbineController extends BlockEntityMultiBlockBase implements IWindMechanism,
+        IType,
         IUpdatableTileEvent {
-
-
     @OnlyIn(Dist.CLIENT)
     private static final class ClientRotorModels {
-
-        private static final Map<Integer,RotorModel> TURBINE_ROTOR_MODELS = new HashMap<>();
+        private static final Map<Integer, RotorModel> TURBINE_ROTOR_MODELS = new HashMap<>();
         private static RotorModel getOrCreate(int rotorId) {
             return TURBINE_ROTOR_MODELS.computeIfAbsent(rotorId, RotorModel::new);
         }
-
     }
     public final InventoryTurbineRotorBlades slot_blades;
     private final EnumLevelGenerators levelGenerators;
@@ -98,7 +94,7 @@ public class BlockEntityWindTurbineController extends BlockEntityMultiBlockBase 
     private int tick;
     private double addition_power;
     private double addition_efficient;
-    private int addition_strength;
+    private double addition_strength;
     private double coefficient;
     private EnumRotorSide rotorSide;
     private float speed;
@@ -109,7 +105,8 @@ public class BlockEntityWindTurbineController extends BlockEntityMultiBlockBase 
     private boolean can_work = true;
 
     public BlockEntityWindTurbineController(BlockPos pos, BlockState state) {
-        super(InitMultiBlockSystem.WindTurbineMultiBlock, BlockWindTurbineEntity.wind_turbine_controller, pos, state);
+        super(InitMultiBlockSystem.WindTurbineMultiBlock, BlockWindTurbineEntity.wind_turbine_controller, pos,
+                state);
         this.levelGenerators = EnumLevelGenerators.FOUR;
         this.slot = new InventoryWindTurbineRotor(this);
         this.slot_blades = new InventoryTurbineRotorBlades(this);
@@ -118,7 +115,6 @@ public class BlockEntityWindTurbineController extends BlockEntityMultiBlockBase 
         this.addition_efficient = 0;
         this.addition_strength = 0;
         this.tick = 0;
-
     }
 
     @Override
@@ -137,7 +133,7 @@ public class BlockEntityWindTurbineController extends BlockEntityMultiBlockBase 
         try {
             coefficient = (double) DecoderHandler.decode(customPacketBuffer);
             speed = (float) DecoderHandler.decode(customPacketBuffer);
-            slot.readFromNbt(((Inventory) (DecoderHandler.decode(customPacketBuffer))).writeToNbt(new CompoundTag()));
+            slot.readFromNbt(((Inventory)(DecoderHandler.decode(customPacketBuffer))).writeToNbt(new CompoundTag()));
             rotorSide = EnumRotorSide.values()[(int) DecoderHandler.decode(customPacketBuffer)];
             generation = (double) DecoderHandler.decode(customPacketBuffer);
             timers = (int) DecoderHandler.decode(customPacketBuffer);
@@ -153,7 +149,6 @@ public class BlockEntityWindTurbineController extends BlockEntityMultiBlockBase 
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     @Override
@@ -207,10 +202,10 @@ public class BlockEntityWindTurbineController extends BlockEntityMultiBlockBase 
         ItemStack stack = player.getItemInHand(hand);
         if (this.getRotor() != null && stack.getItem() instanceof ItemWindRod) {
             ItemStack rotor = this.slot.get(0);
-            if (((ItemWindRod) stack.getItem()).getLevel(this.getRotor().getLevel(), ((ItemWindRod<?>) stack.getItem()).getElement().getId())) {
-
+            if (((ItemWindRod) stack.getItem()).getLevel(this.getRotor().getLevel(),((ItemWindRod<?>) stack.getItem()).getElement()
+                    .getId())) {
                 if (rotor.getDamageValue() >= rotor.getMaxDamage() * 0.25) {
-                    this.slot.damage((int) -(rotor.getMaxDamage() * 0.25), 0);
+                    this.slot.damage((int) - (rotor.getMaxDamage() * 0.25), 0);
                     stack.shrink(1);
                     return true;
                 }
@@ -255,7 +250,7 @@ public class BlockEntityWindTurbineController extends BlockEntityMultiBlockBase 
 
     public boolean setFacingWrench(Direction facing, Player player) {
         boolean fac = super.setFacingWrench(facing, player);
-        new PacketUpdateFieldTile(this, "facing", (byte) this.facing);
+        new PacketUpdateFieldTile(this, "facing",(byte) this.facing);
         return fac;
     }
 
@@ -265,13 +260,10 @@ public class BlockEntityWindTurbineController extends BlockEntityMultiBlockBase 
         if (!full) {
             energy = null;
         }
-
-
     }
 
     @Override
     public void updateAfterAssembly() {
-
         List<BlockPos> pos1 = this
                 .getMultiBlockStucture()
                 .getPosFromClass(this.getFacing(), this.getBlockPos(),
@@ -281,7 +273,6 @@ public class BlockEntityWindTurbineController extends BlockEntityMultiBlockBase 
         if (this.getRotor() != null) {
             this.energy.getEnergy().setSourceTier(this.getRotor().getSourceTier());
         }
-
     }
 
     @Override
@@ -344,7 +335,6 @@ public class BlockEntityWindTurbineController extends BlockEntityMultiBlockBase 
             if (this.time != 0) {
                 if (this.level.getGameTime() % (this.time * 20L) == 0) {
                     this.slot.damage(-1, 0);
-
                 }
             }
         }
@@ -378,7 +368,6 @@ public class BlockEntityWindTurbineController extends BlockEntityMultiBlockBase 
                 if (space) {
                     space = false;
                     new PacketUpdateFieldTile(this, "space", this.space);
-
                 }
                 return;
             }
@@ -541,14 +530,14 @@ public class BlockEntityWindTurbineController extends BlockEntityMultiBlockBase 
         if (coefficient_power == 100) {
             return 1;
         }
-        return (int) ((int) (1 * this.coefficient_power / 100D) * Math.pow(
+        return (int)((int)(1 * this.coefficient_power / 100D) * Math.pow(
                 this.coefficient_power / 100D,
                 this.getRotor().getLevel() - 1
         )) * getCoefDamage();
     }
 
     private int getCoefDamage() {
-        switch ((int) (coefficient * 10)) {
+        switch ((int)(coefficient * 10)) {
             case 10:
                 return 1;
             case 7:
@@ -602,7 +591,8 @@ public class BlockEntityWindTurbineController extends BlockEntityMultiBlockBase 
     }
 
     @Override
-    public boolean canPlace(final BlockEntityBase te, final BlockPos pos, final Level world, Direction direction, LivingEntity entity) {
+    public boolean canPlace(final BlockEntityBase te, final BlockPos pos, final Level world, Direction direction,
+            LivingEntity entity) {
         for (int i = pos.getX() - 8; i <= pos.getX() + 8; i++) {
             for (int j = pos.getY() - 8; j <= pos.getY() + 8; j++) {
                 for (int k = pos.getZ() - 8; k <= pos.getZ() + 8; k++) {
@@ -618,7 +608,6 @@ public class BlockEntityWindTurbineController extends BlockEntityMultiBlockBase 
 
     @Override
     public void onBlockBreak(boolean wrench) {
-
         super.onBlockBreak(wrench);
     }
 
@@ -629,7 +618,6 @@ public class BlockEntityWindTurbineController extends BlockEntityMultiBlockBase 
 
         super.setActive(active);
     }
-
 
     public CustomPacketBuffer writePacket() {
         final CustomPacketBuffer packet = super.writePacket();
@@ -663,16 +651,13 @@ public class BlockEntityWindTurbineController extends BlockEntityMultiBlockBase 
             generation = (double) DecoderHandler.decode(customPacketBuffer);
             work = (boolean) DecoderHandler.decode(customPacketBuffer);
             coefficient_power = (int) DecoderHandler.decode(customPacketBuffer);
-
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
     }
 
-
     @Override
     public void usingBeforeGUI() {
-
     }
 
     @Override
@@ -685,14 +670,14 @@ public class BlockEntityWindTurbineController extends BlockEntityMultiBlockBase 
                 .getItem()).getCustomDamage(this.slot.get(0)) <= DamageHandler.getDamage(this.slot.get(0)))) {
             final long k = (System.currentTimeMillis() - this.lastcheck);
             if (this.mind_wind != 0) {
-                this.angle += (float) ((float) k * WindSystem.windSystem.getSpeed(Math.min(
+                this.angle += (float)((float) k * WindSystem.windSystem.getSpeed(Math.min(
                         24.7 + this.mind_speed,
                         WindSystem.windSystem.getSpeedFromPower(this.getBlockPos(), this,
                                 this.generation
                         )
                 ) * this.getCoefficient()));
             } else {
-                this.angle += (float) ((float) k * this.speed * this.getCoefficient());
+                this.angle += (float)((float) k * this.speed * this.getCoefficient());
             }
             this.angle %= 360.0F;
         }
@@ -732,33 +717,38 @@ public class BlockEntityWindTurbineController extends BlockEntityMultiBlockBase 
                     this.getItemStack());
 
             for (int i = 0; i < 3; i++) {
-                final RotorUpgradeItemInform modules = RotorUpgradeSystem.instance.getModules(EnumInfoRotorUpgradeModules.getFromID(
+                final RotorUpgradeItemInform modules = RotorUpgradeSystem.instance.getModules(EnumInfoRotorUpgradeModules
+                        .getFromID(
                         i), list);
-                this.addition_strength += modules == null ? 0 : (int) (modules.number * modules.upgrade.getCoef() * 100);
-
+                this.addition_strength += modules == null ? 0 : modules.number * modules.upgrade.getCoef();
             }
             for (int i = 3; i < 6; i++) {
-                final RotorUpgradeItemInform modules = RotorUpgradeSystem.instance.getModules(EnumInfoRotorUpgradeModules.getFromID(
+                final RotorUpgradeItemInform modules = RotorUpgradeSystem.instance.getModules(EnumInfoRotorUpgradeModules
+                        .getFromID(
                         i), list);
                 this.addition_efficient += modules == null ? 0 : modules.number * modules.upgrade.getCoef();
             }
             for (int i = 6; i < 9; i++) {
-                final RotorUpgradeItemInform modules = RotorUpgradeSystem.instance.getModules(EnumInfoRotorUpgradeModules.getFromID(
+                final RotorUpgradeItemInform modules = RotorUpgradeSystem.instance.getModules(EnumInfoRotorUpgradeModules
+                        .getFromID(
                         i), list);
                 this.addition_power += modules == null ? 0 : modules.number * modules.upgrade.getCoef();
             }
             for (int i = 17; i < 20; i++) {
-                final RotorUpgradeItemInform modules = RotorUpgradeSystem.instance.getModules(EnumInfoRotorUpgradeModules.getFromID(
+                final RotorUpgradeItemInform modules = RotorUpgradeSystem.instance.getModules(EnumInfoRotorUpgradeModules
+                        .getFromID(
                         i), list);
                 this.time = modules == null ? 0 : (int) modules.upgrade.getCoef();
             }
             for (int i = 11; i < 14; i++) {
-                final RotorUpgradeItemInform modules = RotorUpgradeSystem.instance.getModules(EnumInfoRotorUpgradeModules.getFromID(
+                final RotorUpgradeItemInform modules = RotorUpgradeSystem.instance.getModules(EnumInfoRotorUpgradeModules
+                        .getFromID(
                         i), list);
                 this.mind_wind = modules == null ? 0 : (int) modules.upgrade.getCoef();
             }
             for (int i = 14; i < 17; i++) {
-                final RotorUpgradeItemInform modules = RotorUpgradeSystem.instance.getModules(EnumInfoRotorUpgradeModules.getFromID(
+                final RotorUpgradeItemInform modules = RotorUpgradeSystem.instance.getModules(EnumInfoRotorUpgradeModules
+                        .getFromID(
                         i), list);
                 this.mind_speed = modules == null ? 0 : (int) modules.upgrade.getCoef();
             }
@@ -766,7 +756,6 @@ public class BlockEntityWindTurbineController extends BlockEntityMultiBlockBase 
         new PacketUpdateFieldTile(this, "mind_wind", this.mind_wind);
         new PacketUpdateFieldTile(this, "mind_speed", this.mind_speed);
     }
-
 
     public void updateField(String name, CustomPacketBuffer is) {
         super.updateField(name, is);
@@ -843,9 +832,7 @@ public class BlockEntityWindTurbineController extends BlockEntityMultiBlockBase 
                 throw new RuntimeException(e);
             }
         }
-
     }
-
 
     @Override
     public double getAdditionalCoefficient() {
@@ -909,10 +896,10 @@ public class BlockEntityWindTurbineController extends BlockEntityMultiBlockBase 
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenWindTurbine((ContainerMenuWindTurbine) menu);
     }
-
 
     @Override
     public void updateTileServer(final Player entityPlayer, final double i) {
@@ -932,5 +919,4 @@ public class BlockEntityWindTurbineController extends BlockEntityMultiBlockBase 
     public EnumTypeStyle getStyle() {
         return EnumTypeStyle.DEFAULT;
     }
-
 }

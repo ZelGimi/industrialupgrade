@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.Recipes;
@@ -39,7 +38,6 @@ import java.util.Set;
 
 public class BlockEntityRadioactiveOreHandler extends BlockEntityElectricMachine implements
         BlockEntityUpgrade, IUpdateTick, IUpdatableTileEvent, IHasRecipe {
-
     public final InventoryUpgrade upgradeSlot;
     public final ComponentUpgradeSlots componentUpgrade;
     public final ComponentProgress componentProgress;
@@ -50,7 +48,8 @@ public class BlockEntityRadioactiveOreHandler extends BlockEntityElectricMachine
     public MachineRecipe output;
 
     public BlockEntityRadioactiveOreHandler(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismDouble("radioactive_ore_handler_energy_storage", 200.0D), 1, 1, BlockBaseMachine3Entity.radioactive_handler_ore, pos, state);
+        super(ModConfig.mechanismDouble("radioactive_ore_handler_energy_storage", 200.0D), 1, 1, BlockBaseMachine3Entity
+                .radioactive_handler_ore, pos, state);
         Recipes.recipes.addInitRecipes(this);
         this.outputSlot1 = new InventoryOutput(this, 1);
         this.upgradeSlot = new InventoryUpgrade(this, 4);
@@ -63,8 +62,10 @@ public class BlockEntityRadioactiveOreHandler extends BlockEntityElectricMachine
                 this.setOverclockRates(this.invSlot);
             }
         });
-        this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("radioactive_ore_handler_soil_pollution_amount", 0.25D)));
-        this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("radioactive_ore_handler_air_pollution_amount", 0.25D)));
+        this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("radioactive_ore_handler_soil_pollution_amount",
+                0.25D)));
+        this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("radioactive_ore_handler_air_pollution_amount",
+                0.25D)));
         this.componentProgress = this.addComponent(new ComponentProgress(this, 1,
                 (short) 100
         ));
@@ -99,7 +100,6 @@ public class BlockEntityRadioactiveOreHandler extends BlockEntityElectricMachine
                     size = 1;
                 } else {
                     for (int i = 0; i < list.size(); i++) {
-
                         size = Math.min(
                                 size,
                                 this.invSlotRecipes.get(i).getCount() / list.get(i)
@@ -107,7 +107,8 @@ public class BlockEntityRadioactiveOreHandler extends BlockEntityElectricMachine
                     }
                 }
                 int maxSize = size;
-                int count = this.outputSlot.get(0).isEmpty() ? output.getRecipe().output.items.get(0).getMaxStackSize() :
+                int count = this.outputSlot.get(0).isEmpty() ? output.getRecipe().output.items.get(0).getMaxStackSize()
+                        :
                         this.outputSlot.get(0).getMaxStackSize() - this.outputSlot.get(0).getCount();
                 ItemStack outputStack = this.updateTick.getRecipeOutput().getRecipe().output.items.get(0);
                 count = count / Math.max(outputStack.getCount(), 1);
@@ -148,14 +149,14 @@ public class BlockEntityRadioactiveOreHandler extends BlockEntityElectricMachine
                 return true;
             }
         });
-        this.componentRadiation = this.addComponent(ComponentBaseEnergy.asBasicSource(EnergyType.RADIATION, this, 2000));
+        this.componentRadiation = this.addComponent(ComponentBaseEnergy.asBasicSource(EnergyType.RADIATION,
+                this, 2000));
         this.componentProcess.setHasAudio(false);
         this.componentProcess.setSlotOutput(outputSlot);
         this.componentProcess.setInvSlotRecipes(this.inputSlotA);
-
     }
 
-    public static void addRecipe(ItemStack container, ItemStack output, int random, ItemStack itemStack) {
+    public static void addRecipe(Object container, ItemStack output, int random, ItemStack itemStack) {
         final IInputHandler input = com.denfop.api.Recipes.inputFactory;
         final CompoundTag nbt = ModUtils.nbt();
         nbt.putInt("random", random);
@@ -175,12 +176,12 @@ public class BlockEntityRadioactiveOreHandler extends BlockEntityElectricMachine
             tooltip.add(Localization.translate("press.lshift"));
         }
         if (Keyboard.isKeyDown(Keyboard.KEY_LSHIFT)) {
-            tooltip.add(Localization.translate("iu.machines_work_energy") + this.componentProcess.getEnergyConsume() + Localization.translate(
+            tooltip.add(Localization.translate("iu.machines_work_energy") + this.componentProcess.getEnergyConsume()
+                    + Localization.translate(
                     "iu.machines_work_energy_type_eu"));
             tooltip.add(Localization.translate("iu.machines_work_length") + this.componentProcess.getDefaultOperationLength());
         }
         super.addInformation(stack, tooltip);
-
     }
 
     @Override
@@ -190,31 +191,30 @@ public class BlockEntityRadioactiveOreHandler extends BlockEntityElectricMachine
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenRadioactiveOreHandler((ContainerMenuRadioactiveOreHandler) menu);
     }
 
     @Override
     public void init() {
-
-
-        addRecipe(new ItemStack(IUItem.classic_ore.getItem(3), 1), new ItemStack(IUItem.nuclear_res.getStack(21), 2), 5,
+        addRecipe("forge:ores/uranium", new ItemStack(IUItem.nuclear_res.getStack(21), 2), 5,
                 new ItemStack(IUItem.nuclear_res.getStack(16), 1)
         );
 
-        addRecipe(new ItemStack(IUItem.toriyore.getItem(), 1), new ItemStack(IUItem.nuclear_res.getStack(19), 1), 10,
+        addRecipe("forge:ores/thorium", new ItemStack(IUItem.nuclear_res.getStack(19), 1), 10,
                 new ItemStack(IUItem.nuclear_res.getStack(14), 4)
         );
 
-        addRecipe(new ItemStack(IUItem.radiationore.getItem(1), 1), new ItemStack(IUItem.nuclear_res.getStack(18), 1), 10,
+        addRecipe("forge:ores/neptunium", new ItemStack(IUItem.nuclear_res.getStack(18), 1), 10,
                 new ItemStack(IUItem.nuclear_res.getStack(13), 4)
         );
 
-        addRecipe(new ItemStack(IUItem.radiationore.getItem(), 1), new ItemStack(IUItem.nuclear_res.getStack(17), 1), 10,
+        addRecipe("forge:ores/americium", new ItemStack(IUItem.nuclear_res.getStack(17), 1), 10,
                 new ItemStack(IUItem.nuclear_res.getStack(15), 4)
         );
 
-        addRecipe(new ItemStack(IUItem.radiationore.getItem(2), 1), new ItemStack(IUItem.nuclear_res.getStack(20), 1), 20,
+        addRecipe("forge:ores/curium", new ItemStack(IUItem.nuclear_res.getStack(20), 1), 20,
                 new ItemStack(IUItem.nuclear_res.getStack(16), 4)
         );
     }
@@ -231,7 +231,6 @@ public class BlockEntityRadioactiveOreHandler extends BlockEntityElectricMachine
 
     @Override
     public void onUpdate() {
-
     }
 
     public void onLoaded() {
@@ -240,8 +239,6 @@ public class BlockEntityRadioactiveOreHandler extends BlockEntityElectricMachine
             inputSlotA.load();
             this.getOutput();
         }
-
-
     }
 
     @Override
@@ -269,6 +266,4 @@ public class BlockEntityRadioactiveOreHandler extends BlockEntityElectricMachine
                 EnumBlockEntityUpgrade.ItemInput
         );
     }
-
-
 }

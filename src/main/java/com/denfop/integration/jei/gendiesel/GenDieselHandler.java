@@ -1,6 +1,5 @@
 package com.denfop.integration.jei.gendiesel;
 
-
 import com.denfop.blocks.FluidName;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.fluids.FluidStack;
@@ -9,11 +8,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class GenDieselHandler {
-
     private static final List<GenDieselHandler> recipes = new ArrayList<>();
     private final FluidStack input2;
     private final double input;
-
 
     public GenDieselHandler(
             double input, FluidStack input2
@@ -51,23 +48,18 @@ public class GenDieselHandler {
     }
 
     public static void initRecipes() {
-
         addRecipe(100000, new FluidStack(FluidName.fluiddiesel.getInstance().get(), 1000));
         addRecipe(200000, new FluidStack(FluidName.fluida_diesel.getInstance().get(), 1000));
         addRecipe(400000, new FluidStack(FluidName.fluidaa_diesel.getInstance().get(), 1000));
         addRecipe(800000, new FluidStack(FluidName.fluidaaa_diesel.getInstance().get(), 1000));
         addRecipe(1600000, new FluidStack(FluidName.fluidaaaa_diesel.getInstance().get(), 1000));
-
-
     }
 
-
-    public double getEnergy() { // Получатель входного предмета рецепта.
+    public double getEnergy() {
         return input;
     }
 
-    public FluidStack getOutput() { // Получатель входного предмета рецепта.
+    public FluidStack getOutput() {
         return input2;
     }
-
 }

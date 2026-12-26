@@ -15,7 +15,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityPhotonicFermer extends BlockEntityMultiMachine implements IFarmer {
-
     private final Inventory fertilizerSlot;
     int col = 0;
 
@@ -66,7 +65,6 @@ public class BlockEntityPhotonicFermer extends BlockEntityMultiMachine implement
     public int getSize(int size) {
         size = Math.min(super.getSize(size), fertilizerSlot.get(0).getCount() * 8 + col);
         return size;
-
     }
 
     @Override
@@ -90,7 +88,6 @@ public class BlockEntityPhotonicFermer extends BlockEntityMultiMachine implement
                 col = 0;
             }
         }
-
     }
 
     public MultiBlockEntity getTeBlock() {
@@ -104,6 +101,4 @@ public class BlockEntityPhotonicFermer extends BlockEntityMultiMachine implement
     public EnumMultiMachine getMachine() {
         return EnumMultiMachine.PHO_Fermer;
     }
-
-
 }

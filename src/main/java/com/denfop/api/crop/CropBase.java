@@ -17,12 +17,13 @@ import java.util.List;
 import java.util.Objects;
 
 public class CropBase implements Crop {
-
     private final String name;
     private final short id;
     private final EnumSoil soil;
     private final byte defaultWaterRequirement;
     private final byte defaultPestResistance;
+    private final int defaultChanceWeed;
+    private final double defaultGrowthSpeed;
     private final byte defaultLightLevel;
     private final byte defaultWeatherResistance;
     private final List<Crop> unCompatibleCrops;
@@ -64,13 +65,12 @@ public class CropBase implements Crop {
             String name, int id, EnumSoil soil, ItemStack stack, int yield, int weatherResistance, int waterRequirement,
             double growthSpeed,
             int pestResistance,
-            int maxStage, int sizeSeed, ResourceLocation texture, boolean isCombine, List<Crop> cropCombine, int chance,
+            int maxStage, int sizeSeed, ResourceLocation texture, boolean isCombine, List<Crop> cropCombine,
+            int chance,
             boolean isBeeCombine
             , int tick, int chanceWeed, boolean sun, boolean night, List<ItemStack> drop, int lightLevel,
             List<Crop> unCompatibleCrops, int render
     ) {
-
-
         this.yield = (byte) yield;
         this.name = name;
         this.unCompatibleCrops = unCompatibleCrops;
@@ -78,12 +78,14 @@ public class CropBase implements Crop {
         this.id = (short) id;
         this.sun = sun;
         this.night = night;
+        this.defaultChanceWeed = chanceWeed;
         this.chanceWeed = (byte) chanceWeed;
         this.sizeSeed = (byte) sizeSeed;
         this.weatherResistance = (byte) weatherResistance;
         this.defaultWeatherResistance = (byte) weatherResistance;
         this.waterRequirement = (byte) waterRequirement;
         this.defaultWaterRequirement = (byte) waterRequirement;
+        this.defaultGrowthSpeed = growthSpeed;
         this.growthSpeed = growthSpeed;
         this.pestResistance = (byte) pestResistance;
         this.defaultPestResistance = (byte) pestResistance;
@@ -121,7 +123,8 @@ public class CropBase implements Crop {
             String name, int id, EnumSoil soil, int yield, int weatherResistance, int waterRequirement,
             double growthSpeed,
             int pestResistance,
-            int maxStage, int sizeSeed, ResourceLocation texture, boolean isCombine, List<Crop> cropCombine, int chance,
+            int maxStage, int sizeSeed, ResourceLocation texture, boolean isCombine, List<Crop> cropCombine,
+            int chance,
             boolean isBeeCombine
             , int tick, int chanceWeed, boolean sun, boolean night, List<ItemStack> drop, int lightLevel,
             List<Crop> unCompatibleCrops, int render
@@ -133,12 +136,14 @@ public class CropBase implements Crop {
         this.id = (short) id;
         this.sun = sun;
         this.night = night;
+        this.defaultChanceWeed = chanceWeed;
         this.chanceWeed = (byte) chanceWeed;
         this.sizeSeed = (byte) sizeSeed;
         this.weatherResistance = (byte) weatherResistance;
         this.defaultWeatherResistance = (byte) weatherResistance;
         this.waterRequirement = (byte) waterRequirement;
         this.defaultWaterRequirement = (byte) waterRequirement;
+        this.defaultGrowthSpeed = growthSpeed;
         this.growthSpeed = growthSpeed;
         this.pestResistance = (byte) pestResistance;
         this.defaultPestResistance = (byte) pestResistance;
@@ -172,6 +177,10 @@ public class CropBase implements Crop {
         CropNetwork.instance.addCrop(this);
     }
 
+    public List<Crop> getIncompatibleCrops() {
+        return this.unCompatibleCrops;
+    }
+
     public CropBase copy() {
         final CropBase cropBase = new CropBase(
                 this.name,
@@ -181,7 +190,7 @@ public class CropBase implements Crop {
                 this.yield,
                 this.defaultWeatherResistance,
                 this.defaultWaterRequirement,
-                this.growthSpeed,
+                this.defaultGrowthSpeed,
                 this.defaultPestResistance,
                 this.maxStage,
                 this.sizeSeed,
@@ -191,12 +200,16 @@ public class CropBase implements Crop {
                 this.chance,
                 this.isBeeCombine,
                 this.maxTick,
-                this.chanceWeed,
+                this.defaultChanceWeed,
                 this.sun,
                 this.night,
                 this.drops,
                 this.defaultLightLevel, this.unCompatibleCrops, this.render
         );
+        cropBase.setPestResistance(this.pestResistance);
+        cropBase.setChanceWeed(this.chanceWeed);
+        cropBase.setGrowthSpeed(this.growthSpeed);
+        cropBase.setIgnoreSoil(this.ignoreSoil);
         cropBase.setAirRequirements(LevelPollution.LOW);
         cropBase.setRadiationRequirements(this.radiationRequirements);
         cropBase.setSoilRequirements(this.soilRequirements);
@@ -207,6 +220,16 @@ public class CropBase implements Crop {
             cropBase.addBiome(biome);
         }
         return cropBase;
+    }
+
+    @Override
+    public int getDefaultChanceWeed() {
+        return defaultChanceWeed;
+    }
+
+    @Override
+    public double getDefaultGrowthSpeed() {
+        return defaultGrowthSpeed;
     }
 
     public int getDefaultPestResistance() {
@@ -411,7 +434,6 @@ public class CropBase implements Crop {
 
     @Override
     public boolean isCombineWithCrops(final List<Crop> crops) {
-
         if (crops.size() != compatibleCrops.size())
             return false;
 
@@ -426,7 +448,6 @@ public class CropBase implements Crop {
             return false;
         }
         return true;
-
     }
 
     public List<ItemStack> getDrops() {
@@ -535,7 +556,6 @@ public class CropBase implements Crop {
                 ));
             }
         }
-
     }
 
     @Override
@@ -554,7 +574,7 @@ public class CropBase implements Crop {
 
     @Override
     public int getStage() {
-        return (int) (this.getMaxStage() * (getTick() * 1F / this.getMaxTick()));
+        return (int)(this.getMaxStage() * (getTick() * 1F / this.getMaxTick()));
     }
 
     @Override
@@ -625,7 +645,6 @@ public class CropBase implements Crop {
     public CustomPacketBuffer writePacket() {
         CustomPacketBuffer buffer = new CustomPacketBuffer();
 
-
         buffer.writeByte(this.yield);
         buffer.writeInt(this.tick);
         buffer.writeInt(this.generation);
@@ -634,6 +653,4 @@ public class CropBase implements Crop {
         buffer.writeByte(this.maxStage);
         return buffer;
     }
-
-
 }

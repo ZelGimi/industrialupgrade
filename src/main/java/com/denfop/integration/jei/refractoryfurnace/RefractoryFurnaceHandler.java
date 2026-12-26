@@ -1,6 +1,5 @@
 package com.denfop.integration.jei.refractoryfurnace;
 
-
 import com.denfop.api.Recipes;
 import com.denfop.api.recipe.BaseFluidMachineRecipe;
 import net.minecraft.world.item.ItemStack;
@@ -10,7 +9,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class RefractoryFurnaceHandler {
-
     private static final List<RefractoryFurnaceHandler> recipes = new ArrayList<>();
     private final ItemStack input;
     private final FluidStack output;
@@ -42,17 +40,13 @@ public class RefractoryFurnaceHandler {
         return recipe;
     }
 
-
     public static void initRecipes() {
         for (BaseFluidMachineRecipe container : Recipes.recipes.getRecipeFluid().getRecipeList("refractory_furnace")) {
-
             addRecipe(
                     container.input.getStack().getInputs().get(0),
                     container.getOutput_fluid().get(0)
             );
-
         }
-
     }
 
     public ItemStack getInput() {
@@ -62,6 +56,4 @@ public class RefractoryFurnaceHandler {
     public FluidStack getOutput() {
         return output;
     }
-
-
 }

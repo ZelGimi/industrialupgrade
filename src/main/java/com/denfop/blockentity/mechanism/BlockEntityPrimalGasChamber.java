@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.Recipes;
@@ -46,8 +45,8 @@ import java.util.EnumSet;
 import java.util.List;
 import java.util.Set;
 
-public class BlockEntityPrimalGasChamber extends BlockEntityElectricMachine implements BlockEntityUpgrade, IHasRecipe {
-
+public class BlockEntityPrimalGasChamber extends BlockEntityElectricMachine implements BlockEntityUpgrade,
+        IHasRecipe {
     public final FluidHandlerRecipe fluid_handler;
     public final Fluids.InternalFluidTank fluidTank2;
     public final Fluids.InternalFluidTank fluidTank1;
@@ -70,16 +69,15 @@ public class BlockEntityPrimalGasChamber extends BlockEntityElectricMachine impl
     private int prevAmount2;
 
     public BlockEntityPrimalGasChamber(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismDouble("gas_chamber_energy_storage", 0.0D), 0, 0, BlockGasChamberEntity.primal_gas_chamber, pos, state);
+        super(ModConfig.mechanismDouble("gas_chamber_energy_storage", 0.0D), 0, 0, BlockGasChamberEntity.primal_gas_chamber,
+                pos, state);
         this.progress = 0;
         this.defaultOperationLength = this.operationLength = 600;
 
         this.fluids = this.addComponent(new Fluids(this));
         this.fluidTank1 = fluids.addTankInsert("fluidTank1", 12 * 1000);
 
-
         this.fluidTank2 = fluids.addTankInsert("fluidTank2", 12 * 1000);
-
 
         this.fluidTank3 = fluids.addTank("fluidTank3", 12 * 1000, Inventory.TypeItemSlot.OUTPUT);
         this.fluid_handler = new FluidHandlerRecipe("gas_chamber", fluids);
@@ -88,7 +86,6 @@ public class BlockEntityPrimalGasChamber extends BlockEntityElectricMachine impl
         this.fluidTank3.setAcceptedFluids(Fluids.fluidPredicate(this.fluid_handler.getOutputFluids(0)));
 
         Recipes.recipes.getRecipeFluid().addInitRecipes(this);
-
     }
 
     public static int applyModifier(int base, int extra, double multiplier) {
@@ -98,7 +95,6 @@ public class BlockEntityPrimalGasChamber extends BlockEntityElectricMachine impl
 
     public List<AABB> getAabbs(boolean forCollision) {
         return Collections.singletonList(new AABB(0D, 0.0D, 0D, 1D, 2D, 1D));
-
     }
 
     @Override
@@ -137,13 +133,11 @@ public class BlockEntityPrimalGasChamber extends BlockEntityElectricMachine impl
                 FluidName.fluidbromine.getInstance().get(),
                 800
         )), Collections.singletonList(new FluidStack(FluidName.fluiddibromopropane.getInstance().get(), 400))));
-
     }
 
     public void readFromNBT(CompoundTag nbttagcompound) {
         super.readFromNBT(nbttagcompound);
         this.progress = nbttagcompound.getShort("progress");
-
     }
 
     public CompoundTag writeToNBT(CompoundTag nbttagcompound) {
@@ -160,7 +154,6 @@ public class BlockEntityPrimalGasChamber extends BlockEntityElectricMachine impl
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     @Override
@@ -178,9 +171,7 @@ public class BlockEntityPrimalGasChamber extends BlockEntityElectricMachine impl
         for (int i = 1; i < 4; i++) {
             tooltip.add(Localization.translate("gas_chamber.info" + i));
         }
-
     }
-
 
     public double getProgress() {
         return this.guiProgress;
@@ -190,9 +181,9 @@ public class BlockEntityPrimalGasChamber extends BlockEntityElectricMachine impl
         super.onLoaded();
         if (!this.level.isClientSide()) {
             this.fluid_handler.load();
+            this.guiProgress = Math.max(0.0, Math.min(1.0, this.progress / (double) Math.max(1, this.operationLength)));
         }
     }
-
 
     @Override
     public void readPacket(final CustomPacketBuffer customPacketBuffer) {
@@ -231,7 +222,6 @@ public class BlockEntityPrimalGasChamber extends BlockEntityElectricMachine impl
         if (name.equals("guiProgress")) {
             try {
                 guiProgress = (double) DecoderHandler.decode(is);
-
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
@@ -269,13 +259,10 @@ public class BlockEntityPrimalGasChamber extends BlockEntityElectricMachine impl
                         .getItemInHand(hand).getItem().initCapabilities(player
                                 .getItemInHand(hand), player
                                 .getItemInHand(hand).getTag())) != null) {
-
-
             return ModUtils.interactWithFluidHandler(player, hand,
                     fluids.getCapability(ForgeCapabilities.FLUID_HANDLER, side)
             );
         } else {
-
             return super.onActivated(player, hand, side, vec3);
         }
     }
@@ -295,7 +282,6 @@ public class BlockEntityPrimalGasChamber extends BlockEntityElectricMachine impl
 
     public void onUnloaded() {
         super.onUnloaded();
-
     }
 
     public void updateEntityServer() {
@@ -327,10 +313,8 @@ public class BlockEntityPrimalGasChamber extends BlockEntityElectricMachine impl
             if (this.progress == 0) {
                 initiate(0);
             }
-            this.progress = (short) (this.progress + 1);
-            double k = this.progress;
-
-            this.guiProgress = (k / this.operationLength);
+            this.progress = (short)(this.progress + 1);
+            this.guiProgress = Math.max(0.0, Math.min(1.0, this.progress / (double) Math.max(1, this.operationLength)));
             if (this.progress >= this.operationLength) {
                 this.guiProgress = 0;
                 operate();
@@ -342,6 +326,7 @@ public class BlockEntityPrimalGasChamber extends BlockEntityElectricMachine impl
                 new PacketUpdateFieldTile(this, "guiProgress", this.guiProgress);
             }
         } else {
+            double previousGuiProgress = this.guiProgress;
             if (this.progress != 0 && getActive()) {
                 initiate(0);
             }
@@ -351,11 +336,12 @@ public class BlockEntityPrimalGasChamber extends BlockEntityElectricMachine impl
             if (this.getActive()) {
                 setActive(false);
             }
+            this.guiProgress = Math.max(0.0, Math.min(1.0, this.progress / (double) Math.max(1, this.operationLength)));
+            if (Double.compare(previousGuiProgress, this.guiProgress) != 0) {
+                new PacketUpdateFieldTile(this, "guiProgress", this.guiProgress);
+            }
         }
-
-
     }
-
 
     public void operate() {
         for (int i = 0; i < 1; i++) {
@@ -373,7 +359,6 @@ public class BlockEntityPrimalGasChamber extends BlockEntityElectricMachine impl
         this.fluid_handler.fillFluid();
     }
 
-
     public MultiBlockEntity getTeBlock() {
         return BlockGasChamberEntity.primal_gas_chamber;
     }
@@ -382,13 +367,10 @@ public class BlockEntityPrimalGasChamber extends BlockEntityElectricMachine impl
         return IUItem.gasChamber.getBlock();
     }
 
-
     public Set<EnumBlockEntityUpgrade> getUpgradableProperties() {
         return EnumSet.of(EnumBlockEntityUpgrade.Processing, EnumBlockEntityUpgrade.Transformer,
                 EnumBlockEntityUpgrade.EnergyStorage, EnumBlockEntityUpgrade.FluidExtract,
                 EnumBlockEntityUpgrade.FluidInput
         );
     }
-
-
 }

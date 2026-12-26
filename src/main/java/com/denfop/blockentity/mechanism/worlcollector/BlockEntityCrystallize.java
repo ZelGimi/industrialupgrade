@@ -28,7 +28,6 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 import java.io.IOException;
 
 public class BlockEntityCrystallize extends BlockEntityBaseWorldCollector implements IIsMolecular {
-
     protected ItemStack output_stack;
     @OnlyIn(Dist.CLIENT)
     private BakedModel bakedModel;
@@ -40,9 +39,7 @@ public class BlockEntityCrystallize extends BlockEntityBaseWorldCollector implem
     }
 
     public void init() {
-
         addRecipe(IUItem.diamondDust, 0.125, new ItemStack(Items.DIAMOND));
-
 
         addRecipe(IUItem.lapiDust, 0.0625, new ItemStack(Items.LAPIS_LAZULI));
 
@@ -53,7 +50,6 @@ public class BlockEntityCrystallize extends BlockEntityBaseWorldCollector implem
         addRecipe(new ItemStack(IUItem.preciousgem.getStack(1)), 0.25, new ItemStack(Items.EMERALD));
 
         addRecipe(IUItem.iridiumOre, 20, new ItemStack(IUItem.iuingot.getStack(17)));
-
 
         addRecipe(new ItemStack(Items.GOLDEN_APPLE), 4, new ItemStack(Items.ENCHANTED_GOLDEN_APPLE));
 
@@ -71,12 +67,9 @@ public class BlockEntityCrystallize extends BlockEntityBaseWorldCollector implem
         addRecipe("forge:ores/Sulfur", 4, new ItemStack(IUItem.iudust.getStack(31), 8));
         addRecipe("forge:ores/Redstone", 4, new ItemStack(Items.REDSTONE, 10));
 
-
         addRecipe("forge:ores/ruby", 4, new ItemStack(IUItem.preciousgem.getStack(0), 8));
         addRecipe("forge:ores/sapphire", 4, new ItemStack(IUItem.preciousgem.getStack(1), 8));
         addRecipe("forge:ores/topaz", 4, new ItemStack(IUItem.preciousgem.getStack(2), 8));
-
-
     }
 
     public MultiBlockEntity getTeBlock() {
@@ -97,11 +90,9 @@ public class BlockEntityCrystallize extends BlockEntityBaseWorldCollector implem
         }
         new PacketUpdateFieldTile(this, "output", this.output_stack);
         this.setOverclockRates();
-
     }
 
     public MachineRecipe getOutput() {
-
         this.machineRecipe = this.inputSlot.process();
         if (this.machineRecipe != null) {
             output_stack = this.machineRecipe.getRecipe().output.items.get(0);
@@ -111,7 +102,6 @@ public class BlockEntityCrystallize extends BlockEntityBaseWorldCollector implem
 
         return this.machineRecipe;
     }
-
 
     public CustomPacketBuffer writePacket() {
         final CustomPacketBuffer packet = super.writePacket();
@@ -171,7 +161,6 @@ public class BlockEntityCrystallize extends BlockEntityBaseWorldCollector implem
         return this.transformedModel;
     }
 
-
     @Override
     public int getMode() {
         return 5;
@@ -192,5 +181,4 @@ public class BlockEntityCrystallize extends BlockEntityBaseWorldCollector implem
     public BakedModel getBakedModel() {
         return bakedModel;
     }
-
 }

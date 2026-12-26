@@ -9,7 +9,6 @@ import net.minecraftforge.fluids.FluidStack;
 import java.util.List;
 
 public interface IStorage {
-
     StorageBuilding getStorageBuilding();
 
     List<ItemStack> getStacks();

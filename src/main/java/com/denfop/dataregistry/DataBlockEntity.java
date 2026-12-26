@@ -38,21 +38,26 @@ public class DataBlockEntity<T extends Enum<T> & MultiBlockEntity> {
         this(typeClass, Constants.MOD_ID, BLOCKS, BLOCK_ENTITIES, ITEMS);
     }
 
-    public DataBlockEntity(Class<T> typeClass, String location, DeferredRegister<Block> BLOCKS, DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES, DeferredRegister<Item> ITEMS) {
+    public DataBlockEntity(Class<T> typeClass, String location, DeferredRegister<Block> BLOCKS, DeferredRegister<BlockEntityType<
+            ?>> BLOCK_ENTITIES, DeferredRegister<Item> ITEMS) {
         T[] collections = typeClass.getEnumConstants();
         this.collections = collections;
         for (T type : collections) {
             elementsMeta.put(type.getId(), type);
             try {
-                final ResourceLocation key = new ResourceLocation(location, type.getMainPath() + "/" + type.getSerializedName().toLowerCase());
+                final ResourceLocation key = new ResourceLocation(location, type.getMainPath() + "/" + type.getSerializedName()
+                        .toLowerCase());
                 Supplier<BlockTileEntity<T>> supplier = () -> TileBlockCreator.instance.create(type, key);
-                RegistryObject<BlockTileEntity<T>> ret = RegistryObject.create(key, BLOCKS.getRegistryKey(), location);
+                RegistryObject<BlockTileEntity<T>> ret = RegistryObject.create(key, BLOCKS.getRegistryKey(),
+                        location);
                 var entries = ((DeferredRegisterAccessor) BLOCKS).getEntries();
                 if (entries.putIfAbsent(ret, supplier) != null) {
                     throw new IllegalArgumentException("Duplicate registration " + type.getMainPath());
                 }
-                Supplier<BlockEntityType<? extends BlockEntityBase>> supplierType = () -> create(Objects.requireNonNull(type.getTeClass()), ret);
-                RegistryObject<BlockEntityType<? extends BlockEntityBase>> blockEntityType = RegistryObject.create(key, BLOCK_ENTITIES.getRegistryKey(), location);
+                Supplier<BlockEntityType<? extends BlockEntityBase>> supplierType = () -> create(Objects.requireNonNull(type
+                        .getTeClass()), ret);
+                RegistryObject<BlockEntityType<? extends BlockEntityBase>> blockEntityType = RegistryObject.create(key,
+                        BLOCK_ENTITIES.getRegistryKey(), location);
                 type.setType(blockEntityType);
                 var entries1 = ((DeferredRegisterAccessor) BLOCK_ENTITIES).getEntries();
                 if (entries1.putIfAbsent(blockEntityType, supplierType) != null) {
@@ -60,7 +65,6 @@ public class DataBlockEntity<T extends Enum<T> & MultiBlockEntity> {
                 }
                 this.block.put(type, ret);
                 registerBlockItem(type, ret, location, ITEMS);
-
             } catch (Exception e) {
                 throw new RuntimeException(e);
             }
@@ -77,13 +81,12 @@ public class DataBlockEntity<T extends Enum<T> & MultiBlockEntity> {
                 (pos, state) -> {
                     try {
                         return constructor.newInstance(pos, state);
-                    } catch (InstantiationException | IllegalAccessException | InvocationTargetException e) {
+            } catch (InstantiationException | IllegalAccessException | InvocationTargetException e) {
                         throw new RuntimeException(e);
-                    }
-                },
+            }
+        },
                 Arrays.stream(block).map(RegistryObject::get).toArray(Block[]::new)
         ).build(null);
-
     }
 
     private void registerBlockItem(T type, RegistryObject<BlockTileEntity<T>> block, String location, DeferredRegister<Item> ITEMS) {
@@ -91,13 +94,16 @@ public class DataBlockEntity<T extends Enum<T> & MultiBlockEntity> {
         if (!type.register())
             return;
         try {
-            final ResourceLocation key = new ResourceLocation(location, type.getMainPath() + "/" + type.getSerializedName().toLowerCase());
+            final ResourceLocation key = new ResourceLocation(location, type.getMainPath() + "/" + type.getSerializedName()
+                    .toLowerCase());
 
-            Supplier<? extends ItemBlockTileEntity<T>> supplier = () -> new ItemBlockTileEntity<>(block.get(), type, key);
+            Supplier<? extends ItemBlockTileEntity<T>> supplier = () -> new ItemBlockTileEntity<>(block.get(),
+                    type, key);
             if (indexMax < type.getId())
                 indexMax = type.getId();
 
-            RegistryObject<ItemBlockTileEntity<T>> ret = RegistryObject.create(key, ITEMS.getRegistryKey(), location);
+            RegistryObject<ItemBlockTileEntity<T>> ret = RegistryObject.create(key, ITEMS.getRegistryKey(),
+                    location);
             var entries = ((DeferredRegisterAccessor) ITEMS).getEntries();
             if (entries.putIfAbsent(ret, supplier) != null) {
                 throw new IllegalArgumentException("Duplicate registration " + type);
@@ -106,7 +112,6 @@ public class DataBlockEntity<T extends Enum<T> & MultiBlockEntity> {
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
-
     }
 
     public T getElementFromID(int meta) {
@@ -126,7 +131,6 @@ public class DataBlockEntity<T extends Enum<T> & MultiBlockEntity> {
     }
 
     public BlockState getBlockState(int meta) {
-
         return block.get(getElementFromID(meta)).get().defaultBlockState();
     }
 
@@ -141,7 +145,6 @@ public class DataBlockEntity<T extends Enum<T> & MultiBlockEntity> {
     public BlockState getDefaultState() {
         return block.get(collections[0]).get().defaultBlockState();
     }
-
 
     public ItemBlockTileEntity<T> getItem(T element) {
         return registryObjectList.get(element).get();

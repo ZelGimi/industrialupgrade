@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism.steam;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.Recipes;
@@ -48,7 +47,6 @@ import java.util.List;
 import java.util.Set;
 
 public class BlockEntitySteamDryer extends BlockEntityElectricMachine implements IHasRecipe {
-
     public final FluidHandlerRecipe fluid_handler;
     public final Fluids.InternalFluidTank fluidTank1;
     public final double defaultEnergyConsume;
@@ -66,7 +64,8 @@ public class BlockEntitySteamDryer extends BlockEntityElectricMachine implements
     protected double guiProgress;
 
     public BlockEntitySteamDryer(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismDouble("steam_dryer_energy_storage", 0.0D), 1, 1, BlockBaseMachine3Entity.steamdryer, pos, state);
+        super(ModConfig.mechanismDouble("steam_dryer_energy_storage", 0.0D), 1, 1, BlockBaseMachine3Entity.steamdryer,
+                pos, state);
         this.progress = 0;
         this.defaultEnergyConsume = this.energyConsume = ModConfig.mechanismInt("steam_dryer_energy_use", 2);
         this.defaultOperationLength = this.operationLength = 100;
@@ -75,7 +74,7 @@ public class BlockEntitySteamDryer extends BlockEntityElectricMachine implements
         this.defaultEnergyStorage = 100;
         this.fluids = this.addComponent(new Fluids(this));
         this.fluidTank1 = fluids.addTankInsert("fluidTank1", 12 * 1000);
-        this.fluidTank = fluids.addTank("fluidTank2", 4000, Inventory.TypeItemSlot.NONE, Fluids.fluidPredicate(
+        this.fluidTank = fluids.addTank("fluidTank2", 4000, Inventory.TypeItemSlot.INPUT, Fluids.fluidPredicate(
                 FluidName.fluidsteam.getInstance().get()
         ));
         this.pressure = this.addComponent(PressureComponent.asBasicSink(this, 2));
@@ -84,7 +83,6 @@ public class BlockEntitySteamDryer extends BlockEntityElectricMachine implements
         this.fluid_handler = new FluidHandlerRecipe("dryer", fluids);
         this.fluidTank1.setAcceptedFluids(Fluids.fluidPredicate(this.fluid_handler.getFluids(0)));
         Recipes.recipes.getRecipeFluid().addInitRecipes(this);
-
     }
 
     public static int applyModifier(int base, int extra, double multiplier) {
@@ -94,7 +92,6 @@ public class BlockEntitySteamDryer extends BlockEntityElectricMachine implements
 
     @Override
     public void init() {
-
     }
 
     @Override
@@ -105,7 +102,6 @@ public class BlockEntitySteamDryer extends BlockEntityElectricMachine implements
     public void readFromNBT(CompoundTag nbttagcompound) {
         super.readFromNBT(nbttagcompound);
         this.progress = nbttagcompound.getShort("progress");
-
     }
 
     public void addInformation(ItemStack stack, List<String> tooltip) {
@@ -116,7 +112,6 @@ public class BlockEntitySteamDryer extends BlockEntityElectricMachine implements
             tooltip.add(Localization.translate("iu.machines_work_length") + this.defaultOperationLength);
         }
         super.addInformation(stack, tooltip);
-
     }
 
     public CompoundTag writeToNBT(CompoundTag nbttagcompound) {
@@ -133,7 +128,6 @@ public class BlockEntitySteamDryer extends BlockEntityElectricMachine implements
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     @Override
@@ -160,7 +154,6 @@ public class BlockEntitySteamDryer extends BlockEntityElectricMachine implements
 
     public void onUnloaded() {
         super.onUnloaded();
-
     }
 
     public void updateEntityServer() {
@@ -174,18 +167,16 @@ public class BlockEntitySteamDryer extends BlockEntityElectricMachine implements
             }
         }
 
-
         if (this.fluid_handler.output() != null && pressure.getEnergy() >= 2 && this.outputSlot.canAdd(this.fluid_handler
                 .output()
                 .getOutput().items) && this.fluid_handler.canOperate() && this.steam.canUseEnergy(energyConsume)) {
-
             if (!this.getActive()) {
                 setActive(true);
             }
             if (this.progress == 0) {
                 initiate(0);
             }
-            this.progress = (short) (this.progress + 1);
+            this.progress = (short)(this.progress + 1);
             this.steam.useEnergy(energyConsume);
             double k = this.progress;
 
@@ -197,7 +188,6 @@ public class BlockEntitySteamDryer extends BlockEntityElectricMachine implements
                 initiate(2);
             }
         } else {
-
             if (this.progress != 0 && getActive()) {
                 initiate(0);
             }
@@ -208,8 +198,6 @@ public class BlockEntitySteamDryer extends BlockEntityElectricMachine implements
                 setActive(false);
             }
         }
-
-
     }
 
     public void setOverclockRates() {
@@ -234,7 +222,6 @@ public class BlockEntitySteamDryer extends BlockEntityElectricMachine implements
         this.outputSlot.add(this.fluid_handler.output().getOutput().items);
     }
 
-
     public MultiBlockEntity getTeBlock() {
         return BlockBaseMachine3Entity.steamdryer;
     }
@@ -249,7 +236,8 @@ public class BlockEntitySteamDryer extends BlockEntityElectricMachine implements
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenSteamDryer((ContainerMenuSteamDryer) menu);
     }
 
@@ -263,7 +251,6 @@ public class BlockEntitySteamDryer extends BlockEntityElectricMachine implements
     @Override
     public boolean onActivated(Player player, InteractionHand hand, Direction side, Vec3 vec3) {
         if (!this.getWorld().isClientSide && FluidHandlerFix.hasFluidHandler(player.getItemInHand(hand))) {
-
             return ModUtils.interactWithFluidHandler(player, hand,
                     fluids.getCapability(ForgeCapabilities.FLUID_HANDLER, side)
             );
@@ -271,6 +258,4 @@ public class BlockEntitySteamDryer extends BlockEntityElectricMachine implements
             return super.onActivated(player, hand, side, vec3);
         }
     }
-
-
 }

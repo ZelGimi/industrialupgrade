@@ -33,8 +33,6 @@ import org.jetbrains.annotations.Nullable;
 import java.util.List;
 
 public class BlockEntityMonitor extends BlockEntityInventory implements IMonitor {
-
-
     private final ComponentBaseEnergy energy;
     public StorageNetwork network;
     public int sizeMode = 0;
@@ -58,7 +56,8 @@ public class BlockEntityMonitor extends BlockEntityInventory implements IMonitor
         return IUItem.storageSystem.getBlock(getTeBlock());
     }
     @Override
-    public @NotNull <T> LazyOptional<T> getCapability(@NotNull Capability<T> cap, @Nullable Direction facing) {
+    public @NotNull
+    <T> LazyOptional<T> getCapability(@NotNull Capability<T> cap, @Nullable Direction facing) {
         if (ForgeCapabilities.ITEM_HANDLER == cap)
             return LazyOptional.empty();
         return super.getCapability(cap, facing);
@@ -73,7 +72,7 @@ public class BlockEntityMonitor extends BlockEntityInventory implements IMonitor
         tooltip.add("§8" + Localization.translate("iu.storage_system.tooltip.title"));
         tooltip.add("§7" + Localization.translate("iu.storage_system.tooltip.consumption") + ": §b" +
                 formatStorageSystemPower(this.getRequiredPower()) + " §7" +
-                Localization.translate("iu.storage_system.tooltip.energy_per_tick"));
+                Localization.translate("iu.storage_system.tooltip.unit"));
         tooltip.add("§8" + Localization.translate("iu.storage_system.tooltip.description"));
     }
 
@@ -84,17 +83,13 @@ public class BlockEntityMonitor extends BlockEntityInventory implements IMonitor
         return Double.toString(value);
     }
 
-
-
     @Override
     public double getRequiredPower() {
         return 1;
     }
 
-
     @Override
     public ContainerMonitor getGuiContainer(Player var1) {
-
         return new ContainerMonitor(this, var1);
     }
 
@@ -155,7 +150,8 @@ public class BlockEntityMonitor extends BlockEntityInventory implements IMonitor
     }
 
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player entityPlayer, ContainerMenuBase<? extends CustomWorldContainer> isAdmin) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player entityPlayer,
+            ContainerMenuBase<? extends CustomWorldContainer> isAdmin) {
         return new ScreenMonitor((ContainerMonitor) isAdmin);
     }
 

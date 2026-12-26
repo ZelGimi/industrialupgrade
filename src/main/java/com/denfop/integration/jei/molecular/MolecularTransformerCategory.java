@@ -25,7 +25,6 @@ import net.minecraft.resources.ResourceLocation;
 import javax.annotation.Nonnull;
 
 public class MolecularTransformerCategory extends ScreenMain implements IRecipeCategory<MolecularTransformerHandler> {
-
     private final IDrawableStatic bg;
     private final JeiInform jeiInform;
     private int progress = 0;
@@ -33,9 +32,11 @@ public class MolecularTransformerCategory extends ScreenMain implements IRecipeC
     public MolecularTransformerCategory(
             IGuiHelper guiHelper, JeiInform jeiInform
     ) {
-        super(((BlockEntityModuleMachine) BlockBaseMachineEntity.modulator.getDummyTe()).getGuiContainer(Minecraft.getInstance().player));
+        super(((BlockEntityModuleMachine) BlockBaseMachineEntity.modulator.getDummyTe()).getGuiContainer(Minecraft.getInstance()
+                .player));
 
-        bg = guiHelper.createDrawable(new ResourceLocation(Constants.MOD_ID, "textures/gui/guimoleculartransformernew" +
+        bg = guiHelper.createDrawable(new ResourceLocation(Constants.MOD_ID, "textures/gui/guimoleculartransformernew"
+                +
                         ".png"), 10, 49, 203,
                 73
         );
@@ -43,13 +44,11 @@ public class MolecularTransformerCategory extends ScreenMain implements IRecipeC
         this.title = net.minecraft.network.chat.Component.literal(getTitles());
     }
 
-
     @Nonnull
     @Override
     public String getTitles() {
         return Localization.translate(ItemStackHelper.fromData(IUItem.blockmolecular).getDescriptionId());
     }
-
 
     @Nonnull
     @Override
@@ -58,14 +57,15 @@ public class MolecularTransformerCategory extends ScreenMain implements IRecipeC
     }
 
     @Override
-    public void draw(MolecularTransformerHandler recipe, IRecipeSlotsView recipeSlotsView, PoseStack stack, double mouseX, double mouseY) {
+    public void draw(MolecularTransformerHandler recipe, IRecipeSlotsView recipeSlotsView, PoseStack stack,
+            double mouseX, double mouseY) {
         progress++;
         double xScale = 18.0D * progress / 100;
         if (xScale > 18) {
             progress = 0;
         }
         bindTexture();
-        drawTexturedModalRect(stack, 23 - 10, 75 - 49, 242, 32, 14, (int) xScale);
+        drawTexturedModalRect(stack, 23 - 10, 75 - 49, 242, 32, 14,(int) xScale);
         int y = 5;
         int x = 49;
         drawSplitString(stack, recipe.inputText, x, y, 200 - x, 16777215);
@@ -73,7 +73,6 @@ public class MolecularTransformerCategory extends ScreenMain implements IRecipeC
         drawSplitString(stack, recipe.outputText, x, y, 200 - x, 16777215);
         y += 18;
         this.font.draw(stack, recipe.totalEU, x, y, 16777215);
-
     }
 
     @Override
@@ -83,14 +82,12 @@ public class MolecularTransformerCategory extends ScreenMain implements IRecipeC
 
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, MolecularTransformerHandler recipe, IFocusGroup focuses) {
-        builder.addSlot(RecipeIngredientRole.INPUT, 12, 8).addItemStacks(JeiIngredientHelper.getInputVariants(recipe, 0, recipe.getInput()));
+        builder.addSlot(RecipeIngredientRole.INPUT, 12, 8).addItemStacks(JeiIngredientHelper.getInputVariants(recipe,
+                0, recipe.getInput()));
         builder.addSlot(RecipeIngredientRole.OUTPUT, 12, 48).addItemStack(recipe.getOutput());
     }
-
 
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guimoleculartransformernew.png");
     }
-
-
 }

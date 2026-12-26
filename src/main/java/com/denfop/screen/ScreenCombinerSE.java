@@ -18,9 +18,7 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
-
 public class ScreenCombinerSE<T extends ContainerMenuCombinerSE> extends ScreenMain<ContainerMenuCombinerSE> {
-
     public final ContainerMenuCombinerSE container;
 
     public ScreenCombinerSE(ContainerMenuCombinerSE container1) {
@@ -41,7 +39,6 @@ public class ScreenCombinerSE<T extends ContainerMenuCombinerSE> extends ScreenM
         ));
     }
 
-
     protected void drawGuiContainerBackgroundLayer(PoseStack poseStack, float f, int x, int y) {
         super.drawGuiContainerBackgroundLayer(poseStack, f, x, y);
 
@@ -49,7 +46,6 @@ public class ScreenCombinerSE<T extends ContainerMenuCombinerSE> extends ScreenM
             bindTexture(new ResourceLocation("industrialupgrade", "textures/gui/infobutton.png"));
             this.drawTexturedRect(poseStack, 3.0D, 3.0D, 10.0D, 10.0D, 0.0D, 0.0D);
         }
-
     }
 
     @Override
@@ -64,19 +60,7 @@ public class ScreenCombinerSE<T extends ContainerMenuCombinerSE> extends ScreenM
     }
 
     private void handleUpgradeTooltip(int mouseX, int mouseY) {
-        if (mouseX >= 162 && mouseX <= 172 && mouseY >= 3 && mouseY <= 15) {
-            List<String> text = new ArrayList<>();
-            text.add(Localization.translate("iu.solar_generator_info"));
-            List<String> compatibleUpgrades = ListInformationUtils.solar;
-            Iterator<String> var5 = compatibleUpgrades.iterator();
-            String itemstack;
-            while (var5.hasNext()) {
-                itemstack = var5.next();
-                text.add(itemstack);
-            }
-
-            this.drawTooltip(mouseX, mouseY, text);
-        }
+        queueSolarUpgradeTooltip(mouseX, mouseY);
     }
 
     public String getName() {
@@ -86,5 +70,4 @@ public class ScreenCombinerSE<T extends ContainerMenuCombinerSE> extends ScreenM
     public ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine_main1.png");
     }
-
 }

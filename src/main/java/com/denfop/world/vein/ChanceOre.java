@@ -1,11 +1,9 @@
 package com.denfop.world.vein;
 
-
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class ChanceOre {
-
     private final BlockState block;
     private final int chance;
     private final int meta;
@@ -31,5 +29,4 @@ public class ChanceOre {
     public int getChance() {
         return chance;
     }
-
 }

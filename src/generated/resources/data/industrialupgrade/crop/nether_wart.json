@@ -1,0 +1,52 @@
+{
+  "bee_combine": false,
+  "biome_groups": [
+    "biome",
+    "biome_i",
+    "biome_ii"
+  ],
+  "chance": 3,
+  "combine": false,
+  "drops": [
+    {
+      "count": 1,
+      "item": "minecraft:nether_wart"
+    }
+  ],
+  "growth_speed": 1.0,
+  "growth_ticks": 4500,
+  "ignore_soil": false,
+  "incompatible": [],
+  "light": 0,
+  "name": "nether_wart",
+  "night": true,
+  "parents": [],
+  "pest_resistance": 60,
+  "planting_items": [
+    "minecraft:nether_wart"
+  ],
+  "render": 1,
+  "seed_count": 1,
+  "soil": "soulsand",
+  "stage_count": 3,
+  "stages": [
+    {
+      "model": 1,
+      "texture": "industrialupgrade:blocks/crop/nether_wart_0"
+    },
+    {
+      "model": 1,
+      "texture": "industrialupgrade:blocks/crop/nether_wart_1"
+    },
+    {
+      "model": 1,
+      "texture": "industrialupgrade:blocks/crop/nether_wart_2"
+    }
+  ],
+  "sun": true,
+  "texture_base": "industrialupgrade:blocks/crop/nether_wart_stage",
+  "water_requirement": 1,
+  "weather_resistance": 2,
+  "weed_chance": 50,
+  "yield": 1
+}

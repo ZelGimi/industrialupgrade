@@ -19,32 +19,26 @@ import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 
 public class TickHandlerIU {
-
-
     public static void requestSingleWorldTick(Level world, IWorldTickCallback callback) {
         WorldData.get(world).singleUpdates.add(callback);
-
     }
 
     private static void processUpdates(Level world, WorldData worldData) {
-
         IWorldTickCallback callback;
-        for (; (callback = worldData.singleUpdates.poll()) != null; callback.onTick(world)) {
-
+        for (;(callback = worldData.singleUpdates.poll()) != null; callback.onTick(world)) {
         }
-
-
     }
 
     @SubscribeEvent
     public void hurt(LivingHurtEvent event) {
         if (event.getEntity() instanceof LivingEntity) {
             NonNullList<ItemStack> armorList = NonNullList.withSize(4, ItemStack.EMPTY);
-            armorList.set(0, (event.getEntity().getItemBySlot(EquipmentSlot.FEET)));
-            armorList.set(1, (event.getEntity().getItemBySlot(EquipmentSlot.LEGS)));
-            armorList.set(2, (event.getEntity().getItemBySlot(EquipmentSlot.CHEST)));
-            armorList.set(3, (event.getEntity().getItemBySlot(EquipmentSlot.HEAD)));
-            float damageAmount = ISpecialArmor.ArmorProperties.applyArmor(event.getEntity(), armorList, event.getSource(), event.getAmount());
+            armorList.set(0,(event.getEntity().getItemBySlot(EquipmentSlot.FEET)));
+            armorList.set(1,(event.getEntity().getItemBySlot(EquipmentSlot.LEGS)));
+            armorList.set(2,(event.getEntity().getItemBySlot(EquipmentSlot.CHEST)));
+            armorList.set(3,(event.getEntity().getItemBySlot(EquipmentSlot.HEAD)));
+            float damageAmount = ISpecialArmor.ArmorProperties.applyArmor(event.getEntity(), armorList, event.getSource(),
+                    event.getAmount());
             event.setAmount(damageAmount);
         }
     }
@@ -53,11 +47,12 @@ public class TickHandlerIU {
     public void hurt(LivingDamageEvent event) {
         if (event.getEntity() instanceof LivingEntity) {
             NonNullList<ItemStack> armorList = NonNullList.withSize(4, ItemStack.EMPTY);
-            armorList.set(0, (event.getEntity().getItemBySlot(EquipmentSlot.FEET)));
-            armorList.set(1, (event.getEntity().getItemBySlot(EquipmentSlot.LEGS)));
-            armorList.set(2, (event.getEntity().getItemBySlot(EquipmentSlot.CHEST)));
-            armorList.set(3, (event.getEntity().getItemBySlot(EquipmentSlot.HEAD)));
-            float damageAmount = ISpecialArmor.ArmorProperties.applyArmor(event.getEntity(), armorList, event.getSource(), event.getAmount());
+            armorList.set(0,(event.getEntity().getItemBySlot(EquipmentSlot.FEET)));
+            armorList.set(1,(event.getEntity().getItemBySlot(EquipmentSlot.LEGS)));
+            armorList.set(2,(event.getEntity().getItemBySlot(EquipmentSlot.CHEST)));
+            armorList.set(3,(event.getEntity().getItemBySlot(EquipmentSlot.HEAD)));
+            float damageAmount = ISpecialArmor.ArmorProperties.applyArmor(event.getEntity(), armorList, event.getSource(),
+                    event.getAmount());
             event.setAmount(damageAmount);
         }
     }
@@ -69,7 +64,6 @@ public class TickHandlerIU {
         if (worldData != null) {
             if (event.phase == TickEvent.Phase.START) {
                 processUpdates(world, worldData);
-
             } else {
                 if (world.isClientSide) {
                     IUCore.network.getClient().onTickEnd(worldData);
@@ -77,7 +71,6 @@ public class TickHandlerIU {
                     IUCore.network.getServer().onTickEnd(worldData);
                 }
             }
-
         }
     }
 
@@ -90,10 +83,7 @@ public class TickHandlerIU {
             if (Minecraft.getInstance().level != null) {
                 ClientLevel world = Minecraft.getInstance().level;
                 processUpdates(world, WorldData.get(world));
-
             }
         }
-
     }
-
 }

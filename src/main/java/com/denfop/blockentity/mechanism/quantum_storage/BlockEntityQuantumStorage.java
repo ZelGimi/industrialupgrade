@@ -33,11 +33,11 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 public class BlockEntityQuantumStorage extends BlockEntityInventory implements IType {
-
     public final ComponentBaseEnergy qe;
     private final EnumTypeStyle enumTypeStyle;
 
-    public BlockEntityQuantumStorage(double maxStorage1, EnumTypeStyle enumTypeStyle, MultiBlockEntity block, BlockPos pos, BlockState state) {
+    public BlockEntityQuantumStorage(double maxStorage1, EnumTypeStyle enumTypeStyle, MultiBlockEntity block,
+            BlockPos pos, BlockState state) {
         super(block, pos, state);
         this.qe = this.addComponent((new ComponentBaseEnergy(EnergyType.QUANTUM, this, maxStorage1,
 
@@ -63,11 +63,13 @@ public class BlockEntityQuantumStorage extends BlockEntityInventory implements I
     public void addInformation(final ItemStack stack, final List<String> tooltip) {
         final CompoundTag nbt = ModUtils.nbt(stack);
         final double energy1 = nbt.getDouble("energy");
-        tooltip.add(Localization.translate("iu.item.tooltip.Capacity") + " " + ModUtils.getString(this.qe.getCapacity()) + " " +
+        tooltip.add(Localization.translate("iu.item.tooltip.Capacity") + " " + ModUtils.getString(this.qe.getCapacity())
+                + " " +
                 "QE");
 
         if (energy1 != 0) {
-            tooltip.add(Localization.translate("iu.item.tooltip.Store") + " " + ModUtils.getString(energy1) + "/" + ModUtils.getString(
+            tooltip.add(Localization.translate("iu.item.tooltip.Store") + " " + ModUtils.getString(energy1)
+                    + "/" + ModUtils.getString(
                     qe.getCapacity())
                     + " QE");
         }
@@ -124,14 +126,13 @@ public class BlockEntityQuantumStorage extends BlockEntityInventory implements I
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(final Player entityPlayer, final ContainerMenuBase<? extends CustomWorldContainer> b) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(final Player entityPlayer,
+            final ContainerMenuBase<? extends CustomWorldContainer> b) {
         return new ScreenQuantumStorage((ContainerMenuQuantumStorage) b);
     }
-
 
     @Override
     public EnumTypeStyle getStyle() {
         return enumTypeStyle;
     }
-
 }

@@ -1,0 +1,26 @@
+{
+  "type": "industrialupgrade:fluid_separator",
+  "inputs": [
+    {
+      "type": "fluid",
+      "amount": 1000,
+      "id": "industrialupgrade:iufluidmethane",
+      "toFluidRecipe": true
+    }
+  ],
+  "isFluidRecipe": true,
+  "outputs": [
+    {
+      "type": "fluid",
+      "amount": 500,
+      "id": "industrialupgrade:iufluidacetylene",
+      "toFluidRecipe": true
+    },
+    {
+      "type": "fluid",
+      "amount": 1500,
+      "id": "industrialupgrade:iufluidhydrogen",
+      "toFluidRecipe": true
+    }
+  ]
+}

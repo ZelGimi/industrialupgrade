@@ -22,5 +22,5 @@
     "minecraft:ore_copper"
 
   ],
-  "step": "underground_ores"
+  "steps": ["underground_ores"]
 }

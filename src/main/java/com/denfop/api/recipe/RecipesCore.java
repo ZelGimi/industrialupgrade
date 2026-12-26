@@ -1,10 +1,9 @@
 package com.denfop.api.recipe;
 
+import com.denfop.api.Recipes;
 import com.denfop.recipe.IInputItemStack;
-import com.denfop.utils.ModUtils;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.material.Fluid;
-import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.capability.IFluidHandler;
 import net.minecraftforge.fluids.capability.templates.FluidTank;
 
@@ -13,7 +12,6 @@ import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
 public class RecipesCore implements IRecipes {
-
     private final List<IHasRecipe> recipes = new LinkedList<>();
     private final List<String> registeredRecipes = new LinkedList<>();
     private final RecipesFluidCore fluid_recipe;
@@ -22,19 +20,18 @@ public class RecipesCore implements IRecipes {
     public Map<String, RecipeArrayList<IRecipeInputStack>> map_recipe_managers_itemStack = new HashMap<>();
 
     public Map<String, List<Fluid>> map_fluid_input = new HashMap<>();
-    public List<RecipeRemove> recipeRemoves = new ArrayList<>();
-    public List<RecipeFluidRemove> recipeFluidRemoves = new ArrayList<>();
-    public List<RecipeRemove> recipeFluidItemRemoves = new ArrayList<>();
-
-    public List<RecipeFluidAdder> recipeFluidAdders = new ArrayList<>();
-    public List<RecipeAdder> recipeAdders = new ArrayList<>();
 
     public boolean canAdd = true;
 
     public RecipesCore() {
+        Recipes.recipes = this;
         init();
         this.fluid_recipe = new RecipesFluidCore();
         fluid_recipe.init();
+    }
+
+    public List<String> getMap_recipe_managers() {
+        return map_recipe_managers.keySet().stream().toList();
     }
 
     public List<Fluid> getInputFluidsFromRecipe(String name) {
@@ -93,8 +90,7 @@ public class RecipesCore implements IRecipes {
         this.addRecipeManager("cannerbottle", 2, true, true);
         this.addRecipeManager("cannerenrich", 2, true, true);
         this.addRecipeManager("empty", 1, false, true);
-        this.addRecipeManager("matterAmplifier", 1, true, true);
-        this.addRecipeManager("scrapbox", 1, true, true);
+        this.addRecipeManager("matteramplifier", 1, true, true);
         this.addRecipeManager("battery_factory", 9, true, true);
         this.addRecipeManager("socket_factory", 6, true, true);
         this.addRecipeManager("active_matter_factory", 1, true, true);
@@ -108,7 +104,6 @@ public class RecipesCore implements IRecipes {
         this.addRecipeManager("stamp_exchanger", 4, true, false);
         this.addRecipeManager("stamp_coolant", 4, true, false);
         this.addRecipeManager("stamp_capacitor", 4, true, false);
-
 
         this.addRecipeManager("reactor_simple_rod", 5, true, true);
         this.addRecipeManager("reactor_dual_rod", 3, true, true);
@@ -165,82 +160,17 @@ public class RecipesCore implements IRecipes {
         this.addRecipeManager("probeassembler", 36, true, true);
         this.addRecipeManager("satelliteassembler", 36, true, true);
         this.addRecipeManager("rocketassembler", 37, true, true);
-
-
+        this.addRecipeManager("quantum_quarry", 1, true, true);
+        this.addRecipeManager("quantum_quarry_furnace", 1, true, true);
+        this.addRecipeManager("quantum_quarry_macerator", 1, true, true);
+        this.addRecipeManager("quantum_quarry_comb_macerator", 1, true, true);
+        this.addRecipeManager("quantum_quarry_polisher", 1, true, true);
+        this.addRecipeManager("quantum_quarry_separator", 1, true, true);
+        this.addRecipeManager("furnace_test", 1, true, true);
     }
 
     public void setCanAdd(final boolean canAdd) {
         this.canAdd = canAdd;
-    }
-
-    public void addRemoveRecipe(String name, ItemStack stack, boolean allRemove) {
-        this.recipeRemoves.add(new RecipeRemove(name, stack, allRemove));
-    }
-
-    public void addRemoveRecipe(String name, ItemStack stack) {
-        this.recipeRemoves.add(new RecipeRemove(name, stack, false));
-    }
-
-    public void addFluidRemoveRecipe(String name, FluidStack stack) {
-        this.recipeFluidRemoves.add(new RecipeFluidRemove(name, stack, false));
-    }
-
-    public void addFluidRemoveRecipe(String name, FluidStack stack, boolean removeAll) {
-        this.recipeFluidRemoves.add(new RecipeFluidRemove(name, stack, removeAll));
-    }
-
-    public void addFluidItemRemoveRecipe(String name, ItemStack stack, boolean removeAll) {
-        if (name == null || name.isBlank() || stack == null || stack.isEmpty()) {
-            return;
-        }
-        this.recipeFluidItemRemoves.add(new RecipeRemove(name, stack.copy(), removeAll));
-    }
-
-    public void removeAllRecipesFromList() {
-        this.recipeRemoves.forEach(recipeRemove -> {
-            if (recipeRemove.isRemoveAll()) {
-                this.removeAllRecipe(recipeRemove.getNameRecipe(), new RecipeOutput(null, recipeRemove.getStack()));
-            } else {
-                this.removeRecipe(recipeRemove.getNameRecipe(), new RecipeOutput(null, recipeRemove.getStack()));
-            }
-        });
-
-        this.recipeFluidRemoves.forEach(recipeRemove -> {
-            this.getRecipeFluid().removeAllRecipe(
-                    recipeRemove.getNameRecipe(),
-                    recipeRemove.isRemoveAll(),
-                    recipeRemove.getStack()
-            );
-        });
-
-        this.recipeFluidItemRemoves.forEach(recipeRemove -> {
-            this.getRecipeFluid().removeAllRecipe(
-                    recipeRemove.getNameRecipe(),
-                    recipeRemove.isRemoveAll(),
-                    recipeRemove.getStack()
-            );
-        });
-    }
-
-
-    @Override
-    public void addAdderRecipe(final String name, final BaseMachineRecipe baseMachineRecipe) {
-        this.recipeAdders.add(new RecipeAdder(name, baseMachineRecipe));
-    }
-
-    @Override
-    public void addFluidAdderRecipe(final String name, final BaseFluidMachineRecipe baseMachineRecipe) {
-        this.recipeFluidAdders.add(new RecipeFluidAdder(name, baseMachineRecipe));
-    }
-
-    @Override
-    public void addAllRecipesFromList() {
-        this.recipeAdders.forEach(recipeAdder -> {
-            this.addRecipe(recipeAdder.getName(), recipeAdder.getBaseMachineRecipe());
-        });
-        this.recipeFluidAdders.forEach(recipeAdder -> {
-            this.getRecipeFluid().addRecipe(recipeAdder.getName(), recipeAdder.getBaseMachineRecipe());
-        });
     }
 
     public IBaseRecipe getRecipe(String name) {
@@ -251,6 +181,26 @@ public class RecipesCore implements IRecipes {
         this.map_recipe_managers.put(name, new RecipeManager(name, size, consume));
     }
 
+    @Override
+    public List<IBaseRecipe> getAllBaseRecipe() {
+        List<IBaseRecipe> list = new LinkedList<>(this.map_recipe_managers.values());
+        List<IBaseRecipe> listFluid = new ArrayList<>(this.fluid_recipe.map_recipe_managers.values());
+        for (IBaseRecipe baseRecipe : listFluid) {
+            if (!list.contains(baseRecipe)) {
+                list.add(baseRecipe);
+            }
+        }
+        return list;
+    }
+
+    @Override
+    public Map<String, List<BaseMachineRecipe>> getAllRecipes() {
+        return map_recipes;
+    }
+
+    public List<String> getRecipes() {
+        return map_recipes.keySet().stream().toList();
+    }
 
     @Override
     public RecipesFluidCore getRecipeFluid() {
@@ -277,111 +227,6 @@ public class RecipesCore implements IRecipes {
         }
     }
 
-    public void removeRecipe(String name, RecipeOutput output) {
-        List<BaseMachineRecipe> recipes = this.map_recipes.getOrDefault(name, Collections.emptyList());
-        if (recipes.isEmpty() || output == null || output.items == null || output.items.isEmpty()) {
-            return;
-        }
-
-        BaseMachineRecipe deleteRecipe = null;
-        for (BaseMachineRecipe recipe : recipes) {
-            if (recipe == null || recipe.output == null || recipe.output.items == null) {
-                continue;
-            }
-            for (ItemStack stack : output.items) {
-                if (stack == null || stack.isEmpty()) {
-                    continue;
-                }
-                for (ItemStack outputStack : recipe.output.items) {
-                    if (outputStack == null || outputStack.isEmpty()) {
-                        continue;
-                    }
-                    if (ModUtils.checkItemEquality(outputStack, stack)) {
-                        deleteRecipe = recipe;
-                        break;
-                    }
-                }
-                if (deleteRecipe != null) {
-                    break;
-                }
-            }
-            if (deleteRecipe != null) {
-                break;
-            }
-        }
-        if (deleteRecipe != null) {
-            recipes.remove(deleteRecipe);
-            final List<IRecipeInputStack> list = this.map_recipe_managers_itemStack.get(name);
-            if (list == null || deleteRecipe.input == null || deleteRecipe.input.getInputs() == null) {
-                return;
-            }
-            final List<IInputItemStack> inputs = deleteRecipe.input.getInputs();
-            for (IInputItemStack input : inputs) {
-                list.remove(new RecipeInputStack(input));
-            }
-        }
-    }
-
-    public void removeAllRecipe(String name, RecipeOutput output) {
-        List<BaseMachineRecipe> recipes = this.map_recipes.get(name);
-        if (recipes == null || recipes.isEmpty() || output == null || output.items == null || output.items.isEmpty()) {
-            return;
-        }
-
-        List<BaseMachineRecipe> deleteRecipes = new ArrayList<>();
-        for (BaseMachineRecipe recipe : recipes) {
-            if (recipe == null || recipe.output == null || recipe.output.items == null) {
-                continue;
-            }
-
-            boolean find = false;
-            for (ItemStack stack : output.items) {
-                if (stack == null || stack.isEmpty()) {
-                    continue;
-                }
-
-                for (ItemStack outputStack : recipe.output.items) {
-                    if (outputStack == null || outputStack.isEmpty()) {
-                        continue;
-                    }
-                    if (ModUtils.checkItemEquality(outputStack, stack)) {
-                        deleteRecipes.add(recipe);
-                        find = true;
-                        break;
-                    }
-                }
-                if (find) {
-                    break;
-                }
-            }
-        }
-
-        for (BaseMachineRecipe deleteRecipe : deleteRecipes) {
-            recipes.remove(deleteRecipe);
-            final List<IRecipeInputStack> list = this.map_recipe_managers_itemStack.get(name);
-            if (list == null || deleteRecipe.input == null || deleteRecipe.input.getInputs() == null) {
-                continue;
-            }
-            final List<IInputItemStack> inputs = deleteRecipe.input.getInputs();
-            for (IInputItemStack input : inputs) {
-                list.remove(new RecipeInputStack(input));
-            }
-        }
-    }
-
-    public void removeRecipe(String name, ItemStack input) {
-        List<BaseMachineRecipe> recipes = this.map_recipes.get(name);
-        if (recipes == null || recipes.isEmpty() || input == null || input.isEmpty()) {
-            return;
-        }
-        recipes.removeIf(recipe -> recipe != null
-                && recipe.input != null
-                && recipe.input.getInputs() != null
-                && !recipe.input.getInputs().isEmpty()
-                && recipe.input.getInputs().get(0).matches(input));
-
-    }
-
     @Override
     public BaseMachineRecipe getRecipeOutputFluid(
             final IBaseRecipe recipe,
@@ -403,7 +248,6 @@ public class RecipesCore implements IRecipes {
         }
         return recipeOutput.getRecipe();
     }
-
 
     @Override
     public BaseMachineRecipe getRecipeOutputFluid(
@@ -478,7 +322,8 @@ public class RecipesCore implements IRecipes {
 
         for (BaseMachineRecipe baseMachineRecipe : recipe_list) {
             if (!recipe.require()) {
-                if (!tank.isEmpty() && baseMachineRecipe.input.getFluid() != null && !baseMachineRecipe.input.getFluid().isEmpty()) {
+                if (!tank.isEmpty() && baseMachineRecipe.input.getFluid() != null && !baseMachineRecipe.input.getFluid()
+                        .isEmpty()) {
                     if (!tank.getFluid().isFluidEqual(baseMachineRecipe.input.getFluid()))
                         continue;
                 }
@@ -519,7 +364,8 @@ public class RecipesCore implements IRecipes {
                 }
             } else {
                 List<IInputItemStack> recipeInputList = baseMachineRecipe.input.getInputs();
-                if (!tank.isEmpty() && baseMachineRecipe.input.getFluid() != null && !baseMachineRecipe.input.getFluid().isEmpty()) {
+                if (!tank.isEmpty() && baseMachineRecipe.input.getFluid() != null && !baseMachineRecipe.input.getFluid()
+                        .isEmpty()) {
                     if (!tank.getFluid().isFluidEqual(baseMachineRecipe.input.getFluid()))
                         continue;
                 }
@@ -528,7 +374,6 @@ public class RecipesCore implements IRecipes {
                     if (!recipeInputList.get(i).matches(list.get(i))) {
                         need = true;
                         break;
-
                     }
                     if (recipeInputList.get(i).getInputs().get(0).getCount() > list.get(i).getCount()) {
                         need = true;
@@ -552,7 +397,6 @@ public class RecipesCore implements IRecipes {
                     tank.drain(baseMachineRecipe.input.getFluid(), IFluidHandler.FluidAction.EXECUTE);
                     break;
                 } else {
-
                     return new MachineRecipe(baseMachineRecipe, integer);
                 }
             }
@@ -560,8 +404,16 @@ public class RecipesCore implements IRecipes {
         return null;
     }
 
-    public List<String> getMap_recipe_managers() {
-        return map_recipe_managers.keySet().stream().toList();
+    @Override
+    public void reset() {
+        registeredRecipes.clear();
+        this.fluid_recipe.registeredRecipes.clear();
+        map_recipes.clear();
+        map_recipe_managers_itemStack.clear();
+        map_fluid_input.clear();
+
+        this.fluid_recipe.map_recipes_fluid.clear();
+        this.fluid_recipe.map_recipe_managers_itemStack.clear();
     }
 
     @Override
@@ -634,7 +486,6 @@ public class RecipesCore implements IRecipes {
         return null;
     }
 
-
     public void addRecipeList(String name, List<BaseMachineRecipe> list) {
         if (!this.map_recipes.containsKey(name)) {
             this.map_recipes.put(name, list);
@@ -644,8 +495,7 @@ public class RecipesCore implements IRecipes {
     }
 
     public RecipeArrayList<IRecipeInputStack> getMap_recipe_managers_itemStack(String name) {
-
-        return map_recipe_managers_itemStack.get(name);
+        return map_recipe_managers_itemStack.getOrDefault(name, new RecipeArrayList<>());
     }
 
     @Override
@@ -672,7 +522,6 @@ public class RecipesCore implements IRecipes {
             lst.add(recipe);
             this.map_recipes.put(name, lst);
         } else {
-
             RecipeArrayList<IRecipeInputStack> iRecipeInputList = this.map_recipe_managers_itemStack.get(name);
             if (recipe.input.hasFluids()) {
                 List<Fluid> fluidStackList = map_fluid_input.get(name);
@@ -698,7 +547,6 @@ public class RecipesCore implements IRecipes {
                                 continues1 = true;
                                 break;
                             }
-
                         }
                         if (continues1) {
                             break;
@@ -713,7 +561,7 @@ public class RecipesCore implements IRecipes {
     }
 
     public List<BaseMachineRecipe> getRecipeList(String name) {
-        return this.map_recipes.get(name);
+        return this.map_recipes.getOrDefault(name, Collections.emptyList());
     }
 
     @Override
@@ -725,10 +573,15 @@ public class RecipesCore implements IRecipes {
 
     @Override
     public Set<Map.Entry<ItemStack, BaseMachineRecipe>> getRecipeStack(final String name) {
-        final List<BaseMachineRecipe> list = this.map_recipes.get(name);
+        final List<BaseMachineRecipe> list = this.getRecipeList(name);
         Map<ItemStack, BaseMachineRecipe> baseMachineRecipeMap = new HashMap<>();
         for (BaseMachineRecipe baseMachineRecipe : list) {
-            baseMachineRecipeMap.put(baseMachineRecipe.input.getInputs().get(0).getInputs().get(0), baseMachineRecipe);
+            if (baseMachineRecipe.input.getInputs().isEmpty())
+                continue;
+            var stacks = baseMachineRecipe.input.getInputs().get(0).getInputs();
+            if (stacks.isEmpty() || stacks.get(0).isEmpty())
+                continue;
+            baseMachineRecipeMap.put(stacks.get(0), baseMachineRecipe);
         }
         return baseMachineRecipeMap.entrySet();
     }
@@ -741,13 +594,11 @@ public class RecipesCore implements IRecipes {
 
     @Override
     public void reloadRecipes(final String className) {
-
         this.getRecipesForInit().forEach(iHasRecipe -> {
                     if (className.equals(iHasRecipe.getClass().getName())) {
                         iHasRecipe.init();
-                    }
-
-                }
+            }
+        }
 
         );
     }
@@ -777,7 +628,6 @@ public class RecipesCore implements IRecipes {
                 int[] col = new int[size];
                 int[] col1 = new int[size];
                 for (BaseMachineRecipe baseMachineRecipe : recipes) {
-
                     List<IInputItemStack> recipeInputList = baseMachineRecipe.input.getInputs();
 
                     int count = 0;
@@ -842,7 +692,6 @@ public class RecipesCore implements IRecipes {
             return getRecipeMultiOutput(recipe, recipes, adjustInput, stack1);
         }
         return null;
-
     }
 
     @Override
@@ -857,11 +706,9 @@ public class RecipesCore implements IRecipes {
                 int[] requiredCounts = new int[size];
                 int[] matchingIndices = new int[size];
                 for (BaseMachineRecipe baseMachineRecipe : recipes) {
-
                     boolean[] matched = new boolean[size];
 
                     List<IInputItemStack> recipeInputList = baseMachineRecipe.input.getInputs();
-
 
                     for (int j = 0; j < stackList.size(); j++) {
                         for (int i = 0; i < recipeInputList.size(); i++) {
@@ -872,7 +719,6 @@ public class RecipesCore implements IRecipes {
                             }
                         }
                     }
-
 
                     if (IntStream.range(0, size).allMatch(idx -> matched[idx])) {
                         for (int j = 0; j < stackList.size(); j++) {
@@ -928,7 +774,71 @@ public class RecipesCore implements IRecipes {
         }
 
         return null;
+    }
 
+    @Override
+    public BaseMachineRecipe getRecipeOutput(final String name, final boolean adjustInput, final IInputItemStack... stacks) {
+        List<IInputItemStack> stackList = Arrays.asList(stacks);
+        final IBaseRecipe recipe = this.getRecipe(name);
+        final List<BaseMachineRecipe> recipes = this.getRecipeList(name);
+        if (recipe == null)
+            System.out.println("recipe: " + name);
+        int size = recipe.getSize();
+
+        if (!recipe.require()) {
+            int[] requiredCounts = new int[size];
+            int[] matchingIndices = new int[size];
+            for (BaseMachineRecipe baseMachineRecipe : recipes) {
+                boolean[] matched = new boolean[size];
+
+                List<IInputItemStack> recipeInputList = baseMachineRecipe.input.getInputs();
+
+                for (int j = 0; j < stackList.size(); j++) {
+                    for (int i = 0; i < recipeInputList.size(); i++) {
+                        if (!matched[i] && recipeInputList.get(i).matches(stackList.get(j))) {
+                            matched[i] = true;
+                            matchingIndices[j] = i;
+                            break;
+                        }
+                    }
+                }
+
+                if (IntStream.range(0, size).allMatch(idx -> matched[idx])) {
+                    for (int j = 0; j < stackList.size(); j++) {
+                        ItemStack requiredStack = recipeInputList.get(matchingIndices[j]).getInputs().get(0);
+                        IInputItemStack providedStack = stackList.get(j);
+
+                        if (providedStack.getAmount() < requiredStack.getCount()) {
+                            return null;
+                        }
+
+                        requiredCounts[j] = requiredStack.getCount();
+                    }
+
+                    return baseMachineRecipe;
+                }
+            }
+        } else {
+            for (BaseMachineRecipe baseMachineRecipe : recipes) {
+                List<IInputItemStack> recipeInputList = baseMachineRecipe.input.getInputs();
+                boolean isValid = true;
+
+                for (int i = 0; i < size; i++) {
+                    if (!recipeInputList.get(i).matches(stackList.get(i)) ||
+                            recipeInputList.get(i).getAmount() > stackList.get(i).getAmount()) {
+                        isValid = false;
+                        break;
+                    }
+                }
+
+                if (!isValid) {
+                    continue;
+                }
+
+                return baseMachineRecipe;
+            }
+        }
+        return null;
     }
 
     @Override
@@ -988,7 +898,6 @@ public class RecipesCore implements IRecipes {
                         if (!recipeInputList.get(i).matches(stack1.get(i))) {
                             need = true;
                             break;
-
                         }
                         if (recipeInputList.get(i).getInputs().get(0).getCount() > stack1.get(i).getCount()) {
                             need = true;
@@ -1007,10 +916,8 @@ public class RecipesCore implements IRecipes {
                         for (int j = 0; j < stack1.size(); j++) {
                             stack1.get(j).setCount(stack1.get(j).getCount() - recipeInputList.get(j).getAmount());
                         }
-
                     } else {
                         return new MachineRecipe(baseMachineRecipe, integer);
-
                     }
                 }
             }
@@ -1119,7 +1026,6 @@ public class RecipesCore implements IRecipes {
                     if (!recipeInputList.get(i).matches(stack1.get(i))) {
                         need = true;
                         break;
-
                     }
                     if (recipeInputList.get(i).getInputs().get(0).getCount() > stack1.get(i).getCount()) {
                         need = true;
@@ -1149,7 +1055,6 @@ public class RecipesCore implements IRecipes {
             final IBaseRecipe recipe, List<BaseMachineRecipe> recipes,
             final boolean adjustInput, final List<ItemStack> stacks
     ) {
-
         int size = recipe.getSize();
         if (!recipe.require()) {
             for (BaseMachineRecipe baseMachineRecipe : recipes) {
@@ -1199,7 +1104,6 @@ public class RecipesCore implements IRecipes {
                     if (!recipeInputList.get(i).matches(stacks.get(i))) {
                         need = true;
                         break;
-
                     }
 
                     need = false;
@@ -1234,7 +1138,6 @@ public class RecipesCore implements IRecipes {
             }
         }
 
-
         return recipes.getRecipe();
     }
 
@@ -1253,7 +1156,6 @@ public class RecipesCore implements IRecipes {
                 stacks.get(i).shrink(integerList.get(i));
             }
         }
-
 
         return recipes;
     }
@@ -1311,7 +1213,6 @@ public class RecipesCore implements IRecipes {
                     if (!recipeInputList.get(i).matches(stacks.get(i))) {
                         need = true;
                         break;
-
                     }
 
                     need = false;
@@ -1351,9 +1252,7 @@ public class RecipesCore implements IRecipes {
             for (BaseMachineRecipe baseMachineRecipe : recipes) {
                 boolean[] matched = new boolean[size];
 
-
                 List<IInputItemStack> recipeInputList = baseMachineRecipe.input.getInputs();
-
 
                 for (int j = 0; j < stacks.size(); j++) {
                     for (int i = 0; i < recipeInputList.size(); i++) {
@@ -1398,7 +1297,6 @@ public class RecipesCore implements IRecipes {
         }
 
         return null;
-
     }
 
     @Override
@@ -1418,7 +1316,6 @@ public class RecipesCore implements IRecipes {
 
                 List<IInputItemStack> recipeInputList = baseMachineRecipe.input.getInputs();
 
-
                 for (int j = 0; j < stacks.size(); j++) {
                     for (int i = 0; i < recipeInputList.size(); i++) {
                         if (!matched[i] && recipeInputList.get(i).matches(stacks.get(j))) {
@@ -1428,7 +1325,6 @@ public class RecipesCore implements IRecipes {
                         }
                     }
                 }
-
 
                 if (IntStream.range(0, size).allMatch(idx -> matched[idx])) {
                     for (int j = 0; j < stacks.size(); j++) {
@@ -1453,7 +1349,6 @@ public class RecipesCore implements IRecipes {
             for (BaseMachineRecipe baseMachineRecipe : recipes) {
                 List<IInputItemStack> recipeInputList = baseMachineRecipe.input.getInputs();
 
-
                 if (!recipeInputList.get(0).matches(stacks.get(0))) {
                     continue;
                 }
@@ -1475,7 +1370,5 @@ public class RecipesCore implements IRecipes {
         }
 
         return null;
-
     }
-
 }

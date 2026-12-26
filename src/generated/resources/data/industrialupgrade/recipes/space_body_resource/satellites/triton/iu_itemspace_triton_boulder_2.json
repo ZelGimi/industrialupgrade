@@ -1,0 +1,15 @@
+{
+  "type": "industrialupgrade:body_resource",
+  "body": "triton",
+  "chance": 40,
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 3,
+      "id": "industrialupgrade:itemspace/triton_boulder"
+    }
+  ],
+  "maxChance": 100,
+  "percent": 20,
+  "roverType": "probe"
+}

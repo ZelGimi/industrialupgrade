@@ -12,7 +12,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class IntroDashboardScreen extends Screen {
-
     private static final int TEAM_HEAD_SIZE = 32;
     private static final float TEAM_NAME_SCALE = 0.75F;
     private static final float TEAM_ROLE_SCALE = 0.75F;
@@ -147,7 +146,8 @@ public class IntroDashboardScreen extends Screen {
         int navY = l.frameY + 6;
         int navH = 18;
         Rect nextBtn = getNextPageButtonPage1(l);
-        IntroDrawUtil.drawPanel(guiGraphics, navX, navY, (nextBtn.x() - navX) + nextBtn.w() + 3, navH, 0xFF0E141C, 0xFF314055);
+        IntroDrawUtil.drawPanel(guiGraphics, navX, navY,(nextBtn.x() - navX) + nextBtn.w() + 3, navH, 0xFF0E141C,
+                0xFF314055);
         drawNavButton(guiGraphics, nextBtn.x(), nextBtn.y(), nextBtn.w(), nextBtn.h(), ">>", false);
     }
 
@@ -158,7 +158,8 @@ public class IntroDashboardScreen extends Screen {
     }
 
     private void drawNavButton(IntroGuiGraphics guiGraphics, int x, int y, int w, int h, String label, boolean active) {
-        IntroDrawUtil.drawPanel(guiGraphics, x, y, w, h, active ? 0xFF2C6DDA : 0xFF182638, active ? 0xFFFFFFFF : 0xFF70A7FF);
+        IntroDrawUtil.drawPanel(guiGraphics, x, y, w, h, active ? 0xFF2C6DDA : 0xFF182638, active ? 0xFFFFFFFF
+                : 0xFF70A7FF);
         guiGraphics.pose().pushPose();
         guiGraphics.pose().translate(x + (w - Math.round(font.width(label) * 0.65F)) / 2.0F, y + 3, 0);
         guiGraphics.pose().scale(0.65F, 0.65F, 1.0F);
@@ -173,15 +174,18 @@ public class IntroDashboardScreen extends Screen {
 
         String logoSource = data.getLogoSource();
         if (logoSource != null && !logoSource.isBlank()) {
-            IntroDrawUtil.renderImageOrFallback(guiGraphics, this.font, imageManager, text(data.getModTitle()), logoSource, iconX, iconY, iconSize, iconSize);
+            IntroDrawUtil.renderImageOrFallback(guiGraphics, this.font, imageManager, text(data.getModTitle()),
+                    logoSource, iconX, iconY, iconSize, iconSize);
         } else {
-            IntroDrawUtil.drawGeneratedBadge(guiGraphics, this.font, text(data.getModTitle()), iconX, iconY, iconSize);
+            IntroDrawUtil.drawGeneratedBadge(guiGraphics, this.font, text(data.getModTitle()), iconX, iconY,
+                    iconSize);
         }
     }
 
     private List<Component> renderPartners(IntroGuiGraphics guiGraphics, Layout l, int mouseX, int mouseY) {
         IntroDrawUtil.drawPanel(guiGraphics, l.partnerX, l.partnerY, l.partnerW, l.partnerH, 0xFF121A24, 0xFF314055);
-        drawCenteredText(guiGraphics, tr("intro.page1.partners"), l.partnerX + l.partnerW / 2, l.partnerY + 8, 0xFFEAF2FF);
+        drawCenteredText(guiGraphics, tr("intro.page1.partners"), l.partnerX + l.partnerW / 2, l.partnerY + 8,
+                0xFFEAF2FF);
 
         SectionMetrics metrics = getPartnerSectionMetrics(l);
         int contentX = l.partnerX + 8;
@@ -194,7 +198,7 @@ public class IntroDashboardScreen extends Screen {
 
         int iconSize = 24;
         int gap = 8;
-        int cols = Math.max(1, (contentW + gap) / (iconSize + gap));
+        int cols = Math.max(1,(contentW + gap) / (iconSize + gap));
         int total = data.getPartners().size();
         int currentIndex = 0;
         int row = 0;
@@ -209,7 +213,8 @@ public class IntroDashboardScreen extends Screen {
                 IntroPartnerEntry entry = data.getPartners().get(currentIndex + col);
                 int iconX = rowStartX + col * (iconSize + gap);
 
-                IntroDrawUtil.renderChipIcon(guiGraphics, font, imageManager, entry.getIconSource(), text(entry.getName()), iconX, iconY, iconSize);
+                IntroDrawUtil.renderChipIcon(guiGraphics, font, imageManager, entry.getIconSource(), text(entry.getName()),
+                        iconX, iconY, iconSize);
 
                 if (IntroDrawUtil.isMouseOver(mouseX, mouseY, iconX, iconY, iconSize, iconSize)) {
                     hoveredTooltip = List.of(component(entry.getName()), component(entry.getSubtitle()));
@@ -252,7 +257,8 @@ public class IntroDashboardScreen extends Screen {
             int h = block.getHeight(innerWidth, font, imageManager);
 
             if (blockY + h >= bodyY - 120 && blockY <= bodyY + bodyH + 120) {
-                block.render(guiGraphics, font, imageManager, bodyX + 2, blockY, innerWidth, mouseX, mouseY, partialTick);
+                block.render(guiGraphics, font, imageManager, bodyX + 2, blockY, innerWidth, mouseX, mouseY,
+                        partialTick);
             }
 
             blockY += h + getBlockSpacing(i);
@@ -289,8 +295,10 @@ public class IntroDashboardScreen extends Screen {
         return addonTooltip != null ? addonTooltip : teamTooltip;
     }
 
-    private List<Component> renderTeamSection(IntroGuiGraphics guiGraphics, ScrollSection section, int mouseX, int mouseY) {
-        IntroDrawUtil.drawPanel(guiGraphics, section.panelX(), section.panelY(), section.panelW(), section.panelH(), 0xFF101923, 0xFF2E4158);
+    private List<Component> renderTeamSection(IntroGuiGraphics guiGraphics, ScrollSection section, int mouseX,
+            int mouseY) {
+        IntroDrawUtil.drawPanel(guiGraphics, section.panelX(), section.panelY(), section.panelW(), section.panelH(),
+                0xFF101923, 0xFF2E4158);
         int panelCenterX = section.panelX() + section.panelW() / 2;
         drawCenteredText(guiGraphics, tr("intro.page1.team"), panelCenterX, section.panelY() + 4, 0xFFFFFFFF);
 
@@ -323,17 +331,19 @@ public class IntroDashboardScreen extends Screen {
             }
 
             String displayName = getCompactTeamName(member);
-            displayName = font.plainSubstrByWidth(displayName, Math.max(1, (int) (metrics.usableWidth() / TEAM_NAME_SCALE)));
+            displayName = font.plainSubstrByWidth(displayName, Math.max(1,(int)(metrics.usableWidth() / TEAM_NAME_SCALE)));
             int nameY = headY + TEAM_HEAD_SIZE + 4;
             drawCenteredScaledText(guiGraphics, displayName, panelCenterX, nameY, TEAM_NAME_SCALE, 0xFFFFFFFF);
 
             String roleLabel = getCompactRoleLabel(member.getRole());
             int nameHeight = Math.max(8, Math.round(font.lineHeight * TEAM_NAME_SCALE));
             int badgeY = nameY + nameHeight + 4;
-            drawLabelBadge(guiGraphics, panelCenterX, badgeY, metrics.usableWidth(), roleLabel, getRoleBadgeFillColor(member.getRole()), TEAM_ROLE_SCALE);
+            drawLabelBadge(guiGraphics, panelCenterX, badgeY, metrics.usableWidth(), roleLabel, getRoleBadgeFillColor(member
+                    .getRole()), TEAM_ROLE_SCALE);
 
             if (hovered) {
-                hoveredTooltip = List.of(component(member.getDisplayName()), component(member.getRole()), component(member.getContribution()));
+                hoveredTooltip = List.of(component(member.getDisplayName()), component(member.getRole()), component(member
+                        .getContribution()));
             }
 
             currentY += memberHeight + TEAM_MEMBER_GAP;
@@ -346,8 +356,10 @@ public class IntroDashboardScreen extends Screen {
         return hoveredTooltip;
     }
 
-    private List<Component> renderAddonIconsSection(IntroGuiGraphics guiGraphics, ScrollSection section, int mouseX, int mouseY) {
-        IntroDrawUtil.drawPanel(guiGraphics, section.panelX(), section.panelY(), section.panelW(), section.panelH(), 0xFF101923, 0xFF2E4158);
+    private List<Component> renderAddonIconsSection(IntroGuiGraphics guiGraphics, ScrollSection section, int mouseX,
+            int mouseY) {
+        IntroDrawUtil.drawPanel(guiGraphics, section.panelX(), section.panelY(), section.panelW(), section.panelH(),
+                0xFF101923, 0xFF2E4158);
         int panelCenterX = section.panelX() + section.panelW() / 2;
         drawCenteredText(guiGraphics, tr("intro.page1.addons"), panelCenterX, section.panelY() + 4, 0xFFFFFFFF);
 
@@ -366,10 +378,12 @@ public class IntroDashboardScreen extends Screen {
             int iconX = panelCenterX - TOP_ADDON_ICON_SIZE / 2;
             int iconY = currentY;
 
-            IntroDrawUtil.renderChipIcon(guiGraphics, font, imageManager, addon.getIconSource(), text(addon.getName()), iconX, iconY, TOP_ADDON_ICON_SIZE);
+            IntroDrawUtil.renderChipIcon(guiGraphics, font, imageManager, addon.getIconSource(), text(addon.getName()),
+                    iconX, iconY, TOP_ADDON_ICON_SIZE);
 
             int badgeY = iconY + TOP_ADDON_ICON_SIZE + 4;
-            drawLabelBadge(guiGraphics, panelCenterX, badgeY, metrics.usableWidth(), text(addon.getName()), TOP_ADDON_BADGE_FILL, TOP_ADDON_NAME_SCALE);
+            drawLabelBadge(guiGraphics, panelCenterX, badgeY, metrics.usableWidth(), text(addon.getName()),
+                    TOP_ADDON_BADGE_FILL, TOP_ADDON_NAME_SCALE);
 
             boolean hovered = IntroDrawUtil.isMouseOver(mouseX, mouseY, renderX, currentY, renderW, itemHeight);
             if (hovered) {
@@ -387,10 +401,13 @@ public class IntroDashboardScreen extends Screen {
     }
 
     private void renderVersionChangelogSection(IntroGuiGraphics guiGraphics, ScrollSection section) {
-        IntroDrawUtil.drawPanel(guiGraphics, section.panelX(), section.panelY(), section.panelW(), section.panelH(), 0xFF101923, 0xFF2E4158);
-        drawCenteredText(guiGraphics, tr("intro.page1.version_changelog"), section.panelX() + section.panelW() / 2, section.panelY() + 4, 0xFFFFFFFF);
+        IntroDrawUtil.drawPanel(guiGraphics, section.panelX(), section.panelY(), section.panelW(), section.panelH(),
+                0xFF101923, 0xFF2E4158);
+        drawCenteredText(guiGraphics, tr("intro.page1.version_changelog"), section.panelX() + section.panelW() / 2,
+                section.panelY() + 4, 0xFFFFFFFF);
 
-        guiGraphics.enableScissor(section.contentX(), section.contentY(), section.contentX() + section.contentW(), section.contentY() + section.contentH());
+        guiGraphics.enableScissor(section.contentX(), section.contentY(), section.contentX() + section.contentW(),
+                section.contentY() + section.contentH());
 
         List<FormattedCharSequence> lines = buildChangelogLines(section.contentW());
         int y = section.contentY() - changelogScroll;
@@ -411,10 +428,12 @@ public class IntroDashboardScreen extends Screen {
             return;
         }
 
-        IntroDrawUtil.drawPanel(guiGraphics, section.scrollbarX(), section.scrollbarY(), section.scrollbarW(), section.scrollbarH(), 0xFF111822, 0xFF283546);
+        IntroDrawUtil.drawPanel(guiGraphics, section.scrollbarX(), section.scrollbarY(), section.scrollbarW(),
+                section.scrollbarH(), 0xFF111822, 0xFF283546);
         int thumbH = getSectionThumbHeight(section.contentH(), section.scrollbarH(), contentHeight);
         int thumbY = getThumbY(scroll, maxScroll, section.scrollbarY(), section.scrollbarH(), thumbH);
-        IntroDrawUtil.drawPanel(guiGraphics, section.scrollbarX() + 1, thumbY, section.scrollbarW() - 2, thumbH, 0xFF4C78B8, 0xFF8DBAFF);
+        IntroDrawUtil.drawPanel(guiGraphics, section.scrollbarX() + 1, thumbY, section.scrollbarW() - 2, thumbH,
+                0xFF4C78B8, 0xFF8DBAFF);
     }
 
     private SectionMetrics getPartnerSectionMetrics(Layout l) {
@@ -455,7 +474,8 @@ public class IntroDashboardScreen extends Screen {
         int teamPanelW = (innerW - splitGap) / 2;
         int addonsPanelW = innerW - teamPanelW - splitGap;
 
-        int desiredTopH = 18 + Math.max(getTeamContentHeight(teamPanelW - 8), getAddonIconsContentHeight(addonsPanelW - 8)) + 8;
+        int desiredTopH = 18 + Math.max(getTeamContentHeight(teamPanelW - 8), getAddonIconsContentHeight(addonsPanelW
+                - 8)) + 8;
         int maxTopH = Math.max(110, innerH - 90);
         int topPanelH = Mth.clamp(desiredTopH, 110, maxTopH);
 
@@ -481,7 +501,8 @@ public class IntroDashboardScreen extends Screen {
         int scrollbarY = contentY;
         int scrollbarW = 6;
         int scrollbarH = contentH;
-        return new ScrollSection(panelX, panelY, panelW, panelH, contentX, contentY, contentW, contentH, scrollbarX, scrollbarY, scrollbarW, scrollbarH);
+        return new ScrollSection(panelX, panelY, panelW, panelH, contentX, contentY, contentW, contentH, scrollbarX,
+                scrollbarY, scrollbarW, scrollbarH);
     }
 
     private int getPartnersViewportHeight(Layout l) {
@@ -491,7 +512,7 @@ public class IntroDashboardScreen extends Screen {
     private int getPartnersContentHeight(int contentW) {
         int iconSize = 24;
         int gap = 8;
-        int cols = Math.max(1, (contentW + gap) / (iconSize + gap));
+        int cols = Math.max(1,(contentW + gap) / (iconSize + gap));
         int total = data.getPartners().size();
         if (total <= 0) {
             return 1;
@@ -505,7 +526,8 @@ public class IntroDashboardScreen extends Screen {
         return Math.max(0, metrics.contentHeight() - getPartnersViewportHeight(l));
     }
 
-    private void renderPartnerScrollbar(IntroGuiGraphics guiGraphics, int trackX, int trackY, int trackW, int trackH, int contentHeight) {
+    private void renderPartnerScrollbar(IntroGuiGraphics guiGraphics, int trackX, int trackY, int trackW, int trackH,
+            int contentHeight) {
         int maxScroll = Math.max(0, contentHeight - trackH);
         if (maxScroll <= 0) {
             return;
@@ -562,7 +584,8 @@ public class IntroDashboardScreen extends Screen {
 
     private List<FormattedCharSequence> buildChangelogLines(int width) {
         List<FormattedCharSequence> lines = new ArrayList<>();
-        lines.addAll(font.split(Component.literal(tr("intro.version.installed", com.denfop.Constants.MOD_VERSION)), width));
+        lines.addAll(font.split(Component.literal(tr("intro.version.installed", com.denfop.Constants.MOD_VERSION)),
+                width));
         lines.add(Component.empty().getVisualOrderText());
         for (String line : getPreviewChangelogSource()) {
             lines.addAll(font.split(Component.literal(text(line)), width));
@@ -634,7 +657,7 @@ public class IntroDashboardScreen extends Screen {
 
     private LabelBadgeMetrics getBadgeMetrics(int maxWidth, String label, float textScale) {
         int safeMaxWidth = Math.max(28, maxWidth);
-        int maxTextWidth = Math.max(1, (int) ((safeMaxWidth - 8) / textScale));
+        int maxTextWidth = Math.max(1,(int)((safeMaxWidth - 8) / textScale));
         List<FormattedCharSequence> lines = font.split(Component.literal(label), maxTextWidth);
         int maxLineWidth = 0;
         for (FormattedCharSequence line : lines) {
@@ -648,14 +671,17 @@ public class IntroDashboardScreen extends Screen {
         return new LabelBadgeMetrics(lines, badgeWidth, badgeHeight, scaledLineHeight);
     }
 
-    private void drawLabelBadge(IntroGuiGraphics guiGraphics, int centerX, int badgeY, int maxWidth, String label, int fillColor, float textScale) {
+    private void drawLabelBadge(IntroGuiGraphics guiGraphics, int centerX, int badgeY, int maxWidth, String label,
+            int fillColor, float textScale) {
         LabelBadgeMetrics metrics = getBadgeMetrics(maxWidth, label, textScale);
         int badgeX = centerX - metrics.width() / 2;
         guiGraphics.fill(badgeX, badgeY, badgeX + metrics.width(), badgeY + metrics.height(), fillColor);
         guiGraphics.fill(badgeX, badgeY, badgeX + metrics.width(), badgeY + 1, 0xFFFFFFFF);
-        guiGraphics.fill(badgeX, badgeY + metrics.height() - 1, badgeX + metrics.width(), badgeY + metrics.height(), 0xFF1A1A1A);
+        guiGraphics.fill(badgeX, badgeY + metrics.height() - 1, badgeX + metrics.width(), badgeY + metrics.height(),
+                0xFF1A1A1A);
         guiGraphics.fill(badgeX, badgeY, badgeX + 1, badgeY + metrics.height(), 0xFFFFFFFF);
-        guiGraphics.fill(badgeX + metrics.width() - 1, badgeY, badgeX + metrics.width(), badgeY + metrics.height(), 0xFF1A1A1A);
+        guiGraphics.fill(badgeX + metrics.width() - 1, badgeY, badgeX + metrics.width(), badgeY + metrics.height(),
+                0xFF1A1A1A);
         int lineY = badgeY + 2;
         for (FormattedCharSequence line : metrics.lines()) {
             drawCenteredScaledLine(guiGraphics, line, centerX, lineY, textScale, 0xFFFFFFFF);
@@ -668,7 +694,8 @@ public class IntroDashboardScreen extends Screen {
         guiGraphics.drawString(font, label, centerX - textWidth / 2, y, color, false);
     }
 
-    private void drawCenteredScaledText(IntroGuiGraphics guiGraphics, String label, int centerX, int y, float scale, int color) {
+    private void drawCenteredScaledText(IntroGuiGraphics guiGraphics, String label, int centerX, int y, float scale,
+            int color) {
         int scaledWidth = Math.round(font.width(label) * scale);
         int x = centerX - scaledWidth / 2;
         guiGraphics.pose().pushPose();
@@ -678,7 +705,8 @@ public class IntroDashboardScreen extends Screen {
         guiGraphics.pose().popPose();
     }
 
-    private void drawCenteredScaledLine(IntroGuiGraphics guiGraphics, FormattedCharSequence label, int centerX, int y, float scale, int color) {
+    private void drawCenteredScaledLine(IntroGuiGraphics guiGraphics, FormattedCharSequence label, int centerX,
+            int y, float scale, int color) {
         int scaledWidth = Math.round(font.width(label) * scale);
         int x = centerX - scaledWidth / 2;
         guiGraphics.pose().pushPose();
@@ -710,7 +738,8 @@ public class IntroDashboardScreen extends Screen {
         SectionMetrics addonMetrics = getAddonSectionMetrics(sections.addons());
         teamScroll = Mth.clamp(teamScroll, 0, Math.max(0, teamMetrics.contentHeight() - sections.team().contentH()));
         addonsScroll = Mth.clamp(addonsScroll, 0, Math.max(0, addonMetrics.contentHeight() - sections.addons().contentH()));
-        changelogScroll = Mth.clamp(changelogScroll, 0, Math.max(0, getChangelogContentHeight(sections.changelog().contentW()) - sections.changelog().contentH()));
+        changelogScroll = Mth.clamp(changelogScroll, 0, Math.max(0, getChangelogContentHeight(sections.changelog().contentW())
+                - sections.changelog().contentH()));
     }
 
     private int getTotalContentHeight(Layout l) {
@@ -733,14 +762,14 @@ public class IntroDashboardScreen extends Screen {
         if (total <= 0) {
             return trackH;
         }
-        return Mth.clamp((int) ((trackH * (double) l.contentBodyH) / total), 20, trackH);
+        return Mth.clamp((int)((trackH * (double) l.contentBodyH) / total), 20, trackH);
     }
 
     private int getSectionThumbHeight(int viewportHeight, int trackHeight, int contentHeight) {
         if (contentHeight <= 0) {
             return trackHeight;
         }
-        return Mth.clamp((int) ((trackHeight * (double) viewportHeight) / contentHeight), 18, trackHeight);
+        return Mth.clamp((int)((trackHeight * (double) viewportHeight) / contentHeight), 18, trackHeight);
     }
 
     private int getThumbY(int scroll, int maxScroll, int trackY, int trackH, int thumbH) {
@@ -758,25 +787,31 @@ public class IntroDashboardScreen extends Screen {
         SectionMetrics addonMetrics = getAddonSectionMetrics(sections.addons());
 
         if (IntroDrawUtil.isMouseOver(mouseX, mouseY, l.partnerX, l.partnerY, l.partnerW, l.partnerH)) {
-            partnerScroll = Mth.clamp(partnerScroll - (int) (delta * 20), 0, getPartnerMaxScroll(l));
+            partnerScroll = Mth.clamp(partnerScroll - (int)(delta * 20), 0, getPartnerMaxScroll(l));
             return true;
         }
-        if (IntroDrawUtil.isMouseOver(mouseX, mouseY, sections.team().panelX(), sections.team().panelY(), sections.team().panelW(), sections.team().panelH())) {
+        if (IntroDrawUtil.isMouseOver(mouseX, mouseY, sections.team().panelX(), sections.team().panelY(), sections.team()
+                .panelW(), sections.team().panelH())) {
             notifyTeamUserInput();
-            teamScroll = Mth.clamp(teamScroll - (int) (delta * 20), 0, Math.max(0, teamMetrics.contentHeight() - sections.team().contentH()));
+            teamScroll = Mth.clamp(teamScroll - (int)(delta * 20), 0, Math.max(0, teamMetrics.contentHeight()
+                    - sections.team().contentH()));
             return true;
         }
-        if (IntroDrawUtil.isMouseOver(mouseX, mouseY, sections.addons().panelX(), sections.addons().panelY(), sections.addons().panelW(), sections.addons().panelH())) {
+        if (IntroDrawUtil.isMouseOver(mouseX, mouseY, sections.addons().panelX(), sections.addons().panelY(),
+                sections.addons().panelW(), sections.addons().panelH())) {
             notifyAddonsUserInput();
-            addonsScroll = Mth.clamp(addonsScroll - (int) (delta * 20), 0, Math.max(0, addonMetrics.contentHeight() - sections.addons().contentH()));
+            addonsScroll = Mth.clamp(addonsScroll - (int)(delta * 20), 0, Math.max(0, addonMetrics.contentHeight()
+                    - sections.addons().contentH()));
             return true;
         }
-        if (IntroDrawUtil.isMouseOver(mouseX, mouseY, sections.changelog().panelX(), sections.changelog().panelY(), sections.changelog().panelW(), sections.changelog().panelH())) {
-            changelogScroll = Mth.clamp(changelogScroll - (int) (delta * 20), 0, Math.max(0, getChangelogContentHeight(sections.changelog().contentW()) - sections.changelog().contentH()));
+        if (IntroDrawUtil.isMouseOver(mouseX, mouseY, sections.changelog().panelX(), sections.changelog().panelY(),
+                sections.changelog().panelW(), sections.changelog().panelH())) {
+            changelogScroll = Mth.clamp(changelogScroll - (int)(delta * 20), 0, Math.max(0, getChangelogContentHeight(sections
+                    .changelog().contentW()) - sections.changelog().contentH()));
             return true;
         }
         if (IntroDrawUtil.isMouseOver(mouseX, mouseY, l.contentX, l.contentY, l.contentW, l.contentH)) {
-            contentScroll -= (int) (delta * 24);
+            contentScroll -= (int)(delta * 24);
             clampAllScrolls(l);
             return true;
         }
@@ -791,19 +826,26 @@ public class IntroDashboardScreen extends Screen {
         SectionMetrics addonMetrics = getAddonSectionMetrics(sections.addons());
 
         if (button == 0) {
-            if (IntroDrawUtil.isMouseOver(mouseX, mouseY, sections.team().panelX(), sections.team().panelY(), sections.team().panelW(), sections.team().panelH())) {
+            if (IntroDrawUtil.isMouseOver(mouseX, mouseY, sections.team().panelX(), sections.team().panelY(),
+                    sections.team().panelW(), sections.team().panelH())) {
                 notifyTeamUserInput();
             }
-            if (IntroDrawUtil.isMouseOver(mouseX, mouseY, sections.addons().panelX(), sections.addons().panelY(), sections.addons().panelW(), sections.addons().panelH())) {
+            if (IntroDrawUtil.isMouseOver(mouseX, mouseY, sections.addons().panelX(), sections.addons().panelY(),
+                    sections.addons().panelW(), sections.addons().panelH())) {
                 notifyAddonsUserInput();
             }
-            if (tryStartDraggingMainScrollbar(l, mouseX, mouseY)) return true;
-            if (tryStartDraggingPartnerScrollbar(l, mouseX, mouseY)) return true;
-            if (tryStartDraggingSectionScrollbar(sections.team(), mouseX, mouseY, DragTarget.TEAM, teamScroll, teamMetrics.contentHeight()))
+            if (tryStartDraggingMainScrollbar(l, mouseX, mouseY))
                 return true;
-            if (tryStartDraggingSectionScrollbar(sections.addons(), mouseX, mouseY, DragTarget.ADDONS, addonsScroll, addonMetrics.contentHeight()))
+            if (tryStartDraggingPartnerScrollbar(l, mouseX, mouseY))
                 return true;
-            if (tryStartDraggingSectionScrollbar(sections.changelog(), mouseX, mouseY, DragTarget.CHANGELOG, changelogScroll, getChangelogContentHeight(sections.changelog().contentW())))
+            if (tryStartDraggingSectionScrollbar(sections.team(), mouseX, mouseY, DragTarget.TEAM, teamScroll,
+                    teamMetrics.contentHeight()))
+                return true;
+            if (tryStartDraggingSectionScrollbar(sections.addons(), mouseX, mouseY, DragTarget.ADDONS, addonsScroll,
+                    addonMetrics.contentHeight()))
+                return true;
+            if (tryStartDraggingSectionScrollbar(sections.changelog(), mouseX, mouseY, DragTarget.CHANGELOG,
+                    changelogScroll, getChangelogContentHeight(sections.changelog().contentW())))
                 return true;
 
             Rect next = getNextPageButtonPage1(l);
@@ -817,7 +859,8 @@ public class IntroDashboardScreen extends Screen {
 
     private boolean tryStartDraggingMainScrollbar(Layout l, double mouseX, double mouseY) {
         int maxScroll = getMaxScroll(l);
-        if (maxScroll <= 0) return false;
+        if (maxScroll <= 0)
+            return false;
         int trackX = l.contentScrollbarX;
         int trackY = l.contentBodyY + 4;
         int trackW = l.contentScrollbarW;
@@ -834,7 +877,8 @@ public class IntroDashboardScreen extends Screen {
 
     private boolean tryStartDraggingPartnerScrollbar(Layout l, double mouseX, double mouseY) {
         SectionMetrics metrics = getPartnerSectionMetrics(l);
-        if (!metrics.scrollbarVisible()) return false;
+        if (!metrics.scrollbarVisible())
+            return false;
         int contentX = l.partnerX + 8;
         int contentY = l.partnerY + 24;
         int trackGap = 4;
@@ -853,9 +897,11 @@ public class IntroDashboardScreen extends Screen {
         return false;
     }
 
-    private boolean tryStartDraggingSectionScrollbar(ScrollSection section, double mouseX, double mouseY, DragTarget target, int scroll, int contentHeight) {
+    private boolean tryStartDraggingSectionScrollbar(ScrollSection section, double mouseX, double mouseY, DragTarget target,
+            int scroll, int contentHeight) {
         int maxScroll = Math.max(0, contentHeight - section.contentH());
-        if (maxScroll <= 0) return false;
+        if (maxScroll <= 0)
+            return false;
         int thumbH = getSectionThumbHeight(section.contentH(), section.scrollbarH(), contentHeight);
         int thumbY = getThumbY(scroll, maxScroll, section.scrollbarY(), section.scrollbarH(), thumbH);
         if (IntroDrawUtil.isMouseOver(mouseX, mouseY, section.scrollbarX(), thumbY, section.scrollbarW(), thumbH)) {
@@ -876,12 +922,13 @@ public class IntroDashboardScreen extends Screen {
         switch (dragTarget) {
             case CONTENT -> {
                 int maxScroll = getMaxScroll(l);
-                if (maxScroll <= 0) return true;
+                if (maxScroll <= 0)
+                    return true;
                 int trackY = l.contentBodyY + 4;
                 int trackH = l.contentBodyH - 8;
                 int thumbH = getThumbHeight(l, maxScroll);
                 double thumbY = mouseY - scrollbarGrabOffset;
-                double ratio = (thumbY - trackY) / Math.max(1.0, (trackH - thumbH));
+                double ratio = (thumbY - trackY) / Math.max(1.0,(trackH - thumbH));
                 ratio = Mth.clamp((float) ratio, 0.0F, 1.0F);
                 contentScroll = (int) Math.round(ratio * maxScroll);
                 clampAllScrolls(l);
@@ -902,7 +949,8 @@ public class IntroDashboardScreen extends Screen {
                 return true;
             }
             case CHANGELOG -> {
-                dragSectionScroll(sections.changelog(), mouseY, getChangelogContentHeight(sections.changelog().contentW()), ScrollSetter.CHANGELOG);
+                dragSectionScroll(sections.changelog(), mouseY, getChangelogContentHeight(sections.changelog().contentW()),
+                        ScrollSetter.CHANGELOG);
                 return true;
             }
             default -> {
@@ -913,7 +961,8 @@ public class IntroDashboardScreen extends Screen {
 
     private void dragPartnerScroll(Layout l, double mouseY) {
         SectionMetrics metrics = getPartnerSectionMetrics(l);
-        if (!metrics.scrollbarVisible()) return;
+        if (!metrics.scrollbarVisible())
+            return;
         int contentX = l.partnerX + 8;
         int contentY = l.partnerY + 24;
         int trackGap = 4;
@@ -922,17 +971,18 @@ public class IntroDashboardScreen extends Screen {
         int maxScroll = Math.max(0, metrics.contentHeight() - trackH);
         int thumbH = getSectionThumbHeight(trackH, trackH, metrics.contentHeight());
         double thumbY = mouseY - scrollbarGrabOffset;
-        double ratio = (thumbY - trackY) / Math.max(1.0, (trackH - thumbH));
+        double ratio = (thumbY - trackY) / Math.max(1.0,(trackH - thumbH));
         ratio = Mth.clamp((float) ratio, 0.0F, 1.0F);
         partnerScroll = (int) Math.round(ratio * maxScroll);
     }
 
     private void dragSectionScroll(ScrollSection section, double mouseY, int contentHeight, ScrollSetter setter) {
         int maxScroll = Math.max(0, contentHeight - section.contentH());
-        if (maxScroll <= 0) return;
+        if (maxScroll <= 0)
+            return;
         int thumbH = getSectionThumbHeight(section.contentH(), section.scrollbarH(), contentHeight);
         double thumbY = mouseY - scrollbarGrabOffset;
-        double ratio = (thumbY - section.scrollbarY()) / Math.max(1.0, (section.scrollbarH() - thumbH));
+        double ratio = (thumbY - section.scrollbarY()) / Math.max(1.0,(section.scrollbarH() - thumbH));
         ratio = Mth.clamp((float) ratio, 0.0F, 1.0F);
         int scroll = (int) Math.round(ratio * maxScroll);
         switch (setter) {
@@ -964,7 +1014,7 @@ public class IntroDashboardScreen extends Screen {
         int innerY = frameY + innerPad;
         int innerW = frameW - innerPad * 2;
         int innerH = frameH - innerPad * 2;
-        int rightW = Mth.clamp((int) (innerW * 0.36F), 205, 270);
+        int rightW = Mth.clamp((int)(innerW * 0.36F), 205, 270);
         int leftW = innerW - rightW - gap;
         int topH = 58;
         int logoW = 92;
@@ -990,12 +1040,19 @@ public class IntroDashboardScreen extends Screen {
         int scrollbarW = 6;
         int contentScrollbarX = contentX + contentW - 9;
         int contentInnerW = contentBodyW - scrollbarW - 3;
-        return new Layout(frameX, frameY, frameW, frameH, logoX, logoY, logoW, logoH, partnerX, partnerY, partnerW, partnerH, contentX, contentY, contentW, contentH, contentHeaderH, contentBodyX, contentBodyY, contentBodyW, contentBodyH, contentInnerW, contentScrollbarX, scrollbarW, rightX, rightY, rightW, rightH);
+        return new Layout(frameX, frameY, frameW, frameH, logoX, logoY, logoW, logoH, partnerX, partnerY, partnerW,
+                partnerH, contentX, contentY, contentW, contentH, contentHeaderH, contentBodyX, contentBodyY,
+                contentBodyW, contentBodyH, contentInnerW, contentScrollbarX, scrollbarW, rightX, rightY, rightW,
+                rightH);
     }
 
-    private enum DragTarget {NONE, CONTENT, PARTNERS, TEAM, ADDONS, CHANGELOG}
+    private enum DragTarget {
+        NONE, CONTENT, PARTNERS, TEAM, ADDONS, CHANGELOG
+    }
 
-    private enum ScrollSetter {TEAM, ADDONS, CHANGELOG}
+    private enum ScrollSetter {
+        TEAM, ADDONS, CHANGELOG
+    }
 
     private record Layout(
             int frameX, int frameY, int frameW, int frameH,

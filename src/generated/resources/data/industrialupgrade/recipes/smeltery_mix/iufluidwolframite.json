@@ -1,0 +1,26 @@
+{
+  "type": "industrialupgrade:smeltery_mix",
+  "inputs": [
+    {
+      "type": "fluid",
+      "amount": 90,
+      "id": "industrialupgrade:iufluidtungsten",
+      "toFluidRecipe": true
+    },
+    {
+      "type": "fluid",
+      "amount": 90,
+      "id": "industrialupgrade:iufluidnickel",
+      "toFluidRecipe": true
+    }
+  ],
+  "isFluidRecipe": true,
+  "outputs": [
+    {
+      "type": "fluid",
+      "amount": 90,
+      "id": "industrialupgrade:iufluidwolframite",
+      "toFluidRecipe": true
+    }
+  ]
+}

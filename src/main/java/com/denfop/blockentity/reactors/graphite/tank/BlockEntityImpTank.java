@@ -8,7 +8,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityImpTank extends BlockEntityMainTank {
-
     public BlockEntityImpTank(BlockPos pos, BlockState state) {
         super(40000, BlocksGraphiteReactors.graphite_imp_tank, pos, state);
     }
@@ -27,5 +26,4 @@ public class BlockEntityImpTank extends BlockEntityMainTank {
     public int getBlockLevel() {
         return 2;
     }
-
 }

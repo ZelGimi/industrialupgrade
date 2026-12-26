@@ -14,7 +14,6 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 
 public class WaterRotorModel extends EntityModel<Entity> {
-
     private static final int BLADE_COUNT = 4;
 
     private static final float[] BASE_ROT_X = new float[]{
@@ -115,7 +114,6 @@ public class WaterRotorModel extends EntityModel<Entity> {
                     pose
             );
 
-
             crackAFull[i] = bakePart(
                     root,
                     "water_rotor_crack_a_full_" + i,
@@ -181,7 +179,6 @@ public class WaterRotorModel extends EntityModel<Entity> {
                 .addBox(0.0F, base + mid + tip - 0.8F, -0.8F, 1.0F, tooth, 1.6F);
     }
 
-
     private static CubeListBuilder chippedBladeBuilder(float length) {
         float base = Math.max(3.0F, length * 0.48F);
         float mid = Math.max(2.0F, length * 0.24F);
@@ -193,7 +190,6 @@ public class WaterRotorModel extends EntityModel<Entity> {
                 .addBox(0.0F, base - 0.9F, -2.2F, 1.0F, mid, 4.4F)
                 .addBox(0.0F, base + mid - 0.7F, -1.1F, 1.0F, tip, 2.2F);
     }
-
 
     private static CubeListBuilder brokenBladeBuilder(float length) {
         float base = Math.max(2.0F, length * 0.58F);
@@ -347,7 +343,6 @@ public class WaterRotorModel extends EntityModel<Entity> {
                 }
             }
             case CHIPPED -> {
-
                 if (crackAEnabled) {
                     crackAFull[index].render(
                             poseStack,
@@ -376,7 +371,6 @@ public class WaterRotorModel extends EntityModel<Entity> {
                 }
             }
             case STUMP, MISSING -> {
-
             }
         }
     }

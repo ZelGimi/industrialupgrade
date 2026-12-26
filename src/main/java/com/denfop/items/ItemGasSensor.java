@@ -28,11 +28,10 @@ public class ItemGasSensor extends Item {
     }
 
     @Override
-    public void appendHoverText(ItemStack pStack, @Nullable Level pLevel, List<Component> pTooltipComponents, TooltipFlag pIsAdvanced) {
+    public void appendHoverText(ItemStack pStack, @Nullable Level pLevel, List<Component> pTooltipComponents,
+            TooltipFlag pIsAdvanced) {
         super.appendHoverText(pStack, pLevel, pTooltipComponents, pIsAdvanced);
         pTooltipComponents.add(Component.literal(Localization.translate("iu.gas_sensor.info")));
-        pTooltipComponents.add(Component.literal(Localization.translate("iu.gas_sensor.info1")));
-        pTooltipComponents.add(Component.literal(Localization.translate("iu.gas_sensor.info2")));
     }
 
     protected String getOrCreateDescriptionId() {
@@ -62,10 +61,9 @@ public class ItemGasSensor extends Item {
         }
 
         if (level.isClientSide) {
-            DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> GasSensorClientHooks.open(stack));
+            DistExecutor.unsafeRunWhenOn(Dist.CLIENT,() -> () -> GasSensorClientHooks.open(stack));
         }
 
         return new InteractionResultHolder<>(InteractionResult.SUCCESS, stack);
     }
-
 }

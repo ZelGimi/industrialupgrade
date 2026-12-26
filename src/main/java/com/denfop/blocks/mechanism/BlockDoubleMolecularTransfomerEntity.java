@@ -21,11 +21,9 @@ import javax.annotation.Nonnull;
 import java.util.Set;
 
 public enum BlockDoubleMolecularTransfomerEntity implements MultiBlockEntity, MultiBlockItem {
-
     double_transformer(BlockEntityDoubleMolecular.class, 0),
 
     ;
-
 
     private final Class<? extends BlockEntityBase> teClass;
     private final int itemMeta;
@@ -37,20 +35,16 @@ public enum BlockDoubleMolecularTransfomerEntity implements MultiBlockEntity, Mu
     BlockDoubleMolecularTransfomerEntity(final Class<? extends BlockEntityBase> teClass, final int itemMeta) {
         this.teClass = teClass;
         this.itemMeta = itemMeta;
-
-
     }
 
     public void buildDummies() {
         final ModContainer mc = ModLoadingContext.get().getActiveContainer();
-        if (mc == null || !Constants.MOD_ID.equals(mc.getModId())) {
-            throw new IllegalAccessError("Don't mess with this please.");
-        }
+
         if (this.teClass != null) {
             try {
-                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO, defaultState);
+                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO,
+                        defaultState);
             } catch (Exception e) {
-
             }
         }
     }
@@ -96,7 +90,6 @@ public enum BlockDoubleMolecularTransfomerEntity implements MultiBlockEntity, Mu
     public int getId() {
         return this.itemMeta;
     }
-
 
     @Override
     public boolean hasItem() {
@@ -150,5 +143,4 @@ public enum BlockDoubleMolecularTransfomerEntity implements MultiBlockEntity, Mu
     public boolean hasUniqueRender(final ItemStack itemStack) {
         return false;
     }
-
 }

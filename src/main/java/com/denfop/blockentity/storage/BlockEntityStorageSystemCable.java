@@ -1,6 +1,5 @@
 package com.denfop.blockentity.storage;
 
-
 import com.denfop.IUItem;
 import com.denfop.api.blockentity.MultiBlockEntity;
 import com.denfop.api.energy.networking.ConductorInfo;
@@ -31,10 +30,7 @@ import net.minecraftforge.common.MinecraftForge;
 import java.io.IOException;
 import java.util.*;
 
-
 public class BlockEntityStorageSystemCable extends BlockEntityMultiCable implements Conductor {
-
-
     public boolean addedToEnergyNet;
     protected StorageSystemCableType cableType;
     Map<Direction, Tile> energyConductorMap = new HashMap<>();
@@ -98,14 +94,15 @@ public class BlockEntityStorageSystemCable extends BlockEntityMultiCable impleme
 
     public CompoundTag writeToNBT(CompoundTag nbt) {
         super.writeToNBT(nbt);
-        nbt.putByte("cableType", (byte) this.cableType.ordinal());
+        nbt.putByte("cableType",(byte) this.cableType.ordinal());
         return nbt;
     }
 
     @Override
     public void updateTileServer(final Player var1, final double var2) {
         super.updateTileServer(var1, var2);
-        MinecraftForge.EVENT_BUS.post(new EnergyEvent(this.getWorld(), EnumTypeEvent.UNLOAD, EnergyType.STORAGE, this));
+        MinecraftForge.EVENT_BUS.post(new EnergyEvent(this.getWorld(), EnumTypeEvent.UNLOAD, EnergyType.STORAGE,
+                this));
         this.needUpdate = true;
     }
 
@@ -115,7 +112,8 @@ public class BlockEntityStorageSystemCable extends BlockEntityMultiCable impleme
         if (this.needUpdate) {
             this.energyConductorMap.clear();
             validReceivers.clear();
-            MinecraftForge.EVENT_BUS.post(new EnergyEvent(this.getWorld(), EnumTypeEvent.LOAD, EnergyType.STORAGE, this));
+            MinecraftForge.EVENT_BUS.post(new EnergyEvent(this.getWorld(), EnumTypeEvent.LOAD, EnergyType.STORAGE,
+                    this));
             this.needUpdate = false;
             this.updateConnectivity();
         }
@@ -130,20 +128,19 @@ public class BlockEntityStorageSystemCable extends BlockEntityMultiCable impleme
         if (!this.getWorld().isClientSide && !addedToEnergyNet) {
             this.energyConductorMap.clear();
             this.validReceivers.clear();
-            MinecraftForge.EVENT_BUS.post(new EnergyEvent(this.getWorld(), EnumTypeEvent.LOAD, EnergyType.STORAGE, this));
+            MinecraftForge.EVENT_BUS.post(new EnergyEvent(this.getWorld(), EnumTypeEvent.LOAD, EnergyType.STORAGE,
+                    this));
             this.addedToEnergyNet = true;
             this.updateConnectivity();
-
         }
-
     }
 
     public void onUnloaded() {
         if (!this.getWorld().isClientSide && this.addedToEnergyNet) {
-            MinecraftForge.EVENT_BUS.post(new EnergyEvent(this.getWorld(), EnumTypeEvent.UNLOAD, EnergyType.STORAGE, this));
+            MinecraftForge.EVENT_BUS.post(new EnergyEvent(this.getWorld(), EnumTypeEvent.UNLOAD, EnergyType.STORAGE,
+                    this));
             this.addedToEnergyNet = false;
         }
-
 
         super.onUnloaded();
     }
@@ -157,7 +154,6 @@ public class BlockEntityStorageSystemCable extends BlockEntityMultiCable impleme
         if (!this.getWorld().isClientSide) {
             this.updateConnectivity();
         }
-
     }
 
     public void updateConnectivity() {
@@ -165,7 +161,7 @@ public class BlockEntityStorageSystemCable extends BlockEntityMultiCable impleme
         Direction[] var4 = Direction.values();
         final Map<Direction, Tile> map = this.energyConductorMap;
         for (Direction dir : var4) {
-            newConnectivity = (byte) (newConnectivity << 1);
+            newConnectivity = (byte)(newConnectivity << 1);
             final Tile tile = map.get(dir);
             if (dir != null && !getBlackList().contains(dir)) {
                 if (tile instanceof Acceptor && ((Acceptor) tile).acceptsFrom(
@@ -175,11 +171,9 @@ public class BlockEntityStorageSystemCable extends BlockEntityMultiCable impleme
                         this,
                         dir.getOpposite()
                 )) {
-                    newConnectivity = (byte) (newConnectivity + 1);
+                    newConnectivity = (byte)(newConnectivity + 1);
                 }
             }
-
-
         }
 
         setConnectivity(newConnectivity);
@@ -189,7 +183,6 @@ public class BlockEntityStorageSystemCable extends BlockEntityMultiCable impleme
     @Override
     public void loadBeforeFirstUpdate() {
         super.loadBeforeFirstUpdate();
-
     }
 
     public boolean wrenchCanRemove(Player player) {
@@ -205,7 +198,6 @@ public class BlockEntityStorageSystemCable extends BlockEntityMultiCable impleme
     }
 
     public boolean canInteractWith() {
-
         return true;
     }
 
@@ -287,7 +279,6 @@ public class BlockEntityStorageSystemCable extends BlockEntityMultiCable impleme
         return null;
     }
 
-
     public CustomPacketBuffer writePacket() {
         final CustomPacketBuffer packet = super.writePacket();
         try {
@@ -309,6 +300,4 @@ public class BlockEntityStorageSystemCable extends BlockEntityMultiCable impleme
             throw new RuntimeException(e);
         }
     }
-
-
 }

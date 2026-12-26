@@ -1,6 +1,5 @@
 package com.denfop.api.otherenergies.common.interfaces;
 
-
 import com.denfop.api.otherenergies.common.EnergyType;
 import com.denfop.api.otherenergies.common.InfoTile;
 import net.minecraft.core.BlockPos;
@@ -11,7 +10,6 @@ import java.util.List;
 import java.util.Map;
 
 public interface Tile {
-
     BlockPos getPos();
 
     BlockEntity getTile();

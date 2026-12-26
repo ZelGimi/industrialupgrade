@@ -6,7 +6,6 @@ import net.minecraft.network.chat.Component;
 import java.util.List;
 
 public class IntroListBlock extends IntroMarkdownBlock {
-
     private final List<String> items;
 
     public IntroListBlock(List<String> items) {
@@ -24,7 +23,8 @@ public class IntroListBlock extends IntroMarkdownBlock {
     }
 
     @Override
-    public void render(IntroGuiGraphics guiGraphics, Font font, IntroImageManager imageManager, int x, int y, int width, int mouseX, int mouseY, float partialTick) {
+    public void render(IntroGuiGraphics guiGraphics, Font font, IntroImageManager imageManager, int x, int y,
+            int width, int mouseX, int mouseY, float partialTick) {
         int yy = y;
         int textX = x + 12;
         int innerWidth = Math.max(20, width - 12);

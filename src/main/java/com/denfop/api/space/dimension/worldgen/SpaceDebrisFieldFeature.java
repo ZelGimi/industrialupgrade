@@ -10,7 +10,6 @@ import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 
 public class SpaceDebrisFieldFeature extends Feature<SpaceFormationFeatureConfig> {
-
     public SpaceDebrisFieldFeature(final Codec<SpaceFormationFeatureConfig> codec) {
         super(codec);
     }

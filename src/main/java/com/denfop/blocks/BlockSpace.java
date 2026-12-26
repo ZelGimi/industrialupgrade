@@ -28,12 +28,10 @@ import java.util.Locale;
 import java.util.Random;
 
 public class BlockSpace<T extends Enum<T> & ISubEnum> extends BlockCore<T> implements IBlockTag {
-
-
     public BlockSpace(T[] elements, T element, DataBlock<T, ? extends BlockCore<T>, ? extends ItemBlockCore<T>> dataBlock) {
-        super(Properties.of(Material.STONE).destroyTime(1f).explosionResistance(5F).sound(SoundType.STONE).requiresCorrectToolForDrops(), elements, element, dataBlock);
+        super(Properties.of(Material.STONE).destroyTime(1f).explosionResistance(5F).sound(SoundType.STONE).requiresCorrectToolForDrops(),
+                elements, element, dataBlock);
         BlockTagsProvider.list.add(this);
-
     }
 
     @Override
@@ -42,7 +40,8 @@ public class BlockSpace<T extends Enum<T> & ISubEnum> extends BlockCore<T> imple
     }
 
     @Override
-    public List<ItemStack> getDrops(@NotNull Level world, @NotNull BlockPos pos, @NotNull BlockState state, int fortune) {
+    public List<ItemStack> getDrops(@NotNull Level world, @NotNull BlockPos pos, @NotNull BlockState state,
+            int fortune) {
         RandomSource rand = world.random;
 
         List<ItemStack> list = new ArrayList<>();
@@ -70,7 +69,6 @@ public class BlockSpace<T extends Enum<T> & ISubEnum> extends BlockCore<T> imple
     }
 
     public int quantityDropped(int fortune, RandomSource random) {
-
         return quantityDroppedWithBonus(fortune, random);
     }
 
@@ -81,7 +79,6 @@ public class BlockSpace<T extends Enum<T> & ISubEnum> extends BlockCore<T> imple
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> p_49915_) {
-
     }
 
     public int quantityRedstoneDroppedWithBonus(int fortune, Random random) {
@@ -106,12 +103,13 @@ public class BlockSpace<T extends Enum<T> & ISubEnum> extends BlockCore<T> imple
     }
 
     @Override
-    public <T extends Enum<T> & ISubEnum> BlockState getStateForPlacement(T element, BlockPlaceContext context) {
+    public<T extends Enum<T> & ISubEnum> BlockState getStateForPlacement(T element, BlockPlaceContext context) {
         return this.stateDefinition.any();
     }
 
     @Override
-    public <T extends Enum<T> & ISubEnum> void fillItemCategory(CreativeModeTab p40569, NonNullList<ItemStack> p40570, T element) {
+    public<T extends Enum<T> & ISubEnum> void fillItemCategory(CreativeModeTab p40569, NonNullList<ItemStack> p40570,
+            T element) {
         p40570.add(new ItemStack(this.stateDefinition.any().getBlock()));
     }
 
@@ -142,7 +140,8 @@ public class BlockSpace<T extends Enum<T> & ISubEnum> extends BlockCore<T> imple
         enceladus_magnesium_ore(13),
         eris_magnesium(14),
         eris_manganese(15),
-        ;;
+        ;
+        ;
 
         private final int metadata;
         private final String name;
@@ -202,6 +201,5 @@ public class BlockSpace<T extends Enum<T> & ISubEnum> extends BlockCore<T> imple
         public void setStack(ItemStack stack) {
             this.stack = stack;
         }
-
     }
 }

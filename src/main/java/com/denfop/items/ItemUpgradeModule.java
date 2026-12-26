@@ -33,7 +33,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 
-public class ItemUpgradeModule<T extends Enum<T> & ISubEnum> extends ItemMain<T> implements UpgradeItem, IItemStackInventory, IUpdatableItemStackEvent {
+public class ItemUpgradeModule<T extends Enum<T> & ISubEnum> extends ItemMain<T> implements UpgradeItem, IItemStackInventory,
+        IUpdatableItemStackEvent {
     public ItemUpgradeModule(T element) {
         super(new Item.Properties().tab(IUCore.UpgradeTab), element);
     }
@@ -59,27 +60,34 @@ public class ItemUpgradeModule<T extends Enum<T> & ISubEnum> extends ItemMain<T>
             return "iu.tooltip.upgrade.ejector.anyside";
         }
         switch (dir) {
-            case WEST: {
-                return "iu.dir.west";
-            }
-            case EAST: {
-                return "iu.dir.east";
-            }
-            case DOWN: {
-                return "iu.dir.bottom";
-            }
-            case UP: {
-                return "iu.dir.top";
-            }
-            case NORTH: {
-                return "iu.dir.north";
-            }
-            case SOUTH: {
-                return "iu.dir.south";
-            }
-            default: {
-                throw new RuntimeException("invalid dir: " + dir);
-            }
+            case WEST:
+                {
+                    return "iu.dir.west";
+                }
+            case EAST:
+                {
+                    return "iu.dir.east";
+                }
+            case DOWN:
+                {
+                    return "iu.dir.bottom";
+                }
+            case UP:
+                {
+                    return "iu.dir.top";
+                }
+            case NORTH:
+                {
+                    return "iu.dir.north";
+                }
+            case SOUTH:
+                {
+                    return "iu.dir.south";
+                }
+            default:
+                {
+                    throw new RuntimeException("invalid dir: " + dir);
+                }
         }
     }
 
@@ -89,8 +97,6 @@ public class ItemUpgradeModule<T extends Enum<T> & ISubEnum> extends ItemMain<T>
             return null;
         } else {
             return new ItemStackUpgradeModules(var1, var2);
-
-
         }
     }
 
@@ -102,7 +108,6 @@ public class ItemUpgradeModule<T extends Enum<T> & ISubEnum> extends ItemMain<T>
 
     @Override
     public void updateField(final String name, final CustomPacketBuffer buffer, ItemStack stack) {
-
     }
 
     @Override
@@ -132,8 +137,6 @@ public class ItemUpgradeModule<T extends Enum<T> & ISubEnum> extends ItemMain<T>
                 }
             }
         }
-
-
     }
 
     @Override
@@ -184,7 +187,6 @@ public class ItemUpgradeModule<T extends Enum<T> & ISubEnum> extends ItemMain<T>
                 return types.contains(EnumBlockEntityUpgrade.FluidExtract);
             case fluid_pulling:
                 return types.contains(EnumBlockEntityUpgrade.FluidInput);
-
         }
         return false;
     }
@@ -229,14 +231,7 @@ public class ItemUpgradeModule<T extends Enum<T> & ISubEnum> extends ItemMain<T>
     @Nonnull
     public InteractionResultHolder<ItemStack> use(@Nonnull Level world, @Nonnull Player player, @Nonnull InteractionHand hand) {
         ItemStack stack = ModUtils.get(player, hand);
-       /* if (world.isClientSide) {
-            try {
-                Optional<MenuScreens.ScreenConstructor<ContainerBase<?>, ?>> factory = MenuScreens.getScreenFactory(Register.inventory_container.get(), Minecraft.getInstance(), 0, Component.translatable("iu"));
-                factory.get().create(getInventory(player,stack).getGuiContainer(player),player.getInventory(), Component.translatable(""));
-            }catch (Exception e){
-                e.printStackTrace();
-            }
-        }*/
+
         if (!player.getLevel().isClientSide) {
             save(stack, player);
 
@@ -245,11 +240,11 @@ public class ItemUpgradeModule<T extends Enum<T> & ISubEnum> extends ItemMain<T>
             growingBuffer.writeByte(1);
 
             growingBuffer.flip();
-            NetworkHooks.openScreen((ServerPlayer) player, getInventory(player, player.getItemInHand(hand)), buf -> buf.writeBytes(growingBuffer));
+            NetworkHooks.openScreen((ServerPlayer) player, getInventory(player, player.getItemInHand(hand)),
+                    buf -> buf.writeBytes(growingBuffer));
         }
 
         return InteractionResultHolder.success(player.getItemInHand(hand));
-
     }
 
     @Override
@@ -275,58 +270,62 @@ public class ItemUpgradeModule<T extends Enum<T> & ISubEnum> extends ItemMain<T>
                 break;
 
             case ejector:
-            case fluid_ejector: {
-                String side = getSideName(stack);
-                tooltip.add(Component.translatable("iu.tooltip.upgrade.ejector", Component.translatable(side)));
-                if (type == Type.ejector) {
-                    CompoundTag nbt = stack.getOrCreateTag();
-                    List<BagsDescription> bags = new ArrayList<>();
-                    ListTag contentList = nbt.getList("Items", Tag.TAG_COMPOUND);
+            case fluid_ejector:
+                {
+                    String side = getSideName(stack);
+                    tooltip.add(Component.translatable("iu.tooltip.upgrade.ejector", Component.translatable(side)));
+                    if (type == Type.ejector) {
+                        CompoundTag nbt = stack.getOrCreateTag();
+                        List<BagsDescription> bags = new ArrayList<>();
+                        ListTag contentList = nbt.getList("Items", Tag.TAG_COMPOUND);
 
-                    for (int i = 0; i < contentList.size(); ++i) {
-                        CompoundTag slotNbt = contentList.getCompound(i);
-                        int slot = slotNbt.getByte("Slot");
-                        if (slot >= 0 && slot < 6) {
-                            ItemStack stack1 = ItemStack.of(slotNbt);
-                            if (!stack1.isEmpty()) {
-                                bags.add(new BagsDescription(stack1));
+                        for (int i = 0; i < contentList.size(); ++i) {
+                            CompoundTag slotNbt = contentList.getCompound(i);
+                            int slot = slotNbt.getByte("Slot");
+                            if (slot >= 0 && slot < 6) {
+                                ItemStack stack1 = ItemStack.of(slotNbt);
+                                if (!stack1.isEmpty()) {
+                                    bags.add(new BagsDescription(stack1));
+                                }
                             }
                         }
-                    }
 
-                    for (BagsDescription description : bags) {
-                        tooltip.add(Component.literal(com.denfop.utils.ModUtils.cleanComponentString(description.getStack().getHoverName().getString())).withStyle(ChatFormatting.GREEN));
+                        for (BagsDescription description : bags) {
+                            tooltip.add(Component.empty().withStyle(ChatFormatting.GREEN).append(description.getStack()
+                                    .getHoverName().copy()));
+                        }
                     }
+                    break;
                 }
-                break;
-            }
 
             case pulling:
-            case fluid_pulling: {
-                String side = getSideName(stack);
-                tooltip.add(Component.translatable("iu.tooltip.upgrade.pulling", Component.translatable(side)));
-                if (type == Type.pulling) {
-                    CompoundTag nbt = stack.getOrCreateTag();
-                    List<BagsDescription> bags = new ArrayList<>();
-                    ListTag contentList = nbt.getList("Items", Tag.TAG_COMPOUND);
+            case fluid_pulling:
+                {
+                    String side = getSideName(stack);
+                    tooltip.add(Component.translatable("iu.tooltip.upgrade.pulling", Component.translatable(side)));
+                    if (type == Type.pulling) {
+                        CompoundTag nbt = stack.getOrCreateTag();
+                        List<BagsDescription> bags = new ArrayList<>();
+                        ListTag contentList = nbt.getList("Items", Tag.TAG_COMPOUND);
 
-                    for (int i = 0; i < contentList.size(); ++i) {
-                        CompoundTag slotNbt = contentList.getCompound(i);
-                        int slot = slotNbt.getByte("Slot");
-                        if (slot >= 0 && slot < 6) {
-                            ItemStack stack1 = ItemStack.of(slotNbt);
-                            if (!stack1.isEmpty()) {
-                                bags.add(new BagsDescription(stack1));
+                        for (int i = 0; i < contentList.size(); ++i) {
+                            CompoundTag slotNbt = contentList.getCompound(i);
+                            int slot = slotNbt.getByte("Slot");
+                            if (slot >= 0 && slot < 6) {
+                                ItemStack stack1 = ItemStack.of(slotNbt);
+                                if (!stack1.isEmpty()) {
+                                    bags.add(new BagsDescription(stack1));
+                                }
                             }
                         }
-                    }
 
-                    for (BagsDescription description : bags) {
-                        tooltip.add(Component.literal(com.denfop.utils.ModUtils.cleanComponentString(description.getStack().getHoverName().getString())).withStyle(ChatFormatting.GREEN));
+                        for (BagsDescription description : bags) {
+                            tooltip.add(Component.empty().withStyle(ChatFormatting.GREEN).append(description.getStack()
+                                    .getHoverName().copy()));
+                        }
                     }
+                    break;
                 }
-                break;
-            }
 
             case transformer_simple:
             case transformer:
@@ -339,7 +338,8 @@ public class ItemUpgradeModule<T extends Enum<T> & ISubEnum> extends ItemMain<T>
             case imp_storage:
             case per_storage:
             case energy_storage:
-                tooltip.add(Component.translatable("iu.tooltip.upgrade.storage", this.getExtraEnergyStorage(stack) * ModUtils.getSize(stack)));
+                tooltip.add(Component.translatable("iu.tooltip.upgrade.storage", this.getExtraEnergyStorage(stack) * ModUtils
+                        .getSize(stack)));
                 break;
         }
     }
@@ -385,46 +385,46 @@ public class ItemUpgradeModule<T extends Enum<T> & ISubEnum> extends ItemMain<T>
 
     public enum Type {
         Overclocker1,
-        Overclocker2,
-        transformer,
-        transformer1,
+                Overclocker2,
+                transformer,
+                transformer1,
 
-        storage,
+                storage,
 
-        adv_storage,
+                adv_storage,
 
-        imp_storage,
+                imp_storage,
 
-        per_storage,
-        overclocker,
-        transformer_simple,
-        energy_storage,
-        ejector,
-        pulling,
-        fluid_ejector,
-        fluid_pulling;
+                per_storage,
+                overclocker,
+                transformer_simple,
+                energy_storage,
+                ejector,
+                pulling,
+                fluid_ejector,
+                fluid_pulling;
 
         public static final Type[] Values = values();
-
     }
 
     public enum Types implements ISubEnum {
         overclockerUpgrade1(0),
-        overclockerUpgrade2(1),
-        transformerUpgrade1(2),
-        transformerUpgrade2(3),
+                overclockerUpgrade2(1),
+                transformerUpgrade1(2),
+                transformerUpgrade2(3),
 
-        storageUpgrade(4),
-        adv_storageUpgrade(5),
-        imp_storageUpgrade(6),
-        per_storageUpgrade(7),
-        overclocker(8),
-        transformer(9),
-        energy_storage(10),
-        ejector(11),
-        pulling(12),
-        fluid_ejector(13),
-        fluid_pulling(14);;
+                storageUpgrade(4),
+                adv_storageUpgrade(5),
+                imp_storageUpgrade(6),
+                per_storageUpgrade(7),
+                overclocker(8),
+                transformer(9),
+                energy_storage(10),
+                ejector(11),
+                pulling(12),
+                fluid_ejector(13),
+                fluid_pulling(14);
+        ;
 
         private final String name;
         private final int ID;

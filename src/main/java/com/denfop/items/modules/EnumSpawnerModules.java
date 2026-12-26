@@ -12,7 +12,6 @@ public enum EnumSpawnerModules {
     FIRE(EnumSpawnerType.FIRE, 8, 40),
     ;
 
-
     public final EnumSpawnerType type;
     public final int meta;
     public final int percent;
@@ -26,5 +25,4 @@ public enum EnumSpawnerModules {
     public static EnumSpawnerModules getFromID(final int ID) {
         return values()[ID % values().length];
     }
-
 }

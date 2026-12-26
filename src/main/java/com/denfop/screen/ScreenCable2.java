@@ -21,12 +21,10 @@ import net.minecraft.world.phys.Vec3;
 import java.util.*;
 
 public class ScreenCable2<T extends ContainerMenuCable> extends ScreenMain<ContainerMenuCable> {
-
     private static final int PREVIEW_X = 20;
     private static final int PREVIEW_Y = 18;
     private static final int PREVIEW_W = 196;
     private static final int PREVIEW_H = 138;
-
 
     private static final int HINT_PANEL_Y = 180;
     private static final int HINT_PANEL_H = 38;
@@ -62,7 +60,6 @@ public class ScreenCable2<T extends ContainerMenuCable> extends ScreenMain<Conta
         this.imageHeight = 222;
 
         this.addWidget(new ImageInterfaceWidget(this, 0, 0, imageWidth, imageHeight));
-
     }
 
     private Component tr(String key, Object... args) {
@@ -70,7 +67,6 @@ public class ScreenCable2<T extends ContainerMenuCable> extends ScreenMain<Conta
     }
 
     public void handleUpgradeTooltip(int mouseX, int mouseY) {
-
     }
 
     @Override
@@ -168,7 +164,8 @@ public class ScreenCable2<T extends ContainerMenuCable> extends ScreenMain<Conta
         int previewAbsY = this.guiTop + PREVIEW_Y;
 
         EnumSet<Direction> displayBlacklist = getDisplayBlacklist();
-        CablePreviewStateFactory.PreparedPreview preparedPreview = CablePreviewStateFactory.prepare(this.container.base.getBlockState(), displayBlacklist);
+        CablePreviewStateFactory.PreparedPreview preparedPreview = CablePreviewStateFactory.prepare(this.container.base
+                .getBlockState(), displayBlacklist);
 
         this.currentNeighborStates.clear();
         this.currentNeighborStates.putAll(collectNeighborStates());
@@ -244,13 +241,14 @@ public class ScreenCable2<T extends ContainerMenuCable> extends ScreenMain<Conta
                 0xA0060910
         );
 
-        fill(guiGraphics, previewAbsX - 2, previewAbsY - 2, previewAbsX + PREVIEW_W + 2, previewAbsY + PREVIEW_H + 2, 0xC0080A10);
-        fill(guiGraphics, previewAbsX - 1, previewAbsY - 1, previewAbsX + PREVIEW_W + 1, previewAbsY + PREVIEW_H + 1, 0xFF2B3245);
+        fill(guiGraphics, previewAbsX - 2, previewAbsY - 2, previewAbsX + PREVIEW_W + 2, previewAbsY + PREVIEW_H
+                + 2, 0xC0080A10);
+        fill(guiGraphics, previewAbsX - 1, previewAbsY - 1, previewAbsX + PREVIEW_W + 1, previewAbsY + PREVIEW_H
+                + 1, 0xFF2B3245);
         fill(guiGraphics, previewAbsX, previewAbsY, previewAbsX + PREVIEW_W, previewAbsY + PREVIEW_H, 0xFF0F1726);
 
         int contentLeft = this.guiLeft + CONTENT_X;
         int contentRight = contentLeft + CONTENT_W;
-
 
         fill(guiGraphics,
                 contentLeft,
@@ -260,7 +258,6 @@ public class ScreenCable2<T extends ContainerMenuCable> extends ScreenMain<Conta
                 0xA0141924
         );
     }
-
 
     private void drawHints(PoseStack guiGraphics) {
         int panelX = this.guiLeft + CONTENT_X;
@@ -293,12 +290,12 @@ public class ScreenCable2<T extends ContainerMenuCable> extends ScreenMain<Conta
     }
 
     private void drawWrappedTextBlock(PoseStack guiGraphics,
-                                      Component text,
-                                      int x,
-                                      int y,
-                                      int maxWidth,
-                                      int color,
-                                      int maxBottom) {
+            Component text,
+            int x,
+            int y,
+            int maxWidth,
+            int color,
+            int maxBottom) {
         List<FormattedCharSequence> lines = this.font.split(text, maxWidth);
         int lineHeight = this.font.lineHeight + 1;
         int currentY = y;
@@ -311,9 +308,7 @@ public class ScreenCable2<T extends ContainerMenuCable> extends ScreenMain<Conta
             drawString(guiGraphics, this.font, line, x, currentY, color);
             currentY += lineHeight;
         }
-
     }
-
 
     private void drawDirectionBadges(PoseStack guiGraphics, EnumSet<Direction> displayBlacklist) {
         int previewAbsX = this.guiLeft + PREVIEW_X;
@@ -334,8 +329,10 @@ public class ScreenCable2<T extends ContainerMenuCable> extends ScreenMain<Conta
 
             int badgeW = 16;
             int badgeH = 12;
-            int x = Mth.clamp(Math.round(projection.x()) - badgeW / 2, previewAbsX + 2, previewAbsX + PREVIEW_W - badgeW - 2);
-            int y = Mth.clamp(Math.round(projection.y()) - badgeH / 2, previewAbsY + 2, previewAbsY + PREVIEW_H - badgeH - 2);
+            int x = Mth.clamp(Math.round(projection.x()) - badgeW / 2, previewAbsX + 2, previewAbsX + PREVIEW_W
+                    - badgeW - 2);
+            int y = Mth.clamp(Math.round(projection.y()) - badgeH / 2, previewAbsY + 2, previewAbsY + PREVIEW_H
+                    - badgeH - 2);
 
             boolean hovered = this.hoveredHit != null && direction == this.hoveredHit.direction();
             boolean disconnected = displayBlacklist.contains(direction);
@@ -445,9 +442,9 @@ public class ScreenCable2<T extends ContainerMenuCable> extends ScreenMain<Conta
 
         boolean intersectsCenter =
                 x < centerSafeRight &&
-                        x + width > centerSafeLeft &&
-                        y < centerSafeBottom &&
-                        y + height > centerSafeTop;
+                x + width > centerSafeLeft &&
+                y < centerSafeBottom &&
+                y + height > centerSafeTop;
 
         if (intersectsCenter) {
             x = Math.round(anchorProjection.x() + nx * (distance + 26.0F) - width / 2.0F);
@@ -509,8 +506,6 @@ public class ScreenCable2<T extends ContainerMenuCable> extends ScreenMain<Conta
 
         Direction direction = this.hoveredHit.direction();
         if (direction != null) {
-
-
             BlockState neighborState = this.currentNeighborStates.get(direction);
             if (neighborState != null && !neighborState.isAir()) {
                 tooltip.add(tr(
@@ -522,7 +517,6 @@ public class ScreenCable2<T extends ContainerMenuCable> extends ScreenMain<Conta
             }
 
             tooltip.add(tr("iu.cable.preview.tooltip.direction", shortDirection(direction)));
-
 
             if (this.pendingExpectedBlacklistState.containsKey(direction)) {
                 tooltip.add(tr("iu.cable.preview.tooltip.waiting_sync"));
@@ -562,7 +556,6 @@ public class ScreenCable2<T extends ContainerMenuCable> extends ScreenMain<Conta
 
         ((BlockEntityItemPipes) this.container.base).facingSide = direction;
         new PacketUpdateServerTile(this.container.base, 100 + direction.ordinal());
-
     }
 
     private EnumSet<Direction> getDisplayBlacklist() {

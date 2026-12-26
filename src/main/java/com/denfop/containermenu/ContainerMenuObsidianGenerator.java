@@ -6,7 +6,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.Slot;
 
 public class ContainerMenuObsidianGenerator extends ContainerMenuFullInv<BlockEntityBaseObsidianGenerator> {
-
     public ContainerMenuObsidianGenerator(Player entityPlayer, BlockEntityBaseObsidianGenerator tileEntity1) {
         super(null, tileEntity1, 166);
         this.player = entityPlayer;
@@ -37,9 +36,8 @@ public class ContainerMenuObsidianGenerator extends ContainerMenuFullInv<BlockEn
         }
 
         for (col = 0; col < 9; ++col) {
-            this.addSlotToContainer(new Slot(entityPlayer.getInventory(), col, xStart + col * 18, -1 + height + -24));
+            this.addSlotToContainer(new Slot(entityPlayer.getInventory(), col, xStart + col * 18, -1 + height
+                    + -24));
         }
     }
-
-
 }

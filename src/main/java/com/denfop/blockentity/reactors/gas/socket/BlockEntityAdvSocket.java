@@ -1,6 +1,5 @@
 package com.denfop.blockentity.reactors.gas.socket;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.blockentity.MultiBlockEntity;
@@ -11,9 +10,9 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityAdvSocket extends BlockEntityMainSocket implements ISocket {
-
     public BlockEntityAdvSocket(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismInt("improved_gas_cooling_reactor_socket_capacity", 20000), BlockGasReactorEntity.adv_gas_socket, pos, state);
+        super(Math.max(200000, ModConfig.mechanismInt("improved_gas_cooling_reactor_socket_capacity", 200000)),
+                BlockGasReactorEntity.adv_gas_socket, pos, state);
     }
 
     @Override
@@ -30,5 +29,4 @@ public class BlockEntityAdvSocket extends BlockEntityMainSocket implements ISock
     public int getBlockLevel() {
         return 1;
     }
-
 }

@@ -5,7 +5,6 @@ import com.denfop.containermenu.slot.SlotInvSlot;
 import net.minecraft.world.entity.player.Player;
 
 public class ContainerMenuAntiUpgrade extends ContainerMenuFullInv<BlockEntityAntiUpgradeBlock> {
-
     public ContainerMenuAntiUpgrade(Player entityPlayer, BlockEntityAntiUpgradeBlock tileEntity1) {
         super(entityPlayer, tileEntity1, 166);
         addSlotToContainer(new SlotInvSlot(tileEntity1.input,
@@ -17,6 +16,4 @@ public class ContainerMenuAntiUpgrade extends ContainerMenuFullInv<BlockEntityAn
             ));
         }
     }
-
-
 }

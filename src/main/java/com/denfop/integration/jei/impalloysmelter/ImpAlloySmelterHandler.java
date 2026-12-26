@@ -1,6 +1,5 @@
 package com.denfop.integration.jei.impalloysmelter;
 
-
 import com.denfop.integration.jei.JeiIngredientHelper;
 import com.denfop.integration.jei.IJeiVariantRecipe;
 import com.denfop.api.Recipes;
@@ -13,7 +12,6 @@ import java.util.List;
 
 public class ImpAlloySmelterHandler implements IJeiVariantRecipe {
     private List<List<ItemStack>> inputVariants = new java.util.ArrayList<>();
-
 
     public static final List<ImpAlloySmelterHandler> recipes = new ArrayList<>();
     public final ItemStack input, input1, input2, input3, output;
@@ -53,7 +51,8 @@ public class ImpAlloySmelterHandler implements IJeiVariantRecipe {
             ItemStack output,
             final short temperature,
             BaseMachineRecipe container) {
-        ImpAlloySmelterHandler recipe = new ImpAlloySmelterHandler(input, input1, input2, input3, output, temperature, container);
+        ImpAlloySmelterHandler recipe = new ImpAlloySmelterHandler(input, input1, input2, input3, output, temperature,
+                container);
         if (recipes.contains(recipe)) {
             return null;
         }
@@ -77,11 +76,11 @@ public class ImpAlloySmelterHandler implements IJeiVariantRecipe {
         for (BaseMachineRecipe container : Recipes.recipes.getRecipeList("impalloysmelter")) {
             addRecipe(container.input.getInputs().get(0).getInputs().get(0),
                     container.input.getInputs().get(1).getInputs().get(0),
-                    container.input.getInputs().get(2).getInputs().get(0), container.input.getInputs().get(3).getInputs().get(0),
-                    container.getOutput().items.get(0), container.getOutput().metadata.getShort("temperature"), container
+                    container.input.getInputs().get(2).getInputs().get(0), container.input.getInputs().get(3).getInputs()
+                    .get(0),
+                    container.getOutput().items.get(0), container.getOutput().metadata.getShort("temperature"),
+                    container
             );
-
-
         }
     }
 
@@ -116,8 +115,6 @@ public class ImpAlloySmelterHandler implements IJeiVariantRecipe {
     public boolean matchesInput(ItemStack is) {
         return true;
     }
-
-
 
     @Override
     public void setInputVariants(final List<List<ItemStack>> inputVariants) {

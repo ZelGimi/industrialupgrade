@@ -8,7 +8,6 @@ import net.minecraft.world.item.ItemStack;
 import static com.denfop.register.InitMultiBlockSystem.WindTurbineMultiBlock;
 
 public class MultiBlockWindTurbine {
-
     public static void init() {
         WindTurbineMultiBlock.add(WindTurbineMultiBlock.getPos(), IController.class,
                 new ItemStack(IUItem.windTurbine.getItem(0)),
@@ -23,28 +22,24 @@ public class MultiBlockWindTurbine {
                 Direction.SOUTH
         );
         for (int i = 0; i < 4; i++) {
-
             WindTurbineMultiBlock.add(WindTurbineMultiBlock.getPos().offset(1, -3 + i, 0), ICasing.class,
                     new ItemStack(IUItem.windTurbine.getItem(3)),
                     Direction.NORTH
             );
         }
         for (int i = 0; i < 4; i++) {
-
             WindTurbineMultiBlock.add(WindTurbineMultiBlock.getPos().offset(-1, -3 + i, 0), ICasing.class,
                     new ItemStack(IUItem.windTurbine.getItem(3)),
                     Direction.NORTH
             );
         }
         for (int i = 0; i < 4; i++) {
-
             WindTurbineMultiBlock.add(WindTurbineMultiBlock.getPos().offset(-1, -3 + i, 2), ICasing.class,
                     new ItemStack(IUItem.windTurbine.getItem(3)),
                     Direction.NORTH
             );
         }
         for (int i = 0; i < 4; i++) {
-
             WindTurbineMultiBlock.add(WindTurbineMultiBlock.getPos().offset(1, -3 + i, 2), ICasing.class,
                     new ItemStack(IUItem.windTurbine.getItem(3)),
                     Direction.NORTH
@@ -52,14 +47,12 @@ public class MultiBlockWindTurbine {
         }
 
         for (int i = 0; i < 3; i++) {
-
             WindTurbineMultiBlock.add(WindTurbineMultiBlock.getPos().offset(1, 1, i), ICasing1.class,
                     new ItemStack(IUItem.windTurbine.getItem(4)),
                     Direction.WEST
             );
         }
         for (int i = 0; i < 3; i++) {
-
             WindTurbineMultiBlock.add(WindTurbineMultiBlock.getPos().offset(-1, 1, i), ICasing1.class,
                     new ItemStack(IUItem.windTurbine.getItem(4)),
                     Direction.EAST
@@ -72,5 +65,4 @@ public class MultiBlockWindTurbine {
             );
         }
     }
-
 }

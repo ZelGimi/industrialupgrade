@@ -36,7 +36,6 @@ import java.util.List;
 import java.util.Locale;
 
 public class MultiBlockCategory extends ScreenMain implements IRecipeCategory<MultiBlockHandler>, IInteractiveJeiCategory<MultiBlockHandler> {
-
     private static final int WIDTH = 176;
     private static final int HEIGHT = 206;
 
@@ -326,8 +325,8 @@ public class MultiBlockCategory extends ScreenMain implements IRecipeCategory<Mu
     ) {
         final Font font = minecraft.font;
 
-        final String titleText = fitText(font, com.denfop.utils.ModUtils.cleanComponentString(recipe.getDisplayName().getString()), WIDTH - 16);
-        final int titleX = Math.max(6, (WIDTH - font.width(titleText)) / 2);
+        final String titleText = fitText(font, recipe.getDisplayName().getString(), WIDTH - 16);
+        final int titleX = Math.max(6,(WIDTH - font.width(titleText)) / 2);
 
         font.draw(poseStack, titleText, titleX, 7, 0xFFFFFF);
     }
@@ -366,7 +365,8 @@ public class MultiBlockCategory extends ScreenMain implements IRecipeCategory<Mu
             final MultiBlockHandler recipe
     ) {
         GuiComponent.fill(poseStack, STATUS_X, STATUS_Y, STATUS_X + STATUS_W, STATUS_Y + STATUS_H, 0xFF3A3A4A);
-        GuiComponent.fill(poseStack, STATUS_X + 1, STATUS_Y + 1, STATUS_X + STATUS_W - 1, STATUS_Y + STATUS_H - 1, 0xFF1A1A24);
+        GuiComponent.fill(poseStack, STATUS_X + 1, STATUS_Y + 1, STATUS_X + STATUS_W - 1, STATUS_Y + STATUS_H
+                - 1, 0xFF1A1A24);
 
         final int layerCount = Math.max(1, recipe.getLayerCount());
         final int currentLayer = MultiBlockJeiRenderer.getVisibleLayerIndex(
@@ -451,7 +451,8 @@ public class MultiBlockCategory extends ScreenMain implements IRecipeCategory<Mu
     ) {
         final Font font = minecraft.font;
 
-        final String blocksText = fitText(font, trf("multiblock.jei.stats.blocks", recipe.getBlockCount()), 78);
+        final String blocksText = fitText(font, trf("multiblock.jei.stats.blocks", recipe.getBlockCount()),
+                78);
         final String typesText = fitText(font, trf("multiblock.jei.stats.types", recipe.getTypeCount()), 78);
 
         font.draw(poseStack, blocksText, 10, STATS_Y, 0xC8C8C8);

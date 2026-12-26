@@ -1,7 +1,11 @@
 package com.denfop.items.energy;
 
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.TooltipFlag;
+import com.denfop.items.RepairMaterial;
 import com.denfop.IUCore;
 import com.denfop.api.blockentity.Wrenchable;
+import com.denfop.blocks.BlockCollisionProxy;
 import com.denfop.sound.EnumSound;
 import com.denfop.utils.ModUtils;
 import net.minecraft.Util;
@@ -30,14 +34,26 @@ import java.util.List;
 public class ItemToolWrench extends Item {
     String nameItem;
 
+    private final boolean repairable;
+
     public ItemToolWrench() {
-        super(new Properties().tab(IUCore.EnergyTab).durability(120).defaultDurability(0).setNoRepair());
+        this(false);
+    }
+
+    public ItemToolWrench(boolean repairable) {
+        super(repairable ? new Properties().tab(IUCore.EnergyTab).durability(120).defaultDurability(0) : new Properties()
+                .tab(IUCore.EnergyTab).durability(120).defaultDurability(0).setNoRepair());
+        this.repairable = repairable;
     }
 
     public static WrenchResult wrenchBlock(Level level, BlockPos pos, Direction side, Player player, boolean remove) {
         BlockState state = level.getBlockState(pos);
         Block block = state.getBlock();
-
+        if (block instanceof BlockCollisionProxy blockCollision) {
+            pos = blockCollision.getMasterPos(level, pos);
+            state = level.getBlockState(pos);
+            block = state.getBlock();
+        }
         if (!block.defaultBlockState().isAir()) {
             if (block instanceof Wrenchable wrenchable) {
                 Direction currentFacing = wrenchable.getFacing(level, pos);
@@ -48,7 +64,8 @@ public class ItemToolWrench extends Item {
                     newFacing = player.isShiftKeyDown() ? side.getOpposite() : side;
                 } else {
                     Direction.Axis axis = side.getAxis();
-                    if ((side.getAxisDirection() == Direction.AxisDirection.POSITIVE && !player.isShiftKeyDown()) ||
+                    if ((side.getAxisDirection() == Direction.AxisDirection.POSITIVE && !player.isShiftKeyDown())
+                            ||
                             (side.getAxisDirection() == Direction.AxisDirection.NEGATIVE && player.isShiftKeyDown())) {
                         newFacing = currentFacing.getClockWise(axis);
                     } else {
@@ -66,7 +83,8 @@ public class ItemToolWrench extends Item {
                     if (!level.isClientSide) {
                         BlockEntity te = level.getBlockEntity(pos);
                         if (player instanceof ServerPlayer serverPlayer) {
-                            experience = ForgeHooks.onBlockBreakEvent(level, serverPlayer.gameMode.getGameModeForPlayer(), serverPlayer, pos);
+                            experience = ForgeHooks.onBlockBreakEvent(level, serverPlayer.gameMode.getGameModeForPlayer(),
+                                    serverPlayer, pos);
                             if (experience < 0) {
                                 return WrenchResult.Nothing;
                             }
@@ -80,7 +98,8 @@ public class ItemToolWrench extends Item {
                         }
 
                         block.destroy(level, pos, state);
-                        List<ItemStack> drops = wrenchable.getWrenchDrops(level, pos, state, te, player, RandomSource.create().nextInt(100));
+                        List<ItemStack> drops = wrenchable.getWrenchDrops(level, pos, state, te, player, RandomSource.create()
+                                .nextInt(100));
                         if (drops != null && !drops.isEmpty()) {
                             for (ItemStack drop : drops) {
                                 ModUtils.dropAsEntity(level, pos, drop);
@@ -100,7 +119,8 @@ public class ItemToolWrench extends Item {
         return WrenchResult.Nothing;
     }
 
-    public @NotNull InteractionResult onItemUseFirst(ItemStack stack, UseOnContext context) {
+    public @NotNull
+    InteractionResult onItemUseFirst(ItemStack stack, UseOnContext context) {
         Player player = context.getPlayer();
         Level level = context.getLevel();
         BlockPos pos = context.getClickedPos();
@@ -125,7 +145,8 @@ public class ItemToolWrench extends Item {
         }
     }
 
-    public @NotNull InteractionResult useOn(UseOnContext context) {
+    public @NotNull
+    InteractionResult useOn(UseOnContext context) {
         Player player = context.getPlayer();
         Level level = context.getLevel();
         BlockPos pos = context.getClickedPos();
@@ -155,9 +176,8 @@ public class ItemToolWrench extends Item {
         return true;
     }
 
-
     public void damage(ItemStack stack, int amount, Player player) {
-        stack.hurtAndBreak(amount, player, (p) -> p.broadcastBreakEvent(EquipmentSlot.MAINHAND));
+        stack.hurtAndBreak(amount, player,(p) -> p.broadcastBreakEvent(EquipmentSlot.MAINHAND));
     }
 
     protected String getOrCreateDescriptionId() {
@@ -185,5 +205,19 @@ public class ItemToolWrench extends Item {
 
         WrenchResult() {
         }
+    }
+
+    @Override
+    public boolean isValidRepairItem(ItemStack stack, ItemStack ingredient) {
+        RepairMaterial material = this.repairable ? RepairMaterial.BRONZE : null;
+        return material != null ? material.matches(ingredient) : false;
+    }
+
+    @Override
+    public void appendHoverText(ItemStack stack, Level context, List<Component> tooltip, TooltipFlag flag) {
+        super.appendHoverText(stack, context, tooltip, flag);
+        RepairMaterial material = this.repairable ? RepairMaterial.BRONZE : null;
+        if (material != null)
+            material.appendTooltip(tooltip);
     }
 }

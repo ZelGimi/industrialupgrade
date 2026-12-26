@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.blockentity.MultiBlockEntity;
@@ -42,8 +41,8 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 import java.util.*;
 
 public class BlockEntitySheepFarm extends BlockEntityInventory implements BlockEntityUpgrade {
-
-    public static final Map<DyeColor, ItemLike> ITEM_BY_DYE = Util.make(Maps.newEnumMap(DyeColor.class), (p_29841_) -> {
+    public static final Map<DyeColor, ItemLike> ITEM_BY_DYE = Util.make(Maps.newEnumMap(DyeColor.class),(p_29841_)
+            -> {
         p_29841_.put(DyeColor.WHITE, Blocks.WHITE_WOOL);
         p_29841_.put(DyeColor.ORANGE, Blocks.ORANGE_WOOL);
         p_29841_.put(DyeColor.MAGENTA, Blocks.MAGENTA_WOOL);
@@ -77,7 +76,6 @@ public class BlockEntitySheepFarm extends BlockEntityInventory implements BlockE
     );
     List<LevelChunk> chunks = new ArrayList<>();
 
-
     public BlockEntitySheepFarm(BlockPos pos, BlockState state) {
         super(BlockBaseMachine3Entity.sheep_farm, pos, state);
         this.slotSeeds = new Inventory(this, Inventory.TypeItemSlot.INPUT, 1) {
@@ -91,8 +89,10 @@ public class BlockEntitySheepFarm extends BlockEntityInventory implements BlockE
         this.upgradeSlot = new InventoryUpgrade(this, 4);
         this.componentUpgrade = this.addComponent(new ComponentUpgradeSlots(this, upgradeSlot));
 
-        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("sheep_farm_soil_pollution_amount", 0.1D)));
-        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("sheep_farm_air_pollution_amount", 0.1D)));
+        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("sheep_farm_soil_pollution_amount",
+                0.1D)));
+        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("sheep_farm_air_pollution_amount",
+                0.1D)));
         visible = this.addComponent(new ComponentVisibleArea(this));
     }
 
@@ -112,8 +112,8 @@ public class BlockEntitySheepFarm extends BlockEntityInventory implements BlockE
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
-
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenSheepFarm((ContainerMenuSheepFarm) menu);
     }
 
@@ -156,11 +156,9 @@ public class BlockEntitySheepFarm extends BlockEntityInventory implements BlockE
 
             shearSheep(sheepList);
 
-
             if (sheepList.size() < MAX_SHEEP) {
                 breedSheep(sheepList);
             }
-
 
             if (sheepList.size() > MAX_SHEEP) {
                 killExcessSheep(sheepList);
@@ -171,7 +169,7 @@ public class BlockEntitySheepFarm extends BlockEntityInventory implements BlockE
     private void killExcessSheep(List<Sheep> sheepList) {
         for (int i = sheepList.size() - 1; i >= MAX_SHEEP; i--) {
             Sheep sheep = sheepList.get(i);
-            sheep.discard(); // Заменяет setDead()
+            sheep.discard();
             this.output.add(new ItemStack(Items.MUTTON, 1));
         }
     }
@@ -188,7 +186,6 @@ public class BlockEntitySheepFarm extends BlockEntityInventory implements BlockE
                         !sheep2.isInLove() &&
                         !this.slotSeeds.isEmpty() &&
                         this.slotSeeds.get(0).getCount() >= 2) {
-
                     sheep1.setInLove(null);
                     sheep2.setInLove(null);
                     this.slotSeeds.get(0).shrink(2);

@@ -1,0 +1,84 @@
+{
+  "credit": "texnounits",
+  "textures": {
+    "1": "industrialupgrade:models/quarry_vein_2",
+    "particle": "industrialupgrade:models/quarry_vein_2",
+    "status": "industrialupgrade:block/machinery_status_white"
+  },
+  "elements": [
+    {
+      "from": [
+        7.65,
+        13.6,
+        5.07
+      ],
+      "to": [
+        8.35,
+        14.3,
+        5.25
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#status",
+          "tintindex": 0
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#status",
+          "tintindex": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#status",
+          "tintindex": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#status",
+          "tintindex": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#status",
+          "tintindex": 0
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#status",
+          "tintindex": 0
+        }
+      }
+    }
+  ]
+}

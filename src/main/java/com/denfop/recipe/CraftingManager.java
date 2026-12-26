@@ -18,7 +18,6 @@ import java.util.Arrays;
 import java.util.List;
 
 public class CraftingManager {
-
     public CraftingManager() {
     }
 
@@ -105,9 +104,8 @@ public class CraftingManager {
         } else if (o instanceof Fluid) {
             return Recipes.inputFactory.getInput((Fluid) o);
         } else if (o instanceof FluidStack) {
-            return Recipes.inputFactory.getInput(((FluidStack) o).getFluid(), ((FluidStack) o).getAmount());
+            return Recipes.inputFactory.getInput(((FluidStack) o).getFluid(),((FluidStack) o).getAmount());
         }
         throw new RuntimeException();
     }
-
 }

@@ -1,0 +1,28 @@
+{
+  "type": "small",
+  "colors": [],
+  "deposit_meta": 17,
+  "enabled": true,
+  "heavy_ore": {
+    "id": "industrialupgrade:mineral/germanite",
+    "meta": 3
+  },
+  "inputs": [
+    {
+      "chance": 60,
+      "id": "industrialupgrade:baseore/germanium",
+      "meta": 15
+    },
+    {
+      "chance": 20,
+      "id": "minecraft:copper_ore",
+      "meta": 0
+    },
+    {
+      "chance": 20,
+      "id": "industrialupgrade:baseore2/gallium",
+      "meta": 4
+    }
+  ],
+  "meta": 3
+}

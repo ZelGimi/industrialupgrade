@@ -39,7 +39,6 @@ import java.util.Collections;
 import java.util.List;
 
 public class RollingCategory extends ScreenMain implements IRecipeCategory<RollingHandler> {
-
     private final IDrawableStatic bg;
     private final ContainerMenuMultiMachine container1;
     private final ScreenWidget progress_bar;
@@ -78,7 +77,6 @@ public class RollingCategory extends ScreenMain implements IRecipeCategory<Rolli
                     this.progress_bar.setX(xX);
                     this.progress_bar.setY(yY + 19);
                 }
-
             }
         }
         this.componentList.add(progress_bar);
@@ -95,7 +93,6 @@ public class RollingCategory extends ScreenMain implements IRecipeCategory<Rolli
         return Localization.translate(ItemStackHelper.fromData(IUItem.machines_base2, 1, 0).getDescriptionId());
     }
 
-
     @Nonnull
     @Override
     public IDrawable getBackground() {
@@ -103,7 +100,8 @@ public class RollingCategory extends ScreenMain implements IRecipeCategory<Rolli
     }
 
     @Override
-    public void draw(RollingHandler recipe, IRecipeSlotsView recipeSlotsView, PoseStack stack, double mouseX, double mouseY) {
+    public void draw(RollingHandler recipe, IRecipeSlotsView recipeSlotsView, PoseStack stack, double mouseX,
+            double mouseY) {
         progress++;
         if (this.energy < 100) {
             energy++;
@@ -124,8 +122,8 @@ public class RollingCategory extends ScreenMain implements IRecipeCategory<Rolli
         final List<ItemStack> inputs = Collections.singletonList(recipe.getInput());
         int i = 0;
         for (; i < inputs.size(); i++) {
-            builder.addSlot(RecipeIngredientRole.INPUT, slots1.get(i).getJeiX(), slots1.get(i).getJeiY()).addItemStacks(JeiIngredientHelper.getInputVariants(recipe, i, inputs.get(i)));
-
+            builder.addSlot(RecipeIngredientRole.INPUT, slots1.get(i).getJeiX(), slots1.get(i).getJeiY()).addItemStacks(JeiIngredientHelper
+                    .getInputVariants(recipe, i, inputs.get(i)));
         }
         final SlotInvSlot outputSlot = container1.findClassSlot(InventoryOutput.class);
 
@@ -135,6 +133,4 @@ public class RollingCategory extends ScreenMain implements IRecipeCategory<Rolli
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/GUIMachine2.png".toLowerCase());
     }
-
-
 }

@@ -22,7 +22,6 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
-
 public class ScreenGasWellController<T extends ContainerMenuGasWellController> extends ScreenMain<ContainerMenuGasWellController> {
     boolean hoverController = false;
 
@@ -41,11 +40,13 @@ public class ScreenGasWellController<T extends ContainerMenuGasWellController> e
                 61,
                 guiContainer.base.tank.getTank()
         ) {
-
             protected List<String> getToolTip() {
                 List<String> ret = new ArrayList<>();
                 FluidStack fs = guiContainer.base.tank.getTank().getFluid();
-                if (Keyboard.isKeyDown(Keyboard.KEY_LSHIFT)) {
+                boolean canViewFluids = this.tank instanceof Fluids.InternalFluidTank availableTank
+                        && !availableTank.getFluidList().isEmpty();
+                boolean showFluids = canViewFluids && Keyboard.isKeyDown(Keyboard.KEY_LSHIFT);
+                if (showFluids) {
                     if (this.tank instanceof Fluids.InternalFluidTank) {
                         Fluids.InternalFluidTank tank1 = (Fluids.InternalFluidTank) this.tank;
                         ret.add(Localization.translate("iu.tank.fluids"));
@@ -54,7 +55,8 @@ public class ScreenGasWellController<T extends ContainerMenuGasWellController> e
                 } else if (!fs.isEmpty() && fs.getAmount() > 0) {
                     Fluid fluid = fs.getFluid();
                     if (fluid != null) {
-                        ret.add(fluid.getFluidType().getDescription().getString() + ": " + fs.getAmount() + " " + Localization.translate("iu.generic.text.mb"));
+                        ret.add(fluid.getFluidType().getDescription().getString() + ": " + fs.getAmount() + " "
+                                + Localization.translate("iu.generic.text.mb"));
                     } else {
                         ret.add(Localization.translate("iu.tooltip.fluid.invalid"));
                     }
@@ -62,12 +64,14 @@ public class ScreenGasWellController<T extends ContainerMenuGasWellController> e
                     ret.add(Localization.translate("iu.generic.text.empty"));
                 }
 
+                if (canViewFluids && !showFluids) {
+                    ret.add(Localization.translate("iu.tank.fluids.shift"));
+                }
                 return ret;
             }
 
             @Override
             public void drawBackground(PoseStack poseStack, final int mouseX, final int mouseY) {
-
                 FluidStack fs = guiContainer.base.tank.getTank().getFluid();
                 if (!fs.isEmpty() && fs.getAmount() > 0) {
                     int fluidX = this.x;
@@ -91,7 +95,7 @@ public class ScreenGasWellController<T extends ContainerMenuGasWellController> e
                     bindBlockTexture();
                     this.gui.drawSprite(poseStack, mouseX +
                                     fluidX,
-                            mouseY + (double) (fluidY + fluidHeight) - renderHeight,
+                            mouseY + (double)(fluidY + fluidHeight) - renderHeight,
                             fluidWidth,
                             renderHeight,
                             sprite,
@@ -102,15 +106,12 @@ public class ScreenGasWellController<T extends ContainerMenuGasWellController> e
                     );
                     RenderSystem.setShaderColor(1, 1, 1, 1);
                     this.gui.bindTexture();
-                    this.gui.drawTexturedModalRect(poseStack, this.gui.guiLeft + 97, this.gui.guiTop + 14, 191, 5, 7, 46);
-
+                    this.gui.drawTexturedModalRect(poseStack, this.gui.guiLeft + 97, this.gui.guiTop + 14,
+                            191, 5, 7, 46);
                 }
-
-
             }
         });
     }
-
 
     private void handleUpgradeTooltip(int mouseX, int mouseY) {
         if (mouseX >= 0 && mouseX <= 12 && mouseY >= 0 && mouseY <= 12) {
@@ -135,7 +136,6 @@ public class ScreenGasWellController<T extends ContainerMenuGasWellController> e
     protected void mouseClicked(int i, int j, int k) {
         super.mouseClicked(i, j, k);
         if (hoverController) {
-
             new PacketUpdateServerTile(container.base, 0);
         }
     }
@@ -157,7 +157,6 @@ public class ScreenGasWellController<T extends ContainerMenuGasWellController> e
                 text = Localization.translate(FluidName.fluidiodine.getInstance().get().getFluidType().getDescriptionId());
             }
 
-
             if (container.base.vein.getType() == TypeGas.BROMIDE) {
                 text = Localization.translate(FluidName.fluidbromine.getInstance().get().getFluidType().getDescriptionId());
             }
@@ -170,33 +169,29 @@ public class ScreenGasWellController<T extends ContainerMenuGasWellController> e
             }
 
             new AdvancedTooltipWidget(this, 34, 36, 48, 50)
-                    .withTooltip((text + " " + container.base.vein.getCol() + "/" + container.base.vein.getMaxCol() + "mb"))
+                    .withTooltip((text + " " + container.base.vein.getCol() + "/" + container.base.vein.getMaxCol()
+                    + "mb"))
                     .drawForeground(poseStack,
                             par1,
                             par2
                     );
-
-
         }
-
     }
 
     @Override
     protected void drawBackground(PoseStack poseStack) {
-
     }
 
     @Override
-    protected void drawGuiContainerBackgroundLayer(PoseStack poseStack, final float partialTicks, final int mouseX, final int mouseY) {
+    protected void drawGuiContainerBackgroundLayer(PoseStack poseStack, final float partialTicks, final int mouseX,
+            final int mouseY) {
         super.drawGuiContainerBackgroundLayer(poseStack, partialTicks, mouseX, mouseY);
         componentList.forEach(guiComponent -> guiComponent.drawBackground(poseStack, guiLeft(), guiTop()));
         bindTexture();
         if ((this.container.base).work) {
             this.drawTexturedModalRect(poseStack, this.guiLeft + 122, this.guiTop + 32, 235, 64, 21, 21);
-
         }
         if (container.base.vein != null && container.base.vein.isFind() && container.base.vein.getType() != TypeGas.NONE) {
-
             FluidStack fs;
             int x1 = 0;
             int y1 = 0;
@@ -227,15 +222,14 @@ public class ScreenGasWellController<T extends ContainerMenuGasWellController> e
     }
 
     @Override
-    protected void drawBackgroundAndTitle(PoseStack poseStack, final float partialTicks, final int mouseX, final int mouseY) {
+    protected void drawBackgroundAndTitle(PoseStack poseStack, final float partialTicks, final int mouseX,
+            final int mouseY) {
         super.drawBackgroundAndTitle(poseStack, partialTicks, mouseX, mouseY);
         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
-
     }
 
     @Override
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guigaswell_controller.png");
     }
-
 }

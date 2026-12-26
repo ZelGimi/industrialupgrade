@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.Recipes;
@@ -34,10 +33,9 @@ import net.minecraftforge.fluids.FluidStack;
 import java.util.EnumSet;
 import java.util.Set;
 
-public class BlockEntityGeneticTransposer extends BlockEntityElectricLiquidTankInventory implements IHasRecipe, IUpdateTick,
+public class BlockEntityGeneticTransposer extends BlockEntityElectricLiquidTankInventory implements IHasRecipe,
+        IUpdateTick,
         BlockEntityUpgrade {
-
-
     public final InventoryFluidByList fluidSlot;
     public final InventoryOutput outputSlot1;
     public final InventoryUpgrade upgradeSlot;
@@ -52,7 +50,9 @@ public class BlockEntityGeneticTransposer extends BlockEntityElectricLiquidTankI
     public MachineRecipe output;
 
     public BlockEntityGeneticTransposer(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismDouble("genetic_transposer_energy_storage", 300.0D), 1, ModConfig.mechanismInt("genetic_transposer_tank_capacity", 12), Fluids.fluidPredicate(FluidName.fluidbeegenetic.getInstance().get(), FluidName.fluidcropgenetic.getInstance().get()), BlockBaseMachine3Entity.genetic_transposer, pos, state);
+        super(ModConfig.mechanismDouble("genetic_transposer_energy_storage", 300.0D), 1, ModConfig.mechanismInt("genetic_transposer_tank_capacity",
+                12), Fluids.fluidPredicate(FluidName.fluidbeegenetic.getInstance().get(), FluidName.fluidcropgenetic.getInstance()
+                .get()), BlockBaseMachine3Entity.genetic_transposer, pos, state);
         this.outputSlot1 = new InventoryOutput(this, 1);
         this.fluidSlot = new InventoryFluidByList(
                 this,
@@ -77,16 +77,16 @@ public class BlockEntityGeneticTransposer extends BlockEntityElectricLiquidTankI
         this.componentProcess.setInvSlotRecipes(inputSlotA);
         this.inputSlotA.setInvSlotConsumableLiquidByList(this.fluidSlot);
         fluidTank.setTypeItemSlot(Inventory.TypeItemSlot.INPUT);
-        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("genetic_transposer_soil_pollution_amount", 0.1D)));
-        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("genetic_transposer_air_pollution_amount", 0.25D)));
+        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("genetic_transposer_soil_pollution_amount",
+                0.1D)));
+        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("genetic_transposer_air_pollution_amount",
+                0.25D)));
         Recipes.recipes.addInitRecipes(this);
     }
 
     public ContainerMenuGeneticTransposer getGuiContainer(Player entityPlayer) {
         return new ContainerMenuGeneticTransposer(entityPlayer, this);
-
     }
-
 
     @Override
     public void onLoaded() {
@@ -102,7 +102,6 @@ public class BlockEntityGeneticTransposer extends BlockEntityElectricLiquidTankI
 
     @Override
     public void onUpdate() {
-
     }
 
     @Override
@@ -226,7 +225,6 @@ public class BlockEntityGeneticTransposer extends BlockEntityElectricLiquidTankI
                 new RecipeOutput(null, new ItemStack(IUItem.genome_bee.getStack(3)))
         ));
 
-
         Recipes.recipes.addRecipe("genetic_transposer", new BaseMachineRecipe(
                 new Input(
                         new FluidStack(FluidName.fluidbeegenetic.getInstance().get(), 500),
@@ -318,7 +316,7 @@ public class BlockEntityGeneticTransposer extends BlockEntityElectricLiquidTankI
                 ),
                 new RecipeOutput(null, new ItemStack(IUItem.genome_bee.getStack(15)))
         ));
-        //
+
         Recipes.recipes.addRecipe("genetic_transposer", new BaseMachineRecipe(
                 new Input(
                         new FluidStack(FluidName.fluidcropgenetic.getInstance().get(), 500),
@@ -513,22 +511,18 @@ public class BlockEntityGeneticTransposer extends BlockEntityElectricLiquidTankI
         );
     }
 
-
     public int gaugeLiquidScaled(int i) {
         return this.getFluidTank().getFluidAmount() <= 0
                 ? 0
                 : this.getFluidTank().getFluidAmount() * i / this.getFluidTank().getCapacity();
     }
 
-
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
-
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenGeneticTransposer((ContainerMenuGeneticTransposer) menu);
-
     }
-
 
     public Set<EnumBlockEntityUpgrade> getUpgradableProperties() {
         return EnumSet.of(
@@ -540,5 +534,4 @@ public class BlockEntityGeneticTransposer extends BlockEntityElectricLiquidTankI
                 EnumBlockEntityUpgrade.FluidExtract
         );
     }
-
 }

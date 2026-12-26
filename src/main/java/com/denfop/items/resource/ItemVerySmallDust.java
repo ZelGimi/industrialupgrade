@@ -31,7 +31,6 @@ public class ItemVerySmallDust<T extends Enum<T> & ISubEnum> extends ItemMain<T>
             case 13:
                 name = "electrum";
                 break;
-
         }
         return new String[]{"forge:verysmalldust/" + name, "forge:verysmalldust"};
     }
@@ -87,5 +86,4 @@ public class ItemVerySmallDust<T extends Enum<T> & ISubEnum> extends ItemMain<T>
             return this.ID;
         }
     }
-
 }

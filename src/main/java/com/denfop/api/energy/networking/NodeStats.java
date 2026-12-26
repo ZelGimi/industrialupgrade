@@ -1,7 +1,6 @@
 package com.denfop.api.energy.networking;
 
 public class NodeStats {
-
     protected double energyIn;
     protected double energyOut;
 
@@ -17,5 +16,4 @@ public class NodeStats {
     public double getEnergyOut() {
         return this.energyOut;
     }
-
 }

@@ -13,8 +13,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.phys.BlockHitResult;
 
 public class TileEntityRenderFluidHeater implements BlockEntityRenderer<BlockEntityPrimalFluidHeater> {
-
-
     private final BlockEntityRendererProvider.Context contex;
 
     public TileEntityRenderFluidHeater(BlockEntityRendererProvider.Context p_173636_) {
@@ -23,24 +21,23 @@ public class TileEntityRenderFluidHeater implements BlockEntityRenderer<BlockEnt
 
     @Override
     public void render(BlockEntityPrimalFluidHeater tile, float partialTicks, PoseStack poseStack,
-                       MultiBufferSource bufferSource, int packedLight, int combinedOverlay) {
+            MultiBufferSource bufferSource, int packedLight, int combinedOverlay) {
         if (Minecraft.getInstance().hitResult instanceof BlockHitResult hitResult
                 && tile.getBlockPos().equals(hitResult.getBlockPos())) {
-
             poseStack.pushPose();
             poseStack.translate(0.5, 1.75, 0.5);
 
             Component text = (tile.fluidTank1.isEmpty()) ?
-                    Component.literal(Localization.translate("iu.tooltip.fluid_tank") + "0/" + tile.fluidTank1.getCapacity()) :
-                    Component.literal(com.denfop.utils.ModUtils.cleanComponentString(tile.fluidTank1.getFluid().getDisplayName().getString()) + ": " +
+                    Component.translatable("iu.render.tank.empty", 1) :
+                    Component.literal(tile.fluidTank1.getFluid().getDisplayName().getString() + ": " +
                             tile.fluidTank1.getFluidAmount() + "/" + tile.fluidTank1.getCapacity());
 
             Component text1 = (tile.fluidTank2.isEmpty()) ?
-                    Component.literal(Localization.translate("iu.tooltip.fluid_tank") + "0/" + tile.fluidTank2.getCapacity()) :
-                    Component.literal(com.denfop.utils.ModUtils.cleanComponentString(tile.fluidTank2.getFluid().getDisplayName().getString()) + ": " +
+                    Component.translatable("iu.render.tank.empty", 2) :
+                    Component.literal(tile.fluidTank2.getFluid().getDisplayName().getString() + ": " +
                             tile.fluidTank2.getFluidAmount() + "/" + tile.fluidTank2.getCapacity());
 
-            Component text2 = Component.literal(String.format("%d", (int) (tile.getProgress() * 100)) + "%");
+            Component text2 = Component.literal(String.format("%d",(int)(tile.getProgress() * 100)) + "%");
 
             renderFloatingText(text, poseStack, bufferSource, packedLight);
             poseStack.translate(0, -0.25, 0);
@@ -57,12 +54,12 @@ public class TileEntityRenderFluidHeater implements BlockEntityRenderer<BlockEnt
         poseStack.scale(-0.025F, -0.025F, 0.025F);
         Matrix4f matrix4f = poseStack.last().pose();
         float f1 = Minecraft.getInstance().options.getBackgroundOpacity(0.25F);
-        int j = (int) (f1 * 255.0F) << 24;
+        int j = (int)(f1 * 255.0F) << 24;
         Font font = contex.getFont();
-        float f2 = (float) (-font.width(text) / 2);
-        font.drawInBatch(text, f2, (float) 0, 553648127, false, matrix4f, buffer, false, j, packedLight);
+        float f2 = (float)(-font.width(text) / 2);
+        font.drawInBatch(text, f2,(float) 0, 553648127, false, matrix4f, buffer, false, j, packedLight);
         if (true) {
-            font.drawInBatch(text, f2, (float) 0, -1, false, matrix4f, buffer, false, 0, packedLight);
+            font.drawInBatch(text, f2,(float) 0, -1, false, matrix4f, buffer, false, 0, packedLight);
         }
         poseStack.popPose();
     }

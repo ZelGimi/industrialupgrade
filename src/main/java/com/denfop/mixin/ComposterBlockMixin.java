@@ -1,6 +1,5 @@
 package com.denfop.mixin;
 
-
 import com.denfop.IUItem;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -24,12 +23,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(ComposterBlock.class)
 public abstract class ComposterBlockMixin {
-
     private static boolean shouldProducePeat(Level level, BlockPos pos) {
         boolean swampBiome =
                 level.getBiome(pos).is(Biomes.SWAMP) ||
                         level.getBiome(pos).is(Biomes.MANGROVE_SWAMP);
-
 
         boolean nearWater = isNearWater(level, pos);
 
@@ -37,8 +34,6 @@ public abstract class ComposterBlockMixin {
     }
 
     private static boolean isNearWater(Level level, BlockPos pos) {
-
-
         for (Direction direction : Direction.Plane.HORIZONTAL) {
             if (level.getFluidState(pos.relative(direction)).is(FluidTags.WATER)) {
                 return true;
@@ -62,22 +57,18 @@ public abstract class ComposterBlockMixin {
             BlockHitResult hit,
             CallbackInfoReturnable<InteractionResult> cir
     ) {
-
         if (state.getValue(ComposterBlock.LEVEL) != 8) {
             return;
         }
-
 
         if (!shouldProducePeat(level, pos)) {
             return;
         }
 
-
         if (level.isClientSide) {
             cir.setReturnValue(InteractionResult.sidedSuccess(true));
             return;
         }
-
 
         ItemStack result = new ItemStack(IUItem.blockResource.getItem(10));
 

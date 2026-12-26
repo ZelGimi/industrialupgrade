@@ -1,6 +1,5 @@
 package com.denfop.integration.jei.quantumminer;
 
-
 import com.denfop.IUItem;
 import net.minecraft.world.item.ItemStack;
 
@@ -8,12 +7,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class QuantumMinerHandler {
-
     private static final List<QuantumMinerHandler> recipes = new ArrayList<>();
     private static int[] metas = new int[]{637, 638, 639, 640, 643, 644, 648, 649};
     final ItemStack input1;
     private final double input;
-
 
     public QuantumMinerHandler(
             double input, ItemStack input1
@@ -54,8 +51,6 @@ public class QuantumMinerHandler {
         for (int meta : metas) {
             addRecipe(62500, new ItemStack(IUItem.crafting_elements.getStack(meta), 1));
         }
-
-
     }
 
     public ItemStack getInput1() {
@@ -65,6 +60,4 @@ public class QuantumMinerHandler {
     public double getEnergy() {
         return input;
     }
-
-
 }

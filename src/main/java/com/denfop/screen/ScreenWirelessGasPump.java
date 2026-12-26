@@ -17,14 +17,13 @@ import java.util.Iterator;
 import java.util.List;
 
 public class ScreenWirelessGasPump<T extends ContainerMenuWirelessGasPump> extends ScreenMain<ContainerMenuWirelessGasPump> {
-
     private final ItemStack stack;
 
     public ScreenWirelessGasPump(ContainerMenuWirelessGasPump guiContainer) {
         super(guiContainer);
         this.stack = new ItemStack(IUItem.gasBlock.getItem());
-        this.addComponent(TankWidget.createNormal(this, this.imageWidth / 2 - 10, 20, (guiContainer.base).fluidTank));
-        this.addComponent(new ScreenWidget(this, 10, (this.imageWidth - 80) / 2,
+        this.addComponent(TankWidget.createNormal(this, this.imageWidth / 2 - 10, 20,(guiContainer.base).fluidTank));
+        this.addComponent(new ScreenWidget(this, 10,(this.imageWidth - 80) / 2,
                 EnumTypeComponent.ENERGY_WEIGHT,
                 new WidgetDefault<>((this.container.base).energy)
         ));
@@ -76,12 +75,13 @@ public class ScreenWirelessGasPump<T extends ContainerMenuWirelessGasPump> exten
     }
 
     @Override
-    protected void drawGuiContainerBackgroundLayer(PoseStack poseStack, final float partialTicks, final int mouseX, final int mouseY) {
+    protected void drawGuiContainerBackgroundLayer(PoseStack poseStack, final float partialTicks, final int mouseX,
+            final int mouseY) {
         super.drawGuiContainerBackgroundLayer(poseStack, partialTicks, mouseX, mouseY);
         this.bindTexture();
         for (int i = 0, j = 0; i < 4; i++) {
             if (!this.container.base.invslot.get(i).isEmpty()) {
-                new ItemStackWidget(this, 130, 8 + i * 18, () -> stack).drawBackground(poseStack, guiLeft, guiTop);
+                new ItemStackWidget(this, 130, 8 + i * 18,() -> stack).drawBackground(poseStack, guiLeft, guiTop);
             }
         }
         bindTexture(new ResourceLocation(Constants.MOD_ID, "textures/gui/infobutton.png"));
@@ -91,5 +91,4 @@ public class ScreenWirelessGasPump<T extends ContainerMenuWirelessGasPump> exten
     public ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine.png");
     }
-
 }

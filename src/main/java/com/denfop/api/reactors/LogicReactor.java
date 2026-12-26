@@ -9,7 +9,6 @@ import java.util.List;
 import java.util.Random;
 
 public class LogicReactor {
-
     public static Random rand = WorldBaseGen.random;
     static LogicComponent NULL = new LogicComponent(new IReactorItem() {
         @Override
@@ -37,7 +36,6 @@ public class LogicReactor {
             return 0;
         }
 
-
         @Override
         public int getHeat(final IAdvReactor reactor) {
             return 0;
@@ -50,7 +48,6 @@ public class LogicReactor {
 
         @Override
         public void damageItem(ItemStack stack, int damage) {
-
         }
 
         @Override
@@ -107,9 +104,7 @@ public class LogicReactor {
         this.rad_generation = rad_generation;
     }
 
-
     public void calculateComponent() {
-
         for (int j = 0; j < y; j++) {
             for (int i = 0; i < x; i++) {
                 ItemStack stack = this.reactor.getItemAt(i, j);
@@ -127,7 +122,6 @@ public class LogicReactor {
                 this.y,
                 this.reactor
         ));
-
 
         this.listComponent.removeIf(logicComponent -> logicComponent
                 .getItem()
@@ -160,7 +154,7 @@ public class LogicReactor {
                 if (component == null || component.getItem() == null) {
                     continue;
                 }
-                generation += (int) (component
+                generation += (int)(component
                         .getItem()
                         .getEnergyProduction(this.reactor) * reactor.getMulOutput(component.getX(),
                         component.getY(), component.getStack()
@@ -225,7 +219,7 @@ public class LogicReactor {
                                     lg.getY(),
                                     lg.getStack()
                             );
-                            lg.damage = (short) ((lg.heat / lg.getItem().getDamageCFromHeat(
+                            lg.damage = (short)((lg.heat / lg.getItem().getDamageCFromHeat(
                                     (int) lg.heat,
                                     this.reactor
                             )) * reactor.getMulDamage(lg.getX(), lg.getY(), lg.getStack()) - lg
@@ -234,7 +228,6 @@ public class LogicReactor {
 
                             if (lg.getItem().getType() == EnumTypeComponent.COOLANT_ROD) {
                                 lg.damage *= 10;
-
                             }
                             if (component.getItem().getType() == EnumTypeComponent.ROD) {
                                 if (lg.getItem().getType() == EnumTypeComponent.PLATE) {
@@ -249,8 +242,6 @@ public class LogicReactor {
                         if (!logicComponents2.contains(lg)) {
                             logicComponents2.add(lg);
                         }
-
-
                     }
                 }
                 if (!added) {
@@ -271,6 +262,10 @@ public class LogicReactor {
         }
     }
 
+    protected double getEffectiveGeneration() {
+        return this.generation * this.reactor.getTypeRector().getGenerationMultiplier(this.reactor.getLevelReactor());
+    }
+
     public void onTick() {
         List<LogicComponent> logicComponentList = new ArrayList<>();
         for (LogicComponent component : this.listComponent) {
@@ -287,12 +282,11 @@ public class LogicReactor {
             this.reactor.setHeat(this.reactor.getHeat() * 0.5);
         }
         if (!this.rodsList.isEmpty()) {
-            this.reactor.setOutput(this.generation);
+            this.reactor.setOutput(this.getEffectiveGeneration());
         } else {
             this.reactor.setOutput(0);
         }
         this.reactor.setRad(this.rad_generation * 20);
-
     }
 
     public List<LogicComponent> getListComponent() {
@@ -306,5 +300,4 @@ public class LogicReactor {
     public double getMaxHeat() {
         return maxHeat;
     }
-
 }

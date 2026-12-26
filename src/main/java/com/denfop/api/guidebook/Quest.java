@@ -18,7 +18,6 @@ import java.util.List;
 import java.util.concurrent.atomic.AtomicReference;
 
 public class Quest {
-
     private final boolean itemInform;
     public Shape prevShape;
     public ItemStack icon;
@@ -39,7 +38,8 @@ public class Quest {
 
     private Quest(
             int x, int y, String unLocalizedName, String unLocalizedDescription, Shape shape, TypeQuest typeQuest,
-            TypeObject typeObject, List<ItemStack> itemStacks, List<FluidStack> fluidStacks, GuideTab guideTab, String prev,
+            TypeObject typeObject, List<ItemStack> itemStacks, List<FluidStack> fluidStacks, GuideTab guideTab,
+            String prev,
             final ItemStack icon,
             final boolean localizationItem,
             final boolean itemInform,
@@ -83,7 +83,6 @@ public class Quest {
                 this.localizedName = fluidStacks.get(0).getTranslationKey();
             }
         }
-
     }
 
     public String getLocalizedName() {
@@ -100,17 +99,15 @@ public class Quest {
     @OnlyIn(Dist.CLIENT)
     private String getLocalization(ItemStack icon) {
         List<Component> information = new ArrayList<>();
-        icon.getItem().appendHoverText(icon, Minecraft.getInstance().level, information, () -> false);
+        icon.getItem().appendHoverText(icon, Minecraft.getInstance().level, information,() -> false);
         AtomicReference<String> result = new AtomicReference<>("");
         information.forEach(informations -> {
-            result.set(result.get() + informations.getString().replace("[", "").replace("]", "") + " ");
+            result.set(result.get() + informations.getString() + " ");
         });
         return result.get();
-
     }
 
     public final static class Builder {
-
         List<ItemStack> itemStacks = new ArrayList<>();
         List<FluidStack> fluidStacks = new ArrayList<>();
         private String unLocalizedName = "";
@@ -255,7 +252,5 @@ public class Quest {
                     icon, localizationItem, itemInform, noDescription
             );
         }
-
     }
-
 }

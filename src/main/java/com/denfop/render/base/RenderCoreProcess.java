@@ -1,6 +1,5 @@
 package com.denfop.render.base;
 
-
 import com.denfop.Constants;
 import com.denfop.blockentity.base.BlockEntityBase;
 import com.denfop.blockentity.base.IIsMolecular;
@@ -75,7 +74,7 @@ public class RenderCoreProcess<T extends BlockEntityBase & IIsMolecular> impleme
 
     @Override
     public void render(T te, float partialTicks, PoseStack poseStack,
-                       MultiBufferSource bufferSource, int packedLight, int combinedOverlay) {
+            MultiBufferSource bufferSource, int packedLight, int combinedOverlay) {
         if (te.getActive()) {
             renderCore(te, poseStack, bufferSource, packedLight, combinedOverlay);
             renderItem(te, poseStack, bufferSource, packedLight, combinedOverlay);
@@ -93,7 +92,6 @@ public class RenderCoreProcess<T extends BlockEntityBase & IIsMolecular> impleme
             boolean isGui3d = bakedModel.isGui3d();
 
             poseStack.pushPose();
-
 
             int count = transformModelCount(te, poseStack, buffer, Minecraft.getInstance().getPartialTick());
 
@@ -116,7 +114,8 @@ public class RenderCoreProcess<T extends BlockEntityBase & IIsMolecular> impleme
                 }
 
                 BakedModel transformedModel = te.getTransformedModel();
-                contex.getItemRenderer().render(itemStack, ItemTransforms.TransformType.FIXED, false, poseStack, buffer, light, overlay, transformedModel);
+                contex.getItemRenderer().render(itemStack, ItemTransforms.TransformType.FIXED, false, poseStack,
+                        buffer, light, overlay, transformedModel);
                 poseStack.popPose();
             }
 
@@ -137,25 +136,16 @@ public class RenderCoreProcess<T extends BlockEntityBase & IIsMolecular> impleme
         int modelCount = 1;
         float offsetY = 1.0F;
 
-
         poseStack.translate(0.5, 0.25F * offsetY + 0.25, 0.5);
-        /* if (!(itemIn instanceof TileCrystallize)) {
-            poseStack.translate( 0.5, 0.25F * offsetY + 0.2, 0.5);
-        } else {
-            poseStack.translate( 0.5,  0.25F * offsetY + 0.37, 0.5);
-        }*/
 
         poseStack.scale(0.4F, 0.4F, 0.4F);
 
         rotation = (prevRotation + (rotation - prevRotation) * (partialTicks)) % 360;
-         /* if (itemIn instanceof TileCrystallize) {
-            rotation = (prevRotation + (rotation - prevRotation) * partialTicks) % 360;
-        }*/
+
         prevRotation = rotation;
         rotation += 0.15F;
 
         poseStack.mulPose(Vector3f.YP.rotationDegrees(rotation));
-
 
         return modelCount;
     }
@@ -177,9 +167,7 @@ public class RenderCoreProcess<T extends BlockEntityBase & IIsMolecular> impleme
         }
         Camera camera = contex.getEntityRenderer().camera;
 
-
         Quaternion rotation = camera.rotation();
-
 
         float scaleCore = 0.35F;
         Matrix4f matrix = poseStack.last().pose();
@@ -189,7 +177,6 @@ public class RenderCoreProcess<T extends BlockEntityBase & IIsMolecular> impleme
         Color color = new Color(12648447);
         poseStack.pushPose();
         poseStack.scale(scaleCore, scaleCore, scaleCore);
-
 
         RenderSystem.enableBlend();
         RenderSystem.blendFunc(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE);
@@ -218,36 +205,36 @@ public class RenderCoreProcess<T extends BlockEntityBase & IIsMolecular> impleme
         float f5 = (float) upVec.z;
         buffer
                 .vertex(matrix,
-                        (float) (posX + rightVec.x * -scaleCore + upVec.x * -scaleCore),
-                        (float) (posY + rightVec.y * -scaleCore + upVec.y * -scaleCore),
-                        (float) (posZ + rightVec.z * -scaleCore + upVec.z * -scaleCore))
+                        (float)(posX + rightVec.x * -scaleCore + upVec.x * -scaleCore),
+                        (float)(posY + rightVec.y * -scaleCore + upVec.y * -scaleCore),
+                        (float)(posZ + rightVec.z * -scaleCore + upVec.z * -scaleCore))
                 .uv(x1, x3)
                 .color(color.getRed(), color.getGreen(), color.getBlue(), color.getAlpha())
                 .endVertex();
 
         buffer
                 .vertex(matrix,
-                        (float) (posX + rightVec.x * -scaleCore + upVec.x * scaleCore),
-                        (float) (posY + rightVec.y * -scaleCore + upVec.y * scaleCore),
-                        (float) (posZ + rightVec.z * -scaleCore + upVec.z * scaleCore))
+                        (float)(posX + rightVec.x * -scaleCore + upVec.x * scaleCore),
+                        (float)(posY + rightVec.y * -scaleCore + upVec.y * scaleCore),
+                        (float)(posZ + rightVec.z * -scaleCore + upVec.z * scaleCore))
                 .uv(x1, x2)
                 .color(color.getRed(), color.getGreen(), color.getBlue(), color.getAlpha())
                 .endVertex();
 
         buffer
                 .vertex(matrix,
-                        (float) (posX + rightVec.x * scaleCore + upVec.x * scaleCore),
-                        (float) (posY + rightVec.y * scaleCore + upVec.y * scaleCore),
-                        (float) (posZ + rightVec.z * scaleCore + upVec.z * scaleCore))
+                        (float)(posX + rightVec.x * scaleCore + upVec.x * scaleCore),
+                        (float)(posY + rightVec.y * scaleCore + upVec.y * scaleCore),
+                        (float)(posZ + rightVec.z * scaleCore + upVec.z * scaleCore))
                 .uv(x0, x2)
                 .color(color.getRed(), color.getGreen(), color.getBlue(), color.getAlpha())
                 .endVertex();
 
         buffer
                 .vertex(matrix,
-                        (float) (posX + rightVec.x * scaleCore + upVec.x * -scaleCore),
-                        (float) (posY + rightVec.y * scaleCore + upVec.y * -scaleCore),
-                        (float) (posZ + rightVec.z * scaleCore + upVec.z * -scaleCore))
+                        (float)(posX + rightVec.x * scaleCore + upVec.x * -scaleCore),
+                        (float)(posY + rightVec.y * scaleCore + upVec.y * -scaleCore),
+                        (float)(posZ + rightVec.z * scaleCore + upVec.z * -scaleCore))
                 .uv(x0, x3)
                 .color(color.getRed(), color.getGreen(), color.getBlue(), color.getAlpha())
                 .endVertex();
@@ -257,11 +244,9 @@ public class RenderCoreProcess<T extends BlockEntityBase & IIsMolecular> impleme
         RenderSystem.disableBlend();
         poseStack.popPose();
 
-
         poseStack.pushPose();
         RenderSystem.enableBlend();
         RenderSystem.blendFunc(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE);
-
 
         int qq = this.ticker % 16;
         i = 24 + qq;
@@ -290,36 +275,36 @@ public class RenderCoreProcess<T extends BlockEntityBase & IIsMolecular> impleme
         RenderSystem.setShader(GameRenderer::getPositionTexShader);
         buffer
                 .vertex(matrix,
-                        (float) (posX + rightVec.x * -scaleCore + upVec.x * -scaleCore),
-                        (float) (posY + rightVec.y * -scaleCore + upVec.y * -scaleCore),
-                        (float) (posZ + rightVec.z * -scaleCore + upVec.z * -scaleCore))
+                        (float)(posX + rightVec.x * -scaleCore + upVec.x * -scaleCore),
+                        (float)(posY + rightVec.y * -scaleCore + upVec.y * -scaleCore),
+                        (float)(posZ + rightVec.z * -scaleCore + upVec.z * -scaleCore))
                 .uv(x1, x3)
                 .color(color.getRed(), color.getGreen(), color.getBlue(), color.getAlpha())
                 .endVertex();
 
         buffer
                 .vertex(matrix,
-                        (float) (posX + rightVec.x * -scaleCore + upVec.x * scaleCore),
-                        (float) (posY + rightVec.y * -scaleCore + upVec.y * scaleCore),
-                        (float) (posZ + rightVec.z * -scaleCore + upVec.z * scaleCore))
+                        (float)(posX + rightVec.x * -scaleCore + upVec.x * scaleCore),
+                        (float)(posY + rightVec.y * -scaleCore + upVec.y * scaleCore),
+                        (float)(posZ + rightVec.z * -scaleCore + upVec.z * scaleCore))
                 .uv(x1, x2)
                 .color(color.getRed(), color.getGreen(), color.getBlue(), color.getAlpha())
                 .endVertex();
 
         buffer
                 .vertex(matrix,
-                        (float) (posX + rightVec.x * scaleCore + upVec.x * scaleCore),
-                        (float) (posY + rightVec.y * scaleCore + upVec.y * scaleCore),
-                        (float) (posZ + rightVec.z * scaleCore + upVec.z * scaleCore))
+                        (float)(posX + rightVec.x * scaleCore + upVec.x * scaleCore),
+                        (float)(posY + rightVec.y * scaleCore + upVec.y * scaleCore),
+                        (float)(posZ + rightVec.z * scaleCore + upVec.z * scaleCore))
                 .uv(x0, x2)
                 .color(color.getRed(), color.getGreen(), color.getBlue(), color.getAlpha())
                 .endVertex();
 
         buffer
                 .vertex(matrix,
-                        (float) (posX + rightVec.x * scaleCore + upVec.x * -scaleCore),
-                        (float) (posY + rightVec.y * scaleCore + upVec.y * -scaleCore),
-                        (float) (posZ + rightVec.z * scaleCore + upVec.z * -scaleCore))
+                        (float)(posX + rightVec.x * scaleCore + upVec.x * -scaleCore),
+                        (float)(posY + rightVec.y * scaleCore + upVec.y * -scaleCore),
+                        (float)(posZ + rightVec.z * scaleCore + upVec.z * -scaleCore))
                 .uv(x0, x3)
                 .color(color.getRed(), color.getGreen(), color.getBlue(), color.getAlpha())
                 .endVertex();
@@ -327,6 +312,5 @@ public class RenderCoreProcess<T extends BlockEntityBase & IIsMolecular> impleme
         RenderSystem.disableDepthTest();
         RenderSystem.disableBlend();
         poseStack.popPose();
-
     }
 }

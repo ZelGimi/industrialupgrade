@@ -16,7 +16,6 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import java.util.function.Predicate;
 
 public final class SpaceFeatureUtils {
-
     private SpaceFeatureUtils() {
     }
 
@@ -287,7 +286,7 @@ public final class SpaceFeatureUtils {
         final BlockPos.MutableBlockPos mutable = new BlockPos.MutableBlockPos();
 
         for (int y = 0; y < safeHeight; y++) {
-            final int radius = Math.max(0, (safeHeight - y) / 4);
+            final int radius = Math.max(0,(safeHeight - y) / 4);
 
             final int yy = base.getY() + y;
             if (yy < bounds.minY || yy > bounds.maxY) {
@@ -327,7 +326,7 @@ public final class SpaceFeatureUtils {
 
     public static int signedVariance(final String seed, final int salt, final int min, final int max) {
         final int hash = Math.abs((seed + "#" + salt).hashCode());
-        return min + Math.floorMod(hash, (max - min) + 1);
+        return min + Math.floorMod(hash,(max - min) + 1);
     }
 
     private static final class Bounds {

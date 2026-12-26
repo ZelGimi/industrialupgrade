@@ -24,7 +24,6 @@ import java.util.List;
 import java.util.Locale;
 
 public class SootBlock<T extends Enum<T> & ISubEnum> extends AbstractLayerDustBlock<T> {
-
     public SootBlock(
             T[] elements,
             T element,
@@ -39,7 +38,8 @@ public class SootBlock<T extends Enum<T> & ISubEnum> extends AbstractLayerDustBl
     }
 
     @Override
-    protected void applyDustEffects(net.minecraft.world.level.block.state.BlockState state, Level level, net.minecraft.core.BlockPos pos, LivingEntity living, int layers) {
+    protected void applyDustEffects(net.minecraft.world.level.block.state.BlockState state, Level level, net.minecraft.core
+            .BlockPos pos, LivingEntity living, int layers) {
         if (living instanceof Player player && (player.isCreative() || player.isSpectator())) {
             return;
         }
@@ -94,10 +94,10 @@ public class SootBlock<T extends Enum<T> & ISubEnum> extends AbstractLayerDustBl
     }
 
     @Override
-    public <E extends Enum<E> & ISubEnum> void fillItemCategory(CreativeModeTab tab, NonNullList<ItemStack> items, E element) {
+    public<E extends Enum<E> & ISubEnum> void fillItemCategory(CreativeModeTab tab, NonNullList<ItemStack> items,
+            E element) {
         items.add(new ItemStack(this.stateDefinition.any().getBlock()));
     }
-
 
     public enum Type implements ISubEnum {
         soot(0);

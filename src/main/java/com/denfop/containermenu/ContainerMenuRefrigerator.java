@@ -5,7 +5,6 @@ import com.denfop.containermenu.slot.SlotInvSlot;
 import net.minecraft.world.entity.player.Player;
 
 public class ContainerMenuRefrigerator extends ContainerMenuFullInv<BlockEntityRefrigeratorCoolant> {
-
     public ContainerMenuRefrigerator(BlockEntityRefrigeratorCoolant tileEntityRefrigeratorCoolant, Player var1) {
         super(tileEntityRefrigeratorCoolant, var1);
         this.addSlotToContainer(new SlotInvSlot(tileEntityRefrigeratorCoolant.slot, 0, 90, 30));
@@ -15,5 +14,4 @@ public class ContainerMenuRefrigerator extends ContainerMenuFullInv<BlockEntityR
             this.addSlotToContainer(new SlotInvSlot(tileEntityRefrigeratorCoolant.upgradeSlot, i, 152, 10 + i * 18));
         }
     }
-
 }

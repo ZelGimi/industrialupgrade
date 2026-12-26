@@ -5,7 +5,6 @@ import com.denfop.containermenu.slot.SlotInvSlot;
 import net.minecraft.world.entity.player.Player;
 
 public class ContainerMenuAlkalineEarthQuarry extends ContainerMenuFullInv<BlockEntityAlkalineEarthQuarry> {
-
     public ContainerMenuAlkalineEarthQuarry(BlockEntityAlkalineEarthQuarry tleEntityMatterFactory, Player var1) {
         super(tleEntityMatterFactory, var1);
         this.addSlotToContainer(new SlotInvSlot(tleEntityMatterFactory.inputSlotA, 0, 30, 45));
@@ -17,5 +16,4 @@ public class ContainerMenuAlkalineEarthQuarry extends ContainerMenuFullInv<Block
             ));
         }
     }
-
 }

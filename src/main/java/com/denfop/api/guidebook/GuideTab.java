@@ -4,7 +4,6 @@ import com.denfop.utils.Localization;
 import net.minecraft.world.item.ItemStack;
 
 public class GuideTab {
-
     public final String name;
     public final ItemStack icon;
     public final String description;
@@ -25,5 +24,4 @@ public class GuideTab {
     public String getName() {
         return name;
     }
-
 }

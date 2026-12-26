@@ -6,7 +6,6 @@ import com.denfop.api.otherenergies.common.interfaces.Source;
 import java.util.ArrayList;
 
 public class SystemTickList<T extends SystemTick<Source, Path>> extends ArrayList<T> {
-
     @Override
     public boolean contains(final Object o) {
         if (o instanceof Source) {

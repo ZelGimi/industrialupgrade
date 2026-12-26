@@ -19,7 +19,6 @@ public class ItemBlockIngot1 extends ItemBlockCore<BlockIngots1.Type> implements
 
     public String getDescriptionId() {
         if (this.nameItem == null) {
-
             this.nameItem = "iu." + this.getElement().getName() + "_block.name";
         }
 

@@ -12,7 +12,6 @@ public class ItemBlockSwampRubWood extends ItemBlockCore<BlockSwampRubWood.Rubbe
 
     public String getDescriptionId() {
         if (this.nameItem == null) {
-
             this.nameItem = "iu.swamp_rubber_wood";
         }
 

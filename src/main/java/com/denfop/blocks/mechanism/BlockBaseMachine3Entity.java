@@ -341,7 +341,6 @@ public enum BlockBaseMachine3Entity implements MultiBlockEntity, MultiBlockItem 
     auto_latex_collector(BlockEntityAutoLatexCollector.class, 262),
     ;
 
-
     private final Class<? extends BlockEntityBase> teClass;
     private final int itemMeta;
     private final EnumTypeCasing rarity;
@@ -354,15 +353,12 @@ public enum BlockBaseMachine3Entity implements MultiBlockEntity, MultiBlockItem 
 
     BlockBaseMachine3Entity(final Class<? extends BlockEntityBase> teClass, final int itemMeta) {
         this(teClass, itemMeta, EnumTypeCasing.DEFAULT);
-
     }
 
     BlockBaseMachine3Entity(final Class<? extends BlockEntityBase> teClass, final int itemMeta, final EnumTypeCasing rarity) {
         this.teClass = teClass;
         this.itemMeta = itemMeta;
         this.rarity = rarity;
-
-
     }
 
     ;
@@ -377,15 +373,11 @@ public enum BlockBaseMachine3Entity implements MultiBlockEntity, MultiBlockItem 
 
     public void buildDummies() {
         final ModContainer mc = ModLoadingContext.get().getActiveContainer();
-        if (mc == null || !Constants.MOD_ID.equals(mc.getModId())) {
-            throw new IllegalAccessError("Don't mess with this please.");
-        }
+
         if (this.getTeClass() != null) {
             for (Constructor<?> constructor : this.teClass.getConstructors()) {
                 try {
-
                     this.dummyTe = (BlockEntityBase) constructor.newInstance(BlockPos.ZERO, defaultState);
-
                 } catch (Exception e) {
                     e.printStackTrace();
                 }
@@ -425,7 +417,6 @@ public enum BlockBaseMachine3Entity implements MultiBlockEntity, MultiBlockItem 
         return this.itemMeta;
     }
 
-
     @Override
     public boolean hasItem() {
         return true;
@@ -438,7 +429,6 @@ public enum BlockBaseMachine3Entity implements MultiBlockEntity, MultiBlockItem 
 
     @Override
     public boolean hasActive() {
-        // TODO Auto-generated method stub
         return true;
     }
 
@@ -492,9 +482,9 @@ public enum BlockBaseMachine3Entity implements MultiBlockEntity, MultiBlockItem 
 
     @Override
     public boolean allowWrenchRotating() {
-        return this != BlockBaseMachine3Entity.rolling_machine && this.rarity != EnumTypeCasing.BIO && this.rarity != EnumTypeCasing.STEAM;
+        return this != BlockBaseMachine3Entity.rolling_machine && this.rarity != EnumTypeCasing.BIO && this.rarity != EnumTypeCasing
+                .STEAM;
     }
-
 
     @Override
     public BlockEntityBase getDummyTe() {
@@ -505,5 +495,4 @@ public enum BlockBaseMachine3Entity implements MultiBlockEntity, MultiBlockItem 
     public boolean hasUniqueRender(final ItemStack itemStack) {
         return false;
     }
-
 }

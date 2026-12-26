@@ -15,8 +15,8 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
 public class ScreenFacadeItem<T extends ContainerMenuFacadeItem> extends ScreenMain<ContainerMenuFacadeItem> {
-
-    private static final ResourceLocation background = new ResourceLocation(Constants.TEXTURES, "textures/gui/GUIBags.png".toLowerCase());
+    private static final ResourceLocation background = new ResourceLocation(Constants.TEXTURES, "textures/gui/GUIBags.png"
+            .toLowerCase());
     private final String name;
 
     public ScreenFacadeItem(ContainerMenuFacadeItem container, final ItemStack itemStack1) {
@@ -28,24 +28,23 @@ public class ScreenFacadeItem<T extends ContainerMenuFacadeItem> extends ScreenM
 
         componentList.add(slots);
 
-        this.name = com.denfop.utils.ModUtils.cleanComponentString(itemStack1.getDisplayName().getString());
+        this.name = itemStack1.getHoverName().getString();
         this.imageHeight = 232;
         this.addWidget(new ImageInterfaceWidget(this, 0, 0, imageWidth, imageHeight));
     }
 
     protected void drawForegroundLayer(PoseStack poseStack, int par1, int par2) {
         super.drawForegroundLayer(poseStack, par1, par2);
-        this.font.draw(poseStack, this.name, (this.imageWidth - this.getStringWidth(this.name)) / 2 - 10, 11, 0);
+        this.font.draw(poseStack, this.name,(this.imageWidth - this.getStringWidth(this.name)) / 2 - 10, 11,
+                0);
     }
 
     protected void drawBackgroundAndTitle(PoseStack poseStack, float partialTicks, int mouseX, int mouseY) {
         this.bindTexture();
         this.drawTexturedModalRect(poseStack, this.guiLeft, this.guiTop, 0, 0, this.imageWidth, this.imageHeight);
-
     }
 
     protected ResourceLocation getTexture() {
         return background;
     }
-
 }

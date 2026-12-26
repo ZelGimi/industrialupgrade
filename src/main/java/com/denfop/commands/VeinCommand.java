@@ -1,6 +1,5 @@
 package com.denfop.commands;
 
-
 import com.denfop.Constants;
 import com.mojang.brigadier.CommandDispatcher;
 import net.minecraft.commands.CommandSourceStack;
@@ -13,7 +12,6 @@ import java.util.HashMap;
 
 import static com.denfop.world.vein.AlgorithmVein.shellClusterChuncks;
 
-
 @Mod.EventBusSubscriber(modid = Constants.MOD_ID)
 public class VeinCommand {
     @SubscribeEvent
@@ -24,9 +22,9 @@ public class VeinCommand {
                 .executes(context -> {
                     ServerPlayer player = context.getSource().getPlayerOrException();
                     if (!player.isCreative())
-                        return 0;
-                    shellClusterChuncks = new HashMap<>();
+                return 0;
+                    com.denfop.datagen.loader.VeinDataLoader.forceRebuild();
                     return 1;
-                }));
+        }));
     }
 }

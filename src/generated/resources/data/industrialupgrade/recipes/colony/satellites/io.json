@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:colony_resource_add",
+  "body": "io",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:blockspace2/io_emerald_ore",
+      "level": 10
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:blockspace2/io_sulfur",
+      "level": 15
+    }
+  ]
+}

@@ -9,7 +9,6 @@ import net.minecraft.world.item.ItemStack;
 import java.util.List;
 
 public class ElectricItemManager implements com.denfop.api.item.energy.ElectricItemManager {
-
     public ElectricItemManager() {
     }
 
@@ -108,7 +107,6 @@ public class ElectricItemManager implements com.denfop.api.item.energy.ElectricI
     }
 
     public boolean use(ItemStack stack, double amount, LivingEntity entity) {
-
         double transfer = this.getCharge(stack);
         if (transfer >= amount) {
             ElectricItem.manager.discharge(stack, amount, 2147483647, true, false, false);
@@ -117,7 +115,6 @@ public class ElectricItemManager implements com.denfop.api.item.energy.ElectricI
             return false;
         }
     }
-
 
     public String getToolTip(ItemStack stack) {
         if (stack.getItem() instanceof EnergyItem) {
@@ -135,5 +132,4 @@ public class ElectricItemManager implements com.denfop.api.item.energy.ElectricI
                 ? ((EnergyItem) stack.getItem()).getTierItem(stack)
                 : 0;
     }
-
 }

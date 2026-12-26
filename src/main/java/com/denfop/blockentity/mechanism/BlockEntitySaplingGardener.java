@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.blockentity.MultiBlockEntity;
@@ -40,7 +39,6 @@ import java.util.List;
 import java.util.Set;
 
 public class BlockEntitySaplingGardener extends BlockEntityInventory implements BlockEntityUpgrade {
-
     private static final int RADIUS = 4;
     public final Inventory slot;
     public final Energy energy;
@@ -59,7 +57,8 @@ public class BlockEntitySaplingGardener extends BlockEntityInventory implements 
         this.slot = new Inventory(this, Inventory.TypeItemSlot.INPUT, 1) {
             @Override
             public boolean canPlaceItem(final int index, final ItemStack stack) {
-                return stack.getItem() instanceof BlockItem && ((BlockItem) stack.getItem()).getBlock() instanceof IPlantable && ((IPlantable) ((BlockItem) stack.getItem()).getBlock()).getPlantType(
+                return stack.getItem() instanceof BlockItem && ((BlockItem) stack.getItem()).getBlock() instanceof IPlantable
+                        && ((IPlantable)((BlockItem) stack.getItem()).getBlock()).getPlantType(
                         level,
                         getBlockPos()) == PlantType.PLAINS;
             }
@@ -68,13 +67,16 @@ public class BlockEntitySaplingGardener extends BlockEntityInventory implements 
         this.upgradeSlot = new InventoryUpgrade(this, 4);
         this.componentUpgrade = this.addComponent(new ComponentUpgradeSlots(this, upgradeSlot));
 
-        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("sapling_gardener_soil_pollution_amount", 0.1D)));
-        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("sapling_gardener_air_pollution_amount", 0.1D)));
+        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("sapling_gardener_soil_pollution_amount",
+                0.1D)));
+        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("sapling_gardener_air_pollution_amount",
+                0.1D)));
         visible = this.addComponent(new ComponentVisibleArea(this));
     }
 
     public Set<EnumBlockEntityUpgrade> getUpgradableProperties() {
-        return EnumSet.of(EnumBlockEntityUpgrade.Transformer, EnumBlockEntityUpgrade.EnergyStorage, EnumBlockEntityUpgrade.ItemInput
+        return EnumSet.of(EnumBlockEntityUpgrade.Transformer, EnumBlockEntityUpgrade.EnergyStorage, EnumBlockEntityUpgrade
+                .ItemInput
         );
     }
 
@@ -102,8 +104,8 @@ public class BlockEntitySaplingGardener extends BlockEntityInventory implements 
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
-
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenSaplingGardener((ContainerMenuSaplingGardener) menu);
     }
 
@@ -170,6 +172,4 @@ public class BlockEntitySaplingGardener extends BlockEntityInventory implements 
             }
         }
     }
-
-
 }

@@ -1,0 +1,8 @@
+{
+  "type": "industrialupgrade:star_add",
+  "angle": 7,
+  "name": "kepler186",
+  "size": 0.5,
+  "system": "kepler186",
+  "texture": "industrialupgrade:textures/planet/kepler186.png"
+}

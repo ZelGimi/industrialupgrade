@@ -5,7 +5,6 @@ import com.denfop.containermenu.slot.SlotInvSlot;
 import net.minecraft.world.entity.player.Player;
 
 public class ContainerMenuDryer extends ContainerMenuFullInv<BlockEntityElectricDryer> {
-
     public ContainerMenuDryer(Player entityPlayer, BlockEntityElectricDryer tileEntity1) {
         super(entityPlayer, tileEntity1, 206);
 
@@ -17,8 +16,5 @@ public class ContainerMenuDryer extends ContainerMenuFullInv<BlockEntityElectric
                     i, 152, 21 + i * 18
             ));
         }
-
     }
-
-
 }

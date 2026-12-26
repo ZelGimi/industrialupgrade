@@ -32,7 +32,7 @@ import java.util.Locale;
 
 public class BlockNitrateMud<T extends Enum<T> & ISubEnum> extends BlockCore<T> implements IBlockTag {
     public static final IntegerProperty STAGE = IntegerProperty.create("stage", 0, 3);
-    public static final int STAGE_TIME = (int) (20 * 120);
+    public static final int STAGE_TIME = (int)(20 * 120);
 
     public BlockNitrateMud(T[] elements, T element, DataBlock<T, ? extends BlockCore<T>, ? extends ItemBlockCore<T>> dataBlock) {
         super(BlockBehaviour.Properties.copy(Blocks.CLAY)
@@ -40,7 +40,6 @@ public class BlockNitrateMud<T extends Enum<T> & ISubEnum> extends BlockCore<T> 
                 .sound(SoundType.GRAVEL), elements, element, dataBlock);
         this.registerDefaultState(this.stateDefinition.any().setValue(STAGE, 0));
         BlockTagsProvider.list.add(this);
-
     }
 
     @Override
@@ -48,15 +47,14 @@ public class BlockNitrateMud<T extends Enum<T> & ISubEnum> extends BlockCore<T> 
         return Collections.singletonList(new ItemStack(this.stateDefinition.any().getBlock()));
     }
 
-
-
     @Override
-    public <T extends Enum<T> & ISubEnum> BlockState getStateForPlacement(T element, BlockPlaceContext context) {
+    public<T extends Enum<T> & ISubEnum> BlockState getStateForPlacement(T element, BlockPlaceContext context) {
         return this.stateDefinition.any().setValue(STAGE, 0);
     }
 
     @Override
-    public <T extends Enum<T> & ISubEnum> void fillItemCategory(CreativeModeTab p40569, NonNullList<ItemStack> p40570, T element) {
+    public<T extends Enum<T> & ISubEnum> void fillItemCategory(CreativeModeTab p40569, NonNullList<ItemStack> p40570,
+            T element) {
         p40570.add(new ItemStack(this.stateDefinition.any().setValue(STAGE, 0).getBlock()));
     }
 
@@ -88,7 +86,8 @@ public class BlockNitrateMud<T extends Enum<T> & ISubEnum> extends BlockCore<T> 
     }
 
     @Override
-    public ItemStack getCloneItemStack(BlockState state, HitResult target, BlockGetter level, BlockPos pos, net.minecraft.world.entity.player.Player player) {
+    public ItemStack getCloneItemStack(BlockState state, HitResult target, BlockGetter level, BlockPos pos,
+            net.minecraft.world.entity.player.Player player) {
         return new ItemStack(Items.MUD);
     }
 
@@ -132,7 +131,6 @@ public class BlockNitrateMud<T extends Enum<T> & ISubEnum> extends BlockCore<T> 
             return this.metadata;
         }
 
-
         @Override
         public String getOtherPart() {
             return "type=";
@@ -151,7 +149,5 @@ public class BlockNitrateMud<T extends Enum<T> & ISubEnum> extends BlockCore<T> 
         public int getLight() {
             return 0;
         }
-
-
     }
 }

@@ -9,7 +9,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityWindTurbineStabilizer extends BlockEntityMultiBlockElement implements IStabilizer {
-
     public BlockEntityWindTurbineStabilizer(BlockPos pos, BlockState state) {
         super(BlockWindTurbineEntity.wind_turbine_stabilizer, pos, state);
     }
@@ -23,5 +22,4 @@ public class BlockEntityWindTurbineStabilizer extends BlockEntityMultiBlockEleme
     public BlockTileEntity getBlock() {
         return IUItem.windTurbine.getBlock(getTeBlock());
     }
-
 }

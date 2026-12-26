@@ -1,10 +1,9 @@
 package com.denfop;
 
 public class Constants {
-
     public static final String MOD_ID = "industrialupgrade";
     public static final String MOD_NAME = "Industrial Upgrade";
-    public static final String MOD_VERSION = "3.4";
+    public static final String MOD_VERSION = "3.5.0.1";
     public static final String MOD_DEPS = "after:placebo;after:thuttech;after:thutcore;" +
             "before:nuclearcraft;" +
             "before:exnihilocreatio;after:cofhcore;before:crafttweaker";
@@ -12,5 +11,4 @@ public class Constants {
     public static final String TEXTURES = "industrialupgrade";
     public static final String TEXTURES_ITEMS = "industrialupgrade:textures/items/";
     public static final String ABBREVIATION = "iu";
-
 }

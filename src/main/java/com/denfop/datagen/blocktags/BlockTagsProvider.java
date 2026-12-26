@@ -24,7 +24,6 @@ import java.util.List;
 import java.util.Locale;
 
 public class BlockTagsProvider extends net.minecraft.data.tags.BlockTagsProvider {
-
     public static List<IBlockTag> list = new LinkedList<>();
 
     private final String key;
@@ -43,7 +42,6 @@ public class BlockTagsProvider extends net.minecraft.data.tags.BlockTagsProvider
         try {
             addRegisteredBlockTags();
             addBlockTagsFromItemTags();
-
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -136,7 +134,6 @@ public class BlockTagsProvider extends net.minecraft.data.tags.BlockTagsProvider
         this.tag(modLogRubber).add(IUItem.swampRubWood.getBlock().get());
         this.tag(modLogRubber).add(IUItem.rubWood.getBlock().get());
         this.tag(modLogRubber).add(IUItem.tropicalRubWood.getBlock().get());
-
 
         TagKey<Block> forgeLogRubber = createFromString("forge:logs/rubber");
         if (forgeLogRubber != null) {

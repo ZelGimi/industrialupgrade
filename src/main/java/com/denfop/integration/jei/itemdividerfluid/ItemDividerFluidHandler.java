@@ -1,6 +1,5 @@
 package com.denfop.integration.jei.itemdividerfluid;
 
-
 import com.denfop.api.Recipes;
 import com.denfop.api.recipe.BaseFluidMachineRecipe;
 import net.minecraft.world.item.ItemStack;
@@ -10,7 +9,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class ItemDividerFluidHandler {
-
     private static final List<ItemDividerFluidHandler> recipes = new ArrayList<>();
     private final ItemStack input;
     private final FluidStack output1, output;
@@ -51,7 +49,6 @@ public class ItemDividerFluidHandler {
     }
 
     public static void initRecipes() {
-
         for (BaseFluidMachineRecipe machineRecipe : Recipes.recipes.getRecipeFluid().getRecipeList(
                 "item_divider_fluid")) {
             ItemStack itemStack = machineRecipe.getInput().getStack().getInputs().get(0);
@@ -62,10 +59,7 @@ public class ItemDividerFluidHandler {
                     fluidStack2
             );
         }
-
-
     }
-
 
     public ItemStack getInput() {
         return input;
@@ -78,5 +72,4 @@ public class ItemDividerFluidHandler {
     public FluidStack getOutput1() {
         return output1;
     }
-
 }

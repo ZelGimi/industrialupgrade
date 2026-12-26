@@ -9,7 +9,6 @@ import com.denfop.items.modules.ItemQuarryModule;
 import net.minecraft.world.item.ItemStack;
 
 public class InventoryDigger extends Inventory implements ITypeSlot {
-
     public final BlockEntityAutoDigger tile;
     public int stackSizeLimit;
 
@@ -20,8 +19,6 @@ public class InventoryDigger extends Inventory implements ITypeSlot {
     }
 
     public void update() {
-
-
         this.tile.consume = this.tile.energyconsume;
         this.tile.col = 1;
         this.tile.chance = 0;
@@ -31,7 +28,8 @@ public class InventoryDigger extends Inventory implements ITypeSlot {
         for (int i = 0; i < this.size(); i++) {
             if (!this.get(i).isEmpty()) {
                 ItemStack type1 = this.get(i);
-                EnumQuarryModules module = EnumQuarryModules.getFromID(((ItemQuarryModule<?>) type1.getItem()).getElement().getId());
+                EnumQuarryModules module = EnumQuarryModules.getFromID(((ItemQuarryModule<?>) type1.getItem()).getElement()
+                        .getId());
                 EnumQuarryType type = module.type;
 
                 switch (type) {
@@ -56,11 +54,8 @@ public class InventoryDigger extends Inventory implements ITypeSlot {
                         break;
                 }
                 this.tile.consume += this.tile.energyconsume * (module.cost);
-
             }
         }
-
-
     }
 
     @Override
@@ -75,7 +70,8 @@ public class InventoryDigger extends Inventory implements ITypeSlot {
         for (int i = 0; i < this.size(); i++) {
             if (!this.get(i).isEmpty()) {
                 ItemStack type1 = this.get(i);
-                EnumQuarryModules module = EnumQuarryModules.getFromID(((ItemQuarryModule<?>) type1.getItem()).getElement().getId());
+                EnumQuarryModules module = EnumQuarryModules.getFromID(((ItemQuarryModule<?>) type1.getItem()).getElement()
+                        .getId());
                 EnumQuarryType type = module.type;
 
                 switch (type) {
@@ -103,17 +99,14 @@ public class InventoryDigger extends Inventory implements ITypeSlot {
             }
         }
 
-
         this.tile.inputslot.update();
         return content;
     }
 
     public boolean canPlaceItem(final int index, ItemStack itemStack) {
-
-
-        return itemStack.getItem() instanceof ItemQuarryModule && (EnumQuarryModules.getFromID(((ItemQuarryModule<?>) itemStack.getItem()).getElement().getId()).type != EnumQuarryType.WHITELIST && EnumQuarryModules.getFromID(
+        return itemStack.getItem() instanceof ItemQuarryModule && (EnumQuarryModules.getFromID(((ItemQuarryModule<
+                ?>) itemStack.getItem()).getElement().getId()).type != EnumQuarryType.WHITELIST && EnumQuarryModules.getFromID(
                 ((ItemQuarryModule<?>) itemStack.getItem()).getElement().getId()).type != EnumQuarryType.BLACKLIST);
-
     }
 
     public int getStackSizeLimit() {
@@ -126,10 +119,6 @@ public class InventoryDigger extends Inventory implements ITypeSlot {
 
     @Override
     public EnumTypeSlot getTypeSlot(int slotid) {
-
-
         return EnumTypeSlot.QUARRY1;
-
     }
-
 }

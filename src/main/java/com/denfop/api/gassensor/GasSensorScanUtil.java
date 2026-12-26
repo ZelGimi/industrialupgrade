@@ -1,6 +1,5 @@
 package com.denfop.api.gassensor;
 
-
 import com.denfop.blocks.FluidName;
 import com.denfop.world.GenData;
 import com.denfop.world.WorldGenGas;
@@ -16,13 +15,13 @@ import java.util.ArrayList;
 import java.util.List;
 
 public final class GasSensorScanUtil {
-
     private static final int VERIFY_RADIUS = 16;
 
     private GasSensorScanUtil() {
     }
 
-    public static GasSensorVeinEntry scanCandidate(ServerLevel level, ServerPlayer player, ChunkPos sourceChunk, GenData data) {
+    public static GasSensorVeinEntry scanCandidate(ServerLevel level, ServerPlayer player, ChunkPos sourceChunk,
+            GenData data) {
         if (data == null || data.getTypeGas() == null) {
             return null;
         }

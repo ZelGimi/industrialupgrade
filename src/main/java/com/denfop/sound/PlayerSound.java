@@ -14,12 +14,9 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 public class PlayerSound extends AbstractTickableSoundInstance {
-
-
     private final int subtitleFrequency;
     private Player player;
     private int consecutiveTicks;
-
 
     public PlayerSound(@NotNull Player player, @NotNull SoundEvent sound) {
         super(sound, SoundSource.PLAYERS, player.getLevel().getRandom());
@@ -40,7 +37,6 @@ public class PlayerSound extends AbstractTickableSoundInstance {
         return player;
     }
 
-
     @Override
     public void tick() {
         Player player = getPlayer();
@@ -56,7 +52,8 @@ public class PlayerSound extends AbstractTickableSoundInstance {
 
         if (consecutiveTicks % subtitleFrequency == 0) {
             SoundManager soundHandler = Minecraft.getInstance().getSoundManager();
-            for (SoundEventListener soundEventListener : ((SoundEngineAccessor) ((SoundManagerAccess) Minecraft.getInstance().getSoundManager()).getSoundEngine()).getListeners()) {
+            for (SoundEventListener soundEventListener : ((SoundEngineAccessor)((SoundManagerAccess) Minecraft.getInstance()
+                    .getSoundManager()).getSoundEngine()).getListeners()) {
                 WeighedSoundEvents soundEventAccessor = resolve(soundHandler);
                 if (soundEventAccessor != null) {
                     soundEventListener.onPlaySound(this, soundEventAccessor);
@@ -67,7 +64,6 @@ public class PlayerSound extends AbstractTickableSoundInstance {
             consecutiveTicks++;
         }
     }
-
 
     @Override
     public boolean canStartSilent() {
@@ -82,6 +78,4 @@ public class PlayerSound extends AbstractTickableSoundInstance {
         }
         return !player.isSilent();
     }
-
-
 }

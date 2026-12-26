@@ -1,12 +1,10 @@
 package com.denfop.api.reactors;
 
-
 import net.minecraft.world.item.ItemStack;
 
 import java.util.*;
 
 public class LogicCreativeReactor {
-
     public static Random rand = new Random();
     static LogicCreativeComponent NULL = new LogicCreativeComponent(new IReactorItem() {
         @Override
@@ -34,7 +32,6 @@ public class LogicCreativeReactor {
             return 0;
         }
 
-
         @Override
         public int getHeat(final IAdvReactor reactor) {
             return 0;
@@ -47,7 +44,6 @@ public class LogicCreativeReactor {
 
         @Override
         public void damageItem(ItemStack stack, int damage) {
-
         }
 
         @Override
@@ -124,7 +120,6 @@ public class LogicCreativeReactor {
     }
 
     public void calculateComponent() {
-
         for (int j = 0; j < y; j++) {
             for (int i = 0; i < x; i++) {
                 ItemStack stack = this.reactor.getItemAt(i, j);
@@ -142,7 +137,6 @@ public class LogicCreativeReactor {
                 this.y,
                 this.reactor
         ));
-
 
         this.listComponent.removeIf(logicComponent -> logicComponent
                 .getItem()
@@ -175,7 +169,7 @@ public class LogicCreativeReactor {
                 if (component == null || component.getItem() == null) {
                     continue;
                 }
-                generation += (int) (component
+                generation += (int)(component
                         .getItem()
                         .getEnergyProduction(this.reactor) * reactor.getMulOutput(component.getX(),
                         component.getY(), component.getStack()
@@ -239,7 +233,7 @@ public class LogicCreativeReactor {
                                     .getHeatRemovePercent(this.reactor);
                             ;
                             lg.heat += (component.heat / col) * percent;
-                            lg.damage = (int) ((lg.heat / lg.getItem().getDamageCFromHeat(
+                            lg.damage = (int)((lg.heat / lg.getItem().getDamageCFromHeat(
                                     (int) lg.heat,
                                     this.reactor
                             )) - lg
@@ -248,7 +242,6 @@ public class LogicCreativeReactor {
 
                             if (lg.getItem().getType() == EnumTypeComponent.COOLANT_ROD) {
                                 lg.damage *= 10;
-
                             }
                             if (component.getItem().getType() == EnumTypeComponent.ROD) {
                                 if (lg.getItem().getType() == EnumTypeComponent.PLATE) {
@@ -263,8 +256,6 @@ public class LogicCreativeReactor {
                         if (!logicComponents2.contains(lg)) {
                             logicComponents2.add(lg);
                         }
-
-
                     }
                 }
                 if (!added) {
@@ -277,6 +268,10 @@ public class LogicCreativeReactor {
         }
         this.listComponent = list1;
         this.listComponent.forEach(LogicCreativeComponent::calculateDamageOther);
+    }
+
+    protected double getEffectiveGeneration() {
+        return this.generation * this.reactor.getTypeRector().getGenerationMultiplier(this.reactor.getLevelReactor());
     }
 
     public void onTick() {
@@ -295,12 +290,11 @@ public class LogicCreativeReactor {
             this.reactor.setHeat(this.reactor.getHeat() * 0.5);
         }
         if (!this.rodsList.isEmpty()) {
-            this.reactor.setOutput(this.generation);
+            this.reactor.setOutput(this.getEffectiveGeneration());
         } else {
             this.reactor.setOutput(0);
         }
         this.reactor.setRad(this.rad_generation);
-
     }
 
     public List<LogicCreativeComponent> getRodsList() {
@@ -310,5 +304,4 @@ public class LogicCreativeReactor {
     public double getMaxHeat() {
         return maxHeat;
     }
-
 }

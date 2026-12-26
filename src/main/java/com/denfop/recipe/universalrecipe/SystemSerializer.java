@@ -16,10 +16,7 @@ public class SystemSerializer implements RecipeSerializer<SystemRecipe> {
     public SystemRecipe fromJson(ResourceLocation id, JsonObject json) {
         String name = json.get("name").getAsString();
         int distanceFromStar = json.get("distance").getAsInt();
-        if (!stringList.contains("system_" + name)) {
-            regSystem.add(() -> new System(name, distanceFromStar));
-            stringList.add("system_" + name);
-        }
+
         return new SystemRecipe(id, name, distanceFromStar);
     }
 
@@ -27,10 +24,7 @@ public class SystemSerializer implements RecipeSerializer<SystemRecipe> {
     public SystemRecipe fromNetwork(ResourceLocation id, FriendlyByteBuf buf) {
         String name = buf.readUtf();
         int distanceFromStar = buf.readVarInt();
-        if (!stringList.contains("system_" + name)) {
-            regSystem.add(() -> new System(name, distanceFromStar));
-            stringList.add("system_" + name);
-        }
+
         return new SystemRecipe(id, name, distanceFromStar);
     }
 

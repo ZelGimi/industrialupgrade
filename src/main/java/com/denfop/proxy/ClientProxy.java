@@ -6,6 +6,7 @@ import com.denfop.api.container.CustomWorldContainer;
 import com.denfop.api.item.MultiBlockItem;
 import com.denfop.api.pollution.client.PollutionEnvironmentBlockColors;
 import com.denfop.api.pollution.client.PollutionScreenOverlay;
+import com.denfop.api.space.SpaceNet;
 import com.denfop.api.space.dimension.worldgen.SpaceWorldgenContent;
 import com.denfop.api.space.dimension.worldgen.block.SpaceGeyserBlockEntityRenderer;
 import com.denfop.blockentity.base.*;
@@ -117,7 +118,6 @@ import static com.denfop.register.Register.containerBase;
 import static com.denfop.register.Register.inventory_container;
 
 public class ClientProxy extends CommonProxy {
-
     private final Minecraft mc = Minecraft.getInstance();
     List<IProperties> propertiesList = new ArrayList<>();
 
@@ -127,6 +127,11 @@ public class ClientProxy extends CommonProxy {
         modEventBus.addListener(this::registerBlockColor);
         modEventBus.addListener(this::registerItemColor);
         modEventBus.addListener(this::registerRenderers);
+        modEventBus.addListener(com.denfop.render.rocketpad.RocketHighModels::register);
+        modEventBus.addListener(com.denfop.render.rocketpad.RocketHighModels::baked);
+        modEventBus.addListener(this::registerCropGeometryReload);
+        modEventBus.addListener(com.denfop.render.crop.CropModelCache::modifyBakingResult);
+        modEventBus.addListener(com.denfop.render.crop.CropModelCache::stitch);
         modEventBus.addListener(this::onClientSetup);
         modEventBus.addListener(this::registerKeys);
         modEventBus.addListener(this::onRegisterGeometryLoaders);
@@ -147,7 +152,6 @@ public class ClientProxy extends CommonProxy {
     @OnlyIn(Dist.CLIENT)
     @SubscribeEvent
     public void onRegisterGeometryLoaders(ModelEvent.RegisterGeometryLoaders event) {
-
         event.register("fluid_container", DynamicFluidContainerModel.Loader.INSTANCE);
     }
 
@@ -164,6 +168,8 @@ public class ClientProxy extends CommonProxy {
     @SubscribeEvent
     @OnlyIn(Dist.CLIENT)
     public void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
+        com.denfop.render.storage.StorageDisplayRenderer.register(event);
+
         event.registerEntityRenderer(IUItem.entity_nuclear_bomb.get(), NuclearBombRenderer::new);
         event.registerEntityRenderer(IUItem.entity_bee.get(), SmallBeeRenderer::new);
         event.registerBlockEntityRenderer(
@@ -181,6 +187,7 @@ public class ClientProxy extends CommonProxy {
     @OnlyIn(Dist.CLIENT)
     public void onServerTick(TickEvent.ClientTickEvent event) {
         if (event.phase == TickEvent.Phase.START) {
+            com.denfop.render.crop.CropModelCache.clientTick();
             ++ItemUpgradeMachinesKit.tick;
             if (ItemUpgradeMachinesKit.tick % 40 == 0) {
                 for (int i = 0; i < ItemUpgradeMachinesKit.inform.length; i++) {
@@ -192,30 +199,31 @@ public class ClientProxy extends CommonProxy {
             ++ListInformationUtils.tick;
             if (ListInformationUtils.tick % 40 == 0) {
                 if (ListInformationUtils.mechanism_info.size() > 0)
-                    ListInformationUtils.index = (ListInformationUtils.index + 1) % ListInformationUtils.mechanism_info.size();
+                    ListInformationUtils.index = (ListInformationUtils.index + 1) % ListInformationUtils.mechanism_info
+                            .size();
                 if (ListInformationUtils.mechanism_info1.size() > 0)
                     ListInformationUtils.index1 = (ListInformationUtils.index1 + 1) % ListInformationUtils.mechanism_info1
                             .values()
                             .size();
                 if (ListInformationUtils.mechanism_info2.size() > 0)
-                    ListInformationUtils.index2 = (ListInformationUtils.index2 + 1) % ListInformationUtils.mechanism_info2.size();
-
+                    ListInformationUtils.index2 = (ListInformationUtils.index2 + 1) % ListInformationUtils.mechanism_info2
+                            .size();
             }
         }
-
+        if (event.phase == TickEvent.Phase.END)
+            if (SpaceNet.instance.isReloaded())
+                SpaceNet.instance.resetReload();
     }
 
     @SubscribeEvent
     public void registerParticleFactories(RegisterParticleProvidersEvent event) {
         event.register(EffectsRegister.STEAM_ASH.get(), SteamAshParticle.Factory::new);
         event.register(EffectsRegister.ANVIL.get(), BreakingItemParticle.AnvilProvider::new);
-
     }
 
     @SubscribeEvent
     public void registerBlockColor(RegisterColorHandlersEvent.Block event) {
         event.register((state, world, pos, tintIndex) -> {
-
             Level level = null;
             if (world instanceof RenderChunkRegion)
                 level = ((RenderChunkRegionAccessor) world).getLevel();
@@ -234,22 +242,22 @@ public class ClientProxy extends CommonProxy {
             return ModUtils.convertRGBcolorToInt(10
                     , 96, 8);
         }, IUItem.leaves.getBlock().get());
-
     }
-
 
     @SubscribeEvent
     public void registerItemColor(RegisterColorHandlersEvent.Item event) {
         event.register((stack, tintIndex) -> ModUtils.convertRGBcolorToInt(10
                 , 96, 8), IUItem.leaves.getBlock().get());
-        event.register(new DynamicFluidContainerModel.Colors(), IUItem.fluidCell.getItem());
-
-
+        event.register(new DynamicFluidContainerModel.Colors(),
+                IUItem.fluidCell.getItem(),
+                IUItem.smallFluidCell.getItem(),
+                IUItem.reinforcedFluidCell.getItem());
     }
 
     public Level getWorld(ResourceKey<Level> dim) {
         MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
-        return server != null && dim != null ? server.getLevel(dim) : (Minecraft.getInstance() == null ? null : Minecraft.getInstance().level);
+        return server != null && dim != null ? server.getLevel(dim) : (Minecraft.getInstance() == null ? null
+                : Minecraft.getInstance().level);
     }
 
     @OnlyIn(Dist.CLIENT)
@@ -262,82 +270,126 @@ public class ClientProxy extends CommonProxy {
         super.preInit();
         MenuScreens.register(
                 containerBase.get(),
-                (MenuScreens.ScreenConstructor<ContainerMenuBase<? extends CustomWorldContainer>, ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>>>) (menu, inventory, p_96217_) -> {
+                (MenuScreens.ScreenConstructor<ContainerMenuBase<? extends CustomWorldContainer>, ScreenIndustrialUpgrade<ContainerMenuBase<
+                ? extends CustomWorldContainer>>>)(menu, inventory, p_96217_) -> {
                     return ((CustomWorldContainer) menu.base).getGui(inventory.player, menu);
-                }
+        }
         );
         MenuScreens.register(
                 inventory_container.get(),
-                (MenuScreens.ScreenConstructor<ContainerMenuBase<? extends CustomWorldContainer>, ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>>>) (menu, inventory, p_96217_) -> {
+                (MenuScreens.ScreenConstructor<ContainerMenuBase<? extends CustomWorldContainer>, ScreenIndustrialUpgrade<ContainerMenuBase<
+                ? extends CustomWorldContainer>>>)(menu, inventory, p_96217_) -> {
                     CustomWorldContainer stackInventory = ((CustomWorldContainer) menu.base);
                     return stackInventory.getGui(inventory.player, menu);
-                }
+        }
         );
-        BlockEntityRenderers.register((BlockEntityType<? extends BlockEntityAnvil>) IUItem.anvil.getBlock(0).getValue().getBlockType(), RenderItemAnvil::new);
-        BlockEntityRenderers.register((BlockEntityType<? extends BlockEntityPrimalFluidHeater>) IUItem.primalFluidHeater.getBlock(0).getValue().getBlockType(), TileEntityRenderFluidHeater::new);
-        BlockEntityRenderers.register((BlockEntityType<? extends BlockEntityPrimalGasChamber>) IUItem.gasChamber.getBlock(0).getValue().getBlockType(), TileEntityRenderGasChamber::new);
-        BlockEntityRenderers.register((BlockEntityType<? extends BlockEntitySqueezer>) IUItem.squeezer.getBlock(0).getValue().getBlockType(), TileEntityRenderSqueezer::new);
-        BlockEntityRenderers.register((BlockEntityType<? extends BlockEntityPrimalLaserPolisher>) IUItem.primalPolisher.getBlock(0).getValue().getBlockType(), PrimalLaserPolisherRender::new);
-        BlockEntityRenderers.register((BlockEntityType<? extends BlockEntityLiquedTank>) IUItem.tank.getBlock(0).getValue().getBlockType(), TileEntityTankRender::new);
-        BlockEntityRenderers.register((BlockEntityType<? extends BlockEntityLiquedTank>) IUItem.tank.getBlock(1).getValue().getBlockType(), TileEntityTankRender::new);
-        BlockEntityRenderers.register((BlockEntityType<? extends BlockEntityLiquedTank>) IUItem.tank.getBlock(2).getValue().getBlockType(), TileEntityTankRender::new);
-        BlockEntityRenderers.register((BlockEntityType<? extends BlockEntityLiquedTank>) IUItem.tank.getBlock(3).getValue().getBlockType(), TileEntityTankRender::new);
-        BlockEntityRenderers.register((BlockEntityType<? extends BlockEntityLiquedTank>) IUItem.basemachine2.getBlock(BlockBaseMachine3Entity.oak_tank).getValue().getBlockType(), TileEntityTankRender::new);
-        BlockEntityRenderers.register((BlockEntityType<? extends BlockEntityLiquedTank>) IUItem.basemachine2.getBlock(BlockBaseMachine3Entity.steel_tank).getValue().getBlockType(), TileEntityTankRender::new);
-        BlockEntityRenderers.register((BlockEntityType<? extends BlockEntityDryer>) IUItem.dryer.getBlock().getValue().getBlockType(), TileEntityRenderDryer::new);
-        BlockEntityRenderers.register((BlockEntityType<? extends BlockEntityPrimalSiliconCrystalHandler>) IUItem.primalSiliconCrystal.getBlock().getValue().getBlockType(), PrimalSiliconCrystalHandlerRender::new);
-        BlockEntityRenderers.register((BlockEntityType<? extends BlockEntityMolecularTransformer>) IUItem.blockmolecular.getBlock().getValue().getBlockType(), RenderCoreProcess::new);
-        BlockEntityRenderers.register((BlockEntityType<? extends BlockEntityCompressor>) IUItem.blockCompressor.getBlock().getValue().getBlockType(), TileEntityRenderCompressor::new);
-        BlockEntityRenderers.register((BlockEntityType<? extends BlockEntityQuarryVein>) IUItem.oilquarry.getBlock().getValue().getBlockType(), QuarryOilRenderer::new);
-        BlockEntityRenderers.register((BlockEntityType<? extends BlockEntityDoubleMolecular>) IUItem.blockdoublemolecular.getBlock().getValue().getBlockType(), RenderCoreProcess::new);
+        BlockEntityRenderers.register((BlockEntityType<? extends BlockEntityAnvil>) IUItem.anvil.getBlock(0).getValue()
+                .getBlockType(), RenderItemAnvil::new);
+        BlockEntityRenderers.register((BlockEntityType<? extends BlockEntityPrimalFluidHeater>) IUItem.primalFluidHeater
+                .getBlock(0).getValue().getBlockType(), TileEntityRenderFluidHeater::new);
+        BlockEntityRenderers.register((BlockEntityType<? extends BlockEntityPrimalGasChamber>) IUItem.gasChamber.getBlock(0)
+                .getValue().getBlockType(), TileEntityRenderGasChamber::new);
+        BlockEntityRenderers.register((BlockEntityType<? extends BlockEntitySqueezer>) IUItem.squeezer.getBlock(0).getValue()
+                .getBlockType(), TileEntityRenderSqueezer::new);
+        BlockEntityRenderers.register((BlockEntityType<? extends BlockEntityPrimalLaserPolisher>) IUItem.primalPolisher
+                .getBlock(0).getValue().getBlockType(), PrimalLaserPolisherRender::new);
+        BlockEntityRenderers.register((BlockEntityType<? extends BlockEntityLiquedTank>) IUItem.tank.getBlock(0).getValue()
+                .getBlockType(), TileEntityTankRender::new);
+        BlockEntityRenderers.register((BlockEntityType<? extends BlockEntityLiquedTank>) IUItem.tank.getBlock(1).getValue()
+                .getBlockType(), TileEntityTankRender::new);
+        BlockEntityRenderers.register((BlockEntityType<? extends BlockEntityLiquedTank>) IUItem.tank.getBlock(2).getValue()
+                .getBlockType(), TileEntityTankRender::new);
+        BlockEntityRenderers.register((BlockEntityType<? extends BlockEntityLiquedTank>) IUItem.tank.getBlock(3).getValue()
+                .getBlockType(), TileEntityTankRender::new);
+        BlockEntityRenderers.register((BlockEntityType<? extends BlockEntityLiquedTank>) IUItem.basemachine2.getBlock(BlockBaseMachine3Entity
+                .oak_tank).getValue().getBlockType(), TileEntityTankRender::new);
+        BlockEntityRenderers.register((BlockEntityType<? extends BlockEntityLiquedTank>) IUItem.basemachine2.getBlock(BlockBaseMachine3Entity
+                .steel_tank).getValue().getBlockType(), TileEntityTankRender::new);
+        BlockEntityRenderers.register((BlockEntityType<? extends BlockEntityDryer>) IUItem.dryer.getBlock().getValue().getBlockType(),
+                TileEntityRenderDryer::new);
+        BlockEntityRenderers.register((BlockEntityType<? extends BlockEntityPrimalSiliconCrystalHandler>) IUItem.primalSiliconCrystal
+                .getBlock().getValue().getBlockType(), PrimalSiliconCrystalHandlerRender::new);
+        BlockEntityRenderers.register((BlockEntityType<? extends BlockEntityMolecularTransformer>) IUItem.blockmolecular
+                .getBlock().getValue().getBlockType(), RenderCoreProcess::new);
+        BlockEntityRenderers.register((BlockEntityType<? extends BlockEntityCompressor>) IUItem.blockCompressor.getBlock()
+                .getValue().getBlockType(), TileEntityRenderCompressor::new);
+        BlockEntityRenderers.register((BlockEntityType<? extends BlockEntityQuarryVein>) IUItem.oilquarry.getBlock().getValue()
+                .getBlockType(), QuarryOilRenderer::new);
+        BlockEntityRenderers.register((BlockEntityType<? extends BlockEntityDoubleMolecular>) IUItem.blockdoublemolecular
+                .getBlock().getValue().getBlockType(), RenderCoreProcess::new);
 
         BlockEntityMultiCable.list.forEach(cable -> BlockEntityRenderers.register(cable, TileEntityCableRenderer::new));
         BlockEntitySolarPanel.list.forEach(panel -> BlockEntityRenderers.register(panel, TileEntitySolarPanelRender::new));
 
-        BlockEntityRenderers.register((BlockEntityType<? extends BlockEntityPrimalFluidIntegrator>) IUItem.fluidIntegrator.getBlock().getValue().getBlockType(), PrimalFluidIntegratorRenderer::new);
-        BlockEntityRenderers.register((BlockEntityType<? extends BlockEntityOilRefiner>) IUItem.oilrefiner.getBlock().getValue().getBlockType(), TileEntityOilRefinerRender::new);
-        BlockEntityRenderers.register((BlockEntityType<? extends BlockEntityAdvOilRefiner>) IUItem.oiladvrefiner.getBlock().getValue().getBlockType(), TileEntityAdvOilRefinerRender::new);
-        BlockEntityRenderers.register((BlockEntityType<? extends BlockEntityImpOilRefiner>) IUItem.basemachine2.getBlock(BlockBaseMachine3Entity.imp_refiner).getValue().getBlockType(), TileEntityImpOilRefinerRender::new);
-        BlockEntityRenderers.register((BlockEntityType<? extends BlockEntityRollingMachine>) IUItem.basemachine2.getBlock(BlockBaseMachine3Entity.rolling_machine).getValue().getBlockType(), RenderItemRolling::new);
-        BlockEntityRenderers.register((BlockEntityType<? extends BlockEntityMacerator>) IUItem.blockMacerator.getBlock().getValue().getBlockType(), TileEntityRenderMacerator::new);
-        BlockEntityRenderers.register((BlockEntityType<? extends BlockEntityPrimalPump>) IUItem.primal_pump.getBlock().getValue().getBlockType(), TileEntityRenderPump::new);
-        BlockEntityRenderers.register((BlockEntityType<? extends BlockEntityStrongAnvil>) IUItem.strong_anvil.getBlock(0).getValue().getBlockType(), RenderItemStrongAnvil::new);
-        BlockEntityRenderers.register((BlockEntityType<? extends BlockEntitySintezator>) IUItem.blocksintezator.getBlock(0).getValue().getBlockType(), TileEntitySintezatorRenderer::new);
-        BlockEntityRenderers.register((BlockEntityType<? extends BlockEntitySteamTankBoiler>) IUItem.steam_boiler.getBlock(2).getValue().getBlockType(), SteamTankBoilerRenderer::new);
-        BlockEntityRenderers.register((BlockEntityType<? extends BlockEntityMiniPanels>) IUItem.basemachine2.getBlock(BlockBaseMachine3Entity.minipanel).getValue().getBlockType(), TileEntityMiniPanelRender::new);
+        BlockEntityRenderers.register((BlockEntityType<? extends BlockEntityPrimalFluidIntegrator>) IUItem.fluidIntegrator
+                .getBlock().getValue().getBlockType(), PrimalFluidIntegratorRenderer::new);
+        BlockEntityRenderers.register((BlockEntityType<? extends BlockEntityOilRefiner>) IUItem.oilrefiner.getBlock().getValue()
+                .getBlockType(), TileEntityOilRefinerRender::new);
+        BlockEntityRenderers.register((BlockEntityType<? extends BlockEntityAdvOilRefiner>) IUItem.oiladvrefiner.getBlock()
+                .getValue().getBlockType(), TileEntityAdvOilRefinerRender::new);
+        BlockEntityRenderers.register((BlockEntityType<? extends BlockEntityImpOilRefiner>) IUItem.basemachine2.getBlock(BlockBaseMachine3Entity
+                .imp_refiner).getValue().getBlockType(), TileEntityImpOilRefinerRender::new);
+        BlockEntityRenderers.register((BlockEntityType<? extends BlockEntityRollingMachine>) IUItem.basemachine2.getBlock(BlockBaseMachine3Entity
+                .rolling_machine).getValue().getBlockType(), RenderItemRolling::new);
+        BlockEntityRenderers.register((BlockEntityType<? extends BlockEntityMacerator>) IUItem.blockMacerator.getBlock()
+                .getValue().getBlockType(), TileEntityRenderMacerator::new);
+        BlockEntityRenderers.register((BlockEntityType<? extends BlockEntityPrimalPump>) IUItem.primal_pump.getBlock().getValue()
+                .getBlockType(), TileEntityRenderPump::new);
+        BlockEntityRenderers.register((BlockEntityType<? extends BlockEntityStrongAnvil>) IUItem.strong_anvil.getBlock(0)
+                .getValue().getBlockType(), RenderItemStrongAnvil::new);
+        BlockEntityRenderers.register((BlockEntityType<? extends BlockEntitySintezator>) IUItem.blocksintezator.getBlock(0)
+                .getValue().getBlockType(), TileEntitySintezatorRenderer::new);
+        BlockEntityRenderers.register((BlockEntityType<? extends BlockEntitySteamTankBoiler>) IUItem.steam_boiler.getBlock(2)
+                .getValue().getBlockType(), SteamTankBoilerRenderer::new);
+        BlockEntityRenderers.register((BlockEntityType<? extends BlockEntityMiniPanels>) IUItem.basemachine2.getBlock(BlockBaseMachine3Entity
+                .minipanel).getValue().getBlockType(), TileEntityMiniPanelRender::new);
 
+        BlockEntityRenderers.register((BlockEntityType<? extends BlockEntityBaseSteamTurbineTank>) IUItem.steam_turbine
+                .getBlock(13).getValue().getBlockType(), TileEntityRenderSteamTurbineTank::new);
+        BlockEntityRenderers.register((BlockEntityType<? extends BlockEntityBaseSteamTurbineTank>) IUItem.steam_turbine
+                .getBlock(14).getValue().getBlockType(), TileEntityRenderSteamTurbineTank::new);
+        BlockEntityRenderers.register((BlockEntityType<? extends BlockEntityBaseSteamTurbineTank>) IUItem.steam_turbine
+                .getBlock(15).getValue().getBlockType(), TileEntityRenderSteamTurbineTank::new);
+        BlockEntityRenderers.register((BlockEntityType<? extends BlockEntityBaseSteamTurbineTank>) IUItem.steam_turbine
+                .getBlock(16).getValue().getBlockType(), TileEntityRenderSteamTurbineTank::new);
+        BlockEntityRenderers.register((BlockEntityType<? extends BlockEntitySteamStorage>) IUItem.basemachine2.getBlock(BlockBaseMachine3Entity
+                .steam_storage).getValue().getBlockType(), TileEntityRenderSteamStorage::new);
+        BlockEntityRenderers.register((BlockEntityType<? extends BlockEntityCrystallize>) IUItem.basemachine2.getBlock(BlockBaseMachine3Entity
+                .crystallize).getValue().getBlockType(), RenderCoreProcess::new);
+        BlockEntityRenderers.register((BlockEntityType<? extends BlockEntityQuantumMolecular>) IUItem.basemachine2.getBlock(BlockBaseMachine3Entity
+                .quantum_transformer).getValue().getBlockType(), RenderCoreProcess::new);
 
-        BlockEntityRenderers.register((BlockEntityType<? extends BlockEntityBaseSteamTurbineTank>) IUItem.steam_turbine.getBlock(13).getValue().getBlockType(), TileEntityRenderSteamTurbineTank::new);
-        BlockEntityRenderers.register((BlockEntityType<? extends BlockEntityBaseSteamTurbineTank>) IUItem.steam_turbine.getBlock(14).getValue().getBlockType(), TileEntityRenderSteamTurbineTank::new);
-        BlockEntityRenderers.register((BlockEntityType<? extends BlockEntityBaseSteamTurbineTank>) IUItem.steam_turbine.getBlock(15).getValue().getBlockType(), TileEntityRenderSteamTurbineTank::new);
-        BlockEntityRenderers.register((BlockEntityType<? extends BlockEntityBaseSteamTurbineTank>) IUItem.steam_turbine.getBlock(16).getValue().getBlockType(), TileEntityRenderSteamTurbineTank::new);
-        BlockEntityRenderers.register((BlockEntityType<? extends BlockEntitySteamStorage>) IUItem.basemachine2.getBlock(BlockBaseMachine3Entity.steam_storage).getValue().getBlockType(), TileEntityRenderSteamStorage::new);
-        BlockEntityRenderers.register((BlockEntityType<? extends BlockEntityCrystallize>) IUItem.basemachine2.getBlock(BlockBaseMachine3Entity.crystallize).getValue().getBlockType(), RenderCoreProcess::new);
-        BlockEntityRenderers.register((BlockEntityType<? extends BlockEntityQuantumMolecular>) IUItem.basemachine2.getBlock(BlockBaseMachine3Entity.quantum_transformer).getValue().getBlockType(), RenderCoreProcess::new);
+        BlockEntityRenderers.register((BlockEntityType<? extends BlockEntityWindGenerator>) IUItem.basemachine2.getBlock(BlockBaseMachine3Entity
+                .simple_wind_generator).getValue().getBlockType(), KineticGeneratorRenderer::new);
+        BlockEntityRenderers.register((BlockEntityType<? extends BlockEntityWindGenerator>) IUItem.basemachine2.getBlock(BlockBaseMachine3Entity
+                .adv_wind_generator).getValue().getBlockType(), KineticGeneratorRenderer::new);
+        BlockEntityRenderers.register((BlockEntityType<? extends BlockEntityWindGenerator>) IUItem.basemachine2.getBlock(BlockBaseMachine3Entity
+                .imp_wind_generator).getValue().getBlockType(), KineticGeneratorRenderer::new);
+        BlockEntityRenderers.register((BlockEntityType<? extends BlockEntityWindGenerator>) IUItem.basemachine2.getBlock(BlockBaseMachine3Entity
+                .per_wind_generator).getValue().getBlockType(), KineticGeneratorRenderer::new);
 
-        BlockEntityRenderers.register((BlockEntityType<? extends BlockEntityWindGenerator>) IUItem.basemachine2.getBlock(BlockBaseMachine3Entity.simple_wind_generator).getValue().getBlockType(), KineticGeneratorRenderer::new);
-        BlockEntityRenderers.register((BlockEntityType<? extends BlockEntityWindGenerator>) IUItem.basemachine2.getBlock(BlockBaseMachine3Entity.adv_wind_generator).getValue().getBlockType(), KineticGeneratorRenderer::new);
-        BlockEntityRenderers.register((BlockEntityType<? extends BlockEntityWindGenerator>) IUItem.basemachine2.getBlock(BlockBaseMachine3Entity.imp_wind_generator).getValue().getBlockType(), KineticGeneratorRenderer::new);
-        BlockEntityRenderers.register((BlockEntityType<? extends BlockEntityWindGenerator>) IUItem.basemachine2.getBlock(BlockBaseMachine3Entity.per_wind_generator).getValue().getBlockType(), KineticGeneratorRenderer::new);
+        BlockEntityRenderers.register((BlockEntityType<? extends BlockEntityBaseWaterGenerator>) IUItem.basemachine2.getBlock(BlockBaseMachine3Entity
+                .simple_water_generator).getValue().getBlockType(), WaterGeneratorRenderer::new);
+        BlockEntityRenderers.register((BlockEntityType<? extends BlockEntityBaseWaterGenerator>) IUItem.basemachine2.getBlock(BlockBaseMachine3Entity
+                .adv_water_generator).getValue().getBlockType(), WaterGeneratorRenderer::new);
+        BlockEntityRenderers.register((BlockEntityType<? extends BlockEntityBaseWaterGenerator>) IUItem.basemachine2.getBlock(BlockBaseMachine3Entity
+                .imp_water_generator).getValue().getBlockType(), WaterGeneratorRenderer::new);
+        BlockEntityRenderers.register((BlockEntityType<? extends BlockEntityBaseWaterGenerator>) IUItem.basemachine2.getBlock(BlockBaseMachine3Entity
+                .per_water_generator).getValue().getBlockType(), WaterGeneratorRenderer::new);
 
-        BlockEntityRenderers.register((BlockEntityType<? extends BlockEntityBaseWaterGenerator>) IUItem.basemachine2.getBlock(BlockBaseMachine3Entity.simple_water_generator).getValue().getBlockType(), WaterGeneratorRenderer::new);
-        BlockEntityRenderers.register((BlockEntityType<? extends BlockEntityBaseWaterGenerator>) IUItem.basemachine2.getBlock(BlockBaseMachine3Entity.adv_water_generator).getValue().getBlockType(), WaterGeneratorRenderer::new);
-        BlockEntityRenderers.register((BlockEntityType<? extends BlockEntityBaseWaterGenerator>) IUItem.basemachine2.getBlock(BlockBaseMachine3Entity.imp_water_generator).getValue().getBlockType(), WaterGeneratorRenderer::new);
-        BlockEntityRenderers.register((BlockEntityType<? extends BlockEntityBaseWaterGenerator>) IUItem.basemachine2.getBlock(BlockBaseMachine3Entity.per_water_generator).getValue().getBlockType(), WaterGeneratorRenderer::new);
-
-        BlockEntityRenderers.register((BlockEntityType<? extends BlockEntityCreativeSteamStorage>) IUItem.creativeBlock.getBlock(BlockCreativeBlocksEntity.creative_steam_storage).getValue().getBlockType(), TileEntityRenderCreativeSteamStorage::new);
-        BlockEntityRenderers.register((BlockEntityType<? extends BlockEntityLiquedTank>) IUItem.creativeBlock.getBlock(BlockCreativeBlocksEntity.creative_tank_storage).getValue().getBlockType(), TileEntityTankRender::new);
-        BlockEntityRenderers.register((BlockEntityType<? extends BlockEntityAutoLatexCollector>) IUItem.basemachine2.getBlock(BlockBaseMachine3Entity.auto_latex_collector).getValue().getBlockType(), TileEntityRenderAutoLatexCollector::new);
-        BlockEntityRenderers.register((BlockEntityType<? extends BlockEntityApiary>) IUItem.apiary.getBlock(BlockApiaryEntity.apiary).getValue().getBlockType(), TileEntityRenderApiary::new);
-
+        BlockEntityRenderers.register((BlockEntityType<? extends BlockEntityCreativeSteamStorage>) IUItem.creativeBlock
+                .getBlock(BlockCreativeBlocksEntity.creative_steam_storage).getValue().getBlockType(), TileEntityRenderCreativeSteamStorage::new);
+        BlockEntityRenderers.register((BlockEntityType<? extends BlockEntityLiquedTank>) IUItem.creativeBlock.getBlock(BlockCreativeBlocksEntity
+                .creative_tank_storage).getValue().getBlockType(), TileEntityTankRender::new);
+        BlockEntityRenderers.register((BlockEntityType<? extends BlockEntityAutoLatexCollector>) IUItem.basemachine2.getBlock(BlockBaseMachine3Entity
+                .auto_latex_collector).getValue().getBlockType(), TileEntityRenderAutoLatexCollector::new);
+        BlockEntityRenderers.register((BlockEntityType<? extends BlockEntityApiary>) IUItem.apiary.getBlock(BlockApiaryEntity
+                .apiary).getValue().getBlockType(), TileEntityRenderApiary::new);
 
         MinecraftForge.EVENT_BUS.register(new EventSpectralSuitEffect());
         EnumMultiMachine.write();
         new TickHandler();
     }
-
-
-
 
     public void messagePlayer(Player player, String message) {
         if (player != null) {
@@ -350,11 +402,11 @@ public class ClientProxy extends CommonProxy {
         {
             IUCore.proxy.getPropertiesList().forEach(properties -> {
                         for (String property : properties.properties())
-                            ItemProperties.register((Item) properties,
-                                    new ResourceLocation(property), (p_174676_, p_174677_, p_174678_, p_174679_) -> properties.getItemProperty(p_174676_, p_174677_, p_174678_, p_174679_, property));
-                    }
+                    ItemProperties.register((Item) properties,
+                                    new ResourceLocation(property),(p_174676_, p_174677_, p_174678_, p_174679_)
+                            -> properties.getItemProperty(p_174676_, p_174677_, p_174678_, p_174679_, property));
+            }
             );
-
         });
         new ElectricItemTooltipHandler();
     }
@@ -370,5 +422,14 @@ public class ClientProxy extends CommonProxy {
 
     public Player getPlayerInstance() {
         return this.mc.player;
+    }
+    public void registerCropGeometryReload(net.minecraftforge.client.event.RegisterClientReloadListenersEvent event) {
+        event.registerReloadListener((net.minecraft.server.packs.resources.ResourceManagerReloadListener) com.denfop.render
+                .crop.CropModelCache::reload);
+    }
+
+    @SubscribeEvent
+    public void onCropDisconnect(net.minecraftforge.client.event.ClientPlayerNetworkEvent.LoggingOut event) {
+        com.denfop.datagen.loader.SpeciesDataLoader.disconnectClient();
     }
 }

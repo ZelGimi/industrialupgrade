@@ -31,11 +31,9 @@ public class ItemSticks<T extends Enum<T> & ISubEnum> extends ItemMain<T> implem
             case 13:
                 name = "electrum";
                 break;
-
         }
         return new String[]{"forge:rods/" + name, "forge:rods"};
     }
-
 
     public enum Types implements ISubEnum {
         mikhail(0),
@@ -104,5 +102,4 @@ public class ItemSticks<T extends Enum<T> & ISubEnum> extends ItemMain<T> implem
             return this.ID;
         }
     }
-
 }

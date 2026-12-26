@@ -1,0 +1,23 @@
+{
+  "type": "small",
+  "colors": [],
+  "deposit_meta": 19,
+  "enabled": true,
+  "heavy_ore": {
+    "id": "industrialupgrade:mineral/iridosmine",
+    "meta": 7
+  },
+  "inputs": [
+    {
+      "chance": 65,
+      "id": "industrialupgrade:baseore1/osmium",
+      "meta": 3
+    },
+    {
+      "chance": 35,
+      "id": "industrialupgrade:baseore/iridium",
+      "meta": 14
+    }
+  ],
+  "meta": 7
+}

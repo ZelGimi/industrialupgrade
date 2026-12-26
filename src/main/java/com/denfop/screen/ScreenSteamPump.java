@@ -16,7 +16,6 @@ import java.util.Iterator;
 import java.util.List;
 
 public class ScreenSteamPump<T extends ContainerMenuSteamPump> extends ScreenMain<ContainerMenuSteamPump> {
-
     public final ContainerMenuSteamPump container;
 
     public ScreenSteamPump(ContainerMenuSteamPump container1) {
@@ -33,7 +32,7 @@ public class ScreenSteamPump<T extends ContainerMenuSteamPump> extends ScreenMai
     }
 
     private void handleUpgradeTooltip(int mouseX, int mouseY) {
-        if (mouseX >= 3 && mouseX <= 13 && mouseY >= 3 && mouseY <= 13) {
+        if (mouseX >= 3 && mouseX < 13 && mouseY >= 3 && mouseY < 13) {
             List<String> text = new ArrayList<>();
             text.add(Localization.translate("steam_machine.info"));
             List<String> compatibleUpgrades = new ArrayList<>();
@@ -61,13 +60,9 @@ public class ScreenSteamPump<T extends ContainerMenuSteamPump> extends ScreenMai
         super.drawGuiContainerBackgroundLayer(poseStack, f, x, y);
         bindTexture(new ResourceLocation("industrialupgrade", "textures/gui/infobutton.png"));
         this.drawTexturedRect(poseStack, 3.0D, 3.0D, 10.0D, 10.0D, 0.0D, 0.0D);
-
-
     }
-
 
     public ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guisteam_machine.png");
     }
-
 }

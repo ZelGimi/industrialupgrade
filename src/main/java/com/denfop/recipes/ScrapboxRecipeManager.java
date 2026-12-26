@@ -16,7 +16,6 @@ import net.minecraft.world.level.ItemLike;
 import java.util.*;
 
 public final class ScrapboxRecipeManager {
-
     private static final Set<String> EXCLUDED_VANILLA_PATHS = new HashSet<>(Arrays.asList(
             "air",
             "barrier",
@@ -259,11 +258,16 @@ public final class ScrapboxRecipeManager {
     }
 
     private DropTier resolveTier(float rawChance) {
-        if (rawChance >= 0.55F) return DropTier.COMMON;
-        if (rawChance >= 0.20F) return DropTier.UNCOMMON;
-        if (rawChance >= 0.07F) return DropTier.RARE;
-        if (rawChance >= 0.02F) return DropTier.EPIC;
-        if (rawChance >= 0.008F) return DropTier.LEGENDARY;
+        if (rawChance >= 0.55F)
+            return DropTier.COMMON;
+        if (rawChance >= 0.20F)
+            return DropTier.UNCOMMON;
+        if (rawChance >= 0.07F)
+            return DropTier.RARE;
+        if (rawChance >= 0.02F)
+            return DropTier.EPIC;
+        if (rawChance >= 0.008F)
+            return DropTier.LEGENDARY;
         return DropTier.MYTHIC;
     }
 
@@ -339,63 +343,102 @@ public final class ScrapboxRecipeManager {
     }
 
     private float computeVanillaWeight(String path) {
+        if ("elytra".equals(path))
+            return 0.006F;
+        if ("nether_star".equals(path))
+            return 0.008F;
+        if ("dragon_egg".equals(path))
+            return 0.006F;
+        if ("enchanted_golden_apple".equals(path))
+            return 0.010F;
 
-        if ("elytra".equals(path)) return 0.006F;
-        if ("nether_star".equals(path)) return 0.008F;
-        if ("dragon_egg".equals(path)) return 0.006F;
-        if ("enchanted_golden_apple".equals(path)) return 0.010F;
+        if ("netherite_upgrade_smithing_template".equals(path))
+            return 0.010F;
+        if (path.endsWith("_armor_trim_smithing_template"))
+            return 0.014F;
 
-        if ("netherite_upgrade_smithing_template".equals(path)) return 0.010F;
-        if (path.endsWith("_armor_trim_smithing_template")) return 0.014F;
+        if ("sniffer_egg".equals(path))
+            return 0.020F;
+        if ("totem_of_undying".equals(path))
+            return 0.020F;
+        if ("dragon_breath".equals(path))
+            return 0.030F;
+        if ("echo_shard".equals(path))
+            return 0.024F;
+        if ("recovery_compass".equals(path))
+            return 0.024F;
+        if ("heart_of_the_sea".equals(path))
+            return 0.020F;
+        if ("conduit".equals(path))
+            return 0.016F;
+        if ("beacon".equals(path))
+            return 0.012F;
+        if ("disc_fragment_5".equals(path))
+            return 0.018F;
+        if ("nautilus_shell".equals(path))
+            return 0.030F;
 
-        if ("sniffer_egg".equals(path)) return 0.020F;
-        if ("totem_of_undying".equals(path)) return 0.020F;
-        if ("dragon_breath".equals(path)) return 0.030F;
-        if ("echo_shard".equals(path)) return 0.024F;
-        if ("recovery_compass".equals(path)) return 0.024F;
-        if ("heart_of_the_sea".equals(path)) return 0.020F;
-        if ("conduit".equals(path)) return 0.016F;
-        if ("beacon".equals(path)) return 0.012F;
-        if ("disc_fragment_5".equals(path)) return 0.018F;
-        if ("nautilus_shell".equals(path)) return 0.030F;
+        if ("creeper_head".equals(path))
+            return 0.020F;
+        if ("zombie_head".equals(path))
+            return 0.020F;
+        if ("dragon_head".equals(path))
+            return 0.018F;
+        if ("piglin_head".equals(path))
+            return 0.018F;
+        if ("skeleton_skull".equals(path))
+            return 0.020F;
+        if ("wither_skeleton_skull".equals(path))
+            return 0.014F;
 
-        if ("creeper_head".equals(path)) return 0.020F;
-        if ("zombie_head".equals(path)) return 0.020F;
-        if ("dragon_head".equals(path)) return 0.018F;
-        if ("piglin_head".equals(path)) return 0.018F;
-        if ("skeleton_skull".equals(path)) return 0.020F;
-        if ("wither_skeleton_skull".equals(path)) return 0.014F;
-
-        if (path.endsWith("_pottery_sherd")) return 0.028F;
+        if (path.endsWith("_pottery_sherd"))
+            return 0.028F;
 
         if (path.startsWith("music_disc_")) {
-            if ("music_disc_relic".equals(path)) return 0.024F;
-            if ("music_disc_pigstep".equals(path)) return 0.024F;
-            if ("music_disc_otherside".equals(path)) return 0.024F;
-            if ("music_disc_5".equals(path)) return 0.024F;
+            if ("music_disc_relic".equals(path))
+                return 0.024F;
+            if ("music_disc_pigstep".equals(path))
+                return 0.024F;
+            if ("music_disc_otherside".equals(path))
+                return 0.024F;
+            if ("music_disc_5".equals(path))
+                return 0.024F;
             return 0.035F;
         }
 
-
         if (this.isArmorOrTool(path)) {
-            if (path.startsWith("wooden_")) return 0.55F;
-            if (path.startsWith("stone_")) return 0.42F;
-            if (path.startsWith("chainmail_")) return 0.090F;
-            if (path.startsWith("iron_")) return 0.180F;
-            if (path.startsWith("golden_")) return 0.140F;
-            if (path.startsWith("diamond_")) return 0.045F;
-            if (path.startsWith("netherite_")) return 0.016F;
-            if ("bow".equals(path)) return 0.220F;
-            if ("crossbow".equals(path)) return 0.140F;
-            if ("shield".equals(path)) return 0.120F;
-            if ("trident".equals(path)) return 0.020F;
-            if ("fishing_rod".equals(path)) return 0.160F;
-            if ("flint_and_steel".equals(path)) return 0.140F;
-            if ("shears".equals(path)) return 0.140F;
-            if ("brush".equals(path)) return 0.120F;
+            if (path.startsWith("wooden_"))
+                return 0.55F;
+            if (path.startsWith("stone_"))
+                return 0.42F;
+            if (path.startsWith("chainmail_"))
+                return 0.090F;
+            if (path.startsWith("iron_"))
+                return 0.180F;
+            if (path.startsWith("golden_"))
+                return 0.140F;
+            if (path.startsWith("diamond_"))
+                return 0.045F;
+            if (path.startsWith("netherite_"))
+                return 0.016F;
+            if ("bow".equals(path))
+                return 0.220F;
+            if ("crossbow".equals(path))
+                return 0.140F;
+            if ("shield".equals(path))
+                return 0.120F;
+            if ("trident".equals(path))
+                return 0.020F;
+            if ("fishing_rod".equals(path))
+                return 0.160F;
+            if ("flint_and_steel".equals(path))
+                return 0.140F;
+            if ("shears".equals(path))
+                return 0.140F;
+            if ("brush".equals(path))
+                return 0.120F;
             return 0.160F;
         }
-
 
         switch (path) {
             case "coal":
@@ -434,238 +477,431 @@ public final class ScrapboxRecipeManager {
         }
 
         if (path.endsWith("_ore")) {
-            if (path.contains("diamond")) return 0.030F;
-            if (path.contains("emerald")) return 0.040F;
-            if (path.contains("gold")) return 0.100F;
-            if (path.contains("iron")) return 0.130F;
-            if (path.contains("copper")) return 0.150F;
-            if (path.contains("lapis")) return 0.120F;
-            if (path.contains("redstone")) return 0.120F;
-            if (path.contains("coal")) return 0.180F;
-            if (path.contains("nether_quartz")) return 0.120F;
+            if (path.contains("diamond"))
+                return 0.030F;
+            if (path.contains("emerald"))
+                return 0.040F;
+            if (path.contains("gold"))
+                return 0.100F;
+            if (path.contains("iron"))
+                return 0.130F;
+            if (path.contains("copper"))
+                return 0.150F;
+            if (path.contains("lapis"))
+                return 0.120F;
+            if (path.contains("redstone"))
+                return 0.120F;
+            if (path.contains("coal"))
+                return 0.180F;
+            if (path.contains("nether_quartz"))
+                return 0.120F;
             return 0.120F;
         }
 
         if (path.endsWith("_block")) {
-            if (path.contains("netherite")) return 0.008F;
-            if (path.contains("diamond")) return 0.018F;
-            if (path.contains("emerald")) return 0.024F;
-            if (path.contains("gold")) return 0.050F;
-            if (path.contains("iron")) return 0.070F;
-            if (path.contains("copper")) return 0.100F;
-            if (path.contains("redstone")) return 0.100F;
-            if (path.contains("lapis")) return 0.090F;
-            if (path.contains("coal")) return 0.120F;
-            if (path.contains("amethyst")) return 0.100F;
+            if (path.contains("netherite"))
+                return 0.008F;
+            if (path.contains("diamond"))
+                return 0.018F;
+            if (path.contains("emerald"))
+                return 0.024F;
+            if (path.contains("gold"))
+                return 0.050F;
+            if (path.contains("iron"))
+                return 0.070F;
+            if (path.contains("copper"))
+                return 0.100F;
+            if (path.contains("redstone"))
+                return 0.100F;
+            if (path.contains("lapis"))
+                return 0.090F;
+            if (path.contains("coal"))
+                return 0.120F;
+            if (path.contains("amethyst"))
+                return 0.100F;
         }
 
+        if ("hopper".equals(path))
+            return 0.080F;
+        if ("observer".equals(path))
+            return 0.090F;
+        if ("comparator".equals(path))
+            return 0.090F;
+        if ("repeater".equals(path))
+            return 0.100F;
+        if ("piston".equals(path))
+            return 0.120F;
+        if ("sticky_piston".equals(path))
+            return 0.080F;
+        if ("dispenser".equals(path))
+            return 0.120F;
+        if ("dropper".equals(path))
+            return 0.130F;
+        if ("daylight_detector".equals(path))
+            return 0.110F;
+        if ("target".equals(path))
+            return 0.120F;
+        if ("lectern".equals(path))
+            return 0.130F;
+        if ("smithing_table".equals(path))
+            return 0.080F;
+        if ("cartography_table".equals(path))
+            return 0.120F;
+        if ("fletching_table".equals(path))
+            return 0.120F;
+        if ("loom".equals(path))
+            return 0.120F;
+        if ("stonecutter".equals(path))
+            return 0.110F;
+        if ("grindstone".equals(path))
+            return 0.110F;
+        if ("anvil".equals(path))
+            return 0.060F;
+        if ("chipped_anvil".equals(path))
+            return 0.050F;
+        if ("damaged_anvil".equals(path))
+            return 0.045F;
+        if ("enchanting_table".equals(path))
+            return 0.035F;
+        if ("brewing_stand".equals(path))
+            return 0.060F;
+        if ("cauldron".equals(path))
+            return 0.100F;
+        if ("barrel".equals(path))
+            return 0.180F;
+        if ("chest".equals(path))
+            return 0.220F;
+        if ("ender_chest".equals(path))
+            return 0.040F;
+        if ("shulker_box".equals(path) || path.endsWith("_shulker_box"))
+            return 0.030F;
+        if ("item_frame".equals(path))
+            return 0.160F;
+        if ("glow_item_frame".equals(path))
+            return 0.070F;
+        if ("armor_stand".equals(path))
+            return 0.120F;
+        if ("lead".equals(path))
+            return 0.120F;
+        if ("name_tag".equals(path))
+            return 0.060F;
+        if ("saddle".equals(path))
+            return 0.050F;
+        if ("spyglass".equals(path))
+            return 0.100F;
+        if ("clock".equals(path))
+            return 0.080F;
+        if ("compass".equals(path))
+            return 0.090F;
+        if ("map".equals(path))
+            return 0.110F;
+        if ("paper".equals(path))
+            return 0.280F;
+        if ("book".equals(path))
+            return 0.180F;
+        if ("bookshelf".equals(path))
+            return 0.120F;
+        if ("chiseled_bookshelf".equals(path))
+            return 0.080F;
+        if ("bucket".equals(path))
+            return 0.180F;
+        if ("water_bucket".equals(path))
+            return 0.100F;
+        if ("lava_bucket".equals(path))
+            return 0.080F;
+        if ("milk_bucket".equals(path))
+            return 0.100F;
+        if (path.endsWith("_bucket"))
+            return 0.060F;
+        if ("minecart".equals(path))
+            return 0.100F;
+        if (path.endsWith("_minecart"))
+            return 0.080F;
+        if (path.endsWith("_boat") || path.endsWith("_raft"))
+            return 0.120F;
+        if (path.endsWith("_chest_boat") || path.endsWith("_chest_raft"))
+            return 0.080F;
+        if ("rail".equals(path))
+            return 0.220F;
+        if ("powered_rail".equals(path))
+            return 0.080F;
+        if ("detector_rail".equals(path))
+            return 0.100F;
+        if ("activator_rail".equals(path))
+            return 0.100F;
+        if ("sculk_sensor".equals(path))
+            return 0.080F;
+        if ("calibrated_sculk_sensor".equals(path))
+            return 0.040F;
+        if ("sculk_catalyst".equals(path))
+            return 0.060F;
+        if ("sculk_shrieker".equals(path))
+            return 0.050F;
 
-        if ("hopper".equals(path)) return 0.080F;
-        if ("observer".equals(path)) return 0.090F;
-        if ("comparator".equals(path)) return 0.090F;
-        if ("repeater".equals(path)) return 0.100F;
-        if ("piston".equals(path)) return 0.120F;
-        if ("sticky_piston".equals(path)) return 0.080F;
-        if ("dispenser".equals(path)) return 0.120F;
-        if ("dropper".equals(path)) return 0.130F;
-        if ("daylight_detector".equals(path)) return 0.110F;
-        if ("target".equals(path)) return 0.120F;
-        if ("lectern".equals(path)) return 0.130F;
-        if ("smithing_table".equals(path)) return 0.080F;
-        if ("cartography_table".equals(path)) return 0.120F;
-        if ("fletching_table".equals(path)) return 0.120F;
-        if ("loom".equals(path)) return 0.120F;
-        if ("stonecutter".equals(path)) return 0.110F;
-        if ("grindstone".equals(path)) return 0.110F;
-        if ("anvil".equals(path)) return 0.060F;
-        if ("chipped_anvil".equals(path)) return 0.050F;
-        if ("damaged_anvil".equals(path)) return 0.045F;
-        if ("enchanting_table".equals(path)) return 0.035F;
-        if ("brewing_stand".equals(path)) return 0.060F;
-        if ("cauldron".equals(path)) return 0.100F;
-        if ("barrel".equals(path)) return 0.180F;
-        if ("chest".equals(path)) return 0.220F;
-        if ("ender_chest".equals(path)) return 0.040F;
-        if ("shulker_box".equals(path) || path.endsWith("_shulker_box")) return 0.030F;
-        if ("item_frame".equals(path)) return 0.160F;
-        if ("glow_item_frame".equals(path)) return 0.070F;
-        if ("armor_stand".equals(path)) return 0.120F;
-        if ("lead".equals(path)) return 0.120F;
-        if ("name_tag".equals(path)) return 0.060F;
-        if ("saddle".equals(path)) return 0.050F;
-        if ("spyglass".equals(path)) return 0.100F;
-        if ("clock".equals(path)) return 0.080F;
-        if ("compass".equals(path)) return 0.090F;
-        if ("map".equals(path)) return 0.110F;
-        if ("paper".equals(path)) return 0.280F;
-        if ("book".equals(path)) return 0.180F;
-        if ("bookshelf".equals(path)) return 0.120F;
-        if ("chiseled_bookshelf".equals(path)) return 0.080F;
-        if ("bucket".equals(path)) return 0.180F;
-        if ("water_bucket".equals(path)) return 0.100F;
-        if ("lava_bucket".equals(path)) return 0.080F;
-        if ("milk_bucket".equals(path)) return 0.100F;
-        if (path.endsWith("_bucket")) return 0.060F;
-        if ("minecart".equals(path)) return 0.100F;
-        if (path.endsWith("_minecart")) return 0.080F;
-        if (path.endsWith("_boat") || path.endsWith("_raft")) return 0.120F;
-        if (path.endsWith("_chest_boat") || path.endsWith("_chest_raft")) return 0.080F;
-        if ("rail".equals(path)) return 0.220F;
-        if ("powered_rail".equals(path)) return 0.080F;
-        if ("detector_rail".equals(path)) return 0.100F;
-        if ("activator_rail".equals(path)) return 0.100F;
-        if ("sculk_sensor".equals(path)) return 0.080F;
-        if ("calibrated_sculk_sensor".equals(path)) return 0.040F;
-        if ("sculk_catalyst".equals(path)) return 0.060F;
-        if ("sculk_shrieker".equals(path)) return 0.050F;
+        if ("stick".equals(path))
+            return 0.95F;
+        if ("string".equals(path))
+            return 0.70F;
+        if ("bone".equals(path))
+            return 0.70F;
+        if ("arrow".equals(path))
+            return 0.65F;
+        if ("spectral_arrow".equals(path))
+            return 0.050F;
+        if ("rotten_flesh".equals(path))
+            return 0.75F;
+        if ("spider_eye".equals(path))
+            return 0.45F;
+        if ("gunpowder".equals(path))
+            return 0.50F;
+        if ("slime_ball".equals(path))
+            return 0.22F;
+        if ("magma_cream".equals(path))
+            return 0.12F;
+        if ("blaze_powder".equals(path))
+            return 0.10F;
+        if ("blaze_rod".equals(path))
+            return 0.060F;
+        if ("ender_pearl".equals(path))
+            return 0.070F;
+        if ("ghast_tear".equals(path))
+            return 0.040F;
+        if ("phantom_membrane".equals(path))
+            return 0.050F;
+        if ("rabbit_foot".equals(path))
+            return 0.030F;
+        if ("rabbit_hide".equals(path))
+            return 0.180F;
+        if ("feather".equals(path))
+            return 0.60F;
+        if ("leather".equals(path))
+            return 0.42F;
+        if ("prismarine_shard".equals(path))
+            return 0.140F;
+        if ("prismarine_crystals".equals(path))
+            return 0.100F;
+        if ("ink_sac".equals(path))
+            return 0.26F;
+        if ("glow_ink_sac".equals(path))
+            return 0.090F;
+        if ("shulker_shell".equals(path))
+            return 0.040F;
+        if ("turtle_scute".equals(path))
+            return 0.030F;
+        if ("goat_horn".equals(path))
+            return 0.050F;
+        if ("experience_bottle".equals(path))
+            return 0.060F;
+        if ("ominous_banner".equals(path))
+            return 0.030F;
 
+        if ("wheat".equals(path))
+            return 0.80F;
+        if ("wheat_seeds".equals(path))
+            return 0.70F;
+        if ("beetroot".equals(path))
+            return 0.70F;
+        if ("beetroot_seeds".equals(path))
+            return 0.70F;
+        if ("potato".equals(path))
+            return 0.80F;
+        if ("baked_potato".equals(path))
+            return 0.55F;
+        if ("poisonous_potato".equals(path))
+            return 0.25F;
+        if ("carrot".equals(path))
+            return 0.80F;
+        if ("golden_carrot".equals(path))
+            return 0.090F;
+        if ("apple".equals(path))
+            return 0.55F;
+        if ("golden_apple".equals(path))
+            return 0.050F;
+        if ("melon_slice".equals(path))
+            return 0.70F;
+        if ("melon_seeds".equals(path))
+            return 0.60F;
+        if ("pumpkin_pie".equals(path))
+            return 0.30F;
+        if ("pumpkin_seeds".equals(path))
+            return 0.60F;
+        if ("egg".equals(path))
+            return 0.45F;
+        if ("honey_bottle".equals(path))
+            return 0.30F;
+        if ("honeycomb".equals(path))
+            return 0.30F;
+        if ("sweet_berries".equals(path))
+            return 0.55F;
+        if ("glow_berries".equals(path))
+            return 0.35F;
+        if ("chorus_fruit".equals(path))
+            return 0.16F;
+        if ("popped_chorus_fruit".equals(path))
+            return 0.12F;
+        if ("kelp".equals(path))
+            return 0.55F;
+        if ("dried_kelp".equals(path))
+            return 0.40F;
+        if ("cocoa_beans".equals(path))
+            return 0.40F;
+        if ("sugar_cane".equals(path))
+            return 0.65F;
+        if ("bamboo".equals(path))
+            return 0.70F;
+        if ("nether_wart".equals(path))
+            return 0.28F;
+        if ("torchflower_seeds".equals(path))
+            return 0.060F;
+        if ("pitcher_pod".equals(path))
+            return 0.060F;
 
-        if ("stick".equals(path)) return 0.95F;
-        if ("string".equals(path)) return 0.70F;
-        if ("bone".equals(path)) return 0.70F;
-        if ("arrow".equals(path)) return 0.65F;
-        if ("spectral_arrow".equals(path)) return 0.050F;
-        if ("rotten_flesh".equals(path)) return 0.75F;
-        if ("spider_eye".equals(path)) return 0.45F;
-        if ("gunpowder".equals(path)) return 0.50F;
-        if ("slime_ball".equals(path)) return 0.22F;
-        if ("magma_cream".equals(path)) return 0.12F;
-        if ("blaze_powder".equals(path)) return 0.10F;
-        if ("blaze_rod".equals(path)) return 0.060F;
-        if ("ender_pearl".equals(path)) return 0.070F;
-        if ("ghast_tear".equals(path)) return 0.040F;
-        if ("phantom_membrane".equals(path)) return 0.050F;
-        if ("rabbit_foot".equals(path)) return 0.030F;
-        if ("rabbit_hide".equals(path)) return 0.180F;
-        if ("feather".equals(path)) return 0.60F;
-        if ("leather".equals(path)) return 0.42F;
-        if ("prismarine_shard".equals(path)) return 0.140F;
-        if ("prismarine_crystals".equals(path)) return 0.100F;
-        if ("ink_sac".equals(path)) return 0.26F;
-        if ("glow_ink_sac".equals(path)) return 0.090F;
-        if ("shulker_shell".equals(path)) return 0.040F;
-        if ("turtle_scute".equals(path)) return 0.030F;
-        if ("goat_horn".equals(path)) return 0.050F;
-        if ("experience_bottle".equals(path)) return 0.060F;
-        if ("ominous_banner".equals(path)) return 0.030F;
-
-        if ("wheat".equals(path)) return 0.80F;
-        if ("wheat_seeds".equals(path)) return 0.70F;
-        if ("beetroot".equals(path)) return 0.70F;
-        if ("beetroot_seeds".equals(path)) return 0.70F;
-        if ("potato".equals(path)) return 0.80F;
-        if ("baked_potato".equals(path)) return 0.55F;
-        if ("poisonous_potato".equals(path)) return 0.25F;
-        if ("carrot".equals(path)) return 0.80F;
-        if ("golden_carrot".equals(path)) return 0.090F;
-        if ("apple".equals(path)) return 0.55F;
-        if ("golden_apple".equals(path)) return 0.050F;
-        if ("melon_slice".equals(path)) return 0.70F;
-        if ("melon_seeds".equals(path)) return 0.60F;
-        if ("pumpkin_pie".equals(path)) return 0.30F;
-        if ("pumpkin_seeds".equals(path)) return 0.60F;
-        if ("egg".equals(path)) return 0.45F;
-        if ("honey_bottle".equals(path)) return 0.30F;
-        if ("honeycomb".equals(path)) return 0.30F;
-        if ("sweet_berries".equals(path)) return 0.55F;
-        if ("glow_berries".equals(path)) return 0.35F;
-        if ("chorus_fruit".equals(path)) return 0.16F;
-        if ("popped_chorus_fruit".equals(path)) return 0.12F;
-        if ("kelp".equals(path)) return 0.55F;
-        if ("dried_kelp".equals(path)) return 0.40F;
-        if ("cocoa_beans".equals(path)) return 0.40F;
-        if ("sugar_cane".equals(path)) return 0.65F;
-        if ("bamboo".equals(path)) return 0.70F;
-        if ("nether_wart".equals(path)) return 0.28F;
-        if ("torchflower_seeds".equals(path)) return 0.060F;
-        if ("pitcher_pod".equals(path)) return 0.060F;
-
-        if (this.isRawMeat(path)) return 0.55F;
-        if (this.isCookedFood(path)) return 0.40F;
-
+        if (this.isRawMeat(path))
+            return 0.55F;
+        if (this.isCookedFood(path))
+            return 0.40F;
 
         if (this.isWoodFamily(path)) {
-            if (path.endsWith("_sapling") || path.endsWith("_propagule")) return 0.34F;
-            if (path.endsWith("_leaves")) return 0.26F;
+            if (path.endsWith("_sapling") || path.endsWith("_propagule"))
+                return 0.34F;
+            if (path.endsWith("_leaves"))
+                return 0.26F;
             if (path.endsWith("_log") || path.endsWith("_wood") || path.endsWith("_stem") || path.endsWith("_hyphae"))
                 return 0.60F;
-            if (path.endsWith("_planks")) return 0.50F;
-            if (path.endsWith("_door") || path.endsWith("_trapdoor")) return 0.24F;
-            if (path.endsWith("_fence") || path.endsWith("_fence_gate")) return 0.22F;
-            if (path.endsWith("_slab")) return 0.22F;
-            if (path.endsWith("_stairs")) return 0.24F;
-            if (path.endsWith("_sign") || path.endsWith("_hanging_sign")) return 0.20F;
-            if (path.endsWith("_button") || path.endsWith("_pressure_plate")) return 0.18F;
-            if (path.endsWith("_boat") || path.endsWith("_raft")) return 0.12F;
-            if (path.endsWith("_chest_boat") || path.endsWith("_chest_raft")) return 0.08F;
+            if (path.endsWith("_planks"))
+                return 0.50F;
+            if (path.endsWith("_door") || path.endsWith("_trapdoor"))
+                return 0.24F;
+            if (path.endsWith("_fence") || path.endsWith("_fence_gate"))
+                return 0.22F;
+            if (path.endsWith("_slab"))
+                return 0.22F;
+            if (path.endsWith("_stairs"))
+                return 0.24F;
+            if (path.endsWith("_sign") || path.endsWith("_hanging_sign"))
+                return 0.20F;
+            if (path.endsWith("_button") || path.endsWith("_pressure_plate"))
+                return 0.18F;
+            if (path.endsWith("_boat") || path.endsWith("_raft"))
+                return 0.12F;
+            if (path.endsWith("_chest_boat") || path.endsWith("_chest_raft"))
+                return 0.08F;
             return 0.32F;
         }
 
         if (this.isPlantOrFlower(path)) {
-            if (path.contains("torchflower")) return 0.050F;
-            if (path.contains("pitcher")) return 0.060F;
-            if (path.contains("wither_rose")) return 0.040F;
-            if (path.contains("spore_blossom")) return 0.060F;
-            if (path.contains("big_dripleaf") || path.contains("small_dripleaf")) return 0.18F;
-            if (path.contains("pink_petals")) return 0.24F;
+            if (path.contains("torchflower"))
+                return 0.050F;
+            if (path.contains("pitcher"))
+                return 0.060F;
+            if (path.contains("wither_rose"))
+                return 0.040F;
+            if (path.contains("spore_blossom"))
+                return 0.060F;
+            if (path.contains("big_dripleaf") || path.contains("small_dripleaf"))
+                return 0.18F;
+            if (path.contains("pink_petals"))
+                return 0.24F;
             if (path.contains("sunflower") || path.contains("rose_bush") || path.contains("lilac") || path.contains("peony"))
                 return 0.26F;
             return 0.28F;
         }
 
-
         if (this.isStoneFamily(path)) {
-            if (path.contains("deepslate")) return 0.42F;
-            if (path.contains("blackstone")) return 0.34F;
-            if (path.contains("prismarine")) return 0.22F;
-            if (path.contains("purpur")) return 0.20F;
-            if (path.contains("mud_brick")) return 0.26F;
-            if (path.contains("sandstone")) return 0.34F;
-            if (path.contains("red_sandstone")) return 0.30F;
-            if (path.contains("stone_brick")) return 0.34F;
-            if (path.contains("brick")) return 0.28F;
-            if (path.contains("quartz")) return 0.16F;
-            if (path.contains("end_stone")) return 0.20F;
-            if (path.contains("calcite")) return 0.30F;
-            if (path.contains("tuff")) return 0.32F;
-            if (path.contains("smooth_basalt")) return 0.28F;
-            if (path.contains("basalt")) return 0.26F;
-            if (path.contains("obsidian")) return 0.10F;
-            if (path.contains("crying_obsidian")) return 0.060F;
+            if (path.contains("deepslate"))
+                return 0.42F;
+            if (path.contains("blackstone"))
+                return 0.34F;
+            if (path.contains("prismarine"))
+                return 0.22F;
+            if (path.contains("purpur"))
+                return 0.20F;
+            if (path.contains("mud_brick"))
+                return 0.26F;
+            if (path.contains("sandstone"))
+                return 0.34F;
+            if (path.contains("red_sandstone"))
+                return 0.30F;
+            if (path.contains("stone_brick"))
+                return 0.34F;
+            if (path.contains("brick"))
+                return 0.28F;
+            if (path.contains("quartz"))
+                return 0.16F;
+            if (path.contains("end_stone"))
+                return 0.20F;
+            if (path.contains("calcite"))
+                return 0.30F;
+            if (path.contains("tuff"))
+                return 0.32F;
+            if (path.contains("smooth_basalt"))
+                return 0.28F;
+            if (path.contains("basalt"))
+                return 0.26F;
+            if (path.contains("obsidian"))
+                return 0.10F;
+            if (path.contains("crying_obsidian"))
+                return 0.060F;
             return 0.36F;
         }
 
-        if (path.endsWith("_wool")) return 0.24F;
-        if (path.endsWith("_carpet")) return 0.18F;
-        if (path.endsWith("_bed")) return 0.18F;
-        if (path.endsWith("_banner")) return 0.16F;
-        if (path.endsWith("_candle")) return 0.18F;
-        if (path.endsWith("_glass")) return 0.16F;
-        if (path.endsWith("_glass_pane")) return 0.14F;
-        if (path.endsWith("_terracotta")) return 0.18F;
-        if (path.endsWith("_concrete")) return 0.18F;
-        if (path.endsWith("_concrete_powder")) return 0.20F;
-        if (path.endsWith("_glazed_terracotta")) return 0.16F;
-        if (path.endsWith("_stained_glass")) return 0.16F;
-        if (path.endsWith("_stained_glass_pane")) return 0.14F;
+        if (path.endsWith("_wool"))
+            return 0.24F;
+        if (path.endsWith("_carpet"))
+            return 0.18F;
+        if (path.endsWith("_bed"))
+            return 0.18F;
+        if (path.endsWith("_banner"))
+            return 0.16F;
+        if (path.endsWith("_candle"))
+            return 0.18F;
+        if (path.endsWith("_glass"))
+            return 0.16F;
+        if (path.endsWith("_glass_pane"))
+            return 0.14F;
+        if (path.endsWith("_terracotta"))
+            return 0.18F;
+        if (path.endsWith("_concrete"))
+            return 0.18F;
+        if (path.endsWith("_concrete_powder"))
+            return 0.20F;
+        if (path.endsWith("_glazed_terracotta"))
+            return 0.16F;
+        if (path.endsWith("_stained_glass"))
+            return 0.16F;
+        if (path.endsWith("_stained_glass_pane"))
+            return 0.14F;
 
-
-        if ("netherrack".equals(path)) return 0.60F;
-        if ("soul_sand".equals(path)) return 0.34F;
-        if ("soul_soil".equals(path)) return 0.34F;
-        if ("glowstone".equals(path)) return 0.18F;
-        if ("glowstone_dust".equals(path)) return 0.22F;
-        if ("magma_block".equals(path)) return 0.22F;
-        if ("warped_fungus".equals(path)) return 0.22F;
-        if ("crimson_fungus".equals(path)) return 0.22F;
-        if ("warped_roots".equals(path)) return 0.20F;
-        if ("crimson_roots".equals(path)) return 0.20F;
-        if ("nether_sprouts".equals(path)) return 0.18F;
-        if ("twisting_vines".equals(path)) return 0.18F;
-        if ("weeping_vines".equals(path)) return 0.18F;
-        if ("chorus_flower".equals(path)) return 0.12F;
-        if ("end_rod".equals(path)) return 0.12F;
-
+        if ("netherrack".equals(path))
+            return 0.60F;
+        if ("soul_sand".equals(path))
+            return 0.34F;
+        if ("soul_soil".equals(path))
+            return 0.34F;
+        if ("glowstone".equals(path))
+            return 0.18F;
+        if ("glowstone_dust".equals(path))
+            return 0.22F;
+        if ("magma_block".equals(path))
+            return 0.22F;
+        if ("warped_fungus".equals(path))
+            return 0.22F;
+        if ("crimson_fungus".equals(path))
+            return 0.22F;
+        if ("warped_roots".equals(path))
+            return 0.20F;
+        if ("crimson_roots".equals(path))
+            return 0.20F;
+        if ("nether_sprouts".equals(path))
+            return 0.18F;
+        if ("twisting_vines".equals(path))
+            return 0.18F;
+        if ("weeping_vines".equals(path))
+            return 0.18F;
+        if ("chorus_flower".equals(path))
+            return 0.12F;
+        if ("end_rod".equals(path))
+            return 0.12F;
 
         return 0.20F;
     }
@@ -814,11 +1050,11 @@ public final class ScrapboxRecipeManager {
 
     private enum DropTier {
         COMMON(52.0F),
-        UNCOMMON(27.0F),
-        RARE(12.0F),
-        EPIC(6.0F),
-        LEGENDARY(2.5F),
-        MYTHIC(0.5F);
+                UNCOMMON(27.0F),
+                RARE(12.0F),
+                EPIC(6.0F),
+                LEGENDARY(2.5F),
+                MYTHIC(0.5F);
 
         private final float percent;
 

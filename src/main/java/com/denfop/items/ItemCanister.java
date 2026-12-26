@@ -1,6 +1,5 @@
 package com.denfop.items;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.blocks.FluidName;
 import net.minecraft.core.NonNullList;
@@ -9,11 +8,9 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.material.Fluid;
 
 public class ItemCanister extends ItemFluidContainer {
-
     public ItemCanister() {
         super(1000, ModConfig.itemInt("canister_capacity", 1));
     }
-
 
     @Override
     public void fillItemCategory(CreativeModeTab p_41391_, NonNullList<ItemStack> p_41392_) {
@@ -24,10 +21,7 @@ public class ItemCanister extends ItemFluidContainer {
         }
     }
 
-
     public boolean canfill(Fluid fluid) {
         return fluid == FluidName.fluidmotoroil.getInstance().get() || fluid == FluidName.fluidsteam_oil.getInstance().get();
     }
-
-
 }

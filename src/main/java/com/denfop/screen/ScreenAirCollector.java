@@ -11,7 +11,6 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.resources.ResourceLocation;
 
 public class ScreenAirCollector<T extends ContainerMenuAirCollector> extends ScreenMain<ContainerMenuAirCollector> {
-
     private static final ResourceLocation background;
 
     static {
@@ -72,9 +71,12 @@ public class ScreenAirCollector<T extends ContainerMenuAirCollector> extends Scr
 
     protected void drawForegroundLayer(PoseStack poseStack, int par1, int par2) {
         super.drawForegroundLayer(poseStack, par1, par2);
-        TankWidget.createNormal(this, 36, 20, container.base.fluidTank[0]).drawForeground(poseStack, par1, par2);
-        TankWidget.createNormal(this, 80, 20, container.base.fluidTank[1]).drawForeground(poseStack, par1, par2);
-        TankWidget.createNormal(this, 128, 20, container.base.fluidTank[2]).drawForeground(poseStack, par1, par2);
+        TankWidget.createNormal(this, 36, 20, container.base.fluidTank[0]).drawForeground(poseStack, par1,
+                par2);
+        TankWidget.createNormal(this, 80, 20, container.base.fluidTank[1]).drawForeground(poseStack, par1,
+                par2);
+        TankWidget.createNormal(this, 128, 20, container.base.fluidTank[2]).drawForeground(poseStack, par1,
+                par2);
     }
 
     @Override
@@ -89,10 +91,11 @@ public class ScreenAirCollector<T extends ContainerMenuAirCollector> extends Scr
             bindTexture(new ResourceLocation("industrialupgrade", "textures/gui/infobutton.png"));
             this.drawTexturedRect(poseStack, 3.0D, 3.0D, 10.0D, 10.0D, 0.0D, 0.0D);
         }
-        TankWidget.createNormal(this, 36, 20, container.base.fluidTank[0]).drawBackground(poseStack, this.guiLeft, guiTop);
-        TankWidget.createNormal(this, 80, 20, container.base.fluidTank[1]).drawBackground(poseStack, this.guiLeft, guiTop);
-        TankWidget.createNormal(this, 128, 20, container.base.fluidTank[2]).drawBackground(poseStack, this.guiLeft, guiTop);
-
+        TankWidget.createNormal(this, 36, 20, container.base.fluidTank[0]).drawBackground(poseStack, this.guiLeft,
+                guiTop);
+        TankWidget.createNormal(this, 80, 20, container.base.fluidTank[1]).drawBackground(poseStack, this.guiLeft,
+                guiTop);
+        TankWidget.createNormal(this, 128, 20, container.base.fluidTank[2]).drawBackground(poseStack, this.guiLeft,
+                guiTop);
     }
-
 }

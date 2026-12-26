@@ -13,7 +13,6 @@ import java.util.function.Supplier;
 import static com.denfop.register.Register.ITEMS;
 
 public class DataSimpleItem<E extends Item, T extends ResourceLocation> {
-
     RegistryObject<E> registryObject;
 
     public DataSimpleItem(T resource, Supplier<E> supplier) {
@@ -30,7 +29,6 @@ public class DataSimpleItem<E extends Item, T extends ResourceLocation> {
         }
 
         registryObject = ret;
-
     }
 
     public RegistryObject<E> getRegistryObject() {

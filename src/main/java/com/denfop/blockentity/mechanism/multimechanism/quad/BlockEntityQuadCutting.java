@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism.multimechanism.quad;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.blockentity.MultiBlockEntity;
@@ -15,16 +14,18 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityQuadCutting extends BlockEntityMultiMachine {
-
     private final SoilPollutionComponent pollutionSoil;
     private final AirPollutionComponent pollutionAir;
 
     public BlockEntityQuadCutting(BlockPos pos, BlockState state) {
-        super(EnumMultiMachine.QUAD_Cutting.usagePerTick, EnumMultiMachine.QUAD_Cutting.lenghtOperation, BlockMoreMachine2Entity.quad_cutting,
+        super(EnumMultiMachine.QUAD_Cutting.usagePerTick, EnumMultiMachine.QUAD_Cutting.lenghtOperation, BlockMoreMachine2Entity
+                .quad_cutting,
                 pos, state
         );
-        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("perfect_cutting_machine_soil_pollution_amount", 0.025D)));
-        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("perfect_cutting_machine_air_pollution_amount", 0.05D)));
+        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("perfect_cutting_machine_soil_pollution_amount",
+                0.025D)));
+        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("perfect_cutting_machine_air_pollution_amount",
+                0.05D)));
     }
 
     public MultiBlockEntity getTeBlock() {
@@ -43,7 +44,6 @@ public class BlockEntityQuadCutting extends BlockEntityMultiMachine {
         return Localization.translate("iu.blockCutting3.name");
     }
 
-
     public String getInterruptSoundFile() {
         return "Machines/InterruptOne.ogg";
     }
@@ -51,5 +51,4 @@ public class BlockEntityQuadCutting extends BlockEntityMultiMachine {
     public String getStartSoundFile() {
         return "Machines/cutter.ogg";
     }
-
 }

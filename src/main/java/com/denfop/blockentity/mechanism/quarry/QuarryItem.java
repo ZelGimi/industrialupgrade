@@ -1,6 +1,6 @@
 package com.denfop.blockentity.mechanism.quarry;
 
-
+import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
@@ -12,7 +12,6 @@ import java.util.List;
 import java.util.Objects;
 
 public class QuarryItem {
-
     private final ItemStack stack;
     private TagKey<Item> oreDict;
 
@@ -30,9 +29,19 @@ public class QuarryItem {
         this.stack = stack;
         this.oreDict = oreDict;
     }
+    public QuarryItem(TagKey<Item> oreDict, int amount) {
+        this.oreDict = oreDict;
+        this.stack = Registry.ITEM.getTag(this.oreDict)
+                .flatMap(named -> named.stream().findFirst())
+                .map(Holder::value)
+                .map(ItemStack::new)
+                .orElse(ItemStack.EMPTY).copy();
+
+        ;
+        this.stack.setCount(amount);
+    }
 
     public QuarryItem(String oreDict) {
-
         this.oreDict = TagKey.create(Registry.ITEM_REGISTRY, new ResourceLocation(oreDict));
         this.stack = ForgeRegistries.ITEMS.tags()
                 .getTag(this.oreDict)
@@ -40,7 +49,6 @@ public class QuarryItem {
                 .findFirst()
                 .map(ItemStack::new)
                 .orElse(ItemStack.EMPTY);
-
     }
 
     @Override
@@ -52,12 +60,12 @@ public class QuarryItem {
             return false;
         }
         QuarryItem that = (QuarryItem) o;
-        return this.stack.is(that.getStack().getItem());
+        return this.stack.getItem() == that.getStack().getItem();
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(stack, oreDict);
+        return Objects.hashCode(stack.getItem());
     }
 
     public ItemStack getStack() {
@@ -75,5 +83,4 @@ public class QuarryItem {
     public boolean isShard() {
         return this.getOreDict().location().getPath().startsWith("shard");
     }
-
 }

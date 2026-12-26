@@ -10,7 +10,6 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.resources.ResourceLocation;
 
 public class ScreenExchanger<T extends ContainerMenuExchanger> extends ScreenMain<ContainerMenuExchanger> {
-
     public ScreenExchanger(ContainerMenuExchanger guiContainer) {
         super(guiContainer);
         this.componentList.clear();
@@ -21,19 +20,18 @@ public class ScreenExchanger<T extends ContainerMenuExchanger> extends ScreenMai
                     @Override
                     public String getText() {
                         return "+1";
-                    }
-                })
+            }
+        })
         ));
         this.addComponent(new ScreenWidget(this, 81, 57 + 22, 22, 22,
                 new WidgetDefault<>(new ComponentButton(this.container.base, 1) {
                     @Override
                     public String getText() {
                         return "-1";
-                    }
-                })
+            }
+        })
         ));
     }
-
 
     @Override
     protected void drawForegroundLayer(PoseStack poseStack, final int par1, final int par2) {
@@ -45,9 +43,9 @@ public class ScreenExchanger<T extends ContainerMenuExchanger> extends ScreenMai
         );
     }
 
-
     @Override
-    protected void drawBackgroundAndTitle(PoseStack poseStack, final float partialTicks, final int mouseX, final int mouseY) {
+    protected void drawBackgroundAndTitle(PoseStack poseStack, final float partialTicks, final int mouseX,
+            final int mouseY) {
         this.bindTexture();
         this.drawTexturedModalRect(poseStack, this.guiLeft, this.guiTop, 0, 0, this.imageWidth, this.imageHeight);
         this.drawTexturedModalRect(poseStack, this.guiLeft + 81, this.guiTop + 55, 188, 3, 23, 23);
@@ -55,13 +53,10 @@ public class ScreenExchanger<T extends ContainerMenuExchanger> extends ScreenMai
         this.drawTexturedModalRect(poseStack, this.guiLeft + 81, this.guiTop + 57 - 26, 188, 43, 22, 22);
         this.drawTexturedModalRect(poseStack, this.guiLeft + 40, this.guiTop + 57, 197, 26, 30, 15);
         this.drawTexturedModalRect(poseStack, this.guiLeft + 81, this.guiTop + 57 + 22, 211, 43, 22, 22);
-
-
     }
 
     @Override
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guigraphite4.png");
     }
-
 }

@@ -10,7 +10,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 
 public class PacketOpenPlanetaryTranslocatorScreen implements IPacket {
-
     public PacketOpenPlanetaryTranslocatorScreen() {
     }
 
@@ -33,7 +32,6 @@ public class PacketOpenPlanetaryTranslocatorScreen implements IPacket {
     public void readPacket(final CustomPacketBuffer buffer, final Player entityPlayer) {
         SpaceTeleportScreenData data = new SpaceTeleportScreenData(buffer);
         data.setScreen();
-
     }
 
     @Override

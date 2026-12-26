@@ -7,7 +7,6 @@ import java.util.LinkedList;
 import java.util.List;
 
 public class Path {
-
     public final List<ConductorInfo> conductors;
     public final ICoolSink target;
     public final Direction targetDirection;
@@ -27,9 +26,7 @@ public class Path {
         this.min = min;
     }
 
-
     public List<ConductorInfo> getConductors() {
         return conductors;
     }
-
 }

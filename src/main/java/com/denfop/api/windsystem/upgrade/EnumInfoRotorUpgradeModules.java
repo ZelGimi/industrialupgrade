@@ -8,26 +8,26 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 public enum EnumInfoRotorUpgradeModules {
-    STRENGTH_I(1, 4, 0.05), // 0
-    STRENGTH_II(2, 4, 0.1), // 1
-    STRENGTH_III(3, 4, 0.15), // 2
-    EFFICIENCY_I(1, 2, 0.05),// 3
-    EFFICIENCY_II(2, 2, 0.1), // 4
-    EFFICIENCY_III(3, 2, 0.15),//5
-    POWER_I(1, 4, 0.1),//6
-    POWER_II(2, 4, 0.15),//7
-    POWER_III(3, 4, 0.2),//8
-    AUTO(1, 1, 1),//9
-    MIN(1, 1, 1),//10
-    WIND_I(1, 1, 1, true, 12, 13),//11
-    WIND_II(2, 1, 2, true, 11, 13),//12
-    WIND_III(3, 1, 3, true, 12, 11),//13
-    WIND_POWER_I(1, 1, 1, true, 15, 16),//14
-    WIND_POWER_II(2, 1, 2, true, 14, 16),//15
-    WIND_POWER_III(3, 1, 3, true, 15, 14),//16
-    REPAIR_I(1, 1, 10, true, 18, 19),//17
-    REPAIR_II(2, 1, 8, true, 17, 19),//18
-    REPAIR_III(3, 1, 6, true, 18, 17),//19
+    STRENGTH_I(1, 4, 0.05),
+    STRENGTH_II(2, 4, 0.1),
+    STRENGTH_III(3, 4, 0.15),
+    EFFICIENCY_I(1, 2, 0.05),
+    EFFICIENCY_II(2, 2, 0.1),
+    EFFICIENCY_III(3, 2, 0.15),
+    POWER_I(1, 4, 0.1),
+    POWER_II(2, 4, 0.15),
+    POWER_III(3, 4, 0.2),
+    AUTO(1, 1, 1),
+    MIN(1, 1, 1),
+    WIND_I(1, 1, 1, true, 12, 13),
+    WIND_II(2, 1, 2, true, 11, 13),
+    WIND_III(3, 1, 3, true, 12, 11),
+    WIND_POWER_I(1, 1, 1, true, 15, 16),
+    WIND_POWER_II(2, 1, 2, true, 14, 16),
+    WIND_POWER_III(3, 1, 3, true, 15, 14),
+    REPAIR_I(1, 1, 10, true, 18, 19),
+    REPAIR_II(2, 1, 8, true, 17, 19),
+    REPAIR_III(3, 1, 6, true, 18, 17),
     ;
 
     public final String name;

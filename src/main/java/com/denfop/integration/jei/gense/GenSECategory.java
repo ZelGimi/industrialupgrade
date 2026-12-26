@@ -24,29 +24,27 @@ import net.minecraft.resources.ResourceLocation;
 import javax.annotation.Nonnull;
 
 public class GenSECategory extends ScreenMain implements IRecipeCategory<GenSEHandler> {
-
     private final IDrawableStatic bg;
     private final JeiInform jeiInform;
-
 
     public GenSECategory(
             IGuiHelper guiHelper, JeiInform jeiInform
     ) {
-        super(((BlockEntityNuclearWasteRecycler) BlockBaseMachine3Entity.nuclear_waste_recycler.getDummyTe()).getGuiContainer(Minecraft.getInstance().player));
+        super(((BlockEntityNuclearWasteRecycler) BlockBaseMachine3Entity.nuclear_waste_recycler.getDummyTe()).getGuiContainer(Minecraft
+                .getInstance().player));
         this.jeiInform = jeiInform;
         this.title = net.minecraft.network.chat.Component.literal(getTitles());
-        bg = guiHelper.createDrawable(new ResourceLocation(Constants.MOD_ID, "textures/gui/sunnariumgenerator.png"), 3, 3, 160,
+        bg = guiHelper.createDrawable(new ResourceLocation(Constants.MOD_ID, "textures/gui/sunnariumgenerator.png"),
+                3, 3, 160,
                 75
         );
     }
-
 
     @Nonnull
     @Override
     public String getTitles() {
         return Localization.translate(ItemStackHelper.fromData(IUItem.blockSE, 1, 0).getDescriptionId());
     }
-
 
     @Nonnull
     @Override
@@ -60,8 +58,8 @@ public class GenSECategory extends ScreenMain implements IRecipeCategory<GenSEHa
     }
 
     @Override
-    public void draw(GenSEHandler recipe, IRecipeSlotsView recipeSlotsView, PoseStack stack, double mouseX, double mouseY) {
-
+    public void draw(GenSEHandler recipe, IRecipeSlotsView recipeSlotsView, PoseStack stack, double mouseX,
+            double mouseY) {
     }
 
     @Override
@@ -69,10 +67,7 @@ public class GenSECategory extends ScreenMain implements IRecipeCategory<GenSEHa
         builder.addSlot(RecipeIngredientRole.OUTPUT, 38, 27).addItemStack(recipe.getOutput());
     }
 
-
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/sunnariumgenerator.png");
     }
-
-
 }
