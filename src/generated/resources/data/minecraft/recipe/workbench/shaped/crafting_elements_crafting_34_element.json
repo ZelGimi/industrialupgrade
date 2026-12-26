@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_21_element",
+    "B": "#c:plates/manganese",
+    "C": "#c:gears/aluminium"
+  },
+  "pattern": [
+    "CBC",
+    "BCB",
+    " A "
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_34_element"
+  }
+}

@@ -1,15 +1,15 @@
 package com.denfop.api.reactors;
 
+import com.denfop.api.transfer.MachineFluidTank;
 import com.denfop.api.multiblock.IMainMultiBlock;
 import com.denfop.componets.Energy;
-import net.minecraft.item.ItemStack;
-import net.minecraftforge.fluids.FluidTank;
+import net.minecraft.world.item.ItemStack;
 
 public interface IGraphiteReactor extends IAdvReactor, IMainMultiBlock {
 
-    FluidTank getWaterTank();
+    MachineFluidTank getWaterTank();
 
-    FluidTank getCoalDioxideTank();
+    MachineFluidTank getCoalDioxideTank();
 
     ItemStack getGraphite(int index);
 
@@ -23,9 +23,9 @@ public interface IGraphiteReactor extends IAdvReactor, IMainMultiBlock {
 
     void consumeGraphite(int index);
 
-    FluidTank getSteamTank();
+    MachineFluidTank getSteamTank();
 
-    FluidTank getOxideTank();
+    MachineFluidTank getOxideTank();
 
 
     double workCoolant(double heat);

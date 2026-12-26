@@ -1,15 +1,13 @@
 package com.denfop.items.energy;
 
-import com.denfop.container.ContainerBase;
-import com.denfop.container.ContainerHeldUpgradeItem;
-import com.denfop.gui.GuiUpgradeItem;
-import com.denfop.invslot.Inventory;
+import com.denfop.api.container.CustomWorldContainer;
+import com.denfop.containermenu.ContainerMenuBase;
+import com.denfop.containermenu.ContainerMenuHeldUpgradeItem;
+import com.denfop.inventory.Inventory;
 import com.denfop.items.ItemStackInventory;
-import net.minecraft.client.gui.GuiScreen;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.item.ItemStack;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import com.denfop.screen.ScreenUpgradeItem;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 
 import javax.annotation.Nonnull;
 
@@ -18,23 +16,18 @@ public class ItemStackUpgradeItem extends ItemStackInventory {
     public final ItemStack itemStack1;
 
 
-    public ItemStackUpgradeItem(EntityPlayer player, ItemStack stack) {
+    public ItemStackUpgradeItem(Player player, ItemStack stack) {
         super(player, stack, 0);
         this.itemStack1 = stack;
     }
 
-    public void save() {
-        super.save();
+
+    public ContainerMenuBase<ItemStackUpgradeItem> getGuiContainer(Player player) {
+        return new ContainerMenuHeldUpgradeItem(this, player);
     }
 
-
-    public ContainerBase<ItemStackUpgradeItem> getGuiContainer(EntityPlayer player) {
-        return new ContainerHeldUpgradeItem(this);
-    }
-
-    @SideOnly(Side.CLIENT)
-    public GuiScreen getGui(EntityPlayer player, boolean isAdmin) {
-        return new GuiUpgradeItem(new ContainerHeldUpgradeItem(this), itemStack1);
+    public CustomWorldContainer.MenuScreen getGui(Player player, ContainerMenuBase<? extends CustomWorldContainer> isAdmin) {
+        return new ScreenUpgradeItem((ContainerMenuHeldUpgradeItem) isAdmin, itemStack1);
     }
 
 

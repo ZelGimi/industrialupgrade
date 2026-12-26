@@ -1,0 +1,16 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:nanobox",
+    "B": "industrialupgrade:crafting_elements/crafting_25_element"
+  },
+  "pattern": [
+    " A ",
+    "ABA",
+    " A "
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_249_element"
+  }
+}

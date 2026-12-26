@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:water_reactors/water_levelfuel",
+    "B": "industrialupgrade:crafting_elements/crafting_420_element",
+    "C": "industrialupgrade:crafting_elements/crafting_426_element",
+    "D": "industrialupgrade:crafting_elements/crafting_424_element"
+  },
+  "pattern": [
+    "BDB",
+    "CAC",
+    "B B"
+  ],
+  "result": {
+    "id": "industrialupgrade:water_reactors/water_adv_levelfuel"
+  }
+}

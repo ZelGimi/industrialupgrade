@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_21_element",
+    "B": "#c:plates/tin",
+    "C": "#c:plates/chromium",
+    "D": "#c:plates/gold"
+  },
+  "pattern": [
+    "CCC",
+    "BAB",
+    "D D"
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_73_element"
+  }
+}

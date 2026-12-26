@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:basemachine3/imp_comb_pump",
+    "B": "industrialupgrade:crafting_elements/crafting_157_element",
+    "C": "industrialupgrade:crafting_elements/crafting_140_element"
+  },
+  "pattern": [
+    "CBC",
+    " A ",
+    "C C"
+  ],
+  "result": {
+    "id": "industrialupgrade:basemachine3/per_comb_pump"
+  }
+}

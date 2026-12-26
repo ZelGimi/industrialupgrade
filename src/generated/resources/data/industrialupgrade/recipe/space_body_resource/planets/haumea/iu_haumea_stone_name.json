@@ -1,0 +1,15 @@
+{
+  "type": "industrialupgrade:body_resource",
+  "body": "haumea",
+  "chance": 40,
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:spacestone/haumea_stone"
+    }
+  ],
+  "maxChance": 100,
+  "percent": 65,
+  "roverType": "satellite"
+}

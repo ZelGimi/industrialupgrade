@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_260_element",
+    "B": "industrialupgrade:crafting_elements/crafting_140_element",
+    "D": "industrialupgrade:basemachine3/imp_redstone_generator"
+  },
+  "pattern": [
+    "BAB",
+    " D ",
+    "B B"
+  ],
+  "result": {
+    "id": "industrialupgrade:basemachine3/per_redstone_generator"
+  }
+}

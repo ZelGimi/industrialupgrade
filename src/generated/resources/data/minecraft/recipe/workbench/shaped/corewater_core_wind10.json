@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "B": "industrialupgrade:water_rotor/water_myphical",
+    "C": "industrialupgrade:quantumitems6",
+    "D": "industrialupgrade:excitednucleus/sincore"
+  },
+  "pattern": [
+    "DCD",
+    "CBC",
+    " C "
+  ],
+  "result": {
+    "id": "industrialupgrade:corewater/core_wind10"
+  }
+}

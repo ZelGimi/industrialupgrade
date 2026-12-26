@@ -1,0 +1,19 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_21_element",
+    "B": "industrialupgrade:honeycomb",
+    "C": "industrialupgrade:crafting_elements/crafting_480_element",
+    "D": "#c:plates/bor",
+    "E": "industrialupgrade:crafting_elements/crafting_295_element"
+  },
+  "pattern": [
+    "DBD",
+    "CAC",
+    " E "
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_667_element"
+  }
+}

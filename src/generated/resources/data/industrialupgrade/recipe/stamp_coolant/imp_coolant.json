@@ -1,0 +1,38 @@
+{
+  "type": "industrialupgrade:stamp_coolant",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:reactors/adv_coolant",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:itemcell/itemcell",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "c:plates/tungsten",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "c:doubleplate/duralumin",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:reactors/imp_coolant",
+      "toFluidRecipe": false
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_478_element",
+    "B": "industrialupgrade:crafting_elements/crafting_40_element",
+    "C": "industrialupgrade:crafting_elements/crafting_97_element"
+  },
+  "pattern": [
+    "AAA",
+    "ABA",
+    " C "
+  ],
+  "result": {
+    "id": "industrialupgrade:armour/hazmat_helmet"
+  }
+}

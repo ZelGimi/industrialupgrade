@@ -1,0 +1,20 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_251_element",
+    "B": "industrialupgrade:blockresource/machine",
+    "C": "industrialupgrade:crafting_elements/crafting_43_element",
+    "D": "industrialupgrade:motors_with_improved_bearings_",
+    "E": "industrialupgrade:additionmodule/purifier",
+    "F": "industrialupgrade:crafting_elements/crafting_154_element"
+  },
+  "pattern": [
+    "CAC",
+    "EBF",
+    " D "
+  ],
+  "result": {
+    "id": "industrialupgrade:basemachine3/oil_purifier"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:plates/titanium",
+    "B": "minecraft:redstone"
+  },
+  "pattern": [
+    "BAB",
+    "ABA",
+    "BAB"
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_731_element"
+  }
+}

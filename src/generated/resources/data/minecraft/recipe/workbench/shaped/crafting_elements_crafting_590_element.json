@@ -1,0 +1,16 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:plates/neodymium",
+    "B": "#c:plates/platinum"
+  },
+  "pattern": [
+    "A  ",
+    "BAB",
+    "BBB"
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_590_element"
+  }
+}

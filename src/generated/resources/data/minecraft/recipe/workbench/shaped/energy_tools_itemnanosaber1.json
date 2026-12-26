@@ -1,0 +1,19 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:compresscarbon",
+    "B": "#c:plates/adamantium",
+    "C": "industrialupgrade:energy_tools/nano_saber",
+    "D": "minecraft:glowstone",
+    "E": "industrialupgrade:battery/lapotron_crystal"
+  },
+  "pattern": [
+    "AB ",
+    "AC ",
+    "DEB"
+  ],
+  "result": {
+    "id": "industrialupgrade:energy_tools/itemnanosaber1"
+  }
+}

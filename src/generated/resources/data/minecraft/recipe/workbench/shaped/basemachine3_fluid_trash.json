@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_458_element",
+    "B": "industrialupgrade:blockresource/machine",
+    "C": "industrialupgrade:crafting_elements/crafting_27_element"
+  },
+  "pattern": [
+    " A ",
+    " B ",
+    " C "
+  ],
+  "result": {
+    "id": "industrialupgrade:basemachine3/fluid_trash"
+  }
+}

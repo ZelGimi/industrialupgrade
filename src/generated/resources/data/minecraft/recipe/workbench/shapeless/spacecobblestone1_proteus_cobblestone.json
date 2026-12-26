@@ -1,0 +1,13 @@
+{
+  "type": "industrialupgrade:shapeless_recipe",
+  "category": "misc",
+  "ingredients": [
+    "industrialupgrade:itemspace/proteus_boulder",
+    "industrialupgrade:itemspace/proteus_boulder",
+    "industrialupgrade:itemspace/proteus_boulder",
+    "industrialupgrade:itemspace/proteus_boulder"
+  ],
+  "result": {
+    "id": "industrialupgrade:spacecobblestone1/proteus_cobblestone"
+  }
+}

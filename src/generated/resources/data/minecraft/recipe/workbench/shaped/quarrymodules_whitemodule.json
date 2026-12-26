@@ -1,0 +1,16 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "minecraft:paper",
+    "C": "industrialupgrade:module_schedule"
+  },
+  "pattern": [
+    "A A",
+    " C ",
+    "A A"
+  ],
+  "result": {
+    "id": "industrialupgrade:quarrymodules/whitemodule"
+  }
+}

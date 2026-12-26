@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:planet_add",
+  "angle": 119,
+  "colonies": true,
+  "distance": 8.3,
+  "level": "six",
+  "name": "pluto",
+  "oxygen": false,
+  "pressure": false,
+  "rotation": 1.8,
+  "size": 0.05,
+  "star": "sun",
+  "system": "solarsystem",
+  "temperature": -247,
+  "texture": "industrialupgrade:textures/planet/pluto.png",
+  "time": 0.15,
+  "type_body": "neutral"
+}

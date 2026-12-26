@@ -1,0 +1,20 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_24_element",
+    "B": "#c:gears/iridium",
+    "C": "minecraft:diamond_axe",
+    "D": "minecraft:diamond_pickaxe",
+    "E": "minecraft:diamond_shovel",
+    "F": "#c:gears/magnesium"
+  },
+  "pattern": [
+    "CDE",
+    "BAB",
+    "FFF"
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_254_element"
+  }
+}

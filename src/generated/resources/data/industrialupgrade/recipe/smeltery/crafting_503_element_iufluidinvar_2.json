@@ -1,0 +1,32 @@
+{
+  "type": "industrialupgrade:smeltery",
+  "inputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "c:casings/invar",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "c:casings/invar",
+      "toFluidRecipe": true
+    }
+  ],
+  "isFluidRecipe": true,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:crafting_elements/crafting_503_element",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "fluid",
+      "amount": 45,
+      "id": "industrialupgrade:iufluidinvar",
+      "toFluidRecipe": true
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:graphene_plate",
+    "B": "#c:plates/steel",
+    "C": "industrialupgrade:crafting_elements/crafting_479_element"
+  },
+  "pattern": [
+    "ABA",
+    "BCB",
+    "ABA"
+  ],
+  "result": {
+    "id": "industrialupgrade:upgrade_casing"
+  }
+}

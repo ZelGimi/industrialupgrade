@@ -1,0 +1,12 @@
+{
+  "parent" : "block/cube",
+  "textures" : {
+    "particle" : "industrialupgrade:block/water_reactor/socket/adv_socket_side",
+    "down" : "industrialupgrade:block/water_reactor/socket/adv_socket_side",
+    "up" : "industrialupgrade:block/water_reactor/socket/adv_socket_side",
+    "north" : "industrialupgrade:block/water_reactor/socket/adv_socket_side",
+    "east" : "industrialupgrade:block/water_reactor/socket/adv_socket_side",
+    "south" : "industrialupgrade:block/water_reactor/socket/adv_socket_side",
+    "west" : "industrialupgrade:block/water_reactor/socket/adv_socket_side"
+  }
+}

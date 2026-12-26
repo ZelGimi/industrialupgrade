@@ -1,0 +1,20 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:daynight_solar_panel_glass/adv",
+    "B": "industrialupgrade:excitednucleus/advcore",
+    "C": "industrialupgrade:itemsunnarium/sunnarium_enriched_plate",
+    "D": "industrialupgrade:basemachine3/solar_iu",
+    "E": "industrialupgrade:crafting_elements/crafting_42_element",
+    "H": "industrialupgrade:crafting_elements/crafting_568_element"
+  },
+  "pattern": [
+    "ABA",
+    "CDC",
+    "HEH"
+  ],
+  "result": {
+    "id": "industrialupgrade:machines/advanced_solar_paneliu"
+  }
+}

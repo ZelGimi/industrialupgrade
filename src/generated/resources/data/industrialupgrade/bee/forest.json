@@ -1,0 +1,30 @@
+{
+  "biome_groups": [
+    "biome"
+  ],
+  "biomes": [],
+  "birth_ticks": 450,
+  "chance": 10,
+  "flower": "industrialupgrade:poppy",
+  "incompatible": [
+    "industrialupgrade:plains",
+    "industrialupgrade:swamp"
+  ],
+  "item_texture": "industrialupgrade:item/forest_bee",
+  "lifecycle_ticks": 8593,
+  "max_swarm": 120,
+  "mortality_rate": 0.03,
+  "name": "forest",
+  "night": false,
+  "offspring": 3,
+  "sun": true,
+  "territory": [
+    -8.0,
+    -4.0,
+    -8.0,
+    8.0,
+    4.0,
+    8.0
+  ],
+  "weather_resistance": 0
+}

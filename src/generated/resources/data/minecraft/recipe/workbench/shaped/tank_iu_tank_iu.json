@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:itemcell/itemcell",
+    "B": "industrialupgrade:itemdoubleplates/invar_doubleplate",
+    "C": "industrialupgrade:alloyplate/nichrome"
+  },
+  "pattern": [
+    "BAB",
+    "CAC",
+    "BAB"
+  ],
+  "result": {
+    "id": "industrialupgrade:tank_iu/tank_iu"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "industrialupgrade:shapeless_recipe",
+  "category": "misc",
+  "ingredients": [
+    "industrialupgrade:itemspace/tethys_boulder",
+    "industrialupgrade:itemspace/tethys_boulder",
+    "industrialupgrade:itemspace/tethys_boulder",
+    "industrialupgrade:itemspace/tethys_boulder"
+  ],
+  "result": {
+    "id": "industrialupgrade:spacecobblestone1/tethys_cobblestone"
+  }
+}

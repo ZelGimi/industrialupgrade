@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_21_element",
+    "B": "industrialupgrade:fertilizer",
+    "C": "#c:gears/barium",
+    "D": "#c:plates/steel"
+  },
+  "pattern": [
+    "CBC",
+    "DAD",
+    "   "
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_689_element"
+  }
+}

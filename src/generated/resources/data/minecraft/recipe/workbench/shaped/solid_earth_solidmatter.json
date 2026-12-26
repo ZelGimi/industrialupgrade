@@ -1,0 +1,19 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:casings/mikhail",
+    "B": "#c:casings/chromium",
+    "C": "#c:doubleplate/alcled",
+    "D": "industrialupgrade:basemachine/per_matter",
+    "E": "industrialupgrade:itemcore/procore"
+  },
+  "pattern": [
+    "ABA",
+    "CDC",
+    "EBE"
+  ],
+  "result": {
+    "id": "industrialupgrade:solid/earth_solidmatter"
+  }
+}

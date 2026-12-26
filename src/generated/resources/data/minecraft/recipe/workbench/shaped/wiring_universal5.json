@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:wiring/universal4",
+    "B": "industrialupgrade:itemdoubleplates/steel_doubleplate",
+    "C": "#c:doubleplate/vitalium"
+  },
+  "pattern": [
+    " A ",
+    "BCB",
+    " A "
+  ],
+  "result": {
+    "id": "industrialupgrade:wiring/universal5"
+  }
+}

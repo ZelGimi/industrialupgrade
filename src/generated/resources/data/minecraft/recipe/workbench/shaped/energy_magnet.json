@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:ingots/vitalium",
+    "B": "#c:ingots/ferromanganese",
+    "C": "#c:doubleplate/mikhail",
+    "D": "industrialupgrade:battery/advanced_re_battery"
+  },
+  "pattern": [
+    "A B",
+    "CDC",
+    " C "
+  ],
+  "result": {
+    "id": "industrialupgrade:energy/magnet"
+  }
+}

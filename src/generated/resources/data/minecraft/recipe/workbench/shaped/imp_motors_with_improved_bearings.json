@@ -1,0 +1,19 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:compressed_redstone",
+    "B": "industrialupgrade:electronic_stabilizers",
+    "C": "industrialupgrade:graphene_wire",
+    "D": "industrialupgrade:crafting_elements/crafting_96_element",
+    "E": "industrialupgrade:crafting_elements/crafting_592_element"
+  },
+  "pattern": [
+    " A ",
+    "BDB",
+    "CEC"
+  ],
+  "result": {
+    "id": "industrialupgrade:imp_motors_with_improved_bearings_"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "model": {
+    "type": "industrialupgrade:item_overrides",
+    "base": {
+      "type": "minecraft:model",
+      "model": "industrialupgrade:item/battery/charging_lapotron_crystal"
+    },
+    "overrides": [
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "industrialupgrade:item/battery/charging_lapotron_crystal0"
+        },
+        "predicate": {
+          "level": 0.0
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "industrialupgrade:item/battery/charging_lapotron_crystal1"
+        },
+        "predicate": {
+          "level": 0.25
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "industrialupgrade:item/battery/charging_lapotron_crystal2"
+        },
+        "predicate": {
+          "level": 0.5
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "industrialupgrade:item/battery/charging_lapotron_crystal3"
+        },
+        "predicate": {
+          "level": 0.75
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "industrialupgrade:item/battery/charging_lapotron_crystal4"
+        },
+        "predicate": {
+          "level": 1.0
+        }
+      }
+    ]
+  }
+}

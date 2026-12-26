@@ -1,0 +1,16 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_21_element",
+    "B": "#c:platedense/iron"
+  },
+  "pattern": [
+    " B ",
+    "BAB",
+    " B "
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_241_element"
+  }
+}

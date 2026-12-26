@@ -1,0 +1,19 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:water_reactors/water_imp_tank",
+    "B": "industrialupgrade:crafting_elements/crafting_405_element",
+    "C": "industrialupgrade:crafting_elements/crafting_396_element",
+    "D": "industrialupgrade:crafting_elements/crafting_50_element",
+    "E": "industrialupgrade:crafting_elements/crafting_398_element"
+  },
+  "pattern": [
+    "BDB",
+    "EAE",
+    "BCB"
+  ],
+  "result": {
+    "id": "industrialupgrade:water_reactors/water_per_tank"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:itemcore/procore",
+    "B": "industrialupgrade:module_schedule",
+    "C": "#c:doubleplate/muntsa",
+    "D": "industrialupgrade:crafting_elements/crafting_69_element"
+  },
+  "pattern": [
+    " D ",
+    "ABA",
+    " C "
+  ],
+  "result": {
+    "id": "industrialupgrade:quarrymodules/macerator"
+  }
+}

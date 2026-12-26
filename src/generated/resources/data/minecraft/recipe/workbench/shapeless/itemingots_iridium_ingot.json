@@ -1,0 +1,11 @@
+{
+  "type": "industrialupgrade:shapeless_recipe",
+  "category": "misc",
+  "ingredients": [
+    "industrialupgrade:baseblockingot1/iridium"
+  ],
+  "result": {
+    "count": 9,
+    "id": "industrialupgrade:itemingots/iridium_ingot"
+  }
+}

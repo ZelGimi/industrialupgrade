@@ -1,0 +1,29 @@
+{
+  "type": "industrialupgrade:elec_refractory_furnace",
+  "inputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "c:dusts/magnesium",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "fluid",
+      "amount": 2,
+      "id": "industrialupgrade:iufluidfluorhyd",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:raw_ingot/raw_ingot_magnesium",
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "temperature": 1000
+  }
+}

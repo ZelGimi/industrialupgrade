@@ -1,0 +1,19 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "B": "industrialupgrade:adv_spectral_box",
+    "D": "industrialupgrade:energy_tools/quantumdrill",
+    "F": "industrialupgrade:crafting_elements/crafting_532_element",
+    "H": "industrialupgrade:crafting_elements/crafting_525_element",
+    "T": "industrialupgrade:crafting_elements/crafting_285_element"
+  },
+  "pattern": [
+    "THT",
+    "TDT",
+    "BFB"
+  ],
+  "result": {
+    "id": "industrialupgrade:energy_tools/spectraldrill"
+  }
+}

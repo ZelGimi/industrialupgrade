@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:casings/thallium",
+    "B": "industrialupgrade:crafting_elements/crafting_776_element",
+    "D": "#c:plates/tantalum"
+  },
+  "pattern": [
+    "A A",
+    "BDB",
+    "ABA"
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_777_element"
+  }
+}

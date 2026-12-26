@@ -1,0 +1,15 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:nuclearresource/neptunium_smalldust"
+  },
+  "pattern": [
+    "AAA",
+    "AAA",
+    "AAA"
+  ],
+  "result": {
+    "id": "industrialupgrade:nuclearresource/neptunium_dust"
+  }
+}

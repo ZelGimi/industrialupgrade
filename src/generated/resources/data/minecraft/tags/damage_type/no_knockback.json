@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "industrialupgrade:radiation",
+      "required": false
+    },
+    {
+      "id": "industrialupgrade:bee",
+      "required": false
+    }
+  ]
+}

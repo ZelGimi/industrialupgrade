@@ -1,0 +1,20 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:steam_turbine/steam_turbine_imp_exchanger",
+    "B": "#c:plates/woods",
+    "C": "industrialupgrade:crafting_elements/crafting_115_element",
+    "D": "industrialupgrade:crafting_elements/crafting_402_element",
+    "E": "industrialupgrade:crafting_elements/crafting_597_element",
+    "F": "industrialupgrade:crafting_elements/crafting_585_element"
+  },
+  "pattern": [
+    "DCD",
+    "BAB",
+    "FEF"
+  ],
+  "result": {
+    "id": "industrialupgrade:steam_turbine/steam_turbine_per_exchanger"
+  }
+}

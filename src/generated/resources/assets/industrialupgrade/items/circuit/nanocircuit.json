@@ -1,0 +1,29 @@
+{
+  "model": {
+    "type": "industrialupgrade:item_overrides",
+    "base": {
+      "type": "minecraft:model",
+      "model": "industrialupgrade:item/circuit/nanocircuit"
+    },
+    "overrides": [
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "industrialupgrade:item/circuit/nanocircuit_0"
+        },
+        "predicate": {
+          "level": 0.0
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "industrialupgrade:item/circuit/nanocircuit_1"
+        },
+        "predicate": {
+          "level": 1.0
+        }
+      }
+    ]
+  }
+}

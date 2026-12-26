@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:wiring/universal",
+    "B": "industrialupgrade:itemdoubleplates/tin_doubleplate",
+    "C": "#c:ingots/cobalt"
+  },
+  "pattern": [
+    " A ",
+    "BCB",
+    " A "
+  ],
+  "result": {
+    "id": "industrialupgrade:wiring/universal1"
+  }
+}

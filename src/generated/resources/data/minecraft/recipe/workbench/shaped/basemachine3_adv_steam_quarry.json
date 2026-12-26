@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_138_element",
+    "B": "industrialupgrade:basemachine3/steam_quarry",
+    "C": "industrialupgrade:crafting_elements/crafting_256_element"
+  },
+  "pattern": [
+    "ACA",
+    " B ",
+    "A A"
+  ],
+  "result": {
+    "id": "industrialupgrade:basemachine3/adv_steam_quarry"
+  }
+}

@@ -1,13 +1,13 @@
 package com.denfop.blocks;
 
-import com.denfop.api.item.IMultiBlockItem;
-import com.denfop.api.tile.IMultiTileBlock;
-import com.denfop.tiles.base.TileEntityBlock;
-import net.minecraft.block.material.Material;
-import net.minecraft.creativetab.CreativeTabs;
+import com.denfop.api.blockentity.MultiBlockEntity;
+import com.denfop.api.item.MultiBlockItem;
+import com.denfop.blockentity.base.BlockEntityBase;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.level.material.MapColor;
 
 import java.util.ArrayList;
-import java.util.EnumSet;
 import java.util.LinkedList;
 import java.util.List;
 
@@ -23,11 +23,11 @@ public final class TileBlockCreator {
     }
 
 
-    public <E extends Enum<E> & IMultiTileBlock> BlockTileEntity create(Class<E> enumClass) {
+    public <E extends Enum<E> & MultiBlockEntity> BlockTileEntity<E> create(E enumClass, Identifier location) {
         InfoAboutTile<E> instance = new InfoAboutTile<>(enumClass, index);
-        final BlockTileEntity block = BlockTileEntity.create(
-                "industrialupgrade_" + instance.teBlocks.get(0).getIdentifier().getResourcePath(),
-                instance.teBlocks.get(0).getIdentifier(),
+        final BlockTileEntity<E> block = BlockTileEntity.create(
+                enumClass,
+                location,
                 instance
         );
         instance.setBlock(block);
@@ -38,11 +38,11 @@ public final class TileBlockCreator {
 
 
     public void buildBlocks() {
-
-
         for (InfoAboutTile<?> tile : dataInfo) {
-            for (IMultiTileBlock multiTileBlock : tile.teBlocks) {
-                multiTileBlock.buildDummies();
+            for (MultiBlockEntity multiTileBlock : tile.teBlocks) {
+                try {
+                    multiTileBlock.buildDummies();
+                }catch (IllegalAccessError e){}
             }
         }
         dataInfo = new ArrayList<>(dataInfo);
@@ -53,26 +53,31 @@ public final class TileBlockCreator {
         return dataInfo.get(index).getBlock();
     }
 
+    public List<MultiBlockEntity> getAllTiles() {
+        List<MultiBlockEntity> tileBlocks = new ArrayList<>();
+        for (InfoAboutTile<?> tile : dataInfo) {
+            tileBlocks.addAll(tile.teBlocks);
+        }
+        return tileBlocks;
+    }
 
-    public static class InfoAboutTile<E extends Enum<E> & IMultiTileBlock> {
+    public static class InfoAboutTile<E extends Enum<E> & MultiBlockEntity> {
 
         private final boolean specialModels;
         private final int index;
-        private final CreativeTabs tab;
-        private final Material defaultMaterial;
-        private final List<? extends IMultiTileBlock> listBlock;
-        private List<IMultiTileBlock> teBlocks;
-        private List<IMultiTileBlock> idMap;
-        private BlockTileEntity block;
+        private final CreativeModeTab tab;
+        private final MapColor defaultMaterial;
+        private final List<? extends MultiBlockEntity> listBlock;
+        private List<MultiBlockEntity> teBlocks;
+        private List<MultiBlockEntity> idMap;
+        private BlockTileEntity<E> block;
 
-        InfoAboutTile(Class<E> universe, int index) {
+        InfoAboutTile(E universe, int index) {
             this.idMap = new LinkedList<>();
             this.index = index;
             this.teBlocks = new LinkedList<>();
-            this.specialModels = IMultiBlockItem.class.isAssignableFrom(universe);
-            for (final E e : EnumSet.allOf(universe)) {
-                this.register(e);
-            }
+            this.specialModels = MultiBlockItem.class.isAssignableFrom(universe.getClass());
+            this.register(universe);
             this.idMap = new ArrayList<>(idMap);
             this.teBlocks = new ArrayList<>(this.teBlocks);
             this.defaultMaterial = teBlocks.get(0).getMaterial();
@@ -90,16 +95,16 @@ public final class TileBlockCreator {
             });
         }
 
-        public List<? extends IMultiTileBlock> getListBlock() {
+        public List<? extends MultiBlockEntity> getListBlock() {
             return listBlock;
         }
 
-        public CreativeTabs getTab() {
+        public CreativeModeTab getTab() {
             return tab;
         }
 
-        public Class<? extends TileEntityBlock> getClassFromName(String name) {
-            for (IMultiTileBlock e : listBlock) {
+        public Class<? extends BlockEntityBase> getClassFromName(String name) {
+            for (MultiBlockEntity e : listBlock) {
                 if (e.getName().equals(name)) {
                     return e.getTeClass();
                 }
@@ -127,20 +132,20 @@ public final class TileBlockCreator {
 
         }
 
-        public List<IMultiTileBlock> getTeBlocks() {
+        public List<MultiBlockEntity> getTeBlocks() {
             return teBlocks;
         }
 
-        public BlockTileEntity getBlock() {
+        public BlockTileEntity<E> getBlock() {
             return this.block;
         }
 
-        void setBlock(BlockTileEntity block) {
+        void setBlock(BlockTileEntity<E> block) {
             this.block = block;
         }
 
 
-        public Material getDefaultMaterial() {
+        public MapColor getDefaultMaterial() {
             return this.defaultMaterial;
         }
 
@@ -148,7 +153,7 @@ public final class TileBlockCreator {
             return this.specialModels;
         }
 
-        public List<IMultiTileBlock> getIdMap() {
+        public List<MultiBlockEntity> getIdMap() {
             return idMap;
         }
 

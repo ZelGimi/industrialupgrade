@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_21_element",
+    "B": "industrialupgrade:photoniy",
+    "C": "#c:gears/zinc"
+  },
+  "pattern": [
+    "BBB",
+    "CAC",
+    "   "
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_112_element"
+  }
+}

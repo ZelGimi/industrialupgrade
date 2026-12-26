@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:gears/aluminumbronze",
+    "B": "industrialupgrade:bee_frame_template",
+    "C": "#c:plates/mithril",
+    "D": "#c:casings/yttrium"
+  },
+  "pattern": [
+    "CDC",
+    "ABA",
+    " D "
+  ],
+  "result": {
+    "id": "industrialupgrade:frame/speed_crop_1"
+  }
+}

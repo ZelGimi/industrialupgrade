@@ -1,0 +1,25 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:module_schedule",
+    "B": "#c:plates/tantalum",
+    "C": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "industrialupgrade:level_microchip": 2
+      },
+      "items": "industrialupgrade:crafting_elements/crafting_272_element"
+    },
+    "D": "industrialupgrade:radiationresources/americium_gem",
+    "E": "industrialupgrade:nanobox"
+  },
+  "pattern": [
+    "BCB",
+    "DED",
+    "BAB"
+  ],
+  "result": {
+    "id": "industrialupgrade:reactormodules/radiation0"
+  }
+}

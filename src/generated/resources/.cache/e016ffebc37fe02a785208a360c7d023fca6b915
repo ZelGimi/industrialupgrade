@@ -1,0 +1,4 @@
+// 26.1.2	2026-12-24T15:39:09.6746862	Tags for minecraft:damage_type mod id industrialupgrade
+733d1529d09dc8a12d422668bbf2a1d93c4bf501 data/minecraft/tags/damage_type/bypasses_armor.json
+3a52e230387c6dfacacf23f9f33b005e9e7dc236 data/minecraft/tags/damage_type/is_fire.json
+f02efdd47696feaccf5dc3a4ccda9df35b75e0cf data/minecraft/tags/damage_type/no_knockback.json

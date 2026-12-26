@@ -1,0 +1,28 @@
+{
+  "type": "small",
+  "colors": [],
+  "deposit_meta": 1,
+  "enabled": true,
+  "heavy_ore": {
+    "id": "industrialupgrade:heavyore/calaverite",
+    "meta": 1
+  },
+  "inputs": [
+    {
+      "chance": 28,
+      "id": "industrialupgrade:baseore/platinum",
+      "meta": 7
+    },
+    {
+      "chance": 44,
+      "id": "minecraft:gold_ore",
+      "meta": 0
+    },
+    {
+      "chance": 28,
+      "id": "minecraft:copper_ore",
+      "meta": 0
+    }
+  ],
+  "meta": 1
+}

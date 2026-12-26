@@ -1,0 +1,19 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_139_element",
+    "B": "industrialupgrade:moremachine/double_macerator",
+    "C": "industrialupgrade:crafting_elements/crafting_96_element",
+    "D": "industrialupgrade:crafting_elements/crafting_49_element",
+    "E": "industrialupgrade:crafting_elements/crafting_78_element"
+  },
+  "pattern": [
+    "A A",
+    "DBE",
+    "ACA"
+  ],
+  "result": {
+    "id": "industrialupgrade:moremachine/triple_macerator"
+  }
+}

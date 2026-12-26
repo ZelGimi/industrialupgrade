@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:quantumitems3",
+    "B": "industrialupgrade:itemcore/quacore",
+    "C": "industrialupgrade:rotors_upgrade/rotorupgrade11",
+    "D": "industrialupgrade:quantumitems2"
+  },
+  "pattern": [
+    "   ",
+    "DBD",
+    "ACA"
+  ],
+  "result": {
+    "id": "industrialupgrade:rotors_upgrade/rotorupgrade12"
+  }
+}

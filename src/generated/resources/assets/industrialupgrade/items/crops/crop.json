@@ -1,0 +1,29 @@
+{
+  "model": {
+    "type": "industrialupgrade:item_overrides",
+    "base": {
+      "type": "minecraft:model",
+      "model": "industrialupgrade:item/crops/crop"
+    },
+    "overrides": [
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "industrialupgrade:item/crops/crops"
+        },
+        "predicate": {
+          "written": 0.5
+        }
+      },
+      {
+        "model": {
+          "type": "industrialupgrade:item_preview",
+          "base": "industrialupgrade:item/crops/crops"
+        },
+        "predicate": {
+          "written": 1.0
+        }
+      }
+    ]
+  }
+}

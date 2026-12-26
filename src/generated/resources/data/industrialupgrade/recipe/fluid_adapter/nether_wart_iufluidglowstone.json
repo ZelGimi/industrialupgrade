@@ -1,0 +1,44 @@
+{
+  "type": "industrialupgrade:fluid_adapter",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 4,
+      "id": "minecraft:glowstone_dust",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 8,
+      "id": "minecraft:nether_wart",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "fluid",
+      "amount": 500,
+      "id": "industrialupgrade:iufluiddistilled_water",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "fluid",
+      "amount": 500,
+      "id": "industrialupgrade:iufluiddistilled_water",
+      "toFluidRecipe": true
+    }
+  ],
+  "isFluidRecipe": true,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 8,
+      "id": "minecraft:nether_wart",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "fluid",
+      "amount": 125,
+      "id": "industrialupgrade:iufluidglowstone",
+      "toFluidRecipe": true
+    }
+  ]
+}

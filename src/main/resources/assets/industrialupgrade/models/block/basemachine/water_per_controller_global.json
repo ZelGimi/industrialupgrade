@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "industrialupgrade:block/water_per_controller_global_1",
+    "particle": "industrialupgrade:block/water_per_controller_global_1"
+  }
+}

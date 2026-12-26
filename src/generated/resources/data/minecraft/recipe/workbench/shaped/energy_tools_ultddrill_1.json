@@ -1,0 +1,26 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:energy_tools/spectralaxe",
+    "B": "industrialupgrade:energy_tools/spectralshovel",
+    "C": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "industrialupgrade:level_microchip": 11
+      },
+      "items": "industrialupgrade:circuit/photoncircuit"
+    },
+    "D": "industrialupgrade:energy_tools/spectralpickaxe",
+    "E": "industrialupgrade:adv_spectral_box",
+    "F": "industrialupgrade:crafting_elements/crafting_625_element"
+  },
+  "pattern": [
+    "ACB",
+    "FDF",
+    "ECE"
+  ],
+  "result": {
+    "id": "industrialupgrade:energy_tools/ultddrill"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_21_element",
+    "B": "industrialupgrade:nuclearresource/uranium",
+    "C": "#c:plates/lapis",
+    "D": "#c:plates/carbon"
+  },
+  "pattern": [
+    " C ",
+    "BAB",
+    "DCD"
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_325_element"
+  }
+}

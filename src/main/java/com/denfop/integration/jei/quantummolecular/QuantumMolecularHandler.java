@@ -1,16 +1,27 @@
 package com.denfop.integration.jei.quantummolecular;
 
 
+import com.denfop.integration.jei.IJeiVariantRecipe;
+import com.denfop.integration.jei.JeiIngredientHelper;
+import com.denfop.Constants;
 import com.denfop.api.Recipes;
 import com.denfop.api.recipe.BaseMachineRecipe;
-import net.minecraft.item.ItemStack;
+import com.denfop.utils.Localization;
+import com.denfop.utils.ModUtils;
+import net.minecraft.world.item.ItemStack;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class QuantumMolecularHandler {
+public class QuantumMolecularHandler implements IJeiVariantRecipe {
 
     private static final List<QuantumMolecularHandler> recipes = new ArrayList<>();
+    
+    private List<List<ItemStack>> inputVariants = new ArrayList<>();
+public final String inputText;
+    public final String inputText1;
+    public final String outputText;
+    public final String totalEU;
     private final double energy;
     private final ItemStack input, input1, output;
 
@@ -19,6 +30,22 @@ public class QuantumMolecularHandler {
         this.input1 = input1;
         this.output = output;
         this.energy = energy;
+        String inputText = null;
+        String inputText1 = null;
+        if (!this.input.isEmpty() && !this.input1.isEmpty()) {
+            inputText = com.denfop.utils.ModUtils.cleanComponentString(input.getDisplayName().getString());
+            inputText1 = com.denfop.utils.ModUtils.cleanComponentString(input1.getDisplayName().getString());
+        }
+
+        this.inputText = Localization.translate("gui.MolecularTransformer.input") + ": " + inputText;
+        this.inputText1 = Localization.translate("gui.MolecularTransformer.input") + ": " + inputText1;
+
+        this.outputText =
+                Localization.translate("gui.MolecularTransformer.output") + ": " + com.denfop.utils.ModUtils.cleanComponentString(output.getDisplayName().getString());
+        this.totalEU = String.format("%s %s %s", Localization.translate("gui.MolecularTransformer.energyPerOperation") + ":",
+                ModUtils.getString(energy),
+                Localization.translate(Constants.ABBREVIATION + ".generic.text.EF")
+        );
     }
 
     public static List<QuantumMolecularHandler> getRecipes() {
@@ -56,12 +83,12 @@ public class QuantumMolecularHandler {
 
     public static void initRecipes() {
         for (BaseMachineRecipe container : Recipes.recipes.getRecipeList("quantummolecular")) {
-            addRecipe(
+            JeiIngredientHelper.attachInputVariants(addRecipe(
                     container.input.getInputs().get(0).getInputs().get(0),
                     container.input.getInputs().get(1).getInputs().get(0),
                     container.getOutput().items.get(0),
-                    container.getOutput().metadata.getDouble("energy")
-            );
+                    container.getOutput().metadata.getDoubleOr("energy", 0.0D)
+            ), container);
 
 
         }
@@ -85,7 +112,18 @@ public class QuantumMolecularHandler {
     }
 
     public boolean matchesInput(ItemStack is) {
-        return is.isItemEqual(input) || is.isItemEqual(input1);
+        return true;
     }
 
+
+
+    @Override
+    public void setInputVariants(final List<List<ItemStack>> inputVariants) {
+        this.inputVariants = inputVariants == null ? new ArrayList<>() : inputVariants;
+    }
+
+    @Override
+    public List<ItemStack> getInputVariants(final int slot, final ItemStack fallback) {
+        return JeiIngredientHelper.getInputVariants(this.inputVariants, slot, fallback);
+    }
 }

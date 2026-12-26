@@ -1,0 +1,29 @@
+{
+  "model": {
+    "type": "industrialupgrade:item_overrides",
+    "base": {
+      "type": "minecraft:model",
+      "model": "industrialupgrade:item/circuit/photoncircuit"
+    },
+    "overrides": [
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "industrialupgrade:item/circuit/photoncircuit_0"
+        },
+        "predicate": {
+          "level": 0.0
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "industrialupgrade:item/circuit/photoncircuit_1"
+        },
+        "predicate": {
+          "level": 1.0
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:nuclearresource/uranium_238",
+    "B": "industrialupgrade:nuclearresource/small_uranium_235"
+  },
+  "pattern": [
+    "AAA",
+    "BBB",
+    "AAA"
+  ],
+  "result": {
+    "id": "industrialupgrade:nuclearresource/uranium"
+  }
+}

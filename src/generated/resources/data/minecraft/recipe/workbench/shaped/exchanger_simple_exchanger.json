@@ -1,0 +1,16 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:plates/iron",
+    "B": "industrialupgrade:reactors/reactor_plate"
+  },
+  "pattern": [
+    "ABA",
+    "ABA",
+    "AAA"
+  ],
+  "result": {
+    "id": "industrialupgrade:exchanger/simple_exchanger"
+  }
+}

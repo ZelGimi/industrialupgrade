@@ -1,0 +1,19 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_21_element",
+    "B": "#c:gears/cobaltchrome",
+    "C": "#c:gears/permalloy",
+    "D": "#c:gears/tantalum",
+    "E": "#c:casings/cadmium"
+  },
+  "pattern": [
+    "CBC",
+    "DAD",
+    "EBE"
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_685_element"
+  }
+}

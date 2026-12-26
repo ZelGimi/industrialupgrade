@@ -1,0 +1,20 @@
+{
+  "type": "industrialupgrade:rolling",
+  "inputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "c:plates/nichrome",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "tag",
+      "amount": 2,
+      "id": "c:casings/nichrome",
+      "toFluidRecipe": false
+    }
+  ]
+}

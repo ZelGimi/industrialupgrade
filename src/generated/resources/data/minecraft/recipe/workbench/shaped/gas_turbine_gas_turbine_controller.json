@@ -1,0 +1,25 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "industrialupgrade:level_microchip": 8
+      },
+      "items": "industrialupgrade:circuit/quantumcircuit"
+    },
+    "B": "industrialupgrade:gas_turbine/gas_turbine_casing",
+    "C": "industrialupgrade:crafting_elements/crafting_585_element",
+    "D": "industrialupgrade:crafting_elements/crafting_589_element",
+    "E": "industrialupgrade:crafting_elements/crafting_397_element"
+  },
+  "pattern": [
+    "EAE",
+    "CBC",
+    " D "
+  ],
+  "result": {
+    "id": "industrialupgrade:gas_turbine/gas_turbine_controller"
+  }
+}

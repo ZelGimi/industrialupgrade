@@ -1,0 +1,19 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_140_element",
+    "B": "industrialupgrade:moremachine1/triple_recycler",
+    "C": "industrialupgrade:crafting_elements/crafting_120_element",
+    "D": "industrialupgrade:crafting_elements/crafting_51_element",
+    "E": "industrialupgrade:crafting_elements/crafting_110_element"
+  },
+  "pattern": [
+    "A A",
+    "DBE",
+    "ACA"
+  ],
+  "result": {
+    "id": "industrialupgrade:moremachine1/quad_recycler"
+  }
+}

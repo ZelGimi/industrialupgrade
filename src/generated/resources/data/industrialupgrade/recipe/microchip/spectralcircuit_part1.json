@@ -1,0 +1,47 @@
+{
+  "type": "industrialupgrade:microchip",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:itemingots/germanium_ingot",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "minecraft:redstone",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "minecraft:diamond",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:itemingots/mikhail_ingot",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:itemingots/caravky_ingot",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 2,
+      "id": "industrialupgrade:circuit/spectralcircuit_part1",
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "temperature": 5000
+  }
+}

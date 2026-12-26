@@ -49,7 +49,7 @@ public class LogicCreativeHeatReactor extends LogicCreativeReactor {
             if (temp_heat < 0) {
                 temp_heat = 0;
             }
-            int temp = (int) (this.generation * 1.05);
+            double temp = this.getEffectiveGeneration();
             super.onTick();
             if (temp_heat < 0) {
                 temp_heat = 0;

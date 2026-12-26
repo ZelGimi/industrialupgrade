@@ -1,0 +1,19 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:battery/re_battery",
+    "B": "industrialupgrade:wiring/copper",
+    "C": "industrialupgrade:charged_quartz",
+    "D": "#c:casings/iron",
+    "E": "industrialupgrade:crafting_elements/crafting_276_element"
+  },
+  "pattern": [
+    "ABD",
+    "ACE",
+    "ABD"
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_279_element"
+  }
+}

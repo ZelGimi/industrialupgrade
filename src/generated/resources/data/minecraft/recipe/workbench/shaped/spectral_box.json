@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:doubleplate/spinel",
+    "B": "industrialupgrade:quantumitems6",
+    "C": "industrialupgrade:crafting_elements/crafting_285_element",
+    "D": "industrialupgrade:coal_chunk"
+  },
+  "pattern": [
+    "D D",
+    "ABA",
+    "C C"
+  ],
+  "result": {
+    "id": "industrialupgrade:spectral_box"
+  }
+}

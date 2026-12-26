@@ -1,6 +1,7 @@
 package com.denfop.api.space;
 
-import net.minecraft.util.ResourceLocation;
+
+import net.minecraft.resources.Identifier;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -12,7 +13,7 @@ public class Asteroid implements IAsteroid {
 
     private final String name;
     private final ISystem system;
-    private final ResourceLocation textureLocation;
+    private final Identifier textureLocation;
     private final EnumLevels levels;
     private final IStar star;
     private final double distance;
@@ -29,7 +30,7 @@ public class Asteroid implements IAsteroid {
     List<MiniAsteroid> miniAsteroids;
 
     public Asteroid(
-            String name, ISystem system, ResourceLocation textureLocation, EnumLevels levels, IStar star, int temperature
+            String name, ISystem system, Identifier textureLocation, EnumLevels levels, IStar star, int temperature
             , double distance, EnumType type, boolean colonies, int angle, double time, double size, double rotation,
             double minLocation, double maxLocation, int amount
     ) {
@@ -70,7 +71,7 @@ public class Asteroid implements IAsteroid {
     }
 
     @Override
-    public ResourceLocation getLocation() {
+    public Identifier getLocation() {
         return textureLocation;
     }
 
@@ -86,7 +87,7 @@ public class Asteroid implements IAsteroid {
 
     @Override
     public double getOrbitPeriod() {
-        return time;
+        return 0.5;
     }
 
     @Override
@@ -106,11 +107,11 @@ public class Asteroid implements IAsteroid {
 
     @Override
     public double getDistance() {
-        return distance;
+        return minLocation;
     }
 
     @Override
-    public ResourceLocation getResource() {
+    public Identifier getResource() {
         return this.textureLocation;
     }
 

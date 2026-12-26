@@ -1,0 +1,24 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:earth_quarry/earth_casing",
+    "B": "industrialupgrade:crafting_elements/crafting_42_element",
+    "C": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "industrialupgrade:level_microchip": 2
+      },
+      "items": "industrialupgrade:crafting_elements/crafting_272_element"
+    },
+    "D": "#c:rods/zinc"
+  },
+  "pattern": [
+    "DBD",
+    " A ",
+    " C "
+  ],
+  "result": {
+    "id": "industrialupgrade:earth_quarry/earth_controller"
+  }
+}

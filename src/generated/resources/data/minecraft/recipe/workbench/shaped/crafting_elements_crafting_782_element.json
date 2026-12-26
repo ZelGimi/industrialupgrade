@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:casings/stellite",
+    "B": "industrialupgrade:crafting_elements/crafting_781_element",
+    "D": "#c:plates/bloodstone"
+  },
+  "pattern": [
+    "A A",
+    "BDB",
+    "ABA"
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_782_element"
+  }
+}

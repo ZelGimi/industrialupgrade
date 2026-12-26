@@ -1,0 +1,26 @@
+{
+  "type": "industrialupgrade:obsidian",
+  "inputs": [
+    {
+      "type": "fluid",
+      "amount": 1000,
+      "id": "minecraft:water",
+      "toFluidRecipe": true
+    },
+    {
+      "type": "fluid",
+      "amount": 1000,
+      "id": "minecraft:lava",
+      "toFluidRecipe": true
+    }
+  ],
+  "isFluidRecipe": true,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "minecraft:obsidian",
+      "toFluidRecipe": true
+    }
+  ]
+}

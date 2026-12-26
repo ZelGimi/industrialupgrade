@@ -1,0 +1,20 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_515_element",
+    "B": "industrialupgrade:crafting_elements/crafting_512_element",
+    "C": "#c:doubleplate/muntsa",
+    "D": "industrialupgrade:energy_tools/nanopickaxe",
+    "F": "industrialupgrade:crafting_elements/crafting_516_element",
+    "H": "#c:rods/electrum"
+  },
+  "pattern": [
+    "BDA",
+    "CFC",
+    "CHC"
+  ],
+  "result": {
+    "id": "industrialupgrade:energy_tools/quantumpickaxe"
+  }
+}

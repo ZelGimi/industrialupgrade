@@ -1,0 +1,19 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:water_reactors/water_imp_controller",
+    "B": "industrialupgrade:crafting_elements/crafting_405_element",
+    "C": "industrialupgrade:crafting_elements/crafting_403_element",
+    "D": "industrialupgrade:crafting_elements/crafting_397_element",
+    "E": "industrialupgrade:crafting_elements/crafting_402_element"
+  },
+  "pattern": [
+    "BCB",
+    "DAD",
+    "BEB"
+  ],
+  "result": {
+    "id": "industrialupgrade:water_reactors/water_per_controller"
+  }
+}

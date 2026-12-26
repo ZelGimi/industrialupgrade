@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:doubleplate/platinum",
+    "B": "#c:doubleplate/vitalium",
+    "C": "industrialupgrade:crafting_elements/crafting_20_element",
+    "D": "industrialupgrade:crafting_elements/crafting_92_element"
+  },
+  "pattern": [
+    " B ",
+    "ACA",
+    " D "
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_96_element"
+  }
+}

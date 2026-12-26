@@ -2,7 +2,7 @@ package com.denfop.integration.jei.tuner;
 
 
 import com.denfop.IUItem;
-import net.minecraft.item.ItemStack;
+import net.minecraft.world.item.ItemStack;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -46,18 +46,18 @@ public class TunerHandler {
 
     public static void initRecipes() {
 
-        addRecipe(new ItemStack(IUItem.module7, 1, 10));
+        addRecipe(new ItemStack(IUItem.module7.getStack(10), 1));
 
 
     }
 
 
-    public ItemStack getOutput() { // Получатель выходного предмета рецепта.
+    public ItemStack getOutput() {
         return output.copy();
     }
 
     public boolean matchesInput(ItemStack is) {
-        return is.getItem() == output.getItem();
+        return true;
     }
 
 }

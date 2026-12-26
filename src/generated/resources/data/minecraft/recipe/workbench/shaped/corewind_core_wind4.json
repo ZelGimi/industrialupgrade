@@ -1,0 +1,16 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:plates/carbon",
+    "B": "industrialupgrade:rotor/rotor_steel"
+  },
+  "pattern": [
+    " A ",
+    "ABA",
+    " A "
+  ],
+  "result": {
+    "id": "industrialupgrade:corewind/core_wind4"
+  }
+}

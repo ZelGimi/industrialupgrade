@@ -1,0 +1,23 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:plates/iron",
+    "B": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "industrialupgrade:level_microchip": 2
+      },
+      "items": "industrialupgrade:crafting_elements/crafting_272_element"
+    },
+    "C": "#c:ingots/uranium"
+  },
+  "pattern": [
+    "AAA",
+    "ABA",
+    " C "
+  ],
+  "result": {
+    "id": "industrialupgrade:pollution_device"
+  }
+}

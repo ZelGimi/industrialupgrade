@@ -1,0 +1,16 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:wiring/copper1",
+    "B": "#c:plates/copper"
+  },
+  "pattern": [
+    " B ",
+    "AAA",
+    " B "
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_581_element"
+  }
+}

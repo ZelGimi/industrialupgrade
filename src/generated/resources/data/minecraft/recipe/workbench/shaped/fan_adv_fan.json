@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:plates/electrum",
+    "B": "industrialupgrade:fan/fan",
+    "C": "#c:plates/titanium"
+  },
+  "pattern": [
+    "ACA",
+    "CBC",
+    "ACA"
+  ],
+  "result": {
+    "id": "industrialupgrade:fan/adv_fan"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:basemachine3/imp_quantum_storage",
+    "B": "industrialupgrade:crafting_elements/crafting_178_element",
+    "D": "industrialupgrade:crafting_elements/crafting_140_element"
+  },
+  "pattern": [
+    "DBD",
+    " A ",
+    "D D"
+  ],
+  "result": {
+    "id": "industrialupgrade:basemachine3/per_quantum_storage"
+  }
+}

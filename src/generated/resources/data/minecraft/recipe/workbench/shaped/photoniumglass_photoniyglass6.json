@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:itemsunnariumpanel/psp",
+    "B": "industrialupgrade:photoniumglass/photoniyglass5",
+    "C": "industrialupgrade:stick/manganese",
+    "E": "industrialupgrade:reactors/proton"
+  },
+  "pattern": [
+    "CEC",
+    "ABA",
+    "CEC"
+  ],
+  "result": {
+    "id": "industrialupgrade:photoniumglass/photoniyglass6"
+  }
+}

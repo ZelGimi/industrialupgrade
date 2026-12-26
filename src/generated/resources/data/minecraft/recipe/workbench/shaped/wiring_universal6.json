@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:wiring/universal5",
+    "B": "#c:ingots/duralumin",
+    "C": "#c:ingots/alcled",
+    "D": "industrialupgrade:crafting_elements/crafting_282_element"
+  },
+  "pattern": [
+    "DAD",
+    "BCB",
+    "DAD"
+  ],
+  "result": {
+    "id": "industrialupgrade:wiring/universal6"
+  }
+}

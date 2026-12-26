@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:circuit/nanocircuit_part1",
+    "B": "industrialupgrade:crafting_elements/crafting_543_element",
+    "C": "industrialupgrade:crafting_elements/crafting_282_element",
+    "D": "#c:plates/bronze"
+  },
+  "pattern": [
+    "CCC",
+    "ABA",
+    "DDD"
+  ],
+  "result": {
+    "id": "industrialupgrade:circuit/nanocircuit_part3"
+  }
+}

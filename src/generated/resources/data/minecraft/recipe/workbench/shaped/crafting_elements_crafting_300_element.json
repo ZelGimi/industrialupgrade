@@ -1,0 +1,16 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:plates/vitalium",
+    "B": "industrialupgrade:cryogenic_cooling_mixture"
+  },
+  "pattern": [
+    " A ",
+    "ABA",
+    " A "
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_300_element"
+  }
+}

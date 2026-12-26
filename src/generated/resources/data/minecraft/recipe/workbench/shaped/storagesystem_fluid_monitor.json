@@ -1,0 +1,19 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:plates/hafnium",
+    "B": "industrialupgrade:charged_redstone",
+    "C": "industrialupgrade:blockresource/machine",
+    "D": "industrialupgrade:crafting_elements/crafting_42_element",
+    "E": "#c:gears/niobiumtitanium"
+  },
+  "pattern": [
+    "ABA",
+    "ECE",
+    "ADA"
+  ],
+  "result": {
+    "id": "industrialupgrade:storagesystem/fluid_monitor"
+  }
+}

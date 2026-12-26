@@ -5,8 +5,8 @@
     64
   ],
   "textures" : {
-    "0" : "industrialupgrade:models/gensanarium1",
-    "particle" : "industrialupgrade:models/gensanarium1"
+    "0" : "industrialupgrade:block/gensanarium1",
+    "particle" : "industrialupgrade:block/gensanarium1"
   },
   "elements" : [
     {

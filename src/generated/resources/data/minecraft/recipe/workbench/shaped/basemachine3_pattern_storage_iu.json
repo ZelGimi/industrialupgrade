@@ -1,0 +1,24 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:blockresource/reinforced_stone",
+    "B": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "industrialupgrade:level_microchip": 4
+      },
+      "items": "industrialupgrade:crafting_elements/crafting_273_element"
+    },
+    "C": "industrialupgrade:crystal_memory",
+    "D": "industrialupgrade:blockresource/advanced_machine"
+  },
+  "pattern": [
+    "AAA",
+    "CDC",
+    " B "
+  ],
+  "result": {
+    "id": "industrialupgrade:basemachine3/pattern_storage_iu"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:alloynugget/stainless_steel"
+  },
+  "pattern": [
+    "AAA",
+    "AAA",
+    "AAA"
+  ],
+  "result": {
+    "id": "industrialupgrade:alloyingot/stainless_steel"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:spectral_box",
+    "B": "industrialupgrade:itemcore/procore",
+    "C": "industrialupgrade:rotors_upgrade/rotorupgrade7",
+    "D": "industrialupgrade:quantumitems4"
+  },
+  "pattern": [
+    "   ",
+    "DBD",
+    "ACA"
+  ],
+  "result": {
+    "id": "industrialupgrade:rotors_upgrade/rotorupgrade8"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "model": {
+    "type": "industrialupgrade:fluid_container",
+    "base": "industrialupgrade:item/bucket/hot_coolant",
+    "container": {
+      "fluid": "industrialupgrade:iufluidhot_coolant",
+      "textures": {
+        "base": "industrialupgrade:item/bucket",
+        "fluid": "industrialupgrade:item/bucket_background",
+        "particle": "industrialupgrade:item/bucket_background"
+      }
+    }
+  }
+}

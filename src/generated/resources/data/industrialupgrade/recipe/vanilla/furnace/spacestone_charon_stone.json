@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "blocks",
+  "cookingtime": 200,
+  "experience": 0.1,
+  "ingredient": "industrialupgrade:spacecobblestone/charon_cobblestone",
+  "result": {
+    "id": "industrialupgrade:spacestone/charon_stone"
+  }
+}

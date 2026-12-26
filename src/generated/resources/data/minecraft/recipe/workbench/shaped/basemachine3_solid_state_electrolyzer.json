@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_47_element",
+    "B": "industrialupgrade:basemachine2/electrolyzer_iu",
+    "D": "industrialupgrade:motors_with_improved_bearings_"
+  },
+  "pattern": [
+    " A ",
+    " B ",
+    " D "
+  ],
+  "result": {
+    "id": "industrialupgrade:basemachine3/solid_state_electrolyzer"
+  }
+}

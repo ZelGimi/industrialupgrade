@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_623_element",
+    "C": "industrialupgrade:basemachine/per_matter",
+    "D": "industrialupgrade:crafting_elements/crafting_629_element",
+    "E": "industrialupgrade:itemcore/sincore"
+  },
+  "pattern": [
+    "AEA",
+    " C ",
+    "ADA"
+  ],
+  "result": {
+    "id": "industrialupgrade:photonic_machine/photonic_gen_matter"
+  }
+}

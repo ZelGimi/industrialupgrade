@@ -1,0 +1,19 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:machineblock",
+    "B": "industrialupgrade:crafting_elements/crafting_276_element",
+    "C": "industrialupgrade:crafting_elements/crafting_354_element",
+    "D": "industrialupgrade:crafting_elements/crafting_44_element",
+    "H": "industrialupgrade:basemachine3/steam_sharpener"
+  },
+  "pattern": [
+    "CDC",
+    "CAC",
+    "B H"
+  ],
+  "result": {
+    "id": "industrialupgrade:basemachine3/laser_polisher"
+  }
+}

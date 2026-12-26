@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:steam_boiler/steam_boiler_casing",
+    "B": "industrialupgrade:crafting_elements/crafting_356_element",
+    "C": "#c:gears/invar"
+  },
+  "pattern": [
+    " B ",
+    "CAC",
+    " B "
+  ],
+  "result": {
+    "id": "industrialupgrade:steam_boiler/steam_boiler_heat_exchanger"
+  }
+}

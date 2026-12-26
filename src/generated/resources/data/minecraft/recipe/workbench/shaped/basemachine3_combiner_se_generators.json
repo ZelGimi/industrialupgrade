@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_56_element",
+    "B": "industrialupgrade:crafting_elements/crafting_175_element",
+    "D": "industrialupgrade:imp_se_gen/imp_se_gen"
+  },
+  "pattern": [
+    " A ",
+    " D ",
+    " B "
+  ],
+  "result": {
+    "id": "industrialupgrade:basemachine3/combiner_se_generators"
+  }
+}

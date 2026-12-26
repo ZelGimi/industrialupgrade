@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_274_element",
+    "B": "minecraft:glowstone_dust",
+    "C": "#c:plates/carbon",
+    "D": "industrialupgrade:battery/energy_crystal"
+  },
+  "pattern": [
+    "BA ",
+    "BA ",
+    "CDC"
+  ],
+  "result": {
+    "id": "industrialupgrade:energy_tools/nano_saber"
+  }
+}

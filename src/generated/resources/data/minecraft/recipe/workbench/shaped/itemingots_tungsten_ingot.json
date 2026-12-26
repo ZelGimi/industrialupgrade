@@ -1,0 +1,15 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:nugget/tungsten"
+  },
+  "pattern": [
+    "AAA",
+    "AAA",
+    "AAA"
+  ],
+  "result": {
+    "id": "industrialupgrade:itemingots/tungsten_ingot"
+  }
+}

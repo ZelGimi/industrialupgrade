@@ -1,38 +1,69 @@
 package com.denfop.api.crafting;
 
+import com.denfop.recipe.CraftingIngredients;
+import com.denfop.recipe.CraftingRemainders;
 import com.denfop.api.Recipes;
+import com.denfop.api.crafting.element.CraftingInputIndustrial;
+import com.denfop.network.DecoderHandler;
+import com.denfop.network.EncoderHandler;
+import com.denfop.network.packet.CustomPacketBuffer;
 import com.denfop.recipe.IInputItemStack;
-import com.denfop.recipe.IngredientInput;
-import net.minecraft.inventory.InventoryCrafting;
-import net.minecraft.item.ItemStack;
-import net.minecraft.item.crafting.IRecipe;
-import net.minecraft.item.crafting.Ingredient;
-import net.minecraft.util.NonNullList;
-import net.minecraft.util.ResourceLocation;
-import net.minecraft.world.World;
-import net.minecraftforge.common.crafting.IShapedRecipe;
-import org.jetbrains.annotations.Nullable;
+import com.denfop.recipe.InputItemStack;
+import com.denfop.recipe.InputOreDict;
+import com.denfop.recipe.ShapedRecipePattern;
+import com.denfop.register.Register;
+import com.denfop.utils.ModUtils;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.NonNullList;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemStackTemplate;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.*;
+import net.minecraft.world.item.crafting.display.RecipeDisplay;
+import net.minecraft.world.item.crafting.display.ShapedCraftingRecipeDisplay;
+import net.minecraft.world.item.crafting.display.SlotDisplay;
+import net.minecraft.world.level.Level;
 
-import java.util.List;
+import java.io.IOException;
+import java.util.*;
 
-public class BaseRecipe implements IShapedRecipe {
+public class BaseRecipe implements CraftingRecipe {
 
-    private final ItemStack output;
+    private final ItemStackTemplate output;
     private final int[][] inputIndex;
 
     private final int[] inputIndexCraftingTable = new int[4];
     private final IInputItemStack[][] input;
     private final int size;
-    private final NonNullList<Ingredient> listIngridient;
+    private final NonNullList<IInputItemStack> listInput;
     private final int minX;
     private final int minY;
     private final int x;
     private final int y;
     private final int index;
-    private ResourceLocation name;
+    private final List<PartRecipe> partRecipe;
+    private final RecipeGrid recipeGrid;
+    private final CraftingBookCategory category;
+    private final String group;
+    private final boolean showNotification;
 
-    public BaseRecipe(ItemStack output, RecipeGrid recipeGrid, List<PartRecipe> partRecipe) {
+    public BaseRecipe(String group, CraftingBookCategory category, ItemStack output, RecipeGrid recipeGrid, List<PartRecipe> partRecipe) {
+        this(group, category, output, recipeGrid, partRecipe, false);
+    }
+
+    public BaseRecipe(String group, CraftingBookCategory category, ItemStack output, RecipeGrid recipeGrid,
+                      List<PartRecipe> partRecipe, boolean showNotification) {
+        this(group, category, ItemStackTemplate.fromNonEmptyStack(output), recipeGrid, partRecipe, showNotification);
+    }
+
+    public BaseRecipe(String group, CraftingBookCategory category, ItemStackTemplate output, RecipeGrid recipeGrid,
+                      List<PartRecipe> partRecipe, boolean showNotification) {
         this.output = output;
+        this.category = category;
+        this.group = group;
+        this.showNotification = showNotification;
         this.size = recipeGrid.getGrids().size();
         this.minX = recipeGrid.isHasTwoX() ? 2 : 3;
         this.minY = recipeGrid.isHasTwoY() ? 2 : 3;
@@ -41,6 +72,8 @@ public class BaseRecipe implements IShapedRecipe {
         this.index = recipeGrid.getIndex();
         this.inputIndex = new int[recipeGrid.getGrids().size()][9];
         this.input = new IInputItemStack[recipeGrid.getGrids().size()][9];
+        this.partRecipe = partRecipe;
+        this.recipeGrid = recipeGrid;
         for (int j = 0; j < recipeGrid.getGrids().size(); j++) {
             for (PartRecipe recipe : partRecipe) {
                 List<Integer> integerList = recipeGrid.getIndexesInGrid(j, recipe);
@@ -50,14 +83,10 @@ public class BaseRecipe implements IShapedRecipe {
                 }
             }
         }
-        this.listIngridient = NonNullList.create();
-
-
-        for (int x = 0; x < 9; ++x) {
-            if (this.inputIndex[0][x] != 0) {
-                listIngridient.add(new IngredientInput(this.input[0][x]));
-            } else {
-                listIngridient.add(Ingredient.EMPTY);
+        this.listInput = NonNullList.withSize(9, InputItemStack.EMPTY);
+        for (int slot = 0; slot < 9; slot++) {
+            if (this.inputIndex[0][slot] != 0) {
+                this.listInput.set(slot, this.input[0][slot]);
             }
         }
         if (minX == 2 && minY == 2) {
@@ -75,7 +104,41 @@ public class BaseRecipe implements IShapedRecipe {
                 }
             }
         }
+    }
+
+    public BaseRecipe(ItemStack output, RecipeGrid recipeGrid, List<PartRecipe> partRecipe) {
+        this("", CraftingBookCategory.MISC, output, recipeGrid, partRecipe);
         Recipes.registerRecipe(this);
+    }
+
+    public static BaseRecipe create(CustomPacketBuffer customPacketBuffer) {
+        try {
+            String group = (String) DecoderHandler.decode(customPacketBuffer);
+            int category = (int) DecoderHandler.decode(customPacketBuffer);
+            ItemStack output = (ItemStack) DecoderHandler.decode(customPacketBuffer);
+            List<String> args = (List<String>) DecoderHandler.decode(customPacketBuffer);
+            RecipeGrid grid = new RecipeGrid(args);
+            List<PartRecipe> partRecipes = new ArrayList<>();
+            int size = (int) customPacketBuffer.readInt();
+            for (int i = 0; i < size; i++) {
+                partRecipes.add(new PartRecipe((String) DecoderHandler.decode(customPacketBuffer), InputItemStack.create((CompoundTag) DecoderHandler.decode(customPacketBuffer), customPacketBuffer.registryAccess())));
+            }
+            return new BaseRecipe(group, CraftingBookCategory.values()[category], output, grid, partRecipes);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public NonNullList<IInputItemStack> getListInput() {
+        return listInput;
+    }
+
+    public List<PartRecipe> getPartRecipe() {
+        return partRecipe;
+    }
+
+    public RecipeGrid getRecipeGrid() {
+        return recipeGrid;
     }
 
     public int[] getInputIndex() {
@@ -87,134 +150,364 @@ public class BaseRecipe implements IShapedRecipe {
     }
 
     public ItemStack getOutput() {
+        return output.create();
+    }
+
+    public ItemStackTemplate getOutputTemplate() {
         return output;
     }
 
-
-    public NonNullList<Ingredient> getIngredients() {
-        return listIngridient;
-    }
-
-    public NonNullList<ItemStack> getRemainingItems(InventoryCrafting inv) {
-        return NonNullList.withSize(inv.getSizeInventory(), ItemStack.EMPTY);
+    @Override
+    public boolean matches(CraftingInput p_346065_, Level p_345375_) {
+        return this.matches(p_346065_) != ItemStack.EMPTY;
     }
 
     @Override
-    public int getRecipeWidth() {
+    public ItemStack assemble(CraftingInput input) {
+        return this.output.create();
+    }
+
+    public boolean canCraftInDimensions(int p_43999_, int p_44000_) {
+        return 3 == p_43999_ && p_44000_ == 3;
+    }
+
+    public ItemStack getResultItem(HolderLookup.Provider p_336125_) {
+        return this.output.create();
+    }
+
+    @Override
+    public NonNullList<ItemStack> getRemainingItems(CraftingInput p_345383_) {
+        NonNullList<ItemStack> nonnulllist = NonNullList.withSize(p_345383_.size(), ItemStack.EMPTY);
+
+        for (int i = 0; i < nonnulllist.size(); ++i) {
+            ItemStack item = p_345383_.getItem(i);
+            nonnulllist.set(i, CraftingRemainders.create(item));
+        }
+
+        return nonnulllist;
+    }
+
+    public List<Optional<Ingredient>> getIngredients() {
+        return getPattern().ingredients();
+    }
+
+    @Override
+    public String group() {
+        return this.group;
+    }
+
+    @Override
+    public boolean showNotification() {
+        return this.showNotification;
+    }
+
+    @Override
+    public PlacementInfo placementInfo() {
+        return PlacementInfo.createFromOptionals(getIngredients());
+    }
+
+    @Override
+    public List<RecipeDisplay> display() {
+        ShapedRecipePattern pattern = getPattern();
+        return List.of(new ShapedCraftingRecipeDisplay(
+                pattern.width(), pattern.height(),
+                pattern.ingredients().stream().map(Ingredient::optionalIngredientToDisplay).toList(),
+                new SlotDisplay.ItemStackSlotDisplay(this.output),
+                new SlotDisplay.ItemSlotDisplay(Items.CRAFTING_TABLE)));
+    }
+
+    @Override
+    public RecipeSerializer<BaseRecipe> getSerializer() {
+        return Register.RECIPE_SERIALIZER_SHAPED.get();
+    }
+
+    public int getWidth() {
+        return 3;
+    }
+
+    public int getHeight() {
         return 3;
     }
 
     @Override
-    public int getRecipeHeight() {
-        return 3;
+    public CraftingBookCategory category() {
+        return category;
     }
 
-    @Override
-    public boolean matches(final InventoryCrafting inv, final World worldIn) {
-        return this.matches(inv) != ItemStack.EMPTY;
-    }
+    public ItemStack matches(CraftingInput inv1) {
+        CraftingInputIndustrial inv2 = new CraftingInputIndustrial(inv1.width(), inv1.height(), inv1.items());
+        int width = (int) inv2.width();
+        int height = inv2.height();
+        List<CraftingInputIndustrial> craftingInputIndustrials = new LinkedList<>();
+        if (height == 1 && width == 1) {
+            inv2 = new CraftingInputIndustrial(3, 1, List.of(inv2.getItem(0), ItemStack.EMPTY, ItemStack.EMPTY));
+            craftingInputIndustrials.add(inv2);
+            inv2 = new CraftingInputIndustrial(3, 1, List.of(ItemStack.EMPTY, inv2.getItem(0), ItemStack.EMPTY));
+            craftingInputIndustrials.add(inv2);
+            inv2 = new CraftingInputIndustrial(3, 1, List.of(ItemStack.EMPTY, ItemStack.EMPTY, inv2.getItem(0)));
+            craftingInputIndustrials.add(inv2);
+        } else if (height == 2 && width == 2) {
+            inv2 = new CraftingInputIndustrial(3, 2, List.of(inv2.getItem(0), inv2.getItem(1), ItemStack.EMPTY, inv2.getItem(2), inv2.getItem(3), ItemStack.EMPTY));
+            craftingInputIndustrials.add(inv2);
+            inv2 = new CraftingInputIndustrial(3, 2, List.of(ItemStack.EMPTY, inv2.getItem(0), inv2.getItem(1), ItemStack.EMPTY, inv2.getItem(2), inv2.getItem(3)));
+            craftingInputIndustrials.add(inv2);
+        } else if (height == 1 && width == 2) {
+            inv2 = new CraftingInputIndustrial(3, 1, List.of(inv2.getItem(0), inv2.getItem(1), ItemStack.EMPTY));
+            craftingInputIndustrials.add(inv2);
+            inv2 = new CraftingInputIndustrial(3, 1, List.of(ItemStack.EMPTY, inv2.getItem(0), inv2.getItem(1)));
+            craftingInputIndustrials.add(inv2);
+        } else if (height == 2 && width == 1) {
+            inv2 = new CraftingInputIndustrial(1, 3, List.of(inv2.getItem(0), inv2.getItem(1), ItemStack.EMPTY));
+            craftingInputIndustrials.add(inv2);
+            inv2 = new CraftingInputIndustrial(1, 3, List.of(ItemStack.EMPTY, inv2.getItem(0), inv2.getItem(1)));
+            craftingInputIndustrials.add(inv2);
+        } else {
+            craftingInputIndustrials.add(inv2);
+        }
+        for (CraftingInputIndustrial inv : craftingInputIndustrials) {
+            width = inv.width();
+            height = inv.height();
+            List<Map<Integer, ItemStack>> inventories = new ArrayList<>();
 
-    @Override
-    public ItemStack getCraftingResult(final InventoryCrafting inv) {
-        return this.output.copy();
-    }
+            if (width > 2 || height > 2) {
 
+                if (width == 2) {
+                    Map<Integer, ItemStack> inventory = new HashMap<>();
+                    for (int j = 0; j < height; j++) {
+                        inventory.put(j * 3, inv.getItem(j * 2));
+                        inventory.put((j * 3) + 1, inv.getItem((j * 2) + 1));
+                        inventory.put((j * 3) + 2, ItemStack.EMPTY);
+                    }
+                    inventories.add(new HashMap<>(inventory));
+                    inventory = new HashMap<>();
+                    for (int j = 0; j < height; j++) {
+                        inventory.put(j * 3, ItemStack.EMPTY);
+                        inventory.put((j * 3) + 1, inv.getItem(j * 2));
+                        inventory.put((j * 3) + 2, inv.getItem((j * 2) + 1));
+                    }
+                    inventories.add(new HashMap<>(inventory));
+                } else if (width == 1) {
+                    Map<Integer, ItemStack> inventory = new HashMap<>();
+                    for (int j = 0; j < height; j++) {
+                        inventory.put(j * 3, ItemStack.EMPTY);
+                        inventory.put((j * 3) + 1, inv.getItem(j));
+                        inventory.put((j * 3) + 2, ItemStack.EMPTY);
+                    }
+                    inventories.add(new HashMap<>(inventory));
+                    inventory = new HashMap<>();
+                    for (int j = 0; j < height; j++) {
+                        inventory.put(j * 3, ItemStack.EMPTY);
+                        inventory.put((j * 3) + 1, ItemStack.EMPTY);
+                        inventory.put((j * 3) + 2, inv.getItem(j));
+                    }
+                    inventories.add(new HashMap<>(inventory));
+                    inventory = new HashMap<>();
+                    for (int j = 0; j < height; j++) {
+                        inventory.put(j * 3, inv.getItem(j));
+                        inventory.put((j * 3) + 1, ItemStack.EMPTY);
+                        inventory.put((j * 3) + 2, ItemStack.EMPTY);
+                    }
+                    inventories.add(new HashMap<>(inventory));
 
-    public ItemStack matches(final InventoryCrafting inv) {
-        if (inv.getWidth() < 3 || inv.getHeight() < 3) {
-            if (this.minY == 2 && this.minX == 2 && inv.getWidth() == 2 && inv.getHeight() == 2) {
-
-                for (int i = 0; i < 4; i++) {
-                    ItemStack offer = inv.getStackInSlot(i);
-                    if (this.inputIndex[this.index][this.inputIndexCraftingTable[i]] == 0 && !offer.isEmpty()) {
-                        return ItemStack.EMPTY;
+                } else if (height == 2) {
+                    Map<Integer, ItemStack> inventory = new HashMap<>();
+                    inventory.put(0, ItemStack.EMPTY);
+                    inventory.put(1, ItemStack.EMPTY);
+                    inventory.put(2, ItemStack.EMPTY);
+                    for (int j = 1; j < height + 1; j++) {
+                        inventory.put(j * 3, inv.getItem((j - 1) * 3));
+                        inventory.put((j * 3) + 1, inv.getItem(((j - 1) * 3) + 1));
+                        inventory.put((j * 3) + 2, inv.getItem(((j - 1) * 3) + 2));
                     }
-                    if (this.inputIndex[this.index][this.inputIndexCraftingTable[i]] != 0 && offer.isEmpty()) {
-                        return ItemStack.EMPTY;
+                    inventories.add(new HashMap<>(inventory));
+                    inventory = new HashMap<>();
+                    inventory.put(6, ItemStack.EMPTY);
+                    inventory.put(7, ItemStack.EMPTY);
+                    inventory.put(8, ItemStack.EMPTY);
+                    for (int j = 0; j < height; j++) {
+                        inventory.put(j * 3, inv.getItem((j) * 3));
+                        inventory.put((j * 3) + 1, inv.getItem(((j) * 3) + 1));
+                        inventory.put((j * 3) + 2, inv.getItem(((j) * 3) + 2));
                     }
-                    if (this.inputIndex[this.index][this.inputIndexCraftingTable[i]] == 0 && offer.isEmpty()) {
-                        continue;
+                    inventories.add(new HashMap<>(inventory));
+                } else if (height == 1) {
+                    Map<Integer, ItemStack> inventory = new HashMap<>();
+                    inventory.put(0, ItemStack.EMPTY);
+                    inventory.put(1, ItemStack.EMPTY);
+                    inventory.put(2, ItemStack.EMPTY);
+                    for (int j = 1; j < height + 1; j++) {
+                        inventory.put(j * 3, inv.getItem((j - 1) * 3));
+                        inventory.put((j * 3) + 1, inv.getItem(((j - 1) * 3) + 1));
+                        inventory.put((j * 3) + 2, inv.getItem(((j - 1) * 3) + 2));
                     }
-                    if (!this.input[this.index][this.inputIndexCraftingTable[i]].matches(offer)) {
-                        return ItemStack.EMPTY;
+                    inventory.put(6, ItemStack.EMPTY);
+                    inventory.put(7, ItemStack.EMPTY);
+                    inventory.put(8, ItemStack.EMPTY);
+                    inventories.add(new HashMap<>(inventory));
+                    inventory = new HashMap<>();
+                    inventory.put(3, ItemStack.EMPTY);
+                    inventory.put(4, ItemStack.EMPTY);
+                    inventory.put(5, ItemStack.EMPTY);
+                    inventory.put(6, ItemStack.EMPTY);
+                    inventory.put(7, ItemStack.EMPTY);
+                    inventory.put(8, ItemStack.EMPTY);
+                    for (int j = 0; j < height; j++) {
+                        inventory.put(j * 3, inv.getItem((j) * 3));
+                        inventory.put((j * 3) + 1, inv.getItem(((j) * 3) + 1));
+                        inventory.put((j * 3) + 2, inv.getItem(((j) * 3) + 2));
                     }
+                    inventories.add(new HashMap<>(inventory));
+                    inventory = new HashMap<>();
+                    inventory.put(0, ItemStack.EMPTY);
+                    inventory.put(1, ItemStack.EMPTY);
+                    inventory.put(2, ItemStack.EMPTY);
+                    inventory.put(3, ItemStack.EMPTY);
+                    inventory.put(4, ItemStack.EMPTY);
+                    inventory.put(5, ItemStack.EMPTY);
+                    for (int j = 2; j < height + 2; j++) {
+                        inventory.put(j * 3, inv.getItem((j - 2) * 3));
+                        inventory.put((j * 3) + 1, inv.getItem(((j - 2) * 3) + 1));
+                        inventory.put((j * 3) + 2, inv.getItem(((j - 2) * 3) + 2));
+                    }
+                    inventories.add(new HashMap<>(inventory));
                 }
-                return this.output.copy();
-            } else {
-                return ItemStack.EMPTY;
+                if (!inventories.isEmpty()) {
+                    for (Map<Integer, ItemStack> inventory : inventories) {
+                        for (int j = 0; j < this.size; j++) {
+                            if (j != this.size - 1) {
+                                boolean has = true;
+                                for (int i = 0; i < inventory.size(); i++) {
+                                    ItemStack offer = inventory.get(i);
+                                    if (this.inputIndex[j][i] == 0 && !offer.isEmpty()) {
+                                        has = false;
+                                        break;
+                                    }
+                                    if (this.inputIndex[j][i] != 0 && offer.isEmpty()) {
+                                        has = false;
+                                        break;
+                                    }
+                                    if (this.inputIndex[j][i] == 0 && offer.isEmpty()) {
+                                        continue;
+                                    }
+                                    if (input[j][i] instanceof InputOreDict && input[j][i].hasTag() && input[j][i].getInputs().isEmpty())
+                                        input[j][i] = new InputOreDict(this.input[j][i].getTag(), this.input[j][i].getAmount());
+
+                                    if (!this.input[j][i].matches(offer)) {
+                                        has = false;
+                                        break;
+                                    }
+                                }
+                                if (has) {
+                                    return this.output.create();
+                                }
+                            } else {
+                                boolean has = true;
+                                for (int i = 0; i < inventory.size(); i++) {
+                                    ItemStack offer = inventory.get(i);
+                                    if (this.inputIndex[j][i] == 0 && !offer.isEmpty()) {
+                                        has = false;
+                                        break;
+                                    }
+                                    if (this.inputIndex[j][i] != 0 && offer.isEmpty()) {
+                                        has = false;
+                                        break;
+                                    }
+                                    if (this.inputIndex[j][i] == 0 && offer.isEmpty()) {
+                                        continue;
+                                    }
+                                    if (input[j][i] instanceof InputOreDict && input[j][i].hasTag() && input[j][i].getInputs().isEmpty())
+                                        input[j][i] = new InputOreDict(this.input[j][i].getTag(), this.input[j][i].getAmount());
+
+                                    if (!this.input[j][i].matches(offer)) {
+                                        has = false;
+                                        break;
+                                    }
+                                }
+                                if (has) {
+                                    return this.output.create();
+                                }
+                            }
+                        }
+                    }
+                } else {
+                    for (int j = 0; j < this.size; j++) {
+                        if (j != this.size - 1) {
+                            boolean has = true;
+                            for (int i = 0; i < 9; i++) {
+                                ItemStack offer = inv.getItem(i % 3, i / 3);
+                                if (this.inputIndex[j][i] == 0 && !offer.isEmpty()) {
+                                    has = false;
+                                    break;
+                                }
+                                if (this.inputIndex[j][i] != 0 && offer.isEmpty()) {
+                                    has = false;
+                                    break;
+                                }
+                                if (this.inputIndex[j][i] == 0 && offer.isEmpty()) {
+                                    continue;
+                                }
+                                if (input[j][i] instanceof InputOreDict && input[j][i].hasTag() && input[j][i].getInputs().isEmpty())
+                                    input[j][i] = new InputOreDict(this.input[j][i].getTag(), this.input[j][i].getAmount());
+
+                                if (!this.input[j][i].matches(offer)) {
+                                    has = false;
+                                    break;
+                                }
+                            }
+                            if (has) {
+                                return this.output.create();
+                            }
+                        } else {
+                            for (int i = 0; i < width * height; i++) {
+                                ItemStack offer = inv.getItem(i);
+                                if (this.inputIndex[j][i] == 0 && !offer.isEmpty()) {
+                                    return ItemStack.EMPTY;
+                                }
+                                if (this.inputIndex[j][i] != 0 && offer.isEmpty()) {
+                                    return ItemStack.EMPTY;
+                                }
+                                if (this.inputIndex[j][i] == 0 && offer.isEmpty()) {
+                                    continue;
+                                }
+                                if (input[j][i] instanceof InputOreDict && input[j][i].hasTag() && input[j][i].getInputs().isEmpty())
+                                    input[j][i] = new InputOreDict(this.input[j][i].getTag(), this.input[j][i].getAmount());
+
+                                if (!this.input[j][i].matches(offer)) {
+                                    return ItemStack.EMPTY;
+                                }
+                            }
+                        }
+                    }
+                    return this.output.create();
+                }
             }
         }
-        for (int j = 0; j < this.size; j++) {
-            if (j != this.size - 1) {
-                boolean has = true;
-                for (int i = 0; i < inv.getHeight() * inv.getWidth(); i++) {
-                    ItemStack offer = inv.getStackInSlot(i);
-                    if (this.inputIndex[j][i] == 0 && !offer.isEmpty()) {
-                        has = false;
-                        break;
-                    }
-                    if (this.inputIndex[j][i] != 0 && offer.isEmpty()) {
-                        has = false;
-                        break;
-                    }
-                    if (this.inputIndex[j][i] == 0 && offer.isEmpty()) {
-                        continue;
-                    }
-                    if (!this.input[j][i].matches(offer)) {
-                        has = false;
-                        break;
-                    }
-                }
-                if (has) {
-                    return this.output.copy();
-                }
-            } else {
-                for (int i = 0; i < 9; i++) {
-                    ItemStack offer = inv.getStackInSlot(i);
-                    if (this.inputIndex[j][i] == 0 && !offer.isEmpty()) {
-                        return ItemStack.EMPTY;
-                    }
-                    if (this.inputIndex[j][i] != 0 && offer.isEmpty()) {
-                        return ItemStack.EMPTY;
-                    }
-                    if (this.inputIndex[j][i] == 0 && offer.isEmpty()) {
-                        continue;
-                    }
-                    if (!this.input[j][i].matches(offer)) {
-                        return ItemStack.EMPTY;
-                    }
-                }
-            }
+
+        return ItemStack.EMPTY;
+
+    }
+
+    public ShapedRecipePattern getPattern() {
+        Map<Character, Ingredient> map = new HashMap<>();
+
+        for (PartRecipe part : partRecipe) {
+            map.put(part.getIndex().charAt(0), CraftingIngredients.fromInput(part.getInput()));
         }
-        return this.output.copy();
+        return ShapedRecipePattern.of(map, recipeGrid.getArgs());
     }
 
-    @Override
-    public boolean canFit(final int width, final int height) {
-        return 3 == width && height == 3;
+    public void toNetwork(RegistryFriendlyByteBuf buf) {
+        CustomPacketBuffer packetBuffer = new CustomPacketBuffer(buf);
+        try {
+            EncoderHandler.encode(packetBuffer, group());
+            EncoderHandler.encode(packetBuffer, category().ordinal());
+            EncoderHandler.encode(packetBuffer, output.create());
+            recipeGrid.encode(packetBuffer);
+            packetBuffer.writeInt(partRecipe.size());
+            for (PartRecipe part : partRecipe)
+                part.encode(packetBuffer);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
-
-    @Override
-    public ItemStack getRecipeOutput() {
-        return this.output;
-
-    }
-
-    @Override
-    public IRecipe setRegistryName(final ResourceLocation name) {
-        this.name = name;
-        return this;
-    }
-
-    @Nullable
-    @Override
-    public ResourceLocation getRegistryName() {
-        return name;
-    }
-
-    @Override
-    public Class<IRecipe> getRegistryType() {
-        return IRecipe.class;
-    }
-
 }

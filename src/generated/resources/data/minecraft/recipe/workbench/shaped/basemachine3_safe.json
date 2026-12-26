@@ -1,0 +1,16 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:blockresource/advanced_machine",
+    "B": "industrialupgrade:additionmodule/personality"
+  },
+  "pattern": [
+    " B ",
+    " A ",
+    "   "
+  ],
+  "result": {
+    "id": "industrialupgrade:basemachine3/safe"
+  }
+}

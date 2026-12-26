@@ -1,0 +1,25 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_21_element",
+    "B": "industrialupgrade:crafting_elements/crafting_285_element",
+    "C": "industrialupgrade:plastic_plate",
+    "D": "#c:plates/alumel",
+    "E": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "industrialupgrade:level_microchip": 7
+      },
+      "items": "industrialupgrade:circuit/quantumcircuit"
+    }
+  },
+  "pattern": [
+    "BBB",
+    "CAC",
+    "DED"
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_226_element"
+  }
+}

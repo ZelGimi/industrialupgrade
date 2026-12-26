@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_36_element",
+    "B": "industrialupgrade:blockresource/advanced_machine",
+    "C": "industrialupgrade:crafting_elements/crafting_441_element",
+    "D": "industrialupgrade:motors_with_improved_bearings_"
+  },
+  "pattern": [
+    "   ",
+    "ABC",
+    " D "
+  ],
+  "result": {
+    "id": "industrialupgrade:basemachine3/industrial_ore_purifier"
+  }
+}

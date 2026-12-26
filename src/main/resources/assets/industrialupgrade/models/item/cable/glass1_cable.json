@@ -1,6 +1,6 @@
 {
   "parent" : "industrialupgrade:item/default",
   "textures" : {
-    "layer0" : "industrialupgrade:items/itemCableO"
+    "layer0" : "industrialupgrade:item/itemcableo"
   }
 }

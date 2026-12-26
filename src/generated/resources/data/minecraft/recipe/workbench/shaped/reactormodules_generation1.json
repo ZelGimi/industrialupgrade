@@ -1,0 +1,25 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:reactormodules/generation0",
+    "B": "#c:plates/cadmium",
+    "C": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "industrialupgrade:level_microchip": 3
+      },
+      "items": "industrialupgrade:crafting_elements/crafting_273_element"
+    },
+    "D": "#c:plates/nickel",
+    "E": "industrialupgrade:quantumitems6"
+  },
+  "pattern": [
+    "BCB",
+    "DED",
+    "BAB"
+  ],
+  "result": {
+    "id": "industrialupgrade:reactormodules/generation1"
+  }
+}

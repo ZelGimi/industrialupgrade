@@ -1,0 +1,16 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "quantumgenerators:qg/grasp_gen",
+    "B": "industrialupgrade:itemcore/kvrcore"
+  },
+  "pattern": [
+    " B ",
+    "BAB",
+    " B "
+  ],
+  "result": {
+    "id": "quantumgenerators:qg/kvsp_gen"
+  }
+}

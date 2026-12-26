@@ -1,0 +1,24 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_436_element",
+    "B": "industrialupgrade:nanobox",
+    "C": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "industrialupgrade:level_microchip": 6
+      },
+      "items": "industrialupgrade:circuit/nanocircuit"
+    },
+    "D": "#c:platedense/gold"
+  },
+  "pattern": [
+    "BCB",
+    "DAD",
+    "   "
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_428_element"
+  }
+}

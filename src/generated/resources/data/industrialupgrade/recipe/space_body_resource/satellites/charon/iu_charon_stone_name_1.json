@@ -1,0 +1,15 @@
+{
+  "type": "industrialupgrade:body_resource",
+  "body": "charon",
+  "chance": 40,
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 4,
+      "id": "industrialupgrade:spacestone/charon_stone"
+    }
+  ],
+  "maxChance": 100,
+  "percent": 65,
+  "roverType": "satellite"
+}

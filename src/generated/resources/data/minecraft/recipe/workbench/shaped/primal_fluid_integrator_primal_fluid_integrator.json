@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:plates/electrum",
+    "C": "#c:plates/invar",
+    "D": "industrialupgrade:crafting_elements/crafting_601_element",
+    "E": "#c:plates/ferromanganese"
+  },
+  "pattern": [
+    "A A",
+    "ACA",
+    "EDE"
+  ],
+  "result": {
+    "id": "industrialupgrade:primal_fluid_integrator/primal_fluid_integrator"
+  }
+}

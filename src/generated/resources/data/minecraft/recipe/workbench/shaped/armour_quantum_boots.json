@@ -1,0 +1,26 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:armour/adv_nano_boots",
+    "B": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "industrialupgrade:level_microchip": 7
+      },
+      "items": "industrialupgrade:circuit/quantumcircuit"
+    },
+    "C": "industrialupgrade:battery/lapotron_crystal",
+    "D": "industrialupgrade:crafting_elements/crafting_285_element",
+    "E": "industrialupgrade:quantumitems6",
+    "F": "industrialupgrade:armour/rubber_boots"
+  },
+  "pattern": [
+    "DBD",
+    "CAC",
+    "EFE"
+  ],
+  "result": {
+    "id": "industrialupgrade:armour/quantum_boots"
+  }
+}

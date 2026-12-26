@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:plates/titanium",
+    "B": "minecraft:glass",
+    "C": "industrialupgrade:circuit/circuit_part3",
+    "D": "#c:plates/iron"
+  },
+  "pattern": [
+    " B ",
+    "ADA",
+    "ACA"
+  ],
+  "result": {
+    "id": "industrialupgrade:electronics_assembler/electronics_assembler"
+  }
+}

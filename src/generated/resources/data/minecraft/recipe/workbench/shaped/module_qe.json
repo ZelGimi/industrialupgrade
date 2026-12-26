@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:itemsunnarium/sunnarium2",
+    "B": "industrialupgrade:quantumitems6",
+    "C": "industrialupgrade:radiationresources/curium_gem",
+    "D": "industrialupgrade:itemcore/quacore"
+  },
+  "pattern": [
+    "ABA",
+    "CDC",
+    "ABA"
+  ],
+  "result": {
+    "id": "powerutils:module_qe"
+  }
+}

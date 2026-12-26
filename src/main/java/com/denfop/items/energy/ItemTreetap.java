@@ -1,332 +1,244 @@
 package com.denfop.items.energy;
 
-import com.denfop.Constants;
+import net.minecraft.resources.ResourceKey;
+import java.util.function.Consumer;
+import net.minecraft.world.item.component.TooltipDisplay;
 import com.denfop.IUCore;
 import com.denfop.IUItem;
-import com.denfop.api.IModelRegister;
-import com.denfop.api.upgrade.UpgradeSystem;
-import com.denfop.audio.EnumSound;
 import com.denfop.blocks.BlockRubWood;
 import com.denfop.blocks.BlockSwampRubWood;
 import com.denfop.blocks.BlockTropicalRubWood;
-import com.denfop.items.EnumInfoUpgradeModules;
-import com.denfop.register.Register;
+import com.denfop.sound.EnumSound;
+import com.denfop.tabs.IItemTab;
 import com.denfop.utils.DamageHandler;
-import net.minecraft.block.Block;
-import net.minecraft.block.state.IBlockState;
-import net.minecraft.client.renderer.block.model.ModelResourceLocation;
-import net.minecraft.entity.item.EntityItem;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemStack;
-import net.minecraft.util.EnumActionResult;
-import net.minecraft.util.EnumFacing;
-import net.minecraft.util.EnumHand;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.text.translation.I18n;
-import net.minecraft.world.World;
-import net.minecraftforge.client.model.ModelLoader;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import com.denfop.utils.Localization;
+import net.minecraft.util.Util;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
 
 import java.util.List;
 
-public class ItemTreetap extends Item implements IModelRegister {
+public class ItemTreetap extends Item implements IItemTab {
+    private String nameItem;
 
-    private final String name;
-
-    public ItemTreetap() {
-        super();
-        this.setMaxStackSize(1);
-        this.setMaxDamage(16);
-        this.setCreativeTab(IUCore.EnergyTab);
-        this.name = "treetap";
-        IUCore.proxy.addIModelRegister(this);
-        Register.registerItem((Item) this, IUCore.getIdentifier(name)).setUnlocalizedName(name);
-
-    }
-
-    @SideOnly(Side.CLIENT)
-    public static ModelResourceLocation getModelLocation(String name) {
-        final String loc = Constants.MOD_ID +
-                ':' +
-                "tools" + "/" + name;
-
-        return new ModelResourceLocation(loc, null);
-    }
-
-    @SideOnly(Side.CLIENT)
-    public static void registerModel(Item item, int meta, String name) {
-        ModelLoader.setCustomModelResourceLocation(item, meta, getModelLocation(name));
+    public ItemTreetap(ResourceKey<Item> key) {
+        super(new Properties().setId(key).overrideDescription(com.denfop.utils.LegacyItemNames.description(key, "ItemTreetap")).durability(16).setNoCombineRepair());
     }
 
     public static boolean attemptExtract(
-            EntityPlayer player,
-            World world,
+            Player player,
+            Level world,
             BlockPos pos,
-            EnumFacing side,
-            IBlockState state,
+            Direction side,
+            BlockState state,
             List<ItemStack> stacks
     ) {
-        assert state.getBlock() == IUItem.rubWood;
-        boolean max = false;
-        final ItemStack stack = player.getHeldItem(EnumHand.MAIN_HAND);
-        if (stack.getItem() instanceof ItemGraviTool) {
-            max = UpgradeSystem.system.hasModules(EnumInfoUpgradeModules.LATEX, stack);
-        }
+        if (state.getBlock() != IUItem.rubWood.getBlock().get()) return false;
 
         BlockRubWood.RubberWoodState rwState = state.getValue(BlockRubWood.stateProperty);
         if (!rwState.isPlain() && rwState.facing == side) {
             if (rwState.wet) {
-                if (!world.isRemote) {
-                    world.setBlockState(pos, state.withProperty(BlockRubWood.stateProperty, rwState.getDry()));
-                    if (stacks != null) {
-
-                    } else {
-                        ejectResin(world, pos, side, !max ? world.rand.nextInt(3) + 1 : 4);
+                if (!world.isClientSide()) {
+                    world.setBlock(pos, state.setValue(BlockRubWood.stateProperty, rwState.getDry()), 3);
+                    if (stacks == null) {
+                        ejectResin(world, pos, side, world.getRandom().nextInt(3) + 1);
                     }
-
-
                 }
-
-                if (world.isRemote && player != null) {
-                    player.playSound(EnumSound.Treetap.getSoundEvent(), 1F, 1);
-
+                if (world.isClientSide() && player != null) {
+                    player.playSound(EnumSound.Treetap.getSoundEvent(), 1F, 1F);
                 }
-
                 return true;
             } else {
-                if (!world.isRemote && world.rand.nextInt(5) == 0) {
-                    world.setBlockState(
-                            pos,
-                            state.withProperty(BlockRubWood.stateProperty, BlockRubWood.RubberWoodState.plain_y)
-                    );
+                if (!world.isClientSide() && world.getRandom().nextInt(5) == 0) {
+                    world.setBlock(pos, state.setValue(BlockRubWood.stateProperty, BlockRubWood.RubberWoodState.plain_y), 3);
                 }
 
-                if (world.rand.nextInt(5) == 0) {
-                    if (!world.isRemote) {
+                if (world.getRandom().nextInt(5) == 0) {
+                    if (!world.isClientSide()) {
                         ejectResin(world, pos, side, 1);
-                        if (stacks != null) {
-                        } else {
-                            ejectResin(world, pos, side, 1);
-                        }
                     }
                     return true;
-                } else {
-                    return false;
                 }
+                return false;
             }
-        } else {
-            return false;
         }
-    }
-
-    public static boolean attemptSwampExtract(
-            EntityPlayer player,
-            World world,
-            BlockPos pos,
-            EnumFacing side,
-            IBlockState state,
-            List<ItemStack> stacks
-    ) {
-        assert state.getBlock() == IUItem.swampRubWood;
-
-        BlockSwampRubWood.RubberWoodState rwState = state.getValue(BlockSwampRubWood.stateProperty);
-        boolean max = false;
-        final ItemStack stack = player.getHeldItem(EnumHand.MAIN_HAND);
-        if (stack.getItem() instanceof ItemGraviTool) {
-            max = UpgradeSystem.system.hasModules(EnumInfoUpgradeModules.LATEX, stack);
-        }
-
-        if (!rwState.isPlain() && rwState.facing == side) {
-            if (rwState.wet) {
-                if (!world.isRemote) {
-                    world.setBlockState(pos, state.withProperty(BlockSwampRubWood.stateProperty, rwState.getDry()));
-                    if (stacks != null) {
-
-                    } else {
-                        ejectResin(world, pos, side, !max ? world.rand.nextInt(3) + 1 : 4);
-                    }
-
-
-                }
-
-                if (world.isRemote && player != null) {
-                    player.playSound(EnumSound.Treetap.getSoundEvent(), 1F, 1);
-
-                }
-
-                return true;
-            } else {
-                if (!world.isRemote && world.rand.nextInt(5) == 0) {
-                    world.setBlockState(
-                            pos,
-                            state.withProperty(BlockSwampRubWood.stateProperty, BlockSwampRubWood.RubberWoodState.plain_y)
-                    );
-                }
-
-                if (world.rand.nextInt(5) == 0) {
-                    if (!world.isRemote) {
-                        ejectResin(world, pos, side, 1);
-                        if (stacks != null) {
-                        } else {
-                            ejectResin(world, pos, side, 1);
-                        }
-                    }
-                    return true;
-                } else {
-                    return false;
-                }
-            }
-        } else {
-            return false;
-        }
+        return false;
     }
 
     public static boolean attemptTropicalExtract(
-            EntityPlayer player,
-            World world,
+            Player player,
+            Level world,
             BlockPos pos,
-            EnumFacing side,
-            IBlockState state,
+            Direction side,
+            BlockState state,
             List<ItemStack> stacks
     ) {
-        assert state.getBlock() == IUItem.tropicalRubWood;
-        boolean max = false;
-        final ItemStack stack = player.getHeldItem(EnumHand.MAIN_HAND);
-        if (stack.getItem() instanceof ItemGraviTool) {
-            max = UpgradeSystem.system.hasModules(EnumInfoUpgradeModules.LATEX, stack);
-        }
+        if (state.getBlock() != IUItem.tropicalRubWood.getBlock().get()) return false;
 
         BlockTropicalRubWood.RubberWoodState rwState = state.getValue(BlockTropicalRubWood.stateProperty);
         if (!rwState.isPlain() && rwState.facing == side) {
             if (rwState.wet) {
-                if (!world.isRemote) {
-                    world.setBlockState(pos, state.withProperty(BlockTropicalRubWood.stateProperty, rwState.getDry()));
-                    if (stacks != null) {
-
-                    } else {
-                        ejectResin(world, pos, side, !max ? world.rand.nextInt(3) + 1 : 4);
+                if (!world.isClientSide()) {
+                    world.setBlock(pos, state.setValue(BlockTropicalRubWood.stateProperty, rwState.getDry()), 3);
+                    if (stacks == null) {
+                        ejectResin(world, pos, side, world.getRandom().nextInt(3) + 1);
                     }
-
-
                 }
-
-                if (world.isRemote && player != null) {
-                    player.playSound(EnumSound.Treetap.getSoundEvent(), 1F, 1);
-
+                if (world.isClientSide() && player != null) {
+                    player.playSound(EnumSound.Treetap.getSoundEvent(), 1F, 1F);
                 }
-
                 return true;
             } else {
-                if (!world.isRemote && world.rand.nextInt(5) == 0) {
-                    world.setBlockState(
-                            pos,
-                            state.withProperty(BlockTropicalRubWood.stateProperty, BlockTropicalRubWood.RubberWoodState.plain_y)
-                    );
+                if (!world.isClientSide() && world.getRandom().nextInt(5) == 0) {
+                    world.setBlock(pos, state.setValue(BlockTropicalRubWood.stateProperty, BlockTropicalRubWood.RubberWoodState.plain_y), 3);
                 }
 
-                if (world.rand.nextInt(5) == 0) {
-                    if (!world.isRemote) {
+                if (world.getRandom().nextInt(5) == 0) {
+                    if (!world.isClientSide()) {
                         ejectResin(world, pos, side, 1);
-                        if (stacks != null) {
-                        } else {
-                            ejectResin(world, pos, side, 1);
-                        }
                     }
                     return true;
-                } else {
-                    return false;
                 }
+                return false;
             }
-        } else {
-            return false;
         }
+        return false;
     }
 
-    private static void ejectResin(World world, BlockPos pos, EnumFacing side, int quantity) {
-        double ejectX = (double) pos.getX() + 0.5 + (double) side.getFrontOffsetX() * 0.3;
-        double ejectY = (double) pos.getY() + 0.5 + (double) side.getFrontOffsetY() * 0.3;
-        double ejectZ = (double) pos.getZ() + 0.5 + (double) side.getFrontOffsetZ() * 0.3;
+    public static boolean attemptSwampExtract(
+            Player player,
+            Level world,
+            BlockPos pos,
+            Direction side,
+            BlockState state,
+            List<ItemStack> stacks
+    ) {
+        if (state.getBlock() != IUItem.swampRubWood.getBlock().get()) return false;
 
-        EntityItem entityitem = new EntityItem(
+        BlockSwampRubWood.RubberWoodState rwState = state.getValue(BlockSwampRubWood.stateProperty);
+        if (!rwState.isPlain() && rwState.facing == side) {
+            if (rwState.wet) {
+                if (!world.isClientSide()) {
+                    world.setBlock(pos, state.setValue(BlockSwampRubWood.stateProperty, rwState.getDry()), 3);
+                    if (stacks == null) {
+                        ejectResin(world, pos, side, world.getRandom().nextInt(3) + 1);
+                    }
+                }
+                if (world.isClientSide() && player != null) {
+                    player.playSound(EnumSound.Treetap.getSoundEvent(), 1F, 1F);
+                }
+                return true;
+            } else {
+                if (!world.isClientSide() && world.getRandom().nextInt(5) == 0) {
+                    world.setBlock(pos, state.setValue(BlockSwampRubWood.stateProperty, BlockSwampRubWood.RubberWoodState.plain_y), 3);
+                }
+
+                if (world.getRandom().nextInt(5) == 0) {
+                    if (!world.isClientSide()) {
+                        ejectResin(world, pos, side, 1);
+                    }
+                    return true;
+                }
+                return false;
+            }
+        }
+        return false;
+    }
+
+    private static void ejectResin(Level world, BlockPos pos, Direction side, int quantity) {
+        double ejectX = pos.getX() + 0.5 + side.getStepX() * 0.3;
+        double ejectY = pos.getY() + 0.5 + side.getStepY() * 0.3;
+        double ejectZ = pos.getZ() + 0.5 + side.getStepZ() * 0.3;
+
+        ItemEntity itemEntity = new ItemEntity(
                 world,
                 ejectX,
                 ejectY,
                 ejectZ,
-                new ItemStack(IUItem.rawLatex)
+                new ItemStack(IUItem.rawLatex.getItem(), quantity)
         );
-        entityitem.setDefaultPickupDelay();
-        entityitem.getItem().setCount(quantity);
-        world.spawnEntity(entityitem);
-
-    }
-
-    public String getItemStackDisplayName(ItemStack stack) {
-        return I18n.translateToLocal(this.getUnlocalizedName(stack).replace("item.", "iu."));
+        world.addFreshEntity(itemEntity);
     }
 
     @Override
-    public void registerModels() {
-        this.registerModels(this.name);
+    public void appendHoverText(ItemStack p_41421_, TooltipContext p_339594_, TooltipDisplay display, Consumer<Component> p_41423_, TooltipFlag p_41424_) {
+        super.appendHoverText(p_41421_, p_339594_, display, p_41423_, p_41424_);
+        p_41423_.accept(Component.literal(Localization.translate("iu.treetap.info")));
     }
 
-    @SideOnly(Side.CLIENT)
-    public void registerModels(String name) {
-        this.registerModel(0, name);
-    }
-
-    @SideOnly(Side.CLIENT)
-    protected void registerModel(int meta, String name) {
-        registerModel(this, meta, name);
-    }
-
-    public EnumActionResult onItemUse(
-            EntityPlayer player,
-            World world,
-            BlockPos pos,
-            EnumHand hand,
-            EnumFacing side,
-            float xOffset,
-            float yOffset,
-            float zOffset
-    ) {
-        IBlockState state = world.getBlockState(pos);
-        Block block = state.getBlock();
-        if (block == IUItem.rubWood) {
-            if (attemptExtract(player, world, pos, side, state, null)) {
-                if (!world.isRemote) {
-                    DamageHandler.damage(player.getHeldItem(hand), 1, player);
+    protected String getOrCreateDescriptionId() {
+        if (this.nameItem == null) {
+            StringBuilder pathBuilder = new StringBuilder(Util.makeDescriptionId("iu", BuiltInRegistries.ITEM.getKey(this)));
+            String targetString = "industrialupgrade.";
+            String replacement = "";
+            if (replacement != null) {
+                int index = pathBuilder.indexOf(targetString);
+                while (index != -1) {
+                    pathBuilder.replace(index, index + targetString.length(), replacement);
+                    index = pathBuilder.indexOf(targetString, index + replacement.length());
                 }
-
-                return EnumActionResult.SUCCESS;
-            } else {
-                return EnumActionResult.FAIL;
             }
-        } else if (block == IUItem.swampRubWood) {
-            if (attemptSwampExtract(player, world, pos, side, state, null)) {
-                if (!world.isRemote) {
-                    DamageHandler.damage(player.getHeldItem(hand), 1, player);
-                }
-
-                return EnumActionResult.SUCCESS;
-            } else {
-                return EnumActionResult.FAIL;
-            }
-        } else if (block == IUItem.tropicalRubWood) {
-            if (attemptTropicalExtract(player, world, pos, side, state, null)) {
-                if (!world.isRemote) {
-                    DamageHandler.damage(player.getHeldItem(hand), 1, player);
-                }
-
-                return EnumActionResult.SUCCESS;
-            } else {
-                return EnumActionResult.FAIL;
-            }
-        } else {
-            return EnumActionResult.PASS;
+            this.nameItem = pathBuilder.toString();
         }
+
+        return this.nameItem;
+    }
+
+    @Override
+    public InteractionResult useOn(
+            UseOnContext context
+    ) {
+        Player player = context.getPlayer();
+        Level world = context.getLevel();
+        BlockPos pos = context.getClickedPos();
+        Direction side = context.getClickedFace();
+        BlockState state = world.getBlockState(pos);
+
+        if (state.getBlock() == IUItem.rubWood.getBlock().get()) {
+            if (attemptExtract(player, world, pos, side, state, null)) {
+                if (!world.isClientSide()) {
+                    DamageHandler.damage(player.getItemInHand(context.getHand()), 1, player);
+                }
+                return InteractionResult.SUCCESS;
+            }
+            return InteractionResult.FAIL;
+        }
+        if (state.getBlock() == IUItem.swampRubWood.getBlock().get()) {
+            if (attemptSwampExtract(player, world, pos, side, state, null)) {
+                if (!world.isClientSide()) {
+                    DamageHandler.damage(player.getItemInHand(context.getHand()), 1, player);
+                }
+                return InteractionResult.SUCCESS;
+            }
+            return InteractionResult.FAIL;
+        }
+        if (state.getBlock() == IUItem.tropicalRubWood.getBlock().get()) {
+            if (attemptTropicalExtract(player, world, pos, side, state, null)) {
+                if (!world.isClientSide()) {
+                    DamageHandler.damage(player.getItemInHand(context.getHand()), 1, player);
+                }
+                return InteractionResult.SUCCESS;
+            }
+            return InteractionResult.FAIL;
+        }
+        return InteractionResult.PASS;
     }
 
 
+    @Override
+    public CreativeModeTab getItemCategory() {
+        return IUCore.EnergyTab;
+    }
 }

@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:basemachine3/imp_solar_destiller",
+    "B": "industrialupgrade:crafting_elements/crafting_198_element",
+    "D": "industrialupgrade:crafting_elements/crafting_140_element"
+  },
+  "pattern": [
+    "DBD",
+    " A ",
+    "D D"
+  ],
+  "result": {
+    "id": "industrialupgrade:basemachine3/per_solar_destiller"
+  }
+}

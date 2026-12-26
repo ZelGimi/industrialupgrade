@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:itemsunnariumpanel/hsp",
+    "B": "industrialupgrade:photoniumglass/photoniyglass1",
+    "C": "industrialupgrade:stick/cobalt"
+  },
+  "pattern": [
+    "CCC",
+    "ABA",
+    "CCC"
+  ],
+  "result": {
+    "id": "industrialupgrade:photoniumglass/photoniyglass2"
+  }
+}

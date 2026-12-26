@@ -1,0 +1,19 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_620_element",
+    "B": "industrialupgrade:crafting_elements/crafting_274_element",
+    "C": "industrialupgrade:crafting_elements/crafting_285_element",
+    "D": "industrialupgrade:radiationresources/rad_toriy",
+    "E": "#c:plates/bronze"
+  },
+  "pattern": [
+    "CCC",
+    "BAB",
+    "EDE"
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_627_element"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_153_element",
+    "B": "industrialupgrade:crafting_elements/crafting_152_element",
+    "C": "industrialupgrade:crafting_elements/crafting_151_element",
+    "D": "industrialupgrade:crafting_elements/crafting_150_element",
+    "E": "industrialupgrade:crafting_elements/crafting_149_element",
+    "F": "industrialupgrade:crafting_elements/crafting_148_element",
+    "G": "industrialupgrade:crafting_elements/crafting_147_element",
+    "H": "industrialupgrade:crafting_elements/crafting_145_element",
+    "J": "industrialupgrade:crafting_elements/crafting_56_element"
+  },
+  "pattern": [
+    "ABC",
+    "DJE",
+    "FGH"
+  ],
+  "result": {
+    "id": "industrialupgrade:combiner_solid_matter/combiner_solid_matter"
+  }
+}

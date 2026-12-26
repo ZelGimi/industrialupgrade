@@ -1,0 +1,23 @@
+{
+  "type": "industrialupgrade:replicator",
+  "inputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "c:ingots/copper",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "minecraft:copper_ingot",
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "matter": 9.174E-4
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:casings/hafnium",
+    "B": "#c:casings/iron"
+  },
+  "pattern": [
+    " A ",
+    "ABA",
+    "AAA"
+  ],
+  "result": {
+    "count": 2,
+    "id": "industrialupgrade:storage/pattern"
+  }
+}

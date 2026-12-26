@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:plates/barium",
+    "B": "#c:plates/electrum",
+    "C": "#c:plates/galliumarsenic"
+  },
+  "pattern": [
+    "ABB",
+    "BAC",
+    " BC"
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_753_element"
+  }
+}

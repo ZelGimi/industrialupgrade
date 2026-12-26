@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:spaceupgrademodule_schedule",
+    "B": "#c:plates/woods",
+    "C": "#c:plates/berylliumbronze",
+    "E": "#c:plates/nitenol"
+  },
+  "pattern": [
+    " B ",
+    "CAC",
+    " E "
+  ],
+  "result": {
+    "id": "industrialupgrade:spaceupgrademodules/space_upgrademodule"
+  }
+}

@@ -1,8 +1,8 @@
 {
 	"credit": "Made with Blockbench",
 	"textures": {
-		"0": "industrialupgrade:blocks/wiring/spipe/spipe_spipe",
-		"particle": "industrialupgrade:blocks/wiring/spipe/spipe_spipe"
+		"0": "industrialupgrade:block/wiring/spipe/spipe_spipe",
+		"particle": "industrialupgrade:block/wiring/spipe/spipe_spipe"
 	},
 	"elements": [
 		{

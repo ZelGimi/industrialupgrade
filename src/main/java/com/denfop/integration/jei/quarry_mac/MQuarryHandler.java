@@ -2,7 +2,8 @@ package com.denfop.integration.jei.quarry_mac;
 
 
 import com.denfop.IUCore;
-import net.minecraft.item.ItemStack;
+import com.denfop.blockentity.mechanism.quarry.QuarryItem;
+import net.minecraft.world.item.ItemStack;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -16,7 +17,7 @@ public class MQuarryHandler {
         this.output = output;
     }
 
-    public static List<MQuarryHandler> getRecipes() { // Получатель всех рецептов.
+    public static List<MQuarryHandler> getRecipes() {
         if (recipes.isEmpty()) {
             initRecipes();
         }
@@ -45,14 +46,14 @@ public class MQuarryHandler {
     }
 
     public static void initRecipes() {
-        for (ItemStack container : IUCore.get_crushed) {
-            addRecipe(container);
+        for (QuarryItem container : IUCore.get_crushed_quarry) {
+            addRecipe(container.getStack());
 
         }
     }
 
 
-    public ItemStack getOutput() { // Получатель выходного предмета рецепта.
+    public ItemStack getOutput() {
         return output.copy();
     }
 

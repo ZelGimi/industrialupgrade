@@ -1,0 +1,24 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "B": "industrialupgrade:blockresource/machine",
+    "C": "industrialupgrade:upgrades/ejector",
+    "D": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "industrialupgrade:level_microchip": 1
+      },
+      "items": "industrialupgrade:crafting_elements/crafting_272_element"
+    },
+    "E": "industrialupgrade:upgrades/pulling"
+  },
+  "pattern": [
+    "   ",
+    "EBC",
+    " D "
+  ],
+  "result": {
+    "id": "industrialupgrade:basemachine3/automatic_mechanism"
+  }
+}

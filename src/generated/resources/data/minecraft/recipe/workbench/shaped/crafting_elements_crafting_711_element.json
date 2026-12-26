@@ -1,0 +1,16 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:itemplates/draconid",
+    "B": "#c:plates/advancedalloy"
+  },
+  "pattern": [
+    "AA ",
+    "BB ",
+    "   "
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_711_element"
+  }
+}

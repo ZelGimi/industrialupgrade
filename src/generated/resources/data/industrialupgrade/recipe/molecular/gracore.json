@@ -1,0 +1,23 @@
+{
+  "type": "industrialupgrade:molecular",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 3,
+      "id": "industrialupgrade:itemcore/adrcore",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:itemcore/gracore",
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "energy": 1.2E10
+  }
+}

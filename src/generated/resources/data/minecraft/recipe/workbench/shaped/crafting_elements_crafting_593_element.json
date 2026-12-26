@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:plates/hafnium",
+    "B": "#c:plates/thallium",
+    "C": "#c:plates/zinc",
+    "D": "#c:dusts/redstone"
+  },
+  "pattern": [
+    "CAC",
+    "BDB",
+    "BAB"
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_593_element"
+  }
+}

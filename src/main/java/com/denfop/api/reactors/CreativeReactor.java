@@ -1,9 +1,9 @@
 package com.denfop.api.reactors;
 
 import com.denfop.componets.ComponentBaseEnergy;
-import com.denfop.invslot.Inventory;
+import com.denfop.inventory.Inventory;
 import com.denfop.utils.Timer;
-import net.minecraft.item.ItemStack;
+import net.minecraft.world.item.ItemStack;
 
 public class CreativeReactor implements IAdvReactor {
 
@@ -27,7 +27,7 @@ public class CreativeReactor implements IAdvReactor {
 
         if (enumReactors != null) {
             this.enumReactors = enumReactors;
-            level = (enumReactors.ordinal() % 3) + 1;
+            level = (enumReactors.ordinal() % 4) + 1;
         } else {
             this.enumReactors = null;
             level = 0;
@@ -38,7 +38,7 @@ public class CreativeReactor implements IAdvReactor {
 
     public void reset(EnumReactors enumReactors) {
         this.enumReactors = enumReactors;
-        level = (enumReactors.ordinal() % 3) + 1;
+        level = (enumReactors.ordinal() % 4) + 1;
         this.col = 0;
     }
 

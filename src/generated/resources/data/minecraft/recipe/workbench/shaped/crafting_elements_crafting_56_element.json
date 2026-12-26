@@ -1,0 +1,23 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_21_element",
+    "B": "#c:plates/alcled",
+    "C": "#c:plates/alumel",
+    "D": "#c:plates/vitalium",
+    "E": "#c:plates/redbrass",
+    "F": "#c:plates/muntsa",
+    "G": "#c:plates/nichrome",
+    "H": "#c:plates/vanadoalumite",
+    "J": "#c:plates/duralumin"
+  },
+  "pattern": [
+    "FBG",
+    "CAD",
+    "HEJ"
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_56_element"
+  }
+}

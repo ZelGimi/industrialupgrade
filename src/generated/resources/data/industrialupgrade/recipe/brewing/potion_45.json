@@ -1,0 +1,36 @@
+{
+  "type": "industrialupgrade:brewing",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "components": {
+        "minecraft:potion_contents": {
+          "potion": "minecraft:long_poison"
+        }
+      },
+      "id": "minecraft:potion",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "minecraft:fermented_spider_eye",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "components": {
+        "minecraft:potion_contents": {
+          "potion": "minecraft:harming"
+        }
+      },
+      "id": "minecraft:potion",
+      "toFluidRecipe": false
+    }
+  ]
+}

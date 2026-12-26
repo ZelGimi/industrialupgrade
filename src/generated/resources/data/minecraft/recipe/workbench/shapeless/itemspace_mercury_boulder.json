@@ -1,0 +1,13 @@
+{
+  "type": "industrialupgrade:shapeless_recipe",
+  "category": "misc",
+  "ingredients": [
+    "industrialupgrade:itemspace/mercury_pebble",
+    "industrialupgrade:itemspace/mercury_pebble",
+    "industrialupgrade:itemspace/mercury_pebble",
+    "industrialupgrade:itemspace/mercury_pebble"
+  ],
+  "result": {
+    "id": "industrialupgrade:itemspace/mercury_boulder"
+  }
+}

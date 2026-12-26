@@ -1,0 +1,16 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "B": "industrialupgrade:smeltery/smeltery_furnace",
+    "C": "#c:plates/thallium"
+  },
+  "pattern": [
+    " C ",
+    "CBC",
+    " C "
+  ],
+  "result": {
+    "id": "industrialupgrade:smeltery/smeltery_casting"
+  }
+}

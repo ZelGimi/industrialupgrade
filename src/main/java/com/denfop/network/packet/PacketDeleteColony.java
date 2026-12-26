@@ -3,30 +3,35 @@ package com.denfop.network.packet;
 import com.denfop.IUCore;
 import com.denfop.api.space.IBody;
 import com.denfop.api.space.SpaceNet;
-import com.denfop.network.DecoderHandler;
-import com.denfop.network.EncoderHandler;
-import net.minecraft.entity.player.EntityPlayer;
-
-import java.io.IOException;
-import java.util.UUID;
+import com.denfop.api.space.colonies.api.IColony;
+import com.denfop.containermenu.ContainerMenuResearchTableSpace;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.player.Player;
 
 public class PacketDeleteColony implements IPacket {
+
+    private static final int MAX_BODY_NAME_LENGTH = 256;
+    private CustomPacketBuffer buffer;
 
     public PacketDeleteColony() {
     }
 
-    ;
+    public PacketDeleteColony(Player player, IBody body) {
+        buffer = new CustomPacketBuffer(player.registryAccess());
+        buffer.writeByte(getId());
+        buffer.writeVarInt(player.containerMenu.containerId);
+        buffer.writeUtf(body.getName(), MAX_BODY_NAME_LENGTH);
+        IUCore.network.getClient().sendPacket(this, buffer);
+    }
 
-    public PacketDeleteColony(EntityPlayer player, IBody iBody) {
-        CustomPacketBuffer customPacketBuffer = new CustomPacketBuffer();
-        customPacketBuffer.writeByte(getId());
-        try {
-            EncoderHandler.encode(customPacketBuffer, player.getUniqueID());
-            customPacketBuffer.writeString(iBody.getName());
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-        IUCore.network.getClient().sendPacket(customPacketBuffer);
+    @Override
+    public CustomPacketBuffer getPacketBuffer() {
+        return buffer;
+    }
+
+    @Override
+    public void setPacketBuffer(CustomPacketBuffer customPacketBuffer) {
+        buffer = customPacketBuffer;
     }
 
     @Override
@@ -35,22 +40,36 @@ public class PacketDeleteColony implements IPacket {
     }
 
     @Override
-    public void readPacket(final CustomPacketBuffer customPacketBuffer, final EntityPlayer entityPlayer) {
-        try {
-            UUID uuid = (UUID) DecoderHandler.decode(customPacketBuffer);
-            if (entityPlayer.getUniqueID().equals(uuid)) {
-                String body = customPacketBuffer.readString();
-                IBody body1 = SpaceNet.instance.getBodyFromName(body);
-                SpaceNet.instance.getColonieNet().removeColony(body1, entityPlayer.getUniqueID());
-            }
-        } catch (IOException e) {
-            throw new RuntimeException(e);
+    public void readPacket(CustomPacketBuffer input, Player player) {
+        int menuId = input.readVarInt();
+        String bodyName = input.readUtf(MAX_BODY_NAME_LENGTH);
+        if (input.isReadable() || !(player instanceof ServerPlayer serverPlayer)
+                || !(player.containerMenu instanceof ContainerMenuResearchTableSpace menu)
+                || menu.containerId != menuId || !menu.stillValid(player)) {
+            return;
         }
+
+        var table = menu.base;
+        IColony colony = table.colony;
+        if (table.getLevel() != serverPlayer.level()
+                || !serverPlayer.level().hasChunkAt(table.getBlockPos())
+                || serverPlayer.level().getBlockEntity(table.getBlockPos()) != table
+                || !serverPlayer.isWithinBlockInteractionRange(table.getBlockPos(), 4.0)
+                || !player.getUUID().equals(table.getPlayer())
+                || colony == null || !player.getUUID().equals(colony.getFakePlayer())
+                || table.body != colony.getBody()
+                || !colony.getBody().getName().equals(bodyName)) {
+            return;
+        }
+
+        SpaceNet.instance.getColonieNet().removeColony(colony, player.getUUID());
+        table.colony = null;
+        table.setChanged();
+        menu.broadcastChanges();
     }
 
     @Override
     public EnumTypePacket getPacketType() {
         return EnumTypePacket.CLIENT;
     }
-
 }

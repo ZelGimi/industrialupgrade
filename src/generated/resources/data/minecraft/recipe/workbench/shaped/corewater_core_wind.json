@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#minecraft:logs",
+    "B": "#minecraft:planks",
+    "C": "minecraft:lapis_lazuli"
+  },
+  "pattern": [
+    "CAC",
+    "ABA",
+    " A "
+  ],
+  "result": {
+    "id": "industrialupgrade:corewater/core_wind"
+  }
+}

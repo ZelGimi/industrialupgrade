@@ -1,0 +1,110 @@
+{
+  "model": {
+    "type": "industrialupgrade:item_overrides",
+    "base": {
+      "type": "minecraft:model",
+      "model": "industrialupgrade:item/energy_tools/spectralpickaxe"
+    },
+    "overrides": [
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "industrialupgrade:item/energy_tools/spectralpickaxe_zelen"
+        },
+        "predicate": {
+          "mode": 1.0
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "industrialupgrade:item/energy_tools/spectralpickaxe_demon"
+        },
+        "predicate": {
+          "mode": 2.0
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "industrialupgrade:item/energy_tools/spectralpickaxe_dark"
+        },
+        "predicate": {
+          "mode": 3.0
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "industrialupgrade:item/energy_tools/spectralpickaxe_cold"
+        },
+        "predicate": {
+          "mode": 4.0
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "industrialupgrade:item/energy_tools/spectralpickaxe_ender"
+        },
+        "predicate": {
+          "mode": 5.0
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "industrialupgrade:item/energy_tools/spectralpickaxe_ukraine"
+        },
+        "predicate": {
+          "mode": 6.0
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "industrialupgrade:item/energy_tools/spectralpickaxe_fire"
+        },
+        "predicate": {
+          "mode": 7.0
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "industrialupgrade:item/energy_tools/spectralpickaxe_snow"
+        },
+        "predicate": {
+          "mode": 8.0
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "industrialupgrade:item/energy_tools/spectralpickaxe_taiga"
+        },
+        "predicate": {
+          "mode": 9.0
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "industrialupgrade:item/energy_tools/spectralpickaxe_desert"
+        },
+        "predicate": {
+          "mode": 10.0
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "industrialupgrade:item/energy_tools/spectralpickaxe_emerald"
+        },
+        "predicate": {
+          "mode": 11.0
+        }
+      }
+    ]
+  }
+}

@@ -9,12 +9,12 @@ import java.util.UUID;
 
 public interface IResearchTable {
 
-    Map<IBody, SpaceOperation> getSpaceBody();
+    Map<String, SpaceOperation> getSpaceBody();
 
     UUID getPlayer();
 
 
-    EnumLevels getLevel();
+    EnumLevels getLevelTable();
 
     void setLevel(EnumLevels level);
 

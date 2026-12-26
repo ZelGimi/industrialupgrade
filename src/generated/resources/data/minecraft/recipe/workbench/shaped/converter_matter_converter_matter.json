@@ -1,0 +1,20 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:basemachine3/replicator_iu",
+    "B": "industrialupgrade:blockresource/advanced_machine",
+    "C": "industrialupgrade:basemachine3/scanner_iu",
+    "D": "industrialupgrade:combiner_solid_matter/combiner_solid_matter",
+    "E": "industrialupgrade:crafting_elements/crafting_75_element",
+    "F": "industrialupgrade:crafting_elements/crafting_44_element"
+  },
+  "pattern": [
+    "E F",
+    "ABC",
+    " D "
+  ],
+  "result": {
+    "id": "industrialupgrade:converter_matter/converter_matter"
+  }
+}

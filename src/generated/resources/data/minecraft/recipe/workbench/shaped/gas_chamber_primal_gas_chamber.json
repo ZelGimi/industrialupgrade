@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_601_element",
+    "B": "#c:plates/iron",
+    "C": "#c:gears/invar"
+  },
+  "pattern": [
+    "ABA",
+    "BBB",
+    "CAC"
+  ],
+  "result": {
+    "id": "industrialupgrade:gas_chamber/primal_gas_chamber"
+  }
+}

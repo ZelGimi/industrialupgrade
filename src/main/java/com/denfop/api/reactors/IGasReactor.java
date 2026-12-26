@@ -1,22 +1,22 @@
 package com.denfop.api.reactors;
 
+import com.denfop.api.transfer.MachineFluidTank;
 import com.denfop.api.multiblock.IMainMultiBlock;
 import com.denfop.componets.Energy;
-import net.minecraftforge.fluids.FluidTank;
 
 public interface IGasReactor extends IAdvReactor, IMainMultiBlock {
 
     int getTemperatureRefrigerator();
 
-    FluidTank getHeliumTank();
+    MachineFluidTank getHeliumTank();
 
-    FluidTank getWaterTank(int i);
+    MachineFluidTank getWaterTank(int i);
 
     Energy getEnergy();
 
-    FluidTank getHydrogenTank(int i);
+    MachineFluidTank getHydrogenTank(int i);
 
-    FluidTank getOxygenTank(int i);
+    MachineFluidTank getOxygenTank(int i);
 
     int getPressure(int i);
 

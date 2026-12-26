@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:energy_tools/spectralpickaxe",
+    "C": "industrialupgrade:energy_tools/spectralshovel",
+    "E": "industrialupgrade:spectral_box",
+    "H": "industrialupgrade:crafting_elements/crafting_525_element"
+  },
+  "pattern": [
+    "EHE",
+    "AEC",
+    "   "
+  ],
+  "result": {
+    "id": "industrialupgrade:energy_tools/spectraldrill"
+  }
+}

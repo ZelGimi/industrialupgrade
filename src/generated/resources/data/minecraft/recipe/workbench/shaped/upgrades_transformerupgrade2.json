@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:upgrades/transformerupgrade1",
+    "B": "industrialupgrade:extreme_current_converter_to_low",
+    "D": "industrialupgrade:wiring/gold1"
+  },
+  "pattern": [
+    "A A",
+    "DBD",
+    "   "
+  ],
+  "result": {
+    "id": "industrialupgrade:upgrades/transformerupgrade2"
+  }
+}

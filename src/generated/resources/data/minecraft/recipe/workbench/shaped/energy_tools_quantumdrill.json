@@ -1,0 +1,19 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:energy_tools/quantumpickaxe",
+    "B": "industrialupgrade:quantumitems6",
+    "C": "industrialupgrade:energy_tools/quantumshovel",
+    "E": "industrialupgrade:quantumitems6",
+    "H": "industrialupgrade:crafting_elements/crafting_509_element"
+  },
+  "pattern": [
+    "EHE",
+    "ABC",
+    "   "
+  ],
+  "result": {
+    "id": "industrialupgrade:energy_tools/quantumdrill"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:energy/wrench",
+    "B": "industrialupgrade:blockresource/advanced_machine",
+    "C": "industrialupgrade:battery/lapotron_crystal",
+    "D": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "industrialupgrade:level_microchip": 6
+      },
+      "items": "industrialupgrade:circuit/nanocircuit"
+    }
+  },
+  "pattern": [
+    "CDC",
+    "CAC",
+    "CBC"
+  ],
+  "result": {
+    "id": "industrialupgrade:upgradekitstorage/upgradekit1"
+  }
+}

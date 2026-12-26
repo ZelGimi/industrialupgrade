@@ -1,0 +1,19 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:blockresource/tempered_glass",
+    "B": "#c:plates/woods",
+    "C": "industrialupgrade:crafting_elements/crafting_678_element",
+    "D": "#c:gears/cadmium",
+    "E": "#c:plates/permalloy"
+  },
+  "pattern": [
+    "BEB",
+    "CAD",
+    "BEB"
+  ],
+  "result": {
+    "id": "industrialupgrade:colonial_building/high_house"
+  }
+}

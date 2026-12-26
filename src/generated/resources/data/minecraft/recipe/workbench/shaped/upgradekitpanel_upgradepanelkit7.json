@@ -1,0 +1,32 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:daynight_solar_panel_glass/adm",
+    "B": "industrialupgrade:excitednucleus/admcore",
+    "C": "industrialupgrade:quantumitems4",
+    "E": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "industrialupgrade:level_microchip": 8
+      },
+      "items": "industrialupgrade:circuit/quantumcircuit"
+    },
+    "H": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "industrialupgrade:level_microchip": 8
+      },
+      "items": "industrialupgrade:circuit/quantumcircuit"
+    },
+    "J": "industrialupgrade:energy/wrench"
+  },
+  "pattern": [
+    "ABA",
+    "CJC",
+    "HEH"
+  ],
+  "result": {
+    "id": "industrialupgrade:upgradekitpanel/upgradepanelkit7"
+  }
+}

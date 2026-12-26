@@ -1,0 +1,23 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "B": "industrialupgrade:charged_redstone",
+    "C": "industrialupgrade:storagesystem/imp_processor",
+    "D": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "industrialupgrade:level_microchip": 9
+      },
+      "items": "industrialupgrade:circuit/spectralcircuit"
+    }
+  },
+  "pattern": [
+    "   ",
+    "BCB",
+    " D "
+  ],
+  "result": {
+    "id": "industrialupgrade:storagesystem/per_processor"
+  }
+}

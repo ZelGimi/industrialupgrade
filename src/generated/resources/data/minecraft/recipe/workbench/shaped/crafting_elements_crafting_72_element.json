@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_46_element",
+    "B": "#c:plates/mikhail",
+    "C": "#c:plates/cobalt"
+  },
+  "pattern": [
+    " B ",
+    "BAB",
+    "CCC"
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_72_element"
+  }
+}

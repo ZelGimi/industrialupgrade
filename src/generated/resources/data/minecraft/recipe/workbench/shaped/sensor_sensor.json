@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:raw_materials",
+    "B": "#c:plates/iron",
+    "C": "minecraft:redstone",
+    "D": "#c:plates/chromium"
+  },
+  "pattern": [
+    " BC",
+    "BDB",
+    "BAB"
+  ],
+  "result": {
+    "id": "industrialupgrade:sensor/sensor"
+  }
+}

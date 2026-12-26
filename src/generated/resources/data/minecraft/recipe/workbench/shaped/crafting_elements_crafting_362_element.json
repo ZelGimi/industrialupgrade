@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:itemiucrafring/itemmtcore",
+    "B": "industrialupgrade:neutroniumingot",
+    "C": "#c:plates/germanium",
+    "D": "#c:plates/osmium"
+  },
+  "pattern": [
+    "CDC",
+    "BAB",
+    "CDC"
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_362_element"
+  }
+}

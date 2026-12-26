@@ -1,56 +1,41 @@
 package com.denfop.items;
 
-import com.denfop.Constants;
+import net.minecraft.world.item.Item;
+import net.minecraft.resources.ResourceKey;
+import java.util.function.Consumer;
+import net.minecraft.world.item.component.TooltipDisplay;
 import com.denfop.IUCore;
-import com.denfop.Localization;
-import com.denfop.api.IModelRegister;
 import com.denfop.api.steam.ISteamBlade;
 import com.denfop.items.reactors.ItemDamage;
-import com.denfop.register.Register;
-import net.minecraft.client.renderer.block.model.ModelResourceLocation;
-import net.minecraft.client.util.ITooltipFlag;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemStack;
-import net.minecraft.util.ResourceLocation;
-import net.minecraft.util.text.translation.I18n;
-import net.minecraft.world.World;
-import net.minecraftforge.client.model.ModelLoader;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import com.denfop.tabs.IItemTab;
+import com.denfop.utils.Localization;
+import com.denfop.utils.ModUtils;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
 
 import javax.annotation.Nonnull;
+import javax.annotation.Nullable;
 import java.util.List;
 
-public class ItemSteamRod extends ItemDamage implements IModelRegister, ISteamBlade {
-
+public class ItemSteamRod extends ItemDamage implements ISteamBlade, IItemTab {
     private final double percent;
     private final int level;
-    private final String name;
-    private final ResourceLocation resourceLocation;
+    private final Identifier resourceLocation;
 
-    public ItemSteamRod(final String name, int level, double percent, int damage, ResourceLocation resourceLocation) {
-        super(null, damage);
+    public ItemSteamRod(ResourceKey<Item> key, int level, double percent, int damage, Identifier resourceLocation) {
+        super(new Properties().setId(key).overrideDescription(com.denfop.utils.LegacyItemNames.description(key, "ItemMain")).stacksTo(1), damage);
         this.percent = percent;
         this.level = level;
-        this.setNoRepair();
-        this.name = name;
-        setMaxStackSize(1);
         this.resourceLocation = resourceLocation;
-        this.setCreativeTab(IUCore.ItemTab);
-        this.setUnlocalizedName("steam_blade_" + name);
-        Register.registerItem(this, IUCore.getIdentifier("steam_blade_" + name));
-        IUCore.proxy.addIModelRegister(this);
     }
 
-    @SideOnly(Side.CLIENT)
-    public static ModelResourceLocation getModelLocation(String name) {
-
-        final String loc = Constants.MOD_ID +
-                ':' +
-                "steam_blade" + "/" + name;
-        return new ModelResourceLocation(loc, null);
+    @Override
+    public CreativeModeTab getItemCategory() {
+        return IUCore.ItemTab;
     }
-
 
     public int getLevel() {
         return level;
@@ -63,55 +48,48 @@ public class ItemSteamRod extends ItemDamage implements IModelRegister, ISteamBl
 
     @Override
     public boolean damageBlade(final ItemStack stack) {
-        return applyCustomDamage(stack, -1, null);
+        return applyCustomDamage(stack, 1, null);
     }
 
     @Override
-    public ResourceLocation getTexture() {
+    public Identifier getTexture() {
         return resourceLocation;
     }
 
     @Override
-    public void registerModels() {
-        registerModels(this.name);
-    }
-
-    @SideOnly(Side.CLIENT)
-    public void registerModels(String name) {
-        this.registerModel(0, name, null);
-    }
-
-    @SideOnly(Side.CLIENT)
-    protected void registerModel(int meta, String name) {
-        registerModel(this, meta, name);
-    }
-
-    @SideOnly(Side.CLIENT)
-    protected void registerModel(int meta, String name, String extraName) {
-        registerModel(this, meta, name);
-    }
-
-    @SideOnly(Side.CLIENT)
-    public void registerModel(Item item, int meta, String name) {
-        ModelLoader.setCustomModelResourceLocation(item, meta, getModelLocation("steam_blade_" + name));
-    }
-
-    public String getItemStackDisplayName(ItemStack stack) {
-        return I18n.translateToLocal(this.getUnlocalizedName(stack).replace("item", "iu").replace(".name", ""));
-    }
-
-    @Override
-    public void addInformation(
+    public void appendHoverText(
             @Nonnull final ItemStack stack,
-            final World world,
-            @Nonnull final List<String> tooltip,
-            @Nonnull final ITooltipFlag advanced
+            @Nullable final TooltipContext world,
+            TooltipDisplay display,
+            @Nonnull final Consumer<Component> tooltip,
+            @Nonnull final TooltipFlag flag
     ) {
-        super.addInformation(stack, world, tooltip, advanced);
-        tooltip.add(Localization.translate("iu.reactoritem.durability") + " " + (this.getMaxCustomDamage(stack) - this.getCustomDamage(
-                stack)) + "/" + this.getMaxCustomDamage(stack));
-        tooltip.add(Localization.translate("reactor.component_level") + (this.level + 1));
+        super.appendHoverText(stack, world, display, tooltip, flag);
+        tooltip.accept(Component.translatable("iu.steam_blade.output",
+                String.format(java.util.Locale.ROOT, "%.2f", this.percent * 15 * 1.5)));
+        tooltip.accept(Component.translatable("iu.steam_blade.output_max",
+                String.format(java.util.Locale.ROOT, "%.2f", this.percent * 240 * 10 * 1.5)));
+        tooltip.accept(Component.translatable("iu.steam_blade.operation"));
+        double hours = 0;
+        double minutes = 0;
+        double seconds = 0;
+        final List<Double> time = ModUtils.Time(this.getMaxCustomDamage(stack) - this.getCustomDamage(stack));
+        if (time.size() > 0) {
+            hours = time.get(0);
+            minutes = time.get(1);
+            seconds = time.get(2);
+        }
 
+        String time1 = hours > 0 ? ModUtils.getString(hours) + Localization.translate("iu.hour") : "";
+        String time2 = minutes > 0 ? ModUtils.getString(minutes) + Localization.translate("iu.minutes") : "";
+        String time3 = seconds > 0 ? ModUtils.getString(seconds) + Localization.translate("iu.seconds") : "";
+
+        tooltip.accept(Component.literal(Localization.translate("iu.timetoend") + time1 + time2 + time3));
+        tooltip.accept(Component.translatable("iu.reactoritem.durability")
+                .append(" " + (this.getMaxCustomDamage(stack) - this.getCustomDamage(stack)) + "/" + this.getMaxCustomDamage(stack)));
+
+        tooltip.accept(Component.translatable("reactor.component_level")
+                .append(String.valueOf(this.level + 1)));
     }
 
 }

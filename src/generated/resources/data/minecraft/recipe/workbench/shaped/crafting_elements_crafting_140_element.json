@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:casings/draconid",
+    "B": "industrialupgrade:crafting_elements/crafting_139_element",
+    "C": "#c:plates/woods"
+  },
+  "pattern": [
+    "BC ",
+    "AA ",
+    "   "
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_140_element"
+  }
+}

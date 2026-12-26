@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 100,
+  "experience": 0.6,
+  "ingredient": "industrialupgrade:blockspace/charon_arsenic",
+  "result": {
+    "id": "industrialupgrade:itemingots/arsenic"
+  }
+}

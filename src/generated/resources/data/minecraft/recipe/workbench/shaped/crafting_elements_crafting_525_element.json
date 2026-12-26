@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:spectral_box",
+    "B": "#c:plates/superalloyhaynes",
+    "C": "industrialupgrade:crafting_elements/crafting_509_element"
+  },
+  "pattern": [
+    " B ",
+    "BBB",
+    "ACA"
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_525_element"
+  }
+}

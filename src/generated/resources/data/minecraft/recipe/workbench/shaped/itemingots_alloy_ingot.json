@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:plates/iron",
+    "B": "#c:plates/copper",
+    "C": "#c:plates/tin"
+  },
+  "pattern": [
+    "AAA",
+    "BBB",
+    "CCC"
+  ],
+  "result": {
+    "id": "industrialupgrade:itemingots/alloy_ingot"
+  }
+}

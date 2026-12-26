@@ -1,0 +1,20 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:armour/nano_chestplate",
+    "B": "#c:doubleplate/ferromanganese",
+    "C": "industrialupgrade:battery/lapotron_crystal",
+    "D": "industrialupgrade:compresscarbon",
+    "E": "industrialupgrade:quantumitems7",
+    "F": "industrialupgrade:armour/jetpack"
+  },
+  "pattern": [
+    "DCD",
+    "BAB",
+    "EFE"
+  ],
+  "result": {
+    "id": "industrialupgrade:armour/adv_nano_chestplate"
+  }
+}

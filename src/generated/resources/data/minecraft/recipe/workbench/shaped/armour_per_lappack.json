@@ -1,0 +1,25 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:doubleplate/vitalium",
+    "B": "industrialupgrade:quantumitems2",
+    "C": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "industrialupgrade:level_microchip": 8
+      },
+      "items": "industrialupgrade:circuit/quantumcircuit"
+    },
+    "D": "industrialupgrade:battery/itembatlamacrystal",
+    "E": "industrialupgrade:armour/imp_lappack"
+  },
+  "pattern": [
+    "ACA",
+    "BEB",
+    "ADA"
+  ],
+  "result": {
+    "id": "industrialupgrade:armour/per_lappack"
+  }
+}

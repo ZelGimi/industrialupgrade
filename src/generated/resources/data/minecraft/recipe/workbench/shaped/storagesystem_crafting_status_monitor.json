@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "minecraft:redstone",
+    "B": "#c:plates/hafnium",
+    "C": "industrialupgrade:storagesystem/autocraft_monitor",
+    "D": "industrialupgrade:crafting_elements/crafting_42_element"
+  },
+  "pattern": [
+    " A ",
+    "BCB",
+    " D "
+  ],
+  "result": {
+    "id": "industrialupgrade:storagesystem/crafting_status_monitor"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "industrialupgrade:planet_add",
+  "angle": 28,
+  "colonies": false,
+  "distance": 6.2,
+  "level": "none",
+  "name": "uranus",
+  "oxygen": false,
+  "pressure": false,
+  "ring": "VERTICAL",
+  "rotation": 2.4,
+  "size": 0.25,
+  "star": "sun",
+  "system": "solarsystem",
+  "temperature": -195,
+  "texture": "industrialupgrade:textures/planet/uranus.png",
+  "time": 0.25,
+  "type_body": "dangerous"
+}

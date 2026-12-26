@@ -1,0 +1,29 @@
+{
+  "type": "industrialupgrade:radioactive_handler",
+  "inputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "c:ores/curium",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:nuclearresource/unprocessed_radioactive_curium",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 4,
+      "id": "industrialupgrade:nuclearresource/thorium_shard",
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "random": 20
+  }
+}

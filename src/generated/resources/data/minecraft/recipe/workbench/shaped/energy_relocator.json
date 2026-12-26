@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_285_element",
+    "B": "minecraft:ender_pearl",
+    "C": "industrialupgrade:basemachine3/teleporter_iu"
+  },
+  "pattern": [
+    "ABA",
+    "BCB",
+    "ABA"
+  ],
+  "result": {
+    "id": "industrialupgrade:energy/relocator"
+  }
+}

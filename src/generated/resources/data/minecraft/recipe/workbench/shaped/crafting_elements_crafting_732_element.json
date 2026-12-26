@@ -1,0 +1,16 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:plates/steel",
+    "B": "#c:plates/tungsten"
+  },
+  "pattern": [
+    " AA",
+    " BA",
+    "   "
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_732_element"
+  }
+}

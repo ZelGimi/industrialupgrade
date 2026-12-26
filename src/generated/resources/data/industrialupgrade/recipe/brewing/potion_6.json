@@ -1,0 +1,36 @@
+{
+  "type": "industrialupgrade:brewing",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "components": {
+        "minecraft:potion_contents": {
+          "potion": "minecraft:awkward"
+        }
+      },
+      "id": "minecraft:potion",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "minecraft:slime_block",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "components": {
+        "minecraft:potion_contents": {
+          "potion": "minecraft:oozing"
+        }
+      },
+      "id": "minecraft:potion",
+      "toFluidRecipe": false
+    }
+  ]
+}

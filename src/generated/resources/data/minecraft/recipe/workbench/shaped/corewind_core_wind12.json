@@ -1,0 +1,23 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:quantumitems4",
+    "B": "industrialupgrade:rotor/barionrotor",
+    "C": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "industrialupgrade:level_microchip": 10
+      },
+      "items": "industrialupgrade:circuit/spectralcircuit"
+    }
+  },
+  "pattern": [
+    "ACA",
+    "CBC",
+    "ACA"
+  ],
+  "result": {
+    "id": "industrialupgrade:corewind/core_wind12"
+  }
+}

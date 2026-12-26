@@ -1,0 +1,19 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_21_element",
+    "B": "#c:plates/iron",
+    "C": "#c:plates/osmium",
+    "D": "#c:plates/silver",
+    "E": "industrialupgrade:nanobox"
+  },
+  "pattern": [
+    "ECE",
+    "BAB",
+    "DCD"
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_328_element"
+  }
+}

@@ -4,7 +4,7 @@ import com.denfop.api.space.IAsteroid;
 
 public interface IFakeAsteroid extends IFakeBody {
 
-    IAsteroid getAsteroid();
+    String getAsteroid();
 
 
 }

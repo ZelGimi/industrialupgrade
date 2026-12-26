@@ -1,0 +1,19 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_21_element",
+    "B": "minecraft:redstone",
+    "C": "minecraft:glowstone_dust",
+    "D": "minecraft:glass_bottle",
+    "H": "minecraft:gunpowder"
+  },
+  "pattern": [
+    "BDB",
+    "CAC",
+    " H "
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_661_element"
+  }
+}

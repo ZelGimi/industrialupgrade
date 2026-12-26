@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:polonium_palladium_composite",
+    "B": "industrialupgrade:module_schedule",
+    "C": "industrialupgrade:alloydoubleplate/alcled"
+  },
+  "pattern": [
+    "CCC",
+    "ABA",
+    "A A"
+  ],
+  "result": {
+    "id": "industrialupgrade:antiairpollution1"
+  }
+}

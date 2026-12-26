@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:wiring/glass_1",
+    "B": "industrialupgrade:itemiucrafring/itemirradianturanium",
+    "C": "industrialupgrade:synthetic_rubber"
+  },
+  "pattern": [
+    " A ",
+    "BBB",
+    " C "
+  ],
+  "result": {
+    "id": "industrialupgrade:wiring/glass"
+  }
+}

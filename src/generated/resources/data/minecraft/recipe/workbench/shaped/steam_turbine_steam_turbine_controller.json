@@ -1,0 +1,26 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:steam_turbine/steam_turbine_casing",
+    "B": "industrialupgrade:crafting_elements/crafting_414_element",
+    "C": "industrialupgrade:crafting_elements/crafting_356_element",
+    "D": "#c:plates/neodymium",
+    "E": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "industrialupgrade:level_microchip": 6
+      },
+      "items": "industrialupgrade:circuit/nanocircuit"
+    },
+    "F": "industrialupgrade:crafting_elements/crafting_581_element"
+  },
+  "pattern": [
+    "CDC",
+    "BAB",
+    "FEF"
+  ],
+  "result": {
+    "id": "industrialupgrade:steam_turbine/steam_turbine_controller"
+  }
+}

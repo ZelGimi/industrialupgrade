@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:steam_turbine/steam_turbine_tank",
+    "B": "industrialupgrade:crafting_elements/crafting_415_element",
+    "C": "industrialupgrade:crafting_elements/crafting_45_element",
+    "D": "industrialupgrade:crafting_elements/crafting_6_element"
+  },
+  "pattern": [
+    "C D",
+    "BAB",
+    "   "
+  ],
+  "result": {
+    "id": "industrialupgrade:steam_turbine/steam_turbine_adv_tank"
+  }
+}

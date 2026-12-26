@@ -1,0 +1,24 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:quantumitems6",
+    "B": "industrialupgrade:rotor/spectral",
+    "C": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "industrialupgrade:level_microchip": 7
+      },
+      "items": "industrialupgrade:circuit/quantumcircuit"
+    },
+    "D": "industrialupgrade:excitednucleus/procore"
+  },
+  "pattern": [
+    "DCD",
+    "ABA",
+    " C "
+  ],
+  "result": {
+    "id": "industrialupgrade:corewind/core_wind8"
+  }
+}

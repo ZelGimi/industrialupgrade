@@ -1,0 +1,26 @@
+{
+  "type": "industrialupgrade:smeltery",
+  "inputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "c:storage_blocks/iron",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "c:storage_blocks/iron",
+      "toFluidRecipe": true
+    }
+  ],
+  "isFluidRecipe": true,
+  "outputs": [
+    {
+      "type": "fluid",
+      "amount": 810,
+      "id": "industrialupgrade:iufluidiron",
+      "toFluidRecipe": true
+    }
+  ]
+}

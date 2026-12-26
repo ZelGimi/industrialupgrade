@@ -1,0 +1,27 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:doubleplate/muntsa",
+    "B": "industrialupgrade:energy/electric_hoe",
+    "C": "industrialupgrade:energy/electric_wrench",
+    "D": "industrialupgrade:battery/energy_crystal",
+    "E": "industrialupgrade:energy/electric_treetap",
+    "F": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "industrialupgrade:level_microchip": 4
+      },
+      "items": "industrialupgrade:crafting_elements/crafting_273_element"
+    },
+    "G": "industrialupgrade:energy/purifier"
+  },
+  "pattern": [
+    "ABA",
+    "CDE",
+    "FGF"
+  ],
+  "result": {
+    "id": "industrialupgrade:gravitool/gravitool"
+  }
+}

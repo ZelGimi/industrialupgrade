@@ -1,0 +1,19 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_139_element",
+    "B": "industrialupgrade:moremachine3/doublegearing",
+    "C": "industrialupgrade:crafting_elements/crafting_96_element",
+    "D": "industrialupgrade:crafting_elements/crafting_49_element",
+    "E": "industrialupgrade:crafting_elements/crafting_220_element"
+  },
+  "pattern": [
+    "A A",
+    "DBE",
+    "ACA"
+  ],
+  "result": {
+    "id": "industrialupgrade:moremachine3/triplegearing"
+  }
+}

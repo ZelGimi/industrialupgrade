@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_41_element",
+    "B": "#c:plates/ferromanganese",
+    "C": "#c:plates/invar"
+  },
+  "pattern": [
+    "C C",
+    "BAB",
+    "BCB"
+  ],
+  "result": {
+    "id": "industrialupgrade:macerator/macerator"
+  }
+}

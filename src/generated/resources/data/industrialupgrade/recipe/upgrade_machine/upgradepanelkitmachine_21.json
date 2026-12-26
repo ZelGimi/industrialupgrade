@@ -1,0 +1,84 @@
+{
+  "type": "industrialupgrade:upgrade_machine",
+  "inputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "c:doubleplate/alumel",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:itemcore/procore",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "c:doubleplate/alumel",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "components": {
+        "industrialupgrade:level_microchip": 7
+      },
+      "id": "industrialupgrade:circuit/quantumcircuit",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:upgradekitmachine/upgradepanelkitmachine",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "components": {
+        "industrialupgrade:level_microchip": 7
+      },
+      "id": "industrialupgrade:circuit/quantumcircuit",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:quantumitems6",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:quantumitems6",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:quantumitems6",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "components": {
+        "industrialupgrade:upgrade_kit": {
+          "input": {
+            "id": "industrialupgrade:simplemachine/generator_matter"
+          },
+          "output": {
+            "id": "industrialupgrade:basemachine/adv_matter"
+          }
+        }
+      },
+      "id": "industrialupgrade:upgradekitmachine/upgradepanelkitmachine",
+      "toFluidRecipe": false
+    }
+  ]
+}

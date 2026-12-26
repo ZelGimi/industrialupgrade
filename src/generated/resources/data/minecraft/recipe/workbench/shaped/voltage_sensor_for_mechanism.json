@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:nanobox",
+    "B": "#c:plates/tantalumtungstenhafnium",
+    "C": "industrialupgrade:ef/reader"
+  },
+  "pattern": [
+    "AAA",
+    "BCB",
+    "   "
+  ],
+  "result": {
+    "id": "industrialupgrade:voltage_sensor_for_mechanism"
+  }
+}

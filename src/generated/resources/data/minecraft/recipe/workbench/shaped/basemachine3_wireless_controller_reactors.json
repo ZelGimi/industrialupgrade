@@ -1,0 +1,19 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:plates/inconel",
+    "B": "industrialupgrade:blockresource/advanced_machine",
+    "C": "industrialupgrade:crafting_elements/crafting_242_element",
+    "D": "industrialupgrade:tools/reactor_data_item",
+    "E": "industrialupgrade:crafting_elements/crafting_90_element"
+  },
+  "pattern": [
+    "AAA",
+    "CBE",
+    " D "
+  ],
+  "result": {
+    "id": "industrialupgrade:basemachine3/wireless_controller_reactors"
+  }
+}

@@ -1,104 +1,81 @@
 package com.denfop.items;
 
-import com.denfop.Constants;
+import java.util.function.Consumer;
+import net.minecraft.world.item.component.TooltipDisplay;
 import com.denfop.IUCore;
-import com.denfop.api.IModelRegister;
 import com.denfop.api.reactors.IAdvReactor;
-import com.denfop.register.Register;
-import com.denfop.tiles.mechanism.multiblocks.base.TileMultiBlockBase;
-import com.denfop.utils.ModUtils;
-import net.minecraft.client.renderer.block.model.ModelResourceLocation;
-import net.minecraft.client.util.ITooltipFlag;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemStack;
-import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.tileentity.TileEntity;
-import net.minecraft.util.EnumActionResult;
-import net.minecraft.util.EnumFacing;
-import net.minecraft.util.EnumHand;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.world.World;
-import net.minecraftforge.client.model.ModelLoader;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
-import org.jetbrains.annotations.Nullable;
+import com.denfop.blockentity.mechanism.multiblocks.base.BlockEntityMultiBlockBase;
+import com.denfop.datacomponent.DataComponentsInit;
+import com.denfop.datacomponent.ReactorData;
+import com.denfop.tabs.IItemTab;
+import com.denfop.utils.Localization;
+import net.minecraft.util.Util;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.Item;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.BlockEntity;
 
-import java.util.List;
 
-public class ItemReactorData extends Item implements IModelRegister {
+public class ItemReactorData extends Item implements IItemTab {
+    private String nameItem;
 
-    private final String name;
-
-    public ItemReactorData() {
-        super();
-        this.setMaxStackSize(1);
-        this.canRepair = false;
-        this.name = "reactor_data_item";
-        this.setCreativeTab(IUCore.ItemTab);
-        Register.registerItem((Item) this, IUCore.getIdentifier(name)).setUnlocalizedName(name);
-        IUCore.proxy.addIModelRegister(this);
-    }
-
-    @SideOnly(Side.CLIENT)
-    public static ModelResourceLocation getModelLocation(String name) {
-        final String loc = Constants.MOD_ID +
-                ':' +
-                "tools" + "/" + name;
-
-        return new ModelResourceLocation(loc, null);
-    }
-
-    @SideOnly(Side.CLIENT)
-    public static void registerModel(Item item, int meta, String name) {
-        ModelLoader.setCustomModelResourceLocation(item, meta, getModelLocation(name));
-    }
-
-    public String getUnlocalizedName(ItemStack stack) {
-        return "iu." + super.getUnlocalizedName().substring(5);
+    public ItemReactorData(ResourceKey<Item> key) {
+        super(new Item.Properties().setId(key).overrideDescription(com.denfop.utils.LegacyItemNames.description(key, "ItemReactorData")).stacksTo(1).setNoCombineRepair());
     }
 
     @Override
-    @SideOnly(Side.CLIENT)
-    public void addInformation(
-            final ItemStack stack,
-            @Nullable final World world,
-            final List<String> list,
-            final ITooltipFlag p_77624_4_
-    ) {
-        super.addInformation(stack, world, list, p_77624_4_);
+    public CreativeModeTab getItemCategory() {
+        return IUCore.EnergyTab;
     }
 
     @Override
-    public EnumActionResult onItemUse(
-            final EntityPlayer player,
-            final World world,
-            final BlockPos pos,
-            final EnumHand hand,
-            final EnumFacing facing,
-            final float hitX,
-            final float hitY,
-            final float hitZ
-    ) {
-        if (world.isRemote) {
-            return EnumActionResult.PASS;
+    public void appendHoverText(ItemStack p_41421_, TooltipContext p_339594_, TooltipDisplay display, Consumer<Component> p_41423_, TooltipFlag p_41424_) {
+        super.appendHoverText(p_41421_, p_339594_, display, p_41423_, p_41424_);
+        p_41423_.accept(Component.literal(Localization.translate("iu.reactor_sensor.info")));
+    }
+
+    protected String getOrCreateDescriptionId() {
+        if (this.nameItem == null) {
+            StringBuilder pathBuilder = new StringBuilder(Util.makeDescriptionId("iu", BuiltInRegistries.ITEM.getKey(this)));
+            String targetString = "industrialupgrade.";
+            String replacement = "";
+            if (replacement != null) {
+                int index = pathBuilder.indexOf(targetString);
+                while (index != -1) {
+                    pathBuilder.replace(index, index + targetString.length(), replacement);
+                    index = pathBuilder.indexOf(targetString, index + replacement.length());
+                }
+            }
+            this.nameItem = "iu.reactor_data_item.name";
         }
-        TileEntity tileEntity = world.getTileEntity(pos);
-        if (tileEntity instanceof TileMultiBlockBase && tileEntity instanceof IAdvReactor) {
-            TileMultiBlockBase tileMultiBlockBase = (TileMultiBlockBase) tileEntity;
-            final NBTTagCompound nbt = ModUtils.nbt(player.getHeldItem(hand));
-            nbt.setInteger("x", tileMultiBlockBase.getPos().getX());
-            nbt.setInteger("y", tileMultiBlockBase.getPos().getY());
-            nbt.setInteger("z", tileMultiBlockBase.getPos().getZ());
-            nbt.setString("name", tileMultiBlockBase.getPickBlock(player, null).getDisplayName());
-            return EnumActionResult.SUCCESS;
-        }
-        return EnumActionResult.PASS;
+
+        return this.nameItem;
     }
 
     @Override
-    public void registerModels() {
-        registerModel(this, 0, this.name);
+    public InteractionResult onItemUseFirst(ItemStack stack, UseOnContext p_41427_) {
+        Level world = p_41427_.getLevel();
+        if (world.isClientSide()) {
+            return InteractionResult.PASS;
+        }
+        Player player = p_41427_.getPlayer();
+        InteractionHand hand = p_41427_.getHand();
+        BlockEntity tileEntity = world.getBlockEntity(p_41427_.getClickedPos());
+        if (tileEntity instanceof BlockEntityMultiBlockBase && tileEntity instanceof IAdvReactor) {
+            BlockEntityMultiBlockBase tileMultiBlockBase = (BlockEntityMultiBlockBase) tileEntity;
+            player.getItemInHand(hand).set(DataComponentsInit.REACTOR_DATA, new ReactorData(tileMultiBlockBase.getBlockPos(), com.denfop.utils.ModUtils.cleanComponentString(tileMultiBlockBase.getPickBlock(player, null).getDisplayName().getString())));
+            return InteractionResult.SUCCESS;
+        }
+        return InteractionResult.PASS;
     }
 
 }

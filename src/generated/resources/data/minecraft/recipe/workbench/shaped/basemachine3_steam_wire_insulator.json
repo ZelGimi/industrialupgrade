@@ -1,0 +1,19 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_123_element",
+    "B": "industrialupgrade:primal_wire_insulator/primal_wire_insulator",
+    "C": "industrialupgrade:blockresource/steam_machine",
+    "D": "industrialupgrade:crafting_elements/crafting_32_element",
+    "E": "industrialupgrade:crafting_elements/crafting_163_element"
+  },
+  "pattern": [
+    "AED",
+    " B ",
+    " C "
+  ],
+  "result": {
+    "id": "industrialupgrade:basemachine3/steam_wire_insulator"
+  }
+}

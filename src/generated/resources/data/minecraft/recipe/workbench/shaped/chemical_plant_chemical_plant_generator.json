@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:chemical_plant/chemical_plant_casing",
+    "B": "industrialupgrade:crafting_elements/crafting_373_element",
+    "C": "industrialupgrade:crafting_elements/crafting_372_element"
+  },
+  "pattern": [
+    " C ",
+    "BAB",
+    "   "
+  ],
+  "result": {
+    "id": "industrialupgrade:chemical_plant/chemical_plant_generator"
+  }
+}

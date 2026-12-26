@@ -1,0 +1,19 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:plates/inconel",
+    "B": "industrialupgrade:crafting_elements/crafting_585_element",
+    "C": "industrialupgrade:crafting_elements/crafting_565_element",
+    "D": "industrialupgrade:crafting_elements/crafting_592_element",
+    "E": "#c:plates/stainlesssteel"
+  },
+  "pattern": [
+    "ECB",
+    "CDA",
+    "ECB"
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_594_element"
+  }
+}

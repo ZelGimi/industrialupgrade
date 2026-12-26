@@ -1,0 +1,20 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_230_element",
+    "B": "industrialupgrade:crafting_elements/crafting_61_element",
+    "C": "industrialupgrade:crafting_elements/crafting_231_element",
+    "D": "industrialupgrade:crafting_elements/crafting_47_element",
+    "E": "industrialupgrade:blockresource/machine",
+    "G": "industrialupgrade:crafting_elements/crafting_276_element"
+  },
+  "pattern": [
+    "ABC",
+    "DE ",
+    " G "
+  ],
+  "result": {
+    "id": "industrialupgrade:basemachine3/alkalineearthquarry"
+  }
+}

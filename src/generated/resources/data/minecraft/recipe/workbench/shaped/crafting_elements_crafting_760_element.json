@@ -1,0 +1,16 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:plates/superalloyrene",
+    "B": "#c:rods/barium"
+  },
+  "pattern": [
+    "A A",
+    "AB ",
+    " AA"
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_760_element"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:nuclearresource/thorium_shard"
+  },
+  "pattern": [
+    "AAA",
+    "AAA",
+    "AAA"
+  ],
+  "result": {
+    "id": "industrialupgrade:nuclearresource/unprocessed_radioactive_thorium"
+  }
+}

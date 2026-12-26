@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:plates/steel",
+    "B": "#c:plates/titanium",
+    "C": "industrialupgrade:capacitor/adv_capacitor"
+  },
+  "pattern": [
+    "AAA",
+    "BCB",
+    "AAA"
+  ],
+  "result": {
+    "id": "industrialupgrade:capacitor/imp_capacitor"
+  }
+}

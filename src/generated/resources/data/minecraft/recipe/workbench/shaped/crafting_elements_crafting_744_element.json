@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:plates/hafniumboride",
+    "B": "#c:plates/iron",
+    "C": "#c:plates/tin"
+  },
+  "pattern": [
+    "BAB",
+    "C C",
+    "BAB"
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_744_element"
+  }
+}

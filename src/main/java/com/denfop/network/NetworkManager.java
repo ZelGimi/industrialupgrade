@@ -1,124 +1,117 @@
 package com.denfop.network;
 
-import com.denfop.items.ItemStackInventory;
-import com.denfop.network.packet.CustomPacketBuffer;
-import com.denfop.network.packet.EnumTypePacket;
-import com.denfop.network.packet.IPacket;
-import com.denfop.network.packet.PacketAbstractComponent;
-import com.denfop.network.packet.PacketAddBuildingToColony;
-import com.denfop.network.packet.PacketAddRelocatorPoint;
-import com.denfop.network.packet.PacketCableSound;
-import com.denfop.network.packet.PacketChangeSolarPanel;
-import com.denfop.network.packet.PacketChangeSpaceOperation;
-import com.denfop.network.packet.PacketColorPicker;
-import com.denfop.network.packet.PacketColorPickerAllLoggIn;
-import com.denfop.network.packet.PacketCreateAutoSends;
-import com.denfop.network.packet.PacketCreateColony;
-import com.denfop.network.packet.PacketDeleteColony;
-import com.denfop.network.packet.PacketExplosion;
-import com.denfop.network.packet.PacketFixedClient;
-import com.denfop.network.packet.PacketItemStackEvent;
-import com.denfop.network.packet.PacketItemStackUpdate;
-import com.denfop.network.packet.PacketKeys;
-import com.denfop.network.packet.PacketLandEffect;
-import com.denfop.network.packet.PacketRadiation;
-import com.denfop.network.packet.PacketRadiationChunk;
-import com.denfop.network.packet.PacketRadiationUpdateValue;
-import com.denfop.network.packet.PacketRelocatorTeleportPlayer;
-import com.denfop.network.packet.PacketRemoveRelocatorPoint;
-import com.denfop.network.packet.PacketRemoveUpdateTile;
-import com.denfop.network.packet.PacketResearchSystem;
-import com.denfop.network.packet.PacketResearchSystemAdd;
-import com.denfop.network.packet.PacketResearchSystemDelete;
-import com.denfop.network.packet.PacketReturnRoversToPlanet;
-import com.denfop.network.packet.PacketRunParticles;
-import com.denfop.network.packet.PacketSendResourceToEarth;
-import com.denfop.network.packet.PacketSendRoversToPlanet;
-import com.denfop.network.packet.PacketSoundPlayer;
-import com.denfop.network.packet.PacketStopSound;
-import com.denfop.network.packet.PacketStopSoundPlayer;
-import com.denfop.network.packet.PacketSuccessUpdateColony;
-import com.denfop.network.packet.PacketSynhronyzationRelocator;
-import com.denfop.network.packet.PacketUpdateBody;
-import com.denfop.network.packet.PacketUpdateFakeBody;
-import com.denfop.network.packet.PacketUpdateFieldContainerItemStack;
-import com.denfop.network.packet.PacketUpdateFieldContainerTile;
-import com.denfop.network.packet.PacketUpdateFieldTile;
-import com.denfop.network.packet.PacketUpdateOvertimeTile;
-import com.denfop.network.packet.PacketUpdateRadiation;
-import com.denfop.network.packet.PacketUpdateRadiationValue;
-import com.denfop.network.packet.PacketUpdateRelocator;
-import com.denfop.network.packet.PacketUpdateServerTile;
-import com.denfop.network.packet.PacketUpdateTe;
-import com.denfop.network.packet.PacketUpdateTile;
-import com.denfop.network.packet.PacketUpdateCompleteQuest;
-import com.denfop.network.packet.PacketUpdateInformationAboutQuestsPlayer;
-import com.denfop.tiles.base.TileEntityBlock;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.entity.player.EntityPlayerMP;
-import net.minecraft.network.NetHandlerPlayServer;
-import net.minecraft.server.management.PlayerChunkMap;
-import net.minecraft.server.management.PlayerChunkMapEntry;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.world.World;
-import net.minecraft.world.WorldServer;
-import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
-import net.minecraftforge.fml.common.network.FMLEventChannel;
-import net.minecraftforge.fml.common.network.FMLNetworkEvent.ServerCustomPacketEvent;
-import net.minecraftforge.fml.common.network.NetworkRegistry;
-import net.minecraftforge.fml.common.network.internal.FMLProxyPacket;
+import com.denfop.IUCore;
+import com.denfop.blockentity.base.BlockEntityBase;
+import com.denfop.network.packet.*;
+import io.netty.buffer.Unpooled;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.resources.Identifier;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.players.PlayerList;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.Level;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.neoforge.network.PacketDistributor;
+import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+import net.neoforged.neoforge.network.registration.PayloadRegistrar;
+import net.neoforged.neoforge.server.ServerLifecycleHooks;
 
 import java.io.IOException;
-import java.util.Collection;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.LinkedList;
-import java.util.Map;
+import java.lang.reflect.InvocationTargetException;
+import java.util.*;
 
 public class NetworkManager {
 
-    private static FMLEventChannel channel;
-    public Map<Byte, IPacket> packetMap = new HashMap<>();
+
+    public static final Map<Byte, IPacket> packetMap = new HashMap<>();
+    public static final Map<Byte, CustomPacketPayload.Type<IPacket>> packetTypeMap = new HashMap<>();
+
+    private static StreamCodec<RegistryFriendlyByteBuf, IPacket> codec(IPacket template) {
+        byte id = template.getId();
+        boolean serverbound = template.getPacketType() == EnumTypePacket.CLIENT;
+        return new StreamCodec<>() {
+            @Override
+            public IPacket decode(RegistryFriendlyByteBuf buf) {
+                byte[] body = PacketEnvelope.readBody(buf, id, serverbound);
+                IPacket packet = createPacket(template);
+                packet.setPacketBuffer(new CustomPacketBuffer(body, buf.registryAccess()));
+                return packet;
+            }
+
+            @Override
+            public void encode(RegistryFriendlyByteBuf buf, IPacket packet) {
+                CustomPacketBuffer encoded = packet.getPacketBuffer();
+                int start = encoded.readerIndex();
+                if (encoded.readableBytes() < 3
+                        || encoded.getByte(start) != id
+                        || encoded.getUnsignedByte(start + 1) != (serverbound ? 1 : 0)
+                        || encoded.getByte(start + 2) != id) {
+                    throw new IllegalStateException("Invalid outgoing Industrial Upgrade payload " + id);
+                }
+                buf.writeBytes(encoded, start, encoded.readableBytes());
+            }
+        };
+    }
+
+    private static IPacket createPacket(IPacket template) {
+        try {
+            return template.getClass().getDeclaredConstructor().newInstance();
+        } catch (InstantiationException | IllegalAccessException | InvocationTargetException | NoSuchMethodException e) {
+            throw new IllegalStateException("Cannot instantiate Industrial Upgrade packet " + template.getId(), e);
+        }
+    }
 
     public NetworkManager() {
-        if (channel == null) {
-            channel = NetworkRegistry.INSTANCE.newEventDrivenChannel("IU");
-        }
+        if (!isClient()) IUCore.context.addListener(this::register);
 
-        channel.register(this);
+    }
+
+    public static <T extends Collection<ServerPlayer>> T getPlayersInRange(Level world, BlockPos pos, T result) {
+        if (!(world instanceof ServerLevel)) {
+            return result;
+        } else {
+            List<ServerPlayer> list = ((ServerLevel) world).getChunkSource().chunkMap.getPlayers(ChunkPos.containing(pos), false);
+            result.addAll(list);
+            return result;
+        }
+    }
+
+    @SubscribeEvent
+    public void register(final RegisterPayloadHandlersEvent event) {
+
+        PayloadRegistrar handler = event.registrar("industrialupgrade-26.1-7");
         this.registerPacket(new PacketKeys());
+        this.registerPacket(new com.denfop.network.packet.PacketMachineHudRequest());
+        this.registerPacket(new com.denfop.network.packet.PacketMachineHudSnapshot());
         this.registerPacket(new PacketAbstractComponent());
-        this.registerPacket(new PacketColorPickerAllLoggIn(null));
+        this.registerPacket(new PacketColorPickerAllLoggIn());
         this.registerPacket(new PacketRadiation());
         this.registerPacket(new PacketUpdateServerTile());
         this.registerPacket(new PacketUpdateTile());
-        this.registerPacket(new PacketUpdateTe());
         this.registerPacket(new PacketRadiationChunk());
         this.registerPacket(new PacketRadiationUpdateValue());
         this.registerPacket(new PacketUpdateFieldContainerTile());
         this.registerPacket(new PacketColorPicker());
         this.registerPacket(new PacketUpdateFieldTile());
-        this.registerPacket(new PacketLandEffect());
-        this.registerPacket(new PacketRunParticles());
-        this.registerPacket(new PacketExplosion());
         this.registerPacket(new PacketChangeSolarPanel());
         this.registerPacket(new PacketSoundPlayer());
-        this.registerPacket(new PacketResearchSystem());
-        this.registerPacket(new PacketResearchSystemAdd());
-        this.registerPacket(new PacketResearchSystemDelete());
         this.registerPacket(new PacketUpdateOvertimeTile());
         this.registerPacket(new PacketItemStackUpdate());
         this.registerPacket(new PacketItemStackEvent());
-        this.registerPacket(new PacketCableSound());
         this.registerPacket(new PacketStopSound());
-        this.registerPacket(new PacketFixedClient());
-        this.registerPacket(new PacketRemoveUpdateTile());
+        this.registerPacket(new PacketMachineLoopSound());
+        this.registerPacket(new PacketUpdateInventory());
         this.registerPacket(new PacketUpdateRadiationValue());
         this.registerPacket(new PacketUpdateRadiation());
         this.registerPacket(new PacketStopSoundPlayer());
         this.registerPacket(new PacketAddRelocatorPoint());
         this.registerPacket(new PacketRemoveRelocatorPoint());
-        this.registerPacket(new PacketUpdateFieldContainerItemStack());
         this.registerPacket(new PacketRelocatorTeleportPlayer());
         this.registerPacket(new PacketUpdateBody());
         this.registerPacket(new PacketUpdateFakeBody());
@@ -132,73 +125,136 @@ public class NetworkManager {
         this.registerPacket(new PacketCreateAutoSends());
         this.registerPacket(new PacketDeleteColony());
         this.registerPacket(new PacketUpdateCompleteQuest());
+        this.registerPacket(new PacketUpdateSkipQuest());
         this.registerPacket(new PacketUpdateInformationAboutQuestsPlayer());
         this.registerPacket(new PacketSynhronyzationRelocator());
         this.registerPacket(new PacketUpdateRelocator());
+        this.registerPacket(new PacketDrainFluidPipette());
 
-    }
+        this.registerPacket(new PacketUpdateBookMarks());
+        this.registerPacket(new PacketUpdateVeinData());
+        this.registerPacket(new PacketUpdateSpeciesData());
 
-    private static FMLProxyPacket makePacket(CustomPacketBuffer buffer) {
-        return new FMLProxyPacket(buffer, "IU");
-    }
+        this.registerPacket(new PacketUpdatePollution());
+        this.registerPacket(new PacketPollution());
+        this.registerPacket(new PacketPollutionAnalyzerRequest());
+        this.registerPacket(new PacketPollutionAnalyzerSnapshot());
 
-    public static <T extends Collection<EntityPlayerMP>> T getPlayersInRange(World world, BlockPos pos, T result) {
-        if (world instanceof WorldServer) {
-            PlayerChunkMap playerManager = ((WorldServer) world).getPlayerChunkMap();
-            PlayerChunkMapEntry instance = playerManager.getEntry(pos.getX() >> 4, pos.getZ() >> 4);
-            if (instance != null) {
-                result.addAll(instance.players);
+
+        this.registerPacket(new PacketGasSensorScanRequest());
+        this.registerPacket(new PacketGasSensorScanProgress());
+        this.registerPacket(new PacketGasSensorScanResult());
+
+        this.registerPacket(new PacketCreateNetwork());
+        this.registerPacket(new PacketUpdateStorageCell());
+        this.registerPacket(new PackerUpdateClientRemoveStack());
+        this.registerPacket(new PacketRemoveStack());
+        this.registerPacket(new PackerUpdateClientAddStack());
+        this.registerPacket(new PacketAddStack());
+        this.registerPacket(new PacketRemoveShiftStack());
+        this.registerPacket(new PacketCanAddCraft());
+        this.registerPacket(new PacketCanAddCraftClient());
+        this.registerPacket(new PacketAddAutoCraft());
+        this.registerPacket(new PacketUpdateMonitor());
+        this.registerPacket(new PacketUpdateMonitorInterface());
+        this.registerPacket(new PacketUpdateStorageForCraft());
+        this.registerPacket(new PacketSetFluid());
+        this.registerPacket(new PacketChangeSameStack());
+        this.registerPacket(new PacketUpdatePreCraft());
+        this.registerPacket(new PacketUpdateNetworkSystem());
+
+
+        this.registerPacket(new PacketActivateAbility());
+        this.registerPacket(new PacketSyncAbilityCooldowns());
+
+        this.registerPacket(new PacketOpenPlanetaryTranslocatorScreen());
+        this.registerPacket(new PacketPlanetaryTeleportRequest());
+        this.registerPacket(new PacketPlanetaryReturnRequest());
+        this.registerPacket(new PacketSpaceTeleportStateSync());
+        this.registerPacket(new PacketSpaceTeleportFx());
+        this.registerPacket(new PacketClientUpdateNetworkSystem());
+        this.registerPacket(new PacketClearUpdatePatternMonitor());
+        this.registerPacket(new PacketUpdatePatternMonitor());
+
+        this.registerPacket(new PacketVeinSurveyRequest());
+        this.registerPacket(new PacketVeinSurveySync());
+        for (IPacket packet : packetMap.values()) {
+            CustomPacketPayload.Type<IPacket> type = new CustomPacketPayload.Type<>(
+                    Identifier.fromNamespaceAndPath(IUCore.MODID, "packet_" + packet.getId()));
+            packetTypeMap.put(packet.getId(), type);
+            if (packet.getPacketType() == EnumTypePacket.CLIENT) {
+                handler.playToServer(type, codec(packet), (payload, context) ->
+                        payload.readPacket(payload.getPacketBuffer(), context.player()));
+            } else {
+                handler.playToClient(type, codec(packet));
             }
-
         }
-        return result;
     }
 
+    public IPacket makePacket(IPacket packet, CustomPacketBuffer buffer) {
+        CustomPacketBuffer encoded = new CustomPacketBuffer(
+                Unpooled.buffer(buffer.readableBytes() + 2), buffer.registryAccess());
+        PacketEnvelope.writeBody(encoded, buffer, packet.getId(), isClient());
+        IPacket copy = createPacket(packet);
+        copy.setPacketBuffer(encoded);
+        return copy;
+    }
 
-    public void addTileContainerToUpdate(TileEntityBlock te, EntityPlayer player, CustomPacketBuffer packetBuffer) {
-        if (te == null) {
-            return;
-        }
-        WorldData worldData = WorldData.get(te.getWorld());
-        if (te.isInvalid()) {
-            return;
-        }
-        Map<EntityPlayer, CustomPacketBuffer> map;
-        if (worldData.mapUpdateContainer.containsKey(te)) {
-            map = worldData.mapUpdateContainer.computeIfAbsent(te, k -> new HashMap<>());
+    public IPacket makePacket(IPacket packet) {
+        return makePacket(packet, packet.getPacketBuffer());
+    }
+
+    public void sendPacket(IPacket packet, CustomPacketBuffer buffer) {
+        if (!this.isClient()) {
+            PacketDistributor.sendToAllPlayers(makePacket(packet, buffer));
         } else {
-            map = new HashMap<>();
-            worldData.mapUpdateContainer.put(te, map);
+            IUCore.network.getClient().sendPacket(packet, null, buffer);
         }
-        map.put(player, packetBuffer);
     }
 
-    public void addTileContainerToUpdate(ItemStackInventory te, EntityPlayer player, CustomPacketBuffer packetBuffer) {
-        if (te == null) {
-            return;
-        }
-        WorldData worldData = WorldData.get(player.getEntityWorld());
-        Map<EntityPlayer, CustomPacketBuffer> map;
-        if (worldData.mapUpdateItemStackContainer.containsKey(te)) {
-            map = worldData.mapUpdateItemStackContainer.computeIfAbsent(te, k -> new HashMap<>());
+    public void sendPacket(IPacket packet, Player player, CustomPacketBuffer buffer) {
+        if (!this.isClient()) {
+            PacketDistributor.sendToPlayer((ServerPlayer) player, makePacket(packet, buffer));
         } else {
-            map = new HashMap<>();
-            worldData.mapUpdateItemStackContainer.put(te, map);
+            IUCore.network.getClient().sendPacket(packet, player, buffer);
         }
-        map.put(player, packetBuffer);
-    }
 
-    public void addTileToUpdate(TileEntityBlock te) {
-        if (te.hasWorld()) {
-            WorldData worldData = WorldData.get(te.getWorld());
-            worldData.listUpdateTile.add(te);
-        }
     }
-
 
     public void registerPacket(IPacket packet) {
-        if (!packetMap.containsKey(packet.getId())) {
-            packetMap.put(packet.getId(), packet);
+        IPacket previous = packetMap.putIfAbsent(packet.getId(), packet);
+        if (previous != null) {
+            throw new IllegalStateException("Duplicate Industrial Upgrade packet id " + packet.getId()
+                    + " for " + previous.getClass().getName() + " and " + packet.getClass().getName());
+        }
+    }
+
+    protected boolean isClient() {
+        return false;
+    }
+
+    public final void sendPacket(IPacket buffer, ServerPlayer player) {
+        PacketDistributor.sendToPlayer(player, makePacket(buffer));
+    }
+
+    public final void sendPacket(IPacket buffer, CustomPacketBuffer is, ServerPlayer player) {
+        PacketDistributor.sendToPlayer(player, makePacket(buffer, is));
+    }
+
+    public void sendPacket(IPacket buffer) {
+        if (!this.isClient()) {
+            MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
+            if (server == null || !server.isRunning()) {
+                return;
+            }
+            PlayerList players = server.getPlayerList();
+            if (players == null) {
+                return;
+            }
+            for (ServerPlayer player : players.getPlayers())
+                PacketDistributor.sendToPlayer(player, makePacket(buffer));
+        } else {
+            IUCore.network.getClient().sendPacket(buffer);
         }
 
     }
@@ -211,59 +267,58 @@ public class NetworkManager {
         }
     }
 
-    protected boolean isClient() {
-        return false;
+    private boolean canQueueTile(BlockEntityBase te) {
+        return te != null && !te.isRemoved() && te.hasLevel() && te.getLevel() != null && !WorldData.isStoppingOrUnloading(te.getLevel());
     }
 
-    @SubscribeEvent
-    public void onPacket(ServerCustomPacketEvent event) {
-        if (this.getClass() == NetworkManager.class) {
-            try {
-                this.onPacketData(
-                        new CustomPacketBuffer(event.getPacket().payload()),
-                        ((NetHandlerPlayServer) event.getHandler()).player
-                );
-            } catch (Throwable var3) {
-                throw new RuntimeException(var3);
-            }
-
-            event.getPacket().payload().release();
+    private WorldData getTileWorldData(BlockEntityBase te, boolean load) {
+        if (!canQueueTile(te)) {
+            return null;
         }
-
+        return WorldData.get(te.getLevel(), load);
     }
 
-    private void onPacketData(CustomPacketBuffer is, final EntityPlayer player) {
-        if (is.writerIndex() > is.readerIndex()) {
-
-            byte type = is.readByte();
-            IPacket packet = this.packetMap.get(type);
-            if (packet != null && packet.getPacketType() == EnumTypePacket.CLIENT) {
-                packet.readPacket(is, player);
-            }
-
+    public void addTileContainerToUpdate(BlockEntityBase te, ServerPlayer player, CustomPacketBuffer packetBuffer) {
+        if (player == null || packetBuffer == null) {
+            return;
         }
-
-    }
-
-
-    public final void sendPacket(CustomPacketBuffer buffer, EntityPlayerMP player) {
-        assert !this.isClient();
-
-        channel.sendTo(makePacket(buffer), player);
-    }
-
-    public final void sendPacket(CustomPacketBuffer buffer) {
-        if (!this.isClient()) {
-            channel.sendToAll(makePacket(buffer));
-        } else {
-            channel.sendToServer(makePacket(buffer));
+        WorldData worldData = getTileWorldData(te, true);
+        if (worldData == null) {
+            return;
         }
-
+        Map<Player, CustomPacketBuffer> map = worldData.mapUpdateContainer.computeIfAbsent(te, k -> new HashMap<>());
+        map.put(player, packetBuffer);
     }
 
+    public void addTileToUpdate(BlockEntityBase te) {
+        WorldData worldData = getTileWorldData(te, true);
+        if (worldData != null) {
+            worldData.listUpdateTile.add(te);
+        }
+    }
 
-    public void addTileFieldToUpdate(TileEntityBlock te, CustomPacketBuffer packet) {
-        WorldData worldData = WorldData.get(te.getWorld());
+    public void addTileToOvertimeUpdate(BlockEntityBase te) {
+        WorldData worldData = getTileWorldData(te, true);
+        if (worldData != null && !worldData.mapUpdateOvertimeField.containsKey(te.getBlockPos())) {
+            worldData.mapUpdateOvertimeField.put(te.getBlockPos(), te);
+        }
+    }
+
+    public void removeTileToOvertimeUpdate(BlockEntityBase te) {
+        WorldData worldData = getTileWorldData(te, false);
+        if (worldData != null) {
+            worldData.mapUpdateOvertimeField.remove(te.getBlockPos());
+        }
+    }
+
+    public void addTileFieldToUpdate(BlockEntityBase te, CustomPacketBuffer packet) {
+        if (packet == null) {
+            return;
+        }
+        WorldData worldData = getTileWorldData(te, true);
+        if (worldData == null) {
+            return;
+        }
         if (worldData.mapUpdateField.containsKey(te)) {
             worldData.mapUpdateField.get(te).add(packet);
         } else {
@@ -271,16 +326,5 @@ public class NetworkManager {
         }
     }
 
-    public void addTileToOvertimeUpdate(TileEntityBlock te) {
-        WorldData worldData = WorldData.get(te.getWorld());
-        if (!worldData.mapUpdateOvertimeField.containsKey(te.getPos())) {
-            worldData.mapUpdateOvertimeField.put(te.getPos(), te);
-        }
-    }
-
-    public void removeTileToOvertimeUpdate(TileEntityBlock te) {
-        WorldData worldData = WorldData.get(te.getWorld());
-        worldData.mapUpdateOvertimeField.remove(te.getPos());
-    }
 
 }

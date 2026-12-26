@@ -1,0 +1,20 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_138_element",
+    "B": "industrialupgrade:moremachine3/orewashing",
+    "C": "industrialupgrade:crafting_elements/crafting_20_element",
+    "D": "industrialupgrade:crafting_elements/crafting_47_element",
+    "E": "industrialupgrade:crafting_elements/crafting_12_element",
+    "G": "industrialupgrade:crafting_elements/crafting_6_element"
+  },
+  "pattern": [
+    "AGA",
+    "DBE",
+    "ACA"
+  ],
+  "result": {
+    "id": "industrialupgrade:moremachine3/doubleorewashing"
+  }
+}

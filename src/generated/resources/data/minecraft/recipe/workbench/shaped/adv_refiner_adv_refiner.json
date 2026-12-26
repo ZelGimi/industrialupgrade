@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_9_element",
+    "B": "industrialupgrade:refiner/refiner",
+    "C": "industrialupgrade:crafting_elements/crafting_20_element"
+  },
+  "pattern": [
+    " A ",
+    " B ",
+    " C "
+  ],
+  "result": {
+    "id": "industrialupgrade:adv_refiner/adv_refiner"
+  }
+}

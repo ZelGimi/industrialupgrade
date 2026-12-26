@@ -1,0 +1,29 @@
+{
+  "type": "industrialupgrade:alloysmelter",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:itemdust/sodium_dust",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:itemdust/lead_dust",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:itemdust/lead_sodium_dust",
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "temperature": 1000
+  }
+}

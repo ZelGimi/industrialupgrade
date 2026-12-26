@@ -1,0 +1,20 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:blockresource/machine",
+    "B": "industrialupgrade:crafting_elements/crafting_276_element",
+    "C": "industrialupgrade:crafting_elements/crafting_27_element",
+    "D": "industrialupgrade:crafting_elements/crafting_154_element",
+    "E": "industrialupgrade:crafting_elements/crafting_244_element",
+    "H": "industrialupgrade:basemachine3/steam_electrolyzer"
+  },
+  "pattern": [
+    " E ",
+    "CAD",
+    "B H"
+  ],
+  "result": {
+    "id": "industrialupgrade:basemachine2/electrolyzer_iu"
+  }
+}

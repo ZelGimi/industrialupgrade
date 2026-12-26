@@ -1,0 +1,15 @@
+{
+  "type": "industrialupgrade:body_resource",
+  "body": "mercury",
+  "chance": 60,
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 2,
+      "id": "industrialupgrade:blockspace3/mercury_chromium_ore"
+    }
+  ],
+  "maxChance": 100,
+  "percent": 85,
+  "roverType": "rocket"
+}

@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#minecraft:logs",
+    "B": "#minecraft:planks",
+    "C": "minecraft:stone_button"
+  },
+  "pattern": [
+    "ABA",
+    "ABC",
+    "ABA"
+  ],
+  "result": {
+    "id": "industrialupgrade:barrel/barrel"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_42_element",
+    "B": "#c:casings/osmiridium",
+    "D": "industrialupgrade:crafting_elements/crafting_650_element"
+  },
+  "pattern": [
+    "ABA",
+    "D D",
+    "BBB"
+  ],
+  "result": {
+    "count": 2,
+    "id": "industrialupgrade:crafting_elements/crafting_21_element"
+  }
+}

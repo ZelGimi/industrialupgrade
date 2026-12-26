@@ -1,0 +1,11 @@
+{
+  "type": "industrialupgrade:shapeless_recipe",
+  "category": "misc",
+  "ingredients": [
+    "industrialupgrade:blockprecious/ruby_block"
+  ],
+  "result": {
+    "count": 9,
+    "id": "industrialupgrade:preciousgem/ruby_gem"
+  }
+}

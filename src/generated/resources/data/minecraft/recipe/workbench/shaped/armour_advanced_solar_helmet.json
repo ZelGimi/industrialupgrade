@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:machines/advanced_solar_paneliu",
+    "B": "industrialupgrade:compresscarbon",
+    "C": "industrialupgrade:armour/adv_nano_helmet",
+    "E": "industrialupgrade:compresscarbonultra"
+  },
+  "pattern": [
+    " A ",
+    "BCB",
+    " E "
+  ],
+  "result": {
+    "id": "industrialupgrade:armour/advanced_solar_helmet"
+  }
+}

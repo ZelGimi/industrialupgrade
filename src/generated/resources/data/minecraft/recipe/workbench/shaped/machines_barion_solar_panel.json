@@ -1,0 +1,32 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:daynight_solar_panel_glass/bar",
+    "B": "industrialupgrade:excitednucleus/barcore",
+    "C": "industrialupgrade:quantumitems4",
+    "D": "industrialupgrade:machines/neutronium_solar_panel",
+    "E": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "industrialupgrade:level_microchip": 11
+      },
+      "items": "industrialupgrade:circuit/photoncircuit"
+    },
+    "H": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "industrialupgrade:level_microchip": 11
+      },
+      "items": "industrialupgrade:circuit/photoncircuit"
+    }
+  },
+  "pattern": [
+    "ABA",
+    "CDC",
+    "HEH"
+  ],
+  "result": {
+    "id": "industrialupgrade:machines/barion_solar_panel"
+  }
+}

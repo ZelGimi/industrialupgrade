@@ -1,0 +1,20 @@
+{
+  "model": {
+    "type": "industrialupgrade:item_overrides",
+    "base": {
+      "type": "minecraft:model",
+      "model": "industrialupgrade:item/energy_tools/nano_saber"
+    },
+    "overrides": [
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "industrialupgrade:item/energy_tools/nano_saber_active"
+        },
+        "predicate": {
+          "active": 1.0
+        }
+      }
+    ]
+  }
+}

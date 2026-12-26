@@ -1,0 +1,19 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:gears/ferromanganese",
+    "B": "industrialupgrade:smeltery/smeltery_casing",
+    "C": "industrialupgrade:crafting_elements/crafting_496_element",
+    "D": "industrialupgrade:basemachine3/oak_tank",
+    "E": "#c:plates/iridium"
+  },
+  "pattern": [
+    "ACA",
+    "EDE",
+    "BBB"
+  ],
+  "result": {
+    "id": "industrialupgrade:mini_smeltery/mini_smeltery"
+  }
+}

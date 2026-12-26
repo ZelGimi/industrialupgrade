@@ -12,8 +12,7 @@ public interface IResearchSystem {
 
     void returnOperation(IBody body, IResearchTable table);
 
-    Data getDataFromPlayer(final IResearchTable table, IBody body);
 
-    void sendingAutoOperation(IRovers rover, IBody target, IResearchTable researchTable);
+    boolean sendingAutoOperation(IRovers rover, IBody target, IResearchTable researchTable);
 
 }

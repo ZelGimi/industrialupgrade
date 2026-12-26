@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:blockresource/advanced_machine",
+    "B": "industrialupgrade:crafting_elements/crafting_276_element",
+    "C": "industrialupgrade:crafting_elements/crafting_226_element",
+    "D": "industrialupgrade:crafting_elements/crafting_158_element"
+  },
+  "pattern": [
+    "   ",
+    "CAD",
+    " B "
+  ],
+  "result": {
+    "id": "industrialupgrade:basemachine2/analyzer"
+  }
+}

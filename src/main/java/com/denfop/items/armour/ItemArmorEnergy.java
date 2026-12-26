@@ -1,87 +1,65 @@
 package com.denfop.items.armour;
 
-import com.denfop.ElectricItem;
-import com.denfop.api.item.IEnergyItem;
-import com.denfop.utils.ElectricItemManager;
+import com.denfop.api.item.energy.EnergyItem;
+import com.denfop.datacomponent.DataComponentsInit;
+import com.denfop.register.Register;
+import com.denfop.utils.ElectricItem;
 import com.denfop.utils.ModUtils;
-import net.minecraft.creativetab.CreativeTabs;
-import net.minecraft.entity.EntityLivingBase;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.inventory.EntityEquipmentSlot;
-import net.minecraft.item.ItemStack;
-import net.minecraft.util.DamageSource;
-import net.minecraft.util.NonNullList;
-import net.minecraftforge.common.ISpecialArmor;
+import net.minecraft.tags.DamageTypeTags;
+import org.jetbrains.annotations.Nullable;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.equipment.ArmorType;
 import org.jetbrains.annotations.NotNull;
 
-public abstract class ItemArmorEnergy extends ItemArmorBase implements ISpecialArmor, IEnergyItem {
-
+public abstract class ItemArmorEnergy extends ItemArmorBase implements ISpecialArmor, EnergyItem {
     protected final double maxCharge;
     protected final double transferLimit;
     protected final int tier;
 
     public ItemArmorEnergy(
             String armorName,
-            EntityEquipmentSlot armorType,
+            ArmorType armorType,
             double maxCharge,
             double transferLimit,
             int tier
     ) {
-        super(ArmorMaterial.DIAMOND, armorName, armorType);
+        super(Register.ENERGY_ITEM, armorName, "item.", armorType);
         this.maxCharge = maxCharge;
         this.tier = tier;
         this.transferLimit = transferLimit;
-        this.setMaxStackSize(1);
-        this.setNoRepair();
-        this.setMaxDamage(0);
     }
 
-    public boolean showDurabilityBar(final ItemStack stack) {
+    @Override
+    public void inventoryTick(ItemStack p_41404_, ServerLevel p_41405_, Entity p_41406_, @Nullable EquipmentSlot slot) {
+        super.inventoryTick(p_41404_, p_41405_, p_41406_, slot);
+        if (!p_41404_.has(DataComponentsInit.ENERGY))
+            p_41404_.set(DataComponentsInit.ENERGY, 0D);
+    }
+
+    public boolean isBarVisible(final ItemStack stack) {
         return true;
     }
 
-    public int getRGBDurabilityForDisplay(ItemStack stack) {
+    public int getBarColor(ItemStack stack) {
         return ModUtils.convertRGBcolorToInt(33, 91, 199);
     }
 
-    public double getDurabilityForDisplay(ItemStack stack) {
-        return Math.min(
-                Math.max(
-                        1 - ElectricItem.manager.getCharge(stack) / ElectricItem.manager.getMaxCharge(stack),
-                        0.0
-                ),
-                1.0
-        );
-    }
-
-    public int getItemEnchantability() {
-        return 0;
-    }
-
-    public boolean isEnchantable(ItemStack stack) {
-        return false;
-    }
-
-    public boolean isBookEnchantable(ItemStack stack, ItemStack book) {
-        return false;
-    }
-
-
-    public void getSubItems(CreativeTabs tab, @NotNull NonNullList<ItemStack> subItems) {
-        if (this.isInCreativeTab(tab)) {
-            ElectricItemManager.addChargeVariants(this, subItems);
-        }
-    }
 
     public ISpecialArmor.ArmorProperties getProperties(
-            EntityLivingBase player,
+            LivingEntity player,
             @NotNull ItemStack armor,
             DamageSource source,
             double damage,
             int slot
     ) {
-        if (source.isUnblockable()) {
-            return new ISpecialArmor.ArmorProperties(0, 0.0, 0);
+        if (source.is(DamageTypeTags.BYPASSES_ARMOR)) {
+            return new ISpecialArmor.ArmorProperties(0, 0.0, 0, this);
         } else {
             double absorptionRatio = this.getBaseAbsorptionRatio() * this.getDamageAbsorptionRatio();
             int energyPerDamage = this.getEnergyPerDamage();
@@ -93,17 +71,29 @@ public abstract class ItemArmorEnergy extends ItemArmorBase implements ISpecialA
                 );
             }
 
-            return new ISpecialArmor.ArmorProperties(0, absorptionRatio, damageLimit);
+            return new ISpecialArmor.ArmorProperties(0, absorptionRatio, damageLimit, this);
         }
     }
 
-    public int getArmorDisplay(EntityPlayer player, ItemStack armor, int slot) {
+    public int getArmorDisplay(Player player, ItemStack armor, int slot) {
         return ElectricItem.manager.getCharge(armor) >= (double) this.getEnergyPerDamage()
                 ? (int) Math.round(20.0 * this.getBaseAbsorptionRatio() * this.getDamageAbsorptionRatio())
                 : 0;
     }
 
-    public void damageArmor(EntityLivingBase entity, ItemStack stack, DamageSource source, int damage, int slot) {
+    public int getBarWidth(ItemStack stack) {
+
+        return 13 - (int) (13.0F * Math.min(
+                Math.max(
+                        1 - ElectricItem.manager.getCharge(stack) / ElectricItem.manager.getMaxCharge(stack),
+                        0.0
+                ),
+                1.0
+        ));
+    }
+
+
+    public void damageArmor(LivingEntity entity, ItemStack stack, DamageSource source, float damage, int slot) {
         ElectricItem.manager.discharge(
                 stack,
                 damage * this.getEnergyPerDamage(),
@@ -140,7 +130,7 @@ public abstract class ItemArmorEnergy extends ItemArmorBase implements ISpecialA
     public abstract int getEnergyPerDamage();
 
     protected final double getBaseAbsorptionRatio() {
-        switch (this.armorType) {
+        switch (this.getEquipmentSlot()) {
             case HEAD:
             case FEET:
                 return 0.15;
@@ -152,5 +142,4 @@ public abstract class ItemArmorEnergy extends ItemArmorBase implements ISpecialA
                 return 0.0;
         }
     }
-
 }

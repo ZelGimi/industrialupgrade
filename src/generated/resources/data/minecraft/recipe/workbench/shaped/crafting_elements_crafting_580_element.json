@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:ingots/chromium",
+    "B": "#c:plates/copper",
+    "C": "industrialupgrade:wiring/copper"
+  },
+  "pattern": [
+    "ABC",
+    "BBC",
+    "ABC"
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_580_element"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_21_element",
+    "B": "#c:doubleplate/muntsa",
+    "C": "#c:doubleplate/alcled",
+    "D": "#c:plates/zinc",
+    "E": "#c:plates/caravky"
+  },
+  "pattern": [
+    "BCB",
+    "DAD",
+    "ECE"
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_59_element"
+  }
+}

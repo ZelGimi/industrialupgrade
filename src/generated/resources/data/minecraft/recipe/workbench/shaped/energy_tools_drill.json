@@ -1,0 +1,16 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_279_element",
+    "B": "industrialupgrade:crafting_elements/crafting_508_element"
+  },
+  "pattern": [
+    "   ",
+    " B ",
+    " A "
+  ],
+  "result": {
+    "id": "industrialupgrade:energy_tools/drill"
+  }
+}

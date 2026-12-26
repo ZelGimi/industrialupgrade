@@ -1,45 +1,43 @@
 package com.denfop.items.space;
 
-import com.denfop.Constants;
-import com.denfop.ElectricItem;
+import net.neoforged.neoforge.transfer.ResourceHandler;
+import net.neoforged.neoforge.transfer.fluid.FluidResource;
+import net.neoforged.neoforge.transfer.access.ItemAccess;
+import net.minecraft.world.item.Item;
+import net.minecraft.resources.ResourceKey;
+import org.jetbrains.annotations.Nullable;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.server.level.ServerLevel;
 import com.denfop.IUCore;
-import com.denfop.Localization;
-import com.denfop.api.IModelRegister;
-import com.denfop.api.item.IEnergyItem;
+import com.denfop.api.item.energy.EnergyItem;
+import com.denfop.api.space.BaseSpaceSystem;
 import com.denfop.api.space.rovers.api.IRoversItem;
 import com.denfop.api.space.rovers.enums.EnumRoversLevel;
 import com.denfop.api.space.rovers.enums.EnumRoversLevelFluid;
 import com.denfop.api.space.rovers.enums.EnumTypeRovers;
 import com.denfop.api.space.rovers.enums.EnumTypeUpgrade;
+import com.denfop.api.space.upgrades.BaseSpaceUpgradeSystem;
 import com.denfop.api.space.upgrades.SpaceUpgradeSystem;
 import com.denfop.api.space.upgrades.event.EventItemLoad;
-import com.denfop.blocks.FluidName;
 import com.denfop.items.ItemFluidContainer;
-import com.denfop.utils.ModUtils;
-import net.minecraft.client.renderer.block.model.ModelResourceLocation;
-import net.minecraft.client.util.ITooltipFlag;
-import net.minecraft.creativetab.CreativeTabs;
-import net.minecraft.entity.Entity;
-import net.minecraft.item.ItemStack;
-import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.util.NonNullList;
-import net.minecraft.util.text.translation.I18n;
-import net.minecraft.world.World;
-import net.minecraftforge.client.model.ModelLoader;
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.fluids.Fluid;
-import net.minecraftforge.fluids.FluidUtil;
-import net.minecraftforge.fluids.capability.IFluidHandlerItem;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import com.denfop.tabs.IItemTab;
+import com.denfop.utils.ElectricItem;
+import net.minecraft.util.Util;
+import net.minecraft.core.NonNullList;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.material.Fluid;
+import net.neoforged.neoforge.common.NeoForge;
 
-import javax.annotation.Nonnull;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Map;
 
-public class ItemRover extends ItemFluidContainer implements IModelRegister, IRoversItem, IEnergyItem {
+public class ItemRover extends ItemFluidContainer implements IRoversItem, EnergyItem, IItemTab {
 
-    protected static final String NAME = "rover";
     private final EnumRoversLevel enumRoversLevel;
     private final EnumTypeRovers typeRovers;
     private final String name;
@@ -51,52 +49,90 @@ public class ItemRover extends ItemFluidContainer implements IModelRegister, IRo
     public List<EnumTypeUpgrade> upgrades = Arrays.asList(EnumTypeUpgrade.values());
 
     public ItemRover(
+            ResourceKey<Item> key,
             String name, int capacity, EnumRoversLevel enumRoversLevel, EnumTypeRovers typeRovers, int tier,
             double maxEnergy, double transferEnergy, EnumRoversLevelFluid fluids, double progress
     ) {
-        super(name, capacity);
+        super(new Properties().setId(key).overrideDescription(com.denfop.utils.LegacyItemNames.description(key, "ItemRover")).setNoCombineRepair().stacksTo(1), capacity);
         this.name = name;
         this.maxEnergy = maxEnergy;
         this.fluids = fluids;
         this.transferEnergy = transferEnergy;
         this.tier = tier;
-        setMaxStackSize(1);
         this.progress = progress;
         this.enumRoversLevel = enumRoversLevel;
         this.typeRovers = typeRovers;
-        this.setCreativeTab(IUCore.SpaceTab);
-        SpaceUpgradeSystem.system.addRecipe(this, EnumTypeUpgrade.values());
+        BaseSpaceUpgradeSystem.list.add(() -> SpaceUpgradeSystem.system.addRecipe(this, EnumTypeUpgrade.values()));
 
     }
 
     @Override
-    @SideOnly(Side.CLIENT)
-    public void addInformation(
-            final ItemStack stack,
-            final World world,
-            final List<String> tooltip,
-            final ITooltipFlag advanced
-    ) {
-        super.addInformation(stack, world, tooltip, advanced);
-        tooltip.add(Localization.translate("iu.rover.info_temperature"));
+    public CreativeModeTab getItemCategory() {
+        return IUCore.SpaceTab;
     }
 
-    public String getItemStackDisplayName(ItemStack stack) {
-        return I18n.translateToLocal(this.getUnlocalizedName(stack).replace("item.", "iu.").replace(".name", ""));
-    }
+    @Override
+    public void fillItemCategory(CreativeModeTab tab, NonNullList<ItemStack> subItems) {
+        if (this.allowedIn(tab)) {
+            subItems.add(new ItemStack(this, 1));
 
-    public void getSubItems(CreativeTabs tab, NonNullList<ItemStack> subItems) {
-        if (this.isInCreativeTab(tab)) {
-            subItems.add(new ItemStack(this));
-            final ItemStack stack1 = new ItemStack(this);
-            ElectricItem.manager.charge(stack1, 2.147483647E9D, 2147483647, true, false);
+            ItemStack stack1 = new ItemStack(this);
+            ElectricItem.manager.charge(stack1, Double.MAX_VALUE, Integer.MAX_VALUE, true, false);
             subItems.add(stack1);
-            for (FluidName fluidName : fluids.getLevelsList()) {
-                final ItemStack stack = new ItemStack(this);
-                ElectricItem.manager.charge(stack, 2.147483647E9D, 2147483647, true, false);
-                subItems.add(this.getItemStack(stack, fluidName.getInstance()));
+
+            for (Map.Entry<Fluid, Integer> entry : BaseSpaceSystem.fluidToLevel.entrySet()) {
+                if (entry.getValue() > this.enumRoversLevel.ordinal() + 1)
+                    continue;
+                ItemStack stack = new ItemStack(this);
+                ElectricItem.manager.charge(stack, Double.MAX_VALUE, Integer.MAX_VALUE, true, false);
+                subItems.add(this.getItemStack(stack, entry.getKey()));
             }
         }
+    }
+
+    protected String getOrCreateDescriptionId() {
+        if (this.nameItem == null) {
+            StringBuilder pathBuilder = new StringBuilder(Util.makeDescriptionId("iu", BuiltInRegistries.ITEM.getKey(this)));
+            String targetString = "industrialupgrade.rover.";
+            String replacement = "";
+            if (replacement != null) {
+                int index = pathBuilder.indexOf(targetString);
+                while (index != -1) {
+                    pathBuilder.replace(index, index + targetString.length(), replacement);
+                    index = pathBuilder.indexOf(targetString, index + replacement.length());
+                }
+            }
+            this.nameItem = pathBuilder.toString();
+        }
+
+        return this.nameItem;
+    }
+
+    @Override
+    public boolean canProvideEnergy(final ItemStack var1) {
+        return false;
+    }
+
+    @Override
+    public double getMaxEnergy(final ItemStack var1) {
+        return maxEnergy;
+    }
+
+
+    @Override
+    public short getTierItem(final ItemStack var1) {
+        return (short) tier;
+    }
+
+    @Override
+    public boolean canfill(final Fluid var1) {
+        Integer level = BaseSpaceSystem.fluidToLevel.get(var1);
+        return level != null && level <= this.enumRoversLevel.ordinal() + 1;
+    }
+
+    @Override
+    public double getTransferEnergy(final ItemStack var1) {
+        return transferEnergy;
     }
 
     @Override
@@ -110,8 +146,16 @@ public class ItemRover extends ItemFluidContainer implements IModelRegister, IRo
     }
 
     @Override
-    public IFluidHandlerItem getFluidHandler(ItemStack stack) {
-        return FluidUtil.getFluidHandler(stack);
+    public ResourceHandler<FluidResource> getFluidHandler(ItemAccess access) {
+        return initTransferCapabilities(access);
+    }
+
+    @Override
+    public void inventoryTick(ItemStack itemStack, ServerLevel world, Entity entity, @Nullable EquipmentSlot slot) {
+
+        if (!SpaceUpgradeSystem.system.hasInMap(itemStack)) {
+            NeoForge.EVENT_BUS.post(new EventItemLoad(world, this, itemStack));
+        }
     }
 
     @Override
@@ -127,57 +171,6 @@ public class ItemRover extends ItemFluidContainer implements IModelRegister, IRo
     @Override
     public List<EnumTypeUpgrade> getUpgradeModules() {
         return upgrades;
-    }
-
-    @Override
-    public void registerModels() {
-        ModelLoader.setCustomModelResourceLocation(
-                this,
-                0,
-                new ModelResourceLocation(Constants.MOD_ID + ":" + NAME + "/" + name, null)
-        );
-    }
-
-    @Override
-    public boolean canProvideEnergy(final ItemStack var1) {
-        return false;
-    }
-
-    @Override
-    public double getMaxEnergy(final ItemStack var1) {
-        return maxEnergy;
-    }
-
-    @Override
-    public short getTierItem(final ItemStack var1) {
-        return (short) tier;
-    }
-
-    @Override
-    public double getTransferEnergy(final ItemStack var1) {
-        return transferEnergy;
-    }
-
-    @Override
-    public void onUpdate(@Nonnull ItemStack itemStack, @Nonnull World world, @Nonnull Entity entity, int slot, boolean par5) {
-        NBTTagCompound nbt = ModUtils.nbt(itemStack);
-
-        if (!SpaceUpgradeSystem.system.hasInMap(itemStack)) {
-            nbt.setBoolean("hasID", false);
-            MinecraftForge.EVENT_BUS.post(new EventItemLoad(world, this, itemStack));
-        }
-
-
-    }
-
-    @Override
-    public boolean canfill(final Fluid var1) {
-        for (FluidName fluidName : fluids.getLevelsList()) {
-            if (fluidName.getInstance() == var1) {
-                return true;
-            }
-        }
-        return false;
     }
 
 }

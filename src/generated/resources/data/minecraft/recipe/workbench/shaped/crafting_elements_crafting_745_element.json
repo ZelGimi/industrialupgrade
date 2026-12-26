@@ -1,0 +1,25 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "industrialupgrade:level_microchip": 2
+      },
+      "items": "industrialupgrade:crafting_elements/crafting_272_element"
+    },
+    "B": "industrialupgrade:wiring/copper",
+    "C": "industrialupgrade:graphene_wire",
+    "D": "#c:plates/zinc",
+    "E": "#c:plates/tin"
+  },
+  "pattern": [
+    "BDD",
+    "CAE",
+    "BCC"
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_745_element"
+  }
+}

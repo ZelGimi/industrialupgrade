@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "B": "#c:ingots/duralumin",
+    "C": "#c:doubleplate/invar",
+    "D": "industrialupgrade:energy/magnet"
+  },
+  "pattern": [
+    "B B",
+    "CDC",
+    " C "
+  ],
+  "result": {
+    "id": "industrialupgrade:energy/impmagnet"
+  }
+}

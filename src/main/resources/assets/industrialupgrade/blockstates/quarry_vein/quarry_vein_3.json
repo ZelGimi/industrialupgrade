@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north,type=quarry_vein_active_3": {
+      "model": "industrialupgrade:block/animation/machinery/drill_3/frame"
+    },
+    "facing=south,type=quarry_vein_active_3": {
+      "model": "industrialupgrade:block/animation/machinery/drill_3/frame",
+      "y": 180
+    },
+    "facing=west,type=quarry_vein_active_3": {
+      "model": "industrialupgrade:block/animation/machinery/drill_3/frame",
+      "y": 270
+    },
+    "facing=east,type=quarry_vein_active_3": {
+      "model": "industrialupgrade:block/animation/machinery/drill_3/frame",
+      "y": 90
+    }
+  }
+}

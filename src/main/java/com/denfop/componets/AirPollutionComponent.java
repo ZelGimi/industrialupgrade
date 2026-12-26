@@ -1,55 +1,79 @@
 package com.denfop.componets;
 
 import com.denfop.IUItem;
-import com.denfop.Localization;
-import com.denfop.api.pollution.IPollutionMechanism;
-import com.denfop.api.pollution.PollutionAirLoadEvent;
-import com.denfop.api.pollution.PollutionAirUnLoadEvent;
+import com.denfop.api.pollution.air.PollutionAirLoadEvent;
+import com.denfop.api.pollution.air.PollutionAirUnLoadEvent;
+import com.denfop.api.windsystem.WindSystem;
+import com.denfop.blockentity.base.BlockEntityInventory;
 import com.denfop.network.packet.CustomPacketBuffer;
-import com.denfop.tiles.base.TileEntityInventory;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.entity.player.EntityPlayerMP;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemStack;
-import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.util.EnumHand;
-import net.minecraft.util.math.ChunkPos;
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import com.denfop.utils.Localization;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.common.NeoForge;
 
 import java.io.IOException;
 import java.util.List;
 
-public class AirPollutionComponent extends AbstractComponent implements IPollutionMechanism {
+public class AirPollutionComponent extends AbstractComponent {
 
-    private double pollution;
+    private final PollutionMechanism pollution;
     private double default_pollution;
-    private ChunkPos chunkPos;
     private double percent = 1;
 
-    public AirPollutionComponent(final TileEntityInventory parent, double pollution) {
+    public AirPollutionComponent(final BlockEntityInventory parent, double pollution) {
         super(parent);
-        this.pollution = pollution;
+        this.pollution = new PollutionMechanism(ChunkPos.containing(parent.pos));
         this.default_pollution = pollution;
     }
 
-    @Override
-    public void addInformation(final ItemStack stack, final List<String> tooltip) {
-        super.addInformation(stack, tooltip);
-        if (this.parent != null && this.parent.getWorld() == null) {
-            tooltip.add(Localization.translate("iu.pollution.air.info") + " " + String.format(
-                    "%.2f",
-                    default_pollution
-            ) + Localization.translate("iu" +
-                    ".pollution.air.info1"));
+    public static void spawnAirPollutionDirected(Level level, BlockPos pos, RandomSource random) {
+        if (!(level instanceof ServerLevel server)) return;
+
+        Vec3 direction = WindSystem.windSystem.getWindSide().getDirectionVector();
+        double dx = direction.x;
+        double dz = direction.z;
+
+        double magnitude = Math.sqrt(dx * dx + dz * dz);
+        if (magnitude != 0) {
+            dx /= magnitude;
+            dz /= magnitude;
+        }
+
+        double x = pos.getX() + 0.5;
+        double y = pos.getY() + 1.2;
+        double z = pos.getZ() + 0.5;
+
+        if (random.nextFloat() < 0.5f) {
+            server.sendParticles(ParticleTypes.CLOUD, x, y, z, 0,
+                    0.05, 0.1, 0.05, 0.1);
+
+            for (int i = 0; i < 2; i++) {
+                double ox = x + (random.nextDouble() - 0.5) * 0.4;
+                double oy = y + random.nextDouble() * 0.2;
+                double oz = z + (random.nextDouble() - 0.5) * 0.4;
+                double vx = dx * 0.05 + (random.nextDouble() - 0.5) * 0.01;
+                double vz = dz * 0.05 + (random.nextDouble() - 0.5) * 0.01;
+
+                server.sendParticles(ParticleTypes.CAMPFIRE_SIGNAL_SMOKE, ox, oy, oz, 0, vx, 0.1, vz, 1);
+            }
         }
     }
 
     @Override
-    public NBTTagCompound writeToNbt() {
-        NBTTagCompound tagCompound = super.writeToNbt();
-        tagCompound.setDouble("percent", percent);
+    public CompoundTag writeToNbt() {
+        CompoundTag tagCompound = super.writeToNbt();
+        tagCompound.putDouble("percent", percent);
         return tagCompound;
     }
 
@@ -58,11 +82,10 @@ public class AirPollutionComponent extends AbstractComponent implements IPolluti
         return true;
     }
 
-
     @Override
-    public void readFromNbt(final NBTTagCompound nbt) {
+    public void readFromNbt(final CompoundTag nbt) {
         super.readFromNbt(nbt);
-        percent = nbt.getDouble("percent");
+        percent = nbt.getDoubleOr("percent", 0.0D);
     }
 
     public TypePurifierJob getPurifierJob() {
@@ -70,17 +93,17 @@ public class AirPollutionComponent extends AbstractComponent implements IPolluti
     }
 
     @Override
-    public boolean canUsePurifier(final EntityPlayer player) {
+    public boolean canUsePurifier(final Player player) {
         return this.percent != 1;
     }
 
     public ItemStack getItemStackUpgrade() {
         if (this.percent == 0) {
             this.percent = 0.5;
-            return new ItemStack(IUItem.antiairpollution1);
+            return new ItemStack(IUItem.antiairpollution1.getItem());
         } else {
             this.percent = 1;
-            return new ItemStack(IUItem.antiairpollution);
+            return new ItemStack(IUItem.antiairpollution.getItem());
         }
     }
 
@@ -88,20 +111,20 @@ public class AirPollutionComponent extends AbstractComponent implements IPolluti
     public List<ItemStack> getDrops() {
         final List<ItemStack> ret = super.getDrops();
         if (this.percent == 0) {
-            ret.add(new ItemStack(IUItem.antiairpollution1));
-            ret.add(new ItemStack(IUItem.antiairpollution));
+            ret.add(new ItemStack(IUItem.antiairpollution1.getItem()));
+            ret.add(new ItemStack(IUItem.antiairpollution.getItem()));
         } else if (percent == 0.5) {
-            ret.add(new ItemStack(IUItem.antiairpollution));
+            ret.add(new ItemStack(IUItem.antiairpollution.getItem()));
         }
         return ret;
     }
 
     @Override
-    public boolean onBlockActivated(final EntityPlayer player, final EnumHand hand) {
-        if (!this.parent.getWorld().isRemote) {
-            ItemStack stack = player.getHeldItem(hand);
+    public boolean onBlockActivated(final Player player, final InteractionHand hand) {
+        if (!this.parent.getLevel().isClientSide()) {
+            ItemStack stack = player.getItemInHand(hand);
             Item item = stack.getItem();
-            if (percent == 1 && item == IUItem.antiairpollution) {
+            if (percent == 1 && item == IUItem.antiairpollution.getItem()) {
                 stack.shrink(1);
                 percent = 0.5;
                 if (this.parent.getActive()) {
@@ -109,7 +132,7 @@ public class AirPollutionComponent extends AbstractComponent implements IPolluti
                 } else {
                     this.setPollution(0);
                 }
-            } else if (percent == 0.5 && item == IUItem.antiairpollution1) {
+            } else if (percent == 0.5 && item == IUItem.antiairpollution1.getItem()) {
                 stack.shrink(1);
                 percent = 0;
                 if (this.parent.getActive()) {
@@ -122,9 +145,9 @@ public class AirPollutionComponent extends AbstractComponent implements IPolluti
         return super.onBlockActivated(player, hand);
     }
 
-    public void onContainerUpdate(EntityPlayerMP player) {
-        CustomPacketBuffer buffer = new CustomPacketBuffer(16);
-        buffer.writeDouble(this.pollution);
+    public void onContainerUpdate(ServerPlayer player) {
+        CustomPacketBuffer buffer = new CustomPacketBuffer(16, player.registryAccess());
+        buffer.writeDouble(this.pollution.pollution);
         buffer.writeDouble(this.default_pollution);
         buffer.writeDouble(this.percent);
         buffer.flip();
@@ -133,18 +156,16 @@ public class AirPollutionComponent extends AbstractComponent implements IPolluti
 
     public CustomPacketBuffer updateComponent() {
         final CustomPacketBuffer buffer = super.updateComponent();
-        buffer.writeDouble(this.pollution);
+        buffer.writeDouble(this.pollution.pollution);
         buffer.writeDouble(this.default_pollution);
         buffer.writeDouble(this.percent);
         return buffer;
     }
 
     public void onNetworkUpdate(CustomPacketBuffer is) throws IOException {
-
-        this.pollution = is.readDouble();
+        this.pollution.pollution = is.readDouble();
         this.default_pollution = is.readDouble();
         this.percent = is.readDouble();
-
     }
 
     @Override
@@ -153,31 +174,16 @@ public class AirPollutionComponent extends AbstractComponent implements IPolluti
     }
 
     @Override
-    @SideOnly(Side.CLIENT)
     public void updateEntityClient() {
         super.updateEntityClient();
-        if (this.parent.getActive()) {
-
-           /*    if (this.parent.getWorld().getWorldTime() % 4 == 0) {
-                Vec3d windDirection = WindSystem.windSystem.getWindSide().getDirectionVector();
-                double windSpeed = WindSystem.windSystem.getSpeed() / 32F;
-                double motionX = windDirection.x * windSpeed;
-                double motionY = 0.02D;
-                double motionZ = windDirection.z * windSpeed;
-                Minecraft.getMinecraft().effectRenderer.addEffect(new CustomPollutionParticle(this.parent.getWorld(),
-                        this.parent.getPos().getX(),
-                        this.parent.getPos().getY() + 1,
-                        this.parent.getPos().getZ(),motionX,motionY,motionZ
-                ));
-            }*/
-        } else {
-
-        }
     }
 
     @Override
     public void updateEntityServer() {
         super.updateEntityServer();
+        if (this.parent.getWorld().getGameTime() % 20 == 0 && this.parent.getActive()) {
+            spawnAirPollutionDirected(parent.getWorld(), parent.getPos(), parent.getWorld().getRandom());
+        }
         if (this.parent.getActive()) {
             this.setPollution(this.default_pollution * this.percent);
         } else {
@@ -186,53 +192,52 @@ public class AirPollutionComponent extends AbstractComponent implements IPolluti
     }
 
     public void onLoaded() {
-
-
-        if (!this.parent.getWorld().isRemote && this.parent.getWorld().provider.getDimension() == 0) {
-
-            MinecraftForge.EVENT_BUS.post(new PollutionAirLoadEvent(this.parent.getWorld(), this));
-
-
+        if (!this.parent.getLevel().isClientSide() && this.parent.getLevel().dimension() == Level.OVERWORLD) {
+            NeoForge.EVENT_BUS.post(new PollutionAirLoadEvent(this.parent.getLevel(), pollution));
         }
-
     }
 
     public double getDefault_pollution() {
         return default_pollution;
     }
 
+    public double getPercent() {
+        return percent;
+    }
+
+    public double getCurrentContribution() {
+        return this.pollution.pollution;
+    }
+
+    public boolean isEffectivelyActive() {
+        return this.parent != null && this.parent.getActive() && this.getCurrentContribution() > 0;
+    }
+
     @Override
     public void onUnloaded() {
-        if (!this.parent.getWorld().isRemote && this.parent.getWorld().provider.getDimension() == 0) {
-
-            MinecraftForge.EVENT_BUS.post(new PollutionAirUnLoadEvent(this.parent.getWorld(), this));
-
-
+        if (!this.parent.getLevel().isClientSide() && this.parent.getLevel().dimension() == Level.OVERWORLD) {
+            NeoForge.EVENT_BUS.post(new PollutionAirUnLoadEvent(this.parent.getLevel(), pollution));
         }
     }
 
     @Override
-    public ChunkPos getChunkPos() {
-        if (this.chunkPos == null) {
-            chunkPos = new ChunkPos(this.getParent().getPos());
+    public void addInformation(final ItemStack stack, final List<String> tooltip) {
+        super.addInformation(stack, tooltip);
+        if (this.parent != null ) {
+            tooltip.add(Localization.translate("iu.pollution.air.info") + " " + String.format(
+                    "%.2f",
+                    default_pollution
+            ) + Localization.translate("iu.pollution.air.info1"));
         }
-        return chunkPos;
-    }
-
-    @Override
-    public double getPollution() {
-        return pollution;
     }
 
     public void setPollution(double pollution) {
-        if (this.pollution != pollution * percent) {
-            if (!this.parent.getWorld().isRemote && this.parent.getWorld().provider.getDimension() == 0) {
-                MinecraftForge.EVENT_BUS.post(new PollutionAirUnLoadEvent(this.parent.getWorld(), this));
-                this.pollution = pollution * percent;
-                MinecraftForge.EVENT_BUS.post(new PollutionAirLoadEvent(this.parent.getWorld(), this));
-
+        if (this.pollution.pollution != pollution * percent) {
+            if (!this.parent.getLevel().isClientSide() && this.parent.getLevel().dimension() == Level.OVERWORLD) {
+                NeoForge.EVENT_BUS.post(new PollutionAirUnLoadEvent(this.parent.getLevel(), this.pollution));
+                this.pollution.pollution = pollution * percent;
+                NeoForge.EVENT_BUS.post(new PollutionAirLoadEvent(this.parent.getLevel(), this.pollution));
             }
         }
     }
-
 }

@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:gas_reactor/gas_casing",
+    "B": "industrialupgrade:crafting_elements/crafting_327_element",
+    "C": "industrialupgrade:crafting_elements/crafting_414_element",
+    "D": "#c:doubleplate/chromium"
+  },
+  "pattern": [
+    "   ",
+    "BAB",
+    "CDC"
+  ],
+  "result": {
+    "id": "industrialupgrade:gas_reactor/gas_socket"
+  }
+}

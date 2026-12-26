@@ -1,0 +1,29 @@
+{
+  "type": "industrialupgrade:centrifuge",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:reactors/dual_uranium_fuel_rod",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 8,
+      "id": "industrialupgrade:nuclearresource/uranium_238",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 3,
+      "id": "industrialupgrade:itemdust/iron_dust",
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "minHeat": 5000
+  }
+}

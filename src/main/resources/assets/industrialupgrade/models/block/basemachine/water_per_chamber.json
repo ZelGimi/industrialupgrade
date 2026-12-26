@@ -1,0 +1,12 @@
+{
+  "parent" : "block/cube",
+  "textures" : {
+    "particle" : "industrialupgrade:block/water_reactor/chamber/per_chamber_side",
+    "down" : "industrialupgrade:block/water_reactor/chamber/per_chamber_side",
+    "up" : "industrialupgrade:block/water_reactor/chamber/per_chamber_side",
+    "north" : "industrialupgrade:block/water_reactor/chamber/per_chamber_side",
+    "east" : "industrialupgrade:block/water_reactor/chamber/per_chamber_side",
+    "south" : "industrialupgrade:block/water_reactor/chamber/per_chamber_side",
+    "west" : "industrialupgrade:block/water_reactor/chamber/per_chamber_side"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_24_element",
+    "B": "#c:doubleplate/iridium",
+    "C": "#c:gears/germanium",
+    "D": "#c:gears/redbrass",
+    "E": "industrialupgrade:quantumitems4"
+  },
+  "pattern": [
+    "CCC",
+    "BAB",
+    "DED"
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_104_element"
+  }
+}

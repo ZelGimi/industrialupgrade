@@ -1,0 +1,26 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:daynight_solar_panel_glass/ult",
+    "B": "industrialupgrade:excitednucleus/ultcore",
+    "C": "industrialupgrade:crafting_elements/crafting_285_element",
+    "D": "industrialupgrade:machines/hybrid_solar_paneliu",
+    "E": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "industrialupgrade:level_microchip": 3
+      },
+      "items": "industrialupgrade:crafting_elements/crafting_273_element"
+    },
+    "H": "industrialupgrade:crafting_elements/crafting_563_element"
+  },
+  "pattern": [
+    "ABA",
+    "CDC",
+    "HEH"
+  ],
+  "result": {
+    "id": "industrialupgrade:machines/ultimate_solar_paneliu"
+  }
+}

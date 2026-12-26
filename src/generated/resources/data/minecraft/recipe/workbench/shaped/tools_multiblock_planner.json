@@ -1,0 +1,24 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:plates/alcled",
+    "B": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "industrialupgrade:level_microchip": 3
+      },
+      "items": "industrialupgrade:crafting_elements/crafting_273_element"
+    },
+    "C": "industrialupgrade:crafting_elements/crafting_373_element",
+    "D": "#c:plates/gold"
+  },
+  "pattern": [
+    "AAA",
+    "CBC",
+    " D "
+  ],
+  "result": {
+    "id": "industrialupgrade:tools/multiblock_planner"
+  }
+}

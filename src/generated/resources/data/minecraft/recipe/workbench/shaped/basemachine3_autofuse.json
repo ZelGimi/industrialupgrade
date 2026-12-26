@@ -1,0 +1,25 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:blockresource/reinforced_stone",
+    "B": "industrialupgrade:crafting_elements/crafting_471_element",
+    "C": "industrialupgrade:blockresource/advanced_machine",
+    "D": "industrialupgrade:crafting_elements/crafting_99_element",
+    "E": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "industrialupgrade:level_microchip": 4
+      },
+      "items": "industrialupgrade:crafting_elements/crafting_273_element"
+    }
+  },
+  "pattern": [
+    " A ",
+    "BCD",
+    " E "
+  ],
+  "result": {
+    "id": "industrialupgrade:basemachine3/autofuse"
+  }
+}

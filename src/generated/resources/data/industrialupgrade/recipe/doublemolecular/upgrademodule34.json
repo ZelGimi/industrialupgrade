@@ -1,0 +1,34 @@
+{
+  "type": "industrialupgrade:doublemolecular",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:module_schedule",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "components": {
+        "minecraft:stored_enchantments": {
+          "minecraft:feather_falling": 1
+        }
+      },
+      "id": "minecraft:enchanted_book",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:upgrademodules/upgrademodule34",
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "energy": 1500000.0
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:additionmodule/mov_charge_rf_item",
+    "B": "industrialupgrade:additionmodule/wireless"
+  },
+  "pattern": [
+    "ABA",
+    "   ",
+    "   "
+  ],
+  "result": {
+    "id": "industrialupgrade:additionmodule/mov_charge_rf"
+  }
+}

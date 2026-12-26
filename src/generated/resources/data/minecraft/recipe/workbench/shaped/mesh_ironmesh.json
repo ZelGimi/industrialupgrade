@@ -1,0 +1,16 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "minecraft:string",
+    "B": "#c:plates/iron"
+  },
+  "pattern": [
+    " BB",
+    " AA",
+    " BB"
+  ],
+  "result": {
+    "id": "industrialupgrade:mesh/ironmesh"
+  }
+}

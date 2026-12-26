@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:energy/wrench",
+    "C": "industrialupgrade:battery/lapotron_crystal",
+    "D": "industrialupgrade:photoniy_ingot"
+  },
+  "pattern": [
+    "CDC",
+    "DAD",
+    "CDC"
+  ],
+  "result": {
+    "id": "industrialupgrade:upgradekitstorage/upgradekit2"
+  }
+}

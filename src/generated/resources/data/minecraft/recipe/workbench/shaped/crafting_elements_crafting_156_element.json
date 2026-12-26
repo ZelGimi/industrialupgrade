@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_21_element",
+    "B": "#c:plates/germanium",
+    "C": "industrialupgrade:crafting_elements/crafting_60_element",
+    "D": "industrialupgrade:crafting_elements/crafting_11_element"
+  },
+  "pattern": [
+    " C ",
+    "BAB",
+    " D "
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_156_element"
+  }
+}

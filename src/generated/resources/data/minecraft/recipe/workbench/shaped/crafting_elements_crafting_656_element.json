@@ -1,0 +1,19 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_21_element",
+    "B": "#c:plates/beryllium",
+    "C": "#c:plates/tantalumtungstenhafnium",
+    "D": "#c:gears/cobaltchrome",
+    "E": "#c:casings/bismuth"
+  },
+  "pattern": [
+    "EEE",
+    "BAB",
+    "CDC"
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_656_element"
+  }
+}

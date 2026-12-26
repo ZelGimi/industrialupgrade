@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:tank_iu/tank_iu",
+    "B": "industrialupgrade:alloyplate/vanadoalumite",
+    "C": "industrialupgrade:alloyplate/red_brass"
+  },
+  "pattern": [
+    "C C",
+    "BAB",
+    "C C"
+  ],
+  "result": {
+    "id": "industrialupgrade:tank_iu/adv_tank"
+  }
+}

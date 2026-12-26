@@ -1,0 +1,16 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "minecraft:bricks",
+    "B": "industrialupgrade:casing/adamantium"
+  },
+  "pattern": [
+    " B ",
+    "BAB",
+    " B "
+  ],
+  "result": {
+    "id": "industrialupgrade:gas_turbine/gas_turbine_casing"
+  }
+}

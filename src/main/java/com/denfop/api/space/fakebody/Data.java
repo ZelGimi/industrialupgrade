@@ -2,37 +2,33 @@ package com.denfop.api.space.fakebody;
 
 import com.denfop.api.space.IBody;
 import com.denfop.api.space.SpaceNet;
-import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.nbt.CompoundTag;
 
 import java.util.Objects;
 import java.util.UUID;
 
 public class Data implements IData {
 
-    private final UUID player;
-    private final IBody body;
+    private final String body;
     private double percent;
 
-    public Data(UUID player, IBody body) {
-        this.player = player;
+    public Data(String body) {
         this.body = body;
     }
 
-    public Data(NBTTagCompound nbtTagCompound) {
-        this.player = nbtTagCompound.getUniqueId("uuid");
-        this.body = SpaceNet.instance.getBodyFromName(nbtTagCompound.getString("nameBody"));
-        this.percent = nbtTagCompound.getDouble("percent");
+    public Data(CompoundTag nbtTagCompound) {
+        this.body = nbtTagCompound.getStringOr("nameBody", "");
+        this.percent = nbtTagCompound.getDoubleOr("percent", 0.0D);
     }
 
-    public IBody getBody() {
+    public String getBody() {
         return body;
     }
 
-    public NBTTagCompound writeNBT() {
-        NBTTagCompound nbtTagCompound = new NBTTagCompound();
-        nbtTagCompound.setDouble("percent", percent);
-        nbtTagCompound.setUniqueId("uuid", player);
-        nbtTagCompound.setString("nameBody", body.getName());
+    public CompoundTag writeNBT() {
+        CompoundTag nbtTagCompound = new CompoundTag();
+        nbtTagCompound.putDouble("percent", percent);
+        nbtTagCompound.putString("nameBody", body);
         return nbtTagCompound;
     }
 
@@ -45,7 +41,7 @@ public class Data implements IData {
             return false;
         }
         Data data = (Data) o;
-        return Objects.equals(player, data.player) && Objects.equals(body, data.body);
+        return  Objects.equals(body, data.body);
     }
 
 
@@ -57,25 +53,22 @@ public class Data implements IData {
     @Override
     public void addInformation() {
         this.percent += 1;
-        if (percent > 100) {
+        if (percent > 100)
             percent = 100;
-        }
     }
 
     @Override
     public void setInformation(final double information) {
         this.percent = information;
-        if (percent > 100) {
+        if (percent > 100)
             percent = 100;
-        }
     }
 
     @Override
     public void addInformation(final double information) {
         this.percent += information;
-        if (percent > 100) {
+        if (percent > 100)
             percent = 100;
-        }
     }
 
 

@@ -1,0 +1,16 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:plates/aluminiumsilicon",
+    "B": "#c:plates/nitenol"
+  },
+  "pattern": [
+    "BBB",
+    " A ",
+    "A  "
+  ],
+  "result": {
+    "id": "industrialupgrade:tools/radioprotector"
+  }
+}

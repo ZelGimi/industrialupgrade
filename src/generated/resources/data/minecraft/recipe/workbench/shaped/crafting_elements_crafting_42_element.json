@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:ingots/tungsten",
+    "B": "industrialupgrade:circuit/circuit_part3",
+    "C": "minecraft:redstone"
+  },
+  "pattern": [
+    "AAA",
+    "CBC",
+    "   "
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_42_element"
+  }
+}

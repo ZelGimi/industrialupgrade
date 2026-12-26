@@ -1,0 +1,16 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:plates/stellite",
+    "B": "wateringcan:adv_watering_can"
+  },
+  "pattern": [
+    "  A",
+    "AB ",
+    "AAA"
+  ],
+  "result": {
+    "id": "wateringcan:imp_watering_can"
+  }
+}

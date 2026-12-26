@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:plates/osmium",
+    "B": "#c:plates/steel",
+    "C": "#c:plates/lead"
+  },
+  "pattern": [
+    "AAB",
+    "ABC",
+    "BCC"
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_742_element"
+  }
+}

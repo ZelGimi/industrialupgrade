@@ -1,0 +1,25 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:blockresource/advanced_machine",
+    "B": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "industrialupgrade:level_microchip": 7
+      },
+      "items": "industrialupgrade:circuit/quantumcircuit"
+    },
+    "C": "industrialupgrade:crafting_elements/crafting_47_element",
+    "D": "industrialupgrade:crafting_elements/crafting_66_element",
+    "E": "industrialupgrade:crafting_elements/crafting_276_element"
+  },
+  "pattern": [
+    " E ",
+    "CAD",
+    " B "
+  ],
+  "result": {
+    "id": "industrialupgrade:upgrade_block/upgrade_block"
+  }
+}

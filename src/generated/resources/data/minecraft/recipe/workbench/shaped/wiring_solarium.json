@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:itemsunnarium/sunnarium2",
+    "B": "industrialupgrade:wiring/copper",
+    "C": "industrialupgrade:crafting_elements/crafting_271_element"
+  },
+  "pattern": [
+    " C ",
+    "ABA",
+    " C "
+  ],
+  "result": {
+    "id": "industrialupgrade:wiring/solarium"
+  }
+}

@@ -1,60 +1,62 @@
 package com.denfop.integration.jei.genstone;
 
+import com.denfop.integration.jei.JeiIngredientHelper;
 import com.denfop.Constants;
 import com.denfop.IUItem;
-import com.denfop.Localization;
-import com.denfop.blocks.mechanism.BlockBaseMachine;
-import mezz.jei.api.IGuiHelper;
-import mezz.jei.api.gui.IDrawable;
-import mezz.jei.api.gui.IDrawableStatic;
-import mezz.jei.api.gui.IGuiItemStackGroup;
-import mezz.jei.api.gui.IRecipeLayout;
-import mezz.jei.api.ingredients.IIngredients;
-import mezz.jei.api.recipe.IRecipeCategory;
+import com.denfop.api.widget.ItemStackWidget;
+import com.denfop.blockentity.mechanism.BlockEntityNuclearWasteRecycler;
+import com.denfop.blocks.mechanism.BlockBaseMachine3Entity;
+import com.denfop.integration.jei.IRecipeCategory;
+import com.denfop.integration.jei.JeiInform;
+import com.denfop.recipes.ItemStackHelper;
+import com.denfop.screen.ScreenMain;
+import com.denfop.utils.Localization;
+import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
+import mezz.jei.api.gui.drawable.IDrawable;
+import mezz.jei.api.gui.drawable.IDrawableStatic;
+import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
+import mezz.jei.api.helpers.IGuiHelper;
+import mezz.jei.api.recipe.IFocusGroup;
+import mezz.jei.api.recipe.RecipeIngredientRole;
+import mezz.jei.api.recipe.RecipeType;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.Gui;
-import net.minecraft.client.renderer.GlStateManager;
-import net.minecraft.client.renderer.RenderHelper;
-import net.minecraft.client.renderer.texture.TextureMap;
-import net.minecraft.init.Blocks;
-import net.minecraft.item.ItemStack;
-import net.minecraft.util.ResourceLocation;
-import org.lwjgl.opengl.GL11;
-import org.lwjgl.opengl.GL12;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Blocks;
 
 import javax.annotation.Nonnull;
 
-public class GenStoneCategory extends Gui implements IRecipeCategory<GenStoneRecipeWrapper> {
+public class GenStoneCategory extends ScreenMain implements IRecipeCategory<GenStoneHandler> {
 
     private final IDrawableStatic bg;
+    private final JeiInform jeiInform;
+
     private int energy = 0;
 
     public GenStoneCategory(
-            final IGuiHelper guiHelper
+            IGuiHelper guiHelper, JeiInform jeiInform
     ) {
-        bg = guiHelper.createDrawable(new ResourceLocation(Constants.MOD_ID, "textures/gui/GuiGenStone" +
+        super(((BlockEntityNuclearWasteRecycler) BlockBaseMachine3Entity.nuclear_waste_recycler.getDummyTe()).getGuiContainer(Minecraft.getInstance().player));
+        this.jeiInform = jeiInform;
+        this.title = net.minecraft.network.chat.Component.literal(getTitles());
+        bg = guiHelper.createDrawable(Identifier.tryBuild(Constants.MOD_ID, "textures/gui/GuiGenStone".toLowerCase() +
                         ".png"), 3, 3, 140,
                 75
         );
     }
 
-    @Nonnull
     @Override
-    public String getUid() {
-        return BlockBaseMachine.gen_stone.getName();
+    public RecipeType<GenStoneHandler> getRecipeType() {
+        return jeiInform.recipeType;
     }
 
     @Nonnull
     @Override
-    public String getTitle() {
-        return Localization.translate(new ItemStack(IUItem.machines, 1, 7).getUnlocalizedName());
+    public String getTitles() {
+        return Localization.translate(ItemStackHelper.fromData(IUItem.machines, 1, 7).getItem().getDescriptionId());
     }
 
-    @Nonnull
-    @Override
-    public String getModName() {
-        return Constants.MOD_NAME;
-    }
 
     @Nonnull
     @Override
@@ -62,56 +64,32 @@ public class GenStoneCategory extends Gui implements IRecipeCategory<GenStoneRec
         return bg;
     }
 
-
     @Override
-    public void drawExtras(final Minecraft mc) {
+    public void draw(GenStoneHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphicsExtractor stack, double mouseX, double mouseY) {
         energy++;
         int energylevel = (int) Math.min(14.0F * energy / 100, 14);
 
 
-        mc.getTextureManager().bindTexture(getTexture());
-        drawTexturedModalRect(
+        bindTexture(getTexture());
+        drawTexturedModalRect(stack,
                 54 - 48, 33 + 14 - energylevel, 176,
                 14 - energylevel, 14, energylevel
         );
-        RenderHelper.enableGUIStandardItemLighting();
-        GL11.glPushMatrix();
-        GL11.glColor4f(1, 1, 1, 1);
-        GL11.glEnable(GL11.GL_LIGHTING);
-        GL11.glEnable(GL12.GL_RESCALE_NORMAL);
-        GlStateManager.disableLighting();
-        GlStateManager.enableDepth();
-        this.zLevel = 100.0F;
-        mc.getTextureManager().bindTexture(TextureMap.LOCATION_BLOCKS_TEXTURE);
-
-        mc.getRenderItem().renderItemAndEffectIntoGUI(new ItemStack(Blocks.COBBLESTONE), +61,
-                +25
-        );
-
-        GL11.glDisable(GL11.GL_LIGHTING);
-        GlStateManager.enableLighting();
-
-        RenderHelper.enableStandardItemLighting();
-        GL11.glPopMatrix();
+        new ItemStackWidget(this, 61, 25, () -> new ItemStack(Blocks.COBBLESTONE)).drawBackground(stack, 0, 0);
     }
 
     @Override
-    public void setRecipe(
-            final IRecipeLayout layout,
-            final GenStoneRecipeWrapper recipes,
-            @Nonnull final IIngredients ingredients
-    ) {
-        IGuiItemStackGroup isg = layout.getItemStacks();
-        isg.init(0, true, 34, 18);
-        isg.set(0, recipes.getInput());
-        isg.init(1, true, 34, 46);
-        isg.set(1, recipes.getInput1());
-        isg.init(2, false, 86, 5);
-        isg.set(2, recipes.getOutput());
+    public void setRecipe(IRecipeLayoutBuilder builder, GenStoneHandler recipes, IFocusGroup focuses) {
+        JeiIngredientHelper.addInputSlot(builder, RecipeIngredientRole.INPUT, 35, 19, recipes, 0, recipes.getInput());
+
+        JeiIngredientHelper.addInputSlot(builder, RecipeIngredientRole.INPUT, 35, 47, recipes, 1, recipes.getInput1());
+
+        builder.addSlot(RecipeIngredientRole.OUTPUT, 87, 6).addItemStack(recipes.getOutput());
     }
 
-    protected ResourceLocation getTexture() {
-        return new ResourceLocation(Constants.MOD_ID, "textures/gui/GuiGenStone.png");
+
+    protected Identifier getTexture() {
+        return Identifier.tryBuild(Constants.MOD_ID, "textures/gui/GuiGenStone.png".toLowerCase());
     }
 
 

@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "B": "industrialupgrade:expmodule",
+    "C": "industrialupgrade:blockresource/advanced_machine",
+    "D": "industrialupgrade:crafting_elements/crafting_35_element"
+  },
+  "pattern": [
+    "   ",
+    "BCD",
+    "   "
+  ],
+  "result": {
+    "id": "industrialupgrade:basemachine3/exp_chargepad"
+  }
+}

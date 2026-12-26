@@ -1,0 +1,15 @@
+{
+  "type": "industrialupgrade:body_resource",
+  "body": "mimas",
+  "chance": 100,
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:blockspace3/mimas_bloodstone"
+    }
+  ],
+  "maxChance": 100,
+  "percent": 100,
+  "roverType": "rocket"
+}

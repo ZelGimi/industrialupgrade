@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:plates/aluminumbronze",
+    "B": "#c:plates/bronze",
+    "C": "industrialupgrade:crafting_elements/crafting_601_element"
+  },
+  "pattern": [
+    "BCB",
+    "BCB",
+    "AAA"
+  ],
+  "result": {
+    "id": "industrialupgrade:primal_fluid_heater/primal_fluid_heater"
+  }
+}

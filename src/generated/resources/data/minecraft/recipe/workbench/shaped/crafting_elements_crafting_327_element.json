@@ -1,0 +1,24 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "industrialupgrade:level_microchip": 1
+      },
+      "items": "industrialupgrade:crafting_elements/crafting_272_element"
+    },
+    "B": "#c:plates/carbon",
+    "C": "#c:plates/electrum",
+    "D": "#c:plates/osmium"
+  },
+  "pattern": [
+    "BCB",
+    "DAD",
+    "BCB"
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_327_element"
+  }
+}

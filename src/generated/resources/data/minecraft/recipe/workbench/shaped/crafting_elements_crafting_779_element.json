@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:casings/strontium",
+    "B": "industrialupgrade:crafting_elements/crafting_778_element",
+    "D": "#c:plates/gadolinium"
+  },
+  "pattern": [
+    "A A",
+    "BDB",
+    "ABA"
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_779_element"
+  }
+}

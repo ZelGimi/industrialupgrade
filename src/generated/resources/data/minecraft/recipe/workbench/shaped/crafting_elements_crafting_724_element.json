@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:plates/advancedalloy",
+    "B": "#c:plates/iron",
+    "C": "#c:gems/sapphire"
+  },
+  "pattern": [
+    "ABA",
+    "BCB",
+    "ABA"
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_724_element"
+  }
+}

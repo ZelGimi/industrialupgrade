@@ -1,30 +1,27 @@
 package com.denfop.api.space.fakebody;
 
 import com.denfop.api.space.IBody;
-import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.nbt.CompoundTag;
 
 public class SpaceOperation {
 
-    private final IBody body;
+
     private EnumOperation operation;
     private boolean auto;
 
-    public SpaceOperation(IBody fakeBody, EnumOperation operation) {
-        this.body = fakeBody;
+    public SpaceOperation(EnumOperation operation) {
         this.operation = operation;
         this.auto = false;
     }
 
-    public SpaceOperation(IBody fakeBody, EnumOperation operation, boolean auto) {
-        this.body = fakeBody;
+    public SpaceOperation(EnumOperation operation, boolean auto) {
         this.operation = operation;
         this.auto = auto;
     }
 
-    public SpaceOperation(IBody body, NBTTagCompound tag) {
-        this.body = body;
-        this.operation = EnumOperation.getID(tag.getByte("id"));
-        this.auto = tag.getBoolean("auto");
+    public SpaceOperation(CompoundTag tag) {
+        this.operation = EnumOperation.getID(tag.getByteOr("id", (byte) 0));
+        this.auto = tag.getBooleanOr("auto", false);
     }
 
     public boolean getAuto() {
@@ -35,14 +32,10 @@ public class SpaceOperation {
         this.auto = set;
     }
 
-    public NBTTagCompound writeTag(NBTTagCompound nbt) {
-        nbt.setByte("id", (byte) this.operation.ordinal());
-        nbt.setBoolean("auto", this.auto);
+    public CompoundTag writeTag(CompoundTag nbt) {
+        nbt.putByte("id", (byte) this.operation.ordinal());
+        nbt.putBoolean("auto", this.auto);
         return nbt;
-    }
-
-    public IBody getBody() {
-        return this.body;
     }
 
     public EnumOperation getOperation() {

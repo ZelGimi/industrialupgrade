@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:gems/diamond",
+    "B": "industrialupgrade:pumps/imp_pump",
+    "C": "#c:plates/osmium"
+  },
+  "pattern": [
+    "A A",
+    "CBC",
+    "A A"
+  ],
+  "result": {
+    "id": "industrialupgrade:pumps/per_pump"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:water_reactors/water_adv_security",
+    "B": "industrialupgrade:crafting_elements/crafting_378_element",
+    "C": "industrialupgrade:crafting_elements/crafting_373_element",
+    "D": "industrialupgrade:crafting_elements/crafting_371_element"
+  },
+  "pattern": [
+    "BDB",
+    "CAC",
+    "B B"
+  ],
+  "result": {
+    "id": "industrialupgrade:water_reactors/water_imp_security"
+  }
+}

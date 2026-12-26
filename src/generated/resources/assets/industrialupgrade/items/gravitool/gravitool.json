@@ -1,0 +1,56 @@
+{
+  "model": {
+    "type": "industrialupgrade:item_overrides",
+    "base": {
+      "type": "minecraft:model",
+      "model": "industrialupgrade:item/gravitool/gravitool"
+    },
+    "overrides": [
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "industrialupgrade:item/gravitool/gravitoolhoe"
+        },
+        "predicate": {
+          "mode": 0.0
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "industrialupgrade:item/gravitool/gravitooltreetap"
+        },
+        "predicate": {
+          "mode": 0.25
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "industrialupgrade:item/gravitool/gravitoolwrench"
+        },
+        "predicate": {
+          "mode": 0.5
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "industrialupgrade:item/gravitool/gravitoolscrewdriver"
+        },
+        "predicate": {
+          "mode": 0.75
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "industrialupgrade:item/gravitool/gravitoolpurifier"
+        },
+        "predicate": {
+          "mode": 1.0
+        }
+      }
+    ]
+  }
+}

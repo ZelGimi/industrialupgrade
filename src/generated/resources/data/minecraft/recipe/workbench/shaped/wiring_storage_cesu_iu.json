@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:plates/bronze",
+    "B": "industrialupgrade:wiring/copper1",
+    "C": "industrialupgrade:battery/re_battery",
+    "D": "industrialupgrade:wiring_storage/batbox_iu"
+  },
+  "pattern": [
+    "ABA",
+    "CCC",
+    "ADA"
+  ],
+  "result": {
+    "id": "industrialupgrade:wiring_storage/cesu_iu"
+  }
+}

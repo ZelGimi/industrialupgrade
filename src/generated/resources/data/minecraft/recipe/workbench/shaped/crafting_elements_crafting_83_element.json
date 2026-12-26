@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_23_element",
+    "B": "#c:gears/magnesium",
+    "C": "industrialupgrade:itemcell/itemcell"
+  },
+  "pattern": [
+    "CBC",
+    "CBC",
+    "CAC"
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_83_element"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "any": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:air"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "minecraft:workbench/shaped/lightning_rod_lightning_rod_antenna_mast"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "any"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "minecraft:workbench/shaped/lightning_rod_lightning_rod_antenna_mast"
+    ]
+  }
+}

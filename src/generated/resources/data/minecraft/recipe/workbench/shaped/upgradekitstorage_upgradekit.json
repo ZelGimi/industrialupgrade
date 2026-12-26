@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:doubleplate/aluminumbronze",
+    "B": "industrialupgrade:energy/wrench",
+    "C": "industrialupgrade:battery/energy_crystal"
+  },
+  "pattern": [
+    "ACA",
+    "CBC",
+    "ACA"
+  ],
+  "result": {
+    "id": "industrialupgrade:upgradekitstorage/upgradekit"
+  }
+}

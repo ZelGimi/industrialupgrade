@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:plates/hafnium",
+    "B": "industrialupgrade:charged_redstone",
+    "C": "industrialupgrade:blockresource/machine",
+    "D": "industrialupgrade:storage/pattern"
+  },
+  "pattern": [
+    "ABA",
+    "BCB",
+    "ADA"
+  ],
+  "result": {
+    "id": "industrialupgrade:storagesystem/interface_workbench"
+  }
+}

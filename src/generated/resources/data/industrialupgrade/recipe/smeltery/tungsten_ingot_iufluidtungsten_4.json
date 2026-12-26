@@ -1,0 +1,32 @@
+{
+  "type": "industrialupgrade:smeltery",
+  "inputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "c:storage_blocks/tungsten",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "c:storage_blocks/tungsten",
+      "toFluidRecipe": true
+    }
+  ],
+  "isFluidRecipe": true,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:itemingots/tungsten_ingot",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "fluid",
+      "amount": 810,
+      "id": "industrialupgrade:iufluidtungsten",
+      "toFluidRecipe": true
+    }
+  ]
+}

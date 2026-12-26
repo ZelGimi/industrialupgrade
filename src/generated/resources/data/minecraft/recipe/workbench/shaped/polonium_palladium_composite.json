@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:plates/polonium",
+    "B": "#c:plates/palladium",
+    "C": "industrialupgrade:crafting_elements/crafting_274_element"
+  },
+  "pattern": [
+    "AAA",
+    "BBB",
+    "CCC"
+  ],
+  "result": {
+    "id": "industrialupgrade:polonium_palladium_composite"
+  }
+}

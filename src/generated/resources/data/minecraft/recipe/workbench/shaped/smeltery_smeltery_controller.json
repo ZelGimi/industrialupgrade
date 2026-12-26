@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "B": "industrialupgrade:smeltery/smeltery_casing",
+    "C": "minecraft:redstone_block",
+    "D": "minecraft:repeater"
+  },
+  "pattern": [
+    " C ",
+    "DBD",
+    "   "
+  ],
+  "result": {
+    "id": "industrialupgrade:smeltery/smeltery_controller"
+  }
+}

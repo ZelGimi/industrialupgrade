@@ -1,0 +1,20 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:machineblock",
+    "B": "industrialupgrade:crafting_elements/crafting_276_element",
+    "C": "industrialupgrade:crafting_elements/crafting_51_element",
+    "D": "industrialupgrade:crafting_elements/crafting_44_element",
+    "E": "industrialupgrade:crafting_elements/crafting_433_element",
+    "F": "industrialupgrade:crafting_elements/crafting_323_element"
+  },
+  "pattern": [
+    "DEF",
+    "CAC",
+    " B "
+  ],
+  "result": {
+    "id": "industrialupgrade:basemachine3/battery_factory"
+  }
+}

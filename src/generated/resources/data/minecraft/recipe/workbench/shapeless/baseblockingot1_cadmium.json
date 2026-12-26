@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:shapeless_recipe",
+  "category": "misc",
+  "ingredients": [
+    "#c:ingots/cadmium",
+    "#c:ingots/cadmium",
+    "#c:ingots/cadmium",
+    "#c:ingots/cadmium",
+    "#c:ingots/cadmium",
+    "#c:ingots/cadmium",
+    "#c:ingots/cadmium",
+    "#c:ingots/cadmium",
+    "#c:ingots/cadmium"
+  ],
+  "result": {
+    "id": "industrialupgrade:baseblockingot1/cadmium"
+  }
+}

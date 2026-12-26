@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:plates/mikhail",
+    "B": "#c:plates/iridium",
+    "C": "#c:plates/invar"
+  },
+  "pattern": [
+    "CBC",
+    "BAB",
+    "CBC"
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_710_element"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "type": "industrialupgrade:refractory_furnace",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:crushed/aluminium",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:crushed/aluminium",
+      "toFluidRecipe": true
+    }
+  ],
+  "isFluidRecipe": true,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:crushed/aluminium",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "fluid",
+      "amount": 90,
+      "id": "industrialupgrade:iufluidmoltenaluminium",
+      "toFluidRecipe": true
+    }
+  ]
+}

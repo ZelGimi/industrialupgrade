@@ -1,0 +1,26 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:steam_turbine/steam_turbine_adv_controller",
+    "B": "industrialupgrade:crafting_elements/crafting_373_element",
+    "C": "industrialupgrade:crafting_elements/crafting_371_element",
+    "D": "#c:plates/draconid",
+    "E": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "industrialupgrade:level_microchip": 8
+      },
+      "items": "industrialupgrade:circuit/quantumcircuit"
+    },
+    "F": "industrialupgrade:crafting_elements/crafting_563_element"
+  },
+  "pattern": [
+    "CDC",
+    "BAB",
+    "FEF"
+  ],
+  "result": {
+    "id": "industrialupgrade:steam_turbine/steam_turbine_imp_controller"
+  }
+}

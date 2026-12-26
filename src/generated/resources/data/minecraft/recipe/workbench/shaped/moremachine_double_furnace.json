@@ -1,0 +1,19 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_138_element",
+    "B": "industrialupgrade:simplemachine/furnace_iu",
+    "C": "industrialupgrade:crafting_elements/crafting_20_element",
+    "D": "industrialupgrade:crafting_elements/crafting_47_element",
+    "E": "industrialupgrade:crafting_elements/crafting_225_element"
+  },
+  "pattern": [
+    "A A",
+    "DBE",
+    "ACA"
+  ],
+  "result": {
+    "id": "industrialupgrade:moremachine/double_furnace"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:circuit/spectralcircuit_part1",
+    "B": "industrialupgrade:stick/manganese"
+  },
+  "pattern": [
+    "BBB",
+    "BAB",
+    "BBB"
+  ],
+  "result": {
+    "id": "industrialupgrade:circuit/spectralcircuit_part2"
+  }
+}

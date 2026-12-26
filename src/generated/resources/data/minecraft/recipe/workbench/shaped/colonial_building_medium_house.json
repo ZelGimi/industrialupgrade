@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:blockresource/tempered_glass",
+    "B": "#c:plates/molybdenumsteel",
+    "C": "industrialupgrade:crafting_elements/crafting_678_element",
+    "D": "#c:gears/cadmium"
+  },
+  "pattern": [
+    "BBB",
+    "CAD",
+    "BBB"
+  ],
+  "result": {
+    "id": "industrialupgrade:colonial_building/medium_house"
+  }
+}

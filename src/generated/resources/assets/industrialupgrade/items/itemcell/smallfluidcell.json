@@ -1,0 +1,14 @@
+{
+  "model": {
+    "type": "industrialupgrade:fluid_container",
+    "base": "industrialupgrade:item/itemcell/smallfluidcell",
+    "container": {
+      "fluid": "minecraft:empty",
+      "textures": {
+        "base": "industrialupgrade:item/small_empty_cell",
+        "fluid": "industrialupgrade:item/fluid_background",
+        "particle": "industrialupgrade:item/fluid_background"
+      }
+    }
+  }
+}

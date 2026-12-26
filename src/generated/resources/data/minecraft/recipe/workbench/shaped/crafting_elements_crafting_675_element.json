@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_21_element",
+    "C": "#c:gears/vitalium",
+    "D": "minecraft:porkchop"
+  },
+  "pattern": [
+    "DDD",
+    "CAC",
+    "   "
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_675_element"
+  }
+}

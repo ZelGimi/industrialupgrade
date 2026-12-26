@@ -1,0 +1,8 @@
+{
+  "type": "industrialupgrade:star_add",
+  "angle": 7,
+  "name": "24sextantis",
+  "size": 0.5,
+  "system": "sextantis",
+  "texture": "industrialupgrade:textures/planet/24sextantis.png"
+}

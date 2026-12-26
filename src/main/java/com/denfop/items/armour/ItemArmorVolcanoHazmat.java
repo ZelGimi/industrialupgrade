@@ -1,77 +1,67 @@
 package com.denfop.items.armour;
 
 import com.denfop.Constants;
-import com.denfop.IUCore;
-import com.denfop.api.IModelRegister;
-import com.denfop.api.item.IVolcanoArmor;
+import com.denfop.api.item.armor.VolcanoArmor;
+import com.denfop.componets.Fluids;
 import com.denfop.register.Register;
-import com.denfop.utils.ModUtils;
-import net.minecraft.block.BlockLiquid;
-import net.minecraft.block.material.Material;
-import net.minecraft.block.state.IBlockState;
-import net.minecraft.client.renderer.block.model.ModelBakery;
-import net.minecraft.entity.Entity;
-import net.minecraft.entity.EntityLivingBase;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.init.MobEffects;
-import net.minecraft.inventory.EntityEquipmentSlot;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemStack;
-import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.potion.PotionEffect;
-import net.minecraft.util.DamageSource;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.world.World;
-import net.minecraftforge.client.model.ModelLoader;
-import net.minecraftforge.common.ISpecialArmor;
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.event.entity.living.LivingFallEvent;
-import net.minecraftforge.fml.common.eventhandler.EventPriority;
-import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.resources.Identifier;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.equipment.ArmorType;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.material.FluidState;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.living.LivingFallEvent;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.Arrays;
 import java.util.Iterator;
 
-public class ItemArmorVolcanoHazmat extends ItemArmorUtility implements IVolcanoArmor, IModelRegister {
+public class ItemArmorVolcanoHazmat extends ItemArmorUtility implements VolcanoArmor, ISpecialArmor {
 
-    public ItemArmorVolcanoHazmat(String name, EntityEquipmentSlot type) {
-        super(name, type);
-        this.setMaxDamage(64);
-        if (this.armorType == EntityEquipmentSlot.FEET) {
-            MinecraftForge.EVENT_BUS.register(this);
+    public ItemArmorVolcanoHazmat(String name, ArmorType type) {
+        super(Register.HAZMAT, name, "iu.", type);
+        if (type.getSlot() == EquipmentSlot.FEET) {
+            NeoForge.EVENT_BUS.register(this);
         }
         this.armorName = name;
-        setUnlocalizedName(armorName);
-        setCreativeTab(IUCore.EnergyTab);
-        Register.registerItem((Item) this, IUCore.getIdentifier(armorName)).setUnlocalizedName(armorName);
-        IUCore.proxy.addIModelRegister(this);
 
     }
 
-    public static boolean hasCompleteHazmat(EntityLivingBase living) {
-        Iterator<EntityEquipmentSlot> var1 =
+    public static boolean hasCompleteHazmat(LivingEntity living) {
+        Iterator<EquipmentSlot> var1 =
                 Arrays
-                        .stream(EntityEquipmentSlot.values())
-                        .filter(slot -> slot != EntityEquipmentSlot.MAINHAND && slot != EntityEquipmentSlot.OFFHAND)
+                        .stream(EquipmentSlot.values())
+                        .filter(slot -> slot != EquipmentSlot.MAINHAND && slot != EquipmentSlot.OFFHAND)
                         .iterator();
 
-        EntityEquipmentSlot slot;
+        EquipmentSlot slot;
         ItemStack stack;
-        IVolcanoArmor hazmat;
+        VolcanoArmor hazmat;
         do {
             if (!var1.hasNext()) {
                 return true;
             }
 
             slot = var1.next();
-            stack = living.getItemStackFromSlot(slot);
-            if (!(stack.getItem() instanceof IVolcanoArmor)) {
+            stack = living.getItemBySlot(slot);
+            if (!(stack.getItem() instanceof VolcanoArmor)) {
                 return false;
             }
 
-            hazmat = (IVolcanoArmor) stack.getItem();
+            hazmat = (VolcanoArmor) stack.getItem();
             if (!hazmat.addsProtection(living, slot, stack)) {
                 return false;
             }
@@ -81,69 +71,48 @@ public class ItemArmorVolcanoHazmat extends ItemArmorUtility implements IVolcano
     }
 
     public static boolean hazmatAbsorbs(DamageSource source) {
-        return source == DamageSource.IN_FIRE || source == DamageSource.IN_WALL || source == DamageSource.LAVA || source == DamageSource.HOT_FLOOR || source == DamageSource.ON_FIRE;
+        return source.is(DamageTypeTags.IS_FIRE);
     }
+
 
     @Override
-    public void registerModels() {
-        registerModels(this.armorName);
+    public Identifier getArmorTexture(ItemStack stack) {
+        int suffix1 = this.getEquipmentSlot() == EquipmentSlot.LEGS ? 2 : 1;
+        return Identifier.parse(Constants.MOD_ID + ":textures/armor/" + "volcano_hazmat" + '_' + suffix1 + ".png");
     }
 
-    public String getArmorTexture(ItemStack stack, Entity entity, EntityEquipmentSlot slot, String type) {
-        int suffix1 = this.armorType == EntityEquipmentSlot.LEGS ? 2 : 1;
-        return Constants.MOD_ID + ":textures/armor/" + "volcano_hazmat" + '_' + suffix1 + ".png";
-    }
-
-    @SideOnly(Side.CLIENT)
-    public void registerModels(final String name) {
-        ModelLoader.setCustomMeshDefinition(this, stack -> {
-            final NBTTagCompound nbt = ModUtils.nbt(stack);
-
-            String mode = nbt.getString("mode");
-            if (nbt.getString("mode").equals("")) {
-                return getModelLocation1(name, "");
-            } else {
-                return getModelLocation1("armor", "_" + this.armorType.ordinal() + "_" + mode);
-            }
-        });
-        String[] mode = {""};
-        for (final String s : mode) {
-            ModelBakery.registerItemVariants(this, getModelLocation1(name, s));
-
-        }
-
-    }
 
     public ISpecialArmor.ArmorProperties getProperties(
-            EntityLivingBase player,
+            LivingEntity player,
             ItemStack armor,
             DamageSource source,
             double damage,
             int slot
     ) {
-        if (this.armorType == EntityEquipmentSlot.HEAD && hazmatAbsorbs(source) && hasCompleteHazmat(player)) {
-            if (source == DamageSource.IN_FIRE || source == DamageSource.LAVA || source == DamageSource.HOT_FLOOR) {
-                player.addPotionEffect(new PotionEffect(MobEffects.FIRE_RESISTANCE, 60, 1));
+        if (this.getEquipmentSlot() == EquipmentSlot.HEAD && hazmatAbsorbs(source) && hasCompleteHazmat(player)) {
+            if (source.is(DamageTypeTags.IS_FIRE)) {
+                player.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 60, 1));
             }
 
-            return new ISpecialArmor.ArmorProperties(10, 1.0, Integer.MAX_VALUE);
+            return new ISpecialArmor.ArmorProperties(10, 1.0, Integer.MAX_VALUE, this);
         } else {
-            return this.armorType == EntityEquipmentSlot.FEET && source == DamageSource.FALL ? new ISpecialArmor.ArmorProperties(
+            return this.getEquipmentSlot() == EquipmentSlot.FEET && source.is(DamageTypeTags.IS_FALL) ? new ISpecialArmor.ArmorProperties(
                     10,
                     damage < 8.0 ? 1.0 : 0.875,
-                    (armor.getMaxDamage() - armor.getItemDamage() + 2) * 2 * 25
-            ) : new ISpecialArmor.ArmorProperties(0, 0.05, (armor.getMaxDamage() - armor.getItemDamage() + 2) / 2 * 25);
+                    (armor.getMaxDamage() - armor.getDamageValue() + 2) * 2 * 25, this
+            ) : new ISpecialArmor.ArmorProperties(0, 0.05, (armor.getMaxDamage() - armor.getDamageValue() + 2) / 2 * 25, this);
         }
     }
 
-    public void damageArmor(EntityLivingBase entity, ItemStack stack, DamageSource source, int damage, int slot) {
+    public void damageArmor(LivingEntity entity, ItemStack stack, DamageSource source, float damage, int slot) {
         if (!hazmatAbsorbs(source) || !hasCompleteHazmat(entity)) {
-            int damageTotal = damage * 2;
-            if (this.armorType == EntityEquipmentSlot.FEET && source == DamageSource.FALL) {
-                damageTotal = (damage + 1) / 2;
+            int damageTotal = (int) (damage * 2);
+            if (this.getEquipmentSlot() == EquipmentSlot.FEET && source.is(DamageTypeTags.IS_FALL)) {
+                damageTotal = (int) ((damage + 1) / 2);
             }
-
-            stack.damageItem(damageTotal, entity);
+            if (entity instanceof ServerPlayer)
+                stack.hurtAndBreak(damageTotal, ((ServerPlayer) entity).level(), (ServerPlayer) entity, ignored -> {
+                });
         }
     }
 
@@ -151,9 +120,9 @@ public class ItemArmorVolcanoHazmat extends ItemArmorUtility implements IVolcano
             priority = EventPriority.LOW
     )
     public void onEntityLivingFallEvent(LivingFallEvent event) {
-        if (IUCore.proxy.isSimulating() && event.getEntity() instanceof EntityPlayer) {
-            EntityPlayer player = (EntityPlayer) event.getEntity();
-            ItemStack armor = player.inventory.armorInventory.get(0);
+        if (!event.getEntity().level().isClientSide() && event.getEntity() instanceof ServerPlayer) {
+            ServerPlayer player = (ServerPlayer) event.getEntity();
+            ItemStack armor = player.getItemBySlot(EquipmentSlot.FEET);
             if (armor.getItem() == this) {
                 int fallDamage = (int) event.getDistance() - 3;
                 if (fallDamage >= 8) {
@@ -161,8 +130,9 @@ public class ItemArmorVolcanoHazmat extends ItemArmorUtility implements IVolcano
                 }
 
                 int armorDamage = (fallDamage + 1) / 2;
-                if (armorDamage <= armor.getMaxDamage() - armor.getItemDamage() && armorDamage >= 0) {
-                    armor.damageItem(armorDamage, player);
+                if (armorDamage <= armor.getMaxDamage() - armor.getDamageValue() && armorDamage >= 0) {
+                    armor.hurtAndBreak(armorDamage, ((ServerPlayer) player).level(), (ServerPlayer) player, ignored -> {
+                    });
                     event.setCanceled(true);
                 }
             }
@@ -174,18 +144,26 @@ public class ItemArmorVolcanoHazmat extends ItemArmorUtility implements IVolcano
         return true;
     }
 
-    public int getArmorDisplay(EntityPlayer player, ItemStack armor, int slot) {
+    public int getArmorDisplay(Player player, ItemStack armor, int slot) {
         return 1;
     }
 
-    public void onArmorTick(World world, EntityPlayer player, ItemStack stack) {
-        if (!world.isRemote && this.armorType == EntityEquipmentSlot.HEAD) {
-            if (player.isBurning() && hasCompleteHazmat(player)) {
+    @Override
+    public void inventoryTick(ItemStack p_41404_, ServerLevel p_41405_, Entity p_41406_, @Nullable EquipmentSlot slot) {
+        super.inventoryTick(p_41404_, p_41405_, p_41406_, slot);
+        if (slot == getEquipmentSlot() && p_41406_ instanceof Player player) {
+            this.onArmorTick(p_41404_, p_41405_, player);
+        }
+    }
+
+    public void onArmorTick(ItemStack stack, Level world, Player player) {
+        if (!world.isClientSide() && this.getEquipmentSlot() == EquipmentSlot.HEAD) {
+            if (player.isOnFire() && hasCompleteHazmat(player)) {
                 if (this.isInLava(player)) {
-                    player.addPotionEffect(new PotionEffect(MobEffects.FIRE_RESISTANCE, 20, 0, true, true));
+                    player.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 20, 0, true, true));
                 }
 
-                player.extinguish();
+                player.clearFire();
             }
 
 
@@ -193,25 +171,25 @@ public class ItemArmorVolcanoHazmat extends ItemArmorUtility implements IVolcano
 
     }
 
-    public boolean isInLava(EntityPlayer player) {
-        int x = (int) Math.floor(player.posX);
-        int y = (int) Math.floor(player.posY + 0.02);
-        int z = (int) Math.floor(player.posZ);
-        IBlockState state = player.getEntityWorld().getBlockState(new BlockPos(x, y, z));
-        if (state.getBlock() instanceof BlockLiquid && (state.getMaterial() == Material.LAVA || state.getMaterial() == Material.FIRE)) {
-            float height = (float) (y + 1) - BlockLiquid.getLiquidHeightPercent(state.getValue(BlockLiquid.LEVEL));
-            return player.posY < (double) height;
+    public boolean isInLava(Player player) {
+        int x = (int) Math.floor(player.getX());
+        int y = (int) Math.floor(player.getY() + 0.02);
+        int z = (int) Math.floor(player.getZ());
+        FluidState state = player.level().getFluidState(new BlockPos(x, y, z));
+        if (state.is(Fluids.LAVA)) {
+            Integer level = state.getAmount();
+            if (level > 8)
+                level = 0;
+            float height = (float) (y + 1) - level / 9F;
+            return player.getY() < (double) height;
         } else {
             return false;
         }
     }
 
-    public boolean addsProtection(EntityLivingBase entity, EntityEquipmentSlot slot, ItemStack stack) {
+    public boolean addsProtection(LivingEntity entity, EquipmentSlot slot, ItemStack stack) {
         return true;
     }
 
-    public boolean isMetalArmor(ItemStack itemstack, EntityPlayer player) {
-        return false;
-    }
 
 }

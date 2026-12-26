@@ -1,7 +1,9 @@
 package com.denfop.api.reactors;
 
 import com.denfop.blocks.FluidName;
-import net.minecraftforge.fluids.FluidStack;
+import net.minecraft.world.level.material.Fluids;
+import net.neoforged.neoforge.transfer.fluid.FluidResource;
+import net.neoforged.neoforge.transfer.transaction.Transaction;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -59,80 +61,23 @@ public class LogicGraphiteReactor extends LogicReactor {
                     if (graphiteReactor.getFuelGraphite(i) > col) {
                         graphiteReactor.consumeFuelGraphite(i, col);
                         final int level = this.graphiteReactor.getLevelGraphite(i);
-                        if (this.graphiteReactor.getWaterTank().getFluidAmount() >= col * level) {
-                            if (this.graphiteReactor.getSteamTank().getFluidAmount() + col * level <= this.graphiteReactor
-                                    .getSteamTank()
-                                    .getCapacity()) {
-                                this.graphiteReactor.getWaterTank().drain((int) (col * level), true);
-                                this.graphiteReactor.getSteamTank().fill(new FluidStack(
-                                        FluidName.fluidsteam.getInstance(),
-                                        (int) (col * level)
-                                ), true);
-                                if (temp_heat > getMaxHeat()) {
-                                    temp_heat -= rand.nextInt((int) (temp_heat - getMaxHeat()));
-                                    if (temp_heat < 0) {
-                                        temp_heat = 0;
-                                    }
-                                }
-                                if (this.graphiteReactor.getSteamTank().getFluidAmount() >= col) {
-                                    if (this.graphiteReactor.getCoalDioxideTank().getFluidAmount() >= col * level) {
-                                        if (this.graphiteReactor
-                                                .getOxideTank()
-                                                .getFluidAmount() + col * level <= this.graphiteReactor
-                                                .getOxideTank()
-                                                .getFluidAmount()) {
-                                            this.graphiteReactor.getSteamTank().drain((int) (col)
-                                                    , true);
-                                        }
-                                        this.graphiteReactor.getCoalDioxideTank().drain((int) (col * level)
-                                                , true);
-                                        this.graphiteReactor.getOxideTank().fill(new FluidStack(
-                                                FluidName.fluidoxy.getInstance(),
-                                                (int) (col * level)
-                                        ), true);
-                                        temp_heat -= rand.nextInt((int) (10 * col));
-                                        if (temp_heat < 0) {
-                                            temp_heat = 0;
-                                        }
+                        int coolant = (int) (col * level);
+                        boolean hasWater = this.graphiteReactor.getWaterTank().getFluidAmount() >= col * level;
+                        if (hasWater && !makeSteam(coolant)) {
+                            temp_heat += rand.nextInt(50);
+                            continue;
+                        }
+                        if (hasWater && temp_heat > getMaxHeat()) {
+                            temp_heat = Math.max(0, temp_heat - rand.nextInt(Math.max(1, (int) (temp_heat - getMaxHeat()))));
+                        }
 
-                                    }
-                                }
-                            } else {
-                                temp_heat += rand.nextInt(50);
-                            }
-                        } else {
-                            if (this.graphiteReactor.getCoalDioxideTank().getFluidAmount() + col * level <= this.graphiteReactor
-                                    .getCoalDioxideTank()
-                                    .getCapacity()) {
-
-                                if (this.graphiteReactor.getSteamTank().getFluidAmount() >= col) {
-                                    if (this.graphiteReactor.getCoalDioxideTank().getFluidAmount() >= col * level) {
-                                        if (this.graphiteReactor
-                                                .getOxideTank()
-                                                .getFluidAmount() + col * level <= this.graphiteReactor
-                                                .getOxideTank()
-                                                .getFluidAmount()) {
-                                            this.graphiteReactor.getSteamTank().drain((int) (col)
-                                                    , true);
-
-                                            this.graphiteReactor.getCoalDioxideTank().drain((int) (col * level)
-                                                    , true);
-                                            this.graphiteReactor.getOxideTank().fill(new FluidStack(
-                                                    FluidName.fluidoxy.getInstance(),
-                                                    (int) (col * level)
-                                            ), true);
-                                            temp_heat -= rand.nextInt((int) (10 * col));
-                                            if (temp_heat < 0) {
-                                                temp_heat = 0;
-                                            }
-                                        }
-                                    }
-                                } else {
-                                    temp_heat += rand.nextInt(50);
-                                }
-                            } else {
-                                temp_heat += rand.nextInt(100);
-                            }
+                        var oxide = this.graphiteReactor.getOxideTank();
+                        if (oxide.getCapacity() - oxide.getFluidAmount() < col * level) {
+                            if (!hasWater) temp_heat += rand.nextInt(100);
+                        } else if (this.graphiteReactor.getSteamTank().getFluidAmount() < col) {
+                            if (!hasWater) temp_heat += rand.nextInt(50);
+                        } else if (makeOxygen((int) col, coolant)) {
+                            temp_heat = Math.max(0, temp_heat - rand.nextInt(Math.max(1, (int) (10 * col))));
                         }
                     } else {
                         if (!graphiteReactor.getGraphite(i).isEmpty()) {
@@ -168,4 +113,33 @@ public class LogicGraphiteReactor extends LogicReactor {
         this.temp_heat = temp_heat;
     }
 
+    private boolean makeSteam(int amount) {
+        var water = graphiteReactor.getWaterTank().getMenuTransferHandler();
+        var steam = graphiteReactor.getSteamTank().getMenuTransferHandler();
+        try (Transaction transaction = Transaction.openRoot()) {
+            if (water.extract(0, FluidResource.of(Fluids.WATER), amount, transaction) != amount
+                    || steam.insert(0, FluidResource.of(FluidName.fluidsteam.getInstance().get()), amount, transaction) != amount) {
+                return false;
+            }
+            transaction.commit();
+            return true;
+        }
+    }
+
+    private boolean makeOxygen(int steamAmount, int gasAmount) {
+        var steam = graphiteReactor.getSteamTank().getMenuTransferHandler();
+        var carbonDioxide = graphiteReactor.getCoalDioxideTank().getMenuTransferHandler();
+        var oxygen = graphiteReactor.getOxideTank().getMenuTransferHandler();
+        var carbon = carbonDioxide.getResource(0);
+        if (carbon.isEmpty()) return false;
+        try (Transaction transaction = Transaction.openRoot()) {
+            if (steam.extract(0, FluidResource.of(FluidName.fluidsteam.getInstance().get()), steamAmount, transaction) != steamAmount
+                    || carbonDioxide.extract(0, carbon, gasAmount, transaction) != gasAmount
+                    || oxygen.insert(0, FluidResource.of(FluidName.fluidoxygen.getInstance().get()), gasAmount, transaction) != gasAmount) {
+                return false;
+            }
+            transaction.commit();
+            return true;
+        }
+    }
 }

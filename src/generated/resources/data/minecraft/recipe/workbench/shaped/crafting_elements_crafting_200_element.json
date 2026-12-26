@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:plates/zinc",
+    "B": "#c:plates/titanium",
+    "C": "#c:plates/aluminium"
+  },
+  "pattern": [
+    "AAA",
+    "BCB",
+    "   "
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_200_element"
+  }
+}

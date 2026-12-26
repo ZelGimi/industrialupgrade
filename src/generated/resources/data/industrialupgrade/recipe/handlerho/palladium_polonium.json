@@ -1,0 +1,31 @@
+{
+  "type": "industrialupgrade:handlerho",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:mineral/braggite",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:baseore2/palladium",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:baseore2/polonium",
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "input0": 60,
+    "input1": 40,
+    "temperature": 3500
+  }
+}

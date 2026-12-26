@@ -1,0 +1,19 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:graphite_reactor/graphite_tank",
+    "B": "industrialupgrade:crafting_elements/crafting_419_element",
+    "C": "industrialupgrade:crafting_elements/crafting_415_element",
+    "D": "industrialupgrade:crafting_elements/crafting_45_element",
+    "E": "industrialupgrade:crafting_elements/crafting_425_element"
+  },
+  "pattern": [
+    "BDB",
+    "EAE",
+    "BCB"
+  ],
+  "result": {
+    "id": "industrialupgrade:graphite_reactor/graphite_adv_tank"
+  }
+}

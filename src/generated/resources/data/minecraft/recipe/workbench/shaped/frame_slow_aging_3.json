@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:gears/polonium",
+    "B": "industrialupgrade:imp_bee_frame_template",
+    "C": "#c:plates/vanadium",
+    "D": "#c:casings/copper"
+  },
+  "pattern": [
+    "CDC",
+    "ABA",
+    " D "
+  ],
+  "result": {
+    "id": "industrialupgrade:frame/slow_aging_3"
+  }
+}

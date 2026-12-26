@@ -1,0 +1,19 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:steam_turbine/steam_turbine_imp_coolant",
+    "B": "#c:plates/woods",
+    "C": "industrialupgrade:crafting_elements/crafting_563_element",
+    "D": "industrialupgrade:crafting_elements/crafting_397_element",
+    "E": "industrialupgrade:crafting_elements/crafting_597_element"
+  },
+  "pattern": [
+    "DCD",
+    "BAB",
+    " E "
+  ],
+  "result": {
+    "id": "industrialupgrade:steam_turbine/steam_turbine_per_coolant"
+  }
+}

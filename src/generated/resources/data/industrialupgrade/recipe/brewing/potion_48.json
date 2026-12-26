@@ -1,0 +1,36 @@
+{
+  "type": "industrialupgrade:brewing",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "components": {
+        "minecraft:potion_contents": {
+          "potion": "minecraft:awkward"
+        }
+      },
+      "id": "minecraft:potion",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "minecraft:spider_eye",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "components": {
+        "minecraft:potion_contents": {
+          "potion": "minecraft:poison"
+        }
+      },
+      "id": "minecraft:potion",
+      "toFluidRecipe": false
+    }
+  ]
+}

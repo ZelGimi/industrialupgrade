@@ -1,0 +1,25 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:compresscarbonultra",
+    "B": "#c:doubleplate/vanadoalumite",
+    "C": "industrialupgrade:module_schedule",
+    "E": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "industrialupgrade:level_microchip": 5
+      },
+      "items": "industrialupgrade:circuit/nanocircuit"
+    },
+    "F": "#c:doubleplate/duralumin"
+  },
+  "pattern": [
+    "AAA",
+    "BCB",
+    "EFE"
+  ],
+  "result": {
+    "id": "industrialupgrade:additionmodule/rf"
+  }
+}

@@ -1,17 +1,18 @@
 package com.denfop.componets;
 
-import com.denfop.api.energy.EnergyNetGlobal;
-import com.denfop.api.energy.IDual;
-import com.denfop.api.energy.IEnergySink;
-import com.denfop.api.energy.IEnergySource;
-import com.denfop.api.energy.IEnergyTile;
+import com.denfop.serialization.LegacyNbt;
+import com.denfop.api.energy.interfaces.Dual;
+import com.denfop.api.energy.interfaces.EnergySink;
+import com.denfop.api.energy.interfaces.EnergySource;
+import com.denfop.api.energy.interfaces.EnergyTile;
+import com.denfop.api.energy.networking.EnergyNetGlobal;
+import com.denfop.blockentity.base.BlockEntityBase;
 import com.denfop.network.packet.CustomPacketBuffer;
-import com.denfop.tiles.base.TileEntityBlock;
-import net.minecraft.entity.player.EntityPlayerMP;
-import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.nbt.NBTTagList;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.world.World;
+import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.level.Level;
 
 import java.io.IOException;
 import java.util.LinkedList;
@@ -22,10 +23,10 @@ public class WirelessComponent extends AbstractComponent {
 
     boolean hasUpdate = false;
     List<Connect> connectList = new LinkedList<>();
-    IEnergySource energySource;
+    EnergySource energySource;
     private boolean isDual;
 
-    public WirelessComponent(final TileEntityBlock parent) {
+    public WirelessComponent(final BlockEntityBase parent) {
         super(parent);
     }
 
@@ -37,9 +38,9 @@ public class WirelessComponent extends AbstractComponent {
         return hasUpdate;
     }
 
-    public void setEnergySource(final IEnergySource energySource) {
+    public void setEnergySource(final EnergySource energySource) {
         this.energySource = energySource;
-        this.isDual = this.energySource instanceof IDual;
+        this.isDual = this.energySource instanceof Dual;
     }
 
     @Override
@@ -48,8 +49,8 @@ public class WirelessComponent extends AbstractComponent {
         this.hasUpdate = is.readBoolean();
     }
 
-    public void onContainerUpdate(EntityPlayerMP player) {
-        CustomPacketBuffer buffer = new CustomPacketBuffer(16);
+    public void onContainerUpdate(ServerPlayer player) {
+        CustomPacketBuffer buffer = new CustomPacketBuffer(16, player.registryAccess());
         buffer.writeBoolean(this.hasUpdate);
         buffer.flip();
         this.setNetworkUpdate(player, buffer);
@@ -81,13 +82,13 @@ public class WirelessComponent extends AbstractComponent {
                     }
 
                     if (connect.getTile() == null) {
-                        connect.setTile(EnergyNetGlobal.instance.getTile(this.getParent().getWorld(), connect.getPos()));
+                        connect.setTile(EnergyNetGlobal.instance.getTile(this.getParent().getLevel(), connect.getPos()));
                     }
                     if (this.isDual && connect.isDual()) {
                         continue;
                     }
-                    if (connect.getTile() != null && connect.getTile() instanceof IEnergySink) {
-                        IEnergySink sink = (IEnergySink) connect.getTile();
+                    if (connect.getTile() != null && connect.getTile() instanceof EnergySink) {
+                        EnergySink sink = (EnergySink) connect.getTile();
                         double demanded = sink.getDemandedEnergy();
                         demanded = Math.min(demanded, this.energySource.canExtractEnergy());
                         sink.receiveEnergy(demanded);
@@ -99,7 +100,7 @@ public class WirelessComponent extends AbstractComponent {
     }
 
     public void addConnect(BlockPos pos) {
-        connectList.add(new Connect(pos, this.getParent().getWorld()));
+        connectList.add(new Connect(pos, this.getParent().getLevel()));
     }
 
     public void removeConnect(BlockPos pos) {
@@ -107,35 +108,34 @@ public class WirelessComponent extends AbstractComponent {
     }
 
     @Override
-    public NBTTagCompound writeToNbt() {
-        NBTTagCompound nbtTagCompound = super.writeToNbt();
-        NBTTagList nbtTagList = new NBTTagList();
+    public CompoundTag writeToNbt() {
+        CompoundTag nbtTagCompound = super.writeToNbt();
+        ListTag nbtTagList = new ListTag();
         for (Connect connect : this.connectList) {
-            NBTTagCompound nbt = new NBTTagCompound();
-            nbt.setInteger("x", connect.getPos().getX());
-            nbt.setInteger("y", connect.getPos().getY());
-            nbt.setInteger("z", connect.getPos().getZ());
-            nbtTagList.appendTag(nbt);
+            CompoundTag nbt = new CompoundTag();
+            nbt.putInt("x", connect.getPos().getX());
+            nbt.putInt("y", connect.getPos().getY());
+            nbt.putInt("z", connect.getPos().getZ());
+            nbtTagList.add(nbt);
         }
-        nbtTagCompound.setTag("connect", nbtTagList);
+        nbtTagCompound.put("connect", nbtTagList);
         return nbtTagCompound;
     }
 
     @Override
-    public void readFromNbt(final NBTTagCompound nbt) {
+    public void readFromNbt(final CompoundTag nbt) {
         super.readFromNbt(nbt);
-        NBTTagList contentList = nbt.getTagList("Items", 10);
-        for (int i = 0; i < contentList.tagCount(); ++i) {
-            NBTTagCompound connectNbt = contentList.getCompoundTagAt(i);
-            Connect connect = new Connect(new BlockPos(connectNbt.getInteger("x"), connectNbt.getInteger("y"),
-                    connectNbt.getInteger("z")
+        this.connectList.clear();
+        ListTag contentList = nbt.getList("connect").orElseGet(() -> LegacyNbt.getList(nbt, "Items", 10));
+        for (int i = 0; i < contentList.size(); ++i) {
+            CompoundTag connectNbt = contentList.getCompoundOrEmpty(i);
+            Connect connect = new Connect(new BlockPos(connectNbt.getIntOr("x", 0), connectNbt.getIntOr("y", 0),
+                    connectNbt.getIntOr("z", 0)
             ));
             this.connectList.add(connect);
 
         }
-        if (!connectList.isEmpty()) {
-            setUpdate(true);
-        }
+        setUpdate(!connectList.isEmpty());
     }
 
     public void removeAll() {
@@ -149,11 +149,11 @@ class Connect {
 
     private final BlockPos pos;
     private boolean isDual;
-    private IEnergyTile tile;
+    private EnergyTile tile;
 
-    public Connect(BlockPos pos, World world) {
+    public Connect(BlockPos pos, Level world) {
         this.tile = EnergyNetGlobal.instance.getTile(world, pos);
-        this.isDual = this.tile instanceof IDual;
+        this.isDual = this.tile instanceof Dual;
         this.pos = pos;
     }
 
@@ -186,13 +186,13 @@ class Connect {
         return Objects.hash(pos);
     }
 
-    public IEnergyTile getTile() {
+    public EnergyTile getTile() {
         return tile;
     }
 
-    public void setTile(final IEnergyTile tile) {
+    public void setTile(final EnergyTile tile) {
         this.tile = tile;
-        this.isDual = this.tile instanceof IDual;
+        this.isDual = this.tile instanceof Dual;
     }
 
 }

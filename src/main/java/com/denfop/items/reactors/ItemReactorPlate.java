@@ -1,61 +1,78 @@
 package com.denfop.items.reactors;
 
-import com.denfop.Constants;
-import com.denfop.Localization;
+
+import java.util.function.Consumer;
+import net.minecraft.world.item.component.TooltipDisplay;
+import com.denfop.config.ModConfig;
+import com.denfop.IUCore;
 import com.denfop.api.reactors.EnumTypeComponent;
 import com.denfop.api.reactors.IAdvReactor;
 import com.denfop.api.reactors.IReactorItem;
-import net.minecraft.client.renderer.block.model.ModelResourceLocation;
-import net.minecraft.client.util.ITooltipFlag;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemStack;
-import net.minecraft.util.text.translation.I18n;
-import net.minecraft.world.World;
-import net.minecraftforge.client.model.ModelLoader;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import com.denfop.tabs.IItemTab;
+import com.denfop.utils.Localization;
+import net.minecraft.util.Util;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.Item;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
-import javax.annotation.Nonnull;
-import java.util.List;
 
-public class ItemReactorPlate extends ItemDamage implements IReactorItem {
+public class ItemReactorPlate extends ItemDamage implements IReactorItem, IItemTab {
 
     private final int level;
     private final double percent;
 
-    public ItemReactorPlate(final String name, int level, double percent) {
-        super(name, 0);
+    public ItemReactorPlate(ResourceKey<Item> key, int level, double percent) {
+        super(new Item.Properties().setId(key).overrideDescription(com.denfop.utils.LegacyItemNames.description(key, "ItemReactorPlate")).stacksTo(1), ModConfig.itemInt("regular_plate_durability", 0));
         this.level = level;
         this.percent = percent;
-        setMaxStackSize(1);
     }
 
-    @SideOnly(Side.CLIENT)
-    public static ModelResourceLocation getModelLocation(String name) {
-
-        final String loc = Constants.MOD_ID +
-                ':' +
-                "reactors" + "/" + name;
-        return new ModelResourceLocation(loc, null);
+    @Override
+    public CreativeModeTab getItemCategory() {
+        return IUCore.ReactorsTab;
     }
 
-    public String getItemStackDisplayName(ItemStack stack) {
-        return I18n.translateToLocal(this.getUnlocalizedName(stack).replace("item", "iu").replace(".name", ""));
+    protected String getOrCreateDescriptionId() {
+        if (this.nameItem == null) {
+            StringBuilder pathBuilder = new StringBuilder(Util.makeDescriptionId("iu", BuiltInRegistries.ITEM.getKey(this)));
+            String targetString = "industrialupgrade.";
+            String replacement = "";
+            if (replacement != null) {
+                int index = pathBuilder.indexOf(targetString);
+                while (index != -1) {
+                    pathBuilder.replace(index, index + targetString.length(), replacement);
+                    index = pathBuilder.indexOf(targetString, index + replacement.length());
+                }
+            }
+            this.nameItem = "iu." + pathBuilder.toString().split("\\.")[2];
+        }
+
+        return this.nameItem;
+    }
+
+    @Override
+    public void appendHoverText(ItemStack p_41421_, @Nullable TooltipContext p_41422_, TooltipDisplay display, Consumer<Component> p_41423_, TooltipFlag p_41424_) {
+        super.appendHoverText(p_41421_, p_41422_, display, p_41423_, p_41424_);
+        p_41423_.accept(Component.literal(Localization.translate("reactor.component_level") + this.level));
+        p_41423_.accept(Component.literal(Localization.translate("reactor.component_level1")));
+
+    }
+
+    @Override
+    public boolean isBarVisible(@NotNull ItemStack stack) {
+        return false;
     }
 
     @Override
     public boolean needClear(ItemStack stack) {
         return this.getMaxCustomDamage(stack) - this.getCustomDamage(
                 stack) == 0;
-    }
-
-    public boolean showDurabilityBar(@Nonnull ItemStack stack) {
-        return false;
-    }
-
-    @SideOnly(Side.CLIENT)
-    public void registerModel(Item item, int meta, String name) {
-        ModelLoader.setCustomModelResourceLocation(item, meta, getModelLocation(name));
     }
 
     @Override
@@ -76,20 +93,6 @@ public class ItemReactorPlate extends ItemDamage implements IReactorItem {
     @Override
     public int getRepairOther(final IAdvReactor reactor) {
         return 0;
-    }
-
-    @Override
-    public void addInformation(
-            @Nonnull final ItemStack stack,
-            final World world,
-            @Nonnull final List<String> tooltip,
-            @Nonnull final ITooltipFlag advanced
-    ) {
-        super.addInformation(stack, world, tooltip, advanced);
-
-        tooltip.add(Localization.translate("reactor.component_level") + this.level);
-        tooltip.add(Localization.translate("reactor.component_level1"));
-
     }
 
     @Override
@@ -126,5 +129,5 @@ public class ItemReactorPlate extends ItemDamage implements IReactorItem {
     public double getEnergyProduction(final IAdvReactor reactor) {
         return 0;
     }
-
 }
+

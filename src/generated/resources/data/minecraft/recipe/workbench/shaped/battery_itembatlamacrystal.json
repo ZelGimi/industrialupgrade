@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "B": "industrialupgrade:battery/lapotron_crystal",
+    "C": "industrialupgrade:quantumitems3",
+    "D": "industrialupgrade:photoniy_ingot"
+  },
+  "pattern": [
+    "BCB",
+    "CDC",
+    "BCB"
+  ],
+  "result": {
+    "id": "industrialupgrade:battery/itembatlamacrystal"
+  }
+}

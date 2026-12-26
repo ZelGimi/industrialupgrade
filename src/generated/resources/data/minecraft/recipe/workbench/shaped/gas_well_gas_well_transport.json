@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:gas_well/gas_well_casing",
+    "B": "industrialupgrade:wiring/itemcable27",
+    "D": "industrialupgrade:wiring/itemcable28"
+  },
+  "pattern": [
+    "BDB",
+    "DAD",
+    "BDB"
+  ],
+  "result": {
+    "id": "industrialupgrade:gas_well/gas_well_transport"
+  }
+}

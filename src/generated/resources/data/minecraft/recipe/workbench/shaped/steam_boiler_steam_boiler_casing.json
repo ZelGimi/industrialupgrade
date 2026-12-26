@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:casings/steel",
+    "B": "#c:storage_blocks/iridium",
+    "C": "#c:casings/aluminumbronze"
+  },
+  "pattern": [
+    "CAC",
+    "ABA",
+    "CAC"
+  ],
+  "result": {
+    "id": "industrialupgrade:steam_boiler/steam_boiler_casing"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "type": "small",
+  "colors": [],
+  "deposit_meta": 27,
+  "enabled": true,
+  "heavy_ore": {
+    "id": "industrialupgrade:mineral/xenotime",
+    "meta": 6
+  },
+  "inputs": [
+    {
+      "chance": 70,
+      "id": "industrialupgrade:baseore2/yttrium",
+      "meta": 6
+    },
+    {
+      "chance": 30,
+      "id": "industrialupgrade:baseore2/gadolinium",
+      "meta": 3
+    }
+  ],
+  "meta": 6
+}

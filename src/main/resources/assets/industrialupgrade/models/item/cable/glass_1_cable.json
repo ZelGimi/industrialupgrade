@@ -1,6 +1,6 @@
 {
   "parent" : "industrialupgrade:item/default",
   "textures" : {
-    "layer0" : "industrialupgrade:items/glass_cable"
+    "layer0" : "industrialupgrade:item/glass_cable"
   }
 }

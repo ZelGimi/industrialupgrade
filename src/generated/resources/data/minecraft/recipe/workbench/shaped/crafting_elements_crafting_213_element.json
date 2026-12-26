@@ -1,0 +1,24 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:wiring/glass3",
+    "B": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "industrialupgrade:level_microchip": 8
+      },
+      "items": "industrialupgrade:circuit/quantumcircuit"
+    },
+    "C": "industrialupgrade:crafting_elements/crafting_21_element",
+    "D": "industrialupgrade:battery/itembatlamacrystal"
+  },
+  "pattern": [
+    " A ",
+    "BCD",
+    " A "
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_213_element"
+  }
+}

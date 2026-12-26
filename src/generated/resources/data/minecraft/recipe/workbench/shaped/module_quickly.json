@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:upgrades/overclockerupgrade2",
+    "B": "industrialupgrade:module_schedule",
+    "C": "#c:plates/bloodstone"
+  },
+  "pattern": [
+    "CCC",
+    "ABA",
+    "   "
+  ],
+  "result": {
+    "id": "industrialupgrade:module_quickly"
+  }
+}

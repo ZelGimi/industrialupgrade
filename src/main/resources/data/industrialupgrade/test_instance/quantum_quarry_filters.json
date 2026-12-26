@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "environment": "minecraft:default",
+  "function": "industrialupgrade:quantum_quarry_filters",
+  "max_ticks": 20,
+  "structure": "minecraft:empty"
+}

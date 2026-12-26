@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:basemachine3/quad_handlerho",
+    "B": "industrialupgrade:crafting_elements/crafting_623_element",
+    "D": "industrialupgrade:crafting_elements/crafting_633_element",
+    "E": "industrialupgrade:crafting_elements/crafting_622_element"
+  },
+  "pattern": [
+    "BDB",
+    " A ",
+    "BEB"
+  ],
+  "result": {
+    "id": "industrialupgrade:photonic_machine/photonic_handlerho"
+  }
+}

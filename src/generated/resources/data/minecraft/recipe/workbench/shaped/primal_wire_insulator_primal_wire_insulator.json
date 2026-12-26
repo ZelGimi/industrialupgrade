@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#minecraft:planks",
+    "B": "#minecraft:logs",
+    "C": "#c:plates/iron"
+  },
+  "pattern": [
+    "C C",
+    "ACA",
+    "BAB"
+  ],
+  "result": {
+    "id": "industrialupgrade:primal_wire_insulator/primal_wire_insulator"
+  }
+}

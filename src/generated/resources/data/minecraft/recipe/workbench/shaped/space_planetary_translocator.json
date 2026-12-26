@@ -1,0 +1,24 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:plates/bloodstone",
+    "B": "#c:plates/stellite",
+    "C": "#c:plates/woods",
+    "D": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "industrialupgrade:level_microchip": 8
+      },
+      "items": "industrialupgrade:circuit/quantumcircuit"
+    }
+  },
+  "pattern": [
+    " A ",
+    "BDB",
+    "BCB"
+  ],
+  "result": {
+    "id": "industrialupgrade:space/planetary_translocator"
+  }
+}

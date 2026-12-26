@@ -1,0 +1,23 @@
+{
+  "type": "industrialupgrade:centrifuge",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:itemdust/calcium_dust_dust",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:crafting_elements/crafting_481_element",
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "minHeat": 5000
+  }
+}

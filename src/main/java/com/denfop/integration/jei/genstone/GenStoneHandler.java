@@ -1,18 +1,22 @@
 package com.denfop.integration.jei.genstone;
 
 
+import com.denfop.integration.jei.IJeiVariantRecipe;
+import com.denfop.integration.jei.JeiIngredientHelper;
 import com.denfop.api.Recipes;
 import com.denfop.api.recipe.BaseMachineRecipe;
-import net.minecraft.init.Blocks;
-import net.minecraft.item.ItemStack;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Blocks;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class GenStoneHandler {
+public class GenStoneHandler implements IJeiVariantRecipe {
 
     private static final List<GenStoneHandler> recipes = new ArrayList<>();
-    private final ItemStack input, input1, output;
+
+    private List<List<ItemStack>> inputVariants = new ArrayList<>();
+private final ItemStack input, input1, output;
 
     public GenStoneHandler(ItemStack input, ItemStack input1, ItemStack output) {
         this.input = input;
@@ -20,7 +24,7 @@ public class GenStoneHandler {
         this.output = output;
     }
 
-    public static List<GenStoneHandler> getRecipes() { // Получатель всех рецептов.
+    public static List<GenStoneHandler> getRecipes() {
         if (recipes.isEmpty()) {
             initRecipes();
         }
@@ -51,40 +55,51 @@ public class GenStoneHandler {
     public static void initRecipes() {
 
         for (BaseMachineRecipe container : Recipes.recipes.getRecipeList("genstone")) {
-            addRecipe(
+            JeiIngredientHelper.attachInputVariants(addRecipe(
                     container.input.getInputs().get(0).getInputs().get(0),
                     container.input.getInputs().get(1).getInputs().get(0),
                     container.getOutput().items.get(0)
-            );
-            addRecipe(
+            ), container);
+            JeiIngredientHelper.attachInputVariants(addRecipe(
                     container.input.getInputs().get(0).getInputs().get(0),
                     container.input.getInputs().get(1).getInputs().get(0),
                     new ItemStack(Blocks.GRAVEL, 8)
-            );
-            addRecipe(
+            ), container);
+            JeiIngredientHelper.attachInputVariants(addRecipe(
                     container.input.getInputs().get(0).getInputs().get(0),
                     container.input.getInputs().get(1).getInputs().get(0),
                     new ItemStack(Blocks.SAND, 8)
-            );
+            ), container);
         }
 
     }
 
 
-    public ItemStack getInput() { // Получатель входного предмета рецепта.
+    public ItemStack getInput() {
         return input;
     }
 
-    public ItemStack getInput1() { // Получатель входного предмета рецепта.
+    public ItemStack getInput1() {
         return input1;
     }
 
-    public ItemStack getOutput() { // Получатель выходного предмета рецепта.
+    public ItemStack getOutput() {
         return output.copy();
     }
 
     public boolean matchesInput(ItemStack is) {
-        return is.isItemEqual(input) || is.isItemEqual(input1);
+        return true;
     }
 
+
+
+    @Override
+    public void setInputVariants(final List<List<ItemStack>> inputVariants) {
+        this.inputVariants = inputVariants == null ? new ArrayList<>() : inputVariants;
+    }
+
+    @Override
+    public List<ItemStack> getInputVariants(final int slot, final ItemStack fallback) {
+        return JeiIngredientHelper.getInputVariants(this.inputVariants, slot, fallback);
+    }
 }

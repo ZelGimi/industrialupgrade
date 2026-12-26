@@ -1,0 +1,60 @@
+{
+  "model": {
+    "type": "industrialupgrade:bee_jar",
+    "base": "industrialupgrade:item/jar_bee/bees",
+    "legacy": {
+      "type": "industrialupgrade:item_overrides",
+      "base": {
+        "type": "minecraft:model",
+        "model": "industrialupgrade:item/jar_bee/bees"
+      },
+      "overrides": [
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "industrialupgrade:item/jar_bee/winter_bee"
+          },
+          "predicate": {
+            "mode": 1.0
+          }
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "industrialupgrade:item/jar_bee/forest_bee"
+          },
+          "predicate": {
+            "mode": 2.0
+          }
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "industrialupgrade:item/jar_bee/tropical_bee"
+          },
+          "predicate": {
+            "mode": 3.0
+          }
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "industrialupgrade:item/jar_bee/plains_bee"
+          },
+          "predicate": {
+            "mode": 4.0
+          }
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "industrialupgrade:item/jar_bee/swamp_bee"
+          },
+          "predicate": {
+            "mode": 5.0
+          }
+        }
+      ]
+    }
+  }
+}

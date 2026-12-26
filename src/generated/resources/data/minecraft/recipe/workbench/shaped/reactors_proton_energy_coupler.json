@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:reactors/per_heat_exchange",
+    "B": "industrialupgrade:reactors/per_vent",
+    "C": "industrialupgrade:reactors/proton"
+  },
+  "pattern": [
+    "ABA",
+    "BCB",
+    "ABA"
+  ],
+  "result": {
+    "id": "industrialupgrade:reactors/proton_energy_coupler"
+  }
+}

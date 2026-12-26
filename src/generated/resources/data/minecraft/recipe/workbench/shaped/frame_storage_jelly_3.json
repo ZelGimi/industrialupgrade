@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:gears/molybdenum",
+    "B": "industrialupgrade:imp_bee_frame_template",
+    "C": "#c:plates/tantalum",
+    "D": "#c:casings/silver"
+  },
+  "pattern": [
+    "CDC",
+    "ABA",
+    " D "
+  ],
+  "result": {
+    "id": "industrialupgrade:frame/storage_jelly_3"
+  }
+}

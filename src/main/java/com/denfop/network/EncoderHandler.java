@@ -1,46 +1,41 @@
 package com.denfop.network;
 
-import com.denfop.api.radiationsystem.Radiation;
-import com.denfop.api.recipe.BaseMachineRecipe;
-import com.denfop.api.recipe.RecipeInfo;
-import com.denfop.api.research.main.BaseLevelSystem;
-import com.denfop.api.space.fakebody.FakePlanet;
-import com.denfop.api.tesseract.Channel;
-import com.denfop.api.vein.Vein;
+
+import com.denfop.api.transfer.MachineFluidTank;
+import com.denfop.api.pollution.radiation.Radiation;
+import com.denfop.api.recipe.*;
+import com.denfop.api.vein.common.VeinBase;
+import com.denfop.blockentity.base.DataOre;
 import com.denfop.componets.AbstractComponent;
-import com.denfop.invslot.Inventory;
+import com.denfop.componets.Fluids;
+import com.denfop.inventory.Inventory;
 import com.denfop.network.packet.CustomPacketBuffer;
 import com.denfop.network.packet.EncodedType;
 import com.denfop.network.packet.INetworkObject;
-import com.denfop.recipe.IInputItemStack;
-import com.denfop.tiles.base.DataOre;
-import com.denfop.utils.ModUtils;
 import com.mojang.authlib.GameProfile;
 import io.netty.buffer.ByteBufOutputStream;
-import net.minecraft.block.Block;
-import net.minecraft.enchantment.Enchantment;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemStack;
-import net.minecraft.nbt.CompressedStreamTools;
-import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.potion.Potion;
-import net.minecraft.tileentity.TileEntity;
-import net.minecraft.util.ResourceLocation;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.math.ChunkPos;
-import net.minecraft.util.math.Vec3d;
-import net.minecraft.world.World;
-import net.minecraftforge.fluids.Fluid;
-import net.minecraftforge.fluids.FluidStack;
-import net.minecraftforge.fluids.FluidTank;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponentPatch;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtIo;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.alchemy.Potion;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.material.Fluid;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.fluids.FluidStack;
 
 import java.io.IOException;
 import java.lang.reflect.Array;
-import java.util.Collection;
-import java.util.Collections;
-import java.util.IdentityHashMap;
-import java.util.Map;
-import java.util.UUID;
+import java.util.*;
 
 public class EncoderHandler {
 
@@ -206,15 +201,13 @@ public class EncoderHandler {
                 }
                 break;
             case Block:
-                encode(os, ModUtils.getName((Block) o), false);
+                encode(os, BuiltInRegistries.BLOCK.getKey((Block) o), false);
                 break;
             case BlockPos:
                 BlockPos pos = (BlockPos) o;
-                os.writeBlockPos(pos);
-
-                break;
-            case network_object:
-                os.writeBytes(((INetworkObject) o).writePacket());
+                os.writeInt(pos.getX());
+                os.writeInt(pos.getY());
+                os.writeInt(pos.getZ());
                 break;
             case Boolean:
                 os.writeBoolean((Boolean) o);
@@ -222,16 +215,19 @@ public class EncoderHandler {
             case Byte:
                 os.writeByte((Byte) o);
                 break;
+            case network_object:
+                os.writeBytes(((INetworkObject) o).writePacket(os));
+                break;
             case Character:
                 os.writeChar((Character) o);
                 break;
             case ChunkPos:
                 ChunkPos chunkpos = (ChunkPos) o;
-                os.writeInt(chunkpos.x);
-                os.writeInt(chunkpos.z);
+                os.writeInt(chunkpos.x());
+                os.writeInt(chunkpos.z());
                 break;
             case DataOre:
-                os.writeBytes(((DataOre) o).getCustomPacket());
+                os.writeBytes(((DataOre) o).getCustomPacket(os.registryAccess()));
                 break;
             case Collection:
                 encode(os, ((Collection) o).toArray(), false);
@@ -243,7 +239,7 @@ public class EncoderHandler {
                 os.writeDouble((Double) o);
                 break;
             case Enchantment:
-                encode(os, Enchantment.REGISTRY.getNameForObject((Enchantment) o), false);
+                encode(os, os.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getKey((Enchantment) o), false);
                 break;
             case Enum:
                 os.writeVarInt(((Enum) o).ordinal());
@@ -252,23 +248,57 @@ public class EncoderHandler {
                 os.writeFloat((Float) o);
                 break;
             case Fluid:
-                os.writeString(((Fluid) o).getName());
+                encode(os, BuiltInRegistries.FLUID.getKey((Fluid) o), false);
+                break;
+            case DataComponentPatch:
+                DataComponentPatch componentPatch = (DataComponentPatch) o;
+                DataComponentPatch.STREAM_CODEC.encode(os, componentPatch);
+                break;
+            case BaseRecipe: {
+                BaseMachineRecipe baseMachineRecipe = (BaseMachineRecipe) o;
+                encode(os, baseMachineRecipe.writeNBT(os.registryAccess()), false);
+                break;
+            }
+            case BaseFluidRecipe: {
+                BaseFluidMachineRecipe baseFluidMachineRecipe = (BaseFluidMachineRecipe) o;
+                encode(os, baseFluidMachineRecipe.writeNBT(os.registryAccess()), false);
+                break;
+            }
+            case recipeOutput:
+                RecipeOutput recipeOutput = (RecipeOutput) o;
+                encode(os, recipeOutput.items);
+                encode(os, recipeOutput.metadata != null);
+                if (recipeOutput.metadata != null)
+                    encode(os, recipeOutput.metadata);
+                break;
+            case inputStack:
+                IInput input = (IInput) o;
+                encode(os, input.writeNBT(os.registryAccess()));
+                break;
+            case inputFluidStack:
+                IInputFluid inputFluid = (IInputFluid) o;
+                encode(os, inputFluid.writeNBT(os.registryAccess()));
                 break;
             case FluidStack:
                 FluidStack fs = (FluidStack) o;
-                encode(os, fs.getFluid(), false);
-                os.writeInt(fs.amount);
-                encode(os, fs.tag, true);
+                if (!fs.isEmpty())
+                    encode(os, fs.getFluid(), false);
+                else
+                    encode(os, Fluids.EMPTY, false);
+                os.writeInt(fs.getAmount());
+                os.writeBoolean(!fs.getComponentsPatch().isEmpty());
+                if (!fs.getComponentsPatch().isEmpty())
+                    encode(os, fs.getComponentsPatch(), true);
                 break;
             case FluidTank:
-                FluidTank tank = (FluidTank) o;
+                MachineFluidTank tank = (MachineFluidTank) o;
                 encode(os, tank.getFluid(), true);
                 os.writeInt(tank.getCapacity());
                 break;
             case GameProfile:
                 GameProfile gp = (GameProfile) o;
-                encode(os, gp.getId(), true);
-                os.writeString(gp.getName());
+                encode(os, gp.id(), true);
+                os.writeString(gp.name());
                 break;
             case Integer:
                 os.writeInt((Integer) o);
@@ -284,25 +314,17 @@ public class EncoderHandler {
                 encode(os, contents, false);
                 break;
             case Item:
-                encode(os, ModUtils.getName((Item) o), false);
+                encode(os, BuiltInRegistries.ITEM.getKey((Item) o), false);
                 break;
             case ItemStack:
-                ItemStack stack = (ItemStack) o;
-                if (ModUtils.isEmpty(stack)) {
-                    os.writeByte(0);
-                } else {
-                    os.writeByte(ModUtils.getSize(stack));
-                    encode(os, stack.getItem(), false);
-                    os.writeShort(stack.getItemDamage());
-                    encode(os, stack.getTagCompound(), true);
-                }
+                NetworkItemStackCodec.STACK.encode(os, (ItemStack) o);
                 break;
             case Long:
                 os.writeLong((Long) o);
                 break;
 
             case NBTTagCompound:
-                CompressedStreamTools.write((NBTTagCompound) o, new ByteBufOutputStream(os));
+                NbtIo.write((CompoundTag) o, new ByteBufOutputStream(os));
                 break;
             case Null:
                 if (!withType) {
@@ -312,12 +334,12 @@ public class EncoderHandler {
             case Object:
                 throw new IllegalArgumentException("unhandled class: " + o.getClass());
             case Potion:
-                encode(os, Potion.REGISTRY.getNameForObject((Potion) o), false);
+                encode(os, BuiltInRegistries.POTION.getKey((Potion) o), false);
                 break;
             case ResourceLocation:
-                ResourceLocation loc = (ResourceLocation) o;
-                os.writeString(loc.getResourceDomain());
-                os.writeString(loc.getResourcePath());
+                Identifier loc = (Identifier) o;
+                os.writeString(loc.getNamespace());
+                os.writeString(loc.getPath());
                 break;
             case Short:
                 os.writeShort((Short) o);
@@ -326,57 +348,43 @@ public class EncoderHandler {
                 os.writeString((String) o);
                 break;
             case TileEntity:
-                TileEntity te = (TileEntity) o;
-                encode(os, te.getWorld(), false);
-                encode(os, te.getPos(), false);
+                BlockEntity te = (BlockEntity) o;
+                encode(os, te.getLevel(), false);
+                encode(os, te.getBlockPos(), false);
                 break;
-            case BaseLevelSystem:
-                BaseLevelSystem baseResearch = (BaseLevelSystem) o;
-                os.writeString(baseResearch.getPlayer().getName());
-                encode(os, baseResearch.write(), true);
-                break;
+
+
+
+
+
             case UUID:
                 UUID uuid = (UUID) o;
                 os.writeLong(uuid.getMostSignificantBits());
                 os.writeLong(uuid.getLeastSignificantBits());
                 break;
             case Vec3:
-                Vec3d v = (Vec3d) o;
+                Vec3 v = (Vec3) o;
                 os.writeDouble(v.x);
                 os.writeDouble(v.y);
                 os.writeDouble(v.z);
                 break;
             case World:
-                os.writeInt(((World) o).provider.getDimension());
-                break;
-            case channel:
-                os.writeBytes(((Channel) o).writePacket());
-                break;
-            case Input:
-                IInputItemStack input = (IInputItemStack) o;
-                encode(os, input.getInputs(), true);
-                break;
-            case MachineRecipe:
-                BaseMachineRecipe machineRecipe = (BaseMachineRecipe) o;
-                encode(os, machineRecipe.output.items, true);
-                encode(os, machineRecipe.output.metadata, true);
-                encode(os, machineRecipe.input.getInputs(), true);
+                os.writeResourceKey(((Level) o).dimension());
                 break;
             case Vein:
-                Vein vein = (Vein) o;
-                os.writeBytes(vein.writePacket());
+                VeinBase vein = (VeinBase) o;
+                os.writeBytes(vein.writePacket(os.registryAccess()));
                 break;
             case RecipeInfo:
                 RecipeInfo recipeInfo = (RecipeInfo) o;
-                os.writeBytes(recipeInfo.getPacket());
+                os.writeBytes(recipeInfo.getPacket(os.registryAccess()));
                 break;
             case Radiation:
                 Radiation radiation = (Radiation) o;
-                os.writeBytes(radiation.writePacket());
+                os.writeBytes(radiation.writePacket(os));
                 break;
-            case FAKE_PLANET:
-                encode(os, ((FakePlanet) o).writeNBTTagCompound(new NBTTagCompound()));
-                break;
+
+
 
 
             default:

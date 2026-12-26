@@ -1,0 +1,19 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_285_element",
+    "B": "#c:doubleplate/muntsa",
+    "C": "industrialupgrade:module_schedule",
+    "D": "#c:doubleplate/vitalium",
+    "E": "industrialupgrade:plastic_plate"
+  },
+  "pattern": [
+    "AAA",
+    "BCB",
+    "EDE"
+  ],
+  "result": {
+    "id": "industrialupgrade:modules/output"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:basemachine3/simple_wind_generator",
+    "B": "industrialupgrade:crafting_elements/crafting_3_element",
+    "C": "industrialupgrade:crafting_elements/crafting_20_element",
+    "D": "industrialupgrade:crafting_elements/crafting_138_element"
+  },
+  "pattern": [
+    "D D",
+    "CAB",
+    "D D"
+  ],
+  "result": {
+    "id": "industrialupgrade:basemachine3/adv_wind_generator"
+  }
+}

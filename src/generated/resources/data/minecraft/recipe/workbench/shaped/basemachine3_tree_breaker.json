@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:blockresource/machine",
+    "B": "industrialupgrade:crafting_elements/crafting_276_element",
+    "C": "industrialupgrade:crafting_elements/crafting_686_element",
+    "E": "industrialupgrade:crafting_elements/crafting_674_element"
+  },
+  "pattern": [
+    "   ",
+    "CAE",
+    " B "
+  ],
+  "result": {
+    "id": "industrialupgrade:basemachine3/tree_breaker"
+  }
+}

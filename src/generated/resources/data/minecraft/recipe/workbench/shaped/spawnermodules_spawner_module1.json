@@ -1,0 +1,25 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:doubleplate/alumel",
+    "B": "#c:doubleplate/aluminium",
+    "C": "industrialupgrade:spawnermodules/spawner_module",
+    "D": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "industrialupgrade:level_microchip": 5
+      },
+      "items": "industrialupgrade:circuit/nanocircuit"
+    },
+    "E": "industrialupgrade:nanobox"
+  },
+  "pattern": [
+    "ABA",
+    "DCD",
+    "EEE"
+  ],
+  "result": {
+    "id": "industrialupgrade:spawnermodules/spawner_module1"
+  }
+}

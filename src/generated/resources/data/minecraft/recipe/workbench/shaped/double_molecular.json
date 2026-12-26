@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:module_schedule",
+    "B": "#c:plates/woods",
+    "C": "#c:plates/bloodstone"
+  },
+  "pattern": [
+    " B ",
+    "CAC",
+    " B "
+  ],
+  "result": {
+    "id": "industrialupgrade:double_molecular"
+  }
+}

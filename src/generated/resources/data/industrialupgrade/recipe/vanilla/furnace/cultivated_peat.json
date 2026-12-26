@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 5.0,
+  "ingredient": "industrialupgrade:blockresource/untreated_peat",
+  "result": {
+    "id": "industrialupgrade:cultivated_peat"
+  }
+}

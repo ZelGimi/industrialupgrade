@@ -1,24 +1,25 @@
 package com.denfop.network.packet;
 
 import com.denfop.IUCore;
-import com.denfop.api.guidebook.GuideBookCore;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.entity.player.EntityPlayerMP;
+import com.denfop.events.client.EventAutoQuests;
+import com.denfop.network.DistExecutor;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.player.Player;
+import net.neoforged.api.distmarker.Dist;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.UUID;
+import java.util.*;
 
-public class PacketUpdateInformationAboutQuestsPlayer implements IPacket{
-    public PacketUpdateInformationAboutQuestsPlayer(){
+public class PacketUpdateInformationAboutQuestsPlayer implements IPacket {
+    private CustomPacketBuffer buffer;
+
+    public PacketUpdateInformationAboutQuestsPlayer() {
 
     }
-    public PacketUpdateInformationAboutQuestsPlayer(Map<String, List<String>> map, EntityPlayer player) {
-        final CustomPacketBuffer buffer = new CustomPacketBuffer();
+
+    public PacketUpdateInformationAboutQuestsPlayer(Map<String, List<String>> map, Player player) {
+        final CustomPacketBuffer buffer = new CustomPacketBuffer(player.registryAccess());
         buffer.writeByte(this.getId());
-        buffer.writeUniqueId(player.getUniqueID());
+        buffer.writeUUID(player.getUUID());
         buffer.writeVarInt(map.size());
         for (Map.Entry<String, List<String>> entry : map.entrySet()) {
             buffer.writeString(entry.getKey());
@@ -28,28 +29,42 @@ public class PacketUpdateInformationAboutQuestsPlayer implements IPacket{
                 buffer.writeString(str);
             }
         }
-        IUCore.network.getServer().sendPacket(buffer, (EntityPlayerMP) player);
+        this.buffer = buffer;
+        IUCore.network.getServer().sendPacket(this, buffer, (ServerPlayer) player);
     }
+
+    @Override
+    public CustomPacketBuffer getPacketBuffer() {
+        return buffer;
+    }
+
+    @Override
+    public void setPacketBuffer(CustomPacketBuffer customPacketBuffer) {
+        buffer = customPacketBuffer;
+    }
+
     @Override
     public byte getId() {
         return 70;
     }
 
     @Override
-    public void readPacket(final CustomPacketBuffer customPacketBuffer, final EntityPlayer entityPlayer) {
-        final UUID uuid = customPacketBuffer.readUniqueId();
-        int mapSize = customPacketBuffer.readVarInt();
+    public void readPacket(final CustomPacketBuffer customPacketBuffer, final Player entityPlayer) {
+        final UUID uuid = customPacketBuffer.readUUID();
+        int mapSize = customPacketBuffer.readElementCount(256);
         Map<String, List<String>> map = new HashMap<>();
         for (int i = 0; i < mapSize; i++) {
-            String key = customPacketBuffer.readString();
-            int listSize = customPacketBuffer.readVarInt();
+            String key = customPacketBuffer.readUtf(256);
+            int listSize = customPacketBuffer.readElementCount(4096);
             List<String> list = new ArrayList<>();
             for (int j = 0; j < listSize; j++) {
-                list.add(customPacketBuffer.readString());
+                list.add(customPacketBuffer.readUtf(256));
             }
             map.put(key, list);
         }
-        GuideBookCore.instance.setData(uuid,map);
+        if (entityPlayer.getUUID().equals(uuid)) {
+            DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> EventAutoQuests.accept(uuid, map));
+        }
     }
 
     @Override

@@ -1,0 +1,24 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "industrialupgrade:level_microchip": 1
+      },
+      "items": "industrialupgrade:crafting_elements/crafting_272_element"
+    },
+    "B": "minecraft:stone_pressure_plate",
+    "C": "industrialupgrade:crafting_elements/crafting_271_element",
+    "D": "industrialupgrade:wiring_storage/batbox_iu"
+  },
+  "pattern": [
+    "ABA",
+    "CDC",
+    "   "
+  ],
+  "result": {
+    "id": "industrialupgrade:wiring_chargepad/batbox_iu_chargepad"
+  }
+}

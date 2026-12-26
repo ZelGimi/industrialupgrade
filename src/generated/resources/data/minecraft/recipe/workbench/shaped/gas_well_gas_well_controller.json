@@ -1,0 +1,24 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:gas_well/gas_well_casing",
+    "B": "industrialupgrade:crafting_elements/crafting_42_element",
+    "C": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "industrialupgrade:level_microchip": 4
+      },
+      "items": "industrialupgrade:crafting_elements/crafting_273_element"
+    },
+    "D": "#c:rods/zinc"
+  },
+  "pattern": [
+    "DBD",
+    " A ",
+    " C "
+  ],
+  "result": {
+    "id": "industrialupgrade:gas_well/gas_well_controller"
+  }
+}

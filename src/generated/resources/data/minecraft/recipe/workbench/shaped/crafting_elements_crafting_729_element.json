@@ -1,0 +1,16 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:plates/aluminium",
+    "B": "#c:rods/aluminium"
+  },
+  "pattern": [
+    "A A",
+    "AB ",
+    " AA"
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_729_element"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "industrialupgrade:shapeless_recipe",
+  "category": "misc",
+  "ingredients": [
+    "industrialupgrade:itemspace/mimas_boulder",
+    "industrialupgrade:itemspace/mimas_boulder",
+    "industrialupgrade:itemspace/mimas_boulder",
+    "industrialupgrade:itemspace/mimas_boulder"
+  ],
+  "result": {
+    "id": "industrialupgrade:spacecobblestone1/mimas_cobblestone"
+  }
+}

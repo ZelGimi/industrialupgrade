@@ -1,0 +1,23 @@
+{
+  "type": "industrialupgrade:nethercollector",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "minecraft:cobblestone",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "minecraft:netherrack",
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "need": 0.75
+  }
+}

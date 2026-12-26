@@ -1,0 +1,44 @@
+{
+  "type": "industrialupgrade:fluid_integrator",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "minecraft:sand",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "fluid",
+      "amount": 500,
+      "id": "industrialupgrade:iufluidconstruction_foam",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "minecraft:sand",
+      "toFluidRecipe": true
+    },
+    {
+      "type": "fluid",
+      "amount": 500,
+      "id": "industrialupgrade:iufluidconstruction_foam",
+      "toFluidRecipe": true
+    }
+  ],
+  "isFluidRecipe": true,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:blockresource/reinforced_stone",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "fluid",
+      "amount": 100,
+      "id": "industrialupgrade:iufluidhot_water",
+      "toFluidRecipe": true
+    }
+  ]
+}

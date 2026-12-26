@@ -1,0 +1,24 @@
+{
+  "type": "industrialupgrade:colony_resource_add",
+  "body": "titania",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:blockspace4/titania_polonium_ore",
+      "level": 15
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:blockspace4/titania_yttrium",
+      "level": 20
+    },
+    {
+      "type": "fluid",
+      "amount": 1,
+      "id": "industrialupgrade:iufluidchlorum",
+      "level": 25
+    }
+  ]
+}

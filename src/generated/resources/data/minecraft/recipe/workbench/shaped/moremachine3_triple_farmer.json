@@ -1,0 +1,20 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_139_element",
+    "B": "industrialupgrade:moremachine3/double_farmer",
+    "C": "industrialupgrade:crafting_elements/crafting_96_element",
+    "D": "industrialupgrade:crafting_elements/crafting_49_element",
+    "E": "industrialupgrade:crafting_elements/crafting_95_element",
+    "G": "industrialupgrade:crafting_elements/crafting_94_element"
+  },
+  "pattern": [
+    "AGA",
+    "DBE",
+    "ACA"
+  ],
+  "result": {
+    "id": "industrialupgrade:moremachine3/triple_farmer"
+  }
+}

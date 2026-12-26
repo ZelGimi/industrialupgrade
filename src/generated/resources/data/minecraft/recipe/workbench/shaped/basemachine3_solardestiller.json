@@ -1,0 +1,16 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:blockresource/machine",
+    "B": "industrialupgrade:crafting_elements/crafting_196_element"
+  },
+  "pattern": [
+    " B ",
+    " A ",
+    "   "
+  ],
+  "result": {
+    "id": "industrialupgrade:basemachine3/solardestiller"
+  }
+}

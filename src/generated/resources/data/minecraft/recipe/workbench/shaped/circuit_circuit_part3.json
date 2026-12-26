@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:circuit/circuit_part1",
+    "C": "industrialupgrade:wiring/copper1",
+    "D": "#c:plates/silver"
+  },
+  "pattern": [
+    "CCC",
+    "A A",
+    "DDD"
+  ],
+  "result": {
+    "id": "industrialupgrade:circuit/circuit_part3"
+  }
+}

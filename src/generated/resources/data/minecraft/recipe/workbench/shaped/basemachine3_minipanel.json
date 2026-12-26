@@ -1,0 +1,16 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:basemachine3/generator_iu",
+    "B": "industrialupgrade:module_schedule"
+  },
+  "pattern": [
+    "   ",
+    " A ",
+    " B "
+  ],
+  "result": {
+    "id": "industrialupgrade:basemachine3/minipanel"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "type": "industrialupgrade:cutting",
+  "inputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "c:ingots/nickel",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 2,
+      "id": "industrialupgrade:stick/nickel",
+      "toFluidRecipe": false
+    }
+  ]
+}

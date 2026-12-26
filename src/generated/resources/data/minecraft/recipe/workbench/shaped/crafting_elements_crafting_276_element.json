@@ -1,0 +1,24 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:casing/tin",
+    "B": "industrialupgrade:crafting_elements/crafting_294_element",
+    "C": "industrialupgrade:crafting_elements/crafting_60_element",
+    "D": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "industrialupgrade:level_microchip": 2
+      },
+      "items": "industrialupgrade:crafting_elements/crafting_272_element"
+    }
+  },
+  "pattern": [
+    " A ",
+    "BCB",
+    " D "
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_276_element"
+  }
+}

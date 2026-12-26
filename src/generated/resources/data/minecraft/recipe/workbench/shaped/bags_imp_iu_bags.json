@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:bags/adv_iu_bags",
+    "B": "industrialupgrade:compresscarbon",
+    "C": "industrialupgrade:battery/re_battery"
+  },
+  "pattern": [
+    "BCB",
+    "BAB",
+    "B B"
+  ],
+  "result": {
+    "id": "industrialupgrade:bags/imp_iu_bags"
+  }
+}

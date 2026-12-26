@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "blocks",
+  "cookingtime": 200,
+  "experience": 1.0,
+  "ingredient": "industrialupgrade:blockspace/callisto_redstone_ore",
+  "result": {
+    "id": "minecraft:redstone"
+  }
+}

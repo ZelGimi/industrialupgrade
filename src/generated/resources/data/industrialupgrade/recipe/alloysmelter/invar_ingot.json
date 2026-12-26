@@ -1,0 +1,29 @@
+{
+  "type": "industrialupgrade:alloysmelter",
+  "inputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "c:ingots/nickel",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 2,
+      "id": "minecraft:iron_ingot",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 3,
+      "id": "industrialupgrade:itemingots/invar_ingot",
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "temperature": 5000
+  }
+}

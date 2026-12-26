@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:gems/quartz",
+    "B": "#c:plates/gold",
+    "C": "#c:ingots/iron"
+  },
+  "pattern": [
+    " A ",
+    " C ",
+    " B "
+  ],
+  "result": {
+    "id": "industrialupgrade:solderingiron"
+  }
+}

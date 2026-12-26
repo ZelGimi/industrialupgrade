@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "B": "industrialupgrade:rotor/neutron",
+    "C": "industrialupgrade:quantumitems3",
+    "D": "industrialupgrade:excitednucleus/procore"
+  },
+  "pattern": [
+    "DCD",
+    "CBC",
+    " C "
+  ],
+  "result": {
+    "id": "industrialupgrade:corewind/core_wind11"
+  }
+}

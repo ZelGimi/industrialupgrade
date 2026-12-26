@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_32_element",
+    "B": "industrialupgrade:primal_laser_polisher/primal_laser_polisher",
+    "C": "industrialupgrade:blockresource/steam_machine",
+    "D": "industrialupgrade:crafting_elements/crafting_123_element"
+  },
+  "pattern": [
+    "D A",
+    " B ",
+    " C "
+  ],
+  "result": {
+    "id": "industrialupgrade:basemachine3/steam_sharpener"
+  }
+}

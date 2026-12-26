@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:itemplates/arsenic",
+    "B": "#c:ingots/invar",
+    "C": "#c:rods/silver"
+  },
+  "pattern": [
+    " A ",
+    "CCC",
+    " B "
+  ],
+  "result": {
+    "count": 2,
+    "id": "industrialupgrade:crafting_elements/crafting_568_element"
+  }
+}

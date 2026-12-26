@@ -1,6 +1,7 @@
 package com.denfop.api.space;
 
-import net.minecraft.util.ResourceLocation;
+
+import net.minecraft.resources.Identifier;
 
 import java.util.List;
 
@@ -10,7 +11,7 @@ public interface IBody {
 
     ISystem getSystem();
 
-    ResourceLocation getLocation();
+    Identifier getLocation();
 
     double getDistance();
 
@@ -29,5 +30,4 @@ public interface IBody {
     int getTemperature();
 
     List<IBaseResource> getResources();
-
 }

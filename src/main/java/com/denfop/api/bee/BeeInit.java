@@ -1,7 +1,7 @@
 package com.denfop.api.bee;
 
-import com.denfop.api.agriculture.CropInit;
-import net.minecraft.util.math.AxisAlignedBB;
+import com.denfop.api.crop.CropInit;
+import net.minecraft.world.phys.AABB;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -14,6 +14,14 @@ public class BeeInit {
     public static BeeBase SWAMP_BEE;
     public static BeeBase WINTER_BEE;
 
+    static void bindBuiltins(java.util.Map<Integer, Bee> bees) {
+        WINTER_BEE = (BeeBase) bees.get(1);
+        FOREST_BEE = (BeeBase) bees.get(2);
+        TROPICAL_BEE = (BeeBase) bees.get(3);
+        PLAINS_BEE = (BeeBase) bees.get(4);
+        SWAMP_BEE = (BeeBase) bees.get(5);
+    }
+
     public static void init() {
         BeeNetwork.init();
         WINTER_BEE = new BeeBase(
@@ -21,8 +29,8 @@ public class BeeInit {
                 1,
                 100,
                 500,
-                7500,
-                new AxisAlignedBB(-8, -3, -8, 8, 3, 8),
+                (int) (7500 * 1.25),
+                new AABB(-8, -3, -8, 8, 3, 8),
                 2,
                 5,
                 false,
@@ -36,8 +44,8 @@ public class BeeInit {
                 5,
                 110,
                 395,
-                6250,
-                new AxisAlignedBB(-7, -3, -7, 7, 3, 7),
+                (int) (6250 * 1.25),
+                new AABB(-7, -3, -7, 7, 3, 7),
                 2,
                 8,
                 false,
@@ -50,8 +58,8 @@ public class BeeInit {
                 2,
                 120,
                 450,
-                6875,
-                new AxisAlignedBB(-8, -4, -8, 8, 4, 8),
+                (int) (6875 * 1.25),
+                new AABB(-8, -4, -8, 8, 4, 8),
                 3,
                 10,
                 true,
@@ -65,8 +73,8 @@ public class BeeInit {
                 3,
                 80,
                 290,
-                6875,
-                new AxisAlignedBB(-7, -4, -7, 7, 4, 7),
+                (int) (6875 * 1.25),
+                new AABB(-7, -4, -7, 7, 4, 7),
                 2,
                 15,
                 true,
@@ -80,8 +88,8 @@ public class BeeInit {
                 4,
                 100,
                 450,
-                8750,
-                new AxisAlignedBB(-8, -3, -8, 8, 3, 8),
+                (int) (8750 * 1.25),
+                new AABB(-8, -3, -8, 8, 3, 8),
                 3,
                 20,
                 true,

@@ -1,0 +1,16 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:nuclearresource/neptunium_dust",
+    "B": "industrialupgrade:itemdust/stone_dust"
+  },
+  "pattern": [
+    " B ",
+    "BAB",
+    " B "
+  ],
+  "result": {
+    "id": "industrialupgrade:nuclearresource/unprocessed_radioactive_neptunium"
+  }
+}

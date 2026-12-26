@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_320_element",
+    "B": "industrialupgrade:wiring/glass_1",
+    "C": "#c:plates/zeliber",
+    "D": "industrialupgrade:medium_current_converter_to_low"
+  },
+  "pattern": [
+    "AAA",
+    "BDB",
+    "C C"
+  ],
+  "result": {
+    "id": "industrialupgrade:high_current_converter_to_low"
+  }
+}

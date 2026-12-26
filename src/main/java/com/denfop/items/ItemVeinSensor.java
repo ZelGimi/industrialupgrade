@@ -1,447 +1,551 @@
 package com.denfop.items;
 
-import com.denfop.Constants;
 import com.denfop.IUCore;
 import com.denfop.IUItem;
-import com.denfop.Localization;
-import com.denfop.api.IModelRegister;
-import com.denfop.api.inv.IAdvInventory;
-import com.denfop.blocks.BlockApatite;
-import com.denfop.blocks.BlockClassicOre;
-import com.denfop.blocks.BlockHeavyOre;
-import com.denfop.blocks.BlockMineral;
-import com.denfop.blocks.BlockOre;
-import com.denfop.blocks.BlockOres2;
-import com.denfop.blocks.BlockOres3;
-import com.denfop.blocks.BlockPreciousOre;
-import com.denfop.blocks.BlocksRadiationOre;
-import com.denfop.blocks.ISubEnum;
-import com.denfop.items.resource.ItemSubTypes;
+import com.denfop.api.container.CustomWorldContainer;
+import com.denfop.blocks.*;
+import com.denfop.datacomponent.DataComponentsInit;
+import com.denfop.datacomponent.VeinInfo;
 import com.denfop.network.packet.CustomPacketBuffer;
 import com.denfop.network.packet.IUpdatableItemStackEvent;
-import com.denfop.register.Register;
+import com.denfop.utils.KeyboardClient;
+import com.denfop.utils.Localization;
 import com.denfop.utils.ModUtils;
 import com.denfop.utils.Vector2;
-import net.minecraft.block.Block;
-import net.minecraft.block.state.IBlockState;
-import net.minecraft.client.renderer.block.model.ModelBakery;
-import net.minecraft.client.renderer.block.model.ModelResourceLocation;
-import net.minecraft.client.util.ITooltipFlag;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.init.Blocks;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemStack;
-import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.util.ActionResult;
-import net.minecraft.util.EnumActionResult;
-import net.minecraft.util.EnumHand;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.math.ChunkPos;
-import net.minecraft.world.World;
-import net.minecraft.world.chunk.Chunk;
-import net.minecraftforge.client.model.ModelLoader;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import com.denfop.world.WorldBaseGen;
+import com.denfop.world.vein.VeinType;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.TagKey;
+import net.minecraft.util.Tuple;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.ChunkAccess;
+import net.minecraft.world.level.chunk.LevelChunk;
+import net.minecraft.world.level.levelgen.Heightmap;
 import org.jetbrains.annotations.Nullable;
 
 import javax.annotation.Nonnull;
-import java.util.Arrays;
-import java.util.HashMap;
+import java.awt.*;
 import java.util.List;
-import java.util.Locale;
-import java.util.Map;
-import java.util.stream.Collectors;
+import java.util.*;
 
-public class ItemVeinSensor extends ItemSubTypes<ItemVeinSensor.Types> implements IModelRegister, IUpdatableItemStackEvent,
-        IItemStackInventory {
+import static com.denfop.utils.ModUtils.inChanceOre;
+import static com.denfop.world.vein.AlgorithmVein.shellClusterChuncks;
+import static com.denfop.world.vein.VeinType.veinTypeMap;
 
-    protected static final String NAME = "sensor";
+public class ItemVeinSensor<T extends Enum<T> & ISubEnum> extends ItemMain<T> implements IUpdatableItemStackEvent,
+        IItemStackInventory, IProperties {
+    public static final Map<String, Integer> ORE_INDEX_MAP = new HashMap<>();
 
-    public ItemVeinSensor() {
-        super(Types.class);
-        this.setCreativeTab(IUCore.ItemTab);
-        Register.registerItem((Item) this, IUCore.getIdentifier(NAME)).setUnlocalizedName(NAME);
-        IUCore.proxy.addIModelRegister(this);
+
+    public static final int PACKED_ORE_VOXEL_KEY = Integer.MIN_VALUE;
+
+
+    public static boolean isPackedOreVoxelKey(Vector2 key) {
+        return key != null && key.getX() == PACKED_ORE_VOXEL_KEY;
     }
 
-    @SideOnly(Side.CLIENT)
-    public static ModelResourceLocation getModelLocation1(String name, String extraName) {
-        final String loc;
-        if (!extraName.isEmpty()) {
-            loc = Constants.MOD_ID +
-                    ':' +
-                    "sensor" + "/" + name + "_" + extraName;
 
-        } else {
-            loc = Constants.MOD_ID +
-                    ':' +
-                    "sensor" + "/" + name;
+    public static int unpackOreVoxelLocalX(Vector2 key) {
+        return (key.getZ() >>> 4) & 15;
+    }
 
+
+    public static int unpackOreVoxelLocalZ(Vector2 key) {
+        return key.getZ() & 15;
+    }
+
+
+    public static int unpackOreVoxelY(Vector2 key) {
+        return (short) (key.getZ() >> 8);
+    }
+
+    private static Vector2 packOreVoxelKey(int localX, int worldY, int localZ) {
+        if (worldY < Short.MIN_VALUE || worldY > Short.MAX_VALUE) {
+            throw new IllegalArgumentException("World Y is outside the packed sensor range: " + worldY);
         }
-        return new ModelResourceLocation(loc, null);
+        int packed = ((worldY & 0xFFFF) << 8) | ((localX & 15) << 4) | (localZ & 15);
+        return new Vector2(PACKED_ORE_VOXEL_KEY, packed);
     }
 
-    public static int getOreColor(IBlockState state) {
-        Block block = state.getBlock();
-        if (block == Blocks.IRON_ORE) {
-            return ModUtils.convertRGBcolorToInt(156, 156, 156);
-        } else if (block == Blocks.GOLD_ORE) {
-            return 0xFFFFD700;
-        } else if (block == Blocks.DIAMOND_ORE) {
-            return 0xFF00FFFF;
-        } else if (block == Blocks.LAPIS_ORE) {
-            return ModUtils.convertRGBcolorToInt(30, 50, 173);
-        } else if (block == Blocks.REDSTONE_ORE || block == Blocks.LIT_REDSTONE_ORE) {
-            return ModUtils.convertRGBcolorToInt(173, 30, 30);
-        } else if (block == Blocks.COAL_ORE) {
-            return ModUtils.convertRGBcolorToInt(4, 4, 4);
-        } else if (block == Blocks.EMERALD_ORE) {
-            return ModUtils.convertRGBcolorToInt(0, 232, 0);
-        } else if (block == Blocks.QUARTZ_ORE) {
-            return ModUtils.convertRGBcolorToInt(223, 223, 223);
-        } else if (block == IUItem.toriyore) {
-            return ModUtils.convertRGBcolorToInt(134, 134, 139);
-        } else if (block instanceof BlockClassicOre) {
-            final int meta = block.getMetaFromState(state);
-            switch (meta) {
-                case 0:
-                    return ModUtils.convertRGBcolorToInt(255, 144, 0);
-                case 1:
-                    return ModUtils.convertRGBcolorToInt(223, 223, 223);
-                case 2:
-                    return ModUtils.convertRGBcolorToInt(168, 176, 150);
-                case 3:
-                    return ModUtils.convertRGBcolorToInt(89, 158, 73);
-            }
-            return ModUtils.convertRGBcolorToInt(4, 4, 4);
-        } else if (block instanceof BlocksRadiationOre) {
-            final int meta = block.getMetaFromState(state);
-            switch (meta) {
-                case 0:
-                    return ModUtils.convertRGBcolorToInt(120, 152, 183);
-                case 1:
-                    return ModUtils.convertRGBcolorToInt(97, 109, 88);
-                case 2:
-                    return ModUtils.convertRGBcolorToInt(150, 166, 148);
-            }
-            return ModUtils.convertRGBcolorToInt(4, 4, 4);
-        } else if (block instanceof BlockPreciousOre) {
-            final int meta = block.getMetaFromState(state);
-            switch (meta) {
-                case 0:
-                    return ModUtils.convertRGBcolorToInt(251, 140, 119);
-                case 1:
-                    return ModUtils.convertRGBcolorToInt(38, 60, 143);
-                case 2:
-                    return ModUtils.convertRGBcolorToInt(204, 180, 47);
-                case 3:
-                    return ModUtils.convertRGBcolorToInt(200, 205, 207);
-            }
-            return ModUtils.convertRGBcolorToInt(4, 4, 4);
-        } else if (block instanceof BlockOre) {
-            final int meta = block.getMetaFromState(state);
-            switch (meta) {
-                case 0:
-                    return ModUtils.convertRGBcolorToInt(119, 210, 202);
-                case 1:
-                    return ModUtils.convertRGBcolorToInt(108, 74, 108);
-                case 2:
-                    return ModUtils.convertRGBcolorToInt(142, 240, 216);
-                case 3:
-                    return ModUtils.convertRGBcolorToInt(199, 199, 199);
-                case 4:
-                    return ModUtils.convertRGBcolorToInt(0, 166, 226);
-                case 5:
-                    return ModUtils.convertRGBcolorToInt(170, 145, 160);
-                case 6:
-                    return ModUtils.convertRGBcolorToInt(145, 143, 88);
-                case 7:
-                    return ModUtils.convertRGBcolorToInt(104, 152, 237);
-                case 8:
-                    return ModUtils.convertRGBcolorToInt(71, 71, 71);
-                case 9:
-                    return ModUtils.convertRGBcolorToInt(83, 174, 85);
-                case 10:
-                    return ModUtils.convertRGBcolorToInt(184, 87, 145);
-                case 11:
-                    return ModUtils.convertRGBcolorToInt(211, 211, 211);
-                case 12:
-                    return ModUtils.convertRGBcolorToInt(186, 186, 186);
-                case 13:
-                    return ModUtils.convertRGBcolorToInt(235, 193, 207);
-                case 14:
-                    return ModUtils.convertRGBcolorToInt(234, 234, 234);
-                case 15:
-                    return ModUtils.convertRGBcolorToInt(138, 85, 34);
-            }
-            return ModUtils.convertRGBcolorToInt(4, 4, 4);
-        } else if (block instanceof BlockApatite) {
-            final int meta = block.getMetaFromState(state);
-            switch (meta) {
-                case 0:
-                    return ModUtils.convertRGBcolorToInt(48, 86, 16);
-                case 1:
-                    return ModUtils.convertRGBcolorToInt(134, 95, 11);
-                case 2:
-                    return ModUtils.convertRGBcolorToInt(202, 202, 202);
-                case 3:
-                    return ModUtils.convertRGBcolorToInt(202, 202, 202);
-                case 4:
-                    return ModUtils.convertRGBcolorToInt(202, 202, 202);
-            }
-            return ModUtils.convertRGBcolorToInt(4, 4, 4);
-        } else if (block instanceof BlockHeavyOre) {
-            final int meta = block.getMetaFromState(state);
-            switch (meta) {
-                case 0:
-                    return ModUtils.convertRGBcolorToInt(137, 131, 149);
-                case 1:
-                    return ModUtils.convertRGBcolorToInt(249, 175, 44);
-                case 2:
-                    return ModUtils.convertRGBcolorToInt(150, 215, 206);
-                case 3:
-                    return ModUtils.convertRGBcolorToInt(211, 202, 110);
-                case 4:
-                    return ModUtils.convertRGBcolorToInt(212, 175, 55);
-                case 5:
-                    return ModUtils.convertRGBcolorToInt(250, 246, 241);
-                case 6:
-                    return ModUtils.convertRGBcolorToInt(70, 145, 15);
-                case 7:
-                    return ModUtils.convertRGBcolorToInt(230, 107, 0);
-                case 8:
-                    return ModUtils.convertRGBcolorToInt(139, 0, 0);
-                case 9:
-                    return ModUtils.convertRGBcolorToInt(55, 135, 135);
-                case 10:
-                    return ModUtils.convertRGBcolorToInt(170, 123, 44);
-                case 11:
-                    return ModUtils.convertRGBcolorToInt(109, 206, 167);
-                case 12:
-                    return ModUtils.convertRGBcolorToInt(110, 110, 110);
-                case 13:
-                    return ModUtils.convertRGBcolorToInt(198, 147, 64);
-                case 14:
-                    return ModUtils.convertRGBcolorToInt(100, 76, 136);
-                case 15:
-                    return ModUtils.convertRGBcolorToInt(135, 84, 64);
-            }
-            return ModUtils.convertRGBcolorToInt(4, 4, 4);
-        } else if (block instanceof BlockMineral) {
-            final int meta = block.getMetaFromState(state);
-            switch (meta) {
-                case 0:
-                    return ModUtils.convertRGBcolorToInt(12, 166, 166);
-                case 1:
-                    return ModUtils.convertRGBcolorToInt(55, 117, 104);
-                case 2:
-                    return ModUtils.convertRGBcolorToInt(113, 97, 81);
-                case 3:
-                    return ModUtils.convertRGBcolorToInt(99, 51, 4);
-                case 4:
-                    return ModUtils.convertRGBcolorToInt(117, 88, 86);
-                case 5:
-                    return ModUtils.convertRGBcolorToInt(118, 28, 17);
-                case 6:
-                    return ModUtils.convertRGBcolorToInt(123, 76, 10);
-                case 7:
-                    return ModUtils.convertRGBcolorToInt(126, 101, 36);
-                case 8:
-                    return ModUtils.convertRGBcolorToInt(30, 126, 56);
-                case 9:
-                    return ModUtils.convertRGBcolorToInt(112, 129, 30);
-                case 10:
-                    return ModUtils.convertRGBcolorToInt(43, 43, 43);
-                case 11:
-                    return ModUtils.convertRGBcolorToInt(39, 64, 63);
-                case 12:
-                    return ModUtils.convertRGBcolorToInt(110, 25, 24);
-            }
-            return ModUtils.convertRGBcolorToInt(4, 4, 4);
-        } else if (block instanceof BlockOres3) {
-            final int meta = block.getMetaFromState(state);
-            switch (meta) {
-                case 0:
-                    return ModUtils.convertRGBcolorToInt(191, 212, 65);
-                case 1:
-                    return ModUtils.convertRGBcolorToInt(253, 242, 80);
-                case 2:
-                    return ModUtils.convertRGBcolorToInt(37, 145, 133);
-                case 3:
-                    return ModUtils.convertRGBcolorToInt(255, 180, 0);
-                case 4:
-                    return ModUtils.convertRGBcolorToInt(252, 187, 89);
-                case 5:
-                    return ModUtils.convertRGBcolorToInt(212, 231, 255);
-                case 6:
-                    return ModUtils.convertRGBcolorToInt(222, 101, 98);
-                case 7:
-                    return ModUtils.convertRGBcolorToInt(118, 84, 192);
-                case 8:
-                    return ModUtils.convertRGBcolorToInt(125, 122, 160);
-                case 9:
-                    return ModUtils.convertRGBcolorToInt(61, 148, 224);
-                case 10:
-                    return ModUtils.convertRGBcolorToInt(230, 105, 17);
-                case 11:
-                    return ModUtils.convertRGBcolorToInt(84, 194, 246);
-                case 12:
-                    return ModUtils.convertRGBcolorToInt(168, 90, 41);
-                case 13:
-                    return ModUtils.convertRGBcolorToInt(121, 229, 71);
-                case 14:
-                    return ModUtils.convertRGBcolorToInt(255, 225, 136);
-                case 15:
-                    return ModUtils.convertRGBcolorToInt(217, 225, 94);
-            }
-            return ModUtils.convertRGBcolorToInt(4, 4, 4);
-        } else if (block instanceof BlockOres2) {
-            final int meta = block.getMetaFromState(state);
-            switch (meta) {
-                case 0:
-                    return ModUtils.convertRGBcolorToInt(190, 207, 214);
-                case 1:
-                    return ModUtils.convertRGBcolorToInt(194, 194, 194);
-                case 2:
-                    return ModUtils.convertRGBcolorToInt(62, 69, 71);
-                case 3:
-                    return ModUtils.convertRGBcolorToInt(165, 236, 244);
-                case 4:
-                    return ModUtils.convertRGBcolorToInt(141, 174, 83);
-                case 5:
-                    return ModUtils.convertRGBcolorToInt(177, 100, 197);
-                case 6:
-                    return ModUtils.convertRGBcolorToInt(43, 43, 43);
-                case 7:
-                    return ModUtils.convertRGBcolorToInt(212, 212, 212);
-            }
-            return ModUtils.convertRGBcolorToInt(4, 4, 4);
+    private static Integer resourceIdFor(BlockState state) {
+        if (state == null) return null;
+
+
+        for (Map.Entry<Integer, BlockState> entry : WorldBaseGen.blockStateMap.entrySet()) {
+            if (state.equals(entry.getValue())) return entry.getKey();
         }
 
-        return 0xFFFFFFFF;
-    }
+        Integer id = WorldBaseGen.idToblockStateMap.get(state.getBlock());
+        if (id != null) return id;
 
-    public IAdvInventory getInventory(EntityPlayer player, ItemStack stack) {
-        Map<Integer, Map<Vector2, DataOres>> map = new HashMap<>();
-        ChunkPos pos = new ChunkPos(new BlockPos(player.posX, player.posY, player.posZ));
-        ChunkPos pos2 = new ChunkPos(pos.x - 4, pos.z - 4);
-        int i = 0;
-        for (int x = -4; x < 5; x++) {
-            for (int z = -4; z < 5; z++) {
-                ChunkPos chunkPos = new ChunkPos(pos.x + x, pos.z + z);
-                Chunk chunk = player.getEntityWorld().getChunkFromChunkCoords(chunkPos.x, chunkPos.z);
-                Map<Vector2, DataOres> map1 = getDataChunk(chunk);
-                map.put(i, map1);
-                i++;
-            }
+
+        for (Map.Entry<Integer, BlockState> entry : WorldBaseGen.blockStateMap.entrySet()) {
+            BlockState registered = entry.getValue();
+            if (registered != null && registered.getBlock() == state.getBlock()) return entry.getKey();
         }
-        return new ItemStackVeinSensor(player, stack, map, new Vector2(pos2.x * 16, pos2.z * 16));
+        return null;
+    }
+    public static Map<BlockState, Integer> dataColors = new HashMap<>();
+
+    static {
+        ORE_INDEX_MAP.put("magnetite", 0);
+        ORE_INDEX_MAP.put("calaverite", 1);
+        ORE_INDEX_MAP.put("galena", 2);
+        ORE_INDEX_MAP.put("nickelite", 3);
+        ORE_INDEX_MAP.put("pyrite", 4);
+        ORE_INDEX_MAP.put("quartzite", 5);
+        ORE_INDEX_MAP.put("uranite", 6);
+        ORE_INDEX_MAP.put("azurite", 7);
+        ORE_INDEX_MAP.put("rhodonite", 8);
+        ORE_INDEX_MAP.put("alfildit", 9);
+        ORE_INDEX_MAP.put("euxenite", 10);
+        ORE_INDEX_MAP.put("smithsonite", 11);
+        ORE_INDEX_MAP.put("ilmenite", 12);
+        ORE_INDEX_MAP.put("todorokite", 13);
+        ORE_INDEX_MAP.put("ferroaugite", 14);
+        ORE_INDEX_MAP.put("sheelite", 15);
+        ORE_INDEX_MAP.put("oil", 16);
+        ORE_INDEX_MAP.put("arsenopyrite", 17);
+        ORE_INDEX_MAP.put("braggite", 18);
+        ORE_INDEX_MAP.put("wolframite", 19);
+        ORE_INDEX_MAP.put("germanite", 20);
+        ORE_INDEX_MAP.put("coltan", 21);
+        ORE_INDEX_MAP.put("crocoite", 22);
+        ORE_INDEX_MAP.put("xenotime", 23);
+        ORE_INDEX_MAP.put("iridosmine", 24);
+        ORE_INDEX_MAP.put("theoprastite", 25);
+        ORE_INDEX_MAP.put("tetrahedrite", 26);
+        ORE_INDEX_MAP.put("fergusonite", 27);
+        ORE_INDEX_MAP.put("celestine", 28);
+        ORE_INDEX_MAP.put("zircon", 29);
+        ORE_INDEX_MAP.put("crystal", 30);
+        ORE_INDEX_MAP.put("gas", 31);
     }
 
-    @Override
-    public void registerModels() {
-        registerModels("sensor");
+    public ItemVeinSensor(T element) {
+        super(new Item.Properties().stacksTo(1), element);
+        IUCore.proxy.addProperties(this);
     }
 
-    public String getUnlocalizedName() {
-        return "iu." + super.getUnlocalizedName().substring(3);
-    }
 
-    @Override
-    @SideOnly(Side.CLIENT)
-    public void addInformation(
-            final ItemStack stack,
-            @Nullable final World worldIn,
-            final List<String> tooltip,
-            final ITooltipFlag flagIn
-    ) {
-        super.addInformation(stack, worldIn, tooltip, flagIn);
-        final NBTTagCompound nbt = ModUtils.nbt(stack);
-        tooltip.add(Localization.translate("iu.sensor.info"));
+    public static Map<Vector2, DataOres> getDataChunk(ChunkAccess chunk) {
+        Map<Vector2, DataOres> map = new HashMap<>(512);
+        BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
+        int minBuildHeight = chunk.getMinY();
+        int chunkMinX = chunk.getPos().x() << 4;
+        int chunkMinZ = chunk.getPos().z() << 4;
 
-        if (!nbt.getString("type").equals("")) {
-            String s = nbt.getString("type");
-            if (!s.equals("oil") && !s.equals("gas")) {
-                tooltip.add(Localization.translate("iu.vein_info") + Localization.translate("iu." + s + ".name"));
-            } else {
-                if (!s.equals("gas")) {
-                    tooltip.add(Localization.translate("iu.vein_info") + Localization.translate("iu.oil_vein"));
-                } else {
-                    tooltip.add(Localization.translate("iu.vein_info") + Localization.translate("iu.fluidgas"));
-                }
+        for (int localX = 0; localX < 16; localX++) {
+            int worldX = chunkMinX + localX;
+            for (int localZ = 0; localZ < 16; localZ++) {
+                int worldZ = chunkMinZ + localZ;
+                Vector2 columnKey = new Vector2(worldX, worldZ);
+                int surfaceY = chunk.getHeight(Heightmap.Types.WORLD_SURFACE, worldX, worldZ);
+                DataOres fallbackColumnData = null;
+                DataOres highestOreColumnData = null;
 
-            }
-            int x = nbt.getInteger("x");
-            int z = nbt.getInteger("z");
-            tooltip.add(Localization.translate("iu.modulewirelles1") + "x: " + x + " z: " + z);
-        }
-    }
+                for (int y = minBuildHeight; y < surfaceY; y++) {
+                    cursor.set(worldX, y, worldZ);
+                    BlockState state = chunk.getBlockState(cursor);
 
-    @SideOnly(Side.CLIENT)
-    public void registerModels(final String name) {
-        ModelLoader.setCustomMeshDefinition(this, stack -> {
-            final NBTTagCompound nbt = ModUtils.nbt(stack);
-            if (!nbt.getString("type").equals("")) {
-                return getModelLocation1(name, nbt.getString("type"));
-            }
+                    if (fallbackColumnData == null) {
+                        int mapColor = state.getMapColor(chunk.getLevel(), cursor).col | 0xFF000000;
+                        fallbackColumnData = new DataOres(state, mapColor);
+                    }
 
-            return getModelLocation1(name, "");
+                    int oreColor = getOreColor(state);
+                    if (oreColor == 0xFFFFFFFF) continue;
 
-        });
-        String[] mode = {"", "magnetite", "calaverite", "galena", "nickelite", "pyrite", "quartzite", "uranite", "azurite",
-                "rhodonite", "alfildit", "euxenite", "smithsonite", "ilmenite", "todorokite", "ferroaugite", "sheelite",
-                "oil", "arsenopyrite", "braggite", "wolframite", "germanite", "coltan", "crocoite", "xenotime", "iridosmine",
-                "theoprastite", "tetrahedrite", "fergusonite", "celestine", "zircon", "crystal", "gas"};
-        for (final String s : mode) {
-            if (s.equals("")) {
-                ModelBakery.registerItemVariants(this, getModelLocation1(name, s));
-            }
-            ModelBakery.registerItemVariants(this, getModelLocation1(name, s));
+                     highestOreColumnData = new DataOres(state, oreColor | 0xFF000000);
 
-        }
 
-    }
-
-    @Nonnull
-    public ActionResult<ItemStack> onItemRightClick(@Nonnull World world, EntityPlayer player, @Nonnull EnumHand hand) {
-
-        if (IUCore.proxy.isSimulating()) {
-            player.openGui(IUCore.instance, 1, world, (int) player.posX, (int) player.posY, (int) player.posZ);
-            return new ActionResult<>(EnumActionResult.SUCCESS, player.getHeldItem(hand));
-
-        }
-        return new ActionResult<>(EnumActionResult.SUCCESS, player.getHeldItem(hand));
-    }
-
-    public Map<Vector2, DataOres> getDataChunk(Chunk chunk) {
-
-        Map<Vector2, DataOres> map = new HashMap<>();
-        for (int x = chunk.x * 16; x < chunk.x * 16 + 16; x++) {
-            for (int z = chunk.z * 16; z < chunk.z * 16 + 16; z++) {
-                for (int y = 40; y < chunk.getHeight(new BlockPos(x, 0, z)); y++) {
-                    IBlockState blockState = chunk.getBlockState(x, y, z);
-                    int color = getOreColor(blockState);
-                    Vector2 vector2 = new Vector2(x, z);
-                    if (color != 0xFFFFFFFF) {
-                        if (!map.containsKey(vector2)) {
-                            map.put(vector2, new DataOres(blockState, color));
-                        } else {
-                            map.replace(vector2, new DataOres(blockState, color));
-                        }
-                    } else {
-
-                        if (!map.containsKey(vector2)) {
-                            map.put(vector2, new DataOres(blockState, blockState.getMapColor(
-                                    chunk.getWorld(),
-                                    new BlockPos(x, y, z)
-                            ).colorValue | -16777216));
-                        }
+                    if (resourceIdFor(state) != null) {
+                        map.put(packOreVoxelKey(localX, y, localZ),
+                                new DataOres(state, oreColor | 0xFF000000));
                     }
                 }
+
+                DataOres columnData = highestOreColumnData != null ? highestOreColumnData : fallbackColumnData;
+                if (columnData != null) map.put(columnKey, columnData);
             }
         }
         return map;
     }
+
+    public static Map<BlockState, Integer> dataScreenColors = new HashMap<>();
+
+    public static int getOreColor(BlockState state) {
+        Integer cached = dataScreenColors.get(state);
+        if (cached != null) {
+            return cached;
+        }
+
+        int color = computeOreColor(state);
+        dataScreenColors.put(state, color);
+        return color;
+    }
+    public static int computeOreColor(BlockState state) {
+        if (dataColors.containsKey(state)) {
+            return dataColors.get(state);
+        }
+        if (state.is(BlockTags.IRON_ORES) || hasOreTag(state, "iron")) {
+            return ModUtils.convertRGBcolorToInt(156, 156, 156);
+        } else if (state.is(BlockTags.GOLD_ORES) || hasOreTag(state, "gold")) {
+            return 0xFFFFD700;
+        } else if (state.is(BlockTags.DIAMOND_ORES) || hasOreTag(state, "diamond")) {
+            return 0xFF00FFFF;
+        } else if (state.is(BlockTags.LAPIS_ORES) || hasOreTag(state, "lapis")) {
+            return ModUtils.convertRGBcolorToInt(30, 50, 173);
+        } else if (state.is(BlockTags.REDSTONE_ORES) || hasOreTag(state, "redstone")) {
+            return ModUtils.convertRGBcolorToInt(173, 30, 30);
+        } else if (state.is(BlockTags.COPPER_ORES) || hasOreTag(state, "copper")) {
+            return ModUtils.convertRGBcolorToInt(255, 144, 0);
+        } else if (state.is(BlockTags.COAL_ORES) || hasOreTag(state, "coal")) {
+            return ModUtils.convertRGBcolorToInt(4, 4, 4);
+        } else if (state.is(BlockTags.EMERALD_ORES) || hasOreTag(state, "emerald")) {
+            return ModUtils.convertRGBcolorToInt(0, 232, 0);
+        }
+        if (hasOreTag(state, "thorium")) {
+            return ModUtils.convertRGBcolorToInt(134, 134, 139);
+        }
+        if (hasOreTag(state, "tin")) {
+            return ModUtils.convertRGBcolorToInt(223, 223, 223);
+        }
+        if (hasOreTag(state, "lead")) {
+            return ModUtils.convertRGBcolorToInt(168, 176, 150);
+        }
+        if (hasOreTag(state, "uranium")) {
+            return ModUtils.convertRGBcolorToInt(89, 158, 73);
+        }
+        if (hasOreTag(state, "americium")) {
+            return ModUtils.convertRGBcolorToInt(120, 152, 183);
+        }
+        if (hasOreTag(state, "neptunium")) {
+            return ModUtils.convertRGBcolorToInt(97, 109, 88);
+        }
+        if (hasOreTag(state, "curium")) {
+            return ModUtils.convertRGBcolorToInt(150, 166, 148);
+        }
+        if (hasOreTag(state, "ruby")) {
+            return ModUtils.convertRGBcolorToInt(251, 140, 119);
+        }
+        if (hasOreTag(state, "sapphire")) {
+            return ModUtils.convertRGBcolorToInt(38, 60, 143);
+        }
+        if (hasOreTag(state, "topaz")) {
+            return ModUtils.convertRGBcolorToInt(204, 180, 47);
+        }
+        if (hasOreTag(state, "quartz")) {
+            return ModUtils.convertRGBcolorToInt(223, 223, 223);
+        }
+        if (hasOreTag(state, "mikhail")) {
+            return ModUtils.convertRGBcolorToInt(119, 210, 202);
+        }
+        if (hasOreTag(state, "aluminium")) {
+            return ModUtils.convertRGBcolorToInt(108, 74, 108);
+        }
+        if (hasOreTag(state, "vanadium")) {
+            return ModUtils.convertRGBcolorToInt(142, 240, 216);
+        }
+        if (hasOreTag(state, "tungsten")) {
+            return ModUtils.convertRGBcolorToInt(199, 199, 199);
+        }
+        if (hasOreTag(state, "cobalt")) {
+            return ModUtils.convertRGBcolorToInt(0, 166, 226);
+        }
+        if (hasOreTag(state, "magnesium")) {
+            return ModUtils.convertRGBcolorToInt(170, 145, 160);
+        }
+        if (hasOreTag(state, "nickel")) {
+            return ModUtils.convertRGBcolorToInt(145, 143, 88);
+        }
+        if (hasOreTag(state, "platinum")) {
+            return ModUtils.convertRGBcolorToInt(104, 152, 237);
+        }
+        if (hasOreTag(state, "titanium")) {
+            return ModUtils.convertRGBcolorToInt(71, 71, 71);
+        }
+        if (hasOreTag(state, "chromium")) {
+            return ModUtils.convertRGBcolorToInt(83, 174, 85);
+        }
+        if (hasOreTag(state, "spinel")) {
+            return ModUtils.convertRGBcolorToInt(184, 87, 145);
+        }
+        if (hasOreTag(state, "silver")) {
+            return ModUtils.convertRGBcolorToInt(211, 211, 211);
+        }
+        if (hasOreTag(state, "zinc")) {
+            return ModUtils.convertRGBcolorToInt(186, 186, 186);
+        }
+        if (hasOreTag(state, "manganese")) {
+            return ModUtils.convertRGBcolorToInt(235, 193, 207);
+        }
+        if (hasOreTag(state, "iridium")) {
+            return ModUtils.convertRGBcolorToInt(234, 234, 234);
+        }
+        if (hasOreTag(state, "germanium")) {
+            return ModUtils.convertRGBcolorToInt(138, 85, 34);
+        }
+        if (hasOreTag(state, "magnetite")) {
+            return ModUtils.convertRGBcolorToInt(137, 131, 149);
+        }
+        if (hasOreTag(state, "calaverite")) {
+            return ModUtils.convertRGBcolorToInt(249, 175, 44);
+        }
+        if (hasOreTag(state, "galena")) {
+            return ModUtils.convertRGBcolorToInt(150, 215, 206);
+        }
+        if (hasOreTag(state, "nickelite")) {
+            return ModUtils.convertRGBcolorToInt(211, 202, 110);
+        }
+        if (hasOreTag(state, "pyrite")) {
+            return ModUtils.convertRGBcolorToInt(212, 175, 55);
+        }
+        if (hasOreTag(state, "quartzite")) {
+            return ModUtils.convertRGBcolorToInt(250, 246, 241);
+        }
+        if (hasOreTag(state, "uranite")) {
+            return ModUtils.convertRGBcolorToInt(70, 145, 15);
+        }
+        if (hasOreTag(state, "azurite")) {
+            return ModUtils.convertRGBcolorToInt(230, 107, 0);
+        }
+        if (hasOreTag(state, "rhodonite")) {
+            return ModUtils.convertRGBcolorToInt(139, 0, 0);
+        }
+        if (hasOreTag(state, "alfildit")) {
+            return ModUtils.convertRGBcolorToInt(55, 135, 135);
+        }
+        if (hasOreTag(state, "euxenite")) {
+            return ModUtils.convertRGBcolorToInt(170, 123, 44);
+        }
+        if (hasOreTag(state, "smithsonite")) {
+            return ModUtils.convertRGBcolorToInt(109, 206, 167);
+        }
+        if (hasOreTag(state, "ilmenite")) {
+            return ModUtils.convertRGBcolorToInt(110, 110, 110);
+        }
+        if (hasOreTag(state, "todorokite")) {
+            return ModUtils.convertRGBcolorToInt(198, 147, 64);
+        }
+        if (hasOreTag(state, "ferroaugite")) {
+            return ModUtils.convertRGBcolorToInt(100, 76, 136);
+        }
+        if (hasOreTag(state, "sheelite")) {
+            return ModUtils.convertRGBcolorToInt(135, 84, 64);
+        }
+        if (hasOreTag(state, "arsenopyrite")) {
+            return ModUtils.convertRGBcolorToInt(12, 166, 166);
+        }
+        if (hasOreTag(state, "braggite")) {
+            return ModUtils.convertRGBcolorToInt(55, 117, 104);
+        }
+        if (hasOreTag(state, "wolframite")) {
+            return ModUtils.convertRGBcolorToInt(113, 97, 81);
+        }
+        if (hasOreTag(state, "germanite")) {
+            return ModUtils.convertRGBcolorToInt(99, 51, 4);
+        }
+        if (hasOreTag(state, "coltan")) {
+            return ModUtils.convertRGBcolorToInt(117, 88, 86);
+        }
+        if (hasOreTag(state, "crocoite")) {
+            return ModUtils.convertRGBcolorToInt(118, 28, 17);
+        }
+        if (hasOreTag(state, "xenotime")) {
+            return ModUtils.convertRGBcolorToInt(123, 76, 10);
+        }
+        if (hasOreTag(state, "iridosmine")) {
+            return ModUtils.convertRGBcolorToInt(126, 101, 36);
+        }
+        if (hasOreTag(state, "theophrastite")) {
+            return ModUtils.convertRGBcolorToInt(30, 126, 56);
+        }
+        if (hasOreTag(state, "tetrahedrite")) {
+            return ModUtils.convertRGBcolorToInt(112, 129, 30);
+        }
+        if (hasOreTag(state, "fergusonite")) {
+            return ModUtils.convertRGBcolorToInt(43, 43, 43);
+        }
+        if (hasOreTag(state, "celestine")) {
+            return ModUtils.convertRGBcolorToInt(39, 64, 63);
+        }
+        if (hasOreTag(state, "zircon")) {
+            return ModUtils.convertRGBcolorToInt(110, 25, 24);
+        }
+        if (hasOreTag(state, "crystal")) {
+            return ModUtils.convertRGBcolorToInt(4, 4, 4);
+        }
+        if (hasOreTag(state, "arsenic")) {
+            return ModUtils.convertRGBcolorToInt(191, 212, 65);
+        }
+        if (hasOreTag(state, "barium")) {
+            return ModUtils.convertRGBcolorToInt(253, 242, 80);
+        }
+        if (hasOreTag(state, "bismuth")) {
+            return ModUtils.convertRGBcolorToInt(37, 145, 133);
+        }
+        if (hasOreTag(state, "gadolinium")) {
+            return ModUtils.convertRGBcolorToInt(255, 180, 0);
+        }
+        if (hasOreTag(state, "gallium")) {
+            return ModUtils.convertRGBcolorToInt(252, 187, 89);
+        }
+        if (hasOreTag(state, "hafnium")) {
+            return ModUtils.convertRGBcolorToInt(212, 231, 255);
+        }
+        if (hasOreTag(state, "yttrium")) {
+            return ModUtils.convertRGBcolorToInt(222, 101, 98);
+        }
+        if (hasOreTag(state, "molybdenum")) {
+            return ModUtils.convertRGBcolorToInt(118, 84, 192);
+        }
+        if (hasOreTag(state, "neodymium")) {
+            return ModUtils.convertRGBcolorToInt(125, 122, 160);
+        }
+        if (hasOreTag(state, "niobium")) {
+            return ModUtils.convertRGBcolorToInt(61, 148, 224);
+        }
+        if (hasOreTag(state, "palladium")) {
+            return ModUtils.convertRGBcolorToInt(230, 105, 17);
+        }
+        if (hasOreTag(state, "polonium")) {
+            return ModUtils.convertRGBcolorToInt(84, 194, 246);
+        }
+        if (hasOreTag(state, "strontium")) {
+            return ModUtils.convertRGBcolorToInt(168, 90, 41);
+        }
+        if (hasOreTag(state, "thallium")) {
+            return ModUtils.convertRGBcolorToInt(121, 229, 71);
+        }
+        if (hasOreTag(state, "zirconium")) {
+            return ModUtils.convertRGBcolorToInt(255, 225, 136);
+        }
+        if (hasOreTag(state, "sulfur")) {
+            return ModUtils.convertRGBcolorToInt(4, 4, 4);
+        }
+        if (hasOreTag(state, "lithium")) {
+            return ModUtils.convertRGBcolorToInt(190, 207, 214);
+        }
+        if (hasOreTag(state, "beryllium")) {
+            return ModUtils.convertRGBcolorToInt(194, 194, 194);
+        }
+        if (hasOreTag(state, "bor")) {
+            return ModUtils.convertRGBcolorToInt(62, 69, 71);
+        }
+        if (hasOreTag(state, "osmium")) {
+            return ModUtils.convertRGBcolorToInt(165, 236, 244);
+        }
+        if (hasOreTag(state, "tantalum")) {
+            return ModUtils.convertRGBcolorToInt(141, 174, 83);
+        }
+        if (hasOreTag(state, "cadmium")) {
+            return ModUtils.convertRGBcolorToInt(177, 100, 197);
+        }
+        if (hasOreTag(state, "saltpeter")) {
+            return ModUtils.convertRGBcolorToInt(43, 43, 43);
+        }
+        if (hasOreTag(state, "calcium")) {
+            return ModUtils.convertRGBcolorToInt(212, 212, 212);
+        }
+        if (hasOreTag(state, "fluorapatite")) {
+            return ModUtils.convertRGBcolorToInt(48, 86, 16);
+        }
+        if (hasOreTag(state, "nepheline")) {
+            return ModUtils.convertRGBcolorToInt(134, 95, 11);
+        }
+        if (hasOreTag(state, "calciumphosphate")) {
+            return ModUtils.convertRGBcolorToInt(202, 202, 202);
+        }
+        if (hasOreTag(state, "sodiumphosphate")) {
+            return ModUtils.convertRGBcolorToInt(202, 202, 202);
+        }
+        if (hasOreTag(state, "potassiumphosphate")) {
+            return ModUtils.convertRGBcolorToInt(202, 202, 202);
+        }
+        return 0xFFFFFFFF;
+    }
+    private static TagKey<Block> oreTag(String name) {
+        return TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("c", "ores/" + name));
+    }
+
+    private static boolean hasOreTag(BlockState state, String name) {
+        return state.is(oreTag(name));
+    }
+
+    @Override
+    public CreativeModeTab getItemCategory() {
+        return IUCore.EnergyTab;
+    }
+
+
+    public CustomWorldContainer getInventory(Player player, ItemStack stack) {
+        final int scanRadius = 13;
+        final int scanDiameter = scanRadius * 2 + 1;
+
+        Map<Integer, Map<Vector2, DataOres>> map =
+                new HashMap<>(scanDiameter * scanDiameter);
+
+        ChunkPos center = ChunkPos.containing(player.blockPosition());
+        ChunkPos min = new ChunkPos(
+                center.x() - scanRadius,
+                center.z() - scanRadius
+        );
+
+        int index = 0;
+        int playerY = player.blockPosition().getY();
+        for (int offsetX = -scanRadius; offsetX <= scanRadius; offsetX++) {
+            for (int offsetZ = -scanRadius; offsetZ <= scanRadius; offsetZ++) {
+
+                ChunkPos chunkPos = new ChunkPos(
+                        center.x() + offsetX,
+                        center.z() + offsetZ
+                );
+
+                BlockPos probe = new BlockPos(
+                        chunkPos.x() * 16,
+                        playerY,
+                        chunkPos.z() * 16
+                );
+
+                if (!player.level().hasChunkAt(probe)) {
+                    map.put(index++, Collections.emptyMap());
+                    continue;
+                }
+
+                LevelChunk chunk = player.level().getChunk(
+                        chunkPos.x(),
+                        chunkPos.z()
+                );
+
+                map.put(index++, getDataChunk(chunk));
+            }
+        }
+
+        return new ItemStackVeinSensor(
+                player,
+                stack,
+                map,
+                new Vector2(min.x() * 16, min.z() * 16)
+        );
+    }
+
 
     @Override
     public void updateField(final String name, final CustomPacketBuffer buffer, final ItemStack stack) {
@@ -450,20 +554,147 @@ public class ItemVeinSensor extends ItemSubTypes<ItemVeinSensor.Types> implement
 
     @Override
     public void updateEvent(final int event, final ItemStack stack) {
-        final NBTTagCompound nbt = ModUtils.nbt(stack);
-        final List<Integer> list1 = Arrays.stream(nbt.getIntArray("list"))
-                .boxed()
-                .collect(Collectors.toList());
+
+        List<Integer> list1 = stack.getOrDefault(DataComponentsInit.LIST_INTEGER, new ArrayList<>());
+        list1 = new ArrayList<>(list1);
         if (list1.contains(event)) {
             list1.remove((Object) event);
         } else {
             list1.add(event);
         }
-        nbt.setIntArray("list", list1.stream().mapToInt(Integer::intValue).toArray());
+        stack.set(DataComponentsInit.LIST_INTEGER, list1);
+    }
+
+    @Override
+    public void appendHoverText(
+            final ItemStack stack,
+            @Nullable final Level worldIn,
+            final List<Component> tooltip,
+            final TooltipFlag flagIn
+    ) {
+        super.appendHoverText(stack, worldIn, tooltip, flagIn);
+
+        tooltip.add(Component.translatable("iu.sensor.info"));
+        tooltip.add(Component.translatable("iu.scanner_ore.info4"));
+        tooltip.add(Component.translatable("iu.scanner_ore.info4"));
+        tooltip.add(Component.literal(Localization.translate("iu.vein_sensor.info7") + com.denfop.utils.ModUtils.cleanComponentString(KeyboardClient.changemode.getKey().getDisplayName().getString()) + Localization.translate(
+                "iu.changemode_rcm")));
+        tooltip.add(Component.translatable("iu.vein_sensor.info8"));
+        if (stack.has(DataComponentsInit.VEIN_INFO)) {
+            @Nullable VeinInfo info = stack.get(DataComponentsInit.VEIN_INFO);
+            String s = info.type();
+            if (!s.equals("oil") && !s.equals("gas")) {
+                tooltip.add(Component.translatable("iu.vein_info").append(Component.translatable("iu." + s + ".name")));
+            } else {
+                if (!s.equals("gas")) {
+                    tooltip.add(Component.translatable("iu.vein_info").append(Component.translatable("iu.oil_vein")));
+                } else {
+                    tooltip.add(Component.translatable("iu.vein_info").append(Component.translatable("iu.fluidgas")));
+                }
+            }
+
+            int x = info.x();
+            int z = info.z();
+            tooltip.add(Component.translatable("iu.modulewirelles1").append(" x: " + x + " z: " + z));
+        }
+    }
+
+    @Override
+    @Nonnull
+    public InteractionResult use(@Nonnull Level world, @Nonnull Player player, @Nonnull InteractionHand hand) {
+        ItemStack stack = ModUtils.get(player, hand);
+        if (player.isShiftKeyDown()) {
+            stack.set(DataComponentsInit.LIST_INTEGER, new ArrayList<>());
+            return InteractionResult.SUCCESS.heldItemTransformedTo(player.getItemInHand(hand));
+        } else {
+            if (!world.isClientSide()) {
+                if (IUCore.keyboard.isChangeKeyDown(player)) {
+                    final List<Integer> list1 = stack.getOrDefault(DataComponentsInit.LIST_INTEGER, new ArrayList<>());
+                    if (!list1.isEmpty()) {
+                        int meta = list1.get(0);
+                        BlockState state = WorldBaseGen.blockStateMap.get(meta);
+                        List<Integer> veinTypes = new LinkedList<>();
+                        for (VeinType vein : WorldBaseGen.veinTypes) {
+                            if ((vein.getHeavyOre() != null && vein.getHeavyOre().getStateMeta(vein.getMeta()) == state) || inChanceOre(
+                                    vein,
+                                    state
+                            )) {
+                                veinTypes.add(vein.getId());
+                            }
+                        }
+
+                        final int searchRadius = 16;
+                        boolean found = false;
+                        ChunkPos chunkPos1 = ChunkPos.containing(BlockPos.containing(player.position()));
+                        Set<ChunkPos> chunkPosList = new HashSet<>();
+                        for (int x = -searchRadius; x <= searchRadius; x++)
+                            for (int z = -searchRadius; z <= searchRadius; z++) {
+                                chunkPosList.add(new ChunkPos(chunkPos1.x() + x, chunkPos1.z() + z));
+                            }
+                        for (ChunkPos chunkPos : chunkPosList) {
+                            Map<Integer, Tuple<Color, Integer>> tupleMap = shellClusterChuncks.get(chunkPos.x() % 256);
+                            if (tupleMap == null)
+                                continue;
+                            Tuple<Color, Integer> tuple = tupleMap.get(chunkPos.z() % 256);
+
+                            if (tuple != null) {
+
+                                VeinType veinType = veinTypeMap.get(tuple.getB());
+                                if (veinType != null && veinTypes.contains(veinType.getId())) {
+                                    found = true;
+                                    final String s = Localization.translate("deposists.jei1") + (veinType.getHeavyOre() != null ?
+                                            com.denfop.utils.ModUtils.cleanComponentString(new ItemStack(veinType.getHeavyOre().getBlock(), 1).getHoverName().getString()) :
+                                            com.denfop.utils.ModUtils.cleanComponentString(new ItemStack(veinType.getOres().get(0).getBlock().getBlock(), 1
+                                            ).getHoverName().getString()));
+                                    IUCore.proxy.messagePlayer(
+                                            player,
+                                            Component.literal(
+                                                    "X: " + (chunkPos.getMinBlockX() + 16) +
+                                                            ", Z: " + (chunkPos.getMinBlockZ() + 16) +
+                                                            " " + s
+                                            ).getString()
+                                    );
+                                }
+                            }
+                        }
+                        if (!found) {
+                            player.sendSystemMessage(Component.translatable("iu.vein_sensor.search_not_found", searchRadius));
+                        }
+                    }
+                    return InteractionResult.SUCCESS.heldItemTransformedTo(player.getItemInHand(hand));
+                }
+                CustomPacketBuffer growingBuffer = new CustomPacketBuffer(player.registryAccess());
+
+                growingBuffer.writeByte(1);
+
+                growingBuffer.flip();
+                player.openMenu(getInventory(player, player.getItemInHand(hand)), buf -> buf.writeBytes(growingBuffer));
+
+
+                return InteractionResult.SUCCESS.heldItemTransformedTo(player.getItemInHand(hand));
+
+            }
+        }
+        return InteractionResult.PASS;
+    }
+
+    @Override
+    public String[] properties() {
+        return new String[]{"type"};
+    }
+
+    @Override
+    public float getItemProperty(ItemStack itemStack, Level level, LivingEntity entity, int p174679, String property) {
+        if (itemStack.has(DataComponentsInit.VEIN_INFO)) {
+            String type = itemStack.get(DataComponentsInit.VEIN_INFO).type();
+            return ORE_INDEX_MAP.get(type);
+        }
+        return -1;
     }
 
     public enum Types implements ISubEnum {
-        sensor(0);
+        sensor(0),
+        ;
 
         private final String name;
         private final int ID;
@@ -481,9 +712,13 @@ public class ItemVeinSensor extends ItemSubTypes<ItemVeinSensor.Types> implement
             return this.name;
         }
 
+        @Override
+        public String getMainPath() {
+            return "sensor";
+        }
+
         public int getId() {
             return this.ID;
         }
     }
-
 }

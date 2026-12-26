@@ -1,0 +1,26 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:steam_turbine/steam_turbine_casing",
+    "B": "industrialupgrade:steam_turbine/steam_turbine_rod",
+    "C": "industrialupgrade:crafting_elements/crafting_581_element",
+    "D": "industrialupgrade:crafting_elements/crafting_574_element",
+    "E": "industrialupgrade:crafting_elements/crafting_479_element",
+    "F": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "industrialupgrade:level_microchip": 7
+      },
+      "items": "industrialupgrade:circuit/quantumcircuit"
+    }
+  },
+  "pattern": [
+    "CDC",
+    "BAB",
+    "EFE"
+  ],
+  "result": {
+    "id": "industrialupgrade:steam_turbine/steam_turbine_controller_rod"
+  }
+}

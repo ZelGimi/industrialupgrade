@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:itemcore/specore",
+    "B": "industrialupgrade:photoniy_ingot",
+    "C": "industrialupgrade:quarrymodules/ef1",
+    "E": "industrialupgrade:quantumitems6"
+  },
+  "pattern": [
+    "A A",
+    "BEB",
+    "ACA"
+  ],
+  "result": {
+    "id": "industrialupgrade:quarrymodules/ef2"
+  }
+}

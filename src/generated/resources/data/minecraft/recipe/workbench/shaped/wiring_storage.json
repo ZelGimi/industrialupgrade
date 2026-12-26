@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#minecraft:wool",
+    "B": "#c:casings/neodymium",
+    "C": "industrialupgrade:charged_redstone"
+  },
+  "pattern": [
+    "AAA",
+    "BCB",
+    "AAA"
+  ],
+  "result": {
+    "count": 8,
+    "id": "industrialupgrade:wiring/storage"
+  }
+}

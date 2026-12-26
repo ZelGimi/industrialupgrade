@@ -1,16 +1,15 @@
 package com.denfop.componets;
 
-import com.denfop.api.sytem.EnergyType;
+import com.denfop.api.transfer.MachineFluidTank;
+import com.denfop.api.otherenergies.common.EnergyType;
+import com.denfop.blockentity.base.BlockEntityInventory;
 import com.denfop.blocks.FluidName;
-import com.denfop.effects.BiomassParticle;
-import com.denfop.tiles.base.TileEntityInventory;
+import com.denfop.effects.EffectsRegister;
 import com.denfop.utils.ModUtils;
-import net.minecraft.client.Minecraft;
-import net.minecraft.util.EnumFacing;
-import net.minecraftforge.fluids.FluidStack;
-import net.minecraftforge.fluids.FluidTank;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import net.minecraft.core.Direction;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.fluids.FluidStack;
 
 import java.util.Collections;
 import java.util.List;
@@ -18,118 +17,129 @@ import java.util.Set;
 
 public class ComponentBioFuelEnergy extends ComponentBaseEnergy {
 
-    FluidTank fluidTank;
+    public static int speedGeneration = 1;
+    Fluids.InternalFluidTank fluidTank;
 
-    public ComponentBioFuelEnergy(EnergyType type, TileEntityInventory parent, double capacity) {
+    public ComponentBioFuelEnergy(EnergyType type, BlockEntityInventory parent, double capacity) {
         this(type, parent, capacity, Collections.emptySet(), Collections.emptySet(), 1);
     }
 
     public ComponentBioFuelEnergy(
-            EnergyType type, TileEntityInventory parent,
+            EnergyType type, BlockEntityInventory parent,
             double capacity,
-            Set<EnumFacing> sinkDirections,
-            Set<EnumFacing> sourceDirections,
+            Set<Direction> sinkDirections,
+            Set<Direction> sourceDirections,
             int tier
     ) {
         this(type, parent, capacity, sinkDirections, sourceDirections, tier, tier, false);
     }
 
     public ComponentBioFuelEnergy(
-            EnergyType type, TileEntityInventory parent,
+            EnergyType type, BlockEntityInventory parent,
             double capacity,
-            Set<EnumFacing> sinkDirections,
-            Set<EnumFacing> sourceDirections,
+            Set<Direction> sinkDirections,
+            Set<Direction> sourceDirections,
             int sinkTier,
             int sourceTier,
             boolean fullEnergy
     ) {
-        super(type, parent, capacity, sinkDirections, sourceDirections, sinkTier, sourceTier, fullEnergy);
+        super(type, parent, capacity, sinkDirections, sourceDirections, sinkTier, sourceTier);
     }
 
     public ComponentBioFuelEnergy(
-            EnergyType type, TileEntityInventory parent,
+            EnergyType type, BlockEntityInventory parent,
             double capacity,
-            List<EnumFacing> sinkDirections,
-            List<EnumFacing> sourceDirections,
+            List<Direction> sinkDirections,
+            List<Direction> sourceDirections,
             int sinkTier,
             int sourceTier,
             boolean fullEnergy
     ) {
-        super(type, parent, capacity, sinkDirections, sourceDirections, sinkTier, sourceTier, fullEnergy);
+        super(type, parent, capacity, sinkDirections, sourceDirections, sinkTier, sourceTier);
+
     }
 
-    public static ComponentBioFuelEnergy asBasicSink(TileEntityInventory parent, double capacity) {
+    public static ComponentBioFuelEnergy asBasicSink(BlockEntityInventory parent, double capacity) {
         return asBasicSink(parent, capacity, 1);
     }
 
-    public static ComponentBioFuelEnergy asBasicSink(TileEntityInventory parent, double capacity, int tier) {
-        return new ComponentBioFuelEnergy(
-                EnergyType.BIOFUEL,
-                parent,
-                capacity,
-                ModUtils.allFacings,
-                Collections.emptySet(),
-                tier
-        );
+    public static ComponentBioFuelEnergy asBasicSink(BlockEntityInventory parent, double capacity, int tier) {
+        return new ComponentBioFuelEnergy(EnergyType.BIOFUEL, parent, capacity, ModUtils.allFacings, Collections.emptySet(), tier);
     }
 
-    public static ComponentBioFuelEnergy asBasicSource(TileEntityInventory parent, double capacity) {
+    public static ComponentBioFuelEnergy asBasicSource(BlockEntityInventory parent, double capacity) {
         return asBasicSource(parent, capacity, 1);
     }
 
-    public static ComponentBioFuelEnergy asBasicSource(TileEntityInventory parent, double capacity, int tier) {
-        return new ComponentBioFuelEnergy(
-                EnergyType.BIOFUEL,
-                parent,
-                capacity,
-                Collections.emptySet(),
-                ModUtils.allFacings,
-                tier
-        );
+    public static ComponentBioFuelEnergy asBasicSource(BlockEntityInventory parent, double capacity, int tier) {
+        return new ComponentBioFuelEnergy(EnergyType.BIOFUEL, parent, capacity, Collections.emptySet(), ModUtils.allFacings, tier);
     }
 
-    public void setFluidTank(final FluidTank fluidTank) {
-        this.fluidTank = fluidTank;
+    public MachineFluidTank getFluidTank() {
+        return fluidTank;
+    }
+
+    public void setFluidTank(final MachineFluidTank fluidTank) {
+        this.fluidTank = (Fluids.InternalFluidTank) fluidTank;
+        fluidTank.setCapacity((int) this.buffer.capacity);
     }
 
     @Override
+    public void onPlaced(ItemStack stack, LivingEntity placer, Direction facing) {
+        super.onPlaced(stack, placer, facing);
+    }
+    @Override
+    public void updateEntityServer() {
+        super.updateEntityServer();
+        if (this.buffer.storage != fluidTank.getFluid().getAmount()) {
+            if (fluidTank.modeFluid == 1) {
+                fluidTank.modeFluid = 0;
+                this.buffer.storage = fluidTank.getFluid().getAmount();
+            } else {
+                fluidTank.extract(fluidTank.getFluidAmount());
+                if (this.buffer.storage != 0)
+                    fluidTank.insert(new FluidStack(FluidName.fluidbiomass.getInstance().get(), (int) this.buffer.storage));
+            }
+        }
+        this.buffer.storage = fluidTank.getFluid().getAmount();
+
+    }
+    @Override
     public double addEnergy(final double amount) {
+        this.buffer.storage = fluidTank.getFluidAmount();
         super.addEnergy(amount);
-        if (fluidTank.getFluid() == null && amount >= 1) {
-            fluidTank.fill(new FluidStack(FluidName.fluidbiomass.getInstance(), (int) this.storage), true);
-        } else if (fluidTank.getFluid() != null) {
-            fluidTank.getFluid().amount = (int) this.storage;
+        if (fluidTank.getFluid().isEmpty() && amount >= 1) {
+            fluidTank.insert(new FluidStack(FluidName.fluidbiomass.getInstance().get(), (int) this.buffer.storage));
+        } else if (!fluidTank.getFluid().isEmpty()) {
+            fluidTank.getFluid().setAmount((int) this.buffer.storage);
         }
         return amount;
     }
 
     @Override
-    public boolean isClient() {
+    public boolean isServer() {
         return true;
     }
 
+
+
     @Override
-    @SideOnly(Side.CLIENT)
-    public void updateEntityClient() {
-        super.updateEntityClient();
-        if (this.parent.getActive() && this.parent.getWorld().getWorldTime() % 4 == 0) {
-            Minecraft.getMinecraft().effectRenderer.addEffect(new BiomassParticle(this.parent.getWorld(),
-                    this.parent.getPos().getX() + 0.5,
-                    this.parent.getPos().getY() + 1, this.parent.getPos().getZ() + 0.5
-            ));
-        }
+    public boolean isClient() {
+        return false;
     }
+
 
     @Override
     public boolean useEnergy(final double amount) {
         super.useEnergy(amount);
-        if (fluidTank.getFluid() != null) {
-            fluidTank.getFluid().amount = (int) this.storage;
-            if (fluidTank.getFluid().amount == 0) {
-                fluidTank.setFluid(null);
+        if (!fluidTank.getFluid().isEmpty()) {
+            fluidTank.getFluid().setAmount((int) this.buffer.storage);
+            if (fluidTank.getFluid().getAmount() == 0) {
+                fluidTank.setFluid(FluidStack.EMPTY);
             }
         }
         return true;
     }
+
 
 }

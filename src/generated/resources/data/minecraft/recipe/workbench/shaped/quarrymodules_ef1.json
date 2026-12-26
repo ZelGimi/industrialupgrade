@@ -1,0 +1,24 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:itemcore/ultcore",
+    "B": "industrialupgrade:nanobox",
+    "C": "industrialupgrade:quarrymodules/ef",
+    "E": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "industrialupgrade:level_microchip": 5
+      },
+      "items": "industrialupgrade:circuit/nanocircuit"
+    }
+  },
+  "pattern": [
+    "A A",
+    "BEB",
+    "ACA"
+  ],
+  "result": {
+    "id": "industrialupgrade:quarrymodules/ef1"
+  }
+}

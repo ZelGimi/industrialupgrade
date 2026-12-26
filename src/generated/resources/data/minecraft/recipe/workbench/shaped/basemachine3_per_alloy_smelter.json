@@ -1,0 +1,20 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:blockresource/advanced_machine",
+    "B": "industrialupgrade:crafting_elements/crafting_619_element",
+    "D": "industrialupgrade:crafting_elements/crafting_51_element",
+    "E": "industrialupgrade:crafting_elements/crafting_120_element",
+    "F": "industrialupgrade:crafting_elements/crafting_140_element",
+    "G": "industrialupgrade:crafting_elements/crafting_44_element"
+  },
+  "pattern": [
+    "FGF",
+    "BAD",
+    "FEF"
+  ],
+  "result": {
+    "id": "industrialupgrade:basemachine3/per_alloy_smelter"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "quantumgenerators:qg/bsp_gen",
+    "B": "industrialupgrade:itemcore/adrcore"
+  },
+  "pattern": [
+    " B ",
+    "BAB",
+    " B "
+  ],
+  "result": {
+    "id": "quantumgenerators:qg/adsp_gen"
+  }
+}

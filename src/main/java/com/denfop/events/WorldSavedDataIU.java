@@ -2,260 +2,310 @@ package com.denfop.events;
 
 import com.denfop.Constants;
 import com.denfop.IUCore;
-import com.denfop.api.gasvein.GasVein;
-import com.denfop.api.gasvein.GasVeinSystem;
 import com.denfop.api.pollution.PollutionManager;
+import com.denfop.api.pollution.radiation.Radiation;
+import com.denfop.api.pollution.radiation.RadiationSystem;
 import com.denfop.api.primitive.EnumPrimitive;
 import com.denfop.api.primitive.PrimitiveHandler;
-import com.denfop.api.radiationsystem.Radiation;
-import com.denfop.api.radiationsystem.RadiationSystem;
 import com.denfop.api.space.IBody;
 import com.denfop.api.space.SpaceNet;
-import com.denfop.api.space.fakebody.Data;
-import com.denfop.api.space.fakebody.FakeAsteroid;
-import com.denfop.api.space.fakebody.FakePlanet;
-import com.denfop.api.space.fakebody.FakeSatellite;
-import com.denfop.api.space.fakebody.IFakeAsteroid;
-import com.denfop.api.space.fakebody.IFakeBody;
-import com.denfop.api.space.fakebody.IFakePlanet;
-import com.denfop.api.space.fakebody.IFakeSatellite;
-import com.denfop.api.vein.Vein;
-import com.denfop.api.vein.VeinSystem;
+import com.denfop.api.space.fakebody.*;
+import com.denfop.api.vein.common.VeinBase;
+import com.denfop.api.vein.common.VeinSurveyEntry;
+import com.denfop.api.vein.common.VeinSystem;
+import com.denfop.api.vein.gas.GasVeinBase;
+import com.denfop.api.vein.gas.GasVeinSystem;
+import com.denfop.blockentity.quarry_earth.BlockEntityEarthQuarryController;
 import com.denfop.items.relocator.Point;
 import com.denfop.items.relocator.RelocatorNetwork;
 import com.denfop.render.streak.PlayerStreakInfo;
-import com.denfop.tiles.quarry_earth.TileEntityEarthQuarryController;
 import com.denfop.world.GenData;
 import com.denfop.world.WorldGenGas;
 import com.denfop.world.vein.noise.ShellCluster;
-import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.nbt.NBTTagInt;
-import net.minecraft.nbt.NBTTagList;
-import net.minecraft.nbt.NBTTagString;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.UUIDUtil;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.StringTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.Identifier;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Tuple;
-import net.minecraft.util.math.ChunkPos;
-import net.minecraft.world.World;
-import net.minecraft.world.storage.WorldSavedData;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.saveddata.SavedData;
+import net.minecraft.world.level.saveddata.SavedDataType;
+import net.minecraft.world.level.storage.LevelResource;
 
-import javax.annotation.Nonnull;
+import java.io.IOException;
+import java.io.UncheckedIOException;
+import java.nio.file.Path;
+import java.util.function.Supplier;
+
 import java.awt.*;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.LinkedList;
 import java.util.List;
-import java.util.Map;
-import java.util.UUID;
+import java.util.*;
 
 import static com.denfop.api.guidebook.GuideBookCore.uuidGuideMap;
 import static com.denfop.world.vein.AlgorithmVein.shellClusterChuncks;
-import static com.denfop.world.vein.AlgorithmVein.veinCoordination;
 import static com.denfop.world.vein.AlgorithmVein.volcano;
 
-public class WorldSavedDataIU extends WorldSavedData {
+public class WorldSavedDataIU extends SavedData {
+
+    private static final SavedDataType<WorldSavedDataIU> TYPE = new SavedDataType<>(
+            Identifier.fromNamespaceAndPath(Constants.MOD_ID, "world"),
+            level -> create(),
+            level -> {
+                HolderLookup.Provider registries = Objects.requireNonNull(level, "Saved data requires a server level").registryAccess();
+                return CompoundTag.CODEC.xmap(tag -> load(tag, registries), data -> data.save(registries));
+            });
+
+    private static final String SHELLS_COMPACT = "shellClusterChunksCompact";
+    private static final int SHELLS_COMPACT_STRIDE = 4;
+    private static final long SLOW_SAVE_WARN_NS = 1_000_000_000L;
+    private static final String VEIN_SURVEY_JOURNAL = "vein_survey_journal";
+    private static volatile WorldSavedDataIU activeInstance;
+    private final Map<UUID, Map<String, VeinSurveyEntry>> veinSurveyJournal = new HashMap<>();
 
     public int col;
-    World world;
-    private NBTTagCompound tagCompound = new NBTTagCompound();
+    Level world;
+    private CompoundTag tagCompound = new CompoundTag();
 
     public WorldSavedDataIU() {
-        super(Constants.MOD_ID);
+        super();
+
     }
 
-    public WorldSavedDataIU(String name) {
-        super(name);
+
+
+    public static WorldSavedDataIU open(ServerLevel overworld) {
+        Path dataDirectory = overworld.getServer().getWorldPath(LevelResource.DATA);
+        try {
+            return LegacySavedData.open(overworld.getDataStorage(), dataDirectory, TYPE, Constants.MOD_ID + ".dat",
+                    tag -> load(tag, overworld.registryAccess()));
+        } catch (IOException exception) {
+            throw new UncheckedIOException("Could not open Industrial Upgrade world data", exception);
+        }
     }
 
-    public World getWorld() {
-        return world;
+    public static WorldSavedDataIU create() {
+        WorldSavedDataIU data = new WorldSavedDataIU();
+        activeInstance = data;
+        data.bindVeinPersistence();
+        return data;
     }
 
-    public void setWorld(final World world) {
-        this.world = world;
+
+    public static WorldSavedDataIU getActive() {
+        return activeInstance;
     }
-    public static void loadShellClusterChunks(NBTTagCompound tag) {
+
+    private void bindVeinPersistence() {
+        if (VeinSystem.system != null) {
+            VeinSystem.system.setChangeListener(this::setDirty);
+        }
+    }
+
+    public static WorldSavedDataIU load(CompoundTag compound, HolderLookup.Provider lookupProvider) {
+        WorldSavedDataIU dataIU = new WorldSavedDataIU();
+        dataIU.readNBT(compound, lookupProvider);
+        return dataIU;
+    }
+
+    public static void loadShellClusterChunks(CompoundTag tag) {
         Map<Integer, Map<Integer, Tuple<Color, Integer>>> result = new HashMap<>();
-        ShellCluster cluster = new ShellCluster();
-        cluster.point = new com.denfop.world.vein.noise.Point(tag.getCompoundTag("volcano").getInteger("x"),
-                tag.getCompoundTag("volcano").getInteger(
-                "z"));
-        volcano = cluster;
-        NBTTagList outerList = tag.getTagList("shellClusterChunks", 10);
 
-        for (int i = 0; i < outerList.tagCount(); i++) {
-            NBTTagCompound outerTag = outerList.getCompoundTagAt(i);
-            int outerKey = outerTag.getInteger("outer");
-
-            Map<Integer, Tuple<Color, Integer>> innerMap = new HashMap<>();
-            NBTTagList innerList = outerTag.getTagList("innerList", 10);
-
-            for (int j = 0; j < innerList.tagCount(); j++) {
-                NBTTagCompound innerTag = innerList.getCompoundTagAt(j);
-                int innerKey = innerTag.getInteger("inner");
-
-                int r = innerTag.getInteger("r");
-                int g = innerTag.getInteger("g");
-                int b = innerTag.getInteger("b");
-                int a = innerTag.getInteger("a");
-                int value = innerTag.getInteger("value");
-
-                Color color = new Color(r, g, b, a);
-                innerMap.put(innerKey, new Tuple<>(color, value));
-            }
-
-            result.put(outerKey, innerMap);
+        if (tag.contains("volcano")) {
+            ShellCluster cluster = new ShellCluster();
+            CompoundTag volcanoTag = tag.getCompoundOrEmpty("volcano");
+            cluster.point = new com.denfop.world.vein.noise.Point(volcanoTag.getIntOr("x", 0), volcanoTag.getIntOr("z", 0));
+            volcano = cluster;
+        } else {
+            volcano = null;
         }
-        shellClusterChuncks = result;
-        Map<Integer, Map<Integer, List<Integer>>> veinMap = new HashMap<>();
-        NBTTagList outerVeinList = tag.getTagList("veinCoordination", 10);
 
-        for (int i = 0; i < outerVeinList.tagCount(); i++) {
-            NBTTagCompound outerTag = outerVeinList.getCompoundTagAt(i);
-            int outerKey = outerTag.getInteger("outer");
+        Optional<int[]> compact = tag.getIntArray(SHELLS_COMPACT);
+        if (compact.isPresent()) {
+            int[] data = compact.get();
+            int limit = data.length - (data.length % SHELLS_COMPACT_STRIDE);
 
-            Map<Integer, List<Integer>> innerMap = new HashMap<>();
-            NBTTagList innerList = outerTag.getTagList("innerList", 10);
+            for (int i = 0; i < limit; i += SHELLS_COMPACT_STRIDE) {
+                int outerKey = data[i];
+                int innerKey = data[i + 1];
+                Color color = new Color(data[i + 2], true);
+                int value = data[i + 3];
 
-            for (int j = 0; j < innerList.tagCount(); j++) {
-                NBTTagCompound innerTag = innerList.getCompoundTagAt(j);
-                int innerKey = innerTag.getInteger("inner");
+                result.computeIfAbsent(outerKey, key -> new HashMap<>())
+                        .put(innerKey, new Tuple<>(color, value));
+            }
+        } else {
+            ListTag outerList = tag.getListOrEmpty("shellClusterChunks");
 
-                NBTTagList coordsList = innerTag.getTagList("coords", 3);
-                List<Integer> coords = new ArrayList<>();
-                for (int k = 0; k < coordsList.tagCount(); k++) {
-                    coords.add(coordsList.getIntAt(k));
+            for (Tag outerTagEntry : outerList) {
+                if (!(outerTagEntry instanceof CompoundTag outerTag)) {
+                    continue;
+                }
+                int outerKey = outerTag.getIntOr("outer", 0);
+
+                Map<Integer, Tuple<Color, Integer>> innerMap = new HashMap<>();
+                ListTag innerList = outerTag.getListOrEmpty("innerList");
+
+                for (Tag innerTagEntry : innerList) {
+                    if (!(innerTagEntry instanceof CompoundTag innerTag)) {
+                        continue;
+                    }
+                    int innerKey = innerTag.getIntOr("inner", 0);
+
+                    int r = innerTag.getIntOr("r", 0);
+                    int g = innerTag.getIntOr("g", 0);
+                    int b = innerTag.getIntOr("b", 0);
+                    int a = innerTag.getIntOr("a", 0);
+                    int value = innerTag.getIntOr("value", 0);
+
+                    Color color = new Color(r, g, b, a);
+                    innerMap.put(innerKey, new Tuple<>(color, value));
                 }
 
-                innerMap.put(innerKey, coords);
+                result.put(outerKey, innerMap);
             }
-
-            veinMap.put(outerKey, innerMap);
         }
 
-        veinCoordination = veinMap;
+        if (!result.isEmpty()) {
+            shellClusterChuncks = Collections.unmodifiableMap(result);
+        } else {
+            shellClusterChuncks = new HashMap<>();
+        }
     }
 
-    public static NBTTagCompound saveShellClusterChunks() {
-        NBTTagCompound tag = new NBTTagCompound();
-        NBTTagList outerList = new NBTTagList();
-        NBTTagCompound volcanoTag = new NBTTagCompound();
-        if (volcano != null) {
-            volcanoTag.setInteger("x", volcano.point.x);
-            volcanoTag.setInteger("z", volcano.point.y);
-            tag.setTag("volcano", volcanoTag);
+    public static CompoundTag saveShellClusterChunks() {
+        CompoundTag tag = new CompoundTag();
+
+        if (volcano != null && volcano.point != null) {
+            CompoundTag volcanoTag = new CompoundTag();
+            volcanoTag.putInt("x", volcano.point.x);
+            volcanoTag.putInt("z", volcano.point.y);
+            tag.put("volcano", volcanoTag);
         }
-        for (Map.Entry<Integer, Map<Integer, Tuple<Color, Integer>>> outer : shellClusterChuncks.entrySet()) {
-            int outerKey = outer.getKey();
-            NBTTagCompound outerTag = new NBTTagCompound();
-            outerTag.setInteger("outer", outerKey);
 
-            NBTTagList innerList = new NBTTagList();
-            for (Map.Entry<Integer, Tuple<Color, Integer>> inner : outer.getValue().entrySet()) {
-                int innerKey = inner.getKey();
-                Tuple<Color, Integer> tuple = inner.getValue();
-                Color color = tuple.getFirst();
-                int number = tuple.getSecond();
+        Map<Integer, Map<Integer, Tuple<Color, Integer>>> shells = shellClusterChuncks == null
+                ? Collections.emptyMap()
+                : new HashMap<>(shellClusterChuncks);
 
-                NBTTagCompound innerTag = new NBTTagCompound();
-                innerTag.setInteger("inner", innerKey);
-                innerTag.setInteger("r", color.getRed());
-                innerTag.setInteger("g", color.getGreen());
-                innerTag.setInteger("b", color.getBlue());
-                innerTag.setInteger("a", color.getAlpha());
-                innerTag.setInteger("value", number);
+        int entries = 0;
+        for (Map<Integer, Tuple<Color, Integer>> innerMap : shells.values()) {
+            if (innerMap != null) {
+                entries += innerMap.size();
+            }
+        }
 
-                innerList.appendTag(innerTag);
+        int[] compact = new int[entries * SHELLS_COMPACT_STRIDE];
+        int index = 0;
+
+        for (Map.Entry<Integer, Map<Integer, Tuple<Color, Integer>>> outer : shells.entrySet()) {
+            Map<Integer, Tuple<Color, Integer>> innerMap = outer.getValue();
+            if (innerMap == null || innerMap.isEmpty()) {
+                continue;
             }
 
-            outerTag.setTag("innerList", innerList);
-            outerList.appendTag(outerTag);
-        }
-
-        tag.setTag("shellClusterChunks", outerList);
-        NBTTagList veinOuterList = new NBTTagList();
-        for (Map.Entry<Integer, Map<Integer, List<Integer>>> outer : veinCoordination.entrySet()) {
-            int outerKey = outer.getKey();
-            NBTTagCompound outerTag = new NBTTagCompound();
-            outerTag.setInteger("outer", outerKey);
-
-            NBTTagList innerList = new NBTTagList();
-            for (Map.Entry<Integer, List<Integer>> inner : outer.getValue().entrySet()) {
-                int innerKey = inner.getKey();
-                List<Integer> coords = inner.getValue();
-
-                NBTTagCompound innerTag = new NBTTagCompound();
-                innerTag.setInteger("inner", innerKey);
-
-                NBTTagList coordsList = new NBTTagList();
-                for (Integer coord : coords) {
-                    coordsList.appendTag(new NBTTagInt(coord));
+            for (Map.Entry<Integer, Tuple<Color, Integer>> inner : new HashMap<>(innerMap).entrySet()) {
+                Tuple<Color, Integer> tuple = inner.getValue();
+                if (tuple == null || tuple.getA() == null || tuple.getB() == null) {
+                    continue;
                 }
 
-                innerTag.setTag("coords", coordsList);
-                innerList.appendTag(innerTag);
-            }
+                if (index + SHELLS_COMPACT_STRIDE > compact.length) {
+                    compact = Arrays.copyOf(compact, compact.length + SHELLS_COMPACT_STRIDE * 1024);
+                }
 
-            outerTag.setTag("innerList", innerList);
-            veinOuterList.appendTag(outerTag);
+                compact[index++] = outer.getKey();
+                compact[index++] = inner.getKey();
+                compact[index++] = tuple.getA().getRGB();
+                compact[index++] = tuple.getB();
+            }
         }
 
-        tag.setTag("veinCoordination", veinOuterList);
+        if (index != compact.length) {
+            compact = Arrays.copyOf(compact, index);
+        }
+
+        tag.putIntArray(SHELLS_COMPACT, compact);
         return tag;
     }
-    @Override
-    public void readFromNBT(@Nonnull NBTTagCompound compound) {
-        shellClusterChuncks = new HashMap<>();
 
-        if (volcano != null)
-            volcano = null;
-        if (compound.hasKey("shells")) {
-            loadShellClusterChunks(compound.getCompoundTag("shells"));
+    private static <T> T timedSection(String name, Supplier<T> supplier) {
+        long start = System.nanoTime();
+        T result = supplier.get();
+        long elapsed = System.nanoTime() - start;
+        if (elapsed > SLOW_SAVE_WARN_NS) {
+            IUCore.LOGGER.warn("[IU saved-data] Saving section '{}' took {} ms.", name, elapsed / 1_000_000L);
         }
+        return result;
+    }
 
+    private static void warnSlowSave(long start, CompoundTag compound) {
+        long elapsed = System.nanoTime() - start;
+        if (elapsed > SLOW_SAVE_WARN_NS) {
+            IUCore.LOGGER.warn("[IU saved-data] WorldSavedDataIU.save took {} ms. Keys: {}", elapsed / 1_000_000L, compound.keySet());
+        }
+    }
+
+    public void readNBT(CompoundTag compound, HolderLookup.Provider lookupProvider) {
+        if (VeinSystem.system != null) {
+            VeinSystem.system.setChangeListener(null);
+        }
+        loadVeinSurveyJournal(compound.getCompoundOrEmpty(VEIN_SURVEY_JOURNAL));
         SpaceNet.instance.getFakeSpaceSystem().unload();
-        if (compound.hasKey("fakePlayers")) {
-            NBTTagList fakePlayersList = compound.getTagList("fakePlayers", 10);
-            for (int i = 0; i < fakePlayersList.tagCount(); i++) {
-                NBTTagCompound nbt = fakePlayersList.getCompoundTagAt(i);
-                UUID name = nbt.getUniqueId("name");
-                NBTTagList fakesBody = nbt.getTagList("fakesBody", 10);
-                NBTTagList dataBody = nbt.getTagList("dataBody", 10);
-                final Map<IBody, Data> map = new HashMap<>();
-                for (int ii = 0; ii < dataBody.tagCount(); ii++) {
-                    NBTTagCompound nbt1 = dataBody.getCompoundTagAt(ii);
-                    Data data = new Data(nbt1.getCompoundTag("data"));
-                    map.put(data.getBody(), data);
+        shellClusterChuncks = new HashMap<>();
+        if (compound.contains("shells")) {
+
+            loadShellClusterChunks(compound.getCompoundOrEmpty("shells"));
+        }
+        if (compound.contains("fakePlayers")) {
+            ListTag fakePlayersList = compound.getListOrEmpty("fakePlayers");
+            for (Tag nbtEntry : fakePlayersList) {
+                if (!(nbtEntry instanceof CompoundTag nbt)) {
+                    continue;
+                }
+                UUID name = requiredUuid(nbt, "name");
+                ListTag fakesBody = nbt.getListOrEmpty("fakesBody");
+                ListTag dataBody = nbt.getListOrEmpty("dataBody");
+                final Map<String, Double> map = new HashMap<>();
+                for (Tag nbt1Entry : dataBody) {
+                    if (!(nbt1Entry instanceof CompoundTag nbt1)) {
+                        continue;
+                    }
+                    CompoundTag nbt2 = nbt1.getCompoundOrEmpty("data");
+                    map.put(nbt2.getStringOr("nameBody", ""), nbt2.getDoubleOr("percent", 0.0));
                 }
                 SpaceNet.instance.getFakeSpaceSystem().addDataBody(name, map);
                 List<IFakeBody> fakeBodies = new LinkedList<>();
-                for (int ii = 0; ii < fakesBody.tagCount(); ii++) {
-                    NBTTagCompound nbt1 = fakesBody.getCompoundTagAt(ii);
-                    byte id = nbt1.getByte("id");
+                for (Tag nbt1Entry : fakesBody) {
+                    if (!(nbt1Entry instanceof CompoundTag nbt1)) {
+                        continue;
+                    }
+                    byte id = nbt1.getByteOr("id", (byte) 0);
                     if (id == 0) {
-                        FakePlanet fakePlanet = new FakePlanet(nbt1);
+                        FakePlanet fakePlanet = new FakePlanet(nbt1, lookupProvider);
                         fakeBodies.add(fakePlanet);
                         SpaceNet.instance.getFakeSpaceSystem().addFakePlanet(fakePlanet);
-                        SpaceNet.instance.getFakeSpaceSystem().getSpaceTable(fakePlanet.getPlayer()).put(
-                                fakePlanet.getPlanet(),
-                                fakePlanet.getSpaceOperation()
-                        );
+                        SpaceNet.instance.getFakeSpaceSystem().getSpaceTable(fakePlanet.getPlayer()).put(fakePlanet.getPlanet(),
+                                fakePlanet.getSpaceOperation());
                     }
                     if (id == 1) {
-                        FakeSatellite fakePlanet = new FakeSatellite(nbt1);
+                        FakeSatellite fakePlanet = new FakeSatellite(nbt1, lookupProvider);
                         fakeBodies.add(fakePlanet);
                         SpaceNet.instance.getFakeSpaceSystem().addFakeSatellite(fakePlanet);
-                        SpaceNet.instance.getFakeSpaceSystem().getSpaceTable(fakePlanet.getPlayer()).put(
-                                fakePlanet.getSatellite(),
-                                fakePlanet.getSpaceOperation()
-                        );
+                        SpaceNet.instance.getFakeSpaceSystem().getSpaceTable(fakePlanet.getPlayer()).put(fakePlanet.getSatellite(),
+                                fakePlanet.getSpaceOperation());
                     }
                     if (id == 2) {
-                        FakeAsteroid fakePlanet = new FakeAsteroid(nbt1);
+                        FakeAsteroid fakePlanet = new FakeAsteroid(nbt1, lookupProvider);
                         fakeBodies.add(fakePlanet);
                         SpaceNet.instance.getFakeSpaceSystem().addFakeAsteroid(fakePlanet);
-                        SpaceNet.instance.getFakeSpaceSystem().getSpaceTable(fakePlanet.getPlayer()).put(
-                                fakePlanet.getAsteroid(),
-                                fakePlanet.getSpaceOperation()
-                        );
+                        SpaceNet.instance.getFakeSpaceSystem().getSpaceTable(fakePlanet.getPlayer()).put(fakePlanet.getAsteroid(),
+                                fakePlanet.getSpaceOperation());
                     }
 
                 }
@@ -264,120 +314,144 @@ public class WorldSavedDataIU extends WorldSavedData {
         }
 
         VeinSystem.system.unload();
-        if (compound.hasKey("veins")) {
-            NBTTagList veinsList = compound.getTagList("veins", 10);
-            for (int i = 0; i < veinsList.tagCount(); i++) {
-                NBTTagCompound veinTag = veinsList.getCompoundTagAt(i);
+        if (compound.contains("veins")) {
+            ListTag veinsList = compound.getListOrEmpty("veins");
+            for (Tag veinTagEntry : veinsList) {
+                if (!(veinTagEntry instanceof CompoundTag veinTag)) {
+                    continue;
+                }
                 VeinSystem.system.addVein(veinTag);
             }
         }
 
         SpaceNet.instance.getColonieNet().unload();
-        if (compound.hasKey("colonies")) {
-            NBTTagList coloniesList = compound.getTagList("colonies", 10);
-            for (int i = 0; i < coloniesList.tagCount(); i++) {
-                NBTTagCompound colonyTag = coloniesList.getCompoundTagAt(i);
-                SpaceNet.instance.getColonieNet().addColony(colonyTag);
+        if (compound.contains("colonies")) {
+            ListTag coloniesList = compound.getListOrEmpty("colonies");
+            for (Tag colonyTagEntry : coloniesList) {
+                if (!(colonyTagEntry instanceof CompoundTag colonyTag)) {
+                    continue;
+                }
+                SpaceNet.instance.getColonieNet().addColony(colonyTag, lookupProvider);
             }
         }
 
         RadiationSystem.rad_system.clear();
-        if (compound.hasKey("radiations")) {
-            NBTTagList radiationsList = compound.getTagList("radiations", 10);
-            for (int i = 0; i < radiationsList.tagCount(); i++) {
-                NBTTagCompound radiationTag = radiationsList.getCompoundTagAt(i);
+        if (compound.contains("radiations")) {
+            ListTag radiationsList = compound.getListOrEmpty("radiations");
+            for (Tag radiationTagEntry : radiationsList) {
+                if (!(radiationTagEntry instanceof CompoundTag radiationTag)) {
+                    continue;
+                }
                 RadiationSystem.rad_system.addRadiation(radiationTag);
             }
         }
         IUCore.mapStreakInfo.clear();
-        if (compound.hasKey("streaks")) {
-            NBTTagList streaksList = compound.getTagList("streaks", 10);
-            for (int i = 0; i < streaksList.tagCount(); i++) {
-                NBTTagCompound streakTag = streaksList.getCompoundTagAt(i);
-                String nick = streakTag.getString("nick");
-                PlayerStreakInfo streakInfo = new PlayerStreakInfo(streakTag.getCompoundTag("streak"));
+        if (compound.contains("streaks")) {
+            ListTag streaksList = compound.getListOrEmpty("streaks");
+            for (Tag streakTagEntry : streaksList) {
+                if (!(streakTagEntry instanceof CompoundTag streakTag)) {
+                    continue;
+                }
+                String nick = streakTag.getStringOr("nick", "");
+                PlayerStreakInfo streakInfo = new PlayerStreakInfo(streakTag.getCompoundOrEmpty("streak"));
                 IUCore.mapStreakInfo.putIfAbsent(nick, streakInfo);
             }
         }
-        if (compound.hasKey("pollution")) {
-            NBTTagCompound pollutionTag = compound.getCompoundTag("pollution");
+        if (compound.contains("pollution")) {
+            CompoundTag pollutionTag = compound.getCompoundOrEmpty("pollution");
             PollutionManager.pollutionManager.loadData(pollutionTag);
         }
 
-        TileEntityEarthQuarryController.chunkPos.clear();
-        if (compound.hasKey("earth_quarry")) {
-            NBTTagList earthQuarryList = compound.getTagList("earth_quarry", 10);
-            for (int i = 0; i < earthQuarryList.tagCount(); i++) {
-                NBTTagCompound chunkTag = earthQuarryList.getCompoundTagAt(i);
-                int x = chunkTag.getInteger("x");
-                int z = chunkTag.getInteger("z");
-                TileEntityEarthQuarryController.chunkPos.add(new ChunkPos(x, z));
+        BlockEntityEarthQuarryController.chunkPos.clear();
+        if (compound.contains("earth_quarry")) {
+            ListTag earthQuarryList = compound.getListOrEmpty("earth_quarry");
+            for (Tag chunkTagEntry : earthQuarryList) {
+                if (!(chunkTagEntry instanceof CompoundTag chunkTag)) {
+                    continue;
+                }
+                int x = chunkTag.getIntOr("x", 0);
+                int z = chunkTag.getIntOr("z", 0);
+                BlockEntityEarthQuarryController.chunkPos.add(new ChunkPos(x, z));
             }
         }
 
         WorldGenGas.gasMap.clear();
-        if (compound.hasKey("gen_gas")) {
-            NBTTagList gasMapList = compound.getTagList("gen_gas", 10);
-            for (int i = 0; i < gasMapList.tagCount(); i++) {
-                NBTTagCompound gasTag = gasMapList.getCompoundTagAt(i);
-                int x = gasTag.getInteger("x");
-                int z = gasTag.getInteger("z");
-                NBTTagCompound dataTag = gasTag.getCompoundTag("data");
-                WorldGenGas.gasMap.put(new ChunkPos(x, z), new GenData(dataTag));
+        if (compound.contains("gen_gas")) {
+            ListTag gasMapList = compound.getListOrEmpty("gen_gas");
+            for (Tag gasTagEntry : gasMapList) {
+                if (!(gasTagEntry instanceof CompoundTag gasTag)) {
+                    continue;
+                }
+                int x = gasTag.getIntOr("x", 0);
+                int z = gasTag.getIntOr("z", 0);
+                CompoundTag dataTag = gasTag.getCompoundOrEmpty("data");
+                ChunkPos chunk = new ChunkPos(x, z);
+                WorldGenGas.gasMap.put(chunk, new GenData(dataTag, chunk));
             }
         }
         PrimitiveHandler.getMapPrimitives().clear();
-        if (compound.hasKey("primitive")) {
-            NBTTagList primitiveList = compound.getTagList("primitive", 10);
+        if (compound.contains("primitive")) {
+            ListTag primitiveList = compound.getListOrEmpty("primitive");
 
-            for (int i = 0; i < primitiveList.tagCount(); i++) {
-                NBTTagCompound primitiveCompound = primitiveList.getCompoundTagAt(i);
-                NBTTagList playersList = primitiveCompound.getTagList("listPlayers", 10);
+            for (Tag primitiveCompoundEntry : primitiveList) {
+                if (!(primitiveCompoundEntry instanceof CompoundTag primitiveCompound)) {
+                    continue;
+                }
+                ListTag playersList = primitiveCompound.getListOrEmpty("listPlayers");
                 Map<UUID, Double> playerMap = new HashMap<>();
 
-                for (int j = 0; j < playersList.tagCount(); j++) {
-                    NBTTagCompound playerCompound = playersList.getCompoundTagAt(j);
-                    UUID playerUUID = playerCompound.getUniqueId("uuid");
-                    double value = playerCompound.getDouble("value");
+                for (Tag playerCompoundEntry : playersList) {
+                    if (!(playerCompoundEntry instanceof CompoundTag playerCompound)) {
+                        continue;
+                    }
+                    UUID playerUUID = requiredUuid(playerCompound, "uuid");
+                    double value = playerCompound.getDoubleOr("value", 0.0);
 
                     playerMap.put(playerUUID, value);
                 }
 
 
-                EnumPrimitive primitiveType = EnumPrimitive.values()[primitiveCompound.getInteger("id")];
+                EnumPrimitive primitiveType = EnumPrimitive.values()[primitiveCompound.getIntOr("id", 0)];
                 PrimitiveHandler.getMapPrimitives().put(primitiveType, playerMap);
             }
         }
         GasVeinSystem.system.unload();
-        if (compound.hasKey("gasvein")) {
-            NBTTagList gasVeinsList = compound.getTagList("gasvein", 10);
-            for (int i = 0; i < gasVeinsList.tagCount(); i++) {
-                NBTTagCompound gasVeinTag = gasVeinsList.getCompoundTagAt(i);
+        if (compound.contains("gasvein")) {
+            ListTag gasVeinsList = compound.getListOrEmpty("gasvein");
+            for (Tag gasVeinTagEntry : gasVeinsList) {
+                if (!(gasVeinTagEntry instanceof CompoundTag gasVeinTag)) {
+                    continue;
+                }
                 GasVeinSystem.system.addVein(gasVeinTag);
             }
         }
         RelocatorNetwork.instance.onUnload();
-        if (compound.hasKey("relocator")) {
+        if (compound.contains("relocator")) {
 
-            NBTTagCompound tag8 = compound.getCompoundTag("relocator");
+            CompoundTag tag8 = compound.getCompoundOrEmpty("relocator");
 
 
-            NBTTagList nbtTagList = tag8.getTagList("worldUUID", 10);
+            ListTag nbtTagList = tag8.getListOrEmpty("worldUUID");
 
-            for (int i = 0; i < nbtTagList.tagCount(); i++) {
-                NBTTagCompound tag9 = nbtTagList.getCompoundTagAt(i);
-                int id = tag9.getInteger("id");
-
-                NBTTagList nbtTagList1 = tag9.getTagList("listUUID", 10);
+            for (Tag tag9Entry : nbtTagList) {
+                if (!(tag9Entry instanceof CompoundTag tag9)) {
+                    continue;
+                }
+                ResourceKey<Level> resourceKey = ResourceKey.create(Registries.DIMENSION, Identifier.parse(tag9.getStringOr("id", "")));
+                ListTag nbtTagList1 = tag9.getListOrEmpty("listUUID");
                 Map<UUID, List<Point>> uuidMap = new HashMap<>();
-                for (int j = 0; j < nbtTagList1.tagCount(); j++) {
-                    NBTTagCompound tag10 = nbtTagList1.getCompoundTagAt(j);
-                    if (tag10.hasKey("listPoint")) {
-                        UUID uuid = tag10.getUniqueId("uuid");
-                        NBTTagList nbtTagList2 = tag10.getTagList("listPoint", 10);
+                for (Tag tag10Entry : nbtTagList1) {
+                    if (!(tag10Entry instanceof CompoundTag tag10)) {
+                        continue;
+                    }
+                    if (tag10.contains("listPoint")) {
+                        UUID uuid = requiredUuid(tag10, "uuid");
+                        ListTag nbtTagList2 = tag10.getListOrEmpty("listPoint");
                         List<Point> points = new LinkedList<>();
-                        for (int k = 0; k < nbtTagList2.tagCount(); k++) {
-                            NBTTagCompound pointTag = nbtTagList2.getCompoundTagAt(k);
+                        for (Tag pointTagEntry : nbtTagList2) {
+                            if (!(pointTagEntry instanceof CompoundTag pointTag)) {
+                                continue;
+                            }
                             Point point = new Point(pointTag);
                             points.add(point);
                         }
@@ -385,35 +459,39 @@ public class WorldSavedDataIU extends WorldSavedData {
                     }
 
 
-                    RelocatorNetwork.instance.getWorldDataPoints().put(id, uuidMap);
+                    RelocatorNetwork.instance.getWorldDataPoints().put(resourceKey, uuidMap);
                 }
 
             }
         } else {
-            compound.setTag("relocator", new NBTTagCompound());
+            compound.put("relocator", new CompoundTag());
         }
         Map<UUID, Map<String, List<String>>> mapData = new HashMap<>();
         uuidGuideMap.clear();
-        if (compound.hasKey("guide_book")) {
-            NBTTagCompound data = compound.getCompoundTag("guide_book");
-            NBTTagList list = data.getTagList("list", 10);
+        if (compound.contains("guide_book")) {
+            CompoundTag data = compound.getCompoundOrEmpty("guide_book");
+            ListTag list = data.getListOrEmpty("list");
 
-            for (int i = 0; i < list.tagCount(); i++) {
-                NBTTagCompound data1 = list.getCompoundTagAt(i);
-                UUID uuid = data1.getUniqueId("uuid");
+            for (Tag data1Entry : list) {
+                if (!(data1Entry instanceof CompoundTag data1)) {
+                    continue;
+                }
+                UUID uuid = requiredUuid(data1, "uuid");
 
                 Map<String, List<String>> mapQuest = new HashMap<>();
-                NBTTagList list1 = data1.getTagList("list", 10);
+                ListTag list1 = data1.getListOrEmpty("list");
 
-                for (int j = 0; j < list1.tagCount(); j++) {
-                    NBTTagCompound data2 = list1.getCompoundTagAt(j);
-                    String tab = data2.getString("tab");
+                for (Tag data2Entry : list1) {
+                    if (!(data2Entry instanceof CompoundTag data2)) {
+                        continue;
+                    }
+                    String tab = data2.getStringOr("tab", "");
 
-                    NBTTagList list2 = data2.getTagList("list", 8);
+                    ListTag list2 = data2.getListOrEmpty("list");
                     List<String> names = new ArrayList<>();
 
-                    for (int k = 0; k < list2.tagCount(); k++) {
-                        names.add(list2.getStringTagAt(k));
+                    for (int k = 0; k < list2.size(); k++) {
+                        names.add(list2.getStringOr(k, ""));
                     }
 
                     mapQuest.put(tab, names);
@@ -423,178 +501,347 @@ public class WorldSavedDataIU extends WorldSavedData {
             }
         }
         uuidGuideMap = mapData;
-
-
+        bindVeinPersistence();
+        activeInstance = this;
     }
 
-    public NBTTagCompound getTagCompound() {
+    private void loadVeinSurveyJournal(CompoundTag journalTag) {
+        veinSurveyJournal.clear();
+        if (!journalTag.contains("players")) {
+            return;
+        }
+        ListTag players = journalTag.getListOrEmpty("players");
+        for (Tag playerTagEntry : players) {
+            if (!(playerTagEntry instanceof CompoundTag playerTag)) {
+                continue;
+            }
+            Optional<UUID> playerId = playerTag.read("player", UUIDUtil.CODEC);
+            if (playerId.isEmpty()) {
+                continue;
+            }
+            Map<String, VeinSurveyEntry> entries = veinSurveyJournal.computeIfAbsent(playerId.get(), id -> new HashMap<>());
+            ListTag entryList = playerTag.getListOrEmpty("entries");
+            for (Tag entryTag : entryList) {
+                if (!(entryTag instanceof CompoundTag entryCompound)) {
+                    continue;
+                }
+                VeinSurveyEntry entry = VeinSurveyEntry.load(entryCompound);
+                VeinSurveyEntry duplicate = entries.putIfAbsent(entry.getId(), entry);
+                if (duplicate != null) {
+                    duplicate.mergeDiscovery(entry);
+                }
+            }
+        }
+    }
+
+    private static UUID requiredUuid(CompoundTag tag, String key) {
+        return tag.read(key, UUIDUtil.CODEC)
+                .orElseThrow(() -> new IllegalArgumentException("Missing or invalid UUID for " + key));
+    }
+
+    private CompoundTag saveVeinSurveyJournal() {
+        CompoundTag journal = new CompoundTag();
+        ListTag players = new ListTag();
+        for (Map.Entry<UUID, Map<String, VeinSurveyEntry>> playerEntry : veinSurveyJournal.entrySet()) {
+            CompoundTag playerTag = new CompoundTag();
+            playerTag.store("player", UUIDUtil.CODEC, playerEntry.getKey());
+            ListTag entries = new ListTag();
+            for (VeinSurveyEntry entry : playerEntry.getValue().values()) {
+                entries.add(entry.save());
+            }
+            playerTag.put("entries", entries);
+            players.add(playerTag);
+        }
+        journal.put("players", players);
+        return journal;
+    }
+
+    public synchronized void recordSurveyField(UUID playerId, Level level, VeinBase root) {
+        recordSurveyField(playerId, level, root, null);
+    }
+
+
+    public synchronized boolean recordSurveyField(UUID playerId, Level level, VeinBase root, String expectedFieldId) {
+        if (playerId == null || root == null) return false;
+        Map<ChunkPos, VeinSurveyEntry> snapshots = new LinkedHashMap<>();
+        VeinSurveyEntry.snapshotField(level, root, snapshots);
+        VeinSurveyEntry selected = snapshots.get(root.getChunk());
+        if (selected == null || (expectedFieldId != null && !expectedFieldId.equals(selected.getId()))) return false;
+        recordSurveySnapshots(playerId, snapshots);
+        return true;
+    }
+
+    private void recordSurveySnapshots(UUID playerId, Map<ChunkPos, VeinSurveyEntry> snapshots) {
+        if (snapshots.isEmpty()) return;
+        Map<String, VeinSurveyEntry> entries = veinSurveyJournal.computeIfAbsent(playerId, id -> new HashMap<>());
+        Map<String, VeinSurveyEntry> updates = new LinkedHashMap<>();
+        for (VeinSurveyEntry snapshot : snapshots.values()) updates.putIfAbsent(snapshot.getId(), snapshot);
+        boolean changed = false;
+        List<VeinSurveyEntry> oldEntries = new ArrayList<>(entries.values());
+        oldEntries.sort(Comparator.comparingLong(VeinSurveyEntry::getDiscoveredAt)
+                .thenComparing(VeinSurveyEntry::getId));
+        for (VeinSurveyEntry old : oldEntries) {
+            VeinSurveyEntry updated = snapshots.get(new ChunkPos(old.getAnchorChunkX(), old.getAnchorChunkZ()));
+
+
+            if (updated == null || !updated.matchesResource(old)) continue;
+            updated.mergeDiscovery(old);
+            if (!updated.getId().equals(old.getId())) {
+                entries.remove(old.getId());
+                changed = true;
+            }
+        }
+        for (VeinSurveyEntry updated : updates.values()) {
+            VeinSurveyEntry previous = entries.get(updated.getId());
+            if (previous != null) updated.mergeDiscovery(previous);
+            if (previous == null || !previous.hasSameStats(updated)
+                    || previous.isPinned() != updated.isPinned()
+                    || !previous.getLabel().equals(updated.getLabel())
+                    || previous.getDiscoveredAt() != updated.getDiscoveredAt()) {
+                entries.put(updated.getId(), updated);
+                changed = true;
+            }
+        }
+        if (changed) setDirty();
+    }
+
+    public synchronized List<VeinSurveyEntry> getSurveyEntries(UUID playerId, Level level) {
+        Map<String, VeinSurveyEntry> stored = veinSurveyJournal.get(playerId);
+        if (stored == null || stored.isEmpty()) return List.of();
+        boolean changed = false;
+
+
+        List<VeinSurveyEntry> result = new ArrayList<>(stored.size());
+        for (Map.Entry<String, VeinSurveyEntry> row : stored.entrySet()) {
+            VeinSurveyEntry previous = row.getValue();
+            VeinSurveyEntry current = previous;
+            if (level != null && Level.OVERWORLD.equals(level.dimension()) && VeinSystem.system != null) {
+                VeinBase root = VeinSystem.system.getVein(new ChunkPos(previous.getAnchorChunkX(), previous.getAnchorChunkZ()));
+                if (root != VeinSystem.system.getEMPTY() && root.getMaxCol() > 0 && previous.matchesResource(root)) {
+                    List<VeinBase> members = VeinSystem.system.getSurveyMembers(level, root.getChunk());
+                    VeinSurveyEntry refreshed = VeinSurveyEntry.fromField(root, members, previous, previous.getDiscoveredAt());
+                    if (refreshed != null) current = refreshed.withSavedAnchor(previous);
+                }
+            }
+            if (!previous.hasSameStats(current)) {
+                row.setValue(current);
+                changed = true;
+            }
+            result.add(current);
+        }
+        if (changed) setDirty();
+        result.sort(Comparator.comparing(VeinSurveyEntry::isPinned).reversed()
+                .thenComparing(VeinSurveyEntry::getDiscoveredAt, Comparator.reverseOrder())
+                .thenComparingInt(VeinSurveyEntry::getAnchorChunkX)
+                .thenComparingInt(VeinSurveyEntry::getAnchorChunkZ)
+                .thenComparing(VeinSurveyEntry::getId));
+        return List.copyOf(result);
+    }
+
+    public synchronized boolean toggleSurveyPin(UUID playerId, String entryId) {
+        Map<String, VeinSurveyEntry> entries = veinSurveyJournal.get(playerId);
+        if (entries == null) {
+            return false;
+        }
+        VeinSurveyEntry entry = entries.get(entryId);
+        if (entry == null) {
+            return false;
+        }
+        entry.setPinned(!entry.isPinned());
+        setDirty();
+        return true;
+    }
+
+    public synchronized boolean setSurveyLabel(UUID playerId, String entryId, String label) {
+        Map<String, VeinSurveyEntry> entries = veinSurveyJournal.get(playerId);
+        if (entries == null || !entries.containsKey(entryId)) {
+            return false;
+        }
+        entries.get(entryId).setLabel(label);
+        setDirty();
+        return true;
+    }
+
+    public Level getWorld() {
+        return world;
+    }
+
+    public void setWorld(final Level world) {
+        this.world = world;
+    }
+
+    public CompoundTag getTagCompound() {
 
         return this.tagCompound;
     }
 
-    @Nonnull
-    @Override
-    public NBTTagCompound writeToNBT(@Nonnull NBTTagCompound compound) {
-        compound = new NBTTagCompound();
+    private CompoundTag save(HolderLookup.Provider registries) {
+        long saveStart = System.nanoTime();
+        CompoundTag compound = new CompoundTag();
 
-        NBTTagList fakePlayersList = new NBTTagList();
-        for (UUID player : SpaceNet.instance.getFakeSpaceSystem().getBodyMap().keySet()) {
-            NBTTagCompound nbt = new NBTTagCompound();
-            nbt.setUniqueId("name", player);
+        ListTag fakePlayersList = new ListTag();
+        for (UUID player : new ArrayList<>(SpaceNet.instance.getFakeSpaceSystem().getBodyMap().keySet())) {
+            CompoundTag nbt = new CompoundTag();
+            nbt.store("name", UUIDUtil.CODEC, player);
             final List<IFakeBody> list = SpaceNet.instance.getFakeSpaceSystem().getBodyMap().get(
                     player);
-            final Map<IBody, Data> map = SpaceNet.instance.getFakeSpaceSystem().getDataFromUUID(
+            final Map<String, Double> map = SpaceNet.instance.getFakeSpaceSystem().getDataFromUUID(
                     player);
-            NBTTagList fakesBody = new NBTTagList();
-            for (IFakeBody fakeBody : list) {
-                NBTTagCompound nbt1 = new NBTTagCompound();
+            ListTag fakesBody = new ListTag();
+            for (IFakeBody fakeBody : new ArrayList<>(list)) {
+                CompoundTag nbt1 = new CompoundTag();
                 if (fakeBody instanceof IFakePlanet) {
-                    nbt1.setByte("id", (byte) 0);
+                    nbt1.putByte("id", (byte) 0);
                 }
                 if (fakeBody instanceof IFakeSatellite) {
-                    nbt1.setByte("id", (byte) 1);
+                    nbt1.putByte("id", (byte) 1);
                 }
                 if (fakeBody instanceof IFakeAsteroid) {
-                    nbt1.setByte("id", (byte) 2);
+                    nbt1.putByte("id", (byte) 2);
                 }
-                fakeBody.writeNBTTagCompound(nbt1);
-                fakesBody.appendTag(nbt1);
+                fakeBody.writeNBTTagCompound(nbt1, registries);
+                fakesBody.add(nbt1);
             }
-            nbt.setTag("fakesBody", fakesBody);
-            NBTTagList dataBody = new NBTTagList();
-            for (Map.Entry<IBody, Data> dataEntry : map.entrySet()) {
-                NBTTagCompound nbt1 = new NBTTagCompound();
-                nbt1.setTag("data", dataEntry.getValue().writeNBT());
-                dataBody.appendTag(nbt1);
+            nbt.put("fakesBody", fakesBody);
+            ListTag dataBody = new ListTag();
+            for (Map.Entry<String, Double> dataEntry : map.entrySet()) {
+                CompoundTag nbt1 = new CompoundTag();
+                CompoundTag nbt2 = new CompoundTag();
+                nbt2.putString("nameBody",dataEntry.getKey());
+                nbt2.putDouble("percent",dataEntry.getValue());
+                nbt1.put("data", nbt2);
+                dataBody.add(nbt1);
             }
-            nbt.setTag("dataBody", dataBody);
-            fakePlayersList.appendTag(nbt);
+            nbt.put("dataBody", dataBody);
+            fakePlayersList.add(nbt);
         }
-        compound.setTag("fakePlayers", fakePlayersList);
+        compound.put("fakePlayers", fakePlayersList);
 
-        NBTTagList veinsList = new NBTTagList();
-        for (Vein vein : VeinSystem.system.getVeinsList()) {
-            veinsList.appendTag(vein.writeTag());
+        ListTag veinsList = new ListTag();
+        for (VeinBase vein : new ArrayList<>(VeinSystem.system.getVeinsList())) {
+            veinsList.add(vein.writeTag());
         }
-        compound.setTag("veins", veinsList);
+        compound.put("veins", veinsList);
+        compound.put(VEIN_SURVEY_JOURNAL, saveVeinSurveyJournal());
 
-        NBTTagList coloniesList = new NBTTagList();
-        for (UUID player : SpaceNet.instance.getColonieNet().getList()) {
-            coloniesList.appendTag(SpaceNet.instance.getColonieNet().writeNBT(new NBTTagCompound(), player));
+        ListTag coloniesList = new ListTag();
+        for (UUID player : new ArrayList<>(SpaceNet.instance.getColonieNet().getList())) {
+            coloniesList.add(SpaceNet.instance.getColonieNet().writeNBT(new CompoundTag(), player, registries));
         }
-        compound.setTag("colonies", coloniesList);
+        compound.put("colonies", coloniesList);
 
-        NBTTagList radiationsList = new NBTTagList();
-        for (Radiation radiation : RadiationSystem.rad_system.radiationList) {
-            radiationsList.appendTag(radiation.writeCompound());
+        ListTag radiationsList = new ListTag();
+        for (Radiation radiation : new ArrayList<>(RadiationSystem.rad_system.radiationList)) {
+            radiationsList.add(radiation.writeCompound());
         }
-        compound.setTag("radiations", radiationsList);
-        NBTTagList primitive = new NBTTagList();
-        for (Map.Entry<EnumPrimitive, Map<UUID, Double>> entry : PrimitiveHandler.getMapPrimitives().entrySet()) {
-            NBTTagCompound primitives = new NBTTagCompound();
-            NBTTagList players = new NBTTagList();
-            for (Map.Entry<UUID, Double> entry1 : entry.getValue().entrySet()) {
-                NBTTagCompound player = new NBTTagCompound();
-                player.setUniqueId("uuid", entry1.getKey());
-                player.setDouble("value", entry1.getValue());
-                players.appendTag(player);
+        compound.put("radiations", radiationsList);
+        ListTag primitive = new ListTag();
+        for (Map.Entry<EnumPrimitive, Map<UUID, Double>> entry : new HashMap<>(PrimitiveHandler.getMapPrimitives()).entrySet()) {
+            CompoundTag primitives = new CompoundTag();
+            ListTag players = new ListTag();
+            for (Map.Entry<UUID, Double> entry1 : new HashMap<>(entry.getValue()).entrySet()) {
+                CompoundTag player = new CompoundTag();
+                player.store("uuid", UUIDUtil.CODEC, entry1.getKey());
+                player.putDouble("value", entry1.getValue());
+                players.add(player);
             }
-            primitives.setTag("listPlayers", players);
-            primitives.setInteger("id", entry.getKey().ordinal());
-            primitive.appendTag(primitives);
+            primitives.put("listPlayers", players);
+            primitives.putInt("id", entry.getKey().ordinal());
+            primitive.add(primitives);
         }
-        compound.setTag("primitive", primitive);
+        compound.put("primitive", primitive);
 
-        NBTTagList streaksList = new NBTTagList();
-        for (Map.Entry<String, PlayerStreakInfo> entry : IUCore.mapStreakInfo.entrySet()) {
-            NBTTagCompound streakTag = new NBTTagCompound();
-            streakTag.setString("nick", entry.getKey());
-            streakTag.setTag("streak", entry.getValue().writeNBT());
-            streaksList.appendTag(streakTag);
+        ListTag streaksList = new ListTag();
+        for (Map.Entry<String, PlayerStreakInfo> entry : new HashMap<>(IUCore.mapStreakInfo).entrySet()) {
+            CompoundTag streakTag = new CompoundTag();
+            streakTag.putString("nick", entry.getKey());
+            streakTag.put("streak", entry.getValue().writeNBT());
+            streaksList.add(streakTag);
         }
-        compound.setTag("streaks", streaksList);
+        compound.put("streaks", streaksList);
 
-        compound.setTag("pollution", PollutionManager.pollutionManager.writeCompound());
+        compound.put("pollution", timedSection("pollution", () -> PollutionManager.pollutionManager.writeCompound()));
 
-        NBTTagList earthQuarryList = new NBTTagList();
-        for (ChunkPos chunkPos : TileEntityEarthQuarryController.chunkPos) {
-            NBTTagCompound chunkTag = new NBTTagCompound();
-            chunkTag.setInteger("x", chunkPos.x);
-            chunkTag.setInteger("z", chunkPos.z);
-            earthQuarryList.appendTag(chunkTag);
+        ListTag earthQuarryList = new ListTag();
+        for (ChunkPos chunkPos : new ArrayList<>(BlockEntityEarthQuarryController.chunkPos)) {
+            CompoundTag chunkTag = new CompoundTag();
+            chunkTag.putInt("x", chunkPos.x());
+            chunkTag.putInt("z", chunkPos.z());
+            earthQuarryList.add(chunkTag);
         }
-        compound.setTag("earth_quarry", earthQuarryList);
+        compound.put("earth_quarry", earthQuarryList);
 
-        NBTTagList gasMapList = new NBTTagList();
-        for (Map.Entry<ChunkPos, GenData> entry : WorldGenGas.gasMap.entrySet()) {
-            NBTTagCompound gasTag = new NBTTagCompound();
-            gasTag.setInteger("x", entry.getKey().x);
-            gasTag.setInteger("z", entry.getKey().z);
-            gasTag.setTag("data", entry.getValue().writeNBT());
-            gasMapList.appendTag(gasTag);
+        ListTag gasMapList = new ListTag();
+        for (Map.Entry<ChunkPos, GenData> entry : new HashMap<>(WorldGenGas.gasMap).entrySet()) {
+            CompoundTag gasTag = new CompoundTag();
+            gasTag.putInt("x", entry.getKey().x());
+            gasTag.putInt("z", entry.getKey().z());
+            gasTag.put("data", entry.getValue().writeNBT());
+            gasMapList.add(gasTag);
         }
-        compound.setTag("gen_gas", gasMapList);
+        compound.put("gen_gas", gasMapList);
 
-        NBTTagList gasVeinsList = new NBTTagList();
-        for (GasVein gasVein : GasVeinSystem.system.getVeinsList()) {
-            gasVeinsList.appendTag(gasVein.writeTag());
+        ListTag gasVeinsList = new ListTag();
+        for (GasVeinBase gasVein : new ArrayList<>(GasVeinSystem.system.getVeinsList())) {
+            gasVeinsList.add(gasVein.writeTag());
         }
-        compound.setTag("gasvein", gasVeinsList);
+        compound.put("gasvein", gasVeinsList);
 
-        final Map<Integer, Map<UUID, List<Point>>> map = RelocatorNetwork.instance.getWorldDataPoints();
-        NBTTagCompound relocatorTag = new NBTTagCompound();
-        NBTTagList worldListTag = new NBTTagList();
+        final Map<ResourceKey<Level>, Map<UUID, List<Point>>> map = new HashMap<>(RelocatorNetwork.instance.getWorldDataPoints());
+        CompoundTag relocatorTag = new CompoundTag();
+        ListTag worldListTag = new ListTag();
 
-        for (Map.Entry<Integer, Map<UUID, List<Point>>> worldEntry : map.entrySet()) {
-            NBTTagCompound worldTag = new NBTTagCompound();
-            worldTag.setInteger("id", worldEntry.getKey());
-            NBTTagList uuidListTag = new NBTTagList();
+        for (Map.Entry<ResourceKey<Level>, Map<UUID, List<Point>>> worldEntry : map.entrySet()) {
+            CompoundTag worldTag = new CompoundTag();
+            worldTag.putString("id", worldEntry.getKey().identifier().toString());
+            ListTag uuidListTag = new ListTag();
 
-            for (Map.Entry<UUID, List<Point>> uuidEntry : worldEntry.getValue().entrySet()) {
-                NBTTagCompound uuidTag = new NBTTagCompound();
-                uuidTag.setUniqueId("uuid", uuidEntry.getKey());
+            for (Map.Entry<UUID, List<Point>> uuidEntry : new HashMap<>(worldEntry.getValue()).entrySet()) {
+                CompoundTag uuidTag = new CompoundTag();
+                uuidTag.store("uuid", UUIDUtil.CODEC, uuidEntry.getKey());
 
-                NBTTagList pointsListTag = new NBTTagList();
-                for (Point point : uuidEntry.getValue()) {
-                    pointsListTag.appendTag(point.writeToNBT(new NBTTagCompound()));
+                ListTag pointsListTag = new ListTag();
+                for (Point point : new ArrayList<>(uuidEntry.getValue())) {
+                    pointsListTag.add(point.writeToNBT(new CompoundTag()));
                 }
 
-                uuidTag.setTag("listPoint", pointsListTag);
-                uuidListTag.appendTag(uuidTag);
+                uuidTag.put("listPoint", pointsListTag);
+                uuidListTag.add(uuidTag);
             }
 
-            worldTag.setTag("listUUID", uuidListTag);
-            worldListTag.appendTag(worldTag);
+            worldTag.put("listUUID", uuidListTag);
+            worldListTag.add(worldTag);
         }
 
-        relocatorTag.setTag("worldUUID", worldListTag);
-        final Map<UUID, Map<String, List<String>>> mapData = uuidGuideMap;
-        if (!mapData.isEmpty()){
-            NBTTagCompound data = new NBTTagCompound();
-            NBTTagList list = new NBTTagList();
-            for (Map.Entry<UUID, Map<String, List<String>>> entry : mapData.entrySet()){
-                NBTTagCompound data1 = new NBTTagCompound();
-                data1.setUniqueId("uuid",entry.getKey());
-                NBTTagList list1 = new NBTTagList();
+        relocatorTag.put("worldUUID", worldListTag);
+        compound.put("relocator", relocatorTag);
+        final Map<UUID, Map<String, List<String>>> mapData = new HashMap<>(uuidGuideMap);
+        if (!mapData.isEmpty()) {
+            CompoundTag data = new CompoundTag();
+            ListTag list = new ListTag();
+            for (Map.Entry<UUID, Map<String, List<String>>> entry : mapData.entrySet()) {
+                CompoundTag data1 = new CompoundTag();
+                data1.store("uuid", UUIDUtil.CODEC, entry.getKey());
+                ListTag list1 = new ListTag();
                 Map<String, List<String>> mapQuest = entry.getValue();
-                for (Map.Entry<String, List<String>> quest : mapQuest.entrySet()){
-                    NBTTagCompound data2 = new NBTTagCompound();
-                    data2.setString("tab",quest.getKey());
-                    NBTTagList list2 = new NBTTagList();
-                    quest.getValue().forEach(name -> list2.appendTag(new NBTTagString(name)));
-                    data2.setTag("list",list2);
-                    list1.appendTag(data2);
+                for (Map.Entry<String, List<String>> quest : new HashMap<>(mapQuest).entrySet()) {
+                    CompoundTag data2 = new CompoundTag();
+                    data2.putString("tab", quest.getKey());
+                    ListTag list2 = new ListTag();
+                    new ArrayList<>(quest.getValue()).forEach(name -> list2.add(StringTag.valueOf(name)));
+                    data2.put("list", list2);
+                    list1.add(data2);
                 }
-                data1.setTag("list",list1);
-                list.appendTag(data1);
+                data1.put("list", list1);
+                list.add(data1);
             }
-            data.setTag("list",list);
-            compound.setTag("guide_book", data);
+            data.put("list", list);
+            compound.put("guide_book", data);
         }
-        compound.setTag("relocator", relocatorTag);
-
-        compound.setTag("shells", saveShellClusterChunks());
+        compound.put("shells", timedSection("shells", WorldSavedDataIU::saveShellClusterChunks));
         this.tagCompound = compound;
+        warnSlowSave(saveStart, compound);
+        IUCore.LOGGER.warn("[IU saved-data] Saving section successes.");
         return compound;
     }
 

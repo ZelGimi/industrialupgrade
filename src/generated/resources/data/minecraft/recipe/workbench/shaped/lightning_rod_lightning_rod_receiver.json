@@ -1,0 +1,16 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:plates/steel",
+    "B": "industrialupgrade:lightning_rod/lightning_rod_casing"
+  },
+  "pattern": [
+    " A ",
+    " A ",
+    "ABA"
+  ],
+  "result": {
+    "id": "industrialupgrade:lightning_rod/lightning_rod_receiver"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_158_element",
+    "B": "industrialupgrade:blockresource/advanced_machine",
+    "C": "industrialupgrade:crafting_elements/crafting_276_element",
+    "D": "industrialupgrade:crafting_elements/crafting_72_element",
+    "E": "industrialupgrade:crafting_elements/crafting_44_element"
+  },
+  "pattern": [
+    " D ",
+    "ABE",
+    " C "
+  ],
+  "result": {
+    "id": "simplyquarries:simplyquarries/simply_quarry"
+  }
+}

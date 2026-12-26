@@ -1,0 +1,169 @@
+{
+  "variants": {
+    "facing=north,type=compressor": {
+      "model": "industrialupgrade:block/animation/primal/compressor/body"
+    },
+    "facing=south,type=compressor": {
+      "model": "industrialupgrade:block/animation/primal/compressor/body",
+      "y": 180
+    },
+    "facing=west,type=compressor": {
+      "model": "industrialupgrade:block/animation/primal/compressor/body",
+      "y": 270
+    },
+    "facing=east,type=compressor": {
+      "model": "industrialupgrade:block/animation/primal/compressor/body",
+      "y": 90
+    },
+    "facing=north,type=compressor_active": {
+      "model": "industrialupgrade:block/animation/primal/compressor/body"
+    },
+    "facing=south,type=compressor_active": {
+      "model": "industrialupgrade:block/animation/primal/compressor/body",
+      "y": 180
+    },
+    "facing=west,type=compressor_active": {
+      "model": "industrialupgrade:block/animation/primal/compressor/body",
+      "y": 270
+    },
+    "facing=east,type=compressor_active": {
+      "model": "industrialupgrade:block/animation/primal/compressor/body",
+      "y": 90
+    },
+    "facing=north,type=compressor_1": {
+      "model": "industrialupgrade:block/animation/primal/compressor/body"
+    },
+    "facing=south,type=compressor_1": {
+      "model": "industrialupgrade:block/animation/primal/compressor/body",
+      "y": 180
+    },
+    "facing=west,type=compressor_1": {
+      "model": "industrialupgrade:block/animation/primal/compressor/body",
+      "y": 270
+    },
+    "facing=east,type=compressor_1": {
+      "model": "industrialupgrade:block/animation/primal/compressor/body",
+      "y": 90
+    },
+    "facing=north,type=compressor_2": {
+      "model": "industrialupgrade:block/animation/primal/compressor/body"
+    },
+    "facing=south,type=compressor_2": {
+      "model": "industrialupgrade:block/animation/primal/compressor/body",
+      "y": 180
+    },
+    "facing=west,type=compressor_2": {
+      "model": "industrialupgrade:block/animation/primal/compressor/body",
+      "y": 270
+    },
+    "facing=east,type=compressor_2": {
+      "model": "industrialupgrade:block/animation/primal/compressor/body",
+      "y": 90
+    },
+    "facing=north,type=compressor_3": {
+      "model": "industrialupgrade:block/animation/primal/compressor/body"
+    },
+    "facing=south,type=compressor_3": {
+      "model": "industrialupgrade:block/animation/primal/compressor/body",
+      "y": 180
+    },
+    "facing=west,type=compressor_3": {
+      "model": "industrialupgrade:block/animation/primal/compressor/body",
+      "y": 270
+    },
+    "facing=east,type=compressor_3": {
+      "model": "industrialupgrade:block/animation/primal/compressor/body",
+      "y": 90
+    },
+    "facing=north,type=compressor_4": {
+      "model": "industrialupgrade:block/animation/primal/compressor/body"
+    },
+    "facing=south,type=compressor_4": {
+      "model": "industrialupgrade:block/animation/primal/compressor/body",
+      "y": 180
+    },
+    "facing=west,type=compressor_4": {
+      "model": "industrialupgrade:block/animation/primal/compressor/body",
+      "y": 270
+    },
+    "facing=east,type=compressor_4": {
+      "model": "industrialupgrade:block/animation/primal/compressor/body",
+      "y": 90
+    },
+    "facing=north,type=compressor_5": {
+      "model": "industrialupgrade:block/animation/primal/compressor/body"
+    },
+    "facing=south,type=compressor_5": {
+      "model": "industrialupgrade:block/animation/primal/compressor/body",
+      "y": 180
+    },
+    "facing=west,type=compressor_5": {
+      "model": "industrialupgrade:block/animation/primal/compressor/body",
+      "y": 270
+    },
+    "facing=east,type=compressor_5": {
+      "model": "industrialupgrade:block/animation/primal/compressor/body",
+      "y": 90
+    },
+    "facing=north,type=compressor_6": {
+      "model": "industrialupgrade:block/animation/primal/compressor/body"
+    },
+    "facing=south,type=compressor_6": {
+      "model": "industrialupgrade:block/animation/primal/compressor/body",
+      "y": 180
+    },
+    "facing=west,type=compressor_6": {
+      "model": "industrialupgrade:block/animation/primal/compressor/body",
+      "y": 270
+    },
+    "facing=east,type=compressor_6": {
+      "model": "industrialupgrade:block/animation/primal/compressor/body",
+      "y": 90
+    },
+    "facing=north,type=compressor_7": {
+      "model": "industrialupgrade:block/animation/primal/compressor/body"
+    },
+    "facing=south,type=compressor_7": {
+      "model": "industrialupgrade:block/animation/primal/compressor/body",
+      "y": 180
+    },
+    "facing=west,type=compressor_7": {
+      "model": "industrialupgrade:block/animation/primal/compressor/body",
+      "y": 270
+    },
+    "facing=east,type=compressor_7": {
+      "model": "industrialupgrade:block/animation/primal/compressor/body",
+      "y": 90
+    },
+    "facing=north,type=compressor_8": {
+      "model": "industrialupgrade:block/animation/primal/compressor/body"
+    },
+    "facing=south,type=compressor_8": {
+      "model": "industrialupgrade:block/animation/primal/compressor/body",
+      "y": 180
+    },
+    "facing=west,type=compressor_8": {
+      "model": "industrialupgrade:block/animation/primal/compressor/body",
+      "y": 270
+    },
+    "facing=east,type=compressor_8": {
+      "model": "industrialupgrade:block/animation/primal/compressor/body",
+      "y": 90
+    },
+    "facing=north,type=compressor_9": {
+      "model": "industrialupgrade:block/animation/primal/compressor/body"
+    },
+    "facing=south,type=compressor_9": {
+      "model": "industrialupgrade:block/animation/primal/compressor/body",
+      "y": 180
+    },
+    "facing=west,type=compressor_9": {
+      "model": "industrialupgrade:block/animation/primal/compressor/body",
+      "y": 270
+    },
+    "facing=east,type=compressor_9": {
+      "model": "industrialupgrade:block/animation/primal/compressor/body",
+      "y": 90
+    }
+  }
+}

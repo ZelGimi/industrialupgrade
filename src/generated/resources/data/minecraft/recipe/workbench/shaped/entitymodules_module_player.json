@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "B": "industrialupgrade:alloycasing/red_brass",
+    "C": "industrialupgrade:module_schedule",
+    "D": "#c:ingots/invar",
+    "E": "industrialupgrade:alloycasing/nichrome"
+  },
+  "pattern": [
+    " B ",
+    "DCD",
+    "EBE"
+  ],
+  "result": {
+    "id": "industrialupgrade:entitymodules/module_player"
+  }
+}

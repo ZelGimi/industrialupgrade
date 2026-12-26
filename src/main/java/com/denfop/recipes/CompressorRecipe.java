@@ -2,6 +2,7 @@ package com.denfop.recipes;
 
 import com.denfop.IUItem;
 import com.denfop.api.Recipes;
+import com.denfop.api.crop.CropNetwork;
 import com.denfop.api.recipe.BaseMachineRecipe;
 import com.denfop.api.recipe.Input;
 import com.denfop.api.recipe.RecipeOutput;
@@ -9,135 +10,218 @@ import com.denfop.blocks.FluidName;
 import com.denfop.recipe.IInputHandler;
 import com.denfop.register.RegisterOreDictionary;
 import com.denfop.utils.ModUtils;
-import net.minecraft.init.Blocks;
-import net.minecraft.init.Items;
-import net.minecraft.item.ItemStack;
-import net.minecraftforge.oredict.OreDictionary;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Blocks;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 
 public class CompressorRecipe {
-
-    public static final String[] recipe = {"plate", "smalldust", "verysmalldust"};
-    public static final String[] recipe1 = {"doubleplate", "dust", "smalldust"};
+    public static final String[] recipe = {"c:plates/", "c:smalldust/", "c:verysmalldust/"};
+    public static final String[] recipe1 = {"c:doubleplate/", "c:dusts/", "c:smalldust/"};
     public static final String[] recipe2 = {"Osmium", "Tantalum", "Cadmium"};
+
+    public static List<String> itemNames7() {
+        return Arrays.asList(
+                "Arsenic",
+                "Barium",
+                "Bismuth",
+                "Gadolinium",
+                "Gallium",
+                "Hafnium",
+                "Yttrium",
+                "Molybdenum",
+                "Neodymium",
+                "Niobium",
+                "Palladium",
+                "Polonium",
+                "Strontium",
+                "Thallium",
+                "Zirconium"
+        );
+    }
+
+    public static List<String> itemNames() {
+        List<String> list = new ArrayList<>();
+        list.add("Mikhail");
+        list.add("Aluminium");
+        list.add("vanadium");
+        list.add("Tungsten");
+        list.add("Invar");
+        list.add("Caravky");
+        list.add("Cobalt");
+        list.add("Magnesium");
+        list.add("Nickel");
+        list.add("Platinum");
+        list.add("Titanium");
+        list.add("Chromium");
+        list.add("Spinel");
+        list.add("Electrum");
+        list.add("Silver");
+        list.add("Zinc");
+        list.add("Manganese");
+        list.add("Iridium");
+        list.add("Germanium");
+        return list;
+    }
+
+    public static List<String> itemNames1() {
+        List<String> list = new ArrayList<>();
+        list.add("Aluminumbronze");
+        list.add("Alumel");
+        list.add("Redbrass");
+        list.add("Muntsa");
+        list.add("Nichrome");
+        list.add("Alcled");
+        list.add("Vanadoalumite");
+        list.add("Vitalium");
+        list.add("Duralumin");
+        list.add("Ferromanganese");
+        list.add("AluminiumSilicon");
+        list.add("BerylliumBronze");
+        list.add("Zeliber");
+        list.add("StainlessSteel");
+        list.add("Inconel");
+        list.add("Nitenol");
+        list.add("Stellite");
+        list.add("HafniumBoride");
+        list.add("Woods");
+        list.add("Nimonic");
+        list.add("TantalumTungstenHafnium");
+        list.add("Permalloy");
+        list.add("AluminiumLithium");
+        list.add("CobaltChrome");
+        list.add("HafniumCarbide");
+        list.add("MolybdenumSteel");
+        list.add("NiobiumTitanium");
+        list.add("Osmiridium");
+        list.add("SuperalloyHaynes");
+        list.add("SuperalloyRene");
+        list.add("YttriumAluminiumGarnet");
+        list.add("GalliumArsenic");
+        return list;
+    }
 
     public static void recipe() {
         addcompressor(ModUtils.setSize(IUItem.iridiumShard, 9), IUItem.iridiumOre);
 
-        addcompressor(new ItemStack(IUItem.sunnarium, 1, 3), new ItemStack(IUItem.sunnarium, 1, 2));
-        addcompressor(IUItem.carbonPlate, 9, new ItemStack(IUItem.compresscarbon));
-        addcompressor(IUItem.advancedAlloy, 9, new ItemStack(IUItem.compressAlloy));
-        addcompressor(IUItem.iridiumPlate, 4, new ItemStack(IUItem.compressIridiumplate));
-        addcompressor(ModUtils.getCellFromFluid(FluidName.fluidNeutron.getInstance()), 1, new ItemStack(IUItem.neutronium));
-        addcompressor(new ItemStack(IUItem.compressIridiumplate), 9, new ItemStack(IUItem.doublecompressIridiumplate));
-        addcompressor(new ItemStack(IUItem.neutronium), 9, new ItemStack(IUItem.neutroniumingot, 1));
+        addcompressor(new ItemStack(IUItem.sunnarium.getStack(3)), new ItemStack(IUItem.sunnarium.getStack(2)));
+        addcompressor(IUItem.carbonPlate, 9, new ItemStack(IUItem.compresscarbon.getItem()));
+        addcompressor(IUItem.advancedAlloy, 9, new ItemStack(IUItem.compressAlloy.getItem()));
+        addcompressor(IUItem.iridiumPlate, 4, new ItemStack(IUItem.compressIridiumplate.getItem()));
+        addcompressor(ModUtils.getCellFromFluid(FluidName.fluidneutron.getInstance().get()), 1, new ItemStack(IUItem.neutronium.getItem()));
+        addcompressor(new ItemStack(IUItem.compressIridiumplate.getItem()), 9, new ItemStack(IUItem.doublecompressIridiumplate.getItem()));
+        addcompressor(new ItemStack(IUItem.neutronium.getItem()), 9, new ItemStack(IUItem.neutroniumingot.getItem(), 1));
         addcompressor(IUItem.coalBall, 1, IUItem.compressedCoalBall);
-        addcompressor(IUItem.coal_chunk, 9, new ItemStack(IUItem.coal_chunk1)
+        addcompressor(IUItem.coal_chunk, 9, new ItemStack(IUItem.coal_chunk1.getItem()));
+        addcompressor(new ItemStack(IUItem.smalldust.getStack(49)), 9, new ItemStack(IUItem.iudust.getStack(75)));
+        addcompressor(new ItemStack(IUItem.smalldust.getStack(50)), 9, new ItemStack(IUItem.iudust.getStack(77)));
+        addcompressor(new ItemStack(IUItem.smalldust.getStack(47)), 9, new ItemStack(IUItem.iudust.getStack(74)));
+        addcompressor(new ItemStack(IUItem.smalldust.getStack(24)), 9, new ItemStack(IUItem.iudust.getStack(28)));
+        addcompressor(new ItemStack(IUItem.smalldust.getStack(48)), 9, new ItemStack(IUItem.iudust.getStack(76)));
 
-        );
-        addcompressor(new ItemStack(IUItem.smalldust, 1, 49), 9, new ItemStack(IUItem.iudust, 1, 75));
-        addcompressor(new ItemStack(IUItem.smalldust, 1, 50), 9, new ItemStack(IUItem.iudust, 1, 77));
-        addcompressor(new ItemStack(IUItem.smalldust, 1, 47), 9, new ItemStack(IUItem.iudust, 1, 74));
-        addcompressor(new ItemStack(IUItem.smalldust, 1, 24), 9, new ItemStack(IUItem.iudust, 1, 28));
-        addcompressor(new ItemStack(IUItem.smalldust, 1, 28), 9, new ItemStack(IUItem.iudust, 1, 23));
-        addcompressor(new ItemStack(IUItem.smalldust, 1, 48), 9, new ItemStack(IUItem.iudust, 1, 76));
+        addcompressor(new ItemStack(IUItem.smalldust.getStack(28)), 9, new ItemStack(IUItem.iudust.getStack(23)));
 
-        for (int i = 0; i < RegisterOreDictionary.itemNames().size(); i++) {
+        for (int i = 0; i < itemNames().size(); i++) {
 
             addcompressor(
-                    "block" + RegisterOreDictionary.itemNames().get(i),
+                    "c:storage_blocks/" + itemNames().get(i),
                     1,
-                    "doubleplate" + RegisterOreDictionary.itemNames().get(i)
+                    "c:doubleplate/" + itemNames().get(i)
             );
 
 
         }
-        for (int i = 0; i < RegisterOreDictionary.list_baseore1.size(); i++) {
+        for (int i = 0; i < itemNames7().size(); i++) {
 
             addcompressor(
-                    "smalldust" + RegisterOreDictionary.list_baseore1.get(i),
+                    "c:smalldust/" + itemNames7().get(i),
                     9,
-                    "dust" + RegisterOreDictionary.list_baseore1.get(i)
+                    "c:dusts/" + itemNames7().get(i)
             );
 
 
         }
-        for (int i = 0; i < RegisterOreDictionary.list_baseore1.size(); i++) {
+        for (int i = 0; i < itemNames7().size(); i++) {
 
             addcompressor(
-                    "block" + RegisterOreDictionary.list_baseore1.get(i),
+                    "c:storage_blocks/" + itemNames7().get(i),
                     1,
-                    "doubleplate" + RegisterOreDictionary.list_baseore1.get(i)
+                    "c:doubleplate/" + itemNames7().get(i)
             );
 
 
         }
         addcompressor(
-                "blockIron",
+                "c:storage_blocks/Iron",
                 1,
-                "plateDenseIron"
+                "c:plateDense/Iron"
         );
         addcompressor(
-                "blockGold",
+                "c:storage_blocks/Gold",
                 1,
-                "plateDenseGold"
+                "c:plateDense/Gold"
         );
         addcompressor(
-                "blockLapis",
+                "c:storage_blocks/Lapis",
                 1,
-                "plateDenseLapis"
+                "c:plateDense/Lapis"
         );
         addcompressor(
-                "blockBronze",
+                "c:storage_blocks/Bronze",
                 1,
-                "plateDenseBronze"
+                "c:plateDense/Bronze"
         );
         addcompressor(
-                "blockSteel",
+                "c:storage_blocks/Steel",
                 1,
-                "plateDenseSteel"
+                "c:plateDense/Steel"
         );
 
         addcompressor(
-                "blockCopper",
+                "c:storage_blocks/Copper",
                 1,
-                "plateDenseCopper"
+                "c:plateDense/Copper"
         );
 
         addcompressor(
-                "blockTin",
+                "c:storage_blocks/Tin",
                 1,
-                "plateDenseTin"
+                "c:plateDense/Tin"
         );
         addcompressor(
-                "blockLead",
+                "c:storage_blocks/Lead",
                 1,
-                "plateDenseLead"
+                "c:plateDense/Lead"
         );
-        for (int i = 0; i < RegisterOreDictionary.itemNames1().size(); i++) {
+        for (int i = 0; i < itemNames1().size(); i++) {
 
             addcompressor(
-                    "block" + RegisterOreDictionary.itemNames1().get(i),
+                    "c:storage_blocks/" + itemNames1().get(i),
                     1,
-                    "doubleplate" + RegisterOreDictionary.itemNames1().get(i)
+                    "c:doubleplate/" + itemNames1().get(i)
             );
 
 
         }
 
         addcompressor(
-                "blockOsmium",
+                "c:storage_blocks/Osmium",
                 1,
-                "doubleplateOsmium"
+                "c:doubleplate/Osmium"
         );
         addcompressor(
-                "blockTantalum",
+                "c:storage_blocks/Tantalum",
                 1,
-                "doubleplateTantalum"
+                "c:doubleplate/Tantalum"
         );
         addcompressor(
-                "blockCadmium",
+                "c:storage_blocks/Cadmium",
                 1,
-                "doubleplateCadmium"
+                "c:doubleplate/Cadmium"
         );
 
         for (String s : recipe2) {
@@ -162,53 +246,53 @@ public class CompressorRecipe {
         }
 
         for (int j = 0; j < recipe.length; j++) {
-            for (int i = 0; i < RegisterOreDictionary.itemNames().size(); i++) {
+            for (int i = 0; i < itemNames().size(); i++) {
 
                 addcompressor(
-                        recipe[j] + RegisterOreDictionary.itemNames().get(i),
+                        recipe[j] + itemNames().get(i),
                         9,
-                        recipe1[j] + RegisterOreDictionary.itemNames().get(i)
+                        recipe1[j] + itemNames().get(i)
                 );
 
             }
         }
         for (int j = 0; j < recipe.length; j++) {
-            for (int i = 0; i < RegisterOreDictionary.itemNames1().size(); i++) {
+            for (int i = 0; i < itemNames1().size(); i++) {
                 if (j == 0) {
                     addcompressor(
-                            recipe[j] + RegisterOreDictionary.itemNames1().get(i),
+                            recipe[j] + itemNames1().get(i),
                             9,
-                            recipe1[j] + RegisterOreDictionary.itemNames1().get(i)
+                            recipe1[j] + itemNames1().get(i)
                     );
                 }
 
             }
         }
 
-        addcompressor(new ItemStack(IUItem.iudust, 1, 78), 1, new ItemStack(IUItem.itemiu, 2, 2));
-        addcompressor(IUItem.crushedUraniumOre, 1, new ItemStack(IUItem.itemiu, 1, 2));
+        addcompressor(new ItemStack(IUItem.iudust.getStack(78), 1), 1, new ItemStack(IUItem.itemiu.getStack(2), 2));
+        addcompressor(IUItem.crushedUraniumOre, 1, new ItemStack(IUItem.itemiu.getStack(2), 1));
         addcompressor(
-                "plateCopper",
+                "c:plates/Copper",
                 9,
-                "plateDenseCopper"
+                "c:plateDense/Copper"
         );
         addcompressor(
                 new ItemStack(Items.SNOWBALL, 4),
                 new ItemStack(Blocks.SNOW)
         );
         addcompressor(
-                new ItemStack(Items.NETHERBRICK, 4),
-                new ItemStack(Blocks.NETHER_BRICK)
+                new ItemStack(Items.NETHER_BRICK, 4),
+                new ItemStack(Blocks.NETHER_BRICKS)
         );
         addcompressor(
-                "dustTinySulfur",
+                "c:smalldust/Sulfur",
                 9,
-                "dustSulfur"
+                "c:dusts/Sulfur"
         );
         addcompressor(
-                "dustTinyIron",
+                "c:smalldust/Iron",
                 9,
-                "dustIron"
+                "c:dusts/Iron"
         );
         addcompressor(
                 new ItemStack(Items.REDSTONE, 9),
@@ -220,37 +304,37 @@ public class CompressorRecipe {
         );
         addcompressor(
                 new ItemStack(Items.BRICK, 4),
-                new ItemStack(Blocks.BRICK_BLOCK)
+                new ItemStack(Blocks.BRICKS)
         );
         addcompressor(
-                IUItem.FluidCell,
-                ModUtils.getCellFromFluid(FluidName.fluidair.getInstance())
-        );
-
-        addcompressor(
-                "dustTinyGold",
-                9,
-                "dustGold"
-        );
-        addcompressor(
-                "plateBronze",
-                9,
-                "plateDenseBronze"
+                IUItem.fluidCell.getItem(),
+                ModUtils.getCellFromFluid(FluidName.fluidair.getInstance().get())
         );
 
         addcompressor(
-                "plateSteel",
+                "c:smalldust/Gold",
                 9,
-                "plateDenseSteel"
+                "c:dusts/Gold"
         );
         addcompressor(
-                "plateLead",
+                "c:plates/Bronze",
                 9,
-                "plateDenseLead"
+                "c:plateDense/Bronze"
         );
 
         addcompressor(
-                new ItemStack(Items.DYE, 9, 4),
+                "c:plates/Steel",
+                9,
+                "c:plateDense/Steel"
+        );
+        addcompressor(
+                "c:plates/Lead",
+                9,
+                "c:plateDense/Lead"
+        );
+
+        addcompressor(
+                new ItemStack(Items.LAPIS_LAZULI, 9),
                 new ItemStack(Blocks.LAPIS_BLOCK)
         );
         addcompressor(
@@ -258,9 +342,9 @@ public class CompressorRecipe {
                 new ItemStack(Blocks.PACKED_ICE)
         );
         addcompressor(
-                "plateIron",
+                "c:plates/Iron",
                 9,
-                "plateDenseIron"
+                "c:plateDense/Iron"
         );
 
         addcompressor(
@@ -268,39 +352,34 @@ public class CompressorRecipe {
                 IUItem.advancedAlloy
         );
         addcompressor(
-                "dustTinyTin",
+                "c:smalldust/Tin",
                 9,
-                "dustTin"
+                "c:dusts/Tin"
         );
         addcompressor(
-                "dustTinyCopper",
+                "c:smalldust/Copper",
                 9,
-                "dustCopper"
+                "c:dusts/Copper"
         );
         addcompressor(
-                "plateObsidian",
+                "c:plates/Obsidian",
                 9,
-                "plateDenseObsidian"
+                "c:plateDense/Obsidian"
         );
         addcompressor(
-                "dustLapis",
+                "c:dusts/Lapis",
                 9,
-                "plateDenseLapis"
+                "c:plateDense/Lapis"
         );
         addcompressor(
-                "dustLapis",
-                1,
-                "plateLapis"
+                "c:ingots/Steel",
+                9,
+                "c:storage_blocks/Steel"
         );
         addcompressor(
-                "ingotSteel",
+                "c:ingots/Tin",
                 9,
-                "blockSteel"
-        );
-        addcompressor(
-                "ingotTin",
-                9,
-                "blockTin"
+                "c:storage_blocks/Tin"
         );
         addcompressor(
                 IUItem.smallPlutonium,
@@ -308,30 +387,25 @@ public class CompressorRecipe {
                 IUItem.Plutonium
         );
         addcompressor(
-                "ingotLead",
+                "c:ingots/Lead",
                 9,
-                "blockLead"
+                "c:storage_blocks/Lead"
         );
         addcompressor(
-                "ingotGold",
+                "c:ingots/Gold",
                 9,
-                "blockGold"
-        );
-        addcompressor(
-                "ingotGold",
-                9,
-                "blockGold"
+                "c:storage_blocks/Gold"
         );
 
         addcompressor(
-                "dustObsidian",
+                "c:dusts/Obsidian",
                 1,
-                "plateObsidian"
+                "c:plates/Obsidian"
         );
         addcompressor(
-                "ingotCopper",
+                "c:ingots/Copper",
                 9,
-                "blockCopper"
+                "c:storage_blocks/Copper"
         );
         addcompressor(
                 new ItemStack(Items.CLAY_BALL),
@@ -339,24 +413,24 @@ public class CompressorRecipe {
                 new ItemStack(Blocks.CLAY)
         );
         addcompressor(
-                "plateLapis",
+                "c:plates/Lapis",
                 9,
-                "plateDenseLapis"
+                "c:plateDense/Lapis"
         );
         addcompressor(
-                "plateTin",
+                "c:plates/Tin",
                 9,
-                "plateDenseTin"
+                "c:plateDense/Tin"
         );
         addcompressor(
-                "plateGold",
+                "c:plates/Gold",
                 9,
-                "plateDenseGold"
+                "c:plateDense/Gold"
         );
         addcompressor(
                 IUItem.energiumDust,
                 9,
-                new ItemStack(IUItem.energy_crystal)
+                new ItemStack(IUItem.energy_crystal.getItem())
         );
         addcompressor(
                 new ItemStack(Items.GLOWSTONE_DUST),
@@ -364,9 +438,9 @@ public class CompressorRecipe {
                 new ItemStack(Blocks.GLOWSTONE)
         );
         addcompressor(
-                "ingotBronze",
+                "c:ingots/Bronze",
                 9,
-                "blockBronze"
+                "c:storage_blocks/Bronze"
         );
         addcompressor(
                 new ItemStack(Blocks.SNOW),
@@ -379,8 +453,126 @@ public class CompressorRecipe {
                 1,
                 IUItem.carbonPlate
         );
+        addcompressor1(
+                CropNetwork.instance.getCrop(0).getStack(),
+                new ItemStack(Items.WHEAT_SEEDS)
+        );
+        addcompressor1(
+                CropNetwork.instance.getCrop(17).getStack(),
+                CropNetwork.instance.getCrop(17).getDrop().get(0)
+        );
+        addcompressor1(
+                CropNetwork.instance.getCrop(1).getStack(),
+                new ItemStack(Items.SUGAR_CANE)
+        );
+        addcompressor1(
+                CropNetwork.instance.getCrop(4).getStack(),
+                CropNetwork.instance.getCrop(4).getDrop().get(0)
+        );
+        addcompressor1(
+                CropNetwork.instance.getCrop(81).getStack(),
+                CropNetwork.instance.getCrop(81).getDrop().get(0)
+        );
+        addcompressor1(
+                CropNetwork.instance.getCrop(5).getStack(),
+                CropNetwork.instance.getCrop(5).getDrop().get(0)
+        );
+        addcompressor1(
+                CropNetwork.instance.getCrop(6).getStack(),
+                CropNetwork.instance.getCrop(6).getDrop().get(0)
+        );
+        addcompressor1(
+                CropNetwork.instance.getCrop(7).getStack(),
+                CropNetwork.instance.getCrop(7).getDrop().get(0)
+        );
+        addcompressor1(
+                CropNetwork.instance.getCrop(8).getStack(),
+                CropNetwork.instance.getCrop(8).getDrop().get(0)
+        );
+        addcompressor1(
+                CropNetwork.instance.getCrop(9).getStack(),
+                CropNetwork.instance.getCrop(9).getDrop().get(0)
+        );
+        addcompressor1(
+                CropNetwork.instance.getCrop(10).getStack(),
+                CropNetwork.instance.getCrop(10).getDrop().get(0)
+        );
+        addcompressor1(
+                CropNetwork.instance.getCrop(11).getStack(),
+                CropNetwork.instance.getCrop(11).getDrop().get(0)
+        );
+        addcompressor1(
+                CropNetwork.instance.getCrop(12).getStack(),
+                CropNetwork.instance.getCrop(12).getDrop().get(0)
+        );
+        addcompressor1(
+                CropNetwork.instance.getCrop(13).getStack(),
+                CropNetwork.instance.getCrop(13).getDrop().get(0)
+        );
+        addcompressor1(
+                CropNetwork.instance.getCrop(14).getStack(),
+                CropNetwork.instance.getCrop(14).getDrop().get(0)
+        );
+        addcompressor1(
+                CropNetwork.instance.getCrop(15).getStack(),
+                CropNetwork.instance.getCrop(15).getDrop().get(0)
+        );
+        addcompressor1(
+                CropNetwork.instance.getCrop(18).getStack(),
+                CropNetwork.instance.getCrop(18).getDrop().get(0)
+        );
+        addcompressor1(
+                CropNetwork.instance.getCrop(19).getStack(),
+                CropNetwork.instance.getCrop(19).getDrop().get(0)
+        );
+        addcompressor1(
+                CropNetwork.instance.getCrop(23).getStack(),
+                CropNetwork.instance.getCrop(23).getDrop().get(0)
+        );
+        addcompressor1(
+                CropNetwork.instance.getCrop(24).getStack(),
+                CropNetwork.instance.getCrop(24).getDrop().get(0)
+        );
+
+
+        addcompressor("c:storage_blocks/adamantium", 1, "c:doubleplate/adamantium");
+        addcompressor("c:storage_blocks/bloodstone", 1, "c:doubleplate/bloodstone");
+        addcompressor("c:storage_blocks/draconid", 1, "c:doubleplate/draconid");
+        addcompressor("c:storage_blocks/meteoric", 1, "c:doubleplate/meteoric");
+        addcompressor("c:storage_blocks/mithril", 1, "c:doubleplate/mithril");
+        addcompressor("c:storage_blocks/orichalcum", 1, "c:doubleplate/orichalcum");
     }
 
+    public static void addcompressor(Item input, int n, Item output) {
+        ItemStack input2 = new ItemStack(input, n);
+        final IInputHandler input1 = Recipes.inputFactory;
+        com.denfop.api.Recipes.recipes.addRecipe(
+                "compressor",
+                new BaseMachineRecipe(
+                        new Input(
+                                input1.getInput(input2)
+                        ),
+                        new RecipeOutput(null, new ItemStack(output))
+                )
+        );
+
+
+    }
+
+    public static void addcompressor1(ItemStack output, ItemStack input) {
+        final IInputHandler input1 = Recipes.inputFactory;
+        com.denfop.api.Recipes.recipes.addRecipe(
+                "compressor",
+                new BaseMachineRecipe(
+                        new Input(
+                                input1.getInput(input)
+                        ),
+                        new RecipeOutput(null, output)
+                )
+        );
+
+
+    }
 
     public static void addcompressor(ItemStack input, int n, ItemStack output) {
         input = input.copy();
@@ -420,7 +612,7 @@ public class CompressorRecipe {
                         new Input(
                                 input1.getInput(input, n)
                         ),
-                        new RecipeOutput(null, OreDictionary.getOres(output).get(0))
+                        new RecipeOutput(null, input1.getInput(output))
                 )
         );
     }
@@ -438,4 +630,29 @@ public class CompressorRecipe {
         );
     }
 
+    public static void addcompressor(Item input, Item output) {
+        final IInputHandler input1 = Recipes.inputFactory;
+        com.denfop.api.Recipes.recipes.addRecipe(
+                "compressor",
+                new BaseMachineRecipe(
+                        new Input(
+                                input1.getInput(input)
+                        ),
+                        new RecipeOutput(null, new ItemStack(output))
+                )
+        );
+    }
+
+    public static void addcompressor(Item input, ItemStack output) {
+        final IInputHandler input1 = Recipes.inputFactory;
+        com.denfop.api.Recipes.recipes.addRecipe(
+                "compressor",
+                new BaseMachineRecipe(
+                        new Input(
+                                input1.getInput(input)
+                        ),
+                        new RecipeOutput(null, output)
+                )
+        );
+    }
 }

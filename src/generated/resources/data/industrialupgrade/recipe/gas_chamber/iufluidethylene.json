@@ -1,0 +1,26 @@
+{
+  "type": "industrialupgrade:gas_chamber",
+  "inputs": [
+    {
+      "type": "fluid",
+      "amount": 400,
+      "id": "industrialupgrade:iufluidacetylene",
+      "toFluidRecipe": true
+    },
+    {
+      "type": "fluid",
+      "amount": 1000,
+      "id": "industrialupgrade:iufluidhydrogen",
+      "toFluidRecipe": true
+    }
+  ],
+  "isFluidRecipe": true,
+  "outputs": [
+    {
+      "type": "fluid",
+      "amount": 400,
+      "id": "industrialupgrade:iufluidethylene",
+      "toFluidRecipe": true
+    }
+  ]
+}

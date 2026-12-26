@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:planet_add",
+  "angle": 85,
+  "colonies": false,
+  "distance": 7.45,
+  "level": "none",
+  "name": "neptune",
+  "oxygen": false,
+  "pressure": false,
+  "rotation": 2.1,
+  "size": 0.25,
+  "star": "sun",
+  "system": "solarsystem",
+  "temperature": -220,
+  "texture": "industrialupgrade:textures/planet/neptune.png",
+  "time": 0.25,
+  "type_body": "dangerous"
+}

@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:doubleplate/nichrome",
+    "B": "industrialupgrade:module_schedule",
+    "C": "minecraft:experience_bottle"
+  },
+  "pattern": [
+    " C ",
+    "ABA",
+    " C "
+  ],
+  "result": {
+    "id": "industrialupgrade:spawnermodules/spawner_module4"
+  }
+}

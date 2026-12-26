@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:plates/carbon",
+    "B": "#c:plates/obsidian",
+    "C": "industrialupgrade:capacitor/simple_capacitor"
+  },
+  "pattern": [
+    "AAA",
+    "BCB",
+    "AAA"
+  ],
+  "result": {
+    "id": "industrialupgrade:capacitor/adv_capacitor"
+  }
+}

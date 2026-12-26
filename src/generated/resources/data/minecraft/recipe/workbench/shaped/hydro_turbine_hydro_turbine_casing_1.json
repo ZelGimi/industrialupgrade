@@ -1,0 +1,16 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "minecraft:bricks",
+    "B": "#c:plates/inconel"
+  },
+  "pattern": [
+    " B ",
+    "BAB",
+    " B "
+  ],
+  "result": {
+    "id": "industrialupgrade:hydro_turbine/hydro_turbine_casing_1"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "B": "minecraft:glass",
+    "C": "#minecraft:planks",
+    "D": "industrialupgrade:crafting_elements/crafting_601_element",
+    "E": "industrialupgrade:tools/treetap"
+  },
+  "pattern": [
+    "CEC",
+    "CBC",
+    "CDC"
+  ],
+  "result": {
+    "id": "industrialupgrade:block_squeezer/squeezer"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:plates/tin",
+    "B": "minecraft:sticky_piston",
+    "C": "industrialupgrade:upgrade_casing"
+  },
+  "pattern": [
+    "ABA",
+    " C ",
+    "A A"
+  ],
+  "result": {
+    "id": "industrialupgrade:upgrades/pulling"
+  }
+}

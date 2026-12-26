@@ -1,0 +1,11 @@
+{
+  "type": "industrialupgrade:shapeless_recipe",
+  "category": "misc",
+  "ingredients": [
+    "industrialupgrade:itemingots/tantalum"
+  ],
+  "result": {
+    "count": 9,
+    "id": "industrialupgrade:nugget/tantalum"
+  }
+}

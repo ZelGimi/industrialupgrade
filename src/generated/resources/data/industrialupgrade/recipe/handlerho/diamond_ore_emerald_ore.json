@@ -1,0 +1,31 @@
+{
+  "type": "industrialupgrade:handlerho",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:mineral/crystal",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "minecraft:diamond_ore",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "minecraft:emerald_ore",
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "input0": 35,
+    "input1": 15,
+    "temperature": 5000
+  }
+}

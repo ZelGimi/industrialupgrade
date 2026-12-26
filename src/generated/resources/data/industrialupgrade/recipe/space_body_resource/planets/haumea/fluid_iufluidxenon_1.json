@@ -1,0 +1,15 @@
+{
+  "type": "industrialupgrade:body_resource",
+  "body": "haumea",
+  "chance": 90,
+  "inputs": [
+    {
+      "type": "fluid",
+      "amount": 3000,
+      "id": "industrialupgrade:iufluidxenon"
+    }
+  ],
+  "maxChance": 100,
+  "percent": 90,
+  "roverType": "rocket"
+}

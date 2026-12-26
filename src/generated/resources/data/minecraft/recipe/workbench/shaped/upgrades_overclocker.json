@@ -1,0 +1,25 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:wiring/copper1",
+    "B": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "industrialupgrade:level_microchip": 2
+      },
+      "items": "industrialupgrade:crafting_elements/crafting_272_element"
+    },
+    "C": "industrialupgrade:crafting_elements/crafting_298_element",
+    "D": "industrialupgrade:upgrade_casing"
+  },
+  "pattern": [
+    "CCC",
+    "ABA",
+    " D "
+  ],
+  "result": {
+    "count": 2,
+    "id": "industrialupgrade:upgrades/overclocker"
+  }
+}

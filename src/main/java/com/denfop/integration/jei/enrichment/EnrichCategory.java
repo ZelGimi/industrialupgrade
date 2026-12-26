@@ -1,53 +1,59 @@
 package com.denfop.integration.jei.enrichment;
 
+import com.denfop.integration.jei.JeiIngredientHelper;
 import com.denfop.Constants;
 import com.denfop.IUItem;
-import com.denfop.Localization;
-import com.denfop.blocks.mechanism.BlockBaseMachine1;
-import mezz.jei.api.IGuiHelper;
-import mezz.jei.api.gui.IDrawable;
-import mezz.jei.api.gui.IDrawableStatic;
-import mezz.jei.api.gui.IGuiItemStackGroup;
-import mezz.jei.api.gui.IRecipeLayout;
-import mezz.jei.api.ingredients.IIngredients;
-import mezz.jei.api.recipe.IRecipeCategory;
+import com.denfop.blockentity.mechanism.BlockEntityEnchanterBooks;
+import com.denfop.blocks.mechanism.BlockBaseMachine3Entity;
+import com.denfop.integration.jei.IRecipeCategory;
+import com.denfop.integration.jei.JeiInform;
+import com.denfop.recipes.ItemStackHelper;
+import com.denfop.screen.ScreenMain;
+import com.denfop.utils.Localization;
+import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
+import mezz.jei.api.gui.drawable.IDrawable;
+import mezz.jei.api.gui.drawable.IDrawableStatic;
+import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
+import mezz.jei.api.helpers.IGuiHelper;
+import mezz.jei.api.recipe.IFocusGroup;
+import mezz.jei.api.recipe.RecipeIngredientRole;
+import mezz.jei.api.recipe.RecipeType;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.Gui;
-import net.minecraft.item.ItemStack;
-import net.minecraft.util.ResourceLocation;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.resources.Identifier;
 
 import javax.annotation.Nonnull;
 
-public class EnrichCategory extends Gui implements IRecipeCategory<EnrichRecipeWrapper> {
+public class EnrichCategory extends ScreenMain implements IRecipeCategory<EnrichHandler> {
 
     private final IDrawableStatic bg;
+    private final JeiInform jeiInform;
     private int progress = 0;
     private int energy = 0;
 
     public EnrichCategory(
-            final IGuiHelper guiHelper
+            final IGuiHelper guiHelper, JeiInform jeiInform
     ) {
-        bg = guiHelper.createDrawable(new ResourceLocation(Constants.MOD_ID, "textures/gui/guenrichment" +
+        super(((BlockEntityEnchanterBooks) BlockBaseMachine3Entity.enchanter_books.getDummyTe()).getGuiContainer(Minecraft.getInstance().player));
+        this.jeiInform = jeiInform;
+        this.title = net.minecraft.network.chat.Component.literal(getTitles());
+        bg = guiHelper.createDrawable(Identifier.tryBuild(Constants.MOD_ID, "textures/gui/guenrichment" +
                         ".png"), 3, 3, 140,
                 75
         );
     }
 
-    @Nonnull
     @Override
-    public String getUid() {
-        return BlockBaseMachine1.enrichment.getName();
-    }
-
-
-    @Nonnull
-    @Override
-    public String getTitle() {
-        return Localization.translate(new ItemStack(IUItem.basemachine, 1, 10).getUnlocalizedName());
+    public RecipeType<EnrichHandler> getRecipeType() {
+        return jeiInform.recipeType;
     }
 
     @Nonnull
     @Override
+    public String getTitles() {
+        return Localization.translate(ItemStackHelper.fromData(IUItem.basemachine, 1, 10).getItem().getDescriptionId());
+    }
+
     public String getModName() {
         return Constants.MOD_NAME;
     }
@@ -58,9 +64,8 @@ public class EnrichCategory extends Gui implements IRecipeCategory<EnrichRecipeW
         return bg;
     }
 
-
     @Override
-    public void drawExtras(@Nonnull final Minecraft mc) {
+    public void draw(EnrichHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphicsExtractor stack, double mouseX, double mouseY) {
         progress++;
         energy++;
         double energylevel = Math.min(14.0F * energy / 100, 14);
@@ -69,31 +74,28 @@ public class EnrichCategory extends Gui implements IRecipeCategory<EnrichRecipeW
             progress = 0;
         }
 
-        mc.getTextureManager().bindTexture(getTexture());
+        bindTexture(getTexture());
+        drawTexturedModalRect(stack, 64 + 2, +33, 177, 32, (int) xScale + 1, 15);
 
-
-        drawTexturedModalRect(64 + 2, +33, 177, 32, (int) xScale + 1, 15);
-
+        drawSplitString(stack,
+                recipe.getRadAmount() + "☢", 53, 60,
+                140 - 5, 4210752
+        );
     }
 
     @Override
-    public void setRecipe(
-            final IRecipeLayout layout,
-            final EnrichRecipeWrapper recipes,
-            @Nonnull final IIngredients ingredients
-    ) {
-        IGuiItemStackGroup isg = layout.getItemStacks();
-        isg.init(0, true, 12, 32);
-        isg.set(0, recipes.getInput());
-        isg.init(1, true, 34, 32);
-        isg.set(1, recipes.getInput1());
+    public void setRecipe(IRecipeLayoutBuilder builder, EnrichHandler recipes, IFocusGroup focuses) {
+        JeiIngredientHelper.addInputSlot(builder, RecipeIngredientRole.INPUT, 13, 33, recipes, 0, recipes.getInput());
 
-        isg.init(2, false, 98, 32);
-        isg.set(2, recipes.getOutput());
+        JeiIngredientHelper.addInputSlot(builder, RecipeIngredientRole.INPUT, 35, 33, recipes, 1, recipes.getInput1());
+
+        builder.addSlot(RecipeIngredientRole.OUTPUT, 99, 33).addItemStack(recipes.getOutput());
+
     }
 
-    protected ResourceLocation getTexture() {
-        return new ResourceLocation(Constants.MOD_ID, "textures/gui/guenrichment.png");
+
+    protected Identifier getTexture() {
+        return Identifier.tryBuild(Constants.MOD_ID, "textures/gui/guenrichment.png");
     }
 
 

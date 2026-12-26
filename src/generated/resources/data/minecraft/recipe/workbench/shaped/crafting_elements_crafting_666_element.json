@@ -1,0 +1,19 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_21_element",
+    "B": "industrialupgrade:royal_jelly",
+    "C": "#c:plates/advancedalloy",
+    "D": "#c:plates/carbon",
+    "E": "industrialupgrade:crafting_elements/crafting_295_element"
+  },
+  "pattern": [
+    "DBD",
+    "CAC",
+    " E "
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_666_element"
+  }
+}

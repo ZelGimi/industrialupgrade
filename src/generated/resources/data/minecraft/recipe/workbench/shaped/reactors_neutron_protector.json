@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:reactors/proton_energy_coupler",
+    "B": "industrialupgrade:crafting_elements/crafting_285_element",
+    "C": "industrialupgrade:neutroniumingot"
+  },
+  "pattern": [
+    "ABA",
+    "BCB",
+    "ABA"
+  ],
+  "result": {
+    "id": "industrialupgrade:reactors/neutron_protector"
+  }
+}

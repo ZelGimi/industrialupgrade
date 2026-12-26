@@ -1,0 +1,26 @@
+{
+  "type": "industrialupgrade:roverupgradeblock",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:rover/imp_satellite",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:spaceupgrademodules/space_upgrademodule1",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:rover/imp_satellite",
+      "toFluidRecipe": false
+    }
+  ]
+}

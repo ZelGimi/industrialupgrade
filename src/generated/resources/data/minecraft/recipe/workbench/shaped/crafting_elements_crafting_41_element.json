@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "minecraft:flint",
+    "B": "#c:ingots/iron",
+    "C": "#c:ingots/titanium"
+  },
+  "pattern": [
+    "AAA",
+    "BCB",
+    "AAA"
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_41_element"
+  }
+}

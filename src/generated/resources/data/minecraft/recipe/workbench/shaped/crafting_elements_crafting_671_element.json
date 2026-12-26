@@ -1,0 +1,19 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_21_element",
+    "B": "industrialupgrade:itemdust/nanoactivated_mixture_dust",
+    "C": "industrialupgrade:itemdust/emerald_dust",
+    "D": "#c:plates/ferromanganese",
+    "E": "#c:plates/aluminumbronze"
+  },
+  "pattern": [
+    "EBE",
+    "CAC",
+    "DBD"
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_671_element"
+  }
+}

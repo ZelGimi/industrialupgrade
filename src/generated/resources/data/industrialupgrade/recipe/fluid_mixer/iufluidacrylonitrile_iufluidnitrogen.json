@@ -1,0 +1,32 @@
+{
+  "type": "industrialupgrade:fluid_mixer",
+  "inputs": [
+    {
+      "type": "fluid",
+      "amount": 400,
+      "id": "industrialupgrade:iufluidpolyprop",
+      "toFluidRecipe": true
+    },
+    {
+      "type": "fluid",
+      "amount": 600,
+      "id": "industrialupgrade:iufluidnitrogenoxy",
+      "toFluidRecipe": true
+    }
+  ],
+  "isFluidRecipe": true,
+  "outputs": [
+    {
+      "type": "fluid",
+      "amount": 400,
+      "id": "industrialupgrade:iufluidacrylonitrile",
+      "toFluidRecipe": true
+    },
+    {
+      "type": "fluid",
+      "amount": 100,
+      "id": "industrialupgrade:iufluidnitrogen",
+      "toFluidRecipe": true
+    }
+  ]
+}

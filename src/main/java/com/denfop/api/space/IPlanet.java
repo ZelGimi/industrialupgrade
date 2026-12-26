@@ -1,12 +1,13 @@
 package com.denfop.api.space;
 
-import net.minecraft.util.ResourceLocation;
+
+import net.minecraft.resources.Identifier;
 
 import java.util.List;
 
 public interface IPlanet extends IBody {
 
-    ResourceLocation getResource();
+    Identifier getResource();
 
 
     EnumLevels getLevels();

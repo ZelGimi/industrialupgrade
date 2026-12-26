@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:gears/gallium",
+    "B": "industrialupgrade:adv_bee_frame_template",
+    "C": "#c:plates/lead",
+    "D": "#c:casings/aluminium"
+  },
+  "pattern": [
+    "CDC",
+    "ABA",
+    " D "
+  ],
+  "result": {
+    "id": "industrialupgrade:frame/storage_food_2"
+  }
+}

@@ -1,148 +1,117 @@
 package com.denfop.componets;
 
 
-import com.denfop.api.sytem.EnergyEvent;
-import com.denfop.api.sytem.EnergyType;
-import com.denfop.api.sytem.EnumTypeEvent;
-import com.denfop.api.sytem.IAcceptor;
-import com.denfop.api.sytem.IDual;
-import com.denfop.api.sytem.IEmitter;
-import com.denfop.api.sytem.ISink;
-import com.denfop.api.sytem.ISource;
-import com.denfop.api.sytem.ITile;
-import com.denfop.api.sytem.InfoTile;
-import com.denfop.invslot.Inventory;
+import com.denfop.api.otherenergies.common.EnergyEvent;
+import com.denfop.api.otherenergies.common.EnergyType;
+import com.denfop.api.otherenergies.common.EnumTypeEvent;
+import com.denfop.api.otherenergies.common.ITile;
+import com.denfop.blockentity.base.BlockEntityInventory;
+import com.denfop.componets.system.EnergyNetDelegate;
+import com.denfop.componets.system.EnergyNetDelegateDual;
+import com.denfop.componets.system.EnergyNetDelegateSink;
+import com.denfop.componets.system.EnergyNetDelegateSource;
 import com.denfop.network.packet.CustomPacketBuffer;
 import com.denfop.network.packet.PacketUpdateRadiationValue;
-import com.denfop.tiles.base.TileEntityInventory;
 import com.denfop.utils.ModUtils;
-import net.minecraft.entity.item.EntityXPOrb;
-import net.minecraft.entity.player.EntityPlayerMP;
-import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.tileentity.TileEntity;
-import net.minecraft.util.EnumFacing;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.math.ChunkPos;
-import net.minecraftforge.common.MinecraftForge;
-import org.jetbrains.annotations.NotNull;
+import net.minecraft.core.Direction;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.ExperienceOrb;
+import net.minecraft.world.level.ChunkPos;
+import net.neoforged.neoforge.common.NeoForge;
 
 import java.io.IOException;
 import java.util.Collections;
-import java.util.HashMap;
 import java.util.HashSet;
-import java.util.Iterator;
-import java.util.LinkedList;
 import java.util.List;
-import java.util.Map;
 import java.util.Set;
 
 public class ComponentBaseEnergy extends AbstractComponent {
 
 
-    public final boolean fullEnergy;
+    public final BufferEnergy buffer;
     private final EnergyType type;
     private final double defaultCapacity;
-    public double capacity;
-    public double storage;
-    public int sinkTier;
-    public int sourceTier;
-    public Set<EnumFacing> sinkDirections;
-    public Set<EnumFacing> sourceDirections;
-    public List<Inventory> managedSlots;
-    public boolean multiSource;
-    public int sourcePackets;
-    public ComponentBaseEnergy.EnergyNetDelegate delegate;
+    public Set<Direction> sinkDirections;
+    public Set<Direction> sourceDirections;
+    public EnergyNetDelegate delegate;
     public boolean loaded;
-    public boolean receivingDisabled;
-    public boolean sendingSidabled;
-    public double tick;
-    protected double pastEnergy;
-    protected double perenergy;
-    Map<EnumFacing, ITile> energyConductorMap = new HashMap<>();
-    List<InfoTile<ITile>> validReceivers = new LinkedList<>();
-    private double perenergy1;
-    private double pastEnergy1;
-    private double tick1;
-    private long id;
 
-    public ComponentBaseEnergy(EnergyType type, TileEntityInventory parent, double capacity) {
+    public ComponentBaseEnergy(EnergyType type, BlockEntityInventory parent, double capacity) {
         this(type, parent, capacity, Collections.emptySet(), Collections.emptySet(), 1);
     }
 
     public ComponentBaseEnergy(
-            EnergyType type, TileEntityInventory parent,
+            EnergyType type, BlockEntityInventory parent,
             double capacity,
-            Set<EnumFacing> sinkDirections,
-            Set<EnumFacing> sourceDirections,
+            Set<Direction> sinkDirections,
+            Set<Direction> sourceDirections,
             int tier
     ) {
-        this(type, parent, capacity, sinkDirections, sourceDirections, tier, tier, false);
+        this(type, parent, capacity, sinkDirections, sourceDirections, tier, tier);
     }
 
     public ComponentBaseEnergy(
-            EnergyType type, TileEntityInventory parent,
+            EnergyType type, BlockEntityInventory parent,
             double capacity,
-            Set<EnumFacing> sinkDirections,
-            Set<EnumFacing> sourceDirections,
+            Set<Direction> sinkDirections,
+            Set<Direction> sourceDirections,
             int sinkTier,
-            int sourceTier,
-            boolean fullEnergy
+            int sourceTier
     ) {
         super(parent);
         this.type = type;
-        this.multiSource = false;
-        this.sourcePackets = 1;
-        this.capacity = capacity;
         this.defaultCapacity = capacity;
-        this.sinkTier = sinkTier;
-        this.sourceTier = sourceTier;
         this.sinkDirections = sinkDirections;
         this.sourceDirections = sourceDirections;
-        this.fullEnergy = fullEnergy;
-        this.pastEnergy = 0;
-        this.perenergy = 0;
-        this.tick = 0;
+        this.buffer = new BufferEnergy(0, capacity, sinkTier, sourceTier);
     }
 
     public ComponentBaseEnergy(
-            EnergyType type, TileEntityInventory parent,
+            EnergyType type, BlockEntityInventory parent,
             double capacity,
-            List<EnumFacing> sinkDirections,
-            List<EnumFacing> sourceDirections,
+            List<Direction> sinkDirections,
+            List<Direction> sourceDirections,
             int sinkTier,
-            int sourceTier,
-            boolean fullEnergy
+            int sourceTier
     ) {
         super(parent);
         this.type = type;
-        this.multiSource = false;
-        this.sourcePackets = 1;
-        this.capacity = capacity;
         this.defaultCapacity = capacity;
-        this.sinkTier = sinkTier;
-        this.sourceTier = sourceTier;
         this.sinkDirections = new HashSet<>(sinkDirections);
         this.sourceDirections = new HashSet<>(sourceDirections);
-        this.fullEnergy = fullEnergy;
-        this.pastEnergy = 0;
-        this.perenergy = 0;
-        this.tick = 0;
+        this.buffer = new BufferEnergy(0, capacity, sinkTier, sourceTier);
     }
 
-    public static ComponentBaseEnergy asBasicSink(EnergyType type, TileEntityInventory parent, double capacity) {
+    public static ComponentBaseEnergy asBasicSink(EnergyType type, BlockEntityInventory parent, double capacity) {
         return asBasicSink(type, parent, capacity, 1);
     }
 
-    public static ComponentBaseEnergy asBasicSink(EnergyType type, TileEntityInventory parent, double capacity, int tier) {
+    public static ComponentBaseEnergy asBasicSink(EnergyType type, BlockEntityInventory parent, double capacity, int tier) {
         return new ComponentBaseEnergy(type, parent, capacity, ModUtils.allFacings, Collections.emptySet(), tier);
     }
 
-    public static ComponentBaseEnergy asBasicSource(EnergyType type, TileEntityInventory parent, double capacity) {
+    public static ComponentBaseEnergy asBasicSource(EnergyType type, BlockEntityInventory parent, double capacity) {
         return asBasicSource(type, parent, capacity, 1);
     }
 
-    public static ComponentBaseEnergy asBasicSource(EnergyType type, TileEntityInventory parent, double capacity, int tier) {
+    public static ComponentBaseEnergy asBasicSource(EnergyType type, BlockEntityInventory parent, double capacity, int tier) {
         return new ComponentBaseEnergy(type, parent, capacity, Collections.emptySet(), ModUtils.allFacings, tier);
+    }
+
+    public void setReceivingEnabled(boolean enabled) {
+        if (this.delegate != null) {
+            this.delegate.receivingDisabled = !enabled;
+        }
+
+    }
+
+    public void setSendingEnabled(boolean enabled) {
+        if (this.delegate != null) {
+            this.delegate.sendingSidabled = !enabled;
+        }
+
     }
 
     public EnergyType getType() {
@@ -154,15 +123,15 @@ public class ComponentBaseEnergy extends AbstractComponent {
         return super.toString() + this.type.name().toLowerCase();
     }
 
-    public void readFromNbt(NBTTagCompound nbt) {
-        this.storage = nbt.getDouble("storage");
-        this.capacity = nbt.getDouble("capacity");
+    public void readFromNbt(CompoundTag nbt) {
+        this.buffer.storage = nbt.getDoubleOr("storage", 0.0D);
+        this.buffer.capacity = nbt.getDoubleOr("capacity", 0.0D);
     }
 
-    public NBTTagCompound writeToNbt() {
-        NBTTagCompound ret = new NBTTagCompound();
-        ret.setDouble("storage", this.storage);
-        ret.setDouble("capacity", this.capacity);
+    public CompoundTag writeToNbt() {
+        CompoundTag ret = new CompoundTag();
+        ret.putDouble("storage", this.buffer.storage);
+        ret.putDouble("capacity", this.buffer.capacity);
         return ret;
     }
 
@@ -174,18 +143,17 @@ public class ComponentBaseEnergy extends AbstractComponent {
     public void onLoaded() {
         assert this.delegate == null;
 
-        if (this.capacity < this.defaultCapacity) {
-            this.capacity = this.defaultCapacity;
+        if (this.buffer.capacity < this.defaultCapacity) {
+            this.buffer.capacity = this.defaultCapacity;
         }
-        if (!this.parent.getWorld().isRemote) {
+        if (!this.parent.getLevel().isClientSide()) {
             if (this.sinkDirections.isEmpty() && this.sourceDirections.isEmpty()) {
 
             } else {
 
 
                 this.createDelegate();
-                this.energyConductorMap.clear();
-                MinecraftForge.EVENT_BUS.post(new EnergyEvent(this.parent.getWorld(), EnumTypeEvent.LOAD, this.type,
+                NeoForge.EVENT_BUS.post(new EnergyEvent(this.parent.getLevel(), EnumTypeEvent.LOAD, this.type,
                         this.delegate
                 ));
             }
@@ -195,20 +163,18 @@ public class ComponentBaseEnergy extends AbstractComponent {
 
     }
 
-    private void createDelegate() {
+    public void createDelegate() {
         if (this.delegate != null) {
         } else {
 
             if (this.sinkDirections.isEmpty()) {
-                this.delegate = new ComponentBaseEnergy.EnergyNetDelegateSource();
+                this.delegate = new EnergyNetDelegateSource(this);
             } else if (this.sourceDirections.isEmpty()) {
-                this.delegate = new ComponentBaseEnergy.EnergyNetDelegateSink();
+                this.delegate = new EnergyNetDelegateSink(this);
             } else {
-                this.delegate = new ComponentBaseEnergy.EnergyNetDelegateDual();
+                this.delegate = new EnergyNetDelegateDual(this);
             }
 
-            this.delegate.setWorld(this.parent.getWorld());
-            this.delegate.setPos(this.parent.getPos());
         }
     }
 
@@ -216,7 +182,7 @@ public class ComponentBaseEnergy extends AbstractComponent {
         if (this.delegate != null) {
 
 
-            MinecraftForge.EVENT_BUS.post(new EnergyEvent(this.parent.getWorld(), EnumTypeEvent.UNLOAD, this.type,
+            NeoForge.EVENT_BUS.post(new EnergyEvent(this.parent.getLevel(), EnumTypeEvent.UNLOAD, this.type,
                     this.delegate
             ));
             this.delegate = null;
@@ -225,107 +191,88 @@ public class ComponentBaseEnergy extends AbstractComponent {
         this.loaded = false;
     }
 
-    public void onContainerUpdate(EntityPlayerMP player) {
-        CustomPacketBuffer buffer = new CustomPacketBuffer(16);
-        buffer.writeDouble(this.capacity);
-        buffer.writeDouble(this.storage);
+    public void onContainerUpdate(ServerPlayer player) {
+        CustomPacketBuffer buffer = new CustomPacketBuffer(16, player.registryAccess());
+        buffer.writeDouble(this.buffer.capacity);
+        buffer.writeDouble(this.buffer.storage);
+        buffer.writeInt(this.buffer.sourceTier);
+        buffer.writeInt(this.buffer.sinkTier);
         this.setNetworkUpdate(player, buffer);
     }
 
     public CustomPacketBuffer updateComponent() {
         final CustomPacketBuffer buffer = super.updateComponent();
-        buffer.writeDouble(this.capacity);
-        buffer.writeDouble(this.storage);
+        buffer.writeDouble(this.buffer.capacity);
+        buffer.writeDouble(this.buffer.storage);
+        buffer.writeInt(this.buffer.sourceTier);
+        buffer.writeInt(this.buffer.sinkTier);
         return buffer;
     }
 
     public void onNetworkUpdate(CustomPacketBuffer is) throws IOException {
-        this.capacity = is.readDouble();
-        this.storage = is.readDouble();
+        this.buffer.capacity = is.readDouble();
+        this.buffer.storage = is.readDouble();
+        this.buffer.sourceTier = is.readInt();
+        this.buffer.sinkTier = is.readInt();
     }
 
     public double getCapacity() {
-        return this.capacity;
+        return this.buffer.capacity;
     }
 
     public void setCapacity(double capacity) {
-        this.capacity = capacity;
-        if (this.storage > this.capacity) {
-            this.storage = capacity;
+        this.buffer.capacity = capacity;
+        if (this.buffer.storage > this.buffer.capacity) {
+            this.buffer.storage = capacity;
         }
     }
 
     public double getEnergy() {
-        return this.storage;
+        return this.buffer.storage;
     }
 
     public double getFillRatio() {
-        return this.storage / this.capacity;
+        return this.buffer.storage / this.buffer.capacity;
     }
 
     public double addEnergy(double amount) {
-        amount = Math.min(this.capacity - this.storage, amount);
-        this.storage += amount;
+        amount = Math.min(this.buffer.capacity - this.buffer.storage, amount);
+        this.buffer.storage += amount;
         return amount;
     }
 
     public void blockBreak() {
         if (this.getType() == EnergyType.RADIATION) {
-            new PacketUpdateRadiationValue(new ChunkPos(this.parent.getPos()), (int) this.storage);
-        } else if (this.getType() == EnergyType.EXPERIENCE && this.storage > 0) {
-            double f = 0.7;
-            double dx = (double) this.parent.getWorld().rand.nextFloat() * 1 + (1.0 - f) * 0.5;
-            double dy = (double) this.parent.getWorld().rand.nextFloat() * f + (1.0 - f) * 0.5;
-            double dz = (double) this.parent.getWorld().rand.nextFloat() * f + (1.0 - f) * 0.5;
-            int j = EntityXPOrb.getXPSplit((int) this.storage);
-            EntityXPOrb entityItem = new EntityXPOrb(
-                    this.parent.getWorld(),
-                    (double) this.parent.getPos().getX() + dx,
-                    (double) this.parent.getPos().getY() + dy,
-                    (double) this.parent.getPos().getZ() + dz,
-                    j
-            );
-            this.parent.getWorld().spawnEntity(entityItem);
-        }
-    }
+            new PacketUpdateRadiationValue(ChunkPos.containing(this.parent.getBlockPos()), (int) this.buffer.storage, (ServerLevel) parent.getWorld());
+        } else if (this.getType() == EnergyType.EXPERIENCE && this.buffer.storage > 0) {
+            if (this.parent.getLevel() instanceof ServerLevel serverLevel) {
+                double f = 0.7;
+                double dx = serverLevel.getRandom().nextDouble() * 1 + (1.0 - f) * 0.5;
+                double dy = serverLevel.getRandom().nextDouble() * f + (1.0 - f) * 0.5;
+                double dz = serverLevel.getRandom().nextDouble() * f + (1.0 - f) * 0.5;
 
-    public Map<EnumFacing, ITile> getConductors() {
-        return energyConductorMap;
-    }
+                int xpAmount = ExperienceOrb.getExperienceValue((int) buffer.storage);
+                ExperienceOrb xpOrb = new ExperienceOrb(
+                        serverLevel,
+                        this.parent.getBlockPos().getX() + dx,
+                        this.parent.getBlockPos().getY() + dy,
+                        this.parent.getBlockPos().getZ() + dz,
+                        xpAmount
+                );
 
-    public void RemoveTile(EnergyType type, ITile tile, final EnumFacing facing1) {
-        if (!this.parent.getWorld().isRemote) {
-            this.energyConductorMap.remove(facing1);
-            final Iterator<InfoTile<ITile>> iter = validReceivers.iterator();
-            while (iter.hasNext()) {
-                InfoTile<ITile> tileInfoTile = iter.next();
-                if (tileInfoTile.tileEntity == tile) {
-                    iter.remove();
-                    break;
-                }
+                serverLevel.addFreshEntity(xpOrb);
             }
         }
     }
 
-    public List<InfoTile<ITile>> getValidReceivers() {
-        return validReceivers;
-    }
-
-    public void AddTile(EnergyType type, ITile tile, final EnumFacing facing1) {
-        if (!this.parent.getWorld().isRemote) {
-            this.energyConductorMap.put(facing1, tile);
-            validReceivers.add(new InfoTile<>(tile, facing1.getOpposite()));
-
-        }
-    }
 
     public boolean canUseEnergy(double amount) {
-        return this.storage >= amount;
+        return this.buffer.storage >= amount;
     }
 
     public boolean useEnergy(double amount) {
-        if (this.storage >= amount) {
-            this.storage -= amount;
+        if (this.buffer.storage >= amount) {
+            this.buffer.storage -= amount;
             return true;
         } else {
             return false;
@@ -333,61 +280,37 @@ public class ComponentBaseEnergy extends AbstractComponent {
     }
 
     public double useEnergy(double amount, boolean simulate) {
-        double ret = Math.abs(Math.max(0.0D, amount - this.storage) - amount);
+        double ret = Math.abs(Math.max(0.0D, amount - this.buffer.storage) - amount);
         if (!simulate) {
-            this.storage -= ret;
+            this.buffer.storage -= ret;
         }
         return ret;
     }
 
     public int getSinkTier() {
-        return this.sinkTier;
+        return this.buffer.sinkTier;
     }
 
     public void setSinkTier(int tier) {
-        this.sinkTier = tier;
+        this.buffer.sinkTier = tier;
     }
 
     public int getSourceTier() {
-        return this.sourceTier;
+        return this.buffer.sourceTier;
     }
 
     public void setSourceTier(int tier) {
-        this.sourceTier = tier;
-    }
-
-    public long getIdNetwork() {
-        return this.id;
-    }
-
-    public void setId(final long id) {
-        this.id = id;
-    }
-
-    public void setEnabled(boolean enabled) {
-        this.receivingDisabled = this.sendingSidabled = !enabled;
-    }
-
-    public void setReceivingEnabled(boolean enabled) {
-        this.receivingDisabled = !enabled;
-    }
-
-    public void setSendingEnabled(boolean enabled) {
-        this.sendingSidabled = !enabled;
+        this.buffer.sourceTier = tier;
     }
 
 
-    public void setDirections(Set<EnumFacing> sinkDirections, Set<EnumFacing> sourceDirections) {
+    public void setDirections(Set<Direction> sinkDirections, Set<Direction> sourceDirections) {
 
         this.sinkDirections = sinkDirections;
         this.sourceDirections = sourceDirections;
         if (this.delegate != null) {
-
-
-            assert !this.parent.getWorld().isRemote;
-            this.energyConductorMap.clear();
-
-            MinecraftForge.EVENT_BUS.post(new EnergyEvent(this.parent.getWorld(), EnumTypeEvent.UNLOAD, this.type,
+            assert !this.parent.getLevel().isClientSide();
+            NeoForge.EVENT_BUS.post(new EnergyEvent(this.parent.getLevel(), EnumTypeEvent.UNLOAD, this.type,
                     this.delegate
             ));
         }
@@ -395,16 +318,16 @@ public class ComponentBaseEnergy extends AbstractComponent {
         if (sinkDirections.isEmpty() && sourceDirections.isEmpty()) {
             this.delegate = null;
         } else if (this.delegate == null && this.loaded) {
-            this.energyConductorMap.clear();
             this.createDelegate();
         }
 
         if (this.delegate != null) {
 
-            assert !this.parent.getWorld().isRemote;
-            this.energyConductorMap.clear();
-
-            MinecraftForge.EVENT_BUS.post(new EnergyEvent(this.parent.getWorld(), EnumTypeEvent.LOAD, this.type,
+            this.delegate.sourceDirections = sourceDirections;
+            this.delegate.sinkDirections = sinkDirections;
+            delegate.energyConductorMap.clear();
+            delegate.getValidReceivers(type).clear();
+            NeoForge.EVENT_BUS.post(new EnergyEvent(this.parent.getLevel(), EnumTypeEvent.LOAD, this.type,
                     this.delegate
             ));
         }
@@ -412,441 +335,15 @@ public class ComponentBaseEnergy extends AbstractComponent {
 
     }
 
-    public Set<EnumFacing> getSourceDirs() {
-        return Collections.unmodifiableSet(this.sourceDirections);
-    }
-
-    public Set<EnumFacing> getSinkDirs() {
-        return Collections.unmodifiableSet(this.sinkDirections);
-    }
 
     public ITile getDelegate() {
         return this.delegate;
     }
 
-    private double getSourceEnergy() {
-
-        return this.storage;
-    }
 
     public double getFreeEnergy() {
-        return this.capacity - this.storage;
+        return this.buffer.capacity - this.buffer.storage;
     }
 
-    private abstract static class EnergyNetDelegate extends TileEntity implements ITile {
-
-        private EnergyNetDelegate() {
-        }
-
-    }
-
-    private class EnergyNetDelegateDual extends ComponentBaseEnergy.EnergyNetDelegate implements IDual {
-
-        List<ISource> systemTicks = new LinkedList<>();
-        int hashCodeSource;
-        boolean hasHashCode = false;
-        private int hashCode;
-
-        private EnergyNetDelegateDual() {
-            super();
-        }
-
-        public boolean acceptsFrom(IEmitter emitter, EnumFacing dir) {
-            return ComponentBaseEnergy.this.sinkDirections.contains(dir);
-        }
-
-        public boolean emitsTo(IAcceptor receiver, EnumFacing dir) {
-            return ComponentBaseEnergy.this.sourceDirections.contains(dir);
-        }
-
-        @Override
-        public @NotNull BlockPos getBlockPos() {
-            return ComponentBaseEnergy.this.parent.getPos();
-        }
-
-        public double canProvideEnergy() {
-            return !ComponentBaseEnergy.this.sendingSidabled && !ComponentBaseEnergy.this.sourceDirections.isEmpty()
-                    ? ComponentBaseEnergy.this.getSourceEnergy()
-                    : 0.0D;
-        }
-
-        public int getSinkTier() {
-            return ComponentBaseEnergy.this.sinkTier;
-        }
-
-        public int getSourceTier() {
-            return ComponentBaseEnergy.this.sourceTier;
-        }
-
-        @Override
-        public double getDemanded() {
-            return !ComponentBaseEnergy.this.receivingDisabled && !ComponentBaseEnergy.this.sinkDirections.isEmpty() && ComponentBaseEnergy.this.storage < ComponentBaseEnergy.this.capacity
-                    ? ComponentBaseEnergy.this.capacity - ComponentBaseEnergy.this.storage
-                    : 0.0D;
-
-        }
-
-        @Override
-        public void receivedEnergy(final double var2) {
-            ComponentBaseEnergy.this.addEnergy(var2);
-        }
-
-        @Override
-        public double getPerEnergy1() {
-            return ComponentBaseEnergy.this.perenergy1;
-        }
-
-        @Override
-        public double getPastEnergy1() {
-            return ComponentBaseEnergy.this.pastEnergy1;
-        }
-
-        @Override
-        public void setPastEnergy1(final double pastEnergy) {
-            ComponentBaseEnergy.this.pastEnergy1 = pastEnergy;
-        }
-
-        @Override
-        public void addPerEnergy1(final double setEnergy) {
-            ComponentBaseEnergy.this.perenergy1 += setEnergy;
-        }
-
-        @Override
-        public void addTick1(final double tick) {
-            ComponentBaseEnergy.this.tick1 = tick;
-        }
-
-        @Override
-        public double getTick1() {
-            return ComponentBaseEnergy.this.tick1;
-        }
-
-        public void extractEnergy(double amount) {
-            assert amount <= ComponentBaseEnergy.this.storage;
-
-            ComponentBaseEnergy.this.useEnergy(amount);
-        }
-
-        @Override
-        public double getPerEnergy() {
-            return ComponentBaseEnergy.this.perenergy;
-        }
-
-        @Override
-        public double getPastEnergy() {
-            return ComponentBaseEnergy.this.pastEnergy;
-        }
-
-        @Override
-        public void setPastEnergy(final double pastEnergy) {
-            ComponentBaseEnergy.this.pastEnergy = pastEnergy;
-        }
-
-        @Override
-        public void addPerEnergy(final double setEnergy) {
-            ComponentBaseEnergy.this.perenergy += setEnergy;
-        }
-
-        @Override
-        public boolean isSource() {
-            return true;
-        }
-
-        @Override
-        public void addTick(final double tick) {
-            ComponentBaseEnergy.this.tick = tick;
-        }
-
-        @Override
-        public double getTick() {
-            return ComponentBaseEnergy.this.tick;
-        }
-
-        @Override
-        public boolean isSink() {
-            return true;
-        }
-
-        @Override
-        public List<ISource> getEnergyTickList() {
-            return systemTicks;
-        }
-
-        public long getIdNetwork() {
-            return ComponentBaseEnergy.this.getIdNetwork();
-        }
-
-        @Override
-        public int getHashCodeSource() {
-            return hashCodeSource;
-        }
-
-        @Override
-        public void setHashCodeSource(final int hashCode) {
-            hashCodeSource = hashCode;
-        }
-
-        public void setId(final long id) {
-            ComponentBaseEnergy.this.setId(id);
-        }
-
-        @Override
-        public void AddTile(EnergyType type, final ITile tile, final EnumFacing dir) {
-            ComponentBaseEnergy.this.AddTile(type, tile, dir);
-        }
-
-        @Override
-        public void RemoveTile(EnergyType type, final ITile tile, final EnumFacing dir) {
-            ComponentBaseEnergy.this.RemoveTile(type, tile, dir);
-        }
-
-        @Override
-        public Map<EnumFacing, ITile> getTiles(EnergyType energyType) {
-            return ComponentBaseEnergy.this.energyConductorMap;
-        }
-
-        @Override
-        public List<InfoTile<ITile>> getValidReceivers(final EnergyType energyType) {
-            return validReceivers;
-        }
-
-
-
-        @Override
-        public TileEntity getTile() {
-            return ComponentBaseEnergy.this.parent;
-        }
-
-    }
-
-    private class EnergyNetDelegateSink extends ComponentBaseEnergy.EnergyNetDelegate implements ISink {
-
-        int hashCodeSource;
-        boolean hasHashCode = false;
-        List<ISource> systemTicks = new LinkedList<>();
-        private int hashCode;
-
-        private EnergyNetDelegateSink() {
-            super();
-        }
-
-        public int getSinkTier() {
-            return ComponentBaseEnergy.this.sinkTier;
-        }
-
-        public boolean acceptsFrom(IEmitter emitter, EnumFacing dir) {
-            return ComponentBaseEnergy.this.sinkDirections.contains(dir);
-        }
-
-        public long getIdNetwork() {
-            return ComponentBaseEnergy.this.getIdNetwork();
-        }
-
-        @Override
-        public int getHashCodeSource() {
-            return hashCodeSource;
-        }
-
-        @Override
-        public void setHashCodeSource(final int hashCode) {
-            hashCodeSource = hashCode;
-        }
-
-        @Override
-        public List<ISource> getEnergyTickList() {
-            return systemTicks;
-        }
-
-        public void setId(final long id) {
-            ComponentBaseEnergy.this.setId(id);
-        }
-
-        @Override
-        public void AddTile(EnergyType type, final ITile tile, final EnumFacing dir) {
-            ComponentBaseEnergy.this.AddTile(type, tile, dir);
-        }
-
-        @Override
-        public void RemoveTile(EnergyType type, final ITile tile, final EnumFacing dir) {
-            ComponentBaseEnergy.this.RemoveTile(type, tile, dir);
-        }
-
-        @Override
-        public Map<EnumFacing, ITile> getTiles(EnergyType energyType) {
-            return ComponentBaseEnergy.this.energyConductorMap;
-        }
-
-        @Override
-        public List<InfoTile<ITile>> getValidReceivers(final EnergyType energyType) {
-            return validReceivers;
-        }
-
-
-
-        @Override
-        public @NotNull BlockPos getBlockPos() {
-            return ComponentBaseEnergy.this.parent.getPos();
-        }
-
-        public double getDemanded() {
-            assert !ComponentBaseEnergy.this.sinkDirections.isEmpty();
-
-            return !ComponentBaseEnergy.this.receivingDisabled && ComponentBaseEnergy.this.storage < ComponentBaseEnergy.this.capacity
-                    ? ComponentBaseEnergy.this.capacity - ComponentBaseEnergy.this.storage
-                    : 0.0D;
-        }
-
-        @Override
-        public TileEntity getTile() {
-            return ComponentBaseEnergy.this.parent;
-        }
-
-        public void receivedEnergy(double amount) {
-            ComponentBaseEnergy.this.addEnergy(amount);
-        }
-
-        @Override
-        public double getPerEnergy() {
-            return ComponentBaseEnergy.this.perenergy;
-        }
-
-        @Override
-        public double getPastEnergy() {
-            return ComponentBaseEnergy.this.pastEnergy;
-        }
-
-        @Override
-        public void setPastEnergy(final double pastEnergy) {
-            ComponentBaseEnergy.this.pastEnergy = pastEnergy;
-        }
-
-        @Override
-        public void addPerEnergy(final double setEnergy) {
-            ComponentBaseEnergy.this.perenergy += setEnergy;
-        }
-
-        @Override
-        public void addTick(final double tick) {
-            ComponentBaseEnergy.this.tick = tick;
-        }
-
-        @Override
-        public double getTick() {
-            return ComponentBaseEnergy.this.tick;
-        }
-
-        @Override
-        public boolean isSink() {
-            return true;
-        }
-
-    }
-
-    private class EnergyNetDelegateSource extends ComponentBaseEnergy.EnergyNetDelegate implements ISource {
-
-        int hashCodeSource;
-        boolean hasHashCode = false;
-        private int hashCode;
-
-        private EnergyNetDelegateSource() {
-            super();
-        }
-
-        public int getSourceTier() {
-            return ComponentBaseEnergy.this.sourceTier;
-        }
-
-        public boolean emitsTo(IAcceptor receiver, EnumFacing dir) {
-            return ComponentBaseEnergy.this.sourceDirections.contains(dir);
-        }
-
-        public long getIdNetwork() {
-            return ComponentBaseEnergy.this.getIdNetwork();
-        }
-
-        @Override
-        public int getHashCodeSource() {
-            return hashCodeSource;
-        }
-
-        @Override
-        public void setHashCodeSource(final int hashCode) {
-            hashCodeSource = hashCode;
-        }
-
-        public void setId(final long id) {
-            ComponentBaseEnergy.this.setId(id);
-        }
-
-        @Override
-        public void AddTile(EnergyType type, final ITile tile, final EnumFacing dir) {
-            ComponentBaseEnergy.this.AddTile(type, tile, dir);
-        }
-
-        @Override
-        public void RemoveTile(EnergyType type, final ITile tile, final EnumFacing dir) {
-            ComponentBaseEnergy.this.RemoveTile(type, tile, dir);
-        }
-
-        @Override
-        public Map<EnumFacing, ITile> getTiles(EnergyType energyType) {
-            return ComponentBaseEnergy.this.energyConductorMap;
-        }
-
-        @Override
-        public List<InfoTile<ITile>> getValidReceivers(final EnergyType energyType) {
-            return validReceivers;
-        }
-
-
-
-        @Override
-        public @NotNull BlockPos getBlockPos() {
-            return ComponentBaseEnergy.this.parent.getPos();
-        }
-
-        public double canProvideEnergy() {
-            assert !ComponentBaseEnergy.this.sourceDirections.isEmpty();
-
-            return !ComponentBaseEnergy.this.sendingSidabled ? ComponentBaseEnergy.this.getSourceEnergy() : 0.0D;
-        }
-
-        @Override
-        public TileEntity getTile() {
-            return ComponentBaseEnergy.this.parent;
-        }
-
-        public void extractEnergy(double amount) {
-            assert amount <= ComponentBaseEnergy.this.storage;
-            ComponentBaseEnergy.this.useEnergy(amount);
-        }
-
-        @Override
-        public double getPerEnergy() {
-            return ComponentBaseEnergy.this.perenergy;
-        }
-
-        @Override
-        public double getPastEnergy() {
-            return ComponentBaseEnergy.this.pastEnergy;
-        }
-
-        @Override
-        public void setPastEnergy(final double pastEnergy) {
-            ComponentBaseEnergy.this.pastEnergy = pastEnergy;
-        }
-
-        @Override
-        public void addPerEnergy(final double setEnergy) {
-            ComponentBaseEnergy.this.perenergy += setEnergy;
-        }
-
-        @Override
-        public boolean isSource() {
-            return true;
-        }
-
-
-    }
 
 }

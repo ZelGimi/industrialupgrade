@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_599_element",
+    "B": "industrialupgrade:itemplates/hafnium",
+    "C": "industrialupgrade:itemplates/bismuth"
+  },
+  "pattern": [
+    "CBC",
+    "BAB",
+    "CBC"
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_583_element"
+  }
+}

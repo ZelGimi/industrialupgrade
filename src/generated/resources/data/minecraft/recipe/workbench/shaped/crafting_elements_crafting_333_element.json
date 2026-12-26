@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:itemcore/ultcore",
+    "B": "industrialupgrade:crafting_elements/crafting_414_element",
+    "C": "#c:ingots/osmium",
+    "D": "#c:plates/tungsten"
+  },
+  "pattern": [
+    "CDC",
+    "BAB",
+    "CDC"
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_333_element"
+  }
+}

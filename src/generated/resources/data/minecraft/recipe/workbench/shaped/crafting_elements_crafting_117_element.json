@@ -1,0 +1,19 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:wiring_storage/per_mfsu",
+    "B": "industrialupgrade:itemcore/sincore",
+    "C": "industrialupgrade:transformer_iu/lv",
+    "D": "industrialupgrade:crafting_elements/crafting_24_element",
+    "E": "industrialupgrade:blockresource/reinforced_stone"
+  },
+  "pattern": [
+    "EDE",
+    "BBB",
+    "CAC"
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_117_element"
+  }
+}

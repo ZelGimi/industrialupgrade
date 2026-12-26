@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:spectral_box",
+    "B": "industrialupgrade:alloydoubleplate/alcled",
+    "C": "industrialupgrade:alloydoubleplate/inconel"
+  },
+  "pattern": [
+    "B B",
+    "CAC",
+    "   "
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_625_element"
+  }
+}

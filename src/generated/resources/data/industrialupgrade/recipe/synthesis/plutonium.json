@@ -1,0 +1,30 @@
+{
+  "type": "industrialupgrade:synthesis",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:radiationresources/neptunium_gem",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:reactors/toriy",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:nuclearresource/plutonium",
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "percent": 100,
+    "rad_amount": 100
+  }
+}

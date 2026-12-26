@@ -1,0 +1,25 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:wind_turbine/wind_turbine_casing_1",
+    "B": "#c:plates/nimonic",
+    "C": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "industrialupgrade:level_microchip": 10
+      },
+      "items": "industrialupgrade:circuit/spectralcircuit"
+    },
+    "D": "#c:plates/nitenol",
+    "E": "industrialupgrade:basemachine3/per_wind_generator"
+  },
+  "pattern": [
+    "DCD",
+    "BAB",
+    " E "
+  ],
+  "result": {
+    "id": "industrialupgrade:wind_turbine/wind_turbine_controller"
+  }
+}

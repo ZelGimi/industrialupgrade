@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:dusts/coal",
+    "B": "minecraft:glass",
+    "D": "industrialupgrade:crafting_elements/crafting_37_element",
+    "E": "industrialupgrade:basemachine3/generator_iu"
+  },
+  "pattern": [
+    "ABA",
+    "BDB",
+    " E "
+  ],
+  "result": {
+    "id": "industrialupgrade:basemachine3/solar_iu"
+  }
+}

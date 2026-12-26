@@ -1,0 +1,34 @@
+{
+  "type": "industrialupgrade:enchanter_books",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "minecraft:book",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "minecraft:lapis_block",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "components": {
+        "minecraft:stored_enchantments": {
+          "minecraft:efficiency": 1
+        }
+      },
+      "id": "minecraft:enchanted_book",
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "exp": 200
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:itemcore/adrcore",
+    "B": "industrialupgrade:crafting_elements/crafting_23_element",
+    "C": "#c:doubleplate/alcled",
+    "D": "#c:doubleplate/germanium",
+    "E": "#c:plates/vitalium"
+  },
+  "pattern": [
+    "CEC",
+    "ABA",
+    "DED"
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_253_element"
+  }
+}

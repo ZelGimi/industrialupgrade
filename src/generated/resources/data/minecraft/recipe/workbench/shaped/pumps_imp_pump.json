@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:gems/topaz",
+    "B": "industrialupgrade:pumps/adv_pump",
+    "C": "#c:ingots/gold"
+  },
+  "pattern": [
+    "A A",
+    "CBC",
+    "A A"
+  ],
+  "result": {
+    "id": "industrialupgrade:pumps/imp_pump"
+  }
+}

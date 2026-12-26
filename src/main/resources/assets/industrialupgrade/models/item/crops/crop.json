@@ -1,0 +1,22 @@
+{
+  "parent": "industrialupgrade:item/default",
+  "textures": {
+    "layer0": "industrialupgrade:item/crop_seed"
+  },
+  "overrides": [
+	
+    {
+      "predicate": {
+        "written": 0.5
+      },
+      "model": "industrialupgrade:item/crops/crops"
+    },
+	{
+      "predicate": {
+        "written": 1.0
+      },
+      "model": "industrialupgrade:item/crops/crops_shift"
+    }
+    
+  ]
+}

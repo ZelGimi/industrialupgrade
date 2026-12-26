@@ -1,9 +1,9 @@
 package com.denfop.integration.jei.genlava;
 
 
-import net.minecraft.item.ItemStack;
-import net.minecraftforge.fluids.FluidRegistry;
-import net.minecraftforge.fluids.FluidStack;
+import com.denfop.componets.Fluids;
+import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.fluids.FluidStack;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -52,17 +52,17 @@ public class GenLavaHandler {
 
     public static void initRecipes() {
 
-        addRecipe(80000, new FluidStack(FluidRegistry.LAVA, 1000));
+        addRecipe(80000, new FluidStack(Fluids.LAVA, 1000));
 
 
     }
 
 
-    public int getEnergy() { // Получатель входного предмета рецепта.
+    public int getEnergy() {
         return input;
     }
 
-    public FluidStack getOutput() { // Получатель входного предмета рецепта.
+    public FluidStack getOutput() {
         return input2;
     }
 

@@ -1,0 +1,20 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_24_element",
+    "B": "#c:plates/vanadium",
+    "C": "#c:casings/nickel",
+    "D": "#c:gears/manganese",
+    "E": "#c:casings/mikhail",
+    "F": "#c:doubleplate/titanium"
+  },
+  "pattern": [
+    "DCD",
+    "BAB",
+    "EFE"
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_110_element"
+  }
+}

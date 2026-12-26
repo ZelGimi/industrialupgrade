@@ -1,0 +1,16 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_250_element",
+    "B": "industrialupgrade:blockresource/advanced_machine"
+  },
+  "pattern": [
+    "   ",
+    " A ",
+    " B "
+  ],
+  "result": {
+    "id": "industrialupgrade:basemachine/quantum_quarry"
+  }
+}

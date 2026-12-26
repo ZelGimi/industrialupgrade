@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "environment": "minecraft:default",
+  "function": "industrialupgrade:wireless_matter_transfer",
+  "max_ticks": 220,
+  "structure": "minecraft:empty"
+}

@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "minecraft:redstone",
+    "B": "industrialupgrade:blockresource/tempered_glass",
+    "C": "#c:plates/arsenic"
+  },
+  "pattern": [
+    "ACC",
+    "ABB",
+    " CC"
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_705_element"
+  }
+}

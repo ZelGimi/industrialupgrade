@@ -1,0 +1,25 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:doubleplate/vitalium",
+    "B": "#c:doubleplate/platinum",
+    "C": "industrialupgrade:spawnermodules/spawner_module1",
+    "D": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "industrialupgrade:level_microchip": 7
+      },
+      "items": "industrialupgrade:circuit/quantumcircuit"
+    },
+    "E": "industrialupgrade:quantumitems6"
+  },
+  "pattern": [
+    "ABA",
+    "DCD",
+    "EEE"
+  ],
+  "result": {
+    "id": "industrialupgrade:spawnermodules/spawner_module2"
+  }
+}

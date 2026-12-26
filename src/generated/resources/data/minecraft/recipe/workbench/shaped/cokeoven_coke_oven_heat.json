@@ -1,0 +1,16 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:primal_fluid_heater/primal_fluid_heater",
+    "B": "industrialupgrade:cokeoven/coke_oven_part"
+  },
+  "pattern": [
+    " A ",
+    " B ",
+    "   "
+  ],
+  "result": {
+    "id": "industrialupgrade:cokeoven/coke_oven_heat"
+  }
+}

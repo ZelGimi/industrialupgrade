@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:quantumitems3",
+    "B": "industrialupgrade:crafting_elements/crafting_24_element",
+    "C": "industrialupgrade:photoniy_ingot"
+  },
+  "pattern": [
+    "CAC",
+    "ABA",
+    "CAC"
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_247_element"
+  }
+}

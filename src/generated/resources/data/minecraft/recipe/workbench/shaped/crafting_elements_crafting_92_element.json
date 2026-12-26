@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:plates/platinum",
+    "B": "industrialupgrade:crafting_elements/crafting_16_element",
+    "C": "#c:plates/cobalt"
+  },
+  "pattern": [
+    "AAA",
+    "CBC",
+    "   "
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_92_element"
+  }
+}

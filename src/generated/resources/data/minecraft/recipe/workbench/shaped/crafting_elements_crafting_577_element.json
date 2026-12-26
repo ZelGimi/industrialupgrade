@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:plates/cobalt",
+    "B": "industrialupgrade:crafting_elements/crafting_572_element",
+    "C": "#c:plates/chromium"
+  },
+  "pattern": [
+    "CAC",
+    "ABA",
+    "CAC"
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_577_element"
+  }
+}

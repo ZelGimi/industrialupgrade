@@ -1,0 +1,23 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:plates/iron",
+    "B": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "industrialupgrade:level_microchip": 1
+      },
+      "items": "industrialupgrade:crafting_elements/crafting_272_element"
+    },
+    "C": "#c:ingots/iron"
+  },
+  "pattern": [
+    "A A",
+    "CBC",
+    "A A"
+  ],
+  "result": {
+    "id": "industrialupgrade:pumps/pump"
+  }
+}

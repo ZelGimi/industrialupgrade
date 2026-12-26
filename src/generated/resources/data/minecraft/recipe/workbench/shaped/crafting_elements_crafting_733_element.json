@@ -1,0 +1,16 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:plates/vitalium",
+    "B": "#c:plates/hafnium"
+  },
+  "pattern": [
+    " AB",
+    "ABA",
+    " A "
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_733_element"
+  }
+}

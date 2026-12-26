@@ -1,0 +1,30 @@
+{
+  "type": "industrialupgrade:colony_resource_add",
+  "body": "rhea",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:blockspace4/rhea_chromium",
+      "level": 10
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:blockspace4/rhea_osmium_ore",
+      "level": 15
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:blockspace4/rhea_vanadium_ore",
+      "level": 20
+    },
+    {
+      "type": "fluid",
+      "amount": 1,
+      "id": "industrialupgrade:iufluidnitrogenhydride",
+      "level": 25
+    }
+  ]
+}

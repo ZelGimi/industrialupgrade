@@ -1,0 +1,24 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "minecraft:glowstone_dust",
+    "B": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "industrialupgrade:level_microchip": 3
+      },
+      "items": "industrialupgrade:crafting_elements/crafting_273_element"
+    },
+    "C": "industrialupgrade:blockresource/advanced_machine",
+    "D": "industrialupgrade:battery/lapotron_crystal"
+  },
+  "pattern": [
+    "ABA",
+    "CDC",
+    "ABA"
+  ],
+  "result": {
+    "id": "industrialupgrade:simplemachine/generator_matter"
+  }
+}

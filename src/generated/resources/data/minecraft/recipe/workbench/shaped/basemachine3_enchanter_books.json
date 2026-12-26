@@ -1,0 +1,20 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:machineblockadvanced",
+    "B": "industrialupgrade:crafting_elements/crafting_47_element",
+    "C": "industrialupgrade:crafting_elements/crafting_35_element",
+    "D": "industrialupgrade:crafting_elements/crafting_276_element",
+    "E": "minecraft:enchanted_book",
+    "F": "#c:doubleplate/cadmium"
+  },
+  "pattern": [
+    "FEF",
+    "BAC",
+    " D "
+  ],
+  "result": {
+    "id": "industrialupgrade:basemachine3/enchanter_books"
+  }
+}

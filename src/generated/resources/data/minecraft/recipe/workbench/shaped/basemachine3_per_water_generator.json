@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:basemachine3/imp_water_generator",
+    "B": "industrialupgrade:crafting_elements/crafting_105_element",
+    "C": "industrialupgrade:crafting_elements/crafting_120_element",
+    "D": "industrialupgrade:crafting_elements/crafting_140_element"
+  },
+  "pattern": [
+    "D D",
+    "CAB",
+    "D D"
+  ],
+  "result": {
+    "id": "industrialupgrade:basemachine3/per_water_generator"
+  }
+}

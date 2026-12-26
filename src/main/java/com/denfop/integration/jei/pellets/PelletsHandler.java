@@ -1,9 +1,8 @@
 package com.denfop.integration.jei.pellets;
 
 
-import com.denfop.IUItem;
-import com.denfop.tiles.mechanism.TileEntityPalletGenerator;
-import net.minecraft.item.ItemStack;
+import com.denfop.blockentity.mechanism.BlockEntityPalletGenerator;
+import net.minecraft.world.item.ItemStack;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -47,50 +46,27 @@ public class PelletsHandler {
         if (is == null || is.isEmpty()) {
             return null;
         }
-        for (PelletsHandler recipe : recipes) {
-            return recipe;
+        for (PelletsHandler recipe : getRecipes()) {
+            if (recipe.getInput2().is(is.getItem())) return recipe;
         }
         return null;
     }
 
     public static void initRecipes() {
-        for (int i = 0; i < 13; i++) {
-            for (int j = 0; j < 6; j++) {
-                ItemStack stack = new ItemStack(IUItem.pellets, 1, i);
-                double coef = 1;
-                for (Map.Entry<ItemStack, Double> entry : TileEntityPalletGenerator.integerMap.entrySet()) {
-                    if (entry.getKey().isItemEqual(stack)) {
-                        coef = entry.getValue();
+        BlockEntityPalletGenerator.init();
+        recipes.clear();
+        BlockEntityPalletGenerator.integerMap.entrySet().stream()
+                .sorted(Map.Entry.comparingByValue())
+                .forEach(entry -> {
+                    for (int count = 1; count <= 6; count++) {
+                        addRecipe(BlockEntityPalletGenerator.combinedCoefficient(entry.getValue(), count),
+                                entry.getKey().copy(), count);
                     }
-                }
-                double coef1 = Math.pow(coef, j + 1);
-                addRecipe(
-                        coef1,
-                        stack,
-                        j + 1
-                );
-            }
+                });
+    }
 
-        }
-        for (int i = 8; i < 10; i++) {
-            for (int j = 0; j < 6; j++) {
-                ItemStack stack = new ItemStack(IUItem.nuclear_res, 1, i);
-                double coef = 1;
-                for (Map.Entry<ItemStack, Double> entry : TileEntityPalletGenerator.integerMap.entrySet()) {
-                    if (entry.getKey().isItemEqual(stack)) {
-                        coef = entry.getValue();
-                    }
-                }
-                double coef1 = Math.pow(coef, j + 1);
-                addRecipe(
-                        coef1,
-                        stack,
-                        j + 1
-                );
-            }
-
-        }
-
+    public double getRadiationPerCycle() {
+        return BlockEntityPalletGenerator.radiationPerCycle(input);
     }
 
     public double getInput() {

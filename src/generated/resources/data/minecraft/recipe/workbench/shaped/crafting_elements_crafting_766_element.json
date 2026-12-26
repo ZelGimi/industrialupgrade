@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:plates/aluminiumsilicon",
+    "B": "#c:plates/vitalium",
+    "C": "#c:plates/cobaltchrome"
+  },
+  "pattern": [
+    " AB",
+    "ABC",
+    " BC"
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_766_element"
+  }
+}

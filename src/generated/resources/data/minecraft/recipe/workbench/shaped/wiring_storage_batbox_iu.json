@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#minecraft:planks",
+    "B": "industrialupgrade:wiring/tin",
+    "C": "industrialupgrade:battery/advanced_re_battery"
+  },
+  "pattern": [
+    "ABA",
+    "CCC",
+    "AAA"
+  ],
+  "result": {
+    "id": "industrialupgrade:wiring_storage/batbox_iu"
+  }
+}

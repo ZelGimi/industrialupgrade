@@ -1,0 +1,16 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:plates/nichrome",
+    "B": "#c:gems/diamond"
+  },
+  "pattern": [
+    "A  ",
+    "BAB",
+    "BBB"
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_559_element"
+  }
+}

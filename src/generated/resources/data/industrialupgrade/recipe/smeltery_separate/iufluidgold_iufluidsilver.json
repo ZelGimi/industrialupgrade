@@ -1,0 +1,26 @@
+{
+  "type": "industrialupgrade:smeltery_separate",
+  "inputs": [
+    {
+      "type": "fluid",
+      "amount": 90,
+      "id": "industrialupgrade:iufluidelectrum",
+      "toFluidRecipe": true
+    }
+  ],
+  "isFluidRecipe": true,
+  "outputs": [
+    {
+      "type": "fluid",
+      "amount": 45,
+      "id": "industrialupgrade:iufluidgold",
+      "toFluidRecipe": true
+    },
+    {
+      "type": "fluid",
+      "amount": 45,
+      "id": "industrialupgrade:iufluidsilver",
+      "toFluidRecipe": true
+    }
+  ]
+}

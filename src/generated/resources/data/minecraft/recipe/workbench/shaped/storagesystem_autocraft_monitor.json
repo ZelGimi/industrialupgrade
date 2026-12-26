@@ -1,0 +1,19 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:plates/hafnium",
+    "B": "industrialupgrade:plastic_plate",
+    "C": "industrialupgrade:blockresource/machine",
+    "D": "industrialupgrade:crafting_elements/crafting_42_element",
+    "E": "#c:gears/alumel"
+  },
+  "pattern": [
+    "ABA",
+    "ECE",
+    "ADA"
+  ],
+  "result": {
+    "id": "industrialupgrade:storagesystem/autocraft_monitor"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:basemachine3/steam_crystal_charge",
+    "B": "industrialupgrade:crafting_elements/crafting_44_element",
+    "C": "industrialupgrade:blockresource/machine",
+    "D": "industrialupgrade:crafting_elements/crafting_276_element"
+  },
+  "pattern": [
+    " A ",
+    "BC ",
+    " D "
+  ],
+  "result": {
+    "id": "industrialupgrade:basemachine3/crystal_charge"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "B": "industrialupgrade:quantumitems3",
+    "D": "industrialupgrade:energy_tools/nanodrill",
+    "F": "industrialupgrade:crafting_elements/crafting_516_element",
+    "H": "industrialupgrade:crafting_elements/crafting_509_element",
+    "T": "#c:doubleplate/muntsa"
+  },
+  "pattern": [
+    "THT",
+    "TDT",
+    "BFB"
+  ],
+  "result": {
+    "id": "industrialupgrade:energy_tools/quantumdrill"
+  }
+}

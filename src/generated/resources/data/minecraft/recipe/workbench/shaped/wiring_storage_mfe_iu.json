@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:doubleplate/aluminumbronze",
+    "B": "industrialupgrade:wiring_storage/cesu_iu",
+    "C": "industrialupgrade:battery/energy_crystal"
+  },
+  "pattern": [
+    "ACA",
+    "CBC",
+    "ACA"
+  ],
+  "result": {
+    "id": "industrialupgrade:wiring_storage/mfe_iu"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "type": "industrialupgrade:centrifuge",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 10,
+      "id": "industrialupgrade:nuclearresource/uranium",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 56,
+      "id": "industrialupgrade:nuclearresource/uranium_238",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 3,
+      "id": "industrialupgrade:nuclearresource/uranium_235",
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "minHeat": 5000
+  }
+}

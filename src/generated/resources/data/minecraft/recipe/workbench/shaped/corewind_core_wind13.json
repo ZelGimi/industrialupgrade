@@ -1,0 +1,24 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:quantumitems4",
+    "B": "industrialupgrade:rotor/adronrotor",
+    "C": "industrialupgrade:photoniy_ingot",
+    "E": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "industrialupgrade:level_microchip": 11
+      },
+      "items": "industrialupgrade:circuit/photoncircuit"
+    }
+  },
+  "pattern": [
+    "ECE",
+    "CBC",
+    "ACA"
+  ],
+  "result": {
+    "id": "industrialupgrade:corewind/core_wind13"
+  }
+}

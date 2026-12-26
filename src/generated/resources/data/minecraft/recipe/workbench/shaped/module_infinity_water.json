@@ -1,0 +1,19 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:module_schedule",
+    "B": "industrialupgrade:itemcell/itemcell",
+    "C": "industrialupgrade:quantumitems7",
+    "D": "industrialupgrade:quantumitems6",
+    "E": "#c:doubleplate/iridium"
+  },
+  "pattern": [
+    "BBB",
+    "CAC",
+    "DED"
+  ],
+  "result": {
+    "id": "industrialupgrade:module_infinity_water"
+  }
+}

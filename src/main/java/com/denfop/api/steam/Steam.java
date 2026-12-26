@@ -1,11 +1,12 @@
 package com.denfop.api.steam;
 
-import com.denfop.tiles.mechanism.steamturbine.IRod;
+
+import com.denfop.api.transfer.MachineFluidTank;
+import com.denfop.blockentity.mechanism.steamturbine.IRod;
 import com.denfop.world.WorldBaseGen;
-import net.minecraft.item.ItemStack;
-import net.minecraftforge.fluids.FluidRegistry;
-import net.minecraftforge.fluids.FluidStack;
-import net.minecraftforge.fluids.FluidTank;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.material.Fluids;
+import net.neoforged.neoforge.fluids.FluidStack;
 
 import java.util.Random;
 import java.util.concurrent.atomic.AtomicReference;
@@ -28,16 +29,14 @@ public class Steam {
     public void onTick() {
         if (this.steam.isWork() && coef > 0) {
             boolean update = false;
-            FluidTank steamTank = this.steam.getSteamFluid();
-            FluidTank waterTank = this.steam.getWaterFluid();
-            if (steamTank.getFluidAmount() > 0 && steamTank.getFluidAmount() - (this.steam.getPressure() * (this.steam
-                    .getSteamPhase()
-                    .ordinal() + 1)) >= 0) {
+            MachineFluidTank steamTank = this.steam.getSteamFluid();
+            MachineFluidTank waterTank = this.steam.getWaterFluid();
+            if (steamTank.getFluidAmount() > 0 && steamTank.getFluidAmount() - (this.steam.getPressure() * (this.steam.getSteamPhase().ordinal() + 1)) >= 0) {
                 int canAdd = waterTank.getCapacity() - waterTank.getFluidAmount();
                 canAdd = Math.min(canAdd, (this.steam.getPressure() * (this.steam.getSteamPhase().ordinal() + 1)));
-                steamTank.drain((this.steam.getPressure() * (this.steam.getSteamPhase().ordinal() + 1)), true);
+                steamTank.extract((this.steam.getPressure() * (this.steam.getSteamPhase().ordinal() + 1)));
                 if (canAdd > 0) {
-                    waterTank.fill(new FluidStack(FluidRegistry.WATER, canAdd), true);
+                    waterTank.insert(new FluidStack(Fluids.WATER, canAdd));
                 }
                 if (random.nextInt(5) <= 1 && steam.getHeat() < steam.getMaxHeat() * 0.5 && this.steam
                         .getSteamPhase()
@@ -52,11 +51,16 @@ public class Steam {
                 }
                 this.steam.addHeat(this.steam.getPressure() * (this.steam.getSteamPhase().ordinal() + 1));
                 for (ICoolant coolant : steam.getCoolant()) {
-                    if (coolant.getCoolant().getFluid() != null && coolant
+                    if (!coolant.getCoolant().getFluid().isEmpty() && coolant
                             .getCoolant()
-                            .getFluid().amount >= coolant.getPressure()) {
+                            .getFluid().getAmount() >= coolant.getPressure()) {
                         this.steam.removeHeat(coolant.getPower());
-                        coolant.getCoolant().drain(coolant.getPressure(), true);
+                        coolant.getCoolant().extract(coolant.getPressure());
+                    }
+                }
+                for (IExchanger exchanger : steam.getExchanger()) {
+                    if (!exchanger.getSlot().isEmpty()) {
+                        this.steam.removeHeat(exchanger.getPower() * 6);
                     }
                 }
             } else {
@@ -64,12 +68,12 @@ public class Steam {
             }
             for (IRod rod : this.steam.getInfo()) {
                 int i = 0;
-                for (ItemStack stack : rod.getSlot().getContents()) {
+                for (ItemStack stack : rod.getSlot()) {
                     if (stack.isEmpty()) {
                         continue;
                     }
                     ISteamBlade steamBlade = rod.getRods().get(i);
-                    update = update || steamBlade.damageBlade(stack);
+                    update |= steamBlade.damageBlade(stack);
                     i++;
                 }
             }
@@ -85,7 +89,7 @@ public class Steam {
 
     public double getGeneration() {
         EnumSteamPhase type = this.steam.getSteamPhase();
-        return this.coef * this.steam.getPhase() * (type.ordinal() + 1) * 0.98;
+        return this.coef * this.steam.getPhase() * (type.ordinal() + 1) * 1.5;
     }
 
     public void updateData() {

@@ -1,36 +1,36 @@
 package com.denfop.componets;
 
-import com.denfop.IUCore;
+import com.denfop.utils.FluidHandlerFix;
 import com.denfop.IUItem;
-import com.denfop.Localization;
-import com.denfop.api.audio.EnumTypeAudio;
-import com.denfop.api.inv.IAdvInventory;
-import com.denfop.api.recipe.*;
-import com.denfop.api.recipe.InventoryOutput;
+import com.denfop.api.container.CustomWorldContainer;
+import com.denfop.api.recipe.IMultiUpdateTick;
 import com.denfop.api.recipe.InventoryMultiRecipes;
+import com.denfop.api.recipe.InventoryOutput;
+import com.denfop.api.recipe.MachineRecipe;
+import com.denfop.api.sound.EnumTypeAudio;
+import com.denfop.blockentity.base.BlockEntityBase;
+import com.denfop.blockentity.base.BlockEntityInventory;
+import com.denfop.blockentity.base.EnumMultiMachine;
+import com.denfop.blockentity.mechanism.EnumTypeMachines;
+import com.denfop.blockentity.mechanism.multimechanism.IMultiMachine;
 import com.denfop.blocks.FluidName;
-import com.denfop.invslot.InventoryUpgrade;
+import com.denfop.inventory.Inventory;
+import com.denfop.inventory.InventoryDischarge;
+import com.denfop.inventory.InventoryUpgrade;
 import com.denfop.network.packet.CustomPacketBuffer;
-import com.denfop.tiles.base.EnumMultiMachine;
-import com.denfop.tiles.base.TileEntityBlock;
-import com.denfop.tiles.base.TileEntityInventory;
-import com.denfop.tiles.base.TileMultiMachine;
-import com.denfop.tiles.mechanism.EnumTypeMachines;
-import com.denfop.tiles.mechanism.multimechanism.IMultiMachine;
 import com.denfop.utils.Timer;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.entity.player.EntityPlayerMP;
-import net.minecraft.item.ItemStack;
-import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.util.EnumHand;
-import net.minecraftforge.fluids.FluidRegistry;
-import net.minecraftforge.fluids.FluidStack;
-import net.minecraftforge.fluids.FluidUtil;
-import net.minecraftforge.fluids.capability.IFluidHandlerItem;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.material.Fluids;
+import net.neoforged.neoforge.fluids.FluidStack;
 
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.List;
-import java.util.Random;
 
 public class ProcessMultiComponent extends AbstractComponent implements IMultiUpdateTick {
 
@@ -73,20 +73,20 @@ public class ProcessMultiComponent extends AbstractComponent implements IMultiUp
     public ProcessMultiComponent(
             final IMultiMachine parent, EnumMultiMachine enumMultiMachine
     ) {
-        super((TileEntityBlock) parent);
+        super((BlockEntityBase) parent);
         this.multimachine = parent;
         this.inputSlots = new InventoryMultiRecipes(
-                (TileEntityInventory) parent,
+                (BlockEntityInventory) parent,
                 enumMultiMachine.type.recipe,
                 this,
                 enumMultiMachine.sizeWorkingSlot, this
         );
         this.outputSlot = new InventoryOutput(
-                (IAdvInventory<?>) parent,
+                (CustomWorldContainer) parent,
                 enumMultiMachine.sizeWorkingSlot + (enumMultiMachine.output ? 2 : 0)
         );
-        this.upgradeSlot = new InventoryUpgrade((TileEntityInventory) parent, 4);
-        this.energy = ((TileEntityInventory) parent).getComp(Energy.class);
+        this.upgradeSlot = new InventoryUpgrade((BlockEntityInventory) parent, 4);
+        this.energy = ((BlockEntityInventory) parent).getComp(Energy.class);
         this.enumMultiMachine = enumMultiMachine;
         this.sizeWorkingSlot = enumMultiMachine.sizeWorkingSlot;
         this.progress = new short[sizeWorkingSlot];
@@ -105,9 +105,9 @@ public class ProcessMultiComponent extends AbstractComponent implements IMultiUp
         this.max = enumMultiMachine.getMax();
         this.random = enumMultiMachine.type == EnumTypeMachines.RECYCLER;
         this.output = new MachineRecipe[sizeWorkingSlot];
-        this.cold = ((TileEntityInventory) parent).getComp(CoolComponent.class);
-        this.exp = ((TileEntityInventory) parent).getComp(ComponentBaseEnergy.class);
-        this.heat = ((TileEntityInventory) parent).getComp(HeatComponent.class);
+        this.cold = ((BlockEntityInventory) parent).getComp(CoolComponent.class);
+        this.exp = ((BlockEntityInventory) parent).getComp(ComponentBaseEnergy.class);
+        this.heat = ((BlockEntityInventory) parent).getComp(HeatComponent.class);
         this.isCentrifuge = enumMultiMachine.type == EnumTypeMachines.Centrifuge;
     }
 
@@ -159,10 +159,11 @@ public class ProcessMultiComponent extends AbstractComponent implements IMultiUp
                 boolean recycler = this.enumMultiMachine.recipe.equals("recycler");
                 if (!recycler) {
                     maxSize = this.inputSlots.get(slotId).getCount() / output.getList().get(0);
+                    maxSize1 = output.getRecipe().output.items.get(0).getMaxStackSize();
                 } else {
                     maxSize = this.inputSlots.get(slotId).getCount();
+                    maxSize1 = output.getRecipe().output.items.get(0).getMaxStackSize();
                 }
-                maxSize1 = output.getRecipe().output.items.get(0).getMaxStackSize();
 
                 ItemStack outputStack = output.getRecipe().output.items.get(0);
 
@@ -172,13 +173,13 @@ public class ProcessMultiComponent extends AbstractComponent implements IMultiUp
                 int count = 0;
                 for (int i = 0; i < outputSlot.size(); i++) {
                     final ItemStack output_stack = this.outputSlot.get(i);
-                    count += output_stack.isEmpty() ? maxSize1 : output_stack.isItemEqual(outputStack) ?
+                    count += output_stack.isEmpty() ? maxSize1 : output_stack.is(outputStack.getItem()) ?
                             output_stack.getMaxStackSize() - output_stack.getCount() : 0;
                 }
                 size = Math.min(size, count / outputStack.getCount());
                 if (this.multimachine.getTank() != null) {
                     size = Math.min(size, this.multimachine.getTank().getFluidAmount() / 1000);
-                    this.multimachine.getTank().drain(1000 * size, true);
+                    this.multimachine.getTank().extract(1000 * size);
                 }
                 if (maxSize == size && (recycler || size * output.getRecipe().input
                         .getInputs()
@@ -190,10 +191,10 @@ public class ProcessMultiComponent extends AbstractComponent implements IMultiUp
                 if (random) {
                     this.inputSlots.consume(slotId, size, 1);
                     size = (int) ((min * 1D / max) * size);
-                    this.outputSlot.addAll(outputStack, size);
+                    this.outputSlot.add(outputStack, size);
                 } else {
                     this.inputSlots.consume(slotId, size, output.getList().get(0));
-                    this.outputSlot.addAll(outputStack, size);
+                    this.outputSlot.add(outputStack, size);
                 }
             } else {
                 int maxSize1;
@@ -219,13 +220,13 @@ public class ProcessMultiComponent extends AbstractComponent implements IMultiUp
                 int count = 0;
                 for (int i = 0; i < sizeWorkingSlot; i++) {
                     final ItemStack output_stack = this.outputSlot.get(i);
-                    count += output_stack.isEmpty() ? maxSize1 : output_stack.isItemEqual(outputStack) ?
+                    count += output_stack.isEmpty() ? maxSize1 : output_stack.is(outputStack.getItem()) ?
                             output_stack.getMaxStackSize() - output_stack.getCount() : 0;
                 }
                 size = Math.min(size, count / outputStack.getCount());
                 if (this.multimachine.getTank() != null) {
                     size = Math.min(size, this.multimachine.getTank().getFluidAmount() / 1000);
-                    this.multimachine.getTank().drain(1000 * size, true);
+                    this.multimachine.getTank().extract(1000 * size);
                 }
                 this.multimachine.consume(size);
                 if (maxSize == size && (recycler ||
@@ -237,9 +238,9 @@ public class ProcessMultiComponent extends AbstractComponent implements IMultiUp
 
                 if (!this.random) {
                     this.inputSlots.consume(slotId, size, output.getList().get(0));
-                    this.outputSlot.addAll(outputStack, size);
+                    this.outputSlot.add(outputStack, size);
                 } else {
-                    Random rand = this.getParent().getWorld().rand;
+                    RandomSource rand = this.getParent().getLevel().getRandom();
                     for (int i = 0; i < size; i++) {
                         this.inputSlots.consume(slotId);
                         if (rand.nextInt(max + 1) <= min) {
@@ -253,13 +254,11 @@ public class ProcessMultiComponent extends AbstractComponent implements IMultiUp
 
                 operateOnce(slotId, output.getRecipe().output.items, size);
                 if (this.multimachine.getTank() != null) {
-                    this.multimachine.getTank().drain(1000, true);
+                    this.multimachine.getTank().extract(1000);
                 }
                 if (!this.enumMultiMachine.recipe.equals("recycler")) {
                     if (this.multimachine.getTank() != null) {
-                        if (this.multimachine.getTank().getFluid() == null || this.multimachine
-                                .getTank()
-                                .getFluid().amount < 1000) {
+                        if (this.multimachine.getTank().getFluid().isEmpty() || this.multimachine.getTank().getFluid().getAmount() < 1000) {
                             break;
                         }
                     }
@@ -309,13 +308,13 @@ public class ProcessMultiComponent extends AbstractComponent implements IMultiUp
                     this.outputSlot.add(stack);
                 }
                 if (this.enumMultiMachine.type == EnumTypeMachines.ELECTRICFURNACE) {
-                    this.exp.addEnergy(this.getRecipeOutput(slotId).getRecipe().output.metadata.getFloat("experience"));
+                    this.exp.addEnergy(this.getRecipeOutput(slotId).getRecipe().output.metadata.getFloatOr("experience", 0.0F) * size);
                 }
             } else {
-                Random rand = this.getParent().getWorld().rand;
+                RandomSource rand = this.getParent().getLevel().getRandom();
                 this.inputSlots.consume(slotId);
                 if (rand.nextInt(max + 1) <= min) {
-                    this.outputSlot.addAll(processResult);
+                    this.outputSlot.add(processResult);
                 }
             }
 
@@ -329,14 +328,14 @@ public class ProcessMultiComponent extends AbstractComponent implements IMultiUp
     public MachineRecipe getOutput(int slotId) {
         if (enumMultiMachine == null || (
                 enumMultiMachine.type != EnumTypeMachines.COMBRECYCLER && enumMultiMachine.type != EnumTypeMachines.RECYCLER)) {
-            if (this.inputSlots.isEmpty(slotId)) {
+            if (this.inputSlots.get(slotId).isEmpty()) {
                 this.output[slotId] = null;
                 return null;
             }
             this.output[slotId] = this.inputSlots.process(slotId);
             return this.output[slotId];
         } else {
-            if (this.inputSlots.isEmpty(slotId)) {
+            if (this.inputSlots.get(slotId).isEmpty()) {
                 this.output[slotId] = null;
                 return null;
             }
@@ -346,24 +345,13 @@ public class ProcessMultiComponent extends AbstractComponent implements IMultiUp
     }
 
     @Override
-    public void addInformation(final ItemStack stack, final List<String> tooltip) {
-        super.addInformation(stack, tooltip);
-        if (parent.getWorld() == null) {
-            tooltip.add(Localization.translate("iu.speed_canister.info"));
-        }
-    }
-
-    @Override
-    public boolean onBlockActivated(final EntityPlayer player, final EnumHand hand) {
-        ItemStack stack = player.getHeldItem(hand);
-        if (stack.getItem().equals(IUItem.canister)) {
-            FluidStack fluid = FluidUtil.getFluidContained(stack);
-            if (fluid != null && fluid.getFluid() == FluidName.fluidmotoroil.getInstance() && fluid.amount >= 125 && (!timer1.canWork() || timer1.getBar() == 0) && (timer == null || !timer.canWork())) {
-                this.timer = new Timer(0, 0, 35);
-                final IFluidHandlerItem handler = FluidUtil.getFluidHandler(stack);
-                handler.drain(125, true);
-                return true;
-            }
+    public boolean onBlockActivated(final Player player, final InteractionHand hand) {
+        if (player.getItemInHand(hand).is(IUItem.canister.getItem())
+                && (!timer1.canWork() || timer1.getBar() == 0)
+                && (timer == null || !timer.canWork())
+                && FluidHandlerFix.drainFromHand(player, hand, FluidName.fluidmotoroil.getInstance().get(), 125)) {
+            this.timer = new Timer(0, 0, 35);
+            return true;
         }
         return super.onBlockActivated(player, hand);
     }
@@ -372,7 +360,7 @@ public class ProcessMultiComponent extends AbstractComponent implements IMultiUp
     public void updateEntityServer() {
 
         int quickly = 1;
-        if (this.parent.getWorld().provider.getWorldTime() % 20 == 0) {
+        if (this.parent.getLevel().getGameTime() % 20 == 0) {
             if (this.module_separate && !this.inputSlots.isEmpty()) {
                 if (sizeWorkingSlot > 1) {
 
@@ -383,12 +371,12 @@ public class ProcessMultiComponent extends AbstractComponent implements IMultiUp
                                 break;
                             }
                             ItemStack stack1 = this.inputSlots.get(i);
-                            if (stack.isItemEqual(stack1)) {
+                            if (stack.is(stack1.getItem())) {
                                 int min = stack.getMaxStackSize() - stack.getCount();
                                 min = Math.min(min, stack1.getCount());
                                 if (stack1.getCount() == min) {
                                     stack.grow(min);
-                                    this.inputSlots.put(i, ItemStack.EMPTY);
+                                    this.inputSlots.set(i, ItemStack.EMPTY);
                                 } else {
                                     stack.grow(min);
                                     stack1.shrink(min);
@@ -396,61 +384,131 @@ public class ProcessMultiComponent extends AbstractComponent implements IMultiUp
                             }
                         } else {
                             ItemStack stack1 = this.inputSlots.get(i);
-                            this.inputSlots.put(0, stack1);
-                            this.inputSlots.put(i, ItemStack.EMPTY);
+                            this.inputSlots.set(0, stack1);
+                            this.inputSlots.set(i, ItemStack.EMPTY);
                         }
                     }
                 }
             }
         }
 
-        if (this.parent.getWorld().provider.getWorldTime() % 10 == 0) {
+        if (this.parent.getLevel().getGameTime() % 10 == 0) {
             if (this.modulestorage && !this.inputSlots.isEmpty()) {
-                final ItemStack stack = this.inputSlots.get();
-                int size = 0;
-                int col = 0;
-                for (int i = 0; i < sizeWorkingSlot; i++) {
-                    ItemStack stack1 = this.inputSlots.get(i);
 
-                    if (stack1.isItemEqual(stack)) {
-                        size += stack1.getCount();
+                List<StackGroup> groups = new ArrayList<>();
+                int emptySlots = 0;
+
+
+                for (int i = 0; i < sizeWorkingSlot; i++) {
+                    ItemStack stack = this.inputSlots.get(i);
+
+                    if (stack.isEmpty()) {
+                        emptySlots++;
+                        continue;
                     }
 
-                    if (stack1.isItemEqual(stack) || stack1.isEmpty()) {
-                        col++;
+                    StackGroup found = null;
+                    for (StackGroup group : groups) {
+                        if (ItemStack.isSameItemSameComponents(group.template, stack)) {
+                            found = group;
+                            break;
+                        }
+                    }
+
+                    if (found == null) {
+                        found = new StackGroup(stack);
+                        groups.add(found);
+                    }
+
+                    found.totalCount += stack.getCount();
+                    found.usedSlots++;
+                }
+
+                if (groups.isEmpty()) {
+                    return;
+                }
+
+
+                for (int i = 0; i < sizeWorkingSlot; i++) {
+                    this.inputSlots.set(i, ItemStack.EMPTY);
+                }
+
+
+                int[] slotsForGroup = new int[groups.size()];
+                int remainingEmpty = emptySlots;
+
+                for (int i = 0; i < groups.size(); i++) {
+                    StackGroup group = groups.get(i);
+                    int maxStackSize = group.template.getMaxStackSize();
+
+                    int minSlotsNeeded = (group.totalCount + maxStackSize - 1) / maxStackSize;
+                    slotsForGroup[i] = Math.max(group.usedSlots, minSlotsNeeded);
+                }
+
+
+                boolean changed = true;
+                while (remainingEmpty > 0 && changed) {
+                    changed = false;
+
+                    for (int i = 0; i < groups.size() && remainingEmpty > 0; i++) {
+                        StackGroup group = groups.get(i);
+
+
+                        int maxUsefulSlots = Math.min(group.totalCount, sizeWorkingSlot);
+
+                        if (slotsForGroup[i] < maxUsefulSlots) {
+                            slotsForGroup[i]++;
+                            remainingEmpty--;
+                            changed = true;
+                        }
                     }
                 }
-                int count = size / col;
-                int count1 = size - (count * col);
-                for (int i = 0; i < sizeWorkingSlot; i++) {
-                    ItemStack stack1 = this.inputSlots.get(i);
-                    if ((stack1.isItemEqual(stack)) || stack1.isEmpty()) {
-                        ItemStack stack2 = stack.copy();
-                        int dop = 0;
-                        int prom = 64 - count;
-                        if (prom > 0) {
-                            if (count1 > prom) {
-                                dop += prom;
-                                count1 -= prom;
-                            } else {
-                                dop += count1;
-                                count1 = 0;
-                            }
 
+
+                int slotIndex = 0;
+
+                for (int i = 0; i < groups.size(); i++) {
+                    StackGroup group = groups.get(i);
+                    int slotsToUse = slotsForGroup[i];
+                    int total = group.totalCount;
+                    int maxStackSize = group.template.getMaxStackSize();
+
+                    if (slotsToUse <= 0) {
+                        continue;
+                    }
+
+
+                    int minPossibleSlots = (total + maxStackSize - 1) / maxStackSize;
+                    if (slotsToUse < minPossibleSlots) {
+                        slotsToUse = minPossibleSlots;
+                    }
+
+                    int base = total / slotsToUse;
+                    int remainder = total % slotsToUse;
+
+                    for (int j = 0; j < slotsToUse && slotIndex < sizeWorkingSlot; j++) {
+                        int amount = base + (j < remainder ? 1 : 0);
+                        if (amount <= 0) {
+                            continue;
                         }
 
-                        stack2.setCount(count + dop);
-                        this.inputSlots.put(i, stack2);
+                        if (amount > maxStackSize) {
+                            amount = maxStackSize;
+                        }
 
+                        ItemStack newStack = group.template.copy();
+                        newStack.setCount(amount);
+                        this.inputSlots.set(slotIndex++, newStack);
                     }
-
                 }
 
 
+                while (slotIndex < sizeWorkingSlot) {
+                    this.inputSlots.set(slotIndex++, ItemStack.EMPTY);
+                }
             }
         }
         boolean active = false;
-        int type = -1;
 
         for (int i = 0; i < sizeWorkingSlot; i++) {
             MachineRecipe output = this.output[i];
@@ -463,24 +521,24 @@ public class ProcessMultiComponent extends AbstractComponent implements IMultiUp
             if (this.output[i] != null && !this.inputSlots.get(i).isEmpty()) {
                 if (this.module_infinity_water) {
                     if (this.multimachine.getTank() != null && this.multimachine.getTank().getFluidAmount() < 32000) {
-                        this.multimachine.getTank().fill(new FluidStack(FluidRegistry.WATER, 64000), true);
+                        this.multimachine.getTank().insert(new FluidStack(Fluids.WATER, 64000));
                     }
                 }
                 if (this.multimachine.getTank() != null) {
-                    if (this.multimachine.getTank().getFluid() == null || this.multimachine.getTank().getFluid().amount < 1000) {
+                    if (this.multimachine.getTank().getFluid().isEmpty() || this.multimachine.getTank().getFluid().getAmount() < 1000) {
                         return;
                     }
                 }
                 if (this.multimachine.getHeat() != null) {
-                    if (output.getRecipe().output.metadata.getShort("minHeat") == 0 || output.getRecipe().output.metadata.getShort(
-                            "minHeat") > this.heat.getEnergy()) {
-                        if (!(this).heat.need) {
-                            (this).heat.need = true;
+                    if (output.getRecipe().output.metadata.getShortOr("minHeat", (short) 0) == 0 || output.getRecipe().output.metadata.getShort(
+                            "minHeat").orElse((short) 0) > this.heat.getEnergy()) {
+                        if (!(this).heat.buffer.need) {
+                            (this).heat.buffer.need = true;
                         }
                         return;
 
-                    } else if ((this).heat.need) {
-                        (this).heat.need = false;
+                    } else if ((this).heat.buffer.need) {
+                        (this).heat.buffer.need = false;
                     }
                 }
                 if (output != null && this.modulesize) {
@@ -492,24 +550,19 @@ public class ProcessMultiComponent extends AbstractComponent implements IMultiUp
                 }
             }
             if (this.cold.upgrade) {
-                if (this.cold.storage > 0) {
-                    this.cold.storage = 0;
+                if (this.cold.buffer.storage > 0) {
+                    this.cold.buffer.storage = 0;
                 }
 
             }
             size = this.multimachine.getSize(size);
-            if (output != null && this.inputSlots.continue_proccess(
+
+            if (!(this.cold != null && !this.cold.upgrade && this.cold.getEnergy() >= this.cold.getCapacity()) && output != null && this.inputSlots.continue_proccess(
                     this.outputSlot,
                     i
             ) && (this.energy.canUseEnergy(this.energyConsume * quickly * size)) && this.multimachine.canoperate(size)) {
                 active = true;
                 if (this.progress[i] == 0) {
-                    if (this.operationLength > this.defaultOperationLength * 0.1) {
-                        if (type == -1) {
-                            this.multimachine.initiate(0);
-                            type = 0;
-                        }
-                    }
                     col[i] = this.inputSlots.get(i).getCount();
                 }
                 if (!this.isCentrifuge && !(this.timer != null && this.timer.canWork())) {
@@ -535,27 +588,15 @@ public class ProcessMultiComponent extends AbstractComponent implements IMultiUp
                     if (this.enumMultiMachine.type == EnumTypeMachines.ELECTRICFURNACE) {
 
 
-                        int exp = this.getParent().getWorld().rand.nextInt(3) + 1;
-                        this.exp.addEnergy(exp);
+                        int exp = this.getParent().getLevel().getRandom().nextInt(3) + 1;
+                        this.exp.addEnergy(exp * size);
                     }
 
                     operate(i, output, size);
-                    if (this.operationLength > this.defaultOperationLength * 0.1 || (this.multimachine.getTypeAudio() != EnumTypeAudio.values()[2 % EnumTypeAudio.values().length])) {
-                        if (type == -1) {
-                            this.multimachine.initiate(2);
-                            type = 2;
-                        }
-                    }
+
                 }
             } else {
-                if (this.progress[i] != 0 && this.parent.getActive()) {
-                    if (this.operationLength > this.defaultOperationLength * 0.1 || (this.multimachine.getTypeAudio() != EnumTypeAudio.values()[1 % EnumTypeAudio.values().length])) {
-                        if (type == -1) {
-                            this.multimachine.initiate(1);
-                            type = 1;
-                        }
-                    }
-                }
+
                 if (output == null) {
                     this.progress[i] = 0;
                 }
@@ -566,6 +607,13 @@ public class ProcessMultiComponent extends AbstractComponent implements IMultiUp
         if (this.multimachine.getHeat() != null) {
             this.multimachine.getHeat().useEnergy(1);
         }
+        boolean interrupted = false;
+        if (!active && this.parent.getActive()) {
+            for (int i = 0; i < getSizeWorkingSlot(); i++) {
+                if (this.progress[i] != 0) { interrupted = true; break; }
+            }
+        }
+        this.multimachine.initiate(active && this.operationLength > this.defaultOperationLength * 0.1 ? 0 : interrupted ? 1 : 2);
         if (this.parent.getActive() != active) {
             this.parent.setActive(active);
         }
@@ -581,67 +629,52 @@ public class ProcessMultiComponent extends AbstractComponent implements IMultiUp
         if (fillratio >= 0.5 && fillratio < 0.75) {
             this.operationLength = (int) (this.operationLength * 1.5);
         }
-        if (this.parent.getActive()) {
-            if (this.parent.getWorld().provider.getWorldTime() % 20 == 0) {
-                if (this.timer != null && this.timer.canWork()) {
-                    this.timer.work();
-                    if (!this.timer.canWork()) {
-                        timer1 = new Timer(0, 0, 10);
-                    }
-                }
-                if (timer1.canWork()) {
-                    timer1.work();
+        if (this.parent.getLevel().getGameTime() % 20 == 0) {
+            if (this.timer != null && this.timer.canWork()) {
+                this.timer.work();
+                if (!this.timer.canWork()) {
+                    timer1 = new Timer(0, 0, 10);
                 }
             }
-        }
-        if (this.parent.getActive()) {
-            if (this.parent.getWorld().provider.getWorldTime() % 20 == 0) {
-                if (this.timer != null && this.timer.canWork()) {
-                    this.timer.work();
-                    if (!this.timer.canWork()) {
-                        timer1 = new Timer(0, 0, 10);
-                    }
-                }
-                if (timer1.canWork()) {
-                    timer1.work();
-                }
+            if (timer1.canWork()) {
+                timer1.work();
             }
         }
     }
 
-    public void readFromNbt(NBTTagCompound nbttagcompound) {
+    public void readFromNbt(CompoundTag nbttagcompound) {
         for (int i = 0; i < sizeWorkingSlot; i++) {
-            this.progress[i] = nbttagcompound.getShort("progress" + i);
+            this.progress[i] = nbttagcompound.getShortOr("progress" + i, (short) 0);
         }
-        this.quickly = nbttagcompound.getBoolean("quickly");
-        this.modulesize = nbttagcompound.getBoolean("modulesize");
-        this.modulestorage = nbttagcompound.getBoolean("modulestorage");
-        this.module_infinity_water = nbttagcompound.getBoolean("module_infinity_water");
-        this.module_separate = nbttagcompound.getBoolean("module_separate");
+        this.quickly = nbttagcompound.getBooleanOr("quickly", false);
+        this.modulesize = nbttagcompound.getBooleanOr("modulesize", false);
+        this.modulestorage = nbttagcompound.getBooleanOr("modulestorage", false);
+        this.module_infinity_water = nbttagcompound.getBooleanOr("module_infinity_water", false);
+        this.module_separate = nbttagcompound.getBooleanOr("module_separate", false);
 
-        this.module = nbttagcompound.getInteger("module");
-        this.mode = nbttagcompound.getInteger("mode");
+        this.module = nbttagcompound.getIntOr("module", 0);
+        this.mode = nbttagcompound.getIntOr("mode", 0);
     }
 
-    public NBTTagCompound writeToNbt() {
-        NBTTagCompound nbttagcompound = new NBTTagCompound();
+    public CompoundTag writeToNbt() {
+        CompoundTag nbttagcompound = new CompoundTag();
         for (int i = 0; i < sizeWorkingSlot; i++) {
-            nbttagcompound.setShort("progress" + i, progress[i]);
+            nbttagcompound.putShort("progress" + i, progress[i]);
         }
-        nbttagcompound.setInteger("module", module);
-        nbttagcompound.setInteger("mode", mode);
-        nbttagcompound.setBoolean("quickly", this.quickly);
-        nbttagcompound.setBoolean("modulesize", this.modulesize);
-        nbttagcompound.setBoolean("modulestorage", this.modulestorage);
-        nbttagcompound.setBoolean("module_infinity_water", this.module_infinity_water);
-        nbttagcompound.setBoolean("module_separate", this.module_separate);
+        nbttagcompound.putInt("module", module);
+        nbttagcompound.putInt("mode", mode);
+        nbttagcompound.putBoolean("quickly", this.quickly);
+        nbttagcompound.putBoolean("modulesize", this.modulesize);
+        nbttagcompound.putBoolean("modulestorage", this.modulestorage);
+        nbttagcompound.putBoolean("module_infinity_water", this.module_infinity_water);
+        nbttagcompound.putBoolean("module_separate", this.module_separate);
         return nbttagcompound;
     }
 
     @Override
     public void onLoaded() {
         super.onLoaded();
-        if (IUCore.proxy.isSimulating()) {
+        if (!this.parent.getLevel().isClientSide()) {
             this.setOverclockRates();
             inputSlots.load();
             this.getsOutputs();
@@ -668,7 +701,9 @@ public class ProcessMultiComponent extends AbstractComponent implements IMultiUp
         this.energyConsume = this.upgradeSlot.getEnergyDemand(this.defaultEnergyConsume);
         int tier = this.upgradeSlot.getTier(this.defaultTier);
         this.energy.setSinkTier(tier);
-        ((TileMultiMachine) parent).dischargeSlot.setTier(tier);
+        for (Inventory slot : this.energy.managedSlots)
+            if (slot instanceof InventoryDischarge)
+                ((InventoryDischarge) slot).setTier(tier);
         this.energy.setCapacity(this.upgradeSlot.getEnergyStorage(
                 this.defaultEnergyStorage
         ));
@@ -680,8 +715,8 @@ public class ProcessMultiComponent extends AbstractComponent implements IMultiUp
     }
 
     @Override
-    public void onContainerUpdate(final EntityPlayerMP player) {
-        CustomPacketBuffer buffer = new CustomPacketBuffer(16);
+    public void onContainerUpdate(final ServerPlayer player) {
+        CustomPacketBuffer buffer = new CustomPacketBuffer(16, player.registryAccess());
         buffer.writeInt(this.operationLength);
         for (int i = 0; i < sizeWorkingSlot; i++) {
             buffer.writeInt(this.progress[i]);
@@ -700,7 +735,7 @@ public class ProcessMultiComponent extends AbstractComponent implements IMultiUp
 
     @Override
     public CustomPacketBuffer updateComponent() {
-        CustomPacketBuffer buffer = new CustomPacketBuffer(16);
+        CustomPacketBuffer buffer = new CustomPacketBuffer(16, parent.registryAccess());
         buffer.writeInt(this.operationLength);
         for (int i = 0; i < sizeWorkingSlot; i++) {
             buffer.writeInt(this.progress[i]);
@@ -780,7 +815,7 @@ public class ProcessMultiComponent extends AbstractComponent implements IMultiUp
     }
 
     public boolean onActivated(ItemStack heldItem) {
-        if (heldItem.getItem().equals(IUItem.module_quickly)) {
+        if (heldItem.getItem().equals(IUItem.module_quickly.getItem())) {
             if (!this.quickly && this.module < 2) {
                 this.quickly = true;
                 this.module++;
@@ -788,7 +823,7 @@ public class ProcessMultiComponent extends AbstractComponent implements IMultiUp
                 return true;
             }
         }
-        if (heldItem.getItem().equals(IUItem.module_stack)) {
+        if (heldItem.getItem().equals(IUItem.module_stack.getItem())) {
             if (!this.modulesize && this.module < 2) {
                 this.modulesize = true;
                 this.module++;
@@ -796,7 +831,7 @@ public class ProcessMultiComponent extends AbstractComponent implements IMultiUp
                 return true;
             }
         }
-        if (this.multimachine.getTank() != null && heldItem.getItem().equals(IUItem.module_infinity_water)) {
+        if (this.multimachine.getTank() != null && heldItem.getItem().equals(IUItem.module_infinity_water.getItem())) {
             if (!this.module_infinity_water && this.module < 2) {
                 this.module_infinity_water = true;
                 this.module++;
@@ -804,7 +839,7 @@ public class ProcessMultiComponent extends AbstractComponent implements IMultiUp
                 return true;
             }
         }
-        if (heldItem.getItem().equals(IUItem.module_storage)) {
+        if (heldItem.getItem().equals(IUItem.module_storage.getItem())) {
             if (!this.modulestorage && this.module < 2) {
                 this.modulestorage = true;
                 this.module++;
@@ -812,7 +847,7 @@ public class ProcessMultiComponent extends AbstractComponent implements IMultiUp
                 return true;
             }
         }
-        if (this.enumMultiMachine.type == EnumTypeMachines.COMPRESSOR && heldItem.getItem().equals(IUItem.module_separate)) {
+        if (this.enumMultiMachine.type == EnumTypeMachines.COMPRESSOR && heldItem.getItem().equals(IUItem.module_separate.getItem())) {
             if (!this.module_separate && this.module < 2) {
                 this.module_separate = true;
                 this.module++;
@@ -847,6 +882,16 @@ public class ProcessMultiComponent extends AbstractComponent implements IMultiUp
             for (int i = 0; i < this.getSizeWorkingSlot(); i++) {
                 this.setRecipeOutput(this.inputSlots.process(i), i);
             }
+        }
+    }
+
+    private class StackGroup {
+        private final ItemStack template;
+        private int totalCount;
+        private int usedSlots;
+
+        private StackGroup(ItemStack stack) {
+            this.template = stack.copyWithCount(1);
         }
     }
 

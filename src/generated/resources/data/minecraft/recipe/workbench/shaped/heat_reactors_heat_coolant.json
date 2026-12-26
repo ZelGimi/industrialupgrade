@@ -1,0 +1,20 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:heat_reactors/heat_casing",
+    "B": "industrialupgrade:crafting_elements/crafting_385_element",
+    "C": "industrialupgrade:crafting_elements/crafting_356_element",
+    "D": "industrialupgrade:crafting_elements/crafting_414_element",
+    "E": "industrialupgrade:basemachine3/cooling",
+    "F": "#c:plates/beryllium"
+  },
+  "pattern": [
+    "CBC",
+    "DAD",
+    "FEF"
+  ],
+  "result": {
+    "id": "industrialupgrade:heat_reactors/heat_coolant"
+  }
+}

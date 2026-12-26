@@ -1,0 +1,16 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:plates/iron",
+    "B": "industrialupgrade:crafting_elements/crafting_278_element"
+  },
+  "pattern": [
+    "AA ",
+    " A ",
+    " B "
+  ],
+  "result": {
+    "id": "industrialupgrade:energy/electric_hoe"
+  }
+}

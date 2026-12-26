@@ -1,0 +1,12 @@
+{
+  "parent" : "block/cube",
+  "textures" : {
+    "particle" : "industrialupgrade:block/water_reactor/security/security_north",
+    "down" : "industrialupgrade:block/water_reactor/security/security_side",
+    "up" : "industrialupgrade:block/water_reactor/security/security_side",
+    "north" : "industrialupgrade:block/water_reactor/security/security_north",
+    "east" : "industrialupgrade:block/water_reactor/security/security_side",
+    "south" : "industrialupgrade:block/water_reactor/security/security_side",
+    "west" : "industrialupgrade:block/water_reactor/security/security_side"
+  }
+}

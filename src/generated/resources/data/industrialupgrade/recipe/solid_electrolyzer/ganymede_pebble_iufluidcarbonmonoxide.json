@@ -1,0 +1,32 @@
+{
+  "type": "industrialupgrade:solid_electrolyzer",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:spacestone/ganymede_stone",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:spacestone/ganymede_stone",
+      "toFluidRecipe": true
+    }
+  ],
+  "isFluidRecipe": true,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 3,
+      "id": "industrialupgrade:itemspace/ganymede_pebble",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "fluid",
+      "amount": 50,
+      "id": "industrialupgrade:iufluidcarbonmonoxide",
+      "toFluidRecipe": true
+    }
+  ]
+}

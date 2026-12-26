@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:plates/ferromanganese",
+    "B": "#c:plates/germanium",
+    "C": "industrialupgrade:capacitor/imp_capacitor"
+  },
+  "pattern": [
+    "AAA",
+    "BCB",
+    "AAA"
+  ],
+  "result": {
+    "id": "industrialupgrade:capacitor/per_capacitor"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "industrialupgrade:shapeless_recipe",
+  "category": "misc",
+  "ingredients": [
+    "industrialupgrade:itemspace/io_pebble",
+    "industrialupgrade:itemspace/io_pebble",
+    "industrialupgrade:itemspace/io_pebble",
+    "industrialupgrade:itemspace/io_pebble"
+  ],
+  "result": {
+    "id": "industrialupgrade:itemspace/io_boulder"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_285_element",
+    "B": "industrialupgrade:water_rotor/water_rotor_carbon",
+    "C": "#c:doubleplate/iridium"
+  },
+  "pattern": [
+    "CAC",
+    "ABA",
+    "CAC"
+  ],
+  "result": {
+    "id": "industrialupgrade:corewater/core_wind5"
+  }
+}

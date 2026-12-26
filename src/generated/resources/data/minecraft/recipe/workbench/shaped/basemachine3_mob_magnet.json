@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_54_element",
+    "B": "industrialupgrade:blockresource/machine",
+    "C": "industrialupgrade:crafting_elements/crafting_29_element",
+    "D": "industrialupgrade:crafting_elements/crafting_276_element"
+  },
+  "pattern": [
+    "   ",
+    "CBA",
+    " D "
+  ],
+  "result": {
+    "id": "industrialupgrade:basemachine3/mob_magnet"
+  }
+}

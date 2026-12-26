@@ -1,0 +1,19 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:plates/vanadium",
+    "B": "industrialupgrade:plastic_plate",
+    "C": "industrialupgrade:plastic_plate",
+    "D": "#c:ingots/caravky",
+    "E": "#c:plates/zinc"
+  },
+  "pattern": [
+    "ABA",
+    "EDE",
+    "CBC"
+  ],
+  "result": {
+    "id": "industrialupgrade:module_schedule"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "type": "industrialupgrade:squeezer",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:crops/crop",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:crops/crop",
+      "toFluidRecipe": true
+    }
+  ],
+  "isFluidRecipe": true,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:crops/crop",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "fluid",
+      "amount": 50,
+      "id": "industrialupgrade:iufluidseedoil",
+      "toFluidRecipe": true
+    }
+  ]
+}

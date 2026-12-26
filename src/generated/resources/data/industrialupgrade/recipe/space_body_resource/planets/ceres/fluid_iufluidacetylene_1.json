@@ -1,0 +1,15 @@
+{
+  "type": "industrialupgrade:body_resource",
+  "body": "ceres",
+  "chance": 50,
+  "inputs": [
+    {
+      "type": "fluid",
+      "amount": 1000,
+      "id": "industrialupgrade:iufluidacetylene"
+    }
+  ],
+  "maxChance": 100,
+  "percent": 40,
+  "roverType": "satellite"
+}

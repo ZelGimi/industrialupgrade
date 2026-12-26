@@ -1,0 +1,23 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "minecraft:glowstone_dust",
+    "B": "industrialupgrade:wiring/copper1",
+    "C": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "industrialupgrade:level_microchip": 1
+      },
+      "items": "industrialupgrade:crafting_elements/crafting_272_element"
+    }
+  },
+  "pattern": [
+    " A ",
+    "BCB",
+    "B B"
+  ],
+  "result": {
+    "id": "industrialupgrade:ef/reader"
+  }
+}

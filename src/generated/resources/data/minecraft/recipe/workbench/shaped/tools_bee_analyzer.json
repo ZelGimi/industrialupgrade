@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:single_use_battery",
+    "B": "#c:plates/iron",
+    "C": "industrialupgrade:jar_bee/bees"
+  },
+  "pattern": [
+    "BBB",
+    "CAC",
+    "AAA"
+  ],
+  "result": {
+    "id": "industrialupgrade:tools/bee_analyzer"
+  }
+}

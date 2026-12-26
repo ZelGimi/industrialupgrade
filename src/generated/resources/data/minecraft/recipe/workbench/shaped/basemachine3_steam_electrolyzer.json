@@ -1,0 +1,20 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_32_element",
+    "B": "industrialupgrade:basemachine3/oak_tank",
+    "C": "industrialupgrade:blockresource/steam_machine",
+    "D": "industrialupgrade:crafting_elements/crafting_123_element",
+    "E": "industrialupgrade:battery/advanced_re_battery",
+    "F": "industrialupgrade:alloyplate/gallium_arsenic"
+  },
+  "pattern": [
+    "DEA",
+    "BBB",
+    "FCF"
+  ],
+  "result": {
+    "id": "industrialupgrade:basemachine3/steam_electrolyzer"
+  }
+}

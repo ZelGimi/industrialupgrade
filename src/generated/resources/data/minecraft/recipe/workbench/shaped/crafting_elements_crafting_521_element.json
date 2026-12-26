@@ -1,0 +1,16 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:plates/redbrass",
+    "B": "#c:plates/carbon"
+  },
+  "pattern": [
+    "A  ",
+    "BA ",
+    "BBA"
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_521_element"
+  }
+}

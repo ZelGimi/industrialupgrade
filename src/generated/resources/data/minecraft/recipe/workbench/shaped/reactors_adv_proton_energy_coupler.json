@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:reactors/proton",
+    "B": "industrialupgrade:radiationresources/curium_gem",
+    "C": "industrialupgrade:reactors/proton_energy_coupler"
+  },
+  "pattern": [
+    "ABA",
+    "BCB",
+    "ABA"
+  ],
+  "result": {
+    "id": "industrialupgrade:reactors/adv_proton_energy_coupler"
+  }
+}

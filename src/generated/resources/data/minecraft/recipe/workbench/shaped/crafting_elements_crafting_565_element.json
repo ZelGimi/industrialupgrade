@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:alloyingot/gallium_arsenic",
+    "B": "#c:rods/silver",
+    "C": "#c:rods/zinc"
+  },
+  "pattern": [
+    "BAB",
+    "CCC",
+    "BAB"
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_565_element"
+  }
+}

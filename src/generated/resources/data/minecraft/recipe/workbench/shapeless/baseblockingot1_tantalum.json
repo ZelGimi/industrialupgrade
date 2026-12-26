@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:shapeless_recipe",
+  "category": "misc",
+  "ingredients": [
+    "#c:ingots/tantalum",
+    "#c:ingots/tantalum",
+    "#c:ingots/tantalum",
+    "#c:ingots/tantalum",
+    "#c:ingots/tantalum",
+    "#c:ingots/tantalum",
+    "#c:ingots/tantalum",
+    "#c:ingots/tantalum",
+    "#c:ingots/tantalum"
+  ],
+  "result": {
+    "id": "industrialupgrade:baseblockingot1/tantalum"
+  }
+}

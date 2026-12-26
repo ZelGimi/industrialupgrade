@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:blockresource/tempered_glass",
+    "B": "#c:plates/yttrium",
+    "C": "#c:plates/spinel"
+  },
+  "pattern": [
+    "  A",
+    "BA ",
+    "CCB"
+  ],
+  "result": {
+    "id": "industrialupgrade:pipette"
+  }
+}

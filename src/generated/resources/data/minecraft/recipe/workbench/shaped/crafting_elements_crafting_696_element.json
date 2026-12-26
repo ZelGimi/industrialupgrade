@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:solar_panel_glass/spe",
+    "B": "#c:plates/osmium",
+    "C": "#c:plates/aluminiumlithium"
+  },
+  "pattern": [
+    "CBC",
+    "BAB",
+    "CBC"
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_696_element"
+  }
+}

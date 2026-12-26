@@ -1,0 +1,26 @@
+{
+  "type": "industrialupgrade:gas_combiner",
+  "inputs": [
+    {
+      "type": "fluid",
+      "amount": 100,
+      "id": "industrialupgrade:iufluidnitrogen",
+      "toFluidRecipe": true
+    },
+    {
+      "type": "fluid",
+      "amount": 300,
+      "id": "industrialupgrade:iufluidhydrogen",
+      "toFluidRecipe": true
+    }
+  ],
+  "isFluidRecipe": true,
+  "outputs": [
+    {
+      "type": "fluid",
+      "amount": 200,
+      "id": "industrialupgrade:iufluidnitrogenhydride",
+      "toFluidRecipe": true
+    }
+  ]
+}

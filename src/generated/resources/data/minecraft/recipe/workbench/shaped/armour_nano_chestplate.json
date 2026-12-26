@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "minecraft:diamond_chestplate",
+    "C": "industrialupgrade:battery/energy_crystal",
+    "D": "industrialupgrade:crafting_elements/crafting_282_element",
+    "E": "industrialupgrade:nanobox"
+  },
+  "pattern": [
+    "DCD",
+    "DAD",
+    "E E"
+  ],
+  "result": {
+    "id": "industrialupgrade:armour/nano_chestplate"
+  }
+}

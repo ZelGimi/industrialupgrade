@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:upgrades/overclocker",
+    "B": "#c:plates/osmiridium",
+    "C": "#c:plates/tantalum",
+    "D": "#c:plates/thallium"
+  },
+  "pattern": [
+    "D D",
+    "CBC",
+    "BAB"
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_702_element"
+  }
+}

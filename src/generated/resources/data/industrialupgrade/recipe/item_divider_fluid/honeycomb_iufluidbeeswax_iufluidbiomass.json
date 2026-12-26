@@ -1,0 +1,38 @@
+{
+  "type": "industrialupgrade:item_divider_fluid",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:honeycomb",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:honeycomb",
+      "toFluidRecipe": true
+    }
+  ],
+  "isFluidRecipe": true,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:honeycomb",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "fluid",
+      "amount": 250,
+      "id": "industrialupgrade:iufluidbeeswax",
+      "toFluidRecipe": true
+    },
+    {
+      "type": "fluid",
+      "amount": 50,
+      "id": "industrialupgrade:iufluidbiomass",
+      "toFluidRecipe": true
+    }
+  ]
+}

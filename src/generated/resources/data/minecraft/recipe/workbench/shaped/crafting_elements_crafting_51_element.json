@@ -1,0 +1,16 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_47_element",
+    "B": "#c:plates/tin"
+  },
+  "pattern": [
+    " B ",
+    "ABA",
+    " B "
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_51_element"
+  }
+}

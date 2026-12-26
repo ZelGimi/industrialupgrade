@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:quantumitems6",
+    "B": "minecraft:chest",
+    "D": "#c:plates/germanium"
+  },
+  "pattern": [
+    " D ",
+    "ABA",
+    " D "
+  ],
+  "result": {
+    "id": "industrialupgrade:basemachine3/analyzer_chest"
+  }
+}

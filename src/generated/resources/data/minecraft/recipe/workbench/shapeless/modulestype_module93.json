@@ -1,0 +1,10 @@
+{
+  "type": "industrialupgrade:shapeless_recipe",
+  "category": "misc",
+  "ingredients": [
+    "industrialupgrade:machines/graviton_solar_panel"
+  ],
+  "result": {
+    "id": "industrialupgrade:modulestype/module93"
+  }
+}

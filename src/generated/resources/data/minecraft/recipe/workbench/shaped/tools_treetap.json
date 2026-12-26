@@ -1,0 +1,15 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "B": "#minecraft:planks"
+  },
+  "pattern": [
+    " B ",
+    "BBB",
+    "B  "
+  ],
+  "result": {
+    "id": "industrialupgrade:tools/treetap"
+  }
+}

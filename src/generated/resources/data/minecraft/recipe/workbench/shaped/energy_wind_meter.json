@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:casing/tin",
+    "B": "industrialupgrade:casing/bronze",
+    "C": "industrialupgrade:crafting_elements/crafting_278_element"
+  },
+  "pattern": [
+    " A ",
+    "ABA",
+    " AC"
+  ],
+  "result": {
+    "id": "industrialupgrade:energy/wind_meter"
+  }
+}

@@ -4,7 +4,7 @@ import com.denfop.api.space.IPlanet;
 
 public interface IFakePlanet extends IFakeBody {
 
-    IPlanet getPlanet();
+    String getPlanet();
 
 
 }

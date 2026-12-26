@@ -1,0 +1,19 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:energy_tools/quantumaxe",
+    "B": "industrialupgrade:energy_tools/quantumshovel",
+    "D": "industrialupgrade:energy_tools/quantumpickaxe",
+    "E": "industrialupgrade:quantumitems3",
+    "F": "industrialupgrade:upgrades/overclockerupgrade2"
+  },
+  "pattern": [
+    "ADB",
+    "F F",
+    "E E"
+  ],
+  "result": {
+    "id": "industrialupgrade:energy_tools/vajra"
+  }
+}

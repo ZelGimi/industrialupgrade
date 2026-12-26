@@ -7,34 +7,119 @@ import com.denfop.api.recipe.Input;
 import com.denfop.api.recipe.RecipeOutput;
 import com.denfop.recipe.IInputHandler;
 import com.denfop.register.RegisterOreDictionary;
-import net.minecraft.item.ItemStack;
-import net.minecraftforge.oredict.OreDictionary;
+import net.minecraft.world.item.ItemStack;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 
 public class MetalFormerRecipe {
 
-    public static final String[] recipe = {"ingot", "plate", "ingot", "plate", "block"};
-    public static final String[] recipe1 = {"plate", "casing", "stick", "stick", "plate"};
+    public static final String[] recipe = {"c:ingots/", "c:plates/", "c:ingots/", "c:plates/", "c:storage_blocks/"};
+    public static final String[] recipe1 = {"c:plates/", "c:casings/", "c:rods/", "c:rods/", "c:plates/"};
 
     public static final String[] recipe2 = {"Osmium", "Tantalum", "Cadmium"};
+    public static final List<String> list_baseore1 = itemNames7();
+
+    public static List<String> itemNames7() {
+        return Arrays.asList(
+                "Arsenic",
+                "Barium",
+                "Bismuth",
+                "Gadolinium",
+                "Gallium",
+                "Hafnium",
+                "Yttrium",
+                "Molybdenum",
+                "Neodymium",
+                "Niobium",
+                "Palladium",
+                "Polonium",
+                "Strontium",
+                "Thallium",
+                "Zirconium"
+        );
+    }
+
+    public static List<String> itemNames() {
+        List<String> list = new ArrayList<>();
+        list.add("Mikhail");
+        list.add("Aluminium");
+        list.add("vanadium");
+        list.add("Tungsten");
+        list.add("Invar");
+        list.add("Caravky");
+        list.add("Cobalt");
+        list.add("Magnesium");
+        list.add("Nickel");
+        list.add("Platinum");
+        list.add("Titanium");
+        list.add("Chromium");
+        list.add("Spinel");
+        list.add("Electrum");
+        list.add("Silver");
+        list.add("Zinc");
+        list.add("Manganese");
+        list.add("Iridium");
+        list.add("Germanium");
+        return list;
+    }
+
+    public static List<String> itemNames1() {
+        List<String> list = new ArrayList<>();
+        list.add("Aluminumbronze");
+        list.add("Alumel");
+        list.add("Redbrass");
+        list.add("Muntsa");
+        list.add("Nichrome");
+        list.add("Alcled");
+        list.add("Vanadoalumite");
+        list.add("Vitalium");
+        list.add("Duralumin");
+        list.add("Ferromanganese");
+        list.add("AluminiumSilicon");
+        list.add("BerylliumBronze");
+        list.add("Zeliber");
+        list.add("StainlessSteel");
+        list.add("Inconel");
+        list.add("Nitenol");
+        list.add("Stellite");
+        list.add("HafniumBoride");
+        list.add("Woods");
+        list.add("Nimonic");
+        list.add("TantalumTungstenHafnium");
+        list.add("Permalloy");
+        list.add("AluminiumLithium");
+        list.add("CobaltChrome");
+        list.add("HafniumCarbide");
+        list.add("MolybdenumSteel");
+        list.add("NiobiumTitanium");
+        list.add("Osmiridium");
+        list.add("SuperalloyHaynes");
+        list.add("SuperalloyRene");
+        list.add("YttriumAluminiumGarnet");
+        list.add("GalliumArsenic");
+        return list;
+    }
 
     public static void init() {
-        addmolot("ingotLithium", "plateLithium", 1);
-        addmolot("gemBor", "plateBor", 1);
-        addmolot("gemBeryllium", "plateBeryllium", 1);
-        addmolot(new ItemStack(IUItem.synthetic_rubber), 1, new ItemStack(IUItem.synthetic_plate, 1));
-        addmolot(new ItemStack(IUItem.graphene), 1, new ItemStack(IUItem.graphene_plate, 1));
-        addCutting(new ItemStack(IUItem.graphene_plate), new ItemStack(IUItem.graphene_wire, 4), 4);
+        addmolot("c:ingots/Lithium", "c:plates/Lithium", 1);
+        addmolot("c:gems/Bor", "c:plates/Bor", 1);
+        addmolot("c:gems/Beryllium", "c:plates/Beryllium", 1);
+        addmolot(new ItemStack(IUItem.synthetic_rubber.getItem()), 1, new ItemStack(IUItem.synthetic_plate.getItem(), 1));
+        addmolot(new ItemStack(IUItem.graphene.getItem()), 1, new ItemStack(IUItem.graphene_plate.getItem(), 1));
+        addCutting(new ItemStack(IUItem.graphene_plate.getItem()), new ItemStack(IUItem.graphene_wire.getItem(), 4), 4);
 
-        addmolot(new ItemStack(IUItem.crafting_elements, 1, 504), 1, new ItemStack(IUItem.crafting_elements, 1, 501));
-        addCutting(new ItemStack(IUItem.crafting_elements, 2, 495), new ItemStack(IUItem.crafting_elements, 1, 494), 1);
+        addmolot(new ItemStack(IUItem.crafting_elements.getStack(504), 1), 1, new ItemStack(IUItem.crafting_elements.getStack(501), 1));
+        addCutting(new ItemStack(IUItem.crafting_elements.getStack(495), 2), new ItemStack(IUItem.crafting_elements.getStack(494), 1), 1);
         for (String s : recipe2) {
-            addcutting("ingot" + s, "stick" + s, 2);
+            addcutting("c:ingots/" + s, "c:rods/" + s, 2);
         }
-        for (String s : RegisterOreDictionary.list_baseore1) {
-            addcutting("ingot" + s, "stick" + s, 2);
+        for (String s : list_baseore1) {
+            addcutting("c:ingots/" + s, "c:rods/" + s, 2);
         }
-        addmolot(new ItemStack(IUItem.wolframite), 1, new ItemStack(IUItem.crafting_elements, 1, 655));
-        addmolot(new ItemStack(IUItem.crafting_elements, 1, 655), 1, new ItemStack(IUItem.crafting_elements, 2, 505));
+        addmolot(new ItemStack(IUItem.wolframite.getItem()), 1, new ItemStack(IUItem.crafting_elements.getStack(655), 1));
+        addmolot(new ItemStack(IUItem.crafting_elements.getStack(655), 1), 1, new ItemStack(IUItem.crafting_elements.getStack(505), 2));
         for (String s : recipe2) {
             for (int j = 0; j < recipe1.length; j++) {
                 if (j == 0) {
@@ -97,7 +182,7 @@ public class MetalFormerRecipe {
                 }
             }
         }
-        for (String s : RegisterOreDictionary.list_baseore1) {
+        for (String s : list_baseore1) {
             for (int j = 0; j < recipe1.length; j++) {
                 if (j == 0) {
                     addmolot(recipe[j] + s, recipe1[j] + s, 1);
@@ -133,101 +218,101 @@ public class MetalFormerRecipe {
             }
         }
         for (int j = 0; j < recipe.length; j++) {
-            for (int i = 0; i < RegisterOreDictionary.itemNames().size(); i++) {
+            for (int i = 0; i < itemNames().size(); i++) {
                 if (j == 0) {
-                    addmolot(recipe[j] + RegisterOreDictionary.itemNames().get(i), new ItemStack(IUItem.plate, 1, i), 1);
+                    addmolot(recipe[j] + itemNames().get(i), new ItemStack(IUItem.plate.getStack(i), 1), 1);
                 }
 
                 if (j == 1) {
                     addmolot(
-                            recipe[j] + RegisterOreDictionary.itemNames().get(i),
-                            recipe1[j] + RegisterOreDictionary.itemNames().get(i),
+                            recipe[j] + itemNames().get(i),
+                            recipe1[j] + itemNames().get(i),
                             2
                     );
                 }
                 if (j == 2) {
                     addExtruding(
-                            recipe[j] + RegisterOreDictionary.itemNames().get(i),
-                            recipe1[j] + RegisterOreDictionary.itemNames().get(i),
+                            recipe[j] + itemNames().get(i),
+                            recipe1[j] + itemNames().get(i),
                             2
                     );
                 }
                 if (j == 3) {
                     addExtruding(
-                            recipe[j] + RegisterOreDictionary.itemNames().get(i),
-                            recipe1[j] + RegisterOreDictionary.itemNames().get(i),
+                            recipe[j] + itemNames().get(i),
+                            recipe1[j] + itemNames().get(i),
                             3
                     );
                 }
                 if (j == 4) {
                     addmolot(
-                            recipe[j] + RegisterOreDictionary.itemNames().get(i),
-                            recipe1[j] + RegisterOreDictionary.itemNames().get(i),
+                            recipe[j] + itemNames().get(i),
+                            recipe1[j] + itemNames().get(i),
                             9
                     );
                 }
             }
         }
         addmolot(
-                "blockIron",
-                "plateIron",
+                "c:storage_blocks/Iron",
+                "c:plates/Iron",
                 9
         );
         addmolot(
-                "blockBronze",
-                "plateBronze",
+                "c:storage_blocks/Bronze",
+                "c:plates/Bronze",
                 9
         );
         addmolot(
-                "blockTin",
-                "plateTin",
+                "c:storage_blocks/Tin",
+                "c:plates/Tin",
                 9
         );
         addmolot(
-                "blockCopper",
-                "plateCopper",
+                "c:storage_blocks/Copper",
+                "c:plates/Copper",
                 9
         );
         addmolot(
-                "blockGold",
-                "plateGold",
+                "c:storage_blocks/Gold",
+                "c:plates/Gold",
                 9
         );
         addmolot(
-                "blockLapis",
-                "plateLapis",
+                "c:storage_blocks/Lapis",
+                "c:plates/Lapis",
                 9
         );
         addmolot(
-                "blockLead",
-                "plateLead",
+                "c:storage_blocks/Lead",
+                "c:plates/Lead",
                 9
         );
         addmolot(
-                "blockSteel",
-                "plateSteel",
+                "c:storage_blocks/Steel",
+                "c:plates/Steel",
                 9
         );
         for (int j = 0; j < recipe.length; j++) {
-            for (int i = 0; i < RegisterOreDictionary.itemNames1().size(); i++) {
+            for (int i = 0; i < itemNames1().size(); i++) {
                 if (j == 0) {
                     addmolot(
-                            recipe[j] + RegisterOreDictionary.itemNames1().get(i),
-                            recipe1[j] + RegisterOreDictionary.itemNames1().get(i),
+                            recipe[j] + itemNames1().get(i),
+                            recipe1[j] + itemNames1().get(i),
                             1
                     );
                 }
                 if (j == 1) {
                     addmolot(
-                            recipe[j] + RegisterOreDictionary.itemNames1().get(i),
-                            recipe1[j] + RegisterOreDictionary.itemNames1().get(i),
+                            recipe[j] + itemNames1().get(i),
+                            recipe1[j] + itemNames1().get(i),
                             2
                     );
                 }
                 if (j == 4) {
                     addmolot(
-                            recipe[j] + RegisterOreDictionary.itemNames1().get(i),
-                            recipe1[j] + RegisterOreDictionary.itemNames1().get(i),
+                            recipe[j] + itemNames1().get(i),
+                            recipe1[j] + itemNames1().get(i),
                             9
                     );
                 }
@@ -235,90 +320,87 @@ public class MetalFormerRecipe {
         }
 
 
-        addCutting("plateMuntsa", 4, new ItemStack(IUItem.expcable)
-        );
+        addCutting("c:plates/Muntsa", 4, new ItemStack(IUItem.expcable.getItem()));
 
-        addmolot("ingotSteel", IUItem.plateadviron);
-        addmolot("ingotCopper", IUItem.platecopper);
-        addmolot("ingotLead", IUItem.platelead);
-        addmolot("ingotGold", IUItem.plategold);
-        addmolot("ingotTin", IUItem.platetin);
-        addmolot("ingotIron", IUItem.plateiron);
-        addmolot("ingotBronze", IUItem.platebronze);
-        addmolot("plateBronze", IUItem.casingbronze, 2);
-        addmolot("plateIron", IUItem.casingiron, 2);
-        addmolot("plateSteel", IUItem.casingadviron, 2);
-        addmolot("plateCopper", IUItem.casingcopper, 2);
-        addmolot("plateLead", IUItem.casinglead, 2);
-        addmolot("plateGold", IUItem.casinggold, 2);
-        addmolot("plateTin", IUItem.casingtin, 2);
+        addmolot("c:ingots/Steel", IUItem.plateadviron);
+        addmolot("c:ingots/Copper", IUItem.platecopper);
+        addmolot("c:ingots/Lead", IUItem.platelead);
+        addmolot("c:ingots/Gold", IUItem.plategold);
+        addmolot("c:ingots/Tin", IUItem.platetin);
+        addmolot("c:ingots/Iron", IUItem.plateiron);
+        addmolot("c:ingots/Bronze", IUItem.platebronze);
+        addmolot("c:plates/Bronze", IUItem.casingbronze, 2);
+        addmolot("c:plates/Iron", IUItem.casingiron, 2);
+        addmolot("c:plates/Steel", IUItem.casingadviron, 2);
+        addmolot("c:plates/Copper", IUItem.casingcopper, 2);
+        addmolot("c:plates/Lead", IUItem.casinglead, 2);
+        addmolot("c:plates/Gold", IUItem.casinggold, 2);
+        addmolot("c:plates/Tin", IUItem.casingtin, 2);
 
-        addExtruding("ingotTin", IUItem.tinCableItem, 3);
-        addExtruding("ingotIron", IUItem.ironCableItem, 4);
-        addExtruding("ingotGold", IUItem.goldCableItem, 4);
-        addExtruding("ingotCopper", IUItem.copperCableItem, 3);
+        addExtruding("c:ingots/Tin", IUItem.tinCableItem, 3);
+        addExtruding("c:ingots/Iron", IUItem.ironCableItem, 4);
+        addExtruding("c:ingots/Gold", IUItem.goldCableItem, 4);
+        addExtruding("c:ingots/Copper", IUItem.copperCableItem, 3);
 
 
-        addCutting("plateTin", IUItem.tinCableItem, 3);
-        addCutting("plateIron", IUItem.ironCableItem, 4);
-        addCutting("plateGold", IUItem.goldCableItem, 4);
-        addCutting("plateCopper", IUItem.copperCableItem, 3);
+        addCutting("c:plates/Tin", IUItem.tinCableItem, 3);
+        addCutting("c:plates/Iron", IUItem.ironCableItem, 4);
+        addCutting("c:plates/Gold", IUItem.goldCableItem, 4);
+        addCutting("c:plates/Copper", IUItem.copperCableItem, 3);
         for (int i = 0; i < 19; i++) {
             addCutting(
-                    new ItemStack(IUItem.stik, 2, i),
-                    "ingot" + RegisterOreDictionary.list_string
+                    new ItemStack(IUItem.stik.getStack(i), 2),
+                    "c:ingots/" + itemNames()
                             .get(i)
             );
         }
-        addExtruding(new ItemStack(IUItem.sunnarium, 4, 2), new ItemStack(IUItem.crafting_elements, 1, 422));
-        addExtruding(new ItemStack(IUItem.sunnariumpanel, 4, 0), new ItemStack(IUItem.crafting_elements, 1, 312));
-        addExtruding(new ItemStack(IUItem.sunnariumpanel, 4, 1), new ItemStack(IUItem.crafting_elements, 1, 400));
-        addExtruding(new ItemStack(IUItem.sunnariumpanel, 4, 2), new ItemStack(IUItem.crafting_elements, 1, 347));
-        addExtruding(new ItemStack(IUItem.sunnariumpanel, 4, 3), new ItemStack(IUItem.crafting_elements, 1, 408));
-        addExtruding(new ItemStack(IUItem.sunnariumpanel, 4, 4), new ItemStack(IUItem.crafting_elements, 1, 383));
-        addExtruding(new ItemStack(IUItem.sunnariumpanel, 4, 5), new ItemStack(IUItem.crafting_elements, 1, 390));
-        addExtruding(new ItemStack(IUItem.sunnariumpanel, 4, 6), new ItemStack(IUItem.crafting_elements, 1, 331));
-        addExtruding(new ItemStack(IUItem.sunnariumpanel, 4, 7), new ItemStack(IUItem.crafting_elements, 1, 431));
-        addExtruding(new ItemStack(IUItem.sunnariumpanel, 4, 8), new ItemStack(IUItem.crafting_elements, 1, 360));
-        addExtruding(new ItemStack(IUItem.sunnariumpanel, 4, 9), new ItemStack(IUItem.crafting_elements, 1, 308));
-        addExtruding(new ItemStack(IUItem.sunnariumpanel, 4, 10), new ItemStack(IUItem.crafting_elements, 1, 303));
-        addExtruding(new ItemStack(IUItem.sunnariumpanel, 4, 11), new ItemStack(IUItem.crafting_elements, 1, 317));
-        addExtruding(new ItemStack(IUItem.sunnariumpanel, 4, 12), new ItemStack(IUItem.crafting_elements, 1, 351));
+        addExtruding(new ItemStack(IUItem.sunnarium.getStack(2), 4), new ItemStack(IUItem.crafting_elements.getStack(422)));
+        addExtruding(new ItemStack(IUItem.sunnariumpanel.getStack(0), 4), new ItemStack(IUItem.crafting_elements.getStack(312)));
+        addExtruding(new ItemStack(IUItem.sunnariumpanel.getStack(1), 4), new ItemStack(IUItem.crafting_elements.getStack(400)));
+        addExtruding(new ItemStack(IUItem.sunnariumpanel.getStack(2), 4), new ItemStack(IUItem.crafting_elements.getStack(347)));
+        addExtruding(new ItemStack(IUItem.sunnariumpanel.getStack(3), 4), new ItemStack(IUItem.crafting_elements.getStack(408)));
+        addExtruding(new ItemStack(IUItem.sunnariumpanel.getStack(4), 4), new ItemStack(IUItem.crafting_elements.getStack(383)));
+        addExtruding(new ItemStack(IUItem.sunnariumpanel.getStack(5), 4), new ItemStack(IUItem.crafting_elements.getStack(390)));
+        addExtruding(new ItemStack(IUItem.sunnariumpanel.getStack(6), 4), new ItemStack(IUItem.crafting_elements.getStack(331)));
+        addExtruding(new ItemStack(IUItem.sunnariumpanel.getStack(7), 4), new ItemStack(IUItem.crafting_elements.getStack(431)));
+        addExtruding(new ItemStack(IUItem.sunnariumpanel.getStack(8), 4), new ItemStack(IUItem.crafting_elements.getStack(360)));
+        addExtruding(new ItemStack(IUItem.sunnariumpanel.getStack(9), 4), new ItemStack(IUItem.crafting_elements.getStack(308)));
+        addExtruding(new ItemStack(IUItem.sunnariumpanel.getStack(10), 4), new ItemStack(IUItem.crafting_elements.getStack(303)));
+        addExtruding(new ItemStack(IUItem.sunnariumpanel.getStack(11), 4), new ItemStack(IUItem.crafting_elements.getStack(317)));
+        addExtruding(new ItemStack(IUItem.sunnariumpanel.getStack(12), 4), new ItemStack(IUItem.crafting_elements.getStack(351)));
     }
 
     public static void addmolot(String input, String output, int n) {
-        ItemStack stack = OreDictionary.getOres(output).get(0).copy();
         final IInputHandler input1 = Recipes.inputFactory;
-        stack.setCount(n);
+
+
         com.denfop.api.Recipes.recipes.addRecipe(
                 "rolling",
                 new BaseMachineRecipe(
                         new Input(
                                 input1.getInput(input, 1)
                         ),
-                        new RecipeOutput(null, stack)
+                        new RecipeOutput(null,  input1.getInput(output,n))
                 )
         );
     }
 
     public static void addcutting(String input, String output, int n) {
-        ItemStack stack = OreDictionary.getOres(output).get(0).copy();
         final IInputHandler input1 = Recipes.inputFactory;
-        stack.setCount(n);
         com.denfop.api.Recipes.recipes.addRecipe(
                 "cutting",
                 new BaseMachineRecipe(
                         new Input(
                                 input1.getInput(input, 1)
                         ),
-                        new RecipeOutput(null, stack)
+                        new RecipeOutput(null,  input1.getInput(output,n))
                 )
         );
     }
 
     public static void addmolot(String input, String output) {
-        ItemStack stack = OreDictionary.getOres(output).get(0).copy();
         final IInputHandler input1 = Recipes.inputFactory;
+        ItemStack stack = input1.getInput(output).getInputs().get(0).copy();
         com.denfop.api.Recipes.recipes.addRecipe(
                 "rolling",
                 new BaseMachineRecipe(
@@ -388,15 +470,13 @@ public class MetalFormerRecipe {
 
     public static void addExtruding(String input, String output, int n) {
         final IInputHandler input1 = Recipes.inputFactory;
-        ItemStack stack = OreDictionary.getOres(output).get(0).copy();
-        stack.setCount(n);
         com.denfop.api.Recipes.recipes.addRecipe(
                 "extruding",
                 new BaseMachineRecipe(
                         new Input(
                                 input1.getInput(input, 1)
                         ),
-                        new RecipeOutput(null, stack)
+                        new RecipeOutput(null, input1.getInput(output,n))
                 )
         );
     }
@@ -486,5 +566,6 @@ public class MetalFormerRecipe {
                 )
         );
     }
+
 
 }

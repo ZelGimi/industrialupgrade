@@ -1,0 +1,25 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_271_element",
+    "B": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "industrialupgrade:level_microchip": 3
+      },
+      "items": "industrialupgrade:crafting_elements/crafting_273_element"
+    },
+    "C": "#c:plates/carbon",
+    "D": "industrialupgrade:glass/reinforced",
+    "E": "industrialupgrade:battery/advanced_re_battery"
+  },
+  "pattern": [
+    " E ",
+    "CDC",
+    "ABA"
+  ],
+  "result": {
+    "id": "industrialupgrade:armour/nightvision_goggles"
+  }
+}

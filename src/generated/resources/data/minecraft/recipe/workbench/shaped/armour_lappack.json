@@ -1,0 +1,23 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:casings/iron",
+    "B": "industrialupgrade:battery/energy_crystal",
+    "C": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "industrialupgrade:level_microchip": 4
+      },
+      "items": "industrialupgrade:crafting_elements/crafting_273_element"
+    }
+  },
+  "pattern": [
+    "CAC",
+    "BAB",
+    "A A"
+  ],
+  "result": {
+    "id": "industrialupgrade:armour/lappack"
+  }
+}

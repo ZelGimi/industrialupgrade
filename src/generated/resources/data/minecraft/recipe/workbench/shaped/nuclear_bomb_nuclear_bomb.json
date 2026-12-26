@@ -1,0 +1,16 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "minecraft:tnt",
+    "B": "industrialupgrade:nuclearresource/uranium"
+  },
+  "pattern": [
+    "ABA",
+    "BAB",
+    "ABA"
+  ],
+  "result": {
+    "id": "industrialupgrade:nuclear_bomb/nuclear_bomb"
+  }
+}

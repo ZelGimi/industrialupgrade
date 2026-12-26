@@ -1,0 +1,38 @@
+{
+  "type": "industrialupgrade:handlerho",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:blockspace2/ganymede_calcium",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:apatite/calcium_phosphate",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:apatite/sodium_phosphate",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:apatite/potassium_phosphate",
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "input0": 33,
+    "input1": 33,
+    "input2": 33,
+    "temperature": 4000
+  }
+}

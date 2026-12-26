@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:shapeless_recipe",
+  "category": "misc",
+  "ingredients": [
+    "#c:ingots/osmium",
+    "#c:ingots/osmium",
+    "#c:ingots/osmium",
+    "#c:ingots/osmium",
+    "#c:ingots/osmium",
+    "#c:ingots/osmium",
+    "#c:ingots/osmium",
+    "#c:ingots/osmium",
+    "#c:ingots/osmium"
+  ],
+  "result": {
+    "id": "industrialupgrade:baseblockingot1/osmium"
+  }
+}

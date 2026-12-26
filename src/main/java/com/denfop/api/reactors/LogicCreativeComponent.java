@@ -1,8 +1,8 @@
 package com.denfop.api.reactors;
 
-import com.denfop.api.item.IDamageItem;
+import com.denfop.api.item.DamageItem;
 import com.denfop.items.reactors.ItemComponentVent;
-import net.minecraft.item.ItemStack;
+import net.minecraft.world.item.ItemStack;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -39,10 +39,14 @@ public class LogicCreativeComponent {
         this.count = 0;
         this.reactor = reactor;
         this.componentVent = this.stack.getItem() instanceof ItemComponentVent;
-        if (stack.getItem() instanceof IDamageItem) {
-            this.maxDamage = ((IDamageItem) stack.getItem()).getMaxCustomDamage(stack);
+        if (stack.getItem() instanceof DamageItem) {
+            this.maxDamage = ((DamageItem) stack.getItem()).getMaxCustomDamage(stack);
         }
         this.damageItem = this.maxDamage;
+        if ((item.getType() == EnumTypeComponent.ENERGY_COUPLER || item.getType() == EnumTypeComponent.NEUTRON_PROTECTOR)
+                && stack != null && stack.getItem() instanceof DamageItem damageItem) {
+            this.damageItem = Math.max(0, this.maxDamage - damageItem.getCustomDamage(stack));
+        }
     }
 
     public int getX() {
@@ -154,6 +158,14 @@ public class LogicCreativeComponent {
         if (this.getItem().getType() == EnumTypeComponent.ROD) {
             return false;
         }
+        if (this.getItem().getType() == EnumTypeComponent.ENERGY_COUPLER
+                || this.getItem().getType() == EnumTypeComponent.NEUTRON_PROTECTOR) {
+            if (this.stack.getItem() instanceof DamageItem damageItem) {
+                this.item.damageItem(this.stack, 1);
+                this.damageItem = Math.max(0, this.maxDamage - damageItem.getCustomDamage(this.stack));
+            }
+            return this.damageItem <= 0;
+        }
         if (componentVent) {
             if (this.damage > 150 * this.getItem().getLevel()) {
                 this.damageItem = 0;
@@ -163,7 +175,7 @@ public class LogicCreativeComponent {
             if (damageItem > maxDamage) {
                 damageItem = maxDamage;
             }
-            ((IDamageItem) stack.getItem()).setCustomDamage(stack, maxDamage - damageItem);
+            ((DamageItem) stack.getItem()).setCustomDamage(stack, maxDamage - damageItem);
         }
         if (this.getItem().getType() == EnumTypeComponent.COOLANT_ROD) {
             double heat = reactor.getHeat();

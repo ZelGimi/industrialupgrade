@@ -1,0 +1,26 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:armour/adv_nano_leggings",
+    "B": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "industrialupgrade:level_microchip": 7
+      },
+      "items": "industrialupgrade:circuit/quantumcircuit"
+    },
+    "C": "industrialupgrade:battery/lapotron_crystal",
+    "D": "industrialupgrade:crafting_elements/crafting_285_element",
+    "E": "industrialupgrade:quantumitems6",
+    "F": "industrialupgrade:bags/adv_iu_bags"
+  },
+  "pattern": [
+    "DBD",
+    "CAC",
+    "EFE"
+  ],
+  "result": {
+    "id": "industrialupgrade:armour/quantum_leggings"
+  }
+}

@@ -1,174 +1,133 @@
 package com.denfop.items.modules;
 
-import com.denfop.Config;
-import com.denfop.Constants;
+import java.util.function.Consumer;
+import net.minecraft.world.item.component.TooltipDisplay;
 import com.denfop.IUCore;
-import com.denfop.api.IModelRegister;
 import com.denfop.blocks.ISubEnum;
-import com.denfop.items.resource.ItemSubTypes;
-import com.denfop.register.Register;
+import com.denfop.datacomponent.DataComponentsInit;
+import com.denfop.items.ItemMain;
 import com.denfop.utils.CapturedMobUtils;
 import com.denfop.utils.ModUtils;
-import net.minecraft.client.renderer.block.model.ModelResourceLocation;
-import net.minecraft.client.util.ITooltipFlag;
-import net.minecraft.entity.EntityList;
-import net.minecraft.entity.EntityLivingBase;
-import net.minecraft.entity.item.EntityItem;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemStack;
-import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.util.ActionResult;
-import net.minecraft.util.EnumActionResult;
-import net.minecraft.util.EnumHand;
-import net.minecraft.world.World;
-import net.minecraftforge.client.model.ModelLoader;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.level.Level;
+import org.jetbrains.annotations.Nullable;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
-import java.util.List;
 import java.util.Locale;
 
-public class ItemEntityModule extends ItemSubTypes<ItemEntityModule.Types> implements IModelRegister {
+public class ItemEntityModule<T extends Enum<T> & ISubEnum> extends ItemMain<T> {
+    public ItemEntityModule(T element) {
+        super(new Item.Properties(), element);
+    }
 
-    protected static final String NAME = "entitymodules";
+    @Override
+    public InteractionResult use(Level level, Player player, InteractionHand hand) {
+        ItemStack stack = player.getItemInHand(hand);
 
-    public ItemEntityModule() {
-        super(Types.class);
-        this.setCreativeTab(IUCore.ModuleTab);
-        Register.registerItem((Item) this, IUCore.getIdentifier(NAME)).setUnlocalizedName(NAME);
-        IUCore.proxy.addIModelRegister(this);
+        if (this.getElement().getId() == 1) {
+            if (player.isShiftKeyDown()) {
+                stack.set(DataComponentsInit.MOB, CapturedMobUtils.EMPTY);
+                return InteractionResult.SUCCESS.heldItemTransformedTo(stack);
+            }
+        }
+
+        return super.use(level, player, hand);
+    }
+
+    @Override
+    public CreativeModeTab getItemCategory() {
+        return IUCore.ModuleTab;
+    }
+
+    @Override
+    public void appendHoverText(ItemStack stack, TooltipContext level, TooltipDisplay display, Consumer<Component> tooltip, TooltipFlag flag) {
+        super.appendHoverText(stack, level, display, tooltip, flag);
+
+        if (this.getElement().getId() != 1) {
+            @Nullable String nbt = stack.get(DataComponentsInit.NAME);
+            if (nbt != null && !nbt.isEmpty()) {
+                tooltip.accept(Component.literal(nbt));
+            }
+        }
     }
 
 
     @Override
-    public boolean itemInteractionForEntity(
-            @Nonnull final ItemStack stack,
-            @Nonnull final EntityPlayer player,
-            final EntityLivingBase entity,
-            @Nonnull final EnumHand hand
+    public InteractionResult interactLivingEntity(
+            ItemStack stack,
+            Player player,
+            LivingEntity entity,
+            InteractionHand hand
     ) {
-        if (entity.getEntityWorld().isRemote) {
-            return false;
-        }
-        if (stack.getItemDamage() == 1) {
-            if (entity instanceof EntityPlayer) {
-                return false;
-            }
-
-            String entityId = EntityList.getEntityString(entity);
-            if (Config.EntityList.contains(entityId)) {
-                return false;
-            }
-            NBTTagCompound root = new NBTTagCompound();
-            assert entityId != null;
-            root.setString("id", entityId);
-            entity.writeToNBT(root);
-            root.setString("nameEntity", entity.getName());
-            root.setInteger("id_mob", entity.getEntityId());
 
 
-            CapturedMobUtils capturedMobUtils = CapturedMobUtils.create(entity);
-            if (capturedMobUtils == null) {
-                return false;
-            }
-            entity.setDead();
+        if (this.getElement().getId() == 1) {
+            if (entity instanceof Player) return InteractionResult.FAIL;
+
+
+            CapturedMobUtils captured = CapturedMobUtils.create(entity);
+            if (captured == CapturedMobUtils.EMPTY) return InteractionResult.FAIL;
+            ItemStack resultStack = ModUtils.setSize(stack, 1);
+            entity.discard();
             stack.shrink(1);
-            ItemStack stack1 = capturedMobUtils.toStack(this, 1, 1);
+            resultStack.set(DataComponentsInit.MOB, captured);
+            if (!player.level().isClientSide()) {
 
 
-            double var8 = 0.7D;
-            double var10 = (double) player.getEntityWorld().rand.nextFloat() * var8 + (1.0D - var8) * 0.5D;
-            double var12 = (double) player.getEntityWorld().rand.nextFloat() * var8 + (1.0D - var8) * 0.5D;
-            double var14 = (double) player.getEntityWorld().rand.nextFloat() * var8 + (1.0D - var8) * 0.5D;
-            EntityItem var16 = new EntityItem(
-                    player.getEntityWorld(),
-                    player.posX + var10,
-                    player.posY + var12,
-                    player.posZ + var14,
-                    stack1
-            );
-            var16.setDefaultPickupDelay();
-            player.getEntityWorld().spawnEntity(var16);
+                double dx = (player.level().getRandom().nextDouble() * 0.7D) + 0.15D;
+                double dy = (player.level().getRandom().nextDouble() * 0.7D) + 0.15D;
+                double dz = (player.level().getRandom().nextDouble() * 0.7D) + 0.15D;
 
-            return true;
-        } else if (stack.getItemDamage() == 0) {
-
-            if (entity instanceof EntityPlayer) {
-                ItemStack stack1 = stack.copy();
-                NBTTagCompound root = new NBTTagCompound();
-                root.setString("name", entity.getDisplayName().getFormattedText());
-                stack.shrink(1);
-
-                double var8 = 0.7D;
-                double var10 = (double) player.getEntityWorld().rand.nextFloat() * var8 + (1.0D - var8) * 0.5D;
-                double var12 = (double) player.getEntityWorld().rand.nextFloat() * var8 + (1.0D - var8) * 0.5D;
-                double var14 = (double) player.getEntityWorld().rand.nextFloat() * var8 + (1.0D - var8) * 0.5D;
-                EntityItem var16 = new EntityItem(
-                        player.getEntityWorld(),
-                        player.posX + var10,
-                        player.posY + var12,
-                        player.posZ + var14,
-                        stack1
+                ItemEntity itemEntity = new ItemEntity(
+                        player.level(),
+                        player.getX() + dx,
+                        player.getY() + dy,
+                        player.getZ() + dz,
+                        resultStack
                 );
-                var16.setDefaultPickupDelay();
-                player.getEntityWorld().spawnEntity(var16);
-
-
-                return true;
-            } else {
-                return false;
+                itemEntity.setPickUpDelay(10);
+                player.level().addFreshEntity(itemEntity);
             }
-        }
-        return false;
+            return InteractionResult.SUCCESS;
+        } else if (this.getElement().getId() == 0) {
+            if (entity instanceof Player) {
+                ItemStack stackCopy = stack.copy();
+                CompoundTag tag = new CompoundTag();
+                tag.putString("name", com.denfop.utils.ModUtils.cleanComponentString(entity.getDisplayName().getString()));
+                if (!player.level().isClientSide()) {
+                    stack.shrink(1);
 
+                    double dx = (player.level().getRandom().nextDouble() * 0.7D) + 0.15D;
+                    double dy = (player.level().getRandom().nextDouble() * 0.7D) + 0.15D;
+                    double dz = (player.level().getRandom().nextDouble() * 0.7D) + 0.15D;
 
-    }
-
-    @Override
-    public ActionResult<ItemStack> onItemRightClick(final World world, final EntityPlayer player, final EnumHand hand) {
-        ItemStack stack = player.getHeldItem(hand);
-        if (stack.getItemDamage() == 1) {
-            if (player.isSneaking()) {
-                stack.setTagCompound(new NBTTagCompound());
-                return ActionResult.newResult(EnumActionResult.SUCCESS, stack);
+                    ItemEntity itemEntity = new ItemEntity(
+                            player.level(),
+                            player.getX() + dx,
+                            player.getY() + dy,
+                            player.getZ() + dz,
+                            stackCopy
+                    );
+                    itemEntity.setPickUpDelay(10);
+                    player.level().addFreshEntity(itemEntity);
+                }
+                return InteractionResult.SUCCESS;
             }
+            return InteractionResult.FAIL;
         }
-        return super.onItemRightClick(world, player, hand);
+
+        return InteractionResult.PASS;
     }
 
-    @Override
-    public void addInformation(
-            @Nonnull final ItemStack itemStack,
-            @Nullable final World worldIn,
-            @Nonnull final List<String> info,
-            @Nonnull final ITooltipFlag flagIn
-    ) {
-        super.addInformation(itemStack, worldIn, info, flagIn);
-        if (itemStack.getItemDamage() != 1) {
-
-
-            NBTTagCompound nbt = ModUtils.nbt(itemStack);
-            if (!(nbt.getString("name").isEmpty())) {
-                info.add(nbt.getString("name"));
-            }
-        }
-    }
-
-    public String getUnlocalizedName() {
-        return "iu." + super.getUnlocalizedName().substring(3);
-    }
-
-    @SideOnly(Side.CLIENT)
-    public void registerModel(Item item, int meta, String extraName) {
-        ModelLoader.setCustomModelResourceLocation(
-                this,
-                meta,
-                new ModelResourceLocation(Constants.MOD_ID + ":" + NAME + "/" + Types.getFromID(meta).getName(), null)
-        );
-    }
 
     public enum Types implements ISubEnum {
         module_player(0),
@@ -191,9 +150,13 @@ public class ItemEntityModule extends ItemSubTypes<ItemEntityModule.Types> imple
             return this.name;
         }
 
+        @Override
+        public String getMainPath() {
+            return "entitymodules";
+        }
+
         public int getId() {
             return this.ID;
         }
     }
-
 }

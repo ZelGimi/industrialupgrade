@@ -1,0 +1,16 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "B": "industrialupgrade:basemachine3/substitute",
+    "E": "industrialupgrade:cutter"
+  },
+  "pattern": [
+    "EEE",
+    " B ",
+    "   "
+  ],
+  "result": {
+    "id": "industrialupgrade:basemachine3/energy_remover"
+  }
+}

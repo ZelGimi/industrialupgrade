@@ -1,0 +1,23 @@
+{
+  "type": "industrialupgrade:antiupgradeblock",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:energy_tools/chainsaw",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:upgrademodules/upgrademodule37",
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "mode_module": "random"
+  }
+}

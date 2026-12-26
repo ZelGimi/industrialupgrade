@@ -1,0 +1,115 @@
+package com.denfop.screen;
+
+import com.denfop.Constants;
+import com.denfop.api.widget.TankWidget;
+import com.denfop.componets.EnumTypeStyle;
+import com.denfop.componets.Fluids;
+import com.denfop.containermenu.ContainerMenuCreativeSteamTank;
+import com.denfop.utils.Keyboard;
+import com.denfop.utils.Localization;
+import com.denfop.utils.ModUtils;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.level.material.Fluid;
+import com.denfop.client.fluid.FluidAppearance;
+import net.neoforged.neoforge.fluids.FluidStack;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class ScreenCreativeSteamTank<T extends ContainerMenuCreativeSteamTank> extends ScreenMain<ContainerMenuCreativeSteamTank> {
+
+    public final ContainerMenuCreativeSteamTank container;
+
+    public ScreenCreativeSteamTank(ContainerMenuCreativeSteamTank container1) {
+        super(container1, EnumTypeStyle.STEAM);
+        this.container = container1;
+        this.addWidget(new TankWidget(
+                this,
+                59,
+                15,
+                117 - 59,
+                73 - 15,
+                container.base.getFluidTank()
+        ) {
+
+            protected List<String> getToolTip() {
+                List<String> ret = new ArrayList<>();
+                FluidStack fs = container.base.getFluidTank().getFluid();
+                boolean canViewFluids = this.tank instanceof Fluids.InternalFluidTank availableTank
+                        && !availableTank.getFluidList().isEmpty();
+                boolean showFluids = canViewFluids && Keyboard.isKeyDown(Keyboard.KEY_LSHIFT);
+                if (showFluids) {
+                    if (this.tank instanceof Fluids.InternalFluidTank) {
+                        Fluids.InternalFluidTank tank1 = (Fluids.InternalFluidTank) this.tank;
+                        ret.add(Localization.translate("iu.tank.fluids"));
+                        ret.addAll(tank1.getFluidList());
+                    }
+                } else if (!fs.isEmpty() && fs.getAmount() > 0) {
+                    Fluid fluid = fs.getFluid();
+                    if (fluid != null) {
+                        ret.add(fluid.getFluidType().getDescription().getString() + ": " + fs.getAmount() + " " + Localization.translate("iu.generic.text.mb"));
+                    } else {
+                        ret.add(Localization.translate("iu.tooltip.fluid.invalid"));
+                    }
+                } else {
+                    ret.add(Localization.translate("iu.generic.text.empty"));
+                }
+
+                if (canViewFluids && !showFluids) {
+                    ret.add(Localization.translate("iu.tank.fluids.shift"));
+                }
+                return ret;
+            }
+
+            @Override
+            public void drawBackground(GuiGraphicsExtractor poseStack, final int mouseX, final int mouseY) {
+
+                FluidStack fs = container.base.getFluidTank().getFluid();
+                if (!fs.isEmpty() && fs.getAmount() > 0) {
+                    int fluidX = this.x;
+                    int fluidY = this.y;
+                    int fluidWidth;
+                    int fluidHeight;
+                    fluidX += 6;
+                    fluidY += 6;
+                    fluidWidth = 46;
+                    fluidHeight = 46;
+
+                    Fluid fluid = fs.getFluid();
+                    FluidAppearance extensions = FluidAppearance.of(fluid);
+                    TextureAtlasSprite sprite = getSafeFluidSprite(fs);
+                    int color = extensions.tint();
+                    double renderHeight = (double) fluidHeight * ModUtils.limit(
+                            (double) fs.getAmount() / (double) this.tank.getCapacity(),
+                            0.0D,
+                            1.0D
+                    );
+                    bindBlockTexture();
+                    this.gui.drawSprite(poseStack, mouseX +
+                                    fluidX,
+                            mouseY + (double) (fluidY + fluidHeight) - renderHeight,
+                            fluidWidth,
+                            renderHeight,
+                            sprite,
+                            color,
+                            1.0D,
+                            false,
+                            true
+                    );
+                    this.gui.bindTexture();
+                    this.gui.drawTexturedModalRect(poseStack, this.gui.guiLeft + 99, this.gui.guiTop + 23, 177, 1, 12, 46);
+                }
+
+
+            }
+        });
+    }
+
+
+    public Identifier getTexture() {
+        return Identifier.tryBuild(Constants.TEXTURES, "textures/gui/guisteamtank.png");
+    }
+
+}

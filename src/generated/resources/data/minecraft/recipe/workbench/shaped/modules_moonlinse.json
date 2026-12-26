@@ -1,0 +1,19 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:module_schedule",
+    "B": "industrialupgrade:alloydoubleplate/muntsa",
+    "C": "industrialupgrade:alloydoubleplate/nichrome",
+    "D": "industrialupgrade:lens/nightlinse",
+    "E": "industrialupgrade:alloydoubleplate/vanadoalumite"
+  },
+  "pattern": [
+    "DDD",
+    "BAB",
+    "CEC"
+  ],
+  "result": {
+    "id": "industrialupgrade:modules/moonlinse"
+  }
+}

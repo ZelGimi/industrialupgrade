@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:blockresource/machine",
+    "B": "industrialupgrade:motors_with_improved_bearings_",
+    "C": "industrialupgrade:crafting_elements/crafting_669_element",
+    "H": "industrialupgrade:crafting_elements/crafting_44_element"
+  },
+  "pattern": [
+    "   ",
+    "CAH",
+    " B "
+  ],
+  "result": {
+    "id": "industrialupgrade:basemachine3/centrifuge"
+  }
+}

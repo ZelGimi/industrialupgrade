@@ -1,0 +1,19 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:doubleplate/spinel",
+    "B": "industrialupgrade:quantumitems3",
+    "C": "industrialupgrade:quantumitems4",
+    "D": "industrialupgrade:photoniy_ingot",
+    "E": "industrialupgrade:coal_chunk"
+  },
+  "pattern": [
+    "DAD",
+    "ABA",
+    "CEC"
+  ],
+  "result": {
+    "id": "industrialupgrade:adv_spectral_box"
+  }
+}

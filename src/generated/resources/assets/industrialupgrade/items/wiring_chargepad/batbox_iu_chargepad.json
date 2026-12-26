@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "industrialupgrade:item/wiring_chargepad/batbox_iu_chargepad"
+  }
+}

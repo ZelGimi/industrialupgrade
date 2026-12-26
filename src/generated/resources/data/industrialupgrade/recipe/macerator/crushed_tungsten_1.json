@@ -1,0 +1,20 @@
+{
+  "type": "industrialupgrade:macerator",
+  "inputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "c:storage_blocks/raw_tungsten",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "tag",
+      "amount": 18,
+      "id": "c:crushed/tungsten",
+      "toFluidRecipe": false
+    }
+  ]
+}

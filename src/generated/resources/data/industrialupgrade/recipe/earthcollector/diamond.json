@@ -1,0 +1,23 @@
+{
+  "type": "industrialupgrade:earthcollector",
+  "inputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "c:dusts/coal",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "minecraft:diamond",
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "need": 4.0
+  }
+}

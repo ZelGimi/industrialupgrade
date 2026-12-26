@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_25_element",
+    "B": "industrialupgrade:itemcore/quacore",
+    "C": "industrialupgrade:blockresource/advanced_machine",
+    "D": "industrialupgrade:glass/reinforced"
+  },
+  "pattern": [
+    "DCD",
+    "BAB",
+    " C "
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_171_element"
+  }
+}

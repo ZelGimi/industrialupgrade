@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:adv_spectral_box",
+    "B": "#c:doubleplate/superalloyrene",
+    "C": "industrialupgrade:reactors/imp_neutron_protector"
+  },
+  "pattern": [
+    "ABA",
+    "BCB",
+    "ABA"
+  ],
+  "result": {
+    "id": "industrialupgrade:reactors/per_neutron_protector"
+  }
+}

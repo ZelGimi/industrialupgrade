@@ -1,0 +1,26 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:daynight_solar_panel_glass/hyb",
+    "B": "industrialupgrade:excitednucleus/hybcore",
+    "C": "industrialupgrade:crafting_elements/crafting_275_element",
+    "E": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "industrialupgrade:level_microchip": 1
+      },
+      "items": "industrialupgrade:crafting_elements/crafting_272_element"
+    },
+    "H": "industrialupgrade:crafting_elements/crafting_565_element",
+    "J": "industrialupgrade:energy/wrench"
+  },
+  "pattern": [
+    "ABA",
+    "CJC",
+    "HEH"
+  ],
+  "result": {
+    "id": "industrialupgrade:upgradekitpanel/upgradepanelkit1"
+  }
+}

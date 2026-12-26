@@ -1,0 +1,25 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:battery/itemadvbatchargecrystal",
+    "B": "industrialupgrade:battery/itembatlamacrystal",
+    "C": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "industrialupgrade:level_microchip": 10
+      },
+      "items": "industrialupgrade:circuit/spectralcircuit"
+    },
+    "D": "industrialupgrade:crafting_elements/crafting_285_element",
+    "E": "#c:doubleplate/vitalium"
+  },
+  "pattern": [
+    "DCD",
+    "BAB",
+    "EBE"
+  ],
+  "result": {
+    "id": "industrialupgrade:battery/itembatchargecrystal"
+  }
+}

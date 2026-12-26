@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:plates/lead",
+    "B": "#c:plates/lithium"
+  },
+  "pattern": [
+    "AB ",
+    "BA ",
+    "   "
+  ],
+  "result": {
+    "count": 4,
+    "id": "industrialupgrade:crafting_elements/crafting_365_element"
+  }
+}

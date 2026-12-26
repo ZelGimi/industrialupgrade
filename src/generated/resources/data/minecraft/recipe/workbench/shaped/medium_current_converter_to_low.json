@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:graphene_plate",
+    "B": "industrialupgrade:wiring/gold",
+    "C": "industrialupgrade:polonium_palladium_composite",
+    "D": "industrialupgrade:voltage_sensor_for_mechanism"
+  },
+  "pattern": [
+    "AAA",
+    "BDB",
+    "C C"
+  ],
+  "result": {
+    "id": "industrialupgrade:medium_current_converter_to_low"
+  }
+}

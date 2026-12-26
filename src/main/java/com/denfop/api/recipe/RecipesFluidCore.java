@@ -1,20 +1,17 @@
 package com.denfop.api.recipe;
 
+import com.denfop.api.Recipes;
 import com.denfop.recipe.IInputItemStack;
-import net.minecraft.item.ItemStack;
-import net.minecraftforge.fluids.FluidStack;
+import com.denfop.utils.ModUtils;
+import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.fluids.FluidStack;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 public class RecipesFluidCore implements IFluidRecipes {
 
+    final List<String> registeredRecipes = new ArrayList<>();
     private final List<IHasRecipe> recipes = new ArrayList<>();
-    private final List<String> registeredRecipes = new ArrayList<>();
     public Map<String, IBaseRecipe> map_recipe_managers = new HashMap<>();
     public Map<String, List<IRecipeInputFluidStack>> map_recipe_managers_itemStack = new HashMap<>();
     public Map<String, List<BaseFluidMachineRecipe>> map_recipes_fluid = new HashMap<>();
@@ -62,11 +59,12 @@ public class RecipesFluidCore implements IFluidRecipes {
         this.addRecipeManager("reverse_transcriptor", 1, true);
         this.addRecipeManager("genetic_stabilizer", 1, true);
         this.addRecipeManager("genetic_replicator", 2, true);
-
+        this.addRecipeManager("smeltery_mix", 1, true);
+        this.addRecipeManager("smeltery_separate", 1, true);
     }
 
     public void addRecipeManager(String name, int size, boolean consume) {
-        this.map_recipe_managers.put(name, new RecipeManager(name, size, consume, true));
+        this.map_recipe_managers.put(name, new RecipeManager(name, size, consume, true,false,true));
     }
 
     public IBaseRecipe getRecipeFromName(String name) {
@@ -128,32 +126,6 @@ public class RecipesFluidCore implements IFluidRecipes {
         }
     }
 
-    public void removeAllRecipe(String name, FluidStack output) {
-        List<BaseFluidMachineRecipe> recipes = this.map_recipes_fluid.get(name);
-        List<BaseFluidMachineRecipe> deleteRecipes = new ArrayList<>();
-        for (BaseFluidMachineRecipe recipe : recipes) {
-            for (FluidStack output_stack : recipe.getOutput_fluid()) {
-                if (output.isFluidEqual(output_stack)) {
-                    deleteRecipes.add(recipe);
-                    break;
-                }
-            }
-
-        }
-        for (BaseFluidMachineRecipe deleteRecipe : deleteRecipes) {
-            recipes.remove(deleteRecipe);
-            final List<IRecipeInputFluidStack> list = this.map_recipe_managers_itemStack.get(name);
-            IInputFluid input = deleteRecipe.input;
-            final List<FluidStack> list2 = input.getInputs();
-            for (FluidStack input1 : list2) {
-                IRecipeInputFluidStack iRecipeInputStack = new RecipeInputFluidStack(input1);
-                list.remove(iRecipeInputStack);
-            }
-
-        }
-
-    }
-
     public List<BaseFluidMachineRecipe> getRecipeList(String name) {
         return this.map_recipes_fluid.getOrDefault(name, Collections.emptyList());
     }
@@ -171,12 +143,12 @@ public class RecipesFluidCore implements IFluidRecipes {
 
             boolean need = true;
             for (int i = 0; i < size; i++) {
-                if (!recipeInputList.get(i).isFluidEqual(stack1.get(i))) {
+                if (!FluidStack.isSameFluid(recipeInputList.get(i), stack1.get(i))) {
                     need = true;
                     break;
 
                 }
-                if (recipeInputList.get(i).amount > stack1.get(i).amount) {
+                if (recipeInputList.get(i).getAmount() > stack1.get(i).getAmount()) {
                     need = true;
                     break;
                 }
@@ -187,7 +159,7 @@ public class RecipesFluidCore implements IFluidRecipes {
             }
             if (adjustInput) {
                 for (int j = 0; j < stack1.size(); j++) {
-                    stack1.get(j).amount = stack1.get(j).amount - recipeInputList.get(j).amount;
+                    stack1.get(j).setAmount(stack1.get(j).getAmount() - recipeInputList.get(j).getAmount());
                 }
 
             } else {
@@ -213,7 +185,7 @@ public class RecipesFluidCore implements IFluidRecipes {
             }
             boolean need = true;
             for (int i = 0; i < size; i++) {
-                if (!recipeInputList.get(i).isFluidEqual(stacks.get(i))) {
+                if (!FluidStack.isSameFluid(recipeInputList.get(i), stacks.get(i))) {
                     need = true;
                     break;
 
@@ -226,7 +198,7 @@ public class RecipesFluidCore implements IFluidRecipes {
             }
             if (adjustInput) {
                 for (int j = 0; j < stacks.size(); j++) {
-                    stacks.get(j).amount = stacks.get(j).amount - recipeInputList.get(j).amount;
+                    stacks.get(j).setAmount(stacks.get(j).getAmount() - recipeInputList.get(j).getAmount());
                 }
 
             } else {
@@ -268,4 +240,7 @@ public class RecipesFluidCore implements IFluidRecipes {
         return null;
     }
 
+    public List<String> getRecipes() {
+        return map_recipe_managers.keySet().stream().toList();
+    }
 }

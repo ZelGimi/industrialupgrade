@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:plates/steel",
+    "B": "industrialupgrade:crafting_elements/crafting_274_element",
+    "C": "#c:rods/invar"
+  },
+  "pattern": [
+    " AA",
+    "BCA",
+    "BB "
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_437_element"
+  }
+}

@@ -1,21 +1,27 @@
 package com.denfop.integration.jei.rolling;
 
 
+import com.denfop.integration.jei.IJeiVariantRecipe;
+import com.denfop.integration.jei.JeiIngredientHelper;
 import com.denfop.api.Recipes;
 import com.denfop.api.recipe.BaseMachineRecipe;
-import net.minecraft.item.ItemStack;
+import net.minecraft.world.item.ItemStack;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class RollingHandler {
+public class RollingHandler implements IJeiVariantRecipe {
 
     private static final List<RollingHandler> recipes = new ArrayList<>();
-    private final ItemStack input, output;
 
-    public RollingHandler(ItemStack input, ItemStack output) {
+    private List<List<ItemStack>> inputVariants = new ArrayList<>();
+private final ItemStack input, output;
+    private final BaseMachineRecipe container;
+
+    public RollingHandler(ItemStack input, ItemStack output, BaseMachineRecipe container) {
         this.input = input;
         this.output = output;
+        this.container = container;
     }
 
     public static List<RollingHandler> getRecipes() {
@@ -25,8 +31,8 @@ public class RollingHandler {
         return recipes;
     }
 
-    public static RollingHandler addRecipe(ItemStack input, ItemStack output) {
-        RollingHandler recipe = new RollingHandler(input, output);
+    public static RollingHandler addRecipe(ItemStack input, ItemStack output, BaseMachineRecipe container) {
+        RollingHandler recipe = new RollingHandler(input, output, container);
         if (recipes.contains(recipe)) {
             return null;
         }
@@ -50,21 +56,24 @@ public class RollingHandler {
         for (BaseMachineRecipe container : Recipes.recipes.getRecipeList("rolling")) {
 
 
-            addRecipe(
+            JeiIngredientHelper.attachInputVariants(addRecipe(
                     container.input.getInputs().get(0).getInputs().get(0),
-                    container.getOutput().items.get(0)
-            );
+                    container.getOutput().items.get(0), container
+            ), container);
 
 
         }
     }
 
+    public BaseMachineRecipe getContainer() {
+        return container;
+    }
 
-    public ItemStack getInput() { // Получатель входного предмета рецепта.
+    public ItemStack getInput() {
         return input;
     }
 
-    public ItemStack getOutput() { // Получатель выходного предмета рецепта.
+    public ItemStack getOutput() {
         return output.copy();
     }
 
@@ -72,4 +81,15 @@ public class RollingHandler {
         return is.getItem() == input.getItem();
     }
 
+
+
+    @Override
+    public void setInputVariants(final List<List<ItemStack>> inputVariants) {
+        this.inputVariants = inputVariants == null ? new ArrayList<>() : inputVariants;
+    }
+
+    @Override
+    public List<ItemStack> getInputVariants(final int slot, final ItemStack fallback) {
+        return JeiIngredientHelper.getInputVariants(this.inputVariants, slot, fallback);
+    }
 }

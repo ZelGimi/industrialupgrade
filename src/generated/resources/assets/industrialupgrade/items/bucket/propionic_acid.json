@@ -1,0 +1,14 @@
+{
+  "model": {
+    "type": "industrialupgrade:fluid_container",
+    "base": "industrialupgrade:item/bucket/propionic_acid",
+    "container": {
+      "fluid": "industrialupgrade:iufluidpropionic_acid",
+      "textures": {
+        "base": "industrialupgrade:item/bucket",
+        "fluid": "industrialupgrade:item/bucket_background",
+        "particle": "industrialupgrade:item/bucket_background"
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:machineblockadvanced",
+    "B": "industrialupgrade:nuclearresource/uranium_pellet",
+    "C": "industrialupgrade:crafting_elements/crafting_31_element",
+    "D": "industrialupgrade:crafting_elements/crafting_276_element",
+    "E": "industrialupgrade:crafting_elements/crafting_36_element",
+    "F": "industrialupgrade:crafting_elements/crafting_51_element",
+    "G": "industrialupgrade:crafting_elements/crafting_47_element"
+  },
+  "pattern": [
+    "FBG",
+    "EAC",
+    " D "
+  ],
+  "result": {
+    "id": "industrialupgrade:basemachine3/pallet_generator"
+  }
+}

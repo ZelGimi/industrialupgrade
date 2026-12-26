@@ -1,0 +1,35 @@
+{
+  "variants": {
+    "facing=north,type=converter_matter": {
+      "model": "industrialupgrade:block/animation/energy_matter/matter/static"
+    },
+    "facing=south,type=converter_matter": {
+      "model": "industrialupgrade:block/animation/energy_matter/matter/static",
+      "y": 180
+    },
+    "facing=west,type=converter_matter": {
+      "model": "industrialupgrade:block/animation/energy_matter/matter/static",
+      "y": 270
+    },
+    "facing=east,type=converter_matter": {
+      "model": "industrialupgrade:block/animation/energy_matter/matter/static",
+      "y": 90
+    },
+   
+    "facing=north,type=converter_matter_invalid": {
+      "model": "industrialupgrade:block/animation/energy_matter/matter/static"
+    },
+    "facing=south,type=converter_matter_invalid": {
+      "model": "industrialupgrade:block/animation/energy_matter/matter/static",
+      "y": 180
+    },
+    "facing=west,type=converter_matter_invalid": {
+      "model": "industrialupgrade:block/animation/energy_matter/matter/static",
+      "y": 270
+    },
+    "facing=east,type=converter_matter_invalid": {
+      "model": "industrialupgrade:block/animation/energy_matter/matter/static",
+      "y": 90
+    }
+  }
+}

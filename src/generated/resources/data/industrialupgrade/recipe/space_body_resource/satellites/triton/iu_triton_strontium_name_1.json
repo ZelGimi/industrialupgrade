@@ -1,0 +1,15 @@
+{
+  "type": "industrialupgrade:body_resource",
+  "body": "triton",
+  "chance": 60,
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:blockspace4/triton_strontium"
+    }
+  ],
+  "maxChance": 100,
+  "percent": 80,
+  "roverType": "rocket"
+}

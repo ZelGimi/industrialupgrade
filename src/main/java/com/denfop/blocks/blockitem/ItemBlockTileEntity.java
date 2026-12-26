@@ -1,0 +1,225 @@
+package com.denfop.blocks.blockitem;
+
+import java.util.function.Consumer;
+import net.minecraft.world.item.component.TooltipDisplay;
+import com.denfop.api.blockentity.MultiBlockEntity;
+import com.denfop.api.otherenergies.common.EnergyType;
+import com.denfop.componets.ComponentBaseEnergy;
+import com.denfop.blockentity.transport.tiles.BlockEntityUniversalCable;
+import com.denfop.blockentity.transport.tiles.BlockEntityRadPipes;
+import com.denfop.blockentity.mechanism.BlockEntityWirelessMineralQuarry;
+import com.denfop.blockentity.mechanism.BlockEntityWirelessGasPump;
+import com.denfop.blockentity.mechanism.BlockEntityWirelessOilPump;
+import com.denfop.blockentity.mechanism.BlockEntityWirelessControllerReactors;
+import com.denfop.blockentity.base.BlockEntityWirelessHeatController;
+import com.denfop.blockentity.base.BlockEntityWirelessGraphiteController;
+import com.denfop.blockentity.base.BlockEntityBase;
+import com.denfop.blockentity.geothermalpump.BlockEntityGeothermalController;
+import com.denfop.blockentity.gasturbine.BlockEntityGasTurbineController;
+import com.denfop.blockentity.chemicalplant.BlockEntityChemicalPlantController;
+import com.denfop.blockentity.cyclotron.BlockEntityCyclotronController;
+import com.denfop.blockentity.gaswell.BlockEntityGasWellController;
+import com.denfop.blockentity.quarry_earth.BlockEntityEarthQuarryController;
+import com.denfop.api.multiblock.IMainMultiBlock;
+import com.denfop.api.multiblock.preview.MultiblockPreviewScreens;
+import com.denfop.api.multiblock.preview.TestMultiblockStructures;
+import com.denfop.blockentity.base.FakePlayerSpawner;
+import com.denfop.blocks.BlockTileEntity;
+import com.denfop.blocks.ItemBlockCore;
+import com.denfop.utils.Keyboard;
+import net.minecraft.util.Util;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.NonNullList;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
+
+import java.util.LinkedList;
+import java.util.List;
+
+import static com.denfop.utils.KeyboardClient.armormode;
+
+public class ItemBlockTileEntity<T extends Enum<T> & MultiBlockEntity> extends ItemBlockCore<T> {
+    public final Identifier identifier;
+
+    public ItemBlockTileEntity(BlockTileEntity<T> p_40565_, T element, Identifier identifier) {
+        super(p_40565_, element, new Properties(), element.getCreativeTab(),
+                ResourceKey.create(Registries.ITEM, identifier),
+                descriptionId(element, identifier));
+        p_40565_.setItem(this);
+        this.identifier = identifier;
+    }
+
+    public static String descriptionId(MultiBlockEntity type, Identifier identifier) {
+        if (type.hasUniqueName()) {
+            return type.getUniqueName();
+        }
+        return "industrialupgrade." + Util.makeDescriptionId("industrialupgrade", identifier).replace("industrialupgrade.", "");
+    }
+
+    @Override
+    public void fillItemCategory(CreativeModeTab p_40569_, NonNullList<ItemStack> p_40570_) {
+        if (this.allowedIn(p_40569_) && getElement().hasItem()) {
+            p_40570_.add(new ItemStack(this));
+            if (getElement().hasOtherVersion()) {
+                p_40570_.addAll(getElement().getOtherVersion(new ItemStack(this)));
+            }
+        }
+    }
+
+    @Override
+    public void appendHoverText(ItemStack p_40572_, TooltipContext p_339655_, TooltipDisplay display, Consumer<Component> p_40574_, TooltipFlag p_40575_) {
+        MultiBlockEntity block = this.getTeBlock(p_40572_);
+        if (block != null && block.getDummyTe() != null) {
+            List<String> stringList = new LinkedList<>();
+            block.getDummyTe().setLevel(p_339655_.level());
+            if (block.getDummyTe() instanceof IMainMultiBlock block1) {
+                p_40574_.accept(
+                        Component.translatable(
+                                "iu.multiblock.open_preview_hint",
+                                Component.translatable("key.keyboard.left.shift"),
+                                armormode.getTranslatedKeyMessage()
+                        )
+                );
+
+                if (Keyboard.isKeyDown(Keyboard.KEY_LSHIFT) && Keyboard.isKeyDown(armormode.getKey().getValue())) {
+                    MultiblockPreviewScreens.open(
+                            Component.translatable("iu.multiblock.title"),
+                            TestMultiblockStructures.createTestModel(
+                                    block1.getMultiBlockStucture().getItemStackMap(),
+                                    block1.getMultiBlockStucture().getRotationMap()
+                            )
+                    );
+                }
+            }
+            block.getDummyTe().setLevel(p_339655_.level());
+            block.getDummyTe().addInformation(p_40572_, stringList);
+            for (String s : stringList)
+                p_40574_.accept(Component.literal(s));
+
+
+            final BlockEntityBase tooltipTile = block.getDummyTe();
+            if (tooltipTile.getComponentList().stream().anyMatch(component ->
+                    component instanceof ComponentBaseEnergy energy && energy.getType() == EnergyType.RADIATION)) {
+                p_40574_.accept(Component.translatable("iu.mechanics_tooltip.radiation.break")
+                        .withStyle(net.minecraft.ChatFormatting.RED));
+            } else if (tooltipTile instanceof BlockEntityRadPipes || tooltipTile instanceof BlockEntityUniversalCable) {
+                p_40574_.accept(Component.translatable("iu.mechanics_tooltip.radiation.pipe"));
+            }
+
+            appendMultiblockOperationGuide(tooltipTile, p_40574_);
+
+
+            if (Keyboard.isKeyDown(Keyboard.KEY_LSHIFT)) {
+                if (tooltipTile instanceof BlockEntityWirelessOilPump
+                        || tooltipTile instanceof BlockEntityWirelessGasPump
+                        || tooltipTile instanceof BlockEntityWirelessMineralQuarry) {
+                    p_40574_.accept(Component.translatable("iu.mechanics_tooltip.wireless.survey"));
+                    p_40574_.accept(Component.translatable("iu.mechanics_tooltip.wireless.bind"));
+                    if (tooltipTile instanceof BlockEntityWirelessOilPump) {
+                        p_40574_.accept(Component.translatable("iu.mechanics_tooltip.wireless.oil"));
+                    } else if (tooltipTile instanceof BlockEntityWirelessGasPump) {
+                        p_40574_.accept(Component.translatable("iu.mechanics_tooltip.wireless.gas"));
+                    } else {
+                        p_40574_.accept(Component.translatable("iu.mechanics_tooltip.wireless.mineral"));
+                    }
+                    p_40574_.accept(Component.translatable("iu.mechanics_tooltip.wireless.start"));
+                } else if (tooltipTile instanceof BlockEntityWirelessControllerReactors
+                        || tooltipTile instanceof BlockEntityWirelessGraphiteController
+                        || tooltipTile instanceof BlockEntityWirelessHeatController) {
+                    p_40574_.accept(Component.translatable("iu.mechanics_tooltip.reactor.bind"));
+                    if (tooltipTile instanceof BlockEntityWirelessControllerReactors) {
+                        p_40574_.accept(Component.translatable("iu.mechanics_tooltip.reactor.general"));
+                        p_40574_.accept(Component.translatable("iu.mechanics_tooltip.reactor.open"));
+                    } else if (tooltipTile instanceof BlockEntityWirelessGraphiteController) {
+                        p_40574_.accept(Component.translatable("iu.mechanics_tooltip.reactor.graphite"));
+                        p_40574_.accept(Component.translatable("iu.mechanics_tooltip.reactor.open_rod"));
+                    } else {
+                        p_40574_.accept(Component.translatable("iu.mechanics_tooltip.reactor.heat"));
+                        p_40574_.accept(Component.translatable("iu.mechanics_tooltip.reactor.open_rod"));
+                    }
+                    p_40574_.accept(Component.translatable("iu.mechanics_tooltip.reactor.loaded"));
+                }
+            }
+
+        }
+    }
+
+
+    private static void appendMultiblockOperationGuide(BlockEntityBase tile, Consumer<Component> tooltip) {
+        final String key;
+        final int lines;
+        if (tile instanceof BlockEntityEarthQuarryController) {
+            key = "quarry.guide.earth_quarry";
+            lines = 9;
+        } else if (tile instanceof BlockEntityGasWellController) {
+            key = "quarry.guide.gas_well";
+            lines = 6;
+        } else if (tile instanceof BlockEntityCyclotronController) {
+            key = "iu.cyclotron.info";
+            lines = 7;
+        } else if (tile instanceof BlockEntityChemicalPlantController) {
+            key = "guide.chemicalplant";
+            lines = 5;
+        } else if (tile instanceof BlockEntityGasTurbineController) {
+            key = "quarry.guide.gasturbine";
+            lines = 6;
+        } else if (tile instanceof BlockEntityGeothermalController) {
+            key = "guide.geothermalpump";
+            lines = 5;
+        } else {
+            return;
+        }
+        if (!Keyboard.isKeyDown(Keyboard.KEY_LSHIFT)) {
+            tooltip.accept(Component.translatable("press.lshift"));
+            return;
+        }
+        tooltip.accept(Component.translatable(key).withStyle(net.minecraft.ChatFormatting.GOLD));
+        for (int i = 1; i <= lines; i++) {
+            tooltip.accept(Component.translatable(key + i).withStyle(net.minecraft.ChatFormatting.GRAY));
+        }
+    }
+
+    public MultiBlockEntity getTeBlock(ItemStack stack) {
+        return stack == null ? null : (!((BlockTileEntity) this.getBlock()).teInfo.getIdMap().isEmpty()) ?
+                (MultiBlockEntity) ((BlockTileEntity) this.getBlock()).getValue() : null;
+    }
+
+
+    @Override
+    public BlockPlaceContext updatePlacementContext(BlockPlaceContext pContext) {
+        BlockPos blockpos = pContext.getClickedPos();
+        Level level = pContext.getLevel();
+        BlockState blockstate = level.getBlockState(blockpos);
+        Block block = this.getBlock();
+        Direction direction = pContext.getClickedFace();
+
+        MultiBlockEntity multiBlockEntity = getTeBlock(pContext.getItemInHand());
+        if (!multiBlockEntity.getDummyTe().canPlace(multiBlockEntity.getDummyTe(), blockpos, level, direction, pContext.getPlayer()))
+            return null;
+        return super.updatePlacementContext(pContext);
+    }
+
+
+    @Override
+    protected BlockState getPlacementState(BlockPlaceContext p_40613_) {
+        BlockState blockstate = this.getBlock().getStateForPlacement(p_40613_);
+        return blockstate != null && this.canPlace(p_40613_, blockstate) ? blockstate : null;
+
+    }
+
+    public boolean placeTeBlock(ItemStack stack, FakePlayerSpawner fakePlayer, Level world, BlockPos pos) {
+        world.setBlock(pos, this.getBlock().defaultBlockState(), 11);
+        this.getBlock().setPlacedBy(world, pos, this.getBlock().defaultBlockState(), fakePlayer, stack);
+        return true;
+    }
+}

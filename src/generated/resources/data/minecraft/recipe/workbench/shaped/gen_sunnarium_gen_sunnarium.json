@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:gen_sunnarium_plate/gen_sunnarium_plate",
+    "B": "industrialupgrade:crafting_elements/crafting_55_element",
+    "C": "industrialupgrade:se_gen/se_gen"
+  },
+  "pattern": [
+    "CAB",
+    "   ",
+    "   "
+  ],
+  "result": {
+    "id": "industrialupgrade:gen_sunnarium/gen_sunnarium"
+  }
+}

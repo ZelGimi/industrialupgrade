@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shapeless_recipe",
+  "category": "misc",
+  "ingredients": [
+    "industrialupgrade:wiring/copper1",
+    {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "industrialupgrade:level_microchip": 1
+      },
+      "items": "industrialupgrade:crafting_elements/crafting_272_element"
+    }
+  ],
+  "result": {
+    "id": "industrialupgrade:tools/frequency_transmitter"
+  }
+}

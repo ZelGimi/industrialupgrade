@@ -1,0 +1,24 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:converter_matter/converter_matter",
+    "B": "industrialupgrade:photoniy",
+    "C": "industrialupgrade:crafting_elements/crafting_285_element",
+    "D": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "industrialupgrade:level_microchip": 5
+      },
+      "items": "industrialupgrade:circuit/nanocircuit"
+    }
+  },
+  "pattern": [
+    "   ",
+    "DAD",
+    "BCB"
+  ],
+  "result": {
+    "id": "industrialupgrade:basemachine3/neutronseparator"
+  }
+}

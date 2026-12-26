@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:casings/steel",
+    "B": "minecraft:glass_pane",
+    "C": "industrialupgrade:tools/treetap",
+    "D": "#c:casings/cobalt"
+  },
+  "pattern": [
+    "  A",
+    "DB ",
+    "CD "
+  ],
+  "result": {
+    "id": "industrialupgrade:tools/latex_pipette"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "type": "industrialupgrade:sunnuriumpanel",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:itemsunnariumpanel/spsp",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:itemplates/magnesium_plate",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:itemsunnariumpanel/psp",
+      "toFluidRecipe": false
+    }
+  ]
+}

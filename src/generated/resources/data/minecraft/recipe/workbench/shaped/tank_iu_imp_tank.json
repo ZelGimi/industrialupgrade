@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:tank_iu/adv_tank",
+    "B": "industrialupgrade:photoniy",
+    "C": "industrialupgrade:nanobox"
+  },
+  "pattern": [
+    "CBC",
+    "CAC",
+    "CBC"
+  ],
+  "result": {
+    "id": "industrialupgrade:tank_iu/imp_tank"
+  }
+}

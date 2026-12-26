@@ -1,0 +1,19 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:machineblock",
+    "B": "industrialupgrade:crafting_elements/crafting_276_element",
+    "C": "industrialupgrade:crafting_elements/crafting_51_element",
+    "D": "industrialupgrade:crafting_elements/crafting_47_element",
+    "F": "industrialupgrade:crafting_elements/crafting_323_element"
+  },
+  "pattern": [
+    " F ",
+    "CAD",
+    " B "
+  ],
+  "result": {
+    "id": "industrialupgrade:basemachine3/socket_factory"
+  }
+}

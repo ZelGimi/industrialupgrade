@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_88_element",
+    "B": "industrialupgrade:blockresource/advanced_machine",
+    "C": "industrialupgrade:itemplates/thallium",
+    "D": "industrialupgrade:itemplates/tantalum"
+  },
+  "pattern": [
+    "CAC",
+    "CBC",
+    "DDD"
+  ],
+  "result": {
+    "id": "industrialupgrade:basemachine3/radiation_storage"
+  }
+}

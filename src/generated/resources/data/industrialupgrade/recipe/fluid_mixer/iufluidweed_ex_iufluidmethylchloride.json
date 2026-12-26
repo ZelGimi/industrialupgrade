@@ -1,0 +1,32 @@
+{
+  "type": "industrialupgrade:fluid_mixer",
+  "inputs": [
+    {
+      "type": "fluid",
+      "amount": 100,
+      "id": "industrialupgrade:iufluidmethanol",
+      "toFluidRecipe": true
+    },
+    {
+      "type": "fluid",
+      "amount": 200,
+      "id": "industrialupgrade:iufluidmethyltrichloroaniline",
+      "toFluidRecipe": true
+    }
+  ],
+  "isFluidRecipe": true,
+  "outputs": [
+    {
+      "type": "fluid",
+      "amount": 100,
+      "id": "industrialupgrade:iufluidweed_ex",
+      "toFluidRecipe": true
+    },
+    {
+      "type": "fluid",
+      "amount": 100,
+      "id": "industrialupgrade:iufluidmethylchloride",
+      "toFluidRecipe": true
+    }
+  ]
+}

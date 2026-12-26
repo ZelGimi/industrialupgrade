@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "minecraft:paper",
+    "B": "minecraft:redstone_block",
+    "C": "industrialupgrade:module_schedule"
+  },
+  "pattern": [
+    "ABA",
+    "BCB",
+    "ABA"
+  ],
+  "result": {
+    "id": "industrialupgrade:quarrymodules/blackmodule"
+  }
+}

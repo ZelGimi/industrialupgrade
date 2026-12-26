@@ -1,0 +1,19 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_44_element",
+    "B": "industrialupgrade:blockresource/advanced_machine",
+    "C": "industrialupgrade:crafting_elements/crafting_52_element",
+    "D": "industrialupgrade:crafting_elements/crafting_276_element",
+    "E": "industrialupgrade:crafting_elements/crafting_459_element"
+  },
+  "pattern": [
+    " E ",
+    "CBA",
+    " D "
+  ],
+  "result": {
+    "id": "industrialupgrade:basemachine3/upgrade_machine"
+  }
+}

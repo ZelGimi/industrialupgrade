@@ -1,0 +1,25 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "B": "industrialupgrade:quantumitems3",
+    "C": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "industrialupgrade:level_microchip": 10
+      },
+      "items": "industrialupgrade:circuit/spectralcircuit"
+    },
+    "D": "industrialupgrade:armour/impjetpack",
+    "F": "industrialupgrade:battery/advanced_re_battery",
+    "T": "industrialupgrade:crafting_elements/crafting_285_element"
+  },
+  "pattern": [
+    "TCT",
+    "CDC",
+    "BFB"
+  ],
+  "result": {
+    "id": "industrialupgrade:armour/perjetpack"
+  }
+}

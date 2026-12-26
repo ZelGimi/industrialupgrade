@@ -1,0 +1,29 @@
+{
+  "type": "industrialupgrade:upgradeblock",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:gravitool/gravitool",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:upgrademodules/upgrademodule44",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:gravitool/gravitool",
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "mode_module": "purifier_module"
+  }
+}

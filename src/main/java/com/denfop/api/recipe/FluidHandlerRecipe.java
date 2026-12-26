@@ -1,11 +1,11 @@
 package com.denfop.api.recipe;
 
+import com.denfop.api.transfer.MachineFluidTank;
 import com.denfop.api.Recipes;
 import com.denfop.componets.Fluids;
-import net.minecraft.item.ItemStack;
-import net.minecraftforge.fluids.Fluid;
-import net.minecraftforge.fluids.FluidStack;
-import net.minecraftforge.fluids.FluidTank;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.material.Fluid;
+import net.neoforged.neoforge.fluids.FluidStack;
 
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -15,8 +15,8 @@ import java.util.Set;
 public class FluidHandlerRecipe {
 
     private final Fluids component;
-    List<FluidTank> inputTank = new ArrayList<>();
-    List<FluidTank> outputTank = new ArrayList<>();
+    List<MachineFluidTank> inputTank = new ArrayList<>();
+    List<MachineFluidTank> outputTank = new ArrayList<>();
     private BaseFluidMachineRecipe output;
     private IBaseRecipe name;
     private List<BaseFluidMachineRecipe> list_recipe;
@@ -30,6 +30,7 @@ public class FluidHandlerRecipe {
 
     public FluidHandlerRecipe(String name, Fluids fluid_component) {
         this.component = fluid_component;
+        fluid_component.registerRecipeBookHandler(this);
         this.name = Recipes.recipes.getRecipeFluid().getRecipeFromName(name);
         this.list_recipe = Recipes.recipes.getRecipeFluid().getRecipeList(name);
         List<Fluids.InternalFluidTank> list = new ArrayList<>();
@@ -44,11 +45,11 @@ public class FluidHandlerRecipe {
         this.output = null;
     }
 
-    public List<FluidTank> getInputTank() {
+    public List<MachineFluidTank> getInputTank() {
         return inputTank;
     }
 
-    public List<FluidTank> getOutputTank() {
+    public List<MachineFluidTank> getOutputTank() {
         return outputTank;
     }
 
@@ -101,16 +102,16 @@ public class FluidHandlerRecipe {
 
     public boolean canOperate() {
         for (int i = 0; i < this.name.getSize(); i++) {
-            if (this.inputTank.get(i).getFluidAmount() < this.output.input.getInputs().get(i).amount) {
+            if (this.inputTank.get(i).getFluidAmount() < this.output.input.getInputs().get(i).getAmount()) {
                 return false;
             }
         }
         return true;
     }
 
-    public boolean canOperate1(FluidTank fluidTank) {
+    public boolean canOperate1(MachineFluidTank fluidTank) {
         for (int i = 0; i < this.name.getSize(); i++) {
-            if (fluidTank.getFluidAmount() < this.output.input.getInputs().get(i).amount) {
+            if (fluidTank.getFluidAmount() < this.output.input.getInputs().get(i).getAmount()) {
                 return false;
             }
         }
@@ -119,13 +120,13 @@ public class FluidHandlerRecipe {
 
     public void consume() {
         for (int i = 0; i < this.name.getSize(); i++) {
-            this.inputTank.get(i).drain(this.output.input.getInputs().get(i), true);
+            this.inputTank.get(i).extract(this.output.input.getInputs().get(i));
         }
     }
 
-    public void consume(FluidTank fluidTank) {
+    public void consume(MachineFluidTank fluidTank) {
         for (int i = 0; i < this.name.getSize(); i++) {
-            fluidTank.drain(this.output.input.getInputs().get(i), true);
+            fluidTank.extract(this.output.input.getInputs().get(i));
         }
     }
 
@@ -142,7 +143,7 @@ public class FluidHandlerRecipe {
         getOutput();
     }
 
-    public BaseFluidMachineRecipe getOutput(FluidTank tank) {
+    public BaseFluidMachineRecipe getOutput(MachineFluidTank tank) {
         if (this.output != null) {
             return this.output;
         }
@@ -175,7 +176,7 @@ public class FluidHandlerRecipe {
             return null;
         }
         List<FluidStack> fluidStackList = new ArrayList<>();
-        for (FluidTank tank : this.inputTank) {
+        for (MachineFluidTank tank : this.inputTank) {
             if (tank.getFluidAmount() == 0) {
                 return null;
             } else {
@@ -204,7 +205,7 @@ public class FluidHandlerRecipe {
             return this.output;
         }
         List<FluidStack> fluidStackList = new ArrayList<>();
-        for (FluidTank tank : this.inputTank) {
+        for (MachineFluidTank tank : this.inputTank) {
             if (tank.getFluidAmount() == 0) {
                 return null;
             } else {
@@ -224,7 +225,7 @@ public class FluidHandlerRecipe {
 
     }
 
-    public void checkOutput(FluidTank tank) {
+    public void checkOutput(MachineFluidTank tank) {
         List<FluidStack> fluidStackList = new ArrayList<>();
 
         if (tank.getFluidAmount() == 0) {
@@ -248,7 +249,7 @@ public class FluidHandlerRecipe {
 
     public void checkOutput() {
         List<FluidStack> fluidStackList = new ArrayList<>();
-        for (FluidTank tank : this.inputTank) {
+        for (MachineFluidTank tank : this.inputTank) {
             if (tank.getFluidAmount() == 0) {
                 if (this.output != null) {
                     this.output = null;
@@ -273,12 +274,12 @@ public class FluidHandlerRecipe {
     public boolean canFillFluid() {
         if (this.output != null) {
             for (int i = 0; i < outputTank.size(); i++) {
-                FluidTank fluidTank = outputTank.get(i);
+                MachineFluidTank fluidTank = outputTank.get(i);
                 final FluidStack fluid = output.output_fluid.get(i);
-                if (fluidTank.getFluid() != null && !fluid.isFluidEqual(fluidTank.getFluid())) {
+                if (!fluidTank.getFluid().isEmpty() && !FluidStack.isSameFluid(fluid, fluidTank.getFluid())) {
                     return false;
                 }
-                if (fluidTank.getFluidAmount() + fluid.amount > fluidTank.getCapacity()) {
+                if (fluidTank.getFluidAmount() + fluid.getAmount() > fluidTank.getCapacity()) {
                     return false;
                 }
             }
@@ -289,9 +290,9 @@ public class FluidHandlerRecipe {
 
     public boolean canFillFluid1() {
         if (this.output != null) {
-            for (FluidTank fluidTank : outputTank) {
+            for (MachineFluidTank fluidTank : outputTank) {
                 final FluidStack fluid = output.output_fluid.get(0);
-                if ((fluidTank.getFluidAmount() + fluid.amount < fluidTank.getCapacity() && (fluidTank.getFluid() == null || fluidTank
+                if ((fluidTank.getFluidAmount() + fluid.getAmount() < fluidTank.getCapacity() && (fluidTank.getFluid().isEmpty() || fluidTank
                         .getFluid()
                         .getFluid() == fluid.getFluid()))) {
                     return true;
@@ -304,8 +305,8 @@ public class FluidHandlerRecipe {
 
     public boolean canFillFluid(FluidStack fluidStack) {
 
-        for (FluidTank fluidTank : outputTank) {
-            if (!(fluidTank.getFluidAmount() + fluidStack.amount > fluidTank.getCapacity() && (fluidTank.getFluid() == null || fluidTank
+        for (MachineFluidTank fluidTank : outputTank) {
+            if (!(fluidTank.getFluidAmount() + fluidStack.getAmount() > fluidTank.getCapacity() && (fluidTank.getFluid().isEmpty() || fluidTank
                     .getFluid()
                     .getFluid() == fluidStack.getFluid()))) {
                 return true;
@@ -315,40 +316,40 @@ public class FluidHandlerRecipe {
 
     }
 
-    public boolean hasFluid(FluidStack fluidStack, FluidTank fluidTank) {
+    public boolean hasFluid(FluidStack fluidStack, MachineFluidTank fluidTank) {
         if (fluidStack == null) {
             return false;
         }
 
-        return fluidTank.getFluidAmount() >= fluidStack.amount && fluidTank
-                .getFluid() != null && fluidTank
+        return fluidTank.getFluidAmount() >= fluidStack.getAmount() && !fluidTank
+                .getFluid().isEmpty() && fluidTank
                 .getFluid()
                 .getFluid() == fluidStack.getFluid();
 
     }
 
-    public void drainFluid(FluidStack fluidStack, FluidTank fluidTank) {
+    public void drainFluid(FluidStack fluidStack, MachineFluidTank fluidTank) {
         if (fluidStack == null) {
             return;
         }
-        fluidTank.drain(fluidStack.amount, true);
+        fluidTank.extract(fluidStack.getAmount());
     }
 
     public void fillFluid() {
         if (this.output != null) {
             for (int i = 0; i < outputTank.size(); i++) {
-                outputTank.get(i).fill(output.output_fluid.get(i), true);
+                outputTank.get(i).insert(output.output_fluid.get(i));
             }
         }
     }
 
     public void fillFluid(FluidStack fluidStack) {
 
-        for (FluidTank tank : outputTank) {
-            if (tank.getFluid() == null || (tank
-                    .getFluid()
-                    .isFluidEqual(fluidStack) && tank.getFluid().amount + fluidStack.amount <= tank.getCapacity())) {
-                tank.fill(fluidStack, true);
+        for (MachineFluidTank tank : outputTank) {
+            if (tank.getFluid().isEmpty() || (FluidStack
+                    .isSameFluid(tank
+                            .getFluid(), fluidStack) && tank.getFluid().getAmount() + fluidStack.getAmount() <= tank.getCapacity())) {
+                tank.insert(fluidStack);
                 break;
             }
         }
@@ -357,11 +358,11 @@ public class FluidHandlerRecipe {
 
     public void fillFluid1() {
         if (this.output != null) {
-            for (FluidTank tank : outputTank) {
-                if (tank.getFluid() == null || (tank
-                        .getFluid()
-                        .isFluidEqual(output.output_fluid.get(0)) && tank.getFluid().amount + output.output_fluid.get(0).amount <= tank.getCapacity())) {
-                    tank.fill(output.output_fluid.get(0), true);
+            for (MachineFluidTank tank : outputTank) {
+                if (tank.getFluid().isEmpty() || (FluidStack
+                        .isSameFluid(tank
+                                .getFluid(), output.output_fluid.get(0)) && tank.getFluid().getAmount() + output.output_fluid.get(0).getAmount() <= tank.getCapacity())) {
+                    tank.insert(output.output_fluid.get(0));
                     break;
                 }
             }
@@ -370,7 +371,7 @@ public class FluidHandlerRecipe {
 
     public boolean checkFluids() {
         if (this.output != null) {
-            for (FluidTank fluidTank : inputTank) {
+            for (MachineFluidTank fluidTank : inputTank) {
                 if (fluidTank.getFluidAmount() == 0) {
                     return false;
                 }

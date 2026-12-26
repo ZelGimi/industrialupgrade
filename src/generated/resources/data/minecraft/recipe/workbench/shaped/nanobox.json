@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:itemdust/energium_dust",
+    "B": "industrialupgrade:crafting_elements/crafting_282_element",
+    "C": "industrialupgrade:compresscarbon"
+  },
+  "pattern": [
+    "ACA",
+    "BAB",
+    "ACA"
+  ],
+  "result": {
+    "id": "industrialupgrade:nanobox"
+  }
+}

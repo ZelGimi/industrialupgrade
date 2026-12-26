@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_46_element",
+    "B": "#c:plates/zinc",
+    "C": "#c:plates/magnesium"
+  },
+  "pattern": [
+    " B ",
+    "BAB",
+    "CCC"
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_70_element"
+  }
+}

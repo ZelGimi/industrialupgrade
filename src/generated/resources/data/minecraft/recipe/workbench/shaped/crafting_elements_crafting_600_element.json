@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:plates/electrum",
+    "B": "industrialupgrade:crafting_elements/crafting_567_element",
+    "D": "industrialupgrade:crafting_elements/crafting_579_element"
+  },
+  "pattern": [
+    "AAA",
+    "BDB",
+    "AAA"
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_600_element"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:ingots/germanium",
+    "B": "industrialupgrade:crafting_elements/crafting_504_element",
+    "C": "#c:rods/electrum"
+  },
+  "pattern": [
+    " A ",
+    "CCC",
+    " B "
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_567_element"
+  }
+}

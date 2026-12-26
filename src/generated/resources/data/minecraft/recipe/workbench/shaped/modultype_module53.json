@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:lens/netherlinse",
+    "B": "industrialupgrade:quantumitems4",
+    "C": "industrialupgrade:module_schedule",
+    "D": "industrialupgrade:quantumitems3"
+  },
+  "pattern": [
+    "BBB",
+    "ACA",
+    "ADA"
+  ],
+  "result": {
+    "id": "industrialupgrade:modultype/module53"
+  }
+}

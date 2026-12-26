@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:plates/carbon",
+    "B": "industrialupgrade:crafting_elements/crafting_478_element",
+    "C": "#c:gems/topaz"
+  },
+  "pattern": [
+    "ACA",
+    "B B",
+    "A A"
+  ],
+  "result": {
+    "id": "industrialupgrade:armour/volcano_hazmat_leggings"
+  }
+}

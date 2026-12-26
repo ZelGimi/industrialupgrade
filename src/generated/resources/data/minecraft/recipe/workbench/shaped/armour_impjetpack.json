@@ -1,0 +1,25 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "B": "industrialupgrade:quantumitems6",
+    "C": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "industrialupgrade:level_microchip": 7
+      },
+      "items": "industrialupgrade:circuit/quantumcircuit"
+    },
+    "D": "industrialupgrade:armour/advjetpack",
+    "F": "industrialupgrade:battery/re_battery",
+    "T": "#c:doubleplate/muntsa"
+  },
+  "pattern": [
+    "TCT",
+    "CDC",
+    "BFB"
+  ],
+  "result": {
+    "id": "industrialupgrade:armour/impjetpack"
+  }
+}

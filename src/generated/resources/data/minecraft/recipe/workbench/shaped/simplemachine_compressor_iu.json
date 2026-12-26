@@ -1,0 +1,20 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:blockresource/machine",
+    "B": "industrialupgrade:crafting_elements/crafting_63_element",
+    "C": "industrialupgrade:crafting_elements/crafting_276_element",
+    "D": "industrialupgrade:crafting_elements/crafting_72_element",
+    "E": "industrialupgrade:crafting_elements/crafting_44_element",
+    "H": "industrialupgrade:basemachine3/steam_compressor"
+  },
+  "pattern": [
+    " B ",
+    "DAE",
+    "C H"
+  ],
+  "result": {
+    "id": "industrialupgrade:simplemachine/compressor_iu"
+  }
+}

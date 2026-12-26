@@ -1,0 +1,23 @@
+{
+  "type": "small",
+  "colors": [],
+  "deposit_meta": 32,
+  "enabled": true,
+  "heavy_ore": {
+    "id": "industrialupgrade:mineral/fergusonite",
+    "meta": 10
+  },
+  "inputs": [
+    {
+      "chance": 70,
+      "id": "industrialupgrade:baseore2/neodymium",
+      "meta": 8
+    },
+    {
+      "chance": 30,
+      "id": "industrialupgrade:baseore2/niobium",
+      "meta": 9
+    }
+  ],
+  "meta": 10
+}

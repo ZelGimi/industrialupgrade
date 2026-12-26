@@ -1,0 +1,20 @@
+{
+  "type": "industrialupgrade:polymerizer",
+  "inputs": [
+    {
+      "type": "fluid",
+      "amount": 400,
+      "id": "industrialupgrade:iufluidpropylene",
+      "toFluidRecipe": true
+    }
+  ],
+  "isFluidRecipe": true,
+  "outputs": [
+    {
+      "type": "fluid",
+      "amount": 200,
+      "id": "industrialupgrade:iufluidpolyprop",
+      "toFluidRecipe": true
+    }
+  ]
+}

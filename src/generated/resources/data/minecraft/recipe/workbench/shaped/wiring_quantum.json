@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:reactors/proton",
+    "B": "industrialupgrade:wiring/glass_1",
+    "C": "industrialupgrade:crafting_elements/crafting_275_element"
+  },
+  "pattern": [
+    " C ",
+    "ABA",
+    " C "
+  ],
+  "result": {
+    "count": 2,
+    "id": "industrialupgrade:wiring/quantum"
+  }
+}

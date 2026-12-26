@@ -1,0 +1,11 @@
+{
+  "type": "industrialupgrade:shapeless_recipe",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:piston",
+    "industrialupgrade:crafting_elements/crafting_290_element"
+  ],
+  "result": {
+    "id": "minecraft:sticky_piston"
+  }
+}

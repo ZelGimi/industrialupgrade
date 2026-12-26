@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:quantumitems6",
+    "B": "industrialupgrade:itemcore/quacore",
+    "C": "industrialupgrade:water_rotors_upgrade/water_rotorupgrade",
+    "D": "#c:casings/redbrass"
+  },
+  "pattern": [
+    "DBD",
+    "ACA",
+    "   "
+  ],
+  "result": {
+    "id": "industrialupgrade:water_rotors_upgrade/water_rotorupgrade1"
+  }
+}

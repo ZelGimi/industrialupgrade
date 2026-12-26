@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:earth_quarry/earth_casing",
+    "B": "minecraft:chest",
+    "C": "#c:plates/gold",
+    "D": "#c:plates/tin"
+  },
+  "pattern": [
+    "   ",
+    "DAD",
+    "CBC"
+  ],
+  "result": {
+    "id": "industrialupgrade:earth_quarry/earth_chest"
+  }
+}

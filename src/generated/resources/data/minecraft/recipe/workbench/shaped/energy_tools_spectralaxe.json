@@ -1,0 +1,20 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_527_element",
+    "B": "industrialupgrade:crafting_elements/crafting_530_element",
+    "C": "industrialupgrade:crafting_elements/crafting_285_element",
+    "D": "industrialupgrade:energy_tools/quantumaxe",
+    "F": "industrialupgrade:crafting_elements/crafting_532_element",
+    "H": "#c:rods/iridium"
+  },
+  "pattern": [
+    "ADB",
+    "CFC",
+    "CHC"
+  ],
+  "result": {
+    "id": "industrialupgrade:energy_tools/spectralaxe"
+  }
+}

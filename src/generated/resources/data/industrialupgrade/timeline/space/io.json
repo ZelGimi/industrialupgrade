@@ -1,0 +1,86 @@
+{
+  "clock": "minecraft:overworld",
+  "period_ticks": 35856,
+  "tracks": {
+    "minecraft:gameplay/sky_light_level": {
+      "keyframes": [
+        {
+          "ticks": 198,
+          "value": 15.0
+        },
+        {
+          "ticks": 17729,
+          "value": 15.0
+        },
+        {
+          "ticks": 20422,
+          "value": 4.0
+        },
+        {
+          "ticks": 33361,
+          "value": 4.0
+        }
+      ]
+    },
+    "minecraft:visual/moon_angle": {
+      "ease": {
+        "cubic_bezier": [
+          0.362,
+          0.241,
+          0.638,
+          0.759
+        ]
+      },
+      "keyframes": [
+        {
+          "ticks": 8964,
+          "value": 540.0
+        },
+        {
+          "ticks": 8964,
+          "value": 180.0
+        }
+      ]
+    },
+    "minecraft:visual/star_angle": {
+      "ease": {
+        "cubic_bezier": [
+          0.362,
+          0.241,
+          0.638,
+          0.759
+        ]
+      },
+      "keyframes": [
+        {
+          "ticks": 8964,
+          "value": 360.0
+        },
+        {
+          "ticks": 8964,
+          "value": 0.0
+        }
+      ]
+    },
+    "minecraft:visual/sun_angle": {
+      "ease": {
+        "cubic_bezier": [
+          0.362,
+          0.241,
+          0.638,
+          0.759
+        ]
+      },
+      "keyframes": [
+        {
+          "ticks": 8964,
+          "value": 360.0
+        },
+        {
+          "ticks": 8964,
+          "value": 0.0
+        }
+      ]
+    }
+  }
+}

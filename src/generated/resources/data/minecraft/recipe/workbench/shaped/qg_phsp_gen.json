@@ -1,0 +1,24 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:machines/admin_solar_panel",
+    "B": "industrialupgrade:itemcore/phocore",
+    "C": "industrialupgrade:quantumitems3",
+    "D": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "industrialupgrade:level_microchip": 9
+      },
+      "items": "industrialupgrade:circuit/spectralcircuit"
+    }
+  },
+  "pattern": [
+    "CBC",
+    "BAB",
+    "DBD"
+  ],
+  "result": {
+    "id": "quantumgenerators:qg/phsp_gen"
+  }
+}

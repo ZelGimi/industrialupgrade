@@ -1,0 +1,19 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:plates/carbon",
+    "B": "industrialupgrade:wiring/copper1",
+    "D": "industrialupgrade:battery/advanced_re_battery",
+    "E": "industrialupgrade:upgrade_casing",
+    "F": "#c:plates/obsidian"
+  },
+  "pattern": [
+    "FEF",
+    "BDB",
+    "A A"
+  ],
+  "result": {
+    "id": "industrialupgrade:upgrades/energy_storage"
+  }
+}

@@ -36,7 +36,7 @@ public class LogicCreativeFluidReactor extends LogicCreativeReactor {
                     }
                 }
             }
-            reactor.setOutput(generation * (1 + 0.02 * (5 - 1)));
+            reactor.setOutput(getEffectiveGeneration() * (1 + 0.02 * (5 - 1)));
             if ((int) (temp_heat * 0.2) > 0) {
                 temp_heat -= rand.nextInt((int) (temp_heat * 0.2));
                 if (temp_heat < 0) {

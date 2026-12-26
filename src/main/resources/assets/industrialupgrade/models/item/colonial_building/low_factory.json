@@ -2,7 +2,8 @@
 	"credit": "texnounits",
 	"texture_size": [32, 32],
 	"textures": {
-		"1": "industrialupgrade:models/space/low_factory"
+		"1": "industrialupgrade:block/space/low_factory",
+		"particle": "#1"
 	},
 	"elements": [
 		{

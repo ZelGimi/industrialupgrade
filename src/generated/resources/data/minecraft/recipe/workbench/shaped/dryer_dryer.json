@@ -1,0 +1,16 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "B": "minecraft:glass",
+    "C": "#minecraft:planks"
+  },
+  "pattern": [
+    "CBC",
+    "CBC",
+    "CBC"
+  ],
+  "result": {
+    "id": "industrialupgrade:dryer/dryer"
+  }
+}

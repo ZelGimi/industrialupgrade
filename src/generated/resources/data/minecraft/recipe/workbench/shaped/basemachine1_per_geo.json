@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_233_element",
+    "B": "industrialupgrade:crafting_elements/crafting_140_element",
+    "C": "industrialupgrade:crafting_elements/crafting_106_element",
+    "D": "industrialupgrade:basemachine1/imp_geo"
+  },
+  "pattern": [
+    "B B",
+    "ADC",
+    "B B"
+  ],
+  "result": {
+    "id": "industrialupgrade:basemachine1/per_geo"
+  }
+}

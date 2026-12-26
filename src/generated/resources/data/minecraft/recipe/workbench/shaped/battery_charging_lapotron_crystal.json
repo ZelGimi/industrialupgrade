@@ -1,0 +1,16 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "B": "industrialupgrade:battery/lapotron_crystal",
+    "C": "industrialupgrade:battery/charging_energy_crystal"
+  },
+  "pattern": [
+    " B ",
+    "BCB",
+    " B "
+  ],
+  "result": {
+    "id": "industrialupgrade:battery/charging_lapotron_crystal"
+  }
+}

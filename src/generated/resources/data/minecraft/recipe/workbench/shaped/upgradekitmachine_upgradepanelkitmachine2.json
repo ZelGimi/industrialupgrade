@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:doubleplate/manganese",
+    "B": "#c:doubleplate/spinel",
+    "E": "industrialupgrade:upgradekitmachine/upgradepanelkitmachine1"
+  },
+  "pattern": [
+    "ABA",
+    " E ",
+    "   "
+  ],
+  "result": {
+    "id": "industrialupgrade:upgradekitmachine/upgradepanelkitmachine2"
+  }
+}

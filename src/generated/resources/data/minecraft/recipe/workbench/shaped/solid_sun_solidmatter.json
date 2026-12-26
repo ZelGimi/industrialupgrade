@@ -1,0 +1,19 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:casings/vanadium",
+    "B": "#c:casings/cobalt",
+    "C": "#c:doubleplate/alumel",
+    "D": "industrialupgrade:basemachine/per_matter",
+    "E": "industrialupgrade:itemcore/procore"
+  },
+  "pattern": [
+    "ABA",
+    "CDC",
+    "EBE"
+  ],
+  "result": {
+    "id": "industrialupgrade:solid/sun_solidmatter"
+  }
+}

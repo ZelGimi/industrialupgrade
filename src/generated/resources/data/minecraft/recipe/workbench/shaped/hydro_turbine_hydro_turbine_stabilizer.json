@@ -1,0 +1,19 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:hydro_turbine/hydro_turbine_casing_1",
+    "B": "industrialupgrade:electronic_stabilizers",
+    "C": "industrialupgrade:crafting_elements/crafting_599_element",
+    "D": "industrialupgrade:photoniy_ingot",
+    "E": "industrialupgrade:crafting_elements/crafting_594_element"
+  },
+  "pattern": [
+    "DCD",
+    "BAB",
+    " E "
+  ],
+  "result": {
+    "id": "industrialupgrade:hydro_turbine/hydro_turbine_stabilizer"
+  }
+}

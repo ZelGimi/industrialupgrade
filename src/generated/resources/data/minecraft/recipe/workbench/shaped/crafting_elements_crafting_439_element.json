@@ -1,0 +1,24 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_21_element",
+    "B": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "industrialupgrade:level_microchip": 5
+      },
+      "items": "industrialupgrade:circuit/nanocircuit"
+    },
+    "C": "#c:plates/bronze",
+    "E": "#c:doubleplate/osmium"
+  },
+  "pattern": [
+    "CEC",
+    "EAE",
+    " B "
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_439_element"
+  }
+}

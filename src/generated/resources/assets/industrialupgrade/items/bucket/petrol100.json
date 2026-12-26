@@ -1,0 +1,14 @@
+{
+  "model": {
+    "type": "industrialupgrade:fluid_container",
+    "base": "industrialupgrade:item/bucket/petrol100",
+    "container": {
+      "fluid": "industrialupgrade:iufluidpetrol100",
+      "textures": {
+        "base": "industrialupgrade:item/bucket",
+        "fluid": "industrialupgrade:item/bucket_background",
+        "particle": "industrialupgrade:item/bucket_background"
+      }
+    }
+  }
+}

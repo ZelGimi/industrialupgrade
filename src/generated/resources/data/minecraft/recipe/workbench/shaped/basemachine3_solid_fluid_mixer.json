@@ -1,0 +1,19 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_267_element",
+    "B": "industrialupgrade:blockresource/machine",
+    "C": "industrialupgrade:crafting_elements/crafting_43_element",
+    "D": "industrialupgrade:crafting_elements/crafting_276_element",
+    "E": "industrialupgrade:crafting_elements/crafting_44_element"
+  },
+  "pattern": [
+    "EAC",
+    "CBC",
+    " D "
+  ],
+  "result": {
+    "id": "industrialupgrade:basemachine3/solid_fluid_mixer"
+  }
+}

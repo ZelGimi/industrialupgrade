@@ -1,0 +1,23 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:wiring_storage/ult_mfsu",
+    "C": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "industrialupgrade:level_microchip": 9
+      },
+      "items": "industrialupgrade:circuit/spectralcircuit"
+    },
+    "D": "industrialupgrade:itemcore/specore"
+  },
+  "pattern": [
+    "CDC",
+    "DAD",
+    "CDC"
+  ],
+  "result": {
+    "id": "industrialupgrade:wiring_storage/per_mfsu"
+  }
+}

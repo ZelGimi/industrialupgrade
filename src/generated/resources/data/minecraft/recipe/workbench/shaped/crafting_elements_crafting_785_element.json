@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:plates/inconel",
+    "B": "industrialupgrade:crafting_elements/crafting_784_element",
+    "C": "#c:plates/arsenic",
+    "D": "#c:plates/alcled"
+  },
+  "pattern": [
+    "ACA",
+    "BDB",
+    "ABA"
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_785_element"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:plates/steel",
+    "B": "industrialupgrade:basemachine3/steamboiler",
+    "C": "industrialupgrade:basemachine3/steel_tank"
+  },
+  "pattern": [
+    "AAA",
+    "ABA",
+    " C "
+  ],
+  "result": {
+    "id": "industrialupgrade:basemachine3/steam_converter"
+  }
+}

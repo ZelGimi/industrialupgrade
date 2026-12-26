@@ -1,0 +1,16 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:itemcell/itemcell",
+    "B": "#c:plates/muntsa"
+  },
+  "pattern": [
+    "B B",
+    "BAB",
+    "B B"
+  ],
+  "result": {
+    "id": "industrialupgrade:chemistry/anode"
+  }
+}

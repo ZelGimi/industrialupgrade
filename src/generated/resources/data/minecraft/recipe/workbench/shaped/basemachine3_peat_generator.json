@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:basemachine3/steam_peat_generator",
+    "B": "industrialupgrade:motors_with_improved_bearings_",
+    "C": "industrialupgrade:blockresource/advanced_machine"
+  },
+  "pattern": [
+    " C ",
+    " A ",
+    " B "
+  ],
+  "result": {
+    "id": "industrialupgrade:basemachine3/peat_generator"
+  }
+}

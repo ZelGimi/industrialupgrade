@@ -1,0 +1,19 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:doubleplate/alcled",
+    "B": "#c:doubleplate/vanadoalumite",
+    "C": "industrialupgrade:module_schedule",
+    "D": "industrialupgrade:itemcore/hybcore",
+    "E": "industrialupgrade:upgrades/overclockerupgrade2"
+  },
+  "pattern": [
+    "ABA",
+    "DED",
+    "ACA"
+  ],
+  "result": {
+    "id": "industrialupgrade:quarrymodules/ef"
+  }
+}

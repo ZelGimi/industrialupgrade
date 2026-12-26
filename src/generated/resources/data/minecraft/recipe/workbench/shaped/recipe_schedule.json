@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:plates/invar",
+    "B": "#c:plates/aluminiumsilicon"
+  },
+  "pattern": [
+    "AB ",
+    "BAB",
+    "BBA"
+  ],
+  "result": {
+    "count": 2,
+    "id": "industrialupgrade:recipe_schedule"
+  }
+}

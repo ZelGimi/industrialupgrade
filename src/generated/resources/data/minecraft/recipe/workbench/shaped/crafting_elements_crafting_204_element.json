@@ -1,0 +1,19 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_25_element",
+    "B": "#c:gears/cobalt",
+    "C": "industrialupgrade:crafting_elements/crafting_274_element",
+    "D": "#c:plates/titanium",
+    "E": "industrialupgrade:plastic_plate"
+  },
+  "pattern": [
+    "CCC",
+    "BAB",
+    "DED"
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_204_element"
+  }
+}

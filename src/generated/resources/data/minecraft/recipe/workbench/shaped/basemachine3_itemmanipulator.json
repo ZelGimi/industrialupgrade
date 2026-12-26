@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "B": "industrialupgrade:blockresource/machine",
+    "C": "industrialupgrade:crafting_elements/crafting_469_element",
+    "G": "industrialupgrade:bags/iu_bags"
+  },
+  "pattern": [
+    "   ",
+    "CBG",
+    "   "
+  ],
+  "result": {
+    "id": "industrialupgrade:basemachine3/itemmanipulator"
+  }
+}

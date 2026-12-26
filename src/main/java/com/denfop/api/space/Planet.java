@@ -1,6 +1,7 @@
 package com.denfop.api.space;
 
-import net.minecraft.util.ResourceLocation;
+
+import net.minecraft.resources.Identifier;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -10,7 +11,7 @@ public class Planet implements IPlanet {
 
     private final String name;
     private final ISystem system;
-    private final ResourceLocation textureLocation;
+    private final Identifier textureLocation;
     private final EnumLevels levels;
     private final IStar star;
     private final double distance;
@@ -28,31 +29,16 @@ public class Planet implements IPlanet {
     List<ISatellite> satelliteList;
 
     public Planet(
-            String name, ISystem system, ResourceLocation textureLocation, EnumLevels levels, IStar star, int temperature
+            String name, ISystem system, Identifier textureLocation, EnumLevels levels, IStar star, int temperature
             , boolean pressure, double distance, EnumType type, boolean oxygen, boolean colonies, int angle, double time,
             double size, double rotation
     ) {
-        this(name,
-                system,
-                textureLocation,
-                levels,
-                star,
-                temperature,
-                pressure,
-                distance,
-                type,
-                oxygen,
-                colonies,
-                angle,
-                time,
-                size,
-                rotation,
-                null
-        );
+        this(name, system, textureLocation, levels, star, temperature, pressure, distance, type, oxygen, colonies, angle, time, size,
+                rotation, null);
     }
 
     public Planet(
-            String name, ISystem system, ResourceLocation textureLocation, EnumLevels levels, IStar star, int temperature
+            String name, ISystem system, Identifier textureLocation, EnumLevels levels, IStar star, int temperature
             , boolean pressure, double distance, EnumType type, boolean oxygen, boolean colonies, int angle, double time,
             double size, double rotation, EnumRing ring
     ) {
@@ -125,7 +111,7 @@ public class Planet implements IPlanet {
     }
 
     @Override
-    public ResourceLocation getLocation() {
+    public Identifier getLocation() {
         return textureLocation;
     }
 
@@ -140,7 +126,7 @@ public class Planet implements IPlanet {
     }
 
     @Override
-    public ResourceLocation getResource() {
+    public Identifier getResource() {
         return this.textureLocation;
     }
 

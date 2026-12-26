@@ -1,0 +1,16 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:plates/niobiumtitanium",
+    "B": "#c:plates/stainlesssteel"
+  },
+  "pattern": [
+    " AA",
+    " AB",
+    "ABB"
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_510_element"
+  }
+}

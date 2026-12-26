@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:plates/mikhail",
+    "B": "#c:plates/platinum",
+    "C": "industrialupgrade:armour/hazmat_leggings",
+    "D": "industrialupgrade:crafting_elements/crafting_0_element"
+  },
+  "pattern": [
+    "AAA",
+    "BCB",
+    "DDD"
+  ],
+  "result": {
+    "id": "industrialupgrade:armour/hazmatleggins"
+  }
+}

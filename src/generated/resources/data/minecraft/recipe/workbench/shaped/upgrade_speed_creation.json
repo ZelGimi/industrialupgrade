@@ -1,0 +1,20 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:upgrades/overclocker",
+    "B": "industrialupgrade:module_schedule",
+    "C": "industrialupgrade:crafting_elements/crafting_479_element",
+    "D": "industrialupgrade:quantumitems7",
+    "E": "industrialupgrade:wiring/glass_1",
+    "H": "industrialupgrade:charged_quartz"
+  },
+  "pattern": [
+    "CDC",
+    "ABA",
+    "EHE"
+  ],
+  "result": {
+    "id": "industrialupgrade:upgrade_speed_creation"
+  }
+}

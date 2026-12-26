@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:plates/tantalumtungstenhafnium",
+    "B": "industrialupgrade:chemistry/cathode",
+    "C": "industrialupgrade:itemdust/silver_chloride_dust"
+  },
+  "pattern": [
+    " A ",
+    "ABA",
+    "CCC"
+  ],
+  "result": {
+    "id": "industrialupgrade:chemistry/adv_cathode"
+  }
+}

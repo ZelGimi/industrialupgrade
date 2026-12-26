@@ -1,0 +1,20 @@
+{
+  "type": "industrialupgrade:quantum_quarry_macerator",
+  "inputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "c:gems/diamond",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "c:dusts/diamond",
+      "toFluidRecipe": false
+    }
+  ]
+}

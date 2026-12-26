@@ -1,0 +1,16 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:paints/emptybox",
+    "B": "minecraft:cyan_dye"
+  },
+  "pattern": [
+    "AB ",
+    "   ",
+    "   "
+  ],
+  "result": {
+    "id": "industrialupgrade:paints/turquoisepaint"
+  }
+}

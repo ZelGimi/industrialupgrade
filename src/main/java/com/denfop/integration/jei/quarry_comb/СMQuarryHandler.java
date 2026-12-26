@@ -2,7 +2,8 @@ package com.denfop.integration.jei.quarry_comb;
 
 
 import com.denfop.IUCore;
-import net.minecraft.item.ItemStack;
+import com.denfop.blockentity.mechanism.quarry.QuarryItem;
+import net.minecraft.world.item.ItemStack;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -45,14 +46,14 @@ public class СMQuarryHandler {
     }
 
     public static void initRecipes() {
-        for (ItemStack container : IUCore.get_comb_crushed) {
-            addRecipe(container);
+        for (QuarryItem container : IUCore.get_comb_crushed_quarry) {
+            addRecipe(container.getStack());
 
         }
     }
 
 
-    public ItemStack getOutput() { // Получатель выходного предмета рецепта.
+    public ItemStack getOutput() {
         return output.copy();
     }
 

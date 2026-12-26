@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:plates/cobaltchrome",
+    "B": "industrialupgrade:itemplates/mithril",
+    "C": "#c:plates/osmiridium"
+  },
+  "pattern": [
+    "BAB",
+    "C C",
+    "BAB"
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_750_element"
+  }
+}

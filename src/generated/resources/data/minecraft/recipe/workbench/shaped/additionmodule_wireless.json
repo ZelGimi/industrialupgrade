@@ -1,0 +1,16 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:module_schedule",
+    "B": "industrialupgrade:crafting_elements/crafting_90_element"
+  },
+  "pattern": [
+    "   ",
+    " A ",
+    " B "
+  ],
+  "result": {
+    "id": "industrialupgrade:additionmodule/wireless"
+  }
+}

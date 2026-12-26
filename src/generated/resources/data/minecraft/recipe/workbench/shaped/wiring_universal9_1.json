@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#minecraft:wool",
+    "B": "industrialupgrade:wiring/glass9",
+    "C": "industrialupgrade:synthetic_plate"
+  },
+  "pattern": [
+    "CAC",
+    "ABA",
+    "CAC"
+  ],
+  "result": {
+    "id": "industrialupgrade:wiring/universal9"
+  }
+}

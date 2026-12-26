@@ -2,8 +2,8 @@ package com.denfop.integration.jei.oilpump;
 
 
 import com.denfop.blocks.FluidName;
-import net.minecraft.item.ItemStack;
-import net.minecraftforge.fluids.FluidStack;
+import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.fluids.FluidStack;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -21,7 +21,7 @@ public class OilPumpHandler {
         this.input2 = input2;
     }
 
-    public static List<OilPumpHandler> getRecipes() { // Получатель всех рецептов.
+    public static List<OilPumpHandler> getRecipes() {
         if (recipes.isEmpty()) {
             initRecipes();
         }
@@ -51,13 +51,13 @@ public class OilPumpHandler {
 
     public static void initRecipes() {
 
-        addRecipe(new FluidStack(FluidName.fluidneft.getInstance(), 1000 + rand.nextInt(9001)));
+        addRecipe(new FluidStack(FluidName.fluidpetroleum.getInstance().get(), 1000 + rand.nextInt(9001)));
 
 
     }
 
 
-    public FluidStack getOutput() { // Получатель входного предмета рецепта.
+    public FluidStack getOutput() {
         return input2;
     }
 

@@ -1,0 +1,20 @@
+{
+  "type": "industrialupgrade:gearing",
+  "inputs": [
+    {
+      "type": "tag",
+      "amount": 4,
+      "id": "c:ingots/osmium",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:gear/osmium",
+      "toFluidRecipe": false
+    }
+  ]
+}

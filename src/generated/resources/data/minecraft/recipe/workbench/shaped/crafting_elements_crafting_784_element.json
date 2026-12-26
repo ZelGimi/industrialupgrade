@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:plates/berylliumbronze",
+    "B": "industrialupgrade:crafting_elements/crafting_783_element",
+    "C": "#c:plates/superalloyhaynes",
+    "D": "#c:plates/mithril"
+  },
+  "pattern": [
+    "ACA",
+    "BDB",
+    "ABA"
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_784_element"
+  }
+}

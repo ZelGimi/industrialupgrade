@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:compresscarbon",
+    "B": "industrialupgrade:rotor/iridium",
+    "C": "industrialupgrade:quantumitems2"
+  },
+  "pattern": [
+    "CAC",
+    "ABA",
+    "CAC"
+  ],
+  "result": {
+    "id": "industrialupgrade:corewind/core_wind6"
+  }
+}

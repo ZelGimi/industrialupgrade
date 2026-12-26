@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:satellite_add",
+  "angle": 3,
+  "colonies": true,
+  "distance": 0.45,
+  "level": "second",
+  "name": "io",
+  "oxygen": false,
+  "planet": "jupiter",
+  "pressure": false,
+  "rotation": 3.2,
+  "size": 0.05,
+  "system": "solarsystem",
+  "temperature": -110,
+  "texture": "industrialupgrade:textures/planet/io.png",
+  "time": 0.844,
+  "type_body": "neutral"
+}

@@ -1,0 +1,16 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "B": "industrialupgrade:basemachine3/wireless_controller_reactors",
+    "C": "industrialupgrade:crafting_elements/crafting_470_element"
+  },
+  "pattern": [
+    " C ",
+    " B ",
+    "   "
+  ],
+  "result": {
+    "id": "industrialupgrade:basemachine3/simulation_reactors"
+  }
+}

@@ -1,6 +1,6 @@
 {
   "parent" : "industrialupgrade:item/default",
   "textures" : {
-    "layer0" : "industrialupgrade:items/vanadium_gear"
+    "layer0" : "industrialupgrade:item/vanadium_gear"
   }
 }

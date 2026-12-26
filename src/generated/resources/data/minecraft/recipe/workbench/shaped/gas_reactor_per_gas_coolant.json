@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:gas_reactor/imp_gas_coolant",
+    "B": "industrialupgrade:crafting_elements/crafting_393_element",
+    "C": "industrialupgrade:crafting_elements/crafting_397_element",
+    "D": "industrialupgrade:crafting_elements/crafting_402_element"
+  },
+  "pattern": [
+    "BDB",
+    "CAC",
+    "B B"
+  ],
+  "result": {
+    "id": "industrialupgrade:gas_reactor/per_gas_coolant"
+  }
+}

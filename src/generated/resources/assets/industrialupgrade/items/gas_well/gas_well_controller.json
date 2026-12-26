@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "industrialupgrade:item/gas_well/gas_well_controller"
+  }
+}

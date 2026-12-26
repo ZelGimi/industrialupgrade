@@ -3,8 +3,8 @@ package com.denfop.integration.jei.genobs;
 
 import com.denfop.api.Recipes;
 import com.denfop.api.recipe.BaseFluidMachineRecipe;
-import net.minecraft.item.ItemStack;
-import net.minecraftforge.fluids.FluidStack;
+import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.fluids.FluidStack;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -65,15 +65,15 @@ public class GenObsHandler {
     }
 
 
-    public FluidStack getInput() { // Получатель входного предмета рецепта.
+    public FluidStack getInput() {
         return input;
     }
 
-    public FluidStack getInput1() { // Получатель входного предмета рецепта.
+    public FluidStack getInput1() {
         return input2;
     }
 
-    public ItemStack getOutput() { // Получатель входного предмета рецепта.
+    public ItemStack getOutput() {
         return output;
     }
 

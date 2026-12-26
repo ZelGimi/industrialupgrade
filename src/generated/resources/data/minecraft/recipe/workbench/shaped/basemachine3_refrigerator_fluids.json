@@ -1,0 +1,20 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_43_element",
+    "B": "industrialupgrade:blockresource/machine",
+    "C": "industrialupgrade:basemachine3/solid_cooling",
+    "D": "industrialupgrade:crafting_elements/crafting_276_element",
+    "E": "industrialupgrade:crafting_elements/crafting_72_element",
+    "G": "industrialupgrade:crafting_elements/crafting_27_element"
+  },
+  "pattern": [
+    "AEA",
+    "CBG",
+    " D "
+  ],
+  "result": {
+    "id": "industrialupgrade:basemachine3/refrigerator_fluids"
+  }
+}

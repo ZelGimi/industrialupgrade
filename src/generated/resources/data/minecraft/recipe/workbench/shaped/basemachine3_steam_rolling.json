@@ -1,0 +1,19 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_123_element",
+    "B": "industrialupgrade:block_strong_anvil/block_strong_anvil",
+    "C": "industrialupgrade:blockresource/steam_machine",
+    "D": "industrialupgrade:crafting_elements/crafting_32_element",
+    "E": "industrialupgrade:crafting_elements/crafting_165_element"
+  },
+  "pattern": [
+    "AED",
+    " B ",
+    " C "
+  ],
+  "result": {
+    "id": "industrialupgrade:basemachine3/steam_rolling"
+  }
+}

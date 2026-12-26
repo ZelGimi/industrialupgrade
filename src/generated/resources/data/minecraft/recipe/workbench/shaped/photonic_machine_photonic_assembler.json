@@ -1,0 +1,20 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_623_element",
+    "B": "industrialupgrade:moremachine3/quad_assamplerscrap",
+    "C": "industrialupgrade:crafting_elements/crafting_622_element",
+    "D": "industrialupgrade:crafting_elements/crafting_52_element",
+    "E": "industrialupgrade:crafting_elements/crafting_607_element",
+    "H": "industrialupgrade:crafting_elements/crafting_605_element"
+  },
+  "pattern": [
+    "AHA",
+    "DBE",
+    "ACA"
+  ],
+  "result": {
+    "id": "industrialupgrade:photonic_machine/photonic_assembler"
+  }
+}

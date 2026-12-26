@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,type=rotor_assembler": {
+      "model": "industrialupgrade:block/animation/rotor/wind/body"
+    },
+    "facing=south,type=rotor_assembler": {
+      "model": "industrialupgrade:block/animation/rotor/wind/body",
+      "y": 180
+    },
+    "facing=west,type=rotor_assembler": {
+      "model": "industrialupgrade:block/animation/rotor/wind/body",
+      "y": 270
+    },
+    "facing=east,type=rotor_assembler": {
+      "model": "industrialupgrade:block/animation/rotor/wind/body",
+      "y": 90
+    },
+    "facing=north,type=rotor_assembler_active": {
+      "model": "industrialupgrade:block/animation/rotor/wind/body"
+    },
+    "facing=south,type=rotor_assembler_active": {
+      "model": "industrialupgrade:block/animation/rotor/wind/body",
+      "y": 180
+    },
+    "facing=west,type=rotor_assembler_active": {
+      "model": "industrialupgrade:block/animation/rotor/wind/body",
+      "y": 270
+    },
+    "facing=east,type=rotor_assembler_active": {
+      "model": "industrialupgrade:block/animation/rotor/wind/body",
+      "y": 90
+    }
+  }
+}

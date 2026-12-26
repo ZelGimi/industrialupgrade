@@ -1,0 +1,16 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:plates/iron",
+    "B": "#c:plates/lapis"
+  },
+  "pattern": [
+    "A A",
+    "B B",
+    "A A"
+  ],
+  "result": {
+    "id": "industrialupgrade:electronic_stabilizers"
+  }
+}

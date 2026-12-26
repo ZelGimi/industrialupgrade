@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:gears/barium",
+    "B": "industrialupgrade:bee_frame_template",
+    "C": "#c:plates/gadolinium",
+    "D": "#c:casings/vanadium"
+  },
+  "pattern": [
+    "CDC",
+    "ABA",
+    " D "
+  ],
+  "result": {
+    "id": "industrialupgrade:frame/chance_crossing_1"
+  }
+}

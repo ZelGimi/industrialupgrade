@@ -1,0 +1,19 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_276_element",
+    "B": "industrialupgrade:blockresource/machine",
+    "C": "industrialupgrade:crafting_elements/crafting_43_element",
+    "D": "industrialupgrade:basemachine3/steam_squeezer",
+    "G": "industrialupgrade:crafting_elements/crafting_159_element"
+  },
+  "pattern": [
+    "   ",
+    "CBG",
+    "A D"
+  ],
+  "result": {
+    "id": "industrialupgrade:basemachine3/electric_squeezer"
+  }
+}

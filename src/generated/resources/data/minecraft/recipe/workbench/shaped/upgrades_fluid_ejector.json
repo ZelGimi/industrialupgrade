@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:plates/tin",
+    "B": "minecraft:piston",
+    "C": "industrialupgrade:upgrade_casing",
+    "D": "industrialupgrade:itemcell/itemcell"
+  },
+  "pattern": [
+    "ABA",
+    " C ",
+    "ADA"
+  ],
+  "result": {
+    "id": "industrialupgrade:upgrades/fluid_ejector"
+  }
+}

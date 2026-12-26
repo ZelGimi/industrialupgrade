@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:blockresource/machine",
+    "C": "#c:plates/hafniumboride",
+    "D": "#c:plates/tantalumtungstenhafnium"
+  },
+  "pattern": [
+    " C ",
+    "DAD",
+    " C "
+  ],
+  "result": {
+    "id": "industrialupgrade:cyclotron/cyclotron_casing"
+  }
+}

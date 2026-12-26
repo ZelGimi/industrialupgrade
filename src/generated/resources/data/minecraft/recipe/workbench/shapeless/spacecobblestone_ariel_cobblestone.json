@@ -1,0 +1,13 @@
+{
+  "type": "industrialupgrade:shapeless_recipe",
+  "category": "misc",
+  "ingredients": [
+    "industrialupgrade:itemspace/ariel_boulder",
+    "industrialupgrade:itemspace/ariel_boulder",
+    "industrialupgrade:itemspace/ariel_boulder",
+    "industrialupgrade:itemspace/ariel_boulder"
+  ],
+  "result": {
+    "id": "industrialupgrade:spacecobblestone/ariel_cobblestone"
+  }
+}

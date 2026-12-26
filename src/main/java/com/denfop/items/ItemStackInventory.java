@@ -1,54 +1,75 @@
 package com.denfop.items;
 
 import com.denfop.IUCore;
-import com.denfop.api.inv.IAdvInventory;
+import com.denfop.api.container.CustomWorldContainer;
+import com.denfop.containermenu.ContainerMenuBase;
+import com.denfop.datacomponent.ContainerItem;
+import com.denfop.datacomponent.DataComponentsInit;
+import com.denfop.inventory.Inventory;
 import com.denfop.network.packet.CustomPacketBuffer;
 import com.denfop.network.packet.IUpdatableItemStack;
 import com.denfop.utils.ModUtils;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.item.ItemStack;
-import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.nbt.NBTTagList;
-import net.minecraft.util.text.ITextComponent;
-import net.minecraft.util.text.TextComponentString;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.MenuType;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import org.jetbrains.annotations.Nullable;
 
-import java.util.Arrays;
+import java.util.*;
 
-public abstract class ItemStackInventory implements IAdvInventory, IUpdatableItemStack {
+import static com.denfop.register.Register.inventory_container;
 
-    public final EntityPlayer player;
-    protected final ItemStack[] inventory;
-    protected ItemStack containerStack;
-    protected boolean cleared;
+public abstract class ItemStackInventory implements CustomWorldContainer, IUpdatableItemStack {
 
-    public ItemStackInventory(EntityPlayer player, ItemStack containerStack, int inventorySize) {
+    public final Player player;
+    public final int inventorySize;
+    public List<ItemStack> inventory;
+    public ContainerItem containerItem;
+    public ItemStack containerStack;
+    public boolean cleared;
+    public int containerId;
+
+    public ItemStackInventory(Player player, ItemStack containerStack, int inventorySize) {
+        this(player, containerStack, inventorySize, true);
+    }
+
+    protected ItemStackInventory(Player player, ItemStack containerStack, int inventorySize, boolean initializeContainerMetadata) {
         this.containerStack = containerStack;
-        this.inventory = new ItemStack[inventorySize];
-        Arrays.fill(this.inventory, ItemStack.EMPTY);
         this.player = player;
-        if (IUCore.proxy.isSimulating()) {
-            NBTTagCompound nbt = ModUtils.nbt(containerStack);
-            if (!nbt.hasKey("uid", 3)) {
-                nbt.setInteger("uid", IUCore.random.nextInt());
-            }
+        this.inventorySize = inventorySize;
+        if (!initializeContainerMetadata) {
+            this.containerItem = ContainerItem.EMPTY;
+            this.inventory = new ArrayList<>(Collections.nCopies(inventorySize, ItemStack.EMPTY));
+            return;
+        }
+        this.containerItem = containerStack.get(DataComponentsInit.CONTAINER);
+        if (this.containerItem == null) {
+            this.containerItem = ContainerItem.EMPTY.updateOpen(containerStack, false);
+            containerStack.set(DataComponentsInit.CONTAINER, containerItem);
+        }
+        if (containerItem.listItem().isEmpty()) {
 
-            NBTTagList contentList = nbt.getTagList("Items", 10);
+            ItemStack[] object = new ItemStack[inventorySize];
+            Arrays.fill(object, ItemStack.EMPTY);
+            List<ItemStack> list = Arrays.asList(object);
+            containerItem = containerItem.updateItems(containerStack, list);
+        }
+        this.inventory = new ArrayList<>(containerItem.listItem());
 
-            for (int i = 0; i < contentList.tagCount(); ++i) {
-                NBTTagCompound slotNbt = contentList.getCompoundTagAt(i);
-                int slot = slotNbt.getByte("Slot");
-                if (slot >= 0 && slot < this.inventory.length) {
-                    this.inventory[slot] = new ItemStack(slotNbt);
+        if (player != null)
+            if (!player.level().isClientSide()) {
+                if (containerItem.uid() == 0) {
+                    containerItem = containerItem.updateUUID(containerStack, IUCore.random.nextInt());
                 }
             }
-        }
 
     }
 
-
     @Override
     public CustomPacketBuffer writeContainer() {
-        return new CustomPacketBuffer();
+        return new CustomPacketBuffer(player.registryAccess());
     }
 
     @Override
@@ -56,12 +77,18 @@ public abstract class ItemStackInventory implements IAdvInventory, IUpdatableIte
 
     }
 
-    public ItemStack[] getInventory() {
+    public List<ItemStack> getInventory() {
         return inventory;
     }
 
-    public int getSizeInventory() {
-        return this.inventory.length;
+    @Override
+    public Level getWorld() {
+        return player.level();
+    }
+
+    @Override
+    public int getContainerSize() {
+        return this.inventory.size();
     }
 
     public boolean isEmpty() {
@@ -75,24 +102,189 @@ public abstract class ItemStackInventory implements IAdvInventory, IUpdatableIte
         return true;
     }
 
-    public ItemStack getContainerStack() {
-        return containerStack;
+    public boolean add(List<ItemStack> stacks, boolean simulate) {
+        if (stacks != null && !stacks.isEmpty()) {
+
+            for (ItemStack stack : stacks) {
+                for (int i = 0; i < this.inventory.size(); i++) {
+                    if (this.get(i) == null || this.get(i).isEmpty()) {
+                        if (!simulate) {
+                            this.put(i, stack.copy());
+
+                        }
+                        return true;
+                    } else {
+                        if (this.get(i).is(stack.getItem())) {
+                            if (this.get(i).getCount() + stack.getCount() <= stack.getMaxStackSize()) {
+                                if (stack.getComponents().isEmpty() && this.get(i).getComponents().isEmpty()) {
+                                    if (!simulate) {
+                                        this.get(i).grow(stack.getCount());
+                                    }
+                                    return true;
+                                } else {
+                                    if (stack.getComponents() != null &&
+                                            stack.getComponents().equals(this.get(i).getComponents())) {
+                                        if (!simulate) {
+                                            this.get(i).grow(stack.getCount());
+
+                                        }
+                                        return true;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return false;
+        }
+        return true;
     }
 
-    public ItemStack getStackInSlot(int slot) {
-        return this.inventory[slot];
+    public ItemStack[] backup() {
+        ItemStack[] ret = new ItemStack[this.inventory.size()];
+
+        for (int i = 0; i < this.inventory.size(); ++i) {
+            ItemStack content = this.inventory.get(i);
+            ret[i] = ModUtils.isEmpty(content) ? ModUtils.emptyStack : content.copy();
+        }
+
+        return ret;
     }
 
-    public ItemStack decrStackSize(int index, int amount) {
+    public void restore(ItemStack[] backup) {
+        if (backup.length != this.inventory.size()) {
+            throw new IllegalArgumentException("invalid array size");
+        } else {
+            System.arraycopy(backup, 0, this.inventory.toArray(), 0, this.inventory.size());
+            this.save();
+        }
+    }
+
+    public int add(Collection<ItemStack> stacks, boolean simulate) {
+        if (stacks != null && !stacks.isEmpty()) {
+            ItemStack[] backup = simulate ? this.backup() : null;
+            int totalAmount = 0;
+            Iterator var5 = stacks.iterator();
+
+            while (true) {
+                ItemStack stack;
+                int amount;
+                do {
+                    if (!var5.hasNext()) {
+                        if (simulate) {
+                            this.restore(backup);
+                        }
+
+                        return totalAmount;
+                    }
+
+                    stack = (ItemStack) var5.next();
+                    amount = ModUtils.getSize(stack);
+                } while (amount <= 0);
+
+                label74:
+                for (int pass = 0; pass < 2; ++pass) {
+                    for (int i = 0; i < this.inventorySize; ++i) {
+                        ItemStack existingStack = this.get(i);
+                        int space = this.getStackSizeLimit();
+                        if (!ModUtils.isEmpty(existingStack)) {
+                            space = Math.min(space, existingStack.getMaxStackSize()) - ModUtils.getSize(existingStack);
+                        }
+
+                        if (space > 0) {
+                            if (pass == 0 && !ModUtils.isEmpty(existingStack) && ModUtils.checkItemEqualityStrict(
+                                    stack,
+                                    existingStack
+                            )) {
+                                if (space >= amount) {
+                                    existingStack.grow(amount);
+                                    this.put(i, existingStack);
+                                    amount = 0;
+                                    break label74;
+                                }
+                                existingStack.grow(space);
+                                this.put(i, existingStack);
+                                amount -= space;
+                            } else if (pass == 1 && ModUtils.isEmpty(existingStack)) {
+                                if (space >= amount) {
+                                    this.put(i, ModUtils.setSize(stack, amount));
+                                    amount = 0;
+                                    break label74;
+                                }
+
+                                this.put(i, ModUtils.setSize(stack, space));
+                                amount -= space;
+                            }
+                        }
+                    }
+                }
+
+                totalAmount += amount;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public int add(Collection<ItemStack> stacks) {
+        return this.add(stacks, false);
+    }
+
+    public boolean add(ItemStack stack) {
+        if (stack == null) {
+            throw new NullPointerException("null ItemStack");
+        } else {
+            return this.add(Collections.singletonList(stack), false);
+        }
+    }
+
+    public boolean canAdd(Collection<ItemStack> stacks) {
+        return this.add(stacks, true) == 0;
+    }
+
+    public boolean canAdd(ItemStack stack) {
+        if (stack == null) {
+            throw new NullPointerException("null ItemStack");
+        } else {
+            return this.add(Collections.singletonList(stack), true);
+        }
+    }
+
+    public int getStackSizeLimit() {
+        return 64;
+    }
+
+    public void put(ItemStack content) {
+        this.put(0, content);
+    }
+
+    public void put(int index, ItemStack content) {
+        if (ModUtils.isEmpty(content)) {
+            content = ModUtils.emptyStack;
+        }
+
+        this.inventory.set(index, content);
+        this.save();
+    }
+
+    @Override
+    public ItemStack getItem(int slot) {
+        return this.inventory.get(slot);
+    }
+
+
+    @Override
+    public ItemStack removeItem(int index, int amount) {
         ItemStack stack;
-        if (index >= 0 && index < this.inventory.length && !ModUtils.isEmpty(stack = this.inventory[index])) {
+        if (index >= 0 && index < this.inventory.size() && !ModUtils.isEmpty(stack = this.inventory.get(index))) {
             ItemStack ret;
             if (amount >= ModUtils.getSize(stack)) {
                 ret = stack;
-                this.inventory[index] = ModUtils.emptyStack;
+                this.inventory.set(index, ModUtils.emptyStack);
             } else {
                 ret = ModUtils.setSize(stack, amount);
-                this.inventory[index] = ModUtils.decSize(stack, amount);
+                this.inventory.set(index, ModUtils.decSize(stack, amount));
             }
 
             this.save();
@@ -102,19 +294,53 @@ public abstract class ItemStackInventory implements IAdvInventory, IUpdatableIte
         }
     }
 
-    public void setInventorySlotContents(int slot, ItemStack stack) {
+
+    @Override
+    public ItemStack removeItemNoUpdate(int index) {
+        ItemStack ret = this.getItem(index);
+        if (!ModUtils.isEmpty(ret)) {
+            this.setItem(index, ItemStack.EMPTY);
+        }
+
+        return ret;
+    }
+
+
+    @Override
+    public void setItem(int slot, ItemStack stack) {
         if (!ModUtils.isEmpty(stack) && ModUtils.getSize(stack) > this.getInventoryStackLimit()) {
             stack = ModUtils.setSize(stack, this.getInventoryStackLimit());
         }
 
         if (ModUtils.isEmpty(stack)) {
-            this.inventory[slot] = ModUtils.emptyStack;
+            this.inventory.set(slot, ModUtils.emptyStack);
         } else {
-            this.inventory[slot] = stack;
+            this.inventory.set(slot, stack);
         }
 
         this.save();
     }
+
+    @Override
+    public boolean canPlaceItem(int p_18952_, ItemStack p_18953_) {
+        return true;
+    }
+
+    @Override
+    public void setChanged() {
+        save();
+    }
+
+
+    @Override
+    public boolean stillValid(Player player) {
+        return player == this.player && this.getPlayerInventoryIndex() >= -1;
+    }
+
+    public ItemStack getContainerStack() {
+        return containerStack;
+    }
+
 
     public int getInventoryStackLimit() {
         return 64;
@@ -124,66 +350,34 @@ public abstract class ItemStackInventory implements IAdvInventory, IUpdatableIte
         return false;
     }
 
-    public void markDirty() {
-        this.save();
+
+    public String getName() {
+        return "";
     }
 
-    public boolean isUsableByPlayer(EntityPlayer player) {
-        return player == this.player && this.getPlayerInventoryIndex() >= -1;
-    }
+    ;
 
-    public void openInventory(EntityPlayer player) {
-    }
-
-    public void closeInventory(EntityPlayer player) {
-    }
-
-    public ItemStack removeStackFromSlot(int index) {
-        ItemStack ret = this.getStackInSlot(index);
-        if (!ModUtils.isEmpty(ret)) {
-            this.setInventorySlotContents(index, ItemStack.EMPTY);
-        }
-
-        return ret;
-    }
-
-    public int getField(int id) {
-        return 0;
-    }
-
-    public void setField(int id, int value) {
-    }
-
-    public int getFieldCount() {
-        return 0;
-    }
-
-    public ITextComponent getDisplayName() {
-        return new TextComponentString(this.getName());
+    public Component getDisplayName() {
+        return Component.literal(this.getName());
     }
 
     public boolean isThisContainer(ItemStack stack) {
         if (!ModUtils.isEmpty(stack) && stack.getItem() == this.containerStack.getItem()) {
-            NBTTagCompound nbt = stack.getTagCompound();
-            return nbt != null && nbt.getInteger("uid") == this.getUid();
+            return stack.getOrDefault(DataComponentsInit.CONTAINER, ContainerItem.EMPTY).uid() == this.getUid();
         } else {
             return false;
         }
     }
 
     protected int getUid() {
-        NBTTagCompound nbt = ModUtils.nbt(this.containerStack);
-        return nbt.getInteger("uid");
+
+        return this.containerItem.uid();
     }
 
-    public NBTTagCompound getNBT() {
-        NBTTagCompound nbt = ModUtils.nbt(this.containerStack);
-        return nbt;
-    }
 
     protected int getPlayerInventoryIndex() {
-        for (int i = -1; i < this.player.inventory.getSizeInventory(); ++i) {
-            ItemStack stack = i == -1 ? this.player.inventory.getItemStack() : this.player.inventory.getStackInSlot(i);
+        for (int i = -1; i < this.player.getInventory().getContainerSize(); ++i) {
+            ItemStack stack = i == -1 ? this.player.getInventory().getSelectedItem() : this.player.getInventory().getItem(i);
             if (this.isThisContainer(stack)) {
                 return i;
             }
@@ -193,76 +387,108 @@ public abstract class ItemStackInventory implements IAdvInventory, IUpdatableIte
     }
 
     protected void save() {
-        if (IUCore.proxy.isSimulating()) {
+        if (!player.level().isClientSide()) {
+            if (this.containerStack.isEmpty())
+                this.containerStack = this.player.getInventory().getSelectedItem();
             if (!this.cleared) {
                 boolean dropItself = false;
+                this.containerItem = this.containerItem.updateItems(containerStack, inventory);
 
-                for (int i = 0; i < this.inventory.length; ++i) {
-                    if (this.isThisContainer(this.inventory[i])) {
-                        this.inventory[i] = null;
+                for (int i = 0; i < this.inventory.size(); ++i) {
+                    if (this.isThisContainer(this.inventory.get(i))) {
+                        this.inventory.set(i, ItemStack.EMPTY);
                         dropItself = true;
                     }
                 }
 
-                NBTTagList contentList = new NBTTagList();
-
-                int idx;
-                for (idx = 0; idx < this.inventory.length; ++idx) {
-                    if (!ModUtils.isEmpty(this.inventory[idx])) {
-                        NBTTagCompound nbt = new NBTTagCompound();
-                        nbt.setByte("Slot", (byte) idx);
-                        this.inventory[idx].writeToNBT(nbt);
-                        contentList.appendTag(nbt);
-                    }
-                }
-
-                ModUtils.nbt(this.containerStack).setTag("Items", contentList);
-
-                this.containerStack = ModUtils.setSize(this.containerStack, 1);
 
                 if (dropItself) {
-                    ModUtils.dropAsEntity(this.player.getEntityWorld(), this.player.getPosition(), this.containerStack);
+                    this.containerStack = ModUtils.setSize(this.containerStack, 1);
+                    ModUtils.dropAsEntity(this.player.level(), this.player.blockPosition(), this.containerStack);
                     this.clear();
                 } else {
-                    idx = this.getPlayerInventoryIndex();
+                    int idx = this.getPlayerInventoryIndex();
                     if (idx < -1) {
                         this.clear();
                     } else if (idx == -1) {
-                        this.player.inventory.setItemStack(this.containerStack);
+                        this.player.getInventory().setSelectedItem(this.containerStack);
                     } else {
-                        this.player.inventory.setInventorySlotContents(idx, this.containerStack);
+                        this.player.getInventory().setItem(idx, this.containerStack);
                     }
                 }
 
             }
         }
+        player.containerMenu.broadcastChanges();
     }
 
     public void saveAsThrown(ItemStack stack) {
-        assert IUCore.proxy.isSimulating();
+        assert !player.level().isClientSide();
 
-        NBTTagList contentList = new NBTTagList();
-
-        for (int i = 0; i < this.inventory.length; ++i) {
-            if (!ModUtils.isEmpty(this.inventory[i]) && !this.isThisContainer(this.inventory[i])) {
-                NBTTagCompound nbt = new NBTTagCompound();
-                nbt.setByte("Slot", (byte) i);
-                this.inventory[i].writeToNBT(nbt);
-                contentList.appendTag(nbt);
-            }
-        }
-
-        ModUtils.nbt(stack).setTag("Items", contentList);
-
-        assert ModUtils.nbt(stack).getInteger("uid") == 0;
+        this.containerItem = this.containerItem.updateItems(containerStack, inventory);
+        stack.getOrDefault(DataComponentsInit.CONTAINER, ContainerItem.EMPTY).updateItems(stack, inventory);
+        assert containerItem.uid() == 0;
 
         this.clear();
     }
 
     public void clear() {
-        Arrays.fill(this.inventory, ItemStack.EMPTY);
+        ItemStack[] object = new ItemStack[inventory.size()];
+        Arrays.fill(object, ItemStack.EMPTY);
+        List<ItemStack> list = Arrays.asList(object);
 
         this.cleared = true;
     }
 
+    public void saveAndThrow(ItemStack stack) {
+        this.containerItem = this.containerItem.updateItems(containerStack, inventory);
+        this.clear();
+    }
+
+
+    @Override
+    public void addInventorySlot(Inventory var1) {
+
+    }
+
+
+    @Override
+    public MenuType<?> getMenuType() {
+        return inventory_container.get();
+    }
+
+    @Override
+    public int getContainerId() {
+        return this.containerId;
+    }
+
+
+    @Override
+    public ContainerMenuBase<?> getGuiContainer(Player var1) {
+        return null;
+    }
+
+
+    @Override
+    public CustomWorldContainer.MenuScreen getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> var2) {
+        return null;
+    }
+
+
+    @Override
+    public void clearContent() {
+
+    }
+
+
+    @Nullable
+    @Override
+    public AbstractContainerMenu createMenu(int p_39954_, net.minecraft.world.entity.player.Inventory p_39955_, Player p_39956_) {
+        containerId = p_39954_;
+        return getGuiContainer(p_39956_);
+    }
+
+    public ItemStack get(int i) {
+        return this.inventory.get(i);
+    }
 }

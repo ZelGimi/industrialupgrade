@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:plates/invar",
+    "B": "#c:plates/tungsten",
+    "C": "#c:plates/zinc"
+  },
+  "pattern": [
+    "C C",
+    "BAB",
+    "BAB"
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_574_element"
+  }
+}

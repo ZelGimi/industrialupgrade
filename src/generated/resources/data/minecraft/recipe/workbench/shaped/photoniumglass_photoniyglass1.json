@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:itemsunnarium/sunnarium_plate",
+    "B": "industrialupgrade:itemiucrafring/itemirradiantglasspane",
+    "C": "industrialupgrade:stick/mikhail"
+  },
+  "pattern": [
+    "CCC",
+    "ABA",
+    "CCC"
+  ],
+  "result": {
+    "id": "industrialupgrade:photoniumglass/photoniyglass1"
+  }
+}

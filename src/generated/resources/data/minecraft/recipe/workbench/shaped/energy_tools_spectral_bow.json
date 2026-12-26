@@ -1,0 +1,19 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:quantumitems2",
+    "B": "industrialupgrade:adv_spectral_box",
+    "C": "#c:plates/mithril",
+    "D": "industrialupgrade:energy_tools/quantum_bow",
+    "E": "#c:doubleplate/duralumin"
+  },
+  "pattern": [
+    "ABA",
+    "CDC",
+    "EBE"
+  ],
+  "result": {
+    "id": "industrialupgrade:energy_tools/spectral_bow"
+  }
+}

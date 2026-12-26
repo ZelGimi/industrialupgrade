@@ -1,12 +1,12 @@
 {
   "parent" : "block/cube",
   "textures" : {
-    "particle" : "industrialupgrade:blocks/water_reactor/security/adv_security_north_stable",
-    "down" : "industrialupgrade:blocks/water_reactor/security/adv_security_side",
-    "up" : "industrialupgrade:blocks/water_reactor/security/adv_security_side",
-    "north" : "industrialupgrade:blocks/water_reactor/security/adv_security_north_stable",
-    "east" : "industrialupgrade:blocks/water_reactor/security/adv_security_side",
-    "south" : "industrialupgrade:blocks/water_reactor/security/adv_security_side",
-    "west" : "industrialupgrade:blocks/water_reactor/security/adv_security_side"
+    "particle" : "industrialupgrade:block/water_reactor/security/adv_security_north_stable",
+    "down" : "industrialupgrade:block/water_reactor/security/adv_security_side",
+    "up" : "industrialupgrade:block/water_reactor/security/adv_security_side",
+    "north" : "industrialupgrade:block/water_reactor/security/adv_security_north_stable",
+    "east" : "industrialupgrade:block/water_reactor/security/adv_security_side",
+    "south" : "industrialupgrade:block/water_reactor/security/adv_security_side",
+    "west" : "industrialupgrade:block/water_reactor/security/adv_security_side"
   }
 }

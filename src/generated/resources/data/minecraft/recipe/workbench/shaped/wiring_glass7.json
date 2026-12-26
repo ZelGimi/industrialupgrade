@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:wiring/glass6",
+    "B": "industrialupgrade:photoniy",
+    "C": "industrialupgrade:photoniy_ingot"
+  },
+  "pattern": [
+    "A A",
+    "BCB",
+    "A A"
+  ],
+  "result": {
+    "id": "industrialupgrade:wiring/glass7"
+  }
+}

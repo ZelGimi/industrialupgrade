@@ -1,0 +1,20 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:plates/tantalumtungstenhafnium",
+    "B": "#c:plates/niobiumtitanium",
+    "C": "industrialupgrade:basemachine3/auto_digger",
+    "D": "industrialupgrade:crafting_elements/crafting_68_element",
+    "E": "#c:plates/duralumin",
+    "F": "industrialupgrade:basemachine3/alkalineearthquarry"
+  },
+  "pattern": [
+    "ADA",
+    "BCB",
+    "EFE"
+  ],
+  "result": {
+    "id": "industrialupgrade:basemachine3/quantum_miner"
+  }
+}

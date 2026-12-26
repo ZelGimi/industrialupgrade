@@ -1,0 +1,24 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:plates/cobalt",
+    "B": "industrialupgrade:crafting_elements/crafting_274_element",
+    "C": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "industrialupgrade:level_microchip": 1
+      },
+      "items": "industrialupgrade:crafting_elements/crafting_272_element"
+    },
+    "D": "#c:plates/carbon"
+  },
+  "pattern": [
+    "AAA",
+    " B ",
+    "DCD"
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_324_element"
+  }
+}

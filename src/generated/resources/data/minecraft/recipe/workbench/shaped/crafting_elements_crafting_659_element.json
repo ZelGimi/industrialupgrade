@@ -1,0 +1,19 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_21_element",
+    "B": "#c:gears/cobaltchrome",
+    "C": "industrialupgrade:polonium_palladium_composite",
+    "D": "industrialupgrade:itemplates/mithril",
+    "E": "#c:plates/zeliber"
+  },
+  "pattern": [
+    "BEB",
+    "CAC",
+    "DED"
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_659_element"
+  }
+}

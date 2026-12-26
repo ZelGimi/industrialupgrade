@@ -1,0 +1,19 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_21_element",
+    "B": "#c:plates/chromium",
+    "C": "#c:plates/cobalt",
+    "D": "#c:plates/nichrome",
+    "E": "#c:plates/alcled"
+  },
+  "pattern": [
+    "CDC",
+    "BAB",
+    "E E"
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_243_element"
+  }
+}

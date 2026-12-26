@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,type=quantity_monitor": {
+      "model": "industrialupgrade:block/storagesystem/quantity_monitor"
+    },
+    "facing=east,type=quantity_monitor": {
+      "model": "industrialupgrade:block/storagesystem/quantity_monitor",
+      "y": 90
+    },
+    "facing=south,type=quantity_monitor": {
+      "model": "industrialupgrade:block/storagesystem/quantity_monitor",
+      "y": 180
+    },
+    "facing=west,type=quantity_monitor": {
+      "model": "industrialupgrade:block/storagesystem/quantity_monitor",
+      "y": 270
+    },
+    "facing=north,type=quantity_monitor_active": {
+      "model": "industrialupgrade:block/storagesystem/quantity_monitor_active"
+    },
+    "facing=east,type=quantity_monitor_active": {
+      "model": "industrialupgrade:block/storagesystem/quantity_monitor_active",
+      "y": 90
+    },
+    "facing=south,type=quantity_monitor_active": {
+      "model": "industrialupgrade:block/storagesystem/quantity_monitor_active",
+      "y": 180
+    },
+    "facing=west,type=quantity_monitor_active": {
+      "model": "industrialupgrade:block/storagesystem/quantity_monitor_active",
+      "y": 270
+    }
+  }
+}

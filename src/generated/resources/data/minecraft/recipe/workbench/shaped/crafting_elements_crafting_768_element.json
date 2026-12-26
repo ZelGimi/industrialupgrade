@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:plates/hafnium",
+    "B": "#c:plates/alcled",
+    "C": "#c:plates/aluminiumsilicon"
+  },
+  "pattern": [
+    "ABC",
+    "BAB",
+    "CBA"
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_768_element"
+  }
+}

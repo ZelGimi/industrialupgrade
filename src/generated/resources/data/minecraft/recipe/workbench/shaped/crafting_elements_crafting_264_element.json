@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_21_element",
+    "B": "#c:doubleplate/nichrome",
+    "C": "industrialupgrade:crafting_elements/crafting_296_element",
+    "D": "#c:plates/vanadoalumite"
+  },
+  "pattern": [
+    " C ",
+    "BAB",
+    "DDD"
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_264_element"
+  }
+}

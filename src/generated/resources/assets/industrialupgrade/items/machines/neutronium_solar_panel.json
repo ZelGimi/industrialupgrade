@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "industrialupgrade:item/machines/neutronium_solar_panel"
+  }
+}

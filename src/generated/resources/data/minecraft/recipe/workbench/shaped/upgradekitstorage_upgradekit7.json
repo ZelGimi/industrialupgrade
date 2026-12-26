@@ -1,0 +1,25 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:energy/wrench",
+    "B": "industrialupgrade:battery/itembatlamacrystal",
+    "C": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "industrialupgrade:level_microchip": 10
+      },
+      "items": "industrialupgrade:circuit/spectralcircuit"
+    },
+    "D": "industrialupgrade:itemcore/adrcore",
+    "E": "industrialupgrade:quantumitems2"
+  },
+  "pattern": [
+    "EBE",
+    "DAD",
+    "CBC"
+  ],
+  "result": {
+    "id": "industrialupgrade:upgradekitstorage/upgradekit7"
+  }
+}

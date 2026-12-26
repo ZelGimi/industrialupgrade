@@ -1,0 +1,38 @@
+{
+  "type": "industrialupgrade:stamp_vent",
+  "inputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "c:gears/chromium",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "c:storage_blocks/copper",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 4,
+      "id": "minecraft:redstone",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "c:ingots/iron",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:reactors/vent",
+      "toFluidRecipe": false
+    }
+  ]
+}

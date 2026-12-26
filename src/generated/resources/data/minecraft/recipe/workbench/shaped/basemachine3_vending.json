@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:machineblock",
+    "B": "industrialupgrade:crafting_elements/crafting_243_element",
+    "C": "industrialupgrade:crafting_elements/crafting_47_element"
+  },
+  "pattern": [
+    " B ",
+    " A ",
+    " C "
+  ],
+  "result": {
+    "id": "industrialupgrade:basemachine3/vending"
+  }
+}

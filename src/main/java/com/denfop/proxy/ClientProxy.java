@@ -1,374 +1,581 @@
 package com.denfop.proxy;
 
-
 import com.denfop.Constants;
+import com.denfop.datagen.ModItemModelProvider;
+import com.denfop.register.Register;
+import com.denfop.items.armour.IndustrialArmorItem;
+import com.denfop.items.armour.ItemAdvJetpack;
+import com.denfop.items.armour.special.ItemSpecialArmor;
+import net.minecraft.client.resources.model.EquipmentClientInfo;
+import net.minecraft.core.registries.BuiltInRegistries;
+import com.denfop.IUCore;
 import com.denfop.IUItem;
-import com.denfop.api.IFluidModelProvider;
-import com.denfop.api.IModelRegister;
-import com.denfop.api.inv.IAdvInventory;
-import com.denfop.audio.EnumSound;
-import com.denfop.blocks.FluidName;
-import com.denfop.entity.EntityNuclearBombPrimed;
+import com.denfop.api.container.CustomWorldContainer;
+import com.denfop.api.pollution.client.PollutionEnvironmentBlockColors;
+import com.denfop.api.pollution.client.PollutionScreenOverlay;
+import com.denfop.api.space.SpaceNet;
+import com.denfop.api.space.dimension.worldgen.SpaceWorldgenContent;
+import com.denfop.api.space.dimension.worldgen.block.SpaceGeyserBlockEntityRenderer;
+import com.denfop.api.space.dimension.worldgen.block.SpaceGeyserClientBlockExtensions;
+import com.denfop.api.blockentity.MultiBlockEntity;
+import com.denfop.blockentity.base.*;
+import com.denfop.blockentity.bee.BlockEntityApiary;
+import com.denfop.blockentity.creative.BlockEntityCreativeSteamStorage;
+import com.denfop.blockentity.hydroturbine.BlockEntityHydroTurbineController;
+import com.denfop.blockentity.windturbine.BlockEntityWindTurbineController;
+import com.denfop.blockentity.mechanism.*;
+import com.denfop.blockentity.mechanism.blastfurnace.block.BlockEntityBlastFurnaceMain;
+import com.denfop.blocks.TileBlockCreator;
+import com.denfop.blocks.mechanism.BlockBlastFurnaceEntity;
+import com.denfop.render.blastfurnace.BlastFurnaceRenderer;
+import com.denfop.blockentity.mechanism.steam.BlockEntitySteamStorage;
+import com.denfop.blockentity.mechanism.steamboiler.BlockEntitySteamTankBoiler;
+import com.denfop.blockentity.mechanism.steamturbine.tank.BlockEntityBaseSteamTurbineTank;
+import com.denfop.blockentity.mechanism.steamturbine.controller.BlockEntityBaseSteamTurbineController;
+import com.denfop.blockentity.mechanism.water.BlockEntityBaseWaterGenerator;
+import com.denfop.blockentity.mechanism.wind.BlockEntityWindGenerator;
+import com.denfop.blockentity.mechanism.worlcollector.BlockEntityCrystallize;
+import com.denfop.blockentity.panels.entity.BlockEntityMiniPanels;
+import com.denfop.blockentity.panels.entity.BlockEntitySolarPanel;
+import com.denfop.blockentity.transport.tiles.BlockEntityMultiCable;
+import com.denfop.blocks.mechanism.BlockSteamTurbineEntity;
+import com.denfop.blocks.mechanism.BlockApiaryEntity;
+import com.denfop.blocks.mechanism.BlockBaseMachine3Entity;
+import com.denfop.blocks.mechanism.BlockCreativeBlocksEntity;
+import com.denfop.blocks.mechanism.BlockMiniSmelteryEntity;
+import com.denfop.containermenu.ContainerMenuBase;
+import com.denfop.effects.EffectsRegister;
+import com.denfop.effects.SteamAshParticle;
 import com.denfop.events.ElectricItemTooltipHandler;
 import com.denfop.events.TickHandler;
-import com.denfop.gui.GuiColorPicker;
-import com.denfop.items.IItemStackInventory;
-import com.denfop.items.ItemStackInventory;
+import com.denfop.events.client.EventAutoQuests;
+import com.denfop.events.client.GlobalRenderManager;
+import com.denfop.items.energy.ItemNanoSaber;
+import com.denfop.items.energy.ItemQuantumSaber;
+import com.denfop.items.energy.ItemSpectralSaber;
+import com.denfop.items.IProperties;
+import com.denfop.items.storage.ClientItemGridTooltipComponent;
+import com.denfop.items.storage.ItemGridTooltipComponent;
+import com.denfop.items.upgradekit.ItemUpgradeMachinesKit;
+import com.denfop.mixin.access.RenderChunkRegionAccessor;
+import com.denfop.render.ItemPreviewModel;
+import com.denfop.api.crop.CropRegistryData;
+import com.denfop.render.bee.BeeJarItemModel;
+import com.denfop.render.crop.CropStageModel;
+import com.denfop.render.aerospace.AerospaceAssemblyRenderer;
+import com.denfop.render.animation.ElementalAssemblerRenderer;
+import com.denfop.render.rotor.RotorAssemblyRenderer;
+import com.denfop.render.gascombiner.GasCombinerRenderer;
+import com.denfop.render.animation.EnergyMatterRenderer;
+import com.denfop.render.animation.PrimalMachineAnimation;
+import com.denfop.render.TileEntityRenderGasChamber;
 import com.denfop.render.advoilrefiner.TileEntityAdvOilRefinerRender;
 import com.denfop.render.anvil.RenderItemAnvil;
-import com.denfop.render.anvil.RenderItemStrongAnvil;
-import com.denfop.render.base.IUModelLoader;
+import com.denfop.render.apiary.TileEntityRenderApiary;
+import com.denfop.render.autocollector.TileEntityRenderAutoLatexCollector;
+import com.denfop.render.base.DynamicFluidContainerModel;
+import com.denfop.render.base.NuclearBombRenderer;
 import com.denfop.render.base.RenderCoreProcess;
+import com.denfop.render.base.SmallBeeRenderer;
 import com.denfop.render.compressor.TileEntityRenderCompressor;
-import com.denfop.render.crop.CropRender;
-import com.denfop.render.crop.TileEntityDoubleCropRender;
 import com.denfop.render.dryer.TileEntityRenderDryer;
-import com.denfop.render.entity.RenderNuclearBombPrimed;
-import com.denfop.render.fluidcell.FluidCellModel;
 import com.denfop.render.fluidheater.TileEntityRenderFluidHeater;
-import com.denfop.render.fluidintegrator.TileEntityRenderFluidIntegrator;
-import com.denfop.render.gaschamber.TileEntityRenderGasChamber;
-import com.denfop.render.impoilrefiner.TileEntityImpOilRefinerRender;
+import com.denfop.render.fluidintegrator.PrimalFluidIntegratorRenderer;
+import com.denfop.render.imp_refiner.TileEntityImpOilRefinerRender;
 import com.denfop.render.macerator.TileEntityRenderMacerator;
-import com.denfop.render.multiblock.TileEntityMultiBlockRender;
-import com.denfop.render.oilquarry.TileEntityQuarryOilRender;
+import com.denfop.render.mini_smeltery.RenderMiniSmeltery;
+import com.denfop.render.oilquarry.QuarryOilRenderer;
+import com.denfop.render.oilquarry.MachineryRenderer;
 import com.denfop.render.oilrefiner.TileEntityOilRefinerRender;
 import com.denfop.render.panel.TileEntityMiniPanelRender;
 import com.denfop.render.panel.TileEntitySolarPanelRender;
 import com.denfop.render.primal_laser_polisher.PrimalLaserPolisherRender;
 import com.denfop.render.primal_silicon_crystal_handler.PrimalSiliconCrystalHandlerRender;
 import com.denfop.render.pump.TileEntityRenderPump;
+import com.denfop.render.rocketpad.RocketPadRender;
 import com.denfop.render.rolling.RenderItemRolling;
-import com.denfop.render.sintezator.TileEntitySintezatorRender;
+import com.denfop.render.sintezator.TileEntitySintezatorRenderer;
 import com.denfop.render.squeezer.TileEntityRenderSqueezer;
+import com.denfop.render.steam.SteamTankBoilerRenderer;
+import com.denfop.render.steam.SteamTurbineRotorRenderer;
+import com.denfop.render.steam.TileEntityRenderCreativeSteamStorage;
 import com.denfop.render.steam.TileEntityRenderSteamStorage;
-import com.denfop.render.steam.TileEntityRenderSteamTankBoiler;
 import com.denfop.render.steam_turbine_tank.TileEntityRenderSteamTurbineTank;
 import com.denfop.render.streak.EventSpectralSuitEffect;
+import com.denfop.render.stronganvil.RenderItemStrongAnvil;
 import com.denfop.render.tank.TileEntityTankRender;
-import com.denfop.render.transport.ModelCable;
-import com.denfop.render.transport.TileEntityCableRender;
+import com.denfop.render.transport.TileEntityCableRenderer;
 import com.denfop.render.water.WaterGeneratorRenderer;
-import com.denfop.render.windgenerator.WindGeneratorRenderer;
-import com.denfop.tiles.base.EnumMultiMachine;
-import com.denfop.tiles.base.TileDoubleMolecular;
-import com.denfop.tiles.base.TileEntityAnvil;
-import com.denfop.tiles.base.TileEntityLiquedTank;
-import com.denfop.tiles.base.TileEntityStrongAnvil;
-import com.denfop.tiles.base.TileMolecularTransformer;
-import com.denfop.tiles.base.TileQuantumMolecular;
-import com.denfop.tiles.base.TileQuarryVein;
-import com.denfop.tiles.base.TileSintezator;
-import com.denfop.tiles.crop.TileEntityCrop;
-import com.denfop.tiles.mechanism.TileAdvOilRefiner;
-import com.denfop.tiles.mechanism.TileEntityCompressor;
-import com.denfop.tiles.mechanism.TileEntityDryer;
-import com.denfop.tiles.mechanism.TileEntityMacerator;
-import com.denfop.tiles.mechanism.TileEntityPrimalFluidHeater;
-import com.denfop.tiles.mechanism.TileEntityPrimalFluidIntegrator;
-import com.denfop.tiles.mechanism.TileEntityPrimalGasChamber;
-import com.denfop.tiles.mechanism.TileEntityPrimalLaserPolisher;
-import com.denfop.tiles.mechanism.TileEntityPrimalPump;
-import com.denfop.tiles.mechanism.TileEntityPrimalSiliconCrystalHandler;
-import com.denfop.tiles.mechanism.TileEntityRollingMachine;
-import com.denfop.tiles.mechanism.TileEntitySqueezer;
-import com.denfop.tiles.mechanism.TileImpOilRefiner;
-import com.denfop.tiles.mechanism.TileOilRefiner;
-import com.denfop.tiles.mechanism.multiblocks.base.TileMultiBlockBase;
-import com.denfop.tiles.mechanism.steam.TileSteamStorage;
-import com.denfop.tiles.mechanism.steamboiler.TileEntitySteamTankBoiler;
-import com.denfop.tiles.mechanism.steamturbine.tank.TileEntityBaseSteamTurbineTank;
-import com.denfop.tiles.mechanism.water.TileBaseWaterGenerator;
-import com.denfop.tiles.mechanism.wind.TileWindGenerator;
-import com.denfop.tiles.mechanism.worlcollector.TileCrystallize;
-import com.denfop.tiles.panels.entity.TileEntityMiniPanels;
-import com.denfop.tiles.panels.entity.TileSolarPanel;
-import com.denfop.tiles.transport.tiles.TileEntityMultiCable;
-import com.denfop.tiles.transport.types.AmpereType;
-import com.denfop.tiles.transport.types.BioType;
-import com.denfop.tiles.transport.types.CableType;
-import com.denfop.tiles.transport.types.CoolType;
-import com.denfop.tiles.transport.types.ExpType;
-import com.denfop.tiles.transport.types.HeatColdType;
-import com.denfop.tiles.transport.types.HeatType;
-import com.denfop.tiles.transport.types.ICableItem;
-import com.denfop.tiles.transport.types.ItemType;
-import com.denfop.tiles.transport.types.NightType;
-import com.denfop.tiles.transport.types.QEType;
-import com.denfop.tiles.transport.types.RadTypes;
-import com.denfop.tiles.transport.types.SEType;
-import com.denfop.tiles.transport.types.SteamType;
-import com.denfop.tiles.transport.types.UniversalType;
+import com.denfop.render.windgenerator.KineticGeneratorRenderer;
+import com.denfop.render.windgenerator.MultiblockTurbineRenderer;
+import com.denfop.screen.ScreenIndustrialUpgrade;
+import com.denfop.utils.ListInformationUtils;
 import com.denfop.utils.ModUtils;
-import net.minecraft.block.Block;
+import com.denfop.utils.KeyboardClient;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiScreen;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.item.ItemStack;
-import net.minecraft.tileentity.TileEntity;
-import net.minecraft.util.EnumHand;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.text.TextComponentString;
-import net.minecraft.util.text.TextComponentTranslation;
-import net.minecraft.world.World;
-import net.minecraftforge.client.model.ModelLoaderRegistry;
-import net.minecraftforge.client.model.obj.OBJLoader;
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.fluids.Fluid;
-import net.minecraftforge.fml.client.registry.ClientRegistry;
-import net.minecraftforge.fml.client.registry.RenderingRegistry;
-import net.minecraftforge.fml.common.event.FMLInitializationEvent;
-import net.minecraftforge.fml.common.event.FMLPostInitializationEvent;
-import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
-import org.jetbrains.annotations.Nullable;
+import net.neoforged.neoforge.client.event.RecipesReceivedEvent;
+import net.minecraft.client.gui.screens.MenuScreens;
+import net.minecraft.client.renderer.chunk.RenderSectionRegion;
+import net.minecraft.client.color.block.BlockTintSource;
+import net.minecraft.client.renderer.block.BlockAndTintGetter;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.block.state.BlockState;
+import com.denfop.client.IndustrialItemProperty;
+import com.denfop.render.base.ItemOverrideModel;
+import net.minecraft.core.Holder;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.Identifier;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.tags.BiomeTags;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
+import net.neoforged.neoforge.client.event.*;
+import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
+import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.data.event.GatherDataEvent;
+import net.neoforged.neoforge.common.Tags;
+import net.neoforged.neoforge.server.ServerLifecycleHooks;
 
-import java.util.LinkedList;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+
+import static com.denfop.register.Register.containerBase;
+import static com.denfop.register.Register.inventory_container;
 
 public class ClientProxy extends CommonProxy {
 
-    public static final List<IModelRegister> modelList = new LinkedList<>();
+    List<IProperties> propertiesList = new ArrayList<>();
 
-    public static final List<ICableItem> cableItemTextureAspire = new LinkedList<>();
-    public static CropRender cropRender;
-    private final Minecraft mc = Minecraft.getMinecraft();
-    public GuiScreen gui;
-    public ItemStackInventory invent;
+    public ClientProxy() {
+        IEventBus modEventBus = IUCore.context;
+        modEventBus.addListener(this::registerBlockColor);
+        modEventBus.addListener(this::registerParticleFactories);
+        modEventBus.addListener(this::registerRenderers);
+        modEventBus.addListener(this::onClientSetup);
+        modEventBus.addListener(this::registerKeys);
+        modEventBus.addListener(GatherDataEvent.Client.class, event -> event.createProvider(ModItemModelProvider::new));
+        modEventBus.addListener(this::registerMenu);
 
-    public void preInit(FMLPreInitializationEvent event) {
-        super.preInit(event);
-        for (IModelRegister register : modelList) {
-            register.registerModels();
+        modEventBus.addListener(this::registerItemModels);
+        modEventBus.addListener(this::registerModelLoaders);
+        modEventBus.addListener(CropStageModel::registerTemplates);
+        modEventBus.addListener(CropStageModel::install);
+        modEventBus.addListener(GasCombinerRenderer::registerModels);
+        modEventBus.addListener(GasCombinerRenderer::installModels);
+        modEventBus.addListener(GasCombinerRenderer::registerRenderers);
+        modEventBus.addListener(ElementalAssemblerRenderer::registerModels);
+        modEventBus.addListener(ElementalAssemblerRenderer::installModels);
+        modEventBus.addListener(ElementalAssemblerRenderer::registerRenderers);
+        modEventBus.addListener(com.denfop.render.animation.IndustrialVisualRegistration::register);
+        modEventBus.addListener(com.denfop.render.animation.EnvironmentalVisualRegistration::register);
+        modEventBus.addListener(RotorAssemblyRenderer::registerModels);
+        modEventBus.addListener(RotorAssemblyRenderer::installModels);
+        modEventBus.addListener(RotorAssemblyRenderer::registerRenderers);
+        modEventBus.addListener(AerospaceAssemblyRenderer::registerModels);
+        modEventBus.addListener(AerospaceAssemblyRenderer::installModels);
+        modEventBus.addListener(AerospaceAssemblyRenderer::registerRenderers);
+        modEventBus.addListener(EnergyMatterRenderer::registerModels);
+        modEventBus.addListener(EnergyMatterRenderer::installModels);
+        modEventBus.addListener(EnergyMatterRenderer::registerRenderers);
+        modEventBus.addListener(PrimalMachineAnimation::registerModels);
+        modEventBus.addListener(PrimalMachineAnimation::installModels);
+        modEventBus.addListener(PrimalMachineAnimation::registerRenderers);
+        modEventBus.addListener(MachineryRenderer::registerModels);
+        modEventBus.addListener(MachineryRenderer::installModels);
+        modEventBus.addListener(MachineryRenderer::registerRenderers);
+        modEventBus.addListener(this::registerItemProperties);
+        modEventBus.addListener(this::onRegisterGuiOverlays);
+        modEventBus.addListener(this::onRegisterBlockColors);
+        modEventBus.addListener(this::registerClientExtensions);
+        modEventBus.addListener(this::registerTooltipFactories);
+        NeoForge.EVENT_BUS.register(this);
+        NeoForge.EVENT_BUS.register(new EventAutoQuests());
+
+        new GlobalRenderManager();
+    }
+
+    public void registerTooltipFactories(RegisterClientTooltipComponentFactoriesEvent event) {
+        event.register(ItemGridTooltipComponent.class, ClientItemGridTooltipComponent::new);
+    }
+
+    public void registerClientExtensions(RegisterClientExtensionsEvent event) {
+        Item[] armorItems = BuiltInRegistries.ITEM.stream()
+                .filter(IndustrialArmorItem.class::isInstance)
+                .toArray(Item[]::new);
+        event.registerItem(new IClientItemExtensions() {
+            @Override
+            public Identifier getArmorTexture(
+                    ItemStack stack, EquipmentClientInfo.LayerType type, EquipmentClientInfo.Layer layer, Identifier fallback
+            ) {
+                return ((IndustrialArmorItem) stack.getItem()).getArmorTexture(stack);
+            }
+        }, armorItems);
+        event.registerBlock(new SpaceGeyserClientBlockExtensions(), SpaceWorldgenContent.SPACE_GEYSER.get());
+
+    }
+
+    public void onRegisterGuiOverlays(RegisterGuiLayersEvent event) {
+        event.registerBelowAll(Identifier.fromNamespaceAndPath(Constants.MOD_ID, "pollution_visual_overlay"), PollutionScreenOverlay.INSTANCE);
+    }
+
+
+    public void onRegisterBlockColors(RegisterColorHandlersEvent.BlockTintSources event) {
+        PollutionEnvironmentBlockColors.register(event);
+    }
+
+    private Map<String, CropRegistryData.StageVisual> lastCropStages = Map.of();
+
+    @Override
+    public void refreshCropModels() {
+        var stages = CropRegistryData.stageVisuals();
+        if (lastCropStages != stages) {
+            lastCropStages = stages;
+            var client = Minecraft.getInstance();
+            if (client.level != null) {
+                client.levelRenderer.allChanged();
+            }
         }
-        new TickHandler();
+    }
 
-        OBJLoader.INSTANCE.addDomain(Constants.MOD_ID);
-        FluidName[] var8 = FluidName.values;
-        final int var2 = var8.length;
+    public void registerModelLoaders(ModelEvent.RegisterLoaders event) {
+        event.register(DynamicFluidContainerModel.ID, DynamicFluidContainerModel::readDisplayBase);
+    }
 
-        int var3;
-        for (var3 = 0; var3 < var2; ++var3) {
-            FluidName name = var8[var3];
-            if (name.hasInstance()) {
-                Fluid provider = name.getInstance();
-                if (provider instanceof IFluidModelProvider) {
-                    ((IFluidModelProvider) provider).registerModels(name);
+    public void registerItemModels(RegisterItemModelsEvent event) {
+        event.register(ItemPreviewModel.ID, ItemPreviewModel.Unbaked.CODEC);
+        event.register(BeeJarItemModel.ID, BeeJarItemModel.Unbaked.CODEC);
+        event.register(DynamicFluidContainerModel.ID, DynamicFluidContainerModel.WithDisplay.CODEC);
+        event.register(ItemOverrideModel.ID, ItemOverrideModel.CODEC);
+    }
+
+    public void registerItemProperties(RegisterRangeSelectItemModelPropertyEvent event) {
+        event.register(IndustrialItemProperty.ID, IndustrialItemProperty.CODEC);
+    }
+
+    public void setLevelIfNull(BlockEntityBase blockEntityBase) {
+        if (blockEntityBase.getLevel() == null)
+            blockEntityBase.setLevel(Minecraft.getInstance().level);
+    }
+
+    public void registerParticleFactories(RegisterParticleProvidersEvent event) {
+        event.registerSpriteSet(EffectsRegister.STEAM_ASH.get(), SteamAshParticle.Factory::new);
+
+    }
+
+    public void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
+        com.denfop.render.storage.StorageDisplayRenderer.register(event);
+        event.registerBlockEntityRenderer((BlockEntityType<? extends BlockEntityMiniSmeltery>)
+                IUItem.mini_smeltery.getBlock(BlockMiniSmelteryEntity.mini_smeltery).getValue().getBlockType(), RenderMiniSmeltery::new);
+        event.registerBlockEntityRenderer((BlockEntityType<? extends BlockEntityRocketLaunchPad>)
+                IUItem.basemachine2.getBlock(BlockBaseMachine3Entity.rocket_launch_pad).getValue().getBlockType(), RocketPadRender::new);
+        event.registerEntityRenderer(IUItem.entity_nuclear_bomb.get(), NuclearBombRenderer::new);
+        event.registerEntityRenderer(IUItem.entity_bee.get(), SmallBeeRenderer::new);
+        event.registerBlockEntityRenderer(
+                SpaceWorldgenContent.SPACE_GEYSER_BE.get(),
+                SpaceGeyserBlockEntityRenderer::new
+        );
+
+        event.registerBlockEntityRenderer((BlockEntityType<? extends BlockEntityAnvil>) IUItem.anvil.getBlock(0).getValue().getBlockType(), RenderItemAnvil::new);
+        event.registerBlockEntityRenderer((BlockEntityType<? extends BlockEntityPrimalFluidHeater>) IUItem.primalFluidHeater.getBlock(0).getValue().getBlockType(), TileEntityRenderFluidHeater::new);
+        event.registerBlockEntityRenderer((BlockEntityType<? extends BlockEntityPrimalGasChamber>) IUItem.gasChamber.getBlock(0).getValue().getBlockType(), TileEntityRenderGasChamber::new);
+        event.registerBlockEntityRenderer((BlockEntityType<? extends BlockEntitySqueezer>) IUItem.squeezer.getBlock(0).getValue().getBlockType(), TileEntityRenderSqueezer::new);
+        event.registerBlockEntityRenderer((BlockEntityType<? extends BlockEntityPrimalLaserPolisher>) IUItem.primalPolisher.getBlock(0).getValue().getBlockType(), PrimalLaserPolisherRender::new);
+        event.registerBlockEntityRenderer((BlockEntityType<? extends BlockEntityLiquedTank>) IUItem.tank.getBlock(0).getValue().getBlockType(), TileEntityTankRender::new);
+        event.registerBlockEntityRenderer((BlockEntityType<? extends BlockEntityLiquedTank>) IUItem.tank.getBlock(1).getValue().getBlockType(), TileEntityTankRender::new);
+        event.registerBlockEntityRenderer((BlockEntityType<? extends BlockEntityLiquedTank>) IUItem.tank.getBlock(2).getValue().getBlockType(), TileEntityTankRender::new);
+        event.registerBlockEntityRenderer((BlockEntityType<? extends BlockEntityLiquedTank>) IUItem.tank.getBlock(3).getValue().getBlockType(), TileEntityTankRender::new);
+        event.registerBlockEntityRenderer((BlockEntityType<? extends BlockEntityLiquedTank>) IUItem.basemachine2.getBlock(BlockBaseMachine3Entity.oak_tank).getValue().getBlockType(), TileEntityTankRender::new);
+        event.registerBlockEntityRenderer((BlockEntityType<? extends BlockEntityLiquedTank>) IUItem.basemachine2.getBlock(BlockBaseMachine3Entity.steel_tank).getValue().getBlockType(), TileEntityTankRender::new);
+        event.registerBlockEntityRenderer((BlockEntityType<? extends BlockEntityDryer>) IUItem.dryer.getBlock().getValue().getBlockType(), TileEntityRenderDryer::new);
+        event.registerBlockEntityRenderer((BlockEntityType<? extends BlockEntityPrimalSiliconCrystalHandler>) IUItem.primalSiliconCrystal.getBlock().getValue().getBlockType(), PrimalSiliconCrystalHandlerRender::new);
+        event.registerBlockEntityRenderer((BlockEntityType<? extends BlockEntityMolecularTransformer>) IUItem.blockmolecular.getBlock().getValue().getBlockType(), RenderCoreProcess::new);
+        event.registerBlockEntityRenderer((BlockEntityType<? extends BlockEntityCompressor>) IUItem.blockCompressor.getBlock().getValue().getBlockType(), TileEntityRenderCompressor::new);
+        event.registerBlockEntityRenderer((BlockEntityType<? extends BlockEntityQuarryVein>) IUItem.oilquarry.getBlock().getValue().getBlockType(), QuarryOilRenderer::new);
+        event.registerBlockEntityRenderer((BlockEntityType<? extends BlockEntityDoubleMolecular>) IUItem.blockdoublemolecular.getBlock().getValue().getBlockType(), RenderCoreProcess::new);
+
+        event.registerBlockEntityRenderer(
+                (BlockEntityType<? extends BlockEntityBlastFurnaceMain>) IUItem.blastfurnace
+                        .getBlock(BlockBlastFurnaceEntity.blast_furnace_main).getValue().getBlockType(),
+                BlastFurnaceRenderer::new);
+
+        for (MultiBlockEntity definition : TileBlockCreator.instance.getAllTiles()) {
+            if (BlockEntityMultiCable.class.isAssignableFrom(definition.getTeClass())) {
+                event.registerBlockEntityRenderer(
+                        (BlockEntityType<? extends BlockEntityMultiCable>) definition.getBlockType(),
+                        TileEntityCableRenderer::new);
+            } else if (BlockEntitySolarPanel.class.isAssignableFrom(definition.getTeClass())) {
+                event.registerBlockEntityRenderer(
+                        (BlockEntityType<? extends BlockEntitySolarPanel>) definition.getBlockType(),
+                        TileEntitySolarPanelRender::new);
+            }
+        }
+
+        event.registerBlockEntityRenderer((BlockEntityType<? extends BlockEntityPrimalFluidIntegrator>) IUItem.fluidIntegrator.getBlock().getValue().getBlockType(), PrimalFluidIntegratorRenderer::new);
+        event.registerBlockEntityRenderer((BlockEntityType<? extends BlockEntityOilRefiner>) IUItem.oilrefiner.getBlock().getValue().getBlockType(), TileEntityOilRefinerRender::new);
+        event.registerBlockEntityRenderer((BlockEntityType<? extends BlockEntityAdvOilRefiner>) IUItem.oiladvrefiner.getBlock().getValue().getBlockType(), TileEntityAdvOilRefinerRender::new);
+        event.registerBlockEntityRenderer((BlockEntityType<? extends BlockEntityImpOilRefiner>) IUItem.basemachine2.getBlock(BlockBaseMachine3Entity.imp_refiner).getValue().getBlockType(), TileEntityImpOilRefinerRender::new);
+        event.registerBlockEntityRenderer((BlockEntityType<? extends BlockEntityRollingMachine>) IUItem.basemachine2.getBlock(BlockBaseMachine3Entity.rolling_machine).getValue().getBlockType(), RenderItemRolling::new);
+        event.registerBlockEntityRenderer((BlockEntityType<? extends BlockEntityMacerator>) IUItem.blockMacerator.getBlock().getValue().getBlockType(), TileEntityRenderMacerator::new);
+        event.registerBlockEntityRenderer((BlockEntityType<? extends BlockEntityPrimalPump>) IUItem.primal_pump.getBlock().getValue().getBlockType(), TileEntityRenderPump::new);
+        event.registerBlockEntityRenderer((BlockEntityType<? extends BlockEntityStrongAnvil>) IUItem.strong_anvil.getBlock(0).getValue().getBlockType(), RenderItemStrongAnvil::new);
+        event.registerBlockEntityRenderer((BlockEntityType<? extends BlockEntitySintezator>) IUItem.blocksintezator.getBlock(0).getValue().getBlockType(), TileEntitySintezatorRenderer::new);
+        event.registerBlockEntityRenderer((BlockEntityType<? extends BlockEntitySteamTankBoiler>) IUItem.steam_boiler.getBlock(2).getValue().getBlockType(), SteamTankBoilerRenderer::new);
+        event.registerBlockEntityRenderer((BlockEntityType<? extends BlockEntityMiniPanels>) IUItem.basemachine2.getBlock(BlockBaseMachine3Entity.minipanel).getValue().getBlockType(), TileEntityMiniPanelRender::new);
+
+
+        for (BlockSteamTurbineEntity controller : new BlockSteamTurbineEntity[]{
+                BlockSteamTurbineEntity.steam_turbine_controller, BlockSteamTurbineEntity.steam_turbine_adv_controller,
+                BlockSteamTurbineEntity.steam_turbine_imp_controller, BlockSteamTurbineEntity.steam_turbine_per_controller}) {
+            event.registerBlockEntityRenderer((BlockEntityType<? extends BlockEntityBaseSteamTurbineController>)
+                    IUItem.steam_turbine.getBlock(controller).getValue().getBlockType(), SteamTurbineRotorRenderer::new);
+        }
+        event.registerBlockEntityRenderer((BlockEntityType<? extends BlockEntityBaseSteamTurbineTank>) IUItem.steam_turbine.getBlock(13).getValue().getBlockType(), TileEntityRenderSteamTurbineTank::new);
+        event.registerBlockEntityRenderer((BlockEntityType<? extends BlockEntityBaseSteamTurbineTank>) IUItem.steam_turbine.getBlock(14).getValue().getBlockType(), TileEntityRenderSteamTurbineTank::new);
+        event.registerBlockEntityRenderer((BlockEntityType<? extends BlockEntityBaseSteamTurbineTank>) IUItem.steam_turbine.getBlock(15).getValue().getBlockType(), TileEntityRenderSteamTurbineTank::new);
+        event.registerBlockEntityRenderer((BlockEntityType<? extends BlockEntityBaseSteamTurbineTank>) IUItem.steam_turbine.getBlock(16).getValue().getBlockType(), TileEntityRenderSteamTurbineTank::new);
+        event.registerBlockEntityRenderer((BlockEntityType<? extends BlockEntitySteamStorage>) IUItem.basemachine2.getBlock(BlockBaseMachine3Entity.steam_storage).getValue().getBlockType(), TileEntityRenderSteamStorage::new);
+        event.registerBlockEntityRenderer((BlockEntityType<? extends BlockEntityCrystallize>) IUItem.basemachine2.getBlock(BlockBaseMachine3Entity.crystallize).getValue().getBlockType(), RenderCoreProcess::new);
+        event.registerBlockEntityRenderer((BlockEntityType<? extends BlockEntityQuantumMolecular>) IUItem.basemachine2.getBlock(BlockBaseMachine3Entity.quantum_transformer).getValue().getBlockType(), RenderCoreProcess::new);
+
+        event.registerBlockEntityRenderer((BlockEntityType<? extends BlockEntityWindTurbineController>)
+                IUItem.windTurbine.getBlock(0).getValue().getBlockType(), MultiblockTurbineRenderer::wind);
+        event.registerBlockEntityRenderer((BlockEntityType<? extends BlockEntityHydroTurbineController>)
+                IUItem.hydroTurbine.getBlock(0).getValue().getBlockType(), MultiblockTurbineRenderer::hydro);
+
+        event.registerBlockEntityRenderer((BlockEntityType<? extends BlockEntityWindGenerator>) IUItem.basemachine2.getBlock(BlockBaseMachine3Entity.simple_wind_generator).getValue().getBlockType(), KineticGeneratorRenderer::new);
+        event.registerBlockEntityRenderer((BlockEntityType<? extends BlockEntityWindGenerator>) IUItem.basemachine2.getBlock(BlockBaseMachine3Entity.adv_wind_generator).getValue().getBlockType(), KineticGeneratorRenderer::new);
+        event.registerBlockEntityRenderer((BlockEntityType<? extends BlockEntityWindGenerator>) IUItem.basemachine2.getBlock(BlockBaseMachine3Entity.imp_wind_generator).getValue().getBlockType(), KineticGeneratorRenderer::new);
+        event.registerBlockEntityRenderer((BlockEntityType<? extends BlockEntityWindGenerator>) IUItem.basemachine2.getBlock(BlockBaseMachine3Entity.per_wind_generator).getValue().getBlockType(), KineticGeneratorRenderer::new);
+
+        event.registerBlockEntityRenderer((BlockEntityType<? extends BlockEntityBaseWaterGenerator>) IUItem.basemachine2.getBlock(BlockBaseMachine3Entity.simple_water_generator).getValue().getBlockType(), WaterGeneratorRenderer::new);
+        event.registerBlockEntityRenderer((BlockEntityType<? extends BlockEntityBaseWaterGenerator>) IUItem.basemachine2.getBlock(BlockBaseMachine3Entity.adv_water_generator).getValue().getBlockType(), WaterGeneratorRenderer::new);
+        event.registerBlockEntityRenderer((BlockEntityType<? extends BlockEntityBaseWaterGenerator>) IUItem.basemachine2.getBlock(BlockBaseMachine3Entity.imp_water_generator).getValue().getBlockType(), WaterGeneratorRenderer::new);
+        event.registerBlockEntityRenderer((BlockEntityType<? extends BlockEntityBaseWaterGenerator>) IUItem.basemachine2.getBlock(BlockBaseMachine3Entity.per_water_generator).getValue().getBlockType(), WaterGeneratorRenderer::new);
+
+        event.registerBlockEntityRenderer((BlockEntityType<? extends BlockEntityCreativeSteamStorage>) IUItem.creativeBlock.getBlock(BlockCreativeBlocksEntity.creative_steam_storage).getValue().getBlockType(), TileEntityRenderCreativeSteamStorage::new);
+        event.registerBlockEntityRenderer((BlockEntityType<? extends BlockEntityLiquedTank>) IUItem.creativeBlock.getBlock(BlockCreativeBlocksEntity.creative_tank_storage).getValue().getBlockType(), TileEntityTankRender::new);
+        event.registerBlockEntityRenderer((BlockEntityType<? extends BlockEntityAutoLatexCollector>) IUItem.basemachine2.getBlock(BlockBaseMachine3Entity.auto_latex_collector).getValue().getBlockType(), TileEntityRenderAutoLatexCollector::new);
+        event.registerBlockEntityRenderer((BlockEntityType<? extends BlockEntityApiary>) IUItem.apiary.getBlock(BlockApiaryEntity.apiary).getValue().getBlockType(), TileEntityRenderApiary::new);
+    }
+
+    @SubscribeEvent
+    public void onServerTick(ClientTickEvent.Pre event) {
+
+        ++ItemUpgradeMachinesKit.tick;
+        if (ItemUpgradeMachinesKit.tick % 40 == 0) {
+            for (int i = 0; i < ItemUpgradeMachinesKit.inform.length; i++) {
+                final List<ItemStack> list1 = IUItem.map_upgrades.get(i);
+                if (list1 != null)
+                    ItemUpgradeMachinesKit.inform[i] = ++ItemUpgradeMachinesKit.inform[i] % list1.size();
+            }
+        }
+        ++ListInformationUtils.tick;
+        if (ListInformationUtils.tick % 40 == 0) {
+            if (ListInformationUtils.mechanism_info.size() > 0)
+                ListInformationUtils.index = (ListInformationUtils.index + 1) % ListInformationUtils.mechanism_info.size();
+            if (ListInformationUtils.mechanism_info1.size() > 0)
+                ListInformationUtils.index1 = (ListInformationUtils.index1 + 1) % ListInformationUtils.mechanism_info1
+                        .values()
+                        .size();
+            if (ListInformationUtils.mechanism_info2.size() > 0)
+                ListInformationUtils.index2 = (ListInformationUtils.index2 + 1) % ListInformationUtils.mechanism_info2.size();
+
+        }
+
+
+    }
+
+    @SubscribeEvent
+    public void onServerTickPost(ClientTickEvent.Post event) {
+        MachineryRenderer.tickClient();
+        com.denfop.sound.MachineLoopSound.tickClient();
+        Minecraft minecraft = Minecraft.getInstance();
+        if (!minecraft.isPaused() && minecraft.player != null && minecraft.level != null) {
+            if (minecraft.level.getGameTime() % 20 == 0) {
+                playHeldSaberSounds(minecraft.player);
+            }
+            for (ItemStack stack : ModUtils.getArmorItems(minecraft.player)) {
+                if (stack.getItem() instanceof ItemSpecialArmor armor) {
+                    armor.onArmorTick(stack, minecraft.level, minecraft.player);
+                } else if (stack.getItem() instanceof ItemAdvJetpack jetpack) {
+                    jetpack.onArmorTick(stack, minecraft.level, minecraft.player);
                 }
             }
         }
-        ClientRegistry.bindTileEntitySpecialRenderer(
-                TileCrystallize.class,
-                new RenderCoreProcess<>()
-        );
-        ClientRegistry.bindTileEntitySpecialRenderer(
-                TileMolecularTransformer.class,
-                new RenderCoreProcess<>()
-        );
-        ClientRegistry.bindTileEntitySpecialRenderer(
-                TileMultiBlockBase.class,
-                new TileEntityMultiBlockRender<>()
-        );
-        ClientRegistry.bindTileEntitySpecialRenderer(
-                TileDoubleMolecular.class,
-                new RenderCoreProcess<>()
-        );
-        ClientRegistry.bindTileEntitySpecialRenderer(
-                TileQuantumMolecular.class,
-                new RenderCoreProcess<>()
-        );
-        ClientRegistry.bindTileEntitySpecialRenderer(TileEntityMiniPanels.class, new TileEntityMiniPanelRender<>());
-        ClientRegistry.bindTileEntitySpecialRenderer(TileEntityAnvil.class, new RenderItemAnvil());
-        ClientRegistry.bindTileEntitySpecialRenderer(TileEntityStrongAnvil.class, new RenderItemStrongAnvil());
-        ClientRegistry.bindTileEntitySpecialRenderer(TileSintezator.class, new TileEntitySintezatorRender());
-        ClientRegistry.bindTileEntitySpecialRenderer(TileOilRefiner.class, new TileEntityOilRefinerRender());
-        ClientRegistry.bindTileEntitySpecialRenderer(TileAdvOilRefiner.class, new TileEntityAdvOilRefinerRender());
-        ClientRegistry.bindTileEntitySpecialRenderer(TileImpOilRefiner.class, new TileEntityImpOilRefinerRender());
-        ClientRegistry.bindTileEntitySpecialRenderer(TileEntityLiquedTank.class, new TileEntityTankRender());
-        ClientRegistry.bindTileEntitySpecialRenderer(TileWindGenerator.class, new WindGeneratorRenderer());
-        ClientRegistry.bindTileEntitySpecialRenderer(TileBaseWaterGenerator.class, new WaterGeneratorRenderer());
-        ClientRegistry.bindTileEntitySpecialRenderer(TileSolarPanel.class, new TileEntitySolarPanelRender<>());
-        ClientRegistry.bindTileEntitySpecialRenderer(TileEntityMultiCable.class, new TileEntityCableRender<>());
-        ClientRegistry.bindTileEntitySpecialRenderer(TileEntityRollingMachine.class, new RenderItemRolling());
-        ClientRegistry.bindTileEntitySpecialRenderer(TileQuarryVein.class, new TileEntityQuarryOilRender());
-        ClientRegistry.bindTileEntitySpecialRenderer(TileEntitySqueezer.class, new TileEntityRenderSqueezer());
-        ClientRegistry.bindTileEntitySpecialRenderer(TileEntityDryer.class, new TileEntityRenderDryer());
-        ClientRegistry.bindTileEntitySpecialRenderer(TileEntityMacerator.class, new TileEntityRenderMacerator());
-        ClientRegistry.bindTileEntitySpecialRenderer(TileEntityCompressor.class, new TileEntityRenderCompressor());
-        ClientRegistry.bindTileEntitySpecialRenderer(TileEntityPrimalFluidHeater.class, new TileEntityRenderFluidHeater());
-        ClientRegistry.bindTileEntitySpecialRenderer(TileEntityPrimalGasChamber.class, new TileEntityRenderGasChamber());
-        ClientRegistry.bindTileEntitySpecialRenderer(TileSteamStorage.class, new TileEntityRenderSteamStorage());
-        ClientRegistry.bindTileEntitySpecialRenderer(TileEntitySteamTankBoiler.class, new TileEntityRenderSteamTankBoiler());
-        ClientRegistry.bindTileEntitySpecialRenderer(
-                TileEntityBaseSteamTurbineTank.class,
-                new TileEntityRenderSteamTurbineTank()
-        );
-        ClientRegistry.bindTileEntitySpecialRenderer(TileEntityCrop.class, new TileEntityDoubleCropRender());
-
-
-        ClientRegistry.bindTileEntitySpecialRenderer(
-                TileEntityPrimalFluidIntegrator.class,
-                new TileEntityRenderFluidIntegrator()
-        );
-        ClientRegistry.bindTileEntitySpecialRenderer(
-                TileEntityPrimalSiliconCrystalHandler.class,
-                new PrimalSiliconCrystalHandlerRender()
-        );
-        ClientRegistry.bindTileEntitySpecialRenderer(TileEntityPrimalLaserPolisher.class, new PrimalLaserPolisherRender());
-        ClientRegistry.bindTileEntitySpecialRenderer(TileEntityPrimalPump.class, new TileEntityRenderPump());
-
-
-        EnumMultiMachine.write();
-        RenderingRegistry.registerEntityRenderingHandler(
-                EntityNuclearBombPrimed.class,
-                RenderNuclearBombPrimed::new
-        );
-        IUModelLoader loader = new IUModelLoader();
-        loader.register("models/block/wiring/cable_iu", new ModelCable(CableType.values()));
-        loader.register("models/block/wiring/cool/cool_pipes", new ModelCable(CoolType.values()));
-        loader.register("models/block/wiring/universal_cable", new ModelCable(UniversalType.values()));
-        loader.register("models/block/wiring/scable/scable_scable", new ModelCable(SEType.values()));
-        loader.register("models/block/wiring/npipe/npipe_npipe", new ModelCable(NightType.values()));
-        loader.register("models/block/wiring/qcable/qcable_qcable", new ModelCable(QEType.values()));
-        loader.register("models/block/wiring/pipes/pipes_pipes", new ModelCable(HeatType.values()));
-        loader.register("models/block/wiring/item_pipes/itemcable_pipes", new ModelCable(ItemType.values()));
-        loader.register("models/block/wiring/heatcold/heatcool_pipes", new ModelCable(HeatColdType.values()));
-        loader.register("models/block/wiring/radcable/rad_cable_radcable", new ModelCable(RadTypes.values()));
-        loader.register("models/block/wiring/expcable/expcable_expcable", new ModelCable(ExpType.values()));
-        loader.register("models/block/wiring/spipe/spipe_spipe", new ModelCable(SteamType.values()));
-        loader.register("models/block/wiring/bpipe/bpipe_bpipe", new ModelCable(BioType.values()));
-        loader.register("models/block/wiring/acable/acable_acable", new ModelCable(AmpereType.values()));
-
-        cropRender = new CropRender();
-        loader.register("models/block/crop/crop", cropRender);
-        loader.register("models/item/itemcell/itemcell", new FluidCellModel());
-        ModelLoaderRegistry.registerLoader(loader);
+        if (SpaceNet.instance.isReloaded())
+            SpaceNet.instance.resetReload();
     }
 
-    public void requestTick(boolean simulating, Runnable runnable) {
-        if (simulating) {
-            super.requestTick(simulating, runnable);
-        } else {
-            this.mc.addScheduledTask(runnable);
-        }
-
-    }
-
-    public EntityPlayer getPlayerInstance() {
-        return this.mc.player;
-    }
-
-    public World getWorld(int dimId) {
-        if (this.isSimulating()) {
-            return super.getWorld(dimId);
-        } else {
-
-            return getPlayerWorld();
+    @SubscribeEvent
+    public void synchronizeKeysBeforeUse(InputEvent.InteractionKeyMappingTriggered event) {
+        Minecraft minecraft = Minecraft.getInstance();
+        if (event.isUseItem() && minecraft.level != null) {
+            IUCore.keyboard.sendKeyUpdate(minecraft.level);
         }
     }
 
-    public World getPlayerWorld() {
-        return this.mc.world;
-    }
-
-    public void messagePlayer(EntityPlayer player, String message, Object... args) {
-        if (args.length > 0) {
-            this.mc.ingameGUI.getChatGUI().printChatMessage(new TextComponentTranslation(
-                    message,
-                    (Object[]) this.getMessageComponents(args)
-            ));
-        } else {
-            this.mc.ingameGUI.getChatGUI().printChatMessage(new TextComponentString(message));
+    private static void playHeldSaberSounds(Player player) {
+        for (InteractionHand hand : InteractionHand.values()) {
+            ItemStack stack = player.getItemInHand(hand);
+            switch (stack.getItem()) {
+                case ItemNanoSaber saber -> saber.playIdleInventorySound(player, stack);
+                case ItemQuantumSaber saber -> saber.playIdleInventorySound(player, stack);
+                case ItemSpectralSaber saber -> saber.playIdleInventorySound(player, stack);
+                default -> {}
+            }
         }
-
     }
 
-    public void playSoundSp(String sound, float f, float g) {
-        this.getPlayerInstance().playSound(EnumSound.getSondFromString(sound), f, g);
+    public void registerBlockColor(RegisterColorHandlersEvent.BlockTintSources event) {
+        event.register(List.of(new BlockTintSource() {
+            @Override
+            public int color(BlockState state) {
+                return 0xFF0A6008;
+            }
+
+            @Override
+            public int colorInWorld(BlockState state, BlockAndTintGetter world, BlockPos pos) {
+                Level level = world instanceof RenderSectionRegion
+                        ? ((RenderChunkRegionAccessor) world).getLevel()
+                        : world instanceof Level loaded ? loaded : null;
+                if (level == null) {
+                    return color(state);
+                }
+                Holder<Biome> biome = level.getBiome(pos);
+                if (biome.is(Tags.Biomes.IS_SWAMP)) {
+                    return 0xFF697A5D;
+                }
+                return biome.is(BiomeTags.IS_JUNGLE) ? 0xFF0C5220 : color(state);
+            }
+        }), IUItem.leaves.getBlock().get());
     }
 
-    public boolean isRendering() {
-        return !this.isSimulating();
-    }
+    public void registerMenu(RegisterMenuScreensEvent event) {
+        MenuScreens.ScreenConstructor<
+                ContainerMenuBase<? extends CustomWorldContainer>,
+                ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>>
+                > safeFactory = ClientProxy::createSafeScreen;
 
-    public GuiScreen getGui() {
-        return gui;
+        event.register(containerBase.get(), safeFactory);
+        event.register(inventory_container.get(), safeFactory);
     }
-
-    @Nullable
-    @Override
-    public Object getClientGuiElement(
-            final int ID,
-            final EntityPlayer player,
-            final World world,
-            final int x,
-            final int y,
-            final int z
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    private static ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> createSafeScreen(
+            ContainerMenuBase<? extends CustomWorldContainer> menu,
+            net.minecraft.world.entity.player.Inventory inventory,
+            Component title
     ) {
-        if (ID == 1) {
-            final ItemStack stack = player.getHeldItem(EnumHand.MAIN_HAND);
-            if (stack.getItem() instanceof IItemStackInventory) {
-                IItemStackInventory inventory = (IItemStackInventory) stack.getItem();
-                invent = (ItemStackInventory) inventory.getInventory(player, stack);
-                this.gui = invent.getGui(player, false);
-                return this.gui;
-            }
+        if (menu == null || menu.base == null) {
+            closeBrokenMenuClient();
+            return null;
         }
-        if (ID == 2) {
-            final ItemStack stack = player.inventory.armorInventory.get(1);
-            if (stack.getItem() instanceof IItemStackInventory) {
-                IItemStackInventory inventory = (IItemStackInventory) stack.getItem();
-                invent = (ItemStackInventory) inventory.getInventory(player, stack);
-                this.gui = invent.getGui(player, false);
-                return this.gui;
-            }
+
+        if (!(menu.base.getGui(inventory.player, menu) instanceof ScreenIndustrialUpgrade<?> screen)) {
+            closeBrokenMenuClient();
+            return null;
         }
-        if (ID == 4) {
-            if (!player.inventory.armorInventory.get(2).isEmpty() && player.inventory.armorInventory
-                    .get(2)
-                    .getItem() == IUItem.spectral_chestplate) {
-                return new GuiColorPicker(player);
-            }
-        }
-        TileEntity tile = world.getTileEntity(new BlockPos(x, y, z));
-        if (tile != null) {
-            if (tile instanceof IAdvInventory) {
-                return ((IAdvInventory<?>) tile).getGui(player, false);
-            }
-        }
-        return null;
+
+        return (ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>>) screen;
     }
 
-    public void registerRecipe() {
-        super.registerRecipe();
+    private static void closeBrokenMenuClient() {
+        Minecraft minecraft = Minecraft.getInstance();
 
+        minecraft.execute(() -> {
+            if (minecraft.player != null) {
+                minecraft.player.closeContainer();
+            }
+
+            minecraft.setScreen(null);
+        });
+    }
+    public Level getWorld(ResourceKey<Level> dim) {
+        MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
+        return server != null && dim != null ? server.getLevel(dim) : (Minecraft.getInstance() == null ? null : Minecraft.getInstance().level);
     }
 
-    public void init(FMLInitializationEvent event) {
-        super.init(event);
-        MinecraftForge.EVENT_BUS.register(new EventSpectralSuitEffect());
+    public void registerKeys(RegisterKeyMappingsEvent event) {
+        ((KeyboardClient) IUCore.keyboard).register(event);
     }
 
-    public void postInit(FMLPostInitializationEvent event) {
-        super.postInit(event);
+    @Override
+    public void preInit() {
+        super.preInit();
+
+        NeoForge.EVENT_BUS.register(new EventSpectralSuitEffect());
+        new TickHandler();
+    }
+
+    @Override
+    public void initializeStackContent() {
+        super.initializeStackContent();
+        EnumMultiMachine.write();
+    }
+
+
+    public void messagePlayer(Player player, String message) {
+        if (player != null) {
+            player.sendSystemMessage(Component.translatable(message));
+        }
+    }
+
+    public void onClientSetup(FMLClientSetupEvent event) {
         new ElectricItemTooltipHandler();
-        final Block leaves = IUItem.leaves;
-        this.mc.getBlockColors().registerBlockColorHandler((state, worldIn, pos, tintIndex) -> ModUtils.convertRGBcolorToInt(10
-                , 96, 8), leaves);
-        this.mc.getItemColors().registerItemColorHandler((stack, tintIndex) -> ModUtils.convertRGBcolorToInt(10
-                , 96, 8), leaves);
-
     }
 
-    public boolean addIModelRegister(IModelRegister modelRegister) {
-        return modelList.add(modelRegister);
+    public List<IProperties> getPropertiesList() {
+        return propertiesList;
     }
 
-    public boolean addTextureAspire(ICableItem modelRegister) {
-        return cableItemTextureAspire.add(modelRegister);
+    public void addProperties(IProperties properties) {
+        if (!propertiesList.contains(properties))
+            propertiesList.add(properties);
     }
 
-    public List<ICableItem> getTextureAtlas() {
-        return cableItemTextureAspire;
+    public Player getPlayerInstance() {
+        Minecraft mc = Minecraft.getInstance();
+        return mc == null ? null : mc.player;
+    }
+    @SubscribeEvent
+    public void onRecipesReceived(RecipesReceivedEvent event) {
+        Minecraft mc = Minecraft.getInstance();
+        var level = mc.level;
+        if (level != null && mc.getSingleplayerServer() == null
+                && event.getRecipeTypes().contains(Register.BODY_RECIPE.get())) {
+            IUCore.instance.reloadRecipe(event.getRecipeMap(), level.registryAccess());
+        }
     }
 
+    @Override
+    public void resetArmorWalkDistance(Player player) {
+        if (player instanceof net.minecraft.client.player.AbstractClientPlayer clientPlayer) {
+            var state = clientPlayer.avatarState();
+            state.addWalkDistance(-state.getInterpolatedWalkDistance(1F));
+        }
+    }
+
+    @Override
+    public void acceptMachineHud(net.minecraft.nbt.CompoundTag snapshot) {
+        com.denfop.client.machinehud.MachineHud.accept(snapshot);
+    }
+
+    @Override
+    public void updateMachineHeat(BlockEntityBase tile, float heat) {
+        com.denfop.render.heat.MachineHeatOverlay.tick(tile, heat);
+    }
+    @Override
+    public void startRocketFlight(Level level, net.minecraft.core.BlockPos pos, int tier, long start, long id) {
+        com.denfop.render.rocketpad.RocketLaunchHigh.start(level, pos, tier, start, id);
+    }
 }

@@ -1,0 +1,16 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "B": "industrialupgrade:module_schedule",
+    "C": "industrialupgrade:energy/purifier"
+  },
+  "pattern": [
+    "   ",
+    " C ",
+    " B "
+  ],
+  "result": {
+    "id": "industrialupgrade:additionmodule/purifier"
+  }
+}

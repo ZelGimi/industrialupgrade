@@ -1,0 +1,16 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_294_element",
+    "B": "#c:plates/iron"
+  },
+  "pattern": [
+    " B ",
+    " A ",
+    " B "
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_356_element"
+  }
+}

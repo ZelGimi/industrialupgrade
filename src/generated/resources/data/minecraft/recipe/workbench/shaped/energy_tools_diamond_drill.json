@@ -1,0 +1,16 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:energy_tools/drill",
+    "B": "#c:gems/diamond"
+  },
+  "pattern": [
+    "   ",
+    " B ",
+    "BAB"
+  ],
+  "result": {
+    "id": "industrialupgrade:energy_tools/diamond_drill"
+  }
+}

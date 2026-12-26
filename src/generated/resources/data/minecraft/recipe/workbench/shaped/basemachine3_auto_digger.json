@@ -1,0 +1,25 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:doubleplate/aluminumbronze",
+    "B": "#c:doubleplate/muntsa",
+    "C": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "industrialupgrade:level_microchip": 9
+      },
+      "items": "industrialupgrade:circuit/spectralcircuit"
+    },
+    "D": "industrialupgrade:blockresource/advanced_machine",
+    "E": "industrialupgrade:adv_spectral_box"
+  },
+  "pattern": [
+    "CBC",
+    "ADA",
+    "EBE"
+  ],
+  "result": {
+    "id": "industrialupgrade:basemachine3/auto_digger"
+  }
+}

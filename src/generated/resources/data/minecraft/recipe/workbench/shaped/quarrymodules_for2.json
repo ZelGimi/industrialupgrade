@@ -1,0 +1,24 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:itemcore/specore",
+    "B": "industrialupgrade:photoniy",
+    "C": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "industrialupgrade:level_microchip": 10
+      },
+      "items": "industrialupgrade:circuit/spectralcircuit"
+    },
+    "D": "industrialupgrade:quarrymodules/for1"
+  },
+  "pattern": [
+    "A A",
+    "BCB",
+    "ADA"
+  ],
+  "result": {
+    "id": "industrialupgrade:quarrymodules/for2"
+  }
+}

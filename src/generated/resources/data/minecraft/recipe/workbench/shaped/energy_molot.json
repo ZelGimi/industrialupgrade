@@ -1,0 +1,16 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "minecraft:stick",
+    "B": "#c:plates/ferromanganese"
+  },
+  "pattern": [
+    "BBB",
+    "BAB",
+    " A "
+  ],
+  "result": {
+    "id": "industrialupgrade:energy/molot"
+  }
+}

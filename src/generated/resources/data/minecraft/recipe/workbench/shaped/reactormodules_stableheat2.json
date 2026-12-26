@@ -1,0 +1,25 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:reactormodules/stableheat1",
+    "B": "#c:doubleplate/cadmium",
+    "C": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "industrialupgrade:level_microchip": 6
+      },
+      "items": "industrialupgrade:circuit/nanocircuit"
+    },
+    "D": "#c:doubleplate/alumel",
+    "E": "industrialupgrade:quantumitems3"
+  },
+  "pattern": [
+    "BCB",
+    "DED",
+    "BAB"
+  ],
+  "result": {
+    "id": "industrialupgrade:reactormodules/stableheat2"
+  }
+}

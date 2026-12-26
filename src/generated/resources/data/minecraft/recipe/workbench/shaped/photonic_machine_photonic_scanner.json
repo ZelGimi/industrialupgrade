@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:basemachine3/per_scanner",
+    "B": "industrialupgrade:crafting_elements/crafting_635_element",
+    "C": "industrialupgrade:crafting_elements/crafting_622_element",
+    "D": "industrialupgrade:crafting_elements/crafting_623_element"
+  },
+  "pattern": [
+    "D D",
+    "CAB",
+    "D D"
+  ],
+  "result": {
+    "id": "industrialupgrade:photonic_machine/photonic_scanner"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "type": "industrialupgrade:quantum_quarry_separator",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "minecraft:lapis_lazuli",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "minecraft:lapis_lazuli",
+      "toFluidRecipe": false
+    }
+  ]
+}

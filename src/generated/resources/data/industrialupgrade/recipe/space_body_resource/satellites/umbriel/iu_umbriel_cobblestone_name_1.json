@@ -1,0 +1,15 @@
+{
+  "type": "industrialupgrade:body_resource",
+  "body": "umbriel",
+  "chance": 40,
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:spacecobblestone1/umbriel_cobblestone"
+    }
+  ],
+  "maxChance": 100,
+  "percent": 30,
+  "roverType": "probe"
+}

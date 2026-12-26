@@ -1,41 +1,15 @@
 package com.denfop.items.armour;
 
-import net.minecraft.entity.EntityLivingBase;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.inventory.EntityEquipmentSlot;
-import net.minecraft.item.ItemStack;
-import net.minecraft.util.DamageSource;
-import net.minecraftforge.common.ISpecialArmor;
+import net.minecraft.world.item.equipment.ArmorMaterial;
+import net.minecraft.world.item.equipment.ArmorMaterials;
+import net.minecraft.world.item.equipment.ArmorType;
 
-public class ItemArmorUtility extends ItemArmorBase implements ISpecialArmor {
-
-    public ItemArmorUtility(String armorName, EntityEquipmentSlot type) {
-        super(ArmorMaterial.DIAMOND, armorName, type);
+public class ItemArmorUtility extends ItemArmorBase {
+    public ItemArmorUtility(String path, ArmorType armorType) {
+        this(ArmorMaterials.DIAMOND, path, "iu.", armorType);
     }
 
-    public int getItemEnchantability() {
-        return 0;
+    public ItemArmorUtility(ArmorMaterial material, String path, String descriptionPrefix, ArmorType armorType) {
+        super(material, path, descriptionPrefix, armorType);
     }
-
-    public boolean getIsRepairable(ItemStack par1ItemStack, ItemStack par2ItemStack) {
-        return false;
-    }
-
-    public ISpecialArmor.ArmorProperties getProperties(
-            EntityLivingBase player,
-            ItemStack armor,
-            DamageSource source,
-            double damage,
-            int slot
-    ) {
-        return new ISpecialArmor.ArmorProperties(0, 0.0, 0);
-    }
-
-    public int getArmorDisplay(EntityPlayer player, ItemStack armor, int slot) {
-        return 0;
-    }
-
-    public void damageArmor(EntityLivingBase entity, ItemStack stack, DamageSource source, int damage, int slot) {
-    }
-
 }

@@ -1,0 +1,26 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_23_element",
+    "B": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "industrialupgrade:level_microchip": 10
+      },
+      "items": "industrialupgrade:circuit/spectralcircuit"
+    },
+    "C": "industrialupgrade:spectral_box",
+    "D": "industrialupgrade:crafting_elements/crafting_116_element",
+    "E": "industrialupgrade:crafting_elements/crafting_653_element"
+  },
+  "pattern": [
+    "ACA",
+    "DBD",
+    "ECE"
+  ],
+  "result": {
+    "count": 2,
+    "id": "industrialupgrade:crafting_elements/crafting_24_element"
+  }
+}

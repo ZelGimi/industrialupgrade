@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:charged_redstone",
+    "B": "#c:dusts/diamond",
+    "C": "minecraft:quartz"
+  },
+  "pattern": [
+    "ABA",
+    "BCB",
+    "ABA"
+  ],
+  "result": {
+    "count": 9,
+    "id": "industrialupgrade:itemdust/energium_dust"
+  }
+}

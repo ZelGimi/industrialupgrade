@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:water_reactors/water_casing",
+    "B": "industrialupgrade:crafting_elements/crafting_43_element",
+    "C": "industrialupgrade:crafting_elements/crafting_367_element",
+    "D": "industrialupgrade:crafting_elements/crafting_387_element"
+  },
+  "pattern": [
+    "DBD",
+    " A ",
+    " C "
+  ],
+  "result": {
+    "id": "industrialupgrade:water_reactors/water_tank"
+  }
+}

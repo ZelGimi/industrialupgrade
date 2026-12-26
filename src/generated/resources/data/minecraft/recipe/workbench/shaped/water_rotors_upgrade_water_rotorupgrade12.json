@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:adv_spectral_box",
+    "B": "industrialupgrade:itemcore/specore",
+    "C": "industrialupgrade:water_rotors_upgrade/water_rotorupgrade11",
+    "D": "industrialupgrade:quantumitems4"
+  },
+  "pattern": [
+    "DBD",
+    "ACA",
+    "   "
+  ],
+  "result": {
+    "id": "industrialupgrade:water_rotors_upgrade/water_rotorupgrade12"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "B": "industrialupgrade:quarrymodules/macerator",
+    "C": "#c:doubleplate/vanadoalumite",
+    "D": "industrialupgrade:crafting_elements/crafting_124_element"
+  },
+  "pattern": [
+    " D ",
+    " B ",
+    " C "
+  ],
+  "result": {
+    "id": "industrialupgrade:quarrymodules/comb_macerator"
+  }
+}

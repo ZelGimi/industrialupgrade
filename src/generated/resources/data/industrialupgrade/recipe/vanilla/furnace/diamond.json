@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 1.0,
+  "ingredient": "industrialupgrade:blockspace2/haumea_diamond",
+  "result": {
+    "id": "minecraft:diamond"
+  }
+}

@@ -1,220 +1,165 @@
 package com.denfop.items;
 
-import com.denfop.IUCore;
 import com.denfop.IUItem;
-import com.denfop.container.ContainerBase;
-import com.denfop.container.ContainerUpgrade;
-import com.denfop.gui.GUIUpgrade;
-import com.denfop.invslot.Inventory;
-import com.denfop.utils.ModUtils;
-import net.minecraft.block.Block;
-import net.minecraft.client.gui.GuiScreen;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.init.Blocks;
-import net.minecraft.item.ItemStack;
-import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.nbt.NBTTagList;
-import net.minecraftforge.fluids.FluidStack;
-import net.minecraftforge.fluids.IFluidBlock;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import com.denfop.api.container.CustomWorldContainer;
+import com.denfop.containermenu.ContainerMenuBase;
+import com.denfop.containermenu.ContainerMenuUpgrade;
+import com.denfop.datacomponent.ContainerAdditionalItem;
+import com.denfop.datacomponent.DataComponentsInit;
+import com.denfop.screen.ScreenUpgrade;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Item;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.transfer.ResourceHandlerUtil;
+import net.neoforged.neoforge.transfer.access.ItemAccess;
 
-import javax.annotation.Nonnull;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
+
 public class ItemStackUpgradeModules extends ItemStackInventory {
-
-
+    private static final int FILTER_COUNT = 9;
     public final ItemStack itemStack1;
-    public final ItemStack[] list;
-    public final int inventorySize;
+    public final List<ItemStack> list;
+    public ContainerAdditionalItem containerAdditionItem;
     public List<FluidStack> fluidStackList;
+    private final int boundSlot;
+    private final boolean fluid;
+    private final Item expectedItem;
 
-    public ItemStackUpgradeModules(EntityPlayer player, ItemStack stack) {
-        super(player, stack, 0);
+    public ItemStackUpgradeModules(Player player, ItemStack stack) {
+        super(player, stack, FILTER_COUNT, false);
         this.itemStack1 = stack;
-        inventorySize = 0;
-        this.list = new ItemStack[9];
-        Arrays.fill(this.list, ItemStack.EMPTY);
-        if (IUCore.proxy.isSimulating()) {
-            NBTTagCompound nbt = ModUtils.nbt(containerStack);
-            NBTTagList contentList = nbt.getTagList("Items1", 10);
-
-            for (int i = 0; i < contentList.tagCount(); ++i) {
-                NBTTagCompound slotNbt = contentList.getCompoundTagAt(i);
-                int slot = slotNbt.getByte("Slot");
-                if (slot >= 0 && slot < this.list.length) {
-                    this.list[slot] = new ItemStack(slotNbt);
-                }
-            }
-        }
-        this.fluidStackList = new ArrayList<>(Collections.nCopies(9, null));
-        if (!(IUItem.ejectorUpgrade.isItemEqual(itemStack1) || IUItem.pullingUpgrade.isItemEqual(itemStack1))) {
-            for (int i = 0; i < 9; i++) {
-                if (!this.list[i].isEmpty()) {
-                    Block block = Block.getBlockFromItem(this.list[i].getItem());
-                    if (block != Blocks.AIR) {
-                        if (block instanceof IFluidBlock) {
-                            fluidStackList.set(i, new FluidStack(((IFluidBlock) block).getFluid(), 1));
-                        }
-                    }
-                }
+        this.expectedItem = stack.getItem();
+        this.boundSlot = findSlot(player, stack);
+        this.fluid = !(stack.is(IUItem.ejectorUpgrade.getItem()) || stack.is(IUItem.pullingUpgrade.getItem()));
+        this.containerAdditionItem = stack.getOrDefault(DataComponentsInit.CONTAINER_ADDITIONAL, ContainerAdditionalItem.EMPTY);
+        this.list = this.inventory;
+        this.fluidStackList = new ArrayList<>(Collections.nCopies(FILTER_COUNT, FluidStack.EMPTY));
+        List<ItemStack> saved = containerAdditionItem.listItem();
+        for (int i = 0; i < Math.min(FILTER_COUNT, saved.size()); i++) {
+            ItemStack filter = saved.get(i);
+            if (filter != null && !filter.isEmpty()) {
+                this.list.set(i, filter.copyWithCount(1));
+                if (fluid) this.fluidStackList.set(i, readFluidFilter(filter));
             }
         }
     }
 
-    public ContainerBase<ItemStackUpgradeModules> getGuiContainer(EntityPlayer player) {
-        return new ContainerUpgrade(this);
-    }
-
-    public ItemStack getStackInSlot(int slot) {
-        return slot >= inventorySize ? this.list[slot - inventorySize] : this.inventory[slot];
-    }
-
-    public ItemStack decrStackSize(int index, int amount) {
-        if (index < this.inventory.length) {
-            ItemStack stack;
-            if (index >= 0 && index < this.inventory.length && !ModUtils.isEmpty(stack = this.inventory[index])) {
-                ItemStack ret;
-                if (amount >= ModUtils.getSize(stack)) {
-                    ret = stack;
-                    this.inventory[index] = ModUtils.emptyStack;
-                } else {
-                    ret = ModUtils.setSize(stack, amount);
-                    this.inventory[index] = ModUtils.decSize(stack, amount);
-                }
-
-                this.save();
-                return ret;
-            } else {
-                return ModUtils.emptyStack;
-            }
-        } else {
-            ItemStack stack;
-            if (index - this.inventory.length < list.length && !ModUtils.isEmpty(stack =
-                    this.list[index - this.inventory.length])) {
-                ItemStack ret;
-                if (amount >= ModUtils.getSize(stack)) {
-                    ret = stack;
-                    this.list[index - this.inventory.length] = ModUtils.emptyStack;
-                } else {
-                    ret = ModUtils.setSize(stack, amount);
-                    this.list[index - this.inventory.length] = ModUtils.decSize(stack, amount);
-                }
-
-                this.save();
-                return ret;
-            } else {
-                return ModUtils.emptyStack;
-            }
+    private static int findSlot(Player player, ItemStack stack) {
+        if (player == null || stack.isEmpty()) return -1;
+        for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
+            if (player.getInventory().getItem(i) == stack) return i;
         }
+        return -1;
     }
 
-    public void setInventorySlotContents(int slot, ItemStack stack) {
-        if (slot < this.inventory.length) {
-            if (!ModUtils.isEmpty(stack) && ModUtils.getSize(stack) > this.getInventoryStackLimit()) {
-                stack = ModUtils.setSize(stack, this.getInventoryStackLimit());
-            }
+    public int getBoundSlot() { return boundSlot; }
 
-            if (ModUtils.isEmpty(stack)) {
-                this.inventory[slot] = ModUtils.emptyStack;
-            } else {
-                this.inventory[slot] = stack;
-            }
-        } else {
-            if (!ModUtils.isEmpty(stack) && ModUtils.getSize(stack) > this.getInventoryStackLimit()) {
-                stack = ModUtils.setSize(stack, this.getInventoryStackLimit());
-            }
+    public ItemStack getLiveStack() {
+        if (boundSlot < 0 || player == null || cleared) return ItemStack.EMPTY;
+        ItemStack current = player.getInventory().getItem(boundSlot);
+        if (current.isEmpty() || current.getItem() != expectedItem) return ItemStack.EMPTY;
 
-            if (ModUtils.isEmpty(stack)) {
-                this.list[slot - this.inventory.length] = ModUtils.emptyStack;
-            } else {
-                this.list[slot - this.inventory.length] = stack;
-            }
-        }
-        this.save();
-    }
 
-    protected void save() {
-        super.save();
-        if (IUCore.proxy.isSimulating()) {
-            if (!this.cleared) {
-                boolean dropItself = false;
-
-                for (int i = 0; i < this.list.length; ++i) {
-                    if (this.isThisContainer(this.list[i])) {
-                        this.list[i] = null;
-                        dropItself = true;
-                    }
-                }
-
-                NBTTagList contentList = new NBTTagList();
-
-                int idx;
-                for (idx = 0; idx < this.list.length; ++idx) {
-                    if (!ModUtils.isEmpty(this.list[idx])) {
-                        NBTTagCompound nbt = new NBTTagCompound();
-                        nbt.setByte("Slot", (byte) idx);
-                        this.list[idx].writeToNBT(nbt);
-                        contentList.appendTag(nbt);
-                    }
-                }
-
-                ModUtils.nbt(this.containerStack).setTag("Items1", contentList);
-
-                this.containerStack = ModUtils.setSize(this.containerStack, 1);
-
-                if (dropItself) {
-                    ModUtils.dropAsEntity(this.player.getEntityWorld(), this.player.getPosition(), this.containerStack);
-                    this.clear();
-                } else {
-                    idx = this.getPlayerInventoryIndex();
-                    if (idx < -1) {
-                        this.clear();
-                    } else if (idx == -1) {
-                        this.player.inventory.setItemStack(this.containerStack);
-                    } else {
-                        this.player.inventory.setInventorySlotContents(idx, this.containerStack);
-                    }
-                }
-
-            }
-        }
-    }
-
-    public ItemStack[] getList() {
-        return list;
-    }
-
-    @SideOnly(Side.CLIENT)
-    public GuiScreen getGui(EntityPlayer player, boolean isAdmin) {
-        if (this.itemStack1.isItemEqual(IUItem.ejectorUpgrade) || this.itemStack1.isItemEqual(IUItem.pullingUpgrade)) {
-            return new GUIUpgrade(new ContainerUpgrade(this), itemStack1);
-        } else {
-            return new GUIUpgrade(new ContainerUpgrade(this), itemStack1);
-        }
+        return player.level().isClientSide() || current == itemStack1 ? current : ItemStack.EMPTY;
     }
 
     @Override
-    public void addInventorySlot(final Inventory var1) {
-
+    public boolean stillValid(Player player) {
+        return player == this.player && !getLiveStack().isEmpty();
     }
 
-
-    @Nonnull
-    public String getName() {
-        return "";
+    @Override
+    public boolean isThisContainer(ItemStack stack) {
+        return !stack.isEmpty() && stack == getLiveStack();
     }
 
-    public boolean hasCustomName() {
-        return false;
-    }
-
-    public boolean isItemValidForSlot(int i, ItemStack itemstack) {
+    public boolean changeDirection(int direction) {
+        if (player.level().isClientSide() || direction < 0 || direction > 6) return false;
+        ItemStack live = getLiveStack();
+        if (live.isEmpty()) return false;
+        live.set(DataComponentsInit.DIRECTION, (byte) direction);
+        syncStack();
         return true;
     }
 
+    private void syncStack() {
+        player.getInventory().setChanged();
+        player.containerMenu.broadcastChanges();
+
+        if (boundSlot == Inventory.SLOT_OFFHAND && player instanceof ServerPlayer serverPlayer) {
+            serverPlayer.connection.send(serverPlayer.getInventory().createInventoryUpdatePacket(boundSlot));
+        }
+    }
+
+    public static FluidStack readFluidFilter(ItemStack filter) {
+        if (filter == null || filter.isEmpty()) return FluidStack.EMPTY;
+        var handler = ItemAccess.forStack(filter.copyWithCount(1)).getCapability(Capabilities.Fluid.ITEM);
+        if (handler == null) return FluidStack.EMPTY;
+        var resource = ResourceHandlerUtil.findExtractableResource(handler, fluid -> true, null);
+        return resource == null ? FluidStack.EMPTY : resource.toStack(1);
+    }
+
+    @Override
+    public ContainerMenuBase<ItemStackUpgradeModules> getGuiContainer(Player player) {
+        return new ContainerMenuUpgrade(this, player);
+    }
+
+    @Override
+    public int getContainerSize() { return FILTER_COUNT; }
+
+    @Override
+    public boolean isEmpty() { return list.stream().allMatch(ItemStack::isEmpty); }
+
+    @Override
+    public ItemStack getItem(int slot) {
+        return slot >= 0 && slot < FILTER_COUNT ? list.get(slot) : ItemStack.EMPTY;
+    }
+
+    @Override
+    public ItemStack removeItem(int slot, int amount) {
+        if (amount <= 0) return ItemStack.EMPTY;
+        ItemStack result = getItem(slot).copy();
+        setItem(slot, ItemStack.EMPTY);
+        return result;
+    }
+
+    @Override
+    public void setItem(int slot, ItemStack stack) {
+        if (slot < 0 || slot >= FILTER_COUNT) return;
+        if (!player.level().isClientSide() && getLiveStack().isEmpty()) return;
+        ItemStack filter = stack.isEmpty() ? ItemStack.EMPTY : stack.copyWithCount(1);
+        list.set(slot, filter);
+        if (fluid) fluidStackList.set(slot, readFluidFilter(filter));
+        save();
+    }
+
+    public ContainerAdditionalItem getContainerAdditionItem() { return containerAdditionItem; }
+
+    @Override
+    protected void save() {
+        if (player == null || player.level().isClientSide() || cleared) return;
+        ItemStack live = getLiveStack();
+        if (live.isEmpty()) return;
+        ContainerAdditionalItem current = live.getOrDefault(DataComponentsInit.CONTAINER_ADDITIONAL, ContainerAdditionalItem.EMPTY);
+
+        if (current.listItem().isEmpty() && isEmpty()) return;
+        if (current.equals(new ContainerAdditionalItem(list))) return;
+        containerAdditionItem = current.updateItems(live, list);
+        syncStack();
+    }
+
+    @Override
+    public CustomWorldContainer.MenuScreen getGui(Player player, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+        return new ScreenUpgrade((ContainerMenuUpgrade) menu, itemStack1);
+    }
+
+    @Override
+    public boolean isItemValidForSlot(int slot, ItemStack stack) { return true; }
 }

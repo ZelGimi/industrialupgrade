@@ -1,0 +1,16 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:plates/alcled",
+    "B": "#c:plates/aluminiumlithium"
+  },
+  "pattern": [
+    "A  ",
+    "BA ",
+    "BBA"
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_529_element"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:blockresource/advanced_machine",
+    "B": "industrialupgrade:entitymodules/module_mob",
+    "C": "industrialupgrade:crafting_elements/crafting_276_element",
+    "D": "industrialupgrade:crafting_elements/crafting_59_element",
+    "E": "industrialupgrade:crafting_elements/crafting_54_element"
+  },
+  "pattern": [
+    "   ",
+    "BAB",
+    "DCE"
+  ],
+  "result": {
+    "id": "industrialupgrade:basemachine3/spawner"
+  }
+}

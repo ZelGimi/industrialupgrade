@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:earth_quarry/earth_casing",
+    "B": "industrialupgrade:wiring/itemcable1",
+    "D": "industrialupgrade:wiring/itemcable"
+  },
+  "pattern": [
+    "BDB",
+    "DAD",
+    "BDB"
+  ],
+  "result": {
+    "id": "industrialupgrade:earth_quarry/earth_transport"
+  }
+}

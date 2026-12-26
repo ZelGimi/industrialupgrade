@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_21_element",
+    "B": "industrialupgrade:upgrades/overclocker",
+    "D": "#c:plates/ferromanganese"
+  },
+  "pattern": [
+    "DDD",
+    "BAB",
+    "   "
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_66_element"
+  }
+}

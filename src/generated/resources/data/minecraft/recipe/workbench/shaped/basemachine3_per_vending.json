@@ -1,0 +1,16 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:basemachine3/imp_vending",
+    "B": "industrialupgrade:crafting_elements/crafting_140_element"
+  },
+  "pattern": [
+    "B B",
+    " A ",
+    "B B"
+  ],
+  "result": {
+    "id": "industrialupgrade:basemachine3/per_vending"
+  }
+}

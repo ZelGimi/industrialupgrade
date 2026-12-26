@@ -1,0 +1,16 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:itemcell/itemcell",
+    "B": "#c:casings/iron"
+  },
+  "pattern": [
+    "B  ",
+    " B ",
+    " AB"
+  ],
+  "result": {
+    "id": "industrialupgrade:tools/foam_sprayer"
+  }
+}

@@ -1,40 +1,35 @@
 package com.denfop.items.energy;
 
-import com.denfop.Constants;
 import com.denfop.IUCore;
-import com.denfop.api.IModelRegister;
-import com.denfop.register.Register;
-import net.minecraft.client.renderer.block.model.ModelResourceLocation;
-import net.minecraft.item.Item;
-import net.minecraftforge.client.model.ModelLoader;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import com.denfop.datagen.itemtag.IItemTag;
+import com.denfop.datagen.itemtag.ItemTagProvider;
+import com.denfop.tabs.IItemTab;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.Item;
 
-public class ItemPickaxe extends net.minecraft.item.ItemPickaxe implements IModelRegister {
+import static net.minecraft.tags.ItemTags.PICKAXES;
 
-    private final String name;
+public class ItemPickaxe extends Item implements IItemTab, IItemTag {
 
     public ItemPickaxe(String name) {
-        super(ToolMaterial.DIAMOND);
-        setUnlocalizedName(name);
-        this.name = name;
-        this.setMaxDamage((int) (ToolMaterial.IRON.getMaxUses() * 2.5));
-        setCreativeTab(IUCore.EnergyTab);
-        Register.registerItem((Item) this, IUCore.getIdentifier(name)).setUnlocalizedName(name);
-        IUCore.proxy.addIModelRegister(this);
+        super(IUTiers.properties(name, "item." + name)
+                .pickaxe(IUTiers.RUBY.material(), IUTiers.RUBY.material().attackDamageBonus(), IUTiers.RUBY.material().speed()));
+        ItemTagProvider.list.add(this);
     }
 
-    @SideOnly(Side.CLIENT)
-    public ModelResourceLocation getModelLocation(String name) {
-        final String loc = Constants.MOD_ID +
-                ':' + name;
-
-        return new ModelResourceLocation(loc, null);
+    @Override
+    public CreativeModeTab getItemCategory() {
+        return IUCore.EnergyTab;
     }
 
-    @SideOnly(Side.CLIENT)
-    public void registerModels() {
-        ModelLoader.setCustomModelResourceLocation(this, 0, getModelLocation(name));
+    @Override
+    public Item getItem() {
+        return this;
+    }
+
+    @Override
+    public String[] getTags() {
+        return new String[]{PICKAXES.location().toString()};
     }
 
 }

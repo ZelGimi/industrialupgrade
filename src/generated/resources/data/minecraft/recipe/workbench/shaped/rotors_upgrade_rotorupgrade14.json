@@ -1,0 +1,19 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:nanobox",
+    "B": "industrialupgrade:rotorupgrade_schemes",
+    "C": "industrialupgrade:crafting_elements/crafting_285_element",
+    "D": "#c:doubleplate/vitalium",
+    "E": "industrialupgrade:itemcore/quacore"
+  },
+  "pattern": [
+    "ADA",
+    "CBC",
+    "DED"
+  ],
+  "result": {
+    "id": "industrialupgrade:rotors_upgrade/rotorupgrade14"
+  }
+}

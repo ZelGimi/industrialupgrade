@@ -1,0 +1,20 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_21_element",
+    "B": "minecraft:sugar",
+    "C": "minecraft:blaze_rod",
+    "D": "minecraft:nether_wart",
+    "E": "minecraft:glass_bottle",
+    "H": "minecraft:ender_pearl"
+  },
+  "pattern": [
+    "BEB",
+    "CAC",
+    "DHD"
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_658_element"
+  }
+}

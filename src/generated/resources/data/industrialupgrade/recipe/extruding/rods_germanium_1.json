@@ -1,0 +1,20 @@
+{
+  "type": "industrialupgrade:extruding",
+  "inputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "c:plates/germanium",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "tag",
+      "amount": 3,
+      "id": "c:rods/germanium",
+      "toFluidRecipe": false
+    }
+  ]
+}

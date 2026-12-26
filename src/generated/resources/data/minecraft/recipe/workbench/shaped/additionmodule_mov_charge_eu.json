@@ -1,0 +1,16 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:additionmodule/charger",
+    "B": "industrialupgrade:additionmodule/wireless"
+  },
+  "pattern": [
+    "ABA",
+    "   ",
+    "   "
+  ],
+  "result": {
+    "id": "industrialupgrade:additionmodule/mov_charge_eu"
+  }
+}

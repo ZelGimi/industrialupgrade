@@ -1,0 +1,15 @@
+{
+  "type": "industrialupgrade:body_resource",
+  "body": "dione",
+  "chance": 100,
+  "inputs": [
+    {
+      "type": "fluid",
+      "amount": 9500,
+      "id": "industrialupgrade:iufluidmethane"
+    }
+  ],
+  "maxChance": 100,
+  "percent": 100,
+  "roverType": "rocket"
+}

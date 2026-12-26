@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:dyes/yellow",
+    "D": "industrialupgrade:crafting_elements/crafting_271_element"
+  },
+  "pattern": [
+    "   ",
+    "DAD",
+    "D D"
+  ],
+  "result": {
+    "count": 3,
+    "id": "industrialupgrade:crafting_elements/crafting_478_element"
+  }
+}

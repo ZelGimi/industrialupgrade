@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:casings/mithril",
+    "B": "#c:plates/steel",
+    "C": "industrialupgrade:tools/frequency_transmitter"
+  },
+  "pattern": [
+    " AA",
+    "BCB",
+    "BBB"
+  ],
+  "result": {
+    "id": "industrialupgrade:storage/wireless_terminal"
+  }
+}

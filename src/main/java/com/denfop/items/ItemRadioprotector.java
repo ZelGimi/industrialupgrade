@@ -1,97 +1,100 @@
 package com.denfop.items;
 
-import com.denfop.Constants;
+
+import net.minecraft.world.item.Item;
+import net.minecraft.resources.ResourceKey;
+import com.denfop.config.ModConfig;
 import com.denfop.IUCore;
 import com.denfop.blocks.FluidName;
 import com.denfop.network.packet.PacketRadiationUpdateValue;
-import com.denfop.utils.ModUtils;
-import net.minecraft.client.renderer.block.model.ModelBakery;
-import net.minecraft.client.renderer.block.model.ModelResourceLocation;
-import net.minecraft.creativetab.CreativeTabs;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.init.MobEffects;
-import net.minecraft.item.ItemStack;
-import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.potion.PotionEffect;
-import net.minecraft.util.ActionResult;
-import net.minecraft.util.EnumHand;
-import net.minecraft.util.NonNullList;
-import net.minecraft.util.text.translation.I18n;
-import net.minecraft.world.World;
-import net.minecraftforge.client.model.ModelLoader;
-import net.minecraftforge.fluids.Fluid;
-import net.minecraftforge.fluids.FluidStack;
-import net.minecraftforge.fluids.FluidUtil;
-import net.minecraftforge.fluids.capability.IFluidHandlerItem;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import com.denfop.tabs.IItemTab;
+import net.minecraft.core.NonNullList;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.material.Fluid;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.transfer.access.ItemAccess;
+import net.neoforged.neoforge.transfer.transaction.Transaction;
 
-public class ItemRadioprotector extends ItemFluidContainer {
+public class ItemRadioprotector extends ItemFluidContainer implements IProperties, IItemTab {
 
-    public ItemRadioprotector() {
-        super("radioprotector", 1000);
-        this.setMaxStackSize(1);
+    public ItemRadioprotector(ResourceKey<Item> key) {
+        super(key, 1000, ModConfig.itemInt("radioprotector_capacity", 1));
+        IUCore.proxy.addProperties(this);
+
     }
 
-
-    public String getItemStackDisplayName(ItemStack stack) {
-        return I18n.translateToLocal(this.getUnlocalizedName(stack).replace("item.", "iu.").replace(".name", ""));
-    }
-
-    public void getSubItems(CreativeTabs tab, NonNullList<ItemStack> subItems) {
-        if (this.isInCreativeTab(tab)) {
-            subItems.add(new ItemStack(this));
-            subItems.add(this.getItemStack(FluidName.fluidazurebrilliant));
-        }
-    }
-
-    @SideOnly(Side.CLIENT)
     @Override
-    public void registerModels() {
-        ModelLoader.setCustomMeshDefinition(this, stack -> {
-            final NBTTagCompound nbt = ModUtils.nbt(stack);
-            FluidStack fluid = FluidUtil.getFluidContained(stack);
-            if (fluid != null && fluid.amount == 1000) {
-                return new ModelResourceLocation(Constants.MOD_ID + ":" + "tools" + "/" + "radioprotector_full", null);
-            }
-
-            return new ModelResourceLocation(Constants.MOD_ID + ":" + "tools" + "/" + "radioprotector", null);
-
-        });
-        ModelBakery.registerItemVariants(
-                this,
-                new ModelResourceLocation(Constants.MOD_ID + ":" + "tools" + "/" + "radioprotector_full", null)
-        );
-        ModelBakery.registerItemVariants(this, new ModelResourceLocation(Constants.MOD_ID + ":" + "tools" + "/" +
-                "radioprotector", null));
+    public CreativeModeTab getItemCategory() {
+        return IUCore.ItemTab;
     }
 
-    public ActionResult<ItemStack> onItemRightClick(World world, EntityPlayer player, EnumHand hand) {
-        if (IUCore.proxy.isSimulating()) {
-            ItemStack stack = ModUtils.get(player, hand);
-            final NBTTagCompound nbt = player.getEntityData();
-            FluidStack fluid = FluidUtil.getFluidContained(stack);
-            if (fluid != null && fluid.amount == 1000 && nbt.getDouble("radiation") > 0D) {
-                IFluidHandlerItem handler;
-                handler = FluidUtil.getFluidHandler(stack);
-                handler.drain(1000, true);
 
-                nbt.setDouble("radiation", 0);
-                new PacketRadiationUpdateValue(player, 0);
-                player.addPotionEffect(new PotionEffect(MobEffects.HASTE, 1200));
-                player.addPotionEffect(new PotionEffect(MobEffects.REGENERATION, 600));
-                player.addPotionEffect(new PotionEffect(MobEffects.SATURATION, 600));
-                player.addPotionEffect(new PotionEffect(MobEffects.RESISTANCE, 300));
+    @Override
+    public void fillItemCategory(CreativeModeTab p_41391_, NonNullList<ItemStack> p_41392_) {
+        if (this.allowedIn(p_41391_)) {
+            p_41392_.add(new ItemStack(this));
+            p_41392_.add(this.getItemStack(FluidName.fluidazurebrilliant.getInstance().get()));
+        }
+    }
+
+    @Override
+    public InteractionResult use(Level world, Player player, InteractionHand hand) {
+        if (world.isClientSide()) {
+            return InteractionResult.PASS;
+        }
+        CompoundTag data = player.getPersistentData();
+        if (data.getDoubleOr("radiation", 0.0D) <= 0.0D) {
+            return InteractionResult.PASS;
+        }
+        int slot = hand == InteractionHand.OFF_HAND ? Inventory.SLOT_OFFHAND : player.getInventory().getSelectedSlot();
+        var handler = ItemAccess.forPlayerSlot(player, slot).oneByOne().getCapability(Capabilities.Fluid.ITEM);
+        if (handler == null || handler.getAmountAsInt(0) != 1000) {
+            return InteractionResult.PASS;
+        }
+        try (Transaction transaction = Transaction.openRoot()) {
+            if (handler.extract(0, handler.getResource(0), 1000, transaction) != 1000) {
+                return InteractionResult.PASS;
             }
+            transaction.commit();
         }
 
-        return super.onItemRightClick(world, player, hand);
+        data.putDouble("radiation", 0);
+        new PacketRadiationUpdateValue(player, 0);
+        player.addEffect(new MobEffectInstance(MobEffects.HASTE, 1200));
+        player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 600));
+        player.addEffect(new MobEffectInstance(MobEffects.SATURATION, 600));
+        player.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 300));
+        return InteractionResult.SUCCESS_SERVER.heldItemTransformedTo(player.getItemInHand(hand));
     }
 
 
     public boolean canfill(Fluid fluid) {
-        return fluid == FluidName.fluidazurebrilliant.getInstance();
+        return fluid == FluidName.fluidazurebrilliant.getInstance().get();
     }
 
 
+    @Override
+    public String[] properties() {
+        return new String[]{"full"};
+    }
+
+
+    @Override
+    public float getItemProperty(ItemStack itemStack, Level level, LivingEntity entity, int p174679, String property) {
+        if (itemStack.isEmpty()) {
+            return 0;
+        }
+        var handler = ItemAccess.forStack(itemStack).oneByOne().getCapability(Capabilities.Fluid.ITEM);
+        return handler != null && handler.getAmountAsInt(0) > 0 ? 1 : 0;
+    }
 }

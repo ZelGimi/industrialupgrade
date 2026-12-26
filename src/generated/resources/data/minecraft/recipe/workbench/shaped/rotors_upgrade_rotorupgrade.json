@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:nanobox",
+    "B": "industrialupgrade:rotorupgrade_schemes",
+    "C": "#c:casings/nichrome"
+  },
+  "pattern": [
+    "A A",
+    "CBC",
+    "A A"
+  ],
+  "result": {
+    "id": "industrialupgrade:rotors_upgrade/rotorupgrade"
+  }
+}

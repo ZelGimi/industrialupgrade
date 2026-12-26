@@ -1,0 +1,15 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:plates/steel"
+  },
+  "pattern": [
+    "A A",
+    "A A",
+    "A A"
+  ],
+  "result": {
+    "id": "industrialupgrade:lightning_rod/lightning_rod_poles"
+  }
+}

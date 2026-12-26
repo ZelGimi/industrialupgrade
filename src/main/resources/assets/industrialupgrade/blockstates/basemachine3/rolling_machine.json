@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,type=rolling_machine": {
+      "model": "industrialupgrade:block/animation/primal/rolling/body"
+    },
+    "facing=south,type=rolling_machine": {
+      "model": "industrialupgrade:block/animation/primal/rolling/body",
+      "y": 180
+    },
+    "facing=west,type=rolling_machine": {
+      "model": "industrialupgrade:block/animation/primal/rolling/body",
+      "y": 270
+    },
+    "facing=east,type=rolling_machine": {
+      "model": "industrialupgrade:block/animation/primal/rolling/body",
+      "y": 90
+    },
+    "facing=north,type=rolling_machine_active": {
+      "model": "industrialupgrade:block/animation/primal/rolling/body"
+    },
+    "facing=south,type=rolling_machine_active": {
+      "model": "industrialupgrade:block/animation/primal/rolling/body",
+      "y": 180
+    },
+    "facing=west,type=rolling_machine_active": {
+      "model": "industrialupgrade:block/animation/primal/rolling/body",
+      "y": 270
+    },
+    "facing=east,type=rolling_machine_active": {
+      "model": "industrialupgrade:block/animation/primal/rolling/body",
+      "y": 90
+    }
+  }
+}

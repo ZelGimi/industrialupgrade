@@ -1,17 +1,21 @@
 package com.denfop.integration.jei.rotorrods;
 
 
+import com.denfop.integration.jei.IJeiVariantRecipe;
+import com.denfop.integration.jei.JeiIngredientHelper;
 import com.denfop.api.Recipes;
 import com.denfop.api.recipe.BaseMachineRecipe;
-import net.minecraft.item.ItemStack;
+import net.minecraft.world.item.ItemStack;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class RotorsRodHandler {
+public class RotorsRodHandler implements IJeiVariantRecipe {
 
     private static final List<RotorsRodHandler> recipes = new ArrayList<>();
-    private final ItemStack output;
+
+    private List<List<ItemStack>> inputVariants = new ArrayList<>();
+private final ItemStack output;
     private final ItemStack[] input;
 
     public RotorsRodHandler(ItemStack output, ItemStack... inputs) {
@@ -38,7 +42,7 @@ public class RotorsRodHandler {
 
     public static void initRecipes() {
         for (BaseMachineRecipe container : Recipes.recipes.getRecipeList("rod_assembler")) {
-            addRecipe(
+            JeiIngredientHelper.attachInputVariants(addRecipe(
                     container.getOutput().items.get(0),
                     container.input.getInputs().get(0).getInputs().get(0),
                     container.input.getInputs().get(1).getInputs().get(0),
@@ -46,20 +50,31 @@ public class RotorsRodHandler {
                     container.input.getInputs().get(3).getInputs().get(0),
                     container.input.getInputs().get(4).getInputs().get(0),
                     container.input.getInputs().get(5).getInputs().get(0)
-            );
+            ), container);
 
 
         }
     }
 
 
-    public ItemStack[] getInputs() { // Получатель входного предмета рецепта.
+    public ItemStack[] getInputs() {
         return input;
     }
 
-    public ItemStack getOutput() { // Получатель выходного предмета рецепта.
+    public ItemStack getOutput() {
         return output.copy();
     }
 
 
+
+
+    @Override
+    public void setInputVariants(final List<List<ItemStack>> inputVariants) {
+        this.inputVariants = inputVariants == null ? new ArrayList<>() : inputVariants;
+    }
+
+    @Override
+    public List<ItemStack> getInputVariants(final int slot, final ItemStack fallback) {
+        return JeiIngredientHelper.getInputVariants(this.inputVariants, slot, fallback);
+    }
 }

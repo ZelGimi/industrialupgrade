@@ -1,0 +1,25 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "industrialupgrade:level_microchip": 3
+      },
+      "items": "industrialupgrade:crafting_elements/crafting_273_element"
+    },
+    "B": "industrialupgrade:crafting_elements/crafting_21_element",
+    "C": "industrialupgrade:wiring/glass_1",
+    "D": "industrialupgrade:crafting_elements/crafting_270_element",
+    "E": "industrialupgrade:tools/frequency_transmitter"
+  },
+  "pattern": [
+    "AEA",
+    "CBC",
+    "ADA"
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_268_element"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:adv_spectral_box",
+    "B": "#c:doubleplate/superalloyhaynes",
+    "C": "industrialupgrade:reactors/imp_proton_energy_coupler"
+  },
+  "pattern": [
+    "ABA",
+    "BCB",
+    "ABA"
+  ],
+  "result": {
+    "id": "industrialupgrade:reactors/per_proton_energy_coupler"
+  }
+}

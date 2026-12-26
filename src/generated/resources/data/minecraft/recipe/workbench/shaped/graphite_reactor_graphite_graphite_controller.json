@@ -1,0 +1,20 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:graphite_reactor/graphite_casing",
+    "C": "industrialupgrade:crafting_elements/crafting_414_element",
+    "D": "industrialupgrade:crafting_elements/crafting_356_element",
+    "E": "industrialupgrade:crafting_elements/crafting_320_element",
+    "F": "industrialupgrade:crafting_elements/crafting_326_element",
+    "G": "industrialupgrade:crafting_elements/crafting_357_element"
+  },
+  "pattern": [
+    "EFE",
+    "CAC",
+    "DGD"
+  ],
+  "result": {
+    "id": "industrialupgrade:graphite_reactor/graphite_graphite_controller"
+  }
+}

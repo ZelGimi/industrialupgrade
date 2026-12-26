@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:glass/reinforced",
+    "B": "#c:casings/titanium"
+  },
+  "pattern": [
+    "ABA",
+    "BAB",
+    "ABA"
+  ],
+  "result": {
+    "count": 5,
+    "id": "industrialupgrade:steam_turbine/steam_turbine_casing_glass"
+  }
+}

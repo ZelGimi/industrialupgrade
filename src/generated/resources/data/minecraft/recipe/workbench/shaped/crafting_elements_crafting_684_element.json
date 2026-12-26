@@ -1,0 +1,19 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_21_element",
+    "B": "#c:plates/ferromanganese",
+    "C": "#c:plates/aluminiumsilicon",
+    "D": "#c:plates/titanium",
+    "E": "#c:plates/molybdenum"
+  },
+  "pattern": [
+    "CBC",
+    "DAD",
+    "EBE"
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_684_element"
+  }
+}

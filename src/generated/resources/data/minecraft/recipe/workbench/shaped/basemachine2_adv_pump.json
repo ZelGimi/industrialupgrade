@@ -1,0 +1,19 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:basemachine3/pump_iu",
+    "B": "industrialupgrade:crafting_elements/crafting_20_element",
+    "C": "industrialupgrade:crafting_elements/crafting_6_element",
+    "E": "industrialupgrade:crafting_elements/crafting_248_element",
+    "F": "industrialupgrade:crafting_elements/crafting_138_element"
+  },
+  "pattern": [
+    "F F",
+    "CAE",
+    "FBF"
+  ],
+  "result": {
+    "id": "industrialupgrade:basemachine2/adv_pump"
+  }
+}

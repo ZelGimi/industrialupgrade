@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:itemcore/quacore",
+    "B": "industrialupgrade:module_schedule",
+    "C": "industrialupgrade:quantumitems7"
+  },
+  "pattern": [
+    "ACA",
+    " B ",
+    "   "
+  ],
+  "result": {
+    "id": "industrialupgrade:additionmodule/tier_de"
+  }
+}

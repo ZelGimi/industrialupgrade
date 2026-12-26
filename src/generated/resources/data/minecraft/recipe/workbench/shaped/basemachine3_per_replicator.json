@@ -1,0 +1,19 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:basemachine3/imp_replicator",
+    "B": "industrialupgrade:crafting_elements/crafting_117_element",
+    "C": "industrialupgrade:crafting_elements/crafting_120_element",
+    "D": "industrialupgrade:crafting_elements/crafting_140_element",
+    "E": "industrialupgrade:crafting_elements/crafting_107_element"
+  },
+  "pattern": [
+    "DED",
+    "CAB",
+    "D D"
+  ],
+  "result": {
+    "id": "industrialupgrade:basemachine3/per_replicator"
+  }
+}

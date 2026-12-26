@@ -1,0 +1,19 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:casings/manganese",
+    "B": "#c:casings/chromium",
+    "C": "#c:doubleplate/redbrass",
+    "D": "industrialupgrade:basemachine/per_matter",
+    "E": "industrialupgrade:itemcore/procore"
+  },
+  "pattern": [
+    "ABA",
+    "CDC",
+    "EBE"
+  ],
+  "result": {
+    "id": "industrialupgrade:solid/night_solidmatter"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "model": {
+    "type": "industrialupgrade:item_overrides",
+    "base": {
+      "type": "minecraft:model",
+      "model": "industrialupgrade:item/battery/re_battery"
+    },
+    "overrides": [
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "industrialupgrade:item/battery/re_battery0"
+        },
+        "predicate": {
+          "level": 0.0
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "industrialupgrade:item/battery/re_battery1"
+        },
+        "predicate": {
+          "level": 0.25
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "industrialupgrade:item/battery/re_battery2"
+        },
+        "predicate": {
+          "level": 0.5
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "industrialupgrade:item/battery/re_battery3"
+        },
+        "predicate": {
+          "level": 0.75
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "industrialupgrade:item/battery/re_battery4"
+        },
+        "predicate": {
+          "level": 1.0
+        }
+      }
+    ]
+  }
+}

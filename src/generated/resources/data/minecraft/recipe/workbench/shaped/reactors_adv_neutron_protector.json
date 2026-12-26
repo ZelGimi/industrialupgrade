@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:neutroniumingot",
+    "B": "industrialupgrade:radiationresources/california_gem",
+    "C": "industrialupgrade:reactors/neutron_protector"
+  },
+  "pattern": [
+    "ABA",
+    "BCB",
+    "ABA"
+  ],
+  "result": {
+    "id": "industrialupgrade:reactors/adv_neutron_protector"
+  }
+}

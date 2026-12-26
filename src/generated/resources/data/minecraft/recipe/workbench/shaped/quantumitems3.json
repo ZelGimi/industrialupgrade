@@ -1,0 +1,19 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:quantumitems7",
+    "B": "#c:doubleplate/iridium",
+    "C": "industrialupgrade:photoniy_ingot",
+    "D": "#c:casings/iridium",
+    "F": "industrialupgrade:quantumitems2"
+  },
+  "pattern": [
+    "CDC",
+    "BAB",
+    "CFC"
+  ],
+  "result": {
+    "id": "industrialupgrade:quantumitems3"
+  }
+}

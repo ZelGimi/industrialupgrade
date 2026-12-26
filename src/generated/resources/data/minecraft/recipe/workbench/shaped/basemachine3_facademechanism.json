@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:blockresource/machine",
+    "B": "industrialupgrade:crafting_elements/crafting_66_element",
+    "C": "industrialupgrade:crafting_elements/crafting_90_element",
+    "D": "industrialupgrade:crafting_elements/crafting_44_element"
+  },
+  "pattern": [
+    " C ",
+    "BAB",
+    " D "
+  ],
+  "result": {
+    "id": "industrialupgrade:basemachine3/facademechanism"
+  }
+}

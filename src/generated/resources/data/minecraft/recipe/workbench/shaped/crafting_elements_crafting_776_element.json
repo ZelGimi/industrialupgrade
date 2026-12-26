@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:casings/niobiumtitanium",
+    "B": "industrialupgrade:charged_quartz",
+    "C": "#c:casings/invar"
+  },
+  "pattern": [
+    "CAC",
+    "ABA",
+    "CAC"
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_776_element"
+  }
+}

@@ -1,66 +1,49 @@
 package com.denfop.items;
 
-import com.denfop.Constants;
+import net.minecraft.world.item.Item;
+import net.minecraft.resources.ResourceKey;
+import java.util.function.Consumer;
+import net.minecraft.world.item.component.TooltipDisplay;
 import com.denfop.IUCore;
-import com.denfop.Localization;
 import com.denfop.items.reactors.ItemDamage;
-import net.minecraft.client.renderer.block.model.ModelResourceLocation;
-import net.minecraft.client.util.ITooltipFlag;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemStack;
-import net.minecraft.util.text.translation.I18n;
-import net.minecraft.world.World;
-import net.minecraftforge.client.model.ModelLoader;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import com.denfop.tabs.IItemTab;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
 
 import javax.annotation.Nonnull;
-import java.util.List;
+import javax.annotation.Nullable;
 
-public class ItemMesh extends ItemDamage {
-
+public class ItemMesh extends ItemDamage implements IItemTab {
     private final int level;
 
-    public ItemMesh(final String name, final int maxDamage, int level) {
-        super(name, maxDamage);
+    public ItemMesh(ResourceKey<Item> key, final String name, final int maxDamage, int level) {
+        super(new Properties().setId(key).overrideDescription(com.denfop.utils.LegacyItemNames.description(key, "ItemMain")).stacksTo(1), maxDamage);
         this.level = level;
-        this.setCreativeTab(IUCore.ItemTab);
-        setMaxStackSize(1);
-    }
-
-    @SideOnly(Side.CLIENT)
-    public static ModelResourceLocation getModelLocation(String name) {
-
-        final String loc = Constants.MOD_ID +
-                ':' +
-                "mesh" + "/" + name;
-        return new ModelResourceLocation(loc, null);
     }
 
     @Override
-    public void addInformation(
-            @Nonnull final ItemStack stack,
-            final World world,
-            @Nonnull final List<String> tooltip,
-            @Nonnull final ITooltipFlag advanced
-    ) {
-        super.addInformation(stack, world, tooltip, advanced);
-        tooltip.add(Localization.translate("iu.reactoritem.durability") + " " + (this.getMaxCustomDamage(stack) - this.getCustomDamage(
-                stack)) + "/" + this.getMaxCustomDamage(stack));
-
+    public CreativeModeTab getItemCategory() {
+        return IUCore.ItemTab;
     }
 
     public int getLevel() {
         return level;
     }
 
-    @SideOnly(Side.CLIENT)
-    public void registerModel(Item item, int meta, String name) {
-        ModelLoader.setCustomModelResourceLocation(item, meta, getModelLocation(name));
-    }
+    @Override
+    public void appendHoverText(
+            @Nonnull final ItemStack stack,
+            @Nullable final TooltipContext world,
+            TooltipDisplay display,
+            @Nonnull final Consumer<Component> tooltip,
+            @Nonnull final TooltipFlag flag
+    ) {
+        super.appendHoverText(stack, world, display, tooltip, flag);
 
-    public String getItemStackDisplayName(ItemStack stack) {
-        return I18n.translateToLocal(this.getUnlocalizedName(stack).replace("item", "iu").replace(".name", ""));
+        tooltip.accept(Component.translatable("iu.reactoritem.durability")
+                .append(" " + (this.getMaxCustomDamage(stack) - this.getCustomDamage(stack)) + "/" + this.getMaxCustomDamage(stack)));
     }
 
 }

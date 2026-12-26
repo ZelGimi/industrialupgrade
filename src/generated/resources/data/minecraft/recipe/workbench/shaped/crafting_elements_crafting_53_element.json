@@ -1,0 +1,19 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_21_element",
+    "B": "#c:ores/iron",
+    "C": "#c:ores/gold",
+    "D": "#c:ores/emerald",
+    "E": "#c:ores/diamond"
+  },
+  "pattern": [
+    " B ",
+    "CAD",
+    " E "
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_53_element"
+  }
+}

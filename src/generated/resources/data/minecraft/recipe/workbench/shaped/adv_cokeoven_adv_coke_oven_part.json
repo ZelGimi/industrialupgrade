@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:plates/berylliumbronze",
+    "B": "industrialupgrade:cokeoven/coke_oven_part",
+    "C": "#c:plates/permalloy"
+  },
+  "pattern": [
+    " A ",
+    "CBC",
+    " A "
+  ],
+  "result": {
+    "id": "industrialupgrade:adv_cokeoven/adv_coke_oven_part"
+  }
+}

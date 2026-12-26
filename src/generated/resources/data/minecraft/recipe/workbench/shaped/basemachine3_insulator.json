@@ -1,0 +1,20 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:blockresource/advanced_machine",
+    "B": "industrialupgrade:motors_with_improved_bearings_",
+    "C": "industrialupgrade:crafting_elements/crafting_662_element",
+    "D": "industrialupgrade:crafting_elements/crafting_27_element",
+    "E": "industrialupgrade:crafting_elements/crafting_676_element",
+    "H": "industrialupgrade:crafting_elements/crafting_44_element"
+  },
+  "pattern": [
+    "H D",
+    "CAE",
+    " B "
+  ],
+  "result": {
+    "id": "industrialupgrade:basemachine3/insulator"
+  }
+}

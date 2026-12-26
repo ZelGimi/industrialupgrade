@@ -1,6 +1,6 @@
 {
   "parent" : "industrialupgrade:item/default",
   "textures" : {
-    "layer0" : "industrialupgrade:items/electrium_smalldust"
+    "layer0" : "industrialupgrade:item/electrium_smalldust"
   }
 }

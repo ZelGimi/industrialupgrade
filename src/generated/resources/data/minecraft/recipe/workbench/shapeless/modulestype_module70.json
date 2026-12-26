@@ -1,0 +1,10 @@
+{
+  "type": "industrialupgrade:shapeless_recipe",
+  "category": "misc",
+  "ingredients": [
+    "industrialupgrade:machines/neutronium_solar_panel"
+  ],
+  "result": {
+    "id": "industrialupgrade:modulestype/module70"
+  }
+}

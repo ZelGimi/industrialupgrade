@@ -1,0 +1,19 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:casings/aluminium",
+    "B": "#c:casings/spinel",
+    "C": "#c:doubleplate/manganese",
+    "D": "industrialupgrade:basemachine/per_matter",
+    "E": "industrialupgrade:itemcore/procore"
+  },
+  "pattern": [
+    "ABA",
+    "CDC",
+    "EBE"
+  ],
+  "result": {
+    "id": "industrialupgrade:solid/solidmatter"
+  }
+}

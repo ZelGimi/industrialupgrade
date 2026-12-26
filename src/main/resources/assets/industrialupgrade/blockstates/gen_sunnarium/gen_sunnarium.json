@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,type=gen_sunnarium": {
+      "model": "industrialupgrade:block/animation/energy_matter/solar/static"
+    },
+    "facing=south,type=gen_sunnarium": {
+      "model": "industrialupgrade:block/animation/energy_matter/solar/static",
+      "y": 180
+    },
+    "facing=west,type=gen_sunnarium": {
+      "model": "industrialupgrade:block/animation/energy_matter/solar/static",
+      "y": 270
+    },
+    "facing=east,type=gen_sunnarium": {
+      "model": "industrialupgrade:block/animation/energy_matter/solar/static",
+      "y": 90
+    },
+    "facing=north,type=gen_sunnarium_active": {
+      "model": "industrialupgrade:block/animation/energy_matter/solar/static"
+    },
+    "facing=south,type=gen_sunnarium_active": {
+      "model": "industrialupgrade:block/animation/energy_matter/solar/static",
+      "y": 180
+    },
+    "facing=west,type=gen_sunnarium_active": {
+      "model": "industrialupgrade:block/animation/energy_matter/solar/static",
+      "y": 270
+    },
+    "facing=east,type=gen_sunnarium_active": {
+      "model": "industrialupgrade:block/animation/energy_matter/solar/static",
+      "y": 90
+    }
+  }
+}

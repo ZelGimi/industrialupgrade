@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:plates/nickel",
+    "B": "#c:plates/cobalt",
+    "C": "#c:plates/iron"
+  },
+  "pattern": [
+    "AAA",
+    " B ",
+    " C "
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_144_element"
+  }
+}

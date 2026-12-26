@@ -1,0 +1,25 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:itemcore/admcore",
+    "B": "industrialupgrade:quantumitems3",
+    "C": "industrialupgrade:quantumitems2",
+    "D": "industrialupgrade:crafting_elements/crafting_21_element",
+    "E": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "industrialupgrade:level_microchip": 9
+      },
+      "items": "industrialupgrade:circuit/spectralcircuit"
+    }
+  },
+  "pattern": [
+    "EDE",
+    "BAB",
+    "CCC"
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_250_element"
+  }
+}

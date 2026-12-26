@@ -1,18 +1,18 @@
 package com.denfop.api.reactors;
 
+import com.denfop.api.transfer.MachineFluidTank;
 import com.denfop.api.multiblock.IMainMultiBlock;
-import net.minecraft.item.ItemStack;
-import net.minecraftforge.fluids.FluidTank;
+import net.minecraft.world.item.ItemStack;
 
 public interface IHeatReactor extends IAdvReactor, IMainMultiBlock {
 
-    FluidTank getWaterTank();
+    MachineFluidTank getWaterTank();
 
-    FluidTank getOxygenTank();
+    MachineFluidTank getOxygenTank();
 
-    FluidTank getHydrogenTank();
+    MachineFluidTank getHydrogenTank();
 
-    FluidTank getHeliumTank();
+    MachineFluidTank getHeliumTank();
 
     int[] getLengthGraphiteIndex(int index);
 

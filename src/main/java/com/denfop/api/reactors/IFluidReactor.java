@@ -1,17 +1,17 @@
 package com.denfop.api.reactors;
 
+import com.denfop.api.transfer.MachineFluidTank;
 import com.denfop.api.multiblock.IMainMultiBlock;
-import net.minecraftforge.fluids.FluidTank;
 
 public interface IFluidReactor extends IAdvReactor, IMainMultiBlock {
 
-    FluidTank getInputTank();
+    MachineFluidTank getInputTank();
 
-    FluidTank getCoolantTank();
+    MachineFluidTank getCoolantTank();
 
-    FluidTank getHotCoolantTank();
+    MachineFluidTank getHotCoolantTank();
 
-    FluidTank getOutputTank();
+    MachineFluidTank getOutputTank();
 
     int getPressure();
 

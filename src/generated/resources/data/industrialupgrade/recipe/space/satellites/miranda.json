@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:satellite_add",
+  "angle": 1,
+  "colonies": true,
+  "distance": 0.325,
+  "level": "fourth",
+  "name": "miranda",
+  "oxygen": false,
+  "planet": "uranus",
+  "pressure": false,
+  "rotation": 2.4,
+  "size": 0.05,
+  "system": "solarsystem",
+  "temperature": -195,
+  "texture": "industrialupgrade:textures/planet/miranda.png",
+  "time": 1.2,
+  "type_body": "neutral"
+}

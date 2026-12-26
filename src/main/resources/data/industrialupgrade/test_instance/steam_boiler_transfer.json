@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "environment": "minecraft:default",
+  "function": "industrialupgrade:steam_boiler_transfer",
+  "max_ticks": 30,
+  "structure": "minecraft:empty"
+}

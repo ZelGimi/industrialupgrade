@@ -1,0 +1,19 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:gas_chamber/primal_gas_chamber",
+    "B": "industrialupgrade:blockresource/advanced_machine",
+    "C": "industrialupgrade:crafting_elements/crafting_263_element",
+    "D": "industrialupgrade:motors_with_improved_bearings_",
+    "E": "industrialupgrade:crafting_elements/crafting_267_element"
+  },
+  "pattern": [
+    " A ",
+    "EBC",
+    " D "
+  ],
+  "result": {
+    "id": "industrialupgrade:basemachine3/gas_combiner"
+  }
+}

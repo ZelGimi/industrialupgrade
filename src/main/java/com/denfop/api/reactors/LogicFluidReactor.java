@@ -1,7 +1,7 @@
 package com.denfop.api.reactors;
 
 import com.denfop.blocks.FluidName;
-import net.minecraftforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.FluidStack;
 
 public class LogicFluidReactor extends LogicReactor {
 
@@ -29,14 +29,14 @@ public class LogicFluidReactor extends LogicReactor {
             }
 
             if (reactorFluid.getInputTank().getFluidAmount() >= 5 * this.reactorFluid.getPressure()) {
-                reactorFluid.getInputTank().drain(5 * this.reactorFluid.getPressure(), true);
+                reactorFluid.getInputTank().extract(5 * this.reactorFluid.getPressure());
                 if (reactorFluid.getOutputTank().getFluidAmount() + 2 * this.reactorFluid.getPressure() <= reactorFluid
                         .getOutputTank()
                         .getCapacity()) {
-                    reactorFluid.getOutputTank().fill(new FluidStack(
-                            FluidName.fluidsteam.getInstance(),
+                    reactorFluid.getOutputTank().insert(new FluidStack(
+                            FluidName.fluidsteam.getInstance().get(),
                             2 * this.reactorFluid.getPressure()
-                    ), true);
+                    ));
                     if (temp_heat > this.getMaxHeat()) {
                         temp_heat -= rand.nextInt((int) Math.max(temp_heat - this.getMaxHeat(), 1));
                         if (temp_heat < 0) {
@@ -50,7 +50,7 @@ public class LogicFluidReactor extends LogicReactor {
                             }
                         }
                     }
-                    reactorFluid.setOutput(generation * (1 + 0.02 * (this.reactorFluid.getPressure() - 1)));
+                    reactorFluid.setOutput(getEffectiveGeneration() * (1 + 0.02 * (this.reactorFluid.getPressure() - 1)));
                 } else {
                     temp_heat += rand.nextInt(100);
                 }
@@ -62,11 +62,11 @@ public class LogicFluidReactor extends LogicReactor {
                 if (this.reactorFluid.getHotCoolantTank().getFluidAmount() + 2 <= this.reactorFluid
                         .getHotCoolantTank()
                         .getCapacity()) {
-                    reactorFluid.getCoolantTank().drain(5, true);
-                    reactorFluid.getHotCoolantTank().fill(new FluidStack(
-                            FluidName.fluidhot_coolant.getInstance(),
+                    reactorFluid.getCoolantTank().extract(5);
+                    reactorFluid.getHotCoolantTank().insert(new FluidStack(
+                            FluidName.fluidhot_coolant.getInstance().get(),
                             2
-                    ), true);
+                    ));
                     if ((int) (temp_heat * 0.2) > 0) {
                         temp_heat -= rand.nextInt((int) (temp_heat * 0.2));
                         if (temp_heat < 0) {

@@ -1,226 +1,94 @@
 package com.denfop.render.mini_smeltery;
 
-import com.denfop.tiles.mechanism.TileEntityMiniSmeltery;
-import net.minecraft.block.state.IBlockState;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.BlockRendererDispatcher;
-import net.minecraft.client.renderer.BufferBuilder;
-import net.minecraft.client.renderer.GlStateManager;
-import net.minecraft.client.renderer.RenderHelper;
-import net.minecraft.client.renderer.Tessellator;
-import net.minecraft.client.renderer.block.model.BakedQuad;
-import net.minecraft.client.renderer.block.model.IBakedModel;
-import net.minecraft.client.renderer.block.model.ItemCameraTransforms;
-import net.minecraft.client.renderer.texture.TextureMap;
-import net.minecraft.client.renderer.vertex.DefaultVertexFormats;
-import net.minecraft.item.ItemStack;
-import net.minecraft.util.EnumFacing;
-import net.minecraft.util.math.Vec3i;
-import net.minecraftforge.fluids.FluidStack;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
-import org.lwjgl.opengl.GL11;
+import com.denfop.blockentity.mechanism.BlockEntityMiniSmeltery;
+import com.denfop.render.RenderFluidBlock;
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.math.Axis;
+import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
+import net.minecraft.client.renderer.feature.ModelFeatureRenderer.CrumblingOverlay;
+import net.minecraft.client.renderer.item.ItemModelResolver;
+import net.minecraft.client.renderer.item.ItemStackRenderState;
+import net.minecraft.client.renderer.state.level.CameraRenderState;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.core.Direction;
+import net.minecraft.util.LightCoordsUtil;
+import net.minecraft.world.item.ItemDisplayContext;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.Nullable;
 
-import java.util.List;
+public class RenderMiniSmeltery implements BlockEntityRenderer<BlockEntityMiniSmeltery, RenderMiniSmeltery.State> {
+    private final ItemModelResolver items;
 
-public class RenderMiniSmeltery {
-
-    @SideOnly(Side.CLIENT)
-    public static void render(TileEntityMiniSmeltery te) {
-        GlStateManager.pushMatrix();
-        if (te.fluidTank1.getFluidAmount() - 144 > 0) {
-            final float scale = (te.fluidTank1.getFluidAmount() - 144) * 1F / te.fluidTank1.getCapacity();
-
-            GlStateManager.enableLighting();
-            GlStateManager.enableColorMaterial();
-            GlStateManager.enableRescaleNormal();
-            GlStateManager.translate(0.1, 0, 0.1);
-            GlStateManager.scale(0.82, 1.2 * scale, 0.82);
-            Minecraft.getMinecraft().getTextureManager().bindTexture(TextureMap.LOCATION_BLOCKS_TEXTURE);
-            BlockRendererDispatcher blockRenderer = Minecraft.getMinecraft().getBlockRendererDispatcher();
-            final FluidStack fluidStack = te.fluidTank1.getFluid();
-            IBlockState state = te.fluidTank1.getFluid().getFluid().getBlock().getDefaultState();
-            IBakedModel model = blockRenderer.getModelForState(state);
-            GL11.glColor4f((fluidStack.getFluid().getColor(fluidStack) >> 16 & 255) / 255.0F,
-                    (fluidStack.getFluid().getColor(fluidStack) >> 8 & 255) / 255.0F,
-                    (fluidStack.getFluid().getColor(fluidStack) & 255) / 255.0F, 1.0F
-            );
-
-            for (EnumFacing enumfacing : EnumFacing.values()) {
-                Tessellator tessellator = Tessellator.getInstance();
-                BufferBuilder bufferbuilder = tessellator.getBuffer();
-                int i = 0;
-                final List<BakedQuad> listQuads = model.getQuads(state, enumfacing, 0L);
-                for (int j = listQuads.size(); i < j; ++i) {
-                    BakedQuad bakedquad = listQuads.get(i);
-
-
-                    bufferbuilder.begin(7, DefaultVertexFormats.ITEM);
-                    bufferbuilder.addVertexData(bakedquad.getVertexData());
-
-
-                    bufferbuilder.putColorRGB_F4(
-                            (fluidStack.getFluid().getColor(fluidStack) >> 16 & 255) / 255.0F,
-                            (fluidStack.getFluid().getColor(fluidStack) >> 8 & 255) / 255.0F,
-                            (fluidStack.getFluid().getColor(fluidStack) & 255) / 255.0F
-                    );
-
-
-                    Vec3i vec3i = bakedquad.getFace().getDirectionVec();
-                    bufferbuilder.putNormal((float) vec3i.getX(), (float) vec3i.getY(), (float) vec3i.getZ());
-                    tessellator.draw();
-                }
-            }
-
-            Tessellator tessellator = Tessellator.getInstance();
-            BufferBuilder bufferbuilder = tessellator.getBuffer();
-            int i = 0;
-            final List<BakedQuad> listQuads = model.getQuads(state, null, 0L);
-            for (int j = listQuads.size(); i < j; ++i) {
-                BakedQuad bakedquad = listQuads.get(i);
-
-
-                bufferbuilder.begin(7, DefaultVertexFormats.ITEM);
-                bufferbuilder.addVertexData(bakedquad.getVertexData());
-
-
-                bufferbuilder.putColorRGB_F4(
-                        (fluidStack.getFluid().getColor(fluidStack) >> 16 & 255) / 255.0F,
-                        (fluidStack.getFluid().getColor(fluidStack) >> 8 & 255) / 255.0F,
-                        (fluidStack.getFluid().getColor(fluidStack) & 255) / 255.0F
-                );
-
-
-                Vec3i vec3i = bakedquad.getFace().getDirectionVec();
-                bufferbuilder.putNormal((float) vec3i.getX(), (float) vec3i.getY(), (float) vec3i.getZ());
-                tessellator.draw();
-            }
-            GlStateManager.disableLighting();
-            GlStateManager.disableColorMaterial();
-        }
-        GlStateManager.popMatrix();
-        GlStateManager.pushMatrix();
-        if (te.outputSlot.isEmpty() && te.fluidTank1.getFluidAmount() > 0) {
-            final float scale = te.fluidTank1.getFluidAmount() * 1F / te.fluidTank1.getCapacity();
-
-            GlStateManager.enableLighting();
-            GlStateManager.enableColorMaterial();
-            GlStateManager.enableRescaleNormal();
-            GlStateManager.translate(0.04, 0.86, 0.04);
-            GlStateManager.scale(0.95, 0.15, 0.95);
-            Minecraft.getMinecraft().getTextureManager().bindTexture(TextureMap.LOCATION_BLOCKS_TEXTURE);
-            BlockRendererDispatcher blockRenderer = Minecraft.getMinecraft().getBlockRendererDispatcher();
-            final FluidStack fluidStack = te.fluidTank1.getFluid();
-            IBlockState state = te.fluidTank1.getFluid().getFluid().getBlock().getDefaultState();
-            IBakedModel model = blockRenderer.getModelForState(state);
-            GL11.glColor4f((fluidStack.getFluid().getColor(fluidStack) >> 16 & 255) / 255.0F,
-                    (fluidStack.getFluid().getColor(fluidStack) >> 8 & 255) / 255.0F,
-                    (fluidStack.getFluid().getColor(fluidStack) & 255) / 255.0F, 1.0F
-            );
-
-            for (EnumFacing enumfacing : EnumFacing.values()) {
-                Tessellator tessellator = Tessellator.getInstance();
-                BufferBuilder bufferbuilder = tessellator.getBuffer();
-                int i = 0;
-                final List<BakedQuad> listQuads = model.getQuads(state, enumfacing, 0L);
-                for (int j = listQuads.size(); i < j; ++i) {
-                    BakedQuad bakedquad = listQuads.get(i);
-
-
-                    bufferbuilder.begin(7, DefaultVertexFormats.ITEM);
-                    bufferbuilder.addVertexData(bakedquad.getVertexData());
-
-
-                    bufferbuilder.putColorRGB_F4(
-                            (fluidStack.getFluid().getColor(fluidStack) >> 16 & 255) / 255.0F,
-                            (fluidStack.getFluid().getColor(fluidStack) >> 8 & 255) / 255.0F,
-                            (fluidStack.getFluid().getColor(fluidStack) & 255) / 255.0F
-                    );
-
-
-                    Vec3i vec3i = bakedquad.getFace().getDirectionVec();
-                    bufferbuilder.putNormal((float) vec3i.getX(), (float) vec3i.getY(), (float) vec3i.getZ());
-                    tessellator.draw();
-                }
-            }
-
-            Tessellator tessellator = Tessellator.getInstance();
-            BufferBuilder bufferbuilder = tessellator.getBuffer();
-            int i = 0;
-            final List<BakedQuad> listQuads = model.getQuads(state, null, 0L);
-            for (int j = listQuads.size(); i < j; ++i) {
-                BakedQuad bakedquad = listQuads.get(i);
-
-
-                bufferbuilder.begin(7, DefaultVertexFormats.ITEM);
-                bufferbuilder.addVertexData(bakedquad.getVertexData());
-
-
-                bufferbuilder.putColorRGB_F4(
-                        (fluidStack.getFluid().getColor(fluidStack) >> 16 & 255) / 255.0F,
-                        (fluidStack.getFluid().getColor(fluidStack) >> 8 & 255) / 255.0F,
-                        (fluidStack.getFluid().getColor(fluidStack) & 255) / 255.0F
-                );
-
-
-                Vec3i vec3i = bakedquad.getFace().getDirectionVec();
-                bufferbuilder.putNormal((float) vec3i.getX(), (float) vec3i.getY(), (float) vec3i.getZ());
-                tessellator.draw();
-            }
-            GlStateManager.disableLighting();
-            GlStateManager.disableColorMaterial();
-        }
-        GlStateManager.popMatrix();
-        GlStateManager.pushMatrix();
-        ItemStack itemstack = te.outputSlot.get();
-
-        if (!itemstack.isEmpty()) {
-
-            Minecraft.getMinecraft().getTextureManager().bindTexture(TextureMap.LOCATION_BLOCKS_TEXTURE);
-            GlStateManager.enableRescaleNormal();
-            GlStateManager.alphaFunc(516, 0.1F);
-            GlStateManager.enableBlend();
-            RenderHelper.enableStandardItemLighting();
-            GlStateManager.translate(0.5, 0.93, 0.25);
-            if (te.getFacing() == EnumFacing.EAST || te.getFacing() == EnumFacing.WEST) {
-                GlStateManager.translate(0.25, 0, 0.25);
-
-
-            }
-            GlStateManager.rotate(90, 1, 0, 0);
-            if (te.getFacing() == EnumFacing.EAST || te.getFacing() == EnumFacing.WEST) {
-                GlStateManager.rotate(90, 0, 0, 1);
-            }
-            GlStateManager.scale(2, 2, 2);
-            GlStateManager.tryBlendFuncSeparate(
-                    GlStateManager.SourceFactor.SRC_ALPHA,
-                    GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA,
-                    GlStateManager.SourceFactor.ONE,
-                    GlStateManager.DestFactor.ZERO
-            );
-
-
-            IBakedModel ibakedmodel = Minecraft.getMinecraft().getRenderItem().getItemModelWithOverrides(
-                    itemstack,
-                    te.getWorld(),
-                    null
-            );
-
-            IBakedModel transformedModel = net.minecraftforge.client.ForgeHooksClient.handleCameraTransforms(
-                    ibakedmodel,
-                    ItemCameraTransforms.TransformType.GROUND,
-                    false
-            );
-            Minecraft.getMinecraft().getRenderItem().renderItem(itemstack, transformedModel);
-            GlStateManager.disableRescaleNormal();
-            GlStateManager.disableBlend();
-            Minecraft
-                    .getMinecraft()
-                    .getRenderManager().renderEngine
-                    .getTexture(TextureMap.LOCATION_BLOCKS_TEXTURE)
-                    .restoreLastBlurMipmap();
-        }
-        GlStateManager.popMatrix();
+    public RenderMiniSmeltery(BlockEntityRendererProvider.Context context) {
+        this.items = context.itemModelResolver();
     }
 
+    @Override
+    public AABB getRenderBoundingBox(BlockEntityMiniSmeltery tile) {
+        return new AABB(tile.getBlockPos()).expandTowards(0.0, 1.0, 0.0);
+    }
+
+    @Override
+    public State createRenderState() {
+        return new State();
+    }
+
+    @Override
+    public boolean shouldRenderOffScreen() {
+        return true;
+    }
+
+    @Override
+    public void extractRenderState(BlockEntityMiniSmeltery tile, State state, float partialTicks, Vec3 cameraPosition,
+                                   @Nullable CrumblingOverlay breakProgress) {
+        BlockEntityRenderer.super.extractRenderState(tile, state, partialTicks, cameraPosition, breakProgress);
+        var tank = tile.fluidTank1;
+        var fluid = tank.getFluid();
+        float height = (float) (tank.getFluidAmount() - 90) / tank.getCapacity();
+        state.tank = height <= 0 ? null : RenderFluidBlock.extractFluid(fluid, tile.getLevel(), state.blockPos, new PoseStack(), height, 0.82F);
+        state.mold = tile.outputSlot.isEmpty() ? RenderFluidBlock.extractFluid(fluid, tile.getLevel(), state.blockPos, new PoseStack(), 0.15F, 0.95F, 1) : null;
+        state.eastWest = tile.getFacing().getAxis() == Direction.Axis.X;
+        items.updateForTopItem(state.output, tile.outputSlot.get(0), ItemDisplayContext.GROUND, tile.getLevel(), null, 0);
+    }
+
+    @Override
+    public void submit(State state, PoseStack pose, SubmitNodeCollector collector, CameraRenderState camera) {
+        if (state.tank != null) {
+            pose.pushPose();
+            pose.translate(0.175, 0, 0.175);
+            state.tank.submit(pose, collector);
+            pose.popPose();
+        }
+        if (state.mold != null) {
+            pose.pushPose();
+            pose.translate(0.04, 0.975, 0.04);
+            state.mold.submit(pose, collector);
+            pose.popPose();
+        }
+        if (!state.output.isEmpty()) {
+            pose.pushPose();
+            pose.translate(0.5, 0.93, 0.25);
+            if (state.eastWest) {
+                pose.translate(0.25, 0, 0.25);
+            }
+            pose.mulPose(Axis.XP.rotationDegrees(90));
+            if (state.eastWest) {
+                pose.mulPose(Axis.ZP.rotationDegrees(90));
+            }
+            pose.scale(2, 2, 2);
+            state.output.submit(pose, collector, LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, 0);
+            pose.popPose();
+        }
+    }
+
+    public static final class State extends BlockEntityRenderState {
+        private final ItemStackRenderState output = new ItemStackRenderState();
+        private @Nullable RenderFluidBlock.FluidRenderState tank;
+        private @Nullable RenderFluidBlock.FluidRenderState mold;
+        private boolean eastWest;
+    }
 }

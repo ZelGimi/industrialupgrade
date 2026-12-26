@@ -1,0 +1,19 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_285_element",
+    "B": "industrialupgrade:quantumitems3",
+    "C": "#c:plates/adamantium",
+    "D": "industrialupgrade:energy_tools/nano_bow",
+    "E": "#c:doubleplate/alcled"
+  },
+  "pattern": [
+    "ABA",
+    "CDC",
+    "EBE"
+  ],
+  "result": {
+    "id": "industrialupgrade:energy_tools/quantum_bow"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,type=satellite_assembler": {
+      "model": "industrialupgrade:block/animation/aerospace/satellite/body"
+    },
+    "facing=south,type=satellite_assembler": {
+      "model": "industrialupgrade:block/animation/aerospace/satellite/body",
+      "y": 180
+    },
+    "facing=west,type=satellite_assembler": {
+      "model": "industrialupgrade:block/animation/aerospace/satellite/body",
+      "y": 270
+    },
+    "facing=east,type=satellite_assembler": {
+      "model": "industrialupgrade:block/animation/aerospace/satellite/body",
+      "y": 90
+    },
+    "facing=north,type=satellite_assembler_active": {
+      "model": "industrialupgrade:block/animation/aerospace/satellite/body"
+    },
+    "facing=south,type=satellite_assembler_active": {
+      "model": "industrialupgrade:block/animation/aerospace/satellite/body",
+      "y": 180
+    },
+    "facing=west,type=satellite_assembler_active": {
+      "model": "industrialupgrade:block/animation/aerospace/satellite/body",
+      "y": 270
+    },
+    "facing=east,type=satellite_assembler_active": {
+      "model": "industrialupgrade:block/animation/aerospace/satellite/body",
+      "y": 90
+    }
+  }
+}

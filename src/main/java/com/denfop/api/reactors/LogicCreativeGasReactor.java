@@ -22,7 +22,7 @@ public class LogicCreativeGasReactor extends LogicCreativeReactor {
     @Override
     public void onTick() {
         final double log = (Math.log(64) / Math.log(4));
-        double temp = this.generation * 1.175;
+        double temp = this.getEffectiveGeneration();
         if (this.rodsList.isEmpty()) {
 
             if (this.temp_heat >= 1) {

@@ -1,0 +1,20 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_623_element",
+    "B": "industrialupgrade:moremachine3/quad_farmer",
+    "C": "industrialupgrade:crafting_elements/crafting_622_element",
+    "D": "industrialupgrade:crafting_elements/crafting_52_element",
+    "E": "industrialupgrade:crafting_elements/crafting_611_element",
+    "H": "industrialupgrade:crafting_elements/crafting_604_element"
+  },
+  "pattern": [
+    "AHA",
+    "DBE",
+    "ACA"
+  ],
+  "result": {
+    "id": "industrialupgrade:photonic_machine/photonic_fermer"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_164_element",
+    "B": "#c:plates/iron",
+    "C": "#minecraft:planks"
+  },
+  "pattern": [
+    "B B",
+    "A A",
+    "CCC"
+  ],
+  "result": {
+    "id": "industrialupgrade:basemachine3/rolling_machine"
+  }
+}

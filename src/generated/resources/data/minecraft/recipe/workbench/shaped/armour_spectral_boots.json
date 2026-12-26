@@ -1,0 +1,26 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:armour/quantum_boots",
+    "B": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "industrialupgrade:level_microchip": 9
+      },
+      "items": "industrialupgrade:circuit/spectralcircuit"
+    },
+    "C": "industrialupgrade:battery/itembatlamacrystal",
+    "D": "industrialupgrade:quantumitems4",
+    "E": "industrialupgrade:adv_spectral_box",
+    "F": "industrialupgrade:compresscarbonultra"
+  },
+  "pattern": [
+    "DBD",
+    "CAC",
+    "EFE"
+  ],
+  "result": {
+    "id": "industrialupgrade:armour/spectral_boots"
+  }
+}

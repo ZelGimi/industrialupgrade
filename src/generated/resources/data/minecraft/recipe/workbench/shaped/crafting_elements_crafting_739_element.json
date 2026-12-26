@@ -1,0 +1,16 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:plates/cobaltchrome",
+    "B": "#c:plates/niobiumtitanium"
+  },
+  "pattern": [
+    " AB",
+    "ABA",
+    " A "
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_739_element"
+  }
+}

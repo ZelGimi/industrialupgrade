@@ -1,319 +1,224 @@
 package com.denfop.events;
 
 import com.denfop.Constants;
-import com.denfop.IUItem;
-import com.denfop.api.item.IHazmatLike;
-import com.denfop.api.radiationsystem.EnumLevelRadiation;
-import com.denfop.api.radiationsystem.Radiation;
-import com.denfop.api.radiationsystem.RadiationSystem;
-import com.denfop.api.research.ResearchSystem;
-import com.denfop.api.research.main.BaseLevelSystem;
-import com.denfop.api.research.main.EnumLeveling;
-import com.denfop.audio.EnumSound;
-import com.denfop.utils.ModUtils;
+import com.denfop.client.gui.GuiColorMesh;
+import net.minecraft.client.renderer.RenderPipelines;
+import com.denfop.api.item.armor.HazmatLike;
+import com.denfop.api.pollution.radiation.EnumLevelRadiation;
+import com.denfop.api.pollution.radiation.Radiation;
+import com.denfop.api.pollution.radiation.RadiationSystem;
+import com.denfop.items.ItemCraftingElements;
+import com.denfop.sound.EnumSound;
+import com.mojang.blaze3d.vertex.VertexFormat;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.entity.EntityPlayerSP;
-import net.minecraft.client.renderer.GlStateManager;
-import net.minecraft.client.renderer.RenderHelper;
-import net.minecraft.client.renderer.RenderItem;
-import net.minecraft.item.ItemStack;
-import net.minecraft.util.EnumHand;
-import net.minecraft.util.ResourceLocation;
-import net.minecraftforge.fml.client.FMLClientHandler;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
-import org.lwjgl.opengl.GL11;
-import org.lwjgl.opengl.GL12;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 
 public class ClientTickHandler {
+    private static final Identifier DOSIMETER =
+            Identifier.tryBuild(Constants.MOD_ID, "textures/gui/gui_dosimeter.png");
 
-    public static final Minecraft mc = FMLClientHandler.instance().getClient();
-    protected static final RenderItem itemRender = mc.getRenderItem();
+    private static final double MIN_ANGLE = -70.6;
+    private static final double MAX_ANGLE = 83.7;
 
-    @SideOnly(Side.CLIENT)
-    public static void onTickRender() {
-        final EntityPlayerSP entityClientPlayer = mc.player;
-        if (mc.world != null && mc.inGameHasFocus && !mc.gameSettings.showDebugInfo) {
-            GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
-            GL11.glPushMatrix();
-            GL11.glDisable(GL11.GL_LIGHTING);
-            GL11.glEnable(GL12.GL_RESCALE_NORMAL);
-            GlStateManager.disableLighting();
-            GlStateManager.enableDepth();
-            itemRender.zLevel = 100.0F;
-            mc.getTextureManager().bindTexture(new ResourceLocation(Constants.MOD_ID, "textures/gui/guilevel.png"));
-            BaseLevelSystem system = ResearchSystem.instance.getLevel(entityClientPlayer);
-            GL11.glScalef(1.7f, 1.7f, 1.7f);
-           /* if (system == null) {
-                GL11.glEnable(GL11.GL_LIGHTING);
-                GlStateManager.enableLighting();
+    private static final double[] DIAL_ANGLES = {MIN_ANGLE, -41.6, -6.9, 26.0, 60.4, MAX_ANGLE};
+    private static LocalPlayer needlePlayer;
+    private static Level needleLevel;
+    private static long lastNeedleNanos;
+    private static double needleAngle;
+    private static double needleVelocity;
+    private static double needlePhase;
 
-                RenderHelper.enableStandardItemLighting();
-                GL11.glColor4f(0.1F, 1, 0.1F, 1);
+    private static boolean radiationSoundEnabled = true;
+    private static boolean radiationSoundChord;
+    private static long lastRadiationSoundTick = Long.MIN_VALUE;
+    private static int lastRadiationSoundPlayer = Integer.MIN_VALUE;
 
-                GL11.glPopMatrix();
-                return;
-            }*/
-            mc.ingameGUI.drawString(mc.fontRenderer, system.getLevelPoint(EnumLeveling.BASE) + "",
-                    8, 6, ModUtils.convertRGBcolorToInt(44, 192, 224)
-            );
-            mc.ingameGUI.drawString(mc.fontRenderer, system.getLevelPoint(EnumLeveling.PRACTICE) + "",
-                    8, 26, ModUtils.convertRGBcolorToInt(229, 201, 15)
-            );
-            mc.ingameGUI.drawString(mc.fontRenderer, system.getLevelPoint(EnumLeveling.THEORY) + "",
-                    8, 46, ModUtils.convertRGBcolorToInt(6, 254, 197)
-            );
-            mc.ingameGUI.drawString(mc.fontRenderer, system.getLevelPoint(EnumLeveling.PVP) + "",
-                    8, 66, ModUtils.convertRGBcolorToInt(255, 8, 4)
-            );
-            mc.getTextureManager().bindTexture(new ResourceLocation(Constants.MOD_ID, "textures/gui/guilevel.png"));
-            GL11.glScalef(0.5f, 0.5f, 0.5f);
-            GL11.glScalef(0.5f, 0.5f, 0.5f);
-
-            GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
-            mc.ingameGUI.drawTexturedModalRect(0, 4, 0, 51, 240, 76);
-            double bar = system.getBar(EnumLeveling.BASE, 132);
-            mc.ingameGUI.drawTexturedModalRect(97, 29, 97, 155, (int) bar, 26);
-            mc.getTextureManager().bindTexture(new ResourceLocation(Constants.MOD_ID, "textures/gui/guilevel1.png"));
-            GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
-            mc.ingameGUI.drawTexturedModalRect(0, 84, 0, 51, 240, 76);
-            bar = system.getBar(EnumLeveling.PRACTICE, 132);
-            mc.ingameGUI.drawTexturedModalRect(97, 109, 97, 155, (int) bar, 26);
-
-            mc.getTextureManager().bindTexture(new ResourceLocation(Constants.MOD_ID, "textures/gui/guilevel3.png"));
-            GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
-            mc.ingameGUI.drawTexturedModalRect(0, 164, 0, 51, 240, 76);
-            bar = system.getBar(EnumLeveling.THEORY, 132);
-            mc.ingameGUI.drawTexturedModalRect(97, 189, 97, 155, (int) bar, 26);
-
-            mc.getTextureManager().bindTexture(new ResourceLocation(Constants.MOD_ID, "textures/gui/guilevel2.png"));
-            GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
-            mc.ingameGUI.drawTexturedModalRect(0, 244, 0, 51, 240, 76);
-            bar = system.getBar(EnumLeveling.PVP, 132);
-            mc.ingameGUI.drawTexturedModalRect(97, 269, 97, 155, (int) bar, 26);
-
-
-            GL11.glEnable(GL11.GL_LIGHTING);
-            GlStateManager.enableLighting();
-
-            RenderHelper.enableStandardItemLighting();
-            GL11.glColor4f(0.1F, 1, 0.1F, 1);
-
-            GL11.glPopMatrix();
-        }
-
-
+    public static boolean isRadiationSoundEnabled() {
+        return radiationSoundEnabled;
     }
 
-    @SideOnly(Side.CLIENT)
-    public static void onTickRender1() {
-        final EntityPlayerSP entityClientPlayer = mc.player;
-        if (entityClientPlayer == null) {
+    public static boolean handleRadiationSoundKeys(boolean change, boolean armor) {
+        LocalPlayer player = Minecraft.getInstance().player;
+        if (player == null) {
+            radiationSoundChord = false;
+            return false;
+        }
+        if (radiationSoundChord) {
+            if (!change && !armor) radiationSoundChord = false;
+            return true;
+        }
+        if (change && armor && shouldDisplayRadiationInfo(player)) {
+            radiationSoundChord = true;
+            radiationSoundEnabled = !radiationSoundEnabled;
+            player.sendOverlayMessage(
+                    net.minecraft.network.chat.Component.translatable(
+                            radiationSoundEnabled
+                                    ? "iu.radiation.sound.on"
+                                    : "iu.radiation.sound.off"));
+            return true;
+        }
+        return false;
+    }
+
+    private static void playRadiationSound(EnumSound sound, float volume) {
+        LocalPlayer player = Minecraft.getInstance().player;
+        if (!radiationSoundEnabled || player == null) return;
+        long tick = player.level().getGameTime();
+        if (lastRadiationSoundPlayer == player.getId() && lastRadiationSoundTick == tick) return;
+        lastRadiationSoundPlayer = player.getId();
+        lastRadiationSoundTick = tick;
+        player.playSound(sound.getSoundEvent(), volume, 1F);
+    }
+
+    public static void onTickRender1(GuiGraphicsExtractor pose) {
+        Minecraft mc = Minecraft.getInstance();
+        LocalPlayer player = mc.player;
+        if (player == null
+                || mc.level == null
+                || !mc.level.dimension().equals(Level.OVERWORLD)
+                || !shouldDisplayRadiationInfo(player)) {
+            resetNeedle();
             return;
         }
-        ItemStack stack = entityClientPlayer.getHeldItem(EnumHand.MAIN_HAND);
-
-
-        if (mc.world != null && mc.inGameHasFocus &&
-                !mc.gameSettings.showDebugInfo && ((stack.getItem() == IUItem.crafting_elements && stack.getItemDamage() == 40) || IHazmatLike.hasCompleteHazmat(
-                mc.player))) {
-            String radiation_amount_player = ModUtils.getString(entityClientPlayer
-                    .getEntityData()
-                    .getDouble("radiation")) + " Sv";
-            mc.fontRenderer.drawString(radiation_amount_player, 40, 90, ModUtils.convertRGBcolorToInt(255, 255, 255));
-            GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
-            GL11.glPushMatrix();
-            GL11.glDisable(GL11.GL_LIGHTING);
-            GL11.glEnable(GL12.GL_RESCALE_NORMAL);
-            GlStateManager.disableLighting();
-            GlStateManager.enableDepth();
-            itemRender.zLevel = 100.0F;
-            mc.getTextureManager().bindTexture(new ResourceLocation(Constants.MOD_ID, "textures/gui/gui_dosimeter.png"));
-            GL11.glScalef(0.4f, 0.4f, 0.4f);
-            GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
-            mc.ingameGUI.drawTexturedModalRect(0, 10, 0, 0, 256, 256);
-
-            if (entityClientPlayer.getEntityWorld().provider.getDimension() != 0) {
-                if (entityClientPlayer.getEntityWorld().getWorldTime() % 2 == 0) {
-                    mc.getTextureManager().bindTexture(new ResourceLocation(Constants.MOD_ID, "textures/gui/radiation/0.png"));
-                } else {
-                    mc.getTextureManager().bindTexture(new ResourceLocation(Constants.MOD_ID, "textures/gui/radiation/1.png"));
-                }
-                mc.ingameGUI.drawTexturedModalRect(0, 10, 0, 0, 256, 256);
-            } else {
-                Radiation radiation =
-                        RadiationSystem.rad_system.getMap().get(entityClientPlayer
-                                .getEntityWorld()
-                                .getChunkFromBlockCoords(entityClientPlayer.getPosition())
-                                .getPos());
-                if (radiation == null) {
-                    if (entityClientPlayer.getEntityWorld().getWorldTime() % 4 == 0) {
-                        mc.getTextureManager().bindTexture(new ResourceLocation(
-                                Constants.MOD_ID,
-                                "textures/gui/radiation/0.png"
-                        ));
-                    } else {
-                        mc.getTextureManager().bindTexture(new ResourceLocation(
-                                Constants.MOD_ID,
-                                "textures/gui/radiation/1.png"
-                        ));
-                    }
-                    if (entityClientPlayer.getEntityWorld().getWorldTime() % 20 == 0) {
-                        entityClientPlayer.playSound(EnumSound.low_radiation.getSoundEvent(), 1, 1);
-                    }
-                    mc.ingameGUI.drawTexturedModalRect(0, 10, 0, 0, 256, 256);
-                } else {
-                    if (radiation.getLevel() == EnumLevelRadiation.LOW) {
-                        int col = (int) ((radiation.getRadiation() / 800) * 2);
-
-                        if (entityClientPlayer.getEntityWorld().getWorldTime() % 2 == 0) {
-                            mc.getTextureManager().bindTexture(new ResourceLocation(
-                                    Constants.MOD_ID,
-                                    "textures/gui/radiation/" + col + ".png"
-                            ));
-                        } else if (entityClientPlayer.getEntityWorld().getWorldTime() % 9 == 0) {
-                            mc.getTextureManager().bindTexture(new ResourceLocation(
-                                    Constants.MOD_ID,
-                                    "textures/gui/radiation/" + (int) Math.max(0, col - 1) + ".png"
-                            ));
-                        } else if (entityClientPlayer.getEntityWorld().getWorldTime() % 5 == 0) {
-                            mc.getTextureManager().bindTexture(new ResourceLocation(
-                                    Constants.MOD_ID,
-                                    "textures/gui/radiation/" + (col + 1) + ".png"
-                            ));
-                        } else {
-                            mc.getTextureManager().bindTexture(new ResourceLocation(
-                                    Constants.MOD_ID,
-                                    "textures/gui/radiation/" + (col) + ".png"
-                            ));
-                        }
-                        if (entityClientPlayer.getEntityWorld().getWorldTime() % 20 == 0) {
-                            entityClientPlayer.playSound(EnumSound.low_radiation.getSoundEvent(), 1, 1);
-                        }
-                        mc.ingameGUI.drawTexturedModalRect(0, 10, 0, 0, 256, 256);
-                    } else if (radiation.getLevel() == EnumLevelRadiation.DEFAULT) {
-                        int col = (int) ((radiation.getRadiation() / 800) * 4);
-                        if (entityClientPlayer.getEntityWorld().getWorldTime() % 2 == 0) {
-                            mc.getTextureManager().bindTexture(new ResourceLocation(
-                                    Constants.MOD_ID,
-                                    "textures/gui/radiation/" + (3 + col) + ".png"
-                            ));
-                        } else if (entityClientPlayer.getEntityWorld().getWorldTime() % 9 == 0) {
-                            mc.getTextureManager().bindTexture(new ResourceLocation(
-                                    Constants.MOD_ID,
-                                    "textures/gui/radiation/" + (2 + col) + ".png"
-                            ));
-                        } else if (entityClientPlayer.getEntityWorld().getWorldTime() % 5 == 0) {
-                            mc.getTextureManager().bindTexture(new ResourceLocation(
-                                    Constants.MOD_ID,
-                                    "textures/gui/radiation/" + (4 + col) + ".png"
-                            ));
-                        } else {
-                            mc.getTextureManager().bindTexture(new ResourceLocation(
-                                    Constants.MOD_ID,
-                                    "textures/gui/radiation/" + (3 + col) + ".png"
-                            ));
-                        }
-                        if (entityClientPlayer.getEntityWorld().getWorldTime() % 20 == 0) {
-                            entityClientPlayer.playSound(EnumSound.default_radiation.getSoundEvent(), 1, 1);
-                        }
-                        mc.ingameGUI.drawTexturedModalRect(0, 10, 0, 0, 256, 256);
-                    } else if (radiation.getLevel() == EnumLevelRadiation.MEDIUM) {
-                        int col = (int) ((radiation.getRadiation() / 800) * 3);
-
-                        if (entityClientPlayer.getEntityWorld().getWorldTime() % 2 == 0) {
-                            mc.getTextureManager().bindTexture(new ResourceLocation(
-                                    Constants.MOD_ID,
-                                    "textures/gui/radiation/" + (7 + col) + ".png"
-                            ));
-                        } else if (entityClientPlayer.getEntityWorld().getWorldTime() % 9 == 0) {
-                            mc.getTextureManager().bindTexture(new ResourceLocation(
-                                    Constants.MOD_ID,
-                                    "textures/gui/radiation/" + (6 + col) + ".png"
-                            ));
-                        } else if (entityClientPlayer.getEntityWorld().getWorldTime() % 5 == 0) {
-                            mc.getTextureManager().bindTexture(new ResourceLocation(
-                                    Constants.MOD_ID,
-                                    "textures/gui/radiation/" + (8 + col) + ".png"
-                            ));
-                        } else {
-                            mc.getTextureManager().bindTexture(new ResourceLocation(
-                                    Constants.MOD_ID,
-                                    "textures/gui/radiation/" + (7 + col) + ".png"
-                            ));
-                        }
-                        if (entityClientPlayer.getEntityWorld().getWorldTime() % 20 == 0) {
-                            entityClientPlayer.playSound(EnumSound.medium_radiation.getSoundEvent(), 1, 1);
-                        }
-                        mc.ingameGUI.drawTexturedModalRect(0, 10, 0, 0, 256, 256);
-                    } else if (radiation.getLevel() == EnumLevelRadiation.HIGH) {
-                        int col = (int) ((radiation.getRadiation() / 800) * 2);
-                        if (entityClientPlayer.getEntityWorld().getWorldTime() % 2 == 0) {
-                            mc.getTextureManager().bindTexture(new ResourceLocation(
-                                    Constants.MOD_ID,
-                                    "textures/gui/radiation/" + (11 + col) + ".png"
-                            ));
-                        } else if (entityClientPlayer.getEntityWorld().getWorldTime() % 9 == 0) {
-                            mc.getTextureManager().bindTexture(new ResourceLocation(
-                                    Constants.MOD_ID,
-                                    "textures/gui/radiation/" + (10 + col) + ".png"
-                            ));
-                        } else if (entityClientPlayer.getEntityWorld().getWorldTime() % 5 == 0) {
-                            mc.getTextureManager().bindTexture(new ResourceLocation(
-                                    Constants.MOD_ID,
-                                    "textures/gui/radiation/" + (12 + col) + ".png"
-                            ));
-                        } else {
-                            mc.getTextureManager().bindTexture(new ResourceLocation(
-                                    Constants.MOD_ID,
-                                    "textures/gui/radiation/" + (11 + col) + ".png"
-                            ));
-                        }
-                        if (entityClientPlayer.getEntityWorld().getWorldTime() % 30 == 0) {
-                            entityClientPlayer.playSound(EnumSound.high_radiation.getSoundEvent(), 1, 1);
-                        }
-                        mc.ingameGUI.drawTexturedModalRect(0, 10, 0, 0, 256, 256);
-                    } else if (radiation.getLevel() == EnumLevelRadiation.VERY_HIGH) {
-                        int col = (int) ((radiation.getRadiation() / 800) * 2);
-
-                        if (entityClientPlayer.getEntityWorld().getWorldTime() % 5 == 0) {
-                            mc.getTextureManager().bindTexture(new ResourceLocation(
-                                    Constants.MOD_ID,
-                                    "textures/gui/radiation/" + Math.min(14 + col, 16) + ".png"
-                            ));
-                        } else if (entityClientPlayer.getEntityWorld().getWorldTime() % 9 == 0) {
-                            mc.getTextureManager().bindTexture(new ResourceLocation(
-                                    Constants.MOD_ID,
-                                    "textures/gui/radiation/" + Math.min(13 + col, 16) + ".png"
-                            ));
-                        } else if (entityClientPlayer.getEntityWorld().getWorldTime() % 5 == 0) {
-                            mc.getTextureManager().bindTexture(new ResourceLocation(
-                                    Constants.MOD_ID,
-                                    "textures/gui/radiation/" + Math.min(15 + col, 16) + ".png"
-                            ));
-                        } else {
-                            mc.getTextureManager().bindTexture(new ResourceLocation(
-                                    Constants.MOD_ID,
-                                    "textures/gui/radiation/" + Math.min(14 + col, 16) + ".png"
-                            ));
-                        }
-                        if (entityClientPlayer.getEntityWorld().getWorldTime() % 30 == 0) {
-                            entityClientPlayer.playSound(EnumSound.very_high_radiation.getSoundEvent(), 1, 1);
-                        }
-                        mc.ingameGUI.drawTexturedModalRect(0, 10, 0, 0, 256, 256);
-                    }
-                }
-            }
-            GL11.glEnable(GL11.GL_LIGHTING);
-            GlStateManager.enableLighting();
-
-            RenderHelper.enableStandardItemLighting();
-            GL11.glColor4f(0.1F, 1, 0.1F, 1);
-
-            GL11.glPopMatrix();
+        Radiation radiation = RadiationSystem.rad_system.getMap().get(player.chunkPosition());
+        EnumLevelRadiation level =
+                radiation == null ? EnumLevelRadiation.LOW : radiation.getLevel();
+        if (level == null) level = EnumLevelRadiation.LOW;
+        double value = radiation == null ? 0 : radiation.getRadiation();
+        updateRadiationSound(level, player.level().getGameTime());
+        double angle = updateNeedle(player, mc.level, getTargetAngle(level, value), mc.isPaused());
+        var guiGraphics = pose.pose();
+        guiGraphics.pushMatrix();
+        try {
+            double radiationLevel = player.getPersistentData().getDoubleOr("radiation", 0.0D);
+            String radiationText = String.format("%.2f Sv", radiationLevel);
+            pose.text(mc.font, radiationText, 40, 90, 0xFFFFFFFF);
+            guiGraphics.scale(0.4f, 0.4f);
+            pose.blit(RenderPipelines.GUI_TEXTURED, DOSIMETER, 0, 10, 0, 0, 256, 256, 256, 256);
+            pose.nextStratum();
+            renderNeedle(pose, (float) angle);
+        } finally {
+            guiGraphics.popMatrix();
         }
-
-
     }
 
+    private static boolean shouldDisplayRadiationInfo(LocalPlayer player) {
+        ItemStack stack = player.getMainHandItem();
+        boolean isHoldingGeigerCounter =
+                stack.getItem() instanceof ItemCraftingElements<?>
+                        && ((ItemCraftingElements<?>) stack.getItem()).getElement().getId() == 40;
+        boolean isWearingHazmat = HazmatLike.hasCompleteHazmat(player);
+        return isHoldingGeigerCounter || isWearingHazmat;
+    }
+
+    private static void updateRadiationSound(EnumLevelRadiation level, long worldTime) {
+        int interval =
+                level == EnumLevelRadiation.HIGH || level == EnumLevelRadiation.VERY_HIGH ? 30 : 20;
+        if (worldTime % interval != 0) return;
+        EnumSound sound =
+                switch (level) {
+                    case LOW -> EnumSound.low_radiation;
+                    case DEFAULT -> EnumSound.default_radiation;
+                    case MEDIUM -> EnumSound.medium_radiation;
+                    case HIGH -> EnumSound.high_radiation;
+                    case VERY_HIGH -> EnumSound.very_high_radiation;
+                };
+        playRadiationSound(sound, 10F);
+    }
+
+    private static double getTargetAngle(EnumLevelRadiation level, double value) {
+        int index = level.ordinal();
+        double fraction = Double.isFinite(value) ? Math.max(0, Math.min(1, value / 1000.0)) : 0;
+        return DIAL_ANGLES[index] + (DIAL_ANGLES[index + 1] - DIAL_ANGLES[index]) * fraction;
+    }
+
+    private static void resetNeedle() {
+        needlePlayer = null;
+        needleLevel = null;
+        lastNeedleNanos = 0;
+        needleVelocity = 0;
+        needlePhase = 0;
+    }
+
+    private static double updateNeedle(
+            LocalPlayer player, Level level, double target, boolean paused) {
+        long now = System.nanoTime();
+        if (needlePlayer != player
+                || needleLevel != level
+                || lastNeedleNanos == 0
+                || now - lastNeedleNanos > 500_000_000L) {
+            needlePlayer = player;
+            needleLevel = level;
+            needleAngle = target;
+            needleVelocity = 0;
+            needlePhase = 0;
+            lastNeedleNanos = now;
+            return target;
+        }
+        double dt = paused ? 0 : Math.max(0, Math.min(0.1, (now - lastNeedleNanos) * 1.0e-9));
+        lastNeedleNanos = now;
+
+        double omega = 13.0;
+        double damping = 0.78;
+        double decay = damping * omega;
+        double frequency = omega * Math.sqrt(1.0 - damping * damping);
+        double displacement = needleAngle - target;
+        double b = (needleVelocity + decay * displacement) / frequency;
+        double sin = Math.sin(frequency * dt);
+        double cos = Math.cos(frequency * dt);
+        double envelope = Math.exp(-decay * dt);
+        double nextDisplacement = envelope * (displacement * cos + b * sin);
+        needleVelocity =
+                envelope * (-displacement * frequency * sin + b * frequency * cos)
+                        - decay * nextDisplacement;
+        needleAngle = target + nextDisplacement;
+        if (needleAngle < MIN_ANGLE || needleAngle > MAX_ANGLE) {
+            needleAngle = Math.max(MIN_ANGLE, Math.min(MAX_ANGLE, needleAngle));
+            needleVelocity = 0;
+        }
+        needlePhase += dt;
+        double intensity = (target - MIN_ANGLE) / (MAX_ANGLE - MIN_ANGLE);
+        double vibration =
+                (0.35 + intensity * 1.1)
+                        * (0.68 * Math.sin(needlePhase * 19.0)
+                                + 0.32 * Math.sin(needlePhase * 37.0));
+        return Math.max(MIN_ANGLE, Math.min(MAX_ANGLE, needleAngle + vibration));
+    }
+
+    private static void renderNeedle(GuiGraphicsExtractor graphics, float angle) {
+        var pose = graphics.pose();
+        pose.pushMatrix();
+        try {
+            pose.translate(135.5F, 145.5F);
+            pose.rotate((float) Math.toRadians(angle));
+            var mesh = new GuiColorMesh(VertexFormat.Mode.QUADS, 48);
+            pixelRect(mesh, -1, -65, 1, -60, 0xFF211D23);
+            pixelRect(mesh, -2, -60, 2, -58, 0xFF211D23);
+            pixelRect(mesh, -2, -58, -1, -31, 0xFF211D23);
+            pixelRect(mesh, -1, -58, 0, -31, 0xFFD1C8B5);
+            pixelRect(mesh, 0, -58, 1, -31, 0xFF77717A);
+            pixelRect(mesh, 1, -58, 2, -31, 0xFF211D23);
+            pixelRect(mesh, -3, -31, 3, -29, 0xFF211D23);
+            pixelRect(mesh, -3, -29, -2, -21, 0xFF211D23);
+            pixelRect(mesh, -2, -29, 0, -21, 0xFFD1C8B5);
+            pixelRect(mesh, 0, -29, 2, -21, 0xFF77717A);
+            pixelRect(mesh, 2, -29, 3, -21, 0xFF211D23);
+            pixelRect(mesh, -3, -21, 3, -19, 0xFF211D23);
+            mesh.submit(graphics);
+        } finally {
+            pose.popMatrix();
+        }
+    }
+
+    private static void pixelRect(
+            GuiColorMesh mesh, float x0, float y0, float x1, float y1, int color) {
+        mesh.vertex(x0, y0, color);
+        mesh.vertex(x0, y1, color);
+        mesh.vertex(x1, y1, color);
+        mesh.vertex(x1, y0, color);
+    }
 }

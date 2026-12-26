@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:plates/hafnium",
+    "B": "industrialupgrade:charged_redstone",
+    "D": "industrialupgrade:upgrades/fluid_pulling"
+  },
+  "pattern": [
+    "ABA",
+    " D ",
+    "A A"
+  ],
+  "result": {
+    "id": "industrialupgrade:storagesystem/fluid_importbus"
+  }
+}

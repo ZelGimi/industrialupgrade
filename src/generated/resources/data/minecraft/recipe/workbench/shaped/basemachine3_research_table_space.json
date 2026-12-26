@@ -1,0 +1,19 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:rubber_wood/plain_y",
+    "B": "#c:gears/invar",
+    "C": "industrialupgrade:crafting_elements/crafting_683_element",
+    "E": "industrialupgrade:crafting_elements/crafting_678_element",
+    "H": "industrialupgrade:crafting_elements/crafting_44_element"
+  },
+  "pattern": [
+    " H ",
+    "CAE",
+    " B "
+  ],
+  "result": {
+    "id": "industrialupgrade:basemachine3/research_table_space"
+  }
+}

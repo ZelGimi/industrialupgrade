@@ -1,0 +1,11 @@
+{
+  "type": "industrialupgrade:shapeless_recipe",
+  "category": "misc",
+  "ingredients": [
+    "industrialupgrade:transformer_iu/umev",
+    "industrialupgrade:crafting_elements/crafting_215_element"
+  ],
+  "result": {
+    "id": "industrialupgrade:transformer_iu/uhev"
+  }
+}

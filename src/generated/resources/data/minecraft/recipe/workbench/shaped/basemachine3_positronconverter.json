@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_68_element",
+    "B": "industrialupgrade:blockresource/advanced_machine",
+    "D": "industrialupgrade:imp_motors_with_improved_bearings_"
+  },
+  "pattern": [
+    " A ",
+    " B ",
+    " D "
+  ],
+  "result": {
+    "id": "industrialupgrade:basemachine3/positronconverter"
+  }
+}

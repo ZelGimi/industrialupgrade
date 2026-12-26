@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:plates/carbon",
+    "B": "industrialupgrade:pumps/pump",
+    "C": "industrialupgrade:crafting_elements/crafting_344_element"
+  },
+  "pattern": [
+    "A A",
+    "CBC",
+    "A A"
+  ],
+  "result": {
+    "id": "industrialupgrade:pumps/adv_pump"
+  }
+}

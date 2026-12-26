@@ -1,0 +1,26 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:doubleplate/alcled",
+    "B": "#c:doubleplate/redbrass",
+    "C": "#c:doubleplate/electrum",
+    "D": "#c:doubleplate/silver",
+    "E": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "industrialupgrade:level_microchip": 7
+      },
+      "items": "industrialupgrade:circuit/quantumcircuit"
+    },
+    "H": "industrialupgrade:module_schedule"
+  },
+  "pattern": [
+    "BCA",
+    "DED",
+    "BHA"
+  ],
+  "result": {
+    "id": "industrialupgrade:quarrymodules/per"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:gas_reactor/adv_gas_compressor",
+    "B": "industrialupgrade:crafting_elements/crafting_376_element",
+    "C": "industrialupgrade:crafting_elements/crafting_373_element",
+    "D": "industrialupgrade:crafting_elements/crafting_371_element"
+  },
+  "pattern": [
+    "BDB",
+    "CAC",
+    "B B"
+  ],
+  "result": {
+    "id": "industrialupgrade:gas_reactor/imp_gas_compressor"
+  }
+}

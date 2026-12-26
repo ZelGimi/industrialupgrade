@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:gas_well/gas_well_casing",
+    "B": "industrialupgrade:crafting_elements/crafting_592_element",
+    "C": "industrialupgrade:crafting_elements/crafting_614_element",
+    "D": "industrialupgrade:crafting_elements/crafting_402_element"
+  },
+  "pattern": [
+    "DBD",
+    " A ",
+    " C "
+  ],
+  "result": {
+    "id": "industrialupgrade:gas_well/gas_well_socket"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "C": "industrialupgrade:wiring/copper1",
+    "D": "industrialupgrade:blockresource/advanced_machine",
+    "E": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "industrialupgrade:level_microchip": 7
+      },
+      "items": "industrialupgrade:circuit/quantumcircuit"
+    }
+  },
+  "pattern": [
+    " C ",
+    "CDC",
+    "ECE"
+  ],
+  "result": {
+    "id": "industrialupgrade:basemachine3/substitute"
+  }
+}

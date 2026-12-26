@@ -1,56 +1,68 @@
 package com.denfop.items.reactors;
 
-import com.denfop.Constants;
-import com.denfop.Localization;
-import net.minecraft.client.renderer.block.model.ModelResourceLocation;
-import net.minecraft.client.util.ITooltipFlag;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemStack;
-import net.minecraft.util.text.translation.I18n;
-import net.minecraft.world.World;
-import net.minecraftforge.client.model.ModelLoader;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import java.util.function.Consumer;
+import net.minecraft.world.item.component.TooltipDisplay;
+import com.denfop.IUCore;
+import com.denfop.tabs.IItemTab;
+import com.denfop.utils.Localization;
+import net.minecraft.util.Util;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.Item;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
+import org.jetbrains.annotations.Nullable;
 
-import javax.annotation.Nonnull;
-import java.util.List;
 
-public class ItemsFan extends ItemDamage {
+public class ItemsFan extends ItemDamage implements IItemTab {
 
     private final int power;
     private final int energy;
     private final int level;
 
-    public ItemsFan(final String name, final int maxDamage, int level, int power, int energy) {
-        super(name, maxDamage);
+    public ItemsFan(ResourceKey<Item> key, final int maxDamage, int level, int power, int energy) {
+        super(new Item.Properties().setId(key).overrideDescription(com.denfop.utils.LegacyItemNames.description(key, "ItemsFan")).stacksTo(1), maxDamage);
         this.power = power;
         this.level = level;
         this.energy = energy;
-        setMaxStackSize(1);
-    }
-
-    @SideOnly(Side.CLIENT)
-    public static ModelResourceLocation getModelLocation(String name) {
-
-        final String loc = Constants.MOD_ID +
-                ':' +
-                "fan" + "/" + name;
-        return new ModelResourceLocation(loc, null);
     }
 
     @Override
-    public void addInformation(
-            @Nonnull final ItemStack stack,
-            final World world,
-            @Nonnull final List<String> tooltip,
-            @Nonnull final ITooltipFlag advanced
-    ) {
-        super.addInformation(stack, world, tooltip, advanced);
-        tooltip.add(Localization.translate("iu.reactoritem.durability") + " " + (this.getMaxCustomDamage(stack) - this.getCustomDamage(
-                stack)) + "/" + this.getMaxCustomDamage(stack));
-        tooltip.add(Localization.translate("reactor.component_level") + (this.level + 1));
-        tooltip.add(Localization.translate("reactor.component_level1"));
+    public CreativeModeTab getItemCategory() {
+        return IUCore.ReactorsTab;
+    }
 
+    @Override
+    public void appendHoverText(ItemStack p_41421_, @Nullable TooltipContext p_41422_, TooltipDisplay display, Consumer<Component> p_41423_, TooltipFlag p_41424_) {
+        p_41423_.accept(Component.literal(Localization.translate("iu.timetoend").stripTrailing()
+                + " " + getRemainingWorkTime(p_41421_)));
+        super.appendHoverText(p_41421_, p_41422_, display, p_41423_, p_41424_);
+        p_41423_.accept(Component.literal(Localization.translate("iu.reactoritem.durability") + " " + (this.getMaxCustomDamage(p_41421_) - this.getCustomDamage(
+                p_41421_)) + "/" + this.getMaxCustomDamage(p_41421_)));
+        p_41423_.accept(Component.literal(Localization.translate("reactor.component_level") + (this.level + 1)));
+        p_41423_.accept(Component.literal(Localization.translate("reactor.component_level1")));
+
+
+    }
+
+    protected String getOrCreateDescriptionId() {
+        if (this.nameItem == null) {
+            StringBuilder pathBuilder = new StringBuilder(Util.makeDescriptionId("iu", BuiltInRegistries.ITEM.getKey(this)));
+            String targetString = "industrialupgrade.";
+            String replacement = "";
+            if (replacement != null) {
+                int index = pathBuilder.indexOf(targetString);
+                while (index != -1) {
+                    pathBuilder.replace(index, index + targetString.length(), replacement);
+                    index = pathBuilder.indexOf(targetString, index + replacement.length());
+                }
+            }
+            this.nameItem = "iu." + pathBuilder.toString().split("\\.")[2];
+        }
+
+        return this.nameItem;
     }
 
     public int getLevel() {
@@ -64,14 +76,4 @@ public class ItemsFan extends ItemDamage {
     public int getPower() {
         return power;
     }
-
-    @SideOnly(Side.CLIENT)
-    public void registerModel(Item item, int meta, String name) {
-        ModelLoader.setCustomModelResourceLocation(item, meta, getModelLocation(name));
-    }
-
-    public String getItemStackDisplayName(ItemStack stack) {
-        return I18n.translateToLocal(this.getUnlocalizedName(stack).replace("item", "iu").replace(".name", ""));
-    }
-
 }

@@ -1,0 +1,24 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:steam_boiler/steam_boiler_casing",
+    "B": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "industrialupgrade:level_microchip": 1
+      },
+      "items": "industrialupgrade:crafting_elements/crafting_272_element"
+    },
+    "C": "#c:plates/osmium",
+    "D": "#c:casings/bismuth"
+  },
+  "pattern": [
+    "CBC",
+    "DAD",
+    "   "
+  ],
+  "result": {
+    "id": "industrialupgrade:steam_boiler/steam_boiler_controller"
+  }
+}

@@ -1,40 +1,41 @@
 package com.denfop.items.energy;
 
-import com.denfop.Constants;
 import com.denfop.IUCore;
-import com.denfop.api.IModelRegister;
-import com.denfop.register.Register;
-import net.minecraft.client.renderer.block.model.ModelResourceLocation;
-import net.minecraft.item.Item;
-import net.minecraftforge.client.model.ModelLoader;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import com.denfop.datagen.itemtag.IItemTag;
+import com.denfop.datagen.itemtag.ItemTagProvider;
+import com.denfop.tabs.IItemTab;
+import net.minecraft.core.NonNullList;
+import net.minecraft.world.item.*;
 
-public class ItemAxe extends net.minecraft.item.ItemAxe implements IModelRegister {
+import static net.minecraft.tags.ItemTags.AXES;
 
-    private final String name;
+public class ItemAxe extends AxeItem implements IItemTab, IItemTag {
 
     public ItemAxe(String name) {
-        super(ToolMaterial.DIAMOND);
-        setUnlocalizedName(name);
-        this.name = name;
-        this.setMaxDamage((int) (ToolMaterial.IRON.getMaxUses() * 2.5));
-        setCreativeTab(IUCore.EnergyTab);
-        Register.registerItem((Item) this, IUCore.getIdentifier(name)).setUnlocalizedName(name);
-        IUCore.proxy.addIModelRegister(this);
+        super(IUTiers.RUBY.material(), IUTiers.RUBY.material().attackDamageBonus(), IUTiers.RUBY.material().speed(),
+                IUTiers.properties(name, "item." + name));
+        ItemTagProvider.list.add(this);
     }
 
-    @SideOnly(Side.CLIENT)
-    public ModelResourceLocation getModelLocation(String name) {
-        final String loc = Constants.MOD_ID +
-                ':' + name;
-
-        return new ModelResourceLocation(loc, null);
+    @Override
+    public void fillItemCategory(CreativeModeTab p_41391_, NonNullList<ItemStack> p_41392_) {
+        if (allowedIn(p_41391_))
+            p_41392_.add(new ItemStack(this));
     }
 
-    @SideOnly(Side.CLIENT)
-    public void registerModels() {
-        ModelLoader.setCustomModelResourceLocation(this, 0, getModelLocation(name));
+    @Override
+    public CreativeModeTab getItemCategory() {
+        return IUCore.EnergyTab;
+    }
+
+    @Override
+    public Item getItem() {
+        return this;
+    }
+
+    @Override
+    public String[] getTags() {
+        return new String[]{AXES.location().toString()};
     }
 
 }

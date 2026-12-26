@@ -1,0 +1,15 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:plates/yttriumaluminiumgarnet"
+  },
+  "pattern": [
+    " AA",
+    "AAA",
+    "AA "
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_736_element"
+  }
+}

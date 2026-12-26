@@ -1,83 +1,80 @@
 package com.denfop.integration.jei.smeltery_controller;
 
 import com.denfop.Constants;
-import com.denfop.Localization;
-import com.denfop.api.gui.Component;
-import com.denfop.api.gui.EnumTypeComponent;
-import com.denfop.api.gui.GuiComponent;
-import com.denfop.api.gui.GuiElement;
-import com.denfop.blocks.mechanism.BlockBaseMachine3;
-import com.denfop.blocks.mechanism.BlockSmeltery;
+import com.denfop.api.widget.EnumTypeComponent;
+import com.denfop.api.widget.ScreenWidget;
+import com.denfop.api.widget.WidgetDefault;
+import com.denfop.blockentity.mechanism.BlockEntityFluidIntegrator;
+import com.denfop.blocks.mechanism.BlockBaseMachine3Entity;
+import com.denfop.blocks.mechanism.BlockSmelteryEntity;
 import com.denfop.componets.ComponentProgress;
 import com.denfop.componets.ComponentRenderInventory;
 import com.denfop.componets.EnumTypeComponentSlot;
-import com.denfop.container.ContainerFluidIntegrator;
-import com.denfop.gui.GuiIU;
+import com.denfop.containermenu.ContainerMenuFluidIntegrator;
+import com.denfop.integration.jei.IRecipeCategory;
 import com.denfop.integration.jei.JEICompat;
-import com.denfop.tiles.mechanism.TileEntityFluidIntegrator;
-import mezz.jei.api.IGuiHelper;
-import mezz.jei.api.gui.IDrawable;
-import mezz.jei.api.gui.IDrawableStatic;
-import mezz.jei.api.gui.IGuiFluidStackGroup;
-import mezz.jei.api.gui.IGuiItemStackGroup;
-import mezz.jei.api.gui.IRecipeLayout;
-import mezz.jei.api.ingredients.IIngredients;
-import mezz.jei.api.recipe.IRecipeCategory;
+import com.denfop.integration.jei.JeiInform;
+import com.denfop.screen.ScreenMain;
+import com.denfop.utils.Localization;
+import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
+import mezz.jei.api.gui.drawable.IDrawable;
+import mezz.jei.api.gui.drawable.IDrawableStatic;
+import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
+import mezz.jei.api.helpers.IGuiHelper;
+import mezz.jei.api.recipe.IFocusGroup;
+import mezz.jei.api.recipe.RecipeIngredientRole;
+import mezz.jei.api.recipe.RecipeType;
 import net.minecraft.client.Minecraft;
-import net.minecraft.util.ResourceLocation;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.resources.Identifier;
 
 import javax.annotation.Nonnull;
 import java.util.List;
 
-public class SmelteryControllerCategory extends GuiIU implements IRecipeCategory<SmelteryControllerRecipeWrapper> {
+public class SmelteryControllerCategory extends ScreenMain implements IRecipeCategory<SmelteryControllerHandler> {
 
     private final IDrawableStatic bg;
-    private final ContainerFluidIntegrator container1;
-    private final GuiComponent slots1;
-    private final GuiComponent progress_bar;
+    private final ContainerMenuFluidIntegrator container1;
+    private final ScreenWidget slots1;
+    private final ScreenWidget progress_bar;
+    JeiInform jeiInform;
     private int progress;
 
-
     public SmelteryControllerCategory(
-            final IGuiHelper guiHelper
+            IGuiHelper guiHelper, JeiInform jeiInform
     ) {
-        super(((TileEntityFluidIntegrator) BlockBaseMachine3.fluid_integrator.getDummyTe()).getGuiContainer(Minecraft.getMinecraft().player));
-
-        bg = guiHelper.createDrawable(new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine" +
+        super(((BlockEntityFluidIntegrator) BlockBaseMachine3Entity.fluid_integrator.getDummyTe()).getGuiContainer(Minecraft.getInstance().player));
+        this.jeiInform = jeiInform;
+        this.title = net.minecraft.network.chat.Component.literal(getTitles());
+        bg = guiHelper.createDrawable(Identifier.tryBuild(Constants.MOD_ID, "textures/gui/guimachine" +
                         ".png"), 3, 3, 140,
                 107
         );
         this.componentList.clear();
-        this.slots = new GuiComponent(this, 3, 3, getComponent(),
-                new Component<>(new ComponentRenderInventory(EnumTypeComponentSlot.SLOTS__JEI_INPUT))
+        this.slots = new ScreenWidget(this, 3, 3, getComponent(),
+                new WidgetDefault<>(new ComponentRenderInventory(EnumTypeComponentSlot.SLOTS__JEI_INPUT))
         );
-        this.slots1 = new GuiComponent(this, 3, 3, getComponent(),
-                new Component<>(new ComponentRenderInventory(EnumTypeComponentSlot.SLOTS__JEI_OUTPUT))
+        this.slots1 = new ScreenWidget(this, 3, 3, getComponent(),
+                new WidgetDefault<>(new ComponentRenderInventory(EnumTypeComponentSlot.SLOTS__JEI_OUTPUT))
         );
-        this.container1 = (ContainerFluidIntegrator) this.getContainer();
-        progress_bar = new GuiComponent(this, 70, 35, EnumTypeComponent.PROCESS,
-                new Component<>(new ComponentProgress(this.container1.base, 1, (short) 100))
+        this.container1 = (ContainerMenuFluidIntegrator) this.getContainer();
+        progress_bar = new ScreenWidget(this, 70, 35, EnumTypeComponent.PROCESS,
+                new WidgetDefault<>(new ComponentProgress(this.container1.base, 1, (short) 100))
         );
         this.componentList.add(progress_bar);
     }
 
-    @Nonnull
     @Override
-    public String getUid() {
-        return BlockSmeltery.smeltery_controller.getName() + "1";
+    public RecipeType<SmelteryControllerHandler> getRecipeType() {
+        return jeiInform.recipeType;
     }
 
     @Nonnull
     @Override
-    public String getTitle() {
-        return Localization.translate((JEICompat.getBlockStack(BlockSmeltery.smeltery_controller)).getUnlocalizedName());
+    public String getTitles() {
+        return Localization.translate((JEICompat.getBlockStack(BlockSmelteryEntity.smeltery_controller)).getItem().getDescriptionId());
     }
 
-    @Nonnull
-    @Override
-    public String getModName() {
-        return Constants.MOD_NAME;
-    }
 
     @Nonnull
     @Override
@@ -85,45 +82,33 @@ public class SmelteryControllerCategory extends GuiIU implements IRecipeCategory
         return bg;
     }
 
-
     @Override
-    public void drawExtras(final Minecraft mc) {
+    public void draw(SmelteryControllerHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphicsExtractor stack, double mouseX, double mouseY) {
         progress++;
         double xScale = progress / 100D;
         if (xScale >= 1) {
             progress = 0;
         }
 
-        progress_bar.renderBar(-10, 10, xScale);
-        for (final GuiElement element : ((List<GuiElement>) this.elements)) {
-            element.drawBackground(this.guiLeft, this.guiTop);
+        progress_bar.renderBar(stack, -10, 10, xScale);
+        for (final ScreenWidget element : ((List<ScreenWidget>) this.elements)) {
+            element.drawBackground(stack, this.guiLeft, this.guiTop);
         }
-
     }
 
     @Override
-    public void setRecipe(
-            final IRecipeLayout layout,
-            final SmelteryControllerRecipeWrapper recipes,
-            @Nonnull final IIngredients ingredients
-    ) {
-
-
-        IGuiFluidStackGroup fff = layout.getFluidStacks();
-        final IGuiItemStackGroup isg = layout.getItemStacks();
-        for (int i = 0; i < recipes.getInput().size(); i++) {
-            int yDisplayPosition1 = 60 + (30 - recipes.getInput().size()) * i - recipes.getInput().size() * 16;
-            fff.init(i, false, 60 - 21, yDisplayPosition1, 16, 16, recipes.getInput().get(i).amount, true, null);
-            fff.set(i, recipes.getInput().get(i));
+    public void setRecipe(IRecipeLayoutBuilder builder, SmelteryControllerHandler recipe, IFocusGroup focuses) {
+        for (int i = 0; i < recipe.getInput().size(); i++) {
+            int yDisplayPosition1 = 60 + (30 - recipe.getInput().size()) * i - recipe.getInput().size() * 16;
+            builder.addSlot(RecipeIngredientRole.INPUT, 60 - 21, yDisplayPosition1).setFluidRenderer(recipe.getInput().get(i).getAmount(), true, 16, 16).addFluidStack(recipe.getInput().get(i).getFluid(), recipe.getInput().get(i).getAmount());
         }
-        fff.init(recipes.getInput().size(), false, 85, 44, 16, 16, recipes.getOutputFluid().amount, true, null);
-        fff.set(recipes.getInput().size(), recipes.getOutputFluid());
-
+        builder.addSlot(RecipeIngredientRole.OUTPUT, 85, 44).setFluidRenderer(recipe.getOutputFluid().getAmount(), true, 16, 16).addFluidStack(recipe.getOutputFluid().getFluid(), recipe.getOutputFluid().getAmount());
 
     }
 
-    protected ResourceLocation getTexture() {
-        return new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine.png");
+
+    protected Identifier getTexture() {
+        return Identifier.tryBuild(Constants.MOD_ID, "textures/gui/guimachine.png");
     }
 
 

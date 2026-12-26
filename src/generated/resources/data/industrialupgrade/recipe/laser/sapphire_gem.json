@@ -1,0 +1,20 @@
+{
+  "type": "industrialupgrade:laser",
+  "inputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "c:ores/sapphire",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 4,
+      "id": "industrialupgrade:preciousgem/sapphire_gem",
+      "toFluidRecipe": false
+    }
+  ]
+}

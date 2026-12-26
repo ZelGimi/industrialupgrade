@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:plates/titanium",
+    "B": "minecraft:glass",
+    "C": "industrialupgrade:solderingiron",
+    "D": "#c:plates/iron"
+  },
+  "pattern": [
+    " B ",
+    "ADA",
+    "ACA"
+  ],
+  "result": {
+    "id": "industrialupgrade:primal_soldering_mechanism/primal_soldering_mechanism"
+  }
+}

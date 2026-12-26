@@ -1,0 +1,23 @@
+{
+  "type": "small",
+  "colors": [],
+  "deposit_meta": 30,
+  "enabled": true,
+  "heavy_ore": {
+    "id": "industrialupgrade:mineral/zircon",
+    "meta": 12
+  },
+  "inputs": [
+    {
+      "chance": 70,
+      "id": "industrialupgrade:baseore2/zirconium",
+      "meta": 14
+    },
+    {
+      "chance": 30,
+      "id": "industrialupgrade:baseore2/hafnium",
+      "meta": 5
+    }
+  ],
+  "meta": 12
+}

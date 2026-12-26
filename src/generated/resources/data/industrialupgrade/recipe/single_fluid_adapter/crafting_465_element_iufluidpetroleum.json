@@ -1,0 +1,44 @@
+{
+  "type": "industrialupgrade:single_fluid_adapter",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:crafting_elements/crafting_465_element",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "fluid",
+      "amount": 50,
+      "id": "minecraft:water",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:crafting_elements/crafting_465_element",
+      "toFluidRecipe": true
+    },
+    {
+      "type": "fluid",
+      "amount": 50,
+      "id": "minecraft:water",
+      "toFluidRecipe": true
+    }
+  ],
+  "isFluidRecipe": true,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:crafting_elements/crafting_465_element",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "fluid",
+      "amount": 1000,
+      "id": "industrialupgrade:iufluidpetroleum",
+      "toFluidRecipe": true
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "parent" : "block/cube",
+  "textures" : {
+    "particle" : "industrialupgrade:block/water_reactor/tank_main",
+    "down" : "industrialupgrade:block/water_reactor/tank_side",
+    "up" : "industrialupgrade:block/water_reactor/tank_side",
+    "north" : "industrialupgrade:block/water_reactor/tank_main_5",
+    "east" : "industrialupgrade:block/water_reactor/casing",
+    "south" : "industrialupgrade:block/water_reactor/casing",
+    "west" : "industrialupgrade:block/water_reactor/casing"
+  }
+}

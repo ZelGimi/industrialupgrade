@@ -1,0 +1,20 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:graphite_reactor/graphite_casing",
+    "B": "industrialupgrade:exchanger/simple_exchanger",
+    "C": "industrialupgrade:crafting_elements/crafting_414_element",
+    "D": "industrialupgrade:crafting_elements/crafting_356_element",
+    "E": "#c:plates/carbon",
+    "F": "#c:doubleplate/nichrome"
+  },
+  "pattern": [
+    "EFE",
+    "CAC",
+    "DBD"
+  ],
+  "result": {
+    "id": "industrialupgrade:graphite_reactor/graphite_exchanger"
+  }
+}

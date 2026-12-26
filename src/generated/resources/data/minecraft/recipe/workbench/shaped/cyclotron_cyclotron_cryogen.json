@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:cyclotron/cyclotron_casing",
+    "C": "industrialupgrade:crafting_elements/crafting_43_element",
+    "D": "industrialupgrade:cryogenic_cooling_mixture"
+  },
+  "pattern": [
+    " C ",
+    "DAD",
+    "   "
+  ],
+  "result": {
+    "id": "industrialupgrade:cyclotron/cyclotron_cryogen"
+  }
+}

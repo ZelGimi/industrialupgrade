@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:itemplates/thallium",
+    "B": "industrialupgrade:alloyplate/alcled",
+    "C": "industrialupgrade:crafting_elements/crafting_116_element"
+  },
+  "pattern": [
+    "AAA",
+    "BCB",
+    "   "
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_621_element"
+  }
+}

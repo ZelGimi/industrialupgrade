@@ -1,0 +1,16 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "B": "industrialupgrade:battery/re_battery",
+    "C": "industrialupgrade:battery/charging_re_battery"
+  },
+  "pattern": [
+    " B ",
+    "BCB",
+    " B "
+  ],
+  "result": {
+    "id": "industrialupgrade:battery/advanced_charging_re_battery"
+  }
+}

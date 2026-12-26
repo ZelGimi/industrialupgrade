@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "minecraft:chest",
+    "B": "minecraft:leather",
+    "C": "industrialupgrade:single_use_battery"
+  },
+  "pattern": [
+    "BCB",
+    "BAB",
+    "B B"
+  ],
+  "result": {
+    "id": "industrialupgrade:bags/iu_bags"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "environment": "minecraft:default",
+  "function": "industrialupgrade:reactor_protective_dome",
+  "max_ticks": 430,
+  "structure": "minecraft:empty"
+}

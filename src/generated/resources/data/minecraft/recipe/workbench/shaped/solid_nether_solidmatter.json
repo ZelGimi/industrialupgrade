@@ -1,0 +1,19 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:casings/tungsten",
+    "B": "#c:casings/invar",
+    "C": "#c:doubleplate/titanium",
+    "D": "industrialupgrade:basemachine/per_matter",
+    "E": "industrialupgrade:itemcore/procore"
+  },
+  "pattern": [
+    "ABA",
+    "CDC",
+    "EBE"
+  ],
+  "result": {
+    "id": "industrialupgrade:solid/nether_solidmatter"
+  }
+}

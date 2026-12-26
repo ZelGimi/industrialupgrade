@@ -1,0 +1,26 @@
+{
+  "type": "industrialupgrade:sunnuriumpanel",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:itemsunnariumpanel/gsp",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:itemplates/caravky_plate",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:itemsunnariumpanel/ksp",
+      "toFluidRecipe": false
+    }
+  ]
+}

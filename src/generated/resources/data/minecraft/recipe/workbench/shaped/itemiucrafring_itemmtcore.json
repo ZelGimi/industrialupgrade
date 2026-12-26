@@ -1,0 +1,22 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "D": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "industrialupgrade:level_microchip": 4
+      },
+      "items": "industrialupgrade:crafting_elements/crafting_273_element"
+    },
+    "M": "industrialupgrade:itemiucrafring/itemirradiantglasspane"
+  },
+  "pattern": [
+    "MDM",
+    "M M",
+    "MDM"
+  ],
+  "result": {
+    "id": "industrialupgrade:itemiucrafring/itemmtcore"
+  }
+}

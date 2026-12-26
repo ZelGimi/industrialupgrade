@@ -1,10 +1,11 @@
 package com.denfop.api.recipe;
 
 
-import net.minecraft.item.ItemStack;
-import net.minecraftforge.fluids.Fluid;
-import net.minecraftforge.fluids.FluidStack;
-import net.minecraftforge.fluids.FluidTank;
+import com.denfop.api.transfer.MachineFluidTank;
+import com.denfop.recipe.IInputItemStack;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.material.Fluid;
+import net.neoforged.neoforge.fluids.FluidStack;
 
 import java.util.List;
 import java.util.Map;
@@ -43,7 +44,7 @@ public interface IRecipes {
             boolean adjustInput,
             ItemStack... stacks
     );
-
+    BaseMachineRecipe getRecipeOutput(String name, boolean adjustInput, IInputItemStack... stacks);
     BaseMachineRecipe getRecipeOutput(String name, boolean adjustInput, ItemStack... stacks);
 
     MachineRecipe getRecipeMachineOutput(String name, boolean adjustInput, ItemStack... stacks);
@@ -52,7 +53,7 @@ public interface IRecipes {
 
     BaseMachineRecipe getRecipeOutputFromInstruments(String name, boolean adjustInput, ItemStack... stacks);
 
-    boolean needContinue(final MachineRecipe recipe, final InventoryRecipes slot, final FluidTank tank);
+    boolean needContinue(final MachineRecipe recipe, final InventoryRecipes slot, final MachineFluidTank tank);
 
     BaseMachineRecipe getRecipeOutput(
             final IBaseRecipe recipe,
@@ -102,6 +103,8 @@ public interface IRecipes {
 
     void addFluidRemoveRecipe(String name, FluidStack stack);
 
+    void addFluidRemoveRecipe(String name, FluidStack stack, boolean allRemove);
+
     void removeAllRecipesFromList();
 
     void addAdderRecipe(String name, BaseMachineRecipe stack);
@@ -112,20 +115,20 @@ public interface IRecipes {
 
     void removeRecipe(String name, RecipeOutput output);
 
-    void removeAllRecipe(String name, RecipeOutput output);
+    void removeAllRecipe(String name, boolean removeAll, RecipeOutput output);
 
     void removeRecipe(String name, ItemStack output);
 
-    BaseMachineRecipe getRecipeOutputFluid(String name, boolean consume, List<ItemStack> list, FluidTank tank);
+    BaseMachineRecipe getRecipeOutputFluid(String name, boolean consume, List<ItemStack> list, MachineFluidTank tank);
 
-    MachineRecipe getRecipeOutputMachineFluid(String name, boolean consume, List<ItemStack> list, FluidTank tank);
+    MachineRecipe getRecipeOutputMachineFluid(String name, boolean consume, List<ItemStack> list, MachineFluidTank tank);
 
     BaseMachineRecipe getRecipeOutputFluid(
             IBaseRecipe recipe,
             MachineRecipe recipeOutput,
             boolean consume,
             List<ItemStack> list,
-            FluidTank tank
+            MachineFluidTank tank
     );
 
     MachineRecipe getRecipeOutputMachineFluid(
@@ -133,9 +136,20 @@ public interface IRecipes {
             List<BaseMachineRecipe> recipe_list,
             boolean b,
             List<ItemStack> list,
-            FluidTank tank
+            MachineFluidTank tank
     );
 
     void addInitRecipes(IHasRecipe hasRecipe);
 
+
+    List<String> getMap_recipe_managers();
+
+    void reset();
+
+    void addFluidItemRemoveRecipe(String name, ItemStack stack, boolean removeAll);
+
+
+    Map<String, List<BaseMachineRecipe>> getAllRecipes();
+
+    List<IBaseRecipe> getAllBaseRecipe();
 }

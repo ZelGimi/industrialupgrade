@@ -1,8 +1,10 @@
 package com.denfop.api.bee;
 
-import com.denfop.tiles.bee.TileEntityApiary;
-import net.minecraft.util.math.ChunkPos;
-import net.minecraft.world.World;
+
+import com.denfop.blockentity.bee.BlockEntityApiary;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.Level;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -10,10 +12,10 @@ import java.util.List;
 import java.util.Map;
 
 public class BeeNetwork {
-
     public static BeeNetwork instance;
-    Map<Integer, IBee> beeMap = new HashMap<>();
-    Map<Integer, Map<ChunkPos, List<TileEntityApiary>>> mapWorldApiary = new HashMap<>();
+    volatile Map<Integer, Bee> beeMap = new HashMap<>();
+    final ThreadLocal<Map<Integer, Bee>> definitionBuild = new ThreadLocal<>();
+    Map<ResourceKey<Level>, Map<ChunkPos, List<BlockEntityApiary>>> mapWorldApiary = new HashMap<>();
 
     public static void init() {
         if (instance == null) {
@@ -21,26 +23,23 @@ public class BeeNetwork {
         }
     }
 
-    public List<TileEntityApiary> getApiaryFromChunk(World world, ChunkPos chunkPos) {
-        Map<ChunkPos, List<TileEntityApiary>> map = mapWorldApiary.computeIfAbsent(
-                world.provider.getDimension(),
-                k -> new HashMap<>()
-        );
+    public List<BlockEntityApiary> getApiaryFromChunk(Level world, ChunkPos chunkPos) {
+        Map<ChunkPos, List<BlockEntityApiary>> map = mapWorldApiary.computeIfAbsent(world.dimension(), k -> new HashMap<>());
         return map.computeIfAbsent(chunkPos, k -> new ArrayList<>());
     }
 
-    public void addNewApiaryToWorld(TileEntityApiary apiary) {
-        Map<ChunkPos, List<TileEntityApiary>> map = mapWorldApiary.get(apiary.getWorld().provider.getDimension());
+    public void addNewApiaryToWorld(BlockEntityApiary apiary) {
+        Map<ChunkPos, List<BlockEntityApiary>> map = mapWorldApiary.get(apiary.getWorld().dimension());
         if (map == null) {
             map = new HashMap<>();
-            ChunkPos chunkPos = new ChunkPos(apiary.getPos());
-            List<TileEntityApiary> list = new ArrayList<>();
+            ChunkPos chunkPos = ChunkPos.containing(apiary.getPos());
+            List<BlockEntityApiary> list = new ArrayList<>();
             list.add(apiary);
             map.put(chunkPos, list);
-            mapWorldApiary.put(apiary.getWorld().provider.getDimension(), map);
+            mapWorldApiary.put(apiary.getWorld().dimension(), map);
         } else {
-            ChunkPos chunkPos = new ChunkPos(apiary.getPos());
-            List<TileEntityApiary> list = map.get(chunkPos);
+            ChunkPos chunkPos = ChunkPos.containing(apiary.getPos());
+            List<BlockEntityApiary> list = map.get(chunkPos);
             if (list == null) {
                 list = new ArrayList<>();
                 list.add(apiary);
@@ -51,27 +50,38 @@ public class BeeNetwork {
         }
     }
 
-    public void removeApiaryFromWorld(TileEntityApiary apiary) {
-        Map<ChunkPos, List<TileEntityApiary>> map = mapWorldApiary.get(apiary.getWorld().provider.getDimension());
+    public void removeApiaryFromWorld(BlockEntityApiary apiary) {
+        Map<ChunkPos, List<BlockEntityApiary>> map = mapWorldApiary.get(apiary.getWorld().dimension());
         if (map != null) {
-            ChunkPos chunkPos = new ChunkPos(apiary.getPos());
-            List<TileEntityApiary> list = map.get(chunkPos);
+            ChunkPos chunkPos = ChunkPos.containing(apiary.getPos());
+            List<BlockEntityApiary> list = map.get(chunkPos);
             if (list != null) {
                 list.remove(apiary);
             }
         }
     }
 
-    public IBee getBee(int id) {
+    public Bee getBee(int id) {
         return beeMap.get(id);
     }
 
-    public Map<Integer, IBee> getBeeMap() {
+    public Map<Integer, Bee> getBeeMap() {
         return beeMap;
     }
 
     public void addBee(BeeBase beeBase) {
-        this.beeMap.putIfAbsent(beeBase.getId(), beeBase);
+        var target = definitionBuild.get();
+        if (target != null) {
+            target.putIfAbsent(beeBase.getId(), beeBase);
+        } else if (!beeMap.containsKey(beeBase.getId())) {
+            synchronized (this) {
+                if (!beeMap.containsKey(beeBase.getId())) {
+                    var updated = new HashMap<>(beeMap);
+                    updated.put(beeBase.getId(), beeBase);
+                    beeMap = updated;
+                }
+            }
+        }
     }
 
 

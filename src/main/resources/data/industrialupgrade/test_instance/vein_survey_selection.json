@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "environment": "minecraft:default",
+  "function": "industrialupgrade:vein_survey_selection",
+  "max_ticks": 20,
+  "structure": "minecraft:empty"
+}

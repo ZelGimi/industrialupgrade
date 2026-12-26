@@ -1,254 +1,116 @@
 package com.denfop.render.advoilrefiner;
 
-import com.denfop.blocks.FluidName;
-import com.denfop.render.tank.DataFluid;
-import com.denfop.tiles.mechanism.TileAdvOilRefiner;
-import net.minecraft.block.state.IBlockState;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.BlockRendererDispatcher;
-import net.minecraft.client.renderer.BufferBuilder;
-import net.minecraft.client.renderer.GlStateManager;
-import net.minecraft.client.renderer.Tessellator;
-import net.minecraft.client.renderer.block.model.BakedQuad;
-import net.minecraft.client.renderer.block.model.IBakedModel;
-import net.minecraft.client.renderer.texture.TextureMap;
-import net.minecraft.client.renderer.tileentity.TileEntitySpecialRenderer;
-import net.minecraft.client.renderer.vertex.DefaultVertexFormats;
-import net.minecraft.util.EnumFacing;
-import net.minecraft.util.math.Vec3i;
-import net.minecraftforge.fluids.FluidRegistry;
-import net.minecraftforge.fluids.FluidStack;
-import org.lwjgl.opengl.GL11;
-
+import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
+import net.minecraft.client.renderer.feature.ModelFeatureRenderer.CrumblingOverlay;
+import net.minecraft.client.renderer.state.level.CameraRenderState;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.Nullable;
+import org.joml.Matrix4f;
+import java.util.ArrayList;
 import java.util.List;
 
-public class TileEntityAdvOilRefinerRender extends TileEntitySpecialRenderer<TileAdvOilRefiner> {
+import com.denfop.blockentity.mechanism.BlockEntityAdvOilRefiner;
+import com.denfop.render.RenderFluidBlock;
+import com.mojang.blaze3d.vertex.PoseStack;
 
+import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 
-    public void render(
-            TileAdvOilRefiner tile,
-            double x,
-            double y,
-            double z,
-            float partialTicks,
-            int destroyStage,
-            float alpha
-    ) {
-        if (tile.getFluidTank(0).getFluid() != null) {
-            GL11.glPushMatrix();
+public class TileEntityAdvOilRefinerRender implements BlockEntityRenderer<BlockEntityAdvOilRefiner, TileEntityAdvOilRefinerRender.State> {
+
+    private final BlockEntityRendererProvider.Context contex;
+    private float rotation = 0;
+    private float prevRotation = 0;
+
+    public TileEntityAdvOilRefinerRender(BlockEntityRendererProvider.Context context) {
+        this.contex = context;
+    }
+
+    private void prepareRenderState(BlockEntityAdvOilRefiner tile, float partialTicks, PoseStack poseStack, State bufferSource,
+                       int packedLight, int packedOverlay) {
+        if (!tile.getFluidTank(0).getFluid().isEmpty()) {
+            poseStack.pushPose();
             float dopY = 0;
-            if (tile.getFluidTank(0).getFluid().getFluid().isGaseous()) {
-                dopY = 1f - tile.getFluidTank(0).getFluidAmount() * 1F / tile.getFluidTank(0).getCapacity();
-            }
             if (tile.facing == 2) {
-                GL11.glTranslated(x + 0.437, y + 0.25 + dopY, z - 0.0125);
+                poseStack.translate(0.437 + 0.425, 0.25 + dopY, 0.0125 + 0.4175);
             }
             if (tile.facing == 3) {
-                GL11.glTranslated(x + 0.437, y + 0.25 + dopY, z + 0.8825);
+                poseStack.translate(0.437 + 0.45, 0.25 + dopY, +0.8825 + 0.435);
             }
             if (tile.facing == 4) {
-                GL11.glTranslated(x - 0.0125, y + 0.25 + dopY, z + 0.437);
+                poseStack.translate(0.0125 + 0.4175, 0.25 + dopY, +0.437 + 0.425);
             }
             if (tile.facing == 5) {
-                GL11.glTranslated(x + 0.8825, y + 0.25 + dopY, z + 0.437);
+                poseStack.translate(0.8825 + 0.435, 0.25 + dopY, +0.437 + 0.45);
             }
             final float scale = tile.getFluidTank(0).getFluidAmount() * 1F / tile.getFluidTank(0).getCapacity();
-            GlStateManager.enableLighting();
-            GlStateManager.enableColorMaterial();
-            GlStateManager.enableRescaleNormal();
-            GlStateManager.scale(0.125, 1 * scale, 0.125);
-            this.bindTexture(TextureMap.LOCATION_BLOCKS_TEXTURE);
-            BlockRendererDispatcher blockRenderer = Minecraft.getMinecraft().getBlockRendererDispatcher();
-            final FluidStack fluidStack = tile.getFluidTank(0).getFluid();
-            if (tile.dataFluid == null) {
-                tile.dataFluid = new DataFluid(fluidStack.getFluid());
-            }
-            IBlockState state = tile.getFluidTank(0).getFluid().getFluid().getBlock().getDefaultState();
-            if (FluidRegistry.LAVA == fluidStack.getFluid()) {
-                state = FluidName.fluidlava.getInstance().getBlock().getDefaultState();
-            }
-            if (FluidRegistry.WATER == fluidStack.getFluid()) {
-                state = FluidName.fluidwater.getInstance().getBlock().getDefaultState();
-            }
-            IBakedModel model;
-            if (tile.dataFluid.getState() == null) {
-                model = blockRenderer.getModelForState(state);
-                tile.dataFluid.setState(model);
-            } else if (tile.dataFluid.getFluid() != fluidStack.getFluid()) {
-                tile.dataFluid.setFluid(fluidStack.getFluid());
-                model = blockRenderer.getModelForState(state);
-                tile.dataFluid.setState(model);
-            } else {
-                model = tile.dataFluid.getState();
-            }
-
-            GL11.glColor4f((fluidStack.getFluid().getColor(fluidStack) >> 16 & 255) / 255.0F,
-                    (fluidStack.getFluid().getColor(fluidStack) >> 8 & 255) / 255.0F,
-                    (fluidStack.getFluid().getColor(fluidStack) & 255) / 255.0F, 1.0F
-            );
-
-            for (EnumFacing enumfacing : EnumFacing.values()) {
-                render(fluidStack, model, state, enumfacing);
-            }
-
-            render(fluidStack, model, state, null);
-            GlStateManager.disableLighting();
-            GlStateManager.disableColorMaterial();
-            GL11.glPopMatrix();
+            bufferSource.fluids.add(RenderFluidBlock.extractFluid(tile.getFluidTank(0).getFluid(), tile.getLevel(), tile.getPos(), poseStack, scale * 0.88f, 0.125f));
+            poseStack.popPose();
         }
-        if (tile.getFluidTank(1).getFluid() != null) {
-            GL11.glPushMatrix();
+        if (!tile.getFluidTank(1).getFluid().isEmpty()) {
+            poseStack.pushPose();
             float dopY = 0;
-            if (tile.getFluidTank(1).getFluid().getFluid().isGaseous()) {
-                dopY = 1f - tile.getFluidTank(1).getFluidAmount() * 1F / tile.getFluidTank(1).getCapacity();
-            }
             if (tile.facing == 2) {
-                GL11.glTranslated(x + 0.8225, y + 0.25 + dopY, z + 0.25);
+                poseStack.translate(0.8225 + 0.43, 0.25 + dopY, 0.25 + 0.4375);
             }
             if (tile.facing == 3) {
-                GL11.glTranslated(x + 0.8225, y + 0.25 + dopY, z + 0.626);
+                poseStack.translate(0.8225 + 0.435, 0.254 + dopY, 0.626 + 0.435);
             }
             if (tile.facing == 4) {
-                GL11.glTranslated(x + 0.25, y + 0.25 + dopY, z + 0.8225);
+                poseStack.translate(0.25 + 0.4375, 0.25 + dopY, 0.8225 + 0.43);
             }
             if (tile.facing == 5) {
-                GL11.glTranslated(x + 0.626, y + 0.25 + dopY, z + 0.8225);
+                poseStack.translate(0.626 + 0.435, 0.25 + dopY, 0.8225 + 0.435);
             }
             final float scale = tile.getFluidTank(1).getFluidAmount() * 1F / tile.getFluidTank(1).getCapacity();
-            GlStateManager.enableLighting();
-            GlStateManager.enableColorMaterial();
-            GlStateManager.enableRescaleNormal();
-            GlStateManager.scale(0.125, 1 * scale, 0.125);
-            this.bindTexture(TextureMap.LOCATION_BLOCKS_TEXTURE);
-            BlockRendererDispatcher blockRenderer = Minecraft.getMinecraft().getBlockRendererDispatcher();
-            final FluidStack fluidStack = tile.getFluidTank(1).getFluid();
-            if (tile.dataFluid1 == null) {
-                tile.dataFluid1 = new DataFluid(fluidStack.getFluid());
-            }
-            IBlockState state = tile.getFluidTank(1).getFluid().getFluid().getBlock().getDefaultState();
-            if (FluidRegistry.LAVA == fluidStack.getFluid()) {
-                state = FluidName.fluidlava.getInstance().getBlock().getDefaultState();
-            }
-            if (FluidRegistry.WATER == fluidStack.getFluid()) {
-                state = FluidName.fluidwater.getInstance().getBlock().getDefaultState();
-            }
-            IBakedModel model;
-            if (tile.dataFluid1.getState() == null) {
-                model = blockRenderer.getModelForState(state);
-                tile.dataFluid1.setState(model);
-            } else if (tile.dataFluid1.getFluid() != fluidStack.getFluid()) {
-                tile.dataFluid1.setFluid(fluidStack.getFluid());
-                model = blockRenderer.getModelForState(state);
-                tile.dataFluid1.setState(model);
-            } else {
-                model = tile.dataFluid1.getState();
-            }
-
-            GL11.glColor4f((fluidStack.getFluid().getColor(fluidStack) >> 16 & 255) / 255.0F,
-                    (fluidStack.getFluid().getColor(fluidStack) >> 8 & 255) / 255.0F,
-                    (fluidStack.getFluid().getColor(fluidStack) & 255) / 255.0F, 1.0F
-            );
-
-            for (EnumFacing enumfacing : EnumFacing.values()) {
-                render(fluidStack, model, state, enumfacing);
-            }
-
-            render(fluidStack, model, state, null);
-            GlStateManager.disableLighting();
-            GlStateManager.disableColorMaterial();
-            GL11.glPopMatrix();
+            bufferSource.fluids.add(RenderFluidBlock.extractFluid(tile.getFluidTank(1).getFluid(), tile.getLevel(), tile.getPos(), poseStack, scale * 0.88f, 0.125f, 1));
+            poseStack.popPose();
         }
-
-        if (tile.getFluidTank(2).getFluid() != null) {
-            GL11.glPushMatrix();
+        if (!tile.getFluidTank(2).getFluid().isEmpty()) {
+            poseStack.pushPose();
             float dopY = 0;
-            if (tile.getFluidTank(2).getFluid().getFluid().isGaseous()) {
-                dopY = 1f - tile.getFluidTank(2).getFluidAmount() * 1F / tile.getFluidTank(2).getCapacity();
-            }
             if (tile.facing == 2) {
-                GL11.glTranslated(x + 0.0495, y + 0.25 + dopY, z + 0.25);
+                poseStack.translate(+0.0495 + 0.43, +0.25 + dopY, +0.25 + 0.4375);
             }
             if (tile.facing == 3) {
-                GL11.glTranslated(x + 0.0495, y + 0.25 + dopY, z + 0.626);
+                poseStack.translate(+0.0495 + 0.435, +0.25 + dopY, +0.626 + 0.435);
             }
             if (tile.facing == 4) {
-                GL11.glTranslated(x + 0.25, y + 0.25 + dopY, z + 0.0495);
+                poseStack.translate(+0.25 + 0.4375, +0.25 + dopY, +0.0495 + 0.43);
             }
             if (tile.facing == 5) {
-                GL11.glTranslated(x + 0.626, y + 0.25 + dopY, z + 0.0495);
+                poseStack.translate(+0.626 + 0.435, +0.25 + dopY, +0.0495 + 0.435);
             }
+
             final float scale = tile.getFluidTank(2).getFluidAmount() * 1F / tile.getFluidTank(2).getCapacity();
-            GlStateManager.enableLighting();
-            GlStateManager.enableColorMaterial();
-            GlStateManager.enableRescaleNormal();
-            GlStateManager.scale(0.125, 1 * scale, 0.125);
-            this.bindTexture(TextureMap.LOCATION_BLOCKS_TEXTURE);
-            BlockRendererDispatcher blockRenderer = Minecraft.getMinecraft().getBlockRendererDispatcher();
-            final FluidStack fluidStack = tile.getFluidTank(2).getFluid();
-            if (tile.dataFluid2 == null) {
-                tile.dataFluid2 = new DataFluid(fluidStack.getFluid());
-            }
-            IBlockState state = tile.getFluidTank(2).getFluid().getFluid().getBlock().getDefaultState();
-            if (FluidRegistry.LAVA == fluidStack.getFluid()) {
-                state = FluidName.fluidlava.getInstance().getBlock().getDefaultState();
-            }
-            if (FluidRegistry.WATER == fluidStack.getFluid()) {
-                state = FluidName.fluidwater.getInstance().getBlock().getDefaultState();
-            }
-            IBakedModel model;
-            if (tile.dataFluid2.getState() == null) {
-                model = blockRenderer.getModelForState(state);
-                tile.dataFluid2.setState(model);
-            } else if (tile.dataFluid2.getFluid() != fluidStack.getFluid()) {
-                tile.dataFluid2.setFluid(fluidStack.getFluid());
-                model = blockRenderer.getModelForState(state);
-                tile.dataFluid2.setState(model);
-            } else {
-                model = tile.dataFluid2.getState();
-            }
-
-            GL11.glColor4f((fluidStack.getFluid().getColor(fluidStack) >> 16 & 255) / 255.0F,
-                    (fluidStack.getFluid().getColor(fluidStack) >> 8 & 255) / 255.0F,
-                    (fluidStack.getFluid().getColor(fluidStack) & 255) / 255.0F, 1.0F
-            );
-
-            for (EnumFacing enumfacing : EnumFacing.values()) {
-                render(fluidStack, model, state, enumfacing);
-            }
-
-            render(fluidStack, model, state, null);
-            GlStateManager.disableLighting();
-            GlStateManager.disableColorMaterial();
-            GL11.glPopMatrix();
+            bufferSource.fluids.add(RenderFluidBlock.extractFluid(tile.getFluidTank(2).getFluid(), tile.getLevel(), tile.getPos(), poseStack, scale * 0.88f, 0.125f, 2));
+            poseStack.popPose();
         }
     }
 
-    public void render(FluidStack fluidStack, IBakedModel model, IBlockState state, EnumFacing enumfacing) {
+    @Override
+    public State createRenderState() { return new State(); }
 
-        Tessellator tessellator = Tessellator.getInstance();
-        BufferBuilder bufferbuilder = tessellator.getBuffer();
-        int i = 0;
-        final List<BakedQuad> listQuads = model.getQuads(state, enumfacing, 0L);
-        for (int j = listQuads.size(); i < j; ++i) {
-            BakedQuad bakedquad = listQuads.get(i);
-
-
-            bufferbuilder.begin(7, DefaultVertexFormats.ITEM);
-            bufferbuilder.addVertexData(bakedquad.getVertexData());
-
-
-            bufferbuilder.putColorRGB_F4(
-                    (fluidStack.getFluid().getColor(fluidStack) >> 16 & 255) / 255.0F,
-                    (fluidStack.getFluid().getColor(fluidStack) >> 8 & 255) / 255.0F,
-                    (fluidStack.getFluid().getColor(fluidStack) & 255) / 255.0F
-            );
-
-
-            Vec3i vec3i = bakedquad.getFace().getDirectionVec();
-            bufferbuilder.putNormal((float) vec3i.getX(), (float) vec3i.getY(), (float) vec3i.getZ());
-            tessellator.draw();
-        }
-
+    @Override
+    public void extractRenderState(BlockEntityAdvOilRefiner tile, State state, float partialTicks, Vec3 cameraPosition,
+                                   @Nullable CrumblingOverlay breakProgress) {
+        BlockEntityRenderer.super.extractRenderState(tile, state, partialTicks, cameraPosition, breakProgress);
+        state.fluids.clear();
+        prepareRenderState(tile, partialTicks, new PoseStack(), state, state.lightCoords, OverlayTexture.NO_OVERLAY);
     }
 
+    @Override
+    public void submit(State state, PoseStack pose, SubmitNodeCollector collector, CameraRenderState camera) {
+        for (var fluid : state.fluids) if (fluid != null) fluid.submit(pose, collector);
+    }
+
+    public static final class State extends BlockEntityRenderState {
+        private final List<RenderFluidBlock.FluidRenderState> fluids = new ArrayList<>();
+
+        
+    }
+
+    
 }

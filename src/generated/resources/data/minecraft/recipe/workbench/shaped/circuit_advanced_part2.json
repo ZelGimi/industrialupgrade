@@ -1,0 +1,16 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:circuit/advanced_part1",
+    "B": "industrialupgrade:stick/cobalt"
+  },
+  "pattern": [
+    "BBB",
+    "BAB",
+    "BBB"
+  ],
+  "result": {
+    "id": "industrialupgrade:circuit/advanced_part2"
+  }
+}

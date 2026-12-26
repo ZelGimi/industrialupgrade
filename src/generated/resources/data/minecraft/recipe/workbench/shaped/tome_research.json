@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:plates/meteoric",
+    "B": "minecraft:book",
+    "C": "#c:gems/ruby"
+  },
+  "pattern": [
+    "   ",
+    "ABA",
+    " C "
+  ],
+  "result": {
+    "id": "industrialupgrade:tome_research"
+  }
+}

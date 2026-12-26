@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:plates/cadmium",
+    "B": "#c:plates/zirconium",
+    "C": "#c:plates/ferromanganese",
+    "D": "#c:plates/niobium"
+  },
+  "pattern": [
+    "DCC",
+    "CBB",
+    "AA "
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_489_element"
+  }
+}

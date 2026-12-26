@@ -1,7 +1,7 @@
 package com.denfop.api.solar;
 
 
-import net.minecraft.util.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 public interface ISolarItem {
 
@@ -9,6 +9,6 @@ public interface ISolarItem {
 
     double getGenerationValue(int damage);
 
-    ResourceLocation getResourceLocation(int meta);
+    Identifier getResourceLocation(int meta);
 
 }

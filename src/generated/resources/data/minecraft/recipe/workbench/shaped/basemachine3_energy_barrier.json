@@ -1,0 +1,16 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "B": "industrialupgrade:blockresource/machine",
+    "E": "industrialupgrade:crafting_elements/crafting_29_element"
+  },
+  "pattern": [
+    " E ",
+    " B ",
+    "   "
+  ],
+  "result": {
+    "id": "industrialupgrade:basemachine3/energy_barrier"
+  }
+}

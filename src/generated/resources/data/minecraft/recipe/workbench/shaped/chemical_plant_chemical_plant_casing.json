@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:blockresource/machine",
+    "B": "#c:plates/cobaltchrome",
+    "C": "#c:plates/niobiumtitanium",
+    "D": "industrialupgrade:synthetic_plate"
+  },
+  "pattern": [
+    "DBD",
+    "CAC",
+    "DBD"
+  ],
+  "result": {
+    "id": "industrialupgrade:chemical_plant/chemical_plant_casing"
+  }
+}

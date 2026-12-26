@@ -1,0 +1,20 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_27_element",
+    "B": "industrialupgrade:blockresource/machine",
+    "C": "industrialupgrade:crafting_elements/crafting_43_element",
+    "D": "industrialupgrade:crafting_elements/crafting_276_element",
+    "E": "industrialupgrade:crafting_elements/crafting_100_element",
+    "F": "industrialupgrade:crafting_elements/crafting_47_element"
+  },
+  "pattern": [
+    "ACE",
+    "FBC",
+    " D "
+  ],
+  "result": {
+    "id": "industrialupgrade:basemachine3/fluid_adapter"
+  }
+}

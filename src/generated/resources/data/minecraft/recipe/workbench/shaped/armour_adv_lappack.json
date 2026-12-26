@@ -1,0 +1,25 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:plates/alcled",
+    "B": "industrialupgrade:armour/lappack",
+    "C": "#c:plates/vanadoalumite",
+    "D": "industrialupgrade:battery/lapotron_crystal",
+    "E": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "industrialupgrade:level_microchip": 5
+      },
+      "items": "industrialupgrade:circuit/nanocircuit"
+    }
+  },
+  "pattern": [
+    "ABA",
+    "CEC",
+    "ADA"
+  ],
+  "result": {
+    "id": "industrialupgrade:armour/adv_lappack"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_32_element",
+    "B": "industrialupgrade:crafting_elements/crafting_601_element",
+    "C": "industrialupgrade:blockresource/steam_machine",
+    "D": "industrialupgrade:crafting_elements/crafting_123_element",
+    "E": "industrialupgrade:crafting_elements/crafting_267_element"
+  },
+  "pattern": [
+    "DAE",
+    "BBB",
+    " C "
+  ],
+  "result": {
+    "id": "industrialupgrade:basemachine3/steam_solid_fluid_mixer"
+  }
+}

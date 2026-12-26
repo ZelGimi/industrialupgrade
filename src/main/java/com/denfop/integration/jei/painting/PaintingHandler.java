@@ -1,21 +1,25 @@
 package com.denfop.integration.jei.painting;
 
 
+import com.denfop.integration.jei.IJeiVariantRecipe;
+import com.denfop.integration.jei.JeiIngredientHelper;
 import com.denfop.api.Recipes;
 import com.denfop.api.recipe.BaseMachineRecipe;
-import net.minecraft.item.ItemStack;
-import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.item.ItemStack;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class PaintingHandler {
+public class PaintingHandler implements IJeiVariantRecipe {
 
     private static final List<PaintingHandler> recipes = new ArrayList<>();
-    public final NBTTagCompound metadata;
+
+    private List<List<ItemStack>> inputVariants = new ArrayList<>();
+public final CompoundTag metadata;
     private final ItemStack input, input1, output;
 
-    public PaintingHandler(ItemStack input, ItemStack input1, ItemStack output, final NBTTagCompound metadata) {
+    public PaintingHandler(ItemStack input, ItemStack input1, ItemStack output, final CompoundTag metadata) {
         this.input = input;
         this.input1 = input1;
         this.output = output;
@@ -33,7 +37,7 @@ public class PaintingHandler {
             ItemStack input,
             ItemStack input1,
             ItemStack output,
-            final NBTTagCompound metadata
+            final CompoundTag metadata
     ) {
         PaintingHandler recipe = new PaintingHandler(input, input1, output, metadata);
         if (recipes.contains(recipe)) {
@@ -57,31 +61,42 @@ public class PaintingHandler {
 
     public static void initRecipes() {
         for (BaseMachineRecipe container : Recipes.recipes.getRecipeList("painter")) {
-            addRecipe(
+            JeiIngredientHelper.attachInputVariants(addRecipe(
                     container.input.getInputs().get(0).getInputs().get(0),
                     container.input.getInputs().get(1).getInputs().get(0),
                     container.getOutput().items.get(0), container.output.metadata
-            );
+            ), container);
 
 
         }
     }
 
 
-    public ItemStack getInput() { // Получатель входного предмета рецепта.
+    public ItemStack getInput() {
         return input;
     }
 
-    public ItemStack getInput1() { // Получатель входного предмета рецепта.
+    public ItemStack getInput1() {
         return input1;
     }
 
-    public ItemStack getOutput() { // Получатель выходного предмета рецепта.
+    public ItemStack getOutput() {
         return output.copy();
     }
 
     public boolean matchesInput(ItemStack is) {
-        return is.isItemEqual(input) || is.isItemEqual(input1);
+        return true;
     }
 
+
+
+    @Override
+    public void setInputVariants(final List<List<ItemStack>> inputVariants) {
+        this.inputVariants = inputVariants == null ? new ArrayList<>() : inputVariants;
+    }
+
+    @Override
+    public List<ItemStack> getInputVariants(final int slot, final ItemStack fallback) {
+        return JeiIngredientHelper.getInputVariants(this.inputVariants, slot, fallback);
+    }
 }

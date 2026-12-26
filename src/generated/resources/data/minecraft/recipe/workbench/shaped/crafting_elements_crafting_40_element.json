@@ -1,0 +1,24 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:plates/redbrass",
+    "B": "#c:plates/iron",
+    "C": "#c:plates/titanium",
+    "D": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "industrialupgrade:level_microchip": 1
+      },
+      "items": "industrialupgrade:crafting_elements/crafting_272_element"
+    }
+  },
+  "pattern": [
+    " B ",
+    "ACA",
+    "ADA"
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_40_element"
+  }
+}

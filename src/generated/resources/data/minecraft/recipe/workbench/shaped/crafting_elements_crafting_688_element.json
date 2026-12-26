@@ -1,0 +1,19 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_21_element",
+    "B": "#c:plates/osmiridium",
+    "C": "#c:plates/tantalumtungstenhafnium",
+    "D": "#c:gems/ruby",
+    "E": "#c:gems/topaz"
+  },
+  "pattern": [
+    "CBC",
+    "DAD",
+    "EBE"
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_688_element"
+  }
+}

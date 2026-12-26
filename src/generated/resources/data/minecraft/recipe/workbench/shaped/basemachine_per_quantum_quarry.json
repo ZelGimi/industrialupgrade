@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_255_element",
+    "B": "industrialupgrade:basemachine/imp_quantum_quarry",
+    "C": "industrialupgrade:crafting_elements/crafting_140_element"
+  },
+  "pattern": [
+    "C C",
+    " B ",
+    "CAC"
+  ],
+  "result": {
+    "id": "industrialupgrade:basemachine/per_quantum_quarry"
+  }
+}

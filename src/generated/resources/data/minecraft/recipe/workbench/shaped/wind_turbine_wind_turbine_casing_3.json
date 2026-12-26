@@ -1,0 +1,16 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:wind_turbine/wind_turbine_casing_1",
+    "B": "industrialupgrade:wind_turbine/wind_turbine_casing_2"
+  },
+  "pattern": [
+    "   ",
+    "BAB",
+    "   "
+  ],
+  "result": {
+    "id": "industrialupgrade:wind_turbine/wind_turbine_casing_3"
+  }
+}

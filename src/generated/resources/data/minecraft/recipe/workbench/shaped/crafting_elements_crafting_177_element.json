@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_23_element",
+    "B": "industrialupgrade:itemcore/specore",
+    "C": "#c:doubleplate/muntsa"
+  },
+  "pattern": [
+    "CCC",
+    "BAB",
+    " B "
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_177_element"
+  }
+}

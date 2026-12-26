@@ -1,0 +1,20 @@
+{
+  "model": {
+    "type": "industrialupgrade:item_overrides",
+    "base": {
+      "type": "minecraft:model",
+      "model": "industrialupgrade:item/bags/imp_iu_bags"
+    },
+    "overrides": [
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "industrialupgrade:item/bags/imp_iu_bags_open"
+        },
+        "predicate": {
+          "open": 1.0
+        }
+      }
+    ]
+  }
+}

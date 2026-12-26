@@ -1,0 +1,55 @@
+{
+  "bee_combine": false,
+  "biome_groups": [
+    "biome"
+  ],
+  "chance": 4,
+  "combine": true,
+  "drops": [
+    {
+      "count": 1,
+      "item": "industrialupgrade:smalldust/polonium"
+    }
+  ],
+  "growth_speed": 1.0,
+  "growth_ticks": 5000,
+  "ignore_soil": false,
+  "incompatible": [],
+  "light": 10,
+  "name": "polonium_crystal",
+  "night": false,
+  "parents": [
+    "industrialupgrade:neodymium_glow",
+    "industrialupgrade:niobium_obelisk"
+  ],
+  "pest_resistance": 50,
+  "planting_items": [],
+  "render": 1,
+  "seed_count": 1,
+  "soil": "polonium",
+  "stage_count": 4,
+  "stages": [
+    {
+      "model": 1,
+      "texture": "industrialupgrade:block/crop/polonium_crystal_0"
+    },
+    {
+      "model": 1,
+      "texture": "industrialupgrade:block/crop/polonium_crystal_1"
+    },
+    {
+      "model": 1,
+      "texture": "industrialupgrade:block/crop/polonium_crystal_2"
+    },
+    {
+      "model": 1,
+      "texture": "industrialupgrade:block/crop/polonium_crystal_3"
+    }
+  ],
+  "sun": true,
+  "texture_base": "industrialupgrade:blocks/crop/polonium_crystal",
+  "water_requirement": 1,
+  "weather_resistance": 0,
+  "weed_chance": 40,
+  "yield": 1
+}

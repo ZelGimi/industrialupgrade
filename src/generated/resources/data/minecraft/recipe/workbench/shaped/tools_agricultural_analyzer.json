@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:single_use_battery",
+    "B": "#c:plates/iron",
+    "C": "industrialupgrade:crops/crop"
+  },
+  "pattern": [
+    "BBB",
+    "CAC",
+    "AAA"
+  ],
+  "result": {
+    "id": "industrialupgrade:tools/agricultural_analyzer"
+  }
+}

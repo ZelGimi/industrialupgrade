@@ -1,0 +1,19 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_21_element",
+    "B": "#c:plates/zeliber",
+    "C": "#c:plates/berylliumbronze",
+    "D": "#c:plates/nichrome",
+    "E": "#c:plates/aluminumbronze"
+  },
+  "pattern": [
+    "CBC",
+    "DAD",
+    "EBE"
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_683_element"
+  }
+}

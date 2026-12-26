@@ -1,66 +1,67 @@
 package com.denfop.items.reactors;
 
-import com.denfop.Constants;
-import com.denfop.Localization;
+import java.util.function.Consumer;
+import net.minecraft.world.item.component.TooltipDisplay;
+import com.denfop.IUCore;
 import com.denfop.api.reactors.EnumTypeComponent;
 import com.denfop.api.reactors.IAdvReactor;
 import com.denfop.api.reactors.IReactorItem;
-import net.minecraft.client.renderer.block.model.ModelResourceLocation;
-import net.minecraft.client.util.ITooltipFlag;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemStack;
-import net.minecraft.util.text.translation.I18n;
-import net.minecraft.world.World;
-import net.minecraftforge.client.model.ModelLoader;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import com.denfop.tabs.IItemTab;
+import com.denfop.utils.Localization;
+import net.minecraft.util.Util;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.Item;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
+import org.jetbrains.annotations.Nullable;
 
-import javax.annotation.Nonnull;
-import java.util.List;
 
-public class ItemEnergyCoupler extends ItemDamage implements IReactorItem {
-
+public class ItemEnergyCoupler extends ItemDamage implements IReactorItem, IItemTab {
     private final int level;
     private final double mult;
 
-    public ItemEnergyCoupler(final String name, final int maxDamage, int level, double mult) {
-        super(name, maxDamage);
+    public ItemEnergyCoupler(ResourceKey<Item> key, final int maxDamage, int level, double mult) {
+        super(new Item.Properties().setId(key).overrideDescription(com.denfop.utils.LegacyItemNames.description(key, "ItemEnergyCoupler")).stacksTo(1), maxDamage);
         this.level = level;
         this.mult = mult;
-        setMaxStackSize(1);
-    }
-
-    @SideOnly(Side.CLIENT)
-    public static ModelResourceLocation getModelLocation(String name) {
-
-        final String loc = Constants.MOD_ID +
-                ':' +
-                "reactors" + "/" + name;
-        return new ModelResourceLocation(loc, null);
     }
 
     @Override
-    public void addInformation(
-            @Nonnull final ItemStack stack,
-            final World world,
-            @Nonnull final List<String> tooltip,
-            @Nonnull final ITooltipFlag advanced
-    ) {
-        super.addInformation(stack, world, tooltip, advanced);
-        tooltip.add(Localization.translate("iu.reactoritem.durability") + " " + (this.getMaxCustomDamage(stack) - this.getCustomDamage(
-                stack)) + "/" + this.getMaxCustomDamage(stack));
-        tooltip.add(Localization.translate("reactor.component_level") + this.level);
-        tooltip.add(Localization.translate("reactor.component_level1"));
+    public CreativeModeTab getItemCategory() {
+        return IUCore.ReactorsTab;
     }
 
+    @Override
+    public void appendHoverText(ItemStack p_41421_, @Nullable TooltipContext p_41422_, TooltipDisplay display, Consumer<Component> p_41423_, TooltipFlag p_41424_) {
+        p_41423_.accept(Component.literal(Localization.translate("iu.timetoend").stripTrailing()
+                + " " + getRemainingWorkTime(p_41421_)));
+        super.appendHoverText(p_41421_, p_41422_, display, p_41423_, p_41424_);
+        p_41423_.accept(Component.literal(Localization.translate("iu.reactoritem.durability") + " " + (this.getMaxCustomDamage(p_41421_) - this.getCustomDamage(
+                p_41421_)) + "/" + this.getMaxCustomDamage(p_41421_)));
+        p_41423_.accept(Component.literal(Localization.translate("reactor.component_level") + this.level));
+        p_41423_.accept(Component.literal(Localization.translate("reactor.component_level1")));
 
-    public String getItemStackDisplayName(ItemStack stack) {
-        return I18n.translateToLocal(this.getUnlocalizedName(stack).replace("item", "iu").replace(".name", ""));
     }
 
-    @SideOnly(Side.CLIENT)
-    public void registerModel(Item item, int meta, String name) {
-        ModelLoader.setCustomModelResourceLocation(item, meta, getModelLocation(name));
+    protected String getOrCreateDescriptionId() {
+        if (this.nameItem == null) {
+            StringBuilder pathBuilder = new StringBuilder(Util.makeDescriptionId("iu", BuiltInRegistries.ITEM.getKey(this)));
+            String targetString = "industrialupgrade.";
+            String replacement = "";
+            if (replacement != null) {
+                int index = pathBuilder.indexOf(targetString);
+                while (index != -1) {
+                    pathBuilder.replace(index, index + targetString.length(), replacement);
+                    index = pathBuilder.indexOf(targetString, index + replacement.length());
+                }
+            }
+            this.nameItem = "iu." + pathBuilder.toString().split("\\.")[2];
+
+        }
+        return this.nameItem;
     }
 
     @Override
@@ -101,12 +102,12 @@ public class ItemEnergyCoupler extends ItemDamage implements IReactorItem {
 
     @Override
     public double getHeatRemovePercent(final IAdvReactor reactor) {
-        return 0;
+        return 1.2 - 0.05 * level;
     }
 
     @Override
     public void damageItem(final ItemStack stack, final int damage) {
-        applyCustomDamage(stack, -1, null);
+        applyCustomDamage(stack, 1, null);
     }
 
     @Override
@@ -123,5 +124,4 @@ public class ItemEnergyCoupler extends ItemDamage implements IReactorItem {
     public double getEnergyProduction(final IAdvReactor reactor) {
         return mult;
     }
-
 }

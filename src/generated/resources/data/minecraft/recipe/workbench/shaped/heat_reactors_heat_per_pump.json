@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:heat_reactors/heat_imp_pump",
+    "B": "industrialupgrade:crafting_elements/crafting_392_element",
+    "C": "industrialupgrade:crafting_elements/crafting_397_element",
+    "D": "industrialupgrade:crafting_elements/crafting_402_element"
+  },
+  "pattern": [
+    "BDB",
+    "CAC",
+    "B B"
+  ],
+  "result": {
+    "id": "industrialupgrade:heat_reactors/heat_per_pump"
+  }
+}

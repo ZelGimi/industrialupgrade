@@ -1,0 +1,19 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:basemachine3/steam_ampere_generator",
+    "B": "industrialupgrade:mini_smeltery/mini_smeltery",
+    "C": "industrialupgrade:blockresource/machine",
+    "D": "industrialupgrade:motors_with_improved_bearings_",
+    "E": "industrialupgrade:refractory_furnace/refractory_furnace"
+  },
+  "pattern": [
+    " A ",
+    "BCE",
+    " D "
+  ],
+  "result": {
+    "id": "industrialupgrade:basemachine3/electric_refractory_furnace"
+  }
+}

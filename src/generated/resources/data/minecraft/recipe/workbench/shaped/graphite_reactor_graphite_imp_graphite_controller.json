@@ -1,0 +1,19 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:graphite_reactor/graphite_adv_graphite_controller",
+    "B": "industrialupgrade:crafting_elements/crafting_377_element",
+    "C": "industrialupgrade:crafting_elements/crafting_373_element",
+    "D": "industrialupgrade:crafting_elements/crafting_371_element",
+    "E": "industrialupgrade:crafting_elements/crafting_310_element"
+  },
+  "pattern": [
+    "BDB",
+    "CAC",
+    "BEB"
+  ],
+  "result": {
+    "id": "industrialupgrade:graphite_reactor/graphite_imp_graphite_controller"
+  }
+}

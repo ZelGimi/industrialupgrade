@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_501_element",
+    "B": "industrialupgrade:basemachine3/steam_converter",
+    "C": "industrialupgrade:cultivated_peat"
+  },
+  "pattern": [
+    "AAA",
+    "ABA",
+    "CCC"
+  ],
+  "result": {
+    "id": "industrialupgrade:basemachine3/steam_peat_generator"
+  }
+}

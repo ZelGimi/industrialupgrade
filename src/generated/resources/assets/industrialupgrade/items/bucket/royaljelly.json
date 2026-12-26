@@ -1,0 +1,14 @@
+{
+  "model": {
+    "type": "industrialupgrade:fluid_container",
+    "base": "industrialupgrade:item/bucket/royaljelly",
+    "container": {
+      "fluid": "industrialupgrade:iufluidroyaljelly",
+      "textures": {
+        "base": "industrialupgrade:item/bucket",
+        "fluid": "industrialupgrade:item/bucket_background",
+        "particle": "industrialupgrade:item/bucket_background"
+      }
+    }
+  }
+}

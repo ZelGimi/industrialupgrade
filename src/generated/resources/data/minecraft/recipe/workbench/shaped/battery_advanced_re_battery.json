@@ -1,0 +1,19 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:wiring/copper1",
+    "B": "#c:dusts/lead",
+    "C": "industrialupgrade:casing/bronze",
+    "D": "industrialupgrade:crafting_elements/crafting_476_element",
+    "E": "industrialupgrade:charged_redstone"
+  },
+  "pattern": [
+    "AEA",
+    "CDC",
+    "CBC"
+  ],
+  "result": {
+    "id": "industrialupgrade:battery/advanced_re_battery"
+  }
+}

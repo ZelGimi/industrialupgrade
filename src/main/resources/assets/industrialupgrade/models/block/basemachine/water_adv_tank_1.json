@@ -1,0 +1,12 @@
+{
+  "parent" : "block/cube",
+  "textures" : {
+    "particle" : "industrialupgrade:block/water_reactor/tank/filling/adv_tank_front-left-right-back_1",
+    "down" : "industrialupgrade:block/water_reactor/tank/adv_tank_top-bottom",
+    "up" : "industrialupgrade:block/water_reactor/tank/adv_tank_top-bottom",
+    "north" : "industrialupgrade:block/water_reactor/tank/filling/adv_tank_front-left-right-back_1",
+    "east" : "industrialupgrade:block/water_reactor/tank/filling/adv_tank_front-left-right-back_1",
+    "south" : "industrialupgrade:block/water_reactor/tank/filling/adv_tank_front-left-right-back_1",
+    "west" : "industrialupgrade:block/water_reactor/tank/filling/adv_tank_front-left-right-back_1"
+  }
+}

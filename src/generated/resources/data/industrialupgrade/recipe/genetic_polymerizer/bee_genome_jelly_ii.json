@@ -1,0 +1,50 @@
+{
+  "type": "industrialupgrade:genetic_polymerizer",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:bee_genome/bee_genome_jelly_i",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "minecraft:glass_bottle",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "minecraft:nether_star",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 8,
+      "id": "industrialupgrade:crafting_elements/crafting_445_element",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 2,
+      "id": "industrialupgrade:reactors/proton",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "fluid",
+      "amount": 500,
+      "id": "industrialupgrade:iufluidbeegenetic",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:bee_genome/bee_genome_jelly_ii",
+      "toFluidRecipe": false
+    }
+  ]
+}

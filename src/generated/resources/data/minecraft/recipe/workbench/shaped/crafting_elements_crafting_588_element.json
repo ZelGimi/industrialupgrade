@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:plates/thallium",
+    "B": "#c:plates/strontium",
+    "C": "#c:plates/niobium"
+  },
+  "pattern": [
+    "CCB",
+    "CAA",
+    "CCB"
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_588_element"
+  }
+}

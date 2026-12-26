@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:quarrymodules/ef",
+    "B": "#c:doubleplate/tantalum",
+    "C": "#c:doubleplate/thallium"
+  },
+  "pattern": [
+    "CBC",
+    "BAB",
+    "CBC"
+  ],
+  "result": {
+    "id": "industrialupgrade:spawnermodules/spawner_module3"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "industrialupgrade:level_microchip": 1
+      },
+      "items": "industrialupgrade:crafting_elements/crafting_272_element"
+    },
+    "B": "industrialupgrade:battery/advanced_re_battery",
+    "C": "#minecraft:planks"
+  },
+  "pattern": [
+    "BAB",
+    "BCB",
+    "B B"
+  ],
+  "result": {
+    "id": "industrialupgrade:armour/batpack"
+  }
+}

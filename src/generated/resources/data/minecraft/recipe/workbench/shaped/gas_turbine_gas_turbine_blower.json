@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_112_element",
+    "B": "industrialupgrade:gas_turbine/gas_turbine_casing",
+    "C": "industrialupgrade:itemplates/mithril"
+  },
+  "pattern": [
+    " A ",
+    " B ",
+    " C "
+  ],
+  "result": {
+    "id": "industrialupgrade:gas_turbine/gas_turbine_blower"
+  }
+}

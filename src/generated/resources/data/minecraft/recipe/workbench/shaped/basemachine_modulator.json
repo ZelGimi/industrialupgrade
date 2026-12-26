@@ -1,0 +1,25 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:itemcore/specore",
+    "B": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "industrialupgrade:level_microchip": 7
+      },
+      "items": "industrialupgrade:circuit/quantumcircuit"
+    },
+    "C": "industrialupgrade:quarrymodules/blackmodule",
+    "D": "industrialupgrade:quarrymodules/whitemodule",
+    "E": "industrialupgrade:blockresource/advanced_machine"
+  },
+  "pattern": [
+    "ACA",
+    "BEB",
+    "ADA"
+  ],
+  "result": {
+    "id": "industrialupgrade:basemachine/modulator"
+  }
+}

@@ -1,6 +1,6 @@
 {
   "parent" : "industrialupgrade:item/default",
   "textures" : {
-    "layer0" : "industrialupgrade:items/tin_cable_0"
+    "layer0" : "industrialupgrade:item/tin_cable_0"
   }
 }

@@ -1,0 +1,32 @@
+{
+  "type": "industrialupgrade:squeezer",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "minecraft:melon_seeds",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "minecraft:melon_seeds",
+      "toFluidRecipe": true
+    }
+  ],
+  "isFluidRecipe": true,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "minecraft:melon_seeds",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "fluid",
+      "amount": 35,
+      "id": "industrialupgrade:iufluidseedoil",
+      "toFluidRecipe": true
+    }
+  ]
+}

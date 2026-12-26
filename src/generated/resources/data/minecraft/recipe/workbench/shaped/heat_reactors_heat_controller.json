@@ -1,0 +1,21 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:heat_reactors/heat_casing",
+    "B": "industrialupgrade:crafting_elements/crafting_324_element",
+    "C": "industrialupgrade:crafting_elements/crafting_414_element",
+    "D": "#c:plates/beryllium",
+    "E": "industrialupgrade:crafting_elements/crafting_342_element",
+    "F": "industrialupgrade:crafting_elements/crafting_321_element",
+    "G": "industrialupgrade:crafting_elements/crafting_365_element"
+  },
+  "pattern": [
+    "EGF",
+    "CAC",
+    "DBD"
+  ],
+  "result": {
+    "id": "industrialupgrade:heat_reactors/heat_controller"
+  }
+}

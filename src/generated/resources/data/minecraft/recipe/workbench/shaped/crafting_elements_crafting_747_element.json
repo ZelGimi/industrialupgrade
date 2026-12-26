@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:plates/bismuth",
+    "B": "#c:plates/cobaltchrome",
+    "C": "#c:plates/thallium"
+  },
+  "pattern": [
+    " A ",
+    "BBB",
+    "BCB"
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_747_element"
+  }
+}

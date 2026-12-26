@@ -1,141 +1,127 @@
 package com.denfop.items.armour;
 
+import java.util.function.Consumer;
+import net.minecraft.world.item.component.TooltipDisplay;
+import net.minecraft.world.item.equipment.ArmorType;
+import net.minecraft.server.level.ServerLevel;
 import com.denfop.Constants;
-import com.denfop.ElectricItem;
 import com.denfop.IUCore;
-import com.denfop.Localization;
-import com.denfop.api.IModelRegister;
-import com.denfop.api.item.IEnergyItem;
-import com.denfop.api.upgrade.EnumUpgrades;
-import com.denfop.api.upgrade.IUpgradeItem;
-import com.denfop.api.upgrade.UpgradeSystem;
-import com.denfop.api.upgrade.event.EventItemLoad;
-import com.denfop.audio.EnumSound;
-import com.denfop.audio.SoundHandler;
+import com.denfop.api.item.energy.EnergyItem;
+import com.denfop.api.item.upgrade.EnumUpgrades;
+import com.denfop.api.item.upgrade.UpgradeItem;
+import com.denfop.api.item.upgrade.UpgradeSystem;
+import com.denfop.api.item.upgrade.event.EventItemLoad;
+import com.denfop.datacomponent.DataComponentsInit;
 import com.denfop.items.EnumInfoUpgradeModules;
-import com.denfop.register.Register;
-import com.denfop.utils.KeyboardClient;
-import com.denfop.utils.ModUtils;
-import net.minecraft.client.renderer.block.model.ModelBakery;
-import net.minecraft.client.renderer.block.model.ModelResourceLocation;
-import net.minecraft.client.util.ITooltipFlag;
-import net.minecraft.creativetab.CreativeTabs;
-import net.minecraft.entity.Entity;
-import net.minecraft.entity.EntityLivingBase;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.init.MobEffects;
-import net.minecraft.inventory.EntityEquipmentSlot;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemStack;
-import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.potion.PotionEffect;
-import net.minecraft.util.DamageSource;
-import net.minecraft.util.EnumParticleTypes;
-import net.minecraft.util.NonNullList;
-import net.minecraft.world.World;
-import net.minecraftforge.client.model.ModelLoader;
-import net.minecraftforge.common.ISpecialArmor;
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import com.denfop.items.IProperties;
+import com.denfop.utils.*;
+import com.mojang.blaze3d.platform.InputConstants;
+import net.minecraft.core.NonNullList;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import net.minecraft.util.Mth;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.*;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.common.NeoForge;
 import org.jetbrains.annotations.Nullable;
-import org.lwjgl.input.Keyboard;
 
 import javax.annotation.Nonnull;
 import java.util.List;
-import java.util.Random;
 
-public class ItemAdvJetpack extends ItemArmorEnergy implements IEnergyItem, IModelRegister, ISpecialArmor,
-        IUpgradeItem {
+public class ItemAdvJetpack extends ItemArmorEnergy implements EnergyItem, ISpecialArmor, IProperties, UpgradeItem {
 
-    private static boolean lastJetpackUsed = false;
     private final String armorName;
     private final double maxStorage;
-    private final double TransferLimit;
+    private final double transferLimit;
     private final int tier;
 
-    public ItemAdvJetpack(String name, double maxStorage, double TransferLimit, int tier) {
-        super("", EntityEquipmentSlot.CHEST, maxStorage, TransferLimit, tier);
+    public ItemAdvJetpack(String name, double maxStorage, double transferLimit, int tier) {
+        super(name, ArmorType.CHESTPLATE, maxStorage, transferLimit, tier);
 
-
-        this.setMaxStackSize(1);
-        this.setNoRepair();
-        this.setUnlocalizedName(name);
         this.armorName = name;
-        setCreativeTab(IUCore.EnergyTab);
-        setMaxStackSize(1);
-        this.setMaxDamage(0);
         this.maxStorage = maxStorage;
-        this.TransferLimit = TransferLimit;
+        this.transferLimit = transferLimit;
         this.tier = tier;
 
-        Register.registerItem((Item) this, IUCore.getIdentifier(name)).setUnlocalizedName(name);
-        IUCore.proxy.addIModelRegister(this);
-        UpgradeSystem.system.addRecipe(this, EnumUpgrades.JETPACK.list);
-
-    }
-
-    @SideOnly(Side.CLIENT)
-    public static ModelResourceLocation getModelLocation1(String name, String extraName) {
-        final String loc = Constants.MOD_ID +
-                ':' +
-                "armour" + "/" + name + extraName;
-
-        return new ModelResourceLocation(loc, null);
+        IUCore.runnableListAfterRegisterItem.add(() ->
+                UpgradeSystem.system.addRecipe(this, EnumUpgrades.JETPACK.list)
+        );
     }
 
     @Override
-    public void onUpdate(
-            final ItemStack stack,
-            final World worldIn,
-            final Entity entityIn,
-            final int itemSlot,
-            final boolean isSelected
-    ) {
-        NBTTagCompound nbt = ModUtils.nbt(stack);
-
-        if (!UpgradeSystem.system.hasInMap(stack)) {
-            nbt.setBoolean("hasID", false);
-            MinecraftForge.EVENT_BUS.post(new EventItemLoad(worldIn, this, stack));
+    public void fillItemCategory(CreativeModeTab tab, NonNullList<ItemStack> items) {
+        if (this.allowedIn(tab)) {
+            final ItemStack charged = new ItemStack(this, 1);
+            ElectricItem.manager.charge(charged, 2.147483647E9D, Integer.MAX_VALUE, true, false);
+            items.add(charged);
+            items.add(new ItemStack(this, 1));
         }
     }
 
     @Override
-    public void addInformation(
-            @Nonnull final ItemStack stack,
-            @Nullable final World p_77624_2_,
-            @Nonnull final List<String> tooltip,
-            @Nonnull final ITooltipFlag p_77624_4_
-    ) {
-        super.addInformation(stack, p_77624_2_, tooltip, p_77624_4_);
-        NBTTagCompound nbtData = ModUtils.nbt(stack);
-        if (UpgradeSystem.system.hasModules(
-                EnumInfoUpgradeModules.FLY,
-                stack
-        )) {
-            tooltip.add(Localization.translate("iu.fly") + " " + ModUtils.Boolean(nbtData.getBoolean("jetpack")));
-            tooltip.add(Localization.translate("iu.fly_need"));
+    public String[] properties() {
+        return new String[]{"", "Demon", "Dark", "Cold", "Ender"};
+    }
 
-            if (!Keyboard.isKeyDown(Keyboard.KEY_LSHIFT)) {
-                tooltip.add(Localization.translate("press.lshift"));
+    @Override
+    public float getItemProperty(ItemStack stack, Level level, LivingEntity entity, int seed, String property) {
+        final CompoundTag nbt = ModUtils.nbt(stack);
+        return nbt.getStringOr("mode", "").equals(property) ? 1.0F : 0.0F;
+    }
+
+
+    @Override
+    public void inventoryTick(ItemStack itemStack, ServerLevel world, Entity p_41406_, @Nullable EquipmentSlot slot) {
+
+        if (!UpgradeSystem.system.hasInMap(itemStack)) {
+            NeoForge.EVENT_BUS.post(new EventItemLoad(world, this, itemStack));
+        }
+        if (slot == getEquipmentSlot() && p_41406_ instanceof Player player) {
+            this.onArmorTick(itemStack, world, player);
+        }
+    }
+
+    @Override
+    public void appendHoverText(ItemStack stack, Item.TooltipContext tooltipContext, TooltipDisplay display, Consumer<Component> tooltip, TooltipFlag flag) {
+        super.appendHoverText(stack, tooltipContext, display, tooltip, flag);
+
+        tooltip.accept(Component.translatable("iu.jetpack.thrust"));
+        tooltip.accept(Component.translatable("iu.jetpack.hover", KeyboardClient.verticalmode.getKey().getDisplayName()));
+        CompoundTag tag = ModUtils.nbtOrNull(stack);
+        tooltip.accept(Component.translatable(tag != null && tag.getBooleanOr("hoverMode", false)
+                ? "iu.jetpack.hover.on" : "iu.jetpack.hover.off"));
+        tooltip.accept(Component.translatable("iu.jetpack.energy"));
+
+        if (UpgradeSystem.system.hasModules(EnumInfoUpgradeModules.FLY, stack)) {
+            tooltip.accept(Component.literal(Localization.translate("iu.fly") + " " + ModUtils.Boolean(stack.getOrDefault(DataComponentsInit.JETPACK, false))));
+            tooltip.accept(Component.literal(Localization.translate("iu.fly_need")));
+
+            if (!KeyboardIU.isKeyDown(InputConstants.KEY_LSHIFT)) {
+                tooltip.accept(Component.literal(Localization.translate("press.lshift")));
             }
 
-
-            if (Keyboard.isKeyDown(Keyboard.KEY_LSHIFT)) {
-                tooltip.add(Localization.translate("iu.changemode_fly") + Keyboard.getKeyName(Math.abs(KeyboardClient.flymode.getKeyCode())));
+            if (KeyboardIU.isKeyDown(InputConstants.KEY_LSHIFT)) {
+                tooltip.accept(Component.literal(Localization.translate("iu.changemode_fly") + com.denfop.utils.ModUtils.cleanComponentString(KeyboardClient.flymode.getKey().getDisplayName().getString())));
             }
         }
     }
 
     public void setDamage(ItemStack stack, int damage) {
         int prev = this.getDamage(stack);
-
-
     }
 
     @Override
     public double getDamageAbsorptionRatio() {
-        return 0.4;
+        return 0.4D;
     }
 
     @Override
@@ -143,47 +129,16 @@ public class ItemAdvJetpack extends ItemArmorEnergy implements IEnergyItem, IMod
         return 20000;
     }
 
-    public String getUnlocalizedName() {
-        return super.getUnlocalizedName().substring(3) + ".name";
-    }
-
     @Override
-    public void registerModels() {
-        registerModels(this.armorName);
-    }
+    public Identifier getArmorTexture(ItemStack stack) {
+        int suffix = (this.getEquipmentSlot() == EquipmentSlot.LEGS) ? 2 : 1;
+        CompoundTag nbtData = ModUtils.nbt(stack);
 
-    @SideOnly(Side.CLIENT)
-    public void registerModels(final String name) {
-        ModelLoader.setCustomMeshDefinition(this, stack -> {
-            final NBTTagCompound nbt = ModUtils.nbt(stack);
-
-            return getModelLocation1(name, nbt.getString("mode"));
-        });
-        String[] mode = {"", "Demon", "Dark", "Cold", "Ender"};
-        for (final String s : mode) {
-            ModelBakery.registerItemVariants(this, getModelLocation1(name, s));
+        if (!nbtData.getStringOr("mode", "").isEmpty()) {
+            return Identifier.parse(Constants.TEXTURES + ":textures/armor/" + this.armorName + "_" + nbtData.getStringOr("mode", "") + "_" + suffix + ".png");
         }
 
-    }
-
-    public String getArmorTexture(ItemStack stack, Entity entity, EntityEquipmentSlot slot, String type) {
-        int suffix = (this.armorType == EntityEquipmentSlot.LEGS) ? 2 : 1;
-        NBTTagCompound nbtData = ModUtils.nbt(stack);
-        if (!nbtData.getString("mode").isEmpty()) {
-            return Constants.TEXTURES + ":textures/armor/" + this.armorName + "_" + nbtData.getString("mode") + "_" + suffix + ".png";
-        }
-
-
-        return Constants.TEXTURES + ":textures/armor/" + this.armorName + "_" + suffix + ".png";
-    }
-
-
-    public String getUnlocalizedName(ItemStack itemStack) {
-        return this.getUnlocalizedName();
-    }
-
-    public String getItemStackDisplayName(ItemStack itemStack) {
-        return Localization.translate(this.getUnlocalizedName(itemStack));
+        return Identifier.parse(Constants.TEXTURES + ":textures/armor/" + this.armorName + "_" + suffix + ".png");
     }
 
     public double getCharge(ItemStack itemStack) {
@@ -194,17 +149,14 @@ public class ItemAdvJetpack extends ItemArmorEnergy implements IEnergyItem, IMod
         ElectricItem.manager.discharge(itemStack, amount, 2147483647, true, false, false);
     }
 
-
-    public boolean useJetpack(EntityPlayer player, boolean hoverMode) {
-        ItemStack jetpack = player.inventory.armorInventory.get(2);
+    public boolean useJetpack(Player player, boolean hoverMode) {
+        ItemStack jetpack = player.getItemBySlot(EquipmentSlot.CHEST);
         if (this.getCharge(jetpack) <= 0.0D) {
             return false;
         } else {
             boolean electric = true;
-            float power = 1.0F;
-            float dropPercentage = 0.2F;
-            power = 0.7F;
-            dropPercentage = 0.05F;
+            float power = 0.7F;
+            float dropPercentage = 0.05F;
 
             if (this.getCharge(jetpack) / this.getMaxEnergy(jetpack) <= (double) dropPercentage) {
                 power = (float) ((double) power * (this.getCharge(jetpack) / (this.getMaxEnergy(jetpack) * (double) dropPercentage)));
@@ -222,13 +174,13 @@ public class ItemAdvJetpack extends ItemArmorEnergy implements IEnergyItem, IMod
 
                 float forwardpower = power * retruster * 2.0F;
                 if (forwardpower > 0.0F) {
-                    player.moveRelative(0.0F, 0.0F, 0.4F * forwardpower, 0.02F);
+                    player.moveRelative(0.0F, new Vec3(0.0F, 0.4F * forwardpower, 0.02F));
                 }
             }
 
-            int worldHeight = player.getEntityWorld().getHeight();
+            int worldHeight = player.level().getHeight();
             int maxFlightHeight = electric ? (int) ((float) worldHeight / 1.28F) : worldHeight;
-            double y = player.posY;
+            double y = player.getY();
             if (y > (double) (maxFlightHeight - 25)) {
                 if (y > (double) maxFlightHeight) {
                     y = maxFlightHeight;
@@ -237,196 +189,215 @@ public class ItemAdvJetpack extends ItemArmorEnergy implements IEnergyItem, IMod
                 power = (float) ((double) power * (((double) maxFlightHeight - y) / 25.0D));
             }
 
-            double prevmotion = player.motionY;
-            player.motionY = Math.min(player.motionY + (double) (power * 0.2F), 0.6000000238418579D);
+            Vec3 affectedMotion = player.getDeltaMovement();
+
+            double prevmotion = affectedMotion.y;
+            double moveY = Math.min(affectedMotion.y + (double) (power * 0.2F), 0.6000000238418579D);
+            player.setDeltaMovement(affectedMotion.x, moveY, affectedMotion.z);
+
             if (hoverMode) {
                 float maxHoverY = 0.0F;
                 if (IUCore.keyboard.isJumpKeyDown(player)) {
-                    if (electric) {
-                        maxHoverY = 0.1F;
-                    } else {
-                        maxHoverY = 0.2F;
-                    }
+                    maxHoverY = electric ? 0.1F : 0.2F;
                 }
 
                 if (IUCore.keyboard.isSneakKeyDown(player)) {
-                    if (electric) {
-                        maxHoverY = -0.1F;
-                    } else {
-                        maxHoverY = -0.2F;
-                    }
+                    maxHoverY = electric ? -0.1F : -0.2F;
                 }
 
-                if (player.motionY > (double) maxHoverY) {
-                    player.motionY = maxHoverY;
-                    if (prevmotion > player.motionY) {
-                        player.motionY = prevmotion;
+                if (moveY > (double) maxHoverY) {
+                    moveY = maxHoverY;
+                    if (prevmotion > moveY) {
+                        moveY = prevmotion;
                     }
+                    player.setDeltaMovement(affectedMotion.x, moveY, affectedMotion.z);
                 }
             }
 
-            int consume = 2;
-            if (hoverMode) {
-                consume = 1;
-            }
-
+            int consume = hoverMode ? 1 : 2;
             if (electric) {
                 consume += 6;
             }
 
-            if (!player.onGround) {
+            if (!player.onGround()) {
                 this.use(jetpack, consume);
             }
 
             player.fallDistance = 0.0F;
-            player.distanceWalkedModified = 0.0F;
+            IUCore.proxy.resetArmorWalkDistance(player);
             return true;
         }
     }
 
+    private void dispatchClientJetpackVisuals(
+            final Player player,
+            final ItemStack itemStack,
+            final boolean jetpackEnabled,
+            final boolean hoverMode,
+            final boolean jetpackUsed
+    ) {
+        if (!player.level().isClientSide()) {
+            return;
+        }
+
+        if (player != IUCore.proxy.getPlayerInstance()) {
+            return;
+        }
+
+        final boolean jumpPressed = IUCore.keyboard.isJumpKeyDown(player);
+        final boolean descendPressed = IUCore.keyboard.isSneakKeyDown(player);
+        final boolean forwardPressed = IUCore.keyboard.isForwardKeyDown(player);
+
+        final Vec3 motion = player.getDeltaMovement();
+        final boolean sustainedFlight = jetpackEnabled
+                && !player.onGround()
+                && (Math.abs(motion.y) > 0.03D
+                || (motion.x * motion.x + motion.z * motion.z) > 0.0025D
+                || hoverMode);
+
+        final boolean hoverThrust = hoverMode && (jumpPressed || descendPressed || !player.onGround());
+        final boolean thrustActive = jetpackUsed || sustainedFlight || hoverThrust;
+
+        final float energyRatio = (float) Mth.clamp(
+                this.getCharge(itemStack) / Math.max(1.0D, this.getMaxEnergy(itemStack)),
+                0.0D,
+                1.0D
+        );
+
+        JetpackVisualClient.tick(
+                player,
+                thrustActive,
+                jetpackEnabled,
+                hoverMode,
+                jumpPressed,
+                descendPressed,
+                forwardPressed,
+                energyRatio
+        );
+    }
+
+    @Override
     public boolean canProvideEnergy(ItemStack itemStack) {
         return false;
     }
 
-
+    @Override
     public double getMaxEnergy(ItemStack itemStack) {
-        return maxStorage;
+        return this.maxStorage;
     }
 
+    @Override
     public short getTierItem(ItemStack itemStack) {
         return (short) this.tier;
     }
 
-    public double getTransferEnergy(ItemStack itemStack) {
-        return this.TransferLimit;
-    }
-
     @Override
-    public void getSubItems(final CreativeTabs p_150895_1_, final NonNullList<ItemStack> var3) {
-        if (this.isInCreativeTab(p_150895_1_)) {
-            final ItemStack var4 = new ItemStack(this, 1);
-            ElectricItem.manager.charge(var4, 2.147483647E9, Integer.MAX_VALUE, true, false);
-            var3.add(var4);
-            var3.add(new ItemStack(this, 1));
-        }
+    public double getTransferEnergy(ItemStack itemStack) {
+        return this.transferLimit;
     }
 
 
-    public void onArmorTick(@Nonnull World world, EntityPlayer player, @Nonnull ItemStack itemStack) {
-        if (player.inventory.armorInventory.get(2).isItemEqual(itemStack)) {
-            NBTTagCompound nbtData = ModUtils.nbt(itemStack);
-            boolean hoverMode = nbtData.getBoolean("hoverMode");
-            byte toggleTimer = nbtData.getByte("toggleTimer");
-            boolean jetpackUsed = false;
-            if (IUCore.keyboard.isJumpKeyDown(player) && IUCore.keyboard.isVerticalMode(player) && toggleTimer == 0) {
+    public void onArmorTick(@Nonnull ItemStack itemStack, @Nonnull Level world, Player player) {
+        if (!player.getItemBySlot(EquipmentSlot.CHEST).is(itemStack.getItem())) {
+            return;
+        }
+
+        CompoundTag nbtData = ModUtils.nbt(itemStack);
+        boolean hoverMode = nbtData.getBooleanOr("hoverMode", false);
+        byte toggleTimer = nbtData.getByteOr("toggleTimer", (byte) 0);
+        boolean jetpackUsed = false;
+
+        if (IUCore.keyboard.isJumpKeyDown(player) && IUCore.keyboard.isVerticalMode(player) && toggleTimer == 0) {
+            toggleTimer = 10;
+            hoverMode = !hoverMode;
+
+            if (!player.level().isClientSide()) {
+                nbtData.putBoolean("hoverMode", hoverMode);
+                if (hoverMode) {
+                    IUCore.proxy.messagePlayer(player, "Hover Mode enabled.");
+                } else {
+                    IUCore.proxy.messagePlayer(player, "Hover Mode disabled.");
+                }
+            }
+        }
+
+        if (itemStack.getOrDefault(DataComponentsInit.JETPACK, false)) {
+            player.fallDistance = 0.0F;
+            if (nbtData.getBooleanOr("jump", false)
+                    && !nbtData.getBooleanOr("canFly", false)
+                    && !player.getAbilities().mayfly
+                    && IUCore.keyboard.isJumpKeyDown(player)
+                    && !nbtData.getBooleanOr("isFlyActive", false)
+                    && toggleTimer == 0) {
                 toggleTimer = 10;
-                hoverMode = !hoverMode;
-                if (IUCore.proxy.isSimulating()) {
-                    nbtData.setBoolean("hoverMode", hoverMode);
-                    if (hoverMode) {
-                        IUCore.proxy.messagePlayer(player, "Hover Mode enabled.");
-                    } else {
-                        IUCore.proxy.messagePlayer(player, "Hover Mode disabled.");
-                    }
+                nbtData.putBoolean("canFly", true);
+            }
+
+            nbtData.putBoolean("jump", !player.onGround());
+
+            if (!player.onGround()) {
+                if (ElectricItem.manager.canUse(itemStack, 25)) {
+                    ElectricItem.manager.use(itemStack, 25, null);
+                } else {
+                    itemStack.set(DataComponentsInit.JETPACK, false);
                 }
             }
-            boolean jetpack;
-            if (nbtData.getBoolean("jetpack")) {
-                player.fallDistance = 0;
+        }
 
-                if (nbtData.getBoolean("jump") && !nbtData.getBoolean("canFly") && !player.capabilities.allowFlying && IUCore.keyboard.isJumpKeyDown(
-                        player) && !nbtData.getBoolean(
-                        "isFlyActive") && toggleTimer == 0) {
-                    toggleTimer = 10;
-                    nbtData.setBoolean("canFly", true);
-                }
-                nbtData.setBoolean("jump", !player.onGround);
+        boolean jetpack = itemStack.getOrDefault(DataComponentsInit.JETPACK, false);
 
-                if (!player.onGround) {
-                    if (ElectricItem.manager.canUse(itemStack, 25)) {
-                        ElectricItem.manager.use(itemStack, 25, null);
-                    } else {
-                        nbtData.setBoolean("jetpack", false);
-                    }
-                }
-            }
-            jetpack = nbtData.getBoolean("jetpack");
-            if ((IUCore.keyboard.isJumpKeyDown(player) || hoverMode) && !jetpack) {
-                jetpackUsed = this.useJetpack(player, hoverMode);
-            }
-            if (IUCore.keyboard.isFlyModeKeyDown(player) && toggleTimer == 0 && UpgradeSystem.system.hasModules(
-                    EnumInfoUpgradeModules.FLY,
-                    itemStack
-            )) {
-                toggleTimer = 10;
-                jetpack = !jetpack;
-                if (IUCore.proxy.isSimulating()) {
+        if ((IUCore.keyboard.isJumpKeyDown(player) || hoverMode) && !jetpack) {
+            jetpackUsed = this.useJetpack(player, hoverMode);
+        }
 
-                    nbtData.setBoolean("jetpack", jetpack);
-                    if (jetpack) {
-                        IUCore.proxy.messagePlayer(player, Localization.translate("iu.flymode_armor.info"));
-                    } else {
-                        IUCore.proxy.messagePlayer(player, Localization.translate("iu.flymode_armor.info1"));
+        if (IUCore.keyboard.isFlyModeKeyDown(player)
+                && toggleTimer == 0
+                && UpgradeSystem.system.hasModules(EnumInfoUpgradeModules.FLY, itemStack)) {
+            toggleTimer = 10;
+            jetpack = !jetpack;
 
-                    }
+            if (!player.level().isClientSide()) {
+                itemStack.set(DataComponentsInit.JETPACK, jetpack);
+                if (jetpack) {
+                    IUCore.proxy.messagePlayer(player, Localization.translate("iu.flymode_armor.info"));
+                } else {
+                    IUCore.proxy.messagePlayer(player, Localization.translate("iu.flymode_armor.info1"));
                 }
             }
-            if (IUCore.proxy.isSimulating() && toggleTimer > 0) {
-                --toggleTimer;
-                nbtData.setByte("toggleTimer", toggleTimer);
-            }
+        }
 
-            if (IUCore.proxy.isRendering() && player == IUCore.proxy.getPlayerInstance()) {
-                if (lastJetpackUsed != jetpackUsed) {
-                    if (jetpackUsed) {
-                        SoundHandler.playSound(player, "JetpackLoop");
-                    }
+        if (!player.level().isClientSide() && toggleTimer > 0) {
+            --toggleTimer;
+            nbtData.putByte("toggleTimer", toggleTimer);
+        }
 
+        this.dispatchClientJetpackVisuals(
+                player,
+                itemStack,
+                itemStack.getOrDefault(DataComponentsInit.JETPACK, false),
+                hoverMode,
+                jetpackUsed
+        );
 
-                    lastJetpackUsed = jetpackUsed;
-                    if (!lastJetpackUsed) {
-                        SoundHandler.stopSound(EnumSound.JetpackLoop);
-                    }
-                }
-                final Random rnd = world.rand;
-                if (jetpackUsed) {
-                    for (int i = 0; i < rnd.nextInt(10); i++) {
-                        world.spawnParticle(
-                                EnumParticleTypes.SMOKE_NORMAL,
-                                (float) (player.posX - player.motionX) + rnd.nextFloat(),
-                                (float) (player.posY),
-                                (float) (player.posZ - player.motionZ) + rnd.nextFloat(), 0, -0.25, 0
-                        );
-                    }
-                    for (int i = 0; i < rnd.nextInt(10); i++) {
-                        world.spawnParticle(
-                                EnumParticleTypes.FLAME,
-                                (float) (player.posX - player.motionX) + rnd.nextFloat(),
-                                (float) (player.posY),
-                                (float) (player.posZ - player.motionZ) + rnd.nextFloat(), 0, -0.25, 0
-                        );
-                    }
-                }
+        boolean fireResistance = UpgradeSystem.system.hasModules(EnumInfoUpgradeModules.FIRE_PROTECTION, itemStack);
+        if (fireResistance) {
+            player.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 300));
+        }
 
+        int resistance = UpgradeSystem.system.hasModules(EnumInfoUpgradeModules.RESISTANCE, itemStack)
+                ? UpgradeSystem.system.getModules(EnumInfoUpgradeModules.RESISTANCE, itemStack).number
+                : 0;
 
-            }
-            boolean fireResistance = UpgradeSystem.system.hasModules(EnumInfoUpgradeModules.FIRE_PROTECTION, itemStack);
-            if (fireResistance) {
-                player.addPotionEffect(new PotionEffect(MobEffects.FIRE_RESISTANCE, 300));
-            }
-            int resistance = (UpgradeSystem.system.hasModules(EnumInfoUpgradeModules.RESISTANCE, itemStack) ?
-                    UpgradeSystem.system.getModules(EnumInfoUpgradeModules.RESISTANCE, itemStack).number : 0);
+        if (resistance != 0) {
+            player.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 300, resistance));
+        }
 
-            if (resistance != 0) {
-                player.addPotionEffect(new PotionEffect(MobEffects.RESISTANCE, 300, resistance));
-            }
-            if (UpgradeSystem.system.hasModules(EnumInfoUpgradeModules.INVISIBILITY, itemStack)) {
-                player.addPotionEffect(new PotionEffect(MobEffects.INVISIBILITY, 300));
-            }
-            if (jetpackUsed) {
-                player.inventoryContainer.detectAndSendChanges();
-            }
+        if (UpgradeSystem.system.hasModules(EnumInfoUpgradeModules.INVISIBILITY, itemStack)) {
+            player.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 300));
+        }
 
+        if (jetpackUsed) {
+            player.containerMenu.broadcastChanges();
         }
     }
 
@@ -435,29 +406,23 @@ public class ItemAdvJetpack extends ItemArmorEnergy implements IEnergyItem, IMod
     }
 
     @Override
-    public boolean isMetalArmor(ItemStack itemstack, EntityPlayer player) {
-        return true;
-    }
-
     public ArmorProperties getProperties(
-            EntityLivingBase player,
+            LivingEntity player,
             @Nonnull ItemStack armor,
             DamageSource source,
             double damage,
             int slot
     ) {
-        return new ArmorProperties(0, 0.0D, 0);
+        return new ArmorProperties(0, 0.0D, 0, this);
     }
 
-    public int getArmorDisplay(EntityPlayer player, @Nonnull ItemStack armor, int slot) {
+    @Override
+    public int getArmorDisplay(Player player, @Nonnull ItemStack armor, int slot) {
         return 0;
     }
-
 
     @Override
     public List<EnumInfoUpgradeModules> getUpgradeModules() {
         return EnumUpgrades.JETPACK.list;
     }
-
-
 }

@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_174_element",
+    "B": "industrialupgrade:crafting_elements/crafting_232_element",
+    "C": "industrialupgrade:adv_se_gen/adv_se_gen"
+  },
+  "pattern": [
+    " C ",
+    " A ",
+    " B "
+  ],
+  "result": {
+    "id": "industrialupgrade:imp_se_gen/imp_se_gen"
+  }
+}

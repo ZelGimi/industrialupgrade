@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:doubleplate/vitalium",
+    "B": "#c:doubleplate/platinum",
+    "E": "industrialupgrade:upgradekitmachine/upgradepanelkitmachine"
+  },
+  "pattern": [
+    "ABA",
+    " E ",
+    "   "
+  ],
+  "result": {
+    "id": "industrialupgrade:upgradekitmachine/upgradepanelkitmachine1"
+  }
+}

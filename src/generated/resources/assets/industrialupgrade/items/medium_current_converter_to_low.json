@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "industrialupgrade:item/medium_current_converter_to_low"
+  }
+}

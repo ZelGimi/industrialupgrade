@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:energy_tools/vajra",
+    "B": "industrialupgrade:energy_tools/ultddrill",
+    "C": "#c:plates/nimonic",
+    "D": "#c:plates/superalloyrene"
+  },
+  "pattern": [
+    "CAC",
+    "DBD",
+    "   "
+  ],
+  "result": {
+    "id": "industrialupgrade:energy_tools/ult_vajra"
+  }
+}

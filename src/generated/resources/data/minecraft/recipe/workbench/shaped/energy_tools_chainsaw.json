@@ -1,0 +1,16 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_279_element",
+    "B": "#c:plates/iron"
+  },
+  "pattern": [
+    " BB",
+    "BBB",
+    "AB "
+  ],
+  "result": {
+    "id": "industrialupgrade:energy_tools/chainsaw"
+  }
+}

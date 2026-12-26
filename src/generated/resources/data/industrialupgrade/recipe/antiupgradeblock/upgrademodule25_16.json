@@ -1,0 +1,23 @@
+{
+  "type": "industrialupgrade:antiupgradeblock",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:armour/nano_leggings",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:upgrademodules/upgrademodule25",
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "mode_module": "repaired"
+  }
+}

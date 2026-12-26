@@ -1,0 +1,19 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:blockresource/advanced_machine",
+    "B": "industrialupgrade:crafting_elements/crafting_44_element",
+    "C": "industrialupgrade:crafting_elements/crafting_73_element",
+    "D": "industrialupgrade:crafting_elements/crafting_66_element",
+    "E": "industrialupgrade:motors_with_improved_bearings_"
+  },
+  "pattern": [
+    " B ",
+    "CAD",
+    " E "
+  ],
+  "result": {
+    "id": "industrialupgrade:basemachine3/programming_table"
+  }
+}

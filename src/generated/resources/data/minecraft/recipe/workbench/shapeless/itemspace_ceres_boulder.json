@@ -1,0 +1,13 @@
+{
+  "type": "industrialupgrade:shapeless_recipe",
+  "category": "misc",
+  "ingredients": [
+    "industrialupgrade:itemspace/ceres_pebble",
+    "industrialupgrade:itemspace/ceres_pebble",
+    "industrialupgrade:itemspace/ceres_pebble",
+    "industrialupgrade:itemspace/ceres_pebble"
+  ],
+  "result": {
+    "id": "industrialupgrade:itemspace/ceres_boulder"
+  }
+}

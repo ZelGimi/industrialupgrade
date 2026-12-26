@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 100,
+  "experience": 0.6,
+  "ingredient": "industrialupgrade:blockspace3/proteus_palladium",
+  "result": {
+    "id": "industrialupgrade:itemingots/palladium"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:plates/osmiridium",
+    "B": "#c:plates/niobiumtitanium",
+    "C": "industrialupgrade:double_transformer/double_transformer",
+    "D": "industrialupgrade:itemcore/procore",
+    "E": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "industrialupgrade:level_microchip": 10
+      },
+      "items": "industrialupgrade:circuit/spectralcircuit"
+    },
+    "F": "industrialupgrade:neutronium"
+  },
+  "pattern": [
+    "AFB",
+    "ECE",
+    "BDA"
+  ],
+  "result": {
+    "id": "industrialupgrade:basemachine3/quantum_transformer"
+  }
+}

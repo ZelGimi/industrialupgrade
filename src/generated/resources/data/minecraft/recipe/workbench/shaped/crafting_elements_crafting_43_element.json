@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_21_element",
+    "B": "industrialupgrade:itemcell/itemcell",
+    "C": "industrialupgrade:crafting_elements/crafting_655_element"
+  },
+  "pattern": [
+    "BCB",
+    "BAB",
+    "BCB"
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_43_element"
+  }
+}

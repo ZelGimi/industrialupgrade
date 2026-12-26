@@ -1,0 +1,21 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:graphite_reactor/graphite_casing",
+    "B": "industrialupgrade:tools/cooling_sensor",
+    "C": "industrialupgrade:crafting_elements/crafting_356_element",
+    "D": "industrialupgrade:crafting_elements/crafting_414_element",
+    "E": "industrialupgrade:crafting_elements/crafting_324_element",
+    "F": "industrialupgrade:basemachine3/cooling",
+    "G": "industrialupgrade:crafting_elements/crafting_321_element"
+  },
+  "pattern": [
+    "DBD",
+    "CAC",
+    "EFG"
+  ],
+  "result": {
+    "id": "industrialupgrade:graphite_reactor/graphite_cooling"
+  }
+}

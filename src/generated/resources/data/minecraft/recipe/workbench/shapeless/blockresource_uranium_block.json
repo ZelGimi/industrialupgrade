@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:shapeless_recipe",
+  "category": "misc",
+  "ingredients": [
+    "#c:ingots/uranium",
+    "#c:ingots/uranium",
+    "#c:ingots/uranium",
+    "#c:ingots/uranium",
+    "#c:ingots/uranium",
+    "#c:ingots/uranium",
+    "#c:ingots/uranium",
+    "#c:ingots/uranium",
+    "#c:ingots/uranium"
+  ],
+  "result": {
+    "id": "industrialupgrade:blockresource/uranium_block"
+  }
+}

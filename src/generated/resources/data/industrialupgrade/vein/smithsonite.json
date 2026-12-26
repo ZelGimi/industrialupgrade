@@ -1,0 +1,23 @@
+{
+  "type": "small",
+  "colors": [],
+  "deposit_meta": 11,
+  "enabled": true,
+  "heavy_ore": {
+    "id": "industrialupgrade:heavyore/smithsonite",
+    "meta": 11
+  },
+  "inputs": [
+    {
+      "chance": 65,
+      "id": "industrialupgrade:baseore/zinc",
+      "meta": 12
+    },
+    {
+      "chance": 35,
+      "id": "minecraft:coal_ore",
+      "meta": 0
+    }
+  ],
+  "meta": 11
+}

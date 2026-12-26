@@ -1,0 +1,26 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:steam_turbine/steam_turbine_controller",
+    "B": "industrialupgrade:crafting_elements/crafting_426_element",
+    "C": "industrialupgrade:crafting_elements/crafting_424_element",
+    "D": "#c:plates/molybdenumsteel",
+    "E": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "industrialupgrade:level_microchip": 7
+      },
+      "items": "industrialupgrade:circuit/quantumcircuit"
+    },
+    "F": "industrialupgrade:crafting_elements/crafting_579_element"
+  },
+  "pattern": [
+    "CDC",
+    "BAB",
+    "FEF"
+  ],
+  "result": {
+    "id": "industrialupgrade:steam_turbine/steam_turbine_adv_controller"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:quarrymodules/kar2",
+    "B": "industrialupgrade:photoniy_ingot",
+    "C": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "industrialupgrade:level_microchip": 10
+      },
+      "items": "industrialupgrade:circuit/spectralcircuit"
+    }
+  },
+  "pattern": [
+    " B ",
+    "BCB",
+    "ABA"
+  ],
+  "result": {
+    "id": "industrialupgrade:quarrymodules/kar3"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_511_element",
+    "B": "industrialupgrade:crafting_elements/crafting_514_element",
+    "C": "#c:doubleplate/muntsa",
+    "D": "industrialupgrade:energy_tools/nanoaxe",
+    "F": "industrialupgrade:crafting_elements/crafting_516_element",
+    "H": "#c:rods/electrum"
+  },
+  "pattern": [
+    "ADB",
+    "CFC",
+    "CHC"
+  ],
+  "result": {
+    "id": "industrialupgrade:energy_tools/quantumaxe"
+  }
+}

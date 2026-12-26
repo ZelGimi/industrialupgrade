@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:plates/invar",
+    "B": "industrialupgrade:module_schedule",
+    "C": "#c:plates/nickel",
+    "D": "#c:plates/manganese"
+  },
+  "pattern": [
+    "AAA",
+    "CBC",
+    "DDD"
+  ],
+  "result": {
+    "id": "industrialupgrade:module_storage"
+  }
+}

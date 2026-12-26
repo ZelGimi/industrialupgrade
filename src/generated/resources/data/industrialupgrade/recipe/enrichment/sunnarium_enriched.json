@@ -1,0 +1,29 @@
+{
+  "type": "industrialupgrade:enrichment",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:itemsunnarium/sunnarium2",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:itemiucrafring/itemirradianturanium",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:itemsunnarium/sunnarium_enriched",
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "rad_amount": 20
+  }
+}

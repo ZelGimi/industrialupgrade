@@ -1,7 +1,7 @@
 package com.denfop.api.reactors;
 
 import com.denfop.blocks.FluidName;
-import net.minecraftforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.FluidStack;
 
 public class LogicGasReactor extends LogicReactor {
 
@@ -27,7 +27,7 @@ public class LogicGasReactor extends LogicReactor {
         if (log == Double.NEGATIVE_INFINITY) {
             log = 1;
         }
-        double temp = this.generation * 1.175;
+        double temp = this.getEffectiveGeneration();
         if (this.rodsList.isEmpty()) {
 
             if (this.temp_heat >= 1) {
@@ -39,7 +39,7 @@ public class LogicGasReactor extends LogicReactor {
             if (!this.gasReactor.isFull()) {
                 return;
             }
-            this.gasReactor.getHeliumTank().drain((int) (5 * log), true);
+            this.gasReactor.getHeliumTank().extract((int) (5 * log));
             if (temp_heat <= getMaxHeat()) {
                 temp_heat += rand.nextInt(Math.max((int) (getMaxHeat() - temp_heat), 4));
                 if (temp_heat > getMaxHeat()) {
@@ -63,10 +63,10 @@ public class LogicGasReactor extends LogicReactor {
                 if (col > 0 && this.gasReactor
                         .getHeliumTank()
                         .getFluidAmount() + col * this.gasReactor.getPressure(j) <= this.gasReactor.getCapacityHelium()) {
-                    this.gasReactor.getHeliumTank().fill(new FluidStack(
-                            FluidName.fluidHelium.getInstance(),
+                    this.gasReactor.getHeliumTank().insert(new FluidStack(
+                            FluidName.fluidhelium.getInstance().get(),
                             col * this.gasReactor.getPressure(j)
-                    ), true);
+                    ));
                     this.gasReactor.addHeliumToRegenerate(-col * this.gasReactor.getPressure(j));
                 }
 
@@ -95,13 +95,13 @@ public class LogicGasReactor extends LogicReactor {
                         if (this.gasReactor
                                 .getWaterTank(j)
                                 .getFluidAmount() > 2 * power) {
-                            this.gasReactor.getWaterTank(j).drain(
+                            this.gasReactor.getWaterTank(j).extract(
                                     2 * power
-                                    , true);
+                                    );
                             this.gasReactor
-                                    .getHydrogenTank(j).fill(new FluidStack(FluidName.fluidhyd.getInstance(), 2 * power), true);
+                                    .getHydrogenTank(j).insert(new FluidStack(FluidName.fluidhydrogen.getInstance().get(), 2 * power));
                             this.gasReactor
-                                    .getOxygenTank(j).fill(new FluidStack(FluidName.fluidoxy.getInstance(), power), true);
+                                    .getOxygenTank(j).insert(new FluidStack(FluidName.fluidoxygen.getInstance().get(), power));
                             this.gasReactor.damagePump(j);
                         }
                     }
@@ -123,7 +123,7 @@ public class LogicGasReactor extends LogicReactor {
 
                             if (this.gasReactor.getWaterTank(jj).getFluidAmount() > 0) {
                                 int temp1 = Math.min(this.gasReactor.getWaterTank(jj).getFluidAmount(), power - col);
-                                this.gasReactor.getWaterTank(jj).drain(temp1, true);
+                                this.gasReactor.getWaterTank(jj).extract(temp1);
                                 col += temp1;
                             }
                         }

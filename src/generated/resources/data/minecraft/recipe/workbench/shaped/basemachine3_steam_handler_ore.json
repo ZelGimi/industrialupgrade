@@ -1,0 +1,21 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_32_element",
+    "B": "industrialupgrade:crafting_elements/crafting_51_element",
+    "C": "industrialupgrade:blockresource/steam_machine",
+    "D": "industrialupgrade:crafting_elements/crafting_123_element",
+    "E": "industrialupgrade:crafting_elements/crafting_219_element",
+    "F": "#c:plates/titanium",
+    "H": "#c:plates/bismuth"
+  },
+  "pattern": [
+    "DAE",
+    "FBF",
+    "HCH"
+  ],
+  "result": {
+    "id": "industrialupgrade:basemachine3/steam_handler_ore"
+  }
+}

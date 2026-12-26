@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_21_element",
+    "B": "#c:plates/hafniumcarbide",
+    "C": "#c:plates/stellite",
+    "D": "#c:gems/sapphire"
+  },
+  "pattern": [
+    " B ",
+    "CAC",
+    " D "
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_668_element"
+  }
+}

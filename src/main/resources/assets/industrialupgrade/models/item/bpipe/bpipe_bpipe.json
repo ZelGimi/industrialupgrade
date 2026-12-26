@@ -1,8 +1,8 @@
 {
 	"credit": "Made with Blockbench",
 	"textures": {
-		"0": "industrialupgrade:blocks/wiring/bpipe/bpipe_bpipe",
-		"particle": "industrialupgrade:blocks/wiring/bpipe/bpipe_bpipe"
+		"0": "industrialupgrade:block/wiring/bpipe/bpipe_bpipe",
+		"particle": "industrialupgrade:block/wiring/bpipe/bpipe_bpipe"
 	},
 	"elements": [
 		{

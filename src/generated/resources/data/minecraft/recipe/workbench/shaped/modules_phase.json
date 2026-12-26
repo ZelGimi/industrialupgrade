@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:module_schedule",
+    "B": "industrialupgrade:modules/genday",
+    "C": "industrialupgrade:modules/gennight",
+    "D": "industrialupgrade:alloydoubleplate/vitalium"
+  },
+  "pattern": [
+    "DDD",
+    "BAC",
+    "   "
+  ],
+  "result": {
+    "id": "industrialupgrade:modules/phase"
+  }
+}

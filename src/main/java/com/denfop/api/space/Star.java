@@ -1,6 +1,7 @@
 package com.denfop.api.space;
 
-import net.minecraft.util.ResourceLocation;
+
+import net.minecraft.resources.Identifier;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -10,13 +11,13 @@ public class Star implements IStar {
 
     private final String name;
     private final ISystem system;
-    private final ResourceLocation location;
+    private final Identifier location;
     private final int angle;
     private final double size;
     List<IPlanet> planetList;
     List<IAsteroid> asteroidList;
 
-    public Star(String name, ISystem system, ResourceLocation location, int angle, double size) {
+    public Star(String name, ISystem system, Identifier location, int angle, double size) {
         this.name = name;
         this.system = system;
         this.location = location;
@@ -78,7 +79,7 @@ public class Star implements IStar {
     }
 
     @Override
-    public ResourceLocation getLocation() {
+    public Identifier getLocation() {
         return location;
     }
 
@@ -94,7 +95,7 @@ public class Star implements IStar {
 
 
     @Override
-    public ResourceLocation getResource() {
+    public Identifier getResource() {
         return this.location;
     }
 

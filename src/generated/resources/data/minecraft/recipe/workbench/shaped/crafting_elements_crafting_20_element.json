@@ -1,0 +1,19 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:doubleplate/electrum",
+    "B": "#c:doubleplate/alumel",
+    "C": "industrialupgrade:crafting_elements/crafting_276_element",
+    "D": "industrialupgrade:crafting_elements/crafting_16_element",
+    "E": "industrialupgrade:crafting_elements/crafting_614_element"
+  },
+  "pattern": [
+    "ABA",
+    "ECD",
+    "   "
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_20_element"
+  }
+}

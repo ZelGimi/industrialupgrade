@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:cyclotron/cyclotron_casing",
+    "C": "industrialupgrade:crafting_elements/crafting_110_element",
+    "D": "industrialupgrade:crafting_elements/crafting_44_element"
+  },
+  "pattern": [
+    " C ",
+    " A ",
+    " D "
+  ],
+  "result": {
+    "id": "industrialupgrade:cyclotron/cyclotron_electrostatic_deflector"
+  }
+}

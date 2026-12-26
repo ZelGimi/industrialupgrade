@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:nanobox",
+    "B": "industrialupgrade:module_schedule",
+    "C": "industrialupgrade:crafting_elements/crafting_285_element"
+  },
+  "pattern": [
+    "A A",
+    "CBC",
+    "A A"
+  ],
+  "result": {
+    "id": "industrialupgrade:water_rotors_upgrade/water_rotorupgrade3"
+  }
+}

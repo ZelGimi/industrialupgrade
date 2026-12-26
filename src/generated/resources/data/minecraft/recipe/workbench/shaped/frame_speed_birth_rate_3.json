@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:gears/spinel",
+    "B": "industrialupgrade:imp_bee_frame_template",
+    "C": "#c:plates/obsidian",
+    "D": "#c:casings/cobalt"
+  },
+  "pattern": [
+    "CDC",
+    "ABA",
+    " D "
+  ],
+  "result": {
+    "id": "industrialupgrade:frame/speed_birth_rate_3"
+  }
+}

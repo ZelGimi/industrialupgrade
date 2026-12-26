@@ -2,8 +2,8 @@ package com.denfop.integration.jei.aircollector;
 
 
 import com.denfop.blocks.FluidName;
-import net.minecraft.item.ItemStack;
-import net.minecraftforge.fluids.FluidStack;
+import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.fluids.FluidStack;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -51,26 +51,26 @@ public class AirColHandler {
 
     public static void initRecipes() {
 
-        addRecipe(new FluidStack(FluidName.fluidazot.getInstance(), 6000),
+        addRecipe(new FluidStack(FluidName.fluidnitrogen.getInstance().get(), 6000),
                 new FluidStack(
-                        FluidName.fluidoxy.getInstance(),
+                        FluidName.fluidoxygen.getInstance().get(),
                         2000
-                ), new FluidStack(FluidName.fluidco2.getInstance(), 1000)
+                ), new FluidStack(FluidName.fluidcarbondioxide.getInstance().get(), 1000)
         );
 
 
     }
 
 
-    public FluidStack getOutput() { // Получатель входного предмета рецепта.
+    public FluidStack getOutput() {
         return input;
     }
 
-    public FluidStack getOutput2() { // Получатель входного предмета рецепта.
+    public FluidStack getOutput2() {
         return output;
     }
 
-    public FluidStack getOutput1() { // Получатель выходного предмета рецепта.
+    public FluidStack getOutput1() {
         return output1;
     }
 

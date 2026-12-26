@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:gears/muntsa",
+    "B": "industrialupgrade:bee_frame_template",
+    "C": "#c:plates/osmium",
+    "D": "#c:casings/gold"
+  },
+  "pattern": [
+    "CDC",
+    "ABA",
+    " D "
+  ],
+  "result": {
+    "id": "industrialupgrade:frame/producing_1"
+  }
+}

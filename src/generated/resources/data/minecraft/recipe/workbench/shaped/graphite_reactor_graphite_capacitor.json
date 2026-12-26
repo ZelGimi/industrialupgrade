@@ -1,0 +1,26 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:graphite_reactor/graphite_casing",
+    "B": "industrialupgrade:reactors/capacitor",
+    "C": "industrialupgrade:crafting_elements/crafting_356_element",
+    "D": "industrialupgrade:crafting_elements/crafting_414_element",
+    "E": "#c:plates/steel",
+    "F": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "industrialupgrade:level_microchip": 2
+      },
+      "items": "industrialupgrade:crafting_elements/crafting_272_element"
+    }
+  },
+  "pattern": [
+    "DBD",
+    "CAC",
+    "EFE"
+  ],
+  "result": {
+    "id": "industrialupgrade:graphite_reactor/graphite_capacitor"
+  }
+}

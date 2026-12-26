@@ -1,0 +1,19 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:basemachine3/per_replicator",
+    "B": "industrialupgrade:crafting_elements/crafting_634_element",
+    "C": "industrialupgrade:crafting_elements/crafting_622_element",
+    "D": "industrialupgrade:crafting_elements/crafting_623_element",
+    "E": "industrialupgrade:crafting_elements/crafting_603_element"
+  },
+  "pattern": [
+    "DED",
+    "CAB",
+    "D D"
+  ],
+  "result": {
+    "id": "industrialupgrade:photonic_machine/photonic_replicator"
+  }
+}

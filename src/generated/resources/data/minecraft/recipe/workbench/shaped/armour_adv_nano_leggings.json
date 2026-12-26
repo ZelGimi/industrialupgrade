@@ -1,0 +1,26 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:armour/nano_leggings",
+    "B": "#c:doubleplate/ferromanganese",
+    "C": "industrialupgrade:battery/lapotron_crystal",
+    "D": "industrialupgrade:compresscarbon",
+    "E": "industrialupgrade:quantumitems7",
+    "F": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "industrialupgrade:level_microchip": 5
+      },
+      "items": "industrialupgrade:circuit/nanocircuit"
+    }
+  },
+  "pattern": [
+    "DCD",
+    "BAB",
+    "EFE"
+  ],
+  "result": {
+    "id": "industrialupgrade:armour/adv_nano_leggings"
+  }
+}

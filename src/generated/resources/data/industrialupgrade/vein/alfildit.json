@@ -1,0 +1,23 @@
+{
+  "type": "small",
+  "colors": [],
+  "deposit_meta": 9,
+  "enabled": true,
+  "heavy_ore": {
+    "id": "industrialupgrade:heavyore/alfildit",
+    "meta": 9
+  },
+  "inputs": [
+    {
+      "chance": 50,
+      "id": "industrialupgrade:baseore/cobalt",
+      "meta": 4
+    },
+    {
+      "chance": 50,
+      "id": "industrialupgrade:baseore/nickel",
+      "meta": 6
+    }
+  ],
+  "meta": 9
+}

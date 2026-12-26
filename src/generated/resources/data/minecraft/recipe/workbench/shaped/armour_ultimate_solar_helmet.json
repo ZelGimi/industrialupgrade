@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:machines/ultimate_solar_paneliu",
+    "B": "industrialupgrade:crafting_elements/crafting_285_element",
+    "C": "industrialupgrade:armour/hybrid_solar_helmet",
+    "E": "industrialupgrade:compresscarbonultra"
+  },
+  "pattern": [
+    " A ",
+    " C ",
+    "BEB"
+  ],
+  "result": {
+    "id": "industrialupgrade:armour/ultimate_solar_helmet"
+  }
+}

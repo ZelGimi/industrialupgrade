@@ -1,0 +1,35 @@
+{
+  "type": "industrialupgrade:orewashing",
+  "inputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "c:crushed/gold",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "c:purifiedcrushed/gold",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:itemdust/stone_dust",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 2,
+      "id": "industrialupgrade:smalldust/gold",
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "amount": 1000
+  }
+}

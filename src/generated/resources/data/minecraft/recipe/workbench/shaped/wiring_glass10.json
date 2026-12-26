@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:circuit/spectralcircuit",
+    "B": "industrialupgrade:wiring/glass9",
+    "C": "#c:doubleplate/vanadoalumite"
+  },
+  "pattern": [
+    "BBB",
+    "ACA",
+    "BBB"
+  ],
+  "result": {
+    "id": "industrialupgrade:wiring/glass10"
+  }
+}

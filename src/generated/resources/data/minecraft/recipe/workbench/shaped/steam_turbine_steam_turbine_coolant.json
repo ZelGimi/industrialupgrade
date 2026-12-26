@@ -1,0 +1,19 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:steam_turbine/steam_turbine_casing",
+    "B": "#c:plates/neodymium",
+    "C": "industrialupgrade:tools/cooling_sensor",
+    "D": "industrialupgrade:crafting_elements/crafting_356_element",
+    "E": "industrialupgrade:basemachine3/fluid_cooling"
+  },
+  "pattern": [
+    "DCD",
+    "BAB",
+    " E "
+  ],
+  "result": {
+    "id": "industrialupgrade:steam_turbine/steam_turbine_coolant"
+  }
+}

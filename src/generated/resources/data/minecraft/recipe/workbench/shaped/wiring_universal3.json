@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:wiring/universal2",
+    "B": "industrialupgrade:itemdoubleplates/lead_doubleplate",
+    "C": "industrialupgrade:crafting_elements/crafting_274_element",
+    "D": "industrialupgrade:itemdoubleplates/gold_doubleplate"
+  },
+  "pattern": [
+    "DAD",
+    "BCB",
+    "DAD"
+  ],
+  "result": {
+    "id": "industrialupgrade:wiring/universal3"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:ingots/iron",
+    "B": "#c:plates/steel"
+  },
+  "pattern": [
+    " BB",
+    " BB",
+    "A  "
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_595_element"
+  }
+}

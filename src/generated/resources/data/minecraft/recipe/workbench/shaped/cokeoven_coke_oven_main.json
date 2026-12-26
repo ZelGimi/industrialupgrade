@@ -1,0 +1,25 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "industrialupgrade:level_microchip": 4
+      },
+      "items": "industrialupgrade:crafting_elements/crafting_273_element"
+    },
+    "B": "industrialupgrade:cokeoven/coke_oven_part",
+    "C": "industrialupgrade:crafting_elements/crafting_387_element",
+    "D": "industrialupgrade:crafting_elements/crafting_320_element",
+    "E": "industrialupgrade:itemiucrafring/itemirradianturanium"
+  },
+  "pattern": [
+    "DED",
+    "CAC",
+    " B "
+  ],
+  "result": {
+    "id": "industrialupgrade:cokeoven/coke_oven_main"
+  }
+}

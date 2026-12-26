@@ -1,0 +1,89 @@
+{
+  "texture_size": [
+    128,
+    128
+  ],
+  "textures": {
+    "0": "industrialupgrade:block/satellite_assembler",
+    "particle": "industrialupgrade:block/satellite_assembler"
+  },
+  "elements": [
+    {
+      "from": [
+        7.29,
+        15.62613,
+        -3.20656
+      ],
+      "to": [
+        8.53,
+        16.86613,
+        -0.38656
+      ],
+      "rotation": {
+        "angle": -22.5,
+        "axis": "x",
+        "origin": [
+          8.26,
+          16.52493,
+          1.12698
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            9.625,
+            4.25,
+            9.75,
+            4.375
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            9.375,
+            0.625,
+            9.75,
+            0.75
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            4.375,
+            9.625,
+            4.5,
+            9.75
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0.75,
+            9.375,
+            1.125,
+            9.5
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            1.25,
+            9.75,
+            1.125,
+            9.375
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            1.375,
+            9.375,
+            1.25,
+            9.75
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

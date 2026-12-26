@@ -1,68 +1,72 @@
 package com.denfop.integration.jei.macerator;
 
+import com.denfop.integration.jei.JeiIngredientHelper;
 import com.denfop.Constants;
 import com.denfop.IUItem;
-import com.denfop.Localization;
-import com.denfop.api.gui.Component;
-import com.denfop.api.gui.EnumTypeComponent;
-import com.denfop.api.gui.GuiComponent;
 import com.denfop.api.recipe.InventoryMultiRecipes;
 import com.denfop.api.recipe.InventoryOutput;
-import com.denfop.blocks.mechanism.BlockSimpleMachine;
+import com.denfop.api.widget.EnumTypeComponent;
+import com.denfop.api.widget.ScreenWidget;
+import com.denfop.api.widget.WidgetDefault;
+import com.denfop.blockentity.mechanism.multimechanism.simple.BlockEntityMacerator;
+import com.denfop.blocks.mechanism.BlockSimpleMachineEntity;
 import com.denfop.componets.ComponentProcessRender;
 import com.denfop.componets.ComponentRenderInventory;
 import com.denfop.componets.EnumTypeComponentSlot;
-import com.denfop.container.ContainerMultiMachine;
-import com.denfop.container.SlotInvSlot;
-import com.denfop.gui.GuiIU;
-import com.denfop.tiles.mechanism.multimechanism.simple.TileMacerator;
-import mezz.jei.api.IGuiHelper;
-import mezz.jei.api.gui.IDrawable;
-import mezz.jei.api.gui.IDrawableStatic;
-import mezz.jei.api.gui.IGuiItemStackGroup;
-import mezz.jei.api.gui.IRecipeLayout;
-import mezz.jei.api.ingredients.IIngredients;
-import mezz.jei.api.recipe.IRecipeCategory;
+import com.denfop.containermenu.ContainerMenuMultiMachine;
+import com.denfop.containermenu.SlotInvSlot;
+import com.denfop.integration.jei.IRecipeCategory;
+import com.denfop.integration.jei.JeiInform;
+import com.denfop.screen.ScreenIndustrialUpgrade;
+import com.denfop.screen.ScreenMain;
+import com.denfop.utils.Localization;
+import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
+import mezz.jei.api.gui.drawable.IDrawable;
+import mezz.jei.api.gui.drawable.IDrawableStatic;
+import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
+import mezz.jei.api.helpers.IGuiHelper;
+import mezz.jei.api.recipe.IFocusGroup;
+import mezz.jei.api.recipe.RecipeIngredientRole;
+import mezz.jei.api.recipe.RecipeType;
 import net.minecraft.client.Minecraft;
-import net.minecraft.inventory.Slot;
-import net.minecraft.item.ItemStack;
-import net.minecraft.util.ResourceLocation;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.ItemStack;
 
-import javax.annotation.Nonnull;
 import java.util.Collections;
 import java.util.List;
 
-public class MaceratorCategory extends GuiIU implements IRecipeCategory<MaceratorWrapper> {
-
+public class MaceratorCategory extends ScreenMain implements IRecipeCategory<MaceratorHandler> {
     private final IDrawableStatic bg;
-    private final ContainerMultiMachine container1;
-    private final GuiComponent progress_bar;
+    private final JeiInform jeiInform;
+    private final ContainerMenuMultiMachine container1;
+    private final ScreenWidget progress_bar;
     private int progress = 0;
     private int energy = 0;
 
-    public MaceratorCategory(
-            final IGuiHelper guiHelper
-    ) {
-        super(new ContainerMultiMachine(Minecraft.getMinecraft().player,
-                ((TileMacerator) BlockSimpleMachine.macerator_iu.getDummyTe()), 1, true
+    public MaceratorCategory(IGuiHelper guiHelper, JeiInform jeiInform) {
+        super(new ContainerMenuMultiMachine(Minecraft.getInstance().player,
+                ((BlockEntityMacerator) BlockSimpleMachineEntity.macerator_iu.getDummyTe()), 1, true
         ));
-        bg = guiHelper.createDrawable(new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine" +
+        this.jeiInform = jeiInform;
+        bg = guiHelper.createDrawable(Identifier.tryBuild(Constants.MOD_ID, "textures/gui/guimachine" +
                         ".png"), 3, 3, 140,
                 80
         );
         this.componentList.clear();
-        this.slots = new GuiComponent(this, 3, 3, getComponent(),
-                new Component<>(new ComponentRenderInventory(EnumTypeComponentSlot.SLOTS__JEI))
+        this.slots = new ScreenWidget(this, 3, 3, getComponent(),
+                new WidgetDefault<>(new ComponentRenderInventory(EnumTypeComponentSlot.SLOTS__JEI))
         );
-        this.container1 = (ContainerMultiMachine) this.getContainer();
+        this.container1 = (ContainerMenuMultiMachine) this.getContainer();
         this.componentList.add(slots);
-        progress_bar = new GuiComponent(this, 0, 0, EnumTypeComponent.MULTI_PROCESS,
-                new Component<>(new ComponentProcessRender(container1.base.multi_process, container1.base.getTypeMachine()))
+        progress_bar = new ScreenWidget(this, 0, 0, EnumTypeComponent.MULTI_PROCESS,
+                new WidgetDefault<>(new ComponentProcessRender(container1.base.multi_process, container1.base.getTypeMachine()))
         );
-        for (Slot slot : this.container1.inventorySlots) {
+        for (Slot slot : this.container1.slots) {
             if (slot instanceof SlotInvSlot) {
-                int xX = slot.xPos;
-                int yY = slot.yPos;
+                int xX = slot.x;
+                int yY = slot.y;
                 SlotInvSlot slotInv = (SlotInvSlot) slot;
                 if (slotInv.inventory instanceof InventoryMultiRecipes) {
                     this.progress_bar.setIndex(0);
@@ -72,36 +76,57 @@ public class MaceratorCategory extends GuiIU implements IRecipeCategory<Macerato
 
             }
         }
+
+        this.title = net.minecraft.network.chat.Component.literal(getTitles());
         this.componentList.add(progress_bar);
+
     }
 
-    @Nonnull
     @Override
-    public String getUid() {
-        return BlockSimpleMachine.macerator_iu.getName();
+    public net.minecraft.network.chat.Component getTitle() {
+        return super.getTitle();
     }
 
-    @Nonnull
+    ;
+
     @Override
-    public String getTitle() {
-        return Localization.translate(new ItemStack(IUItem.simplemachine, 1, 0).getUnlocalizedName());
+    public RecipeType<MaceratorHandler> getRecipeType() {
+        return jeiInform.recipeType;
     }
 
-    @Nonnull
     @Override
-    public String getModName() {
-        return Constants.MOD_NAME;
+    public String getTitles() {
+        return Localization.translate(new ItemStack(IUItem.simplemachine.getItem(0)).getHoverName().getString());
     }
 
-    @Nonnull
     @Override
     public IDrawable getBackground() {
         return bg;
     }
 
+    @Override
+    public IDrawable getIcon() {
+        return null;
+    }
 
     @Override
-    public void drawExtras(@Nonnull final Minecraft mc) {
+    public void setRecipe(IRecipeLayoutBuilder layout, MaceratorHandler recipe, IFocusGroup focuses) {
+        final List<SlotInvSlot> slots1 = container1.findClassSlots(InventoryMultiRecipes.class);
+        final List<ItemStack> inputs = Collections.singletonList(recipe.getInput());
+        int i = 0;
+        for (; i < inputs.size(); i++) {
+            JeiIngredientHelper.addInputSlot(layout, RecipeIngredientRole.INPUT, slots1.get(i).getJeiX(), slots1.get(i).getJeiY(), recipe, i, inputs.get(i));
+
+
+        }
+        final SlotInvSlot outputSlot = container1.findClassSlot(InventoryOutput.class);
+        layout.addInvisibleIngredients(RecipeIngredientRole.INPUT).addItemStacks(recipe.getContainer().input.getAllStackInputs());
+
+        layout.addSlot(RecipeIngredientRole.OUTPUT, outputSlot.getJeiX(), outputSlot.getJeiY()).addItemStack(recipe.getOutput());
+    }
+
+    @Override
+    public void draw(MaceratorHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphicsExtractor poseStack, double mouseX, double mouseY) {
         progress++;
         if (this.energy < 100) {
             energy++;
@@ -111,36 +136,13 @@ public class MaceratorCategory extends GuiIU implements IRecipeCategory<Macerato
         if (xScale >= 1) {
             progress = 0;
         }
-        this.slots.drawBackground(0, 0);
+        this.slots.drawBackground(poseStack, 0, 0);
 
-        progress_bar.renderBar(0, 0, xScale);
-        mc.getTextureManager().bindTexture(getTexture());
+        progress_bar.renderBar(poseStack, 0, 0, xScale);
+        ScreenIndustrialUpgrade.bindTexture(getTexture());
     }
 
-    @Override
-    public void setRecipe(
-            final IRecipeLayout layout,
-            final MaceratorWrapper recipes,
-            @Nonnull final IIngredients ingredients
-    ) {
-        IGuiItemStackGroup isg = layout.getItemStacks();
-        final List<SlotInvSlot> slots1 = container1.findClassSlots(InventoryMultiRecipes.class);
-        final List<ItemStack> inputs = Collections.singletonList(recipes.getInput());
-        int i = 0;
-        for (; i < inputs.size(); i++) {
-            isg.init(i, true, slots1.get(i).getJeiX(), slots1.get(i).getJeiY());
-            isg.set(i, inputs.get(i));
-
-        }
-
-        final SlotInvSlot outputSlot = container1.findClassSlot(InventoryOutput.class);
-        isg.init(i, false, outputSlot.getJeiX(), outputSlot.getJeiY());
-        isg.set(i, recipes.getOutput());
+    protected Identifier getTexture() {
+        return Identifier.tryBuild(Constants.MOD_ID, "textures/gui/GUIMachine.png".toLowerCase());
     }
-
-    protected ResourceLocation getTexture() {
-        return new ResourceLocation(Constants.MOD_ID, "textures/gui/GUIMachine.png");
-    }
-
-
 }

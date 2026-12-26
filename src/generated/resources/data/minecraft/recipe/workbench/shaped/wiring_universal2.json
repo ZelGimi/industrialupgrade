@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:wiring/universal1",
+    "B": "industrialupgrade:crafting_elements/crafting_274_element",
+    "C": "industrialupgrade:itemdoubleplates/tin_doubleplate"
+  },
+  "pattern": [
+    " A ",
+    "BCB",
+    " A "
+  ],
+  "result": {
+    "id": "industrialupgrade:wiring/universal2"
+  }
+}

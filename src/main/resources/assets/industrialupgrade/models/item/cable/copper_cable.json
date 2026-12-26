@@ -1,6 +1,6 @@
 {
   "parent" : "industrialupgrade:item/default",
   "textures" : {
-    "layer0" : "industrialupgrade:items/copper_cable_0"
+    "layer0" : "industrialupgrade:item/copper_cable_0"
   }
 }

@@ -1,108 +1,253 @@
 package com.denfop.render.macerator;
 
-import com.denfop.tiles.mechanism.TileEntityMacerator;
+import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.feature.ModelFeatureRenderer.CrumblingOverlay;
+import net.minecraft.client.renderer.state.level.CameraRenderState;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.AABB;
+import org.jetbrains.annotations.Nullable;
+import org.joml.Matrix4f;
+import java.util.ArrayList;
+import java.util.List;
+import net.minecraft.client.renderer.item.ItemStackRenderState;
+import net.minecraft.world.item.ItemDisplayContext;
+import java.util.IdentityHashMap;
+import java.util.EnumMap;
+import java.util.Map;
+
+import com.denfop.IUItem;
+import com.denfop.blockentity.mechanism.BlockEntityMacerator;
+import com.denfop.render.animation.PrimalMachineAnimation;
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.GlStateManager;
-import net.minecraft.client.renderer.RenderHelper;
-import net.minecraft.client.renderer.block.model.IBakedModel;
-import net.minecraft.client.renderer.block.model.ItemCameraTransforms;
-import net.minecraft.client.renderer.texture.TextureMap;
-import net.minecraft.client.renderer.tileentity.TileEntitySpecialRenderer;
-import net.minecraft.item.ItemStack;
 
-public class TileEntityRenderMacerator extends TileEntitySpecialRenderer<TileEntityMacerator> {
+import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 
-    public void render(
-            TileEntityMacerator tile,
-            double x,
-            double y,
-            double z,
-            float partialTicks,
-            int destroyStage,
-            float alpha
-    ) {
-        GlStateManager.pushMatrix();
-        GlStateManager.translate(x, y, z);
-        ItemStack itemstack = tile.inputSlotA.get();
-        if (!itemstack.isEmpty()) {
-            this.bindTexture(TextureMap.LOCATION_BLOCKS_TEXTURE);
-            GlStateManager.enableRescaleNormal();
-            GlStateManager.alphaFunc(516, 0.1F);
-            GlStateManager.enableBlend();
-            RenderHelper.enableStandardItemLighting();
-            GlStateManager.tryBlendFuncSeparate(
-                    GlStateManager.SourceFactor.SRC_ALPHA,
-                    GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA,
-                    GlStateManager.SourceFactor.ONE,
-                    GlStateManager.DestFactor.ZERO
-            );
-            if (tile.facing == 4 || tile.facing == 5) {
-                GlStateManager.translate(0.5, 0.55, 0.31);
-            } else {
-                GlStateManager.translate(0.5, 0.55, 0.3);
-            }
+import static net.minecraft.world.item.ItemDisplayContext.FIXED;
+import static net.minecraft.world.item.ItemDisplayContext.GROUND;
 
-            GlStateManager.rotate(90, 1, 0, 0);
-            IBakedModel ibakedmodel = Minecraft.getMinecraft().getRenderItem().getItemModelWithOverrides(
-                    itemstack,
-                    tile.getWorld(),
-                    null
-            );
+public class TileEntityRenderMacerator
+        implements BlockEntityRenderer<BlockEntityMacerator, TileEntityRenderMacerator.State> {
 
-            IBakedModel transformedModel = net.minecraftforge.client.ForgeHooksClient.handleCameraTransforms(
-                    ibakedmodel,
-                    ItemCameraTransforms.TransformType.GROUND,
-                    false
-            );
-            Minecraft.getMinecraft().getRenderItem().renderItem(itemstack, transformedModel);
-            GlStateManager.disableRescaleNormal();
-            GlStateManager.disableBlend();
-            Minecraft
-                    .getMinecraft()
-                    .getRenderManager().renderEngine
-                    .getTexture(TextureMap.LOCATION_BLOCKS_TEXTURE)
-                    .restoreLastBlurMipmap();
-        }
-        GlStateManager.popMatrix();
-        GlStateManager.pushMatrix();
-        GlStateManager.translate(x, y, z);
-        itemstack = tile.outputSlot.get();
-        if (!itemstack.isEmpty()) {
-            this.bindTexture(TextureMap.LOCATION_BLOCKS_TEXTURE);
-            GlStateManager.enableRescaleNormal();
-            GlStateManager.alphaFunc(516, 0.1F);
-            GlStateManager.enableBlend();
-            RenderHelper.enableStandardItemLighting();
-            GlStateManager.tryBlendFuncSeparate(
-                    GlStateManager.SourceFactor.SRC_ALPHA,
-                    GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA,
-                    GlStateManager.SourceFactor.ONE,
-                    GlStateManager.DestFactor.ZERO
-            );
-            GlStateManager.translate(0.5, 0.55, 0.4);
+    private final BlockEntityRendererProvider.Context contex;
+    private ItemStack stack;
+    private float rotation;
+    private float prevRotation;
 
-            GlStateManager.rotate(90, 1, 0, 0);
-            IBakedModel ibakedmodel = Minecraft.getMinecraft().getRenderItem().getItemModelWithOverrides(
-                    itemstack,
-                    tile.getWorld(),
-                    null
-            );
-
-            IBakedModel transformedModel = net.minecraftforge.client.ForgeHooksClient.handleCameraTransforms(
-                    ibakedmodel,
-                    ItemCameraTransforms.TransformType.GROUND,
-                    false
-            );
-            Minecraft.getMinecraft().getRenderItem().renderItem(itemstack, transformedModel);
-            GlStateManager.disableRescaleNormal();
-            GlStateManager.disableBlend();
-            Minecraft
-                    .getMinecraft()
-                    .getRenderManager().renderEngine
-                    .getTexture(TextureMap.LOCATION_BLOCKS_TEXTURE)
-                    .restoreLastBlurMipmap();
-        }
-        GlStateManager.popMatrix();
+    public TileEntityRenderMacerator(BlockEntityRendererProvider.Context context) {
+        this.contex = context;
     }
 
+    private void prepareRenderState(
+            BlockEntityMacerator tile,
+            float partialTicks,
+            PoseStack poseStack,
+            State buffer,
+            int combinedLight,
+            int combinedOverlay) {
+
+        poseStack.pushPose();
+        if (tile.durability == 0) {
+            if (this.stack == null) {
+                this.stack = new ItemStack(IUItem.crafting_elements.getStack(41));
+            }
+            renderItem(
+                    stack,
+                    tile.getLevel(),
+                    poseStack,
+                    buffer,
+                    combinedLight,
+                    combinedOverlay,
+                    partialTicks);
+        }
+        poseStack.popPose();
+        ItemStack input = tile.inputSlotA.get(0);
+        if (!input.isEmpty()) {
+            poseStack.pushPose();
+            poseStack.translate(0.5, 0.55, tile.facing == 4 || tile.facing == 5 ? 0.31 : 0.3);
+            poseStack.mulPose(Axis.XP.rotationDegrees(90));
+
+            buffer.item(
+                    input, GROUND, combinedLight, combinedOverlay, poseStack, tile.getLevel(), 0);
+            poseStack.popPose();
+        }
+
+        ItemStack output = tile.outputSlot.get(0);
+        if (!output.isEmpty()) {
+            poseStack.pushPose();
+            poseStack.translate(0.5, 0.55, 0.4);
+            poseStack.mulPose(Axis.XP.rotationDegrees(90));
+
+            buffer.item(
+                    output, GROUND, combinedLight, combinedOverlay, poseStack, tile.getLevel(), 0);
+            poseStack.popPose();
+        }
+    }
+
+    private int transformModelCount(PoseStack poseStack, float partialTicks) {
+
+        int modelCount = 1;
+        float offsetY = 1.0F;
+
+        poseStack.translate(0.5, 0.25F * offsetY + 0.25, 0.5);
+
+        poseStack.scale(0.4F, 0.4F, 0.4F);
+
+        rotation = (prevRotation + (rotation - prevRotation) * (partialTicks)) % 360;
+
+        prevRotation = rotation;
+        rotation += 2F;
+
+        poseStack.mulPose(Axis.YP.rotationDegrees(rotation));
+
+        return modelCount;
+    }
+
+    public void renderItem(
+            ItemStack itemStack,
+            Level level,
+            PoseStack poseStack,
+            State buffer,
+            int light,
+            int overlay,
+            float partialTicks) {
+        if (itemStack.isEmpty()) {
+            return;
+        }
+
+        var bakedModel = buffer.resolveItem(itemStack, FIXED, level, 0);
+        RandomSource random = level.getRandom();
+        if (!bakedModel.isEmpty()) {
+            boolean isGui3d = bakedModel.usesBlockLight();
+
+            poseStack.pushPose();
+            poseStack.translate(0, 2, 0);
+
+            int count = transformModelCount(poseStack, partialTicks);
+
+            for (int i = 0; i < 1; ++i) {
+                poseStack.pushPose();
+
+                if (isGui3d) {
+                    if (i > 0) {
+                        float xOffset = (random.nextFloat() * 2.0F - 1.0F) * 0.15F;
+                        float yOffset = (random.nextFloat() * 2.0F - 1.0F) * 0.15F;
+                        float zOffset = (random.nextFloat() * 2.0F - 1.0F) * 0.15F;
+                        poseStack.translate(xOffset, yOffset, zOffset);
+                    }
+                } else {
+                    if (i > 0) {
+                        float xOffset = (random.nextFloat() * 2.0F - 1.0F) * 0.075F;
+                        float yOffset = (random.nextFloat() * 2.0F - 1.0F) * 0.075F;
+                        poseStack.translate(xOffset, yOffset, 0.0F);
+                    }
+                }
+
+                buffer.itemState(bakedModel, poseStack, light, overlay);
+                poseStack.popPose();
+            }
+
+            poseStack.popPose();
+        }
+    }
+
+    @Override
+    public State createRenderState() {
+        return new State();
+    }
+
+    @Override
+    public AABB getRenderBoundingBox(BlockEntityMacerator tile) {
+        return PrimalMachineAnimation.bounds(tile);
+    }
+
+    @Override
+    public void extractRenderState(
+            BlockEntityMacerator tile,
+            State state,
+            float partialTicks,
+            Vec3 cameraPosition,
+            @Nullable CrumblingOverlay breakProgress) {
+        BlockEntityRenderer.super.extractRenderState(
+                tile, state, partialTicks, cameraPosition, breakProgress);
+        state.extractParts(tile, PrimalMachineAnimation.Machine.MACERATOR, partialTicks, 0);
+        state.items.clear();
+        state.itemModels.clear();
+        try {
+            prepareRenderState(
+                    tile,
+                    partialTicks,
+                    new PoseStack(),
+                    state,
+                    state.lightCoords,
+                    OverlayTexture.NO_OVERLAY);
+        } finally {
+            state.itemModels.clear();
+        }
+    }
+
+    @Override
+    public void submit(
+            State state, PoseStack pose, SubmitNodeCollector collector, CameraRenderState camera) {
+        state.submitParts(pose, collector);
+        for (var item : state.items) {
+            pose.pushPose();
+            try {
+                pose.mulPose(item.transform());
+                item.model().submit(pose, collector, item.light(), item.overlay(), 0);
+            } finally {
+                pose.popPose();
+            }
+        }
+    }
+
+    public static final class State extends PrimalMachineAnimation.State {
+        private final List<ItemPlacement> items = new ArrayList<>();
+        private final Map<ItemStack, EnumMap<ItemDisplayContext, ItemStackRenderState>> itemModels =
+                new IdentityHashMap<>();
+
+        private ItemStackRenderState resolveItem(
+                ItemStack stack, ItemDisplayContext context, Level level, int seed) {
+            if (seed != 0) return resolve(stack, context, level, seed);
+            return itemModels
+                    .computeIfAbsent(stack, ignored -> new EnumMap<>(ItemDisplayContext.class))
+                    .computeIfAbsent(context, ignored -> resolve(stack, context, level, seed));
+        }
+
+        private static ItemStackRenderState resolve(
+                ItemStack stack, ItemDisplayContext context, Level level, int seed) {
+            var model = new ItemStackRenderState();
+            Minecraft.getInstance()
+                    .getItemModelResolver()
+                    .updateForTopItem(model, stack, context, level, null, seed);
+            return model;
+        }
+
+        private void item(
+                ItemStack stack,
+                ItemDisplayContext context,
+                int light,
+                int overlay,
+                PoseStack pose,
+                Level level,
+                int seed) {
+            if (!stack.isEmpty())
+                itemState(resolveItem(stack, context, level, seed), pose, light, overlay);
+        }
+
+        private void itemState(ItemStackRenderState model, PoseStack pose, int light, int overlay) {
+            if (!model.isEmpty())
+                items.add(
+                        new ItemPlacement(model, new Matrix4f(pose.last().pose()), light, overlay));
+        }
+    }
+
+    private record ItemPlacement(
+            ItemStackRenderState model, Matrix4f transform, int light, int overlay) {}
 }

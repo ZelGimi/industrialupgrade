@@ -1,0 +1,19 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:crafting_elements/crafting_631_element",
+    "B": "simplyquarries:simplyquarries/per_simply_quarry",
+    "C": "industrialupgrade:crafting_elements/crafting_622_element",
+    "D": "industrialupgrade:crafting_elements/crafting_623_element",
+    "E": "industrialupgrade:crafting_elements/crafting_52_element"
+  },
+  "pattern": [
+    "D D",
+    "ABE",
+    "DCD"
+  ],
+  "result": {
+    "id": "simplyquarries:simplyquarries/pho_simply_quarry"
+  }
+}

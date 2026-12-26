@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "B": "industrialupgrade:blockresource/machine",
+    "D": "industrialupgrade:crafting_elements/crafting_276_element",
+    "G": "industrialupgrade:crafting_elements/crafting_263_element"
+  },
+  "pattern": [
+    " G ",
+    " B ",
+    " D "
+  ],
+  "result": {
+    "id": "industrialupgrade:basemachine3/gas_pump"
+  }
+}

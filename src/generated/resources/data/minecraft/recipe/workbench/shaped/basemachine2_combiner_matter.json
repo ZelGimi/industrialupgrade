@@ -1,0 +1,19 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:simplemachine/generator_matter",
+    "B": "industrialupgrade:itemcore/procore",
+    "C": "industrialupgrade:crafting_elements/crafting_56_element",
+    "D": "industrialupgrade:module_stack",
+    "E": "industrialupgrade:crafting_elements/crafting_240_element"
+  },
+  "pattern": [
+    " E ",
+    "BAB",
+    "DCD"
+  ],
+  "result": {
+    "id": "industrialupgrade:basemachine2/combiner_matter"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:blockresource/machine",
+    "B": "industrialupgrade:crafting_elements/crafting_276_element",
+    "C": "industrialupgrade:crafting_elements/crafting_35_element"
+  },
+  "pattern": [
+    "CCC",
+    " A ",
+    " B "
+  ],
+  "result": {
+    "id": "industrialupgrade:basemachine2/expierence_block"
+  }
+}

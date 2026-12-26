@@ -1,0 +1,23 @@
+{
+  "type": "industrialupgrade:defaultcollector",
+  "inputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "c:ores/coal",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 10,
+      "id": "minecraft:coal",
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "need": 1.6E-5
+  }
+}

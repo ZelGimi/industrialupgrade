@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:reactors/reactorberkeliumquad",
+    "B": "#c:plates/lead",
+    "C": "industrialupgrade:wiring/radiation"
+  },
+  "pattern": [
+    "ABA",
+    "BCB",
+    "ABA"
+  ],
+  "result": {
+    "id": "industrialupgrade:pellets/berkelium_gem_pellet"
+  }
+}

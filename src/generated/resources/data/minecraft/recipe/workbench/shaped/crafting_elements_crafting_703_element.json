@@ -1,0 +1,16 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "minecraft:shield",
+    "B": "#c:plates/permalloy"
+  },
+  "pattern": [
+    "  B",
+    " BB",
+    "BBA"
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_703_element"
+  }
+}

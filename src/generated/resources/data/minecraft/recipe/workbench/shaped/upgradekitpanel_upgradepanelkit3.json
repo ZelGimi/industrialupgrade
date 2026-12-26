@@ -1,0 +1,26 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:daynight_solar_panel_glass/qua",
+    "B": "industrialupgrade:excitednucleus/quacore",
+    "C": "industrialupgrade:quantumitems2",
+    "E": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "industrialupgrade:level_microchip": 4
+      },
+      "items": "industrialupgrade:crafting_elements/crafting_273_element"
+    },
+    "H": "industrialupgrade:crafting_elements/crafting_585_element",
+    "J": "industrialupgrade:energy/wrench"
+  },
+  "pattern": [
+    "ABA",
+    "CJC",
+    "HEH"
+  ],
+  "result": {
+    "id": "industrialupgrade:upgradekitpanel/upgradepanelkit3"
+  }
+}

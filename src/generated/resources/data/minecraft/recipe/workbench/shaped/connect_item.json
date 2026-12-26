@@ -1,0 +1,16 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:ingots/titanium",
+    "C": "#c:ingots/chromium"
+  },
+  "pattern": [
+    "A A",
+    " A ",
+    "C C"
+  ],
+  "result": {
+    "id": "industrialupgrade:connect_item"
+  }
+}

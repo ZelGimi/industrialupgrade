@@ -1,15 +1,16 @@
 package com.denfop.api.recipe;
 
 
+import com.denfop.api.transfer.MachineFluidTank;
+import com.denfop.recipe.CraftingRemainders;
 import com.denfop.IUItem;
 import com.denfop.api.Recipes;
 import com.denfop.api.upgrades.IUpgradeItem;
+import com.denfop.blockentity.base.BlockEntityInventory;
 import com.denfop.componets.SteamProcessMultiComponent;
-import com.denfop.invslot.Inventory;
+import com.denfop.inventory.Inventory;
 import com.denfop.items.ItemRecipeSchedule;
-import com.denfop.tiles.base.TileEntityInventory;
-import net.minecraft.item.ItemStack;
-import net.minecraftforge.fluids.FluidTank;
+import net.minecraft.world.item.ItemStack;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -25,10 +26,10 @@ public class InventorySteamMultiRecipes extends Inventory {
     private RecipeArrayList<IRecipeInputStack> accepts;
     private List<BaseMachineRecipe> recipe_list;
     private IBaseRecipe recipe;
-    private FluidTank tank;
+    private MachineFluidTank tank;
 
     public InventorySteamMultiRecipes(
-            final TileEntityInventory base, IBaseRecipe baseRecipe, IMultiUpdateTick tile, int size,
+            final BlockEntityInventory base, IBaseRecipe baseRecipe, IMultiUpdateTick tile, int size,
             SteamProcessMultiComponent processMultiComponent
     ) {
         super(base, TypeItemSlot.INPUT, size);
@@ -46,7 +47,7 @@ public class InventorySteamMultiRecipes extends Inventory {
     }
 
     public InventorySteamMultiRecipes(
-            final TileEntityInventory base, String baseRecipe, IMultiUpdateTick tile, int size,
+            final BlockEntityInventory base, String baseRecipe, IMultiUpdateTick tile, int size,
             SteamProcessMultiComponent processMultiComponent
     ) {
         this(base, Recipes.recipes.getRecipe(baseRecipe), tile, size, processMultiComponent);
@@ -54,10 +55,10 @@ public class InventorySteamMultiRecipes extends Inventory {
     }
 
     public InventorySteamMultiRecipes(
-            final TileEntityInventory base,
+            final BlockEntityInventory base,
             String baseRecipe,
             IMultiUpdateTick tile,
-            FluidTank tank,
+            MachineFluidTank tank,
             int size, SteamProcessMultiComponent processMultiComponent
     ) {
         this(base, Recipes.recipes.getRecipe(baseRecipe), tile, size, processMultiComponent);
@@ -69,7 +70,7 @@ public class InventorySteamMultiRecipes extends Inventory {
             this.accepts = this.default_accepts;
         } else {
             ItemRecipeSchedule itemRecipeSchedule = (ItemRecipeSchedule) stack.getItem();
-            this.accepts = itemRecipeSchedule.getInputs(this.recipe, stack);
+            this.accepts = itemRecipeSchedule.getInputs(base.getWorld().registryAccess(), this.recipe, stack);
         }
     }
 
@@ -88,8 +89,8 @@ public class InventorySteamMultiRecipes extends Inventory {
     }
 
     @Override
-    public void put(final int index, final ItemStack content) {
-        super.put(index, content);
+    public ItemStack set(final int index, final ItemStack content) {
+        super.set(index, content);
         if (!recipe.getName().equals("recycler")) {
             final ItemStack input = this.get(index);
             if (input.isEmpty()) {
@@ -113,6 +114,7 @@ public class InventorySteamMultiRecipes extends Inventory {
 
         }
         this.tile.onUpdate();
+        return content;
     }
 
     public BaseMachineRecipe consume(MachineRecipe recipe) {
@@ -131,7 +133,7 @@ public class InventorySteamMultiRecipes extends Inventory {
     }
 
     @Override
-    public boolean isItemValidForSlot(final int index, final ItemStack itemStack) {
+    public boolean canPlaceItem(final int index, final ItemStack itemStack) {
         if (recipe.getName().equals("recycler") && !itemStack.isEmpty()) {
             return true;
         }
@@ -156,19 +158,13 @@ public class InventorySteamMultiRecipes extends Inventory {
 
 
         ItemStack stack = this.get(number);
-        if (!stack.isEmpty() && stack.getCount() >= 1 && this.isItemValidForSlot(
+        if (!stack.isEmpty() && stack.getCount() >= 1 && this.canPlaceItem(
                 number, stack
-        ) && (stack.getCount() >= 1 || consumeContainers || !stack
-                .getItem()
-                .hasContainerItem(stack))) {
+        )) {
             int currentAmount = Math.min(amount, stack.getCount());
             if (!simulate) {
                 if (stack.getCount() == currentAmount) {
-                    if (!consumeContainers && stack.getItem().hasContainerItem(stack)) {
-                        this.put(number, stack.getItem().getContainerItem(stack));
-                    } else {
-                        this.put(number, null);
-                    }
+                    this.set(number, consumeContainers ? ItemStack.EMPTY : CraftingRemainders.create(stack));
                 } else {
                     stack.setCount(stack.getCount() - currentAmount);
                 }

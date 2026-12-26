@@ -1,0 +1,19 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:energy_tools/nanopickaxe",
+    "C": "industrialupgrade:energy_tools/nanoshovel",
+    "D": "industrialupgrade:energy_tools/diamond_drill",
+    "E": "industrialupgrade:nanobox",
+    "H": "industrialupgrade:crafting_elements/crafting_517_element"
+  },
+  "pattern": [
+    "EHE",
+    "ADC",
+    "   "
+  ],
+  "result": {
+    "id": "industrialupgrade:energy_tools/nanodrill"
+  }
+}

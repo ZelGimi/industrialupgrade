@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:plates/osmiridium",
+    "B": "industrialupgrade:blockresource/tempered_glass",
+    "C": "#c:plates/iridium"
+  },
+  "pattern": [
+    " AC",
+    "ABA",
+    "CA "
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_701_element"
+  }
+}

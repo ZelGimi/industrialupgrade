@@ -1,0 +1,20 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:gas_reactor/gas_casing",
+    "B": "industrialupgrade:basemachine3/fluid_cooling",
+    "C": "industrialupgrade:crafting_elements/crafting_414_element",
+    "D": "industrialupgrade:crafting_elements/crafting_320_element",
+    "E": "#c:plates/carbon",
+    "F": "industrialupgrade:crafting_elements/crafting_326_element"
+  },
+  "pattern": [
+    "EFE",
+    "CAC",
+    "DBD"
+  ],
+  "result": {
+    "id": "industrialupgrade:gas_reactor/gas_regenerator"
+  }
+}

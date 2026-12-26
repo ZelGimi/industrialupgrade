@@ -1,0 +1,19 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:moremachine3/farmer",
+    "B": "industrialupgrade:crafting_elements/crafting_47_element",
+    "C": "industrialupgrade:crafting_elements/crafting_27_element",
+    "D": "industrialupgrade:motors_with_improved_bearings_",
+    "E": "industrialupgrade:crafting_elements/crafting_689_element"
+  },
+  "pattern": [
+    " E ",
+    "BAC",
+    " D "
+  ],
+  "result": {
+    "id": "industrialupgrade:basemachine3/single_multi_crop"
+  }
+}

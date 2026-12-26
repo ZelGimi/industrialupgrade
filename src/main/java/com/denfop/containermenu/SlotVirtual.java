@@ -1,0 +1,100 @@
+package com.denfop.containermenu;
+
+import com.denfop.api.container.CustomWorldContainer;
+import com.denfop.api.menu.VirtualSlot;
+import com.denfop.api.transfer.FluidContainerAccess;
+import com.denfop.inventory.Inventory;
+import com.denfop.utils.FluidHandlerFix;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.ContainerInput;
+import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.fluids.FluidStack;
+import org.jetbrains.annotations.NotNull;
+
+import java.util.ArrayList;
+import java.util.Collections;
+
+public class SlotVirtual extends Slot {
+    private final VirtualSlot slotInfo;
+    private final int index;
+
+    public SlotVirtual(final CustomWorldContainer inventoryIn,
+                       final int index,
+                       final int xPosition,
+                       final int yPosition,
+                       VirtualSlot slotInfo) {
+        super(slotInfo instanceof Inventory ? ((Inventory) slotInfo) : inventoryIn,
+                index,
+                xPosition,
+                yPosition);
+        this.slotInfo = slotInfo;
+        this.index = index;
+    }
+
+    public boolean mayPlace(@NotNull ItemStack itemStack) {
+        return this.slotInfo.canPlaceVirtualItem(this.index, itemStack);
+    }
+
+    public int getJeiX() {
+        return this.x - 1;
+    }
+
+    public int getJeiY() {
+        return this.y - 1;
+    }
+
+    public @NotNull ItemStack getItem() {
+        return this.slotInfo.get(this.index);
+    }
+
+    public void set(@NotNull ItemStack itemStack) {
+        super.set(itemStack);
+    }
+
+    @Override
+    public boolean mayPickup(Player p_40228_) {
+        return false;
+    }
+
+
+    public void slotClick(int slotId, int dragType, ContainerInput clickType, Player player) {
+        ItemStack itemstack12 = player.containerMenu.getCarried();
+        if (!itemstack12.isEmpty()) {
+            if (!this.slotInfo.isFluid()) {
+                ItemStack stack = itemstack12.copy();
+                stack.setCount(1);
+                if (this.mayPlace(stack)) {
+                    set(stack);
+                }
+            } else {
+                itemstack12 = itemstack12.copy();
+                itemstack12.setCount(1);
+                if (FluidHandlerFix.hasFluidHandler(itemstack12)) {
+                    FluidStack containerFluid = FluidContainerAccess.previewDrain(itemstack12, Integer.MAX_VALUE);
+                    if (!containerFluid.isEmpty() && containerFluid.getAmount() > 0) {
+
+                        this.container.setItem(this.getSlotIndex(), itemstack12);
+                        if (this.slotInfo.getFluidStackList() == null || this.slotInfo.getFluidStackList().isEmpty()) {
+                            this.slotInfo.setFluidList(new ArrayList<>(Collections.nCopies(this.slotInfo.size(), FluidStack.EMPTY)));
+                        }
+                        this.slotInfo.getFluidStackList().set(index, containerFluid);
+                        this.slotInfo.setFluidList(this.slotInfo.getFluidStackList());
+                    } else {
+                        this.slotInfo.getFluidStackList().set(index, FluidStack.EMPTY);
+                        this.slotInfo.setFluidList(this.slotInfo.getFluidStackList());
+                    }
+                }
+            }
+        } else {
+
+            if (this.slotInfo.isFluid()) {
+                this.slotInfo.getFluidStackList().set(index, FluidStack.EMPTY);
+                this.slotInfo.setFluidList(this.slotInfo.getFluidStackList());
+
+            }
+            set(itemstack12);
+        }
+        this.setChanged();
+    }
+}

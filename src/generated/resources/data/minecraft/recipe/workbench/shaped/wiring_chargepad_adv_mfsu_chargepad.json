@@ -1,0 +1,24 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "industrialupgrade:level_microchip": 5
+      },
+      "items": "industrialupgrade:circuit/nanocircuit"
+    },
+    "B": "minecraft:stone_pressure_plate",
+    "C": "industrialupgrade:crafting_elements/crafting_271_element",
+    "D": "industrialupgrade:wiring_storage/adv_mfsu"
+  },
+  "pattern": [
+    "ABA",
+    "CDC",
+    "   "
+  ],
+  "result": {
+    "id": "industrialupgrade:wiring_chargepad/adv_mfsu_chargepad"
+  }
+}

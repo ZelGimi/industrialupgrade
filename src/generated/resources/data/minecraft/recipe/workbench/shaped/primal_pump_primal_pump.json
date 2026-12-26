@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "minecraft:glass",
+    "C": "industrialupgrade:basemachine3/oak_tank",
+    "D": "#c:plates/iron"
+  },
+  "pattern": [
+    "   ",
+    "DAD",
+    "DCD"
+  ],
+  "result": {
+    "id": "industrialupgrade:primal_pump/primal_pump"
+  }
+}

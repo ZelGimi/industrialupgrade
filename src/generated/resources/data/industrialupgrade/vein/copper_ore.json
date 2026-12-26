@@ -1,0 +1,19 @@
+{
+  "type": "small",
+  "colors": [],
+  "deposit_meta": 22,
+  "enabled": true,
+  "inputs": [
+    {
+      "chance": 72,
+      "id": "minecraft:copper_ore",
+      "meta": 0
+    },
+    {
+      "chance": 28,
+      "id": "industrialupgrade:baseore/chromium",
+      "meta": 9
+    }
+  ],
+  "meta": 22
+}

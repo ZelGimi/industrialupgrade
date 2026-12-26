@@ -1,0 +1,21 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:blockresource/advanced_machine",
+    "B": "industrialupgrade:motors_with_improved_bearings_",
+    "C": "industrialupgrade:crafting_elements/crafting_659_element",
+    "D": "industrialupgrade:crafting_elements/crafting_51_element",
+    "E": "industrialupgrade:crafting_elements/crafting_27_element",
+    "F": "industrialupgrade:crafting_elements/crafting_682_element",
+    "H": "industrialupgrade:crafting_elements/crafting_676_element"
+  },
+  "pattern": [
+    "HFD",
+    "CAE",
+    " B "
+  ],
+  "result": {
+    "id": "industrialupgrade:basemachine3/genetic_transposer"
+  }
+}

@@ -1,6 +1,6 @@
 {
   "parent" : "industrialupgrade:item/default",
   "textures" : {
-    "layer0" : "industrialupgrade:items/electrum_gear"
+    "layer0" : "industrialupgrade:item/electrum_gear"
   }
 }

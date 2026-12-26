@@ -7,7 +7,8 @@ import com.denfop.api.space.colonies.api.building.IColonyPanelFactory;
 import com.denfop.api.space.colonies.enums.EnumTypeBuilding;
 import com.denfop.api.space.colonies.enums.EnumTypeSolarPanel;
 import com.denfop.network.packet.CustomPacketBuffer;
-import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
 
 public class ColonyPanelFactory extends Building implements IColonyPanelFactory {
 
@@ -24,10 +25,10 @@ public class ColonyPanelFactory extends Building implements IColonyPanelFactory 
         }
     }
 
-    public ColonyPanelFactory(final NBTTagCompound tag, final IColony colonie) {
+    public ColonyPanelFactory(final CompoundTag tag, final IColony colonie) {
         super(colonie);
-        this.type = EnumTypeSolarPanel.getID(tag.getByte("id"));
-        this.people = tag.getByte("people");
+        this.type = EnumTypeSolarPanel.getID(tag.getByteOr("id", (byte) 0));
+        this.people = tag.getByteOr("people", (byte) 0);
         this.getColony().addMaxEnergy(5000 * type.getGeneration());
         this.getColony().addBuilding(this);
     }
@@ -103,10 +104,10 @@ public class ColonyPanelFactory extends Building implements IColonyPanelFactory 
     }
 
     @Override
-    public NBTTagCompound writeTag(final NBTTagCompound tag) {
-        super.writeTag(tag);
-        tag.setByte("people", people);
-        tag.setByte("id", (byte) this.getType().ordinal());
+    public CompoundTag writeTag(final CompoundTag tag, HolderLookup.Provider p_323640_) {
+        super.writeTag(tag, p_323640_);
+        tag.putByte("people", people);
+        tag.putByte("id", (byte) this.getType().ordinal());
         return tag;
     }
 

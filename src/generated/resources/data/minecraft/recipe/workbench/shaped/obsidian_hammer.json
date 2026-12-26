@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:plates/obsidian",
+    "B": "#c:plates/steel",
+    "C": "minecraft:stick"
+  },
+  "pattern": [
+    "ABA",
+    "ACA",
+    " C "
+  ],
+  "result": {
+    "id": "industrialupgrade:obsidian_hammer"
+  }
+}

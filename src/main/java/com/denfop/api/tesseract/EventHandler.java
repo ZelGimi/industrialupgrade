@@ -4,15 +4,16 @@ import com.denfop.api.tesseract.event.EventAdderChannel;
 import com.denfop.api.tesseract.event.EventLoadTesseract;
 import com.denfop.api.tesseract.event.EventRemoverChannel;
 import com.denfop.api.tesseract.event.EventUnLoadTesseract;
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.event.world.WorldEvent;
-import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
-import net.minecraftforge.fml.common.gameevent.TickEvent;
+import net.minecraft.world.level.Level;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.level.LevelEvent;
+import net.neoforged.neoforge.event.tick.LevelTickEvent;
 
 public class EventHandler {
 
     public EventHandler() {
-        MinecraftForge.EVENT_BUS.register(this);
+        NeoForge.EVENT_BUS.register(this);
     }
 
     @SubscribeEvent
@@ -36,22 +37,20 @@ public class EventHandler {
     }
 
     @SubscribeEvent
-    public void tick(TickEvent.WorldTickEvent event) {
-        if (event.world.isRemote) {
+    public void tick(LevelTickEvent.Post event) {
+        if (event.getLevel().isClientSide()) {
             return;
         }
 
-        if (event.phase == TickEvent.Phase.END) {
-            TesseractSystem.instance.onTick(event.world);
-        }
+        TesseractSystem.instance.onTick(event.getLevel());
     }
 
     @SubscribeEvent
-    public void onWorldUnload(WorldEvent.Unload event) {
-        if ((event.getWorld()).isRemote) {
+    public void onWorldUnload(LevelEvent.Unload event) {
+        if ((event.getLevel()).isClientSide()) {
             return;
         }
-        TesseractSystem.instance.onWorldUnload(event.getWorld());
+        TesseractSystem.instance.onWorldUnload((Level) event.getLevel());
     }
 
 }

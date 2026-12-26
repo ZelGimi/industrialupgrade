@@ -2,8 +2,8 @@
 	"credit": "-frei",
 	"texture_size": [128, 128],
 	"textures": {
-		"0": "industrialupgrade:models/squeezer",
-		"particle": "industrialupgrade:blocks/squeezer_particles"
+		"0": "industrialupgrade:block/squeezer",
+		"particle": "industrialupgrade:block/squeezer_particles"
 	},
 	"elements": [
 		{

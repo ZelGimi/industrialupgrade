@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:plates/osmium",
+    "B": "#c:plates/aluminiumlithium",
+    "C": "#c:plates/molybdenumsteel"
+  },
+  "pattern": [
+    "AAB",
+    "ABC",
+    "BCC"
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_754_element"
+  }
+}

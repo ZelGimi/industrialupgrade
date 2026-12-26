@@ -1,0 +1,24 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "B": "#c:doubleplate/ferromanganese",
+    "C": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "industrialupgrade:level_microchip": 5
+      },
+      "items": "industrialupgrade:circuit/nanocircuit"
+    },
+    "D": "industrialupgrade:armour/jetpack",
+    "F": "industrialupgrade:single_use_battery"
+  },
+  "pattern": [
+    "BCB",
+    "CDC",
+    "BFB"
+  ],
+  "result": {
+    "id": "industrialupgrade:armour/advjetpack"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:gems/ruby",
+    "B": "#c:plates/titanium",
+    "D": "#c:dusts/redstone"
+  },
+  "pattern": [
+    "BAB",
+    "BAB",
+    "BDB"
+  ],
+  "result": {
+    "id": "industrialupgrade:crafting_elements/crafting_354_element"
+  }
+}

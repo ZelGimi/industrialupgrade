@@ -1,0 +1,39 @@
+{
+  "type": "industrialupgrade:enchanter_books",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "components": {
+        "minecraft:stored_enchantments": {
+          "minecraft:fire_protection": 1
+        }
+      },
+      "id": "minecraft:enchanted_book",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 32,
+      "id": "minecraft:nether_wart",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "components": {
+        "minecraft:stored_enchantments": {
+          "minecraft:fire_protection": 2
+        }
+      },
+      "id": "minecraft:enchanted_book",
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "exp": 700
+  }
+}

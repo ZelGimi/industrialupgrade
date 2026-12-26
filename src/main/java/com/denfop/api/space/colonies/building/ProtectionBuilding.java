@@ -8,7 +8,8 @@ import com.denfop.api.space.colonies.enums.EnumProblems;
 import com.denfop.api.space.colonies.enums.EnumProtectionLevel;
 import com.denfop.api.space.colonies.enums.EnumTypeBuilding;
 import com.denfop.network.packet.CustomPacketBuffer;
-import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
 
 public class ProtectionBuilding extends Building implements IProtectionBuilding {
 
@@ -18,16 +19,15 @@ public class ProtectionBuilding extends Building implements IProtectionBuilding 
     public ProtectionBuilding(EnumProtectionLevel enums, final IColony colonie, boolean simulate) {
         super(colonie);
         this.protection = enums;
-        if (!simulate) {
+        if (!simulate)
             this.getColony().addBuilding(this);
-        }
     }
 
-    public ProtectionBuilding(final NBTTagCompound tag, final IColony colonie) {
+    public ProtectionBuilding(final CompoundTag tag, final IColony colonie) {
         super(colonie);
-        this.protection = EnumProtectionLevel.values()[tag.getByte("id")];
+        this.protection = EnumProtectionLevel.values()[tag.getByteOr("id", (byte) 0)];
         this.getColony().addProtection(this.getProtection());
-        this.people = tag.getByte("people");
+        this.people = tag.getByteOr("people", (byte) 0);
         this.getColony().addBuilding(this);
     }
 
@@ -54,10 +54,10 @@ public class ProtectionBuilding extends Building implements IProtectionBuilding 
 
 
     @Override
-    public NBTTagCompound writeTag(final NBTTagCompound tag) {
-        super.writeTag(tag);
-        tag.setByte("id", (byte) protection.ordinal());
-        tag.setByte("people", people);
+    public CompoundTag writeTag(final CompoundTag tag, HolderLookup.Provider p_323640_) {
+        super.writeTag(tag, p_323640_);
+        tag.putByte("id", (byte) protection.ordinal());
+        tag.putByte("people", people);
         return tag;
     }
 

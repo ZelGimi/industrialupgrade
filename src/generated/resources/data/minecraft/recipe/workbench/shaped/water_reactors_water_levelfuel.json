@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "industrialupgrade:water_reactors/water_casing",
+    "B": "industrialupgrade:crafting_elements/crafting_326_element",
+    "C": "industrialupgrade:crafting_elements/crafting_414_element",
+    "D": "industrialupgrade:crafting_elements/crafting_356_element"
+  },
+  "pattern": [
+    "CDC",
+    "BAB",
+    "   "
+  ],
+  "result": {
+    "id": "industrialupgrade:water_reactors/water_levelfuel"
+  }
+}

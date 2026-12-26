@@ -1,0 +1,19 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "B": "industrialupgrade:blockresource/advanced_machine",
+    "C": "industrialupgrade:crafting_elements/crafting_276_element",
+    "D": "industrialupgrade:crafting_elements/crafting_43_element",
+    "E": "industrialupgrade:crafting_elements/crafting_98_element",
+    "F": "industrialupgrade:crafting_elements/crafting_33_element"
+  },
+  "pattern": [
+    "DDD",
+    "FBE",
+    " C "
+  ],
+  "result": {
+    "id": "industrialupgrade:refiner/refiner"
+  }
+}

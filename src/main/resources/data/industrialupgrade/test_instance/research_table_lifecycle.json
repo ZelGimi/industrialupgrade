@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "environment": "minecraft:default",
+  "function": "industrialupgrade:research_table_lifecycle",
+  "max_ticks": 20,
+  "structure": "minecraft:empty"
+}

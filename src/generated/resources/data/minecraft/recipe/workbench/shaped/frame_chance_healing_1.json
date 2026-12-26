@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:gears/germanium",
+    "B": "industrialupgrade:bee_frame_template",
+    "C": "#c:plates/iron",
+    "D": "#c:casings/bronze"
+  },
+  "pattern": [
+    "CDC",
+    "ABA",
+    " D "
+  ],
+  "result": {
+    "id": "industrialupgrade:frame/chance_healing_1"
+  }
+}

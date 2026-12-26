@@ -1,0 +1,17 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": "#c:plates/silver",
+    "C": "#c:plates/iridium",
+    "D": "industrialupgrade:block_anvil/block_anvil"
+  },
+  "pattern": [
+    "CCC",
+    "ADA",
+    "   "
+  ],
+  "result": {
+    "id": "industrialupgrade:block_strong_anvil/block_strong_anvil"
+  }
+}
