@@ -7,7 +7,6 @@ import net.neoforged.neoforge.items.IItemHandler;
 import org.jetbrains.annotations.NotNull;
 
 public class ItemFluidHandler implements IItemHandler, IFluidHandler {
-
     private final IItemHandler itemHandler;
     private final IFluidHandler fluidHandler;
 
@@ -30,7 +29,8 @@ public class ItemFluidHandler implements IItemHandler, IFluidHandler {
     }
 
     @Override
-    public @NotNull FluidStack getFluidInTank(int tank) {
+    public @NotNull
+    FluidStack getFluidInTank(int tank) {
         return fluidHandler != null ? fluidHandler.getFluidInTank(tank) : FluidStack.EMPTY;
     }
 
@@ -50,12 +50,14 @@ public class ItemFluidHandler implements IItemHandler, IFluidHandler {
     }
 
     @Override
-    public @NotNull FluidStack drain(FluidStack resource, FluidAction action) {
+    public @NotNull
+    FluidStack drain(FluidStack resource, FluidAction action) {
         return fluidHandler != null ? fluidHandler.drain(resource, action) : FluidStack.EMPTY;
     }
 
     @Override
-    public @NotNull FluidStack drain(int maxDrain, FluidAction action) {
+    public @NotNull
+    FluidStack drain(int maxDrain, FluidAction action) {
         return fluidHandler != null ? fluidHandler.drain(maxDrain, action) : FluidStack.EMPTY;
     }
 
@@ -65,17 +67,20 @@ public class ItemFluidHandler implements IItemHandler, IFluidHandler {
     }
 
     @Override
-    public @NotNull ItemStack getStackInSlot(int slot) {
+    public @NotNull
+    ItemStack getStackInSlot(int slot) {
         return itemHandler != null ? itemHandler.getStackInSlot(slot) : ItemStack.EMPTY;
     }
 
     @Override
-    public @NotNull ItemStack insertItem(int slot, @NotNull ItemStack stack, boolean simulate) {
+    public @NotNull
+    ItemStack insertItem(int slot, @NotNull ItemStack stack, boolean simulate) {
         return itemHandler != null ? itemHandler.insertItem(slot, stack, simulate) : stack;
     }
 
     @Override
-    public @NotNull ItemStack extractItem(int slot, int amount, boolean simulate) {
+    public @NotNull
+    ItemStack extractItem(int slot, int amount, boolean simulate) {
         return itemHandler != null ? itemHandler.extractItem(slot, amount, simulate) : ItemStack.EMPTY;
     }
 

@@ -1,0 +1,50 @@
+{
+  "type": "industrialupgrade:rod_assembler",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:steam_blade/steam_blade_compressiridium",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "c:plates/electrum",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "c:plates/electrum",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "c:casings/electrum",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "c:casings/electrum",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "c:plates/electrum",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:steam_blade/steam_blade_spectral",
+      "toFluidRecipe": false
+    }
+  ]
+}

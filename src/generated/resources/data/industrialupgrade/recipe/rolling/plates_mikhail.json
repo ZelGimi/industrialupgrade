@@ -1,0 +1,20 @@
+{
+  "type": "industrialupgrade:rolling",
+  "inputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "c:storage_blocks/mikhail",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "tag",
+      "amount": 9,
+      "id": "c:plates/mikhail",
+      "toFluidRecipe": false
+    }
+  ]
+}

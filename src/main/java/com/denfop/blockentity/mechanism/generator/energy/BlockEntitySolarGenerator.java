@@ -10,12 +10,9 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntitySolarGenerator extends BlockEntitySolarPanel {
-
-
     public BlockEntitySolarGenerator(BlockPos pos, BlockState state) {
         super(EnumSolarPanels.SOLAR_PANEL_DEFAULT, BlockBaseMachine3Entity.solar_iu, pos, state);
     }
-
 
     public MultiBlockEntity getTeBlock() {
         return BlockBaseMachine3Entity.solar_iu;
@@ -24,6 +21,4 @@ public class BlockEntitySolarGenerator extends BlockEntitySolarPanel {
     public BlockTileEntity getBlock() {
         return IUItem.basemachine2.getBlock(getTeBlock());
     }
-
-
 }

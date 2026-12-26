@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.Recipes;
@@ -46,7 +45,6 @@ import java.util.List;
 import java.util.Set;
 
 public class BlockEntityOilPurifier extends BlockEntityElectricMachine implements IUpgradableBlock, IHasRecipe {
-
     public final FluidHandlerRecipe fluid_handler;
     public final Fluids.InternalFluidTank fluidTank2;
     public final Fluids.InternalFluidTank fluidTank1;
@@ -65,9 +63,11 @@ public class BlockEntityOilPurifier extends BlockEntityElectricMachine implement
     protected double guiProgress;
 
     public BlockEntityOilPurifier(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismDouble("oil_purifier_energy_storage", 100.0D), 1, 1, BlockBaseMachine3Entity.oil_purifier, pos, state);
+        super(ModConfig.mechanismDouble("oil_purifier_energy_storage", 100.0D), 1, 1, BlockBaseMachine3Entity.oil_purifier,
+                pos, state);
         this.progress = 0;
-        this.defaultEnergyConsume = this.energyConsume = ModConfig.mechanismInt("oil_purifier_energy_use", 1);
+        this.defaultEnergyConsume = this.energyConsume = ModConfig.mechanismInt("oil_purifier_energy_use",
+                1);
         this.defaultOperationLength = this.operationLength = 100;
         this.defaultTier = 1;
         this.defaultEnergyStorage = 100;
@@ -75,11 +75,12 @@ public class BlockEntityOilPurifier extends BlockEntityElectricMachine implement
         Fluids fluids = this.addComponent(new Fluids(this));
         this.fluidTank1 = fluids.addTankInsert("fluidTank1", 12 * 1000);
 
-        this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("oil_purifier_soil_pollution_amount", 0.1D)));
-        this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("oil_purifier_air_pollution_amount", 0.1D)));
+        this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("oil_purifier_soil_pollution_amount",
+                0.1D)));
+        this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("oil_purifier_air_pollution_amount",
+                0.1D)));
 
         this.fluidTank2 = fluids.addTank("fluidTank2", 12 * 1000, Inventory.TypeItemSlot.OUTPUT);
-
 
         this.fluid_handler = new FluidHandlerRecipe("oil_purifier", fluids);
         this.fluidTank1.setAcceptedFluids(Fluids.fluidPredicate(this.fluid_handler.getFluids(0)));
@@ -90,14 +91,12 @@ public class BlockEntityOilPurifier extends BlockEntityElectricMachine implement
         this.fluidSlot2.setTypeFluidSlot(InventoryFluid.TypeFluidSlot.OUTPUT);
         this.upgradeSlot = new InventoryUpgrade(this, 4);
         Recipes.recipes.getRecipeFluid().addInitRecipes(this);
-
     }
 
     public static int applyModifier(int base, int extra, double multiplier) {
         double ret = Math.round((base + extra) * multiplier);
         return (ret > 2.147483647E9D) ? Integer.MAX_VALUE : (int) ret;
     }
-
 
     @Override
     public void init() {
@@ -113,14 +112,16 @@ public class BlockEntityOilPurifier extends BlockEntityElectricMachine implement
                 null,
                 new ItemStack(IUItem.smalldust.getStack(26), 2)
         ),
-                Collections.singletonList(new FluidStack(FluidName.fluidsweet_medium_oil.getInstance().get(), 225))
+                Collections.singletonList(new FluidStack(FluidName.fluidsweet_medium_oil.getInstance().get(),
+                225))
         ));
         Recipes.recipes.getRecipeFluid().addRecipe("oil_purifier", new BaseFluidMachineRecipe(new InputFluid(
                 new FluidStack(FluidName.fluidsour_heavy_oil.getInstance().get(), 300)), new RecipeOutput(
                 null,
                 new ItemStack(IUItem.smalldust.getStack(26), 3)
         ),
-                Collections.singletonList(new FluidStack(FluidName.fluidsweet_heavy_oil.getInstance().get(), 225))
+                Collections.singletonList(new FluidStack(FluidName.fluidsweet_heavy_oil.getInstance().get(),
+                225))
         ));
         Recipes.recipes.getRecipeFluid().addRecipe("oil_purifier", new BaseFluidMachineRecipe(new InputFluid(
                 new FluidStack(FluidName.fluidcarbondioxide.getInstance().get(), 200)), new RecipeOutput(
@@ -134,7 +135,6 @@ public class BlockEntityOilPurifier extends BlockEntityElectricMachine implement
     public void readFromNBT(CompoundTag nbttagcompound) {
         super.readFromNBT(nbttagcompound);
         this.progress = nbttagcompound.getShort("progress");
-
     }
 
     public void addInformation(ItemStack stack, List<String> tooltip) {
@@ -147,7 +147,6 @@ public class BlockEntityOilPurifier extends BlockEntityElectricMachine implement
             tooltip.add(Localization.translate("iu.machines_work_length") + this.defaultOperationLength);
         }
         super.addInformation(stack, tooltip);
-
     }
 
     public CompoundTag writeToNBT(CompoundTag nbttagcompound) {
@@ -164,7 +163,6 @@ public class BlockEntityOilPurifier extends BlockEntityElectricMachine implement
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     @Override
@@ -192,7 +190,6 @@ public class BlockEntityOilPurifier extends BlockEntityElectricMachine implement
 
     public void onUnloaded() {
         super.onUnloaded();
-
     }
 
     public void updateEntityServer() {
@@ -228,19 +225,18 @@ public class BlockEntityOilPurifier extends BlockEntityElectricMachine implement
             }
         }
 
-
         if (this.fluid_handler.output() != null && this.outputSlot.canAdd(this.fluid_handler
                 .output()
-                .getOutput().items) && this.fluid_handler.canOperate() && this.fluid_handler.canFillFluid() && this.energy.canUseEnergy(
+                .getOutput().items) && this.fluid_handler.canOperate() && this.fluid_handler.canFillFluid()
+                && this.energy.canUseEnergy(
                 energyConsume)) {
-
             if (!this.getActive()) {
                 setActive(true);
             }
             if (this.progress == 0) {
                 initiate(0);
             }
-            this.progress = (short) (this.progress + 1);
+            this.progress = (short)(this.progress + 1);
             this.energy.useEnergy(energyConsume);
             double k = this.progress;
 
@@ -252,7 +248,6 @@ public class BlockEntityOilPurifier extends BlockEntityElectricMachine implement
                 initiate(2);
             }
         } else {
-
             if (this.progress != 0 && getActive()) {
                 initiate(0);
             }
@@ -266,7 +261,6 @@ public class BlockEntityOilPurifier extends BlockEntityElectricMachine implement
         if (this.upgradeSlot.tickNoMark()) {
             setOverclockRates();
         }
-
     }
 
     public void setOverclockRates() {
@@ -300,7 +294,6 @@ public class BlockEntityOilPurifier extends BlockEntityElectricMachine implement
         this.fluid_handler.fillFluid();
     }
 
-
     public MultiBlockEntity getTeBlock() {
         return BlockBaseMachine3Entity.oil_purifier;
     }
@@ -315,7 +308,8 @@ public class BlockEntityOilPurifier extends BlockEntityElectricMachine implement
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenOilPurifier((ContainerMenuOilPurifier) menu);
     }
 
@@ -325,6 +319,4 @@ public class BlockEntityOilPurifier extends BlockEntityElectricMachine implement
                 UpgradableProperty.FluidInput, UpgradableProperty.ItemExtract
         );
     }
-
-
 }

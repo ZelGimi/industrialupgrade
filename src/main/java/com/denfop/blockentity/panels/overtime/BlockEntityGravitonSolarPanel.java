@@ -10,7 +10,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityGravitonSolarPanel extends BlockEntitySolarPanel {
-
     public BlockEntityGravitonSolarPanel(BlockPos pos, BlockState state) {
         super(EnumSolarPanels.GRAVITON_SOLAR_PANEL, BlockSolarPanelsEntity.graviton_solar_panel, pos, state);
     }
@@ -22,6 +21,4 @@ public class BlockEntityGravitonSolarPanel extends BlockEntitySolarPanel {
     public BlockTileEntity getBlock() {
         return IUItem.blockpanel.getBlock(getTeBlock().getId());
     }
-
 }
-

@@ -3,7 +3,6 @@ package com.denfop.api.space.colonies.api.building;
 import com.denfop.api.space.colonies.api.IColonyBuilding;
 
 public interface IGenerator extends IColonyBuilding {
-
     int getPeople();
 
     int getEnergy();
@@ -15,5 +14,4 @@ public interface IGenerator extends IColonyBuilding {
     void removeWorkers(int remove);
 
     int getWorkers();
-
 }

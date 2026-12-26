@@ -13,7 +13,8 @@ public class Point {
 
     @Override
     public boolean equals(Object o) {
-        if (!(o instanceof Point)) return false;
+        if (!(o instanceof Point))
+            return false;
         Point p = (Point) o;
         return p.x == x && p.y == y;
     }

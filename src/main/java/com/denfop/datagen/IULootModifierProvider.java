@@ -14,7 +14,6 @@ import net.neoforged.neoforge.common.loot.LootTableIdCondition;
 import java.util.concurrent.CompletableFuture;
 
 public class IULootModifierProvider extends GlobalLootModifierProvider {
-
     public IULootModifierProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
         super(output, registries, Constants.MOD_ID);
     }

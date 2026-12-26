@@ -10,15 +10,12 @@ import com.denfop.utils.ModUtils;
 import net.minecraft.world.item.ItemStack;
 
 public class InventoryHydroTurbineRotor extends Inventory implements ITypeSlot {
-
-
     private final BlockEntityHydroTurbineController windGenerator;
 
     public InventoryHydroTurbineRotor(BlockEntityHydroTurbineController windGenerator) {
         super(windGenerator, TypeItemSlot.INPUT, 1);
         this.setStackSizeLimit(1);
         this.windGenerator = windGenerator;
-
     }
 
     @Override
@@ -28,10 +25,10 @@ public class InventoryHydroTurbineRotor extends Inventory implements ITypeSlot {
 
     public int damage(int amount, double chance) {
         int damageApplied = 0;
-        if (chance > 0) {
-            if (!(this.windGenerator.getWorld().random.nextInt(101) <= (int) (chance * 100))) {
-                return 0;
-            }
+
+        if (amount > 0 && chance > 0
+                && this.windGenerator.getWorld().random.nextDouble() < Math.min(1.0D, chance)) {
+            return 0;
         }
 
         ItemStack stack = this.get(0);
@@ -42,14 +39,13 @@ public class InventoryHydroTurbineRotor extends Inventory implements ITypeSlot {
             }
         }
 
-
         return damageApplied;
     }
 
     @Override
     public boolean canPlaceItem(final int index, final ItemStack stack) {
-
-        return stack.getItem() instanceof ItemWaterRotor && ((WindRotor) stack.getItem()).getLevel() >= 1 && ((WindRotor) stack.getItem()).getLevel() <= 14;
+        return stack.getItem() instanceof ItemWaterRotor && ((WindRotor) stack.getItem()).getLevel() >= 1 && ((WindRotor) stack
+                .getItem()).getLevel() <= 14;
     }
 
     @Override
@@ -63,5 +59,4 @@ public class InventoryHydroTurbineRotor extends Inventory implements ITypeSlot {
         }
         return content;
     }
-
 }

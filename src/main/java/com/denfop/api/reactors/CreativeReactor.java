@@ -6,7 +6,6 @@ import com.denfop.utils.Timer;
 import net.minecraft.world.item.ItemStack;
 
 public class CreativeReactor implements IAdvReactor {
-
     public static int[] graphite_capacitors = new int[]{1, 6, 8, 8};
     public static int[] heat_graphite = new int[]{1, 2, 4, 8};
     public static double[] graphite_capacitor = new double[]{0.02, 0.04, 0.08, 0.12};
@@ -24,10 +23,9 @@ public class CreativeReactor implements IAdvReactor {
     private int col;
 
     public CreativeReactor(EnumReactors enumReactors, Inventory slot) {
-
         if (enumReactors != null) {
             this.enumReactors = enumReactors;
-            level = (enumReactors.ordinal() % 3) + 1;
+            level = (enumReactors.ordinal() % 4) + 1;
         } else {
             this.enumReactors = null;
             level = 0;
@@ -38,7 +36,7 @@ public class CreativeReactor implements IAdvReactor {
 
     public void reset(EnumReactors enumReactors) {
         this.enumReactors = enumReactors;
-        level = (enumReactors.ordinal() % 3) + 1;
+        level = (enumReactors.ordinal() % 4) + 1;
         this.col = 0;
     }
 
@@ -46,7 +44,6 @@ public class CreativeReactor implements IAdvReactor {
         workTimer();
         if (!this.timer.canWork()) {
             this.explode();
-
         } else if (!this.yellow_timer.canWork()) {
             this.explode();
         } else if (!this.red_timer.canWork()) {
@@ -63,7 +60,6 @@ public class CreativeReactor implements IAdvReactor {
 
     @Override
     public void setWork(final boolean work) {
-
     }
 
     @Override
@@ -92,7 +88,6 @@ public class CreativeReactor implements IAdvReactor {
 
     @Override
     public void setUpdate() {
-
     }
 
     @Override
@@ -260,7 +255,6 @@ public class CreativeReactor implements IAdvReactor {
 
     @Override
     public void increaseLevelReactor() {
-
     }
 
     @Override
@@ -302,5 +296,4 @@ public class CreativeReactor implements IAdvReactor {
     public double getModuleExchanger() {
         return 1;
     }
-
 }

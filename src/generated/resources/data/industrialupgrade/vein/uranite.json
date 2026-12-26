@@ -1,0 +1,53 @@
+{
+  "type": "small",
+  "colors": [],
+  "deposit_meta": 6,
+  "enabled": true,
+  "heavy_ore": {
+    "id": "industrialupgrade:heavyore/uranite",
+    "meta": 6
+  },
+  "inputs": [
+    {
+      "chance": 60,
+      "id": "industrialupgrade:classicore/uranium",
+      "meta": 3,
+      "properties": {
+        "hasdamage": "true"
+      }
+    },
+    {
+      "chance": 32,
+      "id": "industrialupgrade:thorium_ore/thorium_ore",
+      "meta": 0,
+      "properties": {
+        "hasdamage": "true"
+      }
+    },
+    {
+      "chance": 4,
+      "id": "industrialupgrade:blockradiationore/neptunium_ore",
+      "meta": 1,
+      "properties": {
+        "hasdamage": "true"
+      }
+    },
+    {
+      "chance": 3,
+      "id": "industrialupgrade:blockradiationore/americium_ore",
+      "meta": 0,
+      "properties": {
+        "hasdamage": "true"
+      }
+    },
+    {
+      "chance": 1,
+      "id": "industrialupgrade:blockradiationore/curium_ore",
+      "meta": 2,
+      "properties": {
+        "hasdamage": "true"
+      }
+    }
+  ],
+  "meta": 6
+}

@@ -6,7 +6,6 @@ public enum EnumOperation {
     WAIT;
 
     EnumOperation() {
-
     }
 
     public static EnumOperation getID(int id) {

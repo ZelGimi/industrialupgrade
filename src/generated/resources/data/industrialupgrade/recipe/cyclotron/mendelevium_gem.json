@@ -1,0 +1,23 @@
+{
+  "type": "industrialupgrade:cyclotron",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:radiationresources/fermium",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:radiationresources/mendelevium_gem",
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "chance": 75
+  }
+}

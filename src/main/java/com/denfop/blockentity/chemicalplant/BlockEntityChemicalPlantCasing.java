@@ -9,8 +9,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityChemicalPlantCasing extends BlockEntityMultiBlockElement implements ICasing {
-
-
     public BlockEntityChemicalPlantCasing(BlockPos pos, BlockState state) {
         super(BlockChemicalPlantEntity.chemical_plant_casing, pos, state);
     }
@@ -24,5 +22,4 @@ public class BlockEntityChemicalPlantCasing extends BlockEntityMultiBlockElement
     public BlockTileEntity getBlock() {
         return IUItem.chemicalPlant.getBlock(getTeBlock().getId());
     }
-
 }

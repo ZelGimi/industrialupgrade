@@ -1,0 +1,32 @@
+{
+  "type": "industrialupgrade:plastic",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:itemdust/iron_potassium_dust",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "tag",
+      "amount": 4,
+      "id": "c:dusts/coal",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "fluid",
+      "amount": 1000,
+      "id": "minecraft:water",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:itemdust/potassium_iron_syneride_dust",
+      "toFluidRecipe": false
+    }
+  ]
+}

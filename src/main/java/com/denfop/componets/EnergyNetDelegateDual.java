@@ -14,16 +14,15 @@ import java.util.List;
 import java.util.Map;
 
 public class EnergyNetDelegateDual extends EnergyNetDelegate implements Dual {
-
-
     int hashCodeSource;
     List<Integer> energyTicks = new LinkedList<>();
-
 
     EnergyNetDelegateDual(Energy block) {
         super(block);
     }
-
+    public EnergyNetDelegateDual(Energy block, BlockPos pos) {
+        super(block, pos);
+    }
     public boolean acceptsEnergyFrom(EnergyEmitter emitter, Direction dir) {
         for (Direction facing1 : this.sinkDirections) {
             if (facing1.ordinal() == dir.ordinal()) {
@@ -32,7 +31,6 @@ public class EnergyNetDelegateDual extends EnergyNetDelegate implements Dual {
         }
         return false;
     }
-
 
     @Override
     public int getHashCodeSource() {
@@ -43,7 +41,6 @@ public class EnergyNetDelegateDual extends EnergyNetDelegate implements Dual {
     public void setHashCodeSource(final int hashCode) {
         hashCodeSource = hashCode;
     }
-
 
     public List<InfoTile<EnergyTile>> getValidReceivers() {
         return validReceivers;
@@ -59,7 +56,8 @@ public class EnergyNetDelegateDual extends EnergyNetDelegate implements Dual {
     }
 
     @Override
-    public @NotNull BlockPos getPos() {
+    public @NotNull
+    BlockPos getPos() {
         return this.worldPosition;
     }
 
@@ -85,7 +83,6 @@ public class EnergyNetDelegateDual extends EnergyNetDelegate implements Dual {
     }
 
     public double canExtractEnergy() {
-
         return !this.sendingSidabled
                 ? this.getSourceEnergy()
                 : 0.0D;
@@ -114,7 +111,6 @@ public class EnergyNetDelegateDual extends EnergyNetDelegate implements Dual {
         this.buffer.storage = this.buffer.storage - amount;
     }
 
-
     @Override
     public double getPerEnergy() {
         return this.perenergy;
@@ -140,7 +136,6 @@ public class EnergyNetDelegateDual extends EnergyNetDelegate implements Dual {
         return !this.sendingSidabled;
     }
 
-
     @Override
     public void addTick(final double tick) {
         this.tick = tick;
@@ -155,7 +150,6 @@ public class EnergyNetDelegateDual extends EnergyNetDelegate implements Dual {
     public boolean isSink() {
         return !this.receivingDisabled;
     }
-
 
     @Override
     public double getPerEnergy1() {
@@ -176,6 +170,4 @@ public class EnergyNetDelegateDual extends EnergyNetDelegate implements Dual {
     public void addPerEnergy1(final double setEnergy) {
         this.perenergy1 += setEnergy;
     }
-
-
 }

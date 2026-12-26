@@ -1,13 +1,9 @@
 package com.denfop.api.otherenergies.heat;
 
-
 import com.denfop.api.energy.networking.ConductorInfo;
 
 public interface IHeatConductor extends IHeatAcceptor, IHeatEmitter {
-
-
     double getConductorBreakdownHeat();
-
 
     void removeConductor();
 
@@ -19,4 +15,3 @@ public interface IHeatConductor extends IHeatAcceptor, IHeatEmitter {
 
     ConductorInfo getHeatConductor();
 }
-

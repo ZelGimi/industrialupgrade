@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism.generator.energy.fluid;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.blockentity.MultiBlockEntity;
@@ -47,7 +46,6 @@ import java.io.IOException;
 
 public class BlockEntityGasGenerator extends BlockEntityLiquidTankInventory implements
         AudioFixer, IUpdatableTileEvent {
-
     public final InventoryCharge chargeSlot = new InventoryCharge(this, 14);
     public final InventoryFluid fluidSlot;
     public final InventoryOutput outputSlot;
@@ -61,15 +59,19 @@ public class BlockEntityGasGenerator extends BlockEntityLiquidTankInventory impl
     private boolean sound = true;
 
     public BlockEntityGasGenerator(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismInt("gas_generator_tank_capacity", 24), BlockBaseMachine3Entity.gas_generator, pos, state);
+        super(ModConfig.mechanismInt("gas_generator_tank_capacity", 24), BlockBaseMachine3Entity.gas_generator,
+                pos, state);
         this.fluidSlot = new InventoryFluidByList(this, "fluidSlot", 1, FluidName.fluidgas.getInstance().get(),
                 InventoryFluid.TypeFluidSlot.INPUT
         );
         this.outputSlot = new InventoryOutput(this, 1);
         this.energy = this.addComponent(Energy.asBasicSource(this, 50000000, 3));
-        ((Fluids.InternalFluidTank) this.getFluidTank()).setAcceptedFluids(Fluids.fluidPredicate(FluidName.fluidgas.getInstance().get()));
-        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("gas_generator_soil_pollution_amount", 0.3D)));
-        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("gas_generator_air_pollution_amount", 0.75D)));
+        ((Fluids.InternalFluidTank) this.getFluidTank()).setAcceptedFluids(Fluids.fluidPredicate(FluidName.fluidgas.getInstance()
+                .get()));
+        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("gas_generator_soil_pollution_amount",
+                0.3D)));
+        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("gas_generator_air_pollution_amount",
+                0.75D)));
     }
 
     public MultiBlockEntity getTeBlock() {
@@ -89,13 +91,11 @@ public class BlockEntityGasGenerator extends BlockEntityLiquidTankInventory impl
             if (this.getTypeAudio() == EnumTypeAudio.ON) {
                 setType(EnumTypeAudio.OFF);
                 initiate(2);
-
             }
         }
     }
 
     public void updateField(String name, CustomPacketBuffer is) {
-
         if (name.equals("sound")) {
             try {
                 this.sound = (boolean) DecoderHandler.decode(is);
@@ -122,7 +122,8 @@ public class BlockEntityGasGenerator extends BlockEntityLiquidTankInventory impl
             this.getWorld().playSound(null, this.pos, getSound(), SoundSource.BLOCKS, 1F, 1);
         } else if (soundEvent == 1) {
             new PacketStopSound(getWorld(), this.pos);
-            this.getWorld().playSound(null, this.pos, EnumSound.InterruptOne.getSoundEvent(), SoundSource.BLOCKS, 1F, 1);
+            this.getWorld().playSound(null, this.pos, EnumSound.InterruptOne.getSoundEvent(), SoundSource.BLOCKS,
+                    1F, 1);
         } else {
             new PacketStopSound(getWorld(), this.pos);
         }
@@ -137,7 +138,6 @@ public class BlockEntityGasGenerator extends BlockEntityLiquidTankInventory impl
     public void readFromNBT(final CompoundTag nbttagcompound) {
         super.readFromNBT(nbttagcompound);
         this.sound = nbttagcompound.getBoolean("sound");
-
     }
 
     public CompoundTag writeToNBT(CompoundTag nbttagcompound) {
@@ -154,7 +154,6 @@ public class BlockEntityGasGenerator extends BlockEntityLiquidTankInventory impl
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     @Override
@@ -181,7 +180,6 @@ public class BlockEntityGasGenerator extends BlockEntityLiquidTankInventory impl
         return this.sound;
     }
 
-
     public void updateEntityServer() {
         super.updateEntityServer();
         if (this.needsFluid()) {
@@ -200,16 +198,15 @@ public class BlockEntityGasGenerator extends BlockEntityLiquidTankInventory impl
 
         this.setActive(this.gainEnergy());
         if (this.energy.getEnergy() >= 1.0D && !this.chargeSlot.get(0).isEmpty()) {
-            double used = ElectricItem.manager.charge(this.chargeSlot.get(0), this.energy.getEnergy(), 1, false, false);
+            double used = ElectricItem.manager.charge(this.chargeSlot.get(0), this.energy.getEnergy(), 1, false,
+                    false);
             this.energy.useEnergy(used);
         }
-
 
         if (getWorld().getGameTime() % 60 == 0) {
             initiate(2);
         }
     }
-
 
     public float getWrenchDropRate() {
         return 0.9F;
@@ -224,21 +221,18 @@ public class BlockEntityGasGenerator extends BlockEntityLiquidTankInventory impl
             }
             return true;
         } else {
-
             initiate(2);
             return false;
         }
     }
-
 
     public boolean isConverting() {
         return this.getTankAmount() > 0 && this.energy.getEnergy() + (double) this.production <= this.energy.getCapacity();
     }
 
     public int gaugeStorageScaled(int i) {
-        return (int) (this.energy.getEnergy() * (double) i / this.energy.getCapacity());
+        return (int)(this.energy.getEnergy() * (double) i / this.energy.getCapacity());
     }
-
 
     public ContainerMenuGasGenerator getGuiContainer(Player entityPlayer) {
         return new ContainerMenuGasGenerator(entityPlayer, this);
@@ -246,14 +240,12 @@ public class BlockEntityGasGenerator extends BlockEntityLiquidTankInventory impl
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenGasGenerator((ContainerMenuGasGenerator) menu);
     }
 
-
     @Override
     public void onNetworkEvent(final int var1) {
-
     }
-
 }

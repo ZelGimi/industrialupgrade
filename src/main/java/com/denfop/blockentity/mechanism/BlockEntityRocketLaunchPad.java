@@ -23,7 +23,6 @@ import com.denfop.network.DecoderHandler;
 import com.denfop.network.EncoderHandler;
 import com.denfop.network.packet.CustomPacketBuffer;
 import com.denfop.network.packet.PacketUpdateFieldTile;
-import com.denfop.render.rocketpad.DataRocket;
 import com.denfop.render.rocketpad.RocketPadRender;
 import com.denfop.screen.ScreenIndustrialUpgrade;
 import com.denfop.screen.ScreenRocketLaunchPad;
@@ -65,7 +64,6 @@ import java.util.function.Function;
 import static net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY;
 
 public class BlockEntityRocketLaunchPad extends BlockEntityInventory implements IRocketLaunchPad {
-
     private static final List<AABB> aabbs = Collections.singletonList(new AABB(-1, 0.0D, -1, 2, 2.0D,
             2
     ));
@@ -75,15 +73,19 @@ public class BlockEntityRocketLaunchPad extends BlockEntityInventory implements 
     public final Fluids fluids;
     public final Fluids.InternalFluidTank tank;
     public final Fluids.InternalFluidTank[] tanks;
-    public List<DataRocket> rocketList = new ArrayList<>();
+    private static final java.util.concurrent.atomic.AtomicLong LAUNCH_IDS = new java.util.concurrent.atomic.AtomicLong();
+
+    private record LaunchVisual(int tier, long start, long id) {}
+    private final List<LaunchVisual> activeLaunches = new ArrayList<>();
     boolean added = false;
     private UUID player = new UUID(WorldBaseGen.random.nextLong(), WorldBaseGen.random.nextLong());
-
 
     public BlockEntityRocketLaunchPad(BlockPos pos, BlockState state) {
         super(BlockBaseMachine3Entity.rocket_launch_pad, pos, state);
         this.outputSlot = new InventoryOutput(this, 27);
-        this.roverSlot = new Inventory(this, Inventory.TypeItemSlot.INPUT, 1) {
+        this.roverSlot = new Inventory(this, Inventory.TypeItemSlot.INPUT, 1)
+
+        {
             @Override
             public boolean canPlaceItem(final int index, final ItemStack stack) {
                 return stack.getItem() instanceof IRoversItem;
@@ -94,9 +96,9 @@ public class BlockEntityRocketLaunchPad extends BlockEntityInventory implements 
                 "tank",
                 40000,
                 Fluids.fluidPredicate(FluidName.fluidhydrazine.getInstance().get(),
-                        FluidName.fluiddimethylhydrazine.getInstance().get(), FluidName.fluiddecane.getInstance().get(),
-                        FluidName.fluidxenon.getInstance().get()
-                )
+                FluidName.fluiddimethylhydrazine.getInstance().get(), FluidName.fluiddecane.getInstance().get(),
+                FluidName.fluidxenon.getInstance().get()
+        )
         );
         this.tanks = new Fluids.InternalFluidTank[9];
         for (int i = 0; i < 9; i++) {
@@ -113,7 +115,6 @@ public class BlockEntityRocketLaunchPad extends BlockEntityInventory implements 
         return IUItem.basemachine2.getBlock(getTeBlock());
     }
 
-
     public List<AABB> getAabbs(boolean forCollision) {
         return aabbs;
     }
@@ -121,13 +122,15 @@ public class BlockEntityRocketLaunchPad extends BlockEntityInventory implements 
     @Override
     public void updateEntityServer() {
         super.updateEntityServer();
+        if (!activeLaunches.isEmpty())
+            activeLaunches.removeIf(v -> level.getGameTime() - v.start() >= 360);
         if (this.getWorld().getGameTime() % 80 == 0) {
             NeoForge.EVENT_BUS.post(new RocketPadLoadEvent(this.getWorld(), this));
             new PacketUpdateFieldTile(this, "uuid", player);
         }
         if (!this.roverSlot.isEmpty()) {
             charge(roverSlot.get(0));
-            refuel(roverSlot.get(0), (IRoversItem) roverSlot.get(0).getItem());
+            refuel(roverSlot.get(0),(IRoversItem) roverSlot.get(0).getItem());
         }
     }
 
@@ -157,6 +160,9 @@ public class BlockEntityRocketLaunchPad extends BlockEntityInventory implements 
         super.onLoaded();
 
         if (this.getWorld().isClientSide) {
+            for (LaunchVisual visual : activeLaunches)
+                startLaunchVisual(visual.tier(), visual.start(), visual.id());
+            activeLaunches.clear();
             GlobalRenderManager.addRender(level, pos, createFunction(this));
         } else {
             if (!added) {
@@ -176,7 +182,8 @@ public class BlockEntityRocketLaunchPad extends BlockEntityInventory implements 
                     te.getPos().getZ()
             );
             int combinedLight = event.getLevelRenderer().getLightColor(level, pos);
-            RocketPadRender.render(te, event.getPartialTick().getGameTimeDeltaTicks(), event.getPoseStack(), Minecraft.getInstance().renderBuffers().bufferSource(), combinedLight, NO_OVERLAY);
+            RocketPadRender.render(te, event.getPartialTick().getGameTimeDeltaTicks(), event.getPoseStack(),
+                    Minecraft.getInstance().renderBuffers().bufferSource(), combinedLight, NO_OVERLAY);
             poseStack.popPose();
             return null;
         };
@@ -199,14 +206,16 @@ public class BlockEntityRocketLaunchPad extends BlockEntityInventory implements 
         final IFluidHandlerItem fluidHandler = roversItem.getFluidHandler(itemStack);
         if (this.tank.getFluidAmount() > 0) {
             if (fluidHandler.fill(this.tank.getFluid(), IFluidHandler.FluidAction.SIMULATE) > 0) {
-                this.tank.drain(fluidHandler.fill(this.tank.getFluid(), IFluidHandler.FluidAction.EXECUTE), IFluidHandler.FluidAction.EXECUTE);
+                this.tank.drain(fluidHandler.fill(this.tank.getFluid(), IFluidHandler.FluidAction.EXECUTE),
+                        IFluidHandler.FluidAction.EXECUTE);
             }
         }
     }
 
     public void charge(ItemStack itemStack) {
         if (this.energy.getEnergy() > 0) {
-            this.energy.useEnergy(ElectricItem.manager.charge(itemStack, this.energy.getEnergy(), 14, true, false));
+            this.energy.useEnergy(ElectricItem.manager.charge(itemStack, this.energy.getEnergy(), 14, true,
+                    false));
         }
     }
 
@@ -241,18 +250,42 @@ public class BlockEntityRocketLaunchPad extends BlockEntityInventory implements 
                 throw new RuntimeException(e);
             }
         }
+        if (level != null)
+            activeLaunches.removeIf(v -> level.getGameTime() - v.start() >= 360);
+        packetBuffer.writeVarInt(activeLaunches.size());
+        for (LaunchVisual visual : activeLaunches) {
+            packetBuffer.writeVarInt(visual.tier());
+            packetBuffer.writeLong(visual.start());
+            packetBuffer.writeLong(visual.id());
+        }
         return packetBuffer;
     }
 
     @Override
     public void readPacket(final CustomPacketBuffer customPacketBuffer) {
         super.readPacket(customPacketBuffer);
-        boolean isNotEmpty = customPacketBuffer.readBoolean();
-        if (!isNotEmpty) {
+        boolean isEmpty = customPacketBuffer.readBoolean();
+        if (isEmpty) {
+            this.roverSlot.set(0, ItemStack.EMPTY);
+        } else {
             try {
-                this.roverSlot.set(0, (ItemStack) DecoderHandler.decode(customPacketBuffer));
+                this.roverSlot.set(0,(ItemStack) DecoderHandler.decode(customPacketBuffer));
             } catch (IOException e) {
                 throw new RuntimeException(e);
+            }
+        }
+        int count = customPacketBuffer.readVarInt();
+        if (count < 0 || count > 16)
+            throw new IllegalArgumentException("Invalid rocket visual count");
+        activeLaunches.clear();
+        for (int i = 0; i < count; i++) {
+            int tier = customPacketBuffer.readVarInt();
+            long start = customPacketBuffer.readLong(), id = customPacketBuffer.readLong();
+            if (tier >= 1 && tier <= 4) {
+                if (level != null && level.isClientSide)
+                    startLaunchVisual(tier, start, id);
+                else if (level == null)
+                    activeLaunches.add(new LaunchVisual(tier, start, id));
             }
         }
     }
@@ -260,15 +293,14 @@ public class BlockEntityRocketLaunchPad extends BlockEntityInventory implements 
     @Override
     public void updateField(final String name, final CustomPacketBuffer is) {
         super.updateField(name, is);
-        if (name.equals("datarocket")) {
-            ItemStack stack = ItemStack.EMPTY;
-            try {
-                stack = (ItemStack) DecoderHandler.decode(is);
-            } catch (IOException e) {
-                throw new RuntimeException(e);
-            }
-            this.rocketList.add(new DataRocket((IRoversItem) stack.getItem(), this.pos.getY()));
-            this.roverSlot.set(0, ItemStack.EMPTY);
+        if (name.equals("rocket_launch_v2")) {
+            int tier = is.readVarInt();
+            long start = is.readLong();
+            long id = is.readLong();
+            if (level != null && level.isClientSide)
+                startLaunchVisual(tier, start, id);
+            else if (level == null && tier >= 1 && tier <= 4 && activeLaunches.size() < 16)
+                activeLaunches.add(new LaunchVisual(tier, start, id));
         }
         if (name.equals("uuid")) {
             try {
@@ -279,15 +311,29 @@ public class BlockEntityRocketLaunchPad extends BlockEntityInventory implements 
         }
     }
 
+    @OnlyIn(Dist.CLIENT)
+    private void startLaunchVisual(int tier, long start, long id) {
+        com.denfop.render.rocketpad.RocketLaunchHigh.start(level, getBlockPos(), tier, start, id);
+    }
+
     @Override
     public void addDataRocket(final ItemStack stack) {
+        if (level == null || level.isClientSide || !(stack.getItem() instanceof IRoversItem rover))
+            return;
+        long now = level.getGameTime();
+        int tier = rover.getLevel().ordinal() + 1;
+        if (tier < 1 || tier > 4)
+            return;
+        activeLaunches.removeIf(v -> now - v.start() >= 360);
+        if (activeLaunches.size() >= 16)
+            activeLaunches.remove(0);
+        LaunchVisual visual = new LaunchVisual(tier, now, LAUNCH_IDS.incrementAndGet());
+        activeLaunches.add(visual);
         CustomPacketBuffer packetBuffer = new CustomPacketBuffer(level.registryAccess());
-        packetBuffer.writeString("datarocket");
-        try {
-            EncoderHandler.encode(packetBuffer, stack);
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
+        packetBuffer.writeString("rocket_launch_v2");
+        packetBuffer.writeVarInt(tier);
+        packetBuffer.writeLong(now);
+        packetBuffer.writeLong(visual.id());
         IUCore.network.getServer().addTileFieldToUpdate(this, packetBuffer);
     }
 
@@ -322,7 +368,7 @@ public class BlockEntityRocketLaunchPad extends BlockEntityInventory implements 
     public void readUpdatePacket(CustomPacketBuffer packetBuffer) {
         super.readUpdatePacket(packetBuffer);
         try {
-            this.roverSlot.set(0, (ItemStack) DecoderHandler.decode(packetBuffer));
+            this.roverSlot.set(0,(ItemStack) DecoderHandler.decode(packetBuffer));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -340,15 +386,14 @@ public class BlockEntityRocketLaunchPad extends BlockEntityInventory implements 
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
-
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenRocketLaunchPad((ContainerMenuRocketLaunchPad) menu);
     }
 
     @Override
     public boolean onActivated(Player player, InteractionHand hand, Direction side, Vec3 vec3) {
         if (!this.getWorld().isClientSide && FluidHandlerFix.hasFluidHandler(player.getItemInHand(hand))) {
-
             return ModUtils.interactWithFluidHandler(player, hand,
                     fluids.getCapability(Capabilities.FluidHandler.BLOCK, side)
             );
@@ -369,5 +414,4 @@ public class BlockEntityRocketLaunchPad extends BlockEntityInventory implements 
     public void consumeRover() {
         roverSlot.set(0, ItemStack.EMPTY);
     }
-
 }

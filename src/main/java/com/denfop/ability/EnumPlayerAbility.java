@@ -1,7 +1,6 @@
 package com.denfop.ability;
 
 public enum EnumPlayerAbility {
-
     PICKAXE_VEIN("pickaxe_vein", "VEIN", 100, 1, 0xFF4FC3F7, 0xFF122030),
     AXE_TREE("axe_tree", "TREE", 100, 1, 0xFF73D673, 0xFF142416);
 

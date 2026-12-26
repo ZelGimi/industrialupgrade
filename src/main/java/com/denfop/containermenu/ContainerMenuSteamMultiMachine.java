@@ -4,7 +4,6 @@ import com.denfop.blockentity.base.BlockEntitySteamMultiMachine;
 import net.minecraft.world.entity.player.Player;
 
 public class ContainerMenuSteamMultiMachine extends ContainerMenuFullInv<BlockEntitySteamMultiMachine> {
-
     public ContainerMenuSteamMultiMachine(Player entityPlayer, BlockEntitySteamMultiMachine tileEntity1, int sizeWorkingSlot) {
         super(entityPlayer, tileEntity1, 166);
         for (int i = 0; i < sizeWorkingSlot; i++) {
@@ -12,7 +11,6 @@ public class ContainerMenuSteamMultiMachine extends ContainerMenuFullInv<BlockEn
             addSlotToContainer(new SlotInvSlot(tileEntity1.multi_process.inputSlots, i,
                     xDisplayPosition1, 16
             ));
-
         }
 
         if (!tileEntity1.getMachine().output) {
@@ -45,7 +43,6 @@ public class ContainerMenuSteamMultiMachine extends ContainerMenuFullInv<BlockEn
             addSlotToContainer(new SlotInvSlot(tileEntity1.multi_process.inputSlots, i,
                     xDisplayPosition1, 16
             ));
-
         }
 
         if (!tileEntity1.getMachine().output) {
@@ -64,7 +61,5 @@ public class ContainerMenuSteamMultiMachine extends ContainerMenuFullInv<BlockEn
                 ));
             }
         }
-
     }
-
 }

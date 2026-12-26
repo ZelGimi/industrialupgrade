@@ -1,0 +1,28 @@
+{
+  "type": "small",
+  "colors": [],
+  "deposit_meta": 14,
+  "enabled": true,
+  "heavy_ore": {
+    "id": "industrialupgrade:heavyore/ferroaugite",
+    "meta": 14
+  },
+  "inputs": [
+    {
+      "chance": 30,
+      "id": "minecraft:iron_ore",
+      "meta": 0
+    },
+    {
+      "chance": 40,
+      "id": "industrialupgrade:baseore/magnesium",
+      "meta": 5
+    },
+    {
+      "chance": 30,
+      "id": "industrialupgrade:baseore/aluminium",
+      "meta": 1
+    }
+  ],
+  "meta": 14
+}

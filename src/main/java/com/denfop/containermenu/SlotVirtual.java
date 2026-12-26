@@ -21,10 +21,10 @@ public class SlotVirtual extends Slot {
     private final int index;
 
     public SlotVirtual(final CustomWorldContainer inventoryIn,
-                       final int index,
-                       final int xPosition,
-                       final int yPosition,
-                       VirtualSlot slotInfo) {
+            final int index,
+            final int xPosition,
+            final int yPosition,
+            VirtualSlot slotInfo) {
         super(slotInfo instanceof Inventory ? ((Inventory) slotInfo) : inventoryIn,
                 index,
                 xPosition,
@@ -45,7 +45,8 @@ public class SlotVirtual extends Slot {
         return this.y - 1;
     }
 
-    public @NotNull ItemStack getItem() {
+    public @NotNull
+    ItemStack getItem() {
         return this.slotInfo.get(this.index);
     }
 
@@ -57,7 +58,6 @@ public class SlotVirtual extends Slot {
     public boolean mayPickup(Player p_40228_) {
         return false;
     }
-
 
     public void slotClick(int slotId, int dragType, ClickType clickType, Player player) {
         ItemStack itemstack12 = player.containerMenu.getCarried();
@@ -78,14 +78,12 @@ public class SlotVirtual extends Slot {
                 }
                 ;
                 if (handler != null) {
-
-
                     final FluidStack containerFluid = handler.drain(2147483647, IFluidHandler.FluidAction.SIMULATE);
                     if (!containerFluid.isEmpty() && containerFluid.getAmount() > 0) {
-
                         this.container.setItem(this.getSlotIndex(), itemstack12);
                         if (this.slotInfo.getFluidStackList() == null || this.slotInfo.getFluidStackList().isEmpty()) {
-                            this.slotInfo.setFluidList(new ArrayList<>(Collections.nCopies(this.slotInfo.size(), FluidStack.EMPTY)));
+                            this.slotInfo.setFluidList(new ArrayList<>(Collections.nCopies(this.slotInfo.size(),
+                                    FluidStack.EMPTY)));
                         }
                         this.slotInfo.getFluidStackList().set(index, containerFluid);
                         this.slotInfo.setFluidList(this.slotInfo.getFluidStackList());
@@ -96,11 +94,9 @@ public class SlotVirtual extends Slot {
                 }
             }
         } else {
-
             if (this.slotInfo.isFluid()) {
                 this.slotInfo.getFluidStackList().set(index, FluidStack.EMPTY);
                 this.slotInfo.setFluidList(this.slotInfo.getFluidStackList());
-
             }
             set(itemstack12);
         }

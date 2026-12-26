@@ -27,7 +27,6 @@ import java.util.List;
 @OnlyIn(Dist.CLIENT)
 public class WidgetColorPicker<T extends ContainerMenuStreak> extends ScreenMain<ContainerMenuStreak>
         implements ButtonListSliderWidget.GuiResponder, SliderWidget.FormatHelper {
-
     private static final ResourceLocation BACKGROUND =
             ResourceLocation.tryBuild(Constants.TEXTURES, "textures/gui/Color.png".toLowerCase());
 
@@ -97,7 +96,7 @@ public class WidgetColorPicker<T extends ContainerMenuStreak> extends ScreenMain
 
         this.colorPicker = IUCore.mapStreakInfo.get(this.container.player.getName().getString());
         if (this.colorPicker == null) {
-            this.colorPicker = new PlayerStreakInfo(new RGB((short) 0, (short) 255, (short) 255), false);
+            this.colorPicker = new PlayerStreakInfo(new RGB((short) 0,(short) 255,(short) 255), false);
             IUCore.mapStreakInfo.put(this.container.player.getName().getString(), this.colorPicker);
             new PacketColorPicker(this.colorPicker, this.container.player.getName().getString(), this.container.player.registryAccess());
         }
@@ -135,7 +134,7 @@ public class WidgetColorPicker<T extends ContainerMenuStreak> extends ScreenMain
                     this.rainbowMode = !this.rainbowMode;
                     updateRainbowButtonText();
                     pushColorToLiveState();
-                }).bounds(leftX + 108, panelY + 34, 50, 18).build()
+        }).bounds(leftX + 108, panelY + 34, 50, 18).build()
         );
         updateRainbowButtonText();
 
@@ -151,7 +150,7 @@ public class WidgetColorPicker<T extends ContainerMenuStreak> extends ScreenMain
                     this.saturation = sat;
                     this.value = val;
                     updateRgbFromHsv(true);
-                }
+        }
         ));
 
         this.hueWidget = this.addRenderableWidget(new HueSliderWidget(
@@ -164,7 +163,7 @@ public class WidgetColorPicker<T extends ContainerMenuStreak> extends ScreenMain
                     this.hue = newHue;
                     this.paletteWidget.setHue(this.hue);
                     updateRgbFromHsv(true);
-                }
+        }
         ));
 
         this.presetWidget = this.addRenderableWidget(new PresetColorScrollWidget(
@@ -178,14 +177,14 @@ public class WidgetColorPicker<T extends ContainerMenuStreak> extends ScreenMain
                     this.rainbowMode = false;
                     updateRainbowButtonText();
                     setColorFromRgb(color, true);
-                }
+        }
         ));
 
         this.applyButton = this.addRenderableWidget(
                 Button.builder(Component.translatable("iu.color_picker.apply"), button -> {
                     pushColorToLiveState();
                     this.onClose();
-                }).bounds(rightX + 14, panelY + 268, 52, 20).build()
+        }).bounds(rightX + 14, panelY + 268, 52, 20).build()
         );
 
         this.resetButton = this.addRenderableWidget(
@@ -194,7 +193,7 @@ public class WidgetColorPicker<T extends ContainerMenuStreak> extends ScreenMain
                     updateRainbowButtonText();
                     setColorFromRgb(this.originalRgb, false);
                     pushColorToLiveState();
-                }).bounds(rightX + 72, panelY + 268, 52, 20).build()
+        }).bounds(rightX + 72, panelY + 268, 52, 20).build()
         );
 
         this.backButton = this.addRenderableWidget(
@@ -287,13 +286,13 @@ public class WidgetColorPicker<T extends ContainerMenuStreak> extends ScreenMain
 
         PlayerStreakInfo liveInfo = IUCore.mapStreakInfo.get(playerName);
         if (liveInfo == null) {
-            liveInfo = new PlayerStreakInfo(new RGB((short) 0, (short) 255, (short) 255), false);
+            liveInfo = new PlayerStreakInfo(new RGB((short) 0,(short) 255,(short) 255), false);
             IUCore.mapStreakInfo.put(playerName, liveInfo);
         }
 
-        liveInfo.getRgb().setRed((short) ((this.currentRgb >> 16) & 0xFF));
-        liveInfo.getRgb().setGreen((short) ((this.currentRgb >> 8) & 0xFF));
-        liveInfo.getRgb().setBlue((short) (this.currentRgb & 0xFF));
+        liveInfo.getRgb().setRed((short)((this.currentRgb >> 16) & 0xFF));
+        liveInfo.getRgb().setGreen((short)((this.currentRgb >> 8) & 0xFF));
+        liveInfo.getRgb().setBlue((short)(this.currentRgb & 0xFF));
         liveInfo.setRainbow(this.rainbowMode);
 
         this.colorPicker = liveInfo;
@@ -309,7 +308,6 @@ public class WidgetColorPicker<T extends ContainerMenuStreak> extends ScreenMain
     @Override
     public void updateTick() {
         super.updateTick();
-
     }
 
     @Override
@@ -318,27 +316,33 @@ public class WidgetColorPicker<T extends ContainerMenuStreak> extends ScreenMain
     }
 
     @Override
-    protected void drawGuiContainerBackgroundLayer(GuiGraphics guiGraphics, final float partialTicks, final int mouseX, final int mouseY) {
+    protected void drawGuiContainerBackgroundLayer(GuiGraphics guiGraphics, final float partialTicks, final int mouseX,
+            final int mouseY) {
         final int leftX = this.guiLeft + OUTER_MARGIN;
         final int rightX = leftX + LEFT_PANEL_W + INNER_GAP;
         final int panelY = this.guiTop + 16;
 
         guiGraphics.fill(0, 0, this.width, this.height, 0xC0101016);
 
-        ColorPickerRenderUtil.drawPanel(guiGraphics, this.guiLeft, this.guiTop, this.imageWidth, this.imageHeight, 0xF51A1C22, 0xFF343A46);
+        ColorPickerRenderUtil.drawPanel(guiGraphics, this.guiLeft, this.guiTop, this.imageWidth, this.imageHeight,
+                0xF51A1C22, 0xFF343A46);
         ColorPickerRenderUtil.drawPanel(guiGraphics, leftX, panelY, LEFT_PANEL_W, PANEL_H, 0xF71B2029, 0xFF353B47);
         ColorPickerRenderUtil.drawPanel(guiGraphics, rightX, panelY, RIGHT_PANEL_W, PANEL_H, 0xF71B2029, 0xFF353B47);
 
-        guiGraphics.drawString(this.font, Component.translatable("iu.color_picker.title"), leftX + 14, panelY + 10, 0xF2F6FF, false);
-        guiGraphics.drawString(this.font, Component.translatable("iu.color_picker.hex"), leftX + 14, panelY + 24, 0xAEB8CC, false);
-        guiGraphics.drawString(this.font, Component.translatable("iu.color_picker.preview"), rightX + 14, panelY + 10, 0xF2F6FF, false);
+        guiGraphics.drawString(this.font, Component.translatable("iu.color_picker.title"), leftX + 14, panelY
+                + 10, 0xF2F6FF, false);
+        guiGraphics.drawString(this.font, Component.translatable("iu.color_picker.hex"), leftX + 14, panelY
+                + 24, 0xAEB8CC, false);
+        guiGraphics.drawString(this.font, Component.translatable("iu.color_picker.preview"), rightX + 14, panelY
+                + 10, 0xF2F6FF, false);
 
         final int previewX = rightX + 14;
         final int previewY = panelY + 24;
         final int previewW = 166;
         final int previewH = 140;
 
-        ColorPickerRenderUtil.drawInsetPanel(guiGraphics, previewX, previewY, previewW, previewH, 0xFF10141B, 0xFF2B3240);
+        ColorPickerRenderUtil.drawInsetPanel(guiGraphics, previewX, previewY, previewW, previewH, 0xFF10141B,
+                0xFF2B3240);
         PlayerStreakPreviewRenderer.renderPreview(
                 guiGraphics,
                 previewX,
@@ -354,21 +358,27 @@ public class WidgetColorPicker<T extends ContainerMenuStreak> extends ScreenMain
 
         final int liveColor = PlayerStreakPreviewRenderer.resolvePreviewRgb(this.colorPicker, partialTicks);
 
-        guiGraphics.drawString(this.font, Component.translatable("iu.color_picker.current"), rightX + 14, panelY + 172, 0xAEB8CC, false);
-        guiGraphics.drawString(this.font, Component.translatable("iu.color_picker.original"), rightX + 110, panelY + 172, 0xAEB8CC, false);
+        guiGraphics.drawString(this.font, Component.translatable("iu.color_picker.current"), rightX + 14, panelY
+                + 172, 0xAEB8CC, false);
+        guiGraphics.drawString(this.font, Component.translatable("iu.color_picker.original"), rightX + 110,
+                panelY + 172, 0xAEB8CC, false);
 
         drawColorSwatch(guiGraphics, rightX + 14, panelY + 184, 64, 18, liveColor);
         drawColorSwatch(guiGraphics, rightX + 110, panelY + 184, 64, 18, this.originalRgb);
 
-        guiGraphics.drawString(this.font, Component.translatable("iu.color_picker.presets"), rightX + 14, panelY + 208, 0xAEB8CC, false);
+        guiGraphics.drawString(this.font, Component.translatable("iu.color_picker.presets"), rightX + 14, panelY
+                + 208, 0xAEB8CC, false);
 
         int r = (this.currentRgb >> 16) & 0xFF;
         int g = (this.currentRgb >> 8) & 0xFF;
         int b = this.currentRgb & 0xFF;
 
-        guiGraphics.drawString(this.font, Component.translatable("iu.color_picker.red_value", r), leftX + 14, panelY + 188, 0xFF8A8A, false);
-        guiGraphics.drawString(this.font, Component.translatable("iu.color_picker.green_value", g), leftX + 58, panelY + 188, 0x8DFF9B, false);
-        guiGraphics.drawString(this.font, Component.translatable("iu.color_picker.blue_value", b), leftX + 104, panelY + 188, 0x8EC5FF, false);
+        guiGraphics.drawString(this.font, Component.translatable("iu.color_picker.red_value", r), leftX + 14,
+                panelY + 188, 0xFF8A8A, false);
+        guiGraphics.drawString(this.font, Component.translatable("iu.color_picker.green_value", g), leftX + 58,
+                panelY + 188, 0x8DFF9B, false);
+        guiGraphics.drawString(this.font, Component.translatable("iu.color_picker.blue_value", b), leftX + 104,
+                panelY + 188, 0x8EC5FF, false);
 
         guiGraphics.drawString(
                 this.font,

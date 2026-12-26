@@ -1,6 +1,7 @@
 package com.denfop.events.client;
 
 import com.denfop.mixin.access.LevelRendererAccessor;
+import com.denfop.render.rocketpad.RocketLaunchHigh;
 import com.denfop.screen.ScreenMain;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -16,6 +17,7 @@ import net.neoforged.api.distmarker.OnlyIn;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
+import net.neoforged.neoforge.client.event.RenderGuiEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.level.LevelEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
@@ -27,8 +29,8 @@ import java.util.function.Function;
 
 @OnlyIn(Dist.CLIENT)
 public class GlobalRenderManager {
-
-    private static final Map<ResourceKey<Level>, Map<BlockPos, Function<RenderLevelStageEvent, Void>>> globalRenders =
+    private static final Map<ResourceKey<Level>, Map<BlockPos, Function<RenderLevelStageEvent, Void>>> globalRenders
+            =
             new ConcurrentHashMap<>();
 
     public static long tick = 0;
@@ -58,14 +60,16 @@ public class GlobalRenderManager {
 
         ResourceKey<Level> dimension = world.dimension();
 
-        globalRenders.computeIfPresent(dimension, (key, renders) -> {
+        globalRenders.computeIfPresent(dimension,(key, renders) -> {
             renders.remove(pos);
             return renders.isEmpty() ? null : renders;
         });
     }
 
     public static void clearAllRenders() {
+        RocketLaunchHigh.clear();
         globalRenders.clear();
+        SolarSystemRenderer.resetTooltip();
         tick = 0;
     }
 
@@ -74,7 +78,9 @@ public class GlobalRenderManager {
             return;
         }
 
+        RocketLaunchHigh.clear(level);
         globalRenders.remove(level.dimension());
+        SolarSystemRenderer.resetTooltip();
 
         if (globalRenders.isEmpty()) {
             tick = 0;
@@ -117,6 +123,7 @@ public class GlobalRenderManager {
         }
 
         tick = gameTime;
+        RocketLaunchHigh.tick(Minecraft.getInstance().level);
 
         Screen guiScreen = Minecraft.getInstance().screen;
 
@@ -145,9 +152,10 @@ public class GlobalRenderManager {
             return;
         }
 
+        SolarSystemRenderer.beginTooltipFrame(event);
         Map<BlockPos, Function<RenderLevelStageEvent, Void>> renders = globalRenders.get(mc.level.dimension());
 
-        if (renders == null || renders.isEmpty()) {
+        if ((renders == null || renders.isEmpty()) && !RocketLaunchHigh.hasFlights()) {
             return;
         }
 
@@ -161,9 +169,12 @@ public class GlobalRenderManager {
 
             RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
 
-            for (Function<RenderLevelStageEvent, Void> function : new ArrayList<>(renders.values())) {
-                if (function != null) {
-                    function.apply(event);
+            RocketLaunchHigh.render(event);
+            if (renders != null) {
+                for (Function<RenderLevelStageEvent, Void> function : new ArrayList<>(renders.values())) {
+                    if (function != null) {
+                        function.apply(event);
+                    }
                 }
             }
 
@@ -171,11 +182,14 @@ public class GlobalRenderManager {
                     .getRenderBuffers()
                     .bufferSource()
                     .endBatch();
-
         } catch (Exception e) {
             e.printStackTrace();
         } finally {
             poseStack.popPose();
         }
+    }
+    @SubscribeEvent
+    public void onHologramTooltip(RenderGuiEvent.Post event) {
+        SolarSystemRenderer.renderHologramTooltip(event.getGuiGraphics());
     }
 }

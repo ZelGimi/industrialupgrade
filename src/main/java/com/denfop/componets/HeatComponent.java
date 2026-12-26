@@ -99,8 +99,6 @@ public class HeatComponent extends AbstractComponent {
         this.buffer.need = nbt.getBoolean("need");
         this.buffer.allow = nbt.getBoolean("allow");
         this.auto = nbt.getBoolean("auto");
-
-
     }
 
     public CustomPacketBuffer updateComponent() {
@@ -130,7 +128,6 @@ public class HeatComponent extends AbstractComponent {
         }
         if (!this.parent.getLevel().isClientSide) {
             if (this.sinkDirections.isEmpty() && this.sourceDirections.isEmpty()) {
-
             } else {
                 this.createDelegate();
                 NeoForge.EVENT_BUS.post(new HeatTileLoadEvent(this.delegate, this.parent.getLevel()));
@@ -138,7 +135,6 @@ public class HeatComponent extends AbstractComponent {
 
             this.loaded = true;
             Level world = parent.getLevel();
-
 
             BlockPos pos = parent.getBlockPos();
 
@@ -151,7 +147,6 @@ public class HeatComponent extends AbstractComponent {
                 coef = 0;
             }
         }
-
     }
 
     public TypePurifierJob getPurifierJob() {
@@ -170,7 +165,7 @@ public class HeatComponent extends AbstractComponent {
     public void createDelegate() {
         if (this.delegate != null) {
         } else {
-            assert !this.sinkDirections.isEmpty() || !this.sourceDirections.isEmpty();
+            assert!this.sinkDirections.isEmpty() || !this.sourceDirections.isEmpty();
 
             if (this.sinkDirections.isEmpty()) {
                 this.delegate = new EnergyNetDelegateSource(this);
@@ -180,7 +175,6 @@ public class HeatComponent extends AbstractComponent {
             if (delegate == null) {
                 return;
             }
-
         }
     }
 
@@ -207,8 +201,6 @@ public class HeatComponent extends AbstractComponent {
 
     public void onUnloaded() {
         if (this.delegate != null) {
-
-
             NeoForge.EVENT_BUS.post(new HeatTileUnloadEvent(this.delegate, this.parent.getLevel()));
             this.delegate = null;
         }
@@ -235,7 +227,6 @@ public class HeatComponent extends AbstractComponent {
         this.auto = is.readBoolean();
     }
 
-
     public double getCapacity() {
         return this.buffer.capacity;
     }
@@ -251,14 +242,11 @@ public class HeatComponent extends AbstractComponent {
         return this.buffer.storage;
     }
 
-
     public double getFillRatio() {
         return this.buffer.storage / this.buffer.capacity;
     }
 
-
     public double addEnergy(double amount) {
-
         this.buffer.storage += amount;
         if (this.coef != 0 && rand.nextInt(2) == 1) {
             this.buffer.storage += 7 * this.coef;
@@ -266,10 +254,8 @@ public class HeatComponent extends AbstractComponent {
         this.buffer.storage = Math.min(this.buffer.storage, this.buffer.capacity);
         this.buffer.storage = Math.max(this.buffer.storage, 0);
 
-
         return amount;
     }
-
 
     public boolean canUseEnergy(double amount) {
         return this.buffer.storage >= amount;
@@ -334,13 +320,9 @@ public class HeatComponent extends AbstractComponent {
         this.buffer.sourceTier = tier;
     }
 
-
     public void setDirections(Set<Direction> sinkDirections, Set<Direction> sourceDirections) {
-
         if (this.delegate != null) {
-
-
-            assert !this.parent.getLevel().isClientSide;
+            assert!this.parent.getLevel().isClientSide;
 
             NeoForge.EVENT_BUS.post(new HeatTileUnloadEvent(this.delegate, this.world));
         }
@@ -354,14 +336,11 @@ public class HeatComponent extends AbstractComponent {
         }
 
         if (this.delegate != null) {
-
             this.delegate.sinkDirections = sinkDirections;
             this.delegate.sourceDirections = sourceDirections;
-            assert !this.parent.getLevel().isClientSide;
+            assert!this.parent.getLevel().isClientSide;
             NeoForge.EVENT_BUS.post(new HeatTileLoadEvent(this.delegate, this.world));
         }
-
-
     }
 
     public Set<Direction> getSourceDirs() {
@@ -375,6 +354,4 @@ public class HeatComponent extends AbstractComponent {
     public IHeatTile getDelegate() {
         return this.delegate;
     }
-
-
 }

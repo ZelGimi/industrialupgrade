@@ -1,6 +1,7 @@
 package com.denfop.api.pollution.client;
 
 import com.denfop.Constants;
+import com.denfop.config.ModConfig;
 import com.mojang.blaze3d.shaders.FogShape;
 import net.minecraft.client.Minecraft;
 import net.minecraft.util.Mth;
@@ -11,16 +12,18 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import net.neoforged.neoforge.client.event.ViewportEvent;
+import net.neoforged.neoforge.event.tick.LevelTickEvent;
 
 @EventBusSubscriber(modid = Constants.MOD_ID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.GAME)
 public final class PollutionVisualForgeEvents {
-
     private PollutionVisualForgeEvents() {
     }
 
     @SubscribeEvent
-    public static void onClientTick(ClientTickEvent.Post event) {
-
+    public static void onClientTick(LevelTickEvent.Post event) {
+        if (!ModConfig.COMMON.radiationRenderEnabled.get() || !event.getLevel().isClientSide) {
+            return;
+        }
 
         PollutionVisualController.tickClient(Minecraft.getInstance());
     }
@@ -31,7 +34,9 @@ public final class PollutionVisualForgeEvents {
         if (!state.isActive()) {
             return;
         }
-
+        if (!ModConfig.COMMON.radiationRenderEnabled.get()) {
+            return;
+        }
         FogType fogType = event.getCamera().getFluidInCamera();
         if (fogType == FogType.LAVA || fogType == FogType.POWDER_SNOW) {
             return;
@@ -75,7 +80,9 @@ public final class PollutionVisualForgeEvents {
         if (!state.isActive()) {
             return;
         }
-
+        if (!ModConfig.COMMON.radiationRenderEnabled.get()) {
+            return;
+        }
         FogType fogType = event.getType();
         if (fogType == FogType.LAVA || fogType == FogType.POWDER_SNOW) {
             return;
@@ -164,7 +171,9 @@ public final class PollutionVisualForgeEvents {
         if (!state.isActive()) {
             return;
         }
-
+        if (!ModConfig.COMMON.radiationRenderEnabled.get()) {
+            return;
+        }
         if (event.getStage() == RenderLevelStageEvent.Stage.AFTER_SKY) {
             PollutionSkyRenderer.render(event, state);
             return;

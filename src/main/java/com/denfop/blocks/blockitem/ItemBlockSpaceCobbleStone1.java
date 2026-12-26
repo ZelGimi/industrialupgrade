@@ -9,6 +9,4 @@ public class ItemBlockSpaceCobbleStone1 extends ItemBlockCore<BlockSpaceCobbleSt
     public ItemBlockSpaceCobbleStone1(BlockCore p_40565_, BlockSpaceCobbleStone1.Type element) {
         super(p_40565_, element, new Properties(), IUCore.RecourseTab);
     }
-
-
 }

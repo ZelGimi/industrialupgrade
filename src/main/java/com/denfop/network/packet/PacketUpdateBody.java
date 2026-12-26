@@ -15,19 +15,17 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import java.io.IOException;
 
 public class PacketUpdateBody implements IPacket {
-
     private CustomPacketBuffer buffer;
 
     public PacketUpdateBody() {
-
     }
 
     public PacketUpdateBody(BlockEntityResearchTableSpace tile, IBody body) {
         CustomPacketBuffer customPacketBuffer = new CustomPacketBuffer(tile.getLevel().registryAccess());
         customPacketBuffer.writeByte(getId());
         try {
-            EncoderHandler.encode(customPacketBuffer, ((BlockEntityBase) tile).getWorld());
-            EncoderHandler.encode(customPacketBuffer, ((BlockEntityBase) tile).getPos());
+            EncoderHandler.encode(customPacketBuffer,((BlockEntityBase) tile).getWorld());
+            EncoderHandler.encode(customPacketBuffer,((BlockEntityBase) tile).getPos());
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -67,10 +65,9 @@ public class PacketUpdateBody implements IPacket {
                 if (hasBody) {
                     tileEntityResearchTableSpace.body = SpaceNet.instance.getBodyFromName(customPacketBuffer.readString());
                     if (tileEntityResearchTableSpace.fakeBody != null && !tileEntityResearchTableSpace.fakeBody.matched(
-                            tileEntityResearchTableSpace.body)) {
+                            tileEntityResearchTableSpace.body.getName())) {
                         tileEntityResearchTableSpace.fakeBody = null;
                     }
-
                 } else {
                     tileEntityResearchTableSpace.fakeBody = null;
                     tileEntityResearchTableSpace.body = null;
@@ -85,5 +82,4 @@ public class PacketUpdateBody implements IPacket {
     public EnumTypePacket getPacketType() {
         return EnumTypePacket.CLIENT;
     }
-
 }

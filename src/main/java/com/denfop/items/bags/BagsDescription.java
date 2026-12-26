@@ -11,7 +11,6 @@ import net.minecraft.world.item.ItemStack;
 import java.util.Objects;
 
 public class BagsDescription {
-
     public static final Codec<BagsDescription> CODEC = RecordCodecBuilder.create(instance ->
             instance.group(
                     ItemStack.CODEC.fieldOf("stack").forGetter(BagsDescription::getStack),
@@ -23,12 +22,12 @@ public class BagsDescription {
             (buf, value) -> {
                 ItemStack.STREAM_CODEC.encode(buf, value.getStack());
                 buf.writeInt(value.getCount());
-            },
+    },
             buf -> {
                 ItemStack stack = ItemStack.STREAM_CODEC.decode(buf);
                 int count = buf.readInt();
                 return new BagsDescription(stack, count);
-            }
+    }
     );
 
     private final ItemStack stack;

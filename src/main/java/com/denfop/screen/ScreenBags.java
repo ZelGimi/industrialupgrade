@@ -22,8 +22,8 @@ import net.neoforged.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
 public class ScreenBags<T extends ContainerMenuBags> extends ScreenMain<ContainerMenuBags> {
-
-    private static final ResourceLocation background = ResourceLocation.tryBuild(Constants.TEXTURES, "textures/gui/GUIBags.png".toLowerCase());
+    private static final ResourceLocation background = ResourceLocation.tryBuild(Constants.TEXTURES, "textures/gui/GUIBags.png"
+            .toLowerCase());
     private final String name;
     int index = 0;
     private Boolean white;
@@ -44,12 +44,12 @@ public class ScreenBags<T extends ContainerMenuBags> extends ScreenMain<Containe
                         @Override
                         public String getText() {
                             return "";
-                        }
+                }
 
                         @Override
                         public boolean active() {
                             return false;
-                        }
+                }
 
                         @Override
                         public void ClickEvent() {
@@ -59,10 +59,8 @@ public class ScreenBags<T extends ContainerMenuBags> extends ScreenMain<Containe
                             white = !white;
                             new PacketItemStackEvent(0, container.base.player);
                             container.base.containerStack.set(DataComponentsInit.BLACK_LIST, white);
-
-                        }
-
-                    })
+                }
+            })
             ));
         } else {
             if (item == IUItem.adv_bags.getItem()) {
@@ -77,12 +75,12 @@ public class ScreenBags<T extends ContainerMenuBags> extends ScreenMain<Containe
                         @Override
                         public String getText() {
                             return "";
-                        }
+                }
 
                         @Override
                         public boolean active() {
                             return false;
-                        }
+                }
 
                         @Override
                         public void ClickEvent() {
@@ -92,10 +90,8 @@ public class ScreenBags<T extends ContainerMenuBags> extends ScreenMain<Containe
                             white = !white;
                             new PacketItemStackEvent(0, container.base.player);
                             container.base.containerStack.set(DataComponentsInit.BLACK_LIST, white);
-
-                        }
-
-                    })
+                }
+            })
             ));
         }
     }
@@ -107,31 +103,34 @@ public class ScreenBags<T extends ContainerMenuBags> extends ScreenMain<Containe
         int yMin = (this.height - this.imageHeight) / 2;
         int x = mouseX - xMin;
         int y = mouseY - yMin;
-
-
     }
 
     protected void drawForegroundLayer(GuiGraphics poseStack, int par1, int par2) {
         super.drawForegroundLayer(poseStack, par1, par2);
         Item item = container.base.containerStack.getItem();
         if (item == IUItem.bags.getItem()) {
-            poseStack.drawString(Minecraft.getInstance().font, this.name, (this.imageWidth - this.getStringWidth(this.name)) / 2 - 10, 16, 0, false);
+            poseStack.drawString(Minecraft.getInstance().font, this.name,(this.imageWidth - this.getStringWidth(this.name)) / 2
+                    - 10, 16, 0, false);
         } else {
-            poseStack.drawString(Minecraft.getInstance().font, this.name, (this.imageWidth - this.getStringWidth(this.name)) / 2 - 10, 7, 0, false);
-
+            poseStack.drawString(Minecraft.getInstance().font, this.name,(this.imageWidth - this.getStringWidth(this.name)) / 2
+                    - 10, 7, 0, false);
         }
 
         if (white) {
             if (item == IUItem.bags.getItem()) {
-                new TooltipWidget(this, 143, 4, 24, 7).withTooltip(Localization.translate("iu.whitelist")).drawForeground(poseStack, par1, par2);
+                new TooltipWidget(this, 143, 4, 24, 7).withTooltip(Localization.translate("iu.whitelist")).drawForeground(poseStack,
+                        par1, par2);
             } else {
-                new TooltipWidget(this, 176, 4, 24, 7).withTooltip(Localization.translate("iu.whitelist")).drawForeground(poseStack, par1, par2);
+                new TooltipWidget(this, 176, 4, 24, 7).withTooltip(Localization.translate("iu.whitelist")).drawForeground(poseStack,
+                        par1, par2);
             }
         } else {
             if (item == IUItem.bags.getItem()) {
-                new TooltipWidget(this, 143, 4, 24, 7).withTooltip(Localization.translate("iu.blacklist")).drawForeground(poseStack, par1, par2);
+                new TooltipWidget(this, 143, 4, 24, 7).withTooltip(Localization.translate("iu.blacklist")).drawForeground(poseStack,
+                        par1, par2);
             } else {
-                new TooltipWidget(this, 176, 4, 24, 7).withTooltip(Localization.translate("iu.blacklist")).drawForeground(poseStack, par1, par2);
+                new TooltipWidget(this, 176, 4, 24, 7).withTooltip(Localization.translate("iu.blacklist")).drawForeground(poseStack,
+                        par1, par2);
             }
         }
     }
@@ -140,25 +139,21 @@ public class ScreenBags<T extends ContainerMenuBags> extends ScreenMain<Containe
         this.bindTexture();
         this.drawTexturedModalRect(poseStack, this.guiLeft, this.guiTop, 0, 0, imageWidth, this.imageHeight);
 
-
         Item item = container.base.containerStack.getItem();
         if (white) {
             if (item == IUItem.bags.getItem()) {
                 this.drawTexturedModalRect(poseStack, this.guiLeft + 155, this.guiTop + 4, 217, 0, 12, 7);
             } else {
                 this.drawTexturedModalRect(poseStack, this.guiLeft + 188, this.guiTop + 4, 217, 0, 12, 7);
-
             }
         } else {
             if (item == IUItem.bags.getItem()) {
                 this.drawTexturedModalRect(poseStack, this.guiLeft + 143, this.guiTop + 4, 205, 0, 12, 7);
             } else {
                 this.drawTexturedModalRect(poseStack, this.guiLeft + 176, this.guiTop + 4, 205, 0, 12, 7);
-
             }
         }
     }
-
 
     protected ResourceLocation getTexture() {
         Item item = container.base.itemStack1.getItem();
@@ -173,5 +168,4 @@ public class ScreenBags<T extends ContainerMenuBags> extends ScreenMain<Containe
         }
         return background;
     }
-
 }

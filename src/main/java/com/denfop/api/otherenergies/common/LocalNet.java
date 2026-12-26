@@ -1,6 +1,6 @@
 package com.denfop.api.otherenergies.common;
 
-
+import com.denfop.componets.system.EnergyNetDelegate;
 import com.denfop.api.energy.SystemTick;
 import com.denfop.api.energy.networking.ConductorInfo;
 import com.denfop.api.energy.networking.NodeStats;
@@ -12,7 +12,6 @@ import net.minecraft.util.Tuple;
 import java.util.*;
 
 public class LocalNet implements ILocalNet {
-
     final SystemTickList<SystemTick<ISource, Path>> senderPath = new SystemTickList<>();
     private final Map<BlockPos, ITile> chunkCoordinatesTileMap;
     private final EnergyType energyType;
@@ -29,7 +28,6 @@ public class LocalNet implements ILocalNet {
         this.senderPath.add(new SystemTick<>(par1, par2));
     }
 
-
     public boolean containsKey(final SystemTick<ISource, Path> par1) {
         return this.senderPath.contains(par1);
     }
@@ -39,7 +37,6 @@ public class LocalNet implements ILocalNet {
     }
 
     public void remove1(final ISource par1) {
-
         for (SystemTick<ISource, Path> ticks : this.senderPath) {
             if (ticks.getSource() == par1) {
                 if (ticks.getList() != null) {
@@ -51,7 +48,6 @@ public class LocalNet implements ILocalNet {
                 break;
             }
         }
-
     }
 
     public void remove(final ISource par1) {
@@ -63,7 +59,6 @@ public class LocalNet implements ILocalNet {
                 }
             }
     }
-
 
     public void removeAll(final List<SystemTick<ISource, Path>> par1) {
         if (par1 == null) {
@@ -79,7 +74,6 @@ public class LocalNet implements ILocalNet {
             IEnergySource.setList(null);
         }
     }
-
 
     public List<Path> getPaths(final IAcceptor par1) {
         final List<Path> paths = new ArrayList<>();
@@ -132,11 +126,9 @@ public class LocalNet implements ILocalNet {
         }
     }
 
-
     public void clear() {
         this.senderPath.clear();
     }
-
 
     public SystemTick<ISource, Path> get(ISource tileEntity) {
         for (SystemTick<ISource, Path> entry : this.senderPath) {
@@ -164,7 +156,6 @@ public class LocalNet implements ILocalNet {
             energySource.setPastEnergy(energySource.getPerEnergy());
         } else if (energySource instanceof IDual && (energySource.isSource())) {
             ((IDual) energySource).setPastEnergy1(((IDual) energySource).getPerEnergy1());
-
         }
         if (amount > 0) {
             for (final Path energyPath : energyPaths) {
@@ -172,6 +163,9 @@ public class LocalNet implements ILocalNet {
                     break;
                 }
                 final ISink energySink = energyPath.target;
+                if (energySource instanceof EnergyNetDelegate first && energySink instanceof EnergyNetDelegate second
+                        && first.buffer == second.buffer)
+                    continue;
                 double demandedEnergy = energySink.getDemanded();
                 if (demandedEnergy <= 0.0) {
                     continue;
@@ -226,13 +220,10 @@ public class LocalNet implements ILocalNet {
                 }
                 double offer = entry.canProvideEnergy();
                 if (offer > 0) {
-
                     final double removed = offer - this.emitEnergyFrom(entry, offer, tick);
                     if (this.energyType.isDraw()) {
                         entry.extractEnergy(removed);
                     }
-
-
                 } else {
                     if (entry.isSource()) {
                         if (entry instanceof IDual) {
@@ -241,11 +232,9 @@ public class LocalNet implements ILocalNet {
                             entry.setPastEnergy(entry.getPerEnergy());
                         }
                     }
-
                 }
             }
         }
-
 
         this.tick++;
     }
@@ -261,17 +250,14 @@ public class LocalNet implements ILocalNet {
             ISource advEnergySource = (ISource) tileEntity;
             if (!(advEnergySource instanceof IDual) && advEnergySource.isSource()) {
                 ret = Math.max(0, advEnergySource.getPerEnergy() - advEnergySource.getPastEnergy());
-
             } else if ((advEnergySource instanceof IDual) && advEnergySource.isSource()) {
                 IDual dual = (IDual) advEnergySource;
 
                 ret = Math.max(0, dual.getPerEnergy1() - dual.getPastEnergy1());
-
             }
         }
         return col == 0 ? ret : ret / col;
     }
-
 
     public double getTotalAccepted(final ITile tileEntity) {
         double ret = 0.0;
@@ -288,12 +274,10 @@ public class LocalNet implements ILocalNet {
                 ) {
                     ret = Math.max(0, advEnergySink.getPerEnergy() - advEnergySink.getPastEnergy());
                 }
-
             }
         }
         return ret;
     }
-
 
     public NodeStats getNodeStats(final ITile tile) {
         final double emitted = this.getTotalEmitted(tile);
@@ -316,11 +300,8 @@ public class LocalNet implements ILocalNet {
         this.addTileEntity(tile1.getPos(), tile1);
     }
 
-
     public void removeTile(ITile tile1) {
-
         this.removeTileEntity(tile1);
-
     }
 
     private void updateRemove(BlockPos pos, ITile tile) {
@@ -331,12 +312,11 @@ public class LocalNet implements ILocalNet {
             if (tile1 != null) {
                 tile1.RemoveTile(energyType, tile, dir.getOpposite());
             }
-
         }
     }
 
     public void removeTileEntity(ITile tile) {
-        if (!this.chunkCoordinatesTileMap.containsKey(tile.getPos())) {
+        if (this.chunkCoordinatesTileMap.get(tile.getPos()) != tile) {
             return;
         }
         final BlockPos coord = tile.getPos();
@@ -346,12 +326,12 @@ public class LocalNet implements ILocalNet {
         }
         if (tile instanceof ISource) {
             this.remove((ISource) tile);
-
         }
         this.updateRemove(coord, tile);
     }
 
-    public Tuple<List<Path>, LinkedList<IConductor>> discover(final ISource emitter, final SystemTick<ISource, Path> tick) {
+    public Tuple<List<Path>, LinkedList<IConductor>> discover(final ISource emitter, final SystemTick<ISource,
+            Path> tick) {
         final LinkedList<ITile> tileEntitiesToCheck = new LinkedList<>();
         List<Path> energyPaths = new LinkedList<>();
         long id = WorldBaseGen.random.nextLong();
@@ -370,14 +350,12 @@ public class LocalNet implements ILocalNet {
                     validReceiver.tileEntity.setId(id);
                     if (validReceiver.tileEntity instanceof ISink) {
                         energyPaths.add(new Path((ISink) validReceiver.tileEntity, validReceiver.direction));
-
                     }
 
                     if (validReceiver.tileEntity instanceof IConductor) {
                         IConductor conductor = (IConductor) validReceiver.tileEntity;
                         conductor.setCable(energyType, new InfoCable(conductor, validReceiver.direction, cable));
                         tileEntitiesToCheck.push(validReceiver.tileEntity);
-
                     }
                 }
             }
@@ -409,13 +387,11 @@ public class LocalNet implements ILocalNet {
                 }
             }
             energyPath.conductorList = new ArrayList<>(pathConductorsList);
-
         }
         return new Tuple<>(energyPaths, set);
     }
 
     public List<InfoTile<ITile>> getValidReceivers(final ITile emitter) {
-
         final BlockPos tile1;
         tile1 = emitter.getPos();
         if (tile1 != null) {
@@ -470,9 +446,7 @@ public class LocalNet implements ILocalNet {
                 }
                 return validReceivers;
             }
-
         }
-
 
         return Collections.emptyList();
     }
@@ -488,7 +462,6 @@ public class LocalNet implements ILocalNet {
         }
         if (tile instanceof ISource) {
             senderPath.add(new SystemTick<>((ISource) tile, null));
-
         }
     }
 
@@ -498,6 +471,9 @@ public class LocalNet implements ILocalNet {
                     .offset(dir.getNormal());
             final ITile tile1 = this.chunkCoordinatesTileMap.get(pos1);
             if (tile1 != null) {
+                if (tile instanceof EnergyNetDelegate first && tile1 instanceof EnergyNetDelegate second && first.buffer == second
+                        .buffer)
+                    continue;
                 final Direction inverseDirection2 = dir.getOpposite();
                 if (tile instanceof IDual) {
                     tile1.AddTile(energyType, tile, inverseDirection2);
@@ -530,7 +506,6 @@ public class LocalNet implements ILocalNet {
                     }
                 }
             }
-
         }
     }
 
@@ -538,7 +513,6 @@ public class LocalNet implements ILocalNet {
         final LinkedList<ITile> tileEntitiesToCheck = new LinkedList<>();
         tileEntitiesToCheck.add(tile);
         long id = WorldBaseGen.random.nextLong();
-        this.sourceToUpdateList = new LinkedList<>();
         while (!tileEntitiesToCheck.isEmpty()) {
             final ITile currentTileEntity = tileEntitiesToCheck.pop();
             final List<InfoTile<ITile>> validReceivers = currentTileEntity.getValidReceivers(energyType);
@@ -552,17 +526,10 @@ public class LocalNet implements ILocalNet {
 
                     if (validReceiver.tileEntity instanceof IConductor) {
                         tileEntitiesToCheck.push(validReceiver.tileEntity);
-
                     }
                 }
             }
         }
-        this.sourceToUpdateList = new ArrayList<>(sourceToUpdateList);
+        this.sourceToUpdateList = new ArrayList<>(new LinkedHashSet<>(sourceToUpdateList));
     }
-
-
 }
-
-
-
-

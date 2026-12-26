@@ -14,13 +14,11 @@ import java.util.Iterator;
 import java.util.List;
 
 public class ScreenSteamBioGenerator<T extends ContainerMenuBioGenerator> extends ScreenMain<ContainerMenuBioGenerator> {
-
     public final ContainerMenuBioGenerator container;
 
     public ScreenSteamBioGenerator(ContainerMenuBioGenerator container1) {
         super(container1, EnumTypeStyle.STEAM);
         this.container = container1;
-
 
         this.addWidget(new SteamInterfaceWidget(this, 0, 0, this.imageWidth, this.imageHeight));
         this.addWidget(TankWidget.createNormal(this, 100, 21, container.base.fluidTank1));
@@ -37,13 +35,13 @@ public class ScreenSteamBioGenerator<T extends ContainerMenuBioGenerator> extend
                     @Override
                     public double getBar() {
                         return container.base.getProgress();
-                    }
-                })
+            }
+        })
         ));
     }
 
     private void handleUpgradeTooltip(int mouseX, int mouseY) {
-        if (mouseX >= 3 && mouseX <= 13 && mouseY >= 3 && mouseY <= 13) {
+        if (mouseX >= 3 && mouseX < 13 && mouseY >= 3 && mouseY < 13) {
             List<String> text = new ArrayList<>();
             text.add(Localization.translate("steam_machine.info"));
             List<String> compatibleUpgrades = new ArrayList<>();
@@ -64,7 +62,6 @@ public class ScreenSteamBioGenerator<T extends ContainerMenuBioGenerator> extend
     protected void drawForegroundLayer(GuiGraphics poseStack, int par1, int par2) {
         super.drawForegroundLayer(poseStack, par1, par2);
         handleUpgradeTooltip(par1, par2);
-
     }
 
     protected void drawBackgroundAndTitle(GuiGraphics poseStack, float partialTicks, int mouseX, int mouseY) {
@@ -76,7 +73,7 @@ public class ScreenSteamBioGenerator<T extends ContainerMenuBioGenerator> extend
         super.drawGuiContainerBackgroundLayer(poseStack, f, x, y);
         bindTexture(getTexture());
 
-        int progress = (int) (32 * this.container.base.getProgress());
+        int progress = (int)(32 * this.container.base.getProgress());
         int xoffset = guiLeft;
         int yoffset = guiTop;
 
@@ -89,9 +86,7 @@ public class ScreenSteamBioGenerator<T extends ContainerMenuBioGenerator> extend
         this.drawTexturedRect(poseStack, 3.0D, 3.0D, 10.0D, 10.0D, 0.0D, 0.0D);
     }
 
-
     public ResourceLocation getTexture() {
         return ResourceLocation.tryBuild(Constants.TEXTURES, "textures/gui/guisteam_machine.png");
     }
-
 }

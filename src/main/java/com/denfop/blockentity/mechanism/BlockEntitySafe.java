@@ -26,7 +26,6 @@ import java.util.Collections;
 import java.util.List;
 
 public class BlockEntitySafe extends BlockEntityInventory {
-
     public final Inventory slot;
     public int timer = 10;
 
@@ -37,12 +36,11 @@ public class BlockEntitySafe extends BlockEntityInventory {
     }
 
     @Override
-    public <T> T getCapability(@NotNull BlockCapability<T, Direction> cap, @Nullable Direction side) {
+    public<T> T getCapability(@NotNull BlockCapability<T, Direction> cap, @Nullable Direction side) {
         if (cap == Capabilities.ItemHandler.BLOCK)
             return null;
         return super.getCapability(cap, side);
     }
-
 
     public List<Inventory> getInputSlots() {
         return Collections.emptyList();
@@ -57,7 +55,6 @@ public class BlockEntitySafe extends BlockEntityInventory {
                 this.setActive(false);
             }
         }
-
     }
 
     @Override
@@ -67,10 +64,9 @@ public class BlockEntitySafe extends BlockEntityInventory {
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
-
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenSafe((ContainerMenuSafe) menu);
-
     }
 
     @Override
@@ -82,5 +78,4 @@ public class BlockEntitySafe extends BlockEntityInventory {
     public MultiBlockEntity getTeBlock() {
         return BlockBaseMachine3Entity.safe;
     }
-
 }

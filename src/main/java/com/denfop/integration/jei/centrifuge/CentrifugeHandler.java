@@ -1,6 +1,5 @@
 package com.denfop.integration.jei.centrifuge;
 
-
 import com.denfop.integration.jei.IJeiVariantRecipe;
 import com.denfop.integration.jei.JeiIngredientHelper;
 import com.denfop.api.Recipes;
@@ -11,9 +10,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class CentrifugeHandler implements IJeiVariantRecipe {
-
     private static final List<CentrifugeHandler> recipes = new ArrayList<>();
-    
+
     private List<List<ItemStack>> inputVariants = new ArrayList<>();
 private final ItemStack input;
     private final List<ItemStack> output;
@@ -57,14 +55,10 @@ private final ItemStack input;
 
     public static void initRecipes() {
         for (BaseMachineRecipe container : Recipes.recipes.getRecipeList("centrifuge")) {
-
-
             JeiIngredientHelper.attachInputVariants(addRecipe(
                     container.input.getInputs().get(0).getInputs().get(0),
                     container.getOutput().items, container.getOutput().metadata.getShort("minHeat"), container
             ), container);
-
-
         }
     }
 
@@ -72,11 +66,11 @@ private final ItemStack input;
         return container;
     }
 
-    public ItemStack getInput() { // Получатель входного предмета рецепта.
+    public ItemStack getInput() {
         return input;
     }
 
-    public List<ItemStack> getOutput() { // Получатель выходного предмета рецепта.
+    public List<ItemStack> getOutput() {
         return output;
     }
 
@@ -87,8 +81,6 @@ private final ItemStack input;
     public short getTemperature() {
         return this.temperature;
     }
-
-
 
     @Override
     public void setInputVariants(final List<List<ItemStack>> inputVariants) {

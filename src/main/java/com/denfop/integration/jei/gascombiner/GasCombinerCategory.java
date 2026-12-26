@@ -26,35 +26,32 @@ import javax.annotation.Nonnull;
 import java.util.List;
 
 public class GasCombinerCategory extends ScreenMain implements IRecipeCategory<GasCombinerHandler> {
-
     private final IDrawableStatic bg;
     private final JeiInform jeiInform;
-
 
     public GasCombinerCategory(
             final IGuiHelper guiHelper, JeiInform jeiInform
     ) {
-        super(((BlockEntityOilRefiner) BlockRefinerEntity.refiner.getDummyTe()).getGuiContainer(Minecraft.getInstance().player));
+        super(((BlockEntityOilRefiner) BlockRefinerEntity.refiner.getDummyTe()).getGuiContainer(Minecraft.getInstance()
+                .player));
         this.jeiInform = jeiInform;
         this.title = net.minecraft.network.chat.Component.literal(getTitles());
-        bg = guiHelper.createDrawable(ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guimachine" +
+        bg = guiHelper.createDrawable(ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guimachine"
+                +
                         ".png"), 3, 3, 140,
                 77
         );
         this.componentList.clear();
-        this.addWidget(TankWidget.createNormal(this, 12, 20, ((BlockEntityOilRefiner) container.base).fluidTank1));
-        this.addWidget(TankWidget.createNormal(this, 60, 20, ((BlockEntityOilRefiner) container.base).fluidTank2));
-        this.addWidget(TankWidget.createNormal(this, 108, 20, ((BlockEntityOilRefiner) container.base).fluidTank2));
-
+        this.addWidget(TankWidget.createNormal(this, 12, 20,((BlockEntityOilRefiner) container.base).fluidTank1));
+        this.addWidget(TankWidget.createNormal(this, 60, 20,((BlockEntityOilRefiner) container.base).fluidTank2));
+        this.addWidget(TankWidget.createNormal(this, 108, 20,((BlockEntityOilRefiner) container.base).fluidTank2));
     }
-
 
     @Nonnull
     @Override
     public String getTitles() {
         return Localization.translate((JEICompat.getBlockStack(BlockBaseMachine3Entity.gas_combiner)).getDescriptionId());
     }
-
 
     @Nonnull
     @Override
@@ -63,7 +60,8 @@ public class GasCombinerCategory extends ScreenMain implements IRecipeCategory<G
     }
 
     @Override
-    public void draw(GasCombinerHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX, double mouseY) {
+    public void draw(GasCombinerHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX,
+            double mouseY) {
         new ScreenWidget(this, 88, 40, EnumTypeComponent.FLUID_PART1,
                 new WidgetDefault<>(new EmptyWidget())
         ).drawBackground(stack, this.guiLeft, this.guiTop);
@@ -82,16 +80,15 @@ public class GasCombinerCategory extends ScreenMain implements IRecipeCategory<G
 
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, GasCombinerHandler recipe, IFocusGroup focuses) {
-        builder.addSlot(RecipeIngredientRole.INPUT, 16, 24).setFluidRenderer(10000, true, 12, 47).addFluidStack(recipe.getInput().getFluid(), recipe.getInput().getAmount());
-        builder.addSlot(RecipeIngredientRole.INPUT, 16 + 48, 24).setFluidRenderer(10000, true, 12, 47).addFluidStack(recipe.getOutput().getFluid(), recipe.getOutput().getAmount());
-        builder.addSlot(RecipeIngredientRole.OUTPUT, 16 + 96, 24).setFluidRenderer(10000, true, 12, 47).addFluidStack(recipe.getOutput1().getFluid(), recipe.getOutput1().getAmount());
-
+        builder.addSlot(RecipeIngredientRole.INPUT, 16, 24).setFluidRenderer(10000, true, 12, 47).addFluidStack(recipe.getInput()
+                .getFluid(), recipe.getInput().getAmount());
+        builder.addSlot(RecipeIngredientRole.INPUT, 16 + 48, 24).setFluidRenderer(10000, true, 12, 47).addFluidStack(recipe
+                .getOutput().getFluid(), recipe.getOutput().getAmount());
+        builder.addSlot(RecipeIngredientRole.OUTPUT, 16 + 96, 24).setFluidRenderer(10000, true, 12, 47).addFluidStack(recipe
+                .getOutput1().getFluid(), recipe.getOutput1().getAmount());
     }
-
 
     protected ResourceLocation getTexture() {
         return ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guioilrefiner.png");
     }
-
-
 }

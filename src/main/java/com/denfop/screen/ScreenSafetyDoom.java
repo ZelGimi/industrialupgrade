@@ -9,7 +9,6 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
 
 public class ScreenSafetyDoom<T extends ContainerMenuSafetyDoom> extends ScreenMain<ContainerMenuSafetyDoom> {
-
     public ScreenSafetyDoom(ContainerMenuSafetyDoom guiContainer) {
         super(guiContainer);
         this.addComponent(new ScreenWidget(this, 58, 63, EnumTypeComponent.RAD_1,
@@ -25,9 +24,9 @@ public class ScreenSafetyDoom<T extends ContainerMenuSafetyDoom> extends ScreenM
         return ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guisafety.png");
     }
 
-
     @Override
-    protected void drawGuiContainerBackgroundLayer(GuiGraphics poseStack, final float partialTicks, final int mouseX, final int mouseY) {
+    protected void drawGuiContainerBackgroundLayer(GuiGraphics poseStack, final float partialTicks, final int mouseX,
+            final int mouseY) {
         super.drawGuiContainerBackgroundLayer(poseStack, partialTicks, mouseX, mouseY);
         this.bindTexture();
         if (this.container.base.full) {
@@ -38,9 +37,9 @@ public class ScreenSafetyDoom<T extends ContainerMenuSafetyDoom> extends ScreenM
     }
 
     @Override
-    protected void drawBackgroundAndTitle(GuiGraphics poseStack, final float partialTicks, final int mouseX, final int mouseY) {
+    protected void drawBackgroundAndTitle(GuiGraphics poseStack, final float partialTicks, final int mouseX,
+            final int mouseY) {
         this.bindTexture();
         this.drawTexturedModalRect(poseStack, this.guiLeft, this.guiTop, 0, 0, this.imageWidth, this.imageHeight);
     }
-
 }

@@ -1,6 +1,5 @@
 package com.denfop.sound;
 
-
 import com.denfop.IUCore;
 import com.denfop.mixin.access.DeferredRegisterAccessor;
 import net.minecraft.resources.ResourceLocation;
@@ -11,7 +10,6 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import java.util.function.Supplier;
 
 public class Sounds {
-
     public static void registerSounds(DeferredRegister<SoundEvent> registry) {
         for (EnumSound enumSound : EnumSound.values()) {
             enumSound.setSoundEvent(registerSound(enumSound.getSoundName().toLowerCase(), registry));
@@ -28,5 +26,4 @@ public class Sounds {
         }
         return ret;
     }
-
 }

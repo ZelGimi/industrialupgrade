@@ -18,7 +18,6 @@ public record SpaceFluidFeatureConfig(
         boolean requireHotContext,
         boolean requireColdContext
 ) implements FeatureConfiguration {
-
     public static final Codec<SpaceFluidFeatureConfig> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             Codec.STRING.fieldOf("body_id").forGetter(SpaceFluidFeatureConfig::bodyId),
             Codec.STRING.fieldOf("fluid_id").forGetter(SpaceFluidFeatureConfig::fluidId),

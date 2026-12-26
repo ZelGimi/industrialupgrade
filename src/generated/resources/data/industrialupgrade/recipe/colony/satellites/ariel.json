@@ -1,0 +1,24 @@
+{
+  "type": "industrialupgrade:colony_resource_add",
+  "body": "ariel",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:blockspace/ariel_draconium",
+      "level": 22
+    },
+    {
+      "type": "fluid",
+      "amount": 1,
+      "id": "industrialupgrade:iufluidbromine",
+      "level": 16
+    },
+    {
+      "type": "fluid",
+      "amount": 1,
+      "id": "industrialupgrade:iufluidethylene",
+      "level": 26
+    }
+  ]
+}

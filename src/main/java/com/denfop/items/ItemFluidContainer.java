@@ -58,13 +58,13 @@ public class ItemFluidContainer extends Item implements ItemFluidCapabilities {
         return this.nameItem + ".name";
     }
 
-
     public void appendHoverText(ItemStack stack, @Nullable TooltipContext level, List<Component> list, TooltipFlag tooltipFlag) {
         super.appendHoverText(stack, level, list, tooltipFlag);
         IFluidHandlerItem fs = stack.getCapability(Capabilities.FluidHandler.ITEM, null);
         if (fs != null)
             if (fs.getFluidInTank(0).getFluid() != Fluids.EMPTY) {
-                list.add(Component.literal("< " + Localization.translate(fs.getFluidInTank(0).getFluid().getFluidType().getDescriptionId()) + ", " + fs.getFluidInTank(0).getAmount() + " mB >"));
+                list.add(Component.literal("< " + Localization.translate(fs.getFluidInTank(0).getFluid().getFluidType()
+                        .getDescriptionId()) + ", " + fs.getFluidInTank(0).getAmount() + " mB >"));
             } else {
                 list.add(Component.literal(Localization.translate("iu.item.FluidContainer.Empty")));
             }
@@ -80,7 +80,6 @@ public class ItemFluidContainer extends Item implements ItemFluidCapabilities {
             handler.drain(Integer.MAX_VALUE, IFluidHandler.FluidAction.EXECUTE);
             return handler.getContainer();
         }
-
     }
 
     public IFluidHandlerItem initCapabilities(ItemStack stack) {
@@ -126,7 +125,8 @@ public class ItemFluidContainer extends Item implements ItemFluidCapabilities {
             if (handler == null) {
                 return null;
             } else {
-                return handler.fill(new FluidStack(fluid, Integer.MAX_VALUE), IFluidHandler.FluidAction.EXECUTE) > 0 ? handler.getContainer() : null;
+                return handler.fill(new FluidStack(fluid, Integer.MAX_VALUE), IFluidHandler.FluidAction.EXECUTE) > 0
+                        ? handler.getContainer() : null;
             }
         }
     }
@@ -147,5 +147,4 @@ public class ItemFluidContainer extends Item implements ItemFluidCapabilities {
             }
         }
     }
-
 }

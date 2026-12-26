@@ -1,6 +1,5 @@
 package com.denfop.mixin;
 
-
 import com.denfop.api.pollution.client.PollutionWeatherReplacementHook;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.LightTexture;
@@ -11,7 +10,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(LevelRenderer.class)
 public abstract class MixinLevelRendererWeather {
-
     @Inject(
             method = "renderSnowAndRain",
             at = @At("HEAD"),

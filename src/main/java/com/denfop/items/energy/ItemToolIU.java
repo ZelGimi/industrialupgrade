@@ -16,7 +16,8 @@ public class ItemToolIU extends DiggerItem implements IItemTab, IItemTag {
     String nameItem;
 
     public ItemToolIU(TagKey<Block> p_204111_) {
-        super(Tiers.IRON, p_204111_, new Properties().stacksTo(1).setNoRepair().attributes(DiggerItem.createAttributes(Tiers.IRON, Tiers.IRON.getAttackDamageBonus(), -3)));
+        super(Tiers.IRON, p_204111_, new Properties().stacksTo(1).setNoRepair().attributes(DiggerItem.createAttributes(Tiers
+                .IRON, Tiers.IRON.getAttackDamageBonus(), -3)));
         ItemTagProvider.list.add(this);
         ;
     }
@@ -26,13 +27,13 @@ public class ItemToolIU extends DiggerItem implements IItemTab, IItemTag {
     }
 
     public ItemToolIU(TagKey<Block> p_204111_, Properties properties, Tier tiers) {
-        super(tiers, p_204111_, properties.attributes(DiggerItem.createAttributes(tiers, tiers.getAttackDamageBonus(), -3)));
+        super(tiers, p_204111_, properties.attributes(DiggerItem.createAttributes(tiers, tiers.getAttackDamageBonus(),
+                -3)));
     }
 
     @Override
     public void inventoryTick(ItemStack p_41404_, Level p_41405_, Entity p_41406_, int p_41407_, boolean p_41408_) {
         super.inventoryTick(p_41404_, p_41405_, p_41406_, p_41407_, p_41408_);
-
     }
 
     @Override

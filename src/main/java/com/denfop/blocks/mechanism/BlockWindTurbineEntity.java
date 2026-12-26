@@ -22,14 +22,13 @@ import java.util.Set;
 ;
 
 public enum BlockWindTurbineEntity implements MultiBlockEntity {
-
     wind_turbine_controller(BlockEntityWindTurbineController.class, 0),
     wind_turbine_socket(BlockEntityWindTurbineSocket.class, 1),
     wind_turbine_stabilizer(BlockEntityWindTurbineStabilizer.class, 2),
     wind_turbine_casing_1(BlockEntityWindTurbineCasing.class, 3),
     wind_turbine_casing_2(BlockEntityWindTurbineCasing1.class, 4),
-    wind_turbine_casing_3(BlockEntityWindTurbineCasing2.class, 5);;
-
+    wind_turbine_casing_3(BlockEntityWindTurbineCasing2.class, 5);
+    ;
 
     private final Class<? extends BlockEntityBase> teClass;
     private final int itemMeta;
@@ -41,7 +40,6 @@ public enum BlockWindTurbineEntity implements MultiBlockEntity {
 
     BlockWindTurbineEntity(final Class<? extends BlockEntityBase> teClass, final int itemMeta) {
         this(teClass, itemMeta, Rarity.UNCOMMON);
-
     }
 
     ;
@@ -50,8 +48,6 @@ public enum BlockWindTurbineEntity implements MultiBlockEntity {
         this.teClass = teClass;
         this.itemMeta = itemMeta;
         this.rarity = rarity;
-
-
     }
 
     ;
@@ -66,14 +62,12 @@ public enum BlockWindTurbineEntity implements MultiBlockEntity {
 
     public void buildDummies() {
         final ModContainer mc = IUCore.instance.modContainer;
-        if (mc == null || !Constants.MOD_ID.equals(mc.getModId())) {
-            throw new IllegalAccessError("Don't mess with this please.");
-        }
+
         if (this.getTeClass() != null) {
             try {
-                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO, defaultState);
+                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO,
+                        defaultState);
             } catch (Exception e) {
-
             }
         }
     }
@@ -108,7 +102,6 @@ public enum BlockWindTurbineEntity implements MultiBlockEntity {
         return this.itemMeta;
     }
 
-
     @Override
     public boolean hasItem() {
         return true;
@@ -121,7 +114,6 @@ public enum BlockWindTurbineEntity implements MultiBlockEntity {
 
     @Override
     public boolean hasActive() {
-        // TODO Auto-generated method stub
         return true;
     }
 
@@ -158,6 +150,4 @@ public enum BlockWindTurbineEntity implements MultiBlockEntity {
     public BlockEntityBase getDummyTe() {
         return this.dummyTe;
     }
-
-
 }

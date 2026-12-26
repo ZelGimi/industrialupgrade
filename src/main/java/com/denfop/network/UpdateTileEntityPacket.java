@@ -11,7 +11,6 @@ import java.util.List;
 import java.util.Map;
 
 public class UpdateTileEntityPacket {
-
     public static void send(WorldData worldData) throws IOException {
         if (worldData == null || worldData.getWorld() == null) {
             return;
@@ -63,7 +62,8 @@ public class UpdateTileEntityPacket {
         }
 
         try {
-            for (Map.Entry<BlockEntityBase, Map<Player, CustomPacketBuffer>> entry : new ArrayList<>(worldData.mapUpdateContainer.entrySet())) {
+            for (Map.Entry<BlockEntityBase, Map<Player, CustomPacketBuffer>> entry : new ArrayList<>(worldData.mapUpdateContainer
+                    .entrySet())) {
                 BlockEntityBase te = entry.getKey();
                 if (!canSend(te)) {
                     continue;
@@ -107,7 +107,6 @@ public class UpdateTileEntityPacket {
             worldData.mapUpdateField.clear();
             worldData.mapUpdateContainer.clear();
         }
-        //  worldData.mapUpdateItemStackContainer.clear();
     }
 
     private static boolean canSend(BlockEntityBase te) {

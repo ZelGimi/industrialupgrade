@@ -1,6 +1,5 @@
 package com.denfop.integration.jei.imprefiner;
 
-
 import com.denfop.api.Recipes;
 import com.denfop.api.recipe.BaseFluidMachineRecipe;
 import net.minecraft.world.item.ItemStack;
@@ -10,7 +9,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class ImpRefinerHandler {
-
     private static final List<ImpRefinerHandler> recipes = new ArrayList<>();
     private final FluidStack output1;
     private final FluidStack input, output;
@@ -51,27 +49,23 @@ public class ImpRefinerHandler {
     }
 
     public static void initRecipes() {
-
         for (BaseFluidMachineRecipe machineRecipe : Recipes.recipes.getRecipeFluid().getRecipeList(
                 "imp_oil_refiner")) {
             FluidStack fluidStack = machineRecipe.getInput().getInputs().get(0);
             FluidStack fluidStack1 = machineRecipe.getOutput_fluid().get(0);
             FluidStack fluidStack2 = machineRecipe.getOutput_fluid().get(1);
             double m = 1000D / fluidStack.getAmount();
-            addRecipe(new FluidStack(fluidStack.getFluid(), (int) (m * fluidStack.getAmount())), new FluidStack(
+            addRecipe(new FluidStack(fluidStack.getFluid(),(int)(m * fluidStack.getAmount())), new FluidStack(
                             fluidStack1.getFluid(),
-                            (int) (m * fluidStack1.getAmount())
+                            (int)(m * fluidStack1.getAmount())
                     ),
                     new FluidStack(
                             fluidStack2.getFluid(),
-                            (int) (m * fluidStack2.getAmount())
+                            (int)(m * fluidStack2.getAmount())
                     )
             );
         }
-
-
     }
-
 
     public FluidStack getInput() {
         return input;
@@ -84,5 +78,4 @@ public class ImpRefinerHandler {
     public FluidStack getOutput1() {
         return output1;
     }
-
 }

@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.blockentity.MultiBlockEntity;
@@ -41,7 +40,6 @@ import java.util.Set;
 import static com.denfop.utils.ModUtils.getVecFromVec3i;
 
 public class BlockEntityCactusFarm extends BlockEntityInventory implements IUpgradableBlock {
-
     private static final int RADIUS = 4;
     public final InventoryOutput slot;
     public final Energy energy;
@@ -62,8 +60,10 @@ public class BlockEntityCactusFarm extends BlockEntityInventory implements IUpgr
         this.upgradeSlot = new InventoryUpgrade(this, 4);
         this.componentUpgrade = this.addComponent(new ComponentUpgradeSlots(this, upgradeSlot));
 
-        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("cactus_farm_soil_pollution_amount", 0.1D)));
-        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("cactus_farm_air_pollution_amount", 0.1D)));
+        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("cactus_farm_soil_pollution_amount",
+                0.1D)));
+        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("cactus_farm_air_pollution_amount",
+                0.1D)));
         visible = this.addComponent(new ComponentVisibleArea(this));
     }
 
@@ -85,8 +85,8 @@ public class BlockEntityCactusFarm extends BlockEntityInventory implements IUpgr
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
-
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenCactusFarm((ContainerMenuCactusFarm) menu);
     }
 
@@ -123,7 +123,7 @@ public class BlockEntityCactusFarm extends BlockEntityInventory implements IUpgr
             Block block = state.getBlock();
 
             if (block instanceof CactusBlock) {
-                List<ItemStack> drops = Block.getDrops(state, (ServerLevel) level, currentPos, null);
+                List<ItemStack> drops = Block.getDrops(state,(ServerLevel) level, currentPos, null);
 
                 for (ItemStack drop : drops) {
                     this.slot.add(drop);
@@ -152,7 +152,6 @@ public class BlockEntityCactusFarm extends BlockEntityInventory implements IUpgr
         }
     }
 
-
     @Override
     public void updateEntityServer() {
         super.updateEntityServer();
@@ -160,5 +159,4 @@ public class BlockEntityCactusFarm extends BlockEntityInventory implements IUpgr
             this.breakCactusInRadius();
         }
     }
-
 }

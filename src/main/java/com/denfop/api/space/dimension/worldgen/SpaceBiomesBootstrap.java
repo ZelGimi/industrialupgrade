@@ -10,7 +10,6 @@ import net.minecraft.world.level.levelgen.carver.ConfiguredWorldCarver;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 
 public final class SpaceBiomesBootstrap {
-
     private SpaceBiomesBootstrap() {
     }
 
@@ -22,10 +21,12 @@ public final class SpaceBiomesBootstrap {
             final SpaceDimensionProfile profile = SpaceBodyProfiles.byBody(body);
             final SpaceGenerationMode mode = profile.generationMode();
             final String bodyName = body.name().toLowerCase();
-            final BiomeGenerationSettings.Builder generation = new BiomeGenerationSettings.Builder(placed, carvers);
+            final BiomeGenerationSettings.Builder generation = new BiomeGenerationSettings.Builder(placed,
+                    carvers);
 
             if (profile.generateAsteroidField()) {
-                generation.addFeature(GenerationStep.Decoration.RAW_GENERATION, placed.getOrThrow(SpaceDimensionKeys.asteroidFieldPlacedKey(body.name())));
+                generation.addFeature(GenerationStep.Decoration.RAW_GENERATION, placed.getOrThrow(SpaceDimensionKeys.asteroidFieldPlacedKey(body
+                        .name())));
 
                 final BiomeSpecialEffects.Builder effects = new BiomeSpecialEffects.Builder()
                         .skyColor(rgb(profile.skyColor()))
@@ -46,37 +47,48 @@ public final class SpaceBiomesBootstrap {
             }
 
             if (profile.generateCraters()) {
-                generation.addFeature(GenerationStep.Decoration.LOCAL_MODIFICATIONS, placed.getOrThrow(SpaceDimensionKeys.craterPlacedKey(body.name())));
+                generation.addFeature(GenerationStep.Decoration.LOCAL_MODIFICATIONS, placed.getOrThrow(SpaceDimensionKeys
+                        .craterPlacedKey(body.name())));
             }
-            generation.addFeature(GenerationStep.Decoration.LOCAL_MODIFICATIONS, placed.getOrThrow(SpaceDimensionKeys.craterAdditionPlacedKey(body.name())));
+            generation.addFeature(GenerationStep.Decoration.LOCAL_MODIFICATIONS, placed.getOrThrow(SpaceDimensionKeys.craterAdditionPlacedKey(body
+                    .name())));
 
             if (profile.generateVolcanoes()) {
-                generation.addFeature(GenerationStep.Decoration.LOCAL_MODIFICATIONS, placed.getOrThrow(SpaceDimensionKeys.volcanoPlacedKey(body.name())));
+                generation.addFeature(GenerationStep.Decoration.LOCAL_MODIFICATIONS, placed.getOrThrow(SpaceDimensionKeys
+                        .volcanoPlacedKey(body.name())));
             }
             if (profile.generateCavities()) {
-                generation.addFeature(GenerationStep.Decoration.RAW_GENERATION, placed.getOrThrow(SpaceDimensionKeys.cavityPlacedKey(body.name())));
+                generation.addFeature(GenerationStep.Decoration.RAW_GENERATION, placed.getOrThrow(SpaceDimensionKeys.cavityPlacedKey(body
+                        .name())));
             }
             if (profile.generateVerticalShafts()) {
-                generation.addFeature(GenerationStep.Decoration.RAW_GENERATION, placed.getOrThrow(SpaceDimensionKeys.shaftPlacedKey(body.name())));
+                generation.addFeature(GenerationStep.Decoration.RAW_GENERATION, placed.getOrThrow(SpaceDimensionKeys.shaftPlacedKey(body
+                        .name())));
             }
             if (profile.generateLavaTubes()) {
-                generation.addFeature(GenerationStep.Decoration.RAW_GENERATION, placed.getOrThrow(SpaceDimensionKeys.lavaTubePlacedKey(body.name())));
+                generation.addFeature(GenerationStep.Decoration.RAW_GENERATION, placed.getOrThrow(SpaceDimensionKeys.lavaTubePlacedKey(body
+                        .name())));
             }
 
             for (int i = 0; i < profile.ores().size(); i++) {
-                generation.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, placed.getOrThrow(SpaceDimensionKeys.orePlacedKey(body.name(), i)));
+                generation.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, placed.getOrThrow(SpaceDimensionKeys.orePlacedKey(body
+                        .name(), i)));
             }
             for (int i = 0; i < profile.ores().size(); i++) {
-                generation.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, placed.getOrThrow(SpaceDimensionKeys.orePlacedKey(body.name(), profile.ores().size() + i)));
+                generation.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, placed.getOrThrow(SpaceDimensionKeys.orePlacedKey(body
+                        .name(), profile.ores().size() + i)));
             }
 
             for (int i = 0; i < profile.fluids().size(); i++) {
-                generation.addFeature(GenerationStep.Decoration.LAKES, placed.getOrThrow(SpaceDimensionKeys.lakePlacedKey(body.name(), i)));
+                generation.addFeature(GenerationStep.Decoration.LAKES, placed.getOrThrow(SpaceDimensionKeys.lakePlacedKey(body
+                        .name(), i)));
                 if (profile.generateGeysers()) {
-                    generation.addFeature(GenerationStep.Decoration.SURFACE_STRUCTURES, placed.getOrThrow(SpaceDimensionKeys.geyserPlacedKey(body.name(), i)));
+                    generation.addFeature(GenerationStep.Decoration.SURFACE_STRUCTURES, placed.getOrThrow(SpaceDimensionKeys
+                            .geyserPlacedKey(body.name(), i)));
                 }
                 if (profile.fluids().get(i).ventType() != SpaceVentType.LAVA) {
-                    generation.addFeature(GenerationStep.Decoration.LAKES, placed.getOrThrow(SpaceDimensionKeys.fluidPlacedKey(body.name(), i)));
+                    generation.addFeature(GenerationStep.Decoration.LAKES, placed.getOrThrow(SpaceDimensionKeys.fluidPlacedKey(body
+                            .name(), i)));
                 }
             }
 
@@ -96,25 +108,38 @@ public final class SpaceBiomesBootstrap {
             final int liquidCount = (volcanic || icy) ? 1 : stableCount(bodyName, 8, 0, 1);
 
             final int tunnelCavesCount = stableCount(bodyName, 18, 1, 3);
-            final int labyrinthCount = atmosphereSoft ? stableCount(bodyName, 19, 1, 2) : stableCount(bodyName, 19, 0, 1);
-            final int shaftCavesCount = (cratered || volcanic) ? stableCount(bodyName, 20, 1, 3) : stableCount(bodyName, 20, 0, 2);
-            final int domeCount = atmosphereSoft ? stableCount(bodyName, 21, 1, 3) : stableCount(bodyName, 21, 1, 2);
-            final int wellCount = (cratered || icy) ? stableCount(bodyName, 22, 1, 2) : stableCount(bodyName, 22, 0, 1);
+            final int labyrinthCount = atmosphereSoft ? stableCount(bodyName, 19, 1, 2) : stableCount(bodyName,
+                    19, 0, 1);
+            final int shaftCavesCount = (cratered || volcanic) ? stableCount(bodyName, 20, 1, 3) : stableCount(bodyName,
+                    20, 0, 2);
+            final int domeCount = atmosphereSoft ? stableCount(bodyName, 21, 1, 3) : stableCount(bodyName,
+                    21, 1, 2);
+            final int wellCount = (cratered || icy) ? stableCount(bodyName, 22, 1, 2) : stableCount(bodyName,
+                    22, 0, 1);
             final int multiTierCount = stableCount(bodyName, 23, 1, 2);
             final int branchedCount = stableCount(bodyName, 24, 1, 3);
-            final int spiralCount = (volcanic || cratered) ? stableCount(bodyName, 25, 1, 2) : stableCount(bodyName, 25, 0, 1);
-            final int archCavesCount = atmosphereSoft ? stableCount(bodyName, 26, 1, 2) : stableCount(bodyName, 26, 0, 1);
+            final int spiralCount = (volcanic || cratered) ? stableCount(bodyName, 25, 1, 2) : stableCount(bodyName,
+                    25, 0, 1);
+            final int archCavesCount = atmosphereSoft ? stableCount(bodyName, 26, 1, 2) : stableCount(bodyName,
+                    26, 0, 1);
             final int chamberCavesCount = stableCount(bodyName, 27, 1, 3);
-            final int canyonCount = (volcanic || dusty) ? stableCount(bodyName, 28, 1, 2) : stableCount(bodyName, 28, 0, 1);
+            final int canyonCount = (volcanic || dusty) ? stableCount(bodyName, 28, 1, 2) : stableCount(bodyName,
+                    28, 0, 1);
             final int pocketCount = stableCount(bodyName, 29, 1, 3);
-            final int creviceCount = (volcanic || cratered) ? stableCount(bodyName, 30, 1, 3) : stableCount(bodyName, 30, 1, 2);
-            final int amphitheaterCount = atmosphereSoft ? stableCount(bodyName, 31, 1, 2) : stableCount(bodyName, 31, 0, 1);
-            final int cathedralCount = (icy || atmosphereSoft) ? stableCount(bodyName, 32, 1, 2) : stableCount(bodyName, 32, 0, 1);
+            final int creviceCount = (volcanic || cratered) ? stableCount(bodyName, 30, 1, 3) : stableCount(bodyName,
+                    30, 1, 2);
+            final int amphitheaterCount = atmosphereSoft ? stableCount(bodyName, 31, 1, 2) : stableCount(bodyName,
+                    31, 0, 1);
+            final int cathedralCount = (icy || atmosphereSoft) ? stableCount(bodyName, 32, 1, 2) : stableCount(bodyName,
+                    32, 0, 1);
             final int galleryCount = stableCount(bodyName, 33, 1, 3);
             final int windingCount = stableCount(bodyName, 34, 1, 3);
-            final int cascadeCount = (volcanic || icy) ? stableCount(bodyName, 35, 1, 2) : stableCount(bodyName, 35, 0, 1);
-            final int collapseCount = (cratered || dusty) ? stableCount(bodyName, 36, 1, 2) : stableCount(bodyName, 36, 0, 1);
-            final int collectorCount = (volcanic || cratered) ? stableCount(bodyName, 37, 1, 2) : stableCount(bodyName, 37, 0, 1);
+            final int cascadeCount = (volcanic || icy) ? stableCount(bodyName, 35, 1, 2) : stableCount(bodyName,
+                    35, 0, 1);
+            final int collapseCount = (cratered || dusty) ? stableCount(bodyName, 36, 1, 2) : stableCount(bodyName,
+                    36, 0, 1);
+            final int collectorCount = (volcanic || cratered) ? stableCount(bodyName, 37, 1, 2) : stableCount(bodyName,
+                    37, 0, 1);
             if (mode == SpaceGenerationMode.ICY_SHELL) {
                 generation.addFeature(
                         GenerationStep.Decoration.TOP_LAYER_MODIFICATION,
@@ -211,12 +236,13 @@ public final class SpaceBiomesBootstrap {
             return;
         }
 
-        generation.addFeature(GenerationStep.Decoration.RAW_GENERATION, placed.getOrThrow(SpaceDimensionKeys.placedKey(bodyName, suffix)));
+        generation.addFeature(GenerationStep.Decoration.RAW_GENERATION, placed.getOrThrow(SpaceDimensionKeys.placedKey(bodyName,
+                suffix)));
     }
 
     private static int stableCount(final String bodyName, final int salt, final int min, final int max) {
         final int hash = Math.abs((bodyName + "#" + salt).hashCode());
-        return min + Math.floorMod(hash, (max - min) + 1);
+        return min + Math.floorMod(hash,(max - min) + 1);
     }
 
     private static boolean isVolcanic(final SpaceGenerationMode mode, final SpaceDimensionProfile profile) {

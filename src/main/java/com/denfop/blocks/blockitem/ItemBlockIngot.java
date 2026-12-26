@@ -19,7 +19,6 @@ public class ItemBlockIngot extends ItemBlockCore<BlocksIngot.Type> implements I
 
     public String getDescriptionId() {
         if (this.nameItem == null) {
-
             this.nameItem = "iu." + this.getElement().getName() + "_block.name";
         }
 
@@ -39,7 +38,6 @@ public class ItemBlockIngot extends ItemBlockCore<BlocksIngot.Type> implements I
             case 13:
                 name = "electrum";
                 break;
-
         }
         return new String[]{"c:storage_blocks/" + name.replace("_", ""), "c:storage_blocks"};
     }

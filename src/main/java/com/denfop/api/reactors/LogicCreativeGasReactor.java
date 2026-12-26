@@ -1,8 +1,6 @@
 package com.denfop.api.reactors;
 
 public class LogicCreativeGasReactor extends LogicCreativeReactor {
-
-
     public double temp_heat = 0;
     int[] fan = new int[]{2, 2, 3, 4};
     int[] power_fan = new int[]{1, 2, 4, 6};
@@ -22,9 +20,8 @@ public class LogicCreativeGasReactor extends LogicCreativeReactor {
     @Override
     public void onTick() {
         final double log = (Math.log(64) / Math.log(4));
-        double temp = this.generation * 1.175;
+        double temp = this.getEffectiveGeneration();
         if (this.rodsList.isEmpty()) {
-
             if (this.temp_heat >= 1) {
                 temp_heat -= rand.nextInt((int) this.temp_heat);
             }
@@ -33,7 +30,7 @@ public class LogicCreativeGasReactor extends LogicCreativeReactor {
             super.onTick();
 
             if (temp_heat < getMaxHeat()) {
-                temp_heat += rand.nextInt(Math.max((int) (getMaxHeat() - temp_heat), 4));
+                temp_heat += rand.nextInt(Math.max((int)(getMaxHeat() - temp_heat), 4));
                 if (temp_heat > getMaxHeat()) {
                     temp_heat = getMaxHeat();
                 }
@@ -43,7 +40,6 @@ public class LogicCreativeGasReactor extends LogicCreativeReactor {
                 int power = power_fan[this.reactor.getLevelReactor() - 1];
                 temp_heat -= rand.nextInt(30 * power);
                 temp_heat = Math.max(1, temp_heat);
-
             }
             if (temp < 0) {
                 temp = 0;
@@ -57,8 +53,5 @@ public class LogicCreativeGasReactor extends LogicCreativeReactor {
         }
 
         this.reactor.setHeat(temp_heat);
-
-
     }
-
 }

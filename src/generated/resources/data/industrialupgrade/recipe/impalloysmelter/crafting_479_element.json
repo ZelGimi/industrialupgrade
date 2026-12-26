@@ -1,0 +1,41 @@
+{
+  "type": "industrialupgrade:impalloysmelter",
+  "inputs": [
+    {
+      "type": "tag",
+      "amount": 4,
+      "id": "c:dusts/coal",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:plastic_plate",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:alloyingot/tantalum_tungsten_hafnium",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:alloyingot/aluminium_silicon",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:crafting_elements/crafting_479_element",
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "temperature": 6000
+  }
+}

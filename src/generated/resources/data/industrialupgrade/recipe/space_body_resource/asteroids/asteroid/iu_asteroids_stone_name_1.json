@@ -1,0 +1,15 @@
+{
+  "type": "industrialupgrade:body_resource",
+  "body": "asteroid",
+  "chance": 40,
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 4,
+      "id": "industrialupgrade:spacestone/asteroids_stone"
+    }
+  ],
+  "maxChance": 100,
+  "percent": 65,
+  "roverType": "satellite"
+}

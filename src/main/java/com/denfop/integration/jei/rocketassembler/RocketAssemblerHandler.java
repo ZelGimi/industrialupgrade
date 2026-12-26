@@ -1,6 +1,5 @@
 package com.denfop.integration.jei.rocketassembler;
 
-
 import com.denfop.api.Recipes;
 import com.denfop.api.recipe.BaseMachineRecipe;
 import net.minecraft.world.item.ItemStack;
@@ -9,7 +8,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class RocketAssemblerHandler {
-
     private static final List<RocketAssemblerHandler> recipes = new ArrayList<>();
     private final List<ItemStack> input;
     ItemStack output;
@@ -40,27 +38,20 @@ public class RocketAssemblerHandler {
         return recipe;
     }
 
-
     public static void initRecipes() {
         for (BaseMachineRecipe container : Recipes.recipes.getRecipeList("rocketassembler")) {
             addRecipe(
                     container.input.getStackInputs(),
                     container.getOutput().items.get(0)
             );
-
-
         }
     }
-
 
     public List<ItemStack> getInput() {
         return input;
     }
 
-
     public ItemStack getOutput() {
         return output.copy();
     }
-
-
 }

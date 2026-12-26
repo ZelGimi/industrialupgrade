@@ -8,7 +8,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntitySimpleCapacitor extends BlockEntityCapacitor {
-
     public BlockEntitySimpleCapacitor(BlockPos pos, BlockState state) {
         super(0, BlocksGraphiteReactors.graphite_capacitor, pos, state);
     }
@@ -22,5 +21,4 @@ public class BlockEntitySimpleCapacitor extends BlockEntityCapacitor {
     public BlockTileEntity getBlock() {
         return IUItem.graphite_reactor.getBlock(getTeBlock());
     }
-
 }

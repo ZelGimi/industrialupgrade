@@ -10,7 +10,6 @@ import net.minecraft.world.level.Level;
 import java.util.List;
 
 public interface UpgradeBaseSystem {
-
     void updateLevel(ItemStack stack);
 
     void addModification();

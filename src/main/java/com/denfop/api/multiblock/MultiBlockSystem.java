@@ -4,7 +4,6 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class MultiBlockSystem {
-
     public static MultiBlockSystem instance;
     public final Map<String, MultiBlockStructure> mapMultiBlocks = new HashMap<>();
 
@@ -30,5 +29,4 @@ public class MultiBlockSystem {
     public Map<String, MultiBlockStructure> getMapMultiBlocks() {
         return mapMultiBlocks;
     }
-
 }

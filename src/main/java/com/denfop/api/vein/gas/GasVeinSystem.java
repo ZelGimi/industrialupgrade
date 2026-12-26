@@ -8,7 +8,6 @@ import net.minecraft.world.level.chunk.ChunkAccess;
 import java.util.*;
 
 public class GasVeinSystem implements GasVeinBaseSystem {
-
     public static GasVeinBaseSystem system;
     public static GasVeinBase EMPTY = new GasVeinBase(TypeGas.NONE, new ChunkPos(999999999, 999999999));
     private final Random rand;
@@ -39,7 +38,6 @@ public class GasVeinSystem implements GasVeinBaseSystem {
 
     @Override
     public void addVein(final ChunkAccess chunk) {
-
         int chance = rand.nextInt(100);
         GasVeinBase vein = new GasVeinBase(TypeGas.NONE, chunk.getPos());
         if (chance < ModConfig.COMMON.gasChance.get()) {
@@ -71,6 +69,4 @@ public class GasVeinSystem implements GasVeinBaseSystem {
         this.chunkPos.clear();
         this.chunkPosVeinMap.clear();
     }
-
-
 }

@@ -25,29 +25,28 @@ import javax.annotation.Nonnull;
 import java.util.List;
 
 public class DepositsCategory extends ScreenMain implements IRecipeCategory<DepositsHandler> {
-
     private final IDrawableStatic bg;
     private final JeiInform jeiInform;
 
     public DepositsCategory(
             final IGuiHelper guiHelper, JeiInform jeiInform
     ) {
-        super(((BlockEntityLaserPolisher) BlockBaseMachine3Entity.laser_polisher.getDummyTe()).getGuiContainer1(Minecraft.getInstance().player));
+        super(((BlockEntityLaserPolisher) BlockBaseMachine3Entity.laser_polisher.getDummyTe()).getGuiContainer1(Minecraft
+                .getInstance().player));
 
-        bg = guiHelper.createDrawable(ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/common3.png"), 3, 3, 200,
+        bg = guiHelper.createDrawable(ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/common3.png"),
+                3, 3, 200,
                 180
         );
         this.jeiInform = jeiInform;
         this.title = net.minecraft.network.chat.Component.literal(getTitles());
     }
 
-
     @Nonnull
     @Override
     public String getTitles() {
         return Localization.translate("deposists.jei");
     }
-
 
     @SuppressWarnings("removal")
     @Nonnull
@@ -57,14 +56,16 @@ public class DepositsCategory extends ScreenMain implements IRecipeCategory<Depo
     }
 
     @Override
-    public void draw(DepositsHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX, double mouseY) {
+    public void draw(DepositsHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX,
+            double mouseY) {
         VeinType vein = recipe.getVeinType();
         int y = 20;
         int x = 25;
-        this.drawSplitString(stack, Localization.translate("deposists.jei1") + (vein.getHeavyOre() != null ?
-                        com.denfop.utils.ModUtils.cleanComponentString(new ItemStack(vein.getHeavyOre().getBlock(), 1).getDisplayName().getString()) :
-                        com.denfop.utils.ModUtils.cleanComponentString(new ItemStack(vein.getOres().get(0).getBlock().getBlock(), 1
-                        ).getDisplayName().getString())), 5, 3,
+        this.drawSplitString(stack, Localization.translate("deposists.jei1") + (vein.getHeavyOre() != null
+                ?
+                        new ItemStack(vein.getHeavyOre().getBlock(), 1).getHoverName().getString() :
+                        new ItemStack(vein.getOres().get(0).getBlock().getBlock(), 1
+                        ).getHoverName().getString()), 5, 3,
                 200 - 5, 4210752
         );
         if (vein.getHeavyOre() != null) {
@@ -95,15 +96,10 @@ public class DepositsCategory extends ScreenMain implements IRecipeCategory<Depo
             int x = 5 + (i / 8) * 40;
             int y = 15 + (i % 8) * 20;
             builder.addSlot(RecipeIngredientRole.OUTPUT, x, y).addItemStack(stackList.get(i));
-
-
         }
     }
-
 
     protected ResourceLocation getTexture() {
         return ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guivein.png");
     }
-
-
 }

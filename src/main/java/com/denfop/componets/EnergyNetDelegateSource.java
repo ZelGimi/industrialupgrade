@@ -14,19 +14,17 @@ import java.util.Map;
 import java.util.Set;
 
 public class EnergyNetDelegateSource extends EnergyNetDelegate implements EnergySource {
-
-
     public double maxOutput = -1;
     int hashCodeSource;
 
     public EnergyNetDelegateSource(Energy block) {
         super(block);
-
     }
-
+    public EnergyNetDelegateSource(Energy block, BlockPos pos) {
+        super(block, pos);
+    }
     public EnergyNetDelegateSource(BlockEntityBase block, Set<Direction> sourceDirection, BufferEnergy bufferEnergy) {
         super(block, sourceDirection, bufferEnergy);
-
     }
 
     @Override
@@ -59,7 +57,8 @@ public class EnergyNetDelegateSource extends EnergyNetDelegate implements Energy
     }
 
     @Override
-    public @NotNull BlockPos getPos() {
+    public @NotNull
+    BlockPos getPos() {
         return this.worldPosition;
     }
 
@@ -76,12 +75,9 @@ public class EnergyNetDelegateSource extends EnergyNetDelegate implements Energy
         return false;
     }
 
-
     public double canExtractEnergy() {
-
         return maxOutput == -1 ? !this.sendingSidabled ? this.getSourceEnergy() : 0.0D : maxOutput;
     }
-
 
     public void extractEnergy(double amount) {
         assert amount <= this.buffer.storage;
@@ -113,5 +109,4 @@ public class EnergyNetDelegateSource extends EnergyNetDelegate implements Energy
     public boolean isSource() {
         return true;
     }
-
 }

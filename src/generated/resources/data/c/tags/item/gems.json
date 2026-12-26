@@ -8,6 +8,8 @@
     "industrialupgrade:radiationresources/americium_gem",
     "industrialupgrade:radiationresources/neptunium_gem",
     "industrialupgrade:radiationresources/curium_gem",
-    "industrialupgrade:reactors/toriy"
+    "industrialupgrade:reactors/toriy",
+    "minecraft:quartz",
+    "minecraft:lapis_lazuli"
   ]
 }

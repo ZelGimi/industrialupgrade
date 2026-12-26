@@ -1,0 +1,29 @@
+{
+  "type": "industrialupgrade:centrifuge",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:crushed/silver",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:itemdust/silver_dust",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:itemdust/stone_dust",
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "minHeat": 2000
+  }
+}

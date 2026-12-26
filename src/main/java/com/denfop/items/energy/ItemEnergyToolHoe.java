@@ -1,6 +1,5 @@
 package com.denfop.items.energy;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.utils.ElectricItem;
 import net.minecraft.core.BlockPos;
@@ -18,7 +17,6 @@ import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.common.ItemAbility;
 
-
 public class ItemEnergyToolHoe extends ItemEnergyTool {
     public ItemEnergyToolHoe() {
         super(ModConfig.itemInt("energy_tool_hoe_energy_use", 50));
@@ -26,7 +24,6 @@ public class ItemEnergyToolHoe extends ItemEnergyTool {
         this.transferLimit = 100;
         this.tier = 1;
     }
-
 
     @Override
     public boolean canPerformAction(ItemStack stack, ItemAbility itemAbility) {
@@ -49,7 +46,6 @@ public class ItemEnergyToolHoe extends ItemEnergyTool {
             return InteractionResult.PASS;
         }
 
-
         BlockState state = world.getBlockState(pos);
         Block block = state.getBlock();
 
@@ -58,7 +54,6 @@ public class ItemEnergyToolHoe extends ItemEnergyTool {
                         (block != Blocks.MYCELIUM && block != Blocks.GRASS_BLOCK && block != Blocks.DIRT))) {
             return super.useOn(context);
         }
-
 
         Block farmland = Blocks.FARMLAND;
         SoundType stepSound = farmland.getSoundType(state, world, pos, player);

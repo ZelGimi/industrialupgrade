@@ -70,7 +70,6 @@ public class ItemStackHelper {
         return new ItemStack(entity.getItem(0), 1);
     }
 
-
     public static ItemStack fromData(Item item, int i) {
         return new ItemStack(item, i);
     }

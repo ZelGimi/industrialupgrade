@@ -1,5 +1,6 @@
 package com.denfop.ability;
 
+import com.denfop.config.ModConfig;
 import com.denfop.network.packet.PacketSyncAbilityCooldowns;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -14,7 +15,6 @@ import java.util.EnumMap;
 import java.util.Map;
 
 public final class AbilityManager {
-
     private AbilityManager() {
     }
 
@@ -26,7 +26,8 @@ public final class AbilityManager {
         if (player == null || !player.isAlive()) {
             return;
         }
-
+        if (!ModConfig.COMMON.abilityAllow.get())
+            return;
         final ItemStack stack = player.getMainHandItem();
         if (stack.isEmpty()) {
             return;
@@ -76,7 +77,8 @@ public final class AbilityManager {
         if (amount <= 0) {
             return;
         }
-
+        if (!ModConfig.COMMON.abilityAllowUseFood.get())
+            return;
         final int currentFood = player.getFoodData().getFoodLevel();
         final float currentSaturation = player.getFoodData().getSaturationLevel();
 

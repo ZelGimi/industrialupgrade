@@ -10,7 +10,8 @@ import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityCreativeMFSU extends BlockEntityElectricBlock {
     public BlockEntityCreativeMFSU(BlockPos pos, BlockState state) {
-        super(14, Math.pow(10, 24), Math.pow(10, 24), false, "", BlockCreativeBlocksEntity.creative_mfsu, pos, state);
+        super(14, Math.pow(10, 24), Math.pow(10, 24), false, "", BlockCreativeBlocksEntity.creative_mfsu, pos,
+                state);
     }
 
     @Override

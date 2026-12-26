@@ -23,6 +23,7 @@ import com.denfop.screen.ScreenIndustrialUpgrade;
 import com.denfop.screen.ScreenWirelessControllerGraphiteReactors;
 import com.denfop.utils.Keyboard;
 import com.denfop.utils.Localization;
+import com.denfop.utils.WirelessSignalEffect;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.entity.player.Player;
@@ -38,8 +39,6 @@ import java.util.LinkedList;
 import java.util.List;
 
 public class BlockEntityWirelessGraphiteController extends BlockEntityInventory implements IUpdatableTileEvent {
-
-
     public final Inventory invslot;
     public List<ItemStack> itemStacks = new LinkedList<>();
     public List<BlockEntityGraphiteController> graphiteControllers = new LinkedList<>();
@@ -77,7 +76,8 @@ public class BlockEntityWirelessGraphiteController extends BlockEntityInventory 
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenWirelessControllerGraphiteReactors((ContainerMenuWirelessControllerGraphiteReactors) menu);
     }
 
@@ -86,14 +86,12 @@ public class BlockEntityWirelessGraphiteController extends BlockEntityInventory 
         return BlockBaseMachine3Entity.wireless_controller_graphite_reactors;
     }
 
-
     @Override
     public void addInformation(final ItemStack stack, final List<String> tooltip) {
         if (!Keyboard.isKeyDown(Keyboard.KEY_LSHIFT)) {
             tooltip.add(Localization.translate("press.lshift"));
         }
         if (Keyboard.isKeyDown(Keyboard.KEY_LSHIFT)) {
-
         }
 
         super.addInformation(stack, tooltip);
@@ -115,21 +113,16 @@ public class BlockEntityWirelessGraphiteController extends BlockEntityInventory 
     public void readContainerPacket(final CustomPacketBuffer customPacketBuffer) {
         super.readContainerPacket(customPacketBuffer);
 
-
         try {
-            this.invslot.set(0, (ItemStack) DecoderHandler.decode(customPacketBuffer));
+            this.invslot.set(0,(ItemStack) DecoderHandler.decode(customPacketBuffer));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
-
 
     @Override
     public void onLoaded() {
         super.onLoaded();
-
-
     }
 
     @Override
@@ -137,6 +130,32 @@ public class BlockEntityWirelessGraphiteController extends BlockEntityInventory 
         super.loadBeforeFirstUpdate();
         if (!this.getWorld().isClientSide) {
             updateList();
+        }
+    }
+
+    @Override
+    public void updateEntityServer() {
+        super.updateEntityServer();
+        if (!WirelessSignalEffect.isPulseTick(this)) {
+            return;
+        }
+        final ItemStack sensor = this.invslot.get(0);
+        if (sensor.isEmpty() || !(sensor.getItem() instanceof ItemReactorData)) {
+            return;
+        }
+        final ReactorData data = sensor.get(DataComponentsInit.REACTOR_DATA);
+        if (data == null) {
+            return;
+        }
+        final BlockPos target = data.pos();
+        if (!this.getWorld().hasChunkAt(target)) {
+            return;
+        }
+        final BlockEntity reactor = this.getWorld().getBlockEntity(target);
+        if (reactor instanceof BlockEntityMultiBlockBase base
+                && reactor instanceof IGraphiteReactor
+                && !base.isRemoved() && base.isFull()) {
+            WirelessSignalEffect.emit(this);
         }
     }
 
@@ -162,16 +181,15 @@ public class BlockEntityWirelessGraphiteController extends BlockEntityInventory 
                     BlockEntity tileEntity1 = this.getWorld().getBlockEntity(pos2);
                     if (tileEntity1 != null) {
                         graphiteControllers.add((BlockEntityGraphiteController) tileEntity1);
-                        this.itemStacks.add(((BlockEntityGraphiteController) tileEntity1).getPickBlock(null, null));
+                        this.itemStacks.add(((BlockEntityGraphiteController) tileEntity1).getPickBlock(null,
+                                null));
                     }
                 }
             }
-
         } else {
             this.itemStacks.add(ItemStack.EMPTY);
         }
     }
-
 
     @Override
     public void updateTileServer(final Player var1, final double var2) {
@@ -188,7 +206,6 @@ public class BlockEntityWirelessGraphiteController extends BlockEntityInventory 
                         BlockEntity tileEntity1 = this.getWorld().getBlockEntity(pos2);
                         if (tileEntity1 != null) {
                             graphiteControllers.add((BlockEntityGraphiteController) tileEntity1);
-
                         }
                     }
                 }
@@ -200,5 +217,4 @@ public class BlockEntityWirelessGraphiteController extends BlockEntityInventory 
             }
         }
     }
-
 }

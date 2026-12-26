@@ -9,7 +9,6 @@ import net.minecraft.world.phys.Vec3;
 import org.joml.Vector3f;
 
 public final class PollutionVisualController {
-
     private static final PollutionVisualUpdateCache UPDATE_CACHE = new PollutionVisualUpdateCache();
     private static PollutionVisualData current = PollutionVisualData.NONE;
     private static PollutionVisualData target = PollutionVisualData.NONE;

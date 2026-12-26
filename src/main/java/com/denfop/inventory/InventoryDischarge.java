@@ -8,7 +8,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
 public class InventoryDischarge extends Inventory {
-
     public int tier;
     public boolean allowRedstoneDust;
 
@@ -19,7 +18,6 @@ public class InventoryDischarge extends Inventory {
     public InventoryDischarge(CustomWorldContainer base, int tier) {
         this(base, TypeItemSlot.INPUT, tier);
     }
-
 
     public InventoryDischarge(
             CustomWorldContainer base,
@@ -52,7 +50,8 @@ public class InventoryDischarge extends Inventory {
             if (ModUtils.isEmpty(stack)) {
                 return 0.0D;
             } else {
-                double realAmount = ElectricItem.manager.discharge(stack, amount, this.tier, ignoreLimit, true, false);
+                double realAmount = ElectricItem.manager.discharge(stack, amount, this.tier, ignoreLimit, true,
+                        false);
                 if (realAmount <= 0.0D) {
                     realAmount = ModUtils.getEnergyValue(stack);
                     if (realAmount <= 0.0D) {
@@ -79,11 +78,9 @@ public class InventoryDischarge extends Inventory {
         }
         this.set(0, ModUtils.decSize(stack, needRemove));
         return needRemove * canAdd;
-
     }
 
     public void setTier(int tier1) {
         this.tier = tier1;
     }
-
 }

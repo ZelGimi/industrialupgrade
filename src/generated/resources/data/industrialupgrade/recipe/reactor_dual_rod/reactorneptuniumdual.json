@@ -1,0 +1,32 @@
+{
+  "type": "industrialupgrade:reactor_dual_rod",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:reactors/reactorneptuniumsimple",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:crafting_elements/crafting_180_element",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:reactors/reactorneptuniumsimple",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:reactors/reactorneptuniumdual",
+      "toFluidRecipe": false
+    }
+  ]
+}

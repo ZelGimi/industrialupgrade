@@ -5,7 +5,6 @@ import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.event.level.LevelEvent;
 
 public class TransportTileReloadEvent extends LevelEvent {
-
     public final ITransportTile newtile;
     public final ITransportTile oldtile;
 
@@ -14,6 +13,4 @@ public class TransportTileReloadEvent extends LevelEvent {
         this.newtile = energyTile1;
         this.oldtile = energyTile2;
     }
-
 }
-

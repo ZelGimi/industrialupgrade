@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUCore;
 import com.denfop.IUItem;
@@ -46,7 +45,6 @@ import static com.denfop.recipes.BasicRecipeTwo.getBlockStack;
 
 public class BlockEntityUpgradeMachineFactory extends BlockEntityElectricMachine implements
         IUpgradableBlock, IUpdateTick, IUpdatableTileEvent, IHasRecipe {
-
     public final InventoryUpgrade upgradeSlot;
     public final ComponentUpgradeSlots componentUpgrade;
     public final ComponentProgress componentProgress;
@@ -56,7 +54,8 @@ public class BlockEntityUpgradeMachineFactory extends BlockEntityElectricMachine
     public MachineRecipe output;
 
     public BlockEntityUpgradeMachineFactory(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismDouble("upgrade_kit_manufacturer_energy_storage", 400.0D), 1, 1, BlockBaseMachine3Entity.upgrade_machine, pos, state);
+        super(ModConfig.mechanismDouble("upgrade_kit_manufacturer_energy_storage", 400.0D), 1, 1, BlockBaseMachine3Entity
+                .upgrade_machine, pos, state);
         Recipes.recipes.addInitRecipes(this);
         this.upgradeSlot = new InventoryUpgrade(this, 4);
         this.componentUpgrade = this.addComponent(new ComponentUpgradeSlots(this, upgradeSlot));
@@ -71,13 +70,13 @@ public class BlockEntityUpgradeMachineFactory extends BlockEntityElectricMachine
         this.componentProcess.setInvSlotRecipes(this.inputSlotA);
 
         this.componentUpgrades = this.addComponent(new ComponentUpgrade(this, TypeUpgrade.INSTANT));
-        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("upgrade_machine_factory_soil_pollution_amount", 0.1D)));
-        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("upgrade_machine_factory_air_pollution_amount", 0.1D)));
-
+        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("upgrade_machine_factory_soil_pollution_amount",
+                0.1D)));
+        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("upgrade_machine_factory_air_pollution_amount",
+                0.1D)));
     }
 
     public static void addRecipe(BaseRecipe baseRecipe, int upgrade) {
-        if (IUCore.registryAccess != null)
             try {
                 final NonNullList<Ingredient> ingredients = baseRecipe.getIngredients();
                 final ItemStack outputStack = baseRecipe.getOutput();
@@ -89,14 +88,14 @@ public class BlockEntityUpgradeMachineFactory extends BlockEntityElectricMachine
                     if (ingredient == Ingredient.EMPTY) {
                         inputs.add(InputItemStack.EMPTY);
                         continue;
-                    }
+                }
                     final ItemStack input = ingredient.getItems()[0];
                     if (input.is(input_mechanism.getItem())) {
                         inputs.add(new InputItemStack(upgradeStack.copy()));
                         continue;
-                    }
-                    inputs.add(Recipes.inputFactory.getInput(ingredient));
                 }
+                    inputs.add(Recipes.inputFactory.getInput(ingredient));
+            }
                 upgradeStack.set(DataComponentsInit.UPGRADE_KIT, new UpgradeKit(input_mechanism, outputStack));
                 Recipes.recipes.addRecipe(
                         "upgrade_machine",
@@ -105,9 +104,8 @@ public class BlockEntityUpgradeMachineFactory extends BlockEntityElectricMachine
                                 new RecipeOutput(null, upgradeStack)
                         )
                 );
-            } catch (Exception e) {
-
-            }
+        } catch (Exception e) {
+        }
     }
 
     @Override
@@ -175,7 +173,8 @@ public class BlockEntityUpgradeMachineFactory extends BlockEntityElectricMachine
                 ('A'),
                 ItemStackHelper.fromData(IUItem.advQuantumtool)
         ), 2);
-        BlockEntityUpgradeMachineFactory.addRecipe(Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.machines_base, 1, 0), "A A",
+        BlockEntityUpgradeMachineFactory.addRecipe(Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.machines_base,
+                1, 0), "A A",
                 "DBE", "ACA",
 
                 ('A'), ItemStackHelper.fromData(IUItem.crafting_elements, 1, 138),
@@ -1082,14 +1081,16 @@ public class BlockEntityUpgradeMachineFactory extends BlockEntityElectricMachine
                 ('B'),
                 ItemStackHelper.fromData(IUItem.crafting_elements, 1, 140)
         ), 2);
-        BlockEntityUpgradeMachineFactory.addRecipe(Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.machines, 1, 13), "C C", " B ",
+        BlockEntityUpgradeMachineFactory.addRecipe(Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.machines,
+                1, 13), "C C", " B ",
                 "CAC",
 
                 ('A'), ItemStackHelper.fromData(IUItem.crafting_elements, 1, 257),
                 ('B'), ItemStackHelper.fromData(IUItem.machines, 1, 8),
                 ('C'), ItemStackHelper.fromData(IUItem.crafting_elements, 1, 138)
         ), 0);
-        BlockEntityUpgradeMachineFactory.addRecipe(Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.machines, 1, 14), "C C", " B "
+        BlockEntityUpgradeMachineFactory.addRecipe(Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.machines,
+                1, 14), "C C", " B "
                 , "CAC",
 
                 ('A'), ItemStackHelper.fromData(IUItem.crafting_elements, 1, 253),
@@ -1131,18 +1132,17 @@ public class BlockEntityUpgradeMachineFactory extends BlockEntityElectricMachine
         ), 1);
     }
 
-
     public void addInformation(ItemStack stack, List<String> tooltip) {
         if (!Keyboard.isKeyDown(Keyboard.KEY_LSHIFT)) {
             tooltip.add(Localization.translate("press.lshift"));
         }
         if (Keyboard.isKeyDown(Keyboard.KEY_LSHIFT)) {
-            tooltip.add(Localization.translate("iu.machines_work_energy") + this.componentProcess.getEnergyConsume() + Localization.translate(
+            tooltip.add(Localization.translate("iu.machines_work_energy") + this.componentProcess.getEnergyConsume()
+                    + Localization.translate(
                     "iu.machines_work_energy_type_eu"));
             tooltip.add(Localization.translate("iu.machines_work_length") + this.componentProcess.getDefaultOperationLength());
         }
         super.addInformation(stack, tooltip);
-
     }
 
     @Override
@@ -1152,7 +1152,8 @@ public class BlockEntityUpgradeMachineFactory extends BlockEntityElectricMachine
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenUpgradeMachineFactory((ContainerMenuUpgradeMachineFactory) menu);
     }
 
@@ -1168,7 +1169,6 @@ public class BlockEntityUpgradeMachineFactory extends BlockEntityElectricMachine
 
     @Override
     public void onUpdate() {
-
     }
 
     public void onLoaded() {
@@ -1177,8 +1177,6 @@ public class BlockEntityUpgradeMachineFactory extends BlockEntityElectricMachine
             inputSlotA.load();
             this.getOutput();
         }
-
-
     }
 
     @Override
@@ -1206,6 +1204,4 @@ public class BlockEntityUpgradeMachineFactory extends BlockEntityElectricMachine
                 UpgradableProperty.ItemInput
         );
     }
-
-
 }

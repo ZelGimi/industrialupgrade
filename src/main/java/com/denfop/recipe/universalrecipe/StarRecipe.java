@@ -10,8 +10,6 @@ import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 
 public class StarRecipe implements Recipe<CraftingInput> {
-
-
     public String name;
     public String systemName;
     public String texturePath;
@@ -36,7 +34,6 @@ public class StarRecipe implements Recipe<CraftingInput> {
         return ItemStack.EMPTY;
     }
 
-
     @Override
     public boolean canCraftInDimensions(int width, int height) {
         return true;
@@ -47,7 +44,6 @@ public class StarRecipe implements Recipe<CraftingInput> {
         return ItemStack.EMPTY;
     }
 
-
     @Override
     public RecipeSerializer<?> getSerializer() {
         return Register.RECIPE_SERIALIZER_STAR_RECIPE.get();
@@ -57,6 +53,4 @@ public class StarRecipe implements Recipe<CraftingInput> {
     public RecipeType<?> getType() {
         return Register.STAR_RECIPE.get();
     }
-
-
 }

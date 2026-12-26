@@ -1,0 +1,38 @@
+{
+  "type": "industrialupgrade:stamp_plate",
+  "inputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "c:platedense/steel",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 2,
+      "id": "industrialupgrade:compresscarbon",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:plast",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:reactors/imp_reactor_plate",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:reactors/per_reactor_plate",
+      "toFluidRecipe": false
+    }
+  ]
+}

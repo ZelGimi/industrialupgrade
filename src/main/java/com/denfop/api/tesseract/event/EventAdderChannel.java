@@ -5,7 +5,6 @@ import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.event.level.LevelEvent;
 
 public class EventAdderChannel extends LevelEvent {
-
     private final Channel channel;
 
     public EventAdderChannel(Channel channel, final Level world) {
@@ -16,5 +15,4 @@ public class EventAdderChannel extends LevelEvent {
     public Channel getChannel() {
         return channel;
     }
-
 }

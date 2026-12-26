@@ -5,7 +5,6 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.util.Mth;
 
 public class IntroHeadingBlock extends IntroMarkdownBlock {
-
     private final int level;
     private final String text;
 
@@ -32,7 +31,8 @@ public class IntroHeadingBlock extends IntroMarkdownBlock {
     }
 
     @Override
-    public void render(GuiGraphics guiGraphics, Font font, IntroImageManager imageManager, int x, int y, int width, int mouseX, int mouseY, float partialTick) {
+    public void render(GuiGraphics guiGraphics, Font font, IntroImageManager imageManager, int x, int y, int width,
+            int mouseX, int mouseY, float partialTick) {
         IntroDrawUtil.drawScaledWrappedText(guiGraphics, font, text, x, y, width, 0xFFEAF2FF, getScale());
     }
 }

@@ -9,7 +9,6 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
 
 public class ScreenPalletGenerator<T extends ContainerMenuPalletGenerator> extends ScreenMain<ContainerMenuPalletGenerator> {
-
     public ScreenPalletGenerator(ContainerMenuPalletGenerator guiContainer) {
         super(guiContainer);
         this.componentList.clear();
@@ -21,9 +20,9 @@ public class ScreenPalletGenerator<T extends ContainerMenuPalletGenerator> exten
         ));
     }
 
-
     @Override
-    protected void drawGuiContainerBackgroundLayer(GuiGraphics poseStack, final float partialTicks, final int mouseX, final int mouseY) {
+    protected void drawGuiContainerBackgroundLayer(GuiGraphics poseStack, final float partialTicks, final int mouseX,
+            final int mouseY) {
         super.drawGuiContainerBackgroundLayer(poseStack, partialTicks, mouseX, mouseY);
         this.bindTexture();
         this.drawTexturedModalRect(poseStack, this.guiLeft + 49, this.guiTop + 17, 179, 30, 18, 18);
@@ -35,7 +34,8 @@ public class ScreenPalletGenerator<T extends ContainerMenuPalletGenerator> exten
     }
 
     @Override
-    protected void drawBackgroundAndTitle(GuiGraphics poseStack, final float partialTicks, final int mouseX, final int mouseY) {
+    protected void drawBackgroundAndTitle(GuiGraphics poseStack, final float partialTicks, final int mouseX,
+            final int mouseY) {
         this.bindTexture();
         this.drawTexturedModalRect(poseStack, this.guiLeft, this.guiTop, 0, 0, this.imageWidth, this.imageHeight);
     }
@@ -44,5 +44,4 @@ public class ScreenPalletGenerator<T extends ContainerMenuPalletGenerator> exten
     protected ResourceLocation getTexture() {
         return ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guipallet.png");
     }
-
 }

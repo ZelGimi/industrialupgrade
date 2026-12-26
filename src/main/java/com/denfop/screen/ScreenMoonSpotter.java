@@ -8,7 +8,6 @@ import com.denfop.containermenu.ContainerMenuMoonSpotter;
 import net.minecraft.resources.ResourceLocation;
 
 public class ScreenMoonSpotter<T extends ContainerMenuMoonSpotter> extends ScreenMain<ContainerMenuMoonSpotter> {
-
     public ScreenMoonSpotter(ContainerMenuMoonSpotter guiContainer) {
         super(guiContainer);
         this.addComponent(new ScreenWidget(this, 130, 55, EnumTypeComponent.ENERGY,
@@ -19,10 +18,8 @@ public class ScreenMoonSpotter<T extends ContainerMenuMoonSpotter> extends Scree
         ));
     }
 
-
     @Override
     protected ResourceLocation getTexture() {
         return ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guimachine.png");
     }
-
 }

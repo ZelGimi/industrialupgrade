@@ -23,10 +23,9 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
-
-public class ScreenAnalyzer<T extends ContainerMenuAnalyzer> extends ScreenMain<ContainerMenuAnalyzer> implements ButtonListSliderWidget.GuiResponder,
+public class ScreenAnalyzer<T extends ContainerMenuAnalyzer> extends ScreenMain<ContainerMenuAnalyzer> implements ButtonListSliderWidget
+        .GuiResponder,
         VerticalSliderListWidget.FormatHelper {
-
     public final ContainerMenuAnalyzer container;
     public final String name;
     private final ResourceLocation background;
@@ -62,23 +61,21 @@ public class ScreenAnalyzer<T extends ContainerMenuAnalyzer> extends ScreenMain<
                 new WidgetDefault<>(new EmptyWidget())
         ));
         this.addComponent(new ScreenWidget(this, 101, 156, EnumTypeComponent.PROGRESS3,
-                new WidgetDefault<>(new ComponentProgress(this.container.base, 1, (short) 0) {
+                new WidgetDefault<>(new ComponentProgress(this.container.base, 1,(short) 0) {
                     @Override
                     public double getBar() {
                         return container.base.getProgress();
-                    }
-                })
+            }
+        })
         ));
-        this.addWidget(new ItemStackWidget(this, 5, 133, () -> this.container.base.getPickBlock(null, null)) {
+        this.addWidget(new ItemStackWidget(this, 5, 133,() -> this.container.base.getPickBlock(null, null)) {
             @Override
             public void drawForeground(GuiGraphics poseStack, final int mouseX, final int mouseY) {
-
             }
         });
-        this.addWidget(new ItemStackWidget(this, 5, 153, () -> new ItemStack(IUItem.machines.getItem(8), 1)) {
+        this.addWidget(new ItemStackWidget(this, 5, 153,() -> new ItemStack(IUItem.machines.getItem(8), 1)) {
             @Override
             public void drawForeground(GuiGraphics poseStack, final int mouseX, final int mouseY) {
-
             }
         });
 
@@ -99,7 +96,8 @@ public class ScreenAnalyzer<T extends ContainerMenuAnalyzer> extends ScreenMain<
                 }
             });
 
-            this.addWidget(new ItemStackWidget(this, 99 + ((finalI) - (6 * k)) * 18, 13 + k * 18, () -> new ItemStack(IUItem.module7.getItemFromMeta(0))) {
+            this.addWidget(new ItemStackWidget(this, 99 + ((finalI) - (6 * k)) * 18, 13 + k * 18,() -> new ItemStack(IUItem
+                    .module7.getItemFromMeta(0))) {
                 @Override
                 public void drawBackground(GuiGraphics poseStack, final int mouseX, final int mouseY) {
                     if (!visible()) {
@@ -109,7 +107,6 @@ public class ScreenAnalyzer<T extends ContainerMenuAnalyzer> extends ScreenMain<
                     if (!ModUtils.isEmpty(dataOre.getStack())) {
                         this.gui.drawItemStack(poseStack, this.x, this.y, dataOre.getStack());
                     }
-
                 }
 
                 @Override
@@ -120,20 +117,25 @@ public class ScreenAnalyzer<T extends ContainerMenuAnalyzer> extends ScreenMain<
                     if (this.contains(mouseX, mouseY)) {
                         DataOre dataOre = container.base.getDataOreList().get(finalI + 48 * value);
                         String tooltip1 =
-                                ChatFormatting.GREEN + Localization.translate("chance.ore") + ChatFormatting.WHITE + (dataOre.getNumber()) + ".";
+                                ChatFormatting.GREEN + Localization.translate("chance.ore") + ChatFormatting.WHITE
+                                + (dataOre.getNumber()) + ".";
                         double number = dataOre.getNumber();
                         double m = (number / (container.base.numberores * 1D)) * 100;
-                        String tooltip2 = ChatFormatting.GREEN + Localization.translate("chance.ore1") + ChatFormatting.WHITE + (int) m +
+                        String tooltip2 = ChatFormatting.GREEN + Localization.translate("chance.ore1") + ChatFormatting
+                                .WHITE + (int) m +
                                 "%" + ".";
 
                         String tooltip =
-                                ChatFormatting.GREEN + Localization.translate("name.ore") + ChatFormatting.WHITE +   com.denfop.utils.ModUtils.cleanComponentString(dataOre
+                                ChatFormatting.GREEN + Localization.translate("name.ore") + ChatFormatting.WHITE
+                                + dataOre
                                         .getStack()
-                                        .getDisplayName().getString());
-                        String tooltip3 = ChatFormatting.GREEN + Localization.translate("middleheight") + ChatFormatting.WHITE + ModUtils.getString1(
+                                        .getHoverName().getString();
+                        String tooltip3 = ChatFormatting.GREEN + Localization.translate("middleheight") + ChatFormatting
+                                .WHITE + ModUtils.getString1(
                                 dataOre.getAverage()) +
                                 ".";
-                        String tooltip4 = ChatFormatting.GREEN + Localization.translate("cost.name") + ChatFormatting.WHITE + ModUtils.getString(
+                        String tooltip4 = ChatFormatting.GREEN + Localization.translate("cost.name") + ChatFormatting.WHITE
+                                + ModUtils.getString(
                                 dataOre.getNumber() * container.base.inputslot.getenergycost()) + "EF";
 
                         List<String> text = new ArrayList<>();
@@ -150,18 +152,14 @@ public class ScreenAnalyzer<T extends ContainerMenuAnalyzer> extends ScreenMain<
                             gui.drawTooltip(x + 10, y + 4, text);
                         }
                     }
-
                 }
 
                 @Override
                 public boolean visible() {
                     return finalI + 48 * value < container.base.getDataOreList().size();
-
                 }
             });
         }
-
-
     }
 
     private static List<String> getInformation1(String name, String name1, String name2, String name3) {
@@ -181,23 +179,19 @@ public class ScreenAnalyzer<T extends ContainerMenuAnalyzer> extends ScreenMain<
 
     @Override
     public void setEntryValue(final int i, final boolean b) {
-
     }
 
     @Override
     public void setEntryValue(final int i, final float v) {
         value = (int) v;
-
     }
 
     @Override
     public void setEntryValue(final int i, final String s) {
-
     }
 
     public void init() {
         super.init();
-
 
         slider = new VerticalSliderListWidget(this, 2, this.guiLeft() + 2 + 207,
                 guiTop() + 12,
@@ -217,12 +211,12 @@ public class ScreenAnalyzer<T extends ContainerMenuAnalyzer> extends ScreenMain<
     }
 
     private void drawScaledString(GuiGraphics g, Font font, String text,
-                                  int x, int y, int color, float scale) {
+            int x, int y, int color, float scale) {
         g.pose().pushPose();
         g.pose().scale(scale, scale, 1.0F);
         g.drawString(font, text,
-                (int) (x / scale),
-                (int) (y / scale),
+                (int)(x / scale),
+                (int)(y / scale),
                 color,
                 false);
         g.pose().popPose();
@@ -232,7 +226,6 @@ public class ScreenAnalyzer<T extends ContainerMenuAnalyzer> extends ScreenMain<
         super.drawForegroundLayer(poseStack, par1, par2);
         xOffset = guiLeft();
         yOffset = guiTop();
-
 
         int chunk = this.container.base.xChunk;
         int chunk1 = this.container.base.zChunk;
@@ -253,13 +246,16 @@ public class ScreenAnalyzer<T extends ContainerMenuAnalyzer> extends ScreenMain<
                         ChatFormatting.WHITE + ModUtils.getString(this.container.base.breakblock),
                 10, 80 - 2, ModUtils.convertRGBcolorToInt(217, 217, 217), 0.6f
         );
-        drawScaledString(poseStack, Minecraft.getInstance().font, ChatFormatting.GREEN + Localization.translate("ore") +
+        drawScaledString(poseStack, Minecraft.getInstance().font, ChatFormatting.GREEN + Localization.translate("ore")
+                +
                         ChatFormatting.WHITE + ModUtils.getString(this.container.base.numberores),
                 10, 80 + 8 - 2, ModUtils.convertRGBcolorToInt(217, 217, 217), 0.6f
         );
 
-        drawScaledString(poseStack, Minecraft.getInstance().font, ChatFormatting.GREEN + Localization.translate("procent_ore") +
-                        ChatFormatting.WHITE + ModUtils.getString1(((this.container.base.numberores / (this.container.base.breakblock * 1D)) * 100)) + "%",
+        drawScaledString(poseStack, Minecraft.getInstance().font, ChatFormatting.GREEN + Localization.translate("procent_ore")
+                +
+                        ChatFormatting.WHITE + ModUtils.getString1(((this.container.base.numberores / (this.container.base
+                .breakblock * 1D)) * 100)) + "%",
                 10, 80 + 8 + 8 - 2, ModUtils.convertRGBcolorToInt(217, 217, 217), 0.6f
         );
         int average = 0;
@@ -267,49 +263,57 @@ public class ScreenAnalyzer<T extends ContainerMenuAnalyzer> extends ScreenMain<
             average += dataOre.getAverage();
         }
         average /= Math.max(1, this.container.base.dataOreList.size());
-        drawScaledString(poseStack, Minecraft.getInstance().font, ChatFormatting.GREEN + Localization.translate("middleheight") +
+        drawScaledString(poseStack, Minecraft.getInstance().font, ChatFormatting.GREEN + Localization.translate("middleheight")
+                +
                         ChatFormatting.WHITE + ModUtils.getString1(average),
                 10, 80 + 8 + 8 + 8 - 2, ModUtils.convertRGBcolorToInt(217, 217, 217), 0.6f
         );
-        drawScaledString(poseStack, Minecraft.getInstance().font, ChatFormatting.GREEN + Localization.translate("cost.name") +
-                        ChatFormatting.WHITE + ModUtils.getString(this.container.base.numberores * this.container.base.consume) + " EF",
+        drawScaledString(poseStack, Minecraft.getInstance().font, ChatFormatting.GREEN + Localization.translate("cost.name")
+                +
+                        ChatFormatting.WHITE + ModUtils.getString(this.container.base.numberores * this.container.base.consume)
+                + " EF",
                 10, 80 + 8 + 8 + 8 + 8 - 2, ModUtils.convertRGBcolorToInt(217, 217, 217), 0.6f
         );
-        drawScaledString(poseStack, Minecraft.getInstance().font, ChatFormatting.GREEN + Localization.translate("cost.name1") +
+        drawScaledString(poseStack, Minecraft.getInstance().font, ChatFormatting.GREEN + Localization.translate("cost.name1")
+                +
                         ChatFormatting.WHITE + ModUtils.getString1(this.container.base.consume) + "EF",
                 10, 80 + 8 + 8 + 8 + 8 + 8 - 2, ModUtils.convertRGBcolorToInt(217, 217, 217), 0.6f
         );
 
-
         if (!(this.container.base.inputslotA.isEmpty())) {
             if (!(this.container.base.getDataOreList().isEmpty())) {
-                TagKey<Item> id = this.container.base.inputslotA.get(0).getTags().toList().get(0);
-                String name = id.location().getPath();
-                if (this.container.base.getDataOreList().contains(name)) {
-                    DataOre dataOre = this.container.base.getDataOreList().get(name);
+                DataOre dataOre = null;
+                for (String name : com.denfop.inventory.InventoryAnalyzer.getOreTagIds(this.container.base.inputslotA.get(0))) {
+                    dataOre = this.container.base.getDataOreList().get(name);
+                    if (dataOre != null)
+                        break;
+                }
+                if (dataOre != null) {
                     ItemStack stack = dataOre.getStack();
 
                     String tooltip1 =
-                            ChatFormatting.GREEN + Localization.translate("chance.ore") + ChatFormatting.WHITE + (dataOre.getNumber());
+                            ChatFormatting.GREEN + Localization.translate("chance.ore") + ChatFormatting.WHITE
+                            + (dataOre.getNumber());
                     double number = dataOre.getNumber();
                     double sum = this.container.base.breakblock;
                     double m = (number / sum) * 100;
-                    String tooltip2 = ChatFormatting.GREEN + Localization.translate("chance.ore1") + ChatFormatting.WHITE + (int) (
+                    String tooltip2 = ChatFormatting.GREEN + Localization.translate("chance.ore1") + ChatFormatting.WHITE
+                            + (int)(
                             m) + "%";
 
-                    String tooltip = ChatFormatting.GREEN + Localization.translate("name.ore") + ChatFormatting.WHITE + com.denfop.utils.ModUtils.cleanComponentString(stack.getDisplayName().getString());
-                    String tooltip3 = ChatFormatting.GREEN + Localization.translate("middleheight") + ChatFormatting.WHITE + ModUtils.getString1(
+                    String tooltip = ChatFormatting.GREEN + Localization.translate("name.ore") + ChatFormatting.WHITE
+                            + stack.getHoverName().getString();
+                    String tooltip3 = ChatFormatting.GREEN + Localization.translate("middleheight") + ChatFormatting.WHITE
+                            + ModUtils.getString1(
                             dataOre.getAverage());
-                    String tooltip4 = ChatFormatting.GREEN + Localization.translate("cost.name") + ChatFormatting.WHITE + ModUtils.getString(
+                    String tooltip4 = ChatFormatting.GREEN + Localization.translate("cost.name") + ChatFormatting.WHITE
+                            + ModUtils.getString(
                             dataOre.getNumber() * this.container.base.inputslot.getenergycost()) + "EF";
-
 
                     handleUpgradeTooltip2(par1, par2 - this.guiTop(),
                             tooltip, tooltip1, tooltip2, tooltip3, tooltip4
                     );
-
                 }
-
             }
         }
         drawUpgradeslotTooltip(par1, par2);
@@ -330,7 +334,6 @@ public class ScreenAnalyzer<T extends ContainerMenuAnalyzer> extends ScreenMain<
             this.drawTooltip(x, y, text);
         }
     }
-
 
     private void handleUpgradeTooltip2(
             int x,
@@ -356,10 +359,8 @@ public class ScreenAnalyzer<T extends ContainerMenuAnalyzer> extends ScreenMain<
         }
     }
 
-
     @Override
     protected ResourceLocation getTexture() {
         return background;
     }
-
 }

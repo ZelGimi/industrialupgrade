@@ -1,6 +1,5 @@
 package com.denfop.integration.jei.fluidmixer;
 
-
 import com.denfop.api.Recipes;
 import com.denfop.api.recipe.BaseFluidMachineRecipe;
 import net.minecraft.world.item.ItemStack;
@@ -10,7 +9,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class FluidMixerHandler {
-
     private static final List<FluidMixerHandler> recipes = new ArrayList<>();
     private final FluidStack output1;
     private final FluidStack input, output, output2;
@@ -53,7 +51,6 @@ public class FluidMixerHandler {
     }
 
     public static void initRecipes() {
-
         for (BaseFluidMachineRecipe machineRecipe : Recipes.recipes.getRecipeFluid().getRecipeList(
                 "fluid_mixer")) {
             FluidStack fluidStack = machineRecipe.getInput().getInputs().get(0);
@@ -66,8 +63,6 @@ public class FluidMixerHandler {
                     fluidStack3
             );
         }
-
-
     }
 
     public FluidStack getOutput2() {
@@ -85,5 +80,4 @@ public class FluidMixerHandler {
     public FluidStack getOutput1() {
         return output1;
     }
-
 }

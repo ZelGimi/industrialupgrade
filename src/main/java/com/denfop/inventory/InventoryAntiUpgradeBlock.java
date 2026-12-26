@@ -5,7 +5,6 @@ import com.denfop.blockentity.base.BlockEntityAntiUpgradeBlock;
 import net.minecraft.world.item.ItemStack;
 
 public class InventoryAntiUpgradeBlock extends Inventory {
-
     public InventoryAntiUpgradeBlock(BlockEntityAntiUpgradeBlock tile) {
         super(tile, TypeItemSlot.INPUT, 1);
     }
@@ -17,5 +16,4 @@ public class InventoryAntiUpgradeBlock extends Inventory {
         }
         return false;
     }
-
 }

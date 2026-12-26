@@ -1,0 +1,15 @@
+{
+  "type": "industrialupgrade:body_resource",
+  "body": "makemake",
+  "chance": 50,
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:itemspace/makemake_pebble"
+    }
+  ],
+  "maxChance": 100,
+  "percent": 1,
+  "roverType": "rover"
+}

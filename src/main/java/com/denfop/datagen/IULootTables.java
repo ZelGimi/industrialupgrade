@@ -7,7 +7,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.storage.loot.LootTable;
 
 public final class IULootTables {
-
     public static final ResourceKey<LootTable> VOLCANO =
             create("chests/volcano");
     public static final ResourceKey<LootTable> INJECT_ABANDONED_MINESHAFT =

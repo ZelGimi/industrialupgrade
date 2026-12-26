@@ -23,20 +23,18 @@ import static com.mojang.blaze3d.vertex.DefaultVertexFormat.POSITION_TEX_COLOR;
 import static com.mojang.blaze3d.vertex.VertexFormat.Mode.QUADS;
 
 public final class PlayerStreakPreviewRenderer {
-
     private static final Vector3f PREVIEW_TRANSLATION = new Vector3f();
 
     private PlayerStreakPreviewRenderer() {
     }
 
     public static void renderPreview(GuiGraphics graphics,
-                                     int x, int y, int width, int height,
-                                     Player player,
-                                     PlayerStreakInfo info,
-                                     float partialTicks,
-                                     int mouseX,
-                                     int mouseY) {
-
+            int x, int y, int width, int height,
+            Player player,
+            PlayerStreakInfo info,
+            float partialTicks,
+            int mouseX,
+            int mouseY) {
         graphics.fill(x + 1, y + 1, x + width - 1, y + height - 1, 0xFF0D1016);
         drawPreviewBackground(graphics, x, y, width, height);
 
@@ -45,7 +43,7 @@ public final class PlayerStreakPreviewRenderer {
         int scale = Math.min(58, Math.max(40, height - 34));
 
         float mouseOffsetX = (float) centerX - mouseX;
-        float mouseOffsetY = (float) (y + height / 2) - mouseY;
+        float mouseOffsetY = (float)(y + height / 2) - mouseY;
 
         float yawFactor = (float) Math.atan(mouseOffsetX / 80.0F);
         float pitchFactor = (float) Math.atan(mouseOffsetY / 100.0F);
@@ -103,13 +101,12 @@ public final class PlayerStreakPreviewRenderer {
     }
 
     private static void renderPlayerFront(GuiGraphics graphics,
-                                          Player player,
-                                          int centerX,
-                                          int entityY,
-                                          int scale,
-                                          float yawFactor,
-                                          float pitchFactor) {
-
+            Player player,
+            int centerX,
+            int entityY,
+            int scale,
+            float yawFactor,
+            float pitchFactor) {
         float oldBodyRot = player.yBodyRot;
         float oldYRot = player.getYRot();
         float oldXRot = player.getXRot();
@@ -148,15 +145,15 @@ public final class PlayerStreakPreviewRenderer {
     }
 
     private static void renderStraightRibbon(PoseStack poseStack,
-                                             int x,
-                                             int y,
-                                             int width,
-                                             int height,
-                                             float attachX,
-                                             float attachY,
-                                             float scale,
-                                             PlayerStreakInfo info,
-                                             float partialTicks) {
+            int x,
+            int y,
+            int width,
+            int height,
+            float attachX,
+            float attachY,
+            float scale,
+            PlayerStreakInfo info,
+            float partialTicks) {
         float time = getTime(partialTicks);
         float[] rgba = StreakRenderHelper.resolveColor(info, time, 1.0F);
 
@@ -205,21 +202,21 @@ public final class PlayerStreakPreviewRenderer {
     }
 
     private static void drawStraightRibbonLayer(PoseStack poseStack,
-                                                int previewX,
-                                                int previewY,
-                                                int previewWidth,
-                                                int previewHeight,
-                                                float startX,
-                                                float startY,
-                                                float endX,
-                                                float endY,
-                                                int red,
-                                                int green,
-                                                int blue,
-                                                float scale,
-                                                float thicknessMultiplier,
-                                                float alphaMultiplier,
-                                                float time) {
+            int previewX,
+            int previewY,
+            int previewWidth,
+            int previewHeight,
+            float startX,
+            float startY,
+            float endX,
+            float endY,
+            int red,
+            int green,
+            int blue,
+            float scale,
+            float thicknessMultiplier,
+            float alphaMultiplier,
+            float time) {
         final int segments = 18;
 
         float dxFull = endX - startX;
@@ -232,13 +229,12 @@ public final class PlayerStreakPreviewRenderer {
         float nx = -dyFull / len;
         float ny = dxFull / len;
 
-
         BufferBuilder buffer = Tesselator.getInstance().begin(QUADS, POSITION_TEX_COLOR);
         Matrix4f matrix = poseStack.last().pose();
 
         for (int i = 0; i < segments - 1; i++) {
-            float t0 = i / (float) (segments - 1);
-            float t1 = (i + 1) / (float) (segments - 1);
+            float t0 = i / (float)(segments - 1);
+            float t1 = (i + 1) / (float)(segments - 1);
 
             float x0 = Mth.lerp(t0, startX, endX);
             float y0 = Mth.lerp(t0, startY, endY);
@@ -265,7 +261,8 @@ public final class PlayerStreakPreviewRenderer {
             float r1x = x1 + nx * thickness1;
             float r1y = y1 + ny * thickness1;
 
-            if (allOutside(previewX, previewY, previewWidth, previewHeight, l0x, l0y, r0x, r0y, l1x, l1y, r1x, r1y)) {
+            if (allOutside(previewX, previewY, previewWidth, previewHeight, l0x, l0y, r0x, r0y, l1x, l1y, r1x,
+                    r1y)) {
                 continue;
             }
 
@@ -282,10 +279,10 @@ public final class PlayerStreakPreviewRenderer {
     }
 
     private static boolean allOutside(int x, int y, int width, int height,
-                                      float ax, float ay,
-                                      float bx, float by,
-                                      float cx, float cy,
-                                      float dx, float dy) {
+            float ax, float ay,
+            float bx, float by,
+            float cx, float cy,
+            float dx, float dy) {
         return outside(ax, ay, x, y, width, height)
                 && outside(bx, by, x, y, width, height)
                 && outside(cx, cy, x, y, width, height)

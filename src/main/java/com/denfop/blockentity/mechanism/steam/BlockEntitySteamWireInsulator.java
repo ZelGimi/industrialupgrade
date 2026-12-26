@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism.steam;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.Recipes;
@@ -41,8 +40,6 @@ import java.util.List;
 
 public class BlockEntitySteamWireInsulator extends BlockEntityElectricMachine implements
         IUpdateTick, IUpdatableTileEvent, IHasRecipe {
-
-
     public final InventoryRecipes inputSlotA;
     public final PressureComponent pressure;
     public final ComponentSteamEnergy steam;
@@ -60,25 +57,25 @@ public class BlockEntitySteamWireInsulator extends BlockEntityElectricMachine im
     protected short progress;
 
     public BlockEntitySteamWireInsulator(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismDouble("steam_cable_insulator_energy_storage", 0.0D), 1, 1, BlockBaseMachine3Entity.steam_wire_insulator, pos, state);
+        super(ModConfig.mechanismDouble("steam_cable_insulator_energy_storage", 0.0D), 1, 1, BlockBaseMachine3Entity.steam_wire_insulator,
+                pos, state);
         Recipes.recipes.addInitRecipes(this);
 
         this.progress = 0;
-        this.defaultEnergyConsume = this.energyConsume = ModConfig.mechanismInt("steam_cable_insulator_energy_use", 1);
+        this.defaultEnergyConsume = this.energyConsume = ModConfig.mechanismInt("steam_cable_insulator_energy_use",
+                1);
         this.defaultOperationLength = this.operationLength = 200;
         this.defaultTier = 1;
         this.defaultEnergyStorage = 100;
         fluids = this.addComponent(new Fluids(this));
         this.inputSlotA = new InventoryRecipes(this, "wire_insulator", this);
 
-
         this.pressure = this.addComponent(PressureComponent.asBasicSink(this, 1));
-        this.fluidTank = fluids.addTank("fluidTank6", 4000, Inventory.TypeItemSlot.NONE, Fluids.fluidPredicate(
+        this.fluidTank = fluids.addTank("fluidTank6", 4000, Inventory.TypeItemSlot.INPUT, Fluids.fluidPredicate(
                 FluidName.fluidsteam.getInstance().get()
         ));
         this.steam = this.addComponent(ComponentSteamEnergy.asBasicSink(this, 4000));
         this.steam.setFluidTank(fluidTank);
-
     }
 
     public static void addRecipe(ItemStack container, ItemStack output) {
@@ -90,8 +87,6 @@ public class BlockEntitySteamWireInsulator extends BlockEntityElectricMachine im
                         new RecipeOutput(null, output)
                 )
         );
-
-
     }
 
     @Override
@@ -99,35 +94,28 @@ public class BlockEntitySteamWireInsulator extends BlockEntityElectricMachine im
         return EnumSound.steam.getSoundEvent();
     }
 
-
     public void addInformation(ItemStack stack, List<String> tooltip) {
         if (!Keyboard.isKeyDown(Keyboard.KEY_LSHIFT)) {
             tooltip.add(Localization.translate("press.lshift"));
         }
         if (Keyboard.isKeyDown(Keyboard.KEY_LSHIFT)) {
-
         }
         super.addInformation(stack, tooltip);
-
     }
 
     public ContainerMenuSteamWireInsulator getGuiContainer(final Player var1) {
         return new ContainerMenuSteamWireInsulator(var1, this);
-
     }
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
-
-
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenSteamWireInsulator((ContainerMenuSteamWireInsulator) menu);
     }
 
     @Override
     public void init() {
-
-
     }
 
     @Override
@@ -142,7 +130,6 @@ public class BlockEntitySteamWireInsulator extends BlockEntityElectricMachine im
 
     @Override
     public void onUpdate() {
-
     }
 
     public void onLoaded() {
@@ -151,14 +138,11 @@ public class BlockEntitySteamWireInsulator extends BlockEntityElectricMachine im
             inputSlotA.load();
             this.getOutput();
         }
-
-
     }
 
     public void readFromNBT(CompoundTag nbttagcompound) {
         super.readFromNBT(nbttagcompound);
         this.progress = nbttagcompound.getShort("progress");
-
     }
 
     public CompoundTag writeToNBT(CompoundTag nbttagcompound) {
@@ -175,7 +159,6 @@ public class BlockEntitySteamWireInsulator extends BlockEntityElectricMachine im
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     @Override
@@ -207,17 +190,17 @@ public class BlockEntitySteamWireInsulator extends BlockEntityElectricMachine im
     public void updateEntityServer() {
         super.updateEntityServer();
 
-
         if (this.output != null && !this.inputSlotA.isEmpty() && this.outputSlot.canAdd(this.output
                 .getRecipe()
-                .getOutput().items) && this.inputSlotA.continue_process(this.output) && this.steam.canUseEnergy(energyConsume) && this.pressure.getEnergy() == 1) {
+                .getOutput().items) && this.inputSlotA.continue_process(this.output) && this.steam.canUseEnergy(energyConsume)
+                && this.pressure.getEnergy() == 1) {
             if (!this.getActive()) {
                 setActive(true);
             }
             if (this.progress == 0) {
                 initiate(0);
             }
-            this.progress = (short) (this.progress + 1);
+            this.progress = (short)(this.progress + 1);
             this.steam.useEnergy(energyConsume);
             double k = this.progress;
 
@@ -240,10 +223,7 @@ public class BlockEntitySteamWireInsulator extends BlockEntityElectricMachine im
                 setActive(false);
             }
         }
-
-
     }
-
 
     public void operate() {
         for (int i = 0; i < 1; i++) {
@@ -261,9 +241,7 @@ public class BlockEntitySteamWireInsulator extends BlockEntityElectricMachine im
         this.outputSlot.add(this.output.getRecipe().getOutput().items);
     }
 
-
     public double getProgress() {
         return this.guiProgress;
     }
-
 }

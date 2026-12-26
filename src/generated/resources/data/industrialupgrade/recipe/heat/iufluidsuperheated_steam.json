@@ -1,0 +1,20 @@
+{
+  "type": "industrialupgrade:heat",
+  "inputs": [
+    {
+      "type": "fluid",
+      "amount": 200,
+      "id": "industrialupgrade:iufluidsteam",
+      "toFluidRecipe": true
+    }
+  ],
+  "isFluidRecipe": true,
+  "outputs": [
+    {
+      "type": "fluid",
+      "amount": 100,
+      "id": "industrialupgrade:iufluidsuperheated_steam",
+      "toFluidRecipe": true
+    }
+  ]
+}

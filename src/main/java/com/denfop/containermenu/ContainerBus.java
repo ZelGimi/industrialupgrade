@@ -6,8 +6,6 @@ import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.inventory.Slot;
 
 public class ContainerBus extends ContainerMenuFullInv<BlockEntityBus> {
-
-
     public ContainerBus(Player entityPlayer, BlockEntityBus tileEntity1) {
         super(entityPlayer, tileEntity1, 171);
         for (int i = 0; i < 9; i++) {
@@ -28,7 +26,8 @@ public class ContainerBus extends ContainerMenuFullInv<BlockEntityBus> {
         super.clicked(slotId, dragType, clickType, player);
     }
 
-    protected void addPlayerInventorySlots(net.minecraft.world.entity.player.Inventory inventory, int width, int height) {
+    protected void addPlayerInventorySlots(net.minecraft.world.entity.player.Inventory inventory, int width,
+            int height) {
         int n4 = (width - 162) / 2;
 
         int n3;
@@ -41,8 +40,5 @@ public class ContainerBus extends ContainerMenuFullInv<BlockEntityBus> {
         for (n3 = 0; n3 < 9; ++n3) {
             this.addSlot(new Slot(inventory, n3, n4 + n3 * 18, height + -24));
         }
-
     }
-
-
 }

@@ -17,10 +17,8 @@ public class ItemBlockBasaltHeavyOre extends ItemBlockCore<BlockBasaltHeavyOre.T
         return this;
     }
 
-
     @Override
     public String[] getTags() {
         return new String[]{"c:ores/" + getElement().getName().toLowerCase(), "c:ores"};
     }
-
 }

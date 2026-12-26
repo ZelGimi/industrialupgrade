@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:satellite_add",
+  "angle": 1,
+  "colonies": true,
+  "distance": 0.425,
+  "level": "five",
+  "name": "triton",
+  "oxygen": false,
+  "planet": "neptune",
+  "pressure": false,
+  "rotation": 2.1,
+  "size": 0.045,
+  "system": "solarsystem",
+  "temperature": -220,
+  "texture": "industrialupgrade:textures/planet/triton.png",
+  "time": 1.66,
+  "type_body": "neutral"
+}

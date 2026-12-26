@@ -1,0 +1,26 @@
+{
+  "type": "industrialupgrade:plasticplate",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 4,
+      "id": "industrialupgrade:red_phosphorus",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "fluid",
+      "amount": 200,
+      "id": "industrialupgrade:iufluidoxygen",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 2,
+      "id": "industrialupgrade:phosphorus_oxide",
+      "toFluidRecipe": false
+    }
+  ]
+}

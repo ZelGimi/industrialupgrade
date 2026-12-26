@@ -16,7 +16,7 @@ import java.util.function.Supplier;
 import static com.denfop.register.Register.ITEMS;
 
 public class DataItem<T extends Enum<T> & ISubEnum, E extends Item> {
-    public static List<DeferredHolder<Item, Item>> objects =  Collections.synchronizedList(new ArrayList<>());
+    public static List<DeferredHolder<Item, Item>> objects = Collections.synchronizedList(new ArrayList<>());
     List<DeferredHolder<Item, E>> registryObjectList;
 
     public DataItem(Class<T> typeClass, Class<E> itemClass) {
@@ -37,7 +37,8 @@ public class DataItem<T extends Enum<T> & ISubEnum, E extends Item> {
                     }
                 };
 
-                final ResourceLocation key = ResourceLocation.tryBuild(IUCore.MODID, type.getMainPath() + "/" + type.getSerializedName() + type.getOtherPart());
+                final ResourceLocation key = ResourceLocation.tryBuild(IUCore.MODID, type.getMainPath() + "/"
+                        + type.getSerializedName() + type.getOtherPart());
                 if (indexMax < type.getId())
                     indexMax = type.getId();
                 if (!type.register())
@@ -80,7 +81,6 @@ public class DataItem<T extends Enum<T> & ISubEnum, E extends Item> {
     }
 
     public DeferredHolder<Item, E> getRegistryObject(int meta) {
-
         return registryObjectList.get(meta % registryObjectList.size());
     }
 
@@ -112,5 +112,4 @@ public class DataItem<T extends Enum<T> & ISubEnum, E extends Item> {
     public E getItem(T meta) {
         return registryObjectList.get(meta.getId()).get();
     }
-
 }

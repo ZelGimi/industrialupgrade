@@ -1,6 +1,5 @@
 package com.denfop.items;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUCore;
 import com.denfop.tabs.IItemTab;
@@ -25,10 +24,8 @@ import org.jetbrains.annotations.Nullable;
 import java.util.List;
 
 public class ItemPipette extends ItemFluidContainer implements IItemTab {
-
     public ItemPipette() {
         super(10000, ModConfig.itemInt("pipette_capacity", 1));
-
     }
 
     @Override
@@ -37,7 +34,8 @@ public class ItemPipette extends ItemFluidContainer implements IItemTab {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, @Nullable Item.TooltipContext level, List<Component> list, TooltipFlag tooltipFlag) {
+    public void appendHoverText(ItemStack stack, @Nullable Item.TooltipContext level, List<Component> list,
+            TooltipFlag tooltipFlag) {
         super.appendHoverText(stack, level, list, tooltipFlag);
         list.add(Component.literal(Localization.translate("iu.pipette.info")));
     }
@@ -57,20 +55,15 @@ public class ItemPipette extends ItemFluidContainer implements IItemTab {
             FluidStack fluid = handler.getFluidInTank(0);
 
             if (!fluid.isEmpty()) {
-
                 handler.drain(fluid.getAmount(), IFluidHandler.FluidAction.EXECUTE);
                 return InteractionResultHolder.success(player.getItemInHand(hand));
             }
-
         }
 
         return InteractionResultHolder.pass(player.getItemInHand(hand));
     }
 
-
     public boolean canfill(Fluid fluid) {
         return true;
     }
-
-
 }

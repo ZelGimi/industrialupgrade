@@ -37,7 +37,6 @@ import java.util.LinkedList;
 import java.util.List;
 
 public class BaseUpgradeBaseSystem implements UpgradeBaseSystem {
-
     List<UpgradeModificator> list_modificators;
     int max;
 
@@ -190,8 +189,7 @@ public class BaseUpgradeBaseSystem implements UpgradeBaseSystem {
 
     @Override
     public boolean hasInMap(final ItemStack stack) {
-        return stack.has(DataComponentsInit.UPGRADE_ITEM)
-                && !stack.getOrDefault(DataComponentsInit.UPGRADE_ITEM, com.denfop.datacomponent.UpgradeItem.EMPTY)
+        return !stack.getOrDefault(DataComponentsInit.UPGRADE_ITEM, com.denfop.datacomponent.UpgradeItem.EMPTY)
                 .equals(com.denfop.datacomponent.UpgradeItem.EMPTY);
     }
 
@@ -220,19 +218,20 @@ public class BaseUpgradeBaseSystem implements UpgradeBaseSystem {
             for (UpgradeItemInform upgradeItemInform : list) {
                 if (upgradeItemInform.upgrade.equals(enumInfoUpgradeModules)) {
                     if (upgradeItemInform.number < upgradeItemInform.upgrade.max) {
-                        stringList.add(ChatFormatting.GREEN + "" + (upgradeItemInform.upgrade.max - upgradeItemInform.number) +
-                                "x " + (com.denfop.utils.ModUtils.cleanComponentString(new ItemStack(
+                        stringList.add(ChatFormatting.GREEN + "" + (upgradeItemInform.upgrade.max - upgradeItemInform.number)
+                                +
+                                "x " + (new ItemStack(
                                 IUItem.upgrademodule.getItemFromMeta(enumInfoUpgradeModules.ordinal()),
                                 1
-                        ).getDisplayName().getString())));
+                        ).getHoverName().getString()));
                     }
                     continue cycle;
                 }
             }
-            stringList.add(ChatFormatting.GREEN + "" + (enumInfoUpgradeModules.max) + "x " + (com.denfop.utils.ModUtils.cleanComponentString(new ItemStack(
+            stringList.add(ChatFormatting.GREEN + "" + (enumInfoUpgradeModules.max) + "x " + (new ItemStack(
                     IUItem.upgrademodule.getItemFromMeta(enumInfoUpgradeModules.ordinal()),
                     1
-            ).getDisplayName().getString())));
+            ).getHoverName().getString()));
         }
         return list != null ? stringList : Collections.emptyList();
     }
@@ -294,6 +293,7 @@ public class BaseUpgradeBaseSystem implements UpgradeBaseSystem {
 
         int modesTagList = upgradeItem.amount();
         int ost = upgradeItem.upgradeModificators().size() + 4 - modesTagList;
+        upgradeItem = upgradeItem.updateRegistry(stack, true);
         upgradeItem = upgradeItem.updateCanUpgrade(stack, ost > 0);
         upgradeItem.updateListUpgrades(stack, getPositiveUpgradeFromLevel(stack));
 
@@ -301,6 +301,9 @@ public class BaseUpgradeBaseSystem implements UpgradeBaseSystem {
     }
 
     public List<Integer> getUpgradeFromList(ItemStack stack) {
+        if (stack.getItem() instanceof LevelInstruments) {
+            return getPositiveUpgradeFromLevel(stack);
+        }
         return stack.getOrDefault(DataComponentsInit.UPGRADE_ITEM, com.denfop.datacomponent.UpgradeItem.EMPTY).listUpgrades();
     }
 
@@ -341,8 +344,16 @@ public class BaseUpgradeBaseSystem implements UpgradeBaseSystem {
         applyResolvedEnchantment(lookup, stack, Enchantments.SILK_TOUCH,
                 EnumInfoUpgradeModules.SILK_TOUCH, 1);
 
-        applyResolvedEnchantment(lookup, stack, Enchantments.FORTUNE,
-                EnumInfoUpgradeModules.LUCKY, getModulesValue(EnumInfoUpgradeModules.LUCKY, stack));
+        int moduleFortune = getModulesValue(EnumInfoUpgradeModules.LUCKY, stack);
+        if (stack.getItem() instanceof LevelInstruments instruments) {
+            int fortune = instruments.getLevelFortune(stack, moduleFortune);
+            if (fortune > 0) {
+                stack.enchant(lookup.getOrThrow(Enchantments.FORTUNE), fortune);
+            }
+        } else {
+            applyResolvedEnchantment(lookup, stack, Enchantments.FORTUNE,
+                    EnumInfoUpgradeModules.LUCKY, moduleFortune);
+        }
 
         applyResolvedEnchantment(lookup, stack, Enchantments.EFFICIENCY,
                 EnumInfoUpgradeModules.EFFICIENT, calculateEfficiencyLevel(stack));
@@ -402,7 +413,8 @@ public class BaseUpgradeBaseSystem implements UpgradeBaseSystem {
         return baseLevel + (moduleLevel - 1) * 2;
     }
 
-    public void updateBlackListFromNBT(final UpgradeWithBlackList item, final ItemStack stack, CompoundTag nbt, RegistryAccess registryAccess) {
+    public void updateBlackListFromNBT(final UpgradeWithBlackList item, final ItemStack stack, CompoundTag nbt,
+            RegistryAccess registryAccess) {
         this.updateListFromNBT(item, stack, registryAccess);
     }
 

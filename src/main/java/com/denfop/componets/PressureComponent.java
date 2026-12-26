@@ -89,8 +89,6 @@ public class PressureComponent extends AbstractComponent {
         this.buffer.need = nbt.getBoolean("need");
         this.buffer.allow = nbt.getBoolean("allow");
         this.auto = nbt.getBoolean("auto");
-
-
     }
 
     public CustomPacketBuffer updateComponent() {
@@ -120,18 +118,13 @@ public class PressureComponent extends AbstractComponent {
         }
         if (!this.parent.getLevel().isClientSide) {
             if (this.sinkDirections.isEmpty() && this.sourceDirections.isEmpty()) {
-
             } else {
-
-
                 this.createDelegate();
                 NeoForge.EVENT_BUS.post(new PressureTileLoadEvent(this.delegate, this.parent.getLevel()));
             }
 
             this.loaded = true;
-
         }
-
     }
 
     public TypePurifierJob getPurifierJob() {
@@ -142,11 +135,10 @@ public class PressureComponent extends AbstractComponent {
         return false;
     }
 
-
     public void createDelegate() {
         if (this.delegate != null) {
         } else {
-            assert !this.sinkDirections.isEmpty() || !this.sourceDirections.isEmpty();
+            assert!this.sinkDirections.isEmpty() || !this.sourceDirections.isEmpty();
 
             if (this.sinkDirections.isEmpty()) {
                 this.delegate = new EnergyNetDelegateSource(this);
@@ -159,7 +151,6 @@ public class PressureComponent extends AbstractComponent {
         }
     }
 
-
     @Override
     public boolean onBlockActivated(Player player, InteractionHand hand) {
         super.onBlockActivated(player, hand);
@@ -168,8 +159,6 @@ public class PressureComponent extends AbstractComponent {
 
     public void onUnloaded() {
         if (this.delegate != null) {
-
-
             NeoForge.EVENT_BUS.post(new PressureTileUnloadEvent(this.delegate, this.parent.getLevel()));
             this.delegate = null;
         }
@@ -196,7 +185,6 @@ public class PressureComponent extends AbstractComponent {
         this.auto = is.readBoolean();
     }
 
-
     public double getCapacity() {
         return this.buffer.capacity;
     }
@@ -212,22 +200,17 @@ public class PressureComponent extends AbstractComponent {
         return this.buffer.storage;
     }
 
-
     public double getFillRatio() {
         return this.buffer.storage / this.buffer.capacity;
     }
 
-
     public double addEnergy(double amount) {
-
         this.buffer.storage += amount;
         this.buffer.storage = Math.min(this.buffer.storage, this.buffer.capacity);
         this.buffer.storage = Math.max(this.buffer.storage, 0);
 
-
         return amount;
     }
-
 
     public boolean canUseEnergy(double amount) {
         return this.buffer.storage >= amount;
@@ -280,7 +263,6 @@ public class PressureComponent extends AbstractComponent {
         this.buffer.sourceTier = tier;
     }
 
-
     public void setReceivingEnabled(boolean enabled) {
         this.delegate.receivingDisabled = !enabled;
     }
@@ -289,13 +271,9 @@ public class PressureComponent extends AbstractComponent {
         this.delegate.sendingSidabled = !enabled;
     }
 
-
     public void setDirections(Set<Direction> sinkDirections, Set<Direction> sourceDirections) {
-
         if (this.delegate != null) {
-
-
-            assert !this.parent.getLevel().isClientSide;
+            assert!this.parent.getLevel().isClientSide;
 
             NeoForge.EVENT_BUS.post(new PressureTileUnloadEvent(this.delegate, parent.getLevel()));
         }
@@ -309,20 +287,15 @@ public class PressureComponent extends AbstractComponent {
         }
 
         if (this.delegate != null) {
-
             delegate.sinkDirections = sinkDirections;
             delegate.sourceDirections = sourceDirections;
-            assert !this.parent.getLevel().isClientSide;
+            assert!this.parent.getLevel().isClientSide;
 
             NeoForge.EVENT_BUS.post(new PressureTileLoadEvent(this.delegate, parent.getLevel()));
         }
-
-
     }
 
     public IPressureTile getDelegate() {
         return this.delegate;
     }
-
-
 }

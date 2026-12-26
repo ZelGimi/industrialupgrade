@@ -8,7 +8,6 @@ import net.neoforged.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
 public final class PollutionAnalyzerClientHooks {
-
     private PollutionAnalyzerClientHooks() {
     }
 

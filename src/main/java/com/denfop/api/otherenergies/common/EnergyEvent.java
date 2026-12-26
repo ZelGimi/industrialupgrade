@@ -1,11 +1,9 @@
 package com.denfop.api.otherenergies.common;
 
-
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.event.level.LevelEvent;
 
 public class EnergyEvent extends LevelEvent {
-
     private final EnumTypeEvent event;
     private final EnergyType energyType;
     private final ITile tile;
@@ -28,6 +26,4 @@ public class EnergyEvent extends LevelEvent {
     public ITile getTile() {
         return tile;
     }
-
-
 }

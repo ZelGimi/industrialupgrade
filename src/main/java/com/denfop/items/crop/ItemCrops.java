@@ -6,13 +6,16 @@ import com.denfop.api.crop.CropNetwork;
 import com.denfop.api.crop.ICrop;
 import com.denfop.api.crop.ICropItem;
 import com.denfop.api.crop.genetics.Genome;
+import com.denfop.api.storage.PatternItem;
 import com.denfop.blocks.ISubEnum;
 import com.denfop.datacomponent.DataComponentsInit;
 import com.denfop.items.IProperties;
 import com.denfop.items.ItemMain;
+import com.denfop.items.storage.ItemPattern;
 import com.denfop.utils.Keyboard;
 import net.minecraft.ChatFormatting;
 import net.minecraft.Util;
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -22,17 +25,18 @@ import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 import java.util.Locale;
 
-public class ItemCrops<T extends Enum<T> & ISubEnum> extends ItemMain<T> implements ICropItem, IProperties {
+public class ItemCrops<T extends Enum<T> & ISubEnum> extends ItemMain<T> implements IProperties, ICropItem {
     public ItemCrops(T element) {
         super(new Item.Properties(), element);
         IUCore.proxy.addProperties(this);
     }
-
 
     protected String getOrCreateDescriptionId() {
         if (this.nameItem == null) {
@@ -51,20 +55,23 @@ public class ItemCrops<T extends Enum<T> & ISubEnum> extends ItemMain<T> impleme
 
         return this.nameItem;
     }
-
+    @OnlyIn(Dist.CLIENT)
     @Override
     public String[] properties() {
-        return new String[]{"id"};
+        return new String[]{"written"};
     }
 
     @Override
-    public float getItemProperty(ItemStack itemStack, ClientLevel level, LivingEntity entity, int p174679, String property) {
-        ICrop crop = getCrop(0, itemStack);
-        if (Keyboard.isKeyDown(Keyboard.KEY_LSHIFT))
-            return crop.getId() == 3 ? -1 : crop.getId();
-        return -1;
-    }
+    @OnlyIn(Dist.CLIENT)
+    public float getItemProperty(ItemStack stack, ClientLevel level, LivingEntity entity, int p174679, String property) {
+        if (property.trim().equals("written")) {
+            if (stack.getItem() instanceof ItemCrops) {
+                return Screen.hasShiftDown() ? 1.0F : 0.5F;
+            }
+        }
 
+        return 0.0F;
+    }
 
     @Override
     public void appendHoverText(
@@ -73,11 +80,14 @@ public class ItemCrops<T extends Enum<T> & ISubEnum> extends ItemMain<T> impleme
             List<Component> tooltip,
             TooltipFlag flag
     ) {
-        tooltip.add(Component.translatable("iu.use_agriculture_analyzer").append(Component.translatable(IUItem.agricultural_analyzer.getItem().getDescriptionId())));
+        tooltip.add(Component.translatable("iu.use_agriculture_analyzer").append(Component.translatable(IUItem.agricultural_analyzer
+                .getItem().getDescriptionId())));
 
         super.appendHoverText(stack, level, tooltip, flag);
 
         ICrop crop = getCrop(0, stack);
+        if (crop == null)
+            return;
         if (crop.getId() != 3) {
             ItemStack soil = crop.getSoil().getStack();
             if (!soil.isEmpty()) {
@@ -109,10 +119,11 @@ public class ItemCrops<T extends Enum<T> & ISubEnum> extends ItemMain<T> impleme
     @Override
     public Component getName(ItemStack stack) {
         ICrop crop = CropNetwork.instance.getCrop(stack.getOrDefault(DataComponentsInit.CROP, 0));
+        if (crop == null)
+            return super.getName(stack);
         return Component.translatable(super.getDescriptionId(stack)).append(Component.literal(": "))
                 .append(Component.translatable("crop." + crop.getName()));
     }
-
 
     public ICrop getCrop(int meta, ItemStack stack) {
         return CropNetwork.instance.getCrop(stack.getOrDefault(DataComponentsInit.CROP, 0));

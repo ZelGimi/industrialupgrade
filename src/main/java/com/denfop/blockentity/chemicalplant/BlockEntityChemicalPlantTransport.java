@@ -9,7 +9,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityChemicalPlantTransport extends BlockEntityMultiBlockElement implements ITransport {
-
     public BlockEntityChemicalPlantTransport(BlockPos pos, BlockState state) {
         super(BlockChemicalPlantEntity.chemical_plant_transport, pos, state);
     }
@@ -23,5 +22,4 @@ public class BlockEntityChemicalPlantTransport extends BlockEntityMultiBlockElem
     public BlockTileEntity getBlock() {
         return IUItem.chemicalPlant.getBlock(getTeBlock().getId());
     }
-
 }

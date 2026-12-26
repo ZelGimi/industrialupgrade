@@ -45,7 +45,6 @@ public enum BlockEnergyStorageEntity implements MultiBlockEntity, IElectricBlock
 
     ;
 
-
     private final Class<? extends BlockEntityBase> teClass;
     private final int itemMeta;
     private final Rarity rarity;
@@ -56,7 +55,6 @@ public enum BlockEnergyStorageEntity implements MultiBlockEntity, IElectricBlock
 
     BlockEnergyStorageEntity(final Class<? extends BlockEntityBase> teClass, final int itemMeta) {
         this(teClass, itemMeta, Rarity.UNCOMMON);
-
     }
 
     ;
@@ -65,8 +63,6 @@ public enum BlockEnergyStorageEntity implements MultiBlockEntity, IElectricBlock
         this.teClass = teClass;
         this.itemMeta = itemMeta;
         this.rarity = rarity;
-
-
     }
 
     ;
@@ -81,14 +77,12 @@ public enum BlockEnergyStorageEntity implements MultiBlockEntity, IElectricBlock
 
     public void buildDummies() {
         final ModContainer mc = IUCore.instance.modContainer;
-        if (mc == null || !Constants.MOD_ID.equals(mc.getModId())) {
-            throw new IllegalAccessError("Don't mess with this please.");
-        }
+
         if (this.getTeClass() != null) {
             try {
-                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO, defaultState);
+                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO,
+                        defaultState);
             } catch (Exception e) {
-
             }
         }
     }
@@ -107,7 +101,6 @@ public enum BlockEnergyStorageEntity implements MultiBlockEntity, IElectricBlock
     public BlockEntityType<? extends BlockEntityBase> getBlockType() {
         return this.blockType.get();
     }
-
 
     @Override
     public String getName() {
@@ -136,7 +129,6 @@ public enum BlockEnergyStorageEntity implements MultiBlockEntity, IElectricBlock
 
     @Override
     public boolean hasActive() {
-        // TODO Auto-generated method stub
         return false;
     }
 
@@ -151,14 +143,15 @@ public enum BlockEnergyStorageEntity implements MultiBlockEntity, IElectricBlock
         stack = stack.copy();
         if (this.dummyTe == null) {
             try {
-                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO, defaultState);
+                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO,
+                        defaultState);
             } catch (InstantiationException | IllegalAccessException | InvocationTargetException e) {
                 throw new RuntimeException(e);
             }
         }
         ModUtils.nbt(stack).putDouble(
                 "energy",
-                ((IStorage) (((IElectricBlock) this).getDummyElec())).getEUCapacity()
+                ((IStorage)(((IElectricBlock) this).getDummyElec())).getEUCapacity()
         );
         list.add(stack);
         return list;

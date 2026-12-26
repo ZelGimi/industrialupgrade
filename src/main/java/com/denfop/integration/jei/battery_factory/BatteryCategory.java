@@ -35,7 +35,6 @@ import javax.annotation.Nonnull;
 import java.util.List;
 
 public class BatteryCategory extends ScreenMain implements IRecipeCategory<BatteryHandler> {
-
     private final IDrawableStatic bg;
     private final ContainerMenuBattery container1;
     private final ScreenWidget progress_bar;
@@ -46,8 +45,10 @@ public class BatteryCategory extends ScreenMain implements IRecipeCategory<Batte
     public BatteryCategory(
             final IGuiHelper guiHelper, JeiInform jeiInform
     ) {
-        super(((BlockEntityBatteryFactory) BlockBaseMachine3Entity.battery_factory.getDummyTe()).getGuiContainer(Minecraft.getInstance().player));
-        bg = guiHelper.createDrawable(ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guimachine" +
+        super(((BlockEntityBatteryFactory) BlockBaseMachine3Entity.battery_factory.getDummyTe()).getGuiContainer(Minecraft
+                .getInstance().player));
+        bg = guiHelper.createDrawable(ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guimachine"
+                +
                         ".png"), 3, 3, 140,
                 77
         );
@@ -65,7 +66,6 @@ public class BatteryCategory extends ScreenMain implements IRecipeCategory<Batte
         this.title = net.minecraft.network.chat.Component.literal(getTitles());
     }
 
-
     @Nonnull
     @Override
     public String getTitles() {
@@ -73,7 +73,8 @@ public class BatteryCategory extends ScreenMain implements IRecipeCategory<Batte
     }
 
     @Override
-    public void draw(BatteryHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX, double mouseY) {
+    public void draw(BatteryHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX,
+            double mouseY) {
         if (this.energy < 100) {
             energy++;
         }
@@ -100,25 +101,21 @@ public class BatteryCategory extends ScreenMain implements IRecipeCategory<Batte
         return bg;
     }
 
-
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, BatteryHandler recipes, IFocusGroup focuses) {
         final List<SlotInvSlot> slots1 = container1.findClassSlots(InventoryRecipes.class);
         final List<ItemStack> inputs = recipes.getInputs1();
         int i = 0;
         for (; i < inputs.size(); i++) {
-            JeiIngredientHelper.addInputSlot(builder, RecipeIngredientRole.INPUT, slots1.get(i).getJeiX(), slots1.get(i).getJeiY(), recipes, i, inputs.get(i));
-
+            JeiIngredientHelper.addInputSlot(builder, RecipeIngredientRole.INPUT, slots1.get(i).getJeiX(),
+                    slots1.get(i).getJeiY(), recipes, i, inputs.get(i));
         }
 
         final SlotInvSlot outputSlot = container1.findClassSlot(InventoryOutput.class);
         builder.addSlot(RecipeIngredientRole.OUTPUT, outputSlot.getJeiX(), outputSlot.getJeiY()).addItemStack(recipes.getOutput());
     }
 
-
     protected ResourceLocation getTexture() {
         return ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guimachine.png");
     }
-
-
 }

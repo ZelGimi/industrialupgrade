@@ -32,21 +32,21 @@ import javax.annotation.Nonnull;
 import java.util.List;
 
 public class ItemDividerFluidCategory extends ScreenMain implements IRecipeCategory<ItemDividerFluidHandler> {
-
     private final IDrawableStatic bg;
     private final JeiInform jeiInform;
     private final ContainerMenuItemDividerFluids container1;
     private final ScreenWidget progress_bar;
     private int progress;
 
-
     public ItemDividerFluidCategory(
             IGuiHelper guiHelper, JeiInform jeiInform
     ) {
-        super(((BlockEntityItemDividerFluids) BlockBaseMachine3Entity.item_divider_to_fluid.getDummyTe()).getGuiContainer(Minecraft.getInstance().player));
+        super(((BlockEntityItemDividerFluids) BlockBaseMachine3Entity.item_divider_to_fluid.getDummyTe()).getGuiContainer(Minecraft
+                .getInstance().player));
         this.jeiInform = jeiInform;
         this.title = net.minecraft.network.chat.Component.literal(getTitles());
-        bg = guiHelper.createDrawable(ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guimachine" +
+        bg = guiHelper.createDrawable(ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guimachine"
+                +
                         ".png"), 3, 3, 140,
                 107
         );
@@ -56,7 +56,7 @@ public class ItemDividerFluidCategory extends ScreenMain implements IRecipeCateg
         );
         this.container1 = (ContainerMenuItemDividerFluids) this.getContainer();
         progress_bar = new ScreenWidget(this, 70, 35, EnumTypeComponent.PROCESS,
-                new WidgetDefault<>(new ComponentProgress(this.container1.base, 1, (short) 100))
+                new WidgetDefault<>(new ComponentProgress(this.container1.base, 1,(short) 100))
         );
         this.componentList.add(progress_bar);
         this.addWidget(TankWidget.createNormal(this, 26 + 71, 17, container1.base.fluidTank1));
@@ -74,7 +74,6 @@ public class ItemDividerFluidCategory extends ScreenMain implements IRecipeCateg
         return Localization.translate((JEICompat.getBlockStack(BlockBaseMachine3Entity.item_divider_to_fluid)).getDescriptionId());
     }
 
-
     @Nonnull
     @Override
     public IDrawable getBackground() {
@@ -82,7 +81,8 @@ public class ItemDividerFluidCategory extends ScreenMain implements IRecipeCateg
     }
 
     @Override
-    public void draw(ItemDividerFluidHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX, double mouseY) {
+    public void draw(ItemDividerFluidHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX,
+            double mouseY) {
         progress++;
         double xScale = progress / 100D;
         if (xScale >= 1) {
@@ -98,16 +98,14 @@ public class ItemDividerFluidCategory extends ScreenMain implements IRecipeCateg
 
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, ItemDividerFluidHandler recipe, IFocusGroup focuses) {
-        builder.addSlot(RecipeIngredientRole.OUTPUT, 30 + 71, 21).setFluidRenderer(10000, true, 12, 47).addFluidStack(recipe.getOutput().getFluid(), recipe.getOutput().getAmount());
-        builder.addSlot(RecipeIngredientRole.OUTPUT, 50 + 71, 21).setFluidRenderer(10000, true, 12, 47).addFluidStack(recipe.getOutput1().getFluid(), recipe.getOutput1().getAmount());
+        builder.addSlot(RecipeIngredientRole.OUTPUT, 30 + 71, 21).setFluidRenderer(10000, true, 12, 47).addFluidStack(recipe
+                .getOutput().getFluid(), recipe.getOutput().getAmount());
+        builder.addSlot(RecipeIngredientRole.OUTPUT, 50 + 71, 21).setFluidRenderer(10000, true, 12, 47).addFluidStack(recipe
+                .getOutput1().getFluid(), recipe.getOutput1().getAmount());
         builder.addSlot(RecipeIngredientRole.INPUT, 40 - 20, 45).addItemStack(recipe.getInput());
-
     }
-
 
     protected ResourceLocation getTexture() {
         return ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guimachine.png");
     }
-
-
 }

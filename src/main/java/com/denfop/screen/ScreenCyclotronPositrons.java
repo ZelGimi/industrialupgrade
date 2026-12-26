@@ -8,7 +8,6 @@ import com.denfop.containermenu.ContainerMenuPositrons;
 import net.minecraft.resources.ResourceLocation;
 
 public class ScreenCyclotronPositrons<T extends ContainerMenuPositrons> extends ScreenMain<ContainerMenuPositrons> {
-
     public ScreenCyclotronPositrons(ContainerMenuPositrons guiContainer) {
         super(guiContainer);
         this.componentList.clear();
@@ -21,5 +20,4 @@ public class ScreenCyclotronPositrons<T extends ContainerMenuPositrons> extends 
     protected ResourceLocation getTexture() {
         return ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guicyclotron2.png");
     }
-
 }

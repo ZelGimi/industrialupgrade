@@ -46,10 +46,8 @@ import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 import java.io.IOException;
 import java.util.*;
 
-
 public abstract class BlockEntityMultiMatter extends BlockEntityElectricMachine implements IUpgradableBlock,
         IUpdatableTileEvent, IType, IUpdateTick, IMatter {
-
     public static Map<ResourceKey<Level>, Map<ChunkPos, List<IMatter>>> worldMatterMap = new HashMap<>();
     public final InventoryUpgrade upgradeSlot;
     public final InventoryRecipes amplifierSlot;
@@ -68,11 +66,12 @@ public abstract class BlockEntityMultiMatter extends BlockEntityElectricMachine 
     private double lastEnergy;
     private MachineRecipe recipe;
 
-    public BlockEntityMultiMatter(double storageEnergy, int sizeTank, double maxtempEnergy, MultiBlockEntity multiTileBlock, BlockPos pos, BlockState blockState) {
+    public BlockEntityMultiMatter(double storageEnergy, int sizeTank, double maxtempEnergy, MultiBlockEntity multiTileBlock,
+            BlockPos pos, BlockState blockState) {
         super(Math.round(maxtempEnergy * 1), 3, 1, multiTileBlock, pos, blockState);
-        this.amplifierSlot = new InventoryRecipes(this, "matterAmplifier", this);
+        this.amplifierSlot = new InventoryRecipes(this, "matteramplifier", this);
 
-        this.energycost = (float) (storageEnergy * 1);
+        this.energycost = (float)(storageEnergy * 1);
         this.outputSlot = new InventoryOutput(this, 1);
         this.containerslot = new InventoryFluidByList(
                 this,
@@ -93,8 +92,8 @@ public abstract class BlockEntityMultiMatter extends BlockEntityElectricMachine 
                                         energy.setEnabled(input == 0);
                                         work = input != 0;
                                         energy.setReceivingEnabled(work);
-                                    }
-                                }
+            }
+        }
         );
     }
 
@@ -116,9 +115,7 @@ public abstract class BlockEntityMultiMatter extends BlockEntityElectricMachine 
             tooltip.add(Localization.translate("iu.matter_work_info") + (int) this.energycost);
         }
 
-
         super.addInformation(stack, tooltip);
-
     }
 
     @Override
@@ -130,7 +127,6 @@ public abstract class BlockEntityMultiMatter extends BlockEntityElectricMachine 
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     @Override
@@ -198,12 +194,9 @@ public abstract class BlockEntityMultiMatter extends BlockEntityElectricMachine 
                 }
             }
         }
-
     }
 
     public void onUnloaded() {
-
-
         super.onUnloaded();
         if (!this.getWorld().isClientSide) {
             Map<ChunkPos, List<IMatter>> chunkPosListMap = worldMatterMap.get(this.getWorld().dimension());
@@ -240,11 +233,9 @@ public abstract class BlockEntityMultiMatter extends BlockEntityElectricMachine 
                 double bonus = Math.min(this.scrap, this.energy.getEnergy() - this.lastEnergy);
                 if (bonus > 0.0D) {
                     this.energy.forceAddEnergy(5.0D * bonus);
-                    this.scrap = (int) ((double) this.scrap - bonus);
+                    this.scrap = (int)((double) this.scrap - bonus);
                 }
-
             } else {
-
             }
             if (!this.getActive()) {
                 this.setActive(true);
@@ -267,7 +258,6 @@ public abstract class BlockEntityMultiMatter extends BlockEntityElectricMachine 
             }
 
             this.lastEnergy = this.energy.getEnergy();
-
         } else {
             if (this.getActive()) {
                 this.setActive(false);
@@ -279,19 +269,20 @@ public abstract class BlockEntityMultiMatter extends BlockEntityElectricMachine 
     }
 
     public void attemptGeneration() {
-        int k = (int) (this.energy.getEnergy() / this.energycost);
+        int k = (int)(this.energy.getEnergy() / this.energycost);
         int m;
 
         if (this.fluidTank.getFluidAmount() + 1 > this.fluidTank.getCapacity()) {
             return;
         }
         m = this.fluidTank.getCapacity() - this.fluidTank.getFluidAmount();
-        this.fluidTank.fill(new FluidStack(FluidName.fluiduu_matter.getInstance().get(), Math.min(m, k)), IFluidHandler.FluidAction.EXECUTE);
+        this.fluidTank.fill(new FluidStack(FluidName.fluiduu_matter.getInstance().get(), Math.min(m, k)), IFluidHandler
+                .FluidAction.EXECUTE);
         this.energy.useEnergy(this.energycost * Math.min(m, k));
     }
 
     public String getProgressAsString() {
-        int p = Math.min((int) (this.energy.getEnergy() * 100.0D / this.energycost), 100);
+        int p = Math.min((int)(this.energy.getEnergy() * 100.0D / this.energycost), 100);
         return "" + p + "%";
     }
 
@@ -300,7 +291,8 @@ public abstract class BlockEntityMultiMatter extends BlockEntityElectricMachine 
     }
 
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player entityPlayer, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player entityPlayer,
+            ContainerMenuBase<? extends CustomWorldContainer> menu) {
         return new ScreenMultiMatter((ContainerMenuMultiMatter) menu);
     }
 
@@ -322,10 +314,8 @@ public abstract class BlockEntityMultiMatter extends BlockEntityElectricMachine 
         );
     }
 
-
     @Override
     public void onUpdate() {
-
     }
 
     @Override
@@ -342,5 +332,4 @@ public abstract class BlockEntityMultiMatter extends BlockEntityElectricMachine 
             this.amountScrap = recipe.getRecipe().getOutput().metadata.getInt("amount");
         }
     }
-
 }

@@ -14,7 +14,6 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 
 public class ColonyHouse extends Building implements IBuildingHouse {
-
     private final EnumHouses houses;
     private byte freeWorkers;
     private byte workers;
@@ -25,7 +24,8 @@ public class ColonyHouse extends Building implements IBuildingHouse {
     public ColonyHouse(EnumHouses houses, IColony colonie, boolean simulate) {
         super(colonie);
         this.houses = houses;
-        this.peoples = (byte) ((byte) houses.getMax() / 2 + WorldBaseGen.random.nextInt(houses.getMax() / 2 + 1));
+        this.peoples = (byte)((byte) houses.getMax() / 2 + WorldBaseGen.random.nextInt(houses.getMax() / 2
+                + 1));
         this.timeToDecrease = 3;
         this.timeToIncrease = 20;
         this.freeWorkers = peoples;
@@ -38,14 +38,12 @@ public class ColonyHouse extends Building implements IBuildingHouse {
         super(colonie);
         int id = tag.getByte("id");
         this.houses = EnumHouses.getID(id);
-        this.peoples = (byte) (tag.getByte("people"));
-        this.freeWorkers = (byte) (tag.getByte("freeWorkers"));
-        this.workers = (byte) (tag.getByte("workers"));
-        this.timeToDecrease = (byte) (tag.getByte("timeToDecrease"));
-        this.timeToIncrease = (byte) (tag.getByte("timeToIncrease"));
+        this.peoples = (byte)(tag.getByte("people"));
+        this.freeWorkers = (byte)(tag.getByte("freeWorkers"));
+        this.workers = (byte)(tag.getByte("workers"));
+        this.timeToDecrease = (byte)(tag.getByte("timeToDecrease"));
+        this.timeToIncrease = (byte)(tag.getByte("timeToIncrease"));
         this.getColony().addBuilding(this);
-
-
     }
 
     public ColonyHouse(CustomPacketBuffer packetBuffer, Colony colonie) {
@@ -92,7 +90,7 @@ public class ColonyHouse extends Building implements IBuildingHouse {
             if (this.peoples > this.getMaxPeople())
                 this.peoples = (byte) this.getMaxPeople();
             prev = this.peoples - prev;
-            this.freeWorkers += (byte) (prev);
+            this.freeWorkers += (byte)(prev);
             this.getColony().addFreeWorkers(prev);
         } else {
             peoples = Math.abs(peoples);
@@ -141,12 +139,12 @@ public class ColonyHouse extends Building implements IBuildingHouse {
     @Override
     public CompoundTag writeTag(final CompoundTag tag, HolderLookup.Provider p_323640_) {
         super.writeTag(tag, p_323640_);
-        tag.putByte("id", (byte) this.houses.ordinal());
-        tag.putByte("people", (byte) (this.peoples));
-        tag.putByte("workers", (byte) (this.workers));
-        tag.putByte("freeWorkers", (byte) (this.freeWorkers));
-        tag.putByte("timeToDecrease", (byte) (this.timeToDecrease));
-        tag.putByte("timeToDecrease", (byte) (this.timeToIncrease));
+        tag.putByte("id",(byte) this.houses.ordinal());
+        tag.putByte("people",(byte)(this.peoples));
+        tag.putByte("workers",(byte)(this.workers));
+        tag.putByte("freeWorkers",(byte)(this.freeWorkers));
+        tag.putByte("timeToDecrease",(byte)(this.timeToDecrease));
+        tag.putByte("timeToDecrease",(byte)(this.timeToIncrease));
         return tag;
     }
 
@@ -157,7 +155,6 @@ public class ColonyHouse extends Building implements IBuildingHouse {
 
     @Override
     public void work() {
-
         boolean problem = false;
         if (this.getColony().getEnergy() >= this.getEnergy()) {
             this.getColony().useEnergy(this.getEnergy());
@@ -166,7 +163,6 @@ public class ColonyHouse extends Building implements IBuildingHouse {
                 this.getColony().getProblems().add(EnumProblems.ENERGY);
             }
             problem = true;
-
         }
         if (this.houses.getConsumeOxygen() * this.peoples > this.getColony().getOxygen()) {
             if (!this.getColony().getProblems().contains(EnumProblems.OXYGEN)) {
@@ -175,7 +171,7 @@ public class ColonyHouse extends Building implements IBuildingHouse {
             this.getColony().useOxygen(this.getColony().getOxygen());
             problem = true;
         } else {
-            this.getColony().useOxygen((int) (this.houses.getConsumeOxygen() * this.peoples));
+            this.getColony().useOxygen((int)(this.houses.getConsumeOxygen() * this.peoples));
         }
         if (this.peoples > this.getColony().getFood()) {
             if (!this.getColony().getProblems().contains(EnumProblems.FOOD)) {
@@ -188,7 +184,8 @@ public class ColonyHouse extends Building implements IBuildingHouse {
         }
         if (!problem) {
             this.timeToDecrease = 3;
-            if (this.getPeople() < this.getMaxPeople() && this.getColony().canUseFood(this.houses) && this.getColony().canUseOxygen(this.houses)) {
+            if (this.getPeople() < this.getMaxPeople() && this.getColony().canUseFood(this.houses) && this.getColony().canUseOxygen(this
+                    .houses)) {
                 if (timeToIncrease == 0) {
                     this.addPeople(1);
                     this.timeToIncrease = 20;
@@ -218,5 +215,4 @@ public class ColonyHouse extends Building implements IBuildingHouse {
     public byte getId() {
         return 0;
     }
-
 }

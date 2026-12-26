@@ -23,7 +23,6 @@ import java.util.Set;
 ;
 
 public enum BlockGeothermalPumpEntity implements MultiBlockEntity {
-
     geothermal_controller(BlockEntityGeothermalController.class, 0),
     geothermal_exchanger(BlockEntityGeothermalExchanger.class, 1),
     geothermal_casing(BlockEntityGeothermalCasing.class, 2),
@@ -31,7 +30,6 @@ public enum BlockGeothermalPumpEntity implements MultiBlockEntity {
     geothermal_generator(BlockEntityGeothermalGenerator.class, 4),
     geothermal_transport(BlockEntityGeothermalTransport.class, 5),
     geothermal_waste(BlockEntityGeothermalWaste.class, 6);
-
 
     private final Class<? extends BlockEntityBase> teClass;
     private final int itemMeta;
@@ -45,7 +43,6 @@ public enum BlockGeothermalPumpEntity implements MultiBlockEntity {
 
     BlockGeothermalPumpEntity(final Class<? extends BlockEntityBase> teClass, final int itemMeta) {
         this(teClass, itemMeta, Rarity.UNCOMMON);
-
     }
 
     ;
@@ -54,8 +51,6 @@ public enum BlockGeothermalPumpEntity implements MultiBlockEntity {
         this.teClass = teClass;
         this.itemMeta = itemMeta;
         this.rarity = rarity;
-
-
     }
 
     public int getIDBlock() {
@@ -73,14 +68,12 @@ public enum BlockGeothermalPumpEntity implements MultiBlockEntity {
 
     public void buildDummies() {
         final ModContainer mc = IUCore.instance.modContainer;
-        if (mc == null || !Constants.MOD_ID.equals(mc.getModId())) {
-            throw new IllegalAccessError("Don't mess with this please.");
-        }
+
         if (this.getTeClass() != null) {
             try {
-                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO, defaultState);
+                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO,
+                        defaultState);
             } catch (Exception e) {
-
             }
         }
     }
@@ -105,7 +98,6 @@ public enum BlockGeothermalPumpEntity implements MultiBlockEntity {
         return "geothermalpump";
     }
 
-
     @Override
     public String getName() {
         return this.name();
@@ -115,7 +107,6 @@ public enum BlockGeothermalPumpEntity implements MultiBlockEntity {
     public int getId() {
         return this.itemMeta;
     }
-
 
     @Override
     public boolean hasItem() {
@@ -129,7 +120,6 @@ public enum BlockGeothermalPumpEntity implements MultiBlockEntity {
 
     @Override
     public boolean hasActive() {
-        // TODO Auto-generated method stub
         return true;
     }
 

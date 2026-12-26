@@ -13,7 +13,6 @@ import org.lwjgl.glfw.GLFW;
 
 @EventBusSubscriber(modid = IntroConstants.MODID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
 public class IntroClientEvents {
-
     public static final KeyMapping OPEN_INTRO = new KeyMapping(
             "key.industrialupgrade.open_intro",
             KeyConflictContext.IN_GAME,
@@ -29,7 +28,6 @@ public class IntroClientEvents {
 
     @EventBusSubscriber(modid = IntroConstants.MODID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.GAME)
     public static class GameEvents {
-
         @SubscribeEvent
         public static void onClientTick(ClientTickEvent.Post event) {
             Minecraft minecraft = Minecraft.getInstance();

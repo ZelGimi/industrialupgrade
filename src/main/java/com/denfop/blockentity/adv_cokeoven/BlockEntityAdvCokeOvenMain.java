@@ -1,6 +1,5 @@
 package com.denfop.blockentity.adv_cokeoven;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.blockentity.MultiBlockEntity;
@@ -61,7 +60,6 @@ import java.util.List;
 public class BlockEntityAdvCokeOvenMain extends BlockEntityMultiBlockBase implements IMain,
         IUpdatableTileEvent,
         AudioFixer {
-
     public final InventoryDrainTank fluidSlot1;
     public final InventoryOutput output2;
     public final InventoryOutput output1;
@@ -98,8 +96,10 @@ public class BlockEntityAdvCokeOvenMain extends BlockEntityMultiBlockBase implem
         this.output1 = new InventoryOutput(this, 1);
         this.output2 = new InventoryOutput(this, 1);
         this.heat = this.addComponent(HeatComponent.asBasicSink(this, 1000));
-        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("improved_coke_oven_controller_soil_pollution_amount", 0.2D)));
-        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("improved_coke_oven_controller_air_pollution_amount", 0.5D)));
+        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("improved_coke_oven_controller_soil_pollution_amount",
+                0.2D)));
+        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("improved_coke_oven_controller_air_pollution_amount",
+                0.5D)));
     }
 
     public MultiBlockEntity getTeBlock() {
@@ -121,11 +121,9 @@ public class BlockEntityAdvCokeOvenMain extends BlockEntityMultiBlockBase implem
             bar = (int) DecoderHandler.decode(customPacketBuffer);
             sound = (boolean) DecoderHandler.decode(customPacketBuffer);
             heat.buffer.storage = (double) DecoderHandler.decode(customPacketBuffer);
-
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     @Override
@@ -149,8 +147,8 @@ public class BlockEntityAdvCokeOvenMain extends BlockEntityMultiBlockBase implem
     public void addInformation(final ItemStack stack, final List<String> tooltip) {
         super.addInformation(stack, tooltip);
 
-        tooltip.add(Localization.translate("iu.blastfurnace.info5") + com.denfop.utils.ModUtils.cleanComponentString(new ItemStack(IUItem.ForgeHammer.getItem()).getDisplayName().getString()));
-
+        tooltip.add(Localization.translate("iu.blastfurnace.info5") + new ItemStack(IUItem.ForgeHammer.getItem()).getHoverName()
+                .getString());
     }
 
     public EnumTypeAudio getTypeAudio() {
@@ -187,12 +185,12 @@ public class BlockEntityAdvCokeOvenMain extends BlockEntityMultiBlockBase implem
             this.getWorld().playSound(null, this.pos, getSound(), SoundSource.BLOCKS, 1F, 1);
         } else if (soundEvent == 1) {
             new PacketStopSound(getWorld(), this.pos);
-            this.getWorld().playSound(null, this.pos, EnumSound.InterruptOne.getSoundEvent(), SoundSource.BLOCKS, 1F, 1);
+            this.getWorld().playSound(null, this.pos, EnumSound.InterruptOne.getSoundEvent(), SoundSource.BLOCKS,
+                    1F, 1);
         } else {
             new PacketStopSound(getWorld(), this.pos);
         }
     }
-
 
     @Override
     public void updateAfterAssembly() {
@@ -218,10 +216,7 @@ public class BlockEntityAdvCokeOvenMain extends BlockEntityMultiBlockBase implem
 
     @Override
     public void usingBeforeGUI() {
-
-
     }
-
 
     @Override
     public void onLoaded() {
@@ -229,13 +224,11 @@ public class BlockEntityAdvCokeOvenMain extends BlockEntityMultiBlockBase implem
         if (!this.getWorld().isClientSide) {
             new PacketUpdateFieldTile(this, "sound", this.sound);
         }
-
     }
 
     @Override
     public void onUnloaded() {
         super.onUnloaded();
-
     }
 
     @Override
@@ -272,7 +265,8 @@ public class BlockEntityAdvCokeOvenMain extends BlockEntityMultiBlockBase implem
             }
         }
 
-        if (this.heat.getEnergy() > 500 && !this.invSlotBlastFurnace.isEmpty() && this.tank1 != null && this.tank1.getFluidAmount() + 500 <= this.tank1.getCapacity()) {
+        if (this.heat.getEnergy() > 500 && !this.invSlotBlastFurnace.isEmpty() && this.tank1 != null && this.tank1.getFluidAmount()
+                + 500 <= this.tank1.getCapacity()) {
             int amount_stream = tank.getFluidAmount();
             if (this.heat.getEnergy() == this.heat.getCapacity() && tank.getFluidAmount() > 0) {
                 int bar1 = bar;
@@ -293,7 +287,8 @@ public class BlockEntityAdvCokeOvenMain extends BlockEntityMultiBlockBase implem
                         progress = 0;
                         this.invSlotBlastFurnace.get(0).shrink(1);
                         this.setActive(false);
-                        this.tank1.fill(new FluidStack(FluidName.fluidcreosote.getInstance().get(), 500), IFluidHandler.FluidAction.EXECUTE);
+                        this.tank1.fill(new FluidStack(FluidName.fluidcreosote.getInstance().get(), 500), IFluidHandler
+                                .FluidAction.EXECUTE);
                         initiate(2);
                     }
                 }
@@ -304,7 +299,6 @@ public class BlockEntityAdvCokeOvenMain extends BlockEntityMultiBlockBase implem
         if (heat.getEnergy() > 0) {
             heat.useEnergy(1);
         }
-
     }
 
     @Override
@@ -324,7 +318,6 @@ public class BlockEntityAdvCokeOvenMain extends BlockEntityMultiBlockBase implem
             this.heat.onLoaded();
         }
     }
-
 
     @Override
     public IInputFluid getInputFluid() {
@@ -356,12 +349,10 @@ public class BlockEntityAdvCokeOvenMain extends BlockEntityMultiBlockBase implem
         }
     }
 
-
     public void readFromNBT(CompoundTag nbttagcompound) {
         super.readFromNBT(nbttagcompound);
         this.sound = nbttagcompound.getBoolean("sound");
         this.bar = nbttagcompound.getInt("bar");
-
     }
 
     public CompoundTag writeToNBT(CompoundTag nbttagcompound) {
@@ -375,7 +366,6 @@ public class BlockEntityAdvCokeOvenMain extends BlockEntityMultiBlockBase implem
     public double getProgress() {
         return this.progress;
     }
-
 
     @Override
     public void updateTileServer(final Player entityPlayer, final double i) {
@@ -395,7 +385,6 @@ public class BlockEntityAdvCokeOvenMain extends BlockEntityMultiBlockBase implem
                     if (this.getTypeAudio() == EnumTypeAudio.ON) {
                         setType(EnumTypeAudio.OFF);
                         initiate(2);
-
                     }
                 }
                 break;
@@ -403,7 +392,6 @@ public class BlockEntityAdvCokeOvenMain extends BlockEntityMultiBlockBase implem
     }
 
     public void updateField(String name, CustomPacketBuffer is) {
-
         if (name.equals("sound")) {
             try {
                 this.sound = (boolean) DecoderHandler.decode(is);
@@ -430,7 +418,6 @@ public class BlockEntityAdvCokeOvenMain extends BlockEntityMultiBlockBase implem
         return super.onActivated(player, hand, side, vec3);
     }
 
-
     @Override
     public ContainerMenuAdvCokeOven getGuiContainer(final Player entityPlayer) {
         if (!this.entityPlayerList.contains(entityPlayer)) {
@@ -441,11 +428,10 @@ public class BlockEntityAdvCokeOvenMain extends BlockEntityMultiBlockBase implem
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
-
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenAdvCokeOven((ContainerMenuAdvCokeOven) menu);
     }
-
 
     @Override
     public IMainMultiBlock getMain() {
@@ -454,7 +440,6 @@ public class BlockEntityAdvCokeOvenMain extends BlockEntityMultiBlockBase implem
 
     @Override
     public void setMainMultiElement(final IMainMultiBlock main) {
-
     }
 
     @Override
@@ -462,10 +447,7 @@ public class BlockEntityAdvCokeOvenMain extends BlockEntityMultiBlockBase implem
         return true;
     }
 
-
     @Override
     public void onNetworkEvent(final int var1) {
-
     }
-
 }

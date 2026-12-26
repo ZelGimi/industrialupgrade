@@ -1,0 +1,29 @@
+{
+  "type": "industrialupgrade:alloysmelter",
+  "inputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "c:ingots/aluminium",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "c:ingots/magnesium",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:alloyingot/duralumin",
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "temperature": 2000
+  }
+}

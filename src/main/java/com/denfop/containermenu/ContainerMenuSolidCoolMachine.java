@@ -4,12 +4,8 @@ import com.denfop.blockentity.mechanism.BlockEntitySolidCooling;
 import net.minecraft.world.entity.player.Player;
 
 public class ContainerMenuSolidCoolMachine extends ContainerMenuFullInv<BlockEntitySolidCooling> {
-
     public ContainerMenuSolidCoolMachine(Player entityPlayer, BlockEntitySolidCooling tileEntityBaseHeatMachine) {
         super(entityPlayer, tileEntityBaseHeatMachine, 166);
         this.addSlotToContainer(new SlotInvSlot(tileEntityBaseHeatMachine.slot, 0, 100, 40));
-
     }
-
-
 }

@@ -3,7 +3,6 @@ package com.denfop.api.energy.interfaces;
 import net.minecraft.core.Direction;
 
 public interface EnergySource extends EnergyEmitter {
-
     double getPerEnergy();
 
     double getPastEnergy();
@@ -31,5 +30,4 @@ public interface EnergySource extends EnergyEmitter {
     }
 
     int getSourceTier();
-
 }

@@ -9,7 +9,6 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandlerItem;
 import java.util.List;
 
 public interface IRoversItem {
-
     String getName();
 
     EnumTypeRovers getType();

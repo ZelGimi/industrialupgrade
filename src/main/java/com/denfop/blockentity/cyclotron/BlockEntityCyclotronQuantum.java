@@ -19,8 +19,6 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
 public class BlockEntityCyclotronQuantum extends BlockEntityMultiBlockElement implements IQuantum {
-
-
     private final ComponentBaseEnergy positrons;
 
     public BlockEntityCyclotronQuantum(BlockPos pos, BlockState state) {
@@ -40,7 +38,8 @@ public class BlockEntityCyclotronQuantum extends BlockEntityMultiBlockElement im
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenCyclotronQuantum((ContainerMenuCyclotronQuantum) menu);
     }
 
@@ -54,10 +53,8 @@ public class BlockEntityCyclotronQuantum extends BlockEntityMultiBlockElement im
         return IUItem.cyclotron.getBlock(getTeBlock());
     }
 
-
     @Override
     public ComponentBaseEnergy getQuantum() {
         return positrons;
     }
-
 }

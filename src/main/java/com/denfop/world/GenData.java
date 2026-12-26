@@ -1,10 +1,8 @@
 package com.denfop.world;
 
-
 import net.minecraft.nbt.CompoundTag;
 
 public class GenData {
-
     private final int y;
     private final int x;
     private final int z;
@@ -12,7 +10,6 @@ public class GenData {
     private final TypeGas typeGas;
 
     public GenData(int y, int x, int z, TypeGas typeGas) {
-
         this.y = y;
         this.x = x;
         this.z = z;
@@ -29,10 +26,10 @@ public class GenData {
 
     public CompoundTag writeNBT() {
         CompoundTag nbtTagCompound = new CompoundTag();
-        nbtTagCompound.putShort("y", (short) y);
-        nbtTagCompound.putInt("x", (short) x);
-        nbtTagCompound.putInt("z", (short) z);
-        nbtTagCompound.putByte("type", (byte) typeGas.ordinal());
+        nbtTagCompound.putShort("y",(short) y);
+        nbtTagCompound.putInt("x",(short) x);
+        nbtTagCompound.putInt("z",(short) z);
+        nbtTagCompound.putByte("type",(byte) typeGas.ordinal());
         return nbtTagCompound;
     }
 
@@ -51,5 +48,4 @@ public class GenData {
     public int getZ() {
         return z;
     }
-
 }

@@ -1,0 +1,32 @@
+{
+  "type": "industrialupgrade:smeltery",
+  "inputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "c:casings/arsenic",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "c:casings/arsenic",
+      "toFluidRecipe": true
+    }
+  ],
+  "isFluidRecipe": true,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:itemingots/arsenic",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "fluid",
+      "amount": 45,
+      "id": "industrialupgrade:iufluidarsenicum",
+      "toFluidRecipe": true
+    }
+  ]
+}

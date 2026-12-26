@@ -30,24 +30,23 @@ import oshi.util.tuples.Pair;
 import java.util.List;
 
 public class BlockRubWood<T extends Enum<T> & ISubEnum> extends BlockCore<T> implements IBlockTag {
-
     public static final EnumProperty<RubberWoodState> stateProperty = EnumProperty.create("state", RubberWoodState.class);
 
     public BlockRubWood(T[] element, DataMultiBlock<T, ? extends BlockCore<T>, ? extends ItemBlockCore<T>> dataBlock) {
-        super(Properties.of().mapColor(MapColor.WOOD).destroyTime(1f).randomTicks().sound(SoundType.WOOD).requiresCorrectToolForDrops(), element, dataBlock);
+        super(Properties.of().mapColor(MapColor.WOOD).destroyTime(1f).randomTicks().sound(SoundType.WOOD).requiresCorrectToolForDrops(),
+                element, dataBlock);
         this.registerDefaultState(this.stateDefinition.any().setValue(stateProperty, RubberWoodState.plain_y));
         BlockTagsProvider.list.add(this);
-
     }
 
     public static void spawnAsEntity(Level worldIn, BlockPos pos, ItemStack stack) {
         if (!worldIn.isClientSide && !stack.isEmpty() && !worldIn.restoringBlockSnapshots) {
-
             float f = 0.5F;
-            double d0 = (double) (worldIn.random.nextFloat() * 0.5F) + 0.25D;
-            double d1 = (double) (worldIn.random.nextFloat() * 0.5F) + 0.25D;
-            double d2 = (double) (worldIn.random.nextFloat() * 0.5F) + 0.25D;
-            ItemEntity entityitem = new ItemEntity(worldIn, (double) pos.getX() + d0, (double) pos.getY() + d1, (double) pos.getZ() + d2, stack);
+            double d0 = (double)(worldIn.random.nextFloat() * 0.5F) + 0.25D;
+            double d1 = (double)(worldIn.random.nextFloat() * 0.5F) + 0.25D;
+            double d2 = (double)(worldIn.random.nextFloat() * 0.5F) + 0.25D;
+            ItemEntity entityitem = new ItemEntity(worldIn,(double) pos.getX() + d0,(double) pos.getY() + d1,
+                    (double) pos.getZ() + d2, stack);
             entityitem.setDefaultPickUpDelay();
             worldIn.addFreshEntity(entityitem);
         }
@@ -64,7 +63,8 @@ public class BlockRubWood<T extends Enum<T> & ISubEnum> extends BlockCore<T> imp
     @Override
     public PushReaction getPistonPushReaction(BlockState state) {
         RubberWoodState rstate = state.getValue(stateProperty);
-        return rstate != BlockRubWood.RubberWoodState.plain_x && rstate != BlockRubWood.RubberWoodState.plain_y && rstate != BlockRubWood.RubberWoodState.plain_z
+        return rstate != BlockRubWood.RubberWoodState.plain_x && rstate != BlockRubWood.RubberWoodState.plain_y
+                && rstate != BlockRubWood.RubberWoodState.plain_z
                 ? PushReaction.BLOCK
                 : PushReaction.NORMAL;
     }
@@ -80,13 +80,15 @@ public class BlockRubWood<T extends Enum<T> & ISubEnum> extends BlockCore<T> imp
     }
 
     @Override
-    public <T extends Enum<T> & ISubEnum> BlockState getStateForPlacement(T element, BlockPlaceContext context) {
+    public<T extends Enum<T> & ISubEnum> BlockState getStateForPlacement(T element, BlockPlaceContext context) {
         return this.stateDefinition.any().setValue(stateProperty, getPlainAxisState(context.getClickedFace().getAxis()));
     }
 
     @Override
-    public <T extends Enum<T> & ISubEnum> void fillItemCategory(CreativeModeTab p40569, NonNullList<ItemStack> p40570, T element) {
-        p40570.add(new ItemStack(this.stateDefinition.any().setValue(stateProperty, RubberWoodState.values()[element.getId()]).getBlock()));
+    public<T extends Enum<T> & ISubEnum> void fillItemCategory(CreativeModeTab p40569, NonNullList<ItemStack> p40570,
+            T element) {
+        p40570.add(new ItemStack(this.stateDefinition.any().setValue(stateProperty, RubberWoodState.values()[element.getId()])
+                .getBlock()));
     }
 
     @Override
@@ -98,13 +100,16 @@ public class BlockRubWood<T extends Enum<T> & ISubEnum> extends BlockCore<T> imp
                 int chance = 1;
                 if (!(p_60538_.getLevel().random.nextFloat() > chance)) {
                     Item item = this.getMultiData().getItem(RubberWoodState.plain_y.getId());
-                    spawnAsEntity(p_60538_.getLevel(), new BlockPos((int) p_60538_.getParameter(LootContextParams.ORIGIN).x, (int) p_60538_.getParameter(LootContextParams.ORIGIN).y, (int) p_60538_.getParameter(LootContextParams.ORIGIN).z), new ItemStack(item, 1));
+                    spawnAsEntity(p_60538_.getLevel(), new BlockPos((int) p_60538_.getParameter(LootContextParams.ORIGIN)
+                            .x,(int) p_60538_.getParameter(LootContextParams.ORIGIN).y,(int) p_60538_.getParameter(LootContextParams
+                            .ORIGIN).z), new ItemStack(item, 1));
                     if (!p_60537_.getValue(stateProperty).isPlain() && p_60538_.getLevel().random.nextInt(6) == 0) {
-                        spawnAsEntity(p_60538_.getLevel(), new BlockPos((int) p_60538_.getParameter(LootContextParams.ORIGIN).x(), (int) p_60538_.getParameter(LootContextParams.ORIGIN).y, (int) p_60538_.getParameter(LootContextParams.ORIGIN).z), IUItem.latex.copy());
+                        spawnAsEntity(p_60538_.getLevel(), new BlockPos((int) p_60538_.getParameter(LootContextParams.ORIGIN)
+                                .x(),(int) p_60538_.getParameter(LootContextParams.ORIGIN).y,(int) p_60538_.getParameter(LootContextParams
+                                .ORIGIN).z), IUItem.latex.copy());
                     }
                 }
             }
-
         }
         return List.of();
     }
@@ -145,7 +150,6 @@ public class BlockRubWood<T extends Enum<T> & ISubEnum> extends BlockCore<T> imp
             }
         }
     }
-
 
     @Override
     public Pair<String, Integer> getHarvestLevel() {

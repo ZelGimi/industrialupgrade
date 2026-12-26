@@ -20,7 +20,6 @@ import java.util.Iterator;
 import java.util.List;
 
 public class ScreenSolidCoolMachine<T extends ContainerMenuSolidCoolMachine> extends ScreenMain<ContainerMenuSolidCoolMachine> {
-
     public ContainerMenuSolidCoolMachine container;
     public String name;
 
@@ -32,7 +31,6 @@ public class ScreenSolidCoolMachine<T extends ContainerMenuSolidCoolMachine> ext
                 new WidgetDefault<>(new ComponentSoundButton(this.container.base, 10, this.container.base))
         ));
 
-
         this.componentList.add(new ScreenWidget(this, 51, 41, EnumTypeComponent.COOL_ENERGY_WEIGHT,
                 new WidgetDefault<>(this.container.base.cold)
         ));
@@ -40,15 +38,16 @@ public class ScreenSolidCoolMachine<T extends ContainerMenuSolidCoolMachine> ext
                 new WidgetDefault<>(new ComponentButton(this.container.base, 2, "") {
                     @Override
                     public String getText() {
-                        return ((BlockEntitySolidCooling) this.getEntityBlock()).work ? Localization.translate("turn_off") :
+                        return ((BlockEntitySolidCooling) this.getEntityBlock()).work ? Localization.translate("turn_off")
+                        :
                                 Localization.translate("turn_on");
-                    }
+            }
 
                     @Override
                     public boolean active() {
                         return !((BlockEntitySolidCooling) this.getEntityBlock()).work;
-                    }
-                })
+            }
+        })
         ));
     }
 
@@ -68,17 +67,16 @@ public class ScreenSolidCoolMachine<T extends ContainerMenuSolidCoolMachine> ext
         }
     }
 
-
     protected void drawForegroundLayer(GuiGraphics poseStack, int par1, int par2) {
         super.drawForegroundLayer(poseStack, par1, par2);
         handleUpgradeTooltip(par1, par2);
         if (this.container.base.time != 0) {
             final List<Double> time = ModUtils.Time(this.container.base.time);
             final String timer =
-                    Localization.translate("iu.timetoend") + time.get(1) + Localization.translate("iu.minutes") + time.get(2) + Localization.translate(
+                    Localization.translate("iu.timetoend") + time.get(1) + Localization.translate("iu.minutes")
+                    + time.get(2) + Localization.translate(
                             "iu.seconds");
             draw(poseStack, timer, 20, 70, 4210752);
-
         }
     }
 
@@ -91,15 +89,10 @@ public class ScreenSolidCoolMachine<T extends ContainerMenuSolidCoolMachine> ext
         bindTexture(ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/infobutton.png"));
         drawTexturedModalRect(poseStack, xOffset + 3, yOffset + 3, 0, 0, 10, 10);
         bindTexture(getTexture());
-
     }
 
     @Override
     protected ResourceLocation getTexture() {
         return ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guimachine.png");
-
-
     }
-
-
 }

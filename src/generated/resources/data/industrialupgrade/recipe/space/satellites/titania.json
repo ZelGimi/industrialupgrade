@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:satellite_add",
+  "angle": 1,
+  "colonies": true,
+  "distance": 0.55,
+  "level": "fourth",
+  "name": "titania",
+  "oxygen": false,
+  "planet": "uranus",
+  "pressure": false,
+  "rotation": 2.4,
+  "size": 0.0375,
+  "system": "solarsystem",
+  "temperature": -195,
+  "texture": "industrialupgrade:textures/planet/titania.png",
+  "time": 1.8,
+  "type_body": "neutral"
+}

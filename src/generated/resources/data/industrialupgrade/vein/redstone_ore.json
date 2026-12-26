@@ -1,0 +1,17 @@
+{
+  "type": "small",
+  "colors": [],
+  "deposit_meta": 36,
+  "enabled": true,
+  "inputs": [
+    {
+      "chance": 100,
+      "id": "minecraft:redstone_ore",
+      "meta": 0,
+      "properties": {
+        "lit": "false"
+      }
+    }
+  ],
+  "meta": 0
+}

@@ -1,0 +1,55 @@
+{
+  "bee_combine": false,
+  "biome_groups": [
+    "biome"
+  ],
+  "chance": 4,
+  "combine": true,
+  "drops": [
+    {
+      "count": 1,
+      "item": "industrialupgrade:smalldust/gallium"
+    }
+  ],
+  "growth_speed": 1.0,
+  "growth_ticks": 4800,
+  "ignore_soil": false,
+  "incompatible": [],
+  "light": 10,
+  "name": "gallium_song",
+  "night": false,
+  "parents": [
+    "industrialupgrade:copper_heart",
+    "industrialupgrade:invar_crystal"
+  ],
+  "pest_resistance": 65,
+  "planting_items": [],
+  "render": 1,
+  "seed_count": 1,
+  "soil": "gallium",
+  "stage_count": 4,
+  "stages": [
+    {
+      "model": 1,
+      "texture": "industrialupgrade:block/crop/gallium_song_0"
+    },
+    {
+      "model": 1,
+      "texture": "industrialupgrade:block/crop/gallium_song_1"
+    },
+    {
+      "model": 1,
+      "texture": "industrialupgrade:block/crop/gallium_song_2"
+    },
+    {
+      "model": 1,
+      "texture": "industrialupgrade:block/crop/gallium_song_3"
+    }
+  ],
+  "sun": true,
+  "texture_base": "industrialupgrade:blocks/crop/gallium_song",
+  "water_requirement": 1,
+  "weather_resistance": 0,
+  "weed_chance": 50,
+  "yield": 1
+}

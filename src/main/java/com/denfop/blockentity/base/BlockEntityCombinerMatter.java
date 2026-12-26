@@ -1,7 +1,5 @@
 package com.denfop.blockentity.base;
 
-
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.blockentity.MultiBlockEntity;
@@ -43,7 +41,6 @@ import java.util.*;
 
 public class BlockEntityCombinerMatter extends BlockEntityElectricLiquidTankInventory implements IUpgradableBlock,
         IUpdateTick, IMatter {
-
     public final InventoryMatter inputSlot;
     public final InventoryUpgrade upgradeSlot;
     public final InventoryRecipes amplifierSlot;
@@ -59,9 +56,10 @@ public class BlockEntityCombinerMatter extends BlockEntityElectricLiquidTankInve
     private int amountScrap;
 
     public BlockEntityCombinerMatter(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismDouble("combined_matter_fabricator_energy_storage", 0.0D), 14, ModConfig.mechanismInt("combined_matter_fabricator_tank_capacity", 12), BlockBaseMachine2Entity.combiner_matter, pos, state);
+        super(ModConfig.mechanismDouble("combined_matter_fabricator_energy_storage", 0.0D), 14, ModConfig.mechanismInt("combined_matter_fabricator_tank_capacity",
+                12), BlockBaseMachine2Entity.combiner_matter, pos, state);
         this.energycost = 0;
-        this.amplifierSlot = new InventoryRecipes(this, "matterAmplifier", this);
+        this.amplifierSlot = new InventoryRecipes(this, "matteramplifier", this);
         this.outputSlot = new InventoryOutput(this, 1);
 
         fluidTank.setTypeItemSlot(Inventory.TypeItemSlot.INPUT);
@@ -77,13 +75,15 @@ public class BlockEntityCombinerMatter extends BlockEntityElectricLiquidTankInve
                                     @Override
                                     public void action(final int input) {
                                         energy.setEnabled(input == 0);
-                                    }
-                                }
+            }
+        }
         );
 
         this.fluidTank.setTypeItemSlot(Inventory.TypeItemSlot.OUTPUT);
-        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("combined_matter_fabricator_soil_pollution_amount", 0.05D)));
-        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("combined_matter_fabricator_air_pollution_amount", 0.1D)));
+        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("combined_matter_fabricator_soil_pollution_amount",
+                0.05D)));
+        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("combined_matter_fabricator_air_pollution_amount",
+                0.1D)));
     }
 
     private static int applyModifier(int base) {
@@ -99,7 +99,6 @@ public class BlockEntityCombinerMatter extends BlockEntityElectricLiquidTankInve
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     @Override
@@ -137,7 +136,6 @@ public class BlockEntityCombinerMatter extends BlockEntityElectricLiquidTankInve
         nbttagcompound.putInt("scrap", this.scrap);
         nbttagcompound.putDouble("lastEnergy", this.lastEnergy);
         return nbttagcompound;
-
     }
 
     public void updateEntityServer() {
@@ -154,10 +152,8 @@ public class BlockEntityCombinerMatter extends BlockEntityElectricLiquidTankInve
                 double bonus = Math.min(this.scrap, this.energy.getEnergy() - this.lastEnergy);
                 if (bonus > 0.0D) {
                     this.energy.forceAddEnergy(5.0D * bonus);
-                    this.scrap = (int) ((double) this.scrap - bonus);
+                    this.scrap = (int)((double) this.scrap - bonus);
                 }
-
-
             }
             if (!this.getActive()) {
                 this.setActive(true);
@@ -173,12 +169,10 @@ public class BlockEntityCombinerMatter extends BlockEntityElectricLiquidTankInve
                 }
             }
 
-
             if (this.energy.canUseEnergy(energycost)) {
                 attemptGeneration();
             }
             this.lastEnergy = this.energy.getEnergy();
-
 
             MutableObject<ItemStack> output = new MutableObject<>();
             if (this.containerslot.transferFromTank(this.fluidTank, output, true)
@@ -192,10 +186,7 @@ public class BlockEntityCombinerMatter extends BlockEntityElectricLiquidTankInve
             if (this.upgradeSlot.tickNoMark()) {
                 setUpgradestat();
             }
-
-
         }
-
     }
 
     private void getOutput() {
@@ -203,9 +194,7 @@ public class BlockEntityCombinerMatter extends BlockEntityElectricLiquidTankInve
         this.setRecipeOutput(this.recipe);
     }
 
-
     public void onUnloaded() {
-
         super.onUnloaded();
         if (!this.getWorld().isClientSide) {
             Map<ChunkPos, List<IMatter>> chunkPosListMap = BlockEntityMultiMatter.worldMatterMap.get(this.getWorld().dimension());
@@ -229,27 +218,27 @@ public class BlockEntityCombinerMatter extends BlockEntityElectricLiquidTankInve
     }
 
     public void attemptGeneration() {
-        int k = (int) (this.energy.getEnergy() / this.energycost);
+        int k = (int)(this.energy.getEnergy() / this.energycost);
         int m;
 
         if (this.fluidTank.getFluidAmount() + 1 > this.fluidTank.getCapacity()) {
             return;
         }
         m = this.fluidTank.getCapacity() - this.fluidTank.getFluidAmount();
-        this.fluidTank.fill(new FluidStack(FluidName.fluiduu_matter.getInstance().get(), Math.min(m, k)), IFluidHandler.FluidAction.EXECUTE);
+        this.fluidTank.fill(new FluidStack(FluidName.fluiduu_matter.getInstance().get(), Math.min(m, k)), IFluidHandler
+                .FluidAction.EXECUTE);
         this.energy.useEnergy(this.energycost * Math.min(m, k));
     }
-
 
     public ContainerMenuCombinerMatter getGuiContainer(Player entityPlayer) {
         return new ContainerMenuCombinerMatter(entityPlayer, this);
     }
 
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player entityPlayer, ContainerMenuBase<? extends CustomWorldContainer> isAdmin) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player entityPlayer,
+            ContainerMenuBase<? extends CustomWorldContainer> isAdmin) {
         return new ScreenCombinerMatter((ContainerMenuCombinerMatter) isAdmin);
     }
-
 
     @Override
     public SoundEvent getSound() {
@@ -259,7 +248,6 @@ public class BlockEntityCombinerMatter extends BlockEntityElectricLiquidTankInve
     public float getWrenchDropRate() {
         return 0.7F;
     }
-
 
     public void onLoaded() {
         super.onLoaded();
@@ -290,7 +278,6 @@ public class BlockEntityCombinerMatter extends BlockEntityElectricLiquidTankInve
         }
     }
 
-
     public void setUpgradestat() {
         this.energy.setSinkTier(applyModifier(this.upgradeSlot.extraTier));
     }
@@ -315,7 +302,6 @@ public class BlockEntityCombinerMatter extends BlockEntityElectricLiquidTankInve
 
     @Override
     public void onUpdate() {
-
     }
 
     @Override
@@ -337,5 +323,4 @@ public class BlockEntityCombinerMatter extends BlockEntityElectricLiquidTankInve
     public FluidTank getMatterTank() {
         return this.fluidTank;
     }
-
 }

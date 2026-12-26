@@ -23,7 +23,6 @@ import java.util.Set;
 public enum BlockRefractoryFurnaceEntity implements MultiBlockEntity {
     refractory_furnace(BlockEntityRefractoryFurnace.class, 0);
 
-
     private final Class<? extends BlockEntityBase> teClass;
     private final int itemMeta;
     int idBlock;
@@ -36,8 +35,6 @@ public enum BlockRefractoryFurnaceEntity implements MultiBlockEntity {
     BlockRefractoryFurnaceEntity(final Class<? extends BlockEntityBase> teClass, final int itemMeta) {
         this.teClass = teClass;
         this.itemMeta = itemMeta;
-
-
     }
 
     ;
@@ -52,14 +49,12 @@ public enum BlockRefractoryFurnaceEntity implements MultiBlockEntity {
 
     public void buildDummies() {
         final ModContainer mc = IUCore.instance.modContainer;
-        if (mc == null || !Constants.MOD_ID.equals(mc.getModId())) {
-            throw new IllegalAccessError("Don't mess with this please.");
-        }
+
         if (this.getTeClass() != null) {
             try {
-                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO, defaultState);
+                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO,
+                        defaultState);
             } catch (Exception e) {
-
             }
         }
     }
@@ -84,7 +79,6 @@ public enum BlockRefractoryFurnaceEntity implements MultiBlockEntity {
         return "refractory_furnace";
     }
 
-
     @Override
     public String getName() {
         return this.name();
@@ -94,7 +88,6 @@ public enum BlockRefractoryFurnaceEntity implements MultiBlockEntity {
     public int getId() {
         return this.itemMeta;
     }
-
 
     @Override
     public boolean hasItem() {
@@ -108,7 +101,6 @@ public enum BlockRefractoryFurnaceEntity implements MultiBlockEntity {
 
     @Override
     public boolean hasActive() {
-        // TODO Auto-generated method stub
         return true;
     }
 

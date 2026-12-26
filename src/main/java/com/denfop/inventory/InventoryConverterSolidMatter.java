@@ -1,6 +1,5 @@
 package com.denfop.inventory;
 
-
 import com.denfop.IUItem;
 import com.denfop.api.recipe.ISlotInv;
 import com.denfop.blockentity.base.BlockEntityConverterSolidMatter;
@@ -9,10 +8,8 @@ import com.denfop.items.ItemSolidMatter;
 import net.minecraft.world.item.ItemStack;
 
 public class InventoryConverterSolidMatter extends Inventory implements ISlotInv {
-
     public InventoryConverterSolidMatter(BlockEntityInventory base1) {
         super(base1, TypeItemSlot.INPUT, 8);
-
     }
 
     @Override
@@ -27,7 +24,6 @@ public class InventoryConverterSolidMatter extends Inventory implements ISlotInv
     }
 
     public void getmatter() {
-
         for (int i = 0; i < this.size(); i++) {
             if (!get(i).isEmpty()) {
                 BlockEntityConverterSolidMatter tile = (BlockEntityConverterSolidMatter) base;
@@ -35,13 +31,9 @@ public class InventoryConverterSolidMatter extends Inventory implements ISlotInv
                 while (!this.get(i).isEmpty() && tile.quantitysolid[meta % tile.quantitysolid.length] <= 99800) {
                     tile.quantitysolid[meta % tile.quantitysolid.length] += 200;
                     this.consume(i, 1);
-
                 }
-
             }
         }
-
-
     }
 
     public boolean acceptAllOrIndex() {
@@ -57,7 +49,6 @@ public class InventoryConverterSolidMatter extends Inventory implements ISlotInv
     }
 
     public void consume(int content, int amount, boolean simulate) {
-
         ItemStack stack = get(content);
         if (!stack.isEmpty() && amount > 0) {
             int currentAmount = Math.min(amount, stack.getCount());
@@ -65,12 +56,10 @@ public class InventoryConverterSolidMatter extends Inventory implements ISlotInv
                 stack.shrink(currentAmount);
             }
         }
-
     }
 
     @Override
     public boolean accepts(final int index, final ItemStack stack) {
         return index == IUItem.matter.getMeta(stack);
     }
-
 }

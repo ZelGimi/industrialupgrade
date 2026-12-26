@@ -11,7 +11,6 @@ import net.neoforged.neoforge.event.level.LevelEvent;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
 
 public class EventHandler {
-
     public EventHandler() {
         NeoForge.EVENT_BUS.register(this);
     }
@@ -52,5 +51,4 @@ public class EventHandler {
         }
         TesseractSystem.instance.onWorldUnload((Level) event.getLevel());
     }
-
 }

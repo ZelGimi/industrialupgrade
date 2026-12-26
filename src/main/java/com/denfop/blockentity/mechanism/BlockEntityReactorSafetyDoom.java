@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.blockentity.MultiBlockEntity;
@@ -16,6 +15,10 @@ import com.denfop.componets.ComponentBaseEnergy;
 import com.denfop.containermenu.ContainerMenuBase;
 import com.denfop.containermenu.ContainerMenuSafetyDoom;
 import com.denfop.network.packet.CustomPacketBuffer;
+import com.denfop.network.packet.PacketUpdateFieldTile;
+import com.denfop.network.DecoderHandler;
+import net.minecraft.nbt.CompoundTag;
+import java.io.IOException;
 import com.denfop.screen.ScreenIndustrialUpgrade;
 import com.denfop.screen.ScreenSafetyDoom;
 import com.denfop.sound.EnumSound;
@@ -33,18 +36,62 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class BlockEntityReactorSafetyDoom extends BlockEntityElectricMachine {
-
-
     public final ComponentBaseEnergy rad;
     public EnumTypeAudio typeAudio = EnumTypeAudio.OFF;
     public EnumTypeAudio[] valuesAudio = EnumTypeAudio.values();
     public List<List<IAdvReactor>> iAdvReactorList = new ArrayList<>();
     public boolean full = false;
+    private long domeVisualTick = Long.MIN_VALUE;
+    private long[] domeVisualSources = new long[0];
+    private int[] domeVisualStrengths = new int[0];
+    private boolean domeVisualFull;
+    private boolean domeVisualWorking;
+    private boolean domeLastVisualWorking;
+    private boolean domeLastVisualFull;
+    private boolean domeVisualSent;
+
+    public long getDomeVisualTick() {
+        return domeVisualTick;
+    }
+
+    public long[] getDomeVisualSources() {
+        return domeVisualSources;
+    }
+
+    public int[] getDomeVisualStrengths() {
+        return domeVisualStrengths;
+    }
+
+    public boolean isDomeVisualFull() {
+        return domeVisualFull;
+    }
+
+    public boolean isDomeVisualWorking() {
+        return domeVisualWorking;
+    }
+
+    @Override
+    public void updateField(String name, CustomPacketBuffer is) {
+        if ("iu_reactor_dome_visual_v1".equals(name)) {
+            try {
+                CompoundTag visual = (CompoundTag) DecoderHandler.decode(is);
+                domeVisualTick = visual.getLong("tick");
+                domeVisualSources = visual.getLongArray("sources");
+                domeVisualStrengths = visual.getIntArray("strengths");
+                domeVisualFull = visual.getBoolean("full");
+                domeVisualWorking = visual.getBoolean("working");
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+            return;
+        }
+        super.updateField(name, is);
+    }
 
     public BlockEntityReactorSafetyDoom(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismDouble("reactor_protective_dome_energy_storage", 50000.0D), 14, 1, BlockBaseMachine3Entity.reactor_safety_doom, pos, state);
+        super(ModConfig.mechanismDouble("reactor_protective_dome_energy_storage", 1000000.0D), 14, 1, BlockBaseMachine3Entity
+                .reactor_safety_doom, pos, state);
         this.rad = this.addComponent(ComponentBaseEnergy.asBasicSource(EnergyType.RADIATION, this, 5000000000D));
-
     }
 
     @Override
@@ -93,54 +140,105 @@ public class BlockEntityReactorSafetyDoom extends BlockEntityElectricMachine {
 
     public void onUnloaded() {
         super.onUnloaded();
-
     }
 
-
+    @Override
     public void updateEntityServer() {
-
         super.updateEntityServer();
 
-        if (getWorld().getGameTime() % 100 == 0) {
-            boolean work = false;
-            this.full = false;
-            if (this.rad.getEnergy() < this.rad.getCapacity() && this.energy.canUseEnergy(10)) {
-                this.energy.useEnergy(10);
-                for (List<IAdvReactor> reactors : this.iAdvReactorList) {
-                    for (IAdvReactor reactor : reactors) {
-                        this.full = true;
-                        double free = this.rad.getFreeEnergy();
-                        int amount = (reactor.getLevelReactor() + 1);
-                        if (reactor.isWork()) {
-                            amount *= (int) (reactor.getOutput() / (amount * 5D));
-                        }
-                        if (free == 0 || this.energy.getEnergy() < amount) {
-                            break;
-                        }
-                        final double energy1 = Math.min(reactor.getRadiation().getEnergy(), free);
-                        reactor.getRadiation().useEnergy(energy1);
-                        this.rad.addEnergy(energy1);
-                        this.energy.useEnergy(amount);
-                        work = true;
-                    }
+        if (getWorld().getGameTime() % 100 != 0) {
+            return;
+        }
 
+        boolean work = false;
+        this.full = false;
+        boolean baseEnergyUsed = false;
+        long[] visualSources = new long[8];
+        int[] visualStrengths = new int[8];
+        int visualCount = 0;
+
+        for (List<IAdvReactor> reactors : this.iAdvReactorList) {
+            for (IAdvReactor reactor : reactors) {
+                this.full = true;
+                if (this.energy == null) {
+                    continue;
                 }
-            }
 
-            this.setActive(work);
+                final double free = this.rad.getFreeEnergy();
+                final ComponentBaseEnergy radiationStorage = reactor.getRadiation();
+                final double radiation = radiationStorage.getEnergy();
+                if (!(free > 0D) || !(radiation > 0D) || !Double.isFinite(radiation)) {
+                    continue;
+                }
+
+                double amount = Math.max(1D, reactor.getLevelReactor() + 1D);
+                if (reactor.isWork()) {
+                    amount *= Math.max(1D, Math.floor(reactor.getOutput() / (amount * 10D)));
+                }
+                if (!Double.isFinite(amount)) {
+                    continue;
+                }
+
+                final double overhead = baseEnergyUsed ? 0D : 10D;
+                final double storedEnergy = this.energy.getEnergy();
+                final double availableEnergy = storedEnergy - overhead;
+                if (!(availableEnergy > 0D)) {
+                    continue;
+                }
+
+                final double energyRatio = Math.min(1D, availableEnergy / amount);
+                final double transferred = Math.min(free, radiation * energyRatio);
+                if (!(transferred > 0D)) {
+                    continue;
+                }
+
+                final double transferCost = Math.min(availableEnergy, amount * (transferred / radiation));
+                final double totalCost = Math.min(storedEnergy, overhead + transferCost);
+                if (!this.energy.useEnergy(totalCost)) {
+                    continue;
+                }
+                if (!radiationStorage.useEnergy(transferred)) {
+                    this.energy.addEnergy(totalCost);
+                    continue;
+                }
+
+                this.rad.addEnergy(transferred);
+                if (visualCount < visualSources.length && radiationStorage.getParent() != null
+                        && radiationStorage.getParent().getLevel() == level) {
+                    visualSources[visualCount] = radiationStorage.getParent().getBlockPos().asLong();
+                    visualStrengths[visualCount] = (int) Math.round(Math.min(100, 15 + 12 * Math.log10(1 + transferred)));
+                    visualCount++;
+                }
+                baseEnergyUsed = true;
+                work = true;
+            }
+        }
+
+        this.setActive(work);
+        boolean storageFull = this.rad.getFreeEnergy() <= 0;
+        if (work || storageFull || !domeVisualSent || domeLastVisualWorking || domeLastVisualFull) {
+            CompoundTag visual = new CompoundTag();
+            visual.putLong("tick", level.getGameTime());
+            visual.putLongArray("sources", java.util.Arrays.copyOf(visualSources, visualCount));
+            visual.putIntArray("strengths", java.util.Arrays.copyOf(visualStrengths, visualCount));
+            visual.putBoolean("working", work);
+            visual.putBoolean("full", storageFull);
+            new PacketUpdateFieldTile(this, "iu_reactor_dome_visual_v1", visual);
+            domeVisualSent = true;
+            domeLastVisualWorking = work;
+            domeLastVisualFull = storageFull;
         }
     }
-
 
     @Override
     public ContainerMenuSafetyDoom getGuiContainer(final Player entityPlayer) {
         return new ContainerMenuSafetyDoom(this, entityPlayer);
     }
 
-
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenSafetyDoom((ContainerMenuSafetyDoom) menu);
     }
 
@@ -148,5 +246,4 @@ public class BlockEntityReactorSafetyDoom extends BlockEntityElectricMachine {
     public SoundEvent getSound() {
         return EnumSound.radiation.getSoundEvent();
     }
-
 }

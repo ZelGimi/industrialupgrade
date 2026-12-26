@@ -24,14 +24,11 @@ import javax.annotation.Nonnull;
 import java.util.Locale;
 
 public class BlockTexGlass<T extends Enum<T> & ISubEnum> extends BlockCore<T> implements IBlockTag {
-
-
     public BlockTexGlass(T[] elements, T element, DataBlock<T, ? extends BlockCore<T>, ? extends ItemBlockCore<T>> dataBlock) {
-        super(Properties.of().mapColor(MapColor.GRASS).destroyTime(4f).noOcclusion().explosionResistance(180F).sound(SoundType.GLASS).requiresCorrectToolForDrops(), elements, element, dataBlock);
+        super(Properties.of().mapColor(MapColor.GRASS).destroyTime(4f).noOcclusion().explosionResistance(180F).sound(SoundType
+                .GLASS).requiresCorrectToolForDrops(), elements, element, dataBlock);
         BlockTagsProvider.list.add(this);
-
     }
-
 
     public VoxelShape getVisualShape(BlockState p_48735_, BlockGetter p_48736_, BlockPos p_48737_, CollisionContext p_48738_) {
         return Shapes.empty();
@@ -54,19 +51,18 @@ public class BlockTexGlass<T extends Enum<T> & ISubEnum> extends BlockCore<T> im
         return getElement().getId();
     }
 
-
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> p_49915_) {
-
     }
 
     @Override
-    public <T extends Enum<T> & ISubEnum> BlockState getStateForPlacement(T element, BlockPlaceContext context) {
+    public<T extends Enum<T> & ISubEnum> BlockState getStateForPlacement(T element, BlockPlaceContext context) {
         return this.stateDefinition.any();
     }
 
     @Override
-    public <T extends Enum<T> & ISubEnum> void fillItemCategory(CreativeModeTab p40569, NonNullList<ItemStack> p40570, T element) {
+    public<T extends Enum<T> & ISubEnum> void fillItemCategory(CreativeModeTab p40569, NonNullList<ItemStack> p40570,
+            T element) {
         p40570.add(new ItemStack(this.stateDefinition.any().getBlock()));
     }
 
@@ -105,7 +101,6 @@ public class BlockTexGlass<T extends Enum<T> & ISubEnum> extends BlockCore<T> im
             return this.metadata;
         }
 
-
         @Override
         public String getOtherPart() {
             return "type=";
@@ -124,7 +119,5 @@ public class BlockTexGlass<T extends Enum<T> & ISubEnum> extends BlockCore<T> im
         public int getLight() {
             return 0;
         }
-
-
     }
 }

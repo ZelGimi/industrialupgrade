@@ -90,5 +90,4 @@ public class ItemAlloysPlate<T extends Enum<T> & ISubEnum> extends ItemMain<T> i
             return this.ID;
         }
     }
-
 }

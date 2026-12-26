@@ -14,17 +14,16 @@ import java.util.List;
 import java.util.Map;
 
 public class EnergyNetDelegateMultiDual extends EnergyNetDelegate implements MultiDual {
-
-
     int hashCodeSource;
 
     List<Integer> energyTicks = new ArrayList<>();
 
-
-    EnergyNetDelegateMultiDual(Energy block) {
+    public EnergyNetDelegateMultiDual(Energy block) {
         super(block);
     }
-
+    public EnergyNetDelegateMultiDual(Energy block, BlockPos pos) {
+        super(block, pos);
+    }
     public boolean acceptsEnergyFrom(EnergyEmitter emitter, Direction dir) {
         for (Direction facing1 : this.sinkDirections) {
             if (facing1.ordinal() == dir.ordinal()) {
@@ -43,7 +42,6 @@ public class EnergyNetDelegateMultiDual extends EnergyNetDelegate implements Mul
     public void setHashCodeSource(final int hashCode) {
         hashCodeSource = hashCode;
     }
-
 
     public List<InfoTile<EnergyTile>> getValidReceivers() {
         return validReceivers;
@@ -74,7 +72,8 @@ public class EnergyNetDelegateMultiDual extends EnergyNetDelegate implements Mul
     }
 
     @Override
-    public @NotNull BlockPos getPos() {
+    public @NotNull
+    BlockPos getPos() {
         return this.worldPosition;
     }
 
@@ -85,7 +84,6 @@ public class EnergyNetDelegateMultiDual extends EnergyNetDelegate implements Mul
     }
 
     public double canExtractEnergy() {
-
         return !this.sendingSidabled
                 ? this.getSourceEnergy()
                 : 0.0D;
@@ -139,7 +137,6 @@ public class EnergyNetDelegateMultiDual extends EnergyNetDelegate implements Mul
         return !this.sendingSidabled;
     }
 
-
     @Override
     public void addTick(final double tick) {
         this.tick = tick;
@@ -154,7 +151,6 @@ public class EnergyNetDelegateMultiDual extends EnergyNetDelegate implements Mul
     public boolean isSink() {
         return !this.receivingDisabled;
     }
-
 
     @Override
     public double getPerEnergy1() {
@@ -175,6 +171,4 @@ public class EnergyNetDelegateMultiDual extends EnergyNetDelegate implements Mul
     public void addPerEnergy1(final double setEnergy) {
         this.perenergy1 += setEnergy;
     }
-
-
 }

@@ -1,6 +1,5 @@
 package com.denfop.integration.jei.modularator;
 
-
 import com.denfop.IUCore;
 import com.denfop.api.recipe.RecipeInputStack;
 import net.minecraft.world.item.ItemStack;
@@ -9,7 +8,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class ModulatorHandler {
-
     private static final List<ModulatorHandler> recipes = new ArrayList<>();
     private final ItemStack output;
 
@@ -48,17 +46,14 @@ public class ModulatorHandler {
     public static void initRecipes() {
         for (RecipeInputStack container : IUCore.get_all_list) {
             addRecipe(container.getItemStack().get(0));
-
         }
     }
 
-
-    public ItemStack getOutput() { // Получатель выходного предмета рецепта.
+    public ItemStack getOutput() {
         return output.copy();
     }
 
     public boolean matchesInput(ItemStack is) {
         return is.getItem() == output.getItem();
     }
-
 }

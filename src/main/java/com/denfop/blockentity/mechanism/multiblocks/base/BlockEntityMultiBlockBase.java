@@ -45,7 +45,6 @@ import java.util.function.Function;
 
 public abstract class BlockEntityMultiBlockBase extends BlockEntityInventory implements IMainMultiBlock,
         IUpdatableTileEvent {
-
     public boolean full;
     public boolean activate;
     public List<Player> entityPlayerList;
@@ -54,7 +53,8 @@ public abstract class BlockEntityMultiBlockBase extends BlockEntityInventory imp
     private Function render;
     private boolean visible = true;
 
-    public BlockEntityMultiBlockBase(MultiBlockStructure multiBlockStructure, MultiBlockEntity multiTileBlock, BlockPos pos, BlockState state) {
+    public BlockEntityMultiBlockBase(MultiBlockStructure multiBlockStructure, MultiBlockEntity multiTileBlock,
+            BlockPos pos, BlockState state) {
         super(multiTileBlock, pos, state);
         this.multiBlockStructure = multiBlockStructure;
         this.full = false;
@@ -67,7 +67,8 @@ public abstract class BlockEntityMultiBlockBase extends BlockEntityInventory imp
         Function<RenderLevelStageEvent, Void> function = o -> {
             PoseStack poseStack = o.getPoseStack();
             poseStack.pushPose();
-            poseStack.translate(te.getBlockPos().getX() + 0.5f, te.getBlockPos().getY(), te.getBlockPos().getZ() + 0.5f);
+            poseStack.translate(te.getBlockPos().getX() + 0.5f, te.getBlockPos().getY(), te.getBlockPos().getZ()
+                    + 0.5f);
             RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
             te.render(te, o);
 
@@ -86,7 +87,6 @@ public abstract class BlockEntityMultiBlockBase extends BlockEntityInventory imp
         visible = !visible;
         new PacketUpdateFieldTile(this, "visible", visible);
         return super.onSneakingActivated(player, hand, side, vec3);
-
     }
 
     @Override
@@ -118,12 +118,14 @@ public abstract class BlockEntityMultiBlockBase extends BlockEntityInventory imp
             if (getMultiBlockStucture() != null) {
                 for (ItemStack stack1 : getMultiBlockStucture().itemStackList) {
                     if (!stack1.isEmpty()) {
-                        tooltip.add(ChatFormatting.GREEN + "" + stack1.getCount() + "x" + ChatFormatting.GRAY + com.denfop.utils.ModUtils.cleanComponentString(stack1.getDisplayName().getString()));
+                        tooltip.add(ChatFormatting.GREEN + "" + stack1.getCount() + "x" + ChatFormatting.GRAY
+                                + stack1.getHoverName().getString());
                     }
                 }
             } else {
                 try {
-                    this.multiBlockStructure = ((BlockEntityMultiBlockBase) this.getTeBlock().getTeClass().getConstructors()[0].newInstance(BlockPos.ZERO, this.getBlockState())).multiBlockStructure;
+                    this.multiBlockStructure = ((BlockEntityMultiBlockBase) this.getTeBlock().getTeClass().getConstructors()[0]
+                            .newInstance(BlockPos.ZERO, this.getBlockState())).multiBlockStructure;
                 } catch (InstantiationException e) {
                     throw new RuntimeException(e);
                 } catch (IllegalAccessException e) {
@@ -183,7 +185,6 @@ public abstract class BlockEntityMultiBlockBase extends BlockEntityInventory imp
     }
 
     public boolean onRemovedByPlayer(Player player, boolean willHarvest) {
-
         return true;
     }
 
@@ -274,7 +275,6 @@ public abstract class BlockEntityMultiBlockBase extends BlockEntityInventory imp
                 multiBlockElement.setFacing(rotation);
             }
         }
-
     }
 
     @OnlyIn(Dist.CLIENT)
@@ -298,10 +298,12 @@ public abstract class BlockEntityMultiBlockBase extends BlockEntityInventory imp
                     pos1 = new BlockPos(entry.getKey().getZ() * -1, entry.getKey().getY(), entry.getKey().getX());
                     break;
                 case WEST:
-                    pos1 = new BlockPos(entry.getKey().getZ(), entry.getKey().getY(), entry.getKey().getX() * -1);
+                    pos1 = new BlockPos(entry.getKey().getZ(), entry.getKey().getY(), entry.getKey().getX() *
+                            -1);
                     break;
                 case SOUTH:
-                    pos1 = new BlockPos(entry.getKey().getX() * -1, entry.getKey().getY(), entry.getKey().getZ() * -1);
+                    pos1 = new BlockPos(entry.getKey().getX() * -1, entry.getKey().getY(), entry.getKey().getZ() *
+                            -1);
                     break;
                 default:
                     throw new IllegalStateException("Unexpected value: " + this.getFacing());
@@ -314,21 +316,21 @@ public abstract class BlockEntityMultiBlockBase extends BlockEntityInventory imp
             PoseStack poseStack = event.getPoseStack();
 
             poseStack.pushPose();
-            poseStack.translate(pos1.getX(), 0.25 + pos1.getY(), pos1.getZ()); // Moving into the first slot
+            poseStack.translate(pos1.getX(), 0.25 + pos1.getY(), pos1.getZ());
             if (rotation != null) {
                 switch (this.getFacing()) {
                     case NORTH:
                         switch (rotation) {
                             case SOUTH:
-                                poseStack.mulPose(Axis.YP.rotationDegrees(180));  // Rotate 180 degrees around Y-axis
+                                poseStack.mulPose(Axis.YP.rotationDegrees(180));
                                 break;
                             case NORTH:
                                 break;
                             case WEST:
-                                poseStack.mulPose(Axis.YP.rotationDegrees(-90));  // Rotate -90 degrees around Y-axis
+                                poseStack.mulPose(Axis.YP.rotationDegrees(-90));
                                 break;
                             case EAST:
-                                poseStack.mulPose(Axis.YP.rotationDegrees(90));  // Rotate 90 degrees around Y-axis
+                                poseStack.mulPose(Axis.YP.rotationDegrees(90));
                                 break;
                         }
                         break;
@@ -337,48 +339,47 @@ public abstract class BlockEntityMultiBlockBase extends BlockEntityInventory imp
                             case SOUTH:
                                 break;
                             case NORTH:
-                                poseStack.mulPose(Axis.YP.rotationDegrees(180));  // Rotate 180 degrees around Y-axis
+                                poseStack.mulPose(Axis.YP.rotationDegrees(180));
                                 break;
                             case WEST:
-                                poseStack.mulPose(Axis.YP.rotationDegrees(90));  // Rotate 90 degrees around Y-axis
+                                poseStack.mulPose(Axis.YP.rotationDegrees(90));
                                 break;
                             case EAST:
-                                poseStack.mulPose(Axis.YP.rotationDegrees(-90));  // Rotate -90 degrees around Y-axis
+                                poseStack.mulPose(Axis.YP.rotationDegrees(-90));
                                 break;
                         }
                         break;
                     case WEST:
                         switch (rotation) {
                             case SOUTH:
-                                poseStack.mulPose(Axis.YP.rotationDegrees(-90));  // Rotate -90 degrees around Y-axis
+                                poseStack.mulPose(Axis.YP.rotationDegrees(-90));
                                 break;
                             case NORTH:
-                                poseStack.mulPose(Axis.YP.rotationDegrees(90));  // Rotate 90 degrees around Y-axis
+                                poseStack.mulPose(Axis.YP.rotationDegrees(90));
                                 break;
                             case WEST:
                                 break;
                             case EAST:
-                                poseStack.mulPose(Axis.YP.rotationDegrees(180));  // Rotate 180 degrees around Y-axis
+                                poseStack.mulPose(Axis.YP.rotationDegrees(180));
                                 break;
                         }
                         break;
                     case EAST:
                         switch (rotation) {
                             case SOUTH:
-                                poseStack.mulPose(Axis.YP.rotationDegrees(90));  // Rotate 90 degrees around Y-axis
+                                poseStack.mulPose(Axis.YP.rotationDegrees(90));
                                 break;
                             case NORTH:
-                                poseStack.mulPose(Axis.YP.rotationDegrees(-90));  // Rotate -90 degrees around Y-axis
+                                poseStack.mulPose(Axis.YP.rotationDegrees(-90));
                                 break;
                             case WEST:
-                                poseStack.mulPose(Axis.YP.rotationDegrees(180));  // Rotate 180 degrees around Y-axis
+                                poseStack.mulPose(Axis.YP.rotationDegrees(180));
                                 break;
                             case EAST:
                                 break;
                         }
                         break;
                 }
-
             }
 
             poseStack.scale(1f, 1f, 1f);
@@ -395,14 +396,14 @@ public abstract class BlockEntityMultiBlockBase extends BlockEntityInventory imp
                 i = 15728880;
             }
             renderItem.render(item, ItemDisplayContext.FIXED, false,
-                    poseStack, ((LevelRendererAccessor) event.getLevelRenderer()).getRenderBuffers().bufferSource(), i, OverlayTexture.NO_OVERLAY, itemModel);
+                    poseStack,((LevelRendererAccessor) event.getLevelRenderer()).getRenderBuffers().bufferSource(),
+                    i, OverlayTexture.NO_OVERLAY, itemModel);
             poseStack.popPose();
         }
     }
 
     @OnlyIn(Dist.CLIENT)
     public void renderUniqueMultiBlock(RenderLevelStageEvent event) {
-
     }
 
     @Override
@@ -424,14 +425,12 @@ public abstract class BlockEntityMultiBlockBase extends BlockEntityInventory imp
         if (!this.getWorld().isClientSide) {
             new PacketUpdateFieldTile(this, "full", full);
         }
-
     }
 
     @Override
     public MultiBlockStructure getMultiBlockStucture() {
         return multiBlockStructure;
     }
-
 
     @Override
     public boolean wasActivated() {
@@ -442,11 +441,9 @@ public abstract class BlockEntityMultiBlockBase extends BlockEntityInventory imp
     public void setActivated(final boolean active) {
         this.activate = active;
         new PacketUpdateFieldTile(this, "activate", activate);
-
     }
 
     public void updateField(String name, CustomPacketBuffer is) {
-
         if (name.equals("full")) {
             try {
                 this.full = (boolean) DecoderHandler.decode(is);
@@ -499,7 +496,6 @@ public abstract class BlockEntityMultiBlockBase extends BlockEntityInventory imp
             } else {
                 activate = false;
             }
-
         }
     }
 
@@ -513,10 +509,8 @@ public abstract class BlockEntityMultiBlockBase extends BlockEntityInventory imp
             } else {
                 activate = false;
             }
-
         }
     }
-
 
     public void updateFull(Player player) {
         setFull(getMultiBlockStucture().getFull(getFacing(), getBlockPos(), getLevel(), player));
@@ -527,7 +521,6 @@ public abstract class BlockEntityMultiBlockBase extends BlockEntityInventory imp
 
     @Override
     public boolean onActivated(Player player, InteractionHand hand, Direction side, Vec3 vec3) {
-
         if (!this.full || !this.activate) {
             this.getCooldownTracker().setTick(1);
 
@@ -549,10 +542,10 @@ public abstract class BlockEntityMultiBlockBase extends BlockEntityInventory imp
                 if (!this.getWorld().isClientSide) {
                     IUCore.proxy.messagePlayer(
                             player,
-                            Localization.translate("iu.activate_multiblock") + " " +   com.denfop.utils.ModUtils.cleanComponentString(this
+                            Localization.translate("iu.activate_multiblock") + " " + this
                                     .getMultiBlockStucture()
-                                  .getActivateItem()
-                                    .getDisplayName().getString())
+                            .getActivateItem()
+                                    .getHoverName().getString()
                     );
                 }
             }
@@ -563,7 +556,6 @@ public abstract class BlockEntityMultiBlockBase extends BlockEntityInventory imp
 
         return super.onActivated(player, hand, side, vec3);
     }
-
 
     @Override
     public void onLoaded() {
@@ -615,6 +607,4 @@ public abstract class BlockEntityMultiBlockBase extends BlockEntityInventory imp
     @Override
     public void setMainMultiElement(final IMainMultiBlock main) {
     }
-
-
 }

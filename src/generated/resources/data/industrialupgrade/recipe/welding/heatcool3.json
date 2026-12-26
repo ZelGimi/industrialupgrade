@@ -1,0 +1,29 @@
+{
+  "type": "industrialupgrade:welding",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:wiring/cool3",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:wiring/pipes3",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:wiring/heatcool3",
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "temperature": 4000
+  }
+}

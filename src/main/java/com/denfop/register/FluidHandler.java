@@ -18,7 +18,6 @@ import static com.denfop.register.Register.BLOCKS;
 import static com.denfop.register.Register.ITEMS;
 
 public class FluidHandler {
-
     public final IUFluidType fluidType;
     public final DeferredHolder<Block, BlockFluidIU> liquedBlock;
     public final DeferredHolder<Fluid, IUFluid> source;
@@ -27,16 +26,20 @@ public class FluidHandler {
 
     public FluidHandler(IUFluidType fluidType, FluidName fluidName) {
         this.fluidType = fluidType;
-        this.source = Register.FLUIDS.register(fluidName.getName().toLowerCase(), () -> new IUFluid(this.properties, true));
+        this.source = Register.FLUIDS.register(fluidName.getName().toLowerCase(),() -> new IUFluid(this.properties,
+                true));
         this.flowing = Register.FLUIDS.register(fluidName.getName().toLowerCase() + "_flowing",
                 () -> new IUFluid(this.properties, false));
         MapColor steam = MapColor.COLOR_GRAY;
-        DeferredHolder<Item, Item> bucket = ITEMS.register("bucket/" + fluidName.name().toLowerCase().replace("fluid", ""), () -> new ItemBucket(source.get(), fluidName));
+        DeferredHolder<Item, Item> bucket = ITEMS.register("bucket/" + fluidName.name().toLowerCase().replace("fluid",
+                ""),() -> new ItemBucket(source.get(), fluidName));
         objects.add(bucket);
-        DeferredHolder<Block, BlockFluidIU> blockRegistryObject = BLOCKS.register("fluid/" + fluidName.name().toLowerCase(), () -> new BlockFluidIU(source, BlockBehaviour.Properties.of().mapColor(steam).liquid().lightLevel(state -> source.get().getFluidType().getLightLevel()).replaceable()));
+        DeferredHolder<Block, BlockFluidIU> blockRegistryObject = BLOCKS.register("fluid/" + fluidName.name().toLowerCase(),
+                () -> new BlockFluidIU(source, BlockBehaviour.Properties.of().mapColor(steam).liquid().lightLevel(state
+                -> source.get().getFluidType().getLightLevel()).replaceable()));
         this.liquedBlock = blockRegistryObject;
-        this.properties = new BaseFlowingFluid.Properties(() -> this.fluidType, this.source, this.flowing).slopeFindDistance(2).levelDecreasePerBlock(2).bucket(bucket).block(blockRegistryObject);
-
+        this.properties = new BaseFlowingFluid.Properties(() -> this.fluidType, this.source, this.flowing).slopeFindDistance(2)
+                .levelDecreasePerBlock(2).bucket(bucket).block(blockRegistryObject);
     }
 
     public DeferredHolder<Block, BlockFluidIU> getLiquedBlock() {
@@ -54,6 +57,4 @@ public class FluidHandler {
     public void setProperties(BaseFlowingFluid.Properties properties) {
         this.properties = properties;
     }
-
-
 }

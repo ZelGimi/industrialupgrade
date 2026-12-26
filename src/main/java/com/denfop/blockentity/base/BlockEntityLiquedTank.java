@@ -45,9 +45,7 @@ import java.util.List;
 import java.util.Set;
 
 public class BlockEntityLiquedTank extends BlockEntityInventory implements IUpgradableBlock {
-
     public final InventoryUpgrade upgradeSlot;
-
 
     public final InventoryFluidByList containerslot;
     public final InventoryFluidByList containerslot1;
@@ -75,12 +73,12 @@ public class BlockEntityLiquedTank extends BlockEntityInventory implements IUpgr
         this.fluidTank = this.fluids.addTank("fluidTank", tanksize * 1000);
         this.outputSlot = new InventoryOutput(this, 1);
         this.upgradeSlot = new InventoryUpgrade(this, 4);
-
     }
 
     @Override
     public int getLightValue() {
-        if (this.fluidTank.getFluid().isEmpty() || this.fluidTank.getFluid().getFluid() == net.minecraft.world.level.material.Fluids.EMPTY) {
+        if (this.fluidTank.getFluid().isEmpty() || this.fluidTank.getFluid().getFluid() == net.minecraft.world.level.material
+                .Fluids.EMPTY) {
             return super.getLightValue();
         } else {
             return this.fluidTank.getFluid().getFluid().getFluidType().getLightLevel();
@@ -97,7 +95,6 @@ public class BlockEntityLiquedTank extends BlockEntityInventory implements IUpgr
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     @Override
@@ -119,13 +116,10 @@ public class BlockEntityLiquedTank extends BlockEntityInventory implements IUpgr
                         Capabilities.FluidHandler.ITEM,
                         null
                 ) != null) {
-
-
             return ModUtils.interactWithFluidHandler(player, hand,
                     fluids.getCapability(Capabilities.FluidHandler.BLOCK, side)
             );
         } else {
-
             return super.onActivated(player, hand, side, vec3);
         }
     }
@@ -133,12 +127,11 @@ public class BlockEntityLiquedTank extends BlockEntityInventory implements IUpgr
     @Override
     public void addInformation(final ItemStack stack, final List<String> tooltip) {
         if (stack.has(DataComponentsInit.DATA) && stack.get(DataComponentsInit.DATA).contains("fluid")) {
-            FluidStack fluidStack = FluidStack.parseOptional(this.level.registryAccess(), (CompoundTag) stack.get(DataComponentsInit.DATA).get("fluid"));
+            FluidStack fluidStack = FluidStack.parseOptional(this.level.registryAccess(),(CompoundTag) stack.get(DataComponentsInit
+                    .DATA).get("fluid"));
 
             tooltip.add(Localization.translate("iu.fluid.info") + Localization.translate(fluidStack.getDescriptionId()));
             tooltip.add(Localization.translate("iu.fluid.info1") + fluidStack.getAmount() / 1000 + " B");
-
-
         }
         tooltip.add(Localization.translate("iu.storage_fluid") + this.fluidTank.getCapacity() / 1000 + " B");
         super.addInformation(stack, tooltip);
@@ -148,7 +141,8 @@ public class BlockEntityLiquedTank extends BlockEntityInventory implements IUpgr
     public void onPlaced(final ItemStack stack, final LivingEntity placer, final Direction facing) {
         super.onPlaced(stack, placer, facing);
         if (stack.has(DataComponentsInit.DATA) && stack.get(DataComponentsInit.DATA).contains("fluid")) {
-            FluidStack fluidStack = FluidStack.parseOptional(placer.registryAccess(), (CompoundTag) stack.get(DataComponentsInit.DATA).get("fluid"));
+            FluidStack fluidStack = FluidStack.parseOptional(placer.registryAccess(),(CompoundTag) stack.get(DataComponentsInit
+                    .DATA).get("fluid"));
             if (fluidStack != null) {
                 this.fluidTank.fill(fluidStack, IFluidHandler.FluidAction.EXECUTE);
             }
@@ -243,12 +237,15 @@ public class BlockEntityLiquedTank extends BlockEntityInventory implements IUpgr
         }
         if (blockEntityLiquedTankDown != null) {
             if (!this.fluidTank.getFluid().isEmpty()) {
-                if (blockEntityLiquedTankDown.fluidTank.isEmpty() || FluidStack.isSameFluid(blockEntityLiquedTankDown.fluidTank.getFluid(), this.fluidTank.getFluid())) {
-                    int amount = blockEntityLiquedTankDown.fluidTank.fill(this.fluidTank.getFluid(), IFluidHandler.FluidAction.SIMULATE);
+                if (blockEntityLiquedTankDown.fluidTank.isEmpty() || FluidStack.isSameFluid(blockEntityLiquedTankDown.fluidTank
+                        .getFluid(), this.fluidTank.getFluid())) {
+                    int amount = blockEntityLiquedTankDown.fluidTank.fill(this.fluidTank.getFluid(), IFluidHandler.FluidAction
+                            .SIMULATE);
                     if (amount > 0) {
                         FluidStack fluidStack = this.fluidTank.getFluid().copy();
                         fluidTank.drain(amount, IFluidHandler.FluidAction.EXECUTE);
-                        blockEntityLiquedTankDown.fluidTank.fill(new FluidStack(fluidStack.getFluid(), amount), IFluidHandler.FluidAction.EXECUTE);
+                        blockEntityLiquedTankDown.fluidTank.fill(new FluidStack(fluidStack.getFluid(), amount),
+                                IFluidHandler.FluidAction.EXECUTE);
                     }
                 }
             }
@@ -278,11 +275,9 @@ public class BlockEntityLiquedTank extends BlockEntityInventory implements IUpgr
         if (this.upgradeSlot.tickNoMark() && needsInvUpdate) {
             this.setUpgradestat();
         }
-
     }
 
     public void updateField(String name, CustomPacketBuffer is) {
-
         if (name.equals("fluidTank")) {
             try {
                 this.fluidTank.setFluid(((FluidTank) DecoderHandler.decode(is)).getFluid());
@@ -293,17 +288,15 @@ public class BlockEntityLiquedTank extends BlockEntityInventory implements IUpgr
         super.updateField(name, is);
     }
 
-
     public ContainerMenuTank getGuiContainer(Player entityPlayer) {
         return new ContainerMenuTank(entityPlayer, this);
     }
 
-
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player entityPlayer, ContainerMenuBase<? extends CustomWorldContainer> isAdmin) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player entityPlayer,
+            ContainerMenuBase<? extends CustomWorldContainer> isAdmin) {
         return new ScreenTank(new ContainerMenuTank(entityPlayer, this));
     }
-
 
     public void onLoaded() {
         super.onLoaded();
@@ -320,7 +313,6 @@ public class BlockEntityLiquedTank extends BlockEntityInventory implements IUpgr
     public void setUpgradestat() {
     }
 
-
     public void setChanged() {
         super.setChanged();
         if (!this.level.isClientSide) {
@@ -328,12 +320,10 @@ public class BlockEntityLiquedTank extends BlockEntityInventory implements IUpgr
         }
     }
 
-
     public Set<UpgradableProperty> getUpgradableProperties() {
         return EnumSet.of(UpgradableProperty.Transformer,
                 UpgradableProperty.ItemExtract, UpgradableProperty.ItemInput, UpgradableProperty.FluidInput,
                 UpgradableProperty.FluidExtract
         );
     }
-
 }

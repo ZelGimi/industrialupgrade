@@ -10,7 +10,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityPerCasing extends BlockEntityMultiBlockElement implements ICasing {
-
     public BlockEntityPerCasing(BlockPos pos, BlockState state) {
         super(BlockWaterReactorsEntity.water_per_casing, pos, state);
     }
@@ -29,5 +28,4 @@ public class BlockEntityPerCasing extends BlockEntityMultiBlockElement implement
     public int getBlockLevel() {
         return 3;
     }
-
 }

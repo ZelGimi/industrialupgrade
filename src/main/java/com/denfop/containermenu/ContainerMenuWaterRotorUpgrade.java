@@ -5,7 +5,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ClickType;
 
 public class ContainerMenuWaterRotorUpgrade extends ContainerMenuFullInv<BlockEntityWaterRotorModifier> {
-
     public ContainerMenuWaterRotorUpgrade(BlockEntityWaterRotorModifier tileEntityRotorModifier, Player entityPlayer) {
         super(entityPlayer, tileEntityRotorModifier);
         addSlotToContainer(new SlotInvSlot(tileEntityRotorModifier.slot,

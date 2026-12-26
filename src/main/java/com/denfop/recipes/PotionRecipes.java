@@ -85,20 +85,15 @@ public class PotionRecipes {
     public static void addContainer(Item p_340911_) {
         expectPotion(p_340911_);
         containers.add(Ingredient.of(new ItemLike[]{p_340911_}));
-
     }
 
     public static void addMix(Holder<Potion> p_341151_, Item p_341216_, Holder<Potion> p_340841_) {
         potionMixes.add(new Mix(p_341151_, Ingredient.of(new ItemLike[]{p_341216_}), p_340841_));
-
     }
 
     public static void addStartMix(Item p_341103_, Holder<Potion> p_341346_) {
-
         addMix(Potions.WATER, p_341103_, Potions.MUNDANE);
         addMix(Potions.AWKWARD, p_341103_, p_341346_);
-
-
     }
 
     public static record Mix<T>(Holder<T> from, Ingredient ingredient, Holder<T> to) {

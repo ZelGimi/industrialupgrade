@@ -23,8 +23,6 @@ import java.util.List;
 
 @OnlyIn(Dist.CLIENT)
 public class ScreenApiary<T extends ContainerMenuApiary> extends ScreenMain<ContainerMenuApiary> {
-
-
     public ContainerMenuApiary container;
     int indexGenome = 0;
     int maxIndexGenome = 3;
@@ -37,26 +35,34 @@ public class ScreenApiary<T extends ContainerMenuApiary> extends ScreenMain<Cont
         componentList.clear();
         this.imageWidth = 199;
         this.imageHeight = 207;
-        this.addWidget(new AdvancedTooltipWidget(this, 10, 21, 21, 69).withTooltip(() -> ModUtils.getString(container1.base.food)));
-        this.addWidget(new AdvancedTooltipWidget(this, 154, 21, 165, 69).withTooltip(() -> ModUtils.getString(container1.base.royalJelly)));
-        this.addWidget(new AdvancedTooltipWidget(this, 37, 22, 50, 32).withTooltip(() -> ModUtils.getString(container1.base.workers)));
-        this.addWidget(new AdvancedTooltipWidget(this, 37, 35, 50, 49).withTooltip(() -> ModUtils.getString(container1.base.doctors)));
-        this.addWidget(new AdvancedTooltipWidget(this, 37, 51, 50, 64).withTooltip(() -> ModUtils.getString(container1.base.builders)));
-        this.addWidget(new AdvancedTooltipWidget(this, 37, 67, 50, 80).withTooltip(() -> ModUtils.getString(container1.base.attacks)));
-        this.addWidget(new AdvancedTooltipWidget(this, 37, 83, 50, 94).withTooltip(() -> ModUtils.getString(container1.base.ill)));
+        this.addWidget(new AdvancedTooltipWidget(this, 10, 21, 21, 69).withTooltip(() -> ModUtils.getString(container1.base
+                .food)));
+        this.addWidget(new AdvancedTooltipWidget(this, 154, 21, 165, 69).withTooltip(() -> ModUtils.getString(container1
+                .base.royalJelly)));
+        this.addWidget(new AdvancedTooltipWidget(this, 37, 22, 50, 32).withTooltip(() -> ModUtils.getString(container1.base
+                .workers)));
+        this.addWidget(new AdvancedTooltipWidget(this, 37, 35, 50, 49).withTooltip(() -> ModUtils.getString(container1.base
+                .doctors)));
+        this.addWidget(new AdvancedTooltipWidget(this, 37, 51, 50, 64).withTooltip(() -> ModUtils.getString(container1.base
+                .builders)));
+        this.addWidget(new AdvancedTooltipWidget(this, 37, 67, 50, 80).withTooltip(() -> ModUtils.getString(container1.base
+                .attacks)));
+        this.addWidget(new AdvancedTooltipWidget(this, 37, 83, 50, 94).withTooltip(() -> ModUtils.getString(container1.base
+                .ill)));
         this.addWidget(new AdvancedTooltipWidget(this,
                 37,
                 97,
                 50,
-                109).withTooltip(() -> ModUtils.getString(container1.base.birth) + "/" + ModUtils.getString(container1.base.death)));
-
+                109).withTooltip(() -> ModUtils.getString(container1.base.birth) + "/" + ModUtils.getString(container1.base
+                .death)));
     }
 
     @Override
     public boolean mouseScrolled(double d, double d2, double d4, double d3) {
-        ScrollDirection scrollDirection = d3 != 0.0 ? (d3 < 0.0 ? ScrollDirection.down : ScrollDirection.up) : ScrollDirection.stopped;
-        int mouseX = (int) (d - this.guiLeft);
-        int mouseY = (int) (d2 - this.guiTop);
+        ScrollDirection scrollDirection = d3 != 0.0 ? (d3 < 0.0 ? ScrollDirection.down : ScrollDirection.up)
+                : ScrollDirection.stopped;
+        int mouseX = (int)(d - this.guiLeft);
+        int mouseY = (int)(d2 - this.guiTop);
         if (mouseX >= 174 && mouseX <= 176 + 16 + 2 && mouseY >= 4 && mouseY <= 4 + 16 * (3.4)) {
             if (scrollDirection == ScrollDirection.up) {
                 indexGenome--;
@@ -72,7 +78,8 @@ public class ScreenApiary<T extends ContainerMenuApiary> extends ScreenMain<Cont
                 }
             }
         }
-        if (mouseX >= 174 && mouseX <= 176 + 16 + 2 && mouseY >= 4 + 16 * (0 + 3.5) && mouseY <= 8 + 16 * (4) + 16 * (0 + 3.5)) {
+        if (mouseX >= 174 && mouseX <= 176 + 16 + 2 && mouseY >= 4 + 16 * (0 + 3.5) && mouseY <= 8 + 16 * (4)
+                + 16 * (0 + 3.5)) {
             if (scrollDirection == ScrollDirection.up) {
                 indexAdditionProducts--;
                 if (indexAdditionProducts < 0) {
@@ -93,7 +100,7 @@ public class ScreenApiary<T extends ContainerMenuApiary> extends ScreenMain<Cont
     }
 
     private void handleUpgradeTooltip(int mouseX, int mouseY) {
-        if (mouseX >= 3 && mouseX <= 13 && mouseY >= 3 && mouseY <= 13) {
+        if (mouseX >= 3 && mouseX < 13 && mouseY >= 3 && mouseY < 13) {
             List<String> text = new ArrayList<>();
             text.add(Localization.translate("iu.bee.info"));
             List<String> compatibleUpgrades = new ArrayList<>();
@@ -122,28 +129,28 @@ public class ScreenApiary<T extends ContainerMenuApiary> extends ScreenMain<Cont
             maxIndexAdditionProducts = products.size();
             if (maxIndexGenome == 0) {
                 this.addWidget(new TooltipWidget(this, 174, 4, 20, 4 + 8 + 16 * (4)).withTooltip(() -> Localization.translate("iu.apiary_genome_descriptions")));
-
             } else {
                 int j = 0;
                 for (int i = indexGenome; i < Math.min((indexGenome) + 3, maxIndexGenome); i++, j++) {
                     int finalI = i;
-                    this.addWidget(new TooltipWidget(this, 176, 8 + 16 * (j), 16, 16).withTooltip(() -> Localization.translate("iu.info.bee_genome_" + values.get(finalI).name().toLowerCase())));
-
+                    this.addWidget(new TooltipWidget(this, 176, 8 + 16 * (j), 16, 16).withTooltip(() -> Localization.translate("iu.info.bee_genome_"
+                            + values.get(finalI).name().toLowerCase())));
                 }
-
             }
 
             if (maxIndexAdditionProducts == 0) {
-                this.addWidget(new TooltipWidget(this, 174, (int) (4 + 16 * (0 + 3.5)), 20, 4 + 8 + 16 * (4)).withTooltip(() -> Localization.translate("iu.apiary_additional_product_descriptions")));
-
+                this.addWidget(new TooltipWidget(this, 174,(int)(4 + 16 * (0 + 3.5)), 20, 4 + 8 + 16 * (4)).withTooltip(()
+                        -> Localization.translate("iu.apiary_additional_product_descriptions")));
             } else {
                 int j = 0;
-                for (int i = indexAdditionProducts; i < Math.min((indexAdditionProducts + 3), maxIndexAdditionProducts); i++, j++) {
+                for (int i = indexAdditionProducts; i < Math.min((indexAdditionProducts + 3), maxIndexAdditionProducts); i++,
+                        j++) {
                     Product product = products.get(i);
 
-                    this.addWidget(new TooltipWidget(this, 176, (int) (8 + 16 * (j + 3.5)), 16, 16).withTooltip(() -> com.denfop.utils.ModUtils.cleanComponentString(product.getCrop().getDrop().get(0).getDisplayName().getString()) + "\n" + Localization.translate("iu.space_chance") + " " + ModUtils.getString(product.getChance() / (2 / this.container.base.coef)) + "%"));
-
-
+                    this.addWidget(new TooltipWidget(this, 176,(int)(8 + 16 * (j + 3.5)), 16, 16).withTooltip(()
+                            -> product.getCrop().getDrop().get(0).getHoverName().getString() + "\n" + Localization.translate("iu.space_chance")
+                            + " " + ModUtils.getString(product.getChance() / (2 / this.container.base.coef))
+                            + "%"));
                 }
             }
         }
@@ -158,7 +165,7 @@ public class ScreenApiary<T extends ContainerMenuApiary> extends ScreenMain<Cont
     protected void drawGuiContainerBackgroundLayer(GuiGraphics poseStack, float f, int x, int y) {
         super.drawGuiContainerBackgroundLayer(poseStack, f, x, y);
         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
-        int renderHeight = (int) (49 * ModUtils.limit(
+        int renderHeight = (int)(49 * ModUtils.limit(
                 this.container.base.food / (this.container.base.maxFood * 1D),
                 0.0D,
                 1.0D
@@ -171,7 +178,7 @@ public class ScreenApiary<T extends ContainerMenuApiary> extends ScreenMain<Cont
                 12,
                 renderHeight
         );
-        renderHeight = (int) (49 * ModUtils.limit(
+        renderHeight = (int)(49 * ModUtils.limit(
                 this.container.base.royalJelly / (this.container.base.maxJelly * 1D),
                 0.0D,
                 1.0D
@@ -187,26 +194,26 @@ public class ScreenApiary<T extends ContainerMenuApiary> extends ScreenMain<Cont
         if (this.container.base.getQueen() == null)
             return;
         if (this.container.base.getGenome() != null) {
-
             List<GeneticTraits> values = this.container.base.getGenome().getGeneticTraitsMap().values().stream().toList();
             maxIndexGenome = values.size();
             int j = 0;
             for (int i = indexGenome; i < Math.min((indexGenome) + 3, maxIndexGenome); i++, j++) {
                 GeneticTraits geneticTraits = values.get(i);
                 RenderSystem.enableBlend();
-                poseStack.renderItem(new ItemStack(IUItem.genome_bee.getStack(geneticTraits.ordinal()), 1), 176 + this.guiLeft(), 8 + 16 * (j) + this.guiTop());
+                poseStack.renderItem(new ItemStack(IUItem.genome_bee.getStack(geneticTraits.ordinal()), 1),
+                        176 + this.guiLeft(), 8 + 16 * (j) + this.guiTop());
                 RenderSystem.disableBlend();
-
             }
             j = 0;
             List<Product> products = this.container.base.getQueen().getProduct();
             maxIndexAdditionProducts = products.size();
-            for (int i = indexAdditionProducts; i < Math.min((indexAdditionProducts + 3), maxIndexAdditionProducts); i++, j++) {
+            for (int i = indexAdditionProducts; i < Math.min((indexAdditionProducts + 3), maxIndexAdditionProducts); i++,
+                    j++) {
                 Product product = products.get(i);
                 RenderSystem.enableBlend();
-                poseStack.renderItem(product.getCrop().getDrop().get(0), 176 + this.guiLeft(), (int) (8 + 16 * (j + 3.5) + this.guiTop()));
+                poseStack.renderItem(product.getCrop().getDrop().get(0), 176 + this.guiLeft(),(int)(8 + 16 * (j
+                        + 3.5) + this.guiTop()));
                 RenderSystem.disableBlend();
-
             }
         }
         bindTexture();
@@ -235,5 +242,4 @@ public class ScreenApiary<T extends ContainerMenuApiary> extends ScreenMain<Cont
         bindTexture(ResourceLocation.tryBuild("industrialupgrade", "textures/gui/infobutton.png"));
         this.drawTexturedRect(poseStack, 3.0D, 3.0D, 10.0D, 10.0D, 0.0D, 0.0D);
     }
-
 }

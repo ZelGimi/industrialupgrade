@@ -1,6 +1,5 @@
 package com.denfop.blockentity.transport.tiles;
 
-
 import com.denfop.api.blockentity.MultiBlockEntity;
 import com.denfop.api.energy.networking.ConductorInfo;
 import com.denfop.api.otherenergies.common.*;
@@ -20,10 +19,7 @@ import net.neoforged.neoforge.common.NeoForge;
 import java.io.IOException;
 import java.util.*;
 
-
 public class BlockEntityAmpereCable extends BlockEntityMultiCable implements IConductor {
-
-
     public boolean addedToEnergyNet;
     protected AmpereType cableType;
     Map<Direction, ITile> energyConductorMap = new HashMap<>();
@@ -79,7 +75,7 @@ public class BlockEntityAmpereCable extends BlockEntityMultiCable implements ICo
 
     public CompoundTag writeToNBT(CompoundTag nbt) {
         super.writeToNBT(nbt);
-        nbt.putByte("cableType", (byte) this.cableType.ordinal());
+        nbt.putByte("cableType",(byte) this.cableType.ordinal());
         return nbt;
     }
 
@@ -96,7 +92,8 @@ public class BlockEntityAmpereCable extends BlockEntityMultiCable implements ICo
         if (this.needUpdate) {
             this.energyConductorMap.clear();
             validReceivers.clear();
-            NeoForge.EVENT_BUS.post(new EnergyEvent(this.getWorld(), EnumTypeEvent.LOAD, EnergyType.AMPERE, this));
+            NeoForge.EVENT_BUS.post(new EnergyEvent(this.getWorld(), EnumTypeEvent.LOAD, EnergyType.AMPERE,
+                    this));
             this.needUpdate = false;
             this.updateConnectivity();
         }
@@ -111,20 +108,19 @@ public class BlockEntityAmpereCable extends BlockEntityMultiCable implements ICo
         if (!this.getWorld().isClientSide && !addedToEnergyNet) {
             this.energyConductorMap.clear();
             this.validReceivers.clear();
-            NeoForge.EVENT_BUS.post(new EnergyEvent(this.getWorld(), EnumTypeEvent.LOAD, EnergyType.AMPERE, this));
+            NeoForge.EVENT_BUS.post(new EnergyEvent(this.getWorld(), EnumTypeEvent.LOAD, EnergyType.AMPERE,
+                    this));
             this.addedToEnergyNet = true;
             this.updateConnectivity();
-
         }
-
     }
 
     public void onUnloaded() {
         if (!this.getWorld().isClientSide && this.addedToEnergyNet) {
-            NeoForge.EVENT_BUS.post(new EnergyEvent(this.getWorld(), EnumTypeEvent.UNLOAD, EnergyType.AMPERE, this));
+            NeoForge.EVENT_BUS.post(new EnergyEvent(this.getWorld(), EnumTypeEvent.UNLOAD, EnergyType.AMPERE,
+                    this));
             this.addedToEnergyNet = false;
         }
-
 
         super.onUnloaded();
     }
@@ -138,7 +134,6 @@ public class BlockEntityAmpereCable extends BlockEntityMultiCable implements ICo
         if (!this.getWorld().isClientSide) {
             this.updateConnectivity();
         }
-
     }
 
     public void updateConnectivity() {
@@ -146,7 +141,7 @@ public class BlockEntityAmpereCable extends BlockEntityMultiCable implements ICo
         Direction[] var4 = Direction.values();
         final Map<Direction, ITile> map = this.energyConductorMap;
         for (Direction dir : var4) {
-            newConnectivity = (byte) (newConnectivity << 1);
+            newConnectivity = (byte)(newConnectivity << 1);
             final ITile tile = map.get(dir);
             if (dir != null && !getBlackList().contains(dir)) {
                 if (tile instanceof IAcceptor && ((IAcceptor) tile).acceptsFrom(
@@ -156,11 +151,9 @@ public class BlockEntityAmpereCable extends BlockEntityMultiCable implements ICo
                         this,
                         dir.getOpposite()
                 )) {
-                    newConnectivity = (byte) (newConnectivity + 1);
+                    newConnectivity = (byte)(newConnectivity + 1);
                 }
             }
-
-
         }
 
         setConnectivity(newConnectivity);
@@ -180,7 +173,6 @@ public class BlockEntityAmpereCable extends BlockEntityMultiCable implements ICo
     }
 
     public boolean canInteractWith() {
-
         return true;
     }
 
@@ -257,7 +249,6 @@ public class BlockEntityAmpereCable extends BlockEntityMultiCable implements ICo
         return null;
     }
 
-
     public CustomPacketBuffer writePacket() {
         final CustomPacketBuffer packet = super.writePacket();
         try {
@@ -280,11 +271,8 @@ public class BlockEntityAmpereCable extends BlockEntityMultiCable implements ICo
         }
     }
 
-
     @Override
     public BlockEntity getTile() {
         return this;
     }
-
-
 }

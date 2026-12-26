@@ -7,14 +7,11 @@ import com.denfop.api.bee.BeeNetwork;
 import com.denfop.api.bee.genetics.Genome;
 import com.denfop.blocks.ISubEnum;
 import com.denfop.datacomponent.DataComponentsInit;
-import com.denfop.items.IProperties;
 import com.denfop.items.ItemMain;
 import com.denfop.utils.Localization;
 import com.denfop.world.WorldBaseGen;
-import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.NonNullList;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -26,10 +23,9 @@ import org.jetbrains.annotations.Nullable;
 import java.util.List;
 import java.util.Locale;
 
-public class ItemJarBees<T extends Enum<T> & ISubEnum> extends ItemMain<T> implements IProperties {
+public class ItemJarBees<T extends Enum<T> & ISubEnum> extends ItemMain<T> {
     public ItemJarBees(T element) {
         super(new Item.Properties(), element);
-        IUCore.proxy.addProperties(this);
     }
 
     public static Bee getBee(final ItemStack stack) {
@@ -62,7 +58,6 @@ public class ItemJarBees<T extends Enum<T> & ISubEnum> extends ItemMain<T> imple
         return IUCore.BeesTab;
     }
 
-
     @Override
     @OnlyIn(Dist.CLIENT)
     public void appendHoverText(
@@ -71,12 +66,13 @@ public class ItemJarBees<T extends Enum<T> & ISubEnum> extends ItemMain<T> imple
             List<Component> tooltip,
             TooltipFlag flag
     ) {
-        tooltip.add(Component.translatable("iu.use_bee_analyzer").append(Component.translatable(IUItem.bee_analyzer.getItem().getDescriptionId())));
+        tooltip.add(Component.translatable("iu.use_bee_analyzer").append(Component.translatable(IUItem.bee_analyzer.getItem()
+                .getDescriptionId())));
         Bee bee = getBee(stack);
 
-
         if (bee != null) {
-            tooltip.add(Component.literal(Localization.translate("iu.bee_analyzer.main_crop") + " " + Localization.translate("crop." + bee
+            tooltip.add(Component.literal(Localization.translate("iu.bee_analyzer.main_crop") + " " + Localization.translate("crop."
+                    + bee
                     .getCropFlower()
                     .getName())));
             tooltip.add(Component.translatable("iu.bee_negative"));
@@ -92,8 +88,8 @@ public class ItemJarBees<T extends Enum<T> & ISubEnum> extends ItemMain<T> imple
         Genome genome = new Genome(stack);
         if (!genome.getGeneticTraitsMap().isEmpty()) {
             tooltip.add(Component.literal(Localization.translate("iu.genomes.info")));
-            genome.getGeneticTraitsMap().values().forEach(value -> tooltip.add(Component.literal(Localization.translate("iu.info.bee_genome_" + value.name().toLowerCase()))));
-
+            genome.getGeneticTraitsMap().values().forEach(value -> tooltip.add(Component.literal(Localization.translate("iu.info.bee_genome_"
+                    + value.name().toLowerCase()))));
         }
     }
 
@@ -109,27 +105,12 @@ public class ItemJarBees<T extends Enum<T> & ISubEnum> extends ItemMain<T> imple
         }
     }
 
-
-    @Override
-    public String[] properties() {
-        return new String[]{"mode"};
-    }
-
-
-    @OnlyIn(Dist.CLIENT)
-    @Override
-    public float getItemProperty(ItemStack itemStack, ClientLevel level, LivingEntity entity, int p174679, String property) {
-
-        return itemStack.getOrDefault(DataComponentsInit.BEE, 0);
-    }
-
     public ItemStack getBeeStack(final int meta) {
         ItemStack stack = getStackFromId(meta);
         Bee bee = getBee(stack);
         stack.set(DataComponentsInit.SWARM, WorldBaseGen.random.nextInt(bee.getMaxSwarm() / 2) + 15);
         return stack;
     }
-
 
     public enum Types implements ISubEnum {
         bees;

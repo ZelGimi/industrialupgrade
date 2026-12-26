@@ -25,13 +25,11 @@ import java.util.List;
 import java.util.Objects;
 
 public class DataOre {
-
     private String name;
     private List<BlockPos> listPos;
     private List<VeinBase> veinsList;
     private ItemStack stack;
 
-    private List<ItemStack> recipe_stack;
     private BlockState iBlockState;
 
     private int number;
@@ -104,14 +102,12 @@ public class DataOre {
     }
 
     public List<ItemStack> getRecipe_stack(BlockEntityAnalyzer tileAnalyzer, BlockPos pos) {
-        if (recipe_stack != null) {
-            return recipe_stack;
-        }
-        final List<ItemStack> drops = iBlockState.getBlock().getDrops(
-                iBlockState,
+        final BlockState sourceState = tileAnalyzer.getWorld().getBlockState(pos);
+        final List<ItemStack> drops = new ArrayList<>(sourceState.getBlock().getDrops(
+                sourceState,
                 (ServerLevel) tileAnalyzer.getWorld(),
                 pos, null
-        );
+        ));
         List<ItemStack> list = new ArrayList<>();
 
         if (tileAnalyzer.macerator || tileAnalyzer.comb_macerator) {
@@ -122,7 +118,6 @@ public class DataOre {
                             false,
                             stack1
                     );
-
 
                     if (rec != null) {
                         ItemStack output = rec.output.items.get(0).copy();
@@ -155,7 +150,6 @@ public class DataOre {
             list.clear();
         }
         if (tileAnalyzer.polisher) {
-
             final List<BaseMachineRecipe> recipes = Recipes.recipes.getRecipeList("laser");
             for (ItemStack stack : drops) {
                 BaseMachineRecipe recipe = Recipes.recipes.getRecipeOutput("laser", false, stack);
@@ -179,15 +173,16 @@ public class DataOre {
             }
         }
         if (tileAnalyzer.furnace) {
+            ItemStack sourceStack = new ItemStack(sourceState.getBlock(), 1);
             final List<BaseMachineRecipe> recipes = Recipes.recipes.getRecipeList("furnace");
-            BaseMachineRecipe recipe = Recipes.recipes.getRecipeOutput("furnace", false, stack);
+            BaseMachineRecipe recipe = Recipes.recipes.getRecipeOutput("furnace", false, sourceStack);
             if (recipe != null) {
                 list.add(recipe.getOutput().items.get(0).copy());
             } else {
                 boolean can = true;
                 for (BaseMachineRecipe recipe1 : recipes) {
-                    if (recipe1.getOutput().items.get(0).is(stack.getItem())) {
-                        final ItemStack stack1 = stack.copy();
+                    if (recipe1.getOutput().items.get(0).is(sourceStack.getItem())) {
+                        final ItemStack stack1 = sourceStack.copy();
                         stack1.setCount(recipe1.getOutput().items.get(0).getCount());
                         list.add(stack1);
                         can = false;
@@ -195,7 +190,7 @@ public class DataOre {
                     }
                 }
                 if (!can) {
-                    list.add(stack);
+                    list.add(sourceStack);
                 }
             }
         }
@@ -204,8 +199,7 @@ public class DataOre {
             drops.addAll(list);
             list.clear();
         }
-        recipe_stack = drops;
-        return recipe_stack;
+        return drops;
     }
 
     public CompoundTag getTagCompound(HolderLookup.Provider provider) {
@@ -332,5 +326,4 @@ public class DataOre {
     public boolean contains(BlockPos pos1) {
         return this.listPos.contains(pos1);
     }
-
 }

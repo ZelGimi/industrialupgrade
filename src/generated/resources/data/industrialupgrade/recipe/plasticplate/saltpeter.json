@@ -1,0 +1,26 @@
+{
+  "type": "industrialupgrade:plasticplate",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:crafting_elements/crafting_790_element",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "fluid",
+      "amount": 50,
+      "id": "industrialupgrade:iufluidnitrogen",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:baseore1/saltpeter",
+      "toFluidRecipe": false
+    }
+  ]
+}

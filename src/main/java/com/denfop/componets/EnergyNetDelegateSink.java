@@ -13,15 +13,15 @@ import java.util.List;
 import java.util.Map;
 
 public class EnergyNetDelegateSink extends EnergyNetDelegate implements EnergySink {
-
     int hashCodeSource;
     List<Integer> energyTicks = new LinkedList<>();
-
 
     public EnergyNetDelegateSink(Energy block) {
         super(block);
     }
-
+    public EnergyNetDelegateSink(Energy block, BlockPos pos) {
+        super(block, pos);
+    }
     public int getSinkTier() {
         return buffer.sinkTier;
     }
@@ -34,7 +34,6 @@ public class EnergyNetDelegateSink extends EnergyNetDelegate implements EnergySi
         }
         return false;
     }
-
 
     public List<InfoTile<EnergyTile>> getValidReceivers() {
         return validReceivers;
@@ -114,8 +113,8 @@ public class EnergyNetDelegateSink extends EnergyNetDelegate implements EnergySi
     }
 
     @Override
-    public @NotNull BlockPos getPos() {
+    public @NotNull
+    BlockPos getPos() {
         return this.worldPosition;
     }
-
 }

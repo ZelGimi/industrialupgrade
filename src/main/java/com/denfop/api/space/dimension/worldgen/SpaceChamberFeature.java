@@ -13,7 +13,6 @@ import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import java.util.function.Predicate;
 
 public class SpaceChamberFeature extends Feature<SpaceCaveFeatureConfig> {
-
     public SpaceChamberFeature(final Codec<SpaceCaveFeatureConfig> codec) {
         super(codec);
     }
@@ -58,7 +57,8 @@ public class SpaceChamberFeature extends Feature<SpaceCaveFeatureConfig> {
 
         final int vents = Mth.nextInt(random, 3, 7);
         for (int i = 0; i < vents; i++) {
-            final BlockPos vent = origin.offset(random.nextInt(rx * 2) - rx, -ry + 1, random.nextInt(rz * 2) - rz);
+            final BlockPos vent = origin.offset(random.nextInt(rx * 2) - rx, -ry + 1, random.nextInt(rz * 2)
+                    - rz);
             final int height = Mth.nextInt(random, 4, 10);
             SpaceFeatureUtils.placeSpike(level, vent, height, cfg.secondary());
         }
@@ -118,7 +118,8 @@ public class SpaceChamberFeature extends Feature<SpaceCaveFeatureConfig> {
 
         final int pools = Mth.nextInt(random, 2, 4);
         for (int i = 0; i < pools; i++) {
-            final BlockPos pool = origin.offset(random.nextInt(rx * 2) - rx, -ry + 1, random.nextInt(rz * 2) - rz);
+            final BlockPos pool = origin.offset(random.nextInt(rx * 2) - rx, -ry + 1, random.nextInt(rz * 2)
+                    - rz);
             SpaceFeatureUtils.carveSphere(level, pool, 2, 1, 2, cfg.fluid(), replaceable);
         }
 
@@ -161,12 +162,16 @@ public class SpaceChamberFeature extends Feature<SpaceCaveFeatureConfig> {
         final BlockPos craterCenter = new BlockPos(origin.getX(), surface - 1, origin.getZ());
         final int craterRadius = Mth.nextInt(random, cfg.maxRadius(), cfg.maxRadius() + 4);
 
-        SpaceFeatureUtils.carveSphere(level, craterCenter, craterRadius + 2, Math.max(3, craterRadius / 2), craterRadius + 2, Blocks.AIR.defaultBlockState(), replaceable);
-        SpaceFeatureUtils.paintShell(level, craterCenter, craterRadius + 3, Math.max(4, craterRadius / 2 + 1), craterRadius + 3, cfg.secondary(), replaceable);
+        SpaceFeatureUtils.carveSphere(level, craterCenter, craterRadius + 2, Math.max(3, craterRadius / 2),
+                craterRadius + 2, Blocks.AIR.defaultBlockState(), replaceable);
+        SpaceFeatureUtils.paintShell(level, craterCenter, craterRadius + 3, Math.max(4, craterRadius / 2 + 1),
+                craterRadius + 3, cfg.secondary(), replaceable);
 
         final BlockPos chamberCenter = craterCenter.below(Mth.nextInt(random, 16, 28));
-        SpaceFeatureUtils.carveSphere(level, chamberCenter, craterRadius, Math.max(4, craterRadius / 2), craterRadius, Blocks.AIR.defaultBlockState(), replaceable);
-        SpaceFeatureUtils.lineOfSpheres(level, craterCenter.below(1), chamberCenter, Math.max(2, craterRadius / 4), Blocks.AIR.defaultBlockState(), replaceable);
+        SpaceFeatureUtils.carveSphere(level, chamberCenter, craterRadius, Math.max(4, craterRadius / 2), craterRadius,
+                Blocks.AIR.defaultBlockState(), replaceable);
+        SpaceFeatureUtils.lineOfSpheres(level, craterCenter.below(1), chamberCenter, Math.max(2, craterRadius / 4),
+                Blocks.AIR.defaultBlockState(), replaceable);
 
         return true;
     }

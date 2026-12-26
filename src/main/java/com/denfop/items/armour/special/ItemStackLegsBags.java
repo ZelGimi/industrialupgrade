@@ -18,7 +18,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class ItemStackLegsBags extends ItemStackInventory {
-
     public final int inventorySize;
     public final ItemStack itemStack1;
     private final double coef;
@@ -37,10 +36,10 @@ public class ItemStackLegsBags extends ItemStackInventory {
     }
 
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player player, ContainerMenuBase<? extends CustomWorldContainer> isAdmin) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player player,
+            ContainerMenuBase<? extends CustomWorldContainer> isAdmin) {
         return new ScreenLegsBags((ContainerMenuLegsBags) isAdmin, itemStack1);
     }
-
 
     @Override
     public void setItem(int slot, ItemStack stack) {
@@ -48,7 +47,6 @@ public class ItemStackLegsBags extends ItemStackInventory {
 
         this.updatelist();
     }
-
 
     private void updatelist() {
         List<BagsDescription> list = new ArrayList<>();
@@ -74,15 +72,11 @@ public class ItemStackLegsBags extends ItemStackInventory {
         this.itemStack1.set(DataComponentsInit.DESCRIPTIONS_CONTAINER, list);
     }
 
-
     public boolean isItemValidForSlot(int i, ItemStack itemstack) {
-
-
         if (ElectricItem.manager.canUse(itemStack1, 50 * coef)) {
             return !itemstack.isEmpty();
         } else {
             return false;
         }
     }
-
 }

@@ -45,7 +45,6 @@ import java.util.Map;
 import java.util.UUID;
 
 public class BlockEntityCompressor extends BlockEntityInventory implements IUpdateTick, AudioFixer {
-
     private static final List<AABB> aabbs = Collections.singletonList(new AABB(0, 0.0D, 0, 1, 1.25D,
             1
     ));
@@ -63,9 +62,7 @@ public class BlockEntityCompressor extends BlockEntityInventory implements IUpda
         this.inputSlotA = new InventoryRecipes(this, "compressor", this) {
             @Override
             public boolean canPlaceItem(final int index, final ItemStack itemStack) {
-
                 return super.canPlaceItem(0, itemStack);
-
             }
 
             @Override
@@ -81,8 +78,7 @@ public class BlockEntityCompressor extends BlockEntityInventory implements IUpda
     }
 
     @Override
-    public <T> T getCapability(@NotNull BlockCapability<T, Direction> cap, @Nullable Direction side) {
-
+    public<T> T getCapability(@NotNull BlockCapability<T, Direction> cap, @Nullable Direction side) {
         return super.getCapability(cap, side);
     }
 
@@ -151,7 +147,6 @@ public class BlockEntityCompressor extends BlockEntityInventory implements IUpda
 
     @Override
     public void setType(final EnumTypeAudio type) {
-
     }
 
     @Override
@@ -181,7 +176,6 @@ public class BlockEntityCompressor extends BlockEntityInventory implements IUpda
         return BlockCompressorEntity.compressor;
     }
 
-
     @Override
     public void onLoaded() {
         super.onLoaded();
@@ -195,17 +189,23 @@ public class BlockEntityCompressor extends BlockEntityInventory implements IUpda
 
     @Override
     public void updateField(final String name, final CustomPacketBuffer is) {
+        if (name.equals("primal_manual_stroke")) {
+            receivePrimalManualStroke(is, 12);
+            return;
+        }
         super.updateField(name, is);
         if (name.equals("slot")) {
             try {
-                inputSlotA.readFromNbt(is.registryAccess(), ((Inventory) (DecoderHandler.decode(is))).writeToNbt(is.registryAccess(), new CompoundTag()));
+                inputSlotA.readFromNbt(is.registryAccess(),((Inventory)(DecoderHandler.decode(is))).writeToNbt(is.registryAccess(),
+                        new CompoundTag()));
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
         }
         if (name.equals("slot1")) {
             try {
-                outputSlot.readFromNbt(is.registryAccess(), ((Inventory) (DecoderHandler.decode(is))).writeToNbt(is.registryAccess(), new CompoundTag()));
+                outputSlot.readFromNbt(is.registryAccess(),((Inventory)(DecoderHandler.decode(is))).writeToNbt(is.registryAccess(),
+                        new CompoundTag()));
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
@@ -222,8 +222,10 @@ public class BlockEntityCompressor extends BlockEntityInventory implements IUpda
     public void readPacket(final CustomPacketBuffer customPacketBuffer) {
         super.readPacket(customPacketBuffer);
         try {
-            inputSlotA.readFromNbt(customPacketBuffer.registryAccess(), ((Inventory) (DecoderHandler.decode(customPacketBuffer))).writeToNbt(customPacketBuffer.registryAccess(), new CompoundTag()));
-            outputSlot.readFromNbt(customPacketBuffer.registryAccess(), ((Inventory) (DecoderHandler.decode(customPacketBuffer))).writeToNbt(customPacketBuffer.registryAccess(), new CompoundTag()));
+            inputSlotA.readFromNbt(customPacketBuffer.registryAccess(),((Inventory)(DecoderHandler.decode(customPacketBuffer)))
+                    .writeToNbt(customPacketBuffer.registryAccess(), new CompoundTag()));
+            outputSlot.readFromNbt(customPacketBuffer.registryAccess(),((Inventory)(DecoderHandler.decode(customPacketBuffer)))
+                    .writeToNbt(customPacketBuffer.registryAccess(), new CompoundTag()));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -253,7 +255,8 @@ public class BlockEntityCompressor extends BlockEntityInventory implements IUpda
             final Vec3 hitX
     ) {
         ItemStack stack = player.getItemInHand(hand);
-        if (durability >= 0 && durability < 96 && stack.getItem() instanceof ItemCraftingElements<?> && IUItem.crafting_elements.getMeta((ItemCraftingElements) stack.getItem()) == 76) {
+        if (durability >= 0 && durability < 96 && stack.getItem() instanceof ItemCraftingElements<?> && IUItem.crafting_elements
+                .getMeta((ItemCraftingElements) stack.getItem()) == 76) {
             durability = 96;
             stack.shrink(1);
             new PacketUpdateFieldTile(this, "durability", this.durability);
@@ -270,10 +273,12 @@ public class BlockEntityCompressor extends BlockEntityInventory implements IUpda
     ) {
         ItemStack stack = player.getItemInHand(hand);
         if (!this.getWorld().isClientSide) {
-            if (stack.isEmpty() && this.output != null && this.outputSlot.isEmpty() && this.inputSlotA.continue_process(this.output) && durability > 0) {
-                progress += (int) (15 + (data.getOrDefault(player.getUUID(), 0.0) / 10d));
+            if (stack.isEmpty() && this.output != null && this.outputSlot.isEmpty() && this.inputSlotA.continue_process(this
+                    .output) && durability > 0) {
+                progress += (int)(15 + (data.getOrDefault(player.getUUID(), 0.0) / 10d));
+                sendPrimalManualStroke(this.inputSlotA.get(0));
                 this.getCooldownTracker().setTick(15);
-                this.setActive(String.valueOf((int) ((progress * 9D) / 100)));
+                this.setActive(String.valueOf((int)((progress * 9D) / 100)));
                 if (!this.getWorld().isClientSide) {
                     this.initiate(0);
                 }
@@ -341,19 +346,16 @@ public class BlockEntityCompressor extends BlockEntityInventory implements IUpda
             }
         }
 
-
         return this.getWorld().isClientSide;
     }
 
     @Override
     public void onUpdate() {
-
     }
 
     public void readFromNBT(CompoundTag nbttagcompound) {
         super.readFromNBT(nbttagcompound);
         this.durability = nbttagcompound.getInt("durability");
-
     }
 
     public CompoundTag writeToNBT(CompoundTag nbttagcompound) {
@@ -371,6 +373,4 @@ public class BlockEntityCompressor extends BlockEntityInventory implements IUpda
     public void setRecipeOutput(final MachineRecipe output) {
         this.output = output;
     }
-
-
 }

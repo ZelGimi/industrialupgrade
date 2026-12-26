@@ -26,7 +26,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class BlockEntityChemicalPlantController extends BlockEntityMultiBlockBase implements IController {
-
     public boolean work = false;
     List<IGenerator> generatorList = new ArrayList<>();
     IWaste waste;
@@ -34,7 +33,8 @@ public class BlockEntityChemicalPlantController extends BlockEntityMultiBlockBas
     List<IExchanger> exchangerList = new ArrayList<>();
 
     public BlockEntityChemicalPlantController(BlockPos pos, BlockState state) {
-        super(InitMultiBlockSystem.ChemicalPlantMultiBlock, BlockChemicalPlantEntity.chemical_plant_controller, pos, state);
+        super(InitMultiBlockSystem.ChemicalPlantMultiBlock, BlockChemicalPlantEntity.chemical_plant_controller,
+                pos, state);
     }
 
     @Override
@@ -62,7 +62,6 @@ public class BlockEntityChemicalPlantController extends BlockEntityMultiBlockBas
     public void updateEntityServer() {
         super.updateEntityServer();
         if (this.work && this.isFull()) {
-
             Fluids.InternalFluidTank fluidTankWaste = waste.getFluidTank();
             int canAdd = fluidTankWaste.getCapacity() - fluidTankWaste.getFluidAmount();
             if (canAdd == 0) {
@@ -95,7 +94,8 @@ public class BlockEntityChemicalPlantController extends BlockEntityMultiBlockBas
                     final int canAdd1 = (int) Math.min(canAdd, fluidTank1.getFluidAmount() / 2D);
                     defaultAdd -= canAdd1;
                     canAdd -= canAdd1;
-                    fluidTankWaste.fill(new FluidStack(FluidName.fluidcryogen.getInstance().get(), canAdd1), IFluidHandler.FluidAction.EXECUTE);
+                    fluidTankWaste.fill(new FluidStack(FluidName.fluidcryogen.getInstance().get(), canAdd1),
+                            IFluidHandler.FluidAction.EXECUTE);
                     fluidTank1.drain(canAdd1 * 2, IFluidHandler.FluidAction.EXECUTE);
                     fluidTank.drain(canAdd1 * 10, IFluidHandler.FluidAction.EXECUTE);
                     double energy1 = canAdd1 * 5;
@@ -109,10 +109,7 @@ public class BlockEntityChemicalPlantController extends BlockEntityMultiBlockBas
                         }
                     }
                 }
-
             }
-
-
         }
     }
 
@@ -123,7 +120,8 @@ public class BlockEntityChemicalPlantController extends BlockEntityMultiBlockBas
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<?>> getGui(final Player var1, final ContainerMenuBase<?> var2) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<?>> getGui(final Player var1, final ContainerMenuBase<
+            ?> var2) {
         return new ScreenChemicalController((ContainerMenuChemicalController) var2);
     }
 
@@ -136,13 +134,10 @@ public class BlockEntityChemicalPlantController extends BlockEntityMultiBlockBas
             this.separateList.clear();
             this.waste = null;
         }
-
-
     }
 
     @Override
     public void updateAfterAssembly() {
-
         List<BlockPos> pos1 = this
                 .getMultiBlockStucture()
                 .getPosFromClass(this.getFacing(), this.getBlockPos(),
@@ -196,7 +191,5 @@ public class BlockEntityChemicalPlantController extends BlockEntityMultiBlockBas
 
     @Override
     public void usingBeforeGUI() {
-
     }
-
 }

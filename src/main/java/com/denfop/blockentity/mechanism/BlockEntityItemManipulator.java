@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.blockentity.MultiBlockEntity;
@@ -27,8 +26,6 @@ import net.neoforged.api.distmarker.OnlyIn;
 
 public class BlockEntityItemManipulator extends BlockEntityElectricMachine
         implements IUpdatableTileEvent {
-
-
     public final Inventory inputslot;
     public final Inventory inputslot1;
     public final Inventory inputslot2;
@@ -36,8 +33,8 @@ public class BlockEntityItemManipulator extends BlockEntityElectricMachine
     int type = 0;
 
     public BlockEntityItemManipulator(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismDouble("bag_unloader_energy_storage", 0.0D), 0, 0, BlockBaseMachine3Entity.itemmanipulator, pos, state);
-
+        super(ModConfig.mechanismDouble("bag_unloader_energy_storage", 0.0D), 0, 0, BlockBaseMachine3Entity.itemmanipulator,
+                pos, state);
 
         this.inputslot = new Inventory(this, Inventory.TypeItemSlot.INPUT, 1) {
             @Override
@@ -106,7 +103,8 @@ public class BlockEntityItemManipulator extends BlockEntityElectricMachine
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenItemManipulator((ContainerMenuItemManipulator) menu);
     }
 
@@ -162,11 +160,9 @@ public class BlockEntityItemManipulator extends BlockEntityElectricMachine
 
                     inputslot2.set(i, ItemStack.EMPTY);
                 }
-
             }
             box.saveAsThrown(this.inputslot1.get(0));
         }
-
     }
 
     @Override
@@ -174,11 +170,7 @@ public class BlockEntityItemManipulator extends BlockEntityElectricMachine
         return EnumSound.pen.getSoundEvent();
     }
 
-
     @Override
     public void updateTileServer(Player player, double event) {
-
-
     }
-
 }

@@ -1,0 +1,23 @@
+{
+  "type": "industrialupgrade:matteramplifier",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:doublescrapbox",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:doublescrapbox",
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "amount": 405000
+  }
+}

@@ -14,13 +14,11 @@ import net.minecraft.world.level.block.state.BlockState;
 import java.util.List;
 
 public class BlockEntityRigDrill extends BlockEntityMultiBlockElement implements IRigDrill {
-
     private List<DataPos> dataPos;
 
     public BlockEntityRigDrill(BlockPos pos, BlockState state) {
         super(BlockEarthQuarryEntity.earth_rig, pos, state);
     }
-
 
     @Override
     public BlockTileEntity getBlock() {
@@ -49,7 +47,7 @@ public class BlockEntityRigDrill extends BlockEntityMultiBlockElement implements
                 final DataPos dataPos1 = dataPos.remove(0);
                 if (controller.getEnergy().getEnergy() > 50) {
                     BlockState state = level.getBlockState(dataPos1.getPos());
-                    List<ItemStack> stacks = state.getBlock().getDrops(state, (ServerLevel) level, dataPos1.getPos()
+                    List<ItemStack> stacks = state.getBlock().getDrops(state,(ServerLevel) level, dataPos1.getPos()
                             , null
                     );
                     level.setBlock(dataPos1.getPos(), Blocks.AIR.defaultBlockState(), 3);
@@ -66,5 +64,4 @@ public class BlockEntityRigDrill extends BlockEntityMultiBlockElement implements
             }
         }
     }
-
 }

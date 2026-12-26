@@ -12,9 +12,9 @@ public enum EnumVarietyInstruments {
     ),
     VAJRA(4, 15000, 50000000, 5000, 4000, 3000, 2500,
             160,
-            (int) (80 * 1.25),
-            (int) (500 * 1.25),
-            (int) (700 * 1.25)
+            (int)(80 * 1.25),
+            (int)(500 * 1.25),
+            (int)(700 * 1.25)
     ),
     NANO(2, 1000, 1000000, 30, 15, 60, 0, 30,
             50, 70, 0
@@ -70,7 +70,6 @@ public enum EnumVarietyInstruments {
         this.energyPerBigOperation = energyPerBigOperation;
         this.energyPerbigHolePowerOperation = energyPerbigHolePowerOperation;
         this.energyPerultraLowPowerOperation = energyPerultraLowPowerOperation;
-
     }
 
     public int getBig_holes() {

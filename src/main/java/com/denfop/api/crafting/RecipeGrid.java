@@ -10,8 +10,6 @@ import java.util.List;
 import java.util.Set;
 
 public class RecipeGrid {
-
-
     private final List<List<String>> grids;
     private final List<String> args;
     private List<Character> charactersList;
@@ -22,7 +20,6 @@ public class RecipeGrid {
     private boolean hasTwoX;
 
     public RecipeGrid(List<String> args) {
-
         while (3 - args.size() > 0) {
             args.add("   ");
         }
@@ -186,7 +183,6 @@ public class RecipeGrid {
                     recipe.add(three);
                     list.add(recipe);
                 }
-
             }
             m++;
             hasTwoX = hasTwoX || xEmpty;
@@ -234,7 +230,6 @@ public class RecipeGrid {
     public List<List<String>> getGrids() {
         return grids;
     }
-
 
     List<Integer> getIndexesInGrid(int indexGrid, PartRecipe recipe) {
         String index = recipe.getIndex();

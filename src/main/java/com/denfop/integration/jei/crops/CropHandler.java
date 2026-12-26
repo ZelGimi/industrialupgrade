@@ -1,6 +1,5 @@
 package com.denfop.integration.jei.crops;
 
-
 import com.denfop.api.crop.CropNetwork;
 import com.denfop.api.crop.ICrop;
 import net.minecraft.world.item.ItemStack;
@@ -9,10 +8,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class CropHandler {
-
     private static final List<CropHandler> recipes = new ArrayList<>();
     public final ICrop output;
-
 
     public CropHandler(
             ICrop output
@@ -46,18 +43,14 @@ public class CropHandler {
     }
 
     public static void initRecipes() {
-
         CropNetwork.instance.getCropMap().forEach((integer, crop) -> {
             if (crop.getId() != 3) {
                 addRecipe(crop);
             }
         });
-
-
     }
 
     public ItemStack getInputs() {
-
         return output.getStack();
     }
 
@@ -68,6 +61,4 @@ public class CropHandler {
     public ItemStack getOutputs() {
         return output.getDrop().isEmpty() ? ItemStack.EMPTY : output.getDrop().get(0);
     }
-
-
 }

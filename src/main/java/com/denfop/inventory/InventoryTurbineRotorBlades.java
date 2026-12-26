@@ -9,22 +9,17 @@ import com.denfop.network.packet.PacketUpdateFieldTile;
 import net.minecraft.world.item.ItemStack;
 
 public class InventoryTurbineRotorBlades extends Inventory implements ITypeSlot {
-
     private final BlockEntityWindTurbineController windGenerator;
 
     public InventoryTurbineRotorBlades(BlockEntityWindTurbineController windGenerator) {
         super(windGenerator, TypeItemSlot.INPUT, 1);
         this.setStackSizeLimit(64);
         this.windGenerator = windGenerator;
-
     }
 
     @Override
     public EnumTypeSlot getTypeSlot(int slotid) {
-
         return EnumTypeSlot.ROD_PART;
-
-
     }
 
     @Override
@@ -33,7 +28,8 @@ public class InventoryTurbineRotorBlades extends Inventory implements ITypeSlot 
             return false;
         }
         if (this.windGenerator.getRotor() != null && stack.getItem() instanceof ItemWindRod) {
-            return ((ItemWindRod) stack.getItem()).getLevel(this.windGenerator.getRotor().getLevel(), ((ItemWindRod<?>) stack.getItem()).getElement().getId());
+            return ((ItemWindRod) stack.getItem()).getLevel(this.windGenerator.getRotor().getLevel(),((ItemWindRod<
+                    ?>) stack.getItem()).getElement().getId());
         }
         return false;
     }
@@ -55,7 +51,7 @@ public class InventoryTurbineRotorBlades extends Inventory implements ITypeSlot 
                 if (((ItemWindRotor) stack.getItem()).getCustomDamage(stack) >= ((ItemWindRotor) stack.getItem()).getMaxCustomDamage(
                         stack) * 0.25) {
                     this.windGenerator.slot.damage(
-                            (int) (-1 * ((ItemWindRotor) stack.getItem()).getMaxCustomDamage(stack) * 0.25),
+                            (int)(-1 * ((ItemWindRotor) stack.getItem()).getMaxCustomDamage(stack) * 0.25),
                             0
                     );
                     new PacketUpdateFieldTile(this.windGenerator, "slot", this.windGenerator.slot);
@@ -80,5 +76,4 @@ public class InventoryTurbineRotorBlades extends Inventory implements ITypeSlot 
             }
         }
     }
-
 }

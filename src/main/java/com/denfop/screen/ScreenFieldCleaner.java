@@ -9,7 +9,6 @@ import com.denfop.containermenu.ContainerMenuFieldCleaner;
 import net.minecraft.resources.ResourceLocation;
 
 public class ScreenFieldCleaner<T extends ContainerMenuFieldCleaner> extends ScreenMain<ContainerMenuFieldCleaner> {
-
     public ScreenFieldCleaner(ContainerMenuFieldCleaner guiContainer) {
         super(guiContainer);
         this.addWidget(TankWidget.createNormal(this, 10, 20, this.container.base.tank));
@@ -18,10 +17,8 @@ public class ScreenFieldCleaner<T extends ContainerMenuFieldCleaner> extends Scr
         ));
     }
 
-
     @Override
     protected ResourceLocation getTexture() {
         return ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guimachine.png");
     }
-
 }

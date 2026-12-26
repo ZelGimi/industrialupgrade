@@ -14,7 +14,6 @@ import net.minecraft.resources.ResourceLocation;
 import java.util.Collections;
 
 public class ScreenWelding<T extends ContainerMenuDoubleElectricMachine> extends ScreenMain<ContainerMenuDoubleElectricMachine> {
-
     public final ContainerMenuDoubleElectricMachine container;
 
     public ScreenWelding(ContainerMenuDoubleElectricMachine container1) {
@@ -26,7 +25,8 @@ public class ScreenWelding<T extends ContainerMenuDoubleElectricMachine> extends
         this.addComponent(new ScreenWidget(this, 104, 58, EnumTypeComponent.HEAT,
                 new WidgetDefault<>(this.container.base.heat)
         ));
-        this.addComponent(new ScreenWidget(this, 58, 35, EnumTypeComponent.ENERGY, new WidgetDefault<>(this.container.base.energy)));
+        this.addComponent(new ScreenWidget(this, 58, 35, EnumTypeComponent.ENERGY, new WidgetDefault<>(this.container.base
+                .energy)));
         componentList.add(new ScreenWidget(this, 0, 0, getComponent(),
                 new WidgetDefault<>(new ComponentRenderInventory(
                         EnumTypeComponentSlot.SLOT,
@@ -38,11 +38,8 @@ public class ScreenWelding<T extends ContainerMenuDoubleElectricMachine> extends
         ));
     }
 
-
     @Override
     protected ResourceLocation getTexture() {
         return ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guimachine.png");
     }
-
-
 }

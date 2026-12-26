@@ -39,7 +39,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class BlockEntityRotorModifier extends BlockEntityInventory implements IWindUpgradeBlock, IUpdatableTileEvent {
-
     public final InventoryUpgrade slot;
     public final InventoryRotor rotor_slot;
 
@@ -55,7 +54,6 @@ public class BlockEntityRotorModifier extends BlockEntityInventory implements IW
         super.readContainerPacket(customPacketBuffer);
         rotor_slot.readFromNbt(customPacketBuffer.registryAccess(), getNBTFromSlot(customPacketBuffer));
         slot.readFromNbt(customPacketBuffer.registryAccess(), getNBTFromSlot(customPacketBuffer));
-
     }
 
     @Override
@@ -98,7 +96,6 @@ public class BlockEntityRotorModifier extends BlockEntityInventory implements IW
         return IUItem.basemachine2.getBlock(getTeBlock());
     }
 
-
     @Override
     public WindRotor getRotor() {
         if (!this.rotor_slot.get(0).isEmpty()) {
@@ -119,11 +116,10 @@ public class BlockEntityRotorModifier extends BlockEntityInventory implements IW
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
-
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenRotorUpgrade((ContainerMenuRotorUpgrade) menu);
     }
-
 
     @Override
     public void updateTileServer(final Player var1, final double var2) {
@@ -134,10 +130,11 @@ public class BlockEntityRotorModifier extends BlockEntityInventory implements IW
                 this.slot.update();
                 for (int i = 0; i < stacks.size(); i++) {
                     if (!stacks.get(i).isEmpty()) {
-                        RotorUpgradeSystem.instance.addUpdate(this.getItemStack(), this.getWorld(), (EnumInfoRotorUpgradeModules.getFromID(((ItemRotorsUpgrade<?>) stacks.get(i).getItem()).getElement().getId())));
+                        RotorUpgradeSystem.instance.addUpdate(this.getItemStack(), this.getWorld(),(EnumInfoRotorUpgradeModules
+                                .getFromID(((ItemRotorsUpgrade<?>) stacks.get(i).getItem()).getElement().getId())));
 
                         NeoForge.EVENT_BUS.post(new EventRotorItemLoad(this
-                                .getWorld(), (IRotorUpgradeItem) this
+                                .getWorld(),(IRotorUpgradeItem) this
                                 .getItemStack().getItem(), this
                                 .getItemStack()));
                     }
@@ -148,13 +145,11 @@ public class BlockEntityRotorModifier extends BlockEntityInventory implements IW
             if (!this.rotor_slot.get(0).isEmpty()) {
                 for (int i = 0; i < this.slot.size(); i++) {
                     RotorUpgradeSystem.instance.removeUpdate(this.getItemStack(), this.getWorld(), i);
-                    NeoForge.EVENT_BUS.post(new EventRotorItemLoad(this.getWorld(), (IRotorUpgradeItem) this
+                    NeoForge.EVENT_BUS.post(new EventRotorItemLoad(this.getWorld(),(IRotorUpgradeItem) this
                             .getItemStack().getItem(), this
                             .getItemStack()));
                 }
-
             }
         }
     }
-
 }

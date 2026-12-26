@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.blockentity.MultiBlockEntity;
@@ -43,7 +42,6 @@ import java.util.Set;
 import static com.denfop.utils.ModUtils.getVecFromVec3i;
 
 public class BlockEntityTreeBreaker extends BlockEntityInventory implements IUpgradableBlock {
-
     private static final int RADIUS = 4;
     public final InventoryOutput slot;
     public final Energy energy;
@@ -64,10 +62,11 @@ public class BlockEntityTreeBreaker extends BlockEntityInventory implements IUpg
         this.upgradeSlot = new InventoryUpgrade(this, 4);
         this.componentUpgrade = this.addComponent(new ComponentUpgradeSlots(this, upgradeSlot));
 
-        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("tree_breaker_soil_pollution_amount", 0.1D)));
-        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("tree_breaker_air_pollution_amount", 0.1D)));
+        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("tree_breaker_soil_pollution_amount",
+                0.1D)));
+        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("tree_breaker_air_pollution_amount",
+                0.1D)));
         visible = this.addComponent(new ComponentVisibleArea(this));
-
     }
 
     public Set<UpgradableProperty> getUpgradableProperties() {
@@ -79,7 +78,6 @@ public class BlockEntityTreeBreaker extends BlockEntityInventory implements IUpg
     public void onLoaded() {
         super.onLoaded();
         visible.aabb = searchArea;
-
     }
 
     @Override
@@ -99,11 +97,10 @@ public class BlockEntityTreeBreaker extends BlockEntityInventory implements IUpg
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
-
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenTreeBreaker((ContainerMenuTreeBreaker) menu);
     }
-
 
     private void breakTreesInRadius() {
         for (int x = -RADIUS; x <= RADIUS; x++) {
@@ -129,7 +126,7 @@ public class BlockEntityTreeBreaker extends BlockEntityInventory implements IUpg
             BlockState state = level.getBlockState(blockPos);
             Block block = state.getBlock();
 
-            List<ItemStack> drops = Block.getDrops(state, (ServerLevel) level, blockPos, null);
+            List<ItemStack> drops = Block.getDrops(state,(ServerLevel) level, blockPos, null);
             for (ItemStack drop : drops) {
                 this.slot.add(drop);
             }
@@ -139,19 +136,20 @@ public class BlockEntityTreeBreaker extends BlockEntityInventory implements IUpg
     }
 
     private void findConnectedTreeBlocks(BlockPos startPos, List<BlockPos> blocksToBreak) {
-        if (blocksToBreak.contains(startPos)) return;
+        if (blocksToBreak.contains(startPos))
+            return;
 
         BlockState state = level.getBlockState(startPos);
         Block block = state.getBlock();
 
         if (block instanceof RotatedPillarBlock || block instanceof LeavesBlock) {
             blocksToBreak.add(startPos);
-            for (BlockPos offset : BlockPos.betweenClosed(startPos.offset(-1, -1, -1), startPos.offset(1, 1, 1))) {
+            for (BlockPos offset : BlockPos.betweenClosed(startPos.offset(-1, -1, -1), startPos.offset(1, 1,
+                    1))) {
                 findConnectedTreeBlocks(offset.immutable(), blocksToBreak);
             }
         }
     }
-
 
     @Override
     public void addInformation(final ItemStack stack, final List<String> tooltip) {
@@ -167,7 +165,6 @@ public class BlockEntityTreeBreaker extends BlockEntityInventory implements IUpg
         }
     }
 
-
     @Override
     public void updateEntityServer() {
         super.updateEntityServer();
@@ -175,5 +172,4 @@ public class BlockEntityTreeBreaker extends BlockEntityInventory implements IUpg
             this.breakTreesInRadius();
         }
     }
-
 }

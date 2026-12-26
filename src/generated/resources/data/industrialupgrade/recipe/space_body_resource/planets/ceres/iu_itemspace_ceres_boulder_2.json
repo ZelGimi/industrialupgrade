@@ -1,0 +1,15 @@
+{
+  "type": "industrialupgrade:body_resource",
+  "body": "ceres",
+  "chance": 40,
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 3,
+      "id": "industrialupgrade:itemspace/ceres_boulder"
+    }
+  ],
+  "maxChance": 100,
+  "percent": 20,
+  "roverType": "probe"
+}

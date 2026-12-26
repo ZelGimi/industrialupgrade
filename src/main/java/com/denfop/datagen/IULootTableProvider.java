@@ -10,7 +10,6 @@ import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 
 public class IULootTableProvider extends LootTableProvider {
-
     public IULootTableProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
         super(
                 output,

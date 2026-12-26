@@ -1,6 +1,5 @@
 package com.denfop.blockentity.base;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.Recipes;
@@ -38,7 +37,6 @@ import java.util.*;
 
 public abstract class BlockEntityScanner extends BlockEntityElectricMachine implements IType,
         IUpdatableTileEvent {
-
     public final int maxprogress;
     public final InventoryScannable inputSlot;
     public final Inventory diskSlot;
@@ -85,7 +83,7 @@ public abstract class BlockEntityScanner extends BlockEntityElectricMachine impl
         if (tile instanceof IPatternStorage) {
             if (!this.iPatternStorageList.contains((IPatternStorage) tile)) {
                 this.iPatternStorageList.add((IPatternStorage) tile);
-                this.iPatternStorageMap.put(neighborPos, (IPatternStorage) tile);
+                this.iPatternStorageMap.put(neighborPos,(IPatternStorage) tile);
             }
         } else if (tile == null) {
             IPatternStorage storage = iPatternStorageMap.get(neighborPos);
@@ -95,7 +93,6 @@ public abstract class BlockEntityScanner extends BlockEntityElectricMachine impl
             }
         }
     }
-
 
     @Override
     public void readContainerPacket(final CustomPacketBuffer customPacketBuffer) {
@@ -108,7 +105,6 @@ public abstract class BlockEntityScanner extends BlockEntityElectricMachine impl
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     @Override
@@ -141,7 +137,6 @@ public abstract class BlockEntityScanner extends BlockEntityElectricMachine impl
                             this.currentStack = ModUtils.setSize(this.inputSlot.get(0), 1);
                         }
 
-
                         if (this.recipe == null) {
                             this.state = BlockEntityScanner.State.FAILED;
                         } else if (this.isPatternRecorded(this.pattern)) {
@@ -164,15 +159,12 @@ public abstract class BlockEntityScanner extends BlockEntityElectricMachine impl
                 } else {
                     this.state = BlockEntityScanner.State.IDLE;
                     this.reset();
-
                 }
             } else if (ModUtils.isEmpty(this.pattern)) {
                 this.state = BlockEntityScanner.State.IDLE;
                 this.progress = 0;
-
             }
         }
-
     }
 
     public void reset() {
@@ -183,7 +175,8 @@ public abstract class BlockEntityScanner extends BlockEntityElectricMachine impl
     private boolean isPatternRecorded(ItemStack stack) {
         if (!this.diskSlot.isEmpty() && this.diskSlot.get(0).getItem() instanceof ItemCrystalMemory) {
             ItemStack crystalMemory = this.diskSlot.get(0);
-            if (ModUtils.checkItemEquality(((ItemCrystalMemory) crystalMemory.getItem()).readItemStack(level.registryAccess(), crystalMemory), stack)) {
+            if (ModUtils.checkItemEquality(((ItemCrystalMemory) crystalMemory.getItem()).readItemStack(level.registryAccess(),
+                    crystalMemory), stack)) {
                 return true;
             }
         }
@@ -220,7 +213,6 @@ public abstract class BlockEntityScanner extends BlockEntityElectricMachine impl
                     return;
                 }
             }
-
         }
         this.reset();
     }
@@ -263,10 +255,10 @@ public abstract class BlockEntityScanner extends BlockEntityElectricMachine impl
     }
 
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player player, ContainerMenuBase<? extends CustomWorldContainer> isAdmin) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player player,
+            ContainerMenuBase<? extends CustomWorldContainer> isAdmin) {
         return new ScreenScanner((ContainerMenuScanner) isAdmin);
     }
-
 
     public IPatternStorage getPatternStorage() {
         if (this.iPatternStorageList.isEmpty()) {
@@ -280,7 +272,8 @@ public abstract class BlockEntityScanner extends BlockEntityElectricMachine impl
         if (!this.diskSlot.isEmpty() && stack != null) {
             if (this.diskSlot.get(0).getItem() instanceof ItemCrystalMemory) {
                 ItemStack crystalMemory = this.diskSlot.get(0);
-                ((ItemCrystalMemory) crystalMemory.getItem()).writecontentsTag(this.registryAccess(), crystalMemory, stack);
+                ((ItemCrystalMemory) crystalMemory.getItem()).writecontentsTag(this.registryAccess(), crystalMemory,
+                        stack);
                 return true;
             } else {
                 return false;
@@ -302,7 +295,6 @@ public abstract class BlockEntityScanner extends BlockEntityElectricMachine impl
                         this.state = BlockEntityScanner.State.IDLE;
                     }
             }
-
     }
 
     @Override
@@ -324,7 +316,7 @@ public abstract class BlockEntityScanner extends BlockEntityElectricMachine impl
             if (tile instanceof IPatternStorage) {
                 if (!this.iPatternStorageList.contains((IPatternStorage) tile)) {
                     this.iPatternStorageList.add((IPatternStorage) tile);
-                    this.iPatternStorageMap.put(neighborPos, (IPatternStorage) tile);
+                    this.iPatternStorageMap.put(neighborPos,(IPatternStorage) tile);
                 }
             } else if (tile == null) {
                 IPatternStorage storage = iPatternStorageMap.get(neighborPos);
@@ -342,7 +334,6 @@ public abstract class BlockEntityScanner extends BlockEntityElectricMachine impl
             this.patternUu = this.recipe.getOutput().metadata.getDouble("matter");
             this.patternEu = this.patternUu * 1000000000;
         }
-
     }
 
     public int getPercentageDone() {
@@ -374,5 +365,4 @@ public abstract class BlockEntityScanner extends BlockEntityElectricMachine impl
         State() {
         }
     }
-
 }

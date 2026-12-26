@@ -9,6 +9,4 @@ public class ItemBlockNitrateMud extends ItemBlockCore<BlockNitrateMud.Type> {
     public ItemBlockNitrateMud(BlockCore p_40565_, BlockNitrateMud.Type element) {
         super(p_40565_, element, new Properties(), IUCore.OreTab);
     }
-
-
 }

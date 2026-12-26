@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.Recipes;
@@ -40,15 +39,15 @@ import java.util.EnumSet;
 import java.util.Optional;
 import java.util.Set;
 
-public class BlockEntityGenerationMicrochip extends BlockEntityBaseGenerationMicrochip implements IUpdateTick, IHasRecipe {
-
-
+public class BlockEntityGenerationMicrochip extends BlockEntityBaseGenerationMicrochip implements IUpdateTick,
+        IHasRecipe {
     public final Inventory input_slot;
     private final SoilPollutionComponent pollutionSoil;
     private final AirPollutionComponent pollutionAir;
 
     public BlockEntityGenerationMicrochip(BlockPos pos, BlockState blockState) {
-        super(ModConfig.mechanismInt("circuit_manufacturer_energy_per_tick", 1), ModConfig.mechanismInt("circuit_manufacturer_operation_length", 300), 1, BlockBaseMachineEntity.generator_microchip, pos, blockState);
+        super(ModConfig.mechanismInt("circuit_manufacturer_energy_per_tick", 1), ModConfig.mechanismInt("circuit_manufacturer_operation_length",
+                300), 1, BlockBaseMachineEntity.generator_microchip, pos, blockState);
         this.inputSlotA = new InventoryRecipes(this, "microchip", this);
         Recipes.recipes.addInitRecipes(this);
         this.componentProcess.setInvSlotRecipes(inputSlotA);
@@ -74,8 +73,10 @@ public class BlockEntityGenerationMicrochip extends BlockEntityBaseGenerationMic
                 return EnumTypeSlot.RECIPE_SCHEDULE;
             }
         };
-        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("generation_microchip_soil_pollution_amount", 0.15D)));
-        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("generation_microchip_air_pollution_amount", 0.2D)));
+        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("generation_microchip_soil_pollution_amount",
+                0.15D)));
+        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("generation_microchip_air_pollution_amount",
+                0.2D)));
     }
 
     private static void add(
@@ -90,7 +91,7 @@ public class BlockEntityGenerationMicrochip extends BlockEntityBaseGenerationMic
         IInputItemStack five1;
 
         CompoundTag nbt = new CompoundTag();
-        nbt.putShort("temperature", (short) 4000);
+        nbt.putShort("temperature",(short) 4000);
         final IInputHandler input = com.denfop.api.Recipes.inputFactory;
         first1 = input.getInput("c:ingots/aluminium");
 
@@ -227,7 +228,7 @@ public class BlockEntityGenerationMicrochip extends BlockEntityBaseGenerationMic
         IInputItemStack five1;
 
         CompoundTag nbt = new CompoundTag();
-        nbt.putShort("temperature", (short) 4500);
+        nbt.putShort("temperature",(short) 4500);
         final IInputHandler input = com.denfop.api.Recipes.inputFactory;
 
         if (check) {
@@ -294,7 +295,8 @@ public class BlockEntityGenerationMicrochip extends BlockEntityBaseGenerationMic
 
     public void init() {
         add(new ItemStack(Items.FLINT), new ItemStack(Items.LAPIS_LAZULI), new ItemStack(Items.IRON_INGOT),
-                new ItemStack(IUItem.iuingot.getItemFromMeta(11), 1), new ItemStack(IUItem.iuingot.getItemFromMeta(15)), new ItemStack(IUItem.basecircuit.getItemFromMeta(0), 2), (short) 3000, false
+                new ItemStack(IUItem.iuingot.getItemFromMeta(11), 1), new ItemStack(IUItem.iuingot.getItemFromMeta(15)),
+                new ItemStack(IUItem.basecircuit.getItemFromMeta(0), 2),(short) 3000, false
         );
 
         add(
@@ -346,7 +348,6 @@ public class BlockEntityGenerationMicrochip extends BlockEntityBaseGenerationMic
                 (short) 5000, true
         );
 
-
         add(
                 new ItemStack(Items.FLINT),
                 new ItemStack(Items.LAPIS_LAZULI),
@@ -394,7 +395,6 @@ public class BlockEntityGenerationMicrochip extends BlockEntityBaseGenerationMic
                 new ItemStack(IUItem.crafting_elements.getItemFromMeta(402)),
                 (short) 4000, true
         );
-
 
         add(
                 new ItemStack(IUItem.crafting_elements.getItemFromMeta(488)),
@@ -528,7 +528,6 @@ public class BlockEntityGenerationMicrochip extends BlockEntityBaseGenerationMic
 
     @Override
     public void onUpdate() {
-
     }
 
     @Override
@@ -542,20 +541,18 @@ public class BlockEntityGenerationMicrochip extends BlockEntityBaseGenerationMic
     }
 
     public String getInventoryName() {
-
         return "Generation Microchip";
     }
 
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player entityPlayer, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player entityPlayer,
+            ContainerMenuBase<? extends CustomWorldContainer> menu) {
         return new ScreenGenerationMicrochip((ContainerMenuBaseGenerationChipMachine) menu);
     }
-
 
     public Set<UpgradableProperty> getUpgradableProperties() {
         return EnumSet.of(UpgradableProperty.Processing, UpgradableProperty.Transformer,
                 UpgradableProperty.EnergyStorage, UpgradableProperty.ItemExtract, UpgradableProperty.ItemInput
         );
     }
-
 }

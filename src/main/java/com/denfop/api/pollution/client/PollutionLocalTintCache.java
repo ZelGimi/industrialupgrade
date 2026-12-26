@@ -17,7 +17,6 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 
 public final class PollutionLocalTintCache {
-
     public static final int CELL_SIZE_BLOCKS = 3;
 
     private static final int MAX_CACHE_ENTRIES = 256;
@@ -48,10 +47,6 @@ public final class PollutionLocalTintCache {
     private static final Long2LongLinkedOpenHashMap STATE_TIMES =
             new Long2LongLinkedOpenHashMap();
 
-    /**
-     * key = packed chunk key
-     * value = (gameTime << 1) | hasInfluenceBit
-     */
     private static final Long2LongLinkedOpenHashMap ACTIVITY_CACHE =
             new Long2LongLinkedOpenHashMap();
 
@@ -440,7 +435,7 @@ public final class PollutionLocalTintCache {
         }
 
         float level = chunkLevel.getLevelPollution().ordinal();
-        float withinLevel = Mth.clamp((float) (chunkLevel.getPollution() / 125.0D), 0.0F, 1.0F);
+        float withinLevel = Mth.clamp((float)(chunkLevel.getPollution() / 125.0D), 0.0F, 1.0F);
 
         if (level <= 0.0F && withinLevel < 0.05F) {
             return 0.0F;
@@ -455,7 +450,7 @@ public final class PollutionLocalTintCache {
         }
 
         float level = radiation.getLevel().ordinal();
-        float withinLevel = Mth.clamp((float) (radiation.getRadiation() / 1000.0D), 0.0F, 1.0F);
+        float withinLevel = Mth.clamp((float)(radiation.getRadiation() / 1000.0D), 0.0F, 1.0F);
 
         if (level <= 0.0F && withinLevel < 0.03F) {
             return 0.0F;
@@ -584,7 +579,7 @@ public final class PollutionLocalTintCache {
     }
 
     private static int unpackZ(long packed) {
-        return (int) (packed >>> 32);
+        return (int)(packed >>> 32);
     }
 
     @FunctionalInterface

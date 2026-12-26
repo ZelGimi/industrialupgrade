@@ -8,7 +8,6 @@ import com.denfop.containermenu.ContainerMenuLaserPolisher;
 import net.minecraft.resources.ResourceLocation;
 
 public class ScreenLaserPolisher<T extends ContainerMenuLaserPolisher> extends ScreenMain<ContainerMenuLaserPolisher> {
-
     public ScreenLaserPolisher(ContainerMenuLaserPolisher guiContainer) {
         super(guiContainer);
         this.addComponent(new ScreenWidget(this, 130, 55, EnumTypeComponent.ENERGY,
@@ -19,10 +18,8 @@ public class ScreenLaserPolisher<T extends ContainerMenuLaserPolisher> extends S
         ));
     }
 
-
     @Override
     protected ResourceLocation getTexture() {
         return ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guimachine.png");
     }
-
 }

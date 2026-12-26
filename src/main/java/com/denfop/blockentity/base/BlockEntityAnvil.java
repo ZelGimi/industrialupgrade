@@ -10,6 +10,7 @@ import com.denfop.api.sound.AudioFixer;
 import com.denfop.api.sound.EnumTypeAudio;
 import com.denfop.blocks.BlockAnvilEntity;
 import com.denfop.blocks.BlockTileEntity;
+import com.denfop.effects.EffectsRegister;
 import com.denfop.inventory.Inventory;
 import com.denfop.network.DecoderHandler;
 import com.denfop.network.EncoderHandler;
@@ -30,6 +31,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
@@ -41,7 +43,6 @@ import java.io.IOException;
 import java.util.*;
 
 public class BlockEntityAnvil extends BlockEntityInventory implements IUpdateTick, IHasRecipe, AudioFixer {
-
     public static final List<String> list_string = itemNames();
     private static final List<AABB> aabbs = Collections.singletonList(new AABB(0, 0.0D, -1, 1, 1.0D,
             2
@@ -63,9 +64,7 @@ public class BlockEntityAnvil extends BlockEntityInventory implements IUpdateTic
         this.inputSlotA = new InventoryRecipes(this, "anvil", this) {
             @Override
             public boolean canPlaceItem(final int index, final ItemStack itemStack) {
-
                 return super.canPlaceItem(0, itemStack);
-
             }
         };
         this.progress = 0;
@@ -75,25 +74,25 @@ public class BlockEntityAnvil extends BlockEntityInventory implements IUpdateTic
 
     public static List<String> itemNames() {
         List<String> list = new ArrayList<>();
-        list.add("Mikhail");//0
-        list.add("Aluminium");//1
-        list.add("vanadium");//2
-        list.add("Tungsten");//3
-        list.add("Invar");//4
-        list.add("Caravky");//5
-        list.add("Cobalt");//6
-        list.add("Magnesium");//7
-        list.add("Nickel");//8
-        list.add("Platinum");//9
-        list.add("Titanium");//10
-        list.add("Chromium");//11
-        list.add("Spinel");//12
-        list.add("Electrum");//13
-        list.add("Silver");//14
-        list.add("Zinc");//15
-        list.add("Manganese");//16
-        list.add("Iridium");//17
-        list.add("Germanium");//18
+        list.add("Mikhail");
+        list.add("Aluminium");
+        list.add("vanadium");
+        list.add("Tungsten");
+        list.add("Invar");
+        list.add("Caravky");
+        list.add("Cobalt");
+        list.add("Magnesium");
+        list.add("Nickel");
+        list.add("Platinum");
+        list.add("Titanium");
+        list.add("Chromium");
+        list.add("Spinel");
+        list.add("Electrum");
+        list.add("Silver");
+        list.add("Zinc");
+        list.add("Manganese");
+        list.add("Iridium");
+        list.add("Germanium");
         return list;
     }
 
@@ -207,7 +206,6 @@ public class BlockEntityAnvil extends BlockEntityInventory implements IUpdateTic
             } else {
                 this.setActive("3");
             }
-
         }
         this.output = inputSlotA.process();
     }
@@ -217,7 +215,7 @@ public class BlockEntityAnvil extends BlockEntityInventory implements IUpdateTic
         super.updateField(name, is);
         if (name.equals("slot")) {
             try {
-                Inventory inventory = ((Inventory) (DecoderHandler.decode(is)));
+                Inventory inventory = ((Inventory)(DecoderHandler.decode(is)));
                 inputSlotA.read(inventory);
             } catch (IOException e) {
                 throw new RuntimeException(e);
@@ -225,7 +223,7 @@ public class BlockEntityAnvil extends BlockEntityInventory implements IUpdateTic
         }
         if (name.equals("slot1")) {
             try {
-                Inventory inventory = ((Inventory) (DecoderHandler.decode(is)));
+                Inventory inventory = ((Inventory)(DecoderHandler.decode(is)));
                 outputSlot.read(inventory);
             } catch (IOException e) {
                 throw new RuntimeException(e);
@@ -245,22 +243,22 @@ public class BlockEntityAnvil extends BlockEntityInventory implements IUpdateTic
             outputSlot.set(0, ItemStack.EMPTY);
         }
         if (name.equals("effect")) {
-
             spawnItemParticles(level, pos, this.inputSlotA.get(0));
         }
     }
 
     @OnlyIn(Dist.CLIENT)
     private void spawnItemParticles(Level world, BlockPos pos, ItemStack stack) {
-
-        Random rand = new Random();
-
         for (int i = 0; i < 1; i++) {
             double offsetX = -0.05;
             double offsetY = 0.05;
             double offsetZ = -0.05;
-            world.addParticle(new ItemParticleOption(ParticleTypes.ITEM, this.inputSlotA.get(0)), pos.getX() + 0.5, pos.getY() + 1.1, pos.getZ() + 0.5f, offsetX, offsetY, offsetZ);
-
+            world.addParticle(
+                    new ItemParticleOption(ParticleTypes.ITEM, stack)
+                    ,
+                    pos.getX() + 0.5, pos.getY() + 1.1, pos.getZ() + 0.5,
+                    offsetX, offsetY, offsetZ
+            );
         }
     }
 
@@ -268,9 +266,9 @@ public class BlockEntityAnvil extends BlockEntityInventory implements IUpdateTic
     public void readPacket(final CustomPacketBuffer customPacketBuffer) {
         super.readPacket(customPacketBuffer);
         try {
-            Inventory inventory = ((Inventory) (DecoderHandler.decode(customPacketBuffer)));
+            Inventory inventory = ((Inventory)(DecoderHandler.decode(customPacketBuffer)));
             inputSlotA.read(inventory);
-            inventory = ((Inventory) (DecoderHandler.decode(customPacketBuffer)));
+            inventory = ((Inventory)(DecoderHandler.decode(customPacketBuffer)));
             outputSlot.read(inventory);
             this.durability = (int) DecoderHandler.decode(customPacketBuffer);
         } catch (IOException e) {
@@ -327,8 +325,8 @@ public class BlockEntityAnvil extends BlockEntityInventory implements IUpdateTic
     public boolean onActivated(Player player, InteractionHand hand, Direction side, Vec3 vec3) {
         ItemStack stack = player.getItemInHand(hand);
         if (!this.getWorld().isClientSide) {
-
-            if (durability > 0 && (stack.getItem() == IUItem.ForgeHammer.getItem() || stack.getItem() == IUItem.ObsidianForgeHammer.getItem()) && this.output != null && this.outputSlot.canAdd(
+            if (durability > 0 && (stack.getItem() == IUItem.ForgeHammer.getItem() || stack.getItem() == IUItem.ObsidianForgeHammer
+                    .getItem()) && this.output != null && this.outputSlot.canAdd(
                     this.output.getRecipe().output.items.get(
                             0))) {
                 progress += 10;
@@ -337,7 +335,7 @@ public class BlockEntityAnvil extends BlockEntityInventory implements IUpdateTic
                     progress += 10;
                 }
                 new PacketUpdateFieldTile(this, "effect", true);
-                progress += (int) (data.getOrDefault(player.getUUID(), 0.0) / 5D);
+                progress += (int)(data.getOrDefault(player.getUUID(), 0.0) / 5D);
                 if (!this.getWorld().isClientSide) {
                     this.initiate(0);
                 }
@@ -361,7 +359,6 @@ public class BlockEntityAnvil extends BlockEntityInventory implements IUpdateTic
                     this.inputSlotA.consume(0, this.output.getRecipe().input.getInputs().get(0).getAmount());
                     if (this.inputSlotA.isEmpty()) {
                         this.output = null;
-
                     }
                     if (!level.isClientSide) {
                         if (!this.inputSlotA.get(0).isEmpty()) {
@@ -371,17 +368,15 @@ public class BlockEntityAnvil extends BlockEntityInventory implements IUpdateTic
                         }
                         new PacketUpdateFieldTile(this, "slot1", this.outputSlot);
                         new PacketUpdateFieldTile(this, "durability", this.durability);
-
-
                     }
-                    if (WorldBaseGen.random.nextInt(100) < data.getOrDefault(player.getUUID(), 0.0) & this.output != null && this.outputSlot.canAdd(
+                    if (WorldBaseGen.random.nextInt(100) < data.getOrDefault(player.getUUID(), 0.0) & this.output != null
+                            && this.outputSlot.canAdd(
                             this.output.getRecipe().output.items.get(
                                     0))) {
                         this.outputSlot.add(this.output.getRecipe().output.items.get(0));
                         this.inputSlotA.consume(0, this.output.getRecipe().input.getInputs().get(0).getAmount());
                         if (this.inputSlotA.isEmpty() || this.outputSlot.get(0).getCount() >= 64) {
                             this.output = null;
-
                         }
                         if (!level.isClientSide) {
                             if (!this.inputSlotA.get(0).isEmpty()) {
@@ -391,8 +386,6 @@ public class BlockEntityAnvil extends BlockEntityInventory implements IUpdateTic
                             }
                             new PacketUpdateFieldTile(this, "slot1", this.outputSlot);
                             new PacketUpdateFieldTile(this, "durability", this.durability);
-
-
                         }
                     }
                 }
@@ -443,20 +436,17 @@ public class BlockEntityAnvil extends BlockEntityInventory implements IUpdateTic
                     }
                 }
             }
-
         }
         return true;
     }
 
     @Override
     public void onUpdate() {
-
     }
 
     public void readFromNBT(CompoundTag nbttagcompound) {
         super.readFromNBT(nbttagcompound);
         this.durability = nbttagcompound.getInt("durability");
-
     }
 
     public CompoundTag writeToNBT(CompoundTag nbttagcompound) {
@@ -705,7 +695,6 @@ public class BlockEntityAnvil extends BlockEntityInventory implements IUpdateTic
 
     @Override
     public void setType(final EnumTypeAudio type) {
-
     }
 
     @Override
@@ -715,12 +704,10 @@ public class BlockEntityAnvil extends BlockEntityInventory implements IUpdateTic
 
     @Override
     public void initiate(final int soundEvent) {
-
     }
 
     @Override
     public boolean getEnable() {
         return true;
     }
-
 }

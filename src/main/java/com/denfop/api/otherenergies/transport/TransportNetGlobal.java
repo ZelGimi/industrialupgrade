@@ -9,7 +9,6 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class TransportNetGlobal implements ITransportNet {
-
     private static final Map<ResourceKey<Level>, TransportNetLocal> worldToEnergyNetMap = new HashMap<>();
     public static TransportNetGlobal instance;
 
@@ -51,7 +50,7 @@ public class TransportNetGlobal implements ITransportNet {
     }
 
     @Override
-    public <T extends BlockEntity & ITransportTile> void addTile(final T var1) {
+    public<T extends BlockEntity & ITransportTile> void addTile(final T var1) {
         final TransportNetLocal local = getForWorld(var1.getLevel());
         if (local != null) {
             local.addTile(var1);

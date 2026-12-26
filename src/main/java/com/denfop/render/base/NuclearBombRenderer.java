@@ -25,7 +25,8 @@ public class NuclearBombRenderer extends EntityRenderer<EntityNuclearBombPrimed>
         this.blockRenderer = p_174426_.getBlockRenderDispatcher();
     }
 
-    public void render(EntityNuclearBombPrimed p_116177_, float p_116178_, float p_116179_, PoseStack p_116180_, MultiBufferSource p_116181_, int p_116182_) {
+    public void render(EntityNuclearBombPrimed p_116177_, float p_116178_, float p_116179_, PoseStack p_116180_,
+            MultiBufferSource p_116181_, int p_116182_) {
         p_116180_.pushPose();
         p_116180_.translate(0.0D, 0.5D, 0.0D);
         int i = p_116177_.getFuse();
@@ -41,7 +42,8 @@ public class NuclearBombRenderer extends EntityRenderer<EntityNuclearBombPrimed>
         p_116180_.mulPose(Axis.YP.rotationDegrees(-90.0F));
         p_116180_.translate(-0.5D, -0.5D, 0.5D);
         p_116180_.mulPose(Axis.YP.rotationDegrees(90.0F));
-        TntMinecartRenderer.renderWhiteSolidBlock(this.blockRenderer, IUItem.nuclear_bomb.getBlock(0).defaultBlockState(), p_116180_, p_116181_, p_116182_, i / 5 % 2 == 0);
+        TntMinecartRenderer.renderWhiteSolidBlock(this.blockRenderer, IUItem.nuclear_bomb.getBlock(0).defaultBlockState(),
+                p_116180_, p_116181_, p_116182_, i / 5 % 2 == 0);
         p_116180_.popPose();
         super.render(p_116177_, p_116178_, p_116179_, p_116180_, p_116181_, p_116182_);
     }

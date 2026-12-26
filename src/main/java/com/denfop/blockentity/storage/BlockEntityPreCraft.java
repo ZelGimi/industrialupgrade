@@ -38,8 +38,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class BlockEntityPreCraft extends BlockEntityInventory implements PreCraft, IUpdatableTileEvent {
-
-
     public final InventoryPreCraft inputItems;
     private final ComponentBaseEnergy energy;
     public StorageNetwork network;
@@ -56,10 +54,9 @@ public class BlockEntityPreCraft extends BlockEntityInventory implements PreCraf
                 return stack;
             }
         };
-
     }
     @Override
-    public <T> T getCapability(@NotNull BlockCapability<T, Direction> cap, @Nullable Direction side) {
+    public<T> T getCapability(@NotNull BlockCapability<T, Direction> cap, @Nullable Direction side) {
         if (cap == Capabilities.ItemHandler.BLOCK)
             return null;
         return super.getCapability(cap, side);
@@ -78,12 +75,11 @@ public class BlockEntityPreCraft extends BlockEntityInventory implements PreCraf
         addStorageSystemConsumptionInformation(tooltip);
     }
 
-
     private void addStorageSystemConsumptionInformation(final List<String> tooltip) {
         tooltip.add("§8" + Localization.translate("iu.storage_system.tooltip.title"));
         tooltip.add("§7" + Localization.translate("iu.storage_system.tooltip.consumption") + ": §b" +
                 formatStorageSystemPower(this.getRequiredPower()) + " §7" +
-                Localization.translate("iu.storage_system.tooltip.energy_per_tick"));
+                Localization.translate("iu.storage_system.tooltip.unit"));
         tooltip.add("§8" + Localization.translate("iu.storage_system.tooltip.description"));
     }
 
@@ -108,8 +104,6 @@ public class BlockEntityPreCraft extends BlockEntityInventory implements PreCraf
     @Override
     public void updateEntityServer() {
         super.updateEntityServer();
-
-
     }
 
     public void updateCraft() {
@@ -123,7 +117,6 @@ public class BlockEntityPreCraft extends BlockEntityInventory implements PreCraf
                 SameStack sameStack = this.inputItems.sameStackList.get(i);
 
                 if (sameStack.isItem() || sameStack.isFluid()) {
-
                     SameStack copy = sameStack.copyWithFluid();
                     copy.setAmount(this.inputItems.integerList.get(i));
                     sameStackList.add(copy);
@@ -139,14 +132,11 @@ public class BlockEntityPreCraft extends BlockEntityInventory implements PreCraf
 
     @Override
     public ContainerPreCraft getGuiContainer(Player var1) {
-
         return new ContainerPreCraft(this, var1);
     }
 
     @Override
     public void updateTileServer(Player var1, double var2) {
-
-
     }
 
     @Override
@@ -159,7 +149,6 @@ public class BlockEntityPreCraft extends BlockEntityInventory implements PreCraf
     @Override
     public void readContainerPacket(CustomPacketBuffer customPacketBuffer) {
         super.readContainerPacket(customPacketBuffer);
-
     }
 
     @Override
@@ -172,11 +161,11 @@ public class BlockEntityPreCraft extends BlockEntityInventory implements PreCraf
     @Override
     public void readFromNBT(CompoundTag nbtTagCompound) {
         super.readFromNBT(nbtTagCompound);
-
     }
 
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player entityPlayer, ContainerMenuBase<? extends CustomWorldContainer> isAdmin) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player entityPlayer,
+            ContainerMenuBase<? extends CustomWorldContainer> isAdmin) {
         return new ScreenPreCraft((ContainerPreCraft) isAdmin);
     }
 

@@ -1,6 +1,5 @@
 package com.denfop.api.gassensor;
 
-
 import com.denfop.network.packet.PacketGasSensorScanProgress;
 import com.denfop.network.packet.PacketGasSensorScanResult;
 import com.denfop.world.GenData;
@@ -14,7 +13,6 @@ import net.minecraft.world.level.Level;
 import java.util.*;
 
 public final class GasSensorScannerManager {
-
     private static final int MAX_PER_TICK = 2;
     private static final Map<UUID, ScanSession> ACTIVE = new HashMap<>();
 
@@ -53,7 +51,6 @@ public final class GasSensorScannerManager {
     }
 
     private static final class ScanSession {
-
         private final UUID playerId;
         private final int radiusChunks;
         private final ChunkPos requestCenter;
@@ -105,7 +102,8 @@ public final class GasSensorScannerManager {
             }
 
             if (!(player.level() instanceof ServerLevel serverLevel) || player.level().dimension() != Level.OVERWORLD) {
-                new PacketGasSensorScanResult(player, GasSensorScanState.unsupported(radiusChunks, requestCenter.x, requestCenter.z));
+                new PacketGasSensorScanResult(player, GasSensorScanState.unsupported(radiusChunks, requestCenter.x,
+                        requestCenter.z));
                 return true;
             }
 
@@ -115,7 +113,8 @@ public final class GasSensorScannerManager {
                 currentChunkX = entry.getKey().x;
                 currentChunkZ = entry.getKey().z;
 
-                GasSensorVeinEntry vein = GasSensorScanUtil.scanCandidate(serverLevel, player, entry.getKey(), entry.getValue());
+                GasSensorVeinEntry vein = GasSensorScanUtil.scanCandidate(serverLevel, player, entry.getKey(),
+                        entry.getValue());
                 if (vein != null) {
                     found.add(vein);
                 }

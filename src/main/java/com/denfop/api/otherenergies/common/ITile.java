@@ -1,6 +1,5 @@
 package com.denfop.api.otherenergies.common;
 
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -9,7 +8,6 @@ import java.util.List;
 import java.util.Map;
 
 public interface ITile {
-
     BlockPos getPos();
 
     BlockEntity getTile();

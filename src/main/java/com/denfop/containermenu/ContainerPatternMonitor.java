@@ -14,7 +14,6 @@ public class ContainerPatternMonitor extends ContainerMenuFullInv<BlockEntityPat
         super(entityPlayer, tileEntity1, 214, 218, false);
         this.addPlayerInventorySlots(player.getInventory(), 214, 219 + 36);
         for (int i = 0; i < 36; i++) {
-
             int page = i / 9;
             int index = i % 9;
 
@@ -22,7 +21,6 @@ public class ContainerPatternMonitor extends ContainerMenuFullInv<BlockEntityPat
             int y = 114 + (index / 3) * 18;
 
             addSlotToContainer(new SlotVirtualMonitor(tileEntity1, i, x, y, tileEntity1.inputItems) {
-
                 @Override
                 public boolean isActive() {
                     return isActiveAllInventory && page == tileEntity1.value;
@@ -30,7 +28,6 @@ public class ContainerPatternMonitor extends ContainerMenuFullInv<BlockEntityPat
             });
         }
         for (int i = 0; i < 36; i++) {
-
             int page = i / 9;
             int index = i % 9;
 
@@ -38,7 +35,6 @@ public class ContainerPatternMonitor extends ContainerMenuFullInv<BlockEntityPat
             int y = 114 + (index / 3) * 18;
 
             addSlotToContainer(new SlotVirtualMonitor(tileEntity1, i, x, y, tileEntity1.outputItems) {
-
                 @Override
                 public boolean isActive() {
                     return isActiveAllInventory && page == tileEntity1.value1;
@@ -69,7 +65,8 @@ public class ContainerPatternMonitor extends ContainerMenuFullInv<BlockEntityPat
         this.base.checkField = false;
     }
 
-    protected void addPlayerInventorySlots(net.minecraft.world.entity.player.Inventory inventory, int width, int height) {
+    protected void addPlayerInventorySlots(net.minecraft.world.entity.player.Inventory inventory, int width,
+            int height) {
         int n4 = (width - 162) / 2;
 
         int n3;
@@ -92,8 +89,6 @@ public class ContainerPatternMonitor extends ContainerMenuFullInv<BlockEntityPat
                 }
             });
         }
-
-
     }
 
     public ItemStack quickMoveStack(Player player, int sourceSlotIndex) {
@@ -113,6 +108,5 @@ public class ContainerPatternMonitor extends ContainerMenuFullInv<BlockEntityPat
         }
 
         return ModUtils.emptyStack;
-
     }
 }

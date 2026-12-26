@@ -3,6 +3,7 @@ package com.denfop.render.macerator;
 import com.denfop.IUItem;
 import com.denfop.blockentity.mechanism.BlockEntityMacerator;
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.denfop.render.animation.PrimalMachineAnimation;
 import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -19,11 +20,8 @@ import static net.minecraft.world.item.ItemDisplayContext.FIXED;
 import static net.minecraft.world.item.ItemDisplayContext.GROUND;
 
 public class TileEntityRenderMacerator implements BlockEntityRenderer<BlockEntityMacerator> {
-
     private final BlockEntityRendererProvider.Context contex;
     private ItemStack stack;
-    private float rotation;
-    private float prevRotation;
 
     public TileEntityRenderMacerator(BlockEntityRendererProvider.Context context) {
         this.contex = context;
@@ -31,7 +29,8 @@ public class TileEntityRenderMacerator implements BlockEntityRenderer<BlockEntit
 
     @Override
     public void render(BlockEntityMacerator tile, float partialTicks, PoseStack poseStack,
-                       MultiBufferSource buffer, int combinedLight, int combinedOverlay) {
+            MultiBufferSource buffer, int combinedLight, int combinedOverlay) {
+        PrimalMachineAnimation.renderParts(tile, partialTicks, poseStack, buffer, combinedLight, combinedOverlay);
 
         ItemRenderer itemRenderer = Minecraft.getInstance().getItemRenderer();
         poseStack.pushPose();
@@ -79,30 +78,23 @@ public class TileEntityRenderMacerator implements BlockEntityRenderer<BlockEntit
         }
     }
 
-    private int transformModelCount(PoseStack poseStack, float partialTicks
-    ) {
-
+    private int transformModelCount(PoseStack poseStack, float partialTicks, Level level) {
         int modelCount = 1;
         float offsetY = 1.0F;
 
-
         poseStack.translate(0.5, 0.25F * offsetY + 0.25, 0.5);
-
 
         poseStack.scale(0.4F, 0.4F, 0.4F);
 
-        rotation = (prevRotation + (rotation - prevRotation) * (partialTicks)) % 360;
-
-        prevRotation = rotation;
-        rotation += 2F;
+        float rotation = (float)((level.getGameTime() % 180 + partialTicks) * 2.0);
 
         poseStack.mulPose(Axis.YP.rotationDegrees(rotation));
-
 
         return modelCount;
     }
 
-    public void renderItem(ItemStack itemStack, Level level, PoseStack poseStack, MultiBufferSource buffer, int light, int overlay, float partialTicks) {
+    public void renderItem(ItemStack itemStack, Level level, PoseStack poseStack, MultiBufferSource buffer,
+            int light, int overlay, float partialTicks) {
         if (itemStack.isEmpty()) {
             return;
         }
@@ -115,7 +107,7 @@ public class TileEntityRenderMacerator implements BlockEntityRenderer<BlockEntit
             poseStack.pushPose();
             poseStack.translate(0, 2, 0);
 
-            int count = transformModelCount(poseStack, partialTicks);
+            int count = transformModelCount(poseStack, partialTicks, level);
 
             for (int i = 0; i < 1; ++i) {
                 poseStack.pushPose();
@@ -140,11 +132,16 @@ public class TileEntityRenderMacerator implements BlockEntityRenderer<BlockEntit
                         GROUND,
                         false
                 );
-                contex.getItemRenderer().render(itemStack, FIXED, false, poseStack, buffer, light, overlay, transformedModel);
+                contex.getItemRenderer().render(itemStack, FIXED, false, poseStack, buffer, light, overlay,
+                        transformedModel);
                 poseStack.popPose();
             }
 
             poseStack.popPose();
         }
+    }
+    @Override
+    public net.minecraft.world.phys.AABB getRenderBoundingBox(BlockEntityMacerator tile) {
+        return new net.minecraft.world.phys.AABB(tile.getBlockPos()).inflate(1.0, 2.0, 1.0);
     }
 }

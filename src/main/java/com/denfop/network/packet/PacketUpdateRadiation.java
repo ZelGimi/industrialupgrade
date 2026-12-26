@@ -12,7 +12,6 @@ import net.minecraft.world.entity.player.Player;
 import java.io.IOException;
 
 public class PacketUpdateRadiation implements IPacket {
-
     private CustomPacketBuffer buffer;
 
     public PacketUpdateRadiation() {

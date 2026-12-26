@@ -30,7 +30,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class InventoryInput extends Inventory {
-
     private final BlockEntityAutoDigger tile;
     public ItemStack tool;
 
@@ -45,9 +44,7 @@ public class InventoryInput extends Inventory {
         Item item = stack.getItem();
         Block block = Block.byItem(item);
 
-
         return block != Blocks.AIR && !(block instanceof AirBlock) && !(block instanceof EntityBlock);
-
     }
 
     @Override
@@ -58,33 +55,31 @@ public class InventoryInput extends Inventory {
             final Block block = Block.byItem(content.getItem());
             int chance = tile.chance;
 
-
             ResourceKey<Enchantment> fortune = Enchantments.FORTUNE;
-
 
             ItemEnchantments enchants =
                     tool.getOrDefault(DataComponents.ENCHANTMENTS, ItemEnchantments.EMPTY);
 
-            int currentLevel = enchants.getLevel(this.tile.getLevel().registryAccess().registryOrThrow(Registries.ENCHANTMENT).getHolderOrThrow(fortune));
-
+            int currentLevel = enchants.getLevel(this.tile.getLevel().registryAccess().registryOrThrow(Registries.ENCHANTMENT)
+                    .getHolderOrThrow(fortune));
 
             if (chance == 0) {
                 if (currentLevel > 0) {
-
-                    EnchantmentHelper.updateEnchantments(tool, (p_344404_) -> {
+                    EnchantmentHelper.updateEnchantments(tool,(p_344404_) -> {
                         p_344404_.removeIf(holder -> holder.is(fortune));
                     });
                 }
-
             }
-
 
             if (currentLevel != chance) {
-                EnchantmentHelper.updateEnchantments(tool, (p_344404_) -> {
-                    p_344404_.set(this.tile.getLevel().registryAccess().registryOrThrow(Registries.ENCHANTMENT).getHolderOrThrow(fortune), chance);
+                EnchantmentHelper.updateEnchantments(tool,(p_344404_) -> {
+                    p_344404_.set(this.tile.getLevel().registryAccess().registryOrThrow(Registries.ENCHANTMENT).getHolderOrThrow(fortune),
+                            chance);
                 });
             }
-            LootParams.Builder lootcontext$builder = (new LootParams.Builder((ServerLevel) this.tile.getWorld())).withLuck(tile.chance).withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(new BlockPos(0, 0, 0))).withParameter(LootContextParams.TOOL, tool).withOptionalParameter(LootContextParams.BLOCK_ENTITY, null);
+            LootParams.Builder lootcontext$builder = (new LootParams.Builder((ServerLevel) this.tile.getWorld())).withLuck(tile
+                    .chance).withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(new BlockPos(0, 0, 0))).withParameter(LootContextParams
+                    .TOOL, tool).withOptionalParameter(LootContextParams.BLOCK_ENTITY, null);
             final List<ItemStack> list = new ArrayList<>(block.defaultBlockState().getDrops(lootcontext$builder));
             if (this.tile.comb_mac_enabled) {
                 final List<ItemStack> list1 = new ArrayList<>();
@@ -111,7 +106,8 @@ public class InventoryInput extends Inventory {
                 final List<ItemStack> list1 = new ArrayList<>();
                 final List<ItemStack> list2 = new ArrayList<>();
                 for (ItemStack stack : list) {
-                    final BaseMachineRecipe recipe = com.denfop.api.Recipes.recipes.getRecipeOutput("macerator", false, stack);
+                    final BaseMachineRecipe recipe = com.denfop.api.Recipes.recipes.getRecipeOutput("macerator",
+                            false, stack);
                     if (recipe == null) {
                         continue;
                     }
@@ -124,14 +120,14 @@ public class InventoryInput extends Inventory {
                 }
                 list.removeAll(list1);
                 list.addAll(list2);
-
             }
 
             if (this.tile.furnace) {
                 final List<ItemStack> list1 = new ArrayList<>();
                 final List<ItemStack> list2 = new ArrayList<>();
                 for (ItemStack stack : list) {
-                    final BaseMachineRecipe recipe = com.denfop.api.Recipes.recipes.getRecipeOutput("furnace", false, stack);
+                    final BaseMachineRecipe recipe = com.denfop.api.Recipes.recipes.getRecipeOutput("furnace",
+                            false, stack);
                     if (recipe == null) {
                         continue;
                     }
@@ -164,35 +160,34 @@ public class InventoryInput extends Inventory {
         for (int i = 0; i < this.size(); i++) {
             final ItemStack content = this.get(i);
             if (!this.get(i).isEmpty() && !this.tile.getWorld().isClientSide) {
-
-
                 final Block block = Block.byItem(content.getItem());
                 ResourceKey<Enchantment> fortune = Enchantments.FORTUNE;
-
 
                 ItemEnchantments enchants =
                         tool.getOrDefault(DataComponents.ENCHANTMENTS, ItemEnchantments.EMPTY);
 
-                int currentLevel = enchants.getLevel(this.tile.getLevel().registryAccess().registryOrThrow(Registries.ENCHANTMENT).getHolderOrThrow(fortune));
+                int currentLevel = enchants.getLevel(this.tile.getLevel().registryAccess().registryOrThrow(Registries.ENCHANTMENT)
+                        .getHolderOrThrow(fortune));
 
                 int chance = tile.chance;
                 if (chance == 0) {
                     if (currentLevel > 0) {
-
-                        EnchantmentHelper.updateEnchantments(tool, (p_344404_) -> {
+                        EnchantmentHelper.updateEnchantments(tool,(p_344404_) -> {
                             p_344404_.removeIf(holder -> holder.is(fortune));
                         });
                     }
-
                 }
-
 
                 if (currentLevel != chance) {
-                    EnchantmentHelper.updateEnchantments(tool, (p_344404_) -> {
-                        p_344404_.set(this.tile.getLevel().registryAccess().registryOrThrow(Registries.ENCHANTMENT).getHolderOrThrow(fortune), chance);
+                    EnchantmentHelper.updateEnchantments(tool,(p_344404_) -> {
+                        p_344404_.set(this.tile.getLevel().registryAccess().registryOrThrow(Registries.ENCHANTMENT).getHolderOrThrow(fortune),
+                                chance);
                     });
                 }
-                LootParams.Builder lootcontext$builder = (new LootParams.Builder((ServerLevel) this.tile.getWorld())).withLuck(tile.chance).withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(new BlockPos(0, 0, 0))).withParameter(LootContextParams.TOOL, tool).withOptionalParameter(LootContextParams.BLOCK_ENTITY, null);
+                LootParams.Builder lootcontext$builder = (new LootParams.Builder((ServerLevel) this.tile.getWorld())).withLuck(tile
+                        .chance).withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(new BlockPos(0, 0,
+                        0))).withParameter(LootContextParams.TOOL, tool).withOptionalParameter(LootContextParams.BLOCK_ENTITY,
+                        null);
                 final List<ItemStack> list = new ArrayList<>(block.defaultBlockState().getDrops(lootcontext$builder));
                 if (this.tile.comb_mac_enabled) {
                     final List<ItemStack> list1 = new ArrayList<>();
@@ -219,8 +214,8 @@ public class InventoryInput extends Inventory {
                     final List<ItemStack> list1 = new ArrayList<>();
                     final List<ItemStack> list2 = new ArrayList<>();
                     for (ItemStack stack : list) {
-
-                        final BaseMachineRecipe recipe = com.denfop.api.Recipes.recipes.getRecipeOutput("macerator", false, stack);
+                        final BaseMachineRecipe recipe = com.denfop.api.Recipes.recipes.getRecipeOutput("macerator",
+                                false, stack);
                         if (recipe == null) {
                             continue;
                         }
@@ -233,7 +228,6 @@ public class InventoryInput extends Inventory {
                     }
                     list.removeAll(list1);
                     list.addAll(list2);
-
                 }
 
                 if (this.tile.furnace) {
@@ -241,7 +235,8 @@ public class InventoryInput extends Inventory {
                     final List<ItemStack> list2 = new ArrayList<>();
 
                     for (ItemStack stack : list) {
-                        final BaseMachineRecipe recipe = com.denfop.api.Recipes.recipes.getRecipeOutput("furnace", false, stack);
+                        final BaseMachineRecipe recipe = com.denfop.api.Recipes.recipes.getRecipeOutput("furnace",
+                                false, stack);
                         if (recipe == null) {
                             continue;
                         }
@@ -265,5 +260,4 @@ public class InventoryInput extends Inventory {
             }
         }
     }
-
 }

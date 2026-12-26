@@ -15,12 +15,9 @@ import java.io.IOException;
 import java.util.List;
 
 public class PacketUpdateInventory implements IPacket {
-
     private CustomPacketBuffer buffer;
 
-
     public PacketUpdateInventory() {
-
     }
 
     public PacketUpdateInventory(ContainerMenuBase<CustomWorldContainer> tContainerMenuBase, ServerPlayer player) {
@@ -77,12 +74,10 @@ public class PacketUpdateInventory implements IPacket {
                 }
                 entityPlayer.containerMenu.broadcastChanges();
             }
-
     }
 
     @Override
     public EnumTypePacket getPacketType() {
         return EnumTypePacket.SERVER;
     }
-
 }

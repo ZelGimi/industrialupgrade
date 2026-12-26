@@ -1,0 +1,20 @@
+{
+  "type": "industrialupgrade:rolling",
+  "inputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "c:ingots/stainlesssteel",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "c:plates/stainlesssteel",
+      "toFluidRecipe": false
+    }
+  ]
+}

@@ -1,6 +1,5 @@
 package com.denfop.villager;
 
-
 import net.neoforged.bus.api.Event;
 
 public class EventTradeVillager extends Event {

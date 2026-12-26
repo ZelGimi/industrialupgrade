@@ -1,0 +1,23 @@
+{
+  "type": "industrialupgrade:defaultcollector",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:crafting_elements/crafting_275_element",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:itemingots/iridium_ingot",
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "need": 20.0
+  }
+}

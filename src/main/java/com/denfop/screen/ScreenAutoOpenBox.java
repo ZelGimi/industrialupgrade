@@ -8,7 +8,6 @@ import com.denfop.containermenu.ContainerMenuAutoOpenBox;
 import net.minecraft.resources.ResourceLocation;
 
 public class ScreenAutoOpenBox<T extends ContainerMenuAutoOpenBox> extends ScreenMain<ContainerMenuAutoOpenBox> {
-
     public ScreenAutoOpenBox(ContainerMenuAutoOpenBox guiContainer) {
         super(guiContainer);
         this.addComponent(new ScreenWidget(this, 154, 65, EnumTypeComponent.ENERGY,
@@ -20,5 +19,4 @@ public class ScreenAutoOpenBox<T extends ContainerMenuAutoOpenBox> extends Scree
     protected ResourceLocation getTexture() {
         return ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guimachine.png");
     }
-
 }

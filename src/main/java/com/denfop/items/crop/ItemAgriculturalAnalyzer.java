@@ -86,7 +86,6 @@ public class ItemAgriculturalAnalyzer extends Item implements IItemStackInventor
         }
         Player player = (Player) entity;
 
-
         ContainerItem containerItem = ContainerItem.getContainer(stack);
 
         if (containerItem.open()) {
@@ -100,10 +99,7 @@ public class ItemAgriculturalAnalyzer extends Item implements IItemStackInventor
                 }
             }
         }
-
-
     }
-
 
     @Override
     public boolean onDroppedByPlayer(@Nonnull ItemStack stack, @Nonnull Player player) {
@@ -134,14 +130,11 @@ public class ItemAgriculturalAnalyzer extends Item implements IItemStackInventor
         }
 
         return InteractionResultHolder.success(player.getItemInHand(hand));
-
     }
 
     public boolean canInsert(Player player, ItemStack stack, ItemStack stack1) {
-
         return true;
     }
-
 
     @Override
     public void fillItemCategory(CreativeModeTab p_41391_, NonNullList<ItemStack> p_41392_) {

@@ -1,0 +1,44 @@
+{
+  "type": "industrialupgrade:incubator",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:itemdust/nanoactivated_mixture_dust",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "fluid",
+      "amount": 250,
+      "id": "industrialupgrade:iufluidbacteria",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:itemdust/nanoactivated_mixture_dust",
+      "toFluidRecipe": true
+    },
+    {
+      "type": "fluid",
+      "amount": 250,
+      "id": "industrialupgrade:iufluidbacteria",
+      "toFluidRecipe": true
+    }
+  ],
+  "isFluidRecipe": true,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:itemdust/nanoactivated_mixture_dust",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "fluid",
+      "amount": 250,
+      "id": "industrialupgrade:iufluidplantmixture",
+      "toFluidRecipe": true
+    }
+  ]
+}

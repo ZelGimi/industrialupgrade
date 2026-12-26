@@ -1,0 +1,23 @@
+{
+  "type": "industrialupgrade:aercollector",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "minecraft:dark_oak_sapling",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "minecraft:oak_sapling",
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "need": 2.0
+  }
+}

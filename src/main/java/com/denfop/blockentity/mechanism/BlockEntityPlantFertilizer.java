@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.blockentity.MultiBlockEntity;
@@ -43,7 +42,6 @@ import java.util.Set;
 import static com.denfop.utils.ModUtils.getVecFromVec3i;
 
 public class BlockEntityPlantFertilizer extends BlockEntityInventory implements IUpgradableBlock {
-
     private static final int RADIUS = 8;
     public final Inventory slot;
     public final Energy energy;
@@ -70,8 +68,10 @@ public class BlockEntityPlantFertilizer extends BlockEntityInventory implements 
         this.energy = this.addComponent(Energy.asBasicSink(this, 1024, 4));
         this.upgradeSlot = new InventoryUpgrade(this, 4);
         this.componentUpgrade = this.addComponent(new ComponentUpgradeSlots(this, upgradeSlot));
-        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("plant_fertilizer_soil_pollution_amount", 0.1D)));
-        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("plant_fertilizer_air_pollution_amount", 0.1D)));
+        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("plant_fertilizer_soil_pollution_amount",
+                0.1D)));
+        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("plant_fertilizer_air_pollution_amount",
+                0.1D)));
         visible = this.addComponent(new ComponentVisibleArea(this));
     }
 
@@ -135,8 +135,8 @@ public class BlockEntityPlantFertilizer extends BlockEntityInventory implements 
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
-
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenPlantFertilizer((ContainerMenuPlantFertilizer) menu);
     }
 
@@ -170,7 +170,8 @@ public class BlockEntityPlantFertilizer extends BlockEntityInventory implements 
             for (List<TileEntityCrop> crops : list) {
                 for (TileEntityCrop crop : crops) {
                     if (this.energy.getEnergy() > 5 && !this.slot.get(0).isEmpty()) {
-                        if (crop.getPestUse() < 40 && this.contains(crop.getPos()) && crop.getCrop() != null && crop
+                        if (crop.getPestUse() < 40 && this.contains(crop.getPos()) && crop.getCrop() != null
+                                && crop
                                 .getCrop()
                                 .getId() != 3 && crop.getCrop().getStage() != crop.getCrop().getMaxStage()) {
                             crop.fertilizeCrop(this.slot.get(0));
@@ -184,6 +185,4 @@ public class BlockEntityPlantFertilizer extends BlockEntityInventory implements 
             }
         }
     }
-
-
 }

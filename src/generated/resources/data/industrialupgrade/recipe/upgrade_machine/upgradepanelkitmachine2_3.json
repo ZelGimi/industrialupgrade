@@ -1,0 +1,80 @@
+{
+  "type": "industrialupgrade:upgrade_machine",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:crafting_elements/crafting_140_element",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "empty",
+      "amount": 1,
+      "id": "minecraft:air",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:crafting_elements/crafting_140_element",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:crafting_elements/crafting_51_element",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:upgradekitmachine/upgradepanelkitmachine2",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:crafting_elements/crafting_162_element",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:crafting_elements/crafting_140_element",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:crafting_elements/crafting_120_element",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:crafting_elements/crafting_140_element",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "components": {
+        "industrialupgrade:upgrade_kit": {
+          "input": {
+            "count": 1,
+            "id": "industrialupgrade:moremachine/triple_extractor"
+          },
+          "output": {
+            "count": 1,
+            "id": "industrialupgrade:moremachine/quad_extractor"
+          }
+        }
+      },
+      "id": "industrialupgrade:upgradekitmachine/upgradepanelkitmachine2",
+      "toFluidRecipe": false
+    }
+  ]
+}

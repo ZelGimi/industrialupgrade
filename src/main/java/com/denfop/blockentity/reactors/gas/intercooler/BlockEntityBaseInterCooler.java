@@ -18,7 +18,6 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
 public class BlockEntityBaseInterCooler extends BlockEntityMultiBlockElement implements IInterCooler {
-
     private final int levelBlock;
     private final Inventory slot;
     private int power;
@@ -30,7 +29,8 @@ public class BlockEntityBaseInterCooler extends BlockEntityMultiBlockElement imp
         this.slot = new Inventory(this, Inventory.TypeItemSlot.INPUT, 1) {
             @Override
             public boolean canPlaceItem(final int index, final ItemStack stack) {
-                return stack.getItem() instanceof ItemsFan && ((ItemsFan) stack.getItem()).getLevel() <= ((BlockEntityBaseInterCooler) this.base).getBlockLevel();
+                return stack.getItem() instanceof ItemsFan && ((ItemsFan) stack.getItem()).getLevel() <= ((BlockEntityBaseInterCooler) this
+                        .base).getBlockLevel();
             }
 
             @Override
@@ -44,6 +44,7 @@ public class BlockEntityBaseInterCooler extends BlockEntityMultiBlockElement imp
                         ((BlockEntityBaseInterCooler) this.base).setEnergy(((ItemsFan) content.getItem()).getEnergy());
                         ((BlockEntityBaseInterCooler) this.base).setPower(((ItemsFan) content.getItem()).getPower());
                     }
+                    BlockEntityBaseInterCooler.this.setChanged();
                 }
                 return content;
             }
@@ -54,12 +55,11 @@ public class BlockEntityBaseInterCooler extends BlockEntityMultiBlockElement imp
     public void updateEntityServer() {
         super.updateEntityServer();
         if (this.getWorld().getGameTime() % 20 == 0) {
-            if (!this.getSlot().get(0).isEmpty() && this.getSlot().get(0).getItem().getBarWidth(this
-                    .getSlot()
-                    .get(0)) == 0) {
-                this.getSlot().set(0, ItemStack.EMPTY);
+            ItemStack stack = this.slot.get(0);
+            if (!stack.isEmpty() && stack.getItem() instanceof ItemsFan item
+                    && item.getCustomDamage(stack) >= item.getMaxCustomDamage(stack)) {
+                this.slot.set(0, ItemStack.EMPTY);
             }
-
         }
     }
 
@@ -67,14 +67,17 @@ public class BlockEntityBaseInterCooler extends BlockEntityMultiBlockElement imp
     public void onLoaded() {
         super.onLoaded();
         if (!this.getWorld().isClientSide) {
+            ItemStack stack = this.slot.get(0);
+            if (!stack.isEmpty() && stack.getItem() instanceof ItemsFan item
+                    && item.getCustomDamage(stack) >= item.getMaxCustomDamage(stack)) {
+                this.slot.set(0, ItemStack.EMPTY);
+            }
             if (this.getSlot().get(0).isEmpty()) {
                 this.setEnergy(0);
                 this.setPower(0);
             } else {
-
                 this.setEnergy(((ItemsFan) this.getSlot().get(0).getItem()).getEnergy());
                 this.setPower(((ItemsFan) this.getSlot().get(0).getItem()).getPower());
-
             }
         }
     }
@@ -116,8 +119,8 @@ public class BlockEntityBaseInterCooler extends BlockEntityMultiBlockElement imp
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenInterCooler((ContainerMenuInterCooler) menu);
     }
-
 }

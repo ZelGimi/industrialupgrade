@@ -12,7 +12,6 @@ import java.util.List;
 import java.util.Map;
 
 public interface ICell {
-
     Map<String, List<StorageStack>> getStorageStack();
 
     ItemStack[] getStacks();

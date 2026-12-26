@@ -9,8 +9,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityGasWellCasing extends BlockEntityMultiBlockElement implements ICasing {
-
-
     public BlockEntityGasWellCasing(BlockPos pos, BlockState state) {
         super(BlockGasWellEntity.gas_well_casing, pos, state);
     }
@@ -24,5 +22,4 @@ public class BlockEntityGasWellCasing extends BlockEntityMultiBlockElement imple
     public BlockTileEntity getBlock() {
         return IUItem.gas_well.getBlock(getTeBlock());
     }
-
 }

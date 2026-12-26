@@ -1,6 +1,5 @@
 package com.denfop.integration.jei.advalloysmelter;
 
-
 import com.denfop.integration.jei.IJeiVariantRecipe;
 import com.denfop.integration.jei.JeiIngredientHelper;
 import com.denfop.api.Recipes;
@@ -11,9 +10,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class AdvAlloySmelterHandler implements IJeiVariantRecipe {
-
     public static final List<AdvAlloySmelterHandler> recipes = new ArrayList<>();
-    
+
     private List<List<ItemStack>> inputVariants = new ArrayList<>();
 public final ItemStack input, input1, input2, output;
     public final short temperature;
@@ -48,7 +46,8 @@ public final ItemStack input, input1, input2, output;
             ItemStack output,
             final short temperature,
             BaseMachineRecipe container) {
-        AdvAlloySmelterHandler recipe = new AdvAlloySmelterHandler(input, input1, input2, output, temperature, container);
+        AdvAlloySmelterHandler recipe = new AdvAlloySmelterHandler(input, input1, input2, output, temperature,
+                container);
         if (recipes.contains(recipe)) {
             return null;
         }
@@ -67,44 +66,40 @@ public final ItemStack input, input1, input2, output;
     }
 
     public static void initRecipes() {
-
         for (BaseMachineRecipe container : Recipes.recipes.getRecipeList("advalloysmelter")) {
             try {
                 JeiIngredientHelper.attachInputVariants(addRecipe(container.input.getInputs().get(0).getInputs().get(0),
-                        container.input.getInputs().get(1).getInputs().get(0), container.input.getInputs().get(2).getInputs().get(0),
-                        container.getOutput().items.get(0), container.getOutput().metadata.getShort("temperature"), container
+                        container.input.getInputs().get(1).getInputs().get(0), container.input.getInputs().get(2).getInputs()
+                        .get(0),
+                        container.getOutput().items.get(0), container.getOutput().metadata.getShort("temperature"),
+                        container
                 ), container);
             } catch (Exception e) {
                 System.out.println(e);
             }
             ;
-
         }
-
     }
 
     public BaseMachineRecipe getContainer() {
         return container;
     }
 
-    public ItemStack getInput() { // Получатель входного предмета рецепта.
+    public ItemStack getInput() {
         return input;
     }
 
-    public ItemStack getInput1() { // Получатель входного предмета рецепта.
+    public ItemStack getInput1() {
         return input1;
     }
 
-    public ItemStack getInput2() { // Получатель входного предмета рецепта.
+    public ItemStack getInput2() {
         return input2;
     }
 
-    public ItemStack getOutput() { // Получатель выходного предмета рецепта.
+    public ItemStack getOutput() {
         return output.copy();
     }
-
-
-
 
     @Override
     public void setInputVariants(final List<List<ItemStack>> inputVariants) {

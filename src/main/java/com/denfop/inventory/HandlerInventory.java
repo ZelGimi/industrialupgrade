@@ -1,13 +1,11 @@
 package com.denfop.inventory;
 
-
 import net.minecraft.world.Container;
 import net.neoforged.neoforge.items.IItemHandler;
 
 import java.util.Objects;
 
 public class HandlerInventory {
-
     private final IItemHandler handler;
     private final Container inventory;
 
@@ -40,5 +38,4 @@ public class HandlerInventory {
     public int hashCode() {
         return Objects.hash(handler, inventory);
     }
-
 }

@@ -22,9 +22,7 @@ import javax.annotation.Nonnull;
 import java.util.Set;
 
 public enum BlockStorageSystemCableEntity implements MultiBlockEntity, MultiBlockItem {
-
     storage(BlockEntityStorageSystemCable.class, 0);
-
 
     private final Class<? extends BlockEntityBase> teClass;
     private final int itemMeta;
@@ -38,8 +36,6 @@ public enum BlockStorageSystemCableEntity implements MultiBlockEntity, MultiBloc
     BlockStorageSystemCableEntity(final Class<? extends BlockEntityBase> teClass, final int itemMeta) {
         this.teClass = teClass;
         this.itemMeta = itemMeta;
-
-
     }
 
     ;
@@ -54,14 +50,12 @@ public enum BlockStorageSystemCableEntity implements MultiBlockEntity, MultiBloc
 
     public void buildDummies() {
         final ModContainer mc = IUCore.instance.modContainer;
-        if (mc == null || !Constants.MOD_ID.equals(mc.getModId())) {
-            throw new IllegalAccessError("Don't mess with this please.");
-        }
+
         if (this.getTeClass() != null) {
             try {
-                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO, defaultState);
+                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO,
+                        defaultState);
             } catch (Exception e) {
-
             }
         }
     }
@@ -70,7 +64,6 @@ public enum BlockStorageSystemCableEntity implements MultiBlockEntity, MultiBloc
     public boolean hasUniqueName() {
         return true;
     }
-
 
     @Override
     public String getUniqueName() {
@@ -92,7 +85,6 @@ public enum BlockStorageSystemCableEntity implements MultiBlockEntity, MultiBloc
         this.blockType = blockEntityType;
     }
 
-
     @Override
     public MapColor getMaterial() {
         return CABLE;
@@ -103,7 +95,6 @@ public enum BlockStorageSystemCableEntity implements MultiBlockEntity, MultiBloc
         return this.name();
     }
 
-
     @Override
     public String getMainPath() {
         return "wiring";
@@ -113,7 +104,6 @@ public enum BlockStorageSystemCableEntity implements MultiBlockEntity, MultiBloc
     public int getId() {
         return this.itemMeta;
     }
-
 
     @Override
     public boolean hasItem() {
@@ -163,11 +153,8 @@ public enum BlockStorageSystemCableEntity implements MultiBlockEntity, MultiBloc
         return this.dummyTe;
     }
 
-
     @Override
     public boolean hasUniqueRender(ItemStack var1) {
         return true;
     }
-
-
 }

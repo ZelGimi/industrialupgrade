@@ -13,11 +13,9 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import java.io.IOException;
 
 public class PacketUpdateFieldTile implements IPacket {
-
     private CustomPacketBuffer buffer;
 
     public PacketUpdateFieldTile() {
-
     }
 
     public PacketUpdateFieldTile(BlockEntityBase te, String field, Object o) {
@@ -33,7 +31,6 @@ public class PacketUpdateFieldTile implements IPacket {
     }
 
     public PacketUpdateFieldTile(CustomPacketBuffer customPacketBuffer, ServerPlayer entityPlayer) {
-
         this.buffer = customPacketBuffer;
         IUCore.network.getServer().sendPacket(this, customPacketBuffer, entityPlayer);
     }
@@ -76,15 +73,12 @@ public class PacketUpdateFieldTile implements IPacket {
             Level world = entityPlayer.level();
             if (world != null) {
                 apply(pos, world, bytes);
-
             }
         }
-
     }
 
     @Override
     public EnumTypePacket getPacketType() {
         return EnumTypePacket.SERVER;
     }
-
 }

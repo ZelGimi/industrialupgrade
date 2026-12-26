@@ -25,7 +25,6 @@ import java.io.IOException;
 import java.util.List;
 
 public class BioProcessMultiComponent extends AbstractComponent implements IMultiUpdateTick {
-
     public final InventoryBioMultiRecipes inputSlots;
     public final InventoryOutput outputSlot;
     public final HeatComponent heat;
@@ -65,14 +64,14 @@ public class BioProcessMultiComponent extends AbstractComponent implements IMult
         double coefenergy = 1;
         double speed = 1;
         this.mode = 0;
-        this.defaultEnergyConsume = this.energyConsume = Math.max((int) (enumMultiMachine.usagePerTick * coefenergy), 1) / 2D;
+        this.defaultEnergyConsume = this.energyConsume = Math.max((int)(enumMultiMachine.usagePerTick * coefenergy),
+                1) / 2D;
         this.defaultOperationLength = this.operationChange = this.operationLength =
-                Math.max((int) (enumMultiMachine.lenghtOperation * 1D / speed), 1);
+                Math.max((int)(enumMultiMachine.lenghtOperation * 1D / speed), 1);
         this.output = new MachineRecipe[sizeWorkingSlot];
         this.bioFuel = ((BlockEntityBase) parent).getComp(ComponentBioFuelEnergy.class);
         this.heat = ((BlockEntityBase) parent).getComp(HeatComponent.class);
         this.isCentrifuge = enumMultiMachine.type == EnumTypeMachines.Centrifuge;
-
     }
 
     @Override
@@ -101,6 +100,7 @@ public class BioProcessMultiComponent extends AbstractComponent implements IMult
         super.onLoaded();
         if (!this.parent.getLevel().isClientSide) {
             inputSlots.load();
+            this.loadedRecipeList = this.inputSlots.getRecipe_list();
             this.getsOutputs();
         }
     }
@@ -111,7 +111,6 @@ public class BioProcessMultiComponent extends AbstractComponent implements IMult
     }
 
     public void setOverclockRates() {
-
     }
 
     @Override
@@ -153,7 +152,15 @@ public class BioProcessMultiComponent extends AbstractComponent implements IMult
 
     @Override
     public void updateEntityServer() {
-
+        final Object currentRecipes = this.inputSlots.getRecipe_list();
+        if (this.loadedRecipeList != currentRecipes) {
+            if (this.loadedRecipeList != null) {
+                java.util.Arrays.fill(this.progress,(short) 0);
+                java.util.Arrays.fill(this.guiProgress, 0);
+            }
+            this.loadedRecipeList = currentRecipes;
+            this.getsOutputs();
+        }
 
         boolean active = false;
         int type = -1;
@@ -173,13 +180,13 @@ public class BioProcessMultiComponent extends AbstractComponent implements IMult
                     }
                 }
                 if (this.multimachine.getHeat() != null) {
-                    if (output.getRecipe().output.metadata.getShort("minHeat") == 0 || output.getRecipe().output.metadata.getShort(
+                    if (output.getRecipe().output.metadata.getShort("minHeat") == 0 || output.getRecipe().output.metadata
+                            .getShort(
                             "minHeat") > this.heat.getEnergy()) {
                         if (!(this).heat.buffer.need) {
                             (this).heat.buffer.need = true;
                         }
                         return;
-
                     } else if ((this).heat.buffer.need) {
                         (this).heat.buffer.need = false;
                     }
@@ -200,7 +207,8 @@ public class BioProcessMultiComponent extends AbstractComponent implements IMult
                     this.guiProgress[i] = 0;
                     this.progress[i] = 0;
                     operate(i, output);
-                    if (this.operationLength > this.defaultOperationLength * 0.1 || (this.multimachine.getTypeAudio() != EnumTypeAudio.VALUES[2 % EnumTypeAudio.VALUES.length])) {
+                    if (this.operationLength > this.defaultOperationLength * 0.1 || (this.multimachine.getTypeAudio() != EnumTypeAudio
+                            .VALUES[2 % EnumTypeAudio.VALUES.length])) {
                         if (type == -1) {
                             this.multimachine.initiate(2);
                             type = 2;
@@ -209,7 +217,8 @@ public class BioProcessMultiComponent extends AbstractComponent implements IMult
                 }
             } else {
                 if (this.progress[i] != 0 && this.parent.getActive()) {
-                    if (this.operationLength > this.defaultOperationLength * 0.1 || (this.multimachine.getTypeAudio() != EnumTypeAudio.VALUES[1 % EnumTypeAudio.VALUES.length])) {
+                    if (this.operationLength > this.defaultOperationLength * 0.1 || (this.multimachine.getTypeAudio() != EnumTypeAudio
+                            .VALUES[1 % EnumTypeAudio.VALUES.length])) {
                         if (type == -1) {
                             this.multimachine.initiate(1);
                             type = 1;
@@ -219,9 +228,7 @@ public class BioProcessMultiComponent extends AbstractComponent implements IMult
                 if (output == null) {
                     this.progress[i] = 0;
                 }
-
             }
-
         }
         if (this.multimachine.getHeat() != null) {
             this.multimachine.getHeat().useEnergy(1);
@@ -239,14 +246,12 @@ public class BioProcessMultiComponent extends AbstractComponent implements IMult
         this.output[slotId] = output;
     }
 
-
     public int getSizeWorkingSlot() {
         return sizeWorkingSlot;
     }
 
     @Override
     public void onUpdate() {
-
     }
 
     public MachineRecipe getRecipeOutput() {
@@ -257,6 +262,7 @@ public class BioProcessMultiComponent extends AbstractComponent implements IMult
         this.output[0] = output;
     }
 
+    private Object loadedRecipeList;
 
     private void getsOutputs() {
         for (int i = 0; i < this.sizeWorkingSlot; i++) {
@@ -264,11 +270,8 @@ public class BioProcessMultiComponent extends AbstractComponent implements IMult
         }
     }
 
-
     public void operate(int slotId, MachineRecipe output) {
-
         for (int i = 0; i < 1; i++) {
-
             operateOnce(slotId, output.getRecipe().output.items);
             if (this.multimachine.getTank() != null) {
                 this.multimachine.getTank().drain(1000, IFluidHandler.FluidAction.EXECUTE);
@@ -296,11 +299,8 @@ public class BioProcessMultiComponent extends AbstractComponent implements IMult
                     }
                 }
             }
-
-
         }
     }
-
 
     @Override
     public boolean isServer() {
@@ -336,5 +336,4 @@ public class BioProcessMultiComponent extends AbstractComponent implements IMult
     public double getProgress(int slotId) {
         return this.progress[slotId] * 1D / this.operationLength;
     }
-
 }

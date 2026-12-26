@@ -1,7 +1,6 @@
 package com.denfop.api.widget;
 
 public class ComponentCustomizeSize {
-
     private final int width;
     private final int height;
 
@@ -17,5 +16,4 @@ public class ComponentCustomizeSize {
     public int getWidth() {
         return width;
     }
-
 }

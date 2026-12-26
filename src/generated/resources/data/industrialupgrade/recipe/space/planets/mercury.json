@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:planet_add",
+  "angle": 0,
+  "colonies": true,
+  "distance": 0.55,
+  "level": "second",
+  "name": "mercury",
+  "oxygen": false,
+  "pressure": false,
+  "rotation": 4.5,
+  "size": 0.05,
+  "star": "sun",
+  "system": "solarsystem",
+  "temperature": 167,
+  "texture": "industrialupgrade:textures/planet/mercury.png",
+  "time": 1.0,
+  "type_body": "neutral"
+}

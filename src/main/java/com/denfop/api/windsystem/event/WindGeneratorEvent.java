@@ -5,7 +5,6 @@ import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.event.level.LevelEvent;
 
 public class WindGeneratorEvent extends LevelEvent {
-
     private final IWindMechanism windMechanism;
     private final boolean load;
 
@@ -22,5 +21,4 @@ public class WindGeneratorEvent extends LevelEvent {
     public boolean getLoad() {
         return this.load;
     }
-
 }

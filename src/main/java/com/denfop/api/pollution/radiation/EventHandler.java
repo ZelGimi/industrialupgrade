@@ -17,7 +17,6 @@ import net.neoforged.neoforge.event.tick.LevelTickEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 public class EventHandler {
-
     private static final String BONUS_SPAWN_TAG = "iu_rad_bonus_spawn";
 
     @SubscribeEvent
@@ -86,15 +85,15 @@ public class EventHandler {
 
     private int getExtraSpawnAttempts(int radiationOrdinal) {
         switch (radiationOrdinal) {
-            case 1: // DEFAULT
+            case 1:
                 return 1;
-            case 2: // MEDIUM
+            case 2:
                 return 1;
-            case 3: // HIGH
+            case 3:
                 return 2;
-            case 4: // VERY_HIGH
+            case 4:
                 return 3;
-            default: // LOW
+            default:
                 return 0;
         }
     }

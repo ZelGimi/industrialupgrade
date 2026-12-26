@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:satellite_add",
+  "angle": 3,
+  "colonies": true,
+  "distance": 0.63,
+  "level": "second",
+  "name": "callisto",
+  "oxygen": false,
+  "planet": "jupiter",
+  "pressure": false,
+  "rotation": 3.2,
+  "size": 0.04,
+  "system": "solarsystem",
+  "temperature": -110,
+  "texture": "industrialupgrade:textures/planet/callisto.png",
+  "time": 0.65,
+  "type_body": "neutral"
+}

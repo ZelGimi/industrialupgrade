@@ -1,6 +1,5 @@
 package com.denfop.api.otherenergies.cool;
 
-
 import com.denfop.api.otherenergies.cool.event.CoolTileLoadEvent;
 import com.denfop.api.otherenergies.cool.event.CoolTileUnloadEvent;
 import net.minecraft.world.level.Level;
@@ -11,11 +10,9 @@ import net.neoforged.neoforge.event.level.LevelEvent;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
 
 public class EventHandler {
-
     public EventHandler() {
         NeoForge.EVENT_BUS.register(this);
     }
-
 
     @SubscribeEvent(priority = EventPriority.HIGH)
     public void onEnergyTileLoad(final CoolTileLoadEvent event) {
@@ -47,7 +44,6 @@ public class EventHandler {
         }
 
         CoolNetGlobal.onTickEnd(event.getLevel());
-
     }
 
     @SubscribeEvent
@@ -57,5 +53,4 @@ public class EventHandler {
         }
         CoolNetGlobal.onWorldUnload((Level) event.getLevel());
     }
-
 }

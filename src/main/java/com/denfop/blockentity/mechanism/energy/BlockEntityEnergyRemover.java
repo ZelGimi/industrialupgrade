@@ -38,7 +38,6 @@ import java.util.*;
 
 public class BlockEntityEnergyRemover extends BlockEntityInventory implements
         IUpdatableTileEvent, EnergyController {
-
     public final Inventory slot;
     public Set<EnergyConductor> conductorList = new HashSet<>();
     FakePlayerSpawner fakePlayer;
@@ -52,6 +51,14 @@ public class BlockEntityEnergyRemover extends BlockEntityInventory implements
         super(BlockBaseMachine3Entity.energy_remover, pos, state);
         slot = new Inventory(this, Inventory.TypeItemSlot.OUTPUT, 16);
         this.addComponent(Energy.asBasicSink(this, 0, 14));
+    }
+
+    @Override
+    public void addInformation(ItemStack stack, List<String> tooltip) {
+        super.addInformation(stack, tooltip);
+        tooltip.add(com.denfop.utils.Localization.translate("iu.energy_remover.info"));
+        tooltip.add(com.denfop.utils.Localization.translate("iu.energy_remover.info1"));
+        tooltip.add(com.denfop.utils.Localization.translate("iu.energy_remover.info2"));
     }
 
     public void RemoveTile(EnergyTile tile, final Direction facing1) {
@@ -87,7 +94,6 @@ public class BlockEntityEnergyRemover extends BlockEntityInventory implements
         return IUItem.basemachine2.getBlock(getTeBlock());
     }
 
-
     public long getIdNetwork() {
         return this.id;
     }
@@ -117,17 +123,14 @@ public class BlockEntityEnergyRemover extends BlockEntityInventory implements
             this.energyConductorMap.clear();
             validReceivers.clear();
             NeoForge.EVENT_BUS.post(new EventLoadController(this, level));
-            fakePlayer = new FakePlayerSpawner(this.getWorld());
-
+            fakePlayer = FakePlayerSpawner.playerSpawner == null ? new FakePlayerSpawner(getWorld()) : FakePlayerSpawner
+                    .playerSpawner;
         }
-
     }
 
     @Override
     public void readContainerPacket(final CustomPacketBuffer customPacketBuffer) {
         super.readContainerPacket(customPacketBuffer);
-
-
     }
 
     @Override
@@ -136,7 +139,6 @@ public class BlockEntityEnergyRemover extends BlockEntityInventory implements
 
         return packet;
     }
-
 
     @Override
     public void onUnloaded() {
@@ -153,10 +155,10 @@ public class BlockEntityEnergyRemover extends BlockEntityInventory implements
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenEnergyRemover((ContainerMenuRemover) menu);
     }
-
 
     @Override
     public CompoundTag writeToNBT(final CompoundTag nbt) {
@@ -168,7 +170,6 @@ public class BlockEntityEnergyRemover extends BlockEntityInventory implements
     public void readFromNBT(final CompoundTag nbtTagCompound) {
         super.readFromNBT(nbtTagCompound);
         this.work = nbtTagCompound.getBoolean("work");
-
     }
 
     public void discover() {
@@ -211,7 +212,6 @@ public class BlockEntityEnergyRemover extends BlockEntityInventory implements
                     tile.onUnloaded();
                     this.getWorld().removeBlock(tile.getPos(), false);
                 }
-
             }
 
             this.work = false;
@@ -240,7 +240,6 @@ public class BlockEntityEnergyRemover extends BlockEntityInventory implements
     public void work() {
         if (this.getWork()) {
             discover();
-
         }
     }
 
@@ -248,6 +247,4 @@ public class BlockEntityEnergyRemover extends BlockEntityInventory implements
     public void unload() {
         this.conductorList.clear();
     }
-
-
 }

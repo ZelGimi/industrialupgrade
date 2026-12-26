@@ -1,0 +1,26 @@
+{
+  "type": "industrialupgrade:smeltery",
+  "inputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "c:casings/iron",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "c:casings/iron",
+      "toFluidRecipe": true
+    }
+  ],
+  "isFluidRecipe": true,
+  "outputs": [
+    {
+      "type": "fluid",
+      "amount": 45,
+      "id": "industrialupgrade:iufluidiron",
+      "toFluidRecipe": true
+    }
+  ]
+}

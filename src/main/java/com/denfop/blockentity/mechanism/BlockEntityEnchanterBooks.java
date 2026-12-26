@@ -1,8 +1,6 @@
 package com.denfop.blockentity.mechanism;
 
-
 import com.denfop.config.ModConfig;
-import com.denfop.IUCore;
 import com.denfop.IUItem;
 import com.denfop.api.Recipes;
 import com.denfop.api.blockentity.MultiBlockEntity;
@@ -17,6 +15,7 @@ import com.denfop.blocks.mechanism.BlockBaseMachine3Entity;
 import com.denfop.componets.*;
 import com.denfop.containermenu.ContainerMenuBase;
 import com.denfop.containermenu.ContainerMenuEnchanterBooks;
+import com.denfop.datagen.IndustrialRecipeDataProvider;
 import com.denfop.inventory.InventoryUpgrade;
 import com.denfop.network.IUpdatableTileEvent;
 import com.denfop.recipe.IInputHandler;
@@ -26,7 +25,6 @@ import com.denfop.utils.Keyboard;
 import com.denfop.utils.Localization;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
@@ -48,7 +46,6 @@ import java.util.Set;
 
 public class BlockEntityEnchanterBooks extends BlockEntityElectricMachine implements IUpgradableBlock, IUpdateTick,
         IHasRecipe, IUpdatableTileEvent {
-
     public final InventoryUpgrade upgradeSlot;
     public final ComponentUpgradeSlots componentUpgrade;
     public final ComponentProgress componentProgress;
@@ -58,13 +55,16 @@ public class BlockEntityEnchanterBooks extends BlockEntityElectricMachine implem
     public MachineRecipe output;
 
     public BlockEntityEnchanterBooks(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismDouble("enchanting_machine_energy_storage", 400.0D), 1, 1, BlockBaseMachine3Entity.enchanter_books, pos, state);
+        super(ModConfig.mechanismDouble("enchanting_machine_energy_storage", 400.0D), 1, 1, BlockBaseMachine3Entity.enchanter_books,
+                pos, state);
         Recipes.recipes.addInitRecipes(this);
         this.upgradeSlot = new InventoryUpgrade(this, 4);
         this.componentUpgrade = this.addComponent(new ComponentUpgradeSlots(this, upgradeSlot));
-        this.componentProgress = this.addComponent(new ComponentProgress(this, 1, (short) 400));
-        this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("enchanting_machine_soil_pollution_amount", 0.1D)));
-        this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("enchanting_machine_air_pollution_amount", 0.1D)));
+        this.componentProgress = this.addComponent(new ComponentProgress(this, 1,(short) 400));
+        this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("enchanting_machine_soil_pollution_amount",
+                0.1D)));
+        this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("enchanting_machine_air_pollution_amount",
+                0.1D)));
         this.inputSlotA = new InventoryRecipes(this, "enchanter_books", this);
         this.componentProcess = this.addComponent(new ComponentProcess(this, 400, 1));
         this.componentProcess.setHasAudio(false);
@@ -113,8 +113,6 @@ public class BlockEntityEnchanterBooks extends BlockEntityElectricMachine implem
 
     @Override
     public void init() {
-
-
         addRecipe(new ItemStack(Blocks.LAPIS_BLOCK, 1), Enchantments.EFFICIENCY, 1, 200);
         addRecipe1(new ItemStack(Blocks.LAPIS_BLOCK, 3), Enchantments.EFFICIENCY, 2, 400);
         addRecipe1(new ItemStack(Blocks.LAPIS_BLOCK, 5), Enchantments.EFFICIENCY, 3, 600);
@@ -199,12 +197,19 @@ public class BlockEntityEnchanterBooks extends BlockEntityElectricMachine implem
     public void onUpdate() {
     }
 
-    public void addRecipe(ItemStack stack, ResourceKey<Enchantment> enchantmentKey, int lvl, int exp) {
+    public void addRecipe(
+            ItemStack stack,
+            ResourceKey<Enchantment> enchantment,
+            int lvl,
+            int exp
+    ) {
         final IInputHandler input = Recipes.inputFactory;
+
         final CompoundTag nbt = new CompoundTag();
         nbt.putInt("exp", exp);
 
-        ItemStack enchantedBook = createStoredEnchantedBook(enchantmentKey, lvl);
+        ItemStack enchantedBook =
+                createStoredEnchantedBook(enchantment, lvl);
 
         Recipes.recipes.addRecipe(
                 "enchanter_books",
@@ -218,13 +223,22 @@ public class BlockEntityEnchanterBooks extends BlockEntityElectricMachine implem
         );
     }
 
-    public void addRecipe1(ItemStack stack, ResourceKey<Enchantment> enchantmentKey, int lvl, int exp) {
+    public void addRecipe1(
+            ItemStack stack,
+            ResourceKey<Enchantment> enchantment,
+            int lvl,
+            int exp
+    ) {
         final IInputHandler input = Recipes.inputFactory;
+
         final CompoundTag nbt = new CompoundTag();
         nbt.putInt("exp", exp);
 
-        ItemStack previousLevelBook = createStoredEnchantedBook(enchantmentKey, lvl - 1);
-        ItemStack resultBook = createStoredEnchantedBook(enchantmentKey, lvl);
+        ItemStack previousLevelBook =
+                createStoredEnchantedBook(enchantment, lvl - 1);
+
+        ItemStack resultBook =
+                createStoredEnchantedBook(enchantment, lvl);
 
         Recipes.recipes.addRecipe(
                 "enchanter_books",
@@ -237,25 +251,28 @@ public class BlockEntityEnchanterBooks extends BlockEntityElectricMachine implem
                 )
         );
     }
-
-    private ItemStack createStoredEnchantedBook(ResourceKey<Enchantment> enchantmentKey, int level) {
-        Holder.Reference<Enchantment> enchantment = resolveEnchantment(enchantmentKey);
+    private ItemStack createStoredEnchantedBook(
+            ResourceKey<Enchantment> enchantmentKey,
+            int level
+    ) {
+        Holder<Enchantment> enchantment =
+                IndustrialRecipeDataProvider.registryAccess
+                        .lookup(Registries.ENCHANTMENT).get()
+                        .getOrThrow(enchantmentKey);
 
         ItemStack enchantedBook = new ItemStack(Items.ENCHANTED_BOOK);
-        ItemEnchantments.Mutable storedEnchantments = new ItemEnchantments.Mutable(ItemEnchantments.EMPTY);
+
+        ItemEnchantments.Mutable storedEnchantments =
+                new ItemEnchantments.Mutable(ItemEnchantments.EMPTY);
+
         storedEnchantments.set(enchantment, level);
-        enchantedBook.set(DataComponents.STORED_ENCHANTMENTS, storedEnchantments.toImmutable());
+
+        enchantedBook.set(
+                DataComponents.STORED_ENCHANTMENTS,
+                storedEnchantments.toImmutable()
+        );
 
         return enchantedBook;
-    }
-
-    private Holder.Reference<Enchantment> resolveEnchantment(ResourceKey<Enchantment> enchantmentKey) {
-        return getEnchantmentLookup().getOrThrow(enchantmentKey);
-    }
-
-    private HolderLookup.RegistryLookup<Enchantment> getEnchantmentLookup() {
-
-        return IUCore.registryAccess.lookupOrThrow(Registries.ENCHANTMENT);
     }
 
     @Override

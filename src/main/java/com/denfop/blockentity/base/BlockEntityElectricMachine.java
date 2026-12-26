@@ -35,11 +35,8 @@ import java.util.List;
 
 public class BlockEntityElectricMachine extends BlockEntityInventory implements AudioFixer,
         IUpdatableTileEvent {
-
-
     public int tier;
     public double guiChargeLevel = 0;
-
 
     public InventoryOutput outputSlot = null;
 
@@ -49,7 +46,8 @@ public class BlockEntityElectricMachine extends BlockEntityInventory implements 
     public EnumTypeAudio[] valuesAudio;
     public boolean sound = true;
 
-    public BlockEntityElectricMachine(double MaxEnergy, int tier, int count, MultiBlockEntity multiTileBlock, BlockPos pos, BlockState state) {
+    public BlockEntityElectricMachine(double MaxEnergy, int tier, int count, MultiBlockEntity multiTileBlock,
+            BlockPos pos, BlockState state) {
         super(multiTileBlock, pos, state);
         this.tier = tier;
         this.dischargeSlot = new InventoryDischarge(this, Inventory.TypeItemSlot.INPUT, tier, false);
@@ -64,7 +62,6 @@ public class BlockEntityElectricMachine extends BlockEntityInventory implements 
             this.guiChargeLevel = this.energy.getFillRatio();
         }
         valuesAudio = EnumTypeAudio.values();
-
     }
 
     public ItemStack adjustDrop(ItemStack drop, boolean wrench) {
@@ -105,7 +102,6 @@ public class BlockEntityElectricMachine extends BlockEntityInventory implements 
         super.onLoaded();
 
         new PacketUpdateFieldTile(this, "sound", this.sound);
-
     }
 
     @Override
@@ -116,7 +112,6 @@ public class BlockEntityElectricMachine extends BlockEntityInventory implements 
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     @Override
@@ -131,8 +126,6 @@ public class BlockEntityElectricMachine extends BlockEntityInventory implements 
     }
 
     public void updateTileServer(Player player, double event) {
-
-
         sound = !sound;
         new PacketUpdateFieldTile(this, "sound", this.sound);
 
@@ -140,14 +133,11 @@ public class BlockEntityElectricMachine extends BlockEntityInventory implements 
             if (this.getTypeAudio() == EnumTypeAudio.ON) {
                 setType(EnumTypeAudio.OFF);
                 new PacketStopSound(getLevel(), this.getBlockPos());
-
             }
         }
-
     }
 
     public void updateField(String name, CustomPacketBuffer is) {
-
         if (name.equals("sound")) {
             try {
                 this.sound = (boolean) DecoderHandler.decode(is);
@@ -180,11 +170,11 @@ public class BlockEntityElectricMachine extends BlockEntityInventory implements 
             final CompoundTag nbt = ModUtils.nbt(stack);
             final double energy1 = nbt.getDouble("energy");
             if (energy1 != 0) {
-                tooltip.add(Localization.translate("iu.item.tooltip.Store") + " " + ModUtils.getString(energy1) + "/" + ModUtils.getString(
+                tooltip.add(Localization.translate("iu.item.tooltip.Store") + " " + ModUtils.getString(energy1)
+                        + "/" + ModUtils.getString(
                         energy.getCapacity())
                         + " EF ");
             }
-
         }
     }
 
@@ -222,7 +212,8 @@ public class BlockEntityElectricMachine extends BlockEntityInventory implements 
             this.getLevel().playSound(null, this.getBlockPos(), getSound(), SoundSource.BLOCKS, 1F, 1);
         } else if (soundEvent == 1) {
             new PacketStopSound(getLevel(), this.getBlockPos());
-            this.getLevel().playSound(null, this.getBlockPos(), EnumSound.InterruptOne.getSoundEvent(), SoundSource.BLOCKS, 1F, 1);
+            this.getLevel().playSound(null, this.getBlockPos(), EnumSound.InterruptOne.getSoundEvent(), SoundSource.BLOCKS,
+                    1F, 1);
         } else {
             new PacketStopSound(getLevel(), this.getBlockPos());
         }
@@ -231,7 +222,6 @@ public class BlockEntityElectricMachine extends BlockEntityInventory implements 
     public void readFromNBT(CompoundTag nbttagcompound) {
         super.readFromNBT(nbttagcompound);
         this.sound = nbttagcompound.getBoolean("sound");
-
     }
 
     public CompoundTag writeToNBT(CompoundTag nbttagcompound) {
@@ -241,20 +231,13 @@ public class BlockEntityElectricMachine extends BlockEntityInventory implements 
         return nbttagcompound;
     }
 
-
     public void onUnloaded() {
         super.onUnloaded();
-
-
     }
-
 
     public void updateEntityServer() {
         super.updateEntityServer();
-
-
     }
-
 
     public float getChargeLevel() {
         return (float) Math.min(1, this.energy.getEnergy() / this.energy.getCapacity());
@@ -262,7 +245,5 @@ public class BlockEntityElectricMachine extends BlockEntityInventory implements 
 
     @Override
     public void onNetworkEvent(final int var1) {
-
     }
-
 }

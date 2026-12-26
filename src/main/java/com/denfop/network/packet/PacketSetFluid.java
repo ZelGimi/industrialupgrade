@@ -1,6 +1,5 @@
 package com.denfop.network.packet;
 
-
 import com.denfop.IUCore;
 import com.denfop.api.storage.autocrafting.SameStack;
 import com.denfop.blockentity.storage.BlockEntityPatternMonitor;
@@ -14,11 +13,9 @@ import net.minecraft.world.level.Level;
 import java.io.IOException;
 
 public class PacketSetFluid implements IPacket {
-
     private CustomPacketBuffer buffer;
 
     public PacketSetFluid() {
-
     }
 
     public PacketSetFluid(BlockEntityPatternMonitor base, boolean input, int slotId, SameStack sameStack, boolean item_to_fluid) {
@@ -62,7 +59,8 @@ public class PacketSetFluid implements IPacket {
                 boolean input = customPacketBuffer.readBoolean();
                 boolean item_to_fluid = customPacketBuffer.readBoolean();
                 int slotId = customPacketBuffer.readInt();
-                SameStack sameStack = SameStack.readFromNBT((CompoundTag) DecoderHandler.decode(customPacketBuffer), controller.registryAccess());
+                SameStack sameStack = SameStack.readFromNBT((CompoundTag) DecoderHandler.decode(customPacketBuffer),
+                        controller.registryAccess());
                 controller.modeCraft = 1;
                 if (input) {
                     controller.inputItems.sameStackList.set(slotId, sameStack);
@@ -75,13 +73,10 @@ public class PacketSetFluid implements IPacket {
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
-
 
     @Override
     public EnumTypePacket getPacketType() {
         return EnumTypePacket.CLIENT;
     }
 }
-

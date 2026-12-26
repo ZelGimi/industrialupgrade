@@ -35,7 +35,6 @@ import javax.annotation.Nonnull;
 import java.util.List;
 
 public class RodFactoryCategory extends ScreenMain implements IRecipeCategory<RodFactoryHandler> {
-
     private final IDrawableStatic bg;
     private final ContainerMenuBattery container1;
     private final ScreenWidget progress_bar;
@@ -46,8 +45,10 @@ public class RodFactoryCategory extends ScreenMain implements IRecipeCategory<Ro
     public RodFactoryCategory(
             IGuiHelper guiHelper, JeiInform jeiInform
     ) {
-        super(((BlockEntityBatteryFactory) BlockBaseMachine3Entity.battery_factory.getDummyTe()).getGuiContainer(Minecraft.getInstance().player));
-        bg = guiHelper.createDrawable(ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guimachine" +
+        super(((BlockEntityBatteryFactory) BlockBaseMachine3Entity.battery_factory.getDummyTe()).getGuiContainer(Minecraft
+                .getInstance().player));
+        bg = guiHelper.createDrawable(ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guimachine"
+                +
                         ".png"), 3, 3, 140,
                 77
         );
@@ -76,7 +77,6 @@ public class RodFactoryCategory extends ScreenMain implements IRecipeCategory<Ro
         return Localization.translate(JEICompat.getBlockStack(BlockBaseMachine3Entity.reactor_rod_factory).getDescriptionId());
     }
 
-
     @Nonnull
     @Override
     public IDrawable getBackground() {
@@ -84,7 +84,8 @@ public class RodFactoryCategory extends ScreenMain implements IRecipeCategory<Ro
     }
 
     @Override
-    public void draw(RodFactoryHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX, double mouseY) {
+    public void draw(RodFactoryHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX,
+            double mouseY) {
         progress++;
         if (this.energy < 100) {
             energy++;
@@ -99,7 +100,6 @@ public class RodFactoryCategory extends ScreenMain implements IRecipeCategory<Ro
 
         progress_bar.renderBar(stack, 0, 0, xScale);
     }
-
 
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, RodFactoryHandler recipe, IFocusGroup focuses) {
@@ -123,21 +123,15 @@ public class RodFactoryCategory extends ScreenMain implements IRecipeCategory<Ro
         }
         int i = 0;
         for (; i < inputs.size(); i++) {
-            JeiIngredientHelper.addInputSlot(builder, RecipeIngredientRole.INPUT, slots1.get(i).getJeiX(), slots1.get(i).getJeiY(), recipe, i, inputs.get(i));
-
-
-
+            JeiIngredientHelper.addInputSlot(builder, RecipeIngredientRole.INPUT, slots1.get(i).getJeiX(),
+                    slots1.get(i).getJeiY(), recipe, i, inputs.get(i));
         }
 
         final SlotInvSlot outputSlot = container1.findClassSlot(InventoryOutput.class);
         builder.addSlot(RecipeIngredientRole.OUTPUT, outputSlot.getJeiX(), outputSlot.getJeiY()).addItemStack(recipe.getOutput());
-
     }
-
 
     protected ResourceLocation getTexture() {
         return ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guimachine.png");
     }
-
-
 }

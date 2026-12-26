@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:satellite_add",
+  "angle": 1,
+  "colonies": true,
+  "distance": 0.55,
+  "level": "third",
+  "name": "rhea",
+  "oxygen": false,
+  "planet": "saturn",
+  "pressure": false,
+  "rotation": 2.8,
+  "size": 0.04,
+  "system": "solarsystem",
+  "temperature": -140,
+  "texture": "industrialupgrade:textures/planet/rhea.png",
+  "time": 1.8,
+  "type_body": "neutral"
+}

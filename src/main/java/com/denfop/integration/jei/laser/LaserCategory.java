@@ -36,7 +36,6 @@ import java.util.Collections;
 import java.util.List;
 
 public class LaserCategory extends ScreenMain implements IRecipeCategory<LaserHandler> {
-
     private final IDrawableStatic bg;
     private final JeiInform jeiInform;
     private final ContainerMenuLaserPolisher container1;
@@ -47,8 +46,10 @@ public class LaserCategory extends ScreenMain implements IRecipeCategory<LaserHa
     public LaserCategory(
             IGuiHelper guiHelper, JeiInform jeiInform
     ) {
-        super(((BlockEntityLaserPolisher) BlockBaseMachine3Entity.laser_polisher.getDummyTe()).getGuiContainer1(Minecraft.getInstance().player));
-        bg = guiHelper.createDrawable(ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guimachine" +
+        super(((BlockEntityLaserPolisher) BlockBaseMachine3Entity.laser_polisher.getDummyTe()).getGuiContainer1(Minecraft
+                .getInstance().player));
+        bg = guiHelper.createDrawable(ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guimachine"
+                +
                         ".png"), 3, 3, 140,
                 77
         );
@@ -66,13 +67,11 @@ public class LaserCategory extends ScreenMain implements IRecipeCategory<LaserHa
         this.componentList.add(progress_bar);
     }
 
-
     @Nonnull
     @Override
     public String getTitles() {
         return Localization.translate(JEICompat.getBlockStack(BlockBaseMachine3Entity.laser_polisher).getDescriptionId());
     }
-
 
     @Nonnull
     @Override
@@ -81,7 +80,8 @@ public class LaserCategory extends ScreenMain implements IRecipeCategory<LaserHa
     }
 
     @Override
-    public void draw(LaserHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX, double mouseY) {
+    public void draw(LaserHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX,
+            double mouseY) {
         progress++;
         if (this.energy < 100) {
             energy++;
@@ -108,21 +108,15 @@ public class LaserCategory extends ScreenMain implements IRecipeCategory<LaserHa
         final List<ItemStack> inputs = Collections.singletonList(recipes.getInput());
         int i = 0;
         for (; i < inputs.size(); i++) {
-            JeiIngredientHelper.addInputSlot(builder, RecipeIngredientRole.INPUT, slots1.get(i).getJeiX(), slots1.get(i).getJeiY(), recipes, i, inputs.get(i));
-
-
-
+            JeiIngredientHelper.addInputSlot(builder, RecipeIngredientRole.INPUT, slots1.get(i).getJeiX(),
+                    slots1.get(i).getJeiY(), recipes, i, inputs.get(i));
         }
 
         final SlotInvSlot outputSlot = container1.findClassSlot(InventoryOutput.class);
         builder.addSlot(RecipeIngredientRole.OUTPUT, outputSlot.getJeiX(), outputSlot.getJeiY()).addItemStack(recipes.getOutput());
-
     }
-
 
     protected ResourceLocation getTexture() {
         return ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guimachine.png");
     }
-
-
 }

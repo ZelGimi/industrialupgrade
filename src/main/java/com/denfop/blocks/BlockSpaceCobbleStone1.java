@@ -17,12 +17,10 @@ import javax.annotation.Nonnull;
 import java.util.Locale;
 
 public class BlockSpaceCobbleStone1<T extends Enum<T> & ISubEnum> extends BlockCore<T> implements IBlockTag {
-
-
     public BlockSpaceCobbleStone1(T[] elements, T element, DataBlock<T, ? extends BlockCore<T>, ? extends ItemBlockCore<T>> dataBlock) {
-        super(Properties.of().destroyTime(1f).sound(SoundType.STONE).requiresCorrectToolForDrops(), elements, element, dataBlock);
+        super(Properties.of().destroyTime(1f).sound(SoundType.STONE).requiresCorrectToolForDrops(), elements,
+                element, dataBlock);
         BlockTagsProvider.list.add(this);
-
     }
 
     @Override
@@ -30,19 +28,18 @@ public class BlockSpaceCobbleStone1<T extends Enum<T> & ISubEnum> extends BlockC
         return getElement().getId();
     }
 
-
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> p_49915_) {
-
     }
 
     @Override
-    public <T extends Enum<T> & ISubEnum> BlockState getStateForPlacement(T element, BlockPlaceContext context) {
+    public<T extends Enum<T> & ISubEnum> BlockState getStateForPlacement(T element, BlockPlaceContext context) {
         return this.stateDefinition.any();
     }
 
     @Override
-    public <T extends Enum<T> & ISubEnum> void fillItemCategory(CreativeModeTab p40569, NonNullList<ItemStack> p40570, T element) {
+    public<T extends Enum<T> & ISubEnum> void fillItemCategory(CreativeModeTab p40569, NonNullList<ItemStack> p40570,
+            T element) {
         p40570.add(new ItemStack(this.stateDefinition.any().getBlock()));
     }
 
@@ -113,7 +110,5 @@ public class BlockSpaceCobbleStone1<T extends Enum<T> & ISubEnum> extends BlockC
         public int getLight() {
             return 0;
         }
-
-
     }
 }

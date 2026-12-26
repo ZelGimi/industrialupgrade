@@ -12,7 +12,6 @@ import java.util.Collections;
 import java.util.List;
 
 public class BlockEntityDualMultiCrop extends BlockEntityMultiCrop {
-
     public BlockEntityDualMultiCrop(BlockPos pos, BlockState state) {
         super(2, BlockBaseMachine3Entity.dual_multi_crop, pos, state);
     }
@@ -24,12 +23,10 @@ public class BlockEntityDualMultiCrop extends BlockEntityMultiCrop {
 
     public List<AABB> getAabbs(boolean forCollision) {
         return Collections.singletonList(new AABB(0.0D, 0.0D, 0.0D, 1.0D, 2D, 1.0D));
-
     }
 
     @Override
     public BlockTileEntity getBlock() {
         return IUItem.basemachine2.getBlock(getTeBlock());
     }
-
 }

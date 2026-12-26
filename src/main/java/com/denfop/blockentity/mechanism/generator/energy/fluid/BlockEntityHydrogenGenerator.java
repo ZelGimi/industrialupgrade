@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism.generator.energy.fluid;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.blockentity.MultiBlockEntity;
@@ -48,7 +47,6 @@ import java.io.IOException;
 
 public class BlockEntityHydrogenGenerator extends BlockEntityLiquidTankInventory implements
         AudioFixer, IUpdatableTileEvent {
-
     public final InventoryCharge chargeSlot = new InventoryCharge(this, 1);
     public final InventoryFluid fluidSlot;
     public final InventoryOutput outputSlot;
@@ -63,14 +61,18 @@ public class BlockEntityHydrogenGenerator extends BlockEntityLiquidTankInventory
     private boolean sound = true;
 
     public BlockEntityHydrogenGenerator(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismInt("hydrogen_generator_tank_capacity", 12), BlockBaseMachine2Entity.gen_hyd, pos, state);
+        super(ModConfig.mechanismInt("hydrogen_generator_tank_capacity", 12), BlockBaseMachine2Entity.gen_hyd,
+                pos, state);
         this.coef = 1;
         this.fluidSlot = new InventoryFluidByList(this, 1, FluidName.fluidhydrogen.getInstance().get());
         this.outputSlot = new InventoryOutput(this, 1);
-        this.energy = this.addComponent(Energy.asBasicSource(this, (double) 25000 * coef, 1));
-        ((Fluids.InternalFluidTank) this.getFluidTank()).setAcceptedFluids(Fluids.fluidPredicate(FluidName.fluidhydrogen.getInstance().get()));
-        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("generator_without_exhaust_soil_pollution_amount", 0.1D)));
-        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("generator_without_exhaust_air_pollution_amount", 0.3D)));
+        this.energy = this.addComponent(Energy.asBasicSource(this,(double) 25000 * coef, 1));
+        ((Fluids.InternalFluidTank) this.getFluidTank()).setAcceptedFluids(Fluids.fluidPredicate(FluidName.fluidhydrogen
+                .getInstance().get()));
+        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("generator_without_exhaust_soil_pollution_amount",
+                0.1D)));
+        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("generator_without_exhaust_air_pollution_amount",
+                0.3D)));
     }
 
     @Override
@@ -82,7 +84,6 @@ public class BlockEntityHydrogenGenerator extends BlockEntityLiquidTankInventory
             if (this.getTypeAudio() == EnumTypeAudio.ON) {
                 setType(EnumTypeAudio.OFF);
                 initiate(2);
-
             }
         }
     }
@@ -95,7 +96,6 @@ public class BlockEntityHydrogenGenerator extends BlockEntityLiquidTankInventory
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     @Override
@@ -113,7 +113,6 @@ public class BlockEntityHydrogenGenerator extends BlockEntityLiquidTankInventory
     public void readFromNBT(final CompoundTag nbttagcompound) {
         super.readFromNBT(nbttagcompound);
         this.sound = nbttagcompound.getBoolean("sound");
-
     }
 
     public MultiBlockEntity getTeBlock() {
@@ -159,7 +158,8 @@ public class BlockEntityHydrogenGenerator extends BlockEntityLiquidTankInventory
             this.getWorld().playSound(null, this.pos, getSound(), SoundSource.BLOCKS, 1F, 1);
         } else if (soundEvent == 1) {
             new PacketStopSound(getWorld(), this.pos);
-            this.getWorld().playSound(null, this.pos, EnumSound.InterruptOne.getSoundEvent(), SoundSource.BLOCKS, 1F, 1);
+            this.getWorld().playSound(null, this.pos, EnumSound.InterruptOne.getSoundEvent(), SoundSource.BLOCKS,
+                    1F, 1);
         } else {
             new PacketStopSound(getWorld(), this.pos);
         }
@@ -169,7 +169,6 @@ public class BlockEntityHydrogenGenerator extends BlockEntityLiquidTankInventory
     public SoundEvent getSound() {
         return EnumSound.hydrogen_generator.getSoundEvent();
     }
-
 
     public void updateEntityServer() {
         super.updateEntityServer();
@@ -193,10 +192,10 @@ public class BlockEntityHydrogenGenerator extends BlockEntityLiquidTankInventory
         boolean newActive = this.gainEnergy();
 
         if (this.energy.getEnergy() >= 1.0D && !this.chargeSlot.get(0).isEmpty()) {
-            double used = ElectricItem.manager.charge(this.chargeSlot.get(0), this.energy.getEnergy(), 1, false, false);
+            double used = ElectricItem.manager.charge(this.chargeSlot.get(0), this.energy.getEnergy(), 1, false,
+                    false);
             this.energy.useEnergy(used);
         }
-
 
         if (this.getActive() != newActive) {
             this.setActive(newActive);
@@ -205,7 +204,6 @@ public class BlockEntityHydrogenGenerator extends BlockEntityLiquidTankInventory
             initiate(2);
         }
     }
-
 
     public float getWrenchDropRate() {
         return 0.9F;
@@ -220,7 +218,6 @@ public class BlockEntityHydrogenGenerator extends BlockEntityLiquidTankInventory
             }
             return true;
         } else {
-
             initiate(2);
             return false;
         }
@@ -230,20 +227,17 @@ public class BlockEntityHydrogenGenerator extends BlockEntityLiquidTankInventory
         return this.getTankAmount() > 0 && this.energy.getEnergy() + (double) this.production <= this.energy.getCapacity();
     }
 
-
     public ContainerMenuHydrogenGenerator getGuiContainer(Player entityPlayer) {
         return new ContainerMenuHydrogenGenerator(entityPlayer, this);
     }
 
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player entityPlayer, ContainerMenuBase<? extends CustomWorldContainer> isAdmin) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player entityPlayer,
+            ContainerMenuBase<? extends CustomWorldContainer> isAdmin) {
         return new ScreenHydrogenGenerator((ContainerMenuHydrogenGenerator) isAdmin);
     }
 
-
     @Override
     public void onNetworkEvent(final int var1) {
-
     }
-
 }

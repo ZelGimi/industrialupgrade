@@ -70,7 +70,9 @@ public class ItemNanoSaber extends TieredItem implements EnergyItem, UpgradeItem
             int maxCharge,
             int transferLimit, int tier, int activedamage1, int damage
     ) {
-        super(Tiers.DIAMOND, new Properties().setNoRepair().setNoRepair().stacksTo(1).component(DataComponentsInit.MODE, 0).component(DataComponentsInit.ENERGY, 0D).component(DataComponentsInit.ACTIVE, false).component(DataComponents.TOOL, createToolProperties()));
+        super(Tiers.DIAMOND, new Properties().setNoRepair().setNoRepair().stacksTo(1).component(DataComponentsInit.MODE,
+                0).component(DataComponentsInit.ENERGY, 0D).component(DataComponentsInit.ACTIVE, false).component(DataComponents
+                .TOOL, createToolProperties()));
         this.soundTicker = 0;
         this.maxCharge = maxCharge;
         this.transferLimit = transferLimit;
@@ -83,7 +85,6 @@ public class ItemNanoSaber extends TieredItem implements EnergyItem, UpgradeItem
     }
 
     private static boolean isActive(ItemStack stack) {
-
         return stack.getOrDefault(DataComponentsInit.ACTIVE, false);
     }
 
@@ -134,14 +135,12 @@ public class ItemNanoSaber extends TieredItem implements EnergyItem, UpgradeItem
     @Override
     public float getItemProperty(ItemStack stack, ClientLevel world, LivingEntity entityIn, int p174679, String property) {
         return stack.getOrDefault(DataComponentsInit.ACTIVE, false) ? 1.0F : 0.0F;
-
     }
 
     @Override
     public boolean canPerformAction(ItemStack stack, ItemAbility itemAbility) {
         return ItemAbilities.DEFAULT_SWORD_ACTIONS.contains(itemAbility);
     }
-
 
     public String getRandomSwingSound() {
         switch (IUCore.random.nextInt(3)) {
@@ -164,11 +163,9 @@ public class ItemNanoSaber extends TieredItem implements EnergyItem, UpgradeItem
         return false;
     }
 
-
     public void drainSaber(ItemStack itemStack, double amount, LivingEntity entity) {
         int saberenergy = (UpgradeSystem.system.hasModules(EnumInfoUpgradeModules.SABERENERGY, itemStack) ?
                 UpgradeSystem.system.getModules(EnumInfoUpgradeModules.SABERENERGY, itemStack).number : 0);
-
 
         if (!ElectricItem.manager.use(itemStack, amount - amount * 0.15 * saberenergy, entity)) {
             setActive(itemStack, false);
@@ -184,8 +181,6 @@ public class ItemNanoSaber extends TieredItem implements EnergyItem, UpgradeItem
     }
 
     protected void removeAudioSource() {
-
-
     }
 
     @Override
@@ -215,7 +210,6 @@ public class ItemNanoSaber extends TieredItem implements EnergyItem, UpgradeItem
         return new InteractionResultHolder<>(InteractionResult.SUCCESS, stack);
     }
 
-
     @Override
     public void appendHoverText(
             ItemStack stack,
@@ -223,12 +217,15 @@ public class ItemNanoSaber extends TieredItem implements EnergyItem, UpgradeItem
             List<Component> tooltip,
             TooltipFlag flagIn
     ) {
+        tooltip.add(Component.translatable(stack.getOrDefault(DataComponentsInit.MODE, 0) == 0 ? "iu.saber.mode.single"
+                : "iu.saber.mode.area"));
         if (!Screen.hasShiftDown()) {
             tooltip.add(Component.translatable("press.lshift"));
         } else {
             tooltip.add(Component.translatable("iu.changemode_key")
                     .append(KeyboardClient.changemode.getKey().getDisplayName())
                     .append(Component.translatable("iu.changemode_rcm")));
+            tooltip.add(Component.translatable("iu.saber.mode.use"));
         }
 
         super.appendHoverText(stack, worldIn, tooltip, flagIn);
@@ -238,21 +235,22 @@ public class ItemNanoSaber extends TieredItem implements EnergyItem, UpgradeItem
     public ItemAttributeModifiers getDefaultAttributeModifiers(ItemStack stack) {
         int saberdamage = UpgradeSystem.system.hasModules(EnumInfoUpgradeModules.SABER_DAMAGE, stack) ?
                 UpgradeSystem.system.getModules(EnumInfoUpgradeModules.SABER_DAMAGE, stack).number : 0;
-        int dmg = (int) (damage1 + damage1 * 0.15 * saberdamage);
+        int dmg = (int)(damage1 + damage1 * 0.15 * saberdamage);
 
         if (ElectricItem.manager.canUse(stack, 400.0D)) {
             if (isActive(stack)) {
-                dmg = (int) (activedamage + activedamage * 0.15 * saberdamage);
+                dmg = (int)(activedamage + activedamage * 0.15 * saberdamage);
             }
         }
 
         ItemAttributeModifiers.Builder builder = ItemAttributeModifiers.builder();
-        builder.add(Attributes.ATTACK_SPEED, new AttributeModifier(BASE_ATTACK_SPEED_ID, 2, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND);
-        builder.add(Attributes.ATTACK_DAMAGE, new AttributeModifier(BASE_ATTACK_DAMAGE_ID, dmg, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND);
+        builder.add(Attributes.ATTACK_SPEED, new AttributeModifier(BASE_ATTACK_SPEED_ID, 2, AttributeModifier.Operation
+                .ADD_VALUE), EquipmentSlotGroup.MAINHAND);
+        builder.add(Attributes.ATTACK_DAMAGE, new AttributeModifier(BASE_ATTACK_DAMAGE_ID, dmg, AttributeModifier.Operation
+                .ADD_VALUE), EquipmentSlotGroup.MAINHAND);
 
         return builder.build();
     }
-
 
     @Override
     public void inventoryTick(ItemStack itemStack, Level world, Entity entity, int slot, boolean p_41408_) {
@@ -270,11 +268,10 @@ public class ItemNanoSaber extends TieredItem implements EnergyItem, UpgradeItem
         }
         if (ticker % 16 == 0 && entity instanceof ServerPlayer) {
             if (slot < 9) {
-                drainSaber(itemStack, 64.0D, (ServerPlayer) entity);
+                drainSaber(itemStack, 64.0D,(ServerPlayer) entity);
             } else if (ticker % 64 == 0) {
-                drainSaber(itemStack, 16.0D, (ServerPlayer) entity);
+                drainSaber(itemStack, 16.0D,(ServerPlayer) entity);
             }
-
         }
     }
 
@@ -309,17 +306,17 @@ public class ItemNanoSaber extends TieredItem implements EnergyItem, UpgradeItem
                 target.addEffect(new MobEffectInstance(MobEffects.HUNGER, 60));
             }
             if (source instanceof ServerPlayer) {
-                new PacketSoundPlayer(getRandomSwingSound(), (Player) source);
+                new PacketSoundPlayer(getRandomSwingSound(),(Player) source);
             }
 
             int saberdamage = UpgradeSystem.system.hasModules(EnumInfoUpgradeModules.SABER_DAMAGE, stack) ?
                     UpgradeSystem.system.getModules(EnumInfoUpgradeModules.SABER_DAMAGE, stack).number : 0;
-            int dmg = (int) (damage1 + damage1 * 0.15 * saberdamage);
+            int dmg = (int)(damage1 + damage1 * 0.15 * saberdamage);
             int attackMode = stack.getOrDefault(DataComponentsInit.MODE, 0);
 
             if (ElectricItem.manager.canUse(stack, 400.0D)) {
                 if (isActive(stack)) {
-                    dmg = (int) (activedamage + activedamage * 0.15 * saberdamage);
+                    dmg = (int)(activedamage + activedamage * 0.15 * saberdamage);
                 }
                 if (attackMode != 0) {
                     areaAttack(stack, target, source, 2, dmg);
@@ -336,7 +333,7 @@ public class ItemNanoSaber extends TieredItem implements EnergyItem, UpgradeItem
         );
         for (LivingEntity entity : entities) {
             if (entity != source && entity != target) {
-                entity.hurt(source.damageSources().playerAttack((Player) source), (float) damage);
+                entity.hurt(source.damageSources().playerAttack((Player) source),(float) damage);
             }
         }
     }
@@ -350,8 +347,7 @@ public class ItemNanoSaber extends TieredItem implements EnergyItem, UpgradeItem
     }
 
     public int getBarWidth(ItemStack stack) {
-
-        return 13 - (int) (13.0F * Math.min(
+        return 13 - (int)(13.0F * Math.min(
                 Math.max(
                         1 - ElectricItem.manager.getCharge(stack) / ElectricItem.manager.getMaxCharge(stack),
                         0.0

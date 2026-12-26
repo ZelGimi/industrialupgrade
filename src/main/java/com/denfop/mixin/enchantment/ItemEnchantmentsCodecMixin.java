@@ -1,5 +1,6 @@
 package com.denfop.mixin.enchantment;
 
+import com.denfop.blockentity.base.BlockEntityBase;
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
@@ -21,7 +22,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(ItemEnchantments.class)
 public abstract class ItemEnchantmentsCodecMixin {
-
     @Shadow
     @Final
     @Mutable
@@ -49,7 +49,7 @@ public abstract class ItemEnchantmentsCodecMixin {
             buf.writeVarInt(entry.getIntValue());
         }
 
-        final boolean showInTooltip = ((ItemEnchantmentsAccessor) (Object) value).iu$getShowInTooltip();
+        final boolean showInTooltip = ((ItemEnchantmentsAccessor)(Object) value).iu$getShowInTooltip();
         buf.writeBoolean(showInTooltip);
     }
 

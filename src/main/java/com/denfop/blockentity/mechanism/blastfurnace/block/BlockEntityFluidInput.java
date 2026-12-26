@@ -19,7 +19,6 @@ import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 import java.util.List;
 
 public class BlockEntityFluidInput extends BlockEntityMultiBlockElement implements IBlastInputFluid {
-
     private final Fluids fluids;
     FluidTank tank;
 
@@ -29,7 +28,6 @@ public class BlockEntityFluidInput extends BlockEntityMultiBlockElement implemen
         this.tank = fluids.addTank("tank", 10000, Inventory.TypeItemSlot.INPUT,
                 Fluids.fluidPredicate(net.minecraft.world.level.material.Fluids.WATER)
         );
-
     }
 
     public MultiBlockEntity getTeBlock() {
@@ -49,21 +47,18 @@ public class BlockEntityFluidInput extends BlockEntityMultiBlockElement implemen
                 IUItem.blastfurnace.getItem(0)
         ).getDescriptionId()));
         tooltip.add(Localization.translate("iu.blastfurnace.info4"));
-        tooltip.add(Localization.translate("iu.blastfurnace.info5") + com.denfop.utils.ModUtils.cleanComponentString(new ItemStack(IUItem.ForgeHammer.getItem()).getDisplayName().getString()));
+        tooltip.add(Localization.translate("iu.blastfurnace.info5") + new ItemStack(IUItem.ForgeHammer.getItem()).getHoverName()
+                .getString());
         tooltip.add(Localization.translate("iu.blastfurnace.info6"));
     }
-
 
     @Override
     public FluidTank getFluidTank() {
         return tank;
     }
 
-
     @Override
     public Fluids getFluid() {
         return fluids;
     }
-
-
 }

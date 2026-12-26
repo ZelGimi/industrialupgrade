@@ -25,15 +25,16 @@ import net.minecraft.resources.ResourceLocation;
 import javax.annotation.Nonnull;
 
 public class RotorUpgradeCategory extends ScreenMain implements IRecipeCategory<RotorUpgradeHandler> {
-
     private final IDrawableStatic bg;
     JeiInform jeiInform;
 
     public RotorUpgradeCategory(
             IGuiHelper guiHelper, JeiInform jeiInform
     ) {
-        super(((BlockEntityRodManufacturer) BlockBaseMachine3Entity.rods_manufacturer.getDummyTe()).getGuiContainer(Minecraft.getInstance().player));
-        bg = guiHelper.createDrawable(ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guirotorsupgrade_jei" +
+        super(((BlockEntityRodManufacturer) BlockBaseMachine3Entity.rods_manufacturer.getDummyTe()).getGuiContainer(Minecraft
+                .getInstance().player));
+        bg = guiHelper.createDrawable(ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guirotorsupgrade_jei"
+                +
                         ".png"), 5, 5, 140,
                 80
         );
@@ -52,17 +53,15 @@ public class RotorUpgradeCategory extends ScreenMain implements IRecipeCategory<
         return Localization.translate(ItemStackHelper.fromData(IUItem.basemachine2, 1, 18).getDescriptionId());
     }
 
-
     @Nonnull
     @Override
     public IDrawable getBackground() {
         return bg;
     }
 
-
     @Override
-    public void draw(RotorUpgradeHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX, double mouseY) {
-
+    public void draw(RotorUpgradeHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX,
+            double mouseY) {
     }
 
     @Override
@@ -70,13 +69,9 @@ public class RotorUpgradeCategory extends ScreenMain implements IRecipeCategory<
         JeiIngredientHelper.addInputSlot(builder, RecipeIngredientRole.INPUT, 51 + 23, 37, recipe, 1, recipe.getInputs()[1]);
 
         JeiIngredientHelper.addInputSlot(builder, RecipeIngredientRole.INPUT, 29 + 23, 37, recipe, 0, recipe.getInputs()[0]);
-
     }
-
 
     protected ResourceLocation getTexture() {
         return ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guirotorsupgrade_jei.png");
     }
-
-
 }

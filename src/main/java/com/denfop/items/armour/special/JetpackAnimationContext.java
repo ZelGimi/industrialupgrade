@@ -4,7 +4,6 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
 
 final class JetpackAnimationContext {
-
     final Player player;
     final boolean thrustActive;
     final boolean jetpackEnabled;

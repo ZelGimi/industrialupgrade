@@ -6,7 +6,6 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 
 public interface IColonyBuilding {
-
     CustomPacketBuffer writePacket(CustomPacketBuffer customPacketBuffer);
 
     CompoundTag writeTag(CompoundTag tag, HolderLookup.Provider p_323640_);
@@ -24,5 +23,4 @@ public interface IColonyBuilding {
     byte getId();
 
     int getPeople();
-
 }

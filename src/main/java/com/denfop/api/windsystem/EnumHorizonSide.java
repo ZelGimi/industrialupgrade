@@ -26,7 +26,6 @@ public enum EnumHorizonSide {
         }
     }
 
-
     public List<EnumHorizonSide> getEnumWindSide() {
         return enumHorizonSide;
     }

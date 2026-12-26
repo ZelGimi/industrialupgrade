@@ -12,8 +12,6 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityBioCompressor extends BlockEntityBioMultiMachine {
-
-
     public BlockEntityBioCompressor(BlockPos pos, BlockState state) {
         super(
                 EnumMultiMachine.COMPRESSER.usagePerTick,
@@ -35,11 +33,8 @@ public class BlockEntityBioCompressor extends BlockEntityBioMultiMachine {
         return EnumMultiMachine.COMPRESSER;
     }
 
-
     @Override
     public SoundEvent getSound() {
         return EnumSound.steam.getSoundEvent();
     }
-
-
 }

@@ -14,9 +14,7 @@ import net.minecraft.resources.ResourceLocation;
 
 import java.util.List;
 
-
 public class ScreenMagnetGenerator<T extends ContainerMenuMagnetGenerator> extends ScreenMain<ContainerMenuMagnetGenerator> {
-
     public final ContainerMenuMagnetGenerator container;
 
     public ScreenMagnetGenerator(ContainerMenuMagnetGenerator container1) {
@@ -26,14 +24,13 @@ public class ScreenMagnetGenerator<T extends ContainerMenuMagnetGenerator> exten
                 new WidgetDefault<>(new ComponentSoundButton(this.container.base, 10, this.container.base))
         ));
         this.addComponent(new ScreenWidget(this, 76, 28, EnumTypeComponent.ENERGY_HEIGHT,
-                new WidgetDefault(new ComponentProgress(this.container.base, 1, (short) 0) {
+                new WidgetDefault(new ComponentProgress(this.container.base, 1,(short) 0) {
                     @Override
                     public double getBar() {
                         return container.base.timer
                                 / 86400D;
-                    }
-
-                }) {
+            }
+        }) {
                     @Override
                     public String getText(final ScreenWidget screenWidget) {
                         double hours = 0;
@@ -44,14 +41,17 @@ public class ScreenMagnetGenerator<T extends ContainerMenuMagnetGenerator> exten
                             hours = time.get(0);
                             minutes = time.get(1);
                             seconds = time.get(2);
-                        }
-                        String time1 = hours > 0 ? ModUtils.getString(hours) + Localization.translate("iu.hour") + "" : "";
-                        String time2 = minutes > 0 ? ModUtils.getString(minutes) + Localization.translate("iu.minutes") + "" : "";
-                        String time3 = seconds > 0 ? ModUtils.getString(seconds) + Localization.translate("iu.seconds") + "" : "";
+                }
+                        String time1 = hours > 0 ? ModUtils.getString(hours) + Localization.translate("iu.hour")
+                        + "" : "";
+                        String time2 = minutes > 0 ? ModUtils.getString(minutes) + Localization.translate("iu.minutes")
+                        + "" : "";
+                        String time3 = seconds > 0 ? ModUtils.getString(seconds) + Localization.translate("iu.seconds")
+                        + "" : "";
 
                         return Localization.translate("iu.timetoend") + time1 + time2 + time3;
-                    }
-                }
+            }
+        }
         ));
     }
 
@@ -66,13 +66,9 @@ public class ScreenMagnetGenerator<T extends ContainerMenuMagnetGenerator> exten
 
     protected void renderBg(GuiGraphics poseStack, float f, int x, int y) {
         super.renderBg(poseStack, f, x, y);
-
-
     }
-
 
     public ResourceLocation getTexture() {
         return ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guimachine.png");
     }
-
 }

@@ -25,6 +25,7 @@ import com.denfop.screen.ScreenIndustrialUpgrade;
 import com.denfop.screen.ScreenWirelessMineralQuarry;
 import com.denfop.utils.Keyboard;
 import com.denfop.utils.Localization;
+import com.denfop.utils.WirelessSignalEffect;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
@@ -42,8 +43,6 @@ import java.util.LinkedList;
 import java.util.List;
 
 public class BlockEntityWirelessMineralQuarry extends BlockEntityInventory implements IManufacturerBlock {
-
-
     public final Energy energy;
     public final Inventory invslot;
     public final InventoryOutput output;
@@ -70,7 +69,8 @@ public class BlockEntityWirelessMineralQuarry extends BlockEntityInventory imple
                 }
 
                 if (stack.has(DataComponentsInit.VEIN_INFO)) {
-                    return !stack.get(DataComponentsInit.VEIN_INFO).type().equals("oil") && !stack.get(DataComponentsInit.VEIN_INFO).type().equals("gas");
+                    return !stack.get(DataComponentsInit.VEIN_INFO).type().equals("oil") && !stack.get(DataComponentsInit
+                            .VEIN_INFO).type().equals("gas");
                 }
                 return false;
             }
@@ -89,7 +89,8 @@ public class BlockEntityWirelessMineralQuarry extends BlockEntityInventory imple
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenWirelessMineralQuarry((ContainerMenuWirelessMineralQuarry) menu);
     }
 
@@ -101,7 +102,8 @@ public class BlockEntityWirelessMineralQuarry extends BlockEntityInventory imple
     @Override
     public void readFromNBT(final CompoundTag nbtTagCompound) {
         super.readFromNBT(nbtTagCompound);
-        this.levelBlock = Math.max(0, Math.min(10, nbtTagCompound.contains("level") ? nbtTagCompound.getInt("level") : nbtTagCompound.getInt("levelMech")));
+        this.levelBlock = Math.max(0, Math.min(10, nbtTagCompound.contains("level") ? nbtTagCompound.getInt("level")
+                : nbtTagCompound.getInt("levelMech")));
     }
 
     @Override
@@ -128,7 +130,6 @@ public class BlockEntityWirelessMineralQuarry extends BlockEntityInventory imple
         }
     }
 
-
     @Override
     public void updateEntityServer() {
         super.updateEntityServer();
@@ -148,10 +149,12 @@ public class BlockEntityWirelessMineralQuarry extends BlockEntityInventory imple
                         this.energy.useEnergy(10);
                     }
                 }
-
             }
         }
         this.setActive(active);
+        if (active) {
+            WirelessSignalEffect.emit(this);
+        }
     }
 
     public List<ItemStack> getWrenchDrops(Player player, int fortune) {
@@ -163,14 +166,14 @@ public class BlockEntityWirelessMineralQuarry extends BlockEntityInventory imple
         return ret;
     }
 
-
     @Override
     public void addInformation(final ItemStack stack, final List<String> tooltip) {
         if (!Keyboard.isKeyDown(Keyboard.KEY_LSHIFT)) {
             tooltip.add(Localization.translate("press.lshift"));
         }
         if (Keyboard.isKeyDown(Keyboard.KEY_LSHIFT)) {
-            tooltip.add(Localization.translate("iu.machines_work_energy") + 10 + Localization.translate("iu" +
+            tooltip.add(Localization.translate("iu.machines_work_energy") + 10 + Localization.translate("iu"
+                    +
                     ".machines_work_energy_type_eu"));
         }
 
@@ -267,5 +270,4 @@ public class BlockEntityWirelessMineralQuarry extends BlockEntityInventory imple
         this.levelBlock = Math.max(0, this.levelBlock - level);
         this.setChanged();
     }
-
 }

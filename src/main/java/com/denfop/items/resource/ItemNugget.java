@@ -37,7 +37,6 @@ public class ItemNugget<T extends Enum<T> & ISubEnum> extends ItemMain<T> implem
             case 13:
                 name = "electrum";
                 break;
-
         }
         return new String[]{"c:nuggets/" + name, "c:nuggets"};
     }
@@ -108,5 +107,4 @@ public class ItemNugget<T extends Enum<T> & ISubEnum> extends ItemMain<T> implem
             return this.ID;
         }
     }
-
 }

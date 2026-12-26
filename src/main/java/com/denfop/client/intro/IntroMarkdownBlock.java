@@ -4,7 +4,6 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 
 public abstract class IntroMarkdownBlock {
-
     public abstract int getHeight(int width, Font font, IntroImageManager imageManager);
 
     public abstract void render(

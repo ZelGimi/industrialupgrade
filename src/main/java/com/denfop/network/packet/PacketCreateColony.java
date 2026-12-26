@@ -3,6 +3,9 @@ package com.denfop.network.packet;
 import com.denfop.IUCore;
 import com.denfop.api.space.IBody;
 import com.denfop.api.space.SpaceNet;
+import com.denfop.containermenu.ContainerMenuResearchTableSpace;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
 import com.denfop.network.DecoderHandler;
 import com.denfop.network.EncoderHandler;
 import net.minecraft.world.entity.player.Player;
@@ -11,7 +14,6 @@ import java.io.IOException;
 import java.util.UUID;
 
 public class PacketCreateColony implements IPacket {
-
     private CustomPacketBuffer buffer;
 
     ;
@@ -59,7 +61,23 @@ public class PacketCreateColony implements IPacket {
                 if (hasBody) {
                     String body = customPacketBuffer.readString();
                     IBody body1 = SpaceNet.instance.getBodyFromName(body);
+                    if (!(entityPlayer.containerMenu instanceof ContainerMenuResearchTableSpace menu)
+                            || !entityPlayer.getUUID().equals(menu.base.getPlayer())) {
+                        entityPlayer.displayClientMessage(Component.translatable("iu.space.colony.create.owner"),
+                                false);
+                        return;
+                    }
+                    if (body1 == null) {
+                        entityPlayer.displayClientMessage(Component.translatable("iu.space.colony.create.unsupported"),
+                                false);
+                        return;
+                    }
+                    menu.base.body = body1;
+                    menu.base.timer = 5;
                     SpaceNet.instance.getColonieNet().addColony(body1, entityPlayer);
+                    if (entityPlayer instanceof ServerPlayer serverPlayer) {
+                        new PacketUpdateFieldContainerTile(menu.base, serverPlayer);
+                    }
                 }
             }
         } catch (IOException e) {
@@ -71,5 +89,4 @@ public class PacketCreateColony implements IPacket {
     public EnumTypePacket getPacketType() {
         return EnumTypePacket.CLIENT;
     }
-
 }

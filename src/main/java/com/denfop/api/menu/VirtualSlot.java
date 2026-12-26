@@ -7,7 +7,6 @@ import net.neoforged.neoforge.fluids.FluidStack;
 import java.util.List;
 
 public interface VirtualSlot {
-
     ItemStack get(int index);
 
     boolean isFluid();

@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism.steam;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.Recipes;
@@ -51,7 +50,6 @@ import java.util.List;
 import java.util.Set;
 
 public class BlockEntitySteamBioGenerator extends BlockEntityElectricMachine implements IHasRecipe, IUpdateTick {
-
     public final FluidHandlerRecipe fluid_handler;
     public final Fluids.InternalFluidTank fluidTank1;
     public final double defaultEnergyConsume;
@@ -72,20 +70,22 @@ public class BlockEntitySteamBioGenerator extends BlockEntityElectricMachine imp
     private MachineRecipe output;
 
     public BlockEntitySteamBioGenerator(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismDouble("steam_bio_generator_energy_storage", 0.0D), 1, 0, BlockBaseMachine3Entity.steam_bio_generator, pos, state);
+        super(ModConfig.mechanismDouble("steam_bio_generator_energy_storage", 0.0D), 1, 0, BlockBaseMachine3Entity.steam_bio_generator,
+                pos, state);
         this.progress = 0;
         this.inputSlotA = new InventoryRecipes(this, "biomass", this);
-        this.defaultEnergyConsume = this.energyConsume = ModConfig.mechanismInt("steam_bio_generator_energy_use", 1);
+        this.defaultEnergyConsume = this.energyConsume = ModConfig.mechanismInt("steam_bio_generator_energy_use",
+                1);
         this.defaultOperationLength = this.operationLength = 100;
         operationsPerTick = 1;
         this.defaultTier = 1;
         this.defaultEnergyStorage = 100;
         this.fluids = this.addComponent(new Fluids(this));
-        this.fluidTank1 = fluids.addTank("fluidTank1", 4000, Inventory.TypeItemSlot.NONE,
+        this.fluidTank1 = fluids.addTank("fluidTank1", 4000, Inventory.TypeItemSlot.OUTPUT,
                 Fluids.fluidPredicate(FluidName.fluidbiomass.getInstance().get())
         );
         this.fluid_handler = new FluidHandlerRecipe("biomass", fluids);
-        this.fluidTank = fluids.addTank("fluidTank2", 4000, Inventory.TypeItemSlot.NONE, Fluids.fluidPredicate(
+        this.fluidTank = fluids.addTank("fluidTank2", 4000, Inventory.TypeItemSlot.OUTPUT, Fluids.fluidPredicate(
                 FluidName.fluidsteam.getInstance().get()
         ));
         this.pressure = this.addComponent(PressureComponent.asBasicSink(this, 1));
@@ -95,7 +95,6 @@ public class BlockEntitySteamBioGenerator extends BlockEntityElectricMachine imp
         this.bioEnergy.setFluidTank(fluidTank1);
         this.fluidTank1.setAcceptedFluids(Fluids.fluidPredicate(this.fluid_handler.getOutputFluids(0)));
         Recipes.recipes.getRecipeFluid().addInitRecipes(this);
-
     }
 
     public static void addRecipe(ItemStack container, FluidStack fluidStack) {
@@ -111,7 +110,6 @@ public class BlockEntitySteamBioGenerator extends BlockEntityElectricMachine imp
         Recipes.recipes.getRecipeFluid().addRecipe("biomass", new BaseFluidMachineRecipe(new InputFluid(
                 container), Collections.singletonList(
                 fluidStack)));
-
     }
 
     public static int applyModifier(int base, int extra, double multiplier) {
@@ -129,7 +127,6 @@ public class BlockEntitySteamBioGenerator extends BlockEntityElectricMachine imp
                 IUItem.plantBall,
                 new FluidStack(FluidName.fluidbiomass.getInstance().get(), 400)
         );
-
     }
 
     @Override
@@ -140,9 +137,7 @@ public class BlockEntitySteamBioGenerator extends BlockEntityElectricMachine imp
     public void readFromNBT(CompoundTag nbttagcompound) {
         super.readFromNBT(nbttagcompound);
         this.progress = nbttagcompound.getShort("progress");
-
     }
-
 
     public void addInformation(ItemStack stack, List<String> tooltip) {
         if (!Keyboard.isKeyDown(Keyboard.KEY_LSHIFT)) {
@@ -153,7 +148,6 @@ public class BlockEntitySteamBioGenerator extends BlockEntityElectricMachine imp
         }
         tooltip.add(Localization.translate("iu.biomachine_generator"));
         super.addInformation(stack, tooltip);
-
     }
 
     public CompoundTag writeToNBT(CompoundTag nbttagcompound) {
@@ -170,7 +164,6 @@ public class BlockEntitySteamBioGenerator extends BlockEntityElectricMachine imp
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     @Override
@@ -199,12 +192,10 @@ public class BlockEntitySteamBioGenerator extends BlockEntityElectricMachine imp
 
     public void onUnloaded() {
         super.onUnloaded();
-
     }
 
     @Override
     public void onUpdate() {
-
     }
 
     @Override
@@ -235,17 +226,16 @@ public class BlockEntitySteamBioGenerator extends BlockEntityElectricMachine imp
             }
         }
 
-
-        if (this.output != null && this.fluid_handler.output() != null && pressure.getEnergy() >= 1 && this.fluid_handler.canFillFluid() && this.steam.canUseEnergy(
+        if (this.output != null && this.fluid_handler.output() != null && pressure.getEnergy() >= 1 && this.fluid_handler
+                .canFillFluid() && this.steam.canUseEnergy(
                 energyConsume)) {
-
             if (!this.getActive()) {
                 setActive(true);
             }
             if (this.progress == 0) {
                 initiate(0);
             }
-            this.progress = (short) (this.progress + 1);
+            this.progress = (short)(this.progress + 1);
             this.steam.useEnergy(energyConsume);
             double k = this.progress;
 
@@ -257,7 +247,6 @@ public class BlockEntitySteamBioGenerator extends BlockEntityElectricMachine imp
                 initiate(2);
             }
         } else {
-
             if (this.progress != 0 && getActive()) {
                 initiate(0);
             }
@@ -268,8 +257,6 @@ public class BlockEntitySteamBioGenerator extends BlockEntityElectricMachine imp
                 setActive(false);
             }
         }
-
-
     }
 
     public void setOverclockRates() {
@@ -294,7 +281,6 @@ public class BlockEntitySteamBioGenerator extends BlockEntityElectricMachine imp
         this.inputSlotA.consume();
     }
 
-
     public MultiBlockEntity getTeBlock() {
         return BlockBaseMachine3Entity.steam_bio_generator;
     }
@@ -309,8 +295,8 @@ public class BlockEntitySteamBioGenerator extends BlockEntityElectricMachine imp
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
-
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenSteamBioGenerator((ContainerMenuBioGenerator) menu);
     }
 
@@ -324,7 +310,6 @@ public class BlockEntitySteamBioGenerator extends BlockEntityElectricMachine imp
     @Override
     public boolean onActivated(Player player, InteractionHand hand, Direction side, Vec3 vec3) {
         if (!this.getWorld().isClientSide && FluidHandlerFix.hasFluidHandler(player.getItemInHand(hand))) {
-
             return ModUtils.interactWithFluidHandler(player, hand,
                     fluids.getCapability(Capabilities.FluidHandler.BLOCK, side)
             );
@@ -332,6 +317,4 @@ public class BlockEntitySteamBioGenerator extends BlockEntityElectricMachine imp
             return super.onActivated(player, hand, side, vec3);
         }
     }
-
-
 }

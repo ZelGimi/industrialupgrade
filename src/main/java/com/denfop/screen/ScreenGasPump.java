@@ -10,9 +10,7 @@ import com.denfop.utils.Localization;
 import net.minecraft.resources.ResourceLocation;
 
 public class ScreenGasPump<T extends ContainerMenuGasPump> extends ScreenMain<ContainerMenuGasPump> {
-
     public final ContainerMenuGasPump container;
-
 
     public ScreenGasPump(ContainerMenuGasPump container1) {
         super(container1);
@@ -25,38 +23,33 @@ public class ScreenGasPump<T extends ContainerMenuGasPump> extends ScreenMain<Co
                 new WidgetDefault(new ComponentProgress(this.container.base, 0, 0) {
                     @Override
                     public double getBar() {
-                        if (container.base.find && container.base.count > 0 && container.base.maxcount > 0 && container.base.type == Type.GAS.ordinal()) {
+                        if (container.base.find && container.base.count > 0 && container.base.maxcount > 0
+                        && container.base.type == Type.GAS.ordinal()) {
                             return container.base
                                     .count / (container.base.maxcount * 1D);
-                        } else {
+                } else {
                             return 0;
-                        }
-
-                    }
-                }) {
+                }
+            }
+        }) {
                     @Override
                     public String getText(final ScreenWidget screenWidget) {
-                        if (container.base.find && container.base.count > 0 && container.base.maxcount > 0 && container.base.type == Type.GAS.ordinal()) {
-
-
+                        if (container.base.find && container.base.count > 0 && container.base.maxcount > 0
+                        && container.base.type == Type.GAS.ordinal()) {
                             return
                                     Localization.translate(FluidName.fluidgas.getInstance().get().getFluidType().getDescriptionId())
                                             + ": " + container.base
                                             .count + "/" + container.base.maxcount
                                             + Localization.translate(Constants.ABBREVIATION + ".generic.text.mb");
-
-                        } else {
+                } else {
                             return Localization.translate("iu.notfindgas");
-
-                        }
-                    }
                 }
+            }
+        }
         ));
     }
-
 
     public ResourceLocation getTexture() {
         return ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guimachine.png");
     }
-
 }

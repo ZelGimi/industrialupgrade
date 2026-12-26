@@ -11,9 +11,7 @@ import net.minecraft.world.phys.AABB;
 import java.util.List;
 
 public interface Bee extends INetworkObject {
-
     int getMaxSwarm();
-
 
     Bee copy();
 
@@ -37,22 +35,17 @@ public interface Bee extends INetworkObject {
 
     List<ResourceKey<Biome>> getBiomes();
 
-
     boolean canWorkInBiome(ResourceKey<Biome> biomeName);
 
     boolean canWorkInBiome(Biome biomeName, Level level);
 
     void addBiome(ResourceKey<Biome> biomeName);
 
-
     int getOffspring();
-
 
     AABB getSizeTerritory();
 
-
     int getTickLifecycles();
-
 
     double getMaxMortalityRate();
 
@@ -66,7 +59,5 @@ public interface Bee extends INetworkObject {
 
     String getName();
 
-
     void readPacket(CustomPacketBuffer buffer);
-
 }

@@ -23,11 +23,9 @@ import java.util.Set;
 ;
 
 public enum BlockRefinerEntity implements MultiBlockEntity, MultiBlockItem {
-
     refiner(BlockEntityOilRefiner.class, 0),
 
     ;
-
 
     private final Class<? extends BlockEntityBase> teClass;
     private final int itemMeta;
@@ -41,8 +39,6 @@ public enum BlockRefinerEntity implements MultiBlockEntity, MultiBlockItem {
     BlockRefinerEntity(final Class<? extends BlockEntityBase> teClass, final int itemMeta) {
         this.teClass = teClass;
         this.itemMeta = itemMeta;
-
-
     }
 
     ;
@@ -57,14 +53,12 @@ public enum BlockRefinerEntity implements MultiBlockEntity, MultiBlockItem {
 
     public void buildDummies() {
         final ModContainer mc = IUCore.instance.modContainer;
-        if (mc == null || !Constants.MOD_ID.equals(mc.getModId())) {
-            throw new IllegalAccessError("Don't mess with this please.");
-        }
+
         if (this.teClass != null) {
             try {
-                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO, defaultState);
+                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO,
+                        defaultState);
             } catch (Exception e) {
-
             }
         }
     }
@@ -84,12 +78,10 @@ public enum BlockRefinerEntity implements MultiBlockEntity, MultiBlockItem {
         this.blockType = blockEntityType;
     }
 
-
     @Override
     public String getName() {
         return this.name();
     }
-
 
     @Override
     public String getMainPath() {
@@ -100,7 +92,6 @@ public enum BlockRefinerEntity implements MultiBlockEntity, MultiBlockItem {
     public int getId() {
         return this.itemMeta;
     }
-
 
     @Override
     public boolean hasItem() {
@@ -114,7 +105,6 @@ public enum BlockRefinerEntity implements MultiBlockEntity, MultiBlockItem {
 
     @Override
     public boolean hasActive() {
-        // TODO Auto-generated method stub
         return true;
     }
 
@@ -155,5 +145,4 @@ public enum BlockRefinerEntity implements MultiBlockEntity, MultiBlockItem {
     public boolean hasUniqueRender(final ItemStack itemStack) {
         return false;
     }
-
 }

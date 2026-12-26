@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.Recipes;
@@ -35,10 +34,9 @@ import net.neoforged.api.distmarker.OnlyIn;
 import java.io.IOException;
 import java.util.*;
 
-public class BlockEntityPrimalElectronicsAssembler extends BlockEntityElectricMachine implements IUpdateTick, IHasRecipe,
+public class BlockEntityPrimalElectronicsAssembler extends BlockEntityElectricMachine implements IUpdateTick,
+        IHasRecipe,
         IUpdatableTileEvent {
-
-
     private static final int RED = 0;
     private static final int GRAY = 1;
     private static final int GREEN = 2;
@@ -58,12 +56,12 @@ public class BlockEntityPrimalElectronicsAssembler extends BlockEntityElectricMa
     private int YELLOW_PERCENT = 100 - RED_PERCENT - GREEN_PERCENT;
 
     public BlockEntityPrimalElectronicsAssembler(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismDouble("electronics_assembly_table_energy_storage", 0.0D), 0, 1, BlockElectronicsAssemblerEntity.electronics_assembler, pos, state);
+        super(ModConfig.mechanismDouble("electronics_assembly_table_energy_storage", 0.0D), 0, 1, BlockElectronicsAssemblerEntity
+                .electronics_assembler, pos, state);
         this.output = null;
         this.componentProgress = this.addComponent(new ComponentProgress(this, 1,
                 (short) 300
         ));
-
 
         this.inputSlotA = new InventoryRecipes(this, "electronics", this);
         Recipes.recipes.addInitRecipes(this);
@@ -73,7 +71,6 @@ public class BlockEntityPrimalElectronicsAssembler extends BlockEntityElectricMa
         double ret = Math.round((base + extra) * multiplier);
         return (ret > 2.147483647E9D) ? Integer.MAX_VALUE : (int) ret;
     }
-
 
     private int[] generateColorStrip() {
         int[] data = new int[SIZE];
@@ -89,7 +86,6 @@ public class BlockEntityPrimalElectronicsAssembler extends BlockEntityElectricMa
 
         return data;
     }
-
 
     private void fillGrayZones(int[] data) {
         for (int i = 0; i < SIZE; i++) {
@@ -123,7 +119,6 @@ public class BlockEntityPrimalElectronicsAssembler extends BlockEntityElectricMa
                 islandLength = totalColorCount;
             }
 
-
             boolean placed = false;
             int attempts = 0;
             while (!placed && attempts < MAX_ATTEMPTS) {
@@ -152,7 +147,6 @@ public class BlockEntityPrimalElectronicsAssembler extends BlockEntityElectricMa
             }
         }
 
-
         if (startIndex > 0 && data[startIndex - 1] == color) {
             return false;
         }
@@ -168,7 +162,6 @@ public class BlockEntityPrimalElectronicsAssembler extends BlockEntityElectricMa
         data[yellowStart] = YELLOW;
         data[yellowStart + 1] = YELLOW;
 
-
         if (yellowStart > 0) {
             data[yellowStart - 1] = GRAY;
         }
@@ -179,25 +172,26 @@ public class BlockEntityPrimalElectronicsAssembler extends BlockEntityElectricMa
 
     public void updateTileServer(Player var1, double var2) {
         if (start && var2 == 0) {
-            this.componentProgress.addProgress(0, (short) ((short) 60 * (1 + data1.getOrDefault(var1.getUUID(), 0.0) / 66D)));
+            this.componentProgress.addProgress(0,(short)((short) 60 * (1 + data1.getOrDefault(var1.getUUID(),
+                    0.0) / 66D)));
             if (componentProgress.getProgress(0) >= 300) {
                 componentProgress.setProgress((short) 300);
                 if (!this.getWorld().isClientSide)
                     PrimitiveHandler.addExperience(EnumPrimitive.ELECTRONIC, 0.75, var1.getUUID());
             }
-            GREEN_PERCENT = (int) (80 * (1 - 0.75 * componentProgress.getBar()));
-            RED_PERCENT = (int) (35 * (1 + 0.5 * componentProgress.getBar()));
+            GREEN_PERCENT = (int)(80 * (1 - 0.75 * componentProgress.getBar()));
+            RED_PERCENT = (int)(35 * (1 + 0.5 * componentProgress.getBar()));
             this.data = generateColorStrip();
         } else if (start && var2 == 1) {
-            this.componentProgress.addProgress(0, (short) -10);
+            this.componentProgress.addProgress(0,(short) -10);
             if (componentProgress.getProgress(0) < 0) {
                 componentProgress.setProgress((short) 0);
             }
-            GREEN_PERCENT = (int) (80 * (1 - 0.75 * componentProgress.getBar()));
-            RED_PERCENT = (int) (35 * (1 + 0.5 * componentProgress.getBar()));
+            GREEN_PERCENT = (int)(80 * (1 - 0.75 * componentProgress.getBar()));
+            RED_PERCENT = (int)(35 * (1 + 0.5 * componentProgress.getBar()));
             this.data = generateColorStrip();
         } else if (start && var2 == 2) {
-            this.componentProgress.setProgress(0, (short) 300);
+            this.componentProgress.setProgress(0,(short) 300);
             if (!this.getWorld().isClientSide)
                 PrimitiveHandler.addExperience(EnumPrimitive.ELECTRONIC, 0.75, var1.getUUID());
         }
@@ -224,7 +218,6 @@ public class BlockEntityPrimalElectronicsAssembler extends BlockEntityElectricMa
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     @Override
@@ -242,13 +235,11 @@ public class BlockEntityPrimalElectronicsAssembler extends BlockEntityElectricMa
 
     @Override
     public void addInformation(final ItemStack stack, final List<String> tooltip) {
-
         super.addInformation(stack, tooltip);
     }
 
     public MachineRecipe getOutput() {
         this.output = this.inputSlotA.process();
-
 
         return this.output;
     }
@@ -274,7 +265,7 @@ public class BlockEntityPrimalElectronicsAssembler extends BlockEntityElectricMa
         }
         if (start && componentProgress.getBar() >= 1) {
             this.inputSlotA.consume();
-            this.componentProgress.setProgress(0, (short) 0);
+            this.componentProgress.setProgress(0,(short) 0);
             this.outputSlot.add(this.output.getRecipe().getOutput().items);
             this.getOutput();
         }
@@ -294,13 +285,10 @@ public class BlockEntityPrimalElectronicsAssembler extends BlockEntityElectricMa
     }
 
     public void init() {
-
     }
-
 
     @Override
     public void onUpdate() {
-
     }
 
     @Override
@@ -314,12 +302,12 @@ public class BlockEntityPrimalElectronicsAssembler extends BlockEntityElectricMa
     }
 
     public String getInventoryName() {
-
         return "Generation Microchip";
     }
 
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player entityPlayer, ContainerMenuBase<? extends CustomWorldContainer> isAdmin) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player entityPlayer,
+            ContainerMenuBase<? extends CustomWorldContainer> isAdmin) {
         return new ScreenElectronicsAssemble((ContainerMenuElectronicsAssembler) isAdmin);
     }
 
@@ -340,5 +328,4 @@ public class BlockEntityPrimalElectronicsAssembler extends BlockEntityElectricMa
                 UpgradableProperty.EnergyStorage, UpgradableProperty.ItemExtract, UpgradableProperty.ItemInput
         );
     }
-
 }

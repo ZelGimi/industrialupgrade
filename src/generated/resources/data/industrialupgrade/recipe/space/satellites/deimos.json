@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:satellite_add",
+  "angle": 0,
+  "colonies": true,
+  "distance": 0.11999999731779099,
+  "level": "first",
+  "name": "deimos",
+  "oxygen": false,
+  "planet": "mars",
+  "pressure": false,
+  "rotation": 6.1,
+  "size": 0.025,
+  "system": "solarsystem",
+  "temperature": -65,
+  "texture": "industrialupgrade:textures/planet/deimos.png",
+  "time": 1.5,
+  "type_body": "neutral"
+}

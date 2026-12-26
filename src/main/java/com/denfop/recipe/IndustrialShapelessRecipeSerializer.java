@@ -20,21 +20,25 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class IndustrialShapelessRecipeSerializer implements RecipeSerializer<BaseShapelessRecipe> {
-    public static final StreamCodec<RegistryFriendlyByteBuf, BaseShapelessRecipe> STREAM_CODEC = StreamCodec.of(IndustrialShapelessRecipeSerializer::toNetwork, IndustrialShapelessRecipeSerializer::fromNetwork);
+    public static final StreamCodec<RegistryFriendlyByteBuf, BaseShapelessRecipe> STREAM_CODEC = StreamCodec.of(IndustrialShapelessRecipeSerializer::toNetwork,
+            IndustrialShapelessRecipeSerializer::fromNetwork);
     private static final MapCodec<BaseShapelessRecipe> CODEC = RecordCodecBuilder.mapCodec((p_340779_) -> {
-        return p_340779_.group(Codec.STRING.optionalFieldOf("group", "").forGetter(Recipe::getGroup), CraftingBookCategory.CODEC.fieldOf("category").orElse(CraftingBookCategory.MISC).forGetter(BaseShapelessRecipe::category), ItemStack.STRICT_CODEC.fieldOf("result").forGetter(BaseShapelessRecipe::getOutput), Ingredient.CODEC_NONEMPTY.listOf().fieldOf("ingredients").flatXmap((p_301021_) -> {
+        return p_340779_.group(Codec.STRING.optionalFieldOf("group", "").forGetter(Recipe::getGroup), CraftingBookCategory
+                .CODEC.fieldOf("category").orElse(CraftingBookCategory.MISC).forGetter(BaseShapelessRecipe::category),
+                ItemStack.STRICT_CODEC.fieldOf("result").forGetter(BaseShapelessRecipe::getOutput), Ingredient.CODEC_NONEMPTY
+                .listOf().fieldOf("ingredients").flatXmap((p_301021_) -> {
             Ingredient[] aingredient = p_301021_.toArray(Ingredient[]::new);
             if (aingredient.length == 0) {
                 return DataResult.error(() -> "No ingredients for shapeless recipe");
             } else {
-                return aingredient.length > 3 * 3 ? DataResult.error(() -> "Too many ingredients for shapeless recipe. The maximum is: %s".formatted(3 * 3)) : DataResult.success(NonNullList.of(Ingredient.EMPTY, aingredient));
+                return aingredient.length > 3 * 3 ? DataResult.error(() -> "Too many ingredients for shapeless recipe. The maximum is: %s"
+                        .formatted(3 * 3)) : DataResult.success(NonNullList.of(Ingredient.EMPTY, aingredient));
             }
-        }, DataResult::success).forGetter(BaseShapelessRecipe::getIngredients)).apply(p_340779_, (group, category, result, ingredient) -> {
+        }, DataResult::success).forGetter(BaseShapelessRecipe::getIngredients)).apply(p_340779_,(group, category,
+                result, ingredient) -> {
             List<IInputItemStack> partRecipes = new ArrayList<>();
 
             for (Ingredient entry : ingredient) {
-
-
                 Ingredient ingredient1 = entry;
                 IInputItemStack input = Recipes.inputFactory.getInput(ingredient1);
 
@@ -43,7 +47,6 @@ public class IndustrialShapelessRecipeSerializer implements RecipeSerializer<Bas
             return new BaseShapelessRecipe(result, partRecipes);
         });
     });
-
 
     public IndustrialShapelessRecipeSerializer() {
     }

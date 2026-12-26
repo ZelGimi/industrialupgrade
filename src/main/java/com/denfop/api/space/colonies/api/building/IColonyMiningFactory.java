@@ -4,7 +4,6 @@ import com.denfop.api.space.colonies.api.IColonyBuilding;
 import com.denfop.api.space.colonies.enums.EnumMiningFactory;
 
 public interface IColonyMiningFactory extends IColonyBuilding {
-
     int getEnergy();
 
     EnumMiningFactory getFactory();

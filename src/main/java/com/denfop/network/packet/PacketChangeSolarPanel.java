@@ -9,6 +9,7 @@ import com.denfop.network.DecoderHandler;
 import com.denfop.network.EncoderHandler;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
@@ -23,11 +24,9 @@ import java.io.IOException;
 import java.util.List;
 
 public class PacketChangeSolarPanel implements IPacket {
-
     private CustomPacketBuffer buffer;
 
     public PacketChangeSolarPanel() {
-
     }
 
     public PacketChangeSolarPanel(EnumSolarPanels typePacket, BlockEntitySolarPanel tileEntityBlock) {
@@ -41,18 +40,21 @@ public class PacketChangeSolarPanel implements IPacket {
         typePacket = typePacket.solarold;
         ItemStack stack = new ItemStack(typePacket.block.getItem(typePacket.meta), 1);
         ItemBlockTileEntity itemBlockTileEntity = (ItemBlockTileEntity) stack.getItem();
-
+        HolderLookup.Provider provider = tileEntityBlock.provider;
         tileEntityBlock.onUnloaded();
-        FakePlayerSpawner fakePlayerSpawner = new FakePlayerSpawner(world);
+        FakePlayerSpawner fakePlayerSpawner = FakePlayerSpawner.playerSpawner == null ? new FakePlayerSpawner(world)
+                : FakePlayerSpawner.playerSpawner;
         tileEntityBlock.getWorld().setBlock(pos, Blocks.AIR.defaultBlockState(), 3);
         tileEntityBlock.getWorld().removeBlockEntity(pos);
         fakePlayerSpawner.startUsingItem(InteractionHand.MAIN_HAND);
         fakePlayerSpawner.setItemInHand(InteractionHand.MAIN_HAND, stack);
-        UseOnContext context = new UseOnContext(fakePlayerSpawner, fakePlayerSpawner.getUsedItemHand(), new BlockHitResult(new Vec3(0, 0, 0),
+        UseOnContext context = new UseOnContext(fakePlayerSpawner, fakePlayerSpawner.getUsedItemHand(), new BlockHitResult(new Vec3(0,
+                0, 0),
                 Direction.values()[facing], pos, false));
         itemBlockTileEntity.useOn(context);
         BlockEntitySolarPanel tileSolarPanel = (BlockEntitySolarPanel) world.getBlockEntity(pos);
         if (tileSolarPanel != null) {
+            tileSolarPanel.provider = provider;
             tileSolarPanel.readFromNBT(tagCompound);
             if (!list.isEmpty()) {
                 fakePlayerSpawner.setItemInHand(InteractionHand.MAIN_HAND, list.get(0));
@@ -94,7 +96,6 @@ public class PacketChangeSolarPanel implements IPacket {
             BlockPos pos = (BlockPos) DecoderHandler.decode(customPacketBuffer);
             CompoundTag tagCompound = (CompoundTag) DecoderHandler.decode(customPacketBuffer);
             BlockEntitySolarPanel tileSolarPanel = (BlockEntitySolarPanel) entityPlayer.level().getBlockEntity(pos);
-
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -104,5 +105,4 @@ public class PacketChangeSolarPanel implements IPacket {
     public EnumTypePacket getPacketType() {
         return EnumTypePacket.SERVER;
     }
-
 }

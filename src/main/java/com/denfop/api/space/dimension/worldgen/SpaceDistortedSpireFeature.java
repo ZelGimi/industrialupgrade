@@ -24,7 +24,8 @@ public class SpaceDistortedSpireFeature extends AbstractSpaceExoticFeature<Space
             Vec3 offset = new Vec3(Math.cos(angle) * config.radius() * progress, 0.0D, Math.sin(angle) * config.radius() * progress);
             Vec3 slice = cursor.add(offset).add(0.0D, y, 0.0D);
             double localRadius = config.radius() * (1.0D - progress * 0.55D);
-            SpaceCarvingSupport.fillEllipsoid(context.level(), slice, localRadius, 1.2D, localRadius, seed + y, config.roughness(), progress > 0.6D ? materials.accent() : materials.stone());
+            SpaceCarvingSupport.fillEllipsoid(context.level(), slice, localRadius, 1.2D, localRadius, seed
+                    + y, config.roughness(), progress > 0.6D ? materials.accent() : materials.stone());
         }
 
         return true;

@@ -1,0 +1,23 @@
+{
+  "type": "small",
+  "colors": [],
+  "deposit_meta": 25,
+  "enabled": true,
+  "heavy_ore": {
+    "id": "industrialupgrade:mineral/braggite",
+    "meta": 1
+  },
+  "inputs": [
+    {
+      "chance": 60,
+      "id": "industrialupgrade:baseore2/palladium",
+      "meta": 10
+    },
+    {
+      "chance": 40,
+      "id": "industrialupgrade:baseore2/polonium",
+      "meta": 11
+    }
+  ],
+  "meta": 1
+}

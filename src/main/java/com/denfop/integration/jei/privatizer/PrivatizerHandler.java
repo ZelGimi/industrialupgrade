@@ -1,6 +1,5 @@
 package com.denfop.integration.jei.privatizer;
 
-
 import com.denfop.IUItem;
 import net.minecraft.world.item.ItemStack;
 
@@ -8,7 +7,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class PrivatizerHandler {
-
     private static final List<PrivatizerHandler> recipes = new ArrayList<>();
     private final ItemStack output;
 
@@ -45,19 +43,14 @@ public class PrivatizerHandler {
     }
 
     public static void initRecipes() {
-
         addRecipe(new ItemStack(IUItem.entitymodules.getStack(0), 1));
-
-
     }
 
-
-    public ItemStack getOutput() { // Получатель выходного предмета рецепта.
+    public ItemStack getOutput() {
         return output.copy();
     }
 
     public boolean matchesInput(ItemStack is) {
         return is.getItem() == output.getItem();
     }
-
 }

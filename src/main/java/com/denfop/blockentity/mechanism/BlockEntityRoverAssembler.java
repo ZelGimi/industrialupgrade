@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.Recipes;
@@ -35,7 +34,6 @@ import java.util.Set;
 
 public class BlockEntityRoverAssembler extends BlockEntityElectricMachine implements
         IUpgradableBlock, IUpdateTick, IUpdatableTileEvent, IHasRecipe {
-
     private static final List<AABB> aabbs = Collections.singletonList(new AABB(-0.3, 0.0D, -0.2, 1.3, 2.0D,
             1.2
     ));
@@ -50,7 +48,8 @@ public class BlockEntityRoverAssembler extends BlockEntityElectricMachine implem
     public MachineRecipe output;
 
     public BlockEntityRoverAssembler(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismDouble("rover_assembler_energy_storage", 800.0D), 1, 1, BlockBaseMachine3Entity.rover_assembler, pos, state);
+        super(ModConfig.mechanismDouble("rover_assembler_energy_storage", 800.0D), 1, 1, BlockBaseMachine3Entity.rover_assembler,
+                pos, state);
         Recipes.recipes.addInitRecipes(this);
         this.upgradeSlot = new InventoryUpgrade(this, 4);
         this.componentUpgrade = this.addComponent(new ComponentUpgradeSlots(this, upgradeSlot));
@@ -69,8 +68,10 @@ public class BlockEntityRoverAssembler extends BlockEntityElectricMachine implem
         this.componentProcess.setInvSlotRecipes(this.inputSlotA);
 
         this.componentUpgrades = this.addComponent(new ComponentUpgrade(this, TypeUpgrade.INSTANT, TypeUpgrade.STACK));
-        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("rover_assembler_soil_pollution_amount", 0.1D)));
-        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("rover_assembler_air_pollution_amount", 0.1D)));
+        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("rover_assembler_soil_pollution_amount",
+                0.1D)));
+        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("rover_assembler_air_pollution_amount",
+                0.1D)));
     }
 
     public static void addRecipe(ItemStack container, ItemStack fill1, ItemStack fill2, ItemStack fill3, ItemStack output) {
@@ -127,7 +128,6 @@ public class BlockEntityRoverAssembler extends BlockEntityElectricMachine implem
 
     @Override
     public void onUpdate() {
-
     }
 
     @Override
@@ -137,8 +137,8 @@ public class BlockEntityRoverAssembler extends BlockEntityElectricMachine implem
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
-
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenRoverAssembler((ContainerMenuRoverAssembler) menu);
     }
 
@@ -148,8 +148,6 @@ public class BlockEntityRoverAssembler extends BlockEntityElectricMachine implem
             inputSlotA.load();
             this.getOutput();
         }
-
-
     }
 
     @Override
@@ -206,9 +204,7 @@ public class BlockEntityRoverAssembler extends BlockEntityElectricMachine implem
         return IUItem.basemachine2.getBlock(getTeBlock());
     }
 
-
     public List<AABB> getAabbs(boolean forCollision) {
         return aabbs;
     }
-
 }

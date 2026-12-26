@@ -30,12 +30,10 @@ import java.util.Locale;
 import java.util.Random;
 
 public class BlockSpace<T extends Enum<T> & ISubEnum> extends BlockCore<T> implements IBlockTag {
-
-
     public BlockSpace(T[] elements, T element, DataBlock<T, ? extends BlockCore<T>, ? extends ItemBlockCore<T>> dataBlock) {
-        super(Properties.of().mapColor(MapColor.STONE).destroyTime(1f).explosionResistance(5F).sound(SoundType.STONE).requiresCorrectToolForDrops(), elements, element, dataBlock);
+        super(Properties.of().mapColor(MapColor.STONE).destroyTime(1f).explosionResistance(5F).sound(SoundType.STONE).requiresCorrectToolForDrops(),
+                elements, element, dataBlock);
         BlockTagsProvider.list.add(this);
-
     }
 
     @Override
@@ -51,7 +49,8 @@ public class BlockSpace<T extends Enum<T> & ISubEnum> extends BlockCore<T> imple
         ItemStack stack1 = p_60538_.getOptionalParameter(LootContextParams.TOOL);
         int fortune = 0;
         if (stack1 != null)
-            fortune = EnchantmentHelper.getItemEnchantmentLevel(p_60538_.getLevel().registryAccess().registryOrThrow(Registries.ENCHANTMENT).getHolderOrThrow(Enchantments.FORTUNE), stack1);
+            fortune = EnchantmentHelper.getItemEnchantmentLevel(p_60538_.getLevel().registryAccess().registryOrThrow(Registries
+                    .ENCHANTMENT).getHolderOrThrow(Enchantments.FORTUNE), stack1);
         NonNullList<ItemStack> ret = NonNullList.create();
         Type type = (Type) this.getElement();
         if (type.ordinal() != 3 && type.ordinal() != 4 && type.ordinal() != 5 && type.ordinal() != 0 && type.ordinal() != 10) {
@@ -76,7 +75,6 @@ public class BlockSpace<T extends Enum<T> & ISubEnum> extends BlockCore<T> imple
     }
 
     public int quantityDropped(int fortune, RandomSource random) {
-
         return quantityDroppedWithBonus(fortune, random);
     }
 
@@ -87,7 +85,6 @@ public class BlockSpace<T extends Enum<T> & ISubEnum> extends BlockCore<T> imple
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> p_49915_) {
-
     }
 
     public int quantityRedstoneDroppedWithBonus(int fortune, Random random) {
@@ -112,12 +109,13 @@ public class BlockSpace<T extends Enum<T> & ISubEnum> extends BlockCore<T> imple
     }
 
     @Override
-    public <T extends Enum<T> & ISubEnum> BlockState getStateForPlacement(T element, BlockPlaceContext context) {
+    public<T extends Enum<T> & ISubEnum> BlockState getStateForPlacement(T element, BlockPlaceContext context) {
         return this.stateDefinition.any();
     }
 
     @Override
-    public <T extends Enum<T> & ISubEnum> void fillItemCategory(CreativeModeTab p40569, NonNullList<ItemStack> p40570, T element) {
+    public<T extends Enum<T> & ISubEnum> void fillItemCategory(CreativeModeTab p40569, NonNullList<ItemStack> p40570,
+            T element) {
         p40570.add(new ItemStack(this.stateDefinition.any().getBlock()));
     }
 
@@ -148,7 +146,8 @@ public class BlockSpace<T extends Enum<T> & ISubEnum> extends BlockCore<T> imple
         enceladus_magnesium_ore(13),
         eris_magnesium(14),
         eris_manganese(15),
-        ;;
+        ;
+        ;
 
         private final int metadata;
         private final String name;
@@ -208,6 +207,5 @@ public class BlockSpace<T extends Enum<T> & ISubEnum> extends BlockCore<T> imple
         public void setStack(ItemStack stack) {
             this.stack = stack;
         }
-
     }
 }

@@ -9,7 +9,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class TileEntitySwampHive extends TileEntityHive {
-
     public TileEntitySwampHive(BlockPos pos, BlockState state) {
         super(BeeInit.SWAMP_BEE, BlockHiveEntity.swamp_hive, pos, state);
     }
@@ -23,5 +22,4 @@ public class TileEntitySwampHive extends TileEntityHive {
     public MultiBlockEntity getTeBlock() {
         return BlockHiveEntity.swamp_hive;
     }
-
 }

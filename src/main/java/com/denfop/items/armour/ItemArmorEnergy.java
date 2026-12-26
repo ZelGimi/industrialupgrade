@@ -47,7 +47,6 @@ public abstract class ItemArmorEnergy extends ItemArmorBase implements ISpecialA
         return ModUtils.convertRGBcolorToInt(33, 91, 199);
     }
 
-
     public ISpecialArmor.ArmorProperties getProperties(
             LivingEntity player,
             @NotNull ItemStack armor,
@@ -79,8 +78,7 @@ public abstract class ItemArmorEnergy extends ItemArmorBase implements ISpecialA
     }
 
     public int getBarWidth(ItemStack stack) {
-
-        return 13 - (int) (13.0F * Math.min(
+        return 13 - (int)(13.0F * Math.min(
                 Math.max(
                         1 - ElectricItem.manager.getCharge(stack) / ElectricItem.manager.getMaxCharge(stack),
                         0.0
@@ -103,7 +101,6 @@ public abstract class ItemArmorEnergy extends ItemArmorBase implements ISpecialA
     public int getMaxDamage(ItemStack stack) {
         return 0;
     }
-
 
     public void damageArmor(LivingEntity entity, ItemStack stack, DamageSource source, float damage, int slot) {
         ElectricItem.manager.discharge(
@@ -135,7 +132,6 @@ public abstract class ItemArmorEnergy extends ItemArmorBase implements ISpecialA
     public boolean getIsRepairable(ItemStack par1ItemStack, ItemStack par2ItemStack) {
         return false;
     }
-
 
     public abstract double getDamageAbsorptionRatio();
 

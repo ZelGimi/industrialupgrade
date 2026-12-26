@@ -20,7 +20,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class ScreenCreativeSteamTank<T extends ContainerMenuCreativeSteamTank> extends ScreenMain<ContainerMenuCreativeSteamTank> {
-
     public final ContainerMenuCreativeSteamTank container;
 
     public ScreenCreativeSteamTank(ContainerMenuCreativeSteamTank container1) {
@@ -34,11 +33,13 @@ public class ScreenCreativeSteamTank<T extends ContainerMenuCreativeSteamTank> e
                 73 - 15,
                 container.base.getFluidTank()
         ) {
-
             protected List<String> getToolTip() {
                 List<String> ret = new ArrayList<>();
                 FluidStack fs = container.base.getFluidTank().getFluid();
-                if (Keyboard.isKeyDown(Keyboard.KEY_LSHIFT)) {
+                boolean canViewFluids = this.tank instanceof Fluids.InternalFluidTank availableTank
+                        && !availableTank.getFluidList().isEmpty();
+                boolean showFluids = canViewFluids && Keyboard.isKeyDown(Keyboard.KEY_LSHIFT);
+                if (showFluids) {
                     if (this.tank instanceof Fluids.InternalFluidTank) {
                         Fluids.InternalFluidTank tank1 = (Fluids.InternalFluidTank) this.tank;
                         ret.add(Localization.translate("iu.tank.fluids"));
@@ -47,7 +48,8 @@ public class ScreenCreativeSteamTank<T extends ContainerMenuCreativeSteamTank> e
                 } else if (!fs.isEmpty() && fs.getAmount() > 0) {
                     Fluid fluid = fs.getFluid();
                     if (fluid != null) {
-                        ret.add(fluid.getFluidType().getDescription().getString() + ": " + fs.getAmount() + " " + Localization.translate("iu.generic.text.mb"));
+                        ret.add(fluid.getFluidType().getDescription().getString() + ": " + fs.getAmount() + " "
+                                + Localization.translate("iu.generic.text.mb"));
                     } else {
                         ret.add(Localization.translate("iu.tooltip.fluid.invalid"));
                     }
@@ -55,12 +57,14 @@ public class ScreenCreativeSteamTank<T extends ContainerMenuCreativeSteamTank> e
                     ret.add(Localization.translate("iu.generic.text.empty"));
                 }
 
+                if (canViewFluids && !showFluids) {
+                    ret.add(Localization.translate("iu.tank.fluids.shift"));
+                }
                 return ret;
             }
 
             @Override
             public void drawBackground(GuiGraphics poseStack, final int mouseX, final int mouseY) {
-
                 FluidStack fs = container.base.getFluidTank().getFluid();
                 if (!fs.isEmpty() && fs.getAmount() > 0) {
                     int fluidX = this.x;
@@ -84,7 +88,7 @@ public class ScreenCreativeSteamTank<T extends ContainerMenuCreativeSteamTank> e
                     bindBlockTexture();
                     this.gui.drawSprite(poseStack, mouseX +
                                     fluidX,
-                            mouseY + (double) (fluidY + fluidHeight) - renderHeight,
+                            mouseY + (double)(fluidY + fluidHeight) - renderHeight,
                             fluidWidth,
                             renderHeight,
                             sprite,
@@ -95,17 +99,14 @@ public class ScreenCreativeSteamTank<T extends ContainerMenuCreativeSteamTank> e
                     );
                     RenderSystem.setShaderColor(1, 1, 1, 1);
                     this.gui.bindTexture();
-                    this.gui.drawTexturedModalRect(poseStack, this.gui.guiLeft + 99, this.gui.guiTop + 23, 177, 1, 12, 46);
+                    this.gui.drawTexturedModalRect(poseStack, this.gui.guiLeft + 99, this.gui.guiTop + 23,
+                            177, 1, 12, 46);
                 }
-
-
             }
         });
     }
 
-
     public ResourceLocation getTexture() {
         return ResourceLocation.tryBuild(Constants.TEXTURES, "textures/gui/guisteamtank.png");
     }
-
 }

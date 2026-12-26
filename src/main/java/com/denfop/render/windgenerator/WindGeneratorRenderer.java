@@ -7,5 +7,4 @@ import java.util.Map;
 
 public class WindGeneratorRenderer {
     public static final Map<Integer, EntityModel> rotorModels = new HashMap<>();
-
 }

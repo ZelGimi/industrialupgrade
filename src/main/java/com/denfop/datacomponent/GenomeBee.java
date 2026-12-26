@@ -10,7 +10,6 @@ import net.minecraft.network.codec.StreamCodec;
 import java.util.*;
 
 public record GenomeBee(Map<EnumGenetic, GeneticTraits> geneticTraitsMap) {
-
     public static final Codec<GenomeBee> CODEC = RecordCodecBuilder.create(instance ->
             instance.group(
                     Codec.list(Codec.INT)

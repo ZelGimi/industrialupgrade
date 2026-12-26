@@ -15,7 +15,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import java.util.*;
 
 public final class AsteroidOreRegistry {
-
     private static final Map<String, List<AsteroidOreDefinition>> DEFAULTS = new HashMap<>();
     private static final Map<String, List<AsteroidOreDefinition>> RELOADED = new HashMap<>();
 
@@ -47,7 +46,8 @@ public final class AsteroidOreRegistry {
 
             final int weight = Math.max(1, GsonHelper.getAsInt(json, "weight", 20));
             final int minVein = Math.max(1, GsonHelper.getAsInt(json, "min_vein_size", 3));
-            final int maxVein = Math.max(minVein, GsonHelper.getAsInt(json, "max_vein_size", Math.max(minVein, minVein + 4)));
+            final int maxVein = Math.max(minVein, GsonHelper.getAsInt(json, "max_vein_size", Math.max(minVein,
+                    minVein + 4)));
             final int rarity = Math.max(1, GsonHelper.getAsInt(json, "rarity", 4));
             final float minDepth = clamp01(GsonHelper.getAsFloat(json, "min_depth", 0.18F));
             final float maxDepth = clamp01(GsonHelper.getAsFloat(json, "max_depth", 0.92F));
@@ -64,7 +64,8 @@ public final class AsteroidOreRegistry {
                     Math.min(minDepth, maxDepth),
                     Math.max(minDepth, maxDepth),
                     shape,
-                    allowedTypes.isEmpty() ? EnumSet.of(AsteroidMaterialType.ROCKY, AsteroidMaterialType.MIXED, AsteroidMaterialType.ORE_RICH) : allowedTypes
+                    allowedTypes.isEmpty() ? EnumSet.of(AsteroidMaterialType.ROCKY, AsteroidMaterialType.MIXED,
+                    AsteroidMaterialType.ORE_RICH) : allowedTypes
             ));
         }
     }
@@ -79,8 +80,10 @@ public final class AsteroidOreRegistry {
         int index = 0;
         for (SpaceOreEntry entry : profile.ores()) {
             final EnumSet<AsteroidMaterialType> allowedTypes = entry.weight() >= 55
-                    ? EnumSet.of(AsteroidMaterialType.METALLIC, AsteroidMaterialType.MIXED, AsteroidMaterialType.ORE_RICH, AsteroidMaterialType.SPECIAL)
-                    : EnumSet.of(AsteroidMaterialType.ROCKY, AsteroidMaterialType.MIXED, AsteroidMaterialType.ORE_RICH, AsteroidMaterialType.POROUS);
+                    ? EnumSet.of(AsteroidMaterialType.METALLIC, AsteroidMaterialType.MIXED, AsteroidMaterialType.ORE_RICH,
+                    AsteroidMaterialType.SPECIAL)
+                    : EnumSet.of(AsteroidMaterialType.ROCKY, AsteroidMaterialType.MIXED, AsteroidMaterialType.ORE_RICH,
+                    AsteroidMaterialType.POROUS);
             defaults.add(new AsteroidOreDefinition(
                     ResourceLocation.tryBuild(bodyName, "default_" + (index++)),
                     entry.state(),
@@ -90,7 +93,8 @@ public final class AsteroidOreRegistry {
                     Math.max(1, 7 - Math.min(6, entry.weight() / 18)),
                     entry.weight() >= 55 ? 0.08F : 0.18F,
                     entry.weight() >= 55 ? 0.70F : 0.96F,
-                    entry.weight() >= 65 ? DepositShape.CORE : (entry.weight() <= 12 ? DepositShape.SCATTER : DepositShape.VEIN),
+                    entry.weight() >= 65 ? DepositShape.CORE : (entry.weight() <= 12 ? DepositShape.SCATTER
+                    : DepositShape.VEIN),
                     allowedTypes
             ));
         }

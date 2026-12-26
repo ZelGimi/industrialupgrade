@@ -11,7 +11,6 @@ public class PacketUpdateInformationAboutQuestsPlayer implements IPacket {
     private CustomPacketBuffer buffer;
 
     public PacketUpdateInformationAboutQuestsPlayer() {
-
     }
 
     public PacketUpdateInformationAboutQuestsPlayer(Map<String, List<String>> map, Player player) {
@@ -28,7 +27,7 @@ public class PacketUpdateInformationAboutQuestsPlayer implements IPacket {
             }
         }
         this.buffer = buffer;
-        IUCore.network.getServer().sendPacket(this, buffer, (ServerPlayer) player);
+        IUCore.network.getServer().sendPacket(this, buffer,(ServerPlayer) player);
     }
 
     @Override
@@ -60,12 +59,12 @@ public class PacketUpdateInformationAboutQuestsPlayer implements IPacket {
             }
             map.put(key, list);
         }
-        GuideBookCore.instance.setData(uuid, map);
+        if (entityPlayer.getUUID().equals(uuid) && !(entityPlayer instanceof net.minecraft.server.level.ServerPlayer))
+            GuideBookCore.instance.setData(uuid, map);
     }
 
     @Override
     public EnumTypePacket getPacketType() {
         return EnumTypePacket.SERVER;
     }
-
 }

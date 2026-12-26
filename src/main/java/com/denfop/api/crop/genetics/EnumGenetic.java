@@ -1,7 +1,6 @@
 package com.denfop.api.crop.genetics;
 
 public enum EnumGenetic {
-
     SOIL,
     CHANCE,
     BEE,

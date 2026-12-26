@@ -18,7 +18,6 @@ public class EnergyForgeSource extends EnergyForge implements EnergySource {
         super(blockEntity);
     }
 
-
     @Override
     public double getPerEnergy() {
         return this.perenergy;
@@ -50,7 +49,6 @@ public class EnergyForgeSource extends EnergyForge implements EnergySource {
         if (energy == null)
             return 0;
         return storages.get(direction).extractEnergy(Integer.MAX_VALUE, true) / 4D;
-
     }
 
     @Override
@@ -68,24 +66,21 @@ public class EnergyForgeSource extends EnergyForge implements EnergySource {
     public int getSourceTier(Direction direction) {
         IEnergyStorage energyStorage = storages.get(direction);
         return EnergyNetGlobal.instance.getTierFromPower(energyStorage.extractEnergy(Integer.MAX_VALUE, true) / 4D);
-
     }
 
     @Override
     public void extractEnergy(Direction direction, double var1) {
-        storages.get(direction).extractEnergy((int) (var1 * 4), false);
+        storages.get(direction).extractEnergy((int)(var1 * 4), false);
     }
 
     @Override
     public void extractEnergy(double var1) {
-
     }
 
     @Override
     public int getSourceTier() {
         return 1;
     }
-
 
     @Override
     public boolean emitsEnergyTo(EnergyAcceptor var1, Direction var2) {

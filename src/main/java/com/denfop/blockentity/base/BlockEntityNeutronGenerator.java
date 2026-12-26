@@ -1,6 +1,5 @@
 package com.denfop.blockentity.base;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.blockentity.MultiBlockEntity;
@@ -43,7 +42,6 @@ import java.util.Set;
 
 public class BlockEntityNeutronGenerator extends BlockEntityElectricMachine implements IUpgradableBlock,
         IUpdatableTileEvent {
-
     public final InventoryUpgrade upgradeSlot;
     public final InventoryOutput outputSlot;
     public final InventoryFluid containerslot;
@@ -56,7 +54,7 @@ public class BlockEntityNeutronGenerator extends BlockEntityElectricMachine impl
     public boolean work = true;
 
     public BlockEntityNeutronGenerator(BlockPos pos, BlockState state) {
-        super((int) (16250000.0D * 128), 14, 1, BlockBaseMachineEntity.neutron_generator, pos, state);
+        super((int)(16250000.0D * 128), 14, 1, BlockBaseMachineEntity.neutron_generator, pos, state);
 
         this.energycost = (float) 16250000.0D / 100;
         this.outputSlot = new InventoryOutput(this, 1);
@@ -78,11 +76,13 @@ public class BlockEntityNeutronGenerator extends BlockEntityElectricMachine impl
                                         energy.setEnabled(input == 0);
                                         work = input != 0;
                                         energy.setReceivingEnabled(work);
-                                    }
-                                }
+            }
+        }
         );
-        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("neutron_particle_generator_soil_pollution_amount", 0.005D)));
-        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("neutron_particle_generator_air_pollution_amount", 0.05D)));
+        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("neutron_particle_generator_soil_pollution_amount",
+                0.005D)));
+        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("neutron_particle_generator_air_pollution_amount",
+                0.05D)));
         this.upgradeSlot = new InventoryUpgrade(this, 4);
     }
 
@@ -99,7 +99,6 @@ public class BlockEntityNeutronGenerator extends BlockEntityElectricMachine impl
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     @Override
@@ -127,12 +126,9 @@ public class BlockEntityNeutronGenerator extends BlockEntityElectricMachine impl
             this.setUpgradestat();
             energy.setReceivingEnabled(work);
         }
-
     }
 
     public void onUnloaded() {
-
-
         super.onUnloaded();
     }
 
@@ -155,13 +151,11 @@ public class BlockEntityNeutronGenerator extends BlockEntityElectricMachine impl
             this.containerslot.processFromTank(this.fluidTank, this.outputSlot);
         }
         if (this.work && this.energy.getEnergy() >= this.energycost) {
-
             if (!this.getActive()) {
                 this.setActive(true);
             }
 
             needsInvUpdate = this.attemptGeneration();
-
 
             if (needsInvUpdate && this.upgradeSlot.tickNoMark()) {
                 setUpgradestat();
@@ -172,24 +166,24 @@ public class BlockEntityNeutronGenerator extends BlockEntityElectricMachine impl
             }
         }
         this.upgradeSlot.tickNoMark();
-
     }
 
     public boolean attemptGeneration() {
-        int k = (int) (this.energy.getEnergy() / this.energycost);
+        int k = (int)(this.energy.getEnergy() / this.energycost);
         int m;
 
         if (this.fluidTank.getFluidAmount() + 1 > this.fluidTank.getCapacity()) {
             return false;
         }
         m = this.fluidTank.getCapacity() - this.fluidTank.getFluidAmount();
-        this.fluidTank.fill(new FluidStack(FluidName.fluidneutron.getInstance().get(), Math.min(m, k)), IFluidHandler.FluidAction.EXECUTE);
+        this.fluidTank.fill(new FluidStack(FluidName.fluidneutron.getInstance().get(), Math.min(m, k)), IFluidHandler.FluidAction
+                .EXECUTE);
         this.energy.useEnergy(this.energycost * Math.min(m, k));
         return true;
     }
 
     public String getProgressAsString() {
-        int p = Math.min((int) (this.energy.getEnergy() * 100.0D / this.energycost), 100);
+        int p = Math.min((int)(this.energy.getEnergy() * 100.0D / this.energycost), 100);
         return "" + p + "%";
     }
 
@@ -198,10 +192,10 @@ public class BlockEntityNeutronGenerator extends BlockEntityElectricMachine impl
     }
 
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player entityPlayer, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player entityPlayer,
+            ContainerMenuBase<? extends CustomWorldContainer> menu) {
         return new ScreenNeutronGenerator((ContainerMenuNeutronGenerator) menu);
     }
-
 
     public void setUpgradestat() {
         this.energy.setSinkTier(applyModifier(this.upgradeSlot.extraTier));
@@ -215,7 +209,6 @@ public class BlockEntityNeutronGenerator extends BlockEntityElectricMachine impl
                 UpgradableProperty.ItemExtract
         );
     }
-
 
     @Override
     public void updateTileServer(final Player entityPlayer, final double i) {
@@ -231,5 +224,4 @@ public class BlockEntityNeutronGenerator extends BlockEntityElectricMachine impl
     public SoundEvent getSound() {
         return null;
     }
-
 }

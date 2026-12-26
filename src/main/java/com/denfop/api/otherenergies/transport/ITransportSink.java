@@ -4,9 +4,7 @@ import net.minecraft.core.Direction;
 
 import java.util.List;
 
-
 public interface ITransportSink<T, E> extends ITransportAcceptor<T, E> {
-
     List<Integer> getDemanded(Direction facing);
 
     boolean isSink();
@@ -16,5 +14,4 @@ public interface ITransportSink<T, E> extends ITransportAcceptor<T, E> {
     boolean isItemSink();
 
     boolean isFluidSink();
-
 }

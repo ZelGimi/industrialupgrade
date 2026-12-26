@@ -15,7 +15,6 @@ import net.minecraft.world.level.material.FlowingFluid;
 import net.minecraft.world.level.material.Fluid;
 
 public class BlockFluidIU extends LiquidBlock {
-
     public BlockFluidIU(java.util.function.Supplier<? extends FlowingFluid> p_54694, Properties p_54695_) {
         super(p_54694.get(), p_54695_);
     }
@@ -28,15 +27,15 @@ public class BlockFluidIU extends LiquidBlock {
             if (entity instanceof ItemEntity item) {
                 item.discard();
             }
-        if (!(entity instanceof LivingEntity)) return;
-
+        if (!(entity instanceof LivingEntity))
+            return;
 
         if (fluid == FluidName.fluidcoolant.getInstance().get() || fluid == FluidName.fluidnitrogen.getInstance().get()) {
             ((LivingEntity) entity).addEffect(new MobEffectInstance(IUPotion.frost, 200, 0));
         }
 
-
-        if (!fluid.getFluidType().canDrownIn((LivingEntity) entity) && entity instanceof Player player && isFullySubmerged(player, fluid)) {
+        if (!fluid.getFluidType().canDrownIn((LivingEntity) entity) && entity instanceof Player player && isFullySubmerged(player,
+                fluid)) {
             if (!HazmatLike.hasCompleteHazmat(player)) {
                 player.addEffect(new MobEffectInstance(IUPotion.poison, 200, 0));
             }
@@ -50,19 +49,16 @@ public class BlockFluidIU extends LiquidBlock {
     }
 
     private boolean isFullySubmerged(Player player, Fluid fluid) {
-
         double eyeY = player.getEyeY();
-
 
         BlockPos eyeBlockPos = BlockPos.containing(player.getX(), eyeY, player.getZ());
 
-
         BlockState state = player.level().getBlockState(eyeBlockPos);
 
-
-        if (!state.getFluidState().isSource()) return false;
-        if (!state.getFluidState().getType().equals(fluid)) return false;
-
+        if (!state.getFluidState().isSource())
+            return false;
+        if (!state.getFluidState().getType().equals(fluid))
+            return false;
 
         return state.getFluidState().getHeight(player.level(), eyeBlockPos) + eyeBlockPos.getY() >= eyeY;
     }

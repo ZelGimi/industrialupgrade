@@ -4,15 +4,20 @@ import com.denfop.utils.ModUtils;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.PatchedDataComponentMap;
 
-import java.util.Objects;
-
 public class StorageStack {
     private final PatchedDataComponentMap tag;
     private int count;
     private int slot;
 
     public StorageStack(DataComponentMap tag, int count, int slot) {
-        this.tag = (PatchedDataComponentMap) tag;
+        if (tag == null) {
+            this.tag = null;
+        } else if (tag instanceof PatchedDataComponentMap patched) {
+            this.tag = patched.copy();
+        } else {
+            this.tag = new PatchedDataComponentMap(DataComponentMap.EMPTY);
+            this.tag.setAll(tag);
+        }
         this.count = count;
         this.slot = slot;
     }
@@ -27,16 +32,13 @@ public class StorageStack {
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null) return false;
-        if (!(o.getClass() == this.getClass() || o instanceof PatchedDataComponentMap))
+        if (this == o)
+            return true;
+        if (o == null)
             return false;
-        if (o instanceof StorageStack) {
-            StorageStack that = (StorageStack) o;
-            return ModUtils.compareNbt(tag, that.tag, true);
-        }
-        PatchedDataComponentMap that = (PatchedDataComponentMap) o;
-        return ModUtils.compareNbt(tag, that, true);
+        if (!(o instanceof StorageStack that))
+            return false;
+        return ModUtils.compareNbt(tag, that.tag, true);
     }
 
     public PatchedDataComponentMap getTag() {
@@ -57,6 +59,6 @@ public class StorageStack {
 
     @Override
     public int hashCode() {
-        return Objects.hash(tag);
+        return com.denfop.api.storage.autocrafting.SameStack.componentHash(tag);
     }
 }

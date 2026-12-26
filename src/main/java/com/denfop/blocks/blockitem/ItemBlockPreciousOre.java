@@ -17,7 +17,6 @@ public class ItemBlockPreciousOre extends ItemBlockCore<BlockPreciousOre.Type> i
         return this;
     }
 
-
     @Override
     public String[] getTags() {
         return new String[]{"c:ores/" + getElement().getName().replace("_ore", ""), "c:ores"};

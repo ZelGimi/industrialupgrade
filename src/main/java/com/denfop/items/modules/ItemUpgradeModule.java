@@ -22,7 +22,6 @@ public class ItemUpgradeModule<T extends Enum<T> & ISubEnum> extends ItemMain<T>
 
     public static com.denfop.items.EnumInfoUpgradeModules getType(int meta) {
         return com.denfop.items.EnumInfoUpgradeModules.getFromID(meta);
-
     }
 
     @Override
@@ -31,12 +30,12 @@ public class ItemUpgradeModule<T extends Enum<T> & ISubEnum> extends ItemMain<T>
     }
 
     @Override
-    public void appendHoverText(ItemStack p_41421_, @Nullable TooltipContext p_41422_, List<Component> p_41423_, TooltipFlag p_41424_) {
+    public void appendHoverText(ItemStack p_41421_, @Nullable TooltipContext p_41422_, List<Component> p_41423_,
+            TooltipFlag p_41424_) {
         super.appendHoverText(p_41421_, p_41422_, p_41423_, p_41424_);
         final UpgradeItemInform upgrade = new UpgradeItemInform(getType(getElement().getId()), 1);
         p_41423_.add(Component.literal(upgrade.getName()));
         p_41423_.add(Component.literal(Localization.translate("iu.upgrade_item.info") + upgrade.upgrade.max));
-
     }
 
     public enum Types implements ISubEnum {

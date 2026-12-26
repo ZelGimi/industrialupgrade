@@ -13,7 +13,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 
 public class ScreenRotorAssembler<T extends ContainerMenuRotorAssembler> extends ScreenMain<ContainerMenuRotorAssembler> {
-
     public final ResourceLocation rotors_gui = ResourceLocation.tryBuild(Constants.TEXTURES, "textures/gui/guirotors.png");
     public final ResourceLocation rotors_gui1 = ResourceLocation.tryBuild(Constants.TEXTURES, "textures/gui/guirotors1.png");
 
@@ -31,7 +30,6 @@ public class ScreenRotorAssembler<T extends ContainerMenuRotorAssembler> extends
     @Override
     protected ResourceLocation getTexture() {
         return ResourceLocation.tryBuild(Constants.TEXTURES, "textures/gui/guimachine.png");
-
     }
 
     void setTexture(ResourceLocation resourceLocation) {
@@ -44,15 +42,15 @@ public class ScreenRotorAssembler<T extends ContainerMenuRotorAssembler> extends
     }
 
     @Override
-    protected void drawGuiContainerBackgroundLayer(GuiGraphics poseStack, final float partialTicks, final int mouseX, final int mouseY) {
+    protected void drawGuiContainerBackgroundLayer(GuiGraphics poseStack, final float partialTicks, final int mouseX,
+            final int mouseY) {
         super.drawGuiContainerBackgroundLayer(poseStack, partialTicks, mouseX, mouseY);
         this.bindTexture();
         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
-        // progress 18 pixels
-        int progress = (int) (16 * (this.container.base.progress / 100D));
+
+        int progress = (int)(16 * (this.container.base.progress / 100D));
         int j = guiLeft;
         int k = guiTop;
-
 
         if (this.container.base.recipe != null) {
             ItemStack stack = this.container.base.recipe.getRecipe().output.items.get(0);
@@ -76,7 +74,6 @@ public class ScreenRotorAssembler<T extends ContainerMenuRotorAssembler> extends
             );
 
             this.bindTexture();
-
         }
     }
 
@@ -84,5 +81,4 @@ public class ScreenRotorAssembler<T extends ContainerMenuRotorAssembler> extends
         this.bindTexture();
         this.drawTexturedModalRect(poseStack, this.guiLeft, this.guiTop, 0, 0, this.imageWidth, this.imageHeight);
     }
-
 }

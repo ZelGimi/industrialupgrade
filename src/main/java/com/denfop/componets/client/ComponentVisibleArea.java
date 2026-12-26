@@ -124,36 +124,30 @@ public class ComponentVisibleArea extends AbstractComponent {
             buffer.addVertex(matrix, x2, y1, z2).setColor(red, green, blue, alpha);
             buffer.addVertex(matrix, x1, y1, z2).setColor(red, green, blue, alpha);
 
-            // Верхняя грань
             buffer.addVertex(matrix, x1, y2, z1).setColor(red, green, blue, alpha);
             buffer.addVertex(matrix, x1, y2, z2).setColor(red, green, blue, alpha);
             buffer.addVertex(matrix, x2, y2, z2).setColor(red, green, blue, alpha);
             buffer.addVertex(matrix, x2, y2, z1).setColor(red, green, blue, alpha);
 
-            // Передняя грань
             buffer.addVertex(matrix, x1, y1, z2).setColor(red, green, blue, alpha);
             buffer.addVertex(matrix, x2, y1, z2).setColor(red, green, blue, alpha);
             buffer.addVertex(matrix, x2, y2, z2).setColor(red, green, blue, alpha);
             buffer.addVertex(matrix, x1, y2, z2).setColor(red, green, blue, alpha);
 
-            // Задняя грань
             buffer.addVertex(matrix, x1, y1, z1).setColor(red, green, blue, alpha);
             buffer.addVertex(matrix, x1, y2, z1).setColor(red, green, blue, alpha);
             buffer.addVertex(matrix, x2, y2, z1).setColor(red, green, blue, alpha);
             buffer.addVertex(matrix, x2, y1, z1).setColor(red, green, blue, alpha);
 
-            // Левая грань
             buffer.addVertex(matrix, x1, y1, z1).setColor(red, green, blue, alpha);
             buffer.addVertex(matrix, x1, y1, z2).setColor(red, green, blue, alpha);
             buffer.addVertex(matrix, x1, y2, z2).setColor(red, green, blue, alpha);
             buffer.addVertex(matrix, x1, y2, z1).setColor(red, green, blue, alpha);
 
-            // Правая грань
             buffer.addVertex(matrix, x2, y1, z1).setColor(red, green, blue, alpha);
             buffer.addVertex(matrix, x2, y2, z1).setColor(red, green, blue, alpha);
             buffer.addVertex(matrix, x2, y2, z2).setColor(red, green, blue, alpha);
             buffer.addVertex(matrix, x2, y1, z2).setColor(red, green, blue, alpha);
-
 
             poseStack.popPose();
             poseStack.pushPose();
@@ -166,43 +160,64 @@ public class ComponentVisibleArea extends AbstractComponent {
                     .bufferSource()
                     .getBuffer(net.minecraft.client.renderer.RenderType.lines());
 
-
             red = 0f;
             green = 124 / 255f;
             blue = 255f / 255f;
             alpha = 1f;
             Matrix4f matrix4f = poseStack.last().pose();
-            p_109623_.addVertex(matrix4f, f, f1, f2).setColor(red, green, blue, alpha).setNormal(matrix3f, 1.0F, 0.0F, 0.0F);
-            p_109623_.addVertex(matrix4f, f3, f1, f2).setColor(red, green, blue, alpha).setNormal(matrix3f, 1.0F, 0.0F, 0.0F);
-            p_109623_.addVertex(matrix4f, f, f1, f2).setColor(red, green, blue, alpha).setNormal(matrix3f, 0.0F, 1.0F, 0.0F);
-            p_109623_.addVertex(matrix4f, f, f4, f2).setColor(red, green, blue, alpha).setNormal(matrix3f, 0.0F, 1.0F, 0.0F);
-            p_109623_.addVertex(matrix4f, f, f1, f2).setColor(red, green, blue, alpha).setNormal(matrix3f, 0.0F, 0.0F, 1.0F);
-            p_109623_.addVertex(matrix4f, f, f1, f5).setColor(red, green, blue, alpha).setNormal(matrix3f, 0.0F, 0.0F, 1.0F);
-            p_109623_.addVertex(matrix4f, f3, f1, f2).setColor(red, green, blue, alpha).setNormal(matrix3f, 0.0F, 1.0F, 0.0F);
-            p_109623_.addVertex(matrix4f, f3, f4, f2).setColor(red, green, blue, alpha).setNormal(matrix3f, 0.0F, 1.0F, 0.0F);
-            p_109623_.addVertex(matrix4f, f3, f4, f2).setColor(red, green, blue, alpha).setNormal(matrix3f, -1.0F, 0.0F, 0.0F);
-            p_109623_.addVertex(matrix4f, f, f4, f2).setColor(red, green, blue, alpha).setNormal(matrix3f, -1.0F, 0.0F, 0.0F);
-            p_109623_.addVertex(matrix4f, f, f4, f2).setColor(red, green, blue, alpha).setNormal(matrix3f, 0.0F, 0.0F, 1.0F);
-            p_109623_.addVertex(matrix4f, f, f4, f5).setColor(red, green, blue, alpha).setNormal(matrix3f, 0.0F, 0.0F, 1.0F);
-            p_109623_.addVertex(matrix4f, f, f4, f5).setColor(red, green, blue, alpha).setNormal(matrix3f, 0.0F, -1.0F, 0.0F);
-            p_109623_.addVertex(matrix4f, f, f1, f5).setColor(red, green, blue, alpha).setNormal(matrix3f, 0.0F, -1.0F, 0.0F);
-            p_109623_.addVertex(matrix4f, f, f1, f5).setColor(red, green, blue, alpha).setNormal(matrix3f, 1.0F, 0.0F, 0.0F);
-            p_109623_.addVertex(matrix4f, f3, f1, f5).setColor(red, green, blue, alpha).setNormal(matrix3f, 1.0F, 0.0F, 0.0F);
-            p_109623_.addVertex(matrix4f, f3, f1, f5).setColor(red, green, blue, alpha).setNormal(matrix3f, 0.0F, 0.0F, -1.0F);
-            p_109623_.addVertex(matrix4f, f3, f1, f2).setColor(red, green, blue, alpha).setNormal(matrix3f, 0.0F, 0.0F, -1.0F);
-            p_109623_.addVertex(matrix4f, f, f4, f5).setColor(red, green, blue, alpha).setNormal(matrix3f, 1.0F, 0.0F, 0.0F);
-            p_109623_.addVertex(matrix4f, f3, f4, f5).setColor(red, green, blue, alpha).setNormal(matrix3f, 1.0F, 0.0F, 0.0F);
-            p_109623_.addVertex(matrix4f, f3, f1, f5).setColor(red, green, blue, alpha).setNormal(matrix3f, 0.0F, 1.0F, 0.0F);
-            p_109623_.addVertex(matrix4f, f3, f4, f5).setColor(red, green, blue, alpha).setNormal(matrix3f, 0.0F, 1.0F, 0.0F);
-            p_109623_.addVertex(matrix4f, f3, f4, f2).setColor(red, green, blue, alpha).setNormal(matrix3f, 0.0F, 0.0F, 1.0F);
-            p_109623_.addVertex(matrix4f, f3, f4, f5).setColor(red, green, blue, alpha).setNormal(matrix3f, 0.0F, 0.0F, 1.0F);
-
+            p_109623_.addVertex(matrix4f, f, f1, f2).setColor(red, green, blue, alpha).setNormal(matrix3f,
+                    1.0F, 0.0F, 0.0F);
+            p_109623_.addVertex(matrix4f, f3, f1, f2).setColor(red, green, blue, alpha).setNormal(matrix3f,
+                    1.0F, 0.0F, 0.0F);
+            p_109623_.addVertex(matrix4f, f, f1, f2).setColor(red, green, blue, alpha).setNormal(matrix3f,
+                    0.0F, 1.0F, 0.0F);
+            p_109623_.addVertex(matrix4f, f, f4, f2).setColor(red, green, blue, alpha).setNormal(matrix3f,
+                    0.0F, 1.0F, 0.0F);
+            p_109623_.addVertex(matrix4f, f, f1, f2).setColor(red, green, blue, alpha).setNormal(matrix3f,
+                    0.0F, 0.0F, 1.0F);
+            p_109623_.addVertex(matrix4f, f, f1, f5).setColor(red, green, blue, alpha).setNormal(matrix3f,
+                    0.0F, 0.0F, 1.0F);
+            p_109623_.addVertex(matrix4f, f3, f1, f2).setColor(red, green, blue, alpha).setNormal(matrix3f,
+                    0.0F, 1.0F, 0.0F);
+            p_109623_.addVertex(matrix4f, f3, f4, f2).setColor(red, green, blue, alpha).setNormal(matrix3f,
+                    0.0F, 1.0F, 0.0F);
+            p_109623_.addVertex(matrix4f, f3, f4, f2).setColor(red, green, blue, alpha).setNormal(matrix3f,
+                    -1.0F, 0.0F, 0.0F);
+            p_109623_.addVertex(matrix4f, f, f4, f2).setColor(red, green, blue, alpha).setNormal(matrix3f,
+                    -1.0F, 0.0F, 0.0F);
+            p_109623_.addVertex(matrix4f, f, f4, f2).setColor(red, green, blue, alpha).setNormal(matrix3f,
+                    0.0F, 0.0F, 1.0F);
+            p_109623_.addVertex(matrix4f, f, f4, f5).setColor(red, green, blue, alpha).setNormal(matrix3f,
+                    0.0F, 0.0F, 1.0F);
+            p_109623_.addVertex(matrix4f, f, f4, f5).setColor(red, green, blue, alpha).setNormal(matrix3f,
+                    0.0F, -1.0F, 0.0F);
+            p_109623_.addVertex(matrix4f, f, f1, f5).setColor(red, green, blue, alpha).setNormal(matrix3f,
+                    0.0F, -1.0F, 0.0F);
+            p_109623_.addVertex(matrix4f, f, f1, f5).setColor(red, green, blue, alpha).setNormal(matrix3f,
+                    1.0F, 0.0F, 0.0F);
+            p_109623_.addVertex(matrix4f, f3, f1, f5).setColor(red, green, blue, alpha).setNormal(matrix3f,
+                    1.0F, 0.0F, 0.0F);
+            p_109623_.addVertex(matrix4f, f3, f1, f5).setColor(red, green, blue, alpha).setNormal(matrix3f,
+                    0.0F, 0.0F, -1.0F);
+            p_109623_.addVertex(matrix4f, f3, f1, f2).setColor(red, green, blue, alpha).setNormal(matrix3f,
+                    0.0F, 0.0F, -1.0F);
+            p_109623_.addVertex(matrix4f, f, f4, f5).setColor(red, green, blue, alpha).setNormal(matrix3f,
+                    1.0F, 0.0F, 0.0F);
+            p_109623_.addVertex(matrix4f, f3, f4, f5).setColor(red, green, blue, alpha).setNormal(matrix3f,
+                    1.0F, 0.0F, 0.0F);
+            p_109623_.addVertex(matrix4f, f3, f1, f5).setColor(red, green, blue, alpha).setNormal(matrix3f,
+                    0.0F, 1.0F, 0.0F);
+            p_109623_.addVertex(matrix4f, f3, f4, f5).setColor(red, green, blue, alpha).setNormal(matrix3f,
+                    0.0F, 1.0F, 0.0F);
+            p_109623_.addVertex(matrix4f, f3, f4, f2).setColor(red, green, blue, alpha).setNormal(matrix3f,
+                    0.0F, 0.0F, 1.0F);
+            p_109623_.addVertex(matrix4f, f3, f4, f5).setColor(red, green, blue, alpha).setNormal(matrix3f,
+                    0.0F, 0.0F, 1.0F);
 
             poseStack.popPose();
             return null;
         };
         return function;
-
     }
 
     @Override

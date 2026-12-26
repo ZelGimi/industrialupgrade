@@ -6,7 +6,6 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 
 public interface IGraphiteReactor extends IAdvReactor, IMainMultiBlock {
-
     FluidTank getWaterTank();
 
     FluidTank getCoalDioxideTank();
@@ -27,11 +26,9 @@ public interface IGraphiteReactor extends IAdvReactor, IMainMultiBlock {
 
     FluidTank getOxideTank();
 
-
     double workCoolant(double heat);
 
     void updateDataReactor();
 
     Energy getEnergy();
-
 }

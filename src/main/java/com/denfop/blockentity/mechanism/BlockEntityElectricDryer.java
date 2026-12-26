@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.Recipes;
@@ -45,7 +44,6 @@ import java.util.List;
 import java.util.Set;
 
 public class BlockEntityElectricDryer extends BlockEntityElectricMachine implements IUpgradableBlock, IHasRecipe {
-
     public final FluidHandlerRecipe fluid_handler;
     public final Fluids.InternalFluidTank fluidTank1;
     public final InventoryFluidByList fluidSlot1;
@@ -62,11 +60,15 @@ public class BlockEntityElectricDryer extends BlockEntityElectricMachine impleme
     protected double guiProgress;
 
     public BlockEntityElectricDryer(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismDouble("electric_latex_dryer_energy_storage", 100.0D), 1, 1, BlockBaseMachine3Entity.electric_dryer, pos, state);
+        super(ModConfig.mechanismDouble("electric_latex_dryer_energy_storage", 100.0D), 1, 1, BlockBaseMachine3Entity.electric_dryer,
+                pos, state);
         this.progress = 0;
-        this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("electric_latex_dryer_soil_pollution_amount", 0.1D)));
-        this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("electric_latex_dryer_air_pollution_amount", 0.1D)));
-        this.defaultEnergyConsume = this.energyConsume = ModConfig.mechanismInt("electric_latex_dryer_energy_use", 1);
+        this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("electric_latex_dryer_soil_pollution_amount",
+                0.1D)));
+        this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("electric_latex_dryer_air_pollution_amount",
+                0.1D)));
+        this.defaultEnergyConsume = this.energyConsume = ModConfig.mechanismInt("electric_latex_dryer_energy_use",
+                1);
         this.defaultOperationLength = this.operationLength = 100;
         this.defaultTier = 1;
         this.defaultEnergyStorage = 100;
@@ -74,14 +76,12 @@ public class BlockEntityElectricDryer extends BlockEntityElectricMachine impleme
         Fluids fluids = this.addComponent(new Fluids(this));
         this.fluidTank1 = fluids.addTankInsert("fluidTank1", 12 * 1000);
 
-
         this.fluid_handler = new FluidHandlerRecipe("dryer", fluids);
         this.fluidTank1.setAcceptedFluids(Fluids.fluidPredicate(this.fluid_handler.getFluids(0)));
 
         this.fluidSlot1 = new InventoryFluidByList(this, 1, this.fluid_handler.getFluids(0));
         this.upgradeSlot = new InventoryUpgrade(this, 4);
         Recipes.recipes.getRecipeFluid().addInitRecipes(this);
-
     }
 
     public static int applyModifier(int base, int extra, double multiplier) {
@@ -91,7 +91,6 @@ public class BlockEntityElectricDryer extends BlockEntityElectricMachine impleme
 
     @Override
     public void init() {
-
     }
 
     @Override
@@ -102,7 +101,6 @@ public class BlockEntityElectricDryer extends BlockEntityElectricMachine impleme
     public void readFromNBT(CompoundTag nbttagcompound) {
         super.readFromNBT(nbttagcompound);
         this.progress = nbttagcompound.getShort("progress");
-
     }
 
     public void addInformation(ItemStack stack, List<String> tooltip) {
@@ -115,7 +113,6 @@ public class BlockEntityElectricDryer extends BlockEntityElectricMachine impleme
             tooltip.add(Localization.translate("iu.machines_work_length") + this.defaultOperationLength);
         }
         super.addInformation(stack, tooltip);
-
     }
 
     public CompoundTag writeToNBT(CompoundTag nbttagcompound) {
@@ -132,7 +129,6 @@ public class BlockEntityElectricDryer extends BlockEntityElectricMachine impleme
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     @Override
@@ -160,7 +156,6 @@ public class BlockEntityElectricDryer extends BlockEntityElectricMachine impleme
 
     public void onUnloaded() {
         super.onUnloaded();
-
     }
 
     public void updateEntityServer() {
@@ -187,18 +182,16 @@ public class BlockEntityElectricDryer extends BlockEntityElectricMachine impleme
             }
         }
 
-
         if (this.fluid_handler.output() != null && this.outputSlot.canAdd(this.fluid_handler
                 .output()
                 .getOutput().items) && this.fluid_handler.canOperate() && this.energy.canUseEnergy(energyConsume)) {
-
             if (!this.getActive()) {
                 setActive(true);
             }
             if (this.progress == 0) {
                 initiate(0);
             }
-            this.progress = (short) (this.progress + 1);
+            this.progress = (short)(this.progress + 1);
             this.energy.useEnergy(energyConsume);
             double k = this.progress;
 
@@ -210,7 +203,6 @@ public class BlockEntityElectricDryer extends BlockEntityElectricMachine impleme
                 initiate(2);
             }
         } else {
-
             if (this.progress != 0 && getActive()) {
                 initiate(0);
             }
@@ -224,7 +216,6 @@ public class BlockEntityElectricDryer extends BlockEntityElectricMachine impleme
         if (this.upgradeSlot.tickNoMark()) {
             setOverclockRates();
         }
-
     }
 
     public void setOverclockRates() {
@@ -257,7 +248,6 @@ public class BlockEntityElectricDryer extends BlockEntityElectricMachine impleme
         this.outputSlot.add(this.fluid_handler.output().getOutput().items);
     }
 
-
     public MultiBlockEntity getTeBlock() {
         return BlockBaseMachine3Entity.electric_dryer;
     }
@@ -272,7 +262,8 @@ public class BlockEntityElectricDryer extends BlockEntityElectricMachine impleme
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenDryer((ContainerMenuDryer) menu);
     }
 
@@ -282,6 +273,4 @@ public class BlockEntityElectricDryer extends BlockEntityElectricMachine impleme
                 UpgradableProperty.FluidInput, UpgradableProperty.ItemExtract
         );
     }
-
-
 }

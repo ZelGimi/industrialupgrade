@@ -33,7 +33,7 @@ public record BeerInfo(
                 buf.writeByte(value.timeVariety().ordinal());
                 buf.writeByte(value.beerVariety().ordinal());
                 buf.writeByte(value.amount());
-            },
+    },
             buf -> new BeerInfo(
                     EnumWaterVariety.values()[buf.readByte()],
                     EnumTimeVariety.values()[buf.readByte()],
@@ -51,7 +51,5 @@ public record BeerInfo(
             stack.set(DataComponentsInit.BEER, beerInfo);
             return beerInfo;
         }
-
     }
 }
-

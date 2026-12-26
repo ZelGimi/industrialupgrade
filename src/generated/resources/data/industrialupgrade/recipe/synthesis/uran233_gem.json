@@ -1,0 +1,30 @@
+{
+  "type": "industrialupgrade:synthesis",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:blockresource/uranium_block",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:reactors/toriy",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:radiationresources/uran233_gem",
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "percent": 22,
+    "rad_amount": 150
+  }
+}

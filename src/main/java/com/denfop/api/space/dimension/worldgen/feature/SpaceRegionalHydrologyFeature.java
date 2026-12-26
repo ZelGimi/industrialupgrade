@@ -20,7 +20,6 @@ import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.material.FluidState;
 
 public final class SpaceRegionalHydrologyFeature extends Feature<SpaceBodyFeatureConfig> {
-
     private static final int REGION_SIZE_CHUNKS = 18;
 
     private static final int TYPE_NONE = 0;
@@ -31,7 +30,6 @@ public final class SpaceRegionalHydrologyFeature extends Feature<SpaceBodyFeatur
     private static final double OCEAN_SHELF_RADIUS = 1.08D;
     private static final double OCEAN_BANK_RADIUS = 1.22D;
     private static final double OCEAN_SMOOTH_RADIUS = 1.42D;
-
 
     private static final int OCEAN_MAX_TERRAIN_DELTA = 18;
 
@@ -351,11 +349,13 @@ public final class SpaceRegionalHydrologyFeature extends Feature<SpaceBodyFeatur
         }
 
         if (hydrologyType == TYPE_OCEAN) {
-            return carveOceanRegion(level, profile, chunkX, chunkZ, regionX, regionZ, random, fluidBlock, bankBlock, floorBlock);
+            return carveOceanRegion(level, profile, chunkX, chunkZ, regionX, regionZ, random, fluidBlock, bankBlock,
+                    floorBlock);
         }
 
         if (hydrologyType == TYPE_RIVER) {
-            return carveRiverSystems(level, profile, chunkX, chunkZ, regionX, regionZ, random, fluidBlock, bankBlock, profile.topBlock());
+            return carveRiverSystems(level, profile, chunkX, chunkZ, regionX, regionZ, random, fluidBlock,
+                    bankBlock, profile.topBlock());
         }
 
         return false;
@@ -401,7 +401,6 @@ public final class SpaceRegionalHydrologyFeature extends Feature<SpaceBodyFeatur
         if (!stats.valid) {
             return false;
         }
-
 
         if ((stats.maxY - stats.minY) > OCEAN_MAX_TERRAIN_DELTA) {
             return false;
@@ -457,7 +456,6 @@ public final class SpaceRegionalHydrologyFeature extends Feature<SpaceBodyFeatur
                 final int terrainTopY = terrainHeight - 1;
                 final int fluidTopY = oceanSurfaceY;
 
-
                 if (radial <= OCEAN_WATER_RADIUS) {
                     final double deepAlpha = 1.0D - smoothstep(0.70D, OCEAN_WATER_RADIUS, radial);
                     final int depth = Math.max(
@@ -467,7 +465,7 @@ public final class SpaceRegionalHydrologyFeature extends Feature<SpaceBodyFeatur
                     final int floorY = fluidTopY - depth;
 
                     final int maxAllowedCut = Mth.floor(Mth.lerp(
-                            Math.min(1.0F, (float) radial),
+                            Math.min(1.0F,(float) radial),
                             OCEAN_MAX_CENTER_CUT,
                             OCEAN_MAX_EDGE_CUT
                     ));
@@ -475,7 +473,6 @@ public final class SpaceRegionalHydrologyFeature extends Feature<SpaceBodyFeatur
                     if (terrainHeight > fluidTopY + maxAllowedCut) {
                         continue;
                     }
-
 
                     final int carveDownTo = fluidTopY + 1;
                     if (terrainHeight > carveDownTo) {
@@ -520,12 +517,10 @@ public final class SpaceRegionalHydrologyFeature extends Feature<SpaceBodyFeatur
                     continue;
                 }
 
-
                 final double shoreT = smoothstep(OCEAN_WATER_RADIUS, OCEAN_SMOOTH_RADIUS, radial);
                 final int desiredSlopeTopY = fluidTopY + 1 + Mth.floor(shoreT * bankRise);
 
                 int targetTopY = desiredSlopeTopY;
-
 
                 if (terrainTopY > targetTopY + 2) {
                     continue;
@@ -587,7 +582,8 @@ public final class SpaceRegionalHydrologyFeature extends Feature<SpaceBodyFeatur
         final int regionMaxBlockZ = ((regionStartChunkZ + REGION_SIZE_CHUNKS) << 4) - 1;
 
         for (int riverIndex = 0; riverIndex < riverCount; riverIndex++) {
-            final RandomSource riverRandom = RandomSource.create(mixSeed(random.nextLong(), riverIndex, 17, 31));
+            final RandomSource riverRandom = RandomSource.create(mixSeed(random.nextLong(), riverIndex, 17,
+                    31));
 
             double startX;
             double startZ;
@@ -642,7 +638,8 @@ public final class SpaceRegionalHydrologyFeature extends Feature<SpaceBodyFeatur
                 final int halfWidth = baseHalfWidth + ((step % 17) == 0 ? 1 : 0);
                 final int depth = baseDepth + ((step % 23) == 0 ? 1 : 0);
 
-                if (carveRiverSegment(level, currentChunkX, currentChunkZ, prevX, prevZ, x, z, halfWidth, depth, fluidBlock, bankBlock, floorBlock)) {
+                if (carveRiverSegment(level, currentChunkX, currentChunkZ, prevX, prevZ, x, z, halfWidth, depth,
+                        fluidBlock, bankBlock, floorBlock)) {
                     changed = true;
                 }
 
@@ -680,7 +677,8 @@ public final class SpaceRegionalHydrologyFeature extends Feature<SpaceBodyFeatur
             final double px = Mth.lerp(t, startX, endX);
             final double pz = Mth.lerp(t, startZ, endZ);
 
-            if (carveRiverCrossSection(level, currentChunkX, currentChunkZ, px, pz, riverHalfWidth, depth, fluidBlock, bankBlock, floorBlock)) {
+            if (carveRiverCrossSection(level, currentChunkX, currentChunkZ, px, pz, riverHalfWidth, depth,
+                    fluidBlock, bankBlock, floorBlock)) {
                 changed = true;
             }
         }
@@ -731,7 +729,7 @@ public final class SpaceRegionalHydrologyFeature extends Feature<SpaceBodyFeatur
                 final int surfaceY = level.getHeight(Heightmap.Types.WORLD_SURFACE_WG, worldX, worldZ);
                 final int fluidTopY = surfaceY - 1;
 
-                final float edge = (float) (dist / Math.max(1.0D, riverHalfWidth));
+                final float edge = (float)(dist / Math.max(1.0D, riverHalfWidth));
                 final int localDepth = Math.max(1, depth - Mth.floor(edge * Math.max(1, depth - 1)));
                 final int floorY = fluidTopY - localDepth;
 

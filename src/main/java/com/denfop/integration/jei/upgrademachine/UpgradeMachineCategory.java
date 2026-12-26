@@ -35,7 +35,6 @@ import javax.annotation.Nonnull;
 import java.util.List;
 
 public class UpgradeMachineCategory extends ScreenMain implements IRecipeCategory<UpgradeMachineHandler> {
-
     private final IDrawableStatic bg;
     private final ContainerMenuUpgradeMachineFactory container1;
     private final ScreenWidget progress_bar;
@@ -46,8 +45,10 @@ public class UpgradeMachineCategory extends ScreenMain implements IRecipeCategor
     public UpgradeMachineCategory(
             IGuiHelper guiHelper, JeiInform jeiInform
     ) {
-        super(((BlockEntityUpgradeMachineFactory) BlockBaseMachine3Entity.upgrade_machine.getDummyTe()).getGuiContainer(Minecraft.getInstance().player));
-        bg = guiHelper.createDrawable(ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guimachine" +
+        super(((BlockEntityUpgradeMachineFactory) BlockBaseMachine3Entity.upgrade_machine.getDummyTe()).getGuiContainer(Minecraft
+                .getInstance().player));
+        bg = guiHelper.createDrawable(ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guimachine"
+                +
                         ".png"), 3, 3, 140,
                 77
         );
@@ -76,7 +77,6 @@ public class UpgradeMachineCategory extends ScreenMain implements IRecipeCategor
         return Localization.translate(JEICompat.getBlockStack(BlockBaseMachine3Entity.upgrade_machine).getDescriptionId());
     }
 
-
     @Nonnull
     @Override
     public IDrawable getBackground() {
@@ -84,7 +84,8 @@ public class UpgradeMachineCategory extends ScreenMain implements IRecipeCategor
     }
 
     @Override
-    public void draw(UpgradeMachineHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX, double mouseY) {
+    public void draw(UpgradeMachineHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX,
+            double mouseY) {
         progress++;
         if (this.energy < 100) {
             energy++;
@@ -97,7 +98,6 @@ public class UpgradeMachineCategory extends ScreenMain implements IRecipeCategor
         this.slots.drawBackground(stack, 0, 0);
 
         progress_bar.renderBar(stack, 0, 0, xScale);
-
     }
 
     @Override
@@ -106,20 +106,16 @@ public class UpgradeMachineCategory extends ScreenMain implements IRecipeCategor
         final List<ItemStack> inputs = recipe.getInputs();
         int i = 0;
         for (; i < inputs.size(); i++) {
-            JeiIngredientHelper.addInputSlot(builder, RecipeIngredientRole.INPUT, slots1.get(i).getJeiX(), slots1.get(i).getJeiY(), recipe, i, inputs.get(i));
-
-
+            JeiIngredientHelper.addInputSlot(builder, RecipeIngredientRole.INPUT, slots1.get(i).getJeiX(),
+                    slots1.get(i).getJeiY(), recipe, i, inputs.get(i));
         }
 
         final SlotInvSlot outputSlot = container1.findClassSlot(InventoryOutput.class);
 
         builder.addSlot(RecipeIngredientRole.OUTPUT, outputSlot.getJeiX(), outputSlot.getJeiY()).addItemStack(recipe.getOutput());
-
     }
 
     protected ResourceLocation getTexture() {
         return ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guimachine.png");
     }
-
-
 }

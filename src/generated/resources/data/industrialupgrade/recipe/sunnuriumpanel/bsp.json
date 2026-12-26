@@ -1,0 +1,26 @@
+{
+  "type": "industrialupgrade:sunnuriumpanel",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:itemsunnariumpanel/nsp",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:itemplates/silver_plate",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:itemsunnariumpanel/bsp",
+      "toFluidRecipe": false
+    }
+  ]
+}

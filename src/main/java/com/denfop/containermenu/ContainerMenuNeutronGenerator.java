@@ -1,11 +1,9 @@
 package com.denfop.containermenu;
 
-
 import com.denfop.blockentity.base.BlockEntityNeutronGenerator;
 import net.minecraft.world.entity.player.Player;
 
 public class ContainerMenuNeutronGenerator extends ContainerMenuFullInv<BlockEntityNeutronGenerator> {
-
     public ContainerMenuNeutronGenerator(Player entityPlayer, BlockEntityNeutronGenerator tileEntity1) {
         super(entityPlayer, tileEntity1, 166);
 
@@ -15,6 +13,4 @@ public class ContainerMenuNeutronGenerator extends ContainerMenuFullInv<BlockEnt
             addSlotToContainer(new SlotInvSlot(tileEntity1.upgradeSlot, i, 152, 8 + i * 18));
         }
     }
-
-
 }

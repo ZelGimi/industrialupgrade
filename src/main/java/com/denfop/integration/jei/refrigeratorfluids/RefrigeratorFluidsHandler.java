@@ -1,6 +1,5 @@
 package com.denfop.integration.jei.refrigeratorfluids;
 
-
 import com.denfop.api.Recipes;
 import com.denfop.api.recipe.BaseFluidMachineRecipe;
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -9,7 +8,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class RefrigeratorFluidsHandler {
-
     private static final List<RefrigeratorFluidsHandler> recipes = new ArrayList<>();
     private final FluidStack input;
     private final FluidStack output;
@@ -41,15 +39,12 @@ public class RefrigeratorFluidsHandler {
         return recipe;
     }
 
-
     public static void initRecipes() {
         for (BaseFluidMachineRecipe container : Recipes.recipes.getRecipeFluid().getRecipeList("refrigerator")) {
-
             addRecipe(
                     container.input.getInputs().get(0),
                     container.getOutput_fluid().get(0)
             );
-
         }
     }
 
@@ -60,6 +55,4 @@ public class RefrigeratorFluidsHandler {
     public FluidStack getOutput() {
         return output;
     }
-
-
 }

@@ -4,11 +4,7 @@ import com.denfop.blockentity.mechanism.quantum_storage.BlockEntityQuantumStorag
 import net.minecraft.world.entity.player.Player;
 
 public class ContainerMenuQuantumStorage extends ContainerMenuFullInv<BlockEntityQuantumStorage> {
-
     public ContainerMenuQuantumStorage(Player entityPlayer, BlockEntityQuantumStorage tileEntity1) {
         super(entityPlayer, tileEntity1, 166);
-
     }
-
-
 }

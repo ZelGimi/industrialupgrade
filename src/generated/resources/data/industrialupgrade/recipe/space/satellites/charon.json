@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:satellite_add",
+  "angle": 119,
+  "colonies": true,
+  "distance": 0.125,
+  "level": "six",
+  "name": "charon",
+  "oxygen": false,
+  "planet": "pluto",
+  "pressure": false,
+  "rotation": 1.8,
+  "size": 0.035,
+  "system": "solarsystem",
+  "temperature": -247,
+  "texture": "industrialupgrade:textures/planet/charon.png",
+  "time": 0.15,
+  "type_body": "neutral"
+}

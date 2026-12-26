@@ -18,7 +18,6 @@ public class ItemBlockNuclearBomb extends ItemBlockCore<BlockNuclearBomb.Type> {
 
     public String getDescriptionId() {
         if (this.nameItem == null) {
-
             this.nameItem = "block.industrialupgrade.nuclear_bomb";
         }
 

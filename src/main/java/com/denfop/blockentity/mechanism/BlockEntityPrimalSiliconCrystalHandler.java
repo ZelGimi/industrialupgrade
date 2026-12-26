@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.Recipes;
@@ -45,7 +44,6 @@ import java.util.Set;
 
 public class BlockEntityPrimalSiliconCrystalHandler extends BlockEntityElectricMachine implements
         IUpgradableBlock, IUpdateTick, IUpdatableTileEvent, IHasRecipe {
-
     public final ComponentTimer timer;
     public final InventoryRecipes inputSlotA;
     public final InventoryUpgrade upgradeSlot;
@@ -54,7 +52,8 @@ public class BlockEntityPrimalSiliconCrystalHandler extends BlockEntityElectricM
     private boolean checkState;
 
     public BlockEntityPrimalSiliconCrystalHandler(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismDouble("primitive_crystal_grower_energy_storage", 0.0D), 0, 1, BlockPrimalSiliconCrystalHandlerEntity.primal_silicon_crystal_handler, pos, state);
+        super(ModConfig.mechanismDouble("primitive_crystal_grower_energy_storage", 0.0D), 0, 1, BlockPrimalSiliconCrystalHandlerEntity
+                .primal_silicon_crystal_handler, pos, state);
         Recipes.recipes.addInitRecipes(this);
         inputSlotA = new InventoryRecipes(this, "silicon_recipe", this) {
             @Override
@@ -83,29 +82,23 @@ public class BlockEntityPrimalSiliconCrystalHandler extends BlockEntityElectricM
                 throw new RuntimeException(e);
             }
         }
-
     }
-
 
     @Override
     public void init() {
         final IInputHandler input = com.denfop.api.Recipes.inputFactory;
-
     }
-
 
     @Override
     public void onLoaded() {
         super.onLoaded();
         if (!this.getWorld().isClientSide) {
             inputSlotA.load();
-
         }
         this.output = inputSlotA.process();
         if (this.output == null)
             this.timer.resetTime();
     }
-
 
     @Override
     public boolean onActivated(
@@ -157,7 +150,6 @@ public class BlockEntityPrimalSiliconCrystalHandler extends BlockEntityElectricM
                         return true;
                     }
                 }
-
             }
         } else {
             if (!outputSlot.isEmpty()) {
@@ -167,9 +159,7 @@ public class BlockEntityPrimalSiliconCrystalHandler extends BlockEntityElectricM
                 outputSlot.set(0, ItemStack.EMPTY);
                 return true;
             }
-
         }
-
 
         return false;
     }
@@ -198,9 +188,7 @@ public class BlockEntityPrimalSiliconCrystalHandler extends BlockEntityElectricM
 
     @Override
     public void onUpdate() {
-
     }
-
 
     @Override
     public void updateEntityServer() {
@@ -266,14 +254,11 @@ public class BlockEntityPrimalSiliconCrystalHandler extends BlockEntityElectricM
             this.output = null;
             this.timer.resetTime();
         }
-
     }
-
 
     public void setUpgradestat() {
         this.energy.setSinkTier(this.tier + this.upgradeSlot.extraTier);
     }
-
 
     @Override
     public MachineRecipe getRecipeOutput() {
@@ -293,7 +278,6 @@ public class BlockEntityPrimalSiliconCrystalHandler extends BlockEntityElectricM
         return this.output;
     }
 
-
     public List<ItemStack> getWrenchDrops(Player player, int fortune) {
         List<ItemStack> ret = super.getWrenchDrops(player, fortune);
 
@@ -301,12 +285,11 @@ public class BlockEntityPrimalSiliconCrystalHandler extends BlockEntityElectricM
     }
 
     @Override
-    public <T> T getCapability(@NotNull BlockCapability<T, Direction> cap, @Nullable Direction side) {
+    public<T> T getCapability(@NotNull BlockCapability<T, Direction> cap, @Nullable Direction side) {
         if (cap == Capabilities.ItemHandler.BLOCK)
             return null;
         return super.getCapability(cap, side);
     }
-
 
     @Override
     public void readPacket(final CustomPacketBuffer customPacketBuffer) {
@@ -318,7 +301,6 @@ public class BlockEntityPrimalSiliconCrystalHandler extends BlockEntityElectricM
         }
     }
 
-
     @Override
     public Set<UpgradableProperty> getUpgradableProperties() {
         return EnumSet.of(
@@ -328,6 +310,4 @@ public class BlockEntityPrimalSiliconCrystalHandler extends BlockEntityElectricM
                 UpgradableProperty.ItemInput
         );
     }
-
-
 }

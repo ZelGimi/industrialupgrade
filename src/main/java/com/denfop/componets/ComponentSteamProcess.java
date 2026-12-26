@@ -20,7 +20,6 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandlerItem;
 import java.util.List;
 
 public class ComponentSteamProcess extends AbstractComponent {
-
     protected final double defaultEnergyConsume;
     protected final int defaultOperationLength;
     private final int pressure;
@@ -37,6 +36,7 @@ public class ComponentSteamProcess extends AbstractComponent {
     protected HeatComponent heatComponent;
     ComponentSteamEnergy advEnergy;
     PressureComponent pressureComponent;
+    private Object loadedRecipeList;
     private boolean audoFix;
     private Action action;
     private Timer timer1 = new Timer(0, 0, 0);
@@ -52,7 +52,6 @@ public class ComponentSteamProcess extends AbstractComponent {
         this.defaultOperationLength = this.operationLength = operationLength;
         this.pressure = pressure;
         this.operationsPerTick = 1;
-
     }
 
     public boolean checkHeatRecipe() {
@@ -78,7 +77,6 @@ public class ComponentSteamProcess extends AbstractComponent {
         this.pressureComponent = this.getParent().getComp(PressureComponent.class);
         this.audoFix = this.getParent() instanceof AudioFixer;
         this.heatComponent = this.getParent().getComp(HeatComponent.class);
-
     }
 
     @Override
@@ -87,7 +85,9 @@ public class ComponentSteamProcess extends AbstractComponent {
         if (stack.getItem().equals(IUItem.canister.getItem())) {
             IFluidHandlerItem handler = stack.getCapability(Capabilities.FluidHandler.ITEM, null);
             FluidStack fluid = handler.getFluidInTank(0);
-            if (fluid != FluidStack.EMPTY && fluid.getFluid() == FluidName.fluidsteam_oil.getInstance().get() && fluid.getAmount() >= 250 && (!timer1.canWork() || timer1.getBar() == 0) && (timer == null || !timer.canWork())) {
+            if (fluid != FluidStack.EMPTY && fluid.getFluid() == FluidName.fluidsteam_oil.getInstance().get()
+                    && fluid.getAmount() >= 250 && (!timer1.canWork() || timer1.getBar() == 0) && (timer == null
+                    || !timer.canWork())) {
                 this.timer = new Timer(0, 0, 40);
                 handler.drain(250, IFluidHandler.FluidAction.EXECUTE);
                 return true;
@@ -124,10 +124,15 @@ public class ComponentSteamProcess extends AbstractComponent {
         this.hasAudio = hasAudio;
     }
 
+    public String getRecipeName() {
+        if (this.invSlotRecipes == null || this.invSlotRecipes.getRecipe() == null)
+            return null;
+        return this.invSlotRecipes.getRecipe().getName();
+    }
+
     public void setInvSlotRecipes(final InventoryRecipes invSlotRecipes) {
         this.invSlotRecipes = invSlotRecipes;
         this.updateTick = invSlotRecipes.getTile();
-
     }
 
     public MachineRecipe getOutput() {
@@ -139,7 +144,6 @@ public class ComponentSteamProcess extends AbstractComponent {
     public boolean isServer() {
         return true;
     }
-
 
     public boolean checkFluidRecipe() {
         return (!hasTank || this.updateTick.getRecipeOutput().getRecipe().input.getFluid() == null || (this.invSlotRecipes
@@ -157,9 +161,7 @@ public class ComponentSteamProcess extends AbstractComponent {
                 .getFluid().getAmount()));
     }
 
-
     public void updateRecipe() {
-
     }
 
     public boolean checkRecipe() {
@@ -169,16 +171,25 @@ public class ComponentSteamProcess extends AbstractComponent {
     @Override
     public void updateEntityServer() {
         super.updateEntityServer();
+        final Object currentRecipes = this.invSlotRecipes.getRecipe_list();
+        if (this.loadedRecipeList != currentRecipes) {
+            if (this.loadedRecipeList != null && this.componentProgress != null) {
+                this.componentProgress.cancellationProgress();
+            }
+            this.loadedRecipeList = currentRecipes;
+            getOutput();
+        }
         double energyConsume = this.energyConsume;
-
 
         updateRecipe();
         energyConsume *= 1;
-        if (this.updateTick.getRecipeOutput() != null && this.advEnergy.canUseEnergy(energyConsume) && !this.invSlotRecipes.isEmpty() && this.outputSlot.canAdd(
+        if (this.updateTick.getRecipeOutput() != null && this.advEnergy.canUseEnergy(energyConsume) && !this.invSlotRecipes
+                .isEmpty() && this.outputSlot.canAdd(
                 this.updateTick
                         .getRecipeOutput()
                         .getRecipe()
-                        .getOutput().items) && checkHeatRecipe() && checkRecipe() && pressureComponent.getEnergy() == pressure && checkFluidRecipe() && this.invSlotRecipes.continue_process(
+                        .getOutput().items) && checkHeatRecipe() && checkRecipe() && pressureComponent.getEnergy() == pressure
+                && checkFluidRecipe() && this.invSlotRecipes.continue_process(
                 this.updateTick.getRecipeOutput())) {
             if (this.heatComponent != null) {
                 this.heatComponent.buffer.need = true;
@@ -202,7 +213,6 @@ public class ComponentSteamProcess extends AbstractComponent {
             }
             if (timer != null && timer.canWork()) {
                 this.componentProgress.addProgress();
-
             }
             this.consumeEnergy();
             this.advEnergy.useEnergy(energyConsume);
@@ -217,7 +227,6 @@ public class ComponentSteamProcess extends AbstractComponent {
                         ((AudioFixer) this.getParent()).initiate(2);
                     }
                 }
-
             }
         } else {
             if (this.heatComponent != null && this.updateTick.getRecipeOutput() == null) {
@@ -230,7 +239,6 @@ public class ComponentSteamProcess extends AbstractComponent {
                 this.advEnergy = this.getParent().getComp(ComponentSteamEnergy.class);
                 this.pressureComponent = this.getParent().getComp(PressureComponent.class);
                 this.audoFix = this.getParent() instanceof AudioFixer;
-
             }
             if (this.componentProgress.getProgress() != 0 && this.getParent().getActive() && this.hasAudio) {
                 if (this.audoFix) {
@@ -265,12 +273,10 @@ public class ComponentSteamProcess extends AbstractComponent {
     public void consumeEnergy() {
     }
 
-
     public void operateOnce(List<ItemStack> processResult) {
         this.invSlotRecipes.consume();
         this.outputSlot.add(processResult);
     }
-
 
     public void operateWithMax(MachineRecipe output) {
         if (output.getRecipe() == null) {
@@ -282,7 +288,6 @@ public class ComponentSteamProcess extends AbstractComponent {
             size = 1;
         } else {
             for (int i = 0; i < list.size(); i++) {
-
                 size = Math.min(
                         size,
                         this.invSlotRecipes.get(i).getCount() / list.get(i)
@@ -290,7 +295,8 @@ public class ComponentSteamProcess extends AbstractComponent {
             }
         }
         int maxSize = size;
-        int count = this.outputSlot.get(0).isEmpty() ? output.getRecipe().output.items.get(0).getMaxStackSize() :
+        int count = this.outputSlot.get(0).isEmpty() ? output.getRecipe().output.items.get(0).getMaxStackSize()
+                :
                 this.outputSlot.get(0).getMaxStackSize() - this.outputSlot.get(0).getCount();
         ItemStack outputStack = this.updateTick.getRecipeOutput().getRecipe().output.items.get(0);
         count = count / Math.max(outputStack.getCount(), 1);
@@ -310,16 +316,15 @@ public class ComponentSteamProcess extends AbstractComponent {
         }
     }
 
-
     public void operate(MachineRecipe output) {
         if (output.getRecipe() == null) {
             return;
         }
         for (int i = 0; i < this.operationsPerTick; i++) {
-
             List<ItemStack> processResult = output.getRecipe().output.items;
             operateOnce(processResult);
-            if ((!this.invSlotRecipes.continue_process(this.updateTick.getRecipeOutput()) || !this.outputSlot.canAdd(output.getRecipe().output.items))) {
+            if ((!this.invSlotRecipes.continue_process(this.updateTick.getRecipeOutput()) || !this.outputSlot.canAdd(output
+                    .getRecipe().output.items))) {
                 getOutput();
                 break;
             }
@@ -333,6 +338,4 @@ public class ComponentSteamProcess extends AbstractComponent {
     public void setAction(Action action) {
         this.action = action;
     }
-
-
 }

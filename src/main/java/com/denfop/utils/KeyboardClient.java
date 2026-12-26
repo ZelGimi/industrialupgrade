@@ -12,12 +12,11 @@ import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import java.util.EnumSet;
 import java.util.Set;
 
-
 public class KeyboardClient extends KeyboardIU {
-
     public static final KeyMapping changemode = new KeyMapping("Change mode key", InputConstants.KEY_G, "IndustrialUpgrade");
     public static final KeyMapping flymode = new KeyMapping("Fly Key", InputConstants.KEY_F, "IndustrialUpgrade");
-    public static final KeyMapping blacklistviewmode = new KeyMapping("BlackList View Key", InputConstants.KEY_X, "IndustrialUpgrade");
+    public static final KeyMapping blacklistviewmode = new KeyMapping("BlackList View Key", InputConstants.KEY_X,
+            "IndustrialUpgrade");
     public static final KeyMapping verticalmode = new KeyMapping("Vertical Key", InputConstants.KEY_K, "IndustrialUpgrade");
     public static final KeyMapping savemode = new KeyMapping("Save move Key", InputConstants.KEY_L, "IndustrialUpgrade");
     public static final KeyMapping blackmode = new KeyMapping("BlackList Key", InputConstants.KEY_J, "IndustrialUpgrade");
@@ -33,7 +32,6 @@ public class KeyboardClient extends KeyboardIU {
     private int lastKeyState = 0;
 
     public KeyboardClient() {
-
     }
 
     public void register(RegisterKeyMappingsEvent ClientRegistry) {
@@ -49,9 +47,7 @@ public class KeyboardClient extends KeyboardIU {
         ClientRegistry.register(leggingsmode);
         ClientRegistry.register(altmode);
         ClientRegistry.register(abilitymode);
-
     }
-
 
     public void sendKeyUpdate(Level level) {
         Set<Key> keys = EnumSet.noneOf(Key.class);
@@ -98,13 +94,16 @@ public class KeyboardClient extends KeyboardIU {
             }
         }
 
+        if (com.denfop.events.ClientTickHandler.handleRadiationSoundKeys(
+                keys.contains(Key.CHANGE), keys.contains(Key.ARMOR))) {
+            keys.remove(Key.CHANGE);
+            keys.remove(Key.ARMOR);
+        }
         int currentKeyState = Key.toInt(keys);
         if (currentKeyState != this.lastKeyState) {
             new PacketKeys(currentKeyState, level.registryAccess());
             super.processKeyUpdate(IUCore.proxy.getPlayerInstance(), currentKeyState);
             this.lastKeyState = currentKeyState;
         }
-
     }
-
 }

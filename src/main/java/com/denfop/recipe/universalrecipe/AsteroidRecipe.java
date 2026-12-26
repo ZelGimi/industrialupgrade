@@ -12,8 +12,6 @@ import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 
 public class AsteroidRecipe implements Recipe<CraftingInput> {
-
-
     public String name;
     public String systemName;
     public String texturePath;
@@ -31,8 +29,9 @@ public class AsteroidRecipe implements Recipe<CraftingInput> {
     public Double minLocation;
     public Integer amount;
 
-
-    public AsteroidRecipe(String name, String systemName, String texturePath, EnumLevels level, String starName, Integer temperature, Double distance, EnumType type, Boolean colonies, Integer angle, Double time, Double size, Double rotation, Double maxLocation, Double minLocation, Integer amount) {
+    public AsteroidRecipe(String name, String systemName, String texturePath, EnumLevels level, String starName,
+            Integer temperature, Double distance, EnumType type, Boolean colonies, Integer angle, Double time,
+            Double size, Double rotation, Double maxLocation, Double minLocation, Integer amount) {
         this.name = name;
         this.systemName = systemName;
         this.texturePath = texturePath;
@@ -61,7 +60,6 @@ public class AsteroidRecipe implements Recipe<CraftingInput> {
         return ItemStack.EMPTY;
     }
 
-
     @Override
     public boolean canCraftInDimensions(int width, int height) {
         return true;
@@ -72,7 +70,6 @@ public class AsteroidRecipe implements Recipe<CraftingInput> {
         return ItemStack.EMPTY;
     }
 
-
     @Override
     public RecipeSerializer<?> getSerializer() {
         return Register.RECIPE_SERIALIZER_ASTEROID_RECIPE.get();
@@ -82,6 +79,4 @@ public class AsteroidRecipe implements Recipe<CraftingInput> {
     public RecipeType<?> getType() {
         return Register.ASTEROID_RECIPE.get();
     }
-
-
 }

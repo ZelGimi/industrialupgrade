@@ -56,14 +56,15 @@ public class BlockEntityBaseProcessor extends BlockEntityInventory implements Pr
         super(block, pos, state);
         this.count = count;
         this.energy = this.addComponent(ComponentStorageEnergy.asBasicSink(EnergyType.STORAGE, this, 0));
-
     }
+
     @Override
-    public <T> T getCapability(@NotNull BlockCapability<T, Direction> cap, @Nullable Direction side) {
+    public<T> T getCapability(@NotNull BlockCapability<T, Direction> cap, @Nullable Direction side) {
         if (cap == Capabilities.ItemHandler.BLOCK)
             return null;
         return super.getCapability(cap, side);
     }
+
     public Map<Integer, AutoCraftSystem> getAutoCraftSystems() {
         return autoCraftSystems;
     }
@@ -79,7 +80,8 @@ public class BlockEntityBaseProcessor extends BlockEntityInventory implements Pr
         try {
             this.craftOutputs.clear();
             if (hasOutput) {
-                AutoCraftSystem autoCraftSystem = AutoCraftSystem.readFromTag((CompoundTag) DecoderHandler.decode(customPacketBuffer), this.registryAccess());
+                AutoCraftSystem autoCraftSystem = AutoCraftSystem.readFromTag((CompoundTag) DecoderHandler.decode(customPacketBuffer),
+                        this.registryAccess());
                 this.autoCraftSystem = autoCraftSystem;
             } else {
                 autoCraftSystem = null;
@@ -91,11 +93,9 @@ public class BlockEntityBaseProcessor extends BlockEntityInventory implements Pr
                     craftOutputs.add(AutoCraftOutput.readFromNBT(compoundTag, this.registryAccess()));
                 }
             }
-
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     @Override
@@ -149,24 +149,20 @@ public class BlockEntityBaseProcessor extends BlockEntityInventory implements Pr
         nbt.put("AutoCrafts", autoCraftList);
         saveItemsForCraft(nbt);
         return nbt;
-
     }
 
     public CompoundTag saveItemsForCraft(CompoundTag root) {
         CompoundTag outerTag = new CompoundTag();
 
         for (Map.Entry<Integer, Map<String, Map<SameStack, Integer>>> outerEntry : itemsForCraft.entrySet()) {
-
             String outerKey = String.valueOf(outerEntry.getKey());
             CompoundTag middleTag = new CompoundTag();
 
             for (Map.Entry<String, Map<SameStack, Integer>> middleEntry : outerEntry.getValue().entrySet()) {
-
                 String middleKey = middleEntry.getKey();
                 ListTag listTag = new ListTag();
 
                 for (Map.Entry<SameStack, Integer> innerEntry : middleEntry.getValue().entrySet()) {
-
                     CompoundTag elementTag = new CompoundTag();
                     elementTag.put("sameStack", innerEntry.getKey().writeToNBT(this.registryAccess()));
                     elementTag.putInt("count", innerEntry.getValue());
@@ -199,24 +195,22 @@ public class BlockEntityBaseProcessor extends BlockEntityInventory implements Pr
     public void loadItemsForCraft(CompoundTag root) {
         itemsForCraft.clear();
 
-        if (!root.contains("itemsForCraft")) return;
+        if (!root.contains("itemsForCraft"))
+            return;
 
         CompoundTag outerTag = root.getCompound("itemsForCraft");
 
         for (String outerKey : outerTag.getAllKeys()) {
-
             int intKey = Integer.parseInt(outerKey);
             CompoundTag middleTag = outerTag.getCompound(outerKey);
 
             Map<String, Map<SameStack, Integer>> middleMap = new HashMap<>();
 
             for (String middleKey : middleTag.getAllKeys()) {
-
                 ListTag listTag = middleTag.getList(middleKey, Tag.TAG_COMPOUND);
                 Map<SameStack, Integer> innerMap = new HashMap<>();
 
                 for (int i = 0; i < listTag.size(); i++) {
-
                     CompoundTag elementTag = listTag.getCompound(i);
 
                     SameStack sameStack =
@@ -224,24 +218,26 @@ public class BlockEntityBaseProcessor extends BlockEntityInventory implements Pr
 
                     int count = elementTag.getInt("count");
 
-                    innerMap.put(sameStack, count);
+                    if (count > 0 && !sameStack.isEmpty())
+                        innerMap.merge(sameStack, count, Integer::sum);
                 }
 
                 middleMap.put(middleKey, innerMap);
             }
 
-            itemsForCraft.put(intKey, middleMap);
+            if (autoCraftSystems.containsKey(intKey))
+                itemsForCraft.put(intKey, middleMap);
         }
     }
 
     @Override
     public ContainerBaseProcessor getGuiContainer(Player var1) {
-
         return new ContainerBaseProcessor(this, var1);
     }
 
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player entityPlayer, ContainerMenuBase<? extends CustomWorldContainer> isAdmin) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player entityPlayer,
+            ContainerMenuBase<? extends CustomWorldContainer> isAdmin) {
         return new ScreenBaseProcessor((ContainerBaseProcessor) isAdmin);
     }
 
@@ -251,12 +247,11 @@ public class BlockEntityBaseProcessor extends BlockEntityInventory implements Pr
         addStorageSystemConsumptionInformation(tooltip);
     }
 
-
     private void addStorageSystemConsumptionInformation(final List<String> tooltip) {
         tooltip.add("§8" + Localization.translate("iu.storage_system.tooltip.title"));
         tooltip.add("§7" + Localization.translate("iu.storage_system.tooltip.consumption") + ": §b" +
                 formatStorageSystemPower(this.getRequiredPower()) + " §7" +
-                Localization.translate("iu.storage_system.tooltip.energy_per_tick"));
+                Localization.translate("iu.storage_system.tooltip.unit"));
         tooltip.add("§8" + Localization.translate("iu.storage_system.tooltip.description"));
     }
 
@@ -303,12 +298,16 @@ public class BlockEntityBaseProcessor extends BlockEntityInventory implements Pr
 
     @Override
     public void cancelAutoCraft(int idAutoCraft) {
-        if (hasSystem) {
-            AutoCraftSystem system = autoCraftSystems.remove(idAutoCraft);
-            Controller controller = (Controller) this.level.getBlockEntity(network);
-            itemsForCraft.remove(system.getIndex());
-            controller.getStorageNetwork().removeAutoCraft(system);
-        }
+        if (!hasSystem || level == null || network == null)
+            return;
+        AutoCraftSystem system = autoCraftSystems.get(idAutoCraft);
+        if (system == null)
+            return;
+        if (!(level.getBlockEntity(network) instanceof Controller controller)
+                || controller.getStorageNetwork() == null)
+            return;
+        controller.getStorageNetwork().removeAutoCraft(system);
+        removeCraft(idAutoCraft);
     }
 
     public List<AutoCraftOutput> getCraftOutputs() {
@@ -330,7 +329,6 @@ public class BlockEntityBaseProcessor extends BlockEntityInventory implements Pr
                 indexes.remove((Object) autoCraftSystem1.getIndex());
             }
             autoCraftSystem.setIndex(indexes.get(0));
-
         }
         autoCraftSystems.put(autoCraftSystem.getIndex(), autoCraftSystem);
         itemsForCraft.put(autoCraftSystem.getIndex(), new HashMap<>());
@@ -361,13 +359,16 @@ public class BlockEntityBaseProcessor extends BlockEntityInventory implements Pr
     @Override
     public void removeCraft(Integer b) {
         autoCraftSystems.remove(b);
+        itemsForCraft.remove(b);
         craftOutputs.removeIf(autoCraftOutput -> autoCraftOutput.getIndex() == b);
+        setChanged();
     }
 
     @Override
     public void removeNetworkCraft(Integer b) {
         craftOutputs.removeIf(autoCraftOutput -> autoCraftOutput.getIndex() == b);
         this.itemsForCraft.remove(b);
+        setChanged();
     }
 
     @Override

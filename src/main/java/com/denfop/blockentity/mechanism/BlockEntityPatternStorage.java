@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism;
 
-
 import com.denfop.IUItem;
 import com.denfop.api.Recipes;
 import com.denfop.api.blockentity.MultiBlockEntity;
@@ -39,10 +38,8 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
-
 public class BlockEntityPatternStorage extends BlockEntityInventory implements IUpdatableTileEvent,
         IPatternStorage {
-
     public final Inventory diskSlot;
     private final List<RecipeInfo> patterns = new ArrayList<>();
     public int index = 0;
@@ -96,7 +93,6 @@ public class BlockEntityPatternStorage extends BlockEntityInventory implements I
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     @Override
@@ -120,7 +116,6 @@ public class BlockEntityPatternStorage extends BlockEntityInventory implements I
             CompoundTag nbt = ModUtils.nbt(stack);
             this.readContents(placer.registryAccess(), nbt);
         }
-
     }
 
     public ItemStack adjustDrop(ItemStack drop, boolean wrench) {
@@ -170,8 +165,8 @@ public class BlockEntityPatternStorage extends BlockEntityInventory implements I
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
-
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenPatternStorage((ContainerMenuPatternStorage) menu);
     }
 
@@ -215,7 +210,8 @@ public class BlockEntityPatternStorage extends BlockEntityInventory implements I
                 if (!this.diskSlot.isEmpty()) {
                     crystalMemory = this.diskSlot.get(0);
                     if (crystalMemory.getItem() instanceof ItemCrystalMemory) {
-                        ItemStack record = ((ItemCrystalMemory) crystalMemory.getItem()).readItemStack(level.registryAccess(), crystalMemory);
+                        ItemStack record = ((ItemCrystalMemory) crystalMemory.getItem()).readItemStack(level.registryAccess(),
+                                crystalMemory);
                         if (!record.isEmpty()) {
                             this.addPattern(new RecipeInfo(record, Recipes.recipes
                                     .getRecipeOutput("replicator", false, record)
@@ -225,7 +221,6 @@ public class BlockEntityPatternStorage extends BlockEntityInventory implements I
                     }
                 }
         }
-
     }
 
     public void refreshInfo() {
@@ -241,9 +236,7 @@ public class BlockEntityPatternStorage extends BlockEntityInventory implements I
             this.patternUu = this.pattern.getCol();
             this.patternEu = this.patternUu * 1000000000;
         }
-
     }
-
 
     public boolean addPattern(RecipeInfo stack) {
         if (ModUtils.isEmpty(stack.getStack())) {
@@ -269,5 +262,4 @@ public class BlockEntityPatternStorage extends BlockEntityInventory implements I
     public List<RecipeInfo> getPatterns() {
         return this.patterns;
     }
-
 }

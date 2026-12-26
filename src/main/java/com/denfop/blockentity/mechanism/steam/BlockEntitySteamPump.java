@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism.steam;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.blockentity.MultiBlockEntity;
@@ -44,7 +43,6 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import java.util.List;
 
 public class BlockEntitySteamPump extends BlockEntityElectricLiquidTankInventory {
-
     public final int defaultTier;
     public final double defaultEnergyStorage;
     public final double defaultEnergyConsume;
@@ -58,17 +56,18 @@ public class BlockEntitySteamPump extends BlockEntityElectricLiquidTankInventory
     public ComponentProgress componentProgress;
 
     public BlockEntitySteamPump(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismDouble("steam_pump_energy_storage", 0.0D), 1, ModConfig.mechanismInt("steam_pump_tank_capacity", 10), BlockBaseMachine3Entity.steam_pump, pos, state);
+        super(ModConfig.mechanismDouble("steam_pump_energy_storage", 0.0D), 1, ModConfig.mechanismInt("steam_pump_tank_capacity",
+                10), BlockBaseMachine3Entity.steam_pump, pos, state);
         this.defaultEnergyConsume = this.energyConsume = ModConfig.mechanismInt("steam_pump_energy_use", 2);
         this.defaultOperationLength = this.operationLength = 25;
         this.defaultTier = 1;
         this.defaultEnergyStorage = this.operationLength;
-        componentProgress = this.addComponent(new ComponentProgress(this, 1, (short) operationLength));
+        componentProgress = this.addComponent(new ComponentProgress(this, 1,(short) operationLength));
 
         this.fluidTank.setTypeItemSlot(Inventory.TypeItemSlot.OUTPUT);
         this.fluidTank1 = fluids.addTank("fluidTank2", 4000, Fluids.fluidPredicate(
                 FluidName.fluidsteam.getInstance().get()
-        ), Inventory.TypeItemSlot.NONE);
+        ), Inventory.TypeItemSlot.INPUT);
         this.pressure = this.addComponent(PressureComponent.asBasicSink(this, 1));
         this.steam = this.addComponent(ComponentSteamEnergy.asBasicSink(this, 4000));
         this.steam.setFluidTank(fluidTank1);
@@ -84,12 +83,9 @@ public class BlockEntitySteamPump extends BlockEntityElectricLiquidTankInventory
         return IUItem.basemachine2.getBlock(getTeBlock());
     }
 
-
     @Override
     public void readContainerPacket(final CustomPacketBuffer customPacketBuffer) {
         super.readContainerPacket(customPacketBuffer);
-
-
     }
 
     @Override
@@ -109,14 +105,11 @@ public class BlockEntitySteamPump extends BlockEntityElectricLiquidTankInventory
             tooltip.add(Localization.translate("iu.machines_work_length") + this.defaultOperationLength);
         }
         super.addInformation(stack, tooltip);
-
     }
-
 
     public void updateEntityServer() {
         super.updateEntityServer();
         if (this.steam.canUseEnergy((this.energyConsume))) {
-
             if (componentProgress.getProgress() < componentProgress.getMaxValue()) {
                 componentProgress.addProgress(0);
                 this.steam.useEnergy(energyConsume);
@@ -126,10 +119,7 @@ public class BlockEntitySteamPump extends BlockEntityElectricLiquidTankInventory
                 }
             }
         }
-
-
     }
-
 
     public boolean canoperate() {
         return this.operate(true);
@@ -144,7 +134,6 @@ public class BlockEntitySteamPump extends BlockEntityElectricLiquidTankInventory
         for (int i = this.pos.getX() - 1; i <= this.pos.getX() + 1; i++) {
             for (int j = this.pos.getZ() - 1; j <= this.pos.getZ() + 1; j++) {
                 for (int k = this.pos.getY() - 3; k <= this.pos.getY() - 1; k++) {
-
                     if (this.fluidTank.getFluidAmount() >= this.fluidTank.getCapacity()) {
                         return false;
                     }
@@ -156,10 +145,8 @@ public class BlockEntitySteamPump extends BlockEntityElectricLiquidTankInventory
                         canOperate = true;
                     }
                 }
-
             }
         }
-
 
         return canOperate;
     }
@@ -190,13 +177,9 @@ public class BlockEntitySteamPump extends BlockEntityElectricLiquidTankInventory
         return ret;
     }
 
-
     public void onLoaded() {
         super.onLoaded();
-
-
     }
-
 
     public double getEnergy() {
         return this.energy.getEnergy();
@@ -227,7 +210,6 @@ public class BlockEntitySteamPump extends BlockEntityElectricLiquidTankInventory
     @Override
     public boolean onActivated(Player player, InteractionHand hand, Direction side, Vec3 vec3) {
         if (!this.getWorld().isClientSide && FluidHandlerFix.hasFluidHandler(player.getItemInHand(hand))) {
-
             return ModUtils.interactWithFluidHandler(player, hand,
                     fluids.getCapability(Capabilities.FluidHandler.BLOCK, side)
             );
@@ -238,14 +220,13 @@ public class BlockEntitySteamPump extends BlockEntityElectricLiquidTankInventory
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenSteamPump((ContainerMenuSteamPump) menu);
     }
-
 
     @Override
     public SoundEvent getSound() {
         return EnumSound.PumpOp.getSoundEvent();
     }
-
 }

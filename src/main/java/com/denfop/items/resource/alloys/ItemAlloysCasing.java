@@ -89,5 +89,4 @@ public class ItemAlloysCasing<T extends Enum<T> & ISubEnum> extends ItemMain<T> 
             return this.ID;
         }
     }
-
 }

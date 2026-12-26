@@ -1,0 +1,29 @@
+{
+  "type": "industrialupgrade:alloysmelter",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "minecraft:coal",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 4,
+      "id": "minecraft:quartz",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:crafting_elements/crafting_319_element",
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "temperature": 2000
+  }
+}

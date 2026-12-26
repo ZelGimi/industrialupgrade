@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism.exp;
 
-
 import com.denfop.IUItem;
 import com.denfop.api.blockentity.MultiBlockEntity;
 import com.denfop.api.container.CustomWorldContainer;
@@ -43,7 +42,6 @@ import java.util.List;
 
 public class BlockEntityStorageExp extends BlockEntityInventory implements
         IUpdatableTileEvent, AudioFixer {
-
     public final InventoryExpStorage inputSlot;
     public final ComponentBaseEnergy energy;
     public int expirencelevel;
@@ -66,7 +64,6 @@ public class BlockEntityStorageExp extends BlockEntityInventory implements
     public void readFromNBT(final CompoundTag nbttagcompound) {
         super.readFromNBT(nbttagcompound);
         this.sound = nbttagcompound.getBoolean("sound");
-
     }
 
     @Override
@@ -78,7 +75,6 @@ public class BlockEntityStorageExp extends BlockEntityInventory implements
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     @Override
@@ -121,7 +117,8 @@ public class BlockEntityStorageExp extends BlockEntityInventory implements
         final CompoundTag nbt = ModUtils.nbt(stack);
         final double energy1 = nbt.getDouble("energy");
         if (energy1 != 0) {
-            tooltip.add(Localization.translate("iu.item.tooltip.Store") + " " + ModUtils.getString(energy1) + "/" + ModUtils.getString(
+            tooltip.add(Localization.translate("iu.item.tooltip.Store") + " " + ModUtils.getString(energy1)
+                    + "/" + ModUtils.getString(
                     energy.getCapacity())
                     + " EXP");
         }
@@ -176,9 +173,9 @@ public class BlockEntityStorageExp extends BlockEntityInventory implements
         return this.sound;
     }
 
-
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player entityPlayer, ContainerMenuBase<? extends CustomWorldContainer> isAdmin) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player entityPlayer,
+            ContainerMenuBase<? extends CustomWorldContainer> isAdmin) {
         return new ScreenStorageExp((ContainerMenuStorageExp) isAdmin);
     }
 
@@ -186,12 +183,12 @@ public class BlockEntityStorageExp extends BlockEntityInventory implements
         return new ContainerMenuStorageExp(entityPlayer, this);
     }
 
-
     @Override
     public void updateEntityServer() {
         super.updateEntityServer();
         if (energy1 != this.energy.getEnergy()) {
-            this.expirencelevel = ExperienceUtils.getLevelForExperience((int) Math.min(this.energy.getEnergy(), 2000000000));
+            this.expirencelevel = ExperienceUtils.getLevelForExperience((int) Math.min(this.energy.getEnergy(),
+                    2000000000));
             this.expirencelevel1 =
                     ExperienceUtils.getLevelForExperience((int) Math.min(
                             Math.min(this.energy.getEnergy() - 2000000000, 0),
@@ -199,13 +196,10 @@ public class BlockEntityStorageExp extends BlockEntityInventory implements
                     ));
             this.energy1 = this.energy.getEnergy();
         }
-
     }
 
     public void onUnloaded() {
         super.onUnloaded();
-
-
     }
 
     public void initiate(int soundEvent) {
@@ -224,7 +218,8 @@ public class BlockEntityStorageExp extends BlockEntityInventory implements
             this.getWorld().playSound(null, this.pos, getSound(), SoundSource.BLOCKS, 1F, 1);
         } else if (soundEvent == 1) {
             new PacketStopSound(getWorld(), this.pos);
-            this.getWorld().playSound(null, this.pos, EnumSound.zab.getSoundEvent(), SoundSource.BLOCKS, 1F, 1);
+            this.getWorld().playSound(null, this.pos, EnumSound.zab.getSoundEvent(), SoundSource.BLOCKS, 1F,
+                    1);
         } else {
             new PacketStopSound(getWorld(), this.pos);
         }
@@ -233,7 +228,8 @@ public class BlockEntityStorageExp extends BlockEntityInventory implements
     @Override
     public void onLoaded() {
         super.onLoaded();
-        this.expirencelevel = ExperienceUtils.getLevelForExperience((int) Math.min(this.energy.getEnergy(), 2000000000));
+        this.expirencelevel = ExperienceUtils.getLevelForExperience((int) Math.min(this.energy.getEnergy(),
+                2000000000));
         this.expirencelevel1 =
                 ExperienceUtils.getLevelForExperience((int) Math.min(
                         Math.min(this.energy.getEnergy() - 2000000000, 0),
@@ -249,27 +245,27 @@ public class BlockEntityStorageExp extends BlockEntityInventory implements
 
     @Override
     public void updateTileServer(Player player, double event) {
-        // 0 убрать с меха опыт
-        // 1 добавить в мех опыт
         if (event == 1) {
             if (this.energy.getEnergy() < this.energy.getCapacity()) {
-                this.energy.buffer.storage = ExperienceUtils.removePlayerXP(player, this.energy.getCapacity(), this.energy.getEnergy());
+                this.energy.buffer.storage = ExperienceUtils.removePlayerXP(player, this.energy.getCapacity(),
+                        this.energy.getEnergy());
                 initiate(1);
             }
-
         }
         if (event == 0) {
             if (this.energy.getEnergy() > 0) {
                 int temp = 0;
                 if (this.energy.getEnergy() > 2000000000) {
-                    temp = (int) (this.energy.getEnergy() - 2000000000);
+                    temp = (int)(this.energy.getEnergy() - 2000000000);
                 }
-                this.energy.buffer.storage = ExperienceUtils.addPlayerXP1(player, (int) Math.min(this.energy.getEnergy(), 2000000000));
+                this.energy.buffer.storage = ExperienceUtils.addPlayerXP1(player,(int) Math.min(this.energy.getEnergy(),
+                        2000000000));
                 this.energy.addEnergy(temp);
                 initiate(0);
             }
         }
-        this.expirencelevel = ExperienceUtils.getLevelForExperience((int) Math.min(this.energy.getEnergy(), 2000000000));
+        this.expirencelevel = ExperienceUtils.getLevelForExperience((int) Math.min(this.energy.getEnergy(),
+                2000000000));
         this.expirencelevel1 =
                 ExperienceUtils.getLevelForExperience((int) Math.min(
                         Math.max(this.energy.getEnergy() - 2000000000, 0),
@@ -278,6 +274,4 @@ public class BlockEntityStorageExp extends BlockEntityInventory implements
 
         this.energy1 = this.energy.getEnergy();
     }
-
-
 }

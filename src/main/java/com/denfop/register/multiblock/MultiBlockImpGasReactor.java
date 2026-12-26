@@ -9,7 +9,6 @@ import net.minecraft.world.item.ItemStack;
 import static com.denfop.register.InitMultiBlockSystem.impGasReactorMultiBlock;
 
 public class MultiBlockImpGasReactor {
-
     public static void init() {
         impGasReactorMultiBlock.add(impGasReactorMultiBlock.getPos(), IGasReactor.class,
                 new ItemStack(IUItem.gas_reactor.getItem(26)),
@@ -62,7 +61,6 @@ public class MultiBlockImpGasReactor {
                 Direction.SOUTH
         );
 
-
         impGasReactorMultiBlock.add(impGasReactorMultiBlock.getPos().offset(-4, 0, 3), ICompressor.class,
                 new ItemStack(IUItem.gas_reactor.getItem(18)),
                 Direction.SOUTH
@@ -81,7 +79,6 @@ public class MultiBlockImpGasReactor {
                 new ItemStack(IUItem.gas_reactor.getItem(22)),
                 Direction.SOUTH
         );
-
 
         impGasReactorMultiBlock.add(impGasReactorMultiBlock.getPos().offset(4, 0, 1), IRecirculationPump.class,
                 new ItemStack(IUItem.gas_reactor.getItem(30)),
@@ -102,7 +99,6 @@ public class MultiBlockImpGasReactor {
                 new ItemStack(IUItem.gas_reactor.getItem(10)),
                 Direction.NORTH
         );
-
 
         impGasReactorMultiBlock.add(impGasReactorMultiBlock.getPos().offset(4, 0, 2), IChamber.class,
                 new ItemStack(IUItem.gas_reactor.getItem(38)),
@@ -195,5 +191,4 @@ public class MultiBlockImpGasReactor {
             }
         }
     }
-
 }

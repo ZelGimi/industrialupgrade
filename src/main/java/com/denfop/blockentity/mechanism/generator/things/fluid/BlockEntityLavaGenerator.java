@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism.generator.things.fluid;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.blockentity.MultiBlockEntity;
@@ -39,7 +38,6 @@ import java.util.EnumSet;
 import java.util.Set;
 
 public class BlockEntityLavaGenerator extends BlockEntityElectricMachine implements IUpgradableBlock {
-
     public final InventoryUpgrade upgradeSlot;
     public final InventoryOutput outputSlot;
     public final InventoryFluid containerslot;
@@ -51,7 +49,8 @@ public class BlockEntityLavaGenerator extends BlockEntityElectricMachine impleme
     private double lastEnergy;
 
     public BlockEntityLavaGenerator(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismDouble("lava_generator_energy_storage", 20000.0D), 1, 1, BlockBaseMachine2Entity.lava_gen, pos, state);
+        super(ModConfig.mechanismDouble("lava_generator_energy_storage", 20000.0D), 1, 1, BlockBaseMachine2Entity.lava_gen,
+                pos, state);
 
         this.energycost = 80;
         this.outputSlot = new InventoryOutput(this, 1);
@@ -68,8 +67,10 @@ public class BlockEntityLavaGenerator extends BlockEntityElectricMachine impleme
         );
 
         this.upgradeSlot = new InventoryUpgrade(this, 4);
-        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("lava_generator_soil_pollution_amount", 0.15D)));
-        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("lava_generator_air_pollution_amount", 0.3D)));
+        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("lava_generator_soil_pollution_amount",
+                0.15D)));
+        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("lava_generator_air_pollution_amount",
+                0.3D)));
     }
 
     private static int applyModifier(int extra) {
@@ -101,14 +102,12 @@ public class BlockEntityLavaGenerator extends BlockEntityElectricMachine impleme
         if (!this.getWorld().isClientSide) {
             this.setUpgradestat();
         }
-
     }
 
     @Override
     public SoundEvent getSound() {
         return EnumSound.gen_lava.getSoundEvent();
     }
-
 
     public void updateEntityServer() {
         super.updateEntityServer();
@@ -117,8 +116,6 @@ public class BlockEntityLavaGenerator extends BlockEntityElectricMachine impleme
         }
         boolean needsInvUpdate = false;
         if (!(this.energy.getEnergy() <= 0.0D) && this.fluidTank.getFluidAmount() < this.fluidTank.getCapacity()) {
-
-
             if (this.energy.getEnergy() >= this.energycost) {
                 needsInvUpdate = this.attemptGeneration();
                 this.setActive(true);
@@ -132,7 +129,6 @@ public class BlockEntityLavaGenerator extends BlockEntityElectricMachine impleme
             }
 
             this.lastEnergy = this.energy.getEnergy();
-
         } else {
             if (this.getActive()) {
                 this.setActive(false);
@@ -147,20 +143,21 @@ public class BlockEntityLavaGenerator extends BlockEntityElectricMachine impleme
     }
 
     public boolean attemptGeneration() {
-        int k = (int) (this.energy.getEnergy() / this.energycost);
+        int k = (int)(this.energy.getEnergy() / this.energycost);
         int m;
 
         if (this.fluidTank.getFluidAmount() + 1 > this.fluidTank.getCapacity()) {
             return false;
         }
         m = this.fluidTank.getCapacity() - this.fluidTank.getFluidAmount();
-        this.fluidTank.fill(new FluidStack(net.minecraft.world.level.material.Fluids.LAVA, Math.min(m, k)), IFluidHandler.FluidAction.EXECUTE);
+        this.fluidTank.fill(new FluidStack(net.minecraft.world.level.material.Fluids.LAVA, Math.min(m, k)),
+                IFluidHandler.FluidAction.EXECUTE);
         this.energy.useEnergy(this.energycost * Math.min(m, k));
         return true;
     }
 
     public String getProgressAsString() {
-        int p = Math.min((int) (this.energy.getEnergy() * 100.0D / this.energycost), 100);
+        int p = Math.min((int)(this.energy.getEnergy() * 100.0D / this.energycost), 100);
         return "" + p + "%";
     }
 
@@ -169,7 +166,8 @@ public class BlockEntityLavaGenerator extends BlockEntityElectricMachine impleme
     }
 
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player entityPlayer, ContainerMenuBase<? extends CustomWorldContainer> isAdmin) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player entityPlayer,
+            ContainerMenuBase<? extends CustomWorldContainer> isAdmin) {
         return new ScreenLavaGenerator((ContainerMenuLavaGenerator) isAdmin);
     }
 
@@ -184,6 +182,4 @@ public class BlockEntityLavaGenerator extends BlockEntityElectricMachine impleme
                 UpgradableProperty.FluidExtract
         );
     }
-
-
 }

@@ -8,7 +8,6 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class LogicGraphiteReactor extends LogicReactor {
-
     private final IGraphiteReactor graphiteReactor;
     public double temp_heat = 0;
     Map<Integer, Double> mapGraphiteConsume;
@@ -36,7 +35,6 @@ public class LogicGraphiteReactor extends LogicReactor {
     @Override
     public void onTick() {
         if (this.rodsList.isEmpty()) {
-
             if (this.temp_heat >= 1) {
                 temp_heat -= rand.nextInt((int) this.temp_heat);
             }
@@ -64,13 +62,14 @@ public class LogicGraphiteReactor extends LogicReactor {
                             if (this.graphiteReactor.getSteamTank().getFluidAmount() + col * level <= this.graphiteReactor
                                     .getSteamTank()
                                     .getCapacity()) {
-                                this.graphiteReactor.getWaterTank().drain((int) (col * level), IFluidHandler.FluidAction.EXECUTE);
+                                this.graphiteReactor.getWaterTank().drain((int)(col * level), IFluidHandler.FluidAction
+                                        .EXECUTE);
                                 this.graphiteReactor.getSteamTank().fill(new FluidStack(
                                         FluidName.fluidsteam.getInstance().get(),
-                                        (int) (col * level)
+                                        (int)(col * level)
                                 ), IFluidHandler.FluidAction.EXECUTE);
                                 if (temp_heat > getMaxHeat()) {
-                                    temp_heat -= rand.nextInt((int) (temp_heat - getMaxHeat()));
+                                    temp_heat -= rand.nextInt((int)(temp_heat - getMaxHeat()));
                                     if (temp_heat < 0) {
                                         temp_heat = 0;
                                     }
@@ -81,51 +80,43 @@ public class LogicGraphiteReactor extends LogicReactor {
                                                 .getOxideTank()
                                                 .getFluidAmount() + col * level <= this.graphiteReactor
                                                 .getOxideTank()
-                                                .getFluidAmount()) {
-                                            this.graphiteReactor.getSteamTank().drain((int) (col)
+                                                .getCapacity()) {
+                                            this.graphiteReactor.getSteamTank().drain((int)(col)
                                                     , IFluidHandler.FluidAction.EXECUTE);
+                                            this.graphiteReactor.getCoalDioxideTank().drain((int)(col * level)
+                                                    , IFluidHandler.FluidAction.EXECUTE);
+                                            this.graphiteReactor.getOxideTank().fill(new FluidStack(
+                                                    FluidName.fluidoxygen.getInstance().get(),
+                                                    (int)(col * level)
+                                            ), IFluidHandler.FluidAction.EXECUTE);
+                                            temp_heat -= rand.nextInt((int)(10 * col));
+                                            if (temp_heat < 0) {
+                                                temp_heat = 0;
+                                            }
                                         }
-                                        this.graphiteReactor.getCoalDioxideTank().drain((int) (col * level)
-                                                , IFluidHandler.FluidAction.EXECUTE);
-                                        this.graphiteReactor.getOxideTank().fill(new FluidStack(
-                                                FluidName.fluidoxygen.getInstance().get(),
-                                                (int) (col * level)
-                                        ), IFluidHandler.FluidAction.EXECUTE);
-                                        temp_heat -= rand.nextInt((int) (10 * col));
-                                        if (temp_heat < 0) {
-                                            temp_heat = 0;
-                                        }
-
                                     }
                                 }
                             } else {
                                 temp_heat += rand.nextInt(50);
                             }
                         } else {
-                            if (this.graphiteReactor.getCoalDioxideTank().getFluidAmount() + col * level <= this.graphiteReactor
-                                    .getCoalDioxideTank()
+                            if (this.graphiteReactor.getOxideTank().getFluidAmount() + col * level <= this.graphiteReactor
+                                    .getOxideTank()
                                     .getCapacity()) {
-
                                 if (this.graphiteReactor.getSteamTank().getFluidAmount() >= col) {
                                     if (this.graphiteReactor.getCoalDioxideTank().getFluidAmount() >= col * level) {
-                                        if (this.graphiteReactor
-                                                .getOxideTank()
-                                                .getFluidAmount() + col * level <= this.graphiteReactor
-                                                .getOxideTank()
-                                                .getFluidAmount()) {
-                                            this.graphiteReactor.getSteamTank().drain((int) (col)
-                                                    , IFluidHandler.FluidAction.EXECUTE);
+                                        this.graphiteReactor.getSteamTank().drain((int)(col)
+                                                , IFluidHandler.FluidAction.EXECUTE);
 
-                                            this.graphiteReactor.getCoalDioxideTank().drain((int) (col * level)
-                                                    , IFluidHandler.FluidAction.EXECUTE);
-                                            this.graphiteReactor.getOxideTank().fill(new FluidStack(
-                                                    FluidName.fluidoxygen.getInstance().get(),
-                                                    (int) (col * level)
-                                            ), IFluidHandler.FluidAction.EXECUTE);
-                                            temp_heat -= rand.nextInt((int) (10 * col));
-                                            if (temp_heat < 0) {
-                                                temp_heat = 0;
-                                            }
+                                        this.graphiteReactor.getCoalDioxideTank().drain((int)(col * level)
+                                                , IFluidHandler.FluidAction.EXECUTE);
+                                        this.graphiteReactor.getOxideTank().fill(new FluidStack(
+                                                FluidName.fluidoxygen.getInstance().get(),
+                                                (int)(col * level)
+                                        ), IFluidHandler.FluidAction.EXECUTE);
+                                        temp_heat -= rand.nextInt((int)(10 * col));
+                                        if (temp_heat < 0) {
+                                            temp_heat = 0;
                                         }
                                     }
                                 } else {
@@ -142,15 +133,13 @@ public class LogicGraphiteReactor extends LogicReactor {
                                 temp_heat += rand.nextInt(100);
                             } else {
                                 graphiteReactor.consumeFuelGraphite(i, col);
-
                             }
                         } else {
-                            temp_heat += rand.nextInt((int) (30 * col));
+                            temp_heat += rand.nextInt((int)(30 * col));
                         }
                     }
                 }
             } else {
-
                 temp_heat += rand.nextInt(200);
                 this.reactor.setOutput(0);
             }
@@ -168,5 +157,4 @@ public class LogicGraphiteReactor extends LogicReactor {
     public void setTemp_heat(final double temp_heat) {
         this.temp_heat = temp_heat;
     }
-
 }

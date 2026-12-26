@@ -21,7 +21,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class BlockEntityInputFluid extends BlockEntityMultiBlockElement implements IInput {
-
     public List<Fluids> internalFluidTankList = new ArrayList<>();
 
     public BlockEntityInputFluid(MultiBlockEntity block, BlockPos pos, BlockState state) {
@@ -45,13 +44,12 @@ public class BlockEntityInputFluid extends BlockEntityMultiBlockElement implemen
     }
 
     @Override
-    public <T> T getCapability(@NotNull BlockCapability<T, Direction> cap, @Nullable Direction side) {
+    public<T> T getCapability(@NotNull BlockCapability<T, Direction> cap, @Nullable Direction side) {
         if (cap == Capabilities.FluidHandler.BLOCK) {
             return (T) new FluidHandlerReactor(this.internalFluidTankList);
         }
         return super.getCapability(cap, side);
     }
-
 
     @Override
     public void addFluids(final Fluids fluids) {
@@ -62,6 +60,4 @@ public class BlockEntityInputFluid extends BlockEntityMultiBlockElement implemen
     public void clearList() {
         internalFluidTankList.clear();
     }
-
-
 }

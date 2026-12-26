@@ -3,7 +3,6 @@ package com.denfop.api.pollution.client;
 import net.minecraft.util.Mth;
 
 public final class PollutionVisualColors {
-
     public static final int AIR_SKY = rgb(126, 118, 97);
     public static final int SOIL_SKY = rgb(118, 112, 101);
     public static final int RADIATION_SKY = rgb(126, 214, 92);
@@ -168,6 +167,4 @@ public final class PollutionVisualColors {
         boosted = brighten(boosted, t * 0.08F);
         return boosted;
     }
-
-
 }

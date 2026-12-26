@@ -25,16 +25,15 @@ import java.util.function.Function;
 public final class ShapedRecipePattern {
     public static final MapCodec<ShapedRecipePattern> MAP_CODEC;
     public static final StreamCodec<RegistryFriendlyByteBuf, ShapedRecipePattern> STREAM_CODEC;
-    /**
-     * @deprecated
-     */
+
     @Deprecated
     private static final int MAX_SIZE = 3;
     static int maxWidth = 3;
     static int maxHeight = 3;
 
     static {
-        MAP_CODEC = ShapedRecipePattern.Data.MAP_CODEC.flatXmap(ShapedRecipePattern::unpack, (p_344423_) -> p_344423_.data.map(DataResult::success).orElseGet(() -> DataResult.error(() -> "Cannot encode unpacked recipe")));
+        MAP_CODEC = ShapedRecipePattern.Data.MAP_CODEC.flatXmap(ShapedRecipePattern::unpack,(p_344423_) -> p_344423_.data
+                .map(DataResult::success).orElseGet(() -> DataResult.error(() -> "Cannot encode unpacked recipe")));
         STREAM_CODEC = StreamCodec.ofMember(ShapedRecipePattern::toNetwork, ShapedRecipePattern::fromNetwork);
     }
 
@@ -80,7 +79,6 @@ public final class ShapedRecipePattern {
         if (maxHeight < height) {
             maxHeight = height;
         }
-
     }
 
     public static ShapedRecipePattern of(Map<Character, Ingredient> p_312851_, String... p_312645_) {
@@ -234,7 +232,6 @@ public final class ShapedRecipePattern {
             Ingredient ingredient = (Ingredient) var2.next();
             Ingredient.CONTENTS_STREAM_CODEC.encode(p_320098_, ingredient);
         }
-
     }
 
     public int width() {
@@ -277,7 +274,8 @@ public final class ShapedRecipePattern {
                         s = (String) var2.next();
                         if (s.length() > ShapedRecipePattern.maxWidth) {
                             return DataResult.error(() -> {
-                                return "Invalid pattern: too many columns, %s is maximum".formatted(ShapedRecipePattern.maxWidth);
+                                return "Invalid pattern: too many columns, %s is maximum".formatted(ShapedRecipePattern
+                                        .maxWidth);
                             });
                         }
                     } while (i == s.length());
@@ -299,7 +297,8 @@ public final class ShapedRecipePattern {
                 }
             }, String::valueOf);
             MAP_CODEC = RecordCodecBuilder.mapCodec((p_312573_) -> {
-                return p_312573_.group(ExtraCodecs.strictUnboundedMap(SYMBOL_CODEC, Ingredient.CODEC_NONEMPTY).fieldOf("key").forGetter((p_312509_) -> {
+                return p_312573_.group(ExtraCodecs.strictUnboundedMap(SYMBOL_CODEC, Ingredient.CODEC_NONEMPTY).fieldOf("key")
+                        .forGetter((p_312509_) -> {
                     return p_312509_.key;
                 }), PATTERN_CODEC.fieldOf("pattern").forGetter((p_312713_) -> {
                     return p_312713_.pattern;

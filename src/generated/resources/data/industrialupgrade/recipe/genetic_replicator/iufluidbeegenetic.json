@@ -1,0 +1,26 @@
+{
+  "type": "industrialupgrade:genetic_replicator",
+  "inputs": [
+    {
+      "type": "fluid",
+      "amount": 1000,
+      "id": "industrialupgrade:iufluidmutagen",
+      "toFluidRecipe": true
+    },
+    {
+      "type": "fluid",
+      "amount": 1000,
+      "id": "industrialupgrade:iufluidbeedna",
+      "toFluidRecipe": true
+    }
+  ],
+  "isFluidRecipe": true,
+  "outputs": [
+    {
+      "type": "fluid",
+      "amount": 1000,
+      "id": "industrialupgrade:iufluidbeegenetic",
+      "toFluidRecipe": true
+    }
+  ]
+}

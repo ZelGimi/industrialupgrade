@@ -10,7 +10,6 @@ import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 
 @EventBusSubscriber(modid = IUCore.MODID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
 public final class AbilityClientModEvents {
-
     private AbilityClientModEvents() {
     }
 

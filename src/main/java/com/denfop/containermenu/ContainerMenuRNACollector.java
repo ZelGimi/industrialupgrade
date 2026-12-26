@@ -4,7 +4,6 @@ import com.denfop.blockentity.mechanism.BlockEntityRNACollector;
 import net.minecraft.world.entity.player.Player;
 
 public class ContainerMenuRNACollector extends ContainerMenuFullInv<BlockEntityRNACollector> {
-
     public ContainerMenuRNACollector(Player var1, BlockEntityRNACollector tileEntity1) {
         super(var1, tileEntity1, 206);
 
@@ -20,5 +19,4 @@ public class ContainerMenuRNACollector extends ContainerMenuFullInv<BlockEntityR
             ));
         }
     }
-
 }

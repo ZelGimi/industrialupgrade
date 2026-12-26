@@ -9,7 +9,6 @@ import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 
 public class SpaceLavaTubeFeature extends Feature<SpaceBodyFeatureConfig> {
-
     public SpaceLavaTubeFeature(final Codec<SpaceBodyFeatureConfig> codec) {
         super(codec);
     }
@@ -24,7 +23,8 @@ public class SpaceLavaTubeFeature extends Feature<SpaceBodyFeatureConfig> {
         return true;
     }
 
-    private void carveBubble(final WorldGenLevel level, final BlockPos center, final int radius, final net.minecraft.world.level.block.state.BlockState fluid) {
+    private void carveBubble(final WorldGenLevel level, final BlockPos center, final int radius, final net.minecraft.world
+            .level.block.state.BlockState fluid) {
         for (int ox = -radius; ox <= radius; ox++) {
             for (int oy = -1; oy <= 1; oy++) {
                 for (int oz = -radius; oz <= radius; oz++) {

@@ -13,6 +13,7 @@ import com.mojang.blaze3d.vertex.*;
 import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.components.Renderable;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.network.chat.Component;
@@ -24,49 +25,48 @@ import java.util.*;
 import java.lang.System;
 
 public class ScreenPlanetaryTranslocator extends Screen {
-
-    private static final int GUI_W = 540;
-    private static final int GUI_H = 304;
+    private static final int GUI_W = 600;
+    private static final int GUI_H = 336;
 
     private static final int LEFT_PANEL_X = 14;
     private static final int LEFT_PANEL_Y = 30;
     private static final int LEFT_PANEL_W = 212;
-    private static final int LEFT_PANEL_H = 258;
+    private static final int LEFT_PANEL_H = 292;
 
     private static final int LIST_VIEW_X = 18;
     private static final int LIST_VIEW_Y = 42;
     private static final int LIST_VIEW_W = 204;
-    private static final int LIST_VIEW_H = 218;
+    private static final int LIST_VIEW_H = 248;
 
     private static final int LIST_FOOTER_X = 18;
-    private static final int LIST_FOOTER_Y = 264;
-    private static final int LIST_FOOTER_W = 138;
+    private static final int LIST_FOOTER_Y = 298;
+    private static final int LIST_FOOTER_W = 204;
     private static final int LIST_FOOTER_H = 18;
 
     private static final int RIGHT_PANEL_X = 236;
     private static final int RIGHT_PANEL_Y = 30;
-    private static final int RIGHT_PANEL_W = 290;
-    private static final int RIGHT_PANEL_H = 258;
+    private static final int RIGHT_PANEL_W = 350;
+    private static final int RIGHT_PANEL_H = 292;
 
-    private static final int PREVIEW_BOX_X = 252;
-    private static final int PREVIEW_BOX_Y = 52;
-    private static final int PREVIEW_BOX_W = 132;
-    private static final int PREVIEW_BOX_H = 122;
+    private static final int PREVIEW_BOX_X = 248;
+    private static final int PREVIEW_BOX_Y = 42;
+    private static final int PREVIEW_BOX_W = 116;
+    private static final int PREVIEW_BOX_H = 134;
 
-    private static final int INFO_X = 394;
-    private static final int INFO_Y = 56;
-    private static final int INFO_W = 118;
-    private static final int INFO_H = 120;
+    private static final int INFO_X = 374;
+    private static final int INFO_Y = 44;
+    private static final int INFO_W = 200;
+    private static final int INFO_H = 132;
 
-    private static final int TELEPORT_BTN_X = 332;
-    private static final int TELEPORT_BTN_Y = 238;
-    private static final int TELEPORT_BTN_W = 176;
+    private static final int TELEPORT_BTN_X = 248;
+    private static final int TELEPORT_BTN_Y = 288;
+    private static final int TELEPORT_BTN_W = 159;
     private static final int TELEPORT_BTN_H = 24;
 
-    private static final int RETURN_BTN_X = 332;
-    private static final int RETURN_BTN_Y = 266;
-    private static final int RETURN_BTN_W = 176;
-    private static final int RETURN_BTN_H = 18;
+    private static final int RETURN_BTN_X = 415;
+    private static final int RETURN_BTN_Y = 288;
+    private static final int RETURN_BTN_W = 159;
+    private static final int RETURN_BTN_H = 24;
 
     private static final int ROW_H = 26;
     private static final int INDENT_SYSTEM_CHILD = 14;
@@ -82,6 +82,11 @@ public class ScreenPlanetaryTranslocator extends Screen {
 
     private SystemNode selectedSystemNode;
     private BodyNode selectedBodyNode;
+
+    private static final int INFO_LINE_H = 12;
+    private static final int ROW_GUTTER = 8;
+    private int pointerX, pointerY;
+    private String pendingTooltip;
 
     private float scrollY = 0.0F;
     private long lastFrameMs = System.currentTimeMillis();
@@ -114,12 +119,33 @@ public class ScreenPlanetaryTranslocator extends Screen {
         return false;
     }
 
+    private double uiScale() {
+        return Math.min(1.0D, Math.min(Math.max(1, this.width - 8) / (double) GUI_W,
+                Math.max(1, this.height - 8) / (double) GUI_H));
+    }
+
+    private double uiOriginX() {
+        return (this.width - GUI_W * uiScale()) / 2.0D;
+    }
+
+    private double uiOriginY() {
+        return (this.height - GUI_H * uiScale()) / 2.0D;
+    }
+
+    private double logicalX(double x) {
+        return (x - uiOriginX()) / uiScale();
+    }
+
+    private double logicalY(double y) {
+        return (y - uiOriginY()) / uiScale();
+    }
+
     private int guiLeft() {
-        return (this.width - GUI_W) / 2;
+        return 0;
     }
 
     private int guiTop() {
-        return (this.height - GUI_H) / 2;
+        return 0;
     }
 
     private void generateStars() {
@@ -127,9 +153,9 @@ public class ScreenPlanetaryTranslocator extends Screen {
         stars.clear();
         for (int i = 0; i < 240; i++) {
             stars.add(new float[]{
-                    random.nextFloat(),
-                    random.nextFloat(),
-                    0.4F + random.nextFloat() * 0.8F
+                random.nextFloat(),
+                        random.nextFloat(),
+                        0.4F + random.nextFloat() * 0.8F
             });
         }
     }
@@ -222,34 +248,50 @@ public class ScreenPlanetaryTranslocator extends Screen {
 
     @Override
     public void render(final GuiGraphics graphics, final int mouseX, final int mouseY, final float partialTick) {
-        super.render(graphics, mouseX, mouseY, partialTick);
+        final PoseStack poseStack = graphics.pose();
         renderPartialTick = partialTick;
         tickAnimations();
         clampScroll();
-
         renderBackground(graphics, mouseX, mouseY, partialTick);
         renderStarField(graphics);
+        pointerX = (int) Math.floor(logicalX(mouseX));
+        pointerY = (int) Math.floor(logicalY(mouseY));
+        pendingTooltip = null;
+        poseStack.pushPose();
+        poseStack.translate(uiOriginX(), uiOriginY(), 0.0D);
+        float scale = (float) uiScale();
+        poseStack.scale(scale, scale, 1.0F);
+        try {
+            drawFrame(graphics, 0, 0, GUI_W, GUI_H);
+            drawPanel(graphics, LEFT_PANEL_X, LEFT_PANEL_Y, LEFT_PANEL_W, LEFT_PANEL_H);
+            drawPanel(graphics, RIGHT_PANEL_X, RIGHT_PANEL_Y, RIGHT_PANEL_W, RIGHT_PANEL_H);
+            drawScrollingLine(graphics, fallback("iu.space.tp.title"), 18, 6, GUI_W - 36, 0xFFFFFF, 0);
+            drawScrollingLine(graphics, fallback("iu.space.tp.list"), LEFT_PANEL_X + 6, 19, LEFT_PANEL_W - 12,
+                    0x9EEBFF, 0);
+            drawScrollingLine(graphics, fallback("iu.space.tp.preview"), RIGHT_PANEL_X + 8, 19, RIGHT_PANEL_W
+                    - 16, 0x9EEBFF, 0);
+            renderLeftList(graphics, pointerX, pointerY);
+            renderRightInfo(graphics, pointerX, pointerY);
+        } finally {
+            if (!scissorStack.isEmpty()) {
+                scissorStack.clear();
+                RenderSystem.disableScissor();
+            }
+            poseStack.popPose();
+        }
 
-        int left = guiLeft();
-        int top = guiTop();
+        for (Renderable renderable : this.renderables) {
+            renderable.render(graphics, mouseX, mouseY, partialTick);
+        }
 
-        drawFrame(graphics, left, top, GUI_W, GUI_H);
-        drawPanel(graphics, left + LEFT_PANEL_X, top + LEFT_PANEL_Y, LEFT_PANEL_W, LEFT_PANEL_H);
-        drawPanel(graphics, left + RIGHT_PANEL_X, top + RIGHT_PANEL_Y, RIGHT_PANEL_W, RIGHT_PANEL_H);
-
-        graphics.drawString(this.font, fallback("iu.space.tp.title"), left + 18, top + 8, 0xFFFFFF, false);
-        graphics.drawString(this.font, fallback("iu.space.tp.list"), left + LEFT_PANEL_X + 6, top + 20, 0x9EEBFF, false);
-        graphics.drawString(this.font, fallback("iu.space.tp.preview"), left + RIGHT_PANEL_X + 8, top + 20, 0x9EEBFF, false);
-
-        renderLeftList(graphics, mouseX, mouseY);
-        renderRightInfo(graphics, mouseX, mouseY);
-
-
+        if (pendingTooltip != null) {
+            graphics.renderTooltip(this.font, tooltipLines(pendingTooltip), Optional.empty(), mouseX, mouseY);
+        }
     }
 
     private void tickAnimations() {
         long now = System.currentTimeMillis();
-        float delta = Math.min(0.05F, (now - lastFrameMs) / 1000.0F);
+        float delta = Math.min(0.05F,(now - lastFrameMs) / 1000.0F);
         lastFrameMs = now;
         hasActiveAnimations = false;
 
@@ -297,12 +339,12 @@ public class ScreenPlanetaryTranslocator extends Screen {
     private void renderStarField(final GuiGraphics graphics) {
         long time = System.currentTimeMillis();
         for (float[] star : stars) {
-            int x = (int) (star[0] * this.width);
-            int y = (int) (star[1] * this.height);
-            int blink = (int) ((Math.sin((time / 360.0D) + star[0] * 14.0D + star[1] * 9.0D) * 0.5D + 0.5D) * 110.0D);
+            int x = (int)(star[0] * this.width);
+            int y = (int)(star[1] * this.height);
+            int blink = (int)((Math.sin((time / 360.0D) + star[0] * 14.0D + star[1] * 9.0D) * 0.5D + 0.5D) * 110.0D);
             int alpha = 40 + blink;
             int size = 1 + (int) star[2];
-            graphics.fill(x, y, x + size, y + size, (alpha << 24) | 0xD9F8FF);
+            graphics.fill(x, y, x + size, y + size,(alpha << 24) | 0xD9F8FF);
         }
     }
 
@@ -319,13 +361,15 @@ public class ScreenPlanetaryTranslocator extends Screen {
         int footerY = top + LIST_FOOTER_Y;
 
         drawPanel(graphics, footerX, footerY, LIST_FOOTER_W, LIST_FOOTER_H);
-        graphics.drawString(this.font, fallback("iu.space.tp.close"), footerX + 42, footerY + 5, 0xFFFFFF, false);
+        drawButtonLabel(graphics, fallback("iu.space.tp.close"), footerX, footerY, LIST_FOOTER_W, LIST_FOOTER_H,
+                0xFFFFFF);
 
         pushScissor(viewportX, viewportY, viewportX + viewportW, viewportY + viewportH);
 
         float y = viewportY - scrollY;
         for (SystemNode systemNode : systemNodes) {
-            y += renderSystemBlock(graphics, systemNode, viewportX + 2, y, viewportW - 4, mouseX, mouseY);
+            y += renderSystemBlock(graphics, systemNode, viewportX + 2, y, viewportW - ROW_GUTTER, mouseX,
+                    mouseY);
         }
 
         popScissor();
@@ -338,9 +382,10 @@ public class ScreenPlanetaryTranslocator extends Screen {
         graphics.fill(viewportX + viewportW - 1, viewportY, viewportX + viewportW, viewportY + viewportH, 0x66224466);
     }
 
-    private float renderSystemBlock(final GuiGraphics graphics, final SystemNode systemNode, final int x, final float y, final int width, final int mouseX, final int mouseY) {
+    private float renderSystemBlock(final GuiGraphics graphics, final SystemNode systemNode, final int x, final float y,
+            final int width, final int mouseX, final int mouseY) {
         float startY = y;
-        renderSystemRow(graphics, systemNode, x, (int) y, width, mouseX, mouseY);
+        renderSystemRow(graphics, systemNode, x,(int) y, width, mouseX, mouseY);
         float currentY = y + ROW_H;
 
         float naturalChildrenHeight = getSystemChildrenNaturalHeight(systemNode);
@@ -375,7 +420,8 @@ public class ScreenPlanetaryTranslocator extends Screen {
         return currentY - startY;
     }
 
-    private float renderBodyBlockClipped(final GuiGraphics graphics, final BodyNode bodyNode, final int x, final float y, final int width, final int mouseX, final int mouseY, final float parentAlpha, final float visibleHeightBudget) {
+    private float renderBodyBlockClipped(final GuiGraphics graphics, final BodyNode bodyNode, final int x,
+            final float y, final int width, final int mouseX, final int mouseY, final float parentAlpha, final float visibleHeightBudget) {
         if (visibleHeightBudget <= 0.01F) {
             return 0.0F;
         }
@@ -383,7 +429,8 @@ public class ScreenPlanetaryTranslocator extends Screen {
         float consumed = 0.0F;
 
         if (visibleHeightBudget >= 1.0F) {
-            renderBodyRow(graphics, bodyNode, x, (int) y, width, mouseX, mouseY, parentAlpha);
+            renderClippedBodyRow(graphics, bodyNode, x,(int) y, width, mouseX, mouseY, parentAlpha, Math.min(ROW_H,
+                    (int) Math.ceil(visibleHeightBudget)));
         }
         consumed += Math.min(ROW_H, visibleHeightBudget);
 
@@ -403,16 +450,9 @@ public class ScreenPlanetaryTranslocator extends Screen {
                 if (remaining < 1.0F) {
                     break;
                 }
-                renderBodyRow(
-                        graphics,
-                        satelliteNode,
-                        x + INDENT_PLANET_CHILD,
-                        (int) childY,
-                        width - INDENT_PLANET_CHILD,
-                        mouseX,
-                        mouseY,
-                        parentAlpha * bodyNode.expandProgress
-                );
+                renderClippedBodyRow(graphics, satelliteNode, x + INDENT_PLANET_CHILD,(int) childY,
+                        width - INDENT_PLANET_CHILD, mouseX, mouseY, parentAlpha * bodyNode.expandProgress,
+                        Math.min(ROW_H,(int) Math.ceil(remaining)));
                 childY += ROW_H;
                 remaining -= ROW_H;
             }
@@ -423,7 +463,8 @@ public class ScreenPlanetaryTranslocator extends Screen {
         return consumed;
     }
 
-    private void renderSystemRow(final GuiGraphics graphics, final SystemNode systemNode, final int x, final int y, final int width, final int mouseX, final int mouseY) {
+    private void renderSystemRow(final GuiGraphics graphics, final SystemNode systemNode, final int x, final int y,
+            final int width, final int mouseX, final int mouseY) {
         boolean selected = selectedSystemNode == systemNode && selectedBodyNode == null;
         boolean hovered = isMouseOver(mouseX, mouseY, x, y, width, ROW_H);
 
@@ -437,18 +478,29 @@ public class ScreenPlanetaryTranslocator extends Screen {
         String starName = fallback("iu.body." + systemNode.star.getName());
         String systemName = formatSystemName(systemNode.system.getName());
 
-        drawScrollingLine(graphics, starName, x + 30, y + 4, 96, 0xFFFFFF, y * 13L);
-        drawScrollingLine(graphics, systemName, x + 30, y + 14, 96, 0x8EDFFF, y * 13L + 77L);
+        drawScrollingLine(graphics, starName, x + 30, y + 4, width - 48, 0xFFFFFF, y * 13L);
+        drawScrollingLine(graphics, systemName, x + 30, y + 14, width - 104, 0x8EDFFF, y * 13L + 77L);
 
         String rightText = systemNode.expandTarget > 0.5F
                 ? fallback("iu.space.tp.collapse")
                 : fallback("iu.space.tp.open_planets");
-        drawScrollingLine(graphics, rightText, x + width - 66, y + 9, 58, 0x9EFAFF, y * 23L);
+        drawScrollingLine(graphics, rightText, x + width - 70, y + 14, 64, 0x9EFAFF, y * 23L);
 
-        drawExpandMarker(graphics, x + width - 14, y + 6, systemNode.expandProgress, 0xAAFFFFFF);
+        drawExpandMarker(graphics, x + width - 14, y + 4, systemNode.expandProgress, 0xAAFFFFFF);
     }
 
-    private void renderBodyRow(final GuiGraphics graphics, final BodyNode bodyNode, final int x, final int y, final int width, final int mouseX, final int mouseY, final float alphaMul) {
+    private void renderClippedBodyRow(final GuiGraphics graphics, final BodyNode node, final int x, final int y,
+            final int w, final int mouseX, final int mouseY, final float alpha, final int h) {
+        pushScissor(x, y, x + w, y + h);
+        try {
+            renderBodyRow(graphics, node, x, y, w, mouseX, mouseY, alpha);
+        } finally {
+            popScissor();
+        }
+    }
+
+    private void renderBodyRow(final GuiGraphics graphics, final BodyNode bodyNode, final int x, final int y,
+            final int width, final int mouseX, final int mouseY, final float alphaMul) {
         boolean selected = selectedBodyNode == bodyNode;
         boolean hovered = isMouseOver(mouseX, mouseY, x, y, width, ROW_H);
 
@@ -463,12 +515,13 @@ public class ScreenPlanetaryTranslocator extends Screen {
             case ASTEROID -> 0x50FFC97A;
         };
         renderGlowBehindIcon(graphics, x + 16, y + 13, 11, multiplyAlpha(iconColor, alphaMul));
-        renderBodyPreview3D(graphics, bodyNode.body, x + 16, y + 13, bodyNode.kind == BodyKind.SATELLITE ? 8.0F : 8.8F, 10.0F);
+        renderBodyPreview3D(graphics, bodyNode.body, x + 16, y + 13, bodyNode.kind == BodyKind.SATELLITE ? 8.0F
+                : 8.8F, 10.0F);
 
         String name = fallback("iu.body." + bodyNode.body.getName());
         SpaceTeleportScreenData.Entry entry = bodyEntryLookup.get(bodyNode.body.getName());
 
-        drawScrollingLine(graphics, name, x + 30, y + 4, 92, multiplyAlpha(0xFFFFFF, alphaMul), y * 31L);
+        drawScrollingLine(graphics, name, x + 30, y + 4, width - 36, multiplyAlpha(0xFFFFFFFF, alphaMul), y * 31L);
 
         String subLine;
         int subColor;
@@ -479,11 +532,13 @@ public class ScreenPlanetaryTranslocator extends Screen {
             subLine = fallback("iu.space.tp.no_data");
             subColor = 0xAAAAAA;
         }
-        drawScrollingLine(graphics, subLine, x + 30, y + 14, 46, multiplyAlpha(subColor, alphaMul), y * 31L + 44L);
+        drawScrollingLine(graphics, subLine, x + 30, y + 14, 46, multiplyAlpha(0xFF000000 | subColor, alphaMul),
+                y * 31L + 44L);
 
         String status = getStatusText(bodyNode);
         int statusColor = getStatusColor(bodyNode);
-        drawScrollingLine(graphics, status, x + width - 76, y + 9, 64, multiplyAlpha(statusColor, alphaMul), y * 17L + 3L);
+        drawScrollingLine(graphics, status, x + 80, y + 14, width - 86, multiplyAlpha(0xFF000000 | statusColor,
+                alphaMul), y * 17L + 3L);
     }
 
     private void renderRightInfo(final GuiGraphics graphics, final int mouseX, final int mouseY) {
@@ -491,16 +546,25 @@ public class ScreenPlanetaryTranslocator extends Screen {
         int top = guiTop();
 
         drawPanel(graphics, left + PREVIEW_BOX_X, top + PREVIEW_BOX_Y, PREVIEW_BOX_W, PREVIEW_BOX_H);
-        drawPanel(graphics, left + TELEPORT_BTN_X, top + TELEPORT_BTN_Y, TELEPORT_BTN_W, TELEPORT_BTN_H);
-        drawPanel(graphics, left + RETURN_BTN_X, top + RETURN_BTN_Y, RETURN_BTN_W, RETURN_BTN_H);
+        drawPanel(graphics, left + INFO_X - 4, top + PREVIEW_BOX_Y, INFO_W + 8, PREVIEW_BOX_H);
 
-        Object selected = getSelectedObject();
-        if (selected instanceof SystemNode systemNode) {
-            renderGlowBehindIcon(graphics, left + PREVIEW_BOX_X + PREVIEW_BOX_W / 2, top + PREVIEW_BOX_Y + PREVIEW_BOX_H / 2, 30, 0x504FEAFF);
-            renderStarPreview3D(graphics, systemNode.star, left + PREVIEW_BOX_X + PREVIEW_BOX_W / 2, top + PREVIEW_BOX_Y + PREVIEW_BOX_H / 2, 30.0F, 18.0F);
-        } else if (selected instanceof BodyNode bodyNode) {
-            renderGlowBehindIcon(graphics, left + PREVIEW_BOX_X + PREVIEW_BOX_W / 2, top + PREVIEW_BOX_Y + PREVIEW_BOX_H / 2, 26, 0x404FEAFF);
-            renderBodyPreview3D(graphics, bodyNode.body, left + PREVIEW_BOX_X + PREVIEW_BOX_W / 2, top + PREVIEW_BOX_Y + PREVIEW_BOX_H / 2, resolvePreviewRadius(bodyNode.body), 18.0F);
+        pushScissor(left + PREVIEW_BOX_X + 1, top + PREVIEW_BOX_Y + 1,
+                left + PREVIEW_BOX_X + PREVIEW_BOX_W - 1, top + PREVIEW_BOX_Y + PREVIEW_BOX_H - 1);
+        try {
+            Object selected = getSelectedObject();
+            if (selected instanceof SystemNode systemNode) {
+                renderGlowBehindIcon(graphics, left + PREVIEW_BOX_X + PREVIEW_BOX_W / 2, top + PREVIEW_BOX_Y
+                        + PREVIEW_BOX_H / 2, 30, 0x504FEAFF);
+                renderStarPreview3D(graphics, systemNode.star, left + PREVIEW_BOX_X + PREVIEW_BOX_W / 2, top
+                        + PREVIEW_BOX_Y + PREVIEW_BOX_H / 2, 30.0F, 18.0F);
+            } else if (selected instanceof BodyNode bodyNode) {
+                renderGlowBehindIcon(graphics, left + PREVIEW_BOX_X + PREVIEW_BOX_W / 2, top + PREVIEW_BOX_Y
+                        + PREVIEW_BOX_H / 2, 26, 0x404FEAFF);
+                renderBodyPreview3D(graphics, bodyNode.body, left + PREVIEW_BOX_X + PREVIEW_BOX_W / 2, top
+                        + PREVIEW_BOX_Y + PREVIEW_BOX_H / 2, resolvePreviewRadius(bodyNode.body), 18.0F);
+            }
+        } finally {
+            popScissor();
         }
 
         List<InfoLine> infoLines = buildInfoLines();
@@ -508,8 +572,8 @@ public class ScreenPlanetaryTranslocator extends Screen {
         for (int i = 0; i < infoLines.size(); i++) {
             InfoLine line = infoLines.get(i);
             drawScrollingLine(graphics, line.text, left + INFO_X, lineY, INFO_W, line.color, 1000L + i * 91L);
-            lineY += 16;
-            if (lineY > top + INFO_Y + INFO_H) {
+            lineY += INFO_LINE_H;
+            if (lineY + this.font.lineHeight > top + INFO_Y + INFO_H) {
                 break;
             }
         }
@@ -518,7 +582,7 @@ public class ScreenPlanetaryTranslocator extends Screen {
 
         double charge = runtime.isActive() ? runtime.getCharge() : data.currentCharge;
         double maxCharge = runtime.isActive() ? runtime.getMaxCharge() : data.maxCharge;
-        float chargeRatio = maxCharge <= 0.0D ? 0.0F : (float) (charge / maxCharge);
+        float chargeRatio = maxCharge <= 0.0D ? 0.0F : (float)(charge / maxCharge);
         long ticksToCritical = runtime.isActive() ? runtime.getTicksUntilCritical() : estimateFieldTicks(charge);
         long countdown = runtime.isActive() ? runtime.getCountdownTicks() : data.returnCountdownTicks;
         boolean sessionActive = runtime.isActive() || data.sessionActive;
@@ -527,68 +591,54 @@ public class ScreenPlanetaryTranslocator extends Screen {
         boolean itemPresent = runtime.isActive() ? runtime.isItemPresent() : data.itemPresent;
         String activeBodyName = safe(runtime.getBodyName()).isEmpty() ? safe(data.activeBodyName) : runtime.getBodyName();
 
-        graphics.drawString(this.font,
-                fallback("iu.space.tp.charge") + ": " + ModUtils.getString(charge) + " EF",
-                left + 252, top + 186, 0xEAF9FF, false);
-
-        renderBar(graphics, left + 252, top + 202, 230, 10, chargeRatio, 0xFF48D8FF, 0xFF15374E);
-
-        graphics.drawString(this.font,
-                fallback("iu.space.tp.time_left") + ": " + formatTicks(ticksToCritical),
-                left + 252, top + 220, 0xFFFFFF, false);
-
+        drawPanel(graphics, 248, 182, 326, 98);
+        drawScrollingLine(graphics, fallback("iu.space.tp.charge") + ": " + ModUtils.getString(charge) + " EF",
+                256, 188, 310, 0xEAF9FF, 0);
+        renderBar(graphics, 256, 202, 310, 9, chargeRatio, 0xFF48D8FF, 0xFF15374E);
+        drawScrollingLine(graphics, fallback("iu.space.tp.time_left") + ": " + formatTicks(ticksToCritical),
+                256, 218, 310, 0xFFFFFF, 0);
         if (sessionActive) {
             String activeBodyText = !activeBodyName.isEmpty()
-                    ? fallback("iu.body." + activeBodyName)
-                    : fallback("iu.space.tp.none");
-
-            graphics.drawString(this.font,
-                    fallback("iu.space.tp.active_on") + ": " + activeBodyText,
-                    left + 252, top + 236, 0x8EDFFF, false);
-
+                    ? fallback("iu.body." + activeBodyName) : fallback("iu.space.tp.none");
+            drawScrollingLine(graphics, fallback("iu.space.tp.active_on") + ": " + activeBodyText,
+                    256, 232, 310, 0x8EDFFF, 0);
             String phaseText = switch (phase) {
                 case OUTBOUND_PREP -> fallback("iu.space.tp.phase.outbound");
                 case ACTIVE -> fallback("iu.space.tp.phase.active");
                 case RETURN_PREP -> fallback("iu.space.tp.phase.return");
                 default -> fallback("iu.space.tp.phase.inactive");
             };
-
-            graphics.drawString(this.font,
-                    fallback("iu.space.tp.phase") + ": " + phaseText,
-                    left + 252, top + 252, 0xFFFFFF, false);
-
+            drawScrollingLine(graphics, fallback("iu.space.tp.phase") + ": " + phaseText,
+                    256, 246, 310, 0xFFFFFF, 0);
+            String warning;
+            int warningColor;
             if (phase == SpaceTeleportPhase.RETURN_PREP) {
-                graphics.drawString(this.font,
-                        fallback("iu.space.tp.return_countdown") + ": " + formatTicks(countdown),
-                        left + 252, top + 268, 0xFF9D9D, false);
+                warning = fallback("iu.space.tp.return_countdown") + ": " + formatTicks(countdown);
+                warningColor = 0xFF9D9D;
             } else if (!itemPresent) {
-                graphics.drawString(this.font,
-                        fallback("iu.space.tp.warning_item_missing"),
-                        left + 252, top + 268, 0xFF7070, false);
+                warning = fallback("iu.space.tp.warning_item_missing");
+                warningColor = 0xFF7070;
             } else if (reason == SpaceTeleportReason.LOW_CHARGE) {
-                graphics.drawString(this.font,
-                        fallback("iu.space.tp.warning_low_charge"),
-                        left + 252, top + 268, 0xFF7070, false);
+                warning = fallback("iu.space.tp.warning_low_charge");
+                warningColor = 0xFF7070;
             } else {
-                graphics.drawString(this.font,
-                        fallback("iu.space.tp.safe_state"),
-                        left + 252, top + 268, 0x76FF76, false);
+                warning = fallback("iu.space.tp.safe_state");
+                warningColor = 0x76FF76;
             }
+            drawScrollingLine(graphics, warning, 256, 260, 310, warningColor, 0);
+        } else {
+            drawScrollingLine(graphics, fallback("iu.space.tp.phase") + ": " + fallback("iu.space.tp.phase.inactive"),
+                    256, 232, 310, 0x8EDFFF, 0);
         }
 
         boolean canTeleport = canTeleportSelected();
-        int tpColor = canTeleport ? 0xFFFFFF : 0xAAA0A0;
-        graphics.drawString(this.font,
-                fallback("iu.space.tp.teleport_button"),
-                left + TELEPORT_BTN_X + 58, top + TELEPORT_BTN_Y + 8, tpColor, false);
+        drawActionButton(graphics, TELEPORT_BTN_X, TELEPORT_BTN_Y, TELEPORT_BTN_W, TELEPORT_BTN_H,
+                fallback("iu.space.tp.teleport_button"), canTeleport);
+        drawActionButton(graphics, RETURN_BTN_X, RETURN_BTN_Y, RETURN_BTN_W, RETURN_BTN_H,
+                fallback("iu.space.tp.return_button"), sessionActive);
 
-        boolean canReturn = sessionActive;
-        int rtColor = canReturn ? 0xFFFFFF : 0xAAA0A0;
-        graphics.drawString(this.font,
-                fallback("iu.space.tp.return_button"),
-                left + RETURN_BTN_X + 34, top + RETURN_BTN_Y + 5, rtColor, false);
-
-        if (isMouseOver(mouseX, mouseY, left + TELEPORT_BTN_X, top + TELEPORT_BTN_Y, TELEPORT_BTN_W, TELEPORT_BTN_H) && !canTeleport) {
+        if (isMouseOver(mouseX, mouseY, left + TELEPORT_BTN_X, top + TELEPORT_BTN_Y, TELEPORT_BTN_W, TELEPORT_BTN_H)
+                && !canTeleport) {
             drawTooltip(graphics, mouseX, mouseY, fallback("iu.space.tp.need_body"));
         }
     }
@@ -604,7 +654,8 @@ public class ScreenPlanetaryTranslocator extends Screen {
             lines.add(new InfoLine(starName, 0xFFFFFF));
             lines.add(new InfoLine(fallback("iu.space.tp.system") + ": " + systemName, 0xA6EFFF));
             lines.add(new InfoLine(fallback("iu.space.tp.planets") + ": " + countPlanets(systemNode), 0x7CFF7C));
-            lines.add(new InfoLine(fallback("iu.space.tp.satellites") + ": " + countSatellites(systemNode), 0x8EDFFF));
+            lines.add(new InfoLine(fallback("iu.space.tp.satellites") + ": " + countSatellites(systemNode),
+                    0x8EDFFF));
             lines.add(new InfoLine(fallback("iu.space.tp.asteroids") + ": " + countAsteroids(systemNode), 0xFFD57A));
             lines.add(new InfoLine(fallback("iu.space.tp.system_hint"), 0xD7E8FF));
             return lines;
@@ -620,42 +671,55 @@ public class ScreenPlanetaryTranslocator extends Screen {
 
             lines.add(new InfoLine(fallback("iu.body." + body.getName()), 0xFFFFFF));
             lines.add(new InfoLine(
-                    fallback("iu.space.tp.research") + ": " + (entry == null ? "0%" : ModUtils.getString(entry.researchPercent) + "%"),
+                    fallback("iu.space.tp.research") + ": " + (entry == null ? "0%" : ModUtils.getString(entry.researchPercent)
+                    + "%"),
                     research100 ? 0x76FF76 : 0xFFD560
             ));
             lines.add(new InfoLine(
-                    fallback("iu.space.tp.dimension") + ": " + (dimExists ? fallback("iu.space.tp.available") : fallback("iu.space.tp.unavailable")),
+                    fallback("iu.space.tp.dimension") + ": " + (dimExists ? fallback("iu.space.tp.available")
+                    : fallback("iu.space.tp.unavailable")),
                     dimExists ? 0x76FF76 : 0xFF8C8C
             ));
             lines.add(new InfoLine(
-                    fallback("iu.space.tp.access") + ": " + (bodyAccessible ? fallback("iu.space.tp.ready") : fallback("iu.space.tp.need_100")),
+                    fallback("iu.space.tp.access") + ": " + (bodyAccessible ? fallback("iu.space.tp.ready")
+                    : fallback("iu.space.tp.need_100")),
                     bodyAccessible ? 0x76FF76 : 0xFFD560
             ));
             lines.add(new InfoLine("Level: " + level.name(), level == EnumLevels.NONE ? 0xFF8C8C : 0x8EDFFF));
 
             if (body instanceof IPlanet planet) {
-                lines.add(new InfoLine(fallback("iu.space.tp.temperature") + ": " + planet.getTemperature() + "C°", 0xFFFFFF));
-                lines.add(new InfoLine(fallback("iu.space.tp.oxygen") + ": " + yesNo(planet.hasOxygen()), planet.hasOxygen() ? 0x76FF76 : 0xFFB0B0));
+                lines.add(new InfoLine(fallback("iu.space.tp.temperature") + ": " + planet.getTemperature()
+                        + "C°", 0xFFFFFF));
+                lines.add(new InfoLine(fallback("iu.space.tp.oxygen") + ": " + yesNo(planet.hasOxygen()), planet.hasOxygen()
+                        ? 0x76FF76 : 0xFFB0B0));
                 if (!planet.getSatelliteList().isEmpty()) {
                     lines.add(new InfoLine(fallback("iu.space.tp.moons_hint"), 0xBEEAFF));
                 }
             } else if (body instanceof ISatellite satellite) {
-                lines.add(new InfoLine(fallback("iu.space.tp.temperature") + ": " + satellite.getTemperature() + "C°", 0xFFFFFF));
-                lines.add(new InfoLine(fallback("iu.space.tp.oxygen") + ": " + yesNo(satellite.hasOxygen()), satellite.hasOxygen() ? 0x76FF76 : 0xFFB0B0));
-                lines.add(new InfoLine(fallback("iu.space.tp.parent_planet") + ": " + fallback("iu.body." + satellite.getPlanet().getName()), 0x8EDFFF));
+                lines.add(new InfoLine(fallback("iu.space.tp.temperature") + ": " + satellite.getTemperature()
+                        + "C°", 0xFFFFFF));
+                lines.add(new InfoLine(fallback("iu.space.tp.oxygen") + ": " + yesNo(satellite.hasOxygen()),
+                        satellite.hasOxygen() ? 0x76FF76 : 0xFFB0B0));
+                lines.add(new InfoLine(fallback("iu.space.tp.parent_planet") + ": " + fallback("iu.body." + satellite.getPlanet()
+                        .getName()), 0x8EDFFF));
             } else if (body instanceof IAsteroid asteroid) {
-                lines.add(new InfoLine(fallback("iu.space.tp.temperature") + ": " + asteroid.getTemperature() + "C°", 0xFFFFFF));
+                lines.add(new InfoLine(fallback("iu.space.tp.temperature") + ": " + asteroid.getTemperature()
+                        + "C°", 0xFFFFFF));
                 lines.add(new InfoLine(fallback("iu.space.tp.asteroid_info"), 0xDDEAFF));
             }
 
             double maxCharge = data.maxCharge > 0.0D ? data.maxCharge : SpaceTeleportEnergyLogic.DEFAULT_MAX_CHARGE;
             double maxStaySeconds = SpaceTeleportEnergyLogic.getDesiredStaySeconds(body);
-            double drainPerSecond = SpaceTeleportEnergyLogic.getActiveDrainPerSecond(body, maxCharge, SpaceTeleportController.CRITICAL_CHARGE);
+            double drainPerSecond = SpaceTeleportEnergyLogic.getActiveDrainPerSecond(body, maxCharge, SpaceTeleportController
+                    .CRITICAL_CHARGE);
             double teleportCost = SpaceTeleportEnergyLogic.getTeleportCost(body, SpaceTeleportController.TELEPORT_START_COST);
 
-            lines.add(new InfoLine(fallback("iu.space.tp.max_stay") + ": " + formatTicks((long) (maxStaySeconds * 20.0D)), 0xFFD560));
-            lines.add(new InfoLine(fallback("iu.space.tp.energy_drain") + ": " + ModUtils.getString(drainPerSecond) + " EF/s", 0xEAF9FF));
-            lines.add(new InfoLine(fallback("iu.space.tp.teleport_cost") + ": " + ModUtils.getString(teleportCost) + " EF", 0x8EDFFF));
+            lines.add(new InfoLine(fallback("iu.space.tp.max_stay") + ": " + formatTicks((long)(maxStaySeconds * 20.0D)),
+                    0xFFD560));
+            lines.add(new InfoLine(fallback("iu.space.tp.energy_drain") + ": " + ModUtils.getString(drainPerSecond)
+                    + " EF/s", 0xEAF9FF));
+            lines.add(new InfoLine(fallback("iu.space.tp.teleport_cost") + ": " + ModUtils.getString(teleportCost)
+                    + " EF", 0x8EDFFF));
 
             return lines;
         }
@@ -688,23 +752,33 @@ public class ScreenPlanetaryTranslocator extends Screen {
     }
 
     @Override
-    public boolean mouseScrolled(final double mouseX, final double mouseY, final double deltaX, final double deltaY) {
+    public boolean mouseScrolled(double mouseX, double mouseY, final double deltaX, final double deltaY) {
+        final double screenX = mouseX, screenY = mouseY;
+        mouseX = logicalX(mouseX);
+        mouseY = logicalY(mouseY);
+
         int left = guiLeft();
         int top = guiTop();
 
         int vx = left + LIST_VIEW_X;
         int vy = top + LIST_VIEW_Y;
-        if (mouseX >= vx && mouseX <= vx + LIST_VIEW_W && mouseY >= vy && mouseY <= vy + LIST_VIEW_H) {
+        if (mouseX >= vx && mouseX < vx + LIST_VIEW_W && mouseY >= vy && mouseY < vy + LIST_VIEW_H) {
             float maxScroll = Math.max(0.0F, getTotalContentHeight() - LIST_VIEW_H);
             scrollY = Mth.clamp(scrollY - (float) deltaY * 18.0F, 0.0F, maxScroll);
             return true;
         }
 
-        return super.mouseScrolled(mouseX, mouseY, deltaX, deltaY);
+        return super.mouseScrolled(screenX, screenY, deltaX, deltaY);
     }
 
     @Override
-    public boolean mouseClicked(final double mouseX, final double mouseY, final int button) {
+    public boolean mouseClicked(double mouseX, double mouseY, final int button) {
+        final double screenX = mouseX, screenY = mouseY;
+        mouseX = logicalX(mouseX);
+        mouseY = logicalY(mouseY);
+        if (button != 0)
+            return super.mouseClicked(screenX, screenY, button);
+
         int left = guiLeft();
         int top = guiTop();
 
@@ -734,7 +808,7 @@ public class ScreenPlanetaryTranslocator extends Screen {
             return true;
         }
 
-        HitResult hit = hitTestList((int) mouseX, (int) mouseY);
+        HitResult hit = hitTestList((int) Math.floor(mouseX),(int) Math.floor(mouseY));
         if (hit != null) {
             if (hit.systemNode != null && hit.bodyNode == null) {
                 onSystemClicked(hit.systemNode);
@@ -746,7 +820,7 @@ public class ScreenPlanetaryTranslocator extends Screen {
             }
         }
 
-        return super.mouseClicked(mouseX, mouseY, button);
+        return super.mouseClicked(screenX, screenY, button);
     }
 
     private void onSystemClicked(final SystemNode clicked) {
@@ -805,7 +879,8 @@ public class ScreenPlanetaryTranslocator extends Screen {
         float y = viewportY - scrollY;
 
         for (SystemNode systemNode : systemNodes) {
-            if (isMouseOverClipped(mouseX, mouseY, viewportX + 2, (int) y, viewportW - 4, ROW_H, viewportX, viewportY, viewportW, viewportH)) {
+            if (isMouseOverClipped(mouseX, mouseY, viewportX + 2,(int) y, viewportW - ROW_GUTTER, ROW_H, viewportX,
+                    viewportY, viewportW, viewportH)) {
                 return new HitResult(systemNode, null);
             }
 
@@ -826,7 +901,7 @@ public class ScreenPlanetaryTranslocator extends Screen {
                         bodyNode,
                         viewportX + 2 + INDENT_SYSTEM_CHILD,
                         y,
-                        viewportW - 4 - INDENT_SYSTEM_CHILD,
+                        viewportW - ROW_GUTTER - INDENT_SYSTEM_CHILD,
                         viewportX,
                         viewportY,
                         viewportW,
@@ -846,16 +921,19 @@ public class ScreenPlanetaryTranslocator extends Screen {
         return null;
     }
 
-    private BodyHitTestResult hitTestBodyBlock(final int mouseX, final int mouseY, final SystemNode systemNode, final BodyNode bodyNode, final int x, final float y, final int width, final int viewportX, final int viewportY, final int viewportW, final int viewportH, final float visibleHeightBudget) {
+    private BodyHitTestResult hitTestBodyBlock(final int mouseX, final int mouseY, final SystemNode systemNode,
+            final BodyNode bodyNode, final int x, final float y, final int width, final int viewportX, final int viewportY,
+            final int viewportW, final int viewportH, final float visibleHeightBudget) {
         if (visibleHeightBudget <= 0.01F) {
             return new BodyHitTestResult(null, 0.0F);
         }
 
         float consumed = 0.0F;
 
-        int bodyVisibleHeight = Math.min(ROW_H, (int) Math.ceil(visibleHeightBudget));
+        int bodyVisibleHeight = Math.min(ROW_H,(int) Math.ceil(visibleHeightBudget));
         if (bodyVisibleHeight >= 1) {
-            if (isMouseOverClipped(mouseX, mouseY, x, (int) y, width, bodyVisibleHeight, viewportX, viewportY, viewportW, viewportH)) {
+            if (isMouseOverClipped(mouseX, mouseY, x,(int) y, width, bodyVisibleHeight, viewportX, viewportY,
+                    viewportW, viewportH)) {
                 return new BodyHitTestResult(new HitResult(systemNode, bodyNode), Math.min(ROW_H, visibleHeightBudget));
             }
         }
@@ -877,10 +955,12 @@ public class ScreenPlanetaryTranslocator extends Screen {
                     break;
                 }
 
-                int satVisibleHeight = Math.min(ROW_H, (int) Math.ceil(remainingSatHeight));
+                int satVisibleHeight = Math.min(ROW_H,(int) Math.ceil(remainingSatHeight));
                 if (satVisibleHeight >= 1) {
-                    if (isMouseOverClipped(mouseX, mouseY, x + INDENT_PLANET_CHILD, (int) childY, width - INDENT_PLANET_CHILD, satVisibleHeight, viewportX, viewportY, viewportW, viewportH)) {
-                        return new BodyHitTestResult(new HitResult(systemNode, satelliteNode), consumed + Math.min(ROW_H, remainingSatHeight));
+                    if (isMouseOverClipped(mouseX, mouseY, x + INDENT_PLANET_CHILD,(int) childY, width - INDENT_PLANET_CHILD,
+                            satVisibleHeight, viewportX, viewportY, viewportW, viewportH)) {
+                        return new BodyHitTestResult(new HitResult(systemNode, satelliteNode), consumed + Math.min(ROW_H,
+                                remainingSatHeight));
                     }
                 }
 
@@ -894,7 +974,8 @@ public class ScreenPlanetaryTranslocator extends Screen {
         return new BodyHitTestResult(null, consumed);
     }
 
-    private boolean isMouseOverClipped(final int mouseX, final int mouseY, final int x, final int y, final int w, final int h, final int clipX, final int clipY, final int clipW, final int clipH) {
+    private boolean isMouseOverClipped(final int mouseX, final int mouseY, final int x, final int y, final int w,
+            final int h, final int clipX, final int clipY, final int clipW, final int clipH) {
         int ix1 = Math.max(x, clipX);
         int iy1 = Math.max(y, clipY);
         int ix2 = Math.min(x + w, clipX + clipW);
@@ -904,7 +985,7 @@ public class ScreenPlanetaryTranslocator extends Screen {
             return false;
         }
 
-        return mouseX >= ix1 && mouseX <= ix2 && mouseY >= iy1 && mouseY <= iy2;
+        return mouseX >= ix1 && mouseX < ix2 && mouseY >= iy1 && mouseY < iy2;
     }
 
     private void renderScrollbar(final GuiGraphics graphics, final int x, final int y, final int h, final float contentHeight) {
@@ -915,9 +996,9 @@ public class ScreenPlanetaryTranslocator extends Screen {
         graphics.fill(x, y, x + 3, y + h, 0x55253F59);
 
         float ratio = h / contentHeight;
-        int thumbH = Math.max(18, (int) (h * ratio));
+        int thumbH = Math.max(18,(int)(h * ratio));
         float maxScroll = Math.max(1.0F, contentHeight - h);
-        int thumbY = y + (int) ((scrollY / maxScroll) * (h - thumbH));
+        int thumbY = y + (int)((scrollY / maxScroll) * (h - thumbH));
 
         graphics.fill(x, thumbY, x + 3, thumbY + thumbH, 0xFF4BE9FF);
     }
@@ -947,54 +1028,87 @@ public class ScreenPlanetaryTranslocator extends Screen {
         scrollY = Mth.clamp(scrollY, 0.0F, maxScroll);
     }
 
-    private boolean isMouseOver(final double mouseX, final double mouseY, final int x, final int y, final int w, final int h) {
-        return mouseX >= x && mouseX <= x + w && mouseY >= y && mouseY <= y + h;
+    private boolean isMouseOver(final double mouseX, final double mouseY, final int x, final int y, final int w,
+            final int h) {
+        return mouseX >= x && mouseX < x + w && mouseY >= y && mouseY < y + h;
     }
 
     private void drawTooltip(final GuiGraphics graphics, final int mouseX, final int mouseY, final String text) {
-        graphics.renderTooltip(this.font, List.of(Component.literal(text)), Optional.empty(), mouseX, mouseY);
+        pendingTooltip = text;
     }
 
-    private void drawExpandMarker(final GuiGraphics graphics, final int x, final int y, final float progress, final int color) {
+    private List<Component> tooltipLines(String text) {
+        List<Component> lines = new ArrayList<>();
+        int limit = Math.max(16, Math.min(300, this.width - 24));
+        while (!text.isEmpty()) {
+            String line = this.font.plainSubstrByWidth(text, limit);
+            if (line.isEmpty())
+                line = text.substring(0, Character.charCount(text.codePointAt(0)));
+            lines.add(Component.literal(line));
+            text = text.substring(line.length());
+        }
+        return lines;
+    }
+
+    private String fitText(String text, int width) {
+        if (text == null || width <= 0)
+            return "";
+        if (this.font.width(text) <= width)
+            return text;
+        String dots = "…";
+        int available = width - this.font.width(dots);
+        return available <= 0 ? this.font.plainSubstrByWidth(text, width)
+                : this.font.plainSubstrByWidth(text, available) + dots;
+    }
+
+    private boolean pointerInClip() {
+        ScissorRect clip = scissorStack.peekLast();
+        return clip == null || isMouseOver(pointerX, pointerY, clip.x1, clip.y1, clip.x2 - clip.x1, clip.y2
+                - clip.y1);
+    }
+
+    private void drawButtonLabel(final GuiGraphics graphics, final String text, final int x, final int y,
+            final int w, final int h, final int color) {
+        String shown = fitText(text, w - 12);
+        graphics.drawString(this.font, shown, x + (w - this.font.width(shown)) / 2,
+                y + (h - this.font.lineHeight) / 2, color, false);
+        if (!shown.equals(text) && isMouseOver(pointerX, pointerY, x, y, w, h))
+            pendingTooltip = text;
+    }
+
+    private void drawActionButton(final GuiGraphics graphics, final int x, final int y, final int w, final int h,
+            final String text, final boolean enabled) {
+        boolean hover = enabled && isMouseOver(pointerX, pointerY, x, y, w, h);
+        drawPanel(graphics, x, y, w, h);
+        graphics.fill(x + 1, y + 1, x + w - 1, y + h - 1,
+                enabled ? (hover ? 0xCC285C82 : 0xAA21435F) : 0xAA172232);
+        drawButtonLabel(graphics, text, x, y, w, h, enabled ? 0xFFFFFF : 0x9FA9B8);
+    }
+
+    private void drawExpandMarker(final GuiGraphics graphics, final int x, final int y, final float progress,
+            final int color) {
         int midX = x + 4;
         int midY = y + 4;
         graphics.fill(midX - 3, midY - 1, midX + 3, midY + 1, color);
-        int alpha = (int) ((1.0F - progress) * ((color >> 24) & 255));
+        int alpha = (int)((1.0F - progress) * ((color >> 24) & 255));
         int vColor = (alpha << 24) | (color & 0x00FFFFFF);
         graphics.fill(midX - 1, midY - 3, midX + 1, midY + 3, vColor);
     }
 
-    private void drawScrollingLine(final GuiGraphics graphics, final String text, final int x, final int y, final int maxWidth, final int color, final long seed) {
-        if (text == null) {
+    private void drawScrollingLine(final GuiGraphics graphics, final String text, final int x, final int y,
+            final int maxWidth, final int color, final long seed) {
+        if (text == null || maxWidth <= 0)
             return;
+        String shown = fitText(text, maxWidth);
+
+        pushScissor(x, y, x + maxWidth, y + this.font.lineHeight + 1);
+        try {
+            graphics.drawString(this.font, shown, x, y, color, false);
+            if (!shown.equals(text) && pointerInClip())
+                pendingTooltip = text;
+        } finally {
+            popScissor();
         }
-
-        int width = this.font.width(text);
-        if (width <= maxWidth) {
-            graphics.drawString(this.font, text, x, y, color, false);
-            return;
-        }
-
-        long time = System.currentTimeMillis() + seed * 17L;
-        float hold = 800.0F;
-        float speed = 28.0F;
-        float overflow = width - maxWidth;
-        float travel = overflow + 14.0F;
-        float loop = hold + travel * speed + hold;
-        float t = time % (long) loop;
-
-        float offset;
-        if (t < hold) {
-            offset = 0.0F;
-        } else if (t < hold + travel * speed) {
-            offset = (t - hold) / speed;
-        } else {
-            offset = travel;
-        }
-
-        pushScissor(x, y, x + maxWidth, y + 10);
-        graphics.drawString(this.font, text, x - (int) offset, y, color, false);
-        popScissor();
     }
 
     private void pushScissor(final int x1, final int y1, final int x2, final int y2) {
@@ -1002,7 +1116,8 @@ public class ScreenPlanetaryTranslocator extends Screen {
 
         if (!scissorStack.isEmpty()) {
             ScissorRect prev = scissorStack.peekLast();
-            next = new ScissorRect(Math.max(prev.x1, next.x1), Math.max(prev.y1, next.y1), Math.min(prev.x2, next.x2), Math.min(prev.y2, next.y2));
+            next = new ScissorRect(Math.max(prev.x1, next.x1), Math.max(prev.y1, next.y1), Math.min(prev.x2,
+                    next.x2), Math.min(prev.y2, next.y2));
         }
 
         if (next.x2 < next.x1) {
@@ -1034,17 +1149,21 @@ public class ScreenPlanetaryTranslocator extends Screen {
         double scale = window.getGuiScale();
         int screenHeight = window.getHeight();
 
-        int sx = (int) (rect.x1 * scale);
-        int sy = (int) (screenHeight - rect.y2 * scale);
-        int sw = Math.max(0, (int) ((rect.x2 - rect.x1) * scale));
-        int sh = Math.max(0, (int) ((rect.y2 - rect.y1) * scale));
+        double ui = uiScale();
+        int sx = Math.max(0,(int) Math.ceil((uiOriginX() + rect.x1 * ui) * scale));
+        int ex = Math.min(window.getWidth(),(int) Math.floor((uiOriginX() + rect.x2 * ui) * scale));
+        int sy = Math.max(0,(int) Math.ceil(screenHeight - (uiOriginY() + rect.y2 * ui) * scale));
+        int ey = Math.min(screenHeight,(int) Math.floor(screenHeight - (uiOriginY() + rect.y1 * ui) * scale));
+        int sw = Math.max(0, ex - sx);
+        int sh = Math.max(0, ey - sy);
 
         RenderSystem.enableScissor(sx, sy, sw, sh);
     }
 
-    private void renderBar(final GuiGraphics graphics, final int x, final int y, final int w, final int h, final float progress, final int fill, final int back) {
+    private void renderBar(final GuiGraphics graphics, final int x, final int y, final int w, final int h,
+            final float progress, final int fill, final int back) {
         graphics.fill(x, y, x + w, y + h, back);
-        int fw = Math.max(0, Math.min(w, (int) (w * Mth.clamp(progress, 0.0F, 1.0F))));
+        int fw = Math.max(0, Math.min(w,(int)(w * Mth.clamp(progress, 0.0F, 1.0F))));
         graphics.fill(x, y, x + fw, y + h, fill);
         graphics.fill(x, y, x + w, y + 1, 0xFFFFFFFF);
     }
@@ -1059,7 +1178,8 @@ public class ScreenPlanetaryTranslocator extends Screen {
         return 28.0F;
     }
 
-    private void renderGlowBehindIcon(final GuiGraphics graphics, final int cx, final int cy, final int radius, final int color) {
+    private void renderGlowBehindIcon(final GuiGraphics graphics, final int cx, final int cy, final int radius,
+            final int color) {
         int a = (color >> 24) & 255;
         int rgb = color & 0x00FFFFFF;
 
@@ -1067,12 +1187,13 @@ public class ScreenPlanetaryTranslocator extends Screen {
         int a2 = Math.max(0, a / 3);
         int a3 = Math.max(0, a / 2);
 
-        graphics.fill(cx - radius, cy - radius, cx + radius, cy + radius, (a1 << 24) | rgb);
-        graphics.fill(cx - radius / 2, cy - radius / 2, cx + radius / 2, cy + radius / 2, (a2 << 24) | rgb);
-        graphics.fill(cx - radius / 3, cy - radius / 3, cx + radius / 3, cy + radius / 3, (a3 << 24) | rgb);
+        graphics.fill(cx - radius, cy - radius, cx + radius, cy + radius,(a1 << 24) | rgb);
+        graphics.fill(cx - radius / 2, cy - radius / 2, cx + radius / 2, cy + radius / 2,(a2 << 24) | rgb);
+        graphics.fill(cx - radius / 3, cy - radius / 3, cx + radius / 3, cy + radius / 3,(a3 << 24) | rgb);
     }
 
-    private void renderStarPreview3D(final GuiGraphics graphics, final IStar star, final float x, final float y, final float radius, final float z) {
+    private void renderStarPreview3D(final GuiGraphics graphics, final IStar star, final float x, final float y,
+            final float radius, final float z) {
         float gameTime = Minecraft.getInstance().level != null
                 ? Minecraft.getInstance().level.getGameTime() + renderPartialTick
                 : 0.0F;
@@ -1082,7 +1203,8 @@ public class ScreenPlanetaryTranslocator extends Screen {
         renderTexturedCube(graphics, star.getLocation(), x, y, radius, z, yaw, 18.0F, roll);
     }
 
-    private void renderBodyPreview3D(final GuiGraphics graphics, final IBody body, final float x, final float y, final float radius, final float z) {
+    private void renderBodyPreview3D(final GuiGraphics graphics, final IBody body, final float x, final float y,
+            final float radius, final float z) {
         float gameTime = Minecraft.getInstance().level != null
                 ? Minecraft.getInstance().level.getGameTime() + renderPartialTick
                 : 0.0F;
@@ -1092,7 +1214,8 @@ public class ScreenPlanetaryTranslocator extends Screen {
         renderTexturedCube(graphics, body.getLocation(), x, y, radius, z, yaw, 16.0F, roll);
     }
 
-    private void renderTexturedCube(final GuiGraphics graphics, final ResourceLocation texture, final float x, final float y, final float radius, final float z, final float yaw, final float pitch, final float roll) {
+    private void renderTexturedCube(final GuiGraphics graphics, final ResourceLocation texture, final float x,
+            final float y, final float radius, final float z, final float yaw, final float pitch, final float roll) {
         PoseStack poseStack = graphics.pose();
         poseStack.pushPose();
 
@@ -1279,14 +1402,14 @@ public class ScreenPlanetaryTranslocator extends Screen {
 
     private int multiplyAlpha(final int color, final float alphaMul) {
         int a = (color >> 24) & 255;
-        int na = Mth.clamp((int) (a * alphaMul), 0, 255);
+        int na = Mth.clamp((int)(a * alphaMul), 0, 255);
         return (na << 24) | (color & 0x00FFFFFF);
     }
 
     private enum BodyKind {
         PLANET,
-        SATELLITE,
-        ASTEROID
+                SATELLITE,
+                ASTEROID
     }
 
     private static final class SystemNode {

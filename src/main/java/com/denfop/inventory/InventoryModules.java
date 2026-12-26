@@ -1,6 +1,5 @@
 package com.denfop.inventory;
 
-
 import com.denfop.IUCore;
 import com.denfop.blockentity.base.BlockEntityAutoSpawner;
 import com.denfop.items.modules.ItemEntityModule;
@@ -10,7 +9,6 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 
 public class InventoryModules extends Inventory {
-
     private final BlockEntityAutoSpawner tile;
     private int stackSizeLimit;
 
@@ -28,7 +26,6 @@ public class InventoryModules extends Inventory {
             return false;
         }
 
-
         return CapturedMobUtils.containsSoul(itemStack);
     }
 
@@ -42,7 +39,8 @@ public class InventoryModules extends Inventory {
                 this.tile.loot_Tables[i] = IUCore.lootTables.get(captured.getResource());
                 this.tile.maxprogress[i] = 100 * captured.getCoefficient();
                 this.tile.description_mobs[i] =
-                        entityLiving.getName().getString() + "\n" + Localization.translate("iu.show.health") + (int) entityLiving.getHealth() + "/" + (int) entityLiving.getMaxHealth()
+                        entityLiving.getName().getString() + "\n" + Localization.translate("iu.show.health")
+                        + (int) entityLiving.getHealth() + "/" + (int) entityLiving.getMaxHealth()
                                 + "\n" + Localization.translate("iu.show.speed") + (int) this.tile.maxprogress[i];
             } else {
                 this.tile.mobUtils[i] = null;
@@ -72,16 +70,15 @@ public class InventoryModules extends Inventory {
             this.tile.maxprogress[index] = 100 * captured.getCoefficient();
             this.tile.loot_Tables[index] = IUCore.lootTables.get(captured.getResource());
             this.tile.description_mobs[index] =
-                    entityLiving.getName().getString() + "\n" + Localization.translate("iu.show.health") + (int) entityLiving.getHealth() + "/" + (int) entityLiving.getMaxHealth()
+                    entityLiving.getName().getString() + "\n" + Localization.translate("iu.show.health") + (int) entityLiving
+                    .getHealth() + "/" + (int) entityLiving.getMaxHealth()
                             + "\n" + Localization.translate("iu.show.speed") + (int) this.tile.maxprogress[index];
-
         } else {
             this.tile.mobUtils[index] = null;
             this.tile.loot_Tables[index] = null;
             this.tile.lootContext[index] = null;
             this.tile.maxprogress[index] = 100;
             this.tile.description_mobs[index] = "";
-
         }
         return content;
     }
@@ -93,5 +90,4 @@ public class InventoryModules extends Inventory {
     public void setStackSizeLimit(int stackSizeLimit) {
         this.stackSizeLimit = stackSizeLimit;
     }
-
 }

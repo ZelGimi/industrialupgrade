@@ -63,8 +63,6 @@ import java.util.Set;
 ;
 
 public enum BlocksGraphiteReactors implements MultiBlockEntity {
-
-
     graphite_controller(BlockEntitySimpleController.class, 0),
     graphite_adv_controller(BlockEntityAdvController.class, 1),
     graphite_imp_controller(BlockEntityImpController.class, 2),
@@ -107,7 +105,6 @@ public enum BlocksGraphiteReactors implements MultiBlockEntity {
     graphite_per_cooling(BlockEntityPerCooling.class, 39),
     ;
 
-
     private final Class<? extends BlockEntityBase> teClass;
     private final int itemMeta;
     private final Rarity rarity;
@@ -120,7 +117,6 @@ public enum BlocksGraphiteReactors implements MultiBlockEntity {
 
     BlocksGraphiteReactors(final Class<? extends BlockEntityBase> teClass, final int itemMeta) {
         this(teClass, itemMeta, Rarity.UNCOMMON);
-
     }
 
     ;
@@ -129,8 +125,6 @@ public enum BlocksGraphiteReactors implements MultiBlockEntity {
         this.teClass = teClass;
         this.itemMeta = itemMeta;
         this.rarity = rarity;
-
-
     }
 
     @Override
@@ -153,14 +147,12 @@ public enum BlocksGraphiteReactors implements MultiBlockEntity {
 
     public void buildDummies() {
         final ModContainer mc = IUCore.instance.modContainer;
-        if (mc == null || !Constants.MOD_ID.equals(mc.getModId())) {
-            throw new IllegalAccessError("Don't mess with this please.");
-        }
+
         if (this.getTeClass() != null) {
             try {
-                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO, defaultState);
+                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO,
+                        defaultState);
             } catch (Exception e) {
-
             }
         }
     }
@@ -185,7 +177,6 @@ public enum BlocksGraphiteReactors implements MultiBlockEntity {
         return "graphite_reactor";
     }
 
-
     @Override
     public String getName() {
         return this.name();
@@ -195,7 +186,6 @@ public enum BlocksGraphiteReactors implements MultiBlockEntity {
     public int getId() {
         return this.itemMeta;
     }
-
 
     @Override
     public boolean hasItem() {
@@ -209,7 +199,6 @@ public enum BlocksGraphiteReactors implements MultiBlockEntity {
 
     @Override
     public boolean hasActive() {
-        // TODO Auto-generated method stub
         return true;
     }
 

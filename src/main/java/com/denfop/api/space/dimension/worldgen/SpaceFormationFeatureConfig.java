@@ -17,7 +17,6 @@ public record SpaceFormationFeatureConfig(
         int maxHeight,
         int branches
 ) implements FeatureConfiguration {
-
     public static final Codec<SpaceFormationFeatureConfig> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             StringRepresentableCodec.of(SpaceFormationKind.values()).fieldOf("kind").forGetter(SpaceFormationFeatureConfig::kind),
             BlockState.CODEC.fieldOf("primary").forGetter(SpaceFormationFeatureConfig::primary),

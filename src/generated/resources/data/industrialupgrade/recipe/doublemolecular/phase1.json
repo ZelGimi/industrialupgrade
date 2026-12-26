@@ -1,0 +1,29 @@
+{
+  "type": "industrialupgrade:doublemolecular",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:modules/phase",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:modules/phase",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:modules/phase1",
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "energy": 7500000.0
+  }
+}

@@ -24,14 +24,14 @@ import net.minecraft.resources.ResourceLocation;
 import javax.annotation.Nonnull;
 
 public class AnalyzerCategory extends ScreenMain implements IRecipeCategory<AnalyzerHandler> {
-
     private final IDrawableStatic bg;
     JeiInform jeiInform;
 
     public AnalyzerCategory(
             final IGuiHelper guiHelper, JeiInform jeiInform
     ) {
-        super(((BlockEntityAdvAlloySmelter) BlockBaseMachine1Entity.adv_alloy_smelter.getDummyTe()).getGuiContainer(Minecraft.getInstance().player));
+        super(((BlockEntityAdvAlloySmelter) BlockBaseMachine1Entity.adv_alloy_smelter.getDummyTe()).getGuiContainer(Minecraft
+                .getInstance().player));
         this.jeiInform = jeiInform;
         this.title = net.minecraft.network.chat.Component.literal(getTitles());
         bg = guiHelper.createDrawable(ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/common3" +
@@ -39,7 +39,6 @@ public class AnalyzerCategory extends ScreenMain implements IRecipeCategory<Anal
                 250
         );
     }
-
 
     @Override
     public RecipeType<AnalyzerHandler> getRecipeType() {
@@ -51,7 +50,6 @@ public class AnalyzerCategory extends ScreenMain implements IRecipeCategory<Anal
     public String getTitles() {
         return Localization.translate(JEICompat.getBlockStack(BlockBaseMachine2Entity.analyzer).getDescriptionId());
     }
-
 
     @SuppressWarnings("removal")
     @Nonnull
@@ -70,19 +68,16 @@ public class AnalyzerCategory extends ScreenMain implements IRecipeCategory<Anal
         builder.addInvisibleIngredients(RecipeIngredientRole.OUTPUT).addItemStack(recipe.getInput());
     }
 
-
     @Override
-    public void draw(AnalyzerHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX, double mouseY) {
-
-        this.drawSplitString(stack, Minecraft.getInstance().font, Localization.translate("iu.analyzer.jei"), 5, 5,
+    public void draw(AnalyzerHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX,
+            double mouseY) {
+        this.drawSplitString(stack, Minecraft.getInstance().font, Localization.translate("iu.analyzer.jei"),
+                5, 5,
                 220, 4210752
         );
     }
 
-
     protected ResourceLocation getTexture() {
         return ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guivein.png");
     }
-
-
 }

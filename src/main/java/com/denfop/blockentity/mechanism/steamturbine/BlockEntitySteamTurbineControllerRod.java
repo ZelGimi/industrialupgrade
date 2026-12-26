@@ -25,13 +25,11 @@ import java.util.List;
 
 public class BlockEntitySteamTurbineControllerRod extends BlockEntityMultiBlockElement implements IControllerRod,
         IUpdatableTileEvent {
-
     List<IRod> list = new ArrayList<>();
 
     public BlockEntitySteamTurbineControllerRod(BlockPos pos, BlockState state) {
         super(BlockSteamTurbineEntity.steam_turbine_controller_rod, pos, state);
     }
-
 
     @Override
     public MultiBlockEntity getTeBlock() {
@@ -70,16 +68,13 @@ public class BlockEntitySteamTurbineControllerRod extends BlockEntityMultiBlockE
 
     @Override
     public void updateTileServer(final Player var1, final double var2) {
-
         BlockEntityMultiBlockElement tileMultiBlockBase =
                 (BlockEntityMultiBlockElement) this.getWorld().getBlockEntity(list.get((int) var2).getPos());
         if (tileMultiBlockBase != null && tileMultiBlockBase.getMain() != null && tileMultiBlockBase
                 .getMain()
                 .isFull() && !tileMultiBlockBase.isRemoved()) {
             tileMultiBlockBase.onActivated(var1, var1.getUsedItemHand(), Direction.NORTH, new Vec3(0, 0, 0));
-
         }
-
     }
 
     @Override
@@ -89,7 +84,8 @@ public class BlockEntitySteamTurbineControllerRod extends BlockEntityMultiBlockE
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenSteamTurbineControllerRod((ContainerMenuSteamTurbineControllerRod) menu);
     }
 
@@ -107,5 +103,4 @@ public class BlockEntitySteamTurbineControllerRod extends BlockEntityMultiBlockE
     public void setList(final List<IRod> rods) {
         list = rods;
     }
-
 }

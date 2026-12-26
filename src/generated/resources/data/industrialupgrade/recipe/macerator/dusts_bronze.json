@@ -1,0 +1,20 @@
+{
+  "type": "industrialupgrade:macerator",
+  "inputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "c:ingots/bronze",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "c:dusts/bronze",
+      "toFluidRecipe": false
+    }
+  ]
+}

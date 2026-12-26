@@ -15,10 +15,8 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
-
 @OnlyIn(Dist.CLIENT)
 public class ScreenModuleMachine<T extends ContainerMenuModuleMachine> extends ScreenMain<ContainerMenuModuleMachine> {
-
     public final ContainerMenuModuleMachine container;
 
     public ScreenModuleMachine(ContainerMenuModuleMachine container1) {
@@ -36,7 +34,6 @@ public class ScreenModuleMachine<T extends ContainerMenuModuleMachine> extends S
         ret.add(Localization.translate("iu.moduleinformation2"));
         ret.add(Localization.translate("iu.moduleinformation3"));
 
-
         return ret;
     }
 
@@ -46,7 +43,6 @@ public class ScreenModuleMachine<T extends ContainerMenuModuleMachine> extends S
         String name = Localization.translate(this.container.base.getName());
         this.drawXCenteredString(poseStack, this.imageHeight / 2, 4, Component.literal(name), 4210752, false);
     }
-
 
     protected void renderBg(GuiGraphics poseStack, float f, int x, int y) {
         super.renderBg(poseStack, f, x, y);
@@ -59,7 +55,6 @@ public class ScreenModuleMachine<T extends ContainerMenuModuleMachine> extends S
         bindTexture(ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/infobutton.png"));
         this.drawTexturedModalRect(poseStack, xoffset + 3, yoffset + 3, 0, 0, 10, 10);
         bindTexture();
-
     }
 
     protected void drawForegroundLayer(GuiGraphics poseStack, int par1, int par2) {
@@ -84,9 +79,7 @@ public class ScreenModuleMachine<T extends ContainerMenuModuleMachine> extends S
         }
     }
 
-
     public ResourceLocation getTexture() {
         return ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guimachine_main1.png");
     }
-
 }

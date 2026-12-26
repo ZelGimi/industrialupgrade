@@ -4,7 +4,6 @@ import com.denfop.blockentity.mechanism.BlockEntityPalletGenerator;
 import net.minecraft.world.entity.player.Player;
 
 public class ContainerMenuPalletGenerator extends ContainerMenuFullInv<BlockEntityPalletGenerator> {
-
     public ContainerMenuPalletGenerator(BlockEntityPalletGenerator tileEntityPalletGenerator, Player var1) {
         super(tileEntityPalletGenerator, var1);
         this.addSlotToContainer(new SlotInvSlot(tileEntityPalletGenerator.slot, 0, 50, 18));
@@ -15,5 +14,4 @@ public class ContainerMenuPalletGenerator extends ContainerMenuFullInv<BlockEnti
         this.addSlotToContainer(new SlotInvSlot(tileEntityPalletGenerator.slot, 4, 68, 36));
         this.addSlotToContainer(new SlotInvSlot(tileEntityPalletGenerator.slot, 5, 86, 36));
     }
-
 }

@@ -1,6 +1,5 @@
 package com.denfop.blockentity.transport.types;
 
-
 import com.denfop.Constants;
 import com.denfop.blocks.ISubEnum;
 import net.minecraft.resources.ResourceLocation;
@@ -21,11 +20,9 @@ public enum HeatColdType implements ISubEnum, ICableItem {
     private static final Map<String, HeatColdType> nameMap = new HashMap<>();
 
     static {
-
         for (HeatColdType type : values) {
             nameMap.put(type.getName(), type);
         }
-
     }
 
     public final int maxInsulation;
@@ -36,7 +33,8 @@ public enum HeatColdType implements ISubEnum, ICableItem {
     public final double capacity1;
     private final ResourceLocation texture;
 
-    HeatColdType(int maxInsulation, int minColoredInsulation, float thickness, double loss, double capacity, double capacity1) {
+    HeatColdType(int maxInsulation, int minColoredInsulation, float thickness, double loss, double capacity,
+            double capacity1) {
         this.maxInsulation = maxInsulation;
         this.minColoredInsulation = minColoredInsulation;
         this.thickness = thickness;
@@ -63,7 +61,6 @@ public enum HeatColdType implements ISubEnum, ICableItem {
         return this.name() + "_pipes";
     }
 
-
     public int getId() {
         return this.ordinal();
     }
@@ -77,7 +74,6 @@ public enum HeatColdType implements ISubEnum, ICableItem {
     public String getMainPath() {
         return "heatcold";
     }
-
 
     @Override
     public ResourceLocation getRecourse() {

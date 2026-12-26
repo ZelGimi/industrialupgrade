@@ -1,0 +1,20 @@
+{
+  "type": "industrialupgrade:quantum_quarry_separator",
+  "inputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "c:raw_materials/strontium",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "c:raw_materials/strontium",
+      "toFluidRecipe": false
+    }
+  ]
+}

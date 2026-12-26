@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.blockentity.MultiBlockEntity;
@@ -43,7 +42,6 @@ import java.util.Set;
 import static com.denfop.utils.ModUtils.getVecFromVec3i;
 
 public class BlockEntityChickenFarm extends BlockEntityInventory implements IUpgradableBlock {
-
     private static final int RADIUS = 4;
     private static final int MAX_CHICKENS = 25;
     public final Inventory slotSeeds;
@@ -73,8 +71,10 @@ public class BlockEntityChickenFarm extends BlockEntityInventory implements IUpg
         this.upgradeSlot = new InventoryUpgrade(this, 4);
         this.componentUpgrade = this.addComponent(new ComponentUpgradeSlots(this, upgradeSlot));
 
-        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("chicken_farm_soil_pollution_amount", 0.1D)));
-        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("chicken_farm_air_pollution_amount", 0.1D)));
+        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("chicken_farm_soil_pollution_amount",
+                0.1D)));
+        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("chicken_farm_air_pollution_amount",
+                0.1D)));
         visible = this.addComponent(new ComponentVisibleArea(this));
     }
 
@@ -85,8 +85,8 @@ public class BlockEntityChickenFarm extends BlockEntityInventory implements IUpg
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
-
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenChickenFarm((ContainerMenuChickenFarm) menu);
     }
 
@@ -114,7 +114,6 @@ public class BlockEntityChickenFarm extends BlockEntityInventory implements IUpg
         }
     }
 
-
     @Override
     public void onLoaded() {
         super.onLoaded();
@@ -129,11 +128,9 @@ public class BlockEntityChickenFarm extends BlockEntityInventory implements IUpg
             List<Chicken> chickens = level.getEntitiesOfClass(Chicken.class, searchArea);
             collectEggs(searchArea);
 
-
             if (chickens.size() < MAX_CHICKENS) {
                 breedChickens(chickens);
             }
-
 
             if (chickens.size() > MAX_CHICKENS) {
                 killExcessChickens(chickens);
@@ -152,7 +149,6 @@ public class BlockEntityChickenFarm extends BlockEntityInventory implements IUpg
         }
     }
 
-
     private void breedChickens(List<Chicken> chickens) {
         for (int i = 0; i < chickens.size(); i++) {
             for (int j = i + 1; j < chickens.size(); j++) {
@@ -165,7 +161,6 @@ public class BlockEntityChickenFarm extends BlockEntityInventory implements IUpg
                         chicken2.getAge() == 0 &&
                         !chicken1.isInLove() &&
                         !chicken2.isInLove()) {
-
                     chicken1.setInLove(null);
                     chicken2.setInLove(null);
                     this.slotSeeds.get(0).shrink(2);
@@ -174,7 +169,6 @@ public class BlockEntityChickenFarm extends BlockEntityInventory implements IUpg
             }
         }
     }
-
 
     private void collectEggs(AABB area) {
         List<ItemEntity> items = level.getEntitiesOfClass(ItemEntity.class, area, e -> !e.isSpectator());
@@ -188,7 +182,6 @@ public class BlockEntityChickenFarm extends BlockEntityInventory implements IUpg
         }
     }
 
-
     public Set<UpgradableProperty> getUpgradableProperties() {
         return EnumSet.of(
                 UpgradableProperty.Transformer,
@@ -197,5 +190,4 @@ public class BlockEntityChickenFarm extends BlockEntityInventory implements IUpg
                 UpgradableProperty.ItemInput
         );
     }
-
 }

@@ -24,7 +24,6 @@ public record SpaceOreFeatureConfig(
         boolean requireNearLava,
         boolean caveOnly
 ) implements FeatureConfiguration {
-
     public static final Codec<SpaceOreFeatureConfig> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             Codec.STRING.fieldOf("body_id").forGetter(SpaceOreFeatureConfig::bodyId),
             Codec.STRING.fieldOf("ore_block_id").forGetter(SpaceOreFeatureConfig::oreBlockId),

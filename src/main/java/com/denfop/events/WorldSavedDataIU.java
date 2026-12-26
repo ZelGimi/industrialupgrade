@@ -10,6 +10,7 @@ import com.denfop.api.space.IBody;
 import com.denfop.api.space.SpaceNet;
 import com.denfop.api.space.fakebody.*;
 import com.denfop.api.vein.common.VeinBase;
+import com.denfop.api.vein.common.VeinSurveyEntry;
 import com.denfop.api.vein.common.VeinSystem;
 import com.denfop.api.vein.gas.GasVeinBase;
 import com.denfop.api.vein.gas.GasVeinSystem;
@@ -44,10 +45,12 @@ import static com.denfop.world.vein.AlgorithmVein.shellClusterChuncks;
 import static com.denfop.world.vein.AlgorithmVein.volcano;
 
 public class WorldSavedDataIU extends SavedData {
-
     private static final String SHELLS_COMPACT = "shellClusterChunksCompact";
     private static final int SHELLS_COMPACT_STRIDE = 4;
     private static final long SLOW_SAVE_WARN_NS = 1_000_000_000L;
+    private static final String VEIN_SURVEY_JOURNAL = "vein_survey_journal";
+    private static volatile WorldSavedDataIU activeInstance;
+    private final Map<UUID, Map<String, VeinSurveyEntry>> veinSurveyJournal = new HashMap<>();
 
     public int col;
     Level world;
@@ -55,16 +58,23 @@ public class WorldSavedDataIU extends SavedData {
 
     public WorldSavedDataIU() {
         super();
-        this.readNBT(new CompoundTag(), IUCore.registry == null ? IUCore.registryAccess : IUCore.registry);
-
-    }
-
-    public WorldSavedDataIU(String name) {
-        super();
     }
 
     public static WorldSavedDataIU create() {
-        return new WorldSavedDataIU();
+        WorldSavedDataIU data = new WorldSavedDataIU();
+        activeInstance = data;
+        data.bindVeinPersistence();
+        return data;
+    }
+
+    public static WorldSavedDataIU getActive() {
+        return activeInstance;
+    }
+
+    private void bindVeinPersistence() {
+        if (VeinSystem.system != null) {
+            VeinSystem.system.setChangeListener(this::setDirty);
+        }
     }
 
     public static WorldSavedDataIU load(CompoundTag compound, HolderLookup.Provider lookupProvider) {
@@ -188,7 +198,7 @@ public class WorldSavedDataIU extends SavedData {
         return tag;
     }
 
-    private static <T> T timedSection(String name, Supplier<T> supplier) {
+    private static<T> T timedSection(String name, Supplier<T> supplier) {
         long start = System.nanoTime();
         T result = supplier.get();
         long elapsed = System.nanoTime() - start;
@@ -201,16 +211,23 @@ public class WorldSavedDataIU extends SavedData {
     private static void warnSlowSave(long start, CompoundTag compound) {
         long elapsed = System.nanoTime() - start;
         if (elapsed > SLOW_SAVE_WARN_NS) {
-            IUCore.LOGGER.warn("[IU saved-data] WorldSavedDataIU.save took {} ms. Keys: {}", elapsed / 1_000_000L, compound.getAllKeys());
+            IUCore.LOGGER.warn("[IU saved-data] WorldSavedDataIU.save took {} ms. Keys: {}", elapsed / 1_000_000L,
+                    compound.getAllKeys());
         }
     }
 
     public void readNBT(CompoundTag compound, HolderLookup.Provider lookupProvider) {
+        if (VeinSystem.system != null) {
+            VeinSystem.system.setChangeListener(null);
+        }
+        activeInstance = this;
+        loadVeinSurveyJournal(compound.getCompound(VEIN_SURVEY_JOURNAL));
         SpaceNet.instance.getFakeSpaceSystem().unload();
-        shellClusterChuncks = new HashMap<>();
-        if (compound.contains("shells")) {
-
-            loadShellClusterChunks(compound.getCompound("shells"));
+        if (!com.denfop.datagen.loader.VeinDataLoader.worldInitialized()) {
+            shellClusterChuncks = new HashMap<>();
+            volcano = null;
+            if (compound.contains("shells"))
+                loadShellClusterChunks(compound.getCompound("shells"));
         }
         if (compound.contains("fakePlayers")) {
             ListTag fakePlayersList = compound.getList("fakePlayers", 10);
@@ -219,11 +236,11 @@ public class WorldSavedDataIU extends SavedData {
                 UUID name = nbt.getUUID("name");
                 ListTag fakesBody = nbt.getList("fakesBody", 10);
                 ListTag dataBody = nbt.getList("dataBody", 10);
-                final Map<IBody, Data> map = new HashMap<>();
+                final Map<String, Double> map = new HashMap<>();
                 for (int ii = 0; ii < dataBody.size(); ii++) {
                     CompoundTag nbt1 = dataBody.getCompound(ii);
-                    Data data = new Data(nbt1.getCompound("data"));
-                    map.put(data.getBody(), data);
+                    CompoundTag nbt2 = nbt1.getCompound("data");
+                    map.put(nbt2.getString("nameBody"), nbt2.getDouble("percent"));
                 }
                 SpaceNet.instance.getFakeSpaceSystem().addDataBody(name, map);
                 List<IFakeBody> fakeBodies = new LinkedList<>();
@@ -251,7 +268,6 @@ public class WorldSavedDataIU extends SavedData {
                         SpaceNet.instance.getFakeSpaceSystem().getSpaceTable(fakePlanet.getPlayer()).put(fakePlanet.getAsteroid(),
                                 fakePlanet.getSpaceOperation());
                     }
-
                 }
                 SpaceNet.instance.getFakeSpaceSystem().getBodyMap().put(name, new ArrayList<>(fakeBodies));
             }
@@ -337,7 +353,6 @@ public class WorldSavedDataIU extends SavedData {
                     playerMap.put(playerUUID, value);
                 }
 
-
                 EnumPrimitive primitiveType = EnumPrimitive.values()[primitiveCompound.getInt("id")];
                 PrimitiveHandler.getMapPrimitives().put(primitiveType, playerMap);
             }
@@ -352,9 +367,7 @@ public class WorldSavedDataIU extends SavedData {
         }
         RelocatorNetwork.instance.onUnload();
         if (compound.contains("relocator")) {
-
             CompoundTag tag8 = compound.getCompound("relocator");
-
 
             ListTag nbtTagList = tag8.getList("worldUUID", 10);
 
@@ -377,10 +390,8 @@ public class WorldSavedDataIU extends SavedData {
                         uuidMap.put(uuid, points);
                     }
 
-
                     RelocatorNetwork.instance.getWorldDataPoints().put(resourceKey, uuidMap);
                 }
-
             }
         } else {
             compound.put("relocator", new CompoundTag());
@@ -416,6 +427,178 @@ public class WorldSavedDataIU extends SavedData {
             }
         }
         uuidGuideMap = mapData;
+        bindVeinPersistence();
+        activeInstance = this;
+    }
+
+    private void loadVeinSurveyJournal(CompoundTag journalTag) {
+        veinSurveyJournal.clear();
+        if (!journalTag.contains("players", 9)) {
+            return;
+        }
+        ListTag players = journalTag.getList("players", 10);
+        for (int i = 0; i < players.size(); i++) {
+            CompoundTag playerTag = players.getCompound(i);
+            if (!playerTag.hasUUID("player")) {
+                continue;
+            }
+            UUID playerId = playerTag.getUUID("player");
+            Map<String, VeinSurveyEntry> entries = veinSurveyJournal.computeIfAbsent(playerId, id -> new HashMap<>());
+            ListTag entryList = playerTag.getList("entries", 10);
+            for (int j = 0; j < entryList.size(); j++) {
+                VeinSurveyEntry entry = VeinSurveyEntry.load(entryList.getCompound(j));
+                if (!entry.getId().isBlank()) {
+                    VeinSurveyEntry duplicate = entries.putIfAbsent(entry.getId(), entry);
+                    if (duplicate != null) {
+                        duplicate.mergeDiscovery(entry);
+                    }
+                }
+            }
+            if (!entries.isEmpty()) {
+                veinSurveyJournal.put(playerId, entries);
+            }
+        }
+    }
+
+    private CompoundTag saveVeinSurveyJournal() {
+        CompoundTag journal = new CompoundTag();
+        ListTag players = new ListTag();
+        for (Map.Entry<UUID, Map<String, VeinSurveyEntry>> playerEntry : veinSurveyJournal.entrySet()) {
+            CompoundTag playerTag = new CompoundTag();
+            playerTag.putUUID("player", playerEntry.getKey());
+            ListTag entries = new ListTag();
+            for (VeinSurveyEntry entry : playerEntry.getValue().values()) {
+                entries.add(entry.save());
+            }
+            playerTag.put("entries", entries);
+            players.add(playerTag);
+        }
+        journal.put("players", players);
+        return journal;
+    }
+
+    public synchronized int getSurveyEntryCount(UUID playerId) {
+        Map<String, VeinSurveyEntry> entries = veinSurveyJournal.get(playerId);
+        return entries == null ? 0 : entries.size();
+    }
+
+    public synchronized void recordSurveyField(UUID playerId, Level level, VeinBase root) {
+        recordSurveyField(playerId, level, root, null);
+    }
+
+    public synchronized boolean recordSurveyField(UUID playerId, Level level, VeinBase root, String expectedFieldId) {
+        if (playerId == null || root == null)
+            return false;
+        Map<ChunkPos, VeinSurveyEntry> snapshots = new java.util.LinkedHashMap<>();
+        VeinSurveyEntry.snapshotField(level, root, snapshots);
+        VeinSurveyEntry selected = snapshots.get(root.getChunk());
+        if (selected == null || (expectedFieldId != null && !expectedFieldId.equals(selected.getId())))
+            return false;
+        recordSurveySnapshots(playerId, snapshots);
+        return true;
+    }
+
+    public synchronized void recordSurveyArea(UUID playerId, Level level, ChunkPos center) {
+        if (playerId == null || center == null)
+            return;
+        recordSurveySnapshots(playerId, VeinSurveyEntry.snapshotArea(level, center));
+    }
+
+    private void recordSurveySnapshots(UUID playerId, Map<ChunkPos, VeinSurveyEntry> snapshots) {
+        if (snapshots.isEmpty())
+            return;
+        Map<String, VeinSurveyEntry> entries = veinSurveyJournal.computeIfAbsent(playerId, id -> new HashMap<>());
+        Map<String, VeinSurveyEntry> updates = new java.util.LinkedHashMap<>();
+        for (VeinSurveyEntry snapshot : snapshots.values())
+            updates.putIfAbsent(snapshot.getId(), snapshot);
+        boolean changed = false;
+        List<VeinSurveyEntry> oldEntries = new ArrayList<>(entries.values());
+        oldEntries.sort(java.util.Comparator.comparingLong(VeinSurveyEntry::getDiscoveredAt)
+                .thenComparing(VeinSurveyEntry::getId));
+        for (VeinSurveyEntry old : oldEntries) {
+            VeinSurveyEntry updated = snapshots.get(new ChunkPos(old.getAnchorChunkX(), old.getAnchorChunkZ()));
+
+            if (updated == null || !updated.matchesResource(old))
+                continue;
+            updated.mergeDiscovery(old);
+            if (!updated.getId().equals(old.getId())) {
+                entries.remove(old.getId());
+                changed = true;
+            }
+        }
+        for (VeinSurveyEntry updated : updates.values()) {
+            VeinSurveyEntry previous = entries.get(updated.getId());
+            if (previous != null)
+                updated.mergeDiscovery(previous);
+            if (previous == null || !previous.hasSameStats(updated)
+                    || previous.isPinned() != updated.isPinned()
+                    || !previous.getLabel().equals(updated.getLabel())
+                    || previous.getDiscoveredAt() != updated.getDiscoveredAt()) {
+                entries.put(updated.getId(), updated);
+                changed = true;
+            }
+        }
+        if (changed)
+            setDirty();
+    }
+
+    public synchronized List<VeinSurveyEntry> getSurveyEntries(UUID playerId, Level level) {
+        Map<String, VeinSurveyEntry> stored = veinSurveyJournal.get(playerId);
+        if (stored == null || stored.isEmpty())
+            return List.of();
+        boolean changed = false;
+
+        List<VeinSurveyEntry> result = new ArrayList<>(stored.size());
+        for (Map.Entry<String, VeinSurveyEntry> row : stored.entrySet()) {
+            VeinSurveyEntry previous = row.getValue();
+            VeinSurveyEntry current = previous;
+            if (level != null && Level.OVERWORLD.equals(level.dimension()) && VeinSystem.system != null) {
+                VeinBase root = VeinSystem.system.getVein(new ChunkPos(previous.getAnchorChunkX(), previous.getAnchorChunkZ()));
+                if (root != VeinSystem.system.getEMPTY() && root.getMaxCol() > 0 && previous.matchesResource(root)) {
+                    List<VeinBase> members = VeinSystem.system.getSurveyMembers(level, root.getChunk());
+                    VeinSurveyEntry refreshed = VeinSurveyEntry.fromField(root, members, previous, previous.getDiscoveredAt());
+                    if (refreshed != null)
+                        current = refreshed.withSavedAnchor(previous);
+                }
+            }
+            if (!previous.hasSameStats(current)) {
+                row.setValue(current);
+                changed = true;
+            }
+            result.add(current);
+        }
+        if (changed)
+            setDirty();
+        result.sort(java.util.Comparator.comparing(VeinSurveyEntry::isPinned).reversed()
+                .thenComparing(VeinSurveyEntry::getDiscoveredAt, java.util.Comparator.reverseOrder())
+                .thenComparingInt(VeinSurveyEntry::getAnchorChunkX)
+                .thenComparingInt(VeinSurveyEntry::getAnchorChunkZ)
+                .thenComparing(VeinSurveyEntry::getId));
+        return List.copyOf(result);
+    }
+
+    public synchronized boolean toggleSurveyPin(UUID playerId, String entryId) {
+        Map<String, VeinSurveyEntry> entries = veinSurveyJournal.get(playerId);
+        if (entries == null) {
+            return false;
+        }
+        VeinSurveyEntry entry = entries.get(entryId);
+        if (entry == null) {
+            return false;
+        }
+        entry.setPinned(!entry.isPinned());
+        setDirty();
+        return true;
+    }
+
+    public synchronized boolean setSurveyLabel(UUID playerId, String entryId, String label) {
+        Map<String, VeinSurveyEntry> entries = veinSurveyJournal.get(playerId);
+        if (entries == null || !entries.containsKey(entryId)) {
+            return false;
+        }
+        entries.get(entryId).setLabel(label);
+        setDirty();
+        return true;
     }
 
     public Level getWorld() {
@@ -427,7 +610,6 @@ public class WorldSavedDataIU extends SavedData {
     }
 
     public CompoundTag getTagCompound() {
-
         return this.tagCompound;
     }
 
@@ -443,28 +625,31 @@ public class WorldSavedDataIU extends SavedData {
             nbt.putUUID("name", player);
             final List<IFakeBody> list = SpaceNet.instance.getFakeSpaceSystem().getBodyMap().get(
                     player);
-            final Map<IBody, Data> map = SpaceNet.instance.getFakeSpaceSystem().getDataFromUUID(
+            final Map<String, Double> map = SpaceNet.instance.getFakeSpaceSystem().getDataFromUUID(
                     player);
             ListTag fakesBody = new ListTag();
             for (IFakeBody fakeBody : new ArrayList<>(list)) {
                 CompoundTag nbt1 = new CompoundTag();
                 if (fakeBody instanceof IFakePlanet) {
-                    nbt1.putByte("id", (byte) 0);
+                    nbt1.putByte("id",(byte) 0);
                 }
                 if (fakeBody instanceof IFakeSatellite) {
-                    nbt1.putByte("id", (byte) 1);
+                    nbt1.putByte("id",(byte) 1);
                 }
                 if (fakeBody instanceof IFakeAsteroid) {
-                    nbt1.putByte("id", (byte) 2);
+                    nbt1.putByte("id",(byte) 2);
                 }
                 fakeBody.writeNBTTagCompound(nbt1, p_323640_);
                 fakesBody.add(nbt1);
             }
             nbt.put("fakesBody", fakesBody);
             ListTag dataBody = new ListTag();
-            for (Map.Entry<IBody, Data> dataEntry : new HashMap<>(map).entrySet()) {
+            for (Map.Entry<String, Double> dataEntry : map.entrySet()) {
                 CompoundTag nbt1 = new CompoundTag();
-                nbt1.put("data", dataEntry.getValue().writeNBT());
+                CompoundTag nbt2 = new CompoundTag();
+                nbt2.putString("nameBody", dataEntry.getKey());
+                nbt2.putDouble("percent", dataEntry.getValue());
+                nbt1.put("data", nbt2);
                 dataBody.add(nbt1);
             }
             nbt.put("dataBody", dataBody);
@@ -477,6 +662,7 @@ public class WorldSavedDataIU extends SavedData {
             veinsList.add(vein.writeTag());
         }
         compound.put("veins", veinsList);
+        compound.put(VEIN_SURVEY_JOURNAL, saveVeinSurveyJournal());
 
         ListTag coloniesList = new ListTag();
         for (UUID player : new ArrayList<>(SpaceNet.instance.getColonieNet().getList())) {
@@ -514,7 +700,7 @@ public class WorldSavedDataIU extends SavedData {
         }
         compound.put("streaks", streaksList);
 
-        compound.put("pollution", timedSection("pollution", () -> PollutionManager.pollutionManager.writeCompound()));
+        compound.put("pollution", timedSection("pollution",() -> PollutionManager.pollutionManager.writeCompound()));
 
         ListTag earthQuarryList = new ListTag();
         for (ChunkPos chunkPos : new ArrayList<>(BlockEntityEarthQuarryController.chunkPos)) {
@@ -592,11 +778,16 @@ public class WorldSavedDataIU extends SavedData {
             data.put("list", list);
             compound.put("guide_book", data);
         }
-        compound.put("shells", timedSection("shells", WorldSavedDataIU::saveShellClusterChunks));
+        com.denfop.world.vein.AlgorithmVein.REGISTRY_LOCK.readLock().lock();
+        try {
+            compound.put("vein_registry", com.denfop.datagen.loader.VeinDataLoader.savedMetadata());
+            compound.put("shells", timedSection("shells", WorldSavedDataIU::saveShellClusterChunks));
+        } finally {
+            com.denfop.world.vein.AlgorithmVein.REGISTRY_LOCK.readLock().unlock();
+        }
         this.tagCompound = compound;
         warnSlowSave(saveStart, compound);
         IUCore.LOGGER.warn("[IU saved-data] Saving section successes.");
         return compound;
     }
-
 }

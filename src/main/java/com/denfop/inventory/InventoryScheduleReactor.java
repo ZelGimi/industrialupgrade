@@ -11,14 +11,14 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class InventoryScheduleReactor extends Inventory {
-
     private final int type;
     private final int level;
     private final int x;
     private final int y;
     Map<Integer, ItemStack> accepts = new HashMap<>();
 
-    public InventoryScheduleReactor(final CustomWorldContainer base, final int type, final int level, int x, int y) {
+    public InventoryScheduleReactor(final CustomWorldContainer base, final int type, final int level, int x,
+            int y) {
         super(base, TypeItemSlot.INPUT_OUTPUT, 1);
         this.type = type;
         this.level = level;
@@ -85,5 +85,4 @@ public class InventoryScheduleReactor extends Inventory {
         }
         return content;
     }
-
 }

@@ -35,7 +35,6 @@ import javax.annotation.Nullable;
 import java.util.List;
 
 public class SpaceGeyserBlock extends BaseEntityBlock {
-
     public static final EnumProperty<SpaceVentType> VENT_TYPE = EnumProperty.create("vent_type", SpaceVentType.class);
     public static final BooleanProperty ACTIVE = BooleanProperty.create("active");
     public static final MapCodec<SpaceGeyserBlock> CODEC = simpleCodec((p_304364_) -> new SpaceGeyserBlock());
@@ -76,7 +75,7 @@ public class SpaceGeyserBlock extends BaseEntityBlock {
 
     @Nullable
     @Override
-    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(
+    public<T extends BlockEntity> BlockEntityTicker<T> getTicker(
             final Level level,
             final BlockState state,
             final BlockEntityType<T> type
@@ -165,7 +164,8 @@ public class SpaceGeyserBlock extends BaseEntityBlock {
     }
 
     @Override
-    public ItemStack getCloneItemStack(BlockState state, HitResult target, LevelReader level, BlockPos pos, Player player) {
+    public ItemStack getCloneItemStack(BlockState state, HitResult target, LevelReader level, BlockPos pos,
+            Player player) {
         final BlockEntity be = level.getBlockEntity(pos);
         if (be instanceof SpaceGeyserBlockEntity geyser) {
             final BlockState sourceState = geyser.getSourceState();
@@ -178,7 +178,8 @@ public class SpaceGeyserBlock extends BaseEntityBlock {
                         false
                 );
 
-                final ItemStack delegated = sourceState.getCloneItemStack(redirectedHit, level, sourcePos, player);
+                final ItemStack delegated = sourceState.getCloneItemStack(redirectedHit, level, sourcePos,
+                        player);
                 if (!delegated.isEmpty()) {
                     return delegated;
                 }

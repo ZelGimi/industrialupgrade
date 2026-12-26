@@ -18,7 +18,6 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
 public class BlockEntityAnalyzerChest extends BlockEntityInventory {
-
     public InventoryOutput outputSlot = new InventoryOutput(this, 36);
 
     public BlockEntityAnalyzerChest(BlockPos pos, BlockState state) {
@@ -32,18 +31,16 @@ public class BlockEntityAnalyzerChest extends BlockEntityInventory {
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(final Player entityPlayer, final ContainerMenuBase<? extends CustomWorldContainer> b) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(final Player entityPlayer,
+            final ContainerMenuBase<? extends CustomWorldContainer> b) {
         return new ScreenAnalyzerChest((ContainerMenuAnalyzerChest) b);
     }
 
     public MultiBlockEntity getTeBlock() {
-
         return BlockBaseMachine3Entity.analyzer_chest;
     }
 
     public BlockTileEntity getBlock() {
         return IUItem.basemachine2.getBlock(getTeBlock());
     }
-
-
 }

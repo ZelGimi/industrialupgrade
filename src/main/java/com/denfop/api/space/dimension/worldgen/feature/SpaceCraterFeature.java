@@ -11,7 +11,6 @@ import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 
 public class SpaceCraterFeature extends Feature<SpaceBodyFeatureConfig> {
-
     public SpaceCraterFeature(final Codec<SpaceBodyFeatureConfig> codec) {
         super(codec);
     }
@@ -42,19 +41,21 @@ public class SpaceCraterFeature extends Feature<SpaceBodyFeatureConfig> {
                 double dist = Math.sqrt(distSq) / radius;
                 int x = center.getX() + dx;
                 int z = center.getZ() + dz;
-                int topY = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE_WG, x, z);
+                int topY = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE_WG,
+                        x, z);
                 double bowl = 1.0D - dist * dist;
-                int carveDepth = Math.max(1, (int) Math.round(depth * bowl));
+                int carveDepth = Math.max(1,(int) Math.round(depth * bowl));
 
                 for (int i = 0; i < carveDepth; i++) {
                     BlockPos cut = new BlockPos(x, topY - i - 1, z);
                     if (WorldgenSupport.canReplace(level, cut)) {
-                        level.setBlock(cut, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 2);
+                        level.setBlock(cut, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(),
+                                2);
                     }
                 }
 
                 if (dist >= 0.7D && dist <= 1.0D) {
-                    int rimHeight = Math.max(1, (int) Math.round((1.0D - Math.abs(0.86D - dist) * 6.0D) * 3.0D));
+                    int rimHeight = Math.max(1,(int) Math.round((1.0D - Math.abs(0.86D - dist) * 6.0D) * 3.0D));
                     for (int i = 0; i < rimHeight; i++) {
                         BlockPos place = new BlockPos(x, topY + i - 1, z);
                         if (level.getBlockState(place).isAir()) {

@@ -16,8 +16,6 @@ import net.neoforged.api.distmarker.OnlyIn;
 import java.util.List;
 
 public class BlockEntityOtherPart extends BlockEntityMultiBlockElement implements IOtherBlastPart {
-
-
     public BlockEntityOtherPart(BlockPos pos, BlockState state) {
         super(BlockBlastFurnaceEntity.blast_furnace_part, pos, state);
     }
@@ -31,7 +29,8 @@ public class BlockEntityOtherPart extends BlockEntityMultiBlockElement implement
                 IUItem.blastfurnace.getItem(0)
         ).getDescriptionId()));
         tooltip.add(Localization.translate("iu.blastfurnace.info4"));
-        tooltip.add(Localization.translate("iu.blastfurnace.info5") + com.denfop.utils.ModUtils.cleanComponentString(new ItemStack(IUItem.ForgeHammer.getItem()).getDisplayName().getString()));
+        tooltip.add(Localization.translate("iu.blastfurnace.info5") + new ItemStack(IUItem.ForgeHammer.getItem()).getHoverName()
+                .getString());
         tooltip.add(Localization.translate("iu.blastfurnace.info6"));
     }
 
@@ -42,5 +41,4 @@ public class BlockEntityOtherPart extends BlockEntityMultiBlockElement implement
     public BlockTileEntity getBlock() {
         return IUItem.blastfurnace.getBlock(getTeBlock().getId());
     }
-
 }

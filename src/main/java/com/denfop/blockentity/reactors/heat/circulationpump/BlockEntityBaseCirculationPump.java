@@ -18,7 +18,6 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
 public class BlockEntityBaseCirculationPump extends BlockEntityMultiBlockElement implements ICirculationPump {
-
     private final int levelBlock;
     private final Inventory slot;
     private int power;
@@ -30,7 +29,8 @@ public class BlockEntityBaseCirculationPump extends BlockEntityMultiBlockElement
         this.slot = new Inventory(this, Inventory.TypeItemSlot.INPUT, 1) {
             @Override
             public boolean canPlaceItem(final int index, final ItemStack stack) {
-                return stack.getItem() instanceof ItemsPumps && ((ItemsPumps) stack.getItem()).getLevel() <= ((BlockEntityBaseCirculationPump) this.base).getBlockLevel();
+                return stack.getItem() instanceof ItemsPumps && ((ItemsPumps) stack.getItem()).getLevel() <= ((BlockEntityBaseCirculationPump) this
+                        .base).getBlockLevel();
             }
 
             @Override
@@ -48,17 +48,38 @@ public class BlockEntityBaseCirculationPump extends BlockEntityMultiBlockElement
         };
     }
 
+    private boolean isUsablePump(ItemStack stack) {
+        return !stack.isEmpty() && stack.getItem() instanceof ItemsPumps pump
+                && pump.getCustomDamage(stack) < pump.getMaxCustomDamage(stack);
+    }
+
     @Override
     public void updateEntityServer() {
         super.updateEntityServer();
         if (this.getWorld().getGameTime() % 20 == 0) {
-            if (!this.getSlot().get(0).isEmpty() && ((ItemsPumps) this.getSlot().get(0).getItem()).getBarWidth(this
-                    .getSlot()
-                    .get(0)) == 0) {
-                this.getSlot().set(0, ItemStack.EMPTY);
+            ItemStack stack = this.slot.get(0);
+            if (!stack.isEmpty() && stack.getItem() instanceof ItemsPumps pump
+                    && pump.getCustomDamage(stack) >= pump.getMaxCustomDamage(stack)) {
+                this.slot.set(0, ItemStack.EMPTY);
+                this.setChanged();
             }
-
         }
+    }
+
+    @Override
+    public void wearOneCycle() {
+        ItemStack stack = this.slot.get(0);
+        if (!isUsablePump(stack))
+            return;
+        ItemsPumps pump = (ItemsPumps) stack.getItem();
+
+        pump.applyCustomDamage(stack, 1, null);
+        if (pump.getCustomDamage(stack) >= pump.getMaxCustomDamage(stack)) {
+            this.slot.set(0, ItemStack.EMPTY);
+        } else {
+            this.slot.set(0, stack);
+        }
+        this.setChanged();
     }
 
     @Override
@@ -68,9 +89,7 @@ public class BlockEntityBaseCirculationPump extends BlockEntityMultiBlockElement
             if (this.getSlot().get(0).isEmpty()) {
                 this.setEnergy(0);
                 this.setPower(0);
-
             } else {
-
                 this.setEnergy(((ItemsPumps) this.getSlot().get(0).getItem()).getEnergy());
                 this.setPower(((ItemsPumps) this.getSlot().get(0).getItem()).getPower());
             }
@@ -84,7 +103,8 @@ public class BlockEntityBaseCirculationPump extends BlockEntityMultiBlockElement
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenHeatCirculationPump((ContainerMenuHeatCirculationPump) menu);
     }
 
@@ -99,7 +119,7 @@ public class BlockEntityBaseCirculationPump extends BlockEntityMultiBlockElement
     }
 
     public int getEnergy() {
-        return energy;
+        return isUsablePump(this.slot.get(0)) ? energy : 0;
     }
 
     public void setEnergy(final int energy) {
@@ -107,7 +127,7 @@ public class BlockEntityBaseCirculationPump extends BlockEntityMultiBlockElement
     }
 
     public int getPower() {
-        return power;
+        return isUsablePump(this.slot.get(0)) ? power : 0;
     }
 
     public void setPower(final int power) {
@@ -117,5 +137,4 @@ public class BlockEntityBaseCirculationPump extends BlockEntityMultiBlockElement
     public Inventory getSlot() {
         return slot;
     }
-
 }

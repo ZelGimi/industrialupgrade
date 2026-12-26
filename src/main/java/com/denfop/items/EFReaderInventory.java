@@ -12,7 +12,6 @@ import net.neoforged.api.distmarker.OnlyIn;
 ;
 
 public class EFReaderInventory extends ItemStackInventory {
-
     private final ItemStack itemStack1;
 
     public EFReaderInventory(Player player, ItemStack stack) {
@@ -24,15 +23,12 @@ public class EFReaderInventory extends ItemStackInventory {
         return new ContainerMenuEFReader(this, this.itemStack1, player);
     }
 
-
     @OnlyIn(Dist.CLIENT)
     public ScreenIndustrialUpgrade<ContainerMenuBase<?>> getGui(Player player, ContainerMenuBase<?> isAdmin) {
         return new ScreenEFReader((ContainerMenuEFReader) isAdmin, this.itemStack1);
     }
 
-
     public boolean isItemValidForSlot(int i, ItemStack itemstack) {
         return false;
     }
-
 }

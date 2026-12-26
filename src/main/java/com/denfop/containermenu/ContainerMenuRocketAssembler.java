@@ -4,7 +4,6 @@ import com.denfop.blockentity.mechanism.BlockEntityRocketAssembler;
 import net.minecraft.world.entity.player.Player;
 
 public class ContainerMenuRocketAssembler extends ContainerMenuFullInv<BlockEntityRocketAssembler> {
-
     public ContainerMenuRocketAssembler(BlockEntityRocketAssembler tileEntityBatteryFactory, Player var1) {
         super(var1, tileEntityBatteryFactory, 178, 216 + 18 + 22);
         this.addSlotToContainer(new SlotInvSlot(
@@ -52,5 +51,4 @@ public class ContainerMenuRocketAssembler extends ContainerMenuFullInv<BlockEnti
             addSlotToContainer(new SlotInvSlot(tileEntityBatteryFactory.upgradeSlot, i, 98 + i * 18, 155));
         }
     }
-
 }

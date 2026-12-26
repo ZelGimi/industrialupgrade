@@ -13,7 +13,6 @@ import net.neoforged.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
 public class ScreenEFReader<T extends ContainerMenuEFReader> extends ScreenMain<ContainerMenuEFReader> {
-
     private static final ResourceLocation background = ResourceLocation.tryBuild(
             Constants.TEXTURES,
             "textures/gui/guitooleumeter.png"
@@ -34,16 +33,15 @@ public class ScreenEFReader<T extends ContainerMenuEFReader> extends ScreenMain<
     public ScreenEFReader(ContainerMenuEFReader container, final ItemStack itemStack1) {
         super(container);
         this.componentList.clear();
-        this.name = com.denfop.utils.ModUtils.cleanComponentString(itemStack1.getDisplayName().getString());
+        this.name = itemStack1.getHoverName().getString();
         this.itemStack = itemStack1;
         this.imageHeight = 121;
         this.imageWidth = 188;
-
     }
 
     protected void drawForegroundLayer(GuiGraphics poseStack, int par1, int par2) {
         super.drawForegroundLayer(poseStack, par1, par2);
-        draw(poseStack, this.name, (this.imageWidth - this.getStringWidth(this.name)) / 2, 6, 0);
+        draw(poseStack, this.name,(this.imageWidth - this.getStringWidth(this.name)) / 2, 6, 0);
         draw(poseStack, Localization.translate("itemToolMEter.mode") + " Sink",
                 (169 + this.getStringWidth(Localization.translate("itemToolMEter.mode") + " Sink")) / 2, 18,
                 ModUtils.convertRGBcolorToInt(13, 229, 34)
@@ -62,7 +60,8 @@ public class ScreenEFReader<T extends ContainerMenuEFReader> extends ScreenMain<
                     12, 28,
                     ModUtils.convertRGBcolorToInt(13, 229, 34)
             );
-            draw(poseStack, Localization.translate("itemToolMEter.avg") + " " + ModUtils.getString(this.average / tick) +
+            draw(poseStack, Localization.translate("itemToolMEter.avg") + " " + ModUtils.getString(this.average / tick)
+                    +
                             " " +
                             "EF/t",
                     8, 38,
@@ -78,7 +77,6 @@ public class ScreenEFReader<T extends ContainerMenuEFReader> extends ScreenMain<
             );
         }
         if (this.mode == 1) {
-
             draw(poseStack, Localization.translate("itemToolMEter.mode.EnergyOut") + ":",
                     12, 18,
                     ModUtils.convertRGBcolorToInt(13, 229, 34)
@@ -87,7 +85,8 @@ public class ScreenEFReader<T extends ContainerMenuEFReader> extends ScreenMain<
                     12, 28,
                     ModUtils.convertRGBcolorToInt(13, 229, 34)
             );
-            draw(poseStack, Localization.translate("itemToolMEter.avg") + " " + ModUtils.getString(this.average / tick) +
+            draw(poseStack, Localization.translate("itemToolMEter.avg") + " " + ModUtils.getString(this.average / tick)
+                    +
                             " " +
                             "EF/t",
                     8, 38,
@@ -110,7 +109,6 @@ public class ScreenEFReader<T extends ContainerMenuEFReader> extends ScreenMain<
                 38, 101,
                 ModUtils.convertRGBcolorToInt(0, 0, 0)
         );
-
     }
 
     protected void drawBackgroundAndTitle(GuiGraphics poseStack, float partialTicks, int mouseX, int mouseY) {
@@ -118,10 +116,8 @@ public class ScreenEFReader<T extends ContainerMenuEFReader> extends ScreenMain<
         this.drawTexturedModalRect(poseStack, this.guiLeft, this.guiTop, 0, 0, this.imageWidth, this.imageHeight);
         if (this.mode == 0) {
             this.drawTexturedModalRect(poseStack, this.guiLeft + 130, this.guiTop + 34, 198, 35, 19, 17);
-
         } else {
             this.drawTexturedModalRect(poseStack, this.guiLeft + 130, this.guiTop + 54, 198, 55, 19, 17);
-
         }
     }
 
@@ -161,7 +157,6 @@ public class ScreenEFReader<T extends ContainerMenuEFReader> extends ScreenMain<
         return background;
     }
 
-
     public void readField(final String string, final CustomPacketBuffer packetBuffer) {
         packetBuffer.readByte();
         if (string.equals("energySink")) {
@@ -190,5 +185,4 @@ public class ScreenEFReader<T extends ContainerMenuEFReader> extends ScreenMain<
         }
         this.tick++;
     }
-
 }

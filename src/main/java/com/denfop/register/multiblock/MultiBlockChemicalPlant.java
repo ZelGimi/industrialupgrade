@@ -8,7 +8,6 @@ import net.minecraft.world.item.ItemStack;
 import static com.denfop.register.InitMultiBlockSystem.ChemicalPlantMultiBlock;
 
 public class MultiBlockChemicalPlant {
-
     public static void init() {
         ChemicalPlantMultiBlock.add(ChemicalPlantMultiBlock.getPos(), IController.class,
                 new ItemStack(IUItem.chemicalPlant.getItem(0)),
@@ -149,5 +148,4 @@ public class MultiBlockChemicalPlant {
                 Direction.NORTH
         );
     }
-
 }

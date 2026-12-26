@@ -4,7 +4,6 @@ import com.denfop.blockentity.gasturbine.BlockEntityGasTurbineRecuperator;
 import net.minecraft.world.entity.player.Player;
 
 public class ContainerMenuGasTurbineRecuperator extends ContainerMenuFullInv<BlockEntityGasTurbineRecuperator> {
-
     public ContainerMenuGasTurbineRecuperator(
             BlockEntityGasTurbineRecuperator tileEntityGeothermalExchanger,
             Player var1
@@ -12,5 +11,4 @@ public class ContainerMenuGasTurbineRecuperator extends ContainerMenuFullInv<Blo
         super(tileEntityGeothermalExchanger, var1);
         this.addSlotToContainer(new SlotInvSlot(tileEntityGeothermalExchanger.getExchanger(), 0, 80, 35));
     }
-
 }

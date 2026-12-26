@@ -1,0 +1,44 @@
+{
+  "type": "industrialupgrade:incubator",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "minecraft:brown_mushroom",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "fluid",
+      "amount": 250,
+      "id": "industrialupgrade:iufluidapianroyaljelly",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "minecraft:brown_mushroom",
+      "toFluidRecipe": true
+    },
+    {
+      "type": "fluid",
+      "amount": 250,
+      "id": "industrialupgrade:iufluidapianroyaljelly",
+      "toFluidRecipe": true
+    }
+  ],
+  "isFluidRecipe": true,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "minecraft:brown_mushroom",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "fluid",
+      "amount": 250,
+      "id": "industrialupgrade:iufluidbacteria",
+      "toFluidRecipe": true
+    }
+  ]
+}

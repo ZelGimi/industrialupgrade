@@ -8,7 +8,6 @@ import net.minecraft.world.item.ItemStack;
 import static com.denfop.register.InitMultiBlockSystem.SteamBoilerMultiBlock;
 
 public class MultiBlockSteamBoiler {
-
     public static void init() {
         SteamBoilerMultiBlock.add(SteamBoilerMultiBlock.getPos(), IController.class,
                 new ItemStack(IUItem.steam_boiler.getItem(0)),
@@ -74,7 +73,5 @@ public class MultiBlockSteamBoiler {
                 new ItemStack(IUItem.steam_boiler.getItem(1)),
                 Direction.NORTH
         );
-
     }
-
 }

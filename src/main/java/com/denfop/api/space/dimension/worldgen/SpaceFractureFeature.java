@@ -15,7 +15,6 @@ import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import java.util.function.Predicate;
 
 public class SpaceFractureFeature extends Feature<SpaceCaveFeatureConfig> {
-
     private static final BlockState AIR = Blocks.AIR.defaultBlockState();
 
     public SpaceFractureFeature(final Codec<SpaceCaveFeatureConfig> codec) {
@@ -95,7 +94,8 @@ public class SpaceFractureFeature extends Feature<SpaceCaveFeatureConfig> {
                 SpaceFeatureUtils.carveSphere(level, center, currentWidth, 1, currentWidth, carveState, replaceable);
 
                 if (y % 12 == 0) {
-                    SpaceFeatureUtils.paintShell(level, center, currentWidth + 1, 2, currentWidth + 1, cfg.secondary(), replaceable);
+                    SpaceFeatureUtils.paintShell(level, center, currentWidth + 1, 2, currentWidth + 1, cfg.secondary(),
+                            replaceable);
                 }
             }
 

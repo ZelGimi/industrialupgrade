@@ -10,7 +10,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class EnvironmentalTransformationHandler {
-
     private static final List<EnvironmentalTransformationHandler> recipes = new ArrayList<>();
 
     private final Type type;

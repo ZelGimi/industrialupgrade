@@ -14,13 +14,12 @@ import java.util.Collections;
 import java.util.List;
 
 public class InventoryPreCraft extends Inventory implements VirtualSlot {
-
     public List<SameStack> sameStackList;
     public List<Boolean> booleanList;
     public List<Integer> integerList;
 
     public InventoryPreCraft(BlockEntityPreCraft base, final int count) {
-        super(base, TypeItemSlot.INPUT_OUTPUT, count);
+        super(base, null, count);
 
         SameStack[] sameStacks = new SameStack[count];
         Boolean[] booleans = new Boolean[count];
@@ -50,8 +49,6 @@ public class InventoryPreCraft extends Inventory implements VirtualSlot {
         }
 
         ItemStack copy = stack.copy();
-
-
 
         copy.setCount(1);
 
@@ -124,14 +121,13 @@ public class InventoryPreCraft extends Inventory implements VirtualSlot {
 
     @Override
     public CompoundTag writeToNbt(CompoundTag nbt, HolderLookup.Provider provider) {
-
         sanitizeSlotStacks();
 
         CompoundTag tag = super.writeToNbt(nbt, provider);
 
         ListTag booleanTag = new ListTag();
         for (Boolean value : booleanList) {
-            booleanTag.add(ByteTag.valueOf((byte) (Boolean.TRUE.equals(value) ? 1 : 0)));
+            booleanTag.add(ByteTag.valueOf((byte)(Boolean.TRUE.equals(value) ? 1 : 0)));
         }
         tag.put("BooleanList", booleanTag);
 
@@ -165,7 +161,7 @@ public class InventoryPreCraft extends Inventory implements VirtualSlot {
             int max = Math.min(listTag.size(), booleanList.size());
 
             for (int i = 0; i < max; i++) {
-                booleanList.set(i, ((ByteTag) listTag.get(i)).getAsByte() != 0);
+                booleanList.set(i,((ByteTag) listTag.get(i)).getAsByte() != 0);
             }
         }
 
@@ -201,7 +197,6 @@ public class InventoryPreCraft extends Inventory implements VirtualSlot {
 
     @Override
     public void setFluidList(final List<FluidStack> fluidStackList) {
-
     }
 
     @Override

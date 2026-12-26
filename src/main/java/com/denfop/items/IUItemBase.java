@@ -44,9 +44,7 @@ public class IUItemBase extends Item implements IItemTab {
             }
             stack.shrink(1);
             return new InteractionResultHolder<>(InteractionResult.SUCCESS, player.getItemInHand(hand));
-
         }
-
     }
 
     protected String getOrCreateDescriptionId() {

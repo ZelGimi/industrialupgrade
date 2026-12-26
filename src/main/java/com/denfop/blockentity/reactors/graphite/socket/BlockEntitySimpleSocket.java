@@ -1,6 +1,5 @@
 package com.denfop.blockentity.reactors.graphite.socket;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.blockentity.MultiBlockEntity;
@@ -10,9 +9,9 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntitySimpleSocket extends BlockEntityMainSocket {
-
     public BlockEntitySimpleSocket(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismInt("graphite_water_reactor_socket_capacity", 10000), BlocksGraphiteReactors.graphite_socket, pos, state);
+        super(Math.max(50000, ModConfig.mechanismInt("graphite_water_reactor_socket_capacity", 50000)), BlocksGraphiteReactors
+                .graphite_socket, pos, state);
     }
 
     @Override
@@ -29,5 +28,4 @@ public class BlockEntitySimpleSocket extends BlockEntityMainSocket {
     public int getBlockLevel() {
         return 0;
     }
-
 }

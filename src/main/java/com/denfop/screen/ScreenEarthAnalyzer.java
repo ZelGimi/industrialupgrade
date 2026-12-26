@@ -15,7 +15,6 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
 
 public class ScreenEarthAnalyzer<T extends ContainerMenuEarthAnalyzer> extends ScreenMain<ContainerMenuEarthAnalyzer> {
-
     public ScreenEarthAnalyzer(ContainerMenuEarthAnalyzer guiContainer) {
         super(guiContainer);
         this.componentList.add(new ScreenWidget(this, 30, 30, EnumTypeComponent.WORK_BUTTON,
@@ -25,16 +24,15 @@ public class ScreenEarthAnalyzer<T extends ContainerMenuEarthAnalyzer> extends S
                         return ((BlockEntityEarthQuarryAnalyzer) this.getEntityBlock()).isAnalyzed() ? Localization.translate(
                                 "turn_off") :
                                 Localization.translate("turn_on");
-                    }
+            }
 
                     @Override
                     public boolean active() {
                         return !((BlockEntityEarthQuarryAnalyzer) this.getEntityBlock()).isAnalyzed();
-                    }
-                })
+            }
+        })
         ));
     }
-
 
     @Override
     protected void drawForegroundLayer(GuiGraphics poseStack, final int par1, final int par2) {
@@ -70,21 +68,20 @@ public class ScreenEarthAnalyzer<T extends ContainerMenuEarthAnalyzer> extends S
     }
 
     @Override
-    protected void drawGuiContainerBackgroundLayer(GuiGraphics poseStack, final float partialTicks, final int mouseX, final int mouseY) {
+    protected void drawGuiContainerBackgroundLayer(GuiGraphics poseStack, final float partialTicks, final int mouseX,
+            final int mouseY) {
         super.drawGuiContainerBackgroundLayer(poseStack, partialTicks, mouseX, mouseY);
-
     }
 
     @Override
-    protected void drawBackgroundAndTitle(GuiGraphics poseStack, final float partialTicks, final int mouseX, final int mouseY) {
+    protected void drawBackgroundAndTitle(GuiGraphics poseStack, final float partialTicks, final int mouseX,
+            final int mouseY) {
         super.drawBackgroundAndTitle(poseStack, partialTicks, mouseX, mouseY);
         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
-
     }
 
     @Override
     protected ResourceLocation getTexture() {
         return ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guimachine.png");
     }
-
 }

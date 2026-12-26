@@ -43,7 +43,6 @@ public class ItemUpgradeMachinesKit<T extends Enum<T> & ISubEnum> extends ItemMa
     @Override
     public void inventoryTick(ItemStack p_41404_, Level p_41405_, Entity p_41406_, int p_41407_, boolean p_41408_) {
         super.inventoryTick(p_41404_, p_41405_, p_41406_, p_41407_, p_41408_);
-
     }
 
     @Override
@@ -62,7 +61,6 @@ public class ItemUpgradeMachinesKit<T extends Enum<T> & ISubEnum> extends ItemMa
             return InteractionResult.PASS;
         }
 
-
         if (stack.has(DataComponentsInit.UPGRADE_KIT)) {
             ItemStack input = stack.get(DataComponentsInit.UPGRADE_KIT).input();
             ItemStack output = stack.get(DataComponentsInit.UPGRADE_KIT).output();
@@ -80,7 +78,8 @@ public class ItemUpgradeMachinesKit<T extends Enum<T> & ISubEnum> extends ItemMa
                     block.destroy(world, pos, state);
 
                     List<ItemEntity> items = world.getEntitiesOfClass(ItemEntity.class,
-                            new AABB(Vec3.atCenterOf(pos.offset(-1, -1, -1)), Vec3.atCenterOf(pos.offset(1, 1, 1))));
+                            new AABB(Vec3.atCenterOf(pos.offset(-1, -1, -1)), Vec3.atCenterOf(pos.offset(1,
+                            1, 1))));
 
                     for (ItemEntity item : items) {
                         item.discard();
@@ -96,7 +95,8 @@ public class ItemUpgradeMachinesKit<T extends Enum<T> & ISubEnum> extends ItemMa
             return InteractionResult.PASS;
         } else {
             boolean hooks = CommonHooks.onRightClickBlock(player, hand, pos, new BlockHitResult(
-                    new Vec3(context.getClickLocation().x, context.getClickLocation().y, context.getClickLocation().z), context.getClickedFace(), pos, false)).isCanceled();
+                    new Vec3(context.getClickLocation().x, context.getClickLocation().y, context.getClickLocation().z),
+                    context.getClickedFace(), pos, false)).isCanceled();
             if (hooks) {
                 return InteractionResult.SUCCESS;
             }
@@ -112,7 +112,6 @@ public class ItemUpgradeMachinesKit<T extends Enum<T> & ISubEnum> extends ItemMa
             @Nonnull TooltipFlag flag
     ) {
         tooltip.add(Component.translatable("waring_kit"));
-
 
         if (stack.has(DataComponentsInit.UPGRADE_KIT)) {
             ItemStack inputStack = stack.get(DataComponentsInit.UPGRADE_KIT).input();
@@ -155,5 +154,4 @@ public class ItemUpgradeMachinesKit<T extends Enum<T> & ISubEnum> extends ItemMa
             return this.ID;
         }
     }
-
 }

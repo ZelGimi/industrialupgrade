@@ -6,7 +6,6 @@ import com.denfop.componets.PressureComponent;
 import net.minecraft.core.Direction;
 
 public class EnergyNetDelegateSource extends EnergyNetDelegate implements IPressureSource {
-
     public EnergyNetDelegateSource(PressureComponent block) {
         super(block);
     }
@@ -20,10 +19,8 @@ public class EnergyNetDelegateSource extends EnergyNetDelegate implements IPress
     }
 
     public double getOfferedPressure() {
-
         return this.buffer.storage;
     }
-
 
     public void drawPressure(double amount) {
     }
@@ -37,6 +34,4 @@ public class EnergyNetDelegateSource extends EnergyNetDelegate implements IPress
     public boolean setAllowed(final boolean allowed) {
         return this.buffer.allow = allowed;
     }
-
-
 }

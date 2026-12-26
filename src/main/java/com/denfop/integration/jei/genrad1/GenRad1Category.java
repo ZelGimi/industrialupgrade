@@ -21,7 +21,6 @@ import net.minecraft.resources.ResourceLocation;
 import javax.annotation.Nonnull;
 
 public class GenRad1Category extends ScreenMain implements IRecipeCategory<GenRad1Handler> {
-
     private final JeiInform jeiInform;
 
     private final IDrawableStatic bg;
@@ -29,14 +28,15 @@ public class GenRad1Category extends ScreenMain implements IRecipeCategory<GenRa
     public GenRad1Category(
             IGuiHelper guiHelper, JeiInform jeiInform
     ) {
-        super(((BlockEntitySingleFluidAdapter) BlockBaseMachine3Entity.single_fluid_adapter.getDummyTe()).getGuiContainer(Minecraft.getInstance().player));
+        super(((BlockEntitySingleFluidAdapter) BlockBaseMachine3Entity.single_fluid_adapter.getDummyTe()).getGuiContainer(Minecraft
+                .getInstance().player));
         this.jeiInform = jeiInform;
         this.title = net.minecraft.network.chat.Component.literal(getTitles());
-        bg = guiHelper.createDrawable(ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guipurifier" +
+        bg = guiHelper.createDrawable(ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guipurifier"
+                +
                         ".png"), 5, 4, 165,
                 77
         );
-
     }
 
     @Override
@@ -44,13 +44,11 @@ public class GenRad1Category extends ScreenMain implements IRecipeCategory<GenRa
         return jeiInform.recipeType;
     }
 
-
     @Nonnull
     @Override
     public String getTitles() {
         return Localization.translate(JEICompat.getBlockStack(BlockBaseMachine3Entity.radiation_purifier).getDescriptionId());
     }
-
 
     @Nonnull
     @Override
@@ -63,10 +61,7 @@ public class GenRad1Category extends ScreenMain implements IRecipeCategory<GenRa
         builder.addSlot(RecipeIngredientRole.OUTPUT, 78 - 4, 35 - 2).addItemStack(recipe.getOutput());
     }
 
-
     protected ResourceLocation getTexture() {
         return ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guipurifier.png");
     }
-
-
 }

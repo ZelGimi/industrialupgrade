@@ -1,10 +1,8 @@
 package com.denfop.api.sound;
 
-
 import net.minecraft.sounds.SoundEvent;
 
 public interface AudioFixer {
-
     EnumTypeAudio getTypeAudio();
 
     void setType(EnumTypeAudio type);
@@ -14,5 +12,4 @@ public interface AudioFixer {
     void initiate(int soundEvent);
 
     boolean getEnable();
-
 }

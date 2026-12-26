@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:planet_add",
+  "angle": 25,
+  "colonies": true,
+  "distance": 1.5,
+  "level": "first",
+  "name": "mars",
+  "oxygen": false,
+  "pressure": false,
+  "rotation": 3.3,
+  "size": 0.088,
+  "star": "sun",
+  "system": "solarsystem",
+  "temperature": -65,
+  "texture": "industrialupgrade:textures/planet/mars.png",
+  "time": 0.5,
+  "type_body": "neutral"
+}

@@ -9,7 +9,6 @@ import org.jetbrains.annotations.NotNull;
 import java.util.List;
 
 public class FluidHandlerReactor implements IFluidHandler {
-
     private final List<Fluids> list;
     private final FluidTank[] fluidTankProperties;
 
@@ -21,15 +20,14 @@ public class FluidHandlerReactor implements IFluidHandler {
         }
     }
 
-
     @Override
     public int getTanks() {
         return fluidTankProperties.length;
     }
 
-
     @Override
-    public @NotNull FluidStack getFluidInTank(int tank) {
+    public @NotNull
+    FluidStack getFluidInTank(int tank) {
         return fluidTankProperties[tank].getFluid();
     }
 
@@ -37,7 +35,6 @@ public class FluidHandlerReactor implements IFluidHandler {
     public int getTankCapacity(int tank) {
         return fluidTankProperties[tank].getTankCapacity(0);
     }
-
 
     @Override
     public boolean isFluidValid(int tank, @NotNull FluidStack stack) {
@@ -53,12 +50,13 @@ public class FluidHandlerReactor implements IFluidHandler {
                 return f;
             }
         }
-        return !this.list.isEmpty() ? this.list.get(0).getAllTanks().iterator().next().fill(resource, doFill) : 0;
+        return !this.list.isEmpty() ? this.list.get(0).getAllTanks().iterator().next().fill(resource, doFill)
+                : 0;
     }
 
-
     @Override
-    public @NotNull FluidStack drain(FluidStack resource, FluidAction doDrain) {
+    public @NotNull
+    FluidStack drain(FluidStack resource, FluidAction doDrain) {
         for (int i = 1; i < this.list.size(); i++) {
             Fluids fluids = this.list.get(i);
             FluidStack f = fluids.getAllTanks().iterator().next().drain(resource, doDrain);
@@ -66,13 +64,13 @@ public class FluidHandlerReactor implements IFluidHandler {
                 return f;
             }
         }
-        return !this.list.isEmpty() ? this.list.get(0).getAllTanks().iterator().next().drain(resource, doDrain) : FluidStack.EMPTY;
-
+        return !this.list.isEmpty() ? this.list.get(0).getAllTanks().iterator().next().drain(resource, doDrain)
+                : FluidStack.EMPTY;
     }
 
-
     @Override
-    public @NotNull FluidStack drain(int maxDrain, FluidAction doDrain) {
+    public @NotNull
+    FluidStack drain(int maxDrain, FluidAction doDrain) {
         for (int i = 1; i < this.list.size(); i++) {
             Fluids fluids = this.list.get(i);
             FluidStack f = fluids.getAllTanks().iterator().next().drain(maxDrain, doDrain);
@@ -80,7 +78,7 @@ public class FluidHandlerReactor implements IFluidHandler {
                 return f;
             }
         }
-        return !this.list.isEmpty() ? this.list.get(0).getAllTanks().iterator().next().drain(maxDrain, doDrain) : FluidStack.EMPTY;
-
+        return !this.list.isEmpty() ? this.list.get(0).getAllTanks().iterator().next().drain(maxDrain, doDrain)
+                : FluidStack.EMPTY;
     }
 }

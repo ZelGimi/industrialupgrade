@@ -25,7 +25,6 @@ import java.io.IOException;
 import java.util.List;
 
 public class SoilPollutionComponent extends AbstractComponent {
-
     private PollutionMechanism pollution;
     private double default_pollution;
     private ChunkPos chunkPos;
@@ -38,7 +37,8 @@ public class SoilPollutionComponent extends AbstractComponent {
     }
 
     public static void spawnSoilPollution(Level level, BlockPos pos, RandomSource random) {
-        if (!(level instanceof ServerLevel server)) return;
+        if (!(level instanceof ServerLevel server))
+            return;
 
         double x = pos.getX() + 0.5;
         double y = pos.getY() + 0.1;
@@ -54,7 +54,7 @@ public class SoilPollutionComponent extends AbstractComponent {
     @Override
     public void addInformation(final ItemStack stack, final List<String> tooltip) {
         super.addInformation(stack, tooltip);
-        if (this.parent != null ) {
+        if (this.parent != null) {
             tooltip.add(Localization.translate("iu.pollution.soil.info") + " " + String.format(
                     "%.2f",
                     default_pollution

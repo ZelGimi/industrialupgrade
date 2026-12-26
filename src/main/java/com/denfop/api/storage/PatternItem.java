@@ -5,7 +5,6 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.world.item.ItemStack;
 
 public interface PatternItem {
-
     PatternStack getPattern(ItemStack stack, HolderLookup.Provider provider);
 
     boolean hasPattern(ItemStack stack);

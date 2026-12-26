@@ -6,7 +6,6 @@ import java.util.List;
 import java.util.Map;
 
 public class EnergyBase {
-
     public static GlobalNet QE;
     public static GlobalNet EXP;
     public static List<IGlobalNet> listGlobal = new ArrayList<>();
@@ -33,11 +32,9 @@ public class EnergyBase {
         ampere = new GlobalNet(EnergyType.AMPERE);
         biofuel = new GlobalNet(EnergyType.BIOFUEL);
         storage = new GlobalNet(EnergyType.STORAGE);
-
     }
 
     public static IGlobalNet getGlobal(EnergyType energyType) {
         return globalNetMap.get(energyType);
     }
-
 }

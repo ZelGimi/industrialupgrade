@@ -9,7 +9,6 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
 
 public class ScreenRadiationStorage<T extends ContainerMenuRadiationStorage> extends ScreenMain<ContainerMenuRadiationStorage> {
-
     private final ContainerMenuRadiationStorage container;
 
     public ScreenRadiationStorage(ContainerMenuRadiationStorage container1) {
@@ -17,8 +16,6 @@ public class ScreenRadiationStorage<T extends ContainerMenuRadiationStorage> ext
         this.container = container1;
 
         this.componentList.clear();
-
-
     }
 
     @Override
@@ -32,21 +29,17 @@ public class ScreenRadiationStorage<T extends ContainerMenuRadiationStorage> ext
     }
 
     protected void drawGuiContainerBackgroundLayer(GuiGraphics poseStack, float f, int x, int y) {
-
         super.drawGuiContainerBackgroundLayer(poseStack, f, x, y);
         final int h = (this.width - this.imageWidth) / 2;
         final int k = (this.height - this.imageHeight) / 2;
         this.bindTexture();
         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
-        int gauge = (int) (this.container.base.radiation.getFillRatio() * 162);
+        int gauge = (int)(this.container.base.radiation.getFillRatio() * 162);
         drawTexturedModalRect(poseStack, h + 7, k + 33, 7, 171, gauge, 19);
         this.drawBackground(poseStack);
     }
 
-
     public ResourceLocation getTexture() {
         return ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guiradiationstorage.png");
     }
-
-
 }

@@ -1,7 +1,6 @@
 package com.denfop.recipe;
 
-
-import com.denfop.api.item.energy.EnergyItem;
+import com.denfop.datacomponent.DataComponentsInit;
 import com.denfop.utils.ModUtils;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
@@ -47,10 +46,20 @@ public class InputItemStack implements IInputItemStack {
         if (id == 0)
             return new InputItemStack(tag, provider);
         if (id == 1)
-            return new InputOreDict(tag, provider);
+            return new InputOreDict(tag);
         return new InputFluidStack(tag, provider);
     }
-
+    @Override
+    public boolean matches(IInputItemStack subject) {
+        if (subject instanceof InputItemStack inputItemStack)
+            return ModUtils.checkItemEquality(inputItemStack.input, this.input);
+        if (subject instanceof InputOreDict inputOreDict)
+            if (!inputOreDict.getInputs().isEmpty()) {
+                return this.matches(inputOreDict.getInputs().get(0));
+            } else
+                return this.input.is(inputOreDict.getTag());
+        return false;
+    }
     @Override
     public void growAmount(final int col) {
         this.amount++;
@@ -58,8 +67,18 @@ public class InputItemStack implements IInputItemStack {
     }
 
     public boolean matches(ItemStack subject) {
-        boolean energy = (this.input.getItem() instanceof EnergyItem && subject.getItem() instanceof EnergyItem);
-        return subject.getItem() == this.input.getItem() && ModUtils.checkItemEquality(this.input, subject);
+        if (subject.getItem() != this.input.getItem()) {
+            return false;
+        }
+
+        if (this.input.get(DataComponentsInit.LEVEL_MICROCHIP.get()) == null
+                && subject.get(DataComponentsInit.LEVEL_MICROCHIP.get()) != null) {
+            ItemStack comparable = subject.copy();
+            comparable.remove(DataComponentsInit.LEVEL_MICROCHIP.get());
+            return ModUtils.checkItemEquality(this.input, comparable);
+        }
+
+        return ModUtils.checkItemEquality(this.input, subject);
     }
 
     public int getAmount() {
@@ -90,11 +109,20 @@ public class InputItemStack implements IInputItemStack {
                 (other = (InputItemStack) obj).input
         ) && other.amount == this.amount;
     }
+    boolean isToFluid = false;
 
+    public boolean isToFluid() {
+        return isToFluid;
+    }
+
+    public IInputItemStack setToFluid(boolean toFluid) {
+        isToFluid = toFluid;
+        return this;
+    }
     @Override
     public CompoundTag writeNBT(HolderLookup.Provider provider) {
         CompoundTag compoundTag = new CompoundTag();
-        compoundTag.putByte("id", (byte) 0);
+        compoundTag.putByte("id",(byte) 0);
         compoundTag.putBoolean("exist", input != null && !input.isEmpty());
         if (input != null && !input.isEmpty()) {
             compoundTag.putInt("amount", amount);

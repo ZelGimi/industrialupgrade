@@ -1,6 +1,5 @@
 package com.denfop.integration.jei.genred;
 
-
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
@@ -9,11 +8,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class GenRedHandler {
-
     private static final List<GenRedHandler> recipes = new ArrayList<>();
     private final ItemStack input2;
     private final double input;
-
 
     public GenRedHandler(
             double input, ItemStack input2
@@ -51,13 +48,9 @@ public class GenRedHandler {
     }
 
     public static void initRecipes() {
-
         addRecipe(10000, new ItemStack(Items.REDSTONE));
         addRecipe(90000, new ItemStack(Blocks.REDSTONE_BLOCK));
-
-
     }
-
 
     public double getEnergy() {
         return input;
@@ -66,5 +59,4 @@ public class GenRedHandler {
     public ItemStack getOutput() {
         return input2;
     }
-
 }

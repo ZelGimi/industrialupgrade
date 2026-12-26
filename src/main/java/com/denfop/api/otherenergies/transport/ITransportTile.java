@@ -8,7 +8,6 @@ import java.util.List;
 import java.util.Map;
 
 public interface ITransportTile<T, E> {
-
     E getHandler(Direction facing);
 
     BlockPos getPos();
@@ -25,9 +24,7 @@ public interface ITransportTile<T, E> {
 
     Map<Direction, ITransportTile> getTiles();
 
-
     int getHashCodeSource();
 
     void setHashCodeSource(int hashCode);
-
 }

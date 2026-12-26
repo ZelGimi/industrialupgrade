@@ -29,7 +29,6 @@ import net.minecraft.world.level.block.SeagrassBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.chunk.LevelChunk;
-import net.minecraft.world.level.chunk.LevelChunkSection;
 import net.minecraft.world.level.chunk.status.ChunkStatus;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.feature.Feature;
@@ -62,18 +61,18 @@ import java.util.concurrent.ConcurrentMap;
 import static com.denfop.world.vein.VeinType.veinTypeMap;
 
 public class AlgorithmVein extends Feature<NoneFeatureConfiguration> {
-
-    public static List<VeinStructure> veinStructureList = new LinkedList<>();
     public static List<ShellCluster> shellClusterList = new ArrayList<>();
     public static ShellCluster volcano;
-    public static Map<Integer, Map<Integer, Tuple<Color, Integer>>> shellClusterChuncks = new HashMap<>();
+    public static volatile Map<Integer, Map<Integer, Tuple<Color, Integer>>> shellClusterChuncks = new HashMap<>();
     public static Map<Integer, Map<Integer, List<Integer>>> veinCoordination = new HashMap<>();
 
     private static final int MAX_PENDING_CHUNKS_PER_TICK = 64;
 
     private static final ConcurrentMap<WorldChunkKey, VeinModel> VEIN_MODELS_BY_ORIGIN_CHUNK = new ConcurrentHashMap<>();
-    private static final ConcurrentMap<WorldChunkKey, ConcurrentLinkedQueue<PendingBlockPlacement>> PENDING_ORE_BY_CHUNK = new ConcurrentHashMap<>();
-    private static final ConcurrentMap<WorldChunkKey, ConcurrentLinkedQueue<PendingDepositCandidate>> PENDING_DEPOSITS_BY_CHUNK = new ConcurrentHashMap<>();
+    private static final ConcurrentMap<WorldChunkKey, ConcurrentLinkedQueue<PendingBlockPlacement>> PENDING_ORE_BY_CHUNK
+            = new ConcurrentHashMap<>();
+    private static final ConcurrentMap<WorldChunkKey, ConcurrentLinkedQueue<PendingDepositCandidate>> PENDING_DEPOSITS_BY_CHUNK
+            = new ConcurrentHashMap<>();
 
     public AlgorithmVein(Codec<NoneFeatureConfiguration> codec) {
         super(codec);
@@ -81,77 +80,114 @@ public class AlgorithmVein extends Feature<NoneFeatureConfiguration> {
 
     @Override
     public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> ctx) {
-        if (ModConfig.COMMON.defaultSpawnEnabled.get()) {
-            return false;
+        REGISTRY_LOCK.readLock().lock();
+        try {
+            if (ModConfig.COMMON.defaultSpawnEnabled.get()) {
+                return false;
+            }
+
+            if (!com.denfop.datagen.loader.VeinDataLoader.worldInitialized())
+                return false;
+
+            ChunkPos currentChunk = new ChunkPos(ctx.origin());
+
+            ensureModelForSeedChunk(ctx, currentChunk);
+
+            ChunkAccess currentAccess = ctx.level().getChunk(
+                    currentChunk.x,
+                    currentChunk.z,
+                    ChunkStatus.EMPTY,
+                    false
+            );
+
+            if (currentAccess == null || !currentAccess.getPos().equals(currentChunk)) {
+                return false;
+            }
+
+            return applyPendingOreForGenerationChunk(ctx.level(), currentAccess, currentChunk);
+        } finally {
+            REGISTRY_LOCK.readLock().unlock();
         }
-
-        ensureShellClustersInitialized(ctx.random());
-
-        ChunkPos currentChunk = new ChunkPos(ctx.origin());
-
-        ensureModelForSeedChunk(ctx, currentChunk);
-
-        ChunkAccess currentAccess = ctx.level().getChunk(
-                currentChunk.x,
-                currentChunk.z,
-                ChunkStatus.EMPTY,
-                false
-        );
-
-        if (currentAccess == null || !currentAccess.getPos().equals(currentChunk)) {
-            return false;
-        }
-
-        return applyPendingOreForGenerationChunk(ctx.level(), currentAccess, currentChunk);
     }
 
-    private static synchronized void ensureShellClustersInitialized(RandomSource random) {
-        if (!shellClusterChuncks.isEmpty()) {
-            return;
+    public static final java.util.concurrent.locks.ReentrantReadWriteLock REGISTRY_LOCK = new java.util.concurrent.locks
+            .ReentrantReadWriteLock();
+
+    public static void rebuildVeinMap(long seed) {
+        rebuildVeinMap(seed, com.denfop.datagen.loader.VeinDataLoader.VEIN_DATA.values());
+    }
+
+    public static void rebuildVeinMap(long seed, java.util.Collection<VeinType> definitions) {
+        List<VeinType> types = new ArrayList<>(definitions);
+        types.sort(java.util.Comparator.comparingInt(VeinType::getId));
+        if (types.isEmpty())
+            throw new IllegalStateException("Empty vein registry");
+        RandomSource random = RandomSource.create(seed ^ 0x49A7B36510CE8F21L);
+        List<ShellCluster> clusters = new ArrayList<>(PerlinNoiseViewer.createClusters(random));
+        Map<Integer, Map<Integer, Tuple<Color, Integer>>> cells = new HashMap<>();
+        List<VeinType> bag = new ArrayList<>();
+        for (ShellCluster cluster : clusters) {
+            if (bag.isEmpty())
+                bag.addAll(types);
+            int id = bag.remove(random.nextInt(bag.size())).getId();
+            addShellCells(cells, cluster.blacks, Color.BLACK, id);
+            addShellCells(cells, cluster.grays, Color.GRAY, id);
+            addShellCells(cells, cluster.lightGrays, Color.LIGHT_GRAY, id);
         }
+        ShellCluster newVolcano = volcano;
+        if (newVolcano == null)
+            newVolcano = PerlinNoiseViewer.createVolcanoClusters(random);
+        shellClusterList = clusters;
+        volcano = newVolcano;
+        shellClusterChuncks = cells;
+        reindexShellMap();
+        WorldBaseGen.veinTypes1 = new ArrayList<>();
+    }
 
-        shellClusterList = new ArrayList<>(PerlinNoiseViewer.createClusters(random));
+    private static void addShellCells(Map<Integer, Map<Integer, Tuple<Color, Integer>>> cells,
+            java.util.Collection<Point> points, Color color, int id) {
+        for (Point point : points)
+            cells.computeIfAbsent(point.x - 256, k -> new HashMap<>())
+                    .put(point.y - 256, new Tuple<>(color, id));
+    }
 
-        for (ShellCluster cluster : shellClusterList) {
-            if (WorldBaseGen.veinTypes1.isEmpty()) {
-                WorldBaseGen.veinTypes1 = new ArrayList<>(WorldBaseGen.veinTypes);
-            }
+    public static void reindexShellMap() {
+        Map<Integer, Map<Integer, List<Integer>>> coordinates = new HashMap<>();
+        shellClusterChuncks.forEach((x, zs) -> zs.forEach((z, tuple) -> coordinates
+                .computeIfAbsent(tuple.getB(), k -> new HashMap<>())
+                .computeIfAbsent(x, k -> new ArrayList<>()).add(z)));
+        veinCoordination = coordinates;
+    }
 
-            int meta = WorldBaseGen.random.nextInt(WorldBaseGen.veinTypes1.size());
-            final VeinType veinType = WorldBaseGen.veinTypes1.remove(meta);
+    public static boolean hasOnlyLegacyIds(int count) {
+        if (shellClusterChuncks.isEmpty())
+            return false;
+        for (var row : shellClusterChuncks.values())
+            for (var cell : row.values())
+                if (cell.getB() < 0 || cell.getB() >= count)
+                    return false;
+        return true;
+    }
 
-            for (Point point : cluster.blacks) {
-                Map<Integer, Tuple<Color, Integer>> tupleMap =
-                        shellClusterChuncks.computeIfAbsent(point.x - 256, k -> new HashMap<>());
-                tupleMap.put(point.y - 256, new Tuple<>(Color.BLACK, veinType.getId()));
+    public static boolean hasOnlyIds(java.util.Set<Integer> ids) {
+        if (shellClusterChuncks.isEmpty())
+            return false;
+        for (var row : shellClusterChuncks.values())
+            for (var cell : row.values())
+                if (!ids.contains(cell.getB()))
+                    return false;
+        return true;
+    }
 
-                veinCoordination.computeIfAbsent(veinType.getId(), k -> new HashMap<>())
-                        .computeIfAbsent(point.x - 256, k -> new LinkedList<>())
-                        .add(point.y - 256);
-            }
-
-            for (Point point : cluster.grays) {
-                Map<Integer, Tuple<Color, Integer>> tupleMap =
-                        shellClusterChuncks.computeIfAbsent(point.x - 256, k -> new HashMap<>());
-                tupleMap.put(point.y - 256, new Tuple<>(Color.GRAY, veinType.getId()));
-
-                veinCoordination.computeIfAbsent(veinType.getId(), k -> new HashMap<>())
-                        .computeIfAbsent(point.x - 256, k -> new LinkedList<>())
-                        .add(point.y - 256);
-            }
-
-            for (Point point : cluster.lightGrays) {
-                Map<Integer, Tuple<Color, Integer>> tupleMap =
-                        shellClusterChuncks.computeIfAbsent(point.x - 256, k -> new HashMap<>());
-                tupleMap.put(point.y - 256, new Tuple<>(Color.LIGHT_GRAY, veinType.getId()));
-
-                veinCoordination.computeIfAbsent(veinType.getId(), k -> new HashMap<>())
-                        .computeIfAbsent(point.x - 256, k -> new LinkedList<>())
-                        .add(point.y - 256);
-            }
-        }
-
-        volcano = PerlinNoiseViewer.createVolcanoClusters(random);
+    public static void resetForWorld() {
+        shellClusterChuncks = new HashMap<>();
+        shellClusterList = new ArrayList<>();
+        veinCoordination = new HashMap<>();
+        WorldBaseGen.veinTypes1 = new ArrayList<>();
+        volcano = null;
+        VEIN_MODELS_BY_ORIGIN_CHUNK.clear();
+        PENDING_ORE_BY_CHUNK.clear();
+        PENDING_DEPOSITS_BY_CHUNK.clear();
     }
 
     private static void ensureModelForSeedChunk(
@@ -170,11 +206,9 @@ public class AlgorithmVein extends Feature<NoneFeatureConfiguration> {
 
         WorldChunkKey modelKey = WorldChunkKey.of(ctx.level(), seedChunk);
 
-        VEIN_MODELS_BY_ORIGIN_CHUNK.computeIfAbsent(modelKey, key -> {
-            VeinModel model = createVeinModel(ctx.level(), seedChunk, veinType, tuple);
-            model.sealAndPushToChunkCache(ctx.level());
-            return model;
-        });
+        VeinModel model = VEIN_MODELS_BY_ORIGIN_CHUNK.computeIfAbsent(modelKey,
+                key -> createVeinModel(ctx.level(), seedChunk, veinType, tuple));
+        model.sealAndPushToChunkCache(ctx.level());
     }
 
     @Nullable
@@ -212,7 +246,6 @@ public class AlgorithmVein extends Feature<NoneFeatureConfiguration> {
                 seed,
                 veinSize
         );
-
 
         int surfaceY = level.getHeight(
                 Heightmap.Types.WORLD_SURFACE_WG,
@@ -263,7 +296,7 @@ public class AlgorithmVein extends Feature<NoneFeatureConfiguration> {
 
         int centerY = clampToBuildHeight(
                 level,
-                (int) (surfaceY - radius * 0.9D - random.nextInt(35) - 15)
+                (int)(surfaceY - radius * 0.9D - random.nextInt(35) - 15)
         );
 
         BlockPos center = new BlockPos(startPos.getX(), centerY, startPos.getZ());
@@ -404,17 +437,14 @@ public class AlgorithmVein extends Feature<NoneFeatureConfiguration> {
 
             if (direction % 2 == 0) {
                 for (yxz[axis] = numbers[direction];
-                     yxz[axis] < random.nextInt(veinSize.getMax_length()) + 3 + numbers[direction] + 1;
-                     yxz[axis]++) {
-
+                        yxz[axis] < random.nextInt(veinSize.getMax_length()) + 3 + numbers[direction] + 1;
+                        yxz[axis]++) {
                     for (yxz[axisPairs[axis][0]] = numbers[boundsMap[axis][0]] + levelStep * 2;
-                         yxz[axisPairs[axis][0]] < numbers[boundsMap[axis][1]] - levelStep * 2 + 1;
-                         yxz[axisPairs[axis][0]]++) {
-
+                            yxz[axisPairs[axis][0]] < numbers[boundsMap[axis][1]] - levelStep * 2 + 1;
+                            yxz[axisPairs[axis][0]]++) {
                         for (yxz[axisPairs[axis][1]] = numbers[boundsMap[axis][2]] + levelStep * 2;
-                             yxz[axisPairs[axis][1]] < numbers[boundsMap[axis][3]] - levelStep * 2 + 1;
-                             yxz[axisPairs[axis][1]]++) {
-
+                                yxz[axisPairs[axis][1]] < numbers[boundsMap[axis][3]] - levelStep * 2 + 1;
+                                yxz[axisPairs[axis][1]]++) {
                             BlockPos pos = center.offset(yxz[1], yxz[0], yxz[2]);
                             if (tryRecordRandomOre(level, model, random, veinType, pos, 50)) {
                                 anyOre = true;
@@ -424,17 +454,14 @@ public class AlgorithmVein extends Feature<NoneFeatureConfiguration> {
                 }
             } else {
                 for (yxz[axis] = numbers[direction];
-                     yxz[axis] > numbers[direction] - random.nextInt(veinSize.getMax_length()) - 4;
-                     yxz[axis]--) {
-
+                        yxz[axis] > numbers[direction] - random.nextInt(veinSize.getMax_length()) - 4;
+                        yxz[axis]--) {
                     for (yxz[axisPairs[axis][0]] = numbers[boundsMap[axis][0]] + levelStep * 2;
-                         yxz[axisPairs[axis][0]] < numbers[boundsMap[axis][1]] - levelStep * 2 + 1;
-                         yxz[axisPairs[axis][0]]++) {
-
+                            yxz[axisPairs[axis][0]] < numbers[boundsMap[axis][1]] - levelStep * 2 + 1;
+                            yxz[axisPairs[axis][0]]++) {
                         for (yxz[axisPairs[axis][1]] = numbers[boundsMap[axis][2]] + levelStep * 2;
-                             yxz[axisPairs[axis][1]] < numbers[boundsMap[axis][3]] - levelStep * 2 + 1;
-                             yxz[axisPairs[axis][1]]++) {
-
+                                yxz[axisPairs[axis][1]] < numbers[boundsMap[axis][3]] - levelStep * 2 + 1;
+                                yxz[axisPairs[axis][1]]++) {
                             BlockPos pos = center.offset(yxz[1], yxz[0], yxz[2]);
                             if (tryRecordRandomOre(level, model, random, veinType, pos, 50)) {
                                 anyOre = true;
@@ -510,8 +537,8 @@ public class AlgorithmVein extends Feature<NoneFeatureConfiguration> {
         int innerSq = r * r;
 
         for (int y = center.getY() - h; y < center.getY() + h; y++) {
-            for (int x = -(R + r); x <= (R + r); x++) {
-                for (int z = -(R + r); z <= (R + r); z++) {
+            for (int x = - (R + r); x <= (R + r); x++) {
+                for (int z = - (R + r); z <= (R + r); z++) {
                     int distSq = x * x + z * z;
                     BlockPos pos = new BlockPos(center.getX() + x, y, center.getZ() + z);
 
@@ -711,7 +738,7 @@ public class AlgorithmVein extends Feature<NoneFeatureConfiguration> {
         for (WorldChunkKey modelKey : touchedModels) {
             VeinModel model = VEIN_MODELS_BY_ORIGIN_CHUNK.get(modelKey);
             if (model != null) {
-                model.markOreChunkCompleted(chunkKey, null);
+                model.markOreChunkCompleted(chunkKey);
             }
         }
 
@@ -768,7 +795,7 @@ public class AlgorithmVein extends Feature<NoneFeatureConfiguration> {
         for (WorldChunkKey modelKey : touchedModels) {
             VeinModel model = VEIN_MODELS_BY_ORIGIN_CHUNK.get(modelKey);
             if (model != null) {
-                model.markOreChunkCompleted(chunkKey, level);
+                model.markOreChunkCompleted(chunkKey);
             }
         }
 
@@ -850,12 +877,9 @@ public class AlgorithmVein extends Feature<NoneFeatureConfiguration> {
                 continue;
             }
 
-            if (!model.markDepositPlaced()) {
-                continue;
-            }
-
             BlockState oldState = setBlockStateDirect(chunk, placePos, depositState);
             if (oldState != null && oldState != depositState) {
+                model.markDepositPlaced();
                 changed = true;
                 chunk.setUnsaved(true);
 
@@ -888,19 +912,7 @@ public class AlgorithmVein extends Feature<NoneFeatureConfiguration> {
             return null;
         }
 
-        LevelChunkSection section = chunk.getSection(chunk.getSectionIndex(y));
-        boolean wasOnlyAir = section.hasOnlyAir();
-
-        if (wasOnlyAir && state.isAir()) {
-            return null;
-        }
-
-        int localX = pos.getX() & 15;
-        int localY = y & 15;
-        int localZ = pos.getZ() & 15;
-
-
-        return section.setBlockState(localX, localY, localZ, state);
+        return chunk.setBlockState(pos, state, false);
     }
 
     @Nullable
@@ -919,7 +931,7 @@ public class AlgorithmVein extends Feature<NoneFeatureConfiguration> {
         int localZ = z & 15;
         int surfaceY = chunk.getHeight(Heightmap.Types.OCEAN_FLOOR, localX, localZ);
 
-        int startY = Math.min(chunk.getMaxBuildHeight() - 2, surfaceY);
+        int startY = Math.min(chunk.getMaxBuildHeight() - 2, surfaceY + 1);
         int minY = Math.max(chunk.getMinBuildHeight() + 1, surfaceY - 6);
 
         for (int y = startY; y >= minY; y--) {
@@ -1133,7 +1145,6 @@ public class AlgorithmVein extends Feature<NoneFeatureConfiguration> {
         return seed;
     }
 
-
     private static void clearRuntimeCachesForDimension(String dimension) {
         if (dimension == null) {
             return;
@@ -1208,7 +1219,6 @@ public class AlgorithmVein extends Feature<NoneFeatureConfiguration> {
             return;
         }
 
-
         ChunkAccess chunk = level.getChunk(targetChunk.x, targetChunk.z, ChunkStatus.EMPTY, false);
         if (chunk != null && chunk.getPos().equals(targetChunk)) {
             setBlockStateDirect(chunk, pos, state);
@@ -1218,11 +1228,10 @@ public class AlgorithmVein extends Feature<NoneFeatureConfiguration> {
 
     private enum PendingPlacementKind {
         STONE_REPLACE,
-        DEEPSLATE_REPLACE
+                DEEPSLATE_REPLACE
     }
 
     private static final class PendingBlockPlacement {
-
         private final WorldChunkKey modelKey;
         private final BlockPos pos;
         private final BlockState state;
@@ -1242,7 +1251,6 @@ public class AlgorithmVein extends Feature<NoneFeatureConfiguration> {
     }
 
     private static final class DeepOreCandidate {
-
         private final BlockPos sourcePos;
         private final BlockState sourceOreState;
 
@@ -1253,7 +1261,6 @@ public class AlgorithmVein extends Feature<NoneFeatureConfiguration> {
     }
 
     private static final class PendingDepositCandidate {
-
         private final WorldChunkKey modelKey;
         private final int x;
         private final int z;
@@ -1276,7 +1283,6 @@ public class AlgorithmVein extends Feature<NoneFeatureConfiguration> {
     }
 
     private static final class VeinModel {
-
         private final WorldChunkKey modelKey;
         private final int veinTypeId;
         private final int depositsMeta;
@@ -1423,15 +1429,9 @@ public class AlgorithmVein extends Feature<NoneFeatureConfiguration> {
             }
         }
 
-        private synchronized void markOreChunkCompleted(
-                WorldChunkKey chunkKey,
-                @Nullable ServerLevel serverLevel
-        ) {
+        private synchronized void markOreChunkCompleted(WorldChunkKey chunkKey) {
             completedOreChunks.add(chunkKey);
-
-            if (serverLevel != null) {
-                tryReleaseDeposits(serverLevel);
-            }
+            tryReleaseDeposits();
         }
 
         private synchronized boolean isAllOreGenerated() {
@@ -1459,7 +1459,7 @@ public class AlgorithmVein extends Feature<NoneFeatureConfiguration> {
             return true;
         }
 
-        private synchronized void tryReleaseDeposits(ServerLevel serverLevel) {
+        private synchronized void tryReleaseDeposits() {
             if (depositsReleased) {
                 return;
             }
@@ -1486,8 +1486,8 @@ public class AlgorithmVein extends Feature<NoneFeatureConfiguration> {
                 int index = random.nextInt(candidates.size());
                 BlockPos source = candidates.remove(index);
 
-                WorldChunkKey targetChunk = WorldChunkKey.of(
-                        serverLevel,
+                WorldChunkKey targetChunk = new WorldChunkKey(
+                        modelKey.dimension,
                         SectionPos.blockToSectionCoord(source.getX()),
                         SectionPos.blockToSectionCoord(source.getZ())
                 );
@@ -1508,7 +1508,6 @@ public class AlgorithmVein extends Feature<NoneFeatureConfiguration> {
     }
 
     private static final class WorldChunkKey {
-
         private final String dimension;
         private final int chunkX;
         private final int chunkZ;
@@ -1565,7 +1564,6 @@ public class AlgorithmVein extends Feature<NoneFeatureConfiguration> {
 
     @EventBusSubscriber(modid = Constants.MOD_ID)
     public static final class VeinWorldEvents {
-
         private VeinWorldEvents() {
         }
 

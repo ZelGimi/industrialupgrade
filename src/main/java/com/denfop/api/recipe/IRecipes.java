@@ -1,6 +1,6 @@
 package com.denfop.api.recipe;
 
-
+import com.denfop.recipe.IInputItemStack;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.material.Fluid;
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -11,7 +11,6 @@ import java.util.Map;
 import java.util.Set;
 
 public interface IRecipes {
-
     void addRecipe(String name, BaseMachineRecipe recipe);
 
     void addRecipeList(String name, List<BaseMachineRecipe> list);
@@ -30,7 +29,6 @@ public interface IRecipes {
 
     void addRecipeManager(String name, int size, boolean consume);
 
-
     RecipesFluidCore getRecipeFluid();
 
     RecipeArrayList<IRecipeInputStack> getMap_recipe_managers_itemStack(String name);
@@ -43,7 +41,7 @@ public interface IRecipes {
             boolean adjustInput,
             ItemStack... stacks
     );
-
+    BaseMachineRecipe getRecipeOutput(String name, boolean adjustInput, IInputItemStack... stacks);
     BaseMachineRecipe getRecipeOutput(String name, boolean adjustInput, ItemStack... stacks);
 
     MachineRecipe getRecipeMachineOutput(String name, boolean adjustInput, ItemStack... stacks);
@@ -140,10 +138,13 @@ public interface IRecipes {
 
     void addInitRecipes(IHasRecipe hasRecipe);
 
-
     List<String> getMap_recipe_managers();
 
     void reset();
 
     void addFluidItemRemoveRecipe(String name, ItemStack stack, boolean removeAll);
+
+    Map<String, List<BaseMachineRecipe>> getAllRecipes();
+
+    List<IBaseRecipe> getAllBaseRecipe();
 }

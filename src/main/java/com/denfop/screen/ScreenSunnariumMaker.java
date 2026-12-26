@@ -16,7 +16,6 @@ import java.util.Collections;
 
 @OnlyIn(Dist.CLIENT)
 public class ScreenSunnariumMaker<T extends ContainerMenuSunnariumMaker> extends ScreenMain<ContainerMenuSunnariumMaker> {
-
     public final ContainerMenuSunnariumMaker container;
 
     public ScreenSunnariumMaker(ContainerMenuSunnariumMaker container1) {
@@ -37,26 +36,23 @@ public class ScreenSunnariumMaker<T extends ContainerMenuSunnariumMaker> extends
         ));
     }
 
-
     protected void drawGuiContainerBackgroundLayer(GuiGraphics poseStack, float f, int x, int y) {
         super.drawGuiContainerBackgroundLayer(poseStack, f, x, y);
         bindTexture(getTexture());
-        int progress = (int) (17 * this.container.base.componentProgress.getBar());
+        int progress = (int)(17 * this.container.base.componentProgress.getBar());
         int xoffset = guiLeft;
         int yoffset = guiTop;
 
         if (progress > 0) {
             drawTexturedModalRect(poseStack, xoffset + 49, yoffset + 24, 177, 20, progress + 1, 32);
         }
-        progress = (int) (12 * this.container.base.componentProgress.getBar());
+        progress = (int)(12 * this.container.base.componentProgress.getBar());
         if (progress > 0) {
             drawTexturedModalRect(poseStack, xoffset + 85, yoffset + 24, 177, 56, progress + 1, 33);
         }
     }
 
-
     public ResourceLocation getTexture() {
         return ResourceLocation.tryBuild(Constants.TEXTURES, "textures/gui/GuiSunnariumMaker.png".toLowerCase());
     }
-
 }

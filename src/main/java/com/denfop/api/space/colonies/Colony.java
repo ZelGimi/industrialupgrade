@@ -22,7 +22,6 @@ import java.util.List;
 import java.util.UUID;
 
 public class Colony implements IColony {
-
     private final IBody body;
     byte tick = 0;
     short availableItem = 0;
@@ -219,7 +218,6 @@ public class Colony implements IColony {
         this.toDelete = tag.getByte("toDelete");
         this.auto = tag.getBoolean("auto");
         this.timeToSend = tag.getShort("timeToSend");
-
     }
 
     @Override
@@ -301,7 +299,7 @@ public class Colony implements IColony {
 
     @Override
     public int getMaxBuilding() {
-        return (int) (8 + (this.level - 1) * 2.5);
+        return (int)(8 + (this.level - 1) * 2.5);
     }
 
     @Override
@@ -311,7 +309,7 @@ public class Colony implements IColony {
 
     @Override
     public boolean matched(final IBody body) {
-        return this.body == body;
+        return this.body != null && body != null && this.body.getName().equals(body.getName());
     }
 
     @Override
@@ -360,12 +358,12 @@ public class Colony implements IColony {
 
     @Override
     public short getMaxAvailableFluid() {
-        return (short) ((short) (Math.abs(this.level) / 2) * 50);
+        return (short)((short)(Math.abs(this.level) / 2) * 50);
     }
 
     @Override
     public short getMaxAvailableItem() {
-        return (short) (Math.abs(this.level) / 2);
+        return (short)(Math.abs(this.level) / 2);
     }
 
     @Override
@@ -399,14 +397,12 @@ public class Colony implements IColony {
                 toDelete -= 1;
             }
 
-
             enumProblemsList.clear();
         } else {
             if (toDelete < 120) {
                 toDelete = 120;
                 this.tick = 0;
             }
-
         }
         if (this.level < 100 && this.tick == 10) {
             this.tick = 0;
@@ -571,7 +567,6 @@ public class Colony implements IColony {
             if (this.needWorkers > 0) {
                 this.enumProblemsList.add(EnumProblems.WORKERS);
             }
-
         }
         entertainment = 0;
         protection = 0;
@@ -589,7 +584,6 @@ public class Colony implements IColony {
         if (this.list.size() * 2 > protection) {
             this.enumProblemsList.add(EnumProblems.PROTECTION);
         }
-
     }
 
     public List<IEntertainment> getEntertainments() {
@@ -601,7 +595,7 @@ public class Colony implements IColony {
             return 1;
         if (this.entertainment == 0)
             return 0.8;
-        return Math.min(1.5, Math.max(0.8, (this.entertainment) * 1D / this.workers));
+        return Math.min(1.5, Math.max(0.8,(this.entertainment) * 1D / this.workers));
     }
 
     @Override
@@ -618,7 +612,6 @@ public class Colony implements IColony {
         return list;
     }
 
-
     @Override
     public void useOxygen(final int oxygen) {
         if (this.timeUsingResetOxygen != this.tick) {
@@ -628,7 +621,6 @@ public class Colony implements IColony {
         this.usingOxygen += oxygen;
         this.oxygen -= (short) oxygen;
     }
-
 
     @Override
     public void addOxygen(final int oxygen) {
@@ -642,7 +634,6 @@ public class Colony implements IColony {
             this.oxygen = this.maxoxygen;
         }
     }
-
 
     public List<IBuildingHouse> getBuildingHouseList() {
         return buildingHouseList;
@@ -735,11 +726,10 @@ public class Colony implements IColony {
         this.maxenergy += energy;
     }
 
-
     @Override
     public CompoundTag writeNBT(final CompoundTag tag, HolderLookup.Provider p_323640_) {
         tag.putString("name", this.body.getName());
-        tag.putInt("workers", (short) this.workers);
+        tag.putInt("workers",(short) this.workers);
         tag.putShort("needWorkers", this.needWorkers);
         tag.putInt("energy", this.energy);
         tag.putInt("food", this.food);
@@ -802,7 +792,6 @@ public class Colony implements IColony {
         }
     }
 
-
     @Override
     public List<IStorage> getStorageList() {
         return this.storageList;
@@ -812,7 +801,6 @@ public class Colony implements IColony {
     public void addStorage(final IStorage storage) {
         this.storageList.add(storage);
     }
-
 
     @Override
     public int getNeededWorkers() {
@@ -1034,6 +1022,4 @@ public class Colony implements IColony {
         Colony colony = (Colony) o;
         return this.fakeplayer.equals(colony.fakeplayer) && this.body.equals(colony.body);
     }
-
-
 }

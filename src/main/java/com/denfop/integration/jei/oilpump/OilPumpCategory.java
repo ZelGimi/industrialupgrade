@@ -24,16 +24,17 @@ import net.minecraft.resources.ResourceLocation;
 import javax.annotation.Nonnull;
 
 public class OilPumpCategory extends ScreenMain implements IRecipeCategory<OilPumpHandler> {
-
     private final IDrawableStatic bg;
     private final JeiInform jeiInform;
 
     public OilPumpCategory(
             IGuiHelper guiHelper, JeiInform jeiInform
     ) {
-        super(((BlockEntityLaserPolisher) BlockBaseMachine3Entity.laser_polisher.getDummyTe()).getGuiContainer1(Minecraft.getInstance().player));
+        super(((BlockEntityLaserPolisher) BlockBaseMachine3Entity.laser_polisher.getDummyTe()).getGuiContainer1(Minecraft
+                .getInstance().player));
 
-        bg = guiHelper.createDrawable(ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/NeutronGeneratorGUI".toLowerCase() +
+        bg = guiHelper.createDrawable(ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/NeutronGeneratorGUI".toLowerCase()
+                +
                         ".png"), 5, 5, 140,
                 75
         );
@@ -41,13 +42,11 @@ public class OilPumpCategory extends ScreenMain implements IRecipeCategory<OilPu
         this.title = net.minecraft.network.chat.Component.literal(getTitles());
     }
 
-
     @Nonnull
     @Override
     public String getTitles() {
         return Localization.translate(ItemStackHelper.fromData(IUItem.oilgetter, 1).getDescriptionId());
     }
-
 
     @Nonnull
     @Override
@@ -56,7 +55,8 @@ public class OilPumpCategory extends ScreenMain implements IRecipeCategory<OilPu
     }
 
     @Override
-    public void draw(OilPumpHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX, double mouseY) {
+    public void draw(OilPumpHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX,
+            double mouseY) {
         drawSplitString(stack,
                 Localization.translate("iu.oilpump.info"),
                 10,
@@ -68,8 +68,8 @@ public class OilPumpCategory extends ScreenMain implements IRecipeCategory<OilPu
 
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, OilPumpHandler recipe, IFocusGroup focuses) {
-        builder.addSlot(RecipeIngredientRole.OUTPUT, 95, 21).setFluidRenderer(10000, true, 12, 47).addFluidStack(recipe.getOutput().getFluid(), recipe.getOutput().getAmount());
-
+        builder.addSlot(RecipeIngredientRole.OUTPUT, 95, 21).setFluidRenderer(10000, true, 12, 47).addFluidStack(recipe
+                .getOutput().getFluid(), recipe.getOutput().getAmount());
     }
 
     @Override
@@ -80,6 +80,4 @@ public class OilPumpCategory extends ScreenMain implements IRecipeCategory<OilPu
     protected ResourceLocation getTexture() {
         return ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/NeutronGeneratorGUI.png".toLowerCase());
     }
-
-
 }

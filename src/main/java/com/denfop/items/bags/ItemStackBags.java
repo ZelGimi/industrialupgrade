@@ -23,13 +23,10 @@ import java.util.Collections;
 import java.util.List;
 
 public class ItemStackBags extends ItemStackInventory {
-
-
     public final ItemStack itemStack1;
     public final List<ItemStack> list;
     private final double coef;
     public ContainerAdditionalItem containerAdditionItem;
-
 
     public ItemStackBags(Player player, ItemStack stack, int inventorySize) {
         super(player, stack, inventorySize);
@@ -48,13 +45,11 @@ public class ItemStackBags extends ItemStackInventory {
         this.itemStack1 = stack;
         this.coef = 1D - (UpgradeSystem.system.hasModules(EnumInfoUpgradeModules.ENERGY, stack) ?
                 UpgradeSystem.system.getModules(EnumInfoUpgradeModules.ENERGY, stack).number * 0.25D : 0);
-
     }
 
     @Override
     public ItemStack getItem(int slot) {
         return slot >= inventorySize ? this.list.get(slot - inventorySize) : this.inventory.get(slot);
-
     }
 
     public void save() {
@@ -74,7 +69,6 @@ public class ItemStackBags extends ItemStackInventory {
 
                 int idx;
 
-
                 if (dropItself) {
                     ModUtils.dropAsEntity(this.player.level(), this.player.blockPosition(), this.containerStack);
                     this.clear();
@@ -88,7 +82,6 @@ public class ItemStackBags extends ItemStackInventory {
                         this.player.getInventory().setItem(idx, this.containerStack);
                     }
                 }
-
             }
         }
     }
@@ -143,13 +136,10 @@ public class ItemStackBags extends ItemStackInventory {
         this.itemStack1.set(DataComponentsInit.DESCRIPTIONS_CONTAINER, list);
     }
 
-
     private boolean addWithoutSave(List<ItemStack> stacks, boolean simulate) {
-
         if (stacks != null && !stacks.isEmpty()) {
             boolean white = itemStack1.getOrDefault(DataComponentsInit.BLACK_LIST, false);
             for (ItemStack stack : stacks) {
-
                 boolean can = false;
                 if (white) {
                     for (ItemStack stack1 : this.list) {
@@ -193,7 +183,6 @@ public class ItemStackBags extends ItemStackInventory {
                                         if (!simulate) {
                                             this.get(i).grow(stack.getCount());
                                             stack.setCount(0);
-
                                         }
                                         return true;
                                     }
@@ -208,7 +197,6 @@ public class ItemStackBags extends ItemStackInventory {
         return true;
     }
 
-
     public boolean addWithoutSave(ItemStack stack) {
         if (stack == null) {
             throw new NullPointerException("null ItemStack");
@@ -216,7 +204,6 @@ public class ItemStackBags extends ItemStackInventory {
             return this.addWithoutSave(Collections.singletonList(stack), false);
         }
     }
-
 
     public void putWithoutSave(int index, ItemStack content) {
         if (ModUtils.isEmpty(content)) {
@@ -267,7 +254,6 @@ public class ItemStackBags extends ItemStackInventory {
         }
     }
 
-
     @OnlyIn(Dist.CLIENT)
     @Override
     public ScreenIndustrialUpgrade<ContainerMenuBase<?>> getGui(Player var1, ContainerMenuBase<?> menu) {
@@ -278,7 +264,6 @@ public class ItemStackBags extends ItemStackInventory {
     public ContainerMenuBags getGuiContainer(Player player) {
         return new ContainerMenuBags(player, this);
     }
-
 
     @Override
     public boolean canPlaceItem(int p_18952_, ItemStack itemstack) {
@@ -314,6 +299,4 @@ public class ItemStackBags extends ItemStackInventory {
             return false;
         }
     }
-
-
 }

@@ -10,8 +10,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityPhotonicHandlerHO extends BlockEntityBaseHandlerHeavyOre {
-
-
     public BlockEntityPhotonicHandlerHO(BlockPos pos, BlockState state) {
         super(EnumTypeStyle.PHOTONIC, BlocksPhotonicMachine.photonic_handlerho, pos, state);
     }
@@ -23,5 +21,4 @@ public class BlockEntityPhotonicHandlerHO extends BlockEntityBaseHandlerHeavyOre
     public BlockTileEntity getBlock() {
         return IUItem.pho_machine.getBlock(getTeBlock().getId());
     }
-
 }

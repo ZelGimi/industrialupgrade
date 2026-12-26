@@ -10,12 +10,10 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityPhotonicMacerator extends BlockEntityMultiMachine {
-
     public BlockEntityPhotonicMacerator(BlockPos pos, BlockState state) {
         super(
                 EnumMultiMachine.PHOTONIC_MACERATOR, BlocksPhotonicMachine.photonic_macerator, pos, state
         );
-
     }
 
     @Override
@@ -36,6 +34,4 @@ public class BlockEntityPhotonicMacerator extends BlockEntityMultiMachine {
     public EnumMultiMachine getMachine() {
         return EnumMultiMachine.PHOTONIC_MACERATOR;
     }
-
-
 }

@@ -14,7 +14,6 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 
 public class RotorModel extends EntityModel<Entity> {
-
     private static final int BLADE_COUNT = 4;
 
     private static final float[] BASE_ROT_X = new float[]{0.0F, 3.1F, 4.7F, 1.5F};
@@ -143,10 +142,10 @@ public class RotorModel extends EntityModel<Entity> {
     }
 
     private static int color(float red, float green, float blue, float alpha) {
-        int a = Mth.clamp((int) (alpha * 255.0F), 0, 255);
-        int r = Mth.clamp((int) (red * 255.0F), 0, 255);
-        int g = Mth.clamp((int) (green * 255.0F), 0, 255);
-        int b = Mth.clamp((int) (blue * 255.0F), 0, 255);
+        int a = Mth.clamp((int)(alpha * 255.0F), 0, 255);
+        int r = Mth.clamp((int)(red * 255.0F), 0, 255);
+        int g = Mth.clamp((int)(green * 255.0F), 0, 255);
+        int b = Mth.clamp((int)(blue * 255.0F), 0, 255);
         return (a << 24) | (r << 16) | (g << 8) | b;
     }
 
@@ -162,7 +161,8 @@ public class RotorModel extends EntityModel<Entity> {
     }
 
     @Override
-    public void renderToBuffer(PoseStack poseStack, VertexConsumer buffer, int packedLight, int packedOverlay, int rgba) {
+    public void renderToBuffer(PoseStack poseStack, VertexConsumer buffer, int packedLight, int packedOverlay,
+            int rgba) {
         for (int i = 0; i < BLADE_COUNT; i++) {
             fullBlades[i].render(poseStack, buffer, packedLight, packedOverlay, rgba);
         }
@@ -242,29 +242,32 @@ public class RotorModel extends EntityModel<Entity> {
             case FULL, CHIPPED -> {
                 if (crackAEnabled) {
                     crackAFull[index].render(
-                            poseStack, buffer, packedLight, packedOverlay, color(crackShade, crackShade, crackShade, 1)
+                            poseStack, buffer, packedLight, packedOverlay, color(crackShade, crackShade, crackShade,
+                            1)
                     );
                 }
                 if (crackBEnabled) {
                     crackBFull[index].render(
-                            poseStack, buffer, packedLight, packedOverlay, color(crackShade, crackShade, crackShade, 1)
+                            poseStack, buffer, packedLight, packedOverlay, color(crackShade, crackShade, crackShade,
+                            1)
                     );
                 }
             }
             case BROKEN -> {
                 if (crackAEnabled) {
                     crackABroken[index].render(
-                            poseStack, buffer, packedLight, packedOverlay, color(crackShade, crackShade, crackShade, 1)
+                            poseStack, buffer, packedLight, packedOverlay, color(crackShade, crackShade, crackShade,
+                            1)
                     );
                 }
                 if (crackBEnabled) {
                     crackBBroken[index].render(
-                            poseStack, buffer, packedLight, packedOverlay, color(crackShade, crackShade, crackShade, 1)
+                            poseStack, buffer, packedLight, packedOverlay, color(crackShade, crackShade, crackShade,
+                            1)
                     );
                 }
             }
             case STUMP, MISSING -> {
-
             }
         }
     }

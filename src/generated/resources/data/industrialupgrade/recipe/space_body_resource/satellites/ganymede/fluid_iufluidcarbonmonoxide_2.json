@@ -1,0 +1,15 @@
+{
+  "type": "industrialupgrade:body_resource",
+  "body": "ganymede",
+  "chance": 90,
+  "inputs": [
+    {
+      "type": "fluid",
+      "amount": 2000,
+      "id": "industrialupgrade:iufluidcarbonmonoxide"
+    }
+  ],
+  "maxChance": 100,
+  "percent": 80,
+  "roverType": "rocket"
+}

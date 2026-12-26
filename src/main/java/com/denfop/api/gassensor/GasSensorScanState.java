@@ -1,6 +1,5 @@
 package com.denfop.api.gassensor;
 
-
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 
@@ -10,7 +9,6 @@ import java.util.Comparator;
 import java.util.List;
 
 public class GasSensorScanState {
-
     private final boolean supportedDimension;
     private final boolean scanning;
 
@@ -56,7 +54,8 @@ public class GasSensorScanState {
     }
 
     public static GasSensorScanState unsupported(int radiusChunks, int centerChunkX, int centerChunkZ) {
-        return new GasSensorScanState(false, false, radiusChunks, centerChunkX, centerChunkZ, 0, 0, centerChunkX, centerChunkZ, List.of());
+        return new GasSensorScanState(false, false, radiusChunks, centerChunkX, centerChunkZ, 0, 0, centerChunkX,
+                centerChunkZ, List.of());
     }
 
     public static GasSensorScanState fromTag(CompoundTag tag) {

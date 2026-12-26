@@ -13,8 +13,6 @@ import net.minecraft.world.level.Level;
 import java.util.List;
 
 public class SpaceBodyRecipe implements Recipe<CraftingInput> {
-
-
     public final String bodyName;
     public final Integer percent;
     public final Integer chance;
@@ -22,7 +20,8 @@ public class SpaceBodyRecipe implements Recipe<CraftingInput> {
     public final String operationType;
     public final List<IInputItemStack> input;
 
-    public SpaceBodyRecipe(String bodyName, Integer percent, Integer chance, String roverType, String operationType, List<IInputItemStack> input) {
+    public SpaceBodyRecipe(String bodyName, Integer percent, Integer chance, String roverType, String operationType,
+            List<IInputItemStack> input) {
         this.bodyName = bodyName;
         this.percent = percent;
         this.chance = chance;
@@ -41,7 +40,6 @@ public class SpaceBodyRecipe implements Recipe<CraftingInput> {
         return ItemStack.EMPTY;
     }
 
-
     @Override
     public boolean canCraftInDimensions(int width, int height) {
         return true;
@@ -52,7 +50,6 @@ public class SpaceBodyRecipe implements Recipe<CraftingInput> {
         return ItemStack.EMPTY;
     }
 
-
     @Override
     public RecipeSerializer<?> getSerializer() {
         return Register.RECIPE_SERIALIZER_BODY_RECIPE.get();
@@ -62,7 +59,6 @@ public class SpaceBodyRecipe implements Recipe<CraftingInput> {
     public RecipeType<?> getType() {
         return Register.BODY_RECIPE.get();
     }
-
 
     public String typeRover() {
         return "";

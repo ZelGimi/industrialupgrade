@@ -1,6 +1,5 @@
 package com.denfop.network.packet;
 
-
 import com.denfop.IUCore;
 import com.denfop.IUItem;
 import com.denfop.api.storage.autocrafting.SameStack;
@@ -20,15 +19,13 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import java.io.IOException;
 
 public class PacketChangeSameStack implements IPacket {
-
     private CustomPacketBuffer buffer;
 
     public PacketChangeSameStack() {
-
     }
 
-
-    public PacketChangeSameStack(BlockEntityPatternMonitor base, boolean input, int slotId, SameStack sameStack, boolean item_to_fluid) {
+    public PacketChangeSameStack(BlockEntityPatternMonitor base, boolean input, int slotId, SameStack sameStack,
+            boolean item_to_fluid) {
         CustomPacketBuffer customPacketBuffer = new CustomPacketBuffer(base.registryAccess());
         customPacketBuffer.writeByte(getId());
 
@@ -45,7 +42,8 @@ public class PacketChangeSameStack implements IPacket {
         IUCore.network.getClient().sendPacket(this, customPacketBuffer);
     }
 
-    public PacketChangeSameStack(BlockEntityPreCraft base, boolean input, int slotId, SameStack sameStack, boolean item_to_fluid) {
+    public PacketChangeSameStack(BlockEntityPreCraft base, boolean input, int slotId, SameStack sameStack,
+            boolean item_to_fluid) {
         CustomPacketBuffer customPacketBuffer = new CustomPacketBuffer(base.registryAccess());
         customPacketBuffer.writeByte(getId());
 
@@ -86,23 +84,27 @@ public class PacketChangeSameStack implements IPacket {
                 boolean input = customPacketBuffer.readBoolean();
                 boolean item_to_fluid = customPacketBuffer.readBoolean();
                 int slotId = customPacketBuffer.readInt();
-                SameStack sameStack = SameStack.readFromNBT((CompoundTag) DecoderHandler.decode(customPacketBuffer), controller.registryAccess());
+                SameStack sameStack = SameStack.readFromNBT((CompoundTag) DecoderHandler.decode(customPacketBuffer),
+                        controller.registryAccess());
                 if (item_to_fluid) {
                     if (!sameStack.isItem() && sameStack.isFluid()) {
                         ItemStack stack = new ItemStack(IUItem.reinforcedFluidCell.getItem());
                         stack.set(DataComponentsInit.TYPE_RECIPE, true);
-                        FluidHandlerFix.getFluidHandler(stack).fill(sameStack.getFluidStack(), IFluidHandler.FluidAction.EXECUTE);
+                        FluidHandlerFix.getFluidHandler(stack).fill(sameStack.getFluidStack(), IFluidHandler.FluidAction
+                                .EXECUTE);
                         sameStack.setStack(stack);
                     } else if (sameStack.isFluid() && sameStack.isItem()) {
                         ItemStack stack = new ItemStack(IUItem.reinforcedFluidCell.getItem());
                         stack.set(DataComponentsInit.TYPE_RECIPE, true);
-                        FluidHandlerFix.getFluidHandler(stack).fill(sameStack.getFluidStack(), IFluidHandler.FluidAction.EXECUTE);
+                        FluidHandlerFix.getFluidHandler(stack).fill(sameStack.getFluidStack(), IFluidHandler.FluidAction
+                                .EXECUTE);
                         sameStack.setStack(stack);
                     }
                 } else {
                     if (sameStack.getStack().isEmpty()) {
                         ItemStack stack = new ItemStack(IUItem.reinforcedFluidCell.getItem());
-                        FluidHandlerFix.getFluidHandler(stack).fill(sameStack.getFluidStack(), IFluidHandler.FluidAction.EXECUTE);
+                        FluidHandlerFix.getFluidHandler(stack).fill(sameStack.getFluidStack(), IFluidHandler.FluidAction
+                                .EXECUTE);
                         sameStack.setStack(stack);
                     }
                     if (sameStack.getStack().getItem() == IUItem.reinforcedFluidCell.getItem()) {
@@ -116,7 +118,6 @@ public class PacketChangeSameStack implements IPacket {
                     controller.inputItems.sameStackList.set(slotId, sameStack);
                     controller.inputItems.booleanList.set(slotId, item_to_fluid);
                 } else {
-
                     controller.outputItems.set(slotId, sameStack.getStack());
                     controller.outputItems.sameStackList.set(slotId, sameStack);
                     controller.outputItems.booleanList.set(slotId, item_to_fluid);
@@ -126,23 +127,27 @@ public class PacketChangeSameStack implements IPacket {
                 boolean input = customPacketBuffer.readBoolean();
                 boolean item_to_fluid = customPacketBuffer.readBoolean();
                 int slotId = customPacketBuffer.readInt();
-                SameStack sameStack = SameStack.readFromNBT((CompoundTag) DecoderHandler.decode(customPacketBuffer), controller.registryAccess());
+                SameStack sameStack = SameStack.readFromNBT((CompoundTag) DecoderHandler.decode(customPacketBuffer),
+                        controller.registryAccess());
                 if (item_to_fluid) {
                     if (!sameStack.isItem() && sameStack.isFluid()) {
                         ItemStack stack = new ItemStack(IUItem.reinforcedFluidCell.getItem());
                         stack.set(DataComponentsInit.TYPE_RECIPE, true);
-                        FluidHandlerFix.getFluidHandler(stack).fill(sameStack.getFluidStack(), IFluidHandler.FluidAction.EXECUTE);
+                        FluidHandlerFix.getFluidHandler(stack).fill(sameStack.getFluidStack(), IFluidHandler.FluidAction
+                                .EXECUTE);
                         sameStack.setStack(stack);
                     } else if (sameStack.isFluid() && sameStack.isItem()) {
                         ItemStack stack = new ItemStack(IUItem.reinforcedFluidCell.getItem());
                         stack.set(DataComponentsInit.TYPE_RECIPE, true);
-                        FluidHandlerFix.getFluidHandler(stack).fill(sameStack.getFluidStack(), IFluidHandler.FluidAction.EXECUTE);
+                        FluidHandlerFix.getFluidHandler(stack).fill(sameStack.getFluidStack(), IFluidHandler.FluidAction
+                                .EXECUTE);
                         sameStack.setStack(stack);
                     }
                 } else {
                     if (sameStack.getStack().isEmpty()) {
                         ItemStack stack = new ItemStack(IUItem.reinforcedFluidCell.getItem());
-                        FluidHandlerFix.getFluidHandler(stack).fill(sameStack.getFluidStack(), IFluidHandler.FluidAction.EXECUTE);
+                        FluidHandlerFix.getFluidHandler(stack).fill(sameStack.getFluidStack(), IFluidHandler.FluidAction
+                                .EXECUTE);
                         sameStack.setStack(stack);
                     }
                     if (sameStack.getStack().getItem() == IUItem.reinforcedFluidCell.getItem()) {
@@ -157,13 +162,10 @@ public class PacketChangeSameStack implements IPacket {
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
-
 
     @Override
     public EnumTypePacket getPacketType() {
         return EnumTypePacket.CLIENT;
     }
 }
-

@@ -29,7 +29,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class BlockEntitySteamTurbineRod extends BlockEntityMultiBlockElement implements IRod {
-
     private final Inventory slot;
     List<ISteamBlade> list = new ArrayList<>();
 
@@ -38,7 +37,8 @@ public class BlockEntitySteamTurbineRod extends BlockEntityMultiBlockElement imp
         this.slot = new Inventory(this, Inventory.TypeItemSlot.INPUT, 4) {
             @Override
             public boolean canPlaceItem(final int index, final ItemStack stack) {
-                return stack.getItem() instanceof ISteamBlade && ((ISteamBlade) stack.getItem()).getLevel() <= getMain().getBlockLevel();
+                return stack.getItem() instanceof ISteamBlade && ((ISteamBlade) stack.getItem()).getLevel() <= getMain()
+                        .getBlockLevel();
             }
 
             @Override
@@ -76,7 +76,6 @@ public class BlockEntitySteamTurbineRod extends BlockEntityMultiBlockElement imp
     @Override
     public void readUpdatePacket(CustomPacketBuffer packetBuffer) {
         super.readUpdatePacket(packetBuffer);
-
     }
 
     @Override
@@ -95,10 +94,10 @@ public class BlockEntitySteamTurbineRod extends BlockEntityMultiBlockElement imp
         return new ContainerMenuSteamTurbineRod(this, entityPlayer);
     }
 
-
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenSteamTurbineRod((ContainerMenuSteamTurbineRod) menu);
     }
 
@@ -126,7 +125,8 @@ public class BlockEntitySteamTurbineRod extends BlockEntityMultiBlockElement imp
     public CustomPacketBuffer writePacket() {
         CustomPacketBuffer customPacketBuffer = super.writePacket();
         try {
-            EncoderHandler.encode(customPacketBuffer, slot.writeToNbt(customPacketBuffer.registryAccess(), new CompoundTag()));
+            EncoderHandler.encode(customPacketBuffer, slot.writeToNbt(customPacketBuffer.registryAccess(),
+                    new CompoundTag()));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -145,7 +145,6 @@ public class BlockEntitySteamTurbineRod extends BlockEntityMultiBlockElement imp
         }
     }
 
-
     @Override
     public void onLoaded() {
         super.onLoaded();
@@ -161,5 +160,4 @@ public class BlockEntitySteamTurbineRod extends BlockEntityMultiBlockElement imp
     public void updateBlades() {
         this.slot.update();
     }
-
 }

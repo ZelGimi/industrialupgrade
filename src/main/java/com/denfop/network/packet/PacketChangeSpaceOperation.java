@@ -13,7 +13,6 @@ import java.util.List;
 import java.util.UUID;
 
 public class PacketChangeSpaceOperation implements IPacket {
-
     private CustomPacketBuffer buffer;
 
     ;
@@ -64,7 +63,7 @@ public class PacketChangeSpaceOperation implements IPacket {
                     final List<IFakeBody> fakeBodies = SpaceNet.instance.getFakeSpaceSystem().getBodyMap().get(uuid);
                     if (fakeBodies != null) {
                         for (IFakeBody fakeBody : fakeBodies) {
-                            if (fakeBody.matched(body1)) {
+                            if (fakeBody.matched(body1.getName())) {
                                 fakeBody.resetAuto();
                                 break;
                             }
@@ -81,5 +80,4 @@ public class PacketChangeSpaceOperation implements IPacket {
     public EnumTypePacket getPacketType() {
         return EnumTypePacket.CLIENT;
     }
-
 }

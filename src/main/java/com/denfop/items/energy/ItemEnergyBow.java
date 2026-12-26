@@ -56,7 +56,8 @@ public class ItemEnergyBow extends BowItem implements EnergyItem, UpgradeItem, I
     private String nameItem;
 
     public ItemEnergyBow(String name, double nanoBowBoost, int tier, int transferenergy, int maxenergy, float type) {
-        super(new Properties().stacksTo(1).component(DataComponentsInit.ENERGY, 0D).component(DataComponentsInit.MODE, 0));
+        super(new Properties().stacksTo(1).component(DataComponentsInit.ENERGY, 0D).component(DataComponentsInit.MODE,
+                0));
         this.name = name;
         this.nanoBowBoost = nanoBowBoost;
         this.tier = tier;
@@ -74,7 +75,6 @@ public class ItemEnergyBow extends BowItem implements EnergyItem, UpgradeItem, I
         return Math.min(f, 1.5F);
     }
 
-
     public void inventoryTick(
             ItemStack stack,
             Level world,
@@ -82,7 +82,6 @@ public class ItemEnergyBow extends BowItem implements EnergyItem, UpgradeItem, I
             int itemSlot,
             boolean isSelected
     ) {
-
         if (!UpgradeSystem.system.hasInMap(stack)) {
             NeoForge.EVENT_BUS.post(new EventItemLoad(world, this, stack));
         }
@@ -120,7 +119,6 @@ public class ItemEnergyBow extends BowItem implements EnergyItem, UpgradeItem, I
                 UpgradeSystem.system.getModules(EnumInfoUpgradeModules.BOWENERGY, stack).number : 0;
 
         if (IUCore.keyboard.isChangeKeyDown(player)) {
-
             mode++;
             if (mode >= CHARGE.length) {
                 mode = 0;
@@ -194,7 +192,8 @@ public class ItemEnergyBow extends BowItem implements EnergyItem, UpgradeItem, I
             int bowdamage = UpgradeSystem.system.hasModules(EnumInfoUpgradeModules.BOWDAMAGE, stack) ?
                     UpgradeSystem.system.getModules(EnumInfoUpgradeModules.BOWDAMAGE, stack).number : 0;
             arrow.setBaseDamage(arrow.getBaseDamage() + type * 2.5D + 0.5D + type * 2.5D * 0.25 * bowdamage);
-            int j = EnchantmentHelper.getItemEnchantmentLevel(world.registryAccess().registryOrThrow(Registries.ENCHANTMENT).getHolderOrThrow(Enchantments.POWER), stack);
+            int j = EnchantmentHelper.getItemEnchantmentLevel(world.registryAccess().registryOrThrow(Registries.ENCHANTMENT)
+                    .getHolderOrThrow(Enchantments.POWER), stack);
             if (j > 0) {
                 arrow.setBaseDamage(arrow.getBaseDamage() + j * 0.5D + 0.5D);
             }
@@ -212,7 +211,8 @@ public class ItemEnergyBow extends BowItem implements EnergyItem, UpgradeItem, I
                 arrow.setBaseDamage(arrow.getBaseDamage() + nanoBowBoost * 0.5D + 0.5D);
             }
 
-            int k = EnchantmentHelper.getItemEnchantmentLevel(world.registryAccess().registryOrThrow(Registries.ENCHANTMENT).getHolderOrThrow(Enchantments.PUNCH), stack);
+            int k = EnchantmentHelper.getItemEnchantmentLevel(world.registryAccess().registryOrThrow(Registries.ENCHANTMENT)
+                    .getHolderOrThrow(Enchantments.PUNCH), stack);
             if (mode == 0 && arrow.isCritArrow()) {
                 k++;
             } else if (mode == 3 && arrow.isCritArrow()) {
@@ -221,7 +221,8 @@ public class ItemEnergyBow extends BowItem implements EnergyItem, UpgradeItem, I
             if (k > 0) {
                 arrow.setKsnockback(k);
             }
-            if (EnchantmentHelper.getItemEnchantmentLevel(world.registryAccess().registryOrThrow(Registries.ENCHANTMENT).getHolderOrThrow(Enchantments.FLAME), stack) > 0) {
+            if (EnchantmentHelper.getItemEnchantmentLevel(world.registryAccess().registryOrThrow(Registries.ENCHANTMENT)
+                    .getHolderOrThrow(Enchantments.FLAME), stack) > 0) {
                 arrow.igniteForSeconds(100);
             }
             if (mode == 4 && arrow.isCritArrow()) {
@@ -286,11 +287,10 @@ public class ItemEnergyBow extends BowItem implements EnergyItem, UpgradeItem, I
         if (property.equals("pulling"))
             return entityIn != null && entityIn.isUsingItem() && entityIn.getUseItem() == stack ? 1.0F : 0.0F;
         if (property.equals("mode")) {
-
-
             if (stack.getOrDefault(DataComponentsInit.SKIN, "").isEmpty())
                 return -1;
-            String[] mode = {"Zelen", "Demon", "Dark", "Cold", "Ender", "Ukraine", "Fire", "Snow", "Taiga", "Desert", "Emerald"};
+            String[] mode = {"Zelen", "Demon", "Dark", "Cold", "Ender", "Ukraine", "Fire", "Snow", "Taiga",
+                        "Desert", "Emerald"};
             for (int i = 0; i < mode.length; i++)
                 if (stack.getOrDefault(DataComponentsInit.SKIN, "").equals(mode[i]))
                     return i;
@@ -298,12 +298,14 @@ public class ItemEnergyBow extends BowItem implements EnergyItem, UpgradeItem, I
         if (entityIn == null) {
             return 0.0F;
         } else {
-            return !(entityIn.getUseItem().getItem() instanceof BowItem) ? 0.0F : (float) (stack.getUseDuration(entityIn) - entityIn.getUseItemRemainingTicks()) / 20.0F;
+            return !(entityIn.getUseItem().getItem() instanceof BowItem) ? 0.0F : (float)(stack.getUseDuration(entityIn)
+                    - entityIn.getUseItemRemainingTicks()) / 20.0F;
         }
     }
 
     public EntityAdvArrow createArrow(Level worldIn, ItemStack stack, LivingEntity shooter) {
-        EntityAdvArrow entitytippedarrow = new EntityAdvArrow(worldIn, shooter, new ItemStack(Items.ARROW), stack);
+        EntityAdvArrow entitytippedarrow = new EntityAdvArrow(worldIn, shooter, new ItemStack(Items.ARROW),
+                stack);
         entitytippedarrow.setStack(stack);
         return entitytippedarrow;
     }
@@ -326,7 +328,6 @@ public class ItemEnergyBow extends BowItem implements EnergyItem, UpgradeItem, I
         return this.nameItem;
     }
 
-
     @OnlyIn(Dist.CLIENT)
     @Override
     public void appendHoverText(
@@ -335,12 +336,23 @@ public class ItemEnergyBow extends BowItem implements EnergyItem, UpgradeItem, I
             @Nonnull final List<Component> tooltip,
             @Nonnull final TooltipFlag flag
     ) {
+        int currentMode = Math.max(0, Math.min(MODE.length - 1, stack.getOrDefault(DataComponentsInit.MODE,
+                0)));
+        tooltip.add(Component.translatable("message.text.mode").append(": ")
+                .append(Component.translatable("info.nanobow." + MODE[currentMode])));
+        tooltip.add(Component.translatable("iu.bow.mode." + MODE[currentMode])
+                .append(Component.translatable("iu.bow.mode.cost", CHARGE[currentMode])));
         if (!Screen.hasShiftDown()) {
             tooltip.add(Component.translatable("press.lshift"));
         } else {
             tooltip.add(Component.translatable("iu.changemode_key")
                     .append(KeyboardClient.changemode.getKey().getDisplayName())
                     .append(Component.translatable("iu.changemode_rcm")));
+            for (int i = 0; i < MODE.length; i++) {
+                if (i != currentMode)
+                    tooltip.add(Component.translatable("iu.bow.mode." + MODE[i])
+                        .append(Component.translatable("iu.bow.mode.cost", CHARGE[i])));
+            }
         }
 
         switch (this.tier) {
@@ -368,8 +380,7 @@ public class ItemEnergyBow extends BowItem implements EnergyItem, UpgradeItem, I
     }
 
     public int getBarWidth(ItemStack stack) {
-
-        return 13 - (int) (13.0F * Math.min(
+        return 13 - (int)(13.0F * Math.min(
                 Math.max(
                         1 - ElectricItem.manager.getCharge(stack) / ElectricItem.manager.getMaxCharge(stack),
                         0.0
@@ -398,7 +409,6 @@ public class ItemEnergyBow extends BowItem implements EnergyItem, UpgradeItem, I
     public List<EnumInfoUpgradeModules> getUpgradeModules() {
         return EnumUpgrades.BOW.list;
     }
-
 
     @Override
     public boolean isEnchantable(ItemStack p_41456_) {

@@ -1,6 +1,5 @@
 package com.denfop.api.steam;
 
-
 import com.denfop.blockentity.mechanism.steamturbine.IRod;
 import com.denfop.world.WorldBaseGen;
 import net.minecraft.world.item.ItemStack;
@@ -13,7 +12,6 @@ import java.util.Random;
 import java.util.concurrent.atomic.AtomicReference;
 
 public class Steam {
-
     private static final Random random = WorldBaseGen.random;
     private final ISteam steam;
     private double coef;
@@ -32,10 +30,13 @@ public class Steam {
             boolean update = false;
             FluidTank steamTank = this.steam.getSteamFluid();
             FluidTank waterTank = this.steam.getWaterFluid();
-            if (steamTank.getFluidAmount() > 0 && steamTank.getFluidAmount() - (this.steam.getPressure() * (this.steam.getSteamPhase().ordinal() + 1)) >= 0) {
+            if (steamTank.getFluidAmount() > 0 && steamTank.getFluidAmount() - (this.steam.getPressure() * (this.steam.getSteamPhase()
+                    .ordinal() + 1)) >= 0) {
                 int canAdd = waterTank.getCapacity() - waterTank.getFluidAmount();
-                canAdd = Math.min(canAdd, (this.steam.getPressure() * (this.steam.getSteamPhase().ordinal() + 1)));
-                steamTank.drain((this.steam.getPressure() * (this.steam.getSteamPhase().ordinal() + 1)), IFluidHandler.FluidAction.EXECUTE);
+                canAdd = Math.min(canAdd,(this.steam.getPressure() * (this.steam.getSteamPhase().ordinal()
+                        + 1)));
+                steamTank.drain((this.steam.getPressure() * (this.steam.getSteamPhase().ordinal() + 1)), IFluidHandler.FluidAction
+                        .EXECUTE);
                 if (canAdd > 0) {
                     waterTank.fill(new FluidStack(Fluids.WATER, canAdd), IFluidHandler.FluidAction.EXECUTE);
                 }
@@ -43,7 +44,8 @@ public class Steam {
                         .getSteamPhase()
                         .ordinal() <= this.steam.getStableSteamPhase().ordinal()) {
                     this.steam.addPhase(random.nextInt(this.steam.getPressure() + 1));
-                } else if ((steam.getHeat() >= steam.getMaxHeat() * 0.5 && steam.getHeat() < steam.getMaxHeat() * 0.75) || this.steam
+                } else if ((steam.getHeat() >= steam.getMaxHeat() * 0.5 && steam.getHeat() < steam.getMaxHeat() * 0.75)
+                        || this.steam
                         .getSteamPhase()
                         .ordinal() > this.steam.getStableSteamPhase().ordinal()) {
                     this.steam.removePhase(random.nextInt(2));
@@ -74,7 +76,7 @@ public class Steam {
                         continue;
                     }
                     ISteamBlade steamBlade = rod.getRods().get(i);
-                    update = update || steamBlade.damageBlade(stack);
+                    update |= steamBlade.damageBlade(stack);
                     i++;
                 }
             }
@@ -84,7 +86,6 @@ public class Steam {
                 steam.updateInfo();
                 updateData();
             }
-
         }
     }
 
@@ -101,5 +102,4 @@ public class Steam {
             coef += coefBlade.get();
         }
     }
-
 }

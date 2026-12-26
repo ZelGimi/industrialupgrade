@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.Recipes;
@@ -51,7 +50,6 @@ import java.util.Set;
 
 public class BlockEntityGeneticStabilize extends BlockEntityElectricMachine implements
         IUpgradableBlock, IUpdateTick, IUpdatableTileEvent, IHasRecipe {
-
     public final InventoryUpgrade upgradeSlot;
     public final InventoryRecipes inputSlotA;
     public final Fluids.InternalFluidTank fluidTank1;
@@ -73,11 +71,13 @@ public class BlockEntityGeneticStabilize extends BlockEntityElectricMachine impl
     protected short progress;
 
     public BlockEntityGeneticStabilize(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismDouble("genetic_stabilizer_energy_storage", 200.0D), 1, 1, BlockBaseMachine3Entity.genetic_stabilizer, pos, state);
+        super(ModConfig.mechanismDouble("genetic_stabilizer_energy_storage", 200.0D), 1, 1, BlockBaseMachine3Entity.genetic_stabilizer,
+                pos, state);
         Recipes.recipes.addInitRecipes(this);
 
         this.progress = 0;
-        this.defaultEnergyConsume = this.energyConsume = ModConfig.mechanismInt("genetic_stabilize_energy_use", 1);
+        this.defaultEnergyConsume = this.energyConsume = ModConfig.mechanismInt("genetic_stabilize_energy_use",
+                1);
         this.defaultOperationLength = this.operationLength = 200;
         this.defaultTier = 1;
         this.defaultEnergyStorage = 100;
@@ -86,7 +86,6 @@ public class BlockEntityGeneticStabilize extends BlockEntityElectricMachine impl
         this.output1 = new InventoryOutput(this, 2);
         this.fluidTank2 = fluids.addTank("fluidTank2", 12 * 1000, Inventory.TypeItemSlot.OUTPUT);
         this.inputSlotA = new InventoryRecipes(this, "genetic_stabilizer", this, fluidTank1);
-
 
         this.fluid_handler = new FluidHandlerRecipe("genetic_stabilizer", fluids);
         this.fluidTank1.setAcceptedFluids(Fluids.fluidPredicate(this.fluid_handler.getFluids(0)));
@@ -97,8 +96,10 @@ public class BlockEntityGeneticStabilize extends BlockEntityElectricMachine impl
         this.upgradeSlot = new InventoryUpgrade(this, 4);
         this.se = this.addComponent(ComponentBaseEnergy.asBasicSink(EnergyType.SOLARIUM, this, 1000));
 
-        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("genetic_stabilize_soil_pollution_amount", 0.1D)));
-        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("genetic_stabilize_air_pollution_amount", 0.25D)));
+        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("genetic_stabilize_soil_pollution_amount",
+                0.1D)));
+        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("genetic_stabilize_air_pollution_amount",
+                0.25D)));
     }
 
     public static void addRecipe(ItemStack container, FluidStack fluidStack, FluidStack outputfluidStack) {
@@ -115,7 +116,6 @@ public class BlockEntityGeneticStabilize extends BlockEntityElectricMachine impl
                 fluidStack
         ), Collections.singletonList(
                 outputfluidStack)));
-
     }
 
     public void addInformation(ItemStack stack, List<String> tooltip) {
@@ -128,19 +128,16 @@ public class BlockEntityGeneticStabilize extends BlockEntityElectricMachine impl
             tooltip.add(Localization.translate("iu.machines_work_length") + defaultOperationLength);
         }
         super.addInformation(stack, tooltip);
-
     }
 
     public ContainerMenuGeneticStabilizer getGuiContainer(final Player var1) {
         return new ContainerMenuGeneticStabilizer(var1, this);
-
     }
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
-
-
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenGeneticStabilizer((ContainerMenuGeneticStabilizer) menu);
     }
 
@@ -152,8 +149,6 @@ public class BlockEntityGeneticStabilize extends BlockEntityElectricMachine impl
                 new FluidStack(FluidName.fluidmutagen.getInstance().get()
                         , 500)
         );
-
-
     }
 
     @Override
@@ -168,7 +163,6 @@ public class BlockEntityGeneticStabilize extends BlockEntityElectricMachine impl
 
     @Override
     public void onUpdate() {
-
     }
 
     public void onLoaded() {
@@ -178,14 +172,11 @@ public class BlockEntityGeneticStabilize extends BlockEntityElectricMachine impl
             this.fluid_handler.load();
             this.getOutput();
         }
-
-
     }
 
     public void readFromNBT(CompoundTag nbttagcompound) {
         super.readFromNBT(nbttagcompound);
         this.progress = nbttagcompound.getShort("progress");
-
     }
 
     public CompoundTag writeToNBT(CompoundTag nbttagcompound) {
@@ -202,7 +193,6 @@ public class BlockEntityGeneticStabilize extends BlockEntityElectricMachine impl
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     @Override
@@ -268,8 +258,9 @@ public class BlockEntityGeneticStabilize extends BlockEntityElectricMachine impl
             }
         }
 
-
-        if (this.output != null && this.se.getEnergy() >= 1 && !this.inputSlotA.isEmpty() && this.inputSlotA.continue_process(this.output) && this.fluid_handler.output() != null && fluid_handler.canOperate() && this.fluid_handler.canFillFluid() && this.energy.canUseEnergy(
+        if (this.output != null && this.se.getEnergy() >= 1 && !this.inputSlotA.isEmpty() && this.inputSlotA.continue_process(this
+                .output) && this.fluid_handler.output() != null && fluid_handler.canOperate() && this.fluid_handler.canFillFluid()
+                && this.energy.canUseEnergy(
                 energyConsume)) {
             if (!this.getActive()) {
                 setActive(true);
@@ -278,7 +269,7 @@ public class BlockEntityGeneticStabilize extends BlockEntityElectricMachine impl
             if (this.progress == 0) {
                 initiate(0);
             }
-            this.progress = (short) (this.progress + 1);
+            this.progress = (short)(this.progress + 1);
             this.energy.useEnergy(energyConsume);
             double k = this.progress;
 
@@ -304,7 +295,6 @@ public class BlockEntityGeneticStabilize extends BlockEntityElectricMachine impl
         if (this.upgradeSlot.tickNoMark()) {
             setOverclockRates();
         }
-
     }
 
     public void setOverclockRates() {
@@ -319,7 +309,6 @@ public class BlockEntityGeneticStabilize extends BlockEntityElectricMachine impl
         if (this.operationLength < 1) {
             this.operationLength = 1;
         }
-
     }
 
     public void operate() {
@@ -348,9 +337,7 @@ public class BlockEntityGeneticStabilize extends BlockEntityElectricMachine impl
         );
     }
 
-
     public double getProgress() {
         return this.guiProgress;
     }
-
 }

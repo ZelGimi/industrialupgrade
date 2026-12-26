@@ -10,7 +10,6 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 
 public final class PollutionVisualUpdateCache {
-
     private boolean initialized;
     private ResourceKey<Level> dimension;
     private ChunkPos chunkPos;

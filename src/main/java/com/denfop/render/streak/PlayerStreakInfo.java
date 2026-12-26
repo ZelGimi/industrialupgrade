@@ -5,7 +5,6 @@ import net.minecraft.core.RegistryAccess;
 import net.minecraft.nbt.CompoundTag;
 
 public class PlayerStreakInfo {
-
     private RGB rgb;
     private boolean rainbow;
 
@@ -57,5 +56,4 @@ public class PlayerStreakInfo {
     public void setRgb(final RGB rgb) {
         this.rgb = rgb;
     }
-
 }

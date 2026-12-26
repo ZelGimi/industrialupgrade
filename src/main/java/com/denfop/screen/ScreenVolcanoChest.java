@@ -5,7 +5,6 @@ import com.denfop.containermenu.ContainerMenuVolcanoChest;
 import net.minecraft.resources.ResourceLocation;
 
 public class ScreenVolcanoChest<T extends ContainerMenuVolcanoChest> extends ScreenMain<ContainerMenuVolcanoChest> {
-
     public ScreenVolcanoChest(ContainerMenuVolcanoChest guiContainer) {
         super(guiContainer);
     }
@@ -13,5 +12,4 @@ public class ScreenVolcanoChest<T extends ContainerMenuVolcanoChest> extends Scr
     protected ResourceLocation getTexture() {
         return ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guimachine_main1.png");
     }
-
 }

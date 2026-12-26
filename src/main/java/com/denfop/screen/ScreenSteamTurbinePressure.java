@@ -42,7 +42,8 @@ public class ScreenSteamTurbinePressure<T extends ContainerMenuSteamTurbinePress
             hoverMinus = true;
             new TooltipWidget(this, 103, 37, 12, 12).withTooltip("-1").drawForeground(poseStack, par1, par2);
         }
-        draw(poseStack, String.valueOf(this.container.base.getPressure()), 92 - getStringWidth(String.valueOf(this.container.base.getPressure())), 39, ModUtils.convertRGBcolorToInt(15,
+        draw(poseStack, String.valueOf(this.container.base.getPressure()), 92 - getStringWidth(String.valueOf(this.container
+                .base.getPressure())), 39, ModUtils.convertRGBcolorToInt(15,
                 125, 205
         ));
     }
@@ -52,11 +53,9 @@ public class ScreenSteamTurbinePressure<T extends ContainerMenuSteamTurbinePress
         super.drawGuiContainerBackgroundLayer(poseStack, partialTicks, mouseX, mouseY);
         if (hoverPlus) {
             this.drawTexturedModalRect(poseStack, this.guiLeft + 62, this.guiTop + 37, 244, 13, 12, 12);
-
         }
         if (hoverMinus) {
             this.drawTexturedModalRect(poseStack, this.guiLeft + 103, this.guiTop + 37, 244, 0, 12, 12);
-
         }
     }
 
@@ -64,5 +63,4 @@ public class ScreenSteamTurbinePressure<T extends ContainerMenuSteamTurbinePress
     protected ResourceLocation getTexture() {
         return ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guisteamturbine_pressure.png");
     }
-
 }

@@ -7,7 +7,6 @@ import net.minecraft.world.item.ItemStack;
 import java.util.List;
 
 public class InventoryAutoCrafting extends TransientCraftingContainer {
-
     private final BlockEntityAutoCrafter tile;
 
     public InventoryAutoCrafting(BlockEntityAutoCrafter tile) {

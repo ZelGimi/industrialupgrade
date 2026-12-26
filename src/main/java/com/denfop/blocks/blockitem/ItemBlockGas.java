@@ -9,6 +9,4 @@ public class ItemBlockGas extends ItemBlockCore<BlockGas.Type> {
     public ItemBlockGas(BlockCore p_40565_, BlockGas.Type element) {
         super(p_40565_, element, new Properties(), IUCore.IUTab);
     }
-
-
 }

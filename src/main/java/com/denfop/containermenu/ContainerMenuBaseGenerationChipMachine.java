@@ -5,7 +5,6 @@ import net.minecraft.world.entity.player.Player;
 
 public class ContainerMenuBaseGenerationChipMachine
         extends ContainerMenuFullInv<BlockEntityGenerationMicrochip> {
-
     public ContainerMenuBaseGenerationChipMachine(Player entityPlayer, BlockEntityGenerationMicrochip tileEntity1) {
         this(entityPlayer, tileEntity1, 166, 152, 8);
     }
@@ -44,6 +43,4 @@ public class ContainerMenuBaseGenerationChipMachine
                     new SlotInvSlot((tileEntity1).upgradeSlot, i, upgradeX, upgradeY + i * 18));
         }
     }
-
-
 }

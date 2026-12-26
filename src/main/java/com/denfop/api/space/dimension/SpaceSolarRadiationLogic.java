@@ -3,7 +3,6 @@ package com.denfop.api.space.dimension;
 import net.minecraft.util.Mth;
 
 public final class SpaceSolarRadiationLogic {
-
     private static final double MIN_DISTANCE = 0.08D;
     private static final double MAX_DISTANCE = 64.0D;
 
@@ -87,7 +86,7 @@ public final class SpaceSolarRadiationLogic {
 
         final double normalized = 1.0D - Math.exp(-inverseSquare * 0.65D);
 
-        return Mth.clamp((float) (normalized * 1.65D), 0.0F, 1.60F);
+        return Mth.clamp((float)(normalized * 1.65D), 0.0F, 1.60F);
     }
 
     private static float computeAtmosphereFactor(final float atmosphereDensity) {

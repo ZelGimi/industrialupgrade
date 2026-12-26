@@ -1,0 +1,26 @@
+{
+  "type": "industrialupgrade:gas_combiner",
+  "inputs": [
+    {
+      "type": "fluid",
+      "amount": 200,
+      "id": "industrialupgrade:iufluidpolybutadiene",
+      "toFluidRecipe": true
+    },
+    {
+      "type": "fluid",
+      "amount": 200,
+      "id": "industrialupgrade:iufluidpolyacrylonitrile",
+      "toFluidRecipe": true
+    }
+  ],
+  "isFluidRecipe": true,
+  "outputs": [
+    {
+      "type": "fluid",
+      "amount": 200,
+      "id": "industrialupgrade:iufluidbutadiene_nitrile",
+      "toFluidRecipe": true
+    }
+  ]
+}

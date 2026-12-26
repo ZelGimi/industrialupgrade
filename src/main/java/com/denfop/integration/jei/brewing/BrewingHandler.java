@@ -1,6 +1,5 @@
 package com.denfop.integration.jei.brewing;
 
-
 import com.denfop.integration.jei.IJeiVariantRecipe;
 import com.denfop.integration.jei.JeiIngredientHelper;
 import com.denfop.api.Recipes;
@@ -11,9 +10,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class BrewingHandler implements IJeiVariantRecipe {
-
     private static final List<BrewingHandler> recipes = new ArrayList<>();
-    
+
     private List<List<ItemStack>> inputVariants = new ArrayList<>();
 public final ItemStack input, input1, output;
 
@@ -58,11 +56,8 @@ public final ItemStack input, input1, output;
                     container.input.getInputs().get(1).getInputs().get(0),
                     container.getOutput().items.get(0)
             ), container);
-
-
         }
     }
-
 
     public ItemStack getInput() {
         return input;
@@ -79,8 +74,6 @@ public final ItemStack input, input1, output;
     public boolean matchesInput(ItemStack is) {
         return true;
     }
-
-
 
     @Override
     public void setInputVariants(final List<List<ItemStack>> inputVariants) {

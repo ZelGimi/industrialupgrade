@@ -22,14 +22,14 @@ import net.minecraft.resources.ResourceLocation;
 import javax.annotation.Nonnull;
 
 public class EarthQuarryCategory extends ScreenMain implements IRecipeCategory<EarthQuarryHandler> {
-
     private final IDrawableStatic bg;
     private final JeiInform jeiInform;
 
     public EarthQuarryCategory(
             final IGuiHelper guiHelper, JeiInform jeiInform
     ) {
-        super(((BlockEntityElectricDryer) BlockBaseMachine3Entity.electric_dryer.getDummyTe()).getGuiContainer(Minecraft.getInstance().player));
+        super(((BlockEntityElectricDryer) BlockBaseMachine3Entity.electric_dryer.getDummyTe()).getGuiContainer(Minecraft
+                .getInstance().player));
 
         bg = guiHelper.createDrawable(ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guivein" +
                         ".png"), 3, 3, 140,
@@ -39,13 +39,11 @@ public class EarthQuarryCategory extends ScreenMain implements IRecipeCategory<E
         this.title = net.minecraft.network.chat.Component.literal(getTitles());
     }
 
-
     @Nonnull
     @Override
     public String getTitles() {
         return Localization.translate("earth_quarry.jei");
     }
-
 
     @SuppressWarnings("removal")
     @Nonnull
@@ -54,9 +52,9 @@ public class EarthQuarryCategory extends ScreenMain implements IRecipeCategory<E
         return bg;
     }
 
-
     @Override
-    public void draw(EarthQuarryHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX, double mouseY) {
+    public void draw(EarthQuarryHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX,
+            double mouseY) {
         int y = 20;
         int x = 25;
         drawSplitString(stack, Localization.translate("earth_quarry.jei1"), 5, 3,
@@ -65,7 +63,6 @@ public class EarthQuarryCategory extends ScreenMain implements IRecipeCategory<E
         drawSplitString(stack, " + " + recipe.chance + "%" + " ->", 20, 30,
                 140 - 5, 4210752
         );
-
     }
 
     @Override
@@ -77,13 +74,9 @@ public class EarthQuarryCategory extends ScreenMain implements IRecipeCategory<E
     public void setRecipe(IRecipeLayoutBuilder builder, EarthQuarryHandler recipe, IFocusGroup focuses) {
         builder.addSlot(RecipeIngredientRole.INPUT, 5, 25).addItemStack(recipe.getInput());
         builder.addSlot(RecipeIngredientRole.OUTPUT, 60, 25).addItemStack(recipe.getOutput());
-
     }
-
 
     protected ResourceLocation getTexture() {
         return ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guivein.png");
     }
-
-
 }

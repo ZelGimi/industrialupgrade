@@ -16,18 +16,18 @@
       "y": 90
     },
     "facing=north,type=nether_assembler_active": {
-      "model": "industrialupgrade:block/basemachine/infernal_assembler"
+      "model": "industrialupgrade:block/animation/elemental/nether/static"
     },
     "facing=south,type=nether_assembler_active": {
-      "model": "industrialupgrade:block/basemachine/infernal_assembler",
+      "model": "industrialupgrade:block/animation/elemental/nether/static",
       "y": 180
     },
     "facing=west,type=nether_assembler_active": {
-      "model": "industrialupgrade:block/basemachine/infernal_assembler",
+      "model": "industrialupgrade:block/animation/elemental/nether/static",
       "y": 270
     },
     "facing=east,type=nether_assembler_active": {
-      "model": "industrialupgrade:block/basemachine/infernal_assembler",
+      "model": "industrialupgrade:block/animation/elemental/nether/static",
       "y": 90
     }
   }

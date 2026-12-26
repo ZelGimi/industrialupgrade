@@ -16,7 +16,7 @@ public class PerlinNoiseViewer {
     }
 
     private static int getX(long encoded) {
-        return (int) (encoded >> 32);
+        return (int)(encoded >> 32);
     }
 
     private static int getY(long encoded) {
@@ -26,7 +26,6 @@ public class PerlinNoiseViewer {
     private static long encode(int x, int y) {
         return (((long) x) << 32) | (y & 0xffffffffL);
     }
-
 
     private static boolean hasNeighborInSet(int x, int y, Set<Long> set) {
         return set.contains(encode(x - 1, y)) ||
@@ -38,8 +37,10 @@ public class PerlinNoiseViewer {
     private static boolean hasNeighborInSetNear(int x, int y, Set<Long> set) {
         for (int dx = -2; dx <= 2; dx++) {
             for (int dy = -2; dy <= 2; dy++) {
-                if (dx == 0 && dy == 0) continue;
-                if (set.contains(encode(x + dx, y + dy))) return true;
+                if (dx == 0 && dy == 0)
+                    continue;
+                if (set.contains(encode(x + dx, y + dy)))
+                    return true;
             }
         }
         return false;
@@ -48,16 +49,16 @@ public class PerlinNoiseViewer {
     public static List<ShellCluster> createClusters(RandomSource random) {
         int maxCenters = 512 * maxValue * maxValue * 2;
         double minDist = 3;
-        ArrayList<Center> centers = generateCenters(maxCenters, minDist, WIDTH, HEIGHT);
+        ArrayList<Center> centers = generateCenters(maxCenters, minDist, WIDTH, HEIGHT, random);
         double maxShellRadius = 8;
         double maxShellRadiusSq = maxShellRadius * maxShellRadius;
 
         List<ShellCluster> clusters = new LinkedList<>();
 
+        Map<Integer, List<Pixel>> centerPixels = EDTVoronoi.fastAssign(centers, WIDTH, HEIGHT, maxShellRadius,
+                random);
 
-        Map<Integer, List<Pixel>> centerPixels = EDTVoronoi.fastAssign(centers, WIDTH, HEIGHT, maxShellRadius, random);
-
-        for (Map.Entry<Integer, List<Pixel>> entry : centerPixels.entrySet()) {
+        for (Map.Entry<Integer, List<Pixel>> entry : new TreeMap<>(centerPixels).entrySet()) {
             List<Pixel> pixels = new ArrayList<>(entry.getValue());
             pixels.sort(Comparator.comparingDouble(p -> p.dist));
 
@@ -109,7 +110,7 @@ public class PerlinNoiseViewer {
     public static ShellCluster createVolcanoClusters(RandomSource random) {
         int maxCenters = 1;
         double minDist = 1;
-        ArrayList<Center> centers = generateCenters(maxCenters, minDist, 24, 24);
+        ArrayList<Center> centers = generateCenters(maxCenters, minDist, 24, 24, random);
         double maxShellRadius = 4;
         List<ShellCluster> clusters = new LinkedList<>();
         class Pixel {
@@ -142,7 +143,6 @@ public class PerlinNoiseViewer {
                     }
                 }
 
-
                 double randomShellDist = random.nextDouble() * maxShellRadius;
                 if (minDistSq <= randomShellDist * randomShellDist) {
                     List<Pixel> list = centerPixels.computeIfAbsent(nearestIndex, k -> new LinkedList<>());
@@ -151,7 +151,7 @@ public class PerlinNoiseViewer {
             }
         }
 
-        for (Map.Entry<Integer, List<Pixel>> entry : centerPixels.entrySet()) {
+        for (Map.Entry<Integer, List<Pixel>> entry : new TreeMap<>(centerPixels).entrySet()) {
             List<Pixel> pixels = new ArrayList<>(entry.getValue());
             pixels.sort(Comparator.comparingDouble(p -> p.dist));
 
@@ -160,7 +160,6 @@ public class PerlinNoiseViewer {
             for (Pixel p : pixels) {
                 cluster.point = new Point(p.x, p.y);
                 break;
-
             }
         }
 

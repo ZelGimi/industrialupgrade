@@ -10,7 +10,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class SpaceTeleportScreenData {
-
     public final List<Entry> entries;
     public final String selectedBodyName;
     public final double currentCharge;

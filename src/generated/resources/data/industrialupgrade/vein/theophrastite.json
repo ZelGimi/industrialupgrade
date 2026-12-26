@@ -1,0 +1,23 @@
+{
+  "type": "small",
+  "colors": [],
+  "deposit_meta": 21,
+  "enabled": true,
+  "heavy_ore": {
+    "id": "industrialupgrade:mineral/theophrastite",
+    "meta": 8
+  },
+  "inputs": [
+    {
+      "chance": 70,
+      "id": "industrialupgrade:baseore1/cadmium",
+      "meta": 5
+    },
+    {
+      "chance": 30,
+      "id": "industrialupgrade:baseore2/arsenic",
+      "meta": 0
+    }
+  ],
+  "meta": 8
+}

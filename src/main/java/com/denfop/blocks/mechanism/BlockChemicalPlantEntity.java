@@ -23,7 +23,6 @@ import java.util.Set;
 ;
 
 public enum BlockChemicalPlantEntity implements MultiBlockEntity {
-
     chemical_plant_controller(BlockEntityChemicalPlantController.class, 0),
     chemical_plant_exchanger(BlockEntityChemicalPlantExchanger.class, 1),
     chemical_plant_casing(BlockEntityChemicalPlantCasing.class, 2),
@@ -32,7 +31,6 @@ public enum BlockChemicalPlantEntity implements MultiBlockEntity {
     chemical_plant_waste(BlockEntityChemicalPlantWaste.class, 5),
     chemical_plant_separate(BlockEntityChemicalPlantSeparate.class, 6),
     ;
-
 
     private final Class<? extends BlockEntityBase> teClass;
     private final int itemMeta;
@@ -46,7 +44,6 @@ public enum BlockChemicalPlantEntity implements MultiBlockEntity {
 
     BlockChemicalPlantEntity(final Class<? extends BlockEntityBase> teClass, final int itemMeta) {
         this(teClass, itemMeta, Rarity.UNCOMMON);
-
     }
 
     ;
@@ -55,8 +52,6 @@ public enum BlockChemicalPlantEntity implements MultiBlockEntity {
         this.teClass = teClass;
         this.itemMeta = itemMeta;
         this.rarity = rarity;
-
-
     }
 
     public int getIDBlock() {
@@ -74,14 +69,12 @@ public enum BlockChemicalPlantEntity implements MultiBlockEntity {
 
     public void buildDummies() {
         final ModContainer mc = IUCore.instance.modContainer;
-        if (mc == null || !Constants.MOD_ID.equals(mc.getModId())) {
-            throw new IllegalAccessError("Don't mess with this please.");
-        }
+
         if (this.getTeClass() != null) {
             try {
-                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO, defaultState);
+                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO,
+                        defaultState);
             } catch (Exception e) {
-
             }
         }
     }
@@ -106,7 +99,6 @@ public enum BlockChemicalPlantEntity implements MultiBlockEntity {
         return "chemical_plant";
     }
 
-
     @Override
     public String getName() {
         return this.name();
@@ -116,7 +108,6 @@ public enum BlockChemicalPlantEntity implements MultiBlockEntity {
     public int getId() {
         return this.itemMeta;
     }
-
 
     @Override
     public boolean hasItem() {
@@ -130,7 +121,6 @@ public enum BlockChemicalPlantEntity implements MultiBlockEntity {
 
     @Override
     public boolean hasActive() {
-        // TODO Auto-generated method stub
         return true;
     }
 

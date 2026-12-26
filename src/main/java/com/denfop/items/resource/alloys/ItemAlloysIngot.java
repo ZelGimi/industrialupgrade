@@ -100,7 +100,6 @@ public class ItemAlloysIngot<T extends Enum<T> & ISubEnum> extends ItemMain<T> i
             return this.name;
         }
 
-
         @Override
         public String getMainPath() {
             return "alloyingot";

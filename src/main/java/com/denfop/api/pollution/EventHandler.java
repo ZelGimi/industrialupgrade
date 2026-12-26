@@ -16,7 +16,6 @@ import net.neoforged.neoforge.event.tick.LevelTickEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 public class EventHandler {
-
     private static final String LAST_SYNC_CHUNK_X = "iu_pollution_sync_chunk_x";
     private static final String LAST_SYNC_CHUNK_Z = "iu_pollution_sync_chunk_z";
     private static final String LAST_SYNC_TIME = "iu_pollution_sync_time";

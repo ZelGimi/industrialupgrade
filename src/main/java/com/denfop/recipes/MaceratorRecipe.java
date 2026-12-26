@@ -7,6 +7,7 @@ import com.denfop.api.recipe.Input;
 import com.denfop.api.recipe.RecipeOutput;
 import com.denfop.blocks.BlockRaws;
 import com.denfop.recipe.IInputHandler;
+import com.denfop.recipe.IInputItemStack;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -17,7 +18,6 @@ import java.util.Arrays;
 import java.util.List;
 
 public class MaceratorRecipe {
-
     public static final String[] recipe = {"c:raw_materials/", "c:ingots/"};
     public static final String[] recipe1 = {"c:crushed/", "c:dusts/"};
     public static final int[] number = {2, 1};
@@ -44,68 +44,66 @@ public class MaceratorRecipe {
 
     public static List<String> itemNames() {
         List<String> list = new ArrayList<>();
-        list.add("Mikhail");//0
-        list.add("Aluminium");//1
-        list.add("vanadium");//2
-        list.add("Tungsten");//3
-        list.add("Invar");//4
-        list.add("Caravky");//5
-        list.add("Cobalt");//6
-        list.add("Magnesium");//7
-        list.add("Nickel");//8
-        list.add("Platinum");//9
-        list.add("Titanium");//10
-        list.add("Chromium");//11
-        list.add("Spinel");//12
-        list.add("Electrum");//13
-        list.add("Silver");//14
-        list.add("Zinc");//15
-        list.add("Manganese");//16
-        list.add("Iridium");//17
-        list.add("Germanium");//18
+        list.add("Mikhail");
+        list.add("Aluminium");
+        list.add("vanadium");
+        list.add("Tungsten");
+        list.add("Invar");
+        list.add("Caravky");
+        list.add("Cobalt");
+        list.add("Magnesium");
+        list.add("Nickel");
+        list.add("Platinum");
+        list.add("Titanium");
+        list.add("Chromium");
+        list.add("Spinel");
+        list.add("Electrum");
+        list.add("Silver");
+        list.add("Zinc");
+        list.add("Manganese");
+        list.add("Iridium");
+        list.add("Germanium");
         return list;
     }
 
     public static List<String> itemNames1() {
         List<String> list = new ArrayList<>();
-        list.add("Aluminumbronze");//0
-        list.add("Alumel");//1
-        list.add("Redbrass");//2
-        list.add("Muntsa");//3
-        list.add("Nichrome");//4
-        list.add("Alcled");//5
-        list.add("Vanadoalumite");//6
-        list.add("Vitalium");//7
-        list.add("Duralumin");//8
-        list.add("Ferromanganese");//9
-        list.add("AluminiumSilicon");//10
-        list.add("BerylliumBronze");//11
-        list.add("Zeliber");//12
-        list.add("StainlessSteel");//13
-        list.add("Inconel");//14
-        list.add("Nitenol");//15
-        list.add("Stellite");//16
-        list.add("HafniumBoride");//17
-        list.add("Woods");//18
-        list.add("Nimonic");//19
-        list.add("TantalumTungstenHafnium");//20
-        list.add("Permalloy");//21
-        list.add("AluminiumLithium");//22
-        list.add("CobaltChrome");//23
-        list.add("HafniumCarbide");//24
-        list.add("MolybdenumSteel");//25
-        list.add("NiobiumTitanium");//26
-        list.add("Osmiridium");//27
-        list.add("SuperalloyHaynes");//28
-        list.add("SuperalloyRene");//29
-        list.add("YttriumAluminiumGarnet");//30
-        list.add("GalliumArsenic");//31
+        list.add("Aluminumbronze");
+        list.add("Alumel");
+        list.add("Redbrass");
+        list.add("Muntsa");
+        list.add("Nichrome");
+        list.add("Alcled");
+        list.add("Vanadoalumite");
+        list.add("Vitalium");
+        list.add("Duralumin");
+        list.add("Ferromanganese");
+        list.add("AluminiumSilicon");
+        list.add("BerylliumBronze");
+        list.add("Zeliber");
+        list.add("StainlessSteel");
+        list.add("Inconel");
+        list.add("Nitenol");
+        list.add("Stellite");
+        list.add("HafniumBoride");
+        list.add("Woods");
+        list.add("Nimonic");
+        list.add("TantalumTungstenHafnium");
+        list.add("Permalloy");
+        list.add("AluminiumLithium");
+        list.add("CobaltChrome");
+        list.add("HafniumCarbide");
+        list.add("MolybdenumSteel");
+        list.add("NiobiumTitanium");
+        list.add("Osmiridium");
+        list.add("SuperalloyHaynes");
+        list.add("SuperalloyRene");
+        list.add("YttriumAluminiumGarnet");
+        list.add("GalliumArsenic");
         return list;
     }
 
     public static void recipe() {
-
-
         for (int j = 0; j < recipe.length; j++) {
             for (int i = 0; i < itemNames().size(); i++) {
                 if (i != 4 && i != 5 && i != 13) {
@@ -115,7 +113,6 @@ public class MaceratorRecipe {
                             number[j]
                     );
                 }
-
             }
         }
         for (int j = 1; j < recipe.length; j++) {
@@ -125,10 +122,8 @@ public class MaceratorRecipe {
                         recipe1[j] + itemNames1().get(i),
                         number[j]
                 );
-
             }
         }
-
 
         for (int j = 0; j < recipe.length; j++) {
             for (int i = 0; i < itemNames7().size(); i++) {
@@ -137,12 +132,10 @@ public class MaceratorRecipe {
                         recipe1[j] + itemNames7().get(i),
                         number[j]
                 );
-
             }
         }
 
         addmacerator(IUItem.plateobsidian, IUItem.obsidianDust);
-
 
         addmacerator("wool", "c:strings", 4);
         addmacerator("c:raw_materials/Osmium", "c:crushed/Osmium", 2);
@@ -182,12 +175,11 @@ public class MaceratorRecipe {
         addmacerator("c:crushed/Iron", "c:dusts/Iron");
         addmacerator("c:gems/Emerald", new ItemStack(IUItem.iudust.getStack(74), 1));
 
-        addmacerator(new ItemStack(IUItem.apatite.getItem(2), 1), new ItemStack(IUItem.iudust.getStack(66), 1));
-        addmacerator(new ItemStack(IUItem.apatite.getItem(3), 1), new ItemStack(IUItem.iudust.getStack(69), 1));
-        addmacerator(new ItemStack(IUItem.apatite.getItem(4), 1), new ItemStack(IUItem.iudust.getStack(70), 1));
+        addmacerator("c:ores/calciumphosphate", new ItemStack(IUItem.iudust.getStack(66), 1));
+        addmacerator("c:ores/sodiumphosphate", new ItemStack(IUItem.iudust.getStack(69), 1));
+        addmacerator("c:ores/potassiumphosphate", new ItemStack(IUItem.iudust.getStack(70), 1));
 
-
-        addmacerator(new ItemStack(Items.COAL), "c:dusts/Coal");
+        addmacerator("minecraft:coals", "c:dusts/Coal");
         addmacerator("c:crushed/Lead", "c:dusts/Lead");
         addmacerator("c:crushed/Tin", "c:dusts/Tin");
         addmacerator("c:crushed/Gold", "c:dusts/Gold");
@@ -232,41 +224,77 @@ public class MaceratorRecipe {
         addmacerator(new ItemStack(Items.LAPIS_LAZULI), "c:dusts/Lapis", 1);
         addmacerator(new ItemStack(Blocks.STONE), new ItemStack(Blocks.COBBLESTONE));
 
-
         for (int i = 0; i < BlockRaws.Type.values().length; i++) {
-            addmacerator("c:storage_blocks/" + BlockRaws.Type.values()[i].getName(), "c:crushed/" + BlockRaws.Type.values()[i].name(), 18);
+            addmacerator("c:storage_blocks/" + BlockRaws.Type.values()[i].getName(), "c:crushed/" + BlockRaws.Type.values()[i]
+                    .name(), 18);
         }
         addmacerator("c:storage_blocks/raw_iron", "c:crushed/iron", 18);
         addmacerator("c:storage_blocks/raw_copper", "c:crushed/copper", 18);
         addmacerator("c:storage_blocks/raw_gold", "c:crushed/gold", 18);
+
+        addmacerator("c:ores/aluminium", "c:crushed/aluminium", 2);
+        addmacerator("c:ores/arsenic", "c:crushed/arsenic", 2);
+        addmacerator("c:ores/barium", "c:crushed/barium", 2);
+        addmacerator("c:ores/bismuth", "c:crushed/bismuth", 2);
+        addmacerator("c:ores/cadmium", "c:crushed/cadmium", 2);
+        addmacerator("c:ores/chromium", "c:crushed/chromium", 2);
+        addmacerator("c:ores/cobalt", "c:crushed/cobalt", 2);
+        addmacerator("c:ores/copper", "c:crushed/copper", 2);
+        addmacerator("c:ores/gadolinium", "c:crushed/gadolinium", 2);
+        addmacerator("c:ores/gallium", "c:crushed/gallium", 2);
+        addmacerator("c:ores/germanium", "c:crushed/germanium", 2);
+        addmacerator("c:ores/gold", "c:crushed/gold", 2);
+        addmacerator("c:ores/hafnium", "c:crushed/hafnium", 2);
+        addmacerator("c:ores/iridium", "c:crushed/iridium", 2);
+        addmacerator("c:ores/iron", "c:crushed/iron", 2);
+        addmacerator("c:ores/lead", "c:crushed/lead", 2);
+        addmacerator("c:ores/magnesium", "c:crushed/magnesium", 2);
+        addmacerator("c:ores/manganese", "c:crushed/manganese", 2);
+        addmacerator("c:ores/mikhail", "c:crushed/mikhail", 2);
+        addmacerator("c:ores/molybdenum", "c:crushed/molybdenum", 2);
+        addmacerator("c:ores/neodymium", "c:crushed/neodymium", 2);
+        addmacerator("c:ores/nickel", "c:crushed/nickel", 2);
+        addmacerator("c:ores/niobium", "c:crushed/niobium", 2);
+        addmacerator("c:ores/osmium", "c:crushed/osmium", 2);
+        addmacerator("c:ores/palladium", "c:crushed/palladium", 2);
+        addmacerator("c:ores/platinum", "c:crushed/platinum", 2);
+        addmacerator("c:ores/polonium", "c:crushed/polonium", 2);
+        addmacerator("c:ores/silver", "c:crushed/silver", 2);
+        addmacerator("c:ores/spinel", "c:crushed/spinel", 2);
+        addmacerator("c:ores/strontium", "c:crushed/strontium", 2);
+        addmacerator("c:ores/tantalum", "c:crushed/tantalum", 2);
+        addmacerator("c:ores/thallium", "c:crushed/thallium", 2);
+        addmacerator("c:ores/tin", "c:crushed/tin", 2);
+        addmacerator("c:ores/titanium", "c:crushed/titanium", 2);
+        addmacerator("c:ores/tungsten", "c:crushed/tungsten", 2);
+        addmacerator("c:ores/vanadium", "c:crushed/vanadium", 2);
+        addmacerator("c:ores/yttrium", "c:crushed/yttrium", 2);
+        addmacerator("c:ores/zinc", "c:crushed/zinc", 2);
+        addmacerator("c:ores/zirconium", "c:crushed/zirconium", 2);
     }
 
     private static void addmacerator(ItemStack input, String output, int i) {
         final IInputHandler input1 = Recipes.inputFactory;
-        ItemStack stack = input1.getInput(output).getInputs().get(0).copy();
-        stack.setCount(i);
         com.denfop.api.Recipes.recipes.addRecipe(
                 "macerator",
                 new BaseMachineRecipe(
                         new Input(
                                 input1.getInput(input)
                         ),
-                        new RecipeOutput(null, stack)
+                        new RecipeOutput(null, input1.getInput(output, i))
                 )
         );
     }
 
     private static void addmacerator(ItemStack input, String output) {
         final IInputHandler input1 = Recipes.inputFactory;
-        ItemStack stack = input1.getInput(output).getInputs().get(0).copy();
-        stack.setCount(1);
         com.denfop.api.Recipes.recipes.addRecipe(
                 "macerator",
                 new BaseMachineRecipe(
                         new Input(
                                 input1.getInput(input, 1)
                         ),
-                        new RecipeOutput(null, stack)
+                        new RecipeOutput(null, input1.getInput(output, 1))
                 )
         );
     }
@@ -295,42 +323,43 @@ public class MaceratorRecipe {
                         new RecipeOutput(null, output)
                 )
         );
-
-
     }
 
     public static void addmacerator(String input, String output) {
         final IInputHandler input1 = Recipes.inputFactory;
-        ItemStack stack = input1.getInput(output).getInputs().get(0).copy();
-        stack.setCount(1);
         com.denfop.api.Recipes.recipes.addRecipe(
                 "macerator",
                 new BaseMachineRecipe(
                         new Input(
                                 input1.getInput(input, 1)
                         ),
-                        new RecipeOutput(null, stack)
+                        new RecipeOutput(null, input1.getInput(output, 1))
                 )
         );
-
-
     }
 
-    public static void addmacerator(String input, String output, int n) {
-        final IInputHandler input1 = Recipes.inputFactory;
-        ItemStack stack = input1.getInput(output).getInputs().get(0).copy();
-        stack.setCount(n);
-        com.denfop.api.Recipes.recipes.addRecipe(
+    public static void addmacerator(
+            String input,
+            String output,
+            int n
+    ) {
+        final IInputHandler inputFactory = Recipes.inputFactory;
+
+        IInputItemStack outputInput =
+                inputFactory.getInput(output, n);
+
+        Recipes.recipes.addRecipe(
                 "macerator",
                 new BaseMachineRecipe(
                         new Input(
-                                input1.getInput(input, 1)
+                                inputFactory.getInput(input, 1)
                         ),
-                        new RecipeOutput(null, stack)
+                        new RecipeOutput(
+                                null,
+                                outputInput
+                        )
                 )
         );
-
-
     }
 
     public static void addmacerator(ItemStack input, ItemStack output) {
@@ -344,8 +373,6 @@ public class MaceratorRecipe {
                         new RecipeOutput(null, output)
                 )
         );
-
-
     }
 
     public static void addmacerator1(ItemStack input, ItemStack output) {
@@ -359,8 +386,6 @@ public class MaceratorRecipe {
                         new RecipeOutput(null, input)
                 )
         );
-
-
     }
 
     public static void addmacerator(ItemStack input, int i, ItemStack output) {
@@ -376,8 +401,6 @@ public class MaceratorRecipe {
                         new RecipeOutput(null, output)
                 )
         );
-
-
     }
 
     public static void addmacerator(Item input, int i, Item output) {
@@ -392,8 +415,6 @@ public class MaceratorRecipe {
                         new RecipeOutput(null, new ItemStack(output))
                 )
         );
-
-
     }
 
     public static void addmacerator(Item input, Item output) {
@@ -408,8 +429,6 @@ public class MaceratorRecipe {
                         new RecipeOutput(null, new ItemStack(output))
                 )
         );
-
-
     }
 
     public static void addmacerator(ItemStack input, int i, ItemStack output, int j) {
@@ -427,8 +446,6 @@ public class MaceratorRecipe {
                         new RecipeOutput(null, output)
                 )
         );
-
-
     }
 
     public static void addmacerator(ItemStack input, ItemStack output, int j) {
@@ -444,8 +461,5 @@ public class MaceratorRecipe {
                         new RecipeOutput(null, output)
                 )
         );
-
-
     }
-
 }

@@ -1,7 +1,10 @@
 package com.denfop.blockentity.base;
 
-
 import com.denfop.config.ModConfig;
+import com.denfop.network.DecoderHandler;
+import com.denfop.network.packet.CustomPacketBuffer;
+import com.denfop.network.packet.PacketUpdateFieldTile;
+import java.io.IOException;
 import com.denfop.IUItem;
 import com.denfop.api.blockentity.MultiBlockEntity;
 import com.denfop.blockentity.mechanism.BlockEntityMagnet;
@@ -25,10 +28,42 @@ import java.util.Collections;
 import java.util.List;
 
 public class BlockEntityAntiMagnet extends BlockEntityInventory {
-
     private static final List<AABB> aabbs = Collections.singletonList(new AABB(0, 0.0D, 0, 1, 1.4D, 1));
     private final ComponentVisibleArea visible;
     public String player;
+    private long antiMagnetVisualTick = Long.MIN_VALUE;
+    private BlockPos antiMagnetVisualTarget;
+
+    public long getAntiMagnetVisualTick() {
+        return antiMagnetVisualTick;
+    }
+
+    public BlockPos getAntiMagnetVisualTarget() {
+        return antiMagnetVisualTarget;
+    }
+
+    public void sendBlockingVisual(BlockPos target) {
+        if (level != null && !level.isClientSide) {
+            new PacketUpdateFieldTile(this, "iu_antimagnet_visual_v1", target.asLong());
+        }
+    }
+
+    @Override
+    public void updateField(String name, CustomPacketBuffer is) {
+        if ("iu_antimagnet_visual_v1".equals(name)) {
+            try {
+                long packed = (Long) DecoderHandler.decode(is);
+                if (level != null && level.isClientSide) {
+                    antiMagnetVisualTarget = BlockPos.of(packed);
+                    antiMagnetVisualTick = level.getGameTime();
+                }
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+            return;
+        }
+        super.updateField(name, is);
+    }
 
     public BlockEntityAntiMagnet(BlockPos pos, BlockState state) {
         super(BlockBaseMachine3Entity.antimagnet, pos, state);
@@ -45,10 +80,8 @@ public class BlockEntityAntiMagnet extends BlockEntityInventory {
         return aabbs;
     }
 
-
     public void addInformation(ItemStack stack, List<String> tooltip) {
         tooltip.add(Localization.translate("iu.antimagnet.info"));
-
     }
 
     @Override
@@ -71,9 +104,12 @@ public class BlockEntityAntiMagnet extends BlockEntityInventory {
         if (placer instanceof Player) {
             Player player = (Player) placer;
             this.player = player.getName().getString();
-            for (int x = this.pos.getX() - ModConfig.mechanicInt("antimagnet_radius", 10); x <= this.pos.getX() + ModConfig.mechanicInt("antimagnet_radius", 10); x++) {
-                for (int y = this.pos.getY() - ModConfig.mechanicInt("antimagnet_radius", 10); y <= this.pos.getY() + ModConfig.mechanicInt("antimagnet_radius", 10); y++) {
-                    for (int z = this.pos.getZ() - ModConfig.mechanicInt("antimagnet_radius", 10); z <= this.pos.getZ() + ModConfig.mechanicInt("antimagnet_radius", 10); z++) {
+            for (int x = this.pos.getX() - ModConfig.mechanicInt("antimagnet_radius", 10); x <= this.pos.getX()
+                    + ModConfig.mechanicInt("antimagnet_radius", 10); x++) {
+                for (int y = this.pos.getY() - ModConfig.mechanicInt("antimagnet_radius", 10); y <= this.pos.getY()
+                        + ModConfig.mechanicInt("antimagnet_radius", 10); y++) {
+                    for (int z = this.pos.getZ() - ModConfig.mechanicInt("antimagnet_radius", 10); z <= this.pos.getZ()
+                            + ModConfig.mechanicInt("antimagnet_radius", 10); z++) {
                         final BlockEntity tileEntity = getWorld().getBlockEntity(new BlockPos(x, y, z));
                         if (tileEntity != null && !(new BlockPos(
                                 x,
@@ -83,6 +119,9 @@ public class BlockEntityAntiMagnet extends BlockEntityInventory {
                             if (tileEntity instanceof BlockEntityMagnet) {
                                 BlockEntityMagnet tile = (BlockEntityMagnet) tileEntity;
                                 if (!tile.player.equals(this.player)) {
+                                    if (tile.work) {
+                                        sendBlockingVisual(tile.getBlockPos());
+                                    }
                                     tile.work = false;
                                 }
                             }
@@ -90,7 +129,6 @@ public class BlockEntityAntiMagnet extends BlockEntityInventory {
                     }
                 }
             }
-
         }
     }
 
@@ -112,5 +150,4 @@ public class BlockEntityAntiMagnet extends BlockEntityInventory {
         nbttagcompound.putString("player", this.player);
         return nbttagcompound;
     }
-
 }

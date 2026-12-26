@@ -8,7 +8,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
 public class InventoryElectrolyzer extends Inventory implements ITypeSlot {
-
     private final int type;
     private int stackSizeLimit;
 
@@ -17,7 +16,6 @@ public class InventoryElectrolyzer extends Inventory implements ITypeSlot {
         this.type = type;
         this.stackSizeLimit = 1;
     }
-
 
     @Override
     public EnumTypeSlot getTypeSlot() {
@@ -51,6 +49,4 @@ public class InventoryElectrolyzer extends Inventory implements ITypeSlot {
     public void consume(int amount) {
         this.contents.get(0).shrink(amount);
     }
-
-
 }

@@ -22,7 +22,6 @@ import java.util.List;
 
 @OnlyIn(Dist.CLIENT)
 public class ScreenPainting<T extends ContainerMenuDoubleElectricMachine> extends ScreenMain<ContainerMenuDoubleElectricMachine> {
-
     public final ContainerMenuDoubleElectricMachine container;
 
     public ScreenPainting(ContainerMenuDoubleElectricMachine container1) {
@@ -35,10 +34,9 @@ public class ScreenPainting<T extends ContainerMenuDoubleElectricMachine> extend
         this.addComponent(new ScreenWidget(this, 42, 58, EnumTypeComponent.ENERGY,
                 new WidgetDefault<>(this.container.base.energy)
         ));
-        this.addWidget(new ItemStackWidget(this, 62, 57, () -> ItemStack.EMPTY) {
+        this.addWidget(new ItemStackWidget(this, 62, 57,() -> ItemStack.EMPTY) {
             @Override
             public void drawForeground(GuiGraphics poseStack, final int mouseX, final int mouseY) {
-
             }
 
             @Override
@@ -52,10 +50,8 @@ public class ScreenPainting<T extends ContainerMenuDoubleElectricMachine> extend
                 stack = stack.copy();
                 stack = ModUtils.mode(container.base.output.getRecipe().output.metadata, stack);
                 if (!ModUtils.isEmpty(stack)) {
-
                     this.gui.drawItemStack(poseStack, this.x, this.y, stack);
                 }
-
             }
 
             @Override
@@ -73,7 +69,6 @@ public class ScreenPainting<T extends ContainerMenuDoubleElectricMachine> extend
         ret.add(Localization.translate("iu.paintinginformation4"));
         ret.add(Localization.translate("iu.paintinginformation5"));
 
-
         return ret;
     }
 
@@ -85,7 +80,8 @@ public class ScreenPainting<T extends ContainerMenuDoubleElectricMachine> extend
         if (!this.container.base.inputSlotA.get(1).isEmpty() && !this.container.base.inputSlotA
                 .get(0)
                 .isEmpty() && this.container.base.output != null) {
-            draw(poseStack, ModUtils.mode(this.container.base.output.getRecipe().output.items.get(0)), 80, 63, 4210752);
+            draw(poseStack, ModUtils.mode(this.container.base.output.getRecipe().output.items.get(0)), 80,
+                    63, 4210752);
         }
     }
 
@@ -114,20 +110,14 @@ public class ScreenPainting<T extends ContainerMenuDoubleElectricMachine> extend
         this.drawTexturedModalRect(poseStack, this.guiLeft() + 165, this.guiTop(), 0, 0, 10, 10);
         bindTexture(this.getTexture());
 
-
-        int progress = (int) (10 * this.container.base.componentProgress.getBar());
-
+        int progress = (int)(10 * this.container.base.componentProgress.getBar());
 
         if (progress > 0) {
             drawTexturedModalRect(poseStack, this.guiLeft() + 79, this.guiTop() + 38, 179, 34, progress, 13);
         }
-
-
     }
-
 
     public ResourceLocation getTexture() {
         return ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/GUIPainter.png".toLowerCase());
     }
-
 }

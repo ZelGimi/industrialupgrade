@@ -16,7 +16,6 @@ import net.neoforged.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
 public class ModelMiniPanelGlass<T extends Entity> extends EntityModel<T> {
-
     private final ModelPart glass;
 
     public ModelMiniPanelGlass(int number) {
@@ -129,13 +128,11 @@ public class ModelMiniPanelGlass<T extends Entity> extends EntityModel<T> {
 
     @Override
     public void setupAnim(T entity, float limbSwing, float limbSwingAmount, float ageInTicks,
-                          float netHeadYaw, float headPitch) {
-
+            float netHeadYaw, float headPitch) {
     }
 
     @Override
     public void renderToBuffer(PoseStack poseStack, VertexConsumer buffer, int i, int i1, int i2) {
         glass.render(poseStack, buffer, i, i1, i2);
     }
-
 }

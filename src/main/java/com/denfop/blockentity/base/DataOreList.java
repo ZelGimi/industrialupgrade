@@ -3,7 +3,6 @@ package com.denfop.blockentity.base;
 import java.util.ArrayList;
 
 public class DataOreList<T extends DataOre> extends ArrayList<T> {
-
     @Override
     public boolean contains(final Object o) {
         if (o instanceof String) {
@@ -26,6 +25,4 @@ public class DataOreList<T extends DataOre> extends ArrayList<T> {
         }
         return null;
     }
-
-
 }

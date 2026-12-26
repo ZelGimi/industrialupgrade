@@ -16,7 +16,6 @@ public record StackComponent(ItemStack stack) implements ICustomIngredient {
             ).apply(inst, StackComponent::new)
     );
 
-
     public StackComponent(ItemStack stack) {
         this.stack = stack;
     }
@@ -42,7 +41,6 @@ public record StackComponent(ItemStack stack) implements ICustomIngredient {
         return Collections.singleton(stack).stream();
     }
 
-
     @Override
     public boolean isSimple() {
         return false;
@@ -52,6 +50,4 @@ public record StackComponent(ItemStack stack) implements ICustomIngredient {
     public IngredientType<?> getType() {
         return null;
     }
-
-
 }

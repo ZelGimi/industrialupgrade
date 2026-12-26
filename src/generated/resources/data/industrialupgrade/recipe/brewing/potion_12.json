@@ -1,0 +1,36 @@
+{
+  "type": "industrialupgrade:brewing",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "components": {
+        "minecraft:potion_contents": {
+          "potion": "minecraft:night_vision"
+        }
+      },
+      "id": "minecraft:potion",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "minecraft:redstone",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "components": {
+        "minecraft:potion_contents": {
+          "potion": "minecraft:long_night_vision"
+        }
+      },
+      "id": "minecraft:potion",
+      "toFluidRecipe": false
+    }
+  ]
+}

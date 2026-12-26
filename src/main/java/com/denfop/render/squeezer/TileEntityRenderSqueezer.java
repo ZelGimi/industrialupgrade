@@ -3,6 +3,7 @@ package com.denfop.render.squeezer;
 import com.denfop.blockentity.mechanism.BlockEntitySqueezer;
 import com.denfop.render.RenderFluidBlock;
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.denfop.render.animation.PrimalMachineAnimation;
 import com.mojang.math.Axis;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
@@ -23,7 +24,8 @@ public class TileEntityRenderSqueezer implements BlockEntityRenderer<BlockEntity
 
     @Override
     public void render(BlockEntitySqueezer tile, float partialTicks, PoseStack poseStack,
-                       MultiBufferSource bufferSource, int packedLight, int combinedOverlay) {
+            MultiBufferSource bufferSource, int packedLight, int combinedOverlay) {
+        PrimalMachineAnimation.renderParts(tile, partialTicks, poseStack, bufferSource, packedLight, combinedOverlay);
         ItemStack itemStack = tile.inputSlotA.get(0);
         ItemRenderer itemRenderer = contex.getItemRenderer();
         if (!itemStack.isEmpty()) {
@@ -65,8 +67,13 @@ public class TileEntityRenderSqueezer implements BlockEntityRenderer<BlockEntity
             if (tile.facing == 3) {
                 poseStack.translate(0.6 + 0.08, 0.18, 0.07 + 0.12);
             }
-            RenderFluidBlock.renderFluid(fluidStack, bufferSource, tile.getLevel(), tile.getPos(), poseStack, scale, 0.82f);
+            RenderFluidBlock.renderFluid(fluidStack, bufferSource, tile.getLevel(), tile.getPos(), poseStack,
+                    scale, 0.82f);
             poseStack.popPose();
         }
+    }
+    @Override
+    public net.minecraft.world.phys.AABB getRenderBoundingBox(BlockEntitySqueezer tile) {
+        return new net.minecraft.world.phys.AABB(tile.getBlockPos()).inflate(1.0, 2.0, 1.0);
     }
 }

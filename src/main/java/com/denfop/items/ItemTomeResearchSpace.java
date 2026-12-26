@@ -35,10 +35,27 @@ public class ItemTomeResearchSpace extends Item implements IItemTab {
         super(new Properties().stacksTo(1));
     }
 
+    @Override
     @OnlyIn(Dist.CLIENT)
-    public void appendHoverText(ItemStack stack, @Nullable Level world, @Nonnull List<Component> tooltip, @Nonnull TooltipFlag advanced) {
+    public void appendHoverText(ItemStack stack, @Nullable TooltipContext context, @Nonnull List<Component> tooltip,
+            @Nonnull TooltipFlag advanced) {
+        Level world = context == null ? null : context.level();
+        tooltip.add(Component.literal(Localization.translate("iu.tome_research.transfer")));
         tooltip.add(Component.literal(Localization.translate("iu.tome_research1")));
         tooltip.add(Component.literal(Localization.translate("iu.tome_research2")));
+        final CompoundTag tag = ModUtils.nbtOrNull(stack);
+        if (tag == null || !tag.hasUUID("uuid")) {
+            tooltip.add(Component.literal(Localization.translate("iu.tome_research.owner.empty")));
+        } else {
+            final UUID owner = tag.getUUID("uuid");
+            final Player source = world == null ? null : world.getPlayerByUUID(owner);
+            final String name = source != null ? source.getGameProfile().getName() : tag.getString("ownerName");
+            if (name.isEmpty()) {
+                tooltip.add(Component.literal(Localization.translate("iu.tome_research.owner.uuid", owner.toString())));
+            } else {
+                tooltip.add(Component.literal(Localization.translate("iu.tome_research.owner", name)));
+            }
+        }
     }
 
     @Override
@@ -76,9 +93,13 @@ public class ItemTomeResearchSpace extends Item implements IItemTab {
             final CompoundTag nbt = ModUtils.nbt(stack);
             if (player.isShiftKeyDown()) {
                 nbt.putUUID("uuid", player.getUUID());
+                nbt.putString("ownerName", player.getGameProfile().getName());
             } else {
+                if (!nbt.hasUUID("uuid")) {
+                    return InteractionResultHolder.success(stack);
+                }
                 final UUID uuid = nbt.getUUID("uuid");
-                final Map<IBody, Data> data = SpaceNet.instance
+                final Map<String, Double> data = SpaceNet.instance
                         .getFakeSpaceSystem()
                         .getDataFromUUID(uuid);
                 if (data != null && !data.isEmpty()) {
@@ -89,5 +110,4 @@ public class ItemTomeResearchSpace extends Item implements IItemTab {
         }
         return super.use(world, player, hand);
     }
-
 }

@@ -58,7 +58,6 @@ public class ItemsCoolingSensor extends Item implements IItemTab {
         return this.nameItem;
     }
 
-
     @Override
     public InteractionResult onItemUseFirst(ItemStack stack,
                                             UseOnContext p_41427_) {
@@ -86,5 +85,4 @@ public class ItemsCoolingSensor extends Item implements IItemTab {
         }
         return InteractionResult.PASS;
     }
-
 }

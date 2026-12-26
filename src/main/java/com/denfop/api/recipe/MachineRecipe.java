@@ -3,7 +3,6 @@ package com.denfop.api.recipe;
 import java.util.List;
 
 public class MachineRecipe {
-
     private final BaseMachineRecipe recipe;
     private final List<Integer> list;
 
@@ -19,5 +18,4 @@ public class MachineRecipe {
     public List<Integer> getList() {
         return list;
     }
-
 }

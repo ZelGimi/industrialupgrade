@@ -1,6 +1,5 @@
 package com.denfop.blockentity.base;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUCore;
 import com.denfop.IUItem;
@@ -46,13 +45,13 @@ import java.util.Collections;
 import java.util.List;
 
 public class BlockEntityTeleporter extends BlockEntityElectricMachine {
-
     private BlockPos target;
     private int targetCheckTicker;
     private int cooldown;
 
     public BlockEntityTeleporter(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismDouble("teleporter_energy_storage", 500000.0D), 14, 0, BlockBaseMachine3Entity.teleporter_iu, pos, state);
+        super(ModConfig.mechanismDouble("teleporter_energy_storage", 500000.0D), 14, 0, BlockBaseMachine3Entity.teleporter_iu,
+                pos, state);
         this.targetCheckTicker = IUCore.random.nextInt(1024);
         this.cooldown = ModConfig.mechanismInt("teleporter_cooldown_ticks", 0);
     }
@@ -79,7 +78,6 @@ public class BlockEntityTeleporter extends BlockEntityElectricMachine {
         if (nbt.contains("targetX")) {
             this.target = new BlockPos(nbt.getInt("targetX"), nbt.getInt("targetY"), nbt.getInt("targetZ"));
         }
-
     }
 
     public CompoundTag writeToNBT(CompoundTag nbt) {
@@ -140,7 +138,8 @@ public class BlockEntityTeleporter extends BlockEntityElectricMachine {
 
                 if (closestEntity != null) {
                     level.playSound(null, this.worldPosition, getSound(), SoundSource.BLOCKS, 1.0F, 1.0F);
-                    this.teleport(closestEntity, Math.sqrt(Vec3.atCenterOf(this.worldPosition).distanceToSqr(Vec3.atCenterOf(this.target))));
+                    this.teleport(closestEntity, Math.sqrt(Vec3.atCenterOf(this.worldPosition).distanceToSqr(Vec3.atCenterOf(this
+                            .target))));
                 }
             } else if (++this.targetCheckTicker % 1024 == 0) {
                 this.verifyTarget();
@@ -148,8 +147,6 @@ public class BlockEntityTeleporter extends BlockEntityElectricMachine {
         } else {
             this.setActive(false);
         }
-
-
     }
 
     private boolean verifyTarget() {
@@ -172,14 +169,12 @@ public class BlockEntityTeleporter extends BlockEntityElectricMachine {
                 this.spawnBlueParticles(2, this.pos);
             }
         }
-
     }
-
 
     public void teleport(Entity user, double distance) {
         int weight = this.getWeightOf(user);
         if (weight != 0) {
-            int energyCost = (int) (weight * Math.pow(distance + 10.0, 0.7) * 5.0);
+            int energyCost = (int)(weight * Math.pow(distance + 10.0, 0.7) * 5.0);
             if (energyCost <= this.getAvailableEnergy()) {
                 this.consumeEnergy(energyCost);
 
@@ -203,7 +198,6 @@ public class BlockEntityTeleporter extends BlockEntityElectricMachine {
         }
     }
 
-
     public void spawnBlueParticles(int n, BlockPos pos) {
         this.spawnParticles(n, pos, 0, 1);
     }
@@ -213,7 +207,8 @@ public class BlockEntityTeleporter extends BlockEntityElectricMachine {
     }
 
     private void spawnParticles(int n, BlockPos pos, float green, float blue) {
-        if (this.level == null || this.level.isClientSide) return;
+        if (this.level == null || this.level.isClientSide)
+            return;
 
         RandomSource rnd = this.level.random;
 
@@ -223,7 +218,6 @@ public class BlockEntityTeleporter extends BlockEntityElectricMachine {
             float y2 = pos.getY() + 2 + rnd.nextFloat();
             float z = pos.getZ() + rnd.nextFloat();
 
-
             DustParticleOptions particle = new DustParticleOptions(new Vector3f(1.0f, green, blue), 1.0f);
 
             level.addParticle(particle, x, y1, z, 0.0, 0.0, 0.0);
@@ -231,15 +225,11 @@ public class BlockEntityTeleporter extends BlockEntityElectricMachine {
         }
     }
 
-
     public void consumeEnergy(int energy) {
         this.energy.useEnergy(energy);
-
     }
 
     public int getAvailableEnergy() {
-
-
         return (int) this.energy.getEnergy();
     }
 
@@ -289,11 +279,9 @@ public class BlockEntityTeleporter extends BlockEntityElectricMachine {
         return weight;
     }
 
-
     private void onTeleportTo() {
         this.cooldown = ModConfig.mechanismInt("teleporter_cooldown_ticks", 20);
     }
-
 
     public boolean hasTarget() {
         return this.target != null;
@@ -309,7 +297,6 @@ public class BlockEntityTeleporter extends BlockEntityElectricMachine {
     }
 
     public void updateField(String name, CustomPacketBuffer is) {
-
         if (name.equals("cooldown")) {
             try {
                 this.cooldown = (int) DecoderHandler.decode(is);
@@ -345,5 +332,4 @@ public class BlockEntityTeleporter extends BlockEntityElectricMachine {
             throw new RuntimeException(e);
         }
     }
-
 }

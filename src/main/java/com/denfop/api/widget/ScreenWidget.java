@@ -1,5 +1,10 @@
 package com.denfop.api.widget;
 
+import net.minecraft.world.item.ItemStack;
+
+import com.denfop.blockentity.base.BlockEntityBase;
+import com.denfop.blockentity.base.BlockEntityInventory;
+
 import com.denfop.Constants;
 import com.denfop.api.recipe.InventoryMultiRecipes;
 import com.denfop.api.recipe.InventoryOutput;
@@ -31,7 +36,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class ScreenWidget extends AbstractWidget {
-
     public static final ResourceLocation commonTexture1 = ResourceLocation.tryBuild(
             Constants.MOD_ID,
             "textures/gui/gui_progressbars.png"
@@ -66,8 +70,118 @@ public class ScreenWidget extends AbstractWidget {
     private int index = 0;
     private Supplier<String> tooltipProvider;
 
+    private String jeiCategory;
+    private boolean jeiDisabled;
 
-    public ScreenWidget(ScreenIndustrialUpgrade<?> gui, int x, int y, EnumTypeComponent type, WidgetDefault<?> widgetDefault) {
+    public ScreenWidget supportJei(String category) {
+        this.jeiCategory = java.util.Objects.requireNonNull(category, "category");
+        this.jeiDisabled = false;
+        return this;
+    }
+
+    public ScreenWidget withoutJei() {
+        this.jeiDisabled = true;
+        return this;
+    }
+
+    private String getJeiCategory() {
+        if (this.jeiCategory != null)
+            return this.jeiCategory;
+        Object component = this.widgetDefault.getComponent();
+        if (component instanceof ComponentProgress progress)
+            return progress.getJeiCategory();
+        return null;
+    }
+
+    private java.util.List<String> getJeiRecipeNames() {
+        Object component = this.widgetDefault.getComponent();
+        java.util.Set<String> names = new java.util.LinkedHashSet<>();
+        if (component instanceof ComponentProcessRender render) {
+            if (render.getProcess() != null && render.getProcess().inputSlots.getRecipe() != null)
+                addJeiRecipeName(names, render.getProcess().inputSlots.getRecipe().getName());
+        } else if (component instanceof ComponentSteamProcessRender render) {
+            if (render.getProcess() != null && render.getProcess().inputSlots.getRecipe() != null)
+                addJeiRecipeName(names, render.getProcess().inputSlots.getRecipe().getName());
+        } else if (component instanceof ComponentBioProcessRender render) {
+            if (render.getProcess() != null && render.getProcess().inputSlots.getRecipe() != null)
+                addJeiRecipeName(names, render.getProcess().inputSlots.getRecipe().getName());
+        }
+        if (!names.isEmpty())
+            return java.util.List.copyOf(names);
+        if (this.gui == null || this.gui.container == null
+                || !(this.gui.container.base instanceof BlockEntityInventory machine))
+            return java.util.List.of();
+        for (AbstractComponent process : machine.getComps()) {
+            if (process instanceof ComponentProcess electric)
+                addJeiRecipeName(names, electric.getRecipeName());
+            else if (process instanceof ComponentSteamProcess steam)
+                addJeiRecipeName(names, steam.getRecipeName());
+            else if (process instanceof ProcessMultiComponent multi && multi.inputSlots.getRecipe() != null)
+                addJeiRecipeName(names, multi.inputSlots.getRecipe().getName());
+            else if (process instanceof SteamProcessMultiComponent multi && multi.inputSlots.getRecipe() != null)
+                addJeiRecipeName(names, multi.inputSlots.getRecipe().getName());
+            else if (process instanceof BioProcessMultiComponent multi && multi.inputSlots.getRecipe() != null)
+                addJeiRecipeName(names, multi.inputSlots.getRecipe().getName());
+        }
+
+        if (names.isEmpty()) {
+            for (Inventory inventory : machine.getInputSlots()) {
+                if (inventory instanceof InventoryRecipes recipes && recipes.getRecipe() != null)
+                    addJeiRecipeName(names, recipes.getRecipe().getName());
+            }
+        }
+        return java.util.List.copyOf(names);
+    }
+
+    private static void addJeiRecipeName(java.util.Set<String> names, String name) {
+        if (name != null && !name.isBlank())
+            names.add(name);
+    }
+
+    private boolean isJeiProcess() {
+        if (this.jeiDisabled || !this.visible() || !this.widgetDefault.visible())
+            return false;
+        if (this.getJeiCategory() != null)
+            return true;
+        if (this.type == null)
+            return false;
+
+        return switch (this.type.name()) {
+            case "PROCESS", "PROCESS1", "PROCESS2", "PROGRESS3", "PROGRESS4",
+                    "STEAM_PROCESS", "STEAM_PROCESS2", "SPACE_PROGRESS", "BIO_PROCESS",
+                    "MULTI_PROCESS", "STEAM_MULTI_PROCESS", "BIO_MULTI_PROCESS", "SPACE_MULTI_PROCESS",
+                    "LASER_PROCESS", "FACTORY_PROCESS", "STAMP_PROCESS", "NIGHT_PROCESS",
+                    "RADIATION_PROCESS", "ENCHANT_PROCESS", "FIRE" -> true;
+            default -> false;
+        };
+    }
+
+    private ItemStack getJeiMachine() {
+        if (this.gui != null && this.gui.container != null
+                && this.gui.container.base instanceof BlockEntityBase machine
+                && machine.getBlock() != null) {
+            return machine.getBlock().getItemStack();
+        }
+        return ItemStack.EMPTY;
+    }
+
+    private boolean canUseJei() {
+        return JeiProcessBridge.isReady() && this.gui != null
+                && Minecraft.getInstance().screen == this.gui && this.isJeiProcess();
+    }
+
+    public boolean tryOpenJei(int mouseX, int mouseY) {
+        return this.contains(mouseX, mouseY) && this.canUseJei()
+                && JeiProcessBridge.open(this.getJeiMachine(), this.getJeiCategory(), this.getJeiRecipeNames());
+    }
+
+    private boolean hasJeiRecipes() {
+        return this.canUseJei()
+                && JeiProcessBridge.available(this.getJeiMachine(), this.getJeiCategory(), this.getJeiRecipeNames());
+    }
+
+    public ScreenWidget(ScreenIndustrialUpgrade<?> gui, int x, int y, EnumTypeComponent type, WidgetDefault<
+            ?> widgetDefault) {
         super(x, y, type.getWeight(), type.getHeight(), Component.literal(type.toString()));
         this.x = x;
         this.y = y;
@@ -87,7 +201,8 @@ public class ScreenWidget extends AbstractWidget {
         this.widgetDefault = new WidgetDefault<>(new EmptyWidget());
     }
 
-    public ScreenWidget(ScreenIndustrialUpgrade<?> gui, int x, int y, int width, int height, WidgetDefault<?> widgetDefault) {
+    public ScreenWidget(ScreenIndustrialUpgrade<?> gui, int x, int y, int width, int height, WidgetDefault<
+            ?> widgetDefault) {
         super(x, y, width, height, Component.literal(widgetDefault.toString()));
         this.x = x;
         this.y = y;
@@ -100,7 +215,7 @@ public class ScreenWidget extends AbstractWidget {
     public static void addLines(List<String> list, String str) {
         int startPos;
         int pos;
-        for (startPos = 0; (pos = str.indexOf(10, startPos)) != -1; startPos = pos + 1) {
+        for (startPos = 0;(pos = str.indexOf(10, startPos)) != -1; startPos = pos + 1) {
             list.add(processText(str.substring(startPos, pos)));
         }
 
@@ -109,7 +224,6 @@ public class ScreenWidget extends AbstractWidget {
         } else {
             list.add(processText(str.substring(startPos)));
         }
-
     }
 
     protected static String processText(String text) {
@@ -227,7 +341,10 @@ public class ScreenWidget extends AbstractWidget {
 
     public void drawForeground(GuiGraphics poseStack, int mouseX, int mouseY) {
         if (this.contains(mouseX, mouseY)) {
-            List<String> lines = this.getToolTip();
+            List<String> lines = new ArrayList<>(this.getToolTip());
+            if (this.hasJeiRecipes()) {
+                lines.add(Component.translatable("jei.tooltip.show.recipes").getString());
+            }
             if (this.getType() == null || this.getType().isHasDescription()) {
                 String tooltip = this.widgetDefault.getText(this);
                 if (tooltip != null && !tooltip.isEmpty()) {
@@ -241,17 +358,18 @@ public class ScreenWidget extends AbstractWidget {
         }
         if (this.widgetDefault.getComponent() instanceof PressureComponent) {
             PressureComponent pressureComponent = (PressureComponent) this.widgetDefault.getComponent();
-            this.gui_iu.drawString(poseStack, String.valueOf(pressureComponent.buffer.storage), this.x + 2, this.y + 2,
+            this.gui_iu.drawString(poseStack, String.valueOf(pressureComponent.buffer.storage), this.x + 2,
+                    this.y + 2,
                     4210752
             );
-            if (mouseX >= this.x - 2 && mouseX <= this.x + 4 + this.gui_iu.getStringWidth(String.valueOf(pressureComponent.buffer.storage)) && mouseY >= this.y + 2 && mouseY <= this.y + 10) {
+            if (mouseX >= this.x - 2 && mouseX <= this.x + 4 + this.gui_iu.getStringWidth(String.valueOf(pressureComponent
+                    .buffer.storage)) && mouseY >= this.y + 2 && mouseY <= this.y + 10) {
                 List<String> lines = this.getToolTip();
 
                 String tooltip = this.widgetDefault.getText(this);
                 if (tooltip != null && !tooltip.isEmpty()) {
                     addLines(lines, tooltip);
                 }
-
 
                 if (!lines.isEmpty()) {
                     this.gui.drawTooltip(mouseX, mouseY, lines);
@@ -273,7 +391,6 @@ public class ScreenWidget extends AbstractWidget {
             int yy1 = 0;
             int xx2 = 0;
             switch (type_machines) {
-
                 case MACERATOR:
                 case COMBMACERATOR:
                     down = 0;
@@ -359,7 +476,7 @@ public class ScreenWidget extends AbstractWidget {
                     type.getWeight() + 1 + xx2,
                     type.getHeight() + yy1
             );
-            int progress = (int) ((24.0F + yy1) * bar);
+            int progress = (int)((24.0F + yy1) * bar);
             progress = Math.min(progress, 24 + yy1);
             if (progress >= 0) {
                 if (x < 0) {
@@ -400,7 +517,7 @@ public class ScreenWidget extends AbstractWidget {
                         mouseY + this.y,
                         type.getX1(),
                         type.getY1(),
-                        (int) (bar * type.getWeight()),
+                        (int)(bar * type.getWeight()),
                         type.getHeight()
                 );
             }
@@ -410,8 +527,8 @@ public class ScreenWidget extends AbstractWidget {
                         mouseY + this.y,
                         type.getX1(),
                         type.getY1(),
-                        (int) (type.getWeight()),
-                        (int) (bar * type.getHeight())
+                        (int)(type.getWeight()),
+                        (int)(bar * type.getHeight())
                 );
             }
         }
@@ -432,7 +549,6 @@ public class ScreenWidget extends AbstractWidget {
 
     @Override
     protected void updateWidgetNarration(NarrationElementOutput narrationElementOutput) {
-
     }
 
     public int getWidth() {
@@ -442,7 +558,6 @@ public class ScreenWidget extends AbstractWidget {
     public void setWidth(final int width) {
         this.width = width;
     }
-
 
     public void drawBackground(GuiGraphics poseStack, int mouseX, int mouseY) {
         if (this.widgetDefault == null || this.widgetDefault.getComponent() == null || !visible() || this.type == null) {
@@ -518,7 +633,10 @@ public class ScreenWidget extends AbstractWidget {
             return;
         }
 
-        if (!(this.widgetDefault.getComponent() instanceof ComponentRenderInventory) && !(this.widgetDefault.getComponent() instanceof ComponentProcessRender) && !(this.widgetDefault.getComponent() instanceof ComponentValue) && !(this.widgetDefault.getComponent() instanceof ComponentSteamProcessRender) && !(this.widgetDefault.getComponent() instanceof ComponentBioProcessRender) && !(this.widgetDefault.getComponent() instanceof ComponentTimer) && !(this.widgetDefault.getComponent() instanceof ComponentProgress) && !(this.widgetDefault.getComponent() instanceof VeinBase)) {
+        if (!(this.widgetDefault.getComponent() instanceof ComponentRenderInventory) && !(this.widgetDefault.getComponent() instanceof ComponentProcessRender)
+                && !(this.widgetDefault.getComponent() instanceof ComponentValue) && !(this.widgetDefault.getComponent() instanceof ComponentSteamProcessRender)
+                && !(this.widgetDefault.getComponent() instanceof ComponentBioProcessRender) && !(this.widgetDefault.getComponent() instanceof ComponentTimer)
+                && !(this.widgetDefault.getComponent() instanceof ComponentProgress) && !(this.widgetDefault.getComponent() instanceof VeinBase)) {
             this.gui.drawTexturedModalRect(
                     poseStack, mouseX + this.x,
                     mouseY + this.y,
@@ -545,7 +663,7 @@ public class ScreenWidget extends AbstractWidget {
                         mouseY + this.y,
                         type.getX1(),
                         type.getY1(),
-                        (int) (Math.min(1, scale) * type.getWeight()),
+                        (int)(Math.min(1, scale) * type.getWeight()),
                         type.getHeight()
                 );
             }
@@ -556,18 +674,16 @@ public class ScreenWidget extends AbstractWidget {
                             mouseY + this.y,
                             type.getX1(),
                             type.getY1(),
-                            (int) (type.getWeight()),
-                            (int) (scale * type.getHeight())
+                            (int)(type.getWeight()),
+                            (int)(scale * type.getHeight())
                     );
                 } else {
-
-
                     scale *= type.getHeight();
                     int chargeLevel = (int) scale;
                     this.gui.drawTexturedModalRect(
                             poseStack, mouseX + this.getX() + type.getEndX(),
                             mouseY + type.getEndY() + this.getY() + type
-                                    .getHeight() - chargeLevel,
+                            .getHeight() - chargeLevel,
                             type.getX1(),
                             type.getY1() + type.getHeight() - chargeLevel,
                             type.getWeight(),
@@ -592,7 +708,7 @@ public class ScreenWidget extends AbstractWidget {
                         mouseY + this.y,
                         type.getX1(),
                         type.getY1(),
-                        (int) (Math.min(1, scale) * type.getWeight()),
+                        (int)(Math.min(1, scale) * type.getWeight()),
                         type.getHeight()
                 );
             }
@@ -602,7 +718,7 @@ public class ScreenWidget extends AbstractWidget {
                 this.gui.drawTexturedModalRect(
                         poseStack, mouseX + this.getX() + type.getEndX(),
                         mouseY + type.getEndY() + this.getY() + type
-                                .getHeight() - chargeLevel,
+                        .getHeight() - chargeLevel,
                         type.getX1(),
                         type.getY1() + type.getHeight() - chargeLevel,
                         type.getWeight(),
@@ -626,7 +742,7 @@ public class ScreenWidget extends AbstractWidget {
                         mouseY + this.y,
                         type.getX1(),
                         type.getY1(),
-                        (int) (scale * type.getWeight()),
+                        (int)(scale * type.getWeight()),
                         type.getHeight()
                 );
             }
@@ -636,8 +752,8 @@ public class ScreenWidget extends AbstractWidget {
                         mouseY + this.y,
                         type.getX1(),
                         type.getY1(),
-                        (int) (type.getWeight()),
-                        (int) (scale * type.getHeight())
+                        (int)(type.getWeight()),
+                        (int)(scale * type.getHeight())
                 );
             }
         } else if (this.widgetDefault.getComponent() instanceof ComponentProcessRender) {
@@ -652,7 +768,6 @@ public class ScreenWidget extends AbstractWidget {
             int yy1 = 0;
             int xx2 = 0;
             switch (type_machines) {
-
                 case MACERATOR:
                 case COMBMACERATOR:
                     down = 0;
@@ -739,7 +854,7 @@ public class ScreenWidget extends AbstractWidget {
                     type.getWeight() + 1 + xx2,
                     type.getHeight() + yy1
             );
-            int progress = (int) ((24.0F + yy1) * processMultiComponent.getProgress(this.index));
+            int progress = (int)((24.0F + yy1) * processMultiComponent.getProgress(this.index));
             progress = Math.min(progress, 24 + yy1);
             if (progress >= 0) {
                 if (x < 0) {
@@ -774,7 +889,6 @@ public class ScreenWidget extends AbstractWidget {
             int yy1 = 0;
             int xx2 = 0;
             switch (type_machines) {
-
                 case MACERATOR:
                 case COMBMACERATOR:
                     down = 0;
@@ -859,7 +973,7 @@ public class ScreenWidget extends AbstractWidget {
                     type.getWeight() + 1 + xx2,
                     type.getHeight() + yy1
             );
-            int progress = (int) ((24.0F + yy1) * processMultiComponent.getProgress(this.index));
+            int progress = (int)((24.0F + yy1) * processMultiComponent.getProgress(this.index));
             progress = Math.min(progress, 24 + yy1);
             if (progress >= 0) {
                 if (x < 0) {
@@ -895,7 +1009,6 @@ public class ScreenWidget extends AbstractWidget {
             int xx2 = 0;
             int weight = 0;
             switch (type_machines) {
-
                 case MACERATOR:
                 case COMBMACERATOR:
                     down = 0;
@@ -981,7 +1094,7 @@ public class ScreenWidget extends AbstractWidget {
                     type.getWeight() + 1 + xx2,
                     type.getHeight() + yy1
             );
-            int progress = (int) ((24.0F + yy1) * processMultiComponent.getProgress(this.index));
+            int progress = (int)((24.0F + yy1) * processMultiComponent.getProgress(this.index));
             progress = Math.min(progress, 24 + yy1);
             if (progress >= 0) {
                 if (x < 0) {
@@ -1023,119 +1136,164 @@ public class ScreenWidget extends AbstractWidget {
 
                     switch (i) {
                         case 1:
-                            this.gui.drawTexturedModalRect(poseStack, mouseX + this.x + 16, mouseY + this.y, type.getX1() + 16,
+                            this.gui.drawTexturedModalRect(poseStack, mouseX + this.x + 16, mouseY + this.y,
+                                    type.getX1() + 16,
                                     type.getY1()
                                     , 2, 6);
                             break;
                         case 2:
-                            this.gui.drawTexturedModalRect(poseStack, mouseX + this.x + 17 + 1, mouseY + this.y, type.getX1() + 17 + 1,
+                            this.gui.drawTexturedModalRect(poseStack, mouseX + this.x + 17 + 1, mouseY + this.y,
+                                    type.getX1() + 17 + 1,
                                     type.getY1(), 2, 6);
                             break;
                         case 3:
-                            this.gui.drawTexturedModalRect(poseStack, mouseX + this.x + 19 + 1, mouseY + this.y + 1, type.getX1() + 19 + 1,
+                            this.gui.drawTexturedModalRect(poseStack, mouseX + this.x + 19 + 1, mouseY + this.y
+                                    + 1, type.getX1() + 19 + 1,
                                     type.getY1() + 1, 2, 6);
                             break;
                         case 4:
-                            this.gui.drawTexturedModalRect(poseStack, mouseX + this.x + 21 + 1, mouseY + this.y + 2, type.getX1() + 21 + 1,
+                            this.gui.drawTexturedModalRect(poseStack, mouseX + this.x + 21 + 1, mouseY + this.y
+                                    + 2, type.getX1() + 21 + 1,
                                     type.getY1() + 2, 2, 7);
                             break;
                         case 5:
-                            this.gui.drawTexturedModalRect(poseStack, mouseX + this.x + 15 + 8 + 1, mouseY + this.y + 3, type.getX1() + 15 + 8 + 1,
+                            this.gui.drawTexturedModalRect(poseStack, mouseX + this.x + 15 + 8 + 1, mouseY
+                                    + this.y + 3, type.getX1() + 15 + 8 + 1,
                                     type.getY1() + 3, 4, 4);
                             break;
                         case 6:
-                            this.gui.drawTexturedModalRect(poseStack, mouseX + this.x + 59 - 51 + 15 + 1, mouseY + this.y + 41 - 34,
+                            this.gui.drawTexturedModalRect(poseStack, mouseX + this.x + 59 - 51 + 15 + 1, mouseY
+                                    + this.y + 41 - 34,
                                     type.getX1() + 221 - 213 + 15 + 1, type.getY1() - 2 + 9, 6, 2);
                             break;
                         case 7:
-                            this.gui.drawTexturedModalRect(poseStack, mouseX + this.x + 59 - 51 + 15 + 1, mouseY + this.y + 43 - 34, type.getX1() + 221 - 213 + 15 + 1, type.getY1() - 2 + 11, 7, 2);
+                            this.gui.drawTexturedModalRect(poseStack, mouseX + this.x + 59 - 51 + 15 + 1, mouseY
+                                    + this.y + 43 - 34, type.getX1() + 221 - 213 + 15 + 1, type.getY1() - 2
+                                    + 11, 7, 2);
                             break;
                         case 8:
-                            this.gui.drawTexturedModalRect(poseStack, mouseX + this.x + 60 - 51 + 15 + 1, mouseY + this.y + 45 - 34, type.getX1() + 222 - 213 + 15 + 1, type.getY1() - 2 + 13, 6, 2);
+                            this.gui.drawTexturedModalRect(poseStack, mouseX + this.x + 60 - 51 + 15 + 1, mouseY
+                                    + this.y + 45 - 34, type.getX1() + 222 - 213 + 15 + 1, type.getY1() - 2
+                                    + 13, 6, 2);
                             break;
                         case 9:
-                            this.gui.drawTexturedModalRect(poseStack, mouseX + this.x + 61 - 51 + 15 + 1, mouseY + this.y + 47 - 34, type.getX1() + 223 - 213 + 15 + 1, type.getY1() - 2 + 15, 6, 2);
+                            this.gui.drawTexturedModalRect(poseStack, mouseX + this.x + 61 - 51 + 15 + 1, mouseY
+                                    + this.y + 47 - 34, type.getX1() + 223 - 213 + 15 + 1, type.getY1() - 2
+                                    + 15, 6, 2);
                             break;
                         case 10:
-                            this.gui.drawTexturedModalRect(poseStack, mouseX + this.x + 61 - 51 + 15 + 1, mouseY + this.y + 49 - 34, type.getX1() + 223 - 213 + 15 + 1, type.getY1() - 2 + 17, 6, 2);
+                            this.gui.drawTexturedModalRect(poseStack, mouseX + this.x + 61 - 51 + 15 + 1, mouseY
+                                    + this.y + 49 - 34, type.getX1() + 223 - 213 + 15 + 1, type.getY1() - 2
+                                    + 17, 6, 2);
                             break;
                         case 11:
-                            this.gui.drawTexturedModalRect(poseStack, mouseX + this.x + 61 - 51 + 15 + 1, mouseY + this.y + 51 - 34, type.getX1() + 223 - 213 + 15 + 1, type.getY1() - 2 + 19, 6, 2);
+                            this.gui.drawTexturedModalRect(poseStack, mouseX + this.x + 61 - 51 + 15 + 1, mouseY
+                                    + this.y + 51 - 34, type.getX1() + 223 - 213 + 15 + 1, type.getY1() - 2
+                                    + 19, 6, 2);
                             break;
                         case 12:
-                            this.gui.drawTexturedModalRect(poseStack, mouseX + this.x + 60 - 51 + 15 + 1, mouseY + this.y + 53 - 34, type.getX1() + 222 - 213 + 15 + 1, type.getY1() - 2 + 21, 6, 2);
+                            this.gui.drawTexturedModalRect(poseStack, mouseX + this.x + 60 - 51 + 15 + 1, mouseY
+                                    + this.y + 53 - 34, type.getX1() + 222 - 213 + 15 + 1, type.getY1() - 2
+                                    + 21, 6, 2);
                             break;
                         case 13:
-                            this.gui.drawTexturedModalRect(poseStack, mouseX + this.x + 58 - 51 + 15 + 1, mouseY + this.y + 55 - 34, type.getX1() + 220 - 213 + 15 + 1, type.getY1() - 2 + 23, 7, 2);
+                            this.gui.drawTexturedModalRect(poseStack, mouseX + this.x + 58 - 51 + 15 + 1, mouseY
+                                    + this.y + 55 - 34, type.getX1() + 220 - 213 + 15 + 1, type.getY1() - 2
+                                    + 23, 7, 2);
                             break;
                         case 14:
-                            this.gui.drawTexturedModalRect(poseStack, mouseX + this.x + 57 - 51 + 15 + 1, mouseY + this.y + 57 - 34, type.getX1() + 219 - 213 + 15 + 1, type.getY1() - 2 + 25, 7, 2);
+                            this.gui.drawTexturedModalRect(poseStack, mouseX + this.x + 57 - 51 + 15 + 1, mouseY
+                                    + this.y + 57 - 34, type.getX1() + 219 - 213 + 15 + 1, type.getY1() - 2
+                                    + 25, 7, 2);
                             break;
                         case 15:
-                            this.gui.drawTexturedModalRect(poseStack, mouseX + this.x + 57 - 51 + 15 + 1, mouseY + this.y + 59 - 34, type.getX1() + 219 - 213 + 15 + 1, type.getY1() - 2 + 27, 5, 4);
+                            this.gui.drawTexturedModalRect(poseStack, mouseX + this.x + 57 - 51 + 15 + 1, mouseY
+                                    + this.y + 59 - 34, type.getX1() + 219 - 213 + 15 + 1, type.getY1() - 2
+                                    + 27, 5, 4);
                             break;
                         case 16:
-                            this.gui.drawTexturedModalRect(poseStack, mouseX + this.x + 55 - 51 + 15 + 1, mouseY + this.y + 58 - 34, type.getX1() + 217 - 213 + 15 + 1, type.getY1() - 2 + 26, 2, 6);
+                            this.gui.drawTexturedModalRect(poseStack, mouseX + this.x + 55 - 51 + 15 + 1, mouseY
+                                    + this.y + 58 - 34, type.getX1() + 217 - 213 + 15 + 1, type.getY1() - 2
+                                    + 26, 2, 6);
                             break;
                         case 17:
-                            this.gui.drawTexturedModalRect(poseStack, mouseX + this.x + 53 - 51 + 15 + 1, mouseY + this.y + 59 - 34,
+                            this.gui.drawTexturedModalRect(poseStack, mouseX + this.x + 53 - 51 + 15 + 1, mouseY
+                                    + this.y + 59 - 34,
                                     type.getX1() + 215 - 213 + 15 + 1, type.getY1() - 2 + 27, 2, 6);
                             break;
                         case 18:
-                            this.gui.drawTexturedModalRect(poseStack, mouseX + this.x + 51 - 51 + 15 + 1, mouseY + this.y + 59 - 34,
+                            this.gui.drawTexturedModalRect(poseStack, mouseX + this.x + 51 - 51 + 15 + 1, mouseY
+                                    + this.y + 59 - 34,
                                     type.getX1() + 213 - 213 + 15 + 1, type.getY1() - 2 + 27, 2, 6);
                             break;
                         case 19:
-                            this.gui.drawTexturedModalRect(poseStack, mouseX + this.x + 49 - 51 + 15 + 1, mouseY + this.y + 59 - 34,
+                            this.gui.drawTexturedModalRect(poseStack, mouseX + this.x + 49 - 51 + 15 + 1, mouseY
+                                    + this.y + 59 - 34,
                                     type.getX1() + 211 - 213 + 15 + 1, type.getY1() - 2 + 27, 2, 6);
                             break;
                         case 20:
-                            this.gui.drawTexturedModalRect(poseStack, mouseX + this.x + 47 - 51 + 15 + 1, mouseY + this.y + 59 - 34,
+                            this.gui.drawTexturedModalRect(poseStack, mouseX + this.x + 47 - 51 + 15 + 1, mouseY
+                                    + this.y + 59 - 34,
                                     type.getX1() + 209 - 213 + 15 + 1, type.getY1() - 2 + 27, 2, 6);
                             break;
                         case 21:
-                            this.gui.drawTexturedModalRect(poseStack, mouseX + this.x + 45 - 51 + 15 + 1, mouseY + this.y + 57 - 34,
+                            this.gui.drawTexturedModalRect(poseStack, mouseX + this.x + 45 - 51 + 15 + 1, mouseY
+                                    + this.y + 57 - 34,
                                     type.getX1() + 207 - 213 + 15 + 1, type.getY1() - 2 + 25, 2, 7);
                             break;
                         case 22:
-                            this.gui.drawTexturedModalRect(poseStack, mouseX + this.x + 43 - 51 + 15 + 1, mouseY + this.y + 55 - 34,
+                            this.gui.drawTexturedModalRect(poseStack, mouseX + this.x + 43 - 51 + 15 + 1, mouseY
+                                    + this.y + 55 - 34,
                                     type.getX1() + 205 - 213 + 15 + 1, type.getY1() - 2 + 23, 2, 8);
                             break;
                         case 23:
-                            this.gui.drawTexturedModalRect(poseStack, mouseX + this.x + 38 - 51 + 15 + 1, mouseY + this.y + 54 - 34,
+                            this.gui.drawTexturedModalRect(poseStack, mouseX + this.x + 38 - 51 + 15 + 1, mouseY
+                                    + this.y + 54 - 34,
                                     type.getX1() + 200 - 213 + 15 + 1, type.getY1() - 2 + 22, 5, 8);
                             break;
                         case 24:
-                            this.gui.drawTexturedModalRect(poseStack, mouseX + this.x + 37 - 51 + 15 + 1, mouseY + this.y + 52 - 34,
+                            this.gui.drawTexturedModalRect(poseStack, mouseX + this.x + 37 - 51 + 15 + 1, mouseY
+                                    + this.y + 52 - 34,
                                     type.getX1() + 199 - 213 + 15 + 1, type.getY1() - 2 + 20, 6, 4);
                             break;
                         case 25:
-                            this.gui.drawTexturedModalRect(poseStack, mouseX + this.x + 37 - 51 + 15 + 1, mouseY + this.y + 49 - 34,
+                            this.gui.drawTexturedModalRect(poseStack, mouseX + this.x + 37 - 51 + 15 + 1, mouseY
+                                    + this.y + 49 - 34,
                                     type.getX1() + 199 - 213 + 15 + 1, type.getY1() - 2 + 17, 6, 4);
                             break;
                         case 26:
-                            this.gui.drawTexturedModalRect(poseStack, mouseX + this.x + 37 - 51 + 15 + 1, mouseY + this.y + 46 - 34,
+                            this.gui.drawTexturedModalRect(poseStack, mouseX + this.x + 37 - 51 + 15 + 1, mouseY
+                                    + this.y + 46 - 34,
                                     type.getX1() + 199 - 213 + 15 + 1, type.getY1() - 2 + 14, 6, 4);
                             break;
                         case 27:
-                            this.gui.drawTexturedModalRect(poseStack, mouseX + this.x + 37 - 51 + 15 + 1, mouseY + this.y + 43 - 34,
+                            this.gui.drawTexturedModalRect(poseStack, mouseX + this.x + 37 - 51 + 15 + 1, mouseY
+                                    + this.y + 43 - 34,
                                     type.getX1() + 199 - 213 + 15 + 1, type.getY1() - 2 + 11, 7, 4);
                             break;
                         case 28:
-                            this.gui.drawTexturedModalRect(poseStack, mouseX + this.x + 38 - 51 + 15 + 1, mouseY + this.y + 40 - 34,
+                            this.gui.drawTexturedModalRect(poseStack, mouseX + this.x + 38 - 51 + 15 + 1, mouseY
+                                    + this.y + 40 - 34,
                                     type.getX1() + 200 - 213 + 15 + 1, type.getY1() - 2 + 8, 8, 4);
                             break;
                         case 29:
-                            this.gui.drawTexturedModalRect(poseStack, mouseX + this.x + 41 - 51 + 15 + 1, mouseY + this.y + 36 - 34, type.getX1() + 203 - 213 + 15 + 1, type.getY1() - 2 + 4, 4, 4);
+                            this.gui.drawTexturedModalRect(poseStack, mouseX + this.x + 41 - 51 + 15 + 1, mouseY
+                                    + this.y + 36 - 34, type.getX1() + 203 - 213 + 15 + 1, type.getY1() - 2
+                                    + 4, 4, 4);
                             break;
                         case 30:
-                            this.gui.drawTexturedModalRect(poseStack, mouseX + this.x + 45 - 51 + 15 + 1, mouseY + this.y + 35 - 34, type.getX1() + 207 - 213 + 15 + 1, type.getY1() - 2 + 3, 2, 5);
+                            this.gui.drawTexturedModalRect(poseStack, mouseX + this.x + 45 - 51 + 15 + 1, mouseY
+                                    + this.y + 35 - 34, type.getX1() + 207 - 213 + 15 + 1, type.getY1() - 2
+                                    + 3, 2, 5);
                             break;
                         case 31:
-                            this.gui.drawTexturedModalRect(poseStack, mouseX + this.x + 47 - 51 + 15 + 1, mouseY + this.y + 35 - 34, type.getX1() + 209 - 213 + 15 + 1, type.getY1() - 2 + 3, 2, 5);
+                            this.gui.drawTexturedModalRect(poseStack, mouseX + this.x + 47 - 51 + 15 + 1, mouseY
+                                    + this.y + 35 - 34, type.getX1() + 209 - 213 + 15 + 1, type.getY1() - 2
+                                    + 3, 2, 5);
                             break;
                         case 32:
-                            this.gui.drawTexturedModalRect(poseStack, mouseX + this.x + 49 - 51 + 15 + 1, mouseY + this.y + 35 - 34,
+                            this.gui.drawTexturedModalRect(poseStack, mouseX + this.x + 49 - 51 + 15 + 1, mouseY
+                                    + this.y + 35 - 34,
                                     type.getX1() + 211 - 213 + 15 + 1, type.getY1() - 2 + 3, 2, 5);
                             break;
                     }
@@ -1166,7 +1324,6 @@ public class ScreenWidget extends AbstractWidget {
                                 } else if (this.type.isSpace()) {
                                     bindCommonTexture5();
                                 } else {
-
                                     bindCommonTexture1();
                                 }
 
@@ -1250,7 +1407,6 @@ public class ScreenWidget extends AbstractWidget {
                             this.setX(xX - 1);
                             this.setY(yY - 1);
 
-
                             int xx = 0;
                             switch (this.type) {
                                 case ADVANCED:
@@ -1271,8 +1427,6 @@ public class ScreenWidget extends AbstractWidget {
                                     type.getWeight(),
                                     type.getHeight()
                             );
-
-
                         }
                     }
                     break;
@@ -1334,7 +1488,7 @@ public class ScreenWidget extends AbstractWidget {
                                 );
                             }
                             if (((SlotInvSlot) slot).inventory instanceof ITypeSlot) {
-                                ITypeSlot typeSlot = (ITypeSlot) ((SlotInvSlot) slot).inventory;
+                                ITypeSlot typeSlot = (ITypeSlot)((SlotInvSlot) slot).inventory;
                                 final EnumTypeSlot type = typeSlot.getTypeSlot(((SlotInvSlot) slot).index);
                                 if (type == null) {
                                     continue;
@@ -1353,7 +1507,6 @@ public class ScreenWidget extends AbstractWidget {
                             int yY = slot.y;
                             this.setX(xX - 1);
                             this.setY(yY - 1);
-
 
                             int xx = 0;
                             switch (this.type) {
@@ -1375,8 +1528,6 @@ public class ScreenWidget extends AbstractWidget {
                                     type.getWeight(),
                                     type.getHeight()
                             );
-
-
                         }
                     }
                     break;
@@ -1448,7 +1599,7 @@ public class ScreenWidget extends AbstractWidget {
                                 );
                             }
                             if (((SlotInvSlot) slot).inventory instanceof ITypeSlot) {
-                                ITypeSlot typeSlot = (ITypeSlot) ((SlotInvSlot) slot).inventory;
+                                ITypeSlot typeSlot = (ITypeSlot)((SlotInvSlot) slot).inventory;
                                 final EnumTypeSlot type = typeSlot.getTypeSlot(((SlotInvSlot) slot).index);
                                 if (type == null) {
                                     continue;
@@ -1467,7 +1618,6 @@ public class ScreenWidget extends AbstractWidget {
                             int yY = slot.y;
                             this.setX(xX - 1);
                             this.setY(yY - 1);
-
 
                             int xx = 0;
                             switch (this.type) {
@@ -1489,8 +1639,6 @@ public class ScreenWidget extends AbstractWidget {
                                     type.getWeight(),
                                     type.getHeight()
                             );
-
-
                         }
                     }
                     break;
@@ -1559,7 +1707,7 @@ public class ScreenWidget extends AbstractWidget {
                                 );
                             }
                             if (((SlotInvSlot) slot).inventory instanceof ITypeSlot) {
-                                ITypeSlot typeSlot = (ITypeSlot) ((SlotInvSlot) slot).inventory;
+                                ITypeSlot typeSlot = (ITypeSlot)((SlotInvSlot) slot).inventory;
                                 final EnumTypeSlot type = typeSlot.getTypeSlot(((SlotInvSlot) slot).index);
                                 if (type == null) {
                                     continue;
@@ -1578,7 +1726,6 @@ public class ScreenWidget extends AbstractWidget {
                             int yY = slot.y;
                             this.setX(xX - 1);
                             this.setY(yY - 1);
-
 
                             int xx = 0;
                             switch (this.type) {
@@ -1600,8 +1747,6 @@ public class ScreenWidget extends AbstractWidget {
                                     type.getWeight(),
                                     type.getHeight()
                             );
-
-
                         }
                     }
                     break;
@@ -1662,7 +1807,7 @@ public class ScreenWidget extends AbstractWidget {
                                 );
                             }
                             if (((SlotInvSlot) slot).inventory instanceof ITypeSlot) {
-                                ITypeSlot typeSlot = (ITypeSlot) ((SlotInvSlot) slot).inventory;
+                                ITypeSlot typeSlot = (ITypeSlot)((SlotInvSlot) slot).inventory;
                                 final EnumTypeSlot type = typeSlot.getTypeSlot(((SlotInvSlot) slot).index);
                                 if (type == null) {
                                     continue;
@@ -1681,7 +1826,6 @@ public class ScreenWidget extends AbstractWidget {
                             int yY = slot.y;
                             this.setX(xX - 1);
                             this.setY(yY - 1);
-
 
                             int xx = 0;
                             switch (this.type) {
@@ -1703,8 +1847,6 @@ public class ScreenWidget extends AbstractWidget {
                                     type.getWeight(),
                                     type.getHeight()
                             );
-
-
                         }
                     }
                     break;
@@ -1727,7 +1869,6 @@ public class ScreenWidget extends AbstractWidget {
                             }
                         }
                         if (slot instanceof SlotVirtual) {
-
                             int xX = slot.x;
                             int yY = slot.y;
                             this.setX(xX - 1);
@@ -1741,7 +1882,6 @@ public class ScreenWidget extends AbstractWidget {
                                     type.getHeight()
                             );
                         }
-
                     }
                     break;
                 case DEFAULT:
@@ -1758,7 +1898,6 @@ public class ScreenWidget extends AbstractWidget {
                                 type.getWeight(),
                                 type.getHeight()
                         );
-
                     }
                     break;
                 case ALL:
@@ -1860,8 +1999,6 @@ public class ScreenWidget extends AbstractWidget {
                     break;
             }
         }
-
-
     }
 
     private void bindCommonTexture6() {

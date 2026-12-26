@@ -1,6 +1,5 @@
 package com.denfop.integration.jei.deposits_molot;
 
-
 import com.denfop.api.Recipes;
 import com.denfop.api.recipe.BaseMachineRecipe;
 import com.denfop.api.recipe.IBaseRecipe;
@@ -14,7 +13,6 @@ import java.util.Collections;
 import java.util.List;
 
 public class DepositsMolotHandler {
-
     private static final List<DepositsMolotHandler> recipes = new ArrayList<>();
     private final VeinType veinType;
     private final MachineRecipe machineRecipe;
@@ -57,13 +55,11 @@ public class DepositsMolotHandler {
                 if (output != null) {
                     addRecipe(output, vein);
                 }
-
             }
         }
     }
 
     public List<ItemStack> getInputs() {
-
         return new ArrayList<>(machineRecipe.getRecipe().output.items);
     }
 
@@ -74,6 +70,4 @@ public class DepositsMolotHandler {
     public VeinType getVeinType() {
         return veinType;
     }
-
-
 }

@@ -17,7 +17,6 @@ import net.neoforged.neoforge.event.tick.LevelTickEvent;
 import java.util.*;
 
 public class WindSystem implements IWindSystem {
-
     public static IWindSystem windSystem;
     public EnumTypeWind enumTypeWind;
     public EnumWindSide windSide;
@@ -60,7 +59,8 @@ public class WindSystem implements IWindSystem {
 
         if (windMechanism instanceof BlockEntityWindGenerator) {
             ((BlockEntityWindGenerator) windMechanism).setFacingWrench(facing, null);
-            new PacketUpdateFieldTile(((BlockEntityWindGenerator) windMechanism), "facing", (byte) windMechanism.getFacing().ordinal());
+            new PacketUpdateFieldTile(((BlockEntityWindGenerator) windMechanism), "facing",(byte) windMechanism.getFacing()
+                    .ordinal());
             this.changeRotorSide(windMechanism, windMechanism.getFacing());
         } else {
             ((BlockEntityBaseWaterGenerator) windMechanism).setFacingWrench(facing, null);
@@ -75,7 +75,6 @@ public class WindSystem implements IWindSystem {
 
     @SubscribeEvent
     public void LoadWindMechanism(WindGeneratorEvent event) {
-
         final IWindMechanism windMechanism = event.getWindMechanism();
         if (event.getLoad()) {
             windMechanism.setCoefficient(getCoefficient(windMechanism));
@@ -89,8 +88,6 @@ public class WindSystem implements IWindSystem {
         } else {
             mechanismList.remove(windMechanism);
         }
-
-
     }
 
     @SubscribeEvent
@@ -121,7 +118,6 @@ public class WindSystem implements IWindSystem {
                 );
                 this.changeRotorSide(windMechanism, windMechanism.getFacing());
             }
-
         } else {
             if (windMechanism.getFacing() != newFacing) {
                 ((BlockEntityBaseWaterGenerator) windMechanism).setFacingWrench(newFacing, null);
@@ -151,7 +147,6 @@ public class WindSystem implements IWindSystem {
                 return Direction.WEST;
         }
         return null;
-
     }
 
     public EnumRotorSide getRotorSide(Direction facing) {
@@ -213,7 +208,6 @@ public class WindSystem implements IWindSystem {
         if (event.getLevel().dimension() == Level.OVERWORLD) {
             this.tick--;
         }
-
 
         if (tick == 0) {
             windSide = EnumWindSide.getValue(this.rand.nextInt(8));
@@ -322,7 +316,7 @@ public class WindSystem implements IWindSystem {
                 }
             }
 
-            for (IWindMechanism windMechanism : this.mechanismList) {
+            for (IWindMechanism windMechanism : new ArrayList<>(this.mechanismList)) {
                 windMechanism.setCoefficient(getCoefficient(windMechanism));
                 if (windMechanism.getAuto()) {
                     this.getNewPositionOfMechanism(windMechanism);
@@ -337,7 +331,7 @@ public class WindSystem implements IWindSystem {
             coef *= 10;
             this.Wind_Strength = this.enumTypeWind.getMin() + world.random.nextInt((int) coef + 1) / 10D;
             final double speed = getSpeed();
-            for (IWindMechanism windMechanism : this.mechanismList) {
+            for (IWindMechanism windMechanism : new ArrayList<>(this.mechanismList)) {
                 if (windMechanism != null) {
                     windMechanism.setRotationSpeed((float) speed);
                 }
@@ -351,7 +345,6 @@ public class WindSystem implements IWindSystem {
 
     @Override
     public double getPower(final Level world, final BlockPos pos, boolean min, IWindMechanism rotor) {
-
         if (world.isClientSide) {
             return 0;
         }
@@ -392,12 +385,11 @@ public class WindSystem implements IWindSystem {
 
     @Override
     public double getSpeedFromPower(final BlockPos pos, final IWindMechanism rotor, double power) {
-
-
         double copy_power = power / 27;
         copy_power = copy_power / ((rotor
                 .getRotor()
-                .getEfficiency(rotor.getItemStack()) * (1 + rotor.getAdditionalPower())) * (rotor.getCoefficient() * (1 + rotor.getAdditionalCoefficient())));
+                .getEfficiency(rotor.getItemStack()) * (1 + rotor.getAdditionalPower())) * (rotor.getCoefficient() * (1
+                + rotor.getAdditionalCoefficient())));
 
         int y = pos.getY();
         if (rotor.getMin()) {
@@ -410,21 +402,17 @@ public class WindSystem implements IWindSystem {
         }
 
         return copy_power * 0.9;
-
     }
 
     @Override
     public double getSpeedFromWaterPower(final BlockPos pos, final IWindMechanism rotor, double power) {
-
-
         double copy_power = power / 27;
         copy_power = copy_power / ((rotor
                 .getRotor()
-                .getEfficiency(rotor.getItemStack()) * (1 + rotor.getAdditionalPower())) * (rotor.getCoefficient() * (1 + rotor.getAdditionalCoefficient()))) * 0.9;
-
+                .getEfficiency(rotor.getItemStack()) * (1 + rotor.getAdditionalPower())) * (rotor.getCoefficient() * (1
+                + rotor.getAdditionalCoefficient()))) * 0.9;
 
         return copy_power;
-
     }
 
     @Override
@@ -434,10 +422,10 @@ public class WindSystem implements IWindSystem {
             final IWindMechanism windMechanism,
             ItemStack stack
     ) {
-
         return this.getPower(world, pos, windMechanism.getMin(), windMechanism) * (windMechanism
                 .getRotor()
-                .getEfficiency(stack) * (1 + windMechanism.getAdditionalPower())) * (windMechanism.getCoefficient() * (1 + windMechanism.getAdditionalCoefficient())) * 0.9;
+                .getEfficiency(stack) * (1 + windMechanism.getAdditionalPower())) * (windMechanism.getCoefficient() * (1
+                + windMechanism.getAdditionalCoefficient())) * 0.9;
     }
 
     @Override
@@ -446,10 +434,9 @@ public class WindSystem implements IWindSystem {
             final IWindMechanism windMechanism,
             ItemStack stack
     ) {
-
         return (this.getPower(world, new BlockPos(0, 150, 0), windMechanism.getMin(), windMechanism) / 27D) * 25 * (windMechanism
                 .getRotor()
-                .getEfficiency(stack) * (1 + windMechanism.getAdditionalPower())) * (windMechanism.getCoefficient() * (1 + windMechanism.getAdditionalCoefficient())) * 0.9;
+                .getEfficiency(stack) * (1 + windMechanism.getAdditionalPower())) * (windMechanism.getCoefficient() * (1
+                + windMechanism.getAdditionalCoefficient())) * 0.9;
     }
-
 }

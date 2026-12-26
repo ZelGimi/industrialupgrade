@@ -70,7 +70,8 @@ public abstract class BlockCore<T extends Enum<T> & ISubEnum> extends Block {
     }
 
     @Override
-    public ItemStack getCloneItemStack(BlockState state, HitResult target, LevelReader level, BlockPos pos, Player player) {
+    public ItemStack getCloneItemStack(BlockState state, HitResult target, LevelReader level, BlockPos pos,
+            Player player) {
         if (data != null)
             return new ItemStack(this.data.getItem(getMetaFromState(state)));
         if (multiData != null)
@@ -100,9 +101,12 @@ public abstract class BlockCore<T extends Enum<T> & ISubEnum> extends Block {
         List<ItemStack> drops = NonNullList.create();
         if (tool.isEmpty() && (p_60538_.getOptionalParameter(THIS_ENTITY) instanceof Player player))
             tool = player.getItemInHand(InteractionHand.MAIN_HAND);
-        if (EnchantmentHelper.getItemEnchantmentLevel(p_60538_.getLevel().registryAccess().registryOrThrow(Registries.ENCHANTMENT).getHolderOrThrow(Enchantments.SILK_TOUCH), tool) != 0)
+        if (EnchantmentHelper.getItemEnchantmentLevel(p_60538_.getLevel().registryAccess().registryOrThrow(Registries.ENCHANTMENT)
+                .getHolderOrThrow(Enchantments.SILK_TOUCH), tool) != 0)
             return this.getSilkDrops(p_60538_.getLevel(), pos, state);
-        drops = getDrops(p_60538_.getLevel(), pos, state, EnchantmentHelper.getItemEnchantmentLevel(p_60538_.getLevel().registryAccess().registryOrThrow(Registries.ENCHANTMENT).getHolderOrThrow(Enchantments.FORTUNE), tool));
+        drops = getDrops(p_60538_.getLevel(), pos, state, EnchantmentHelper.getItemEnchantmentLevel(p_60538_.getLevel()
+                .registryAccess().registryOrThrow(Registries.ENCHANTMENT).getHolderOrThrow(Enchantments.FORTUNE),
+                tool));
         return drops;
     }
 
@@ -113,11 +117,9 @@ public abstract class BlockCore<T extends Enum<T> & ISubEnum> extends Block {
     ) {
         if (data != null) {
             return List.of(new ItemStack(this.getData().getItem(getMetaFromState(state))));
-
         }
         if (multiData != null) {
             return List.of(new ItemStack(this.getMultiData().getItem(getMetaFromState(state))));
-
         }
         return List.of(ItemStack.EMPTY);
     }
@@ -130,11 +132,9 @@ public abstract class BlockCore<T extends Enum<T> & ISubEnum> extends Block {
     ) {
         if (data != null) {
             return List.of(new ItemStack(this.getData().getItem(getMetaFromState(state))));
-
         }
         if (multiData != null) {
             return List.of(new ItemStack(this.getMultiData().getItem(getMetaFromState(state))));
-
         }
         return List.of(ItemStack.EMPTY);
     }
@@ -147,8 +147,8 @@ public abstract class BlockCore<T extends Enum<T> & ISubEnum> extends Block {
         return elements;
     }
 
+    public abstract<T extends Enum<T> & ISubEnum> BlockState getStateForPlacement(T element, BlockPlaceContext context);
 
-    public abstract <T extends Enum<T> & ISubEnum> BlockState getStateForPlacement(T element, BlockPlaceContext context);
-
-    public abstract <T extends Enum<T> & ISubEnum> void fillItemCategory(CreativeModeTab p40569, NonNullList<ItemStack> p40570, T element);
+    public abstract<T extends Enum<T> & ISubEnum> void fillItemCategory(CreativeModeTab p40569, NonNullList<ItemStack> p40570,
+            T element);
 }

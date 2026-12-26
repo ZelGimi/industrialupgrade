@@ -9,7 +9,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityImpLevelFuel extends BlockEntityMainLevelFuel implements ILevelFuel {
-
     public BlockEntityImpLevelFuel(BlockPos pos, BlockState state) {
         super(BlockWaterReactorsEntity.water_imp_levelfuel, pos, state);
     }
@@ -28,5 +27,4 @@ public class BlockEntityImpLevelFuel extends BlockEntityMainLevelFuel implements
     public int getBlockLevel() {
         return 2;
     }
-
 }

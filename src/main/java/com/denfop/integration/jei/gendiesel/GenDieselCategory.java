@@ -26,7 +26,6 @@ import net.minecraft.resources.ResourceLocation;
 import javax.annotation.Nonnull;
 
 public class GenDieselCategory extends ScreenMain implements IRecipeCategory<GenDieselHandler> {
-
     private final IDrawableStatic bg;
     private final JeiInform jeiInform;
 
@@ -38,19 +37,18 @@ public class GenDieselCategory extends ScreenMain implements IRecipeCategory<Gen
         ));
         this.jeiInform = jeiInform;
         this.title = net.minecraft.network.chat.Component.literal(getTitles());
-        bg = guiHelper.createDrawable(ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/NeutronGeneratorGUI".toLowerCase() +
+        bg = guiHelper.createDrawable(ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/NeutronGeneratorGUI".toLowerCase()
+                +
                         ".png"), 5, 5, 140,
                 75
         );
     }
-
 
     @Nonnull
     @Override
     public String getTitles() {
         return Localization.translate(ItemStackHelper.fromData(IUItem.basemachine1, 1, 4).getDescriptionId());
     }
-
 
     @Nonnull
     @Override
@@ -64,7 +62,8 @@ public class GenDieselCategory extends ScreenMain implements IRecipeCategory<Gen
     }
 
     @Override
-    public void draw(GenDieselHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX, double mouseY) {
+    public void draw(GenDieselHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX,
+            double mouseY) {
         drawSplitString(stack,
                 Localization.translate("iu.windgenerator1"),
                 10,
@@ -83,14 +82,11 @@ public class GenDieselCategory extends ScreenMain implements IRecipeCategory<Gen
 
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, GenDieselHandler recipe, IFocusGroup focuses) {
-        builder.addSlot(RecipeIngredientRole.INPUT, 95, 21).setFluidRenderer(10000, true, 12, 47).addFluidStack(recipe.getOutput().getFluid(), recipe.getOutput().getAmount());
-
+        builder.addSlot(RecipeIngredientRole.INPUT, 95, 21).setFluidRenderer(10000, true, 12, 47).addFluidStack(recipe.getOutput()
+                .getFluid(), recipe.getOutput().getAmount());
     }
-
 
     protected ResourceLocation getTexture() {
         return ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/NeutronGeneratorGUI.png".toLowerCase());
     }
-
-
 }

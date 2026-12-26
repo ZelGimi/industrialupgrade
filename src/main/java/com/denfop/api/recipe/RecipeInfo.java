@@ -1,6 +1,5 @@
 package com.denfop.api.recipe;
 
-
 import com.denfop.network.DecoderHandler;
 import com.denfop.network.EncoderHandler;
 import com.denfop.network.packet.CustomPacketBuffer;
@@ -10,7 +9,6 @@ import net.minecraft.world.item.ItemStack;
 import java.io.IOException;
 
 public class RecipeInfo {
-
     private final ItemStack stack;
     private final double col;
 
@@ -19,7 +17,6 @@ public class RecipeInfo {
         this.col = col;
     }
 
-
     public RecipeInfo(CustomPacketBuffer packetBuffer) {
         this.col = packetBuffer.readDouble();
         try {
@@ -27,7 +24,6 @@ public class RecipeInfo {
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     public CustomPacketBuffer getPacket(RegistryAccess access) {
@@ -48,6 +44,4 @@ public class RecipeInfo {
     public ItemStack getStack() {
         return stack;
     }
-
-
 }

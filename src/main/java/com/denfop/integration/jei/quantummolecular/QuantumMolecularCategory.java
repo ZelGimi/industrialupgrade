@@ -23,7 +23,6 @@ import net.minecraft.resources.ResourceLocation;
 import javax.annotation.Nonnull;
 
 public class QuantumMolecularCategory extends ScreenMain implements IRecipeCategory<QuantumMolecularHandler> {
-
     private final IDrawableStatic bg;
     private final JeiInform jeiInform;
     private int progress = 0;
@@ -31,20 +30,21 @@ public class QuantumMolecularCategory extends ScreenMain implements IRecipeCateg
     public QuantumMolecularCategory(
             IGuiHelper guiHelper, JeiInform jeiInform
     ) {
-        super(((BlockEntityLaserPolisher) BlockBaseMachine3Entity.laser_polisher.getDummyTe()).getGuiContainer1(Minecraft.getInstance().player));
+        super(((BlockEntityLaserPolisher) BlockBaseMachine3Entity.laser_polisher.getDummyTe()).getGuiContainer1(Minecraft
+                .getInstance().player));
         this.jeiInform = jeiInform;
-        this.title = net.minecraft.network.chat.Component.literal(getTitles());
-        bg = guiHelper.createDrawable(ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guidoublemoleculartransformernew" +
+        this.title = JEICompat.getBlockStack(BlockBaseMachine3Entity.quantum_transformer).getHoverName().copy();
+        bg = guiHelper.createDrawable(ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guidoublemoleculartransformernew"
+                +
                         ".png"), 10, 49, 216,
                 73
         );
     }
 
-
     @Nonnull
     @Override
     public String getTitles() {
-        return com.denfop.utils.ModUtils.cleanComponentString(JEICompat.getBlockStack(BlockBaseMachine3Entity.quantum_transformer).getDisplayName().getString());
+        return JEICompat.getBlockStack(BlockBaseMachine3Entity.quantum_transformer).getHoverName().getString();
     }
 
     @Override
@@ -59,14 +59,15 @@ public class QuantumMolecularCategory extends ScreenMain implements IRecipeCateg
     }
 
     @Override
-    public void draw(QuantumMolecularHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX, double mouseY) {
+    public void draw(QuantumMolecularHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX,
+            double mouseY) {
         progress++;
         double xScale = 18.0D * progress / 100;
         if (xScale > 18) {
             progress = 0;
         }
         bindTexture(getTexture());
-        drawTexturedModalRect(stack, 31 - 11, 75 - 49, 43, 237, 14, (int) xScale);
+        drawTexturedModalRect(stack, 31 - 11, 75 - 49, 43, 237, 14,(int) xScale);
         int y = 5;
         int x = 65;
         drawSplitString(stack, recipe.inputText, x, y, 246 - x, 16777215);
@@ -78,7 +79,6 @@ public class QuantumMolecularCategory extends ScreenMain implements IRecipeCateg
         drawString(stack, recipe.totalEU, x, y, 16777215);
     }
 
-
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, QuantumMolecularHandler recipes, IFocusGroup focuses) {
         JeiIngredientHelper.addInputSlot(builder, RecipeIngredientRole.INPUT, 8, 7, recipes, 0, recipes.getInput());
@@ -88,10 +88,7 @@ public class QuantumMolecularCategory extends ScreenMain implements IRecipeCateg
         builder.addSlot(RecipeIngredientRole.OUTPUT, 18, 47).addItemStack(recipes.getOutput());
     }
 
-
     protected ResourceLocation getTexture() {
         return ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guidoublemoleculartransformernew.png");
     }
-
-
 }

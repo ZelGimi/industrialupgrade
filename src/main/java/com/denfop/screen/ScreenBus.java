@@ -24,7 +24,6 @@ import java.util.List;
 import java.util.Locale;
 
 public class ScreenBus<T extends ContainerBus> extends ScreenMain<ContainerBus> {
-
     private static final int REDSTONE_X = 117;
     private static final int REDSTONE_Y = 25;
 
@@ -74,9 +73,9 @@ public class ScreenBus<T extends ContainerBus> extends ScreenMain<ContainerBus> 
     }
 
     @Override
-    protected void drawGuiContainerBackgroundLayer(GuiGraphics guiGraphics, float partialTicks, int mouseX, int mouseY) {
+    protected void drawGuiContainerBackgroundLayer(GuiGraphics guiGraphics, float partialTicks, int mouseX,
+            int mouseY) {
         super.drawGuiContainerBackgroundLayer(guiGraphics, partialTicks, mouseX, mouseY);
-
 
         updateHoverState(mouseX - this.guiLeft, mouseY - this.guiTop);
 
@@ -112,26 +111,32 @@ public class ScreenBus<T extends ContainerBus> extends ScreenMain<ContainerBus> 
         }
 
         if (this.container.base.slotMode == TypeSlot.RANDOM) {
-            drawTexturedModalRect(guiGraphics, this.guiLeft + MODE_X, this.guiTop + MODE_Y, 235, 24, BUTTON_W, BUTTON_H);
+            drawTexturedModalRect(guiGraphics, this.guiLeft + MODE_X, this.guiTop + MODE_Y, 235, 24, BUTTON_W,
+                    BUTTON_H);
         }
 
         if (this.container.base.componentMode == TypeComponent.IGNORE) {
-            drawTexturedModalRect(guiGraphics, this.guiLeft + MODE_X, this.guiTop + MODE_Y, 235, 24, BUTTON_W, BUTTON_H);
+            drawTexturedModalRect(guiGraphics, this.guiLeft + MODE_X, this.guiTop + MODE_Y, 235, 24, BUTTON_W,
+                    BUTTON_H);
         }
 
         switch (this.container.base.redstoneMode) {
             case FULL ->
-                    drawTexturedModalRect(guiGraphics, this.guiLeft + REDSTONE_X, this.guiTop + REDSTONE_Y, 214, 47, BUTTON_W, BUTTON_H);
+                    drawTexturedModalRect(guiGraphics, this.guiLeft + REDSTONE_X, this.guiTop + REDSTONE_Y,
+                    214, 47, BUTTON_W, BUTTON_H);
             case HALF ->
-                    drawTexturedModalRect(guiGraphics, this.guiLeft + REDSTONE_X, this.guiTop + REDSTONE_Y, 214, 24, BUTTON_W, BUTTON_H);
+                    drawTexturedModalRect(guiGraphics, this.guiLeft + REDSTONE_X, this.guiTop + REDSTONE_Y,
+                    214, 24, BUTTON_W, BUTTON_H);
         }
 
         if (hoverRedstone) {
-            drawTexturedModalRect(guiGraphics, this.guiLeft + REDSTONE_X, this.guiTop + REDSTONE_Y, 235, 47, BUTTON_W, BUTTON_H);
+            drawTexturedModalRect(guiGraphics, this.guiLeft + REDSTONE_X, this.guiTop + REDSTONE_Y, 235, 47,
+                    BUTTON_W, BUTTON_H);
         }
 
         if (hoverComponent) {
-            drawTexturedModalRect(guiGraphics, this.guiLeft + MODE_X, this.guiTop + MODE_Y, 235, 47, BUTTON_W, BUTTON_H);
+            drawTexturedModalRect(guiGraphics, this.guiLeft + MODE_X, this.guiTop + MODE_Y, 235, 47, BUTTON_W,
+                    BUTTON_H);
         }
     }
 
@@ -140,7 +145,8 @@ public class ScreenBus<T extends ContainerBus> extends ScreenMain<ContainerBus> 
         this.hoverComponent = isPointInArea(mouseX, mouseY, MODE_X, MODE_Y, BUTTON_W, BUTTON_H);
     }
 
-    private boolean isPointInArea(final int mouseX, final int mouseY, final int x, final int y, final int width, final int height) {
+    private boolean isPointInArea(final int mouseX, final int mouseY, final int x, final int y, final int width,
+            final int height) {
         return mouseX >= x && mouseY >= y && mouseX < x + width && mouseY < y + height;
     }
 
@@ -154,13 +160,12 @@ public class ScreenBus<T extends ContainerBus> extends ScreenMain<ContainerBus> 
     private List<String> getModeTooltip() {
         List<String> lines = new ArrayList<>();
 
-
         if (isExport()) {
             lines.add(tr("iu.bus.tooltip.slot_mode") + ": " + enumText("iu.bus.slot_mode", this.container.base.slotMode));
         } else {
-            lines.add(tr("iu.bus.tooltip.component_mode") + ": " + enumText("iu.bus.component_mode", this.container.base.componentMode));
+            lines.add(tr("iu.bus.tooltip.component_mode") + ": " + enumText("iu.bus.component_mode", this.container.base
+                    .componentMode));
         }
-
 
         return lines;
     }
@@ -168,7 +173,6 @@ public class ScreenBus<T extends ContainerBus> extends ScreenMain<ContainerBus> 
     private boolean isExport() {
         return !this.container.base.isImport();
     }
-
 
     private String enumText(final String baseKey, final Enum<?> value) {
         if (value == null) {

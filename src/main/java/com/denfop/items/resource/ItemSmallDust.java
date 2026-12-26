@@ -37,11 +37,9 @@ public class ItemSmallDust<T extends Enum<T> & ISubEnum> extends ItemMain<T> imp
             case 13:
                 name = "electrum";
                 break;
-
         }
         return new String[]{"c:smalldust/" + name, "c:smalldust"};
     }
-
 
     public enum Types implements ISubEnum {
         mikhail(0),
@@ -123,5 +121,4 @@ public class ItemSmallDust<T extends Enum<T> & ISubEnum> extends ItemMain<T> imp
             return this.ID;
         }
     }
-
 }

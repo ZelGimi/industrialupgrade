@@ -32,7 +32,6 @@ import java.util.Iterator;
 import java.util.List;
 
 public class BlockEntitySimulatorReactor extends BlockEntityInventory implements IUpdatableTileEvent {
-
     public final InventorySimulatorReactor invSlot;
     public final Inventory scheduleSlot;
     public int type = -1;
@@ -68,14 +67,16 @@ public class BlockEntitySimulatorReactor extends BlockEntityInventory implements
                     case GAS_COOLING_FAST:
                         if (stack.getItem() instanceof IReactorItem) {
                             IReactorItem iReactorItem = (IReactorItem) stack.getItem();
-                            return levelReactor >= iReactorItem.getLevel() && (iReactorItem.getType() != EnumTypeComponent.HEAT_SINK || (stack.getItem() instanceof ItemComponentVent));
+                            return levelReactor >= iReactorItem.getLevel() && (iReactorItem.getType() != EnumTypeComponent
+                                    .HEAT_SINK || (stack.getItem() instanceof ItemComponentVent));
                         } else {
                             return false;
                         }
                     case GRAPHITE_FLUID:
                         if (stack.getItem() instanceof IReactorItem) {
                             IReactorItem iReactorItem = (IReactorItem) stack.getItem();
-                            return levelReactor >= iReactorItem.getLevel() && (iReactorItem.getType() != EnumTypeComponent.HEAT_EXCHANGER);
+                            return levelReactor >= iReactorItem.getLevel() && (iReactorItem.getType() != EnumTypeComponent
+                                    .HEAT_EXCHANGER);
                         } else {
                             return false;
                         }
@@ -108,7 +109,8 @@ public class BlockEntitySimulatorReactor extends BlockEntityInventory implements
         this.scheduleSlot = new Inventory(this, Inventory.TypeItemSlot.INPUT, 1) {
             @Override
             public boolean canPlaceItem(final int index, final ItemStack stack) {
-                return stack.getItem() instanceof ItemCraftingElements && ((ItemCraftingElements<?>) stack.getItem()).getElement().getId() == 143;
+                return stack.getItem() instanceof ItemCraftingElements && ((ItemCraftingElements<?>) stack.getItem()).getElement()
+                        .getId() == 143;
             }
 
             @Override
@@ -117,7 +119,6 @@ public class BlockEntitySimulatorReactor extends BlockEntityInventory implements
             }
         };
     }
-
 
     @Override
     public void readContainerPacket(final CustomPacketBuffer customPacketBuffer) {
@@ -180,7 +181,8 @@ public class BlockEntitySimulatorReactor extends BlockEntityInventory implements
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenSimulationReactors((ContainerMenuSimulationReactors) menu);
     }
 
@@ -227,7 +229,6 @@ public class BlockEntitySimulatorReactor extends BlockEntityInventory implements
     @Override
     public void updateField(final String name, final CustomPacketBuffer is) {
         super.updateField(name, is);
-
     }
 
     @Override
@@ -262,11 +263,11 @@ public class BlockEntitySimulatorReactor extends BlockEntityInventory implements
                         }
                     }
                 }
-                ReactorSchedule reactorSchedule = new ReactorSchedule(type, levelReactor, this.reactors.getNameReactor().toLowerCase(),
-                        (int) (this.logicReactor.getGeneration() * (this.reactors.getType() == ITypeRector.GAS_COOLING_FAST
-                                ? 1.175
-                                :
-                                1)), this.logicReactor.getRadGeneration(), stacksItem, indexItem);
+                ReactorSchedule reactorSchedule = new ReactorSchedule(type, levelReactor, this.reactors.getNameReactor()
+                        .toLowerCase(),
+                        (int)(this.logicReactor.getGeneration()
+                                * this.reactors.getType().getGenerationMultiplier(this.reactor.getLevelReactor())),
+                        this.logicReactor.getRadGeneration(), stacksItem, indexItem);
                 stack.set(DataComponentsInit.REACTOR_SCHEDULE, reactorSchedule);
             }
         }
@@ -361,8 +362,6 @@ public class BlockEntitySimulatorReactor extends BlockEntityInventory implements
                     this.logicReactor = new LogicCreativeHeatReactor(reactor);
                     break;
             }
-
         }
     }
-
 }

@@ -22,8 +22,6 @@ public record SpaceMaterialSet(
         BlockState liquid,
         BlockState cavityFill
 ) {
-
-
     public static SpaceMaterialSet resolve(
             final WorldGenLevel level,
             final BlockPos origin,
@@ -48,7 +46,6 @@ public record SpaceMaterialSet(
                 cavityFill
         );
     }
-
 
     public static SpaceMaterialSet resolve(
             final WorldGenLevel level,

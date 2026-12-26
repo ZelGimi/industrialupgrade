@@ -8,7 +8,6 @@ import net.minecraft.world.item.ItemStack;
 import static com.denfop.register.InitMultiBlockSystem.LightningRodMultiBlock;
 
 public class MultiBlockLightningRod {
-
     public static void init() {
         LightningRodMultiBlock.add(LightningRodMultiBlock.getPos(), IController.class,
                 new ItemStack(IUItem.lightning_rod.getItem(0)),
@@ -50,7 +49,5 @@ public class MultiBlockLightningRod {
                 new ItemStack(IUItem.lightning_rod.getItem(4)),
                 Direction.NORTH
         );
-
     }
-
 }

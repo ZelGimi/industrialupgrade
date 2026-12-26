@@ -15,9 +15,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 
 public class BlockEntityMultiBlockElement extends BlockEntityInventory implements IMultiElement {
-
     IMainMultiBlock mainMultiBlock;
-
 
     public BlockEntityMultiBlockElement(MultiBlockEntity tileBlock, BlockPos pos, BlockState state) {
         super(tileBlock, pos, state);
@@ -26,7 +24,6 @@ public class BlockEntityMultiBlockElement extends BlockEntityInventory implement
     public boolean doesSideBlockRendering(Direction side) {
         return getMain() == null;
     }
-
 
     @Override
     public IMainMultiBlock getMain() {
@@ -55,7 +52,7 @@ public class BlockEntityMultiBlockElement extends BlockEntityInventory implement
                 return true;
             }
         } else {
-            if (this.getMain() == null && !this.hasOwnInventory())
+            if (this.getMain() == null && !this.hasOwnInventory() || (this.getMain() != null && !this.getMain().isFull()))
                 return false;
             return super.onActivated(player, hand, side, vec3);
         }
@@ -74,8 +71,6 @@ public class BlockEntityMultiBlockElement extends BlockEntityInventory implement
 
     @Override
     public void onUnloaded() {
-
         super.onUnloaded();
     }
-
 }

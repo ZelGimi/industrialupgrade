@@ -13,7 +13,6 @@ public class PacketSynhronyzationRelocator implements IPacket {
     private CustomPacketBuffer buffer;
 
     public PacketSynhronyzationRelocator() {
-
     }
 
     public PacketSynhronyzationRelocator(Player player, List<Point> list) {

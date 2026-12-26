@@ -68,7 +68,8 @@ public class CraftingInputIndustrial implements RecipeInput {
             int j2 = l - k + 1;
             if (i2 > 0 && j2 > 0) {
                 if (i2 == p_347479_ && j2 == p_347466_) {
-                    return new Positioned(new CraftingInputIndustrial(p_347479_, p_347466_, p_347585_), i, k);
+                    return new Positioned(new CraftingInputIndustrial(p_347479_, p_347466_, p_347585_), i,
+                            k);
                 } else {
                     List<ItemStack> list = new ArrayList(i2 * j2);
 
@@ -132,7 +133,8 @@ public class CraftingInputIndustrial implements RecipeInput {
             boolean var10000;
             if (p_345299_ instanceof CraftingInputIndustrial) {
                 CraftingInputIndustrial craftinginput = (CraftingInputIndustrial) p_345299_;
-                var10000 = this.width == craftinginput.width && this.height == craftinginput.height && this.ingredientCount == craftinginput.ingredientCount && ItemStack.listMatches(this.items, craftinginput.items);
+                var10000 = this.width == craftinginput.width && this.height == craftinginput.height && this.ingredientCount == craftinginput
+                        .ingredientCount && ItemStack.listMatches(this.items, craftinginput.items);
             } else {
                 var10000 = false;
             }

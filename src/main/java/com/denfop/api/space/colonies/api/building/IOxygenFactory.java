@@ -3,7 +3,6 @@ package com.denfop.api.space.colonies.api.building;
 import com.denfop.api.space.colonies.enums.EnumTypeOxygenFactory;
 
 public interface IOxygenFactory {
-
     int getMax();
 
     int getGeneration();
@@ -21,5 +20,4 @@ public interface IOxygenFactory {
     int getWorkers();
 
     EnumTypeOxygenFactory getType();
-
 }

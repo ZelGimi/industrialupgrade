@@ -19,7 +19,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class ScreenGasWellTank<T extends ContainerMenuGasWellTank> extends ScreenMain<ContainerMenuGasWellTank> {
-
     public ScreenGasWellTank(ContainerMenuGasWellTank guiContainer) {
         super(guiContainer);
         componentList.clear();
@@ -31,11 +30,13 @@ public class ScreenGasWellTank<T extends ContainerMenuGasWellTank> extends Scree
                 61,
                 guiContainer.base.getTank()
         ) {
-
             protected List<String> getToolTip() {
                 List<String> ret = new ArrayList<>();
                 FluidStack fs = guiContainer.base.getTank().getFluid();
-                if (Keyboard.isKeyDown(Keyboard.KEY_LSHIFT)) {
+                boolean canViewFluids = this.tank instanceof Fluids.InternalFluidTank availableTank
+                        && !availableTank.getFluidList().isEmpty();
+                boolean showFluids = canViewFluids && Keyboard.isKeyDown(Keyboard.KEY_LSHIFT);
+                if (showFluids) {
                     if (this.tank instanceof Fluids.InternalFluidTank) {
                         Fluids.InternalFluidTank tank1 = (Fluids.InternalFluidTank) this.tank;
                         ret.add(Localization.translate("iu.tank.fluids"));
@@ -44,7 +45,8 @@ public class ScreenGasWellTank<T extends ContainerMenuGasWellTank> extends Scree
                 } else if (!fs.isEmpty() && fs.getAmount() > 0) {
                     Fluid fluid = fs.getFluid();
                     if (fluid != null) {
-                        ret.add(fluid.getFluidType().getDescription().getString() + ": " + fs.getAmount() + " " + Localization.translate("iu.generic.text.mb"));
+                        ret.add(fluid.getFluidType().getDescription().getString() + ": " + fs.getAmount() + " "
+                                + Localization.translate("iu.generic.text.mb"));
                     } else {
                         ret.add(Localization.translate("iu.tooltip.fluid.invalid"));
                     }
@@ -52,12 +54,14 @@ public class ScreenGasWellTank<T extends ContainerMenuGasWellTank> extends Scree
                     ret.add(Localization.translate("iu.generic.text.empty"));
                 }
 
+                if (canViewFluids && !showFluids) {
+                    ret.add(Localization.translate("iu.tank.fluids.shift"));
+                }
                 return ret;
             }
 
             @Override
             public void drawBackground(GuiGraphics poseStack, final int mouseX, final int mouseY) {
-
                 FluidStack fs = guiContainer.base.getTank().getFluid();
                 if (!fs.isEmpty() && fs.getAmount() > 0) {
                     int fluidX = this.x;
@@ -81,7 +85,7 @@ public class ScreenGasWellTank<T extends ContainerMenuGasWellTank> extends Scree
                     bindBlockTexture();
                     this.gui.drawSprite(poseStack, mouseX +
                                     fluidX,
-                            mouseY + (double) (fluidY + fluidHeight) - renderHeight,
+                            mouseY + (double)(fluidY + fluidHeight) - renderHeight,
                             fluidWidth,
                             renderHeight,
                             sprite,
@@ -92,11 +96,9 @@ public class ScreenGasWellTank<T extends ContainerMenuGasWellTank> extends Scree
                     );
                     RenderSystem.setShaderColor(1, 1, 1, 1);
                     this.gui.bindTexture();
-                    this.gui.drawTexturedModalRect(poseStack, this.gui.guiLeft + 97, this.gui.guiTop + 14, 191, 5, 7, 46);
-
+                    this.gui.drawTexturedModalRect(poseStack, this.gui.guiLeft + 97, this.gui.guiTop + 14,
+                            191, 5, 7, 46);
                 }
-
-
             }
         });
     }
@@ -105,5 +107,4 @@ public class ScreenGasWellTank<T extends ContainerMenuGasWellTank> extends Scree
     protected ResourceLocation getTexture() {
         return ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guigaswell_tank.png");
     }
-
 }

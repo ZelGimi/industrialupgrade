@@ -23,7 +23,6 @@ public record ReactorSchedule(
         List<ItemStack> items,
         List<Integer> gridLayout
 ) {
-
     public static final Codec<ReactorSchedule> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             Codec.INT.fieldOf("type").forGetter(ReactorSchedule::type),
             Codec.INT.fieldOf("level").forGetter(ReactorSchedule::level),
@@ -45,10 +44,10 @@ public record ReactorSchedule(
                 try {
                     EncoderHandler.encode(packetBuffer, value.items());
                     EncoderHandler.encode(packetBuffer, value.gridLayout());
-                } catch (IOException e) {
+        } catch (IOException e) {
                     throw new RuntimeException(e);
-                }
-            },
+        }
+    },
             buf -> {
                 int type = buf.readInt();
                 int level = buf.readInt();
@@ -63,11 +62,11 @@ public record ReactorSchedule(
                 try {
                     itemsList = (List<ItemStack>) DecoderHandler.decode(packetBuffer);
                     grid = (List<Integer>) DecoderHandler.decode(packetBuffer);
-                } catch (Exception ignored) {
-                }
+        } catch (Exception ignored) {
+        }
 
                 return new ReactorSchedule(type, level, name, generation, rad, itemsList, grid);
-            }
+    }
     );
 
     public ReactorSchedule {

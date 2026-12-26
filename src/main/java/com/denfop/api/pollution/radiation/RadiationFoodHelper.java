@@ -13,7 +13,6 @@ import java.util.Locale;
 import java.util.Set;
 
 public final class RadiationFoodHelper {
-
     private static final double MEAT_THRESHOLD = 6.0D;
     private static final double VEGETABLE_THRESHOLD = 10.0D;
     private static final double WATER_THRESHOLD = 4.0D;
@@ -144,11 +143,11 @@ public final class RadiationFoodHelper {
         }
 
         return switch (level) {
-            case LOW -> 0.01D;
-            case DEFAULT -> 0.02D;
-            case MEDIUM -> 0.08D;
-            case HIGH -> 0.25D;
-            case VERY_HIGH -> 1.5D;
+            case LOW -> 0.0D;
+            case DEFAULT -> 0.01D;
+            case MEDIUM -> 0.04D;
+            case HIGH -> 0.12D;
+            case VERY_HIGH -> 0.5D;
         };
     }
 

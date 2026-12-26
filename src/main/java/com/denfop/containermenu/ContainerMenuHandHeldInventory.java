@@ -14,7 +14,6 @@ import net.minecraft.world.item.ItemStack;
 import java.util.Objects;
 
 public class ContainerMenuHandHeldInventory<T extends ItemStackInventory> extends ContainerMenuBase<T> {
-
     public ContainerMenuHandHeldInventory(T inventory, Player player) {
         super(inventory, player);
         if (player != null)
@@ -36,7 +35,6 @@ public class ContainerMenuHandHeldInventory<T extends ItemStackInventory> extend
         for (col = 0; col < 9; ++col) {
             this.addSlotToContainer(new Slot(player.getInventory(), col, xStart + col * 18, height + -24));
         }
-
     }
 
     @Override
@@ -66,7 +64,8 @@ public class ContainerMenuHandHeldInventory<T extends ItemStackInventory> extend
 
                 assert this.getSlotFromInventory(player.getInventory(), button) != null;
 
-                boolean swapOut = this.base.isThisContainer(this.getSlotFromInventory(player.getInventory(), button).getItem());
+                boolean swapOut = this.base.isThisContainer(this.getSlotFromInventory(player.getInventory(),
+                        button).getItem());
                 boolean swapTo = this.base.isThisContainer(this.slots.get(slot).getItem());
                 if (swapOut || swapTo) {
                     for (int i = 0; i < 9; ++i) {
@@ -99,6 +98,4 @@ public class ContainerMenuHandHeldInventory<T extends ItemStackInventory> extend
 
         this.setCarried(stack);
     }
-
-
 }

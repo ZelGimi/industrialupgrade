@@ -16,7 +16,6 @@ import net.neoforged.neoforge.common.Tags;
 import java.util.*;
 
 public class Genome implements IGenome {
-
     public static Map<GeneticTraits, List<ResourceKey<Biome>>> geneticBiomes = new HashMap<>();
     private Map<EnumGenetic, GeneticTraits> geneticTraitsMap = new EnumMap<>(EnumGenetic.class);
     private ItemStack stack = ItemStack.EMPTY;
@@ -47,9 +46,11 @@ public class Genome implements IGenome {
     private static GeneticTraits getTemperatureCategory(Holder<Biome> biomeHolder) {
         if (biomeHolder.is(Tags.Biomes.IS_SNOWY) || biomeHolder.is(BiomeTags.IS_HILL) || biomeHolder.is(BiomeTags.IS_MOUNTAIN)) {
             return GeneticTraits.BIOME_IV;
-        } else if (biomeHolder.is(BiomeTags.IS_OCEAN) || biomeHolder.is(BiomeTags.IS_DEEP_OCEAN) || biomeHolder.is(BiomeTags.IS_TAIGA) || biomeHolder.is(BiomeTags.IS_BADLANDS)) {
+        } else if (biomeHolder.is(BiomeTags.IS_OCEAN) || biomeHolder.is(BiomeTags.IS_DEEP_OCEAN) || biomeHolder.is(BiomeTags
+                .IS_TAIGA) || biomeHolder.is(BiomeTags.IS_BADLANDS)) {
             return GeneticTraits.BIOME_III;
-        } else if (biomeHolder.is(BiomeTags.IS_FOREST) || biomeHolder.is(Tags.Biomes.IS_PLAINS) || biomeHolder.is(BiomeTags.IS_RIVER) || biomeHolder.is(BiomeTags.IS_BEACH)) {
+        } else if (biomeHolder.is(BiomeTags.IS_FOREST) || biomeHolder.is(Tags.Biomes.IS_PLAINS) || biomeHolder.is(BiomeTags
+                .IS_RIVER) || biomeHolder.is(BiomeTags.IS_BEACH)) {
             return GeneticTraits.BIOME;
         } else if (biomeHolder.is(BiomeTags.IS_JUNGLE) || biomeHolder.is(Tags.Biomes.IS_SWAMP)) {
             return GeneticTraits.BIOME_I;
@@ -148,7 +149,7 @@ public class Genome implements IGenome {
     }
 
     @Override
-    public <T> T getLevelGenome(final EnumGenetic genome, Class<T> tClass) {
+    public<T> T getLevelGenome(final EnumGenetic genome, Class<T> tClass) {
         GeneticTraits traits = geneticTraitsMap.get(genome);
         return traits == null ? null : traits.getValue(tClass);
     }
@@ -164,6 +165,10 @@ public class Genome implements IGenome {
     }
 
     public void loadCrop(ICrop crop) {
+        crop.setWaterRequirement(crop.getDefaultWaterRequirement());
+        crop.setGrowthSpeed(crop.getDefaultGrowthSpeed());
+        crop.setPestResistance(crop.getDefaultPestResistance());
+        crop.setChanceWeed(crop.getDefaultChanceWeed());
         for (GeneticTraits geneticTraits : this.geneticTraitsMap.values()) {
             switch (geneticTraits) {
                 case SUN:
@@ -195,12 +200,12 @@ public class Genome implements IGenome {
                 case PEST_I:
                 case PEST_II:
                 case PEST_III:
-                    crop.setPestResistance(geneticTraits.getValue(Integer.class));
+                    GeneticsManager.applyPestBonus(crop, geneticTraits.getValue(Integer.class));
                     break;
                 case WEED_I:
                 case WEED_II:
                 case WEED_III:
-                    crop.addChanceWeed(geneticTraits.getValue(Integer.class));
+                    GeneticsManager.applyWeedBonus(crop, geneticTraits.getValue(Integer.class));
                     break;
                 case LIGHT_I:
                 case LIGHT_II:

@@ -1,6 +1,5 @@
 package com.denfop.items.relocator;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.api.container.CustomWorldContainer;
 import com.denfop.containermenu.ContainerMenuLeadBox;
@@ -27,8 +26,8 @@ import java.util.List;
 
 public class ItemRelocator extends BaseEnergyItem implements IItemStackInventory, IUpdatableItemStackEvent {
     public ItemRelocator() {
-        super(ModConfig.itemDouble("relocator_energy_capacity", 10000000.0D), ModConfig.itemDouble("relocator_transfer_limit", 8192.0D), 3);
-
+        super(ModConfig.itemDouble("relocator_energy_capacity", 10000000.0D), ModConfig.itemDouble("relocator_transfer_limit",
+                8192.0D), 3);
     }
 
     @Override
@@ -41,7 +40,6 @@ public class ItemRelocator extends BaseEnergyItem implements IItemStackInventory
 
     @Override
     public void updateField(final String name, final CustomPacketBuffer buffer, final ItemStack stack) {
-
     }
 
     protected String getOrCreateDescriptionId() {
@@ -64,7 +62,6 @@ public class ItemRelocator extends BaseEnergyItem implements IItemStackInventory
 
     @Override
     public void updateEvent(final int event, final ItemStack stack) {
-
     }
 
     @Override
@@ -93,10 +90,7 @@ public class ItemRelocator extends BaseEnergyItem implements IItemStackInventory
             growingBuffer.flip();
             player.openMenu(getInventory(player, player.getItemInHand(hand)), buf -> buf.writeBytes(growingBuffer));
 
-
             return InteractionResultHolder.success(player.getItemInHand(hand));
-
-
         }
 
         return InteractionResultHolder.pass(player.getItemInHand(hand));

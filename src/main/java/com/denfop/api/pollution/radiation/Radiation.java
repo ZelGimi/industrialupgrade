@@ -1,6 +1,5 @@
 package com.denfop.api.pollution.radiation;
 
-
 import com.denfop.api.item.armor.HazmatLike;
 import com.denfop.config.ModConfig;
 import com.denfop.network.packet.CustomPacketBuffer;
@@ -18,7 +17,6 @@ import net.minecraft.world.level.Level;
 import java.util.Random;
 
 public class Radiation {
-
     private static final Random rand = new Random();
     private final ChunkPos pos;
     private double radiation;
@@ -49,8 +47,8 @@ public class Radiation {
 
     public CustomPacketBuffer writePacket(CustomPacketBuffer os) {
         CustomPacketBuffer customPacketBuffer = new CustomPacketBuffer(os.registryAccess());
-        customPacketBuffer.writeShort((short) (this.radiation * 32.5));
-        byte levelAndCoef = (byte) ((this.level.ordinal() & 0x07) | ((this.coef.ordinal() & 0x07) << 3));
+        customPacketBuffer.writeShort((short)(this.radiation * 32.5));
+        byte levelAndCoef = (byte)((this.level.ordinal() & 0x07) | ((this.coef.ordinal() & 0x07) << 3));
         customPacketBuffer.writeByte(levelAndCoef);
         customPacketBuffer.writeShort((short) this.pos.x);
         customPacketBuffer.writeShort((short) this.pos.z);
@@ -91,7 +89,7 @@ public class Radiation {
         if (this.level == EnumLevelRadiation.LOW) {
             if (this.radiation == 999 && radiation == 1000) {
                 this.radiation = 0;
-                new PacketUpdateRadiation(this, (ServerLevel) level);
+                new PacketUpdateRadiation(this,(ServerLevel) level);
                 return true;
             }
             if (this.radiation < radiation) {
@@ -135,9 +133,8 @@ public class Radiation {
             radiation = 0;
             removed = true;
         }
-        new PacketUpdateRadiation(this, (ServerLevel) level);
+        new PacketUpdateRadiation(this,(ServerLevel) level);
         return removed;
-
     }
 
     public void removeRadiation(double radiation) {
@@ -167,7 +164,6 @@ public class Radiation {
 
     public void addRadiation(double radiation) {
         while (radiation > 0) {
-
             if (this.level == EnumLevelRadiation.DEFAULT) {
                 radiation /= 10;
             }
@@ -186,7 +182,8 @@ public class Radiation {
                         this.level.ordinal() + 1,
                         EnumLevelRadiation.values().length - 1
                 )];
-                this.coef = EnumCoefficient.values()[Math.min(this.coef.ordinal() + 1, EnumCoefficient.values().length - 1)];
+                this.coef = EnumCoefficient.values()[Math.min(this.coef.ordinal() + 1, EnumCoefficient.values().length
+                        - 1)];
             } else if (this.radiation + radiation > 1000) {
                 this.radiation = 0;
                 radiation -= (1000 - this.radiation);
@@ -194,7 +191,8 @@ public class Radiation {
                         this.level.ordinal() + 1,
                         EnumLevelRadiation.values().length - 1
                 )];
-                this.coef = EnumCoefficient.values()[Math.min(this.coef.ordinal() + 1, EnumCoefficient.values().length - 1)];
+                this.coef = EnumCoefficient.values()[Math.min(this.coef.ordinal() + 1, EnumCoefficient.values().length
+                        - 1)];
             } else {
                 this.radiation += radiation;
                 radiation = 0;
@@ -205,7 +203,6 @@ public class Radiation {
     public void process(Player player) {
         if (!ModConfig.COMMON.radiationAccumulationEnabled.get()) {
             return;
-
         }
         boolean need = HazmatLike.hasCompleteHazmat(player, this.level);
         final CompoundTag nbt = player.getPersistentData();
@@ -215,11 +212,10 @@ public class Radiation {
             switch (this.level) {
                 case MEDIUM:
                     int num = rand.nextInt(4);
-                    nbt.putDouble("radiation", radiation + 0.02f);
-                    new PacketRadiationUpdateValue(player, radiation + 0.02);
+                    nbt.putDouble("radiation", radiation + 0.002);
+                    new PacketRadiationUpdateValue(player, radiation + 0.002);
                     if (!ModConfig.COMMON.radiationDamageEnabled.get()) {
                         return;
-
                     }
                     switch (num) {
                         case 0:
@@ -238,11 +234,10 @@ public class Radiation {
                     break;
                 case HIGH:
                     num = rand.nextInt(4);
-                    nbt.putDouble("radiation", radiation + 0.02f);
-                    new PacketRadiationUpdateValue(player, radiation + 0.2);
+                    nbt.putDouble("radiation", radiation + 0.004);
+                    new PacketRadiationUpdateValue(player, radiation + 0.004);
                     if (!ModConfig.COMMON.radiationDamageEnabled.get()) {
                         return;
-
                     }
                     switch (num) {
                         case 0:
@@ -262,11 +257,10 @@ public class Radiation {
                     break;
                 case VERY_HIGH:
                     num = rand.nextInt(4);
-                    nbt.putDouble("radiation", radiation + 0.02f);
-                    new PacketRadiationUpdateValue(player, radiation + 2);
+                    nbt.putDouble("radiation", radiation + 0.008);
+                    new PacketRadiationUpdateValue(player, radiation + 0.008);
                     if (!ModConfig.COMMON.radiationDamageEnabled.get()) {
                         return;
-
                     }
                     switch (num) {
                         case 0:
@@ -294,11 +288,10 @@ public class Radiation {
     public CompoundTag writeCompound() {
         CompoundTag tag = new CompoundTag();
         tag.putDouble("radiation", this.radiation);
-        tag.putByte("level", (byte) this.level.ordinal());
-        tag.putByte("coef", (byte) this.coef.ordinal());
+        tag.putByte("level",(byte) this.level.ordinal());
+        tag.putByte("coef",(byte) this.coef.ordinal());
         tag.putInt("x", this.pos.x);
         tag.putInt("z", this.pos.z);
         return tag;
     }
-
 }

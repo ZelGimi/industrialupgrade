@@ -39,7 +39,6 @@ import java.util.Collections;
 import java.util.List;
 
 public class GearingCategory extends ScreenMain implements IRecipeCategory<GearingHandler> {
-
     private final IDrawableStatic bg;
     private final ContainerMenuMultiMachine container1;
     private final ScreenWidget progress_bar;
@@ -55,7 +54,8 @@ public class GearingCategory extends ScreenMain implements IRecipeCategory<Geari
         ));
         this.jeiInform = jeiInform;
         this.title = net.minecraft.network.chat.Component.literal(getTitles());
-        bg = guiHelper.createDrawable(ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guimachine" +
+        bg = guiHelper.createDrawable(ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guimachine"
+                +
                         ".png"), 3, 3, 140,
                 80
         );
@@ -78,19 +78,16 @@ public class GearingCategory extends ScreenMain implements IRecipeCategory<Geari
                     this.progress_bar.setX(xX);
                     this.progress_bar.setY(yY + 19);
                 }
-
             }
         }
         this.componentList.add(progress_bar);
     }
-
 
     @Nonnull
     @Override
     public String getTitles() {
         return Localization.translate(ItemStackHelper.fromData(IUItem.machines_base3, 1, 16).getDescriptionId());
     }
-
 
     @Nonnull
     @Override
@@ -104,7 +101,8 @@ public class GearingCategory extends ScreenMain implements IRecipeCategory<Geari
     }
 
     @Override
-    public void draw(GearingHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX, double mouseY) {
+    public void draw(GearingHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX,
+            double mouseY) {
         progress++;
         if (this.energy < 100) {
             energy++;
@@ -119,16 +117,14 @@ public class GearingCategory extends ScreenMain implements IRecipeCategory<Geari
         progress_bar.renderBar(stack, 0, 0, xScale);
     }
 
-
     @Override
     public void setRecipe(IRecipeLayoutBuilder layout, GearingHandler recipe, IFocusGroup focuses) {
         final List<SlotInvSlot> slots1 = container1.findClassSlots(InventoryMultiRecipes.class);
         final List<ItemStack> inputs = Collections.singletonList(recipe.getInput());
         int i = 0;
         for (; i < inputs.size(); i++) {
-            JeiIngredientHelper.addInputSlot(layout, RecipeIngredientRole.INPUT, slots1.get(i).getJeiX(), slots1.get(i).getJeiY(), recipe, i, inputs.get(i));
-
-
+            JeiIngredientHelper.addInputSlot(layout, RecipeIngredientRole.INPUT, slots1.get(i).getJeiX(), slots1.get(i)
+                    .getJeiY(), recipe, i, inputs.get(i));
         }
         final SlotInvSlot outputSlot = container1.findClassSlot(InventoryOutput.class);
 
@@ -138,6 +134,4 @@ public class GearingCategory extends ScreenMain implements IRecipeCategory<Geari
     protected ResourceLocation getTexture() {
         return ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guimachine.png");
     }
-
-
 }

@@ -28,9 +28,7 @@ import java.lang.reflect.InvocationTargetException;
 import java.util.*;
 
 public class NetworkManager {
-
-
-    public static Map<Byte, IPacket> packetMap = new HashMap<>();
+    public static final Map<Byte, IPacket> packetMap = new HashMap<>();
     public static final StreamCodec<RegistryFriendlyByteBuf, IPacket> STREAM_CODEC = new StreamCodec<>() {
         @Override
         public IPacket decode(RegistryFriendlyByteBuf buf) {
@@ -45,7 +43,7 @@ public class NetworkManager {
             try {
                 packet = template.getClass().getDeclaredConstructor().newInstance();
             } catch (InstantiationException | IllegalAccessException |
-                     NoSuchMethodException | InvocationTargetException e) {
+                    NoSuchMethodException | InvocationTargetException e) {
                 throw new RuntimeException("Failed to instantiate packet for id " + packetId, e);
             }
 
@@ -69,19 +67,19 @@ public class NetworkManager {
             buf.writeBytes(src, readerIndex, readableBytes);
         }
     };
-    public static Map<Byte, CustomPacketPayload.Type<IPacket>> packetTypeMap = new HashMap<>();
+    public static final Map<Byte, CustomPacketPayload.Type<IPacket>> packetTypeMap = new HashMap<>();
     public static boolean reg = false;
 
     public NetworkManager() {
         IUCore.context.addListener(this::register);
-
     }
 
-    public static <T extends Collection<ServerPlayer>> T getPlayersInRange(Level world, BlockPos pos, T result) {
+    public static<T extends Collection<ServerPlayer>> T getPlayersInRange(Level world, BlockPos pos, T result) {
         if (!(world instanceof ServerLevel)) {
             return result;
         } else {
-            List<ServerPlayer> list = ((ServerLevel) world).getChunkSource().chunkMap.getPlayers(new ChunkPos(pos), false);
+            List<ServerPlayer> list = ((ServerLevel) world).getChunkSource().chunkMap.getPlayers(new ChunkPos(pos),
+                    false);
             result.addAll(list);
             return result;
         }
@@ -89,7 +87,6 @@ public class NetworkManager {
 
     @SubscribeEvent
     public void register(final RegisterPayloadHandlersEvent event) {
-
         PayloadRegistrar handler = event.registrar("industrialupgrade");
         this.registerPacket(new PacketKeys());
         this.registerPacket(new PacketAbstractComponent());
@@ -136,14 +133,14 @@ public class NetworkManager {
         this.registerPacket(new PacketUpdateSkipQuest());
         this.registerPacket(new PacketUpdateBookMarks());
         this.registerPacket(new PacketUpdateVeinData());
-        this.registerPacket(new PacketUpdateRecipe());
-        this.registerPacket(new PacketFixerRecipe());
+        this.registerPacket(new PacketUpdateSpeciesData());
 
         this.registerPacket(new PacketUpdatePollution());
         this.registerPacket(new PacketPollution());
         this.registerPacket(new PacketPollutionAnalyzerRequest());
         this.registerPacket(new PacketPollutionAnalyzerSnapshot());
-
+        this.registerPacket(new com.denfop.network.packet.PacketMachineHudRequest());
+        this.registerPacket(new com.denfop.network.packet.PacketMachineHudSnapshot());
 
         this.registerPacket(new PacketGasSensorScanRequest());
         this.registerPacket(new PacketGasSensorScanProgress());
@@ -167,7 +164,6 @@ public class NetworkManager {
         this.registerPacket(new PacketUpdatePreCraft());
         this.registerPacket(new PacketUpdateNetworkSystem());
 
-
         this.registerPacket(new PacketActivateAbility());
         this.registerPacket(new PacketSyncAbilityCooldowns());
 
@@ -176,55 +172,71 @@ public class NetworkManager {
         this.registerPacket(new PacketPlanetaryReturnRequest());
         this.registerPacket(new PacketSpaceTeleportStateSync());
         this.registerPacket(new PacketSpaceTeleportFx());
+        this.registerPacket(new PacketClientUpdateNetworkSystem());
+        this.registerPacket(new PacketClearUpdatePatternMonitor());
+        this.registerPacket(new PacketUpdatePatternMonitor());
 
+        this.registerPacket(new PacketVeinSurveyRequest());
+        this.registerPacket(new PacketVeinSurveySync());
         if (!reg) {
             reg = true;
             for (IPacket packet : packetMap.values()) {
-
-
                 if (packet.getPacketType() == EnumTypePacket.CLIENT) {
-                    CustomPacketPayload.Type<IPacket> TYPE = new CustomPacketPayload.Type(ResourceLocation.fromNamespaceAndPath(IUCore.MODID, "packet_" + packet.getId()));
+                    CustomPacketPayload.Type<IPacket> TYPE = new CustomPacketPayload.Type(ResourceLocation.fromNamespaceAndPath(IUCore
+                            .MODID, "packet_" + packet.getId()));
                     packetTypeMap.put(packet.getId(), TYPE);
-                    handler.playToServer(TYPE, STREAM_CODEC, (payload, context) -> {
+                    handler.playToServer(TYPE, STREAM_CODEC,(payload, context) -> {
                         IUCore.network.getServer().onPacketData(payload.getPacketBuffer(), context);
                     });
-
                 } else {
-                    CustomPacketPayload.Type<IPacket> TYPE = new CustomPacketPayload.Type(ResourceLocation.fromNamespaceAndPath(IUCore.MODID, "packet_" + packet.getId()));
+                    CustomPacketPayload.Type<IPacket> TYPE = new CustomPacketPayload.Type(ResourceLocation.fromNamespaceAndPath(IUCore
+                            .MODID, "packet_" + packet.getId()));
                     packetTypeMap.put(packet.getId(), TYPE);
-                    handler.playToClient(TYPE, STREAM_CODEC, (payload, context) -> {
+                    handler.playToClient(TYPE, STREAM_CODEC,(payload, context) -> {
                         IUCore.network.getServer().onPacketData(payload.getPacketBuffer(), context);
                     });
                 }
-
             }
         }
     }
 
     public IPacket makePacket(IPacket packet, CustomPacketBuffer buffer) {
-        CustomPacketBuffer buf = new CustomPacketBuffer(Unpooled.buffer(), packet.getPacketBuffer().registryAccess());
+        CustomPacketBuffer buf =
+                new CustomPacketBuffer(Unpooled.buffer(), buffer.registryAccess());
+
         buf.writeByte(packet.getId());
-        buf.writeBoolean(this.isClient());
-        buf.writeBytes(buffer);
+        buf.writeBoolean(isClient());
+
+        buf.writeBytes(
+                buffer,
+                buffer.readerIndex(),
+                buffer.readableBytes()
+        );
+
         try {
-            packet = packet.getClass().getDeclaredConstructor().newInstance();
-        } catch (InstantiationException | NoSuchMethodException | InvocationTargetException |
-                 IllegalAccessException e) {
+            IPacket copy = packet.getClass().getDeclaredConstructor().newInstance();
+            copy.setPacketBuffer(buf);
+            return copy;
+        } catch (Exception e) {
             throw new RuntimeException(e);
         }
-        packet.setPacketBuffer(buf);
-        return packet;
     }
 
     public IPacket makePacket(IPacket packet) {
         CustomPacketBuffer buf = new CustomPacketBuffer(Unpooled.buffer(), packet.getPacketBuffer().registryAccess());
         buf.writeByte(packet.getId());
         buf.writeBoolean(this.isClient());
-        buf.writeBytes(packet.getPacketBuffer());
+        CustomPacketBuffer src = packet.getPacketBuffer();
+
+        buf.writeBytes(
+                src,
+                src.readerIndex(),
+                src.readableBytes()
+        );
         try {
             packet = packet.getClass().getDeclaredConstructor().newInstance();
         } catch (InstantiationException | IllegalAccessException | InvocationTargetException |
-                 NoSuchMethodException e) {
+                NoSuchMethodException e) {
             throw new RuntimeException(e);
         }
         packet.setPacketBuffer(buf);
@@ -245,17 +257,13 @@ public class NetworkManager {
         } else {
             IUCore.network.getClient().sendPacket(packet, player, buffer);
         }
-
     }
 
     public void registerPacket(IPacket packet) {
-
         if (!packetMap.containsKey(packet.getId())) {
             packetMap.put(packet.getId(), packet);
         }
-
     }
-
 
     protected boolean isClient() {
         return false;
@@ -272,7 +280,6 @@ public class NetworkManager {
                     if (is1.writerIndex() > is1.readerIndex()) {
                         byte type = is1.readByte();
                         IUCore.network.getClient().onPacketData(is1, type);
-
                     }
                 });
             } else {
@@ -288,14 +295,12 @@ public class NetworkManager {
                                 packet.readPacket(is1, ctx.player());
                             }
                         } catch (Exception e) {
-
                             e.printStackTrace();
                         }
                     }
                 });
             }
         } catch (Exception e) {
-
             e.printStackTrace();
         }
     }
@@ -326,7 +331,6 @@ public class NetworkManager {
         } else {
             IUCore.network.getClient().sendPacket(buffer);
         }
-
     }
 
     public void onTickEnd(WorldData worldData) {
@@ -338,7 +342,8 @@ public class NetworkManager {
     }
 
     private boolean canQueueTile(BlockEntityBase te) {
-        return te != null && !te.isRemoved() && te.hasLevel() && te.getLevel() != null && !WorldData.isStoppingOrUnloading(te.getLevel());
+        return te != null && !te.isRemoved() && te.hasLevel() && te.getLevel() != null && !WorldData.isStoppingOrUnloading(te
+                .getLevel());
     }
 
     private WorldData getTileWorldData(BlockEntityBase te, boolean load) {
@@ -395,6 +400,4 @@ public class NetworkManager {
             worldData.mapUpdateField.put(te, new LinkedList<>(Collections.singletonList(packet)));
         }
     }
-
-
 }

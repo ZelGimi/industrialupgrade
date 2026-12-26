@@ -6,7 +6,6 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.neoforged.neoforge.event.level.LevelEvent;
 
 public class EnergyTileLoadEvent extends LevelEvent {
-
     public final EnergyTile tile;
     public final BlockEntity tileentity;
 
@@ -21,5 +20,4 @@ public class EnergyTileLoadEvent extends LevelEvent {
         this.tile = energyTile1;
         this.tileentity = world.getBlockEntity(energyTile1.getPos());
     }
-
 }

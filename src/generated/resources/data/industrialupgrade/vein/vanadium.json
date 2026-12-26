@@ -1,0 +1,19 @@
+{
+  "type": "small",
+  "colors": [],
+  "deposit_meta": 18,
+  "enabled": true,
+  "inputs": [
+    {
+      "chance": 50,
+      "id": "industrialupgrade:baseore/vanadium",
+      "meta": 2
+    },
+    {
+      "chance": 50,
+      "id": "industrialupgrade:baseore/chromium",
+      "meta": 9
+    }
+  ],
+  "meta": 18
+}

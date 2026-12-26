@@ -4,10 +4,8 @@ import com.denfop.blockentity.bee.BlockEntityApiary;
 import net.minecraft.world.entity.player.Player;
 
 public class ContainerMenuApiary extends ContainerMenuFullInv<BlockEntityApiary> {
-
     public ContainerMenuApiary(Player entityPlayer, BlockEntityApiary tileEntity1) {
         super(entityPlayer, tileEntity1, 207);
-
 
         for (int i = 0; i < 4; i++) {
             addSlotToContainer(
@@ -37,7 +35,4 @@ public class ContainerMenuApiary extends ContainerMenuFullInv<BlockEntityApiary>
         addSlotToContainer(
                 new SlotInvSlot(tileEntity1.invSlotFood, 0, 8, 99));
     }
-
-
 }
-

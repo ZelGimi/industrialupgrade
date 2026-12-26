@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.Recipes;
@@ -38,9 +37,9 @@ import net.neoforged.api.distmarker.OnlyIn;
 import java.util.EnumSet;
 import java.util.Set;
 
-public class BlockEntityInoculator extends BlockEntityElectricMachine implements IHasRecipe, AudioFixer, IUpgradableBlock, IUpdateTick,
+public class BlockEntityInoculator extends BlockEntityElectricMachine implements IHasRecipe, AudioFixer, IUpgradableBlock,
+        IUpdateTick,
         IUpdatableTileEvent {
-
     public final InventoryRecipes inputSlotA;
     public final InventoryUpgrade upgradeSlot;
     public ComponentUpgradeSlots componentUpgrade;
@@ -49,12 +48,14 @@ public class BlockEntityInoculator extends BlockEntityElectricMachine implements
     public MachineRecipe output;
 
     public BlockEntityInoculator(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismDouble("inoculator_energy_storage", 300.0D), 1, 1, BlockBaseMachine3Entity.inoculator, pos, state);
+        super(ModConfig.mechanismDouble("inoculator_energy_storage", 300.0D), 1, 1, BlockBaseMachine3Entity.inoculator,
+                pos, state);
         Recipes.recipes.addInitRecipes(this);
         this.inputSlotA = new InventoryRecipes(this, "inoculator", this) {
             @Override
             public boolean canPlaceItem(final int index, final ItemStack itemStack) {
-                return itemStack.getItem() instanceof ICropItem || itemStack.getItem() instanceof GenomeItem || itemStack.getItem() instanceof IGenomeItem || itemStack.getItem() == IUItem.jarBees.getStack(0);
+                return itemStack.getItem() instanceof ICropItem || itemStack.getItem() instanceof GenomeItem
+                        || itemStack.getItem() instanceof IGenomeItem || itemStack.getItem() == IUItem.jarBees.getStack(0);
             }
         };
         inputSlotA.setStackSizeLimit(1);
@@ -68,13 +69,14 @@ public class BlockEntityInoculator extends BlockEntityElectricMachine implements
             }
         });
 
-        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("inoculator_soil_pollution_amount", 0.1D)));
-        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("inoculator_air_pollution_amount", 0.25D)));
+        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("inoculator_soil_pollution_amount",
+                0.1D)));
+        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("inoculator_air_pollution_amount",
+                0.25D)));
         this.componentProgress = this.addComponent(new ComponentProgress(this, 1,
                 (short) 300
         ));
         this.componentProcess = this.addComponent(new ComponentProcess(this, 300, 1) {
-
             @Override
             public void operateWithMax(final MachineRecipe output, final int size) {
                 this.operateWithMax(output);
@@ -116,7 +118,6 @@ public class BlockEntityInoculator extends BlockEntityElectricMachine implements
 
             @Override
             public void operateWithMax(final MachineRecipe output) {
-
                 ItemStack stack1 = (isCrop(this.invSlotRecipes.get(0)) || isBee(this.invSlotRecipes.get(0)))
                         ? this.invSlotRecipes.get(0)
                         : this.invSlotRecipes.get(1);
@@ -141,13 +142,8 @@ public class BlockEntityInoculator extends BlockEntityElectricMachine implements
                     ItemStack outputStack = genome1.getStack().copy();
                     this.invSlotRecipes.consume();
                     this.outputSlot.add(outputStack);
-
                 }
-
-
             }
-
-
         });
         this.componentProcess.setHasAudio(true);
         this.componentProcess.setSlotOutput(outputSlot);
@@ -194,11 +190,10 @@ public class BlockEntityInoculator extends BlockEntityElectricMachine implements
         return IUItem.basemachine2.getBlock(getTeBlock());
     }
 
-
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
-
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenInoculator((ContainerMenuInoculator) menu);
     }
 
@@ -219,7 +214,6 @@ public class BlockEntityInoculator extends BlockEntityElectricMachine implements
 
     @Override
     public void onUpdate() {
-
     }
 
     @Override
@@ -231,5 +225,4 @@ public class BlockEntityInoculator extends BlockEntityElectricMachine implements
     public void setRecipeOutput(final MachineRecipe output) {
         this.output = output;
     }
-
 }

@@ -32,5 +32,4 @@ public class DataEntities {
         EntityType<?> entityType = mapList.get(entityId);
         return entityType == null ? null : entityType.create(world);
     }
-
 }

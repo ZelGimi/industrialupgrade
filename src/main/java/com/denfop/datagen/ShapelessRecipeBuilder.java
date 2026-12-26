@@ -106,10 +106,12 @@ public class ShapelessRecipeBuilder implements RecipeBuilder {
 
     public void save(RecipeOutput p_301215_, ResourceLocation p_126206_) {
         this.ensureValid(p_126206_);
-        Advancement.Builder advancement$builder = p_301215_.advancement().addCriterion("has_the_recipe", RecipeUnlockedTrigger.unlocked(p_126206_)).rewards(Builder.recipe(p_126206_)).requirements(Strategy.OR);
+        Advancement.Builder advancement$builder = p_301215_.advancement().addCriterion("has_the_recipe", RecipeUnlockedTrigger
+                .unlocked(p_126206_)).rewards(Builder.recipe(p_126206_)).requirements(Strategy.OR);
         Objects.requireNonNull(advancement$builder);
         this.criteria.forEach(advancement$builder::addCriterion);
-        p_301215_.accept(p_126206_, baseRecipe, advancement$builder.build(p_126206_.withPrefix("recipes/" + this.category.getFolderName() + "/")));
+        p_301215_.accept(p_126206_, baseRecipe, advancement$builder.build(p_126206_.withPrefix("recipes/" + this.category
+                .getFolderName() + "/")));
     }
 
     private void ensureValid(ResourceLocation p_126208_) {

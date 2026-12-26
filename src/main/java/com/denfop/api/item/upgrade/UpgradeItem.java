@@ -5,6 +5,5 @@ import com.denfop.items.EnumInfoUpgradeModules;
 import java.util.List;
 
 public interface UpgradeItem {
-
     List<EnumInfoUpgradeModules> getUpgradeModules();
 }

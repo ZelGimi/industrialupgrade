@@ -49,7 +49,6 @@ public class ItemSunnariumPanel<T extends Enum<T> & ISubEnum> extends ItemMain<T
             return this.name;
         }
 
-
         @Override
         public String getMainPath() {
             return "itemsunnariumpanel";

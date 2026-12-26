@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism.multimechanism.quad;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.blockentity.MultiBlockEntity;
@@ -15,19 +14,20 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityQuadExtruding extends BlockEntityMultiMachine {
-
     private final SoilPollutionComponent pollutionSoil;
     private final AirPollutionComponent pollutionAir;
 
     public BlockEntityQuadExtruding(BlockPos pos, BlockState state) {
         super(
                 EnumMultiMachine.QUAD_Extruding.usagePerTick,
-                EnumMultiMachine.QUAD_Extruding.lenghtOperation, BlockMoreMachine2Entity.quad_extruder, pos, state
+                EnumMultiMachine.QUAD_Extruding.lenghtOperation, BlockMoreMachine2Entity.quad_extruder, pos,
+                state
         );
-        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("quad_extruding_soil_pollution_amount", 0.025D)));
-        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("quad_extruding_air_pollution_amount", 0.05D)));
+        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("quad_extruding_soil_pollution_amount",
+                0.025D)));
+        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("quad_extruding_air_pollution_amount",
+                0.05D)));
     }
-
 
     public MultiBlockEntity getTeBlock() {
         return BlockMoreMachine2Entity.quad_extruder;
@@ -52,6 +52,4 @@ public class BlockEntityQuadExtruding extends BlockEntityMultiMachine {
     public String getInterruptSoundFile() {
         return "Machines/InterruptOne.ogg";
     }
-
-
 }

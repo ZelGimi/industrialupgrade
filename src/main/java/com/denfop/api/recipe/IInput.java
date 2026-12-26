@@ -9,7 +9,6 @@ import net.neoforged.neoforge.fluids.FluidStack;
 import java.util.List;
 
 public interface IInput {
-
     List<IInputItemStack> getInputs();
 
     boolean hasFluids();

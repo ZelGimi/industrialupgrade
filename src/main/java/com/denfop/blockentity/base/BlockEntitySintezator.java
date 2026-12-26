@@ -42,7 +42,6 @@ import java.util.*;
 
 public class BlockEntitySintezator extends BlockEntityInventory implements EnergySource,
         IUpdatableTileEvent {
-
     public final InventorySintezator inputslot;
     public final InventorySintezator inputslotA;
     public final WirelessComponent wirelessComponent;
@@ -164,7 +163,6 @@ public class BlockEntitySintezator extends BlockEntityInventory implements Energ
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     @Override
@@ -205,12 +203,9 @@ public class BlockEntitySintezator extends BlockEntityInventory implements Energ
         return 1;
     }
 
-
     public void intialize() {
         this.noSunWorld = this.getWorld().dimensionType().hasSkyLight();
         this.updateVisibility();
-
-
     }
 
     public void updateVisibility() {
@@ -226,7 +221,6 @@ public class BlockEntitySintezator extends BlockEntityInventory implements Energ
             } else {
                 this.generationState = BlockEntitySolarPanel.GenerationState.RAINDAY;
             }
-
         }
         if (!this.sunIsUp) {
             if (!(rain)) {
@@ -241,7 +235,6 @@ public class BlockEntitySintezator extends BlockEntityInventory implements Energ
         if (this.level.dimension() == Level.NETHER) {
             this.generationState = BlockEntitySolarPanel.GenerationState.NETHER;
         }
-
     }
 
     public void readFromNBT(final CompoundTag nbttagcompound) {
@@ -259,7 +252,6 @@ public class BlockEntitySintezator extends BlockEntityInventory implements Energ
             this.genNight = nbttagcompound.getDouble("genNight");
             this.maxStorage = nbttagcompound.getDouble("maxStorage");
             this.production = nbttagcompound.getDouble("production");
-
         }
     }
 
@@ -279,13 +271,10 @@ public class BlockEntitySintezator extends BlockEntityInventory implements Energ
             nbttagcompound.putDouble("maxStorage", this.maxStorage);
         }
         return nbttagcompound;
-
     }
 
     public double gaugeEnergyScaled(final float i) {
-
         return progress * i;
-
     }
 
     public List<InfoTile<EnergyTile>> getValidReceivers() {
@@ -300,13 +289,11 @@ public class BlockEntitySintezator extends BlockEntityInventory implements Energ
             NeoForge.EVENT_BUS.post(new EnergyTileLoadEvent(this.getWorld(), this));
             this.addedToEnergyNet = true;
             new PacketUpdateFieldTile(this, "slot", this.inputslot);
-
         }
         this.updateVisibility();
         intialize();
         this.inputslot.update();
         this.inputslotA.update();
-
     }
 
     public void onUnloaded() {
@@ -344,7 +331,6 @@ public class BlockEntitySintezator extends BlockEntityInventory implements Energ
     }
 
     public double canExtractEnergy() {
-
         return Math.min(this.storage, this.production);
     }
 
@@ -356,16 +342,13 @@ public class BlockEntitySintezator extends BlockEntityInventory implements Energ
         return this.machineTire;
     }
 
-
     public void updateTileEntityField() {
         if (this.level != null) {
             new PacketUpdateFieldTile(this, "type", this.type);
         }
-
     }
 
     public void updateField(String name, CustomPacketBuffer is) {
-
         if (name.equals("type")) {
             try {
                 this.type = EnumType.values()[(int) DecoderHandler.decode(is)];
@@ -386,18 +369,14 @@ public class BlockEntitySintezator extends BlockEntityInventory implements Energ
         super.updateField(name, is);
     }
 
-
     public ContainerMenuSinSolarPanel getGuiContainer(Player entityPlayer) {
         return new ContainerMenuSinSolarPanel(entityPlayer, this);
     }
 
     public void updateEntityServer() {
-
         super.updateEntityServer();
 
-
         this.gainFuel();
-
 
         if (this.generating > 0D) {
             if (((this.storage + this.generating)) <= (this.maxStorage)) {
@@ -444,9 +423,7 @@ public class BlockEntitySintezator extends BlockEntityInventory implements Energ
             } else {
                 this.setActive(EnumType.getFromID(this.solartype).getNameType());
             }
-
         }
-
 
         switch (this.generationState) {
             case DAY:
@@ -470,11 +447,8 @@ public class BlockEntitySintezator extends BlockEntityInventory implements Energ
             case NONE:
                 this.generating = 0;
                 break;
-
         }
-
     }
-
 
     public CustomPacketBuffer writePacket() {
         final CustomPacketBuffer packet = super.writePacket();
@@ -497,11 +471,10 @@ public class BlockEntitySintezator extends BlockEntityInventory implements Energ
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenSintezator((ContainerMenuSinSolarPanel) menu);
-
     }
-
 
     public void setType(EnumType type) {
         this.type = type;
@@ -549,7 +522,6 @@ public class BlockEntitySintezator extends BlockEntityInventory implements Energ
                     return 7;
                 }
                 break;
-
         }
         setType(EnumType.DEFAULT);
         return 0;
@@ -560,9 +532,7 @@ public class BlockEntitySintezator extends BlockEntityInventory implements Energ
         return true;
     }
 
-
     @Override
     public void updateTileServer(Player var1, double var2) {
-
     }
 }

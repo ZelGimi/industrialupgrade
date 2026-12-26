@@ -35,7 +35,6 @@ import javax.annotation.Nonnull;
 import java.util.List;
 
 public class PerAlloySmelterCategory extends ScreenMain implements IRecipeCategory<PerAlloySmelterHandler> {
-
     private final IDrawableStatic bg;
     private final ContainerMenuPerAlloySmelter container1;
     private final ScreenWidget progress_bar;
@@ -47,10 +46,12 @@ public class PerAlloySmelterCategory extends ScreenMain implements IRecipeCatego
     public PerAlloySmelterCategory(
             IGuiHelper guiHelper, JeiInform jeiInform
     ) {
-        super(((BlockEntityPerAlloySmelter) BlockBaseMachine3Entity.per_alloy_smelter.getDummyTe()).getGuiContainer(Minecraft.getInstance().player));
+        super(((BlockEntityPerAlloySmelter) BlockBaseMachine3Entity.per_alloy_smelter.getDummyTe()).getGuiContainer(Minecraft
+                .getInstance().player));
         this.jeiInform = jeiInform;
         this.title = net.minecraft.network.chat.Component.literal(getTitles());
-        bg = guiHelper.createDrawable(ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guimachine" +
+        bg = guiHelper.createDrawable(ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guimachine"
+                +
                         ".png"), 3, 3, 140,
                 77
         );
@@ -67,16 +68,13 @@ public class PerAlloySmelterCategory extends ScreenMain implements IRecipeCatego
                 new WidgetDefault<>(this.container1.base.componentProgress)
         );
         this.componentList.add(progress_bar);
-
     }
-
 
     @Nonnull
     @Override
     public String getTitles() {
         return Localization.translate(JEICompat.getBlockStack(BlockBaseMachine3Entity.per_alloy_smelter).getDescriptionId());
     }
-
 
     @Nonnull
     @Override
@@ -85,7 +83,8 @@ public class PerAlloySmelterCategory extends ScreenMain implements IRecipeCatego
     }
 
     @Override
-    public void draw(PerAlloySmelterHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX, double mouseY) {
+    public void draw(PerAlloySmelterHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX,
+            double mouseY) {
         progress++;
         if (this.energy < 100) {
             energy++;
@@ -101,7 +100,6 @@ public class PerAlloySmelterCategory extends ScreenMain implements IRecipeCatego
         int temp = recipe.temperature;
 
         drawString(stack, "" + temp + "°C", 82, 55, 4210752);
-
     }
 
     @Override
@@ -110,13 +108,13 @@ public class PerAlloySmelterCategory extends ScreenMain implements IRecipeCatego
         final List<ItemStack> inputs = recipe.getInputs();
         int i = 0;
         for (; i < inputs.size(); i++) {
-            JeiIngredientHelper.addInputSlot(builder, RecipeIngredientRole.INPUT, slots1.get(i).getJeiX(), slots1.get(i).getJeiY(), recipe, i, inputs.get(i));
-
-
+            JeiIngredientHelper.addInputSlot(builder, RecipeIngredientRole.INPUT, slots1.get(i).getJeiX(),
+                    slots1.get(i).getJeiY(), recipe, i, inputs.get(i));
         }
         final SlotInvSlot outputSlot = container1.findClassSlot(InventoryOutput.class);
 
-        builder.addSlot(RecipeIngredientRole.OUTPUT, outputSlot.getJeiX() - 5, outputSlot.getJeiY()).addItemStack(recipe.getOutput());
+        builder.addSlot(RecipeIngredientRole.OUTPUT, outputSlot.getJeiX() - 5, outputSlot.getJeiY()).addItemStack(recipe
+                .getOutput());
     }
 
     @Override
@@ -127,6 +125,4 @@ public class PerAlloySmelterCategory extends ScreenMain implements IRecipeCatego
     protected ResourceLocation getTexture() {
         return ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guimachine.png");
     }
-
-
 }

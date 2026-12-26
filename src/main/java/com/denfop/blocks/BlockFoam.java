@@ -22,12 +22,9 @@ import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.phys.BlockHitResult;
 
 public class BlockFoam<T extends Enum<T> & ISubEnum> extends BlockCore<T> {
-
-
     public BlockFoam(T[] elements, T element, DataBlock<T, ? extends BlockCore<T>, ? extends ItemBlockCore<T>> dataBlock) {
-        super(Properties.of().mapColor(MapColor.WOOL).destroyTime(0.01f).noOcclusion().noCollission().explosionResistance(10F).sound(SoundType.WOOL).randomTicks(), elements, element, dataBlock);
-
-
+        super(Properties.of().mapColor(MapColor.WOOL).destroyTime(0.01f).noOcclusion().noCollission().explosionResistance(10F)
+                .sound(SoundType.WOOL).randomTicks(), elements, element, dataBlock);
     }
 
     public static float getHardenChance(Level world, BlockPos pos, BlockState state, FoamType type) {
@@ -41,7 +38,7 @@ public class BlockFoam<T extends Enum<T> & ISubEnum> extends BlockCore<T> {
         }
 
         int avgTime = type.hardenTime * (16 - light);
-        return 1.0F / (float) (avgTime * 20);
+        return 1.0F / (float)(avgTime * 20);
     }
 
     @Override
@@ -55,12 +52,12 @@ public class BlockFoam<T extends Enum<T> & ISubEnum> extends BlockCore<T> {
             if (p_222957_.nextFloat() < chance) {
                 p_222955_.setBlock(p_222956_, FoamType.values()[getMetaFromState(p_222954_)].getResult(), 3);
             }
-
         }
     }
 
     @Override
-    protected ItemInteractionResult useItemOn(ItemStack p_316304_, BlockState p_316362_, Level p_316459_, BlockPos p_316366_, Player p_316132_, InteractionHand p_316595_, BlockHitResult p_316140_) {
+    protected ItemInteractionResult useItemOn(ItemStack p_316304_, BlockState p_316362_, Level p_316459_, BlockPos p_316366_,
+            Player p_316132_, InteractionHand p_316595_, BlockHitResult p_316140_) {
         final ItemStack handItem = p_316132_.getItemInHand(p_316595_);
         if (!handItem.isEmpty() && handItem.is(new ItemStack(Blocks.SAND).getItem())) {
             p_316459_.setBlock(p_316366_, FoamType.values()[getMetaFromState(p_316362_)].getResult(), 3);
@@ -71,17 +68,16 @@ public class BlockFoam<T extends Enum<T> & ISubEnum> extends BlockCore<T> {
         }
     }
 
-
     @Override
-    public <T extends Enum<T> & ISubEnum> BlockState getStateForPlacement(T element, BlockPlaceContext context) {
+    public<T extends Enum<T> & ISubEnum> BlockState getStateForPlacement(T element, BlockPlaceContext context) {
         return stateDefinition.any();
     }
 
     @Override
-    public <T extends Enum<T> & ISubEnum> void fillItemCategory(CreativeModeTab p40569, NonNullList<ItemStack> p40570, T element) {
+    public<T extends Enum<T> & ISubEnum> void fillItemCategory(CreativeModeTab p40569, NonNullList<ItemStack> p40570,
+            T element) {
         p40570.add(new ItemStack(this.stateDefinition.any().getBlock()));
     }
-
 
     public enum FoamType implements ISubEnum {
         reinforced(600);
@@ -109,7 +105,6 @@ public class BlockFoam<T extends Enum<T> & ISubEnum> extends BlockCore<T> {
         public int getId() {
             return this.ordinal();
         }
-
 
         public BlockState getResult() {
             return IUItem.blockResource.getBlock(7).defaultBlockState();

@@ -1,6 +1,5 @@
 package com.denfop.inventory;
 
-
 import com.denfop.IUItem;
 import com.denfop.api.item.energy.EnergyItem;
 import com.denfop.blockentity.panels.entity.BlockEntitySolarPanel;
@@ -14,7 +13,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.ItemStack;
 
 public class InventoryPanel extends Inventory {
-
     public final int tier;
 
     public InventoryPanel(final BlockEntitySolarPanel base, final int tier, final int slotNumbers, final TypeItemSlot typeItemSlot) {
@@ -22,7 +20,6 @@ public class InventoryPanel extends Inventory {
         this.tier = tier;
         this.setStackSizeLimit(1);
     }
-
 
     @Override
     public ItemStack set(final int index, final ItemStack content) {
@@ -41,7 +38,6 @@ public class InventoryPanel extends Inventory {
                 || stack.getItem() instanceof ItemModuleType
                 ;
     }
-
 
     public int solartype() {
         BlockEntitySolarPanel tile = (BlockEntitySolarPanel) base;
@@ -81,7 +77,6 @@ public class InventoryPanel extends Inventory {
                     tile.tier--;
                 } else if (kk == 3) {
                     tile.charge = true;
-
                 }
             }
         }
@@ -97,17 +92,15 @@ public class InventoryPanel extends Inventory {
                     temp_night += solar.gennight;
                     temp_storage += solar.maxstorage;
                     temp_producing += solar.producing;
-
                 }
-
             }
         }
-
 
         for (int i = 0; i < this.size(); i++) {
             if (!this.get(i).isEmpty() && this
                     .get(i)
-                    .getItem() instanceof ItemBaseModules && EnumModule.getFromID(IUItem.basemodules.getMeta((ItemBaseModules) this.get(i).getItem())) != null) {
+                    .getItem() instanceof ItemBaseModules && EnumModule.getFromID(IUItem.basemodules.getMeta((ItemBaseModules) this
+                    .get(i).getItem())) != null) {
                 EnumModule module = EnumModule.getFromID(IUItem.basemodules.getMeta((ItemBaseModules) this.get(i).getItem()));
                 EnumBaseType type = module.type;
                 double percent = module.percent;
@@ -137,35 +130,33 @@ public class InventoryPanel extends Inventory {
         this.wirelessmodule();
 
         for (int i = 0; i < this.size(); i++) {
-            if (!this.get(i).isEmpty() && this.get(i).getItem() instanceof ItemBaseModules && EnumModule.getFromID(IUItem.basemodules.getMeta((ItemBaseModules) this.get(i).getItem())) != null) {
+            if (!this.get(i).isEmpty() && this.get(i).getItem() instanceof ItemBaseModules && EnumModule.getFromID(IUItem
+                    .basemodules.getMeta((ItemBaseModules) this.get(i).getItem())) != null) {
                 EnumModule module = EnumModule.getFromID(IUItem.basemodules.getMeta((ItemBaseModules) this.get(i).getItem()));
                 EnumBaseType type = module.type;
                 if (type == EnumBaseType.PHASE) {
                     tile.coef = module.percent;
                     break;
                 }
-
             }
         }
         for (int i = 0; i < this.size(); i++) {
-            if (!this.get(i).isEmpty() && this.get(i).getItem() instanceof ItemBaseModules && EnumModule.getFromID(IUItem.basemodules.getMeta((ItemBaseModules) this.get(i).getItem())) != null) {
+            if (!this.get(i).isEmpty() && this.get(i).getItem() instanceof ItemBaseModules && EnumModule.getFromID(IUItem
+                    .basemodules.getMeta((ItemBaseModules) this.get(i).getItem())) != null) {
                 EnumModule module = EnumModule.getFromID(IUItem.basemodules.getMeta((ItemBaseModules) this.get(i).getItem()));
                 EnumBaseType type = module.type;
                 if (type == EnumBaseType.MOON_LINSE) {
                     tile.moonPhase = module.percent;
                     break;
                 }
-
             }
         }
-
     }
 
     public void charge() {
         double sentPacket;
         BlockEntitySolarPanel tile = (BlockEntitySolarPanel) base;
         for (int j = 0; j < this.size(); j++) {
-
             if (!this.get(j).isEmpty() && this.get(j).getItem() instanceof EnergyItem
                     && tile.storage > 0.0D) {
                 sentPacket = ElectricItem.manager.charge(this.get(j), tile.storage, 2147483647, true,
@@ -178,14 +169,15 @@ public class InventoryPanel extends Inventory {
         }
     }
 
-
     public void wirelessmodule() {
         BlockEntitySolarPanel tile = (BlockEntitySolarPanel) base;
         tile.wirelessComponent.setUpdate(false);
         tile.wirelessComponent.removeAll();
         for (int i = 0; i < this.size(); i++) {
-            if (!this.get(i).isEmpty() && this.get(i).getItem() instanceof ItemAdditionModule && IUItem.module7.getMeta((ItemAdditionModule) this.get(i).getItem()) == 10) {
-                WirelessConnection wirelessConnection = this.get(i).getOrDefault(DataComponentsInit.WIRELESS, WirelessConnection.EMPTY);
+            if (!this.get(i).isEmpty() && this.get(i).getItem() instanceof ItemAdditionModule && IUItem.module7.getMeta((ItemAdditionModule) this
+                    .get(i).getItem()) == 10) {
+                WirelessConnection wirelessConnection = this.get(i).getOrDefault(DataComponentsInit.WIRELESS,
+                        WirelessConnection.EMPTY);
                 if (wirelessConnection == WirelessConnection.EMPTY)
                     continue;
                 int x;
@@ -200,10 +192,6 @@ public class InventoryPanel extends Inventory {
                     tile.wirelessComponent.addConnect(pos);
                 }
             }
-
-
         }
-
     }
-
 }

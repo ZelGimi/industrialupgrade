@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.Recipes;
@@ -38,19 +37,21 @@ import java.util.EnumSet;
 import java.util.Set;
 
 public class BlockEntityPlasticCreator extends BlockEntityBasePlasticCreator implements IHasRecipe {
-
     public final Inventory input_slot;
     private final SoilPollutionComponent pollutionSoil;
     private final AirPollutionComponent pollutionAir;
 
     public BlockEntityPlasticCreator(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismInt("chemical_plant_energy_per_tick", 1), ModConfig.mechanismInt("chemical_plant_operation_length", 300), 1, BlockBaseMachine2Entity.plastic_creator, pos, state);
+        super(ModConfig.mechanismInt("chemical_plant_energy_per_tick", 1), ModConfig.mechanismInt("chemical_plant_operation_length",
+                300), 1, BlockBaseMachine2Entity.plastic_creator, pos, state);
         this.inputSlotA = new InventoryRecipes(this, "plastic", this, this.fluidTank);
         this.componentProcess.setInvSlotRecipes(inputSlotA);
         this.inputSlotA.setInvSlotConsumableLiquidByList(this.fluidSlot);
         fluidTank.setTypeItemSlot(Inventory.TypeItemSlot.INPUT);
-        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("chemical_plant_soil_pollution_amount", 0.1D)));
-        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("chemical_plant_air_pollution_amount", 0.25D)));
+        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("chemical_plant_soil_pollution_amount",
+                0.1D)));
+        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("chemical_plant_air_pollution_amount",
+                0.25D)));
         Recipes.recipes.addInitRecipes(this);
         this.input_slot = new Inventory(this, Inventory.TypeItemSlot.INPUT, 1) {
             @Override
@@ -88,7 +89,6 @@ public class BlockEntityPlasticCreator extends BlockEntityBasePlasticCreator imp
 
     public ContainerMenuPlasticCreator getGuiContainer(Player entityPlayer) {
         return new ContainerMenuPlasticCreator(entityPlayer, this);
-
     }
 
     @Override
@@ -129,7 +129,6 @@ public class BlockEntityPlasticCreator extends BlockEntityBasePlasticCreator imp
                 ),
                 new RecipeOutput(null, new ItemStack(IUItem.iudust.getStack(39), 1))
         ));
-
 
         Recipes.recipes.addRecipe("plastic", new BaseMachineRecipe(
                 new Input(
@@ -188,7 +187,7 @@ public class BlockEntityPlasticCreator extends BlockEntityBasePlasticCreator imp
         Recipes.recipes.addRecipe("plastic", new BaseMachineRecipe(
                 new Input(
                         new FluidStack(FluidName.fluidsulfuricacid.getInstance().get(), 100),
-                        input.getInput(new ItemStack(IUItem.classic_ore.getItem(3), 4)),
+                        input.getInput("c:ores/uranium", 4),
                         input.getInput(IUItem.stoneDust, 2)
                 ),
                 new RecipeOutput(null, new ItemStack(IUItem.nuclear_res.getStack(21), 1))
@@ -196,7 +195,7 @@ public class BlockEntityPlasticCreator extends BlockEntityBasePlasticCreator imp
         Recipes.recipes.addRecipe("plastic", new BaseMachineRecipe(
                 new Input(
                         new FluidStack(FluidName.fluidnitricacid.getInstance().get(), 100),
-                        input.getInput(new ItemStack(IUItem.toriyore.getItem(0))),
+                        input.getInput("c:ores/thorium"),
                         input.getInput(new ItemStack(IUItem.iudust.getStack(54), 2), 2)
                 ),
                 new RecipeOutput(null, new ItemStack(IUItem.nuclear_res.getStack(16), 9))
@@ -258,12 +257,10 @@ public class BlockEntityPlasticCreator extends BlockEntityBasePlasticCreator imp
                     }
                 }
             }
-
         }
     }
 
     public String getInventoryName() {
-
         return Localization.translate("iu.blockPlasticCreator.name");
     }
 
@@ -273,13 +270,11 @@ public class BlockEntityPlasticCreator extends BlockEntityBasePlasticCreator imp
                 : this.getFluidTank().getFluidAmount() * i / this.getFluidTank().getCapacity();
     }
 
-
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player entityPlayer, ContainerMenuBase<? extends CustomWorldContainer> isAdmin) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player entityPlayer,
+            ContainerMenuBase<? extends CustomWorldContainer> isAdmin) {
         return new ScreenPlasticCreator((ContainerMenuPlasticCreator) isAdmin);
-
     }
-
 
     public Set<UpgradableProperty> getUpgradableProperties() {
         return EnumSet.of(
@@ -291,5 +286,4 @@ public class BlockEntityPlasticCreator extends BlockEntityBasePlasticCreator imp
                 UpgradableProperty.FluidExtract
         );
     }
-
 }

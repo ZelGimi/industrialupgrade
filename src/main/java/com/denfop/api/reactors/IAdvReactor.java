@@ -5,8 +5,6 @@ import com.denfop.utils.Timer;
 import net.minecraft.world.item.ItemStack;
 
 public interface IAdvReactor {
-
-
     boolean isWork();
 
     void setWork(final boolean work);
@@ -92,5 +90,4 @@ public interface IAdvReactor {
     double getModuleCapacitor();
 
     double getModuleExchanger();
-
 }

@@ -40,7 +40,6 @@ import java.util.Collections;
 import java.util.List;
 
 public class OreWashingCategory extends ScreenMain implements IRecipeCategory<OreWashingHandler> {
-
     private final IDrawableStatic bg;
     private final ContainerMenuMultiMachine container1;
     private final ScreenWidget progress_bar;
@@ -56,7 +55,8 @@ public class OreWashingCategory extends ScreenMain implements IRecipeCategory<Or
         ));
         this.jeiInform = jeiInform;
         this.title = net.minecraft.network.chat.Component.literal(getTitles());
-        bg = guiHelper.createDrawable(ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guimachine" +
+        bg = guiHelper.createDrawable(ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guimachine"
+                +
                         ".png"), 3, 3, 140,
                 80
         );
@@ -79,19 +79,16 @@ public class OreWashingCategory extends ScreenMain implements IRecipeCategory<Or
                     this.progress_bar.setX(xX);
                     this.progress_bar.setY(yY + 19);
                 }
-
             }
         }
         this.componentList.add(progress_bar);
     }
-
 
     @Nonnull
     @Override
     public String getTitles() {
         return Localization.translate(ItemStackHelper.fromData(IUItem.machines_base3, 1, 8).getDescriptionId());
     }
-
 
     public String getModName() {
         return Constants.MOD_NAME;
@@ -104,7 +101,8 @@ public class OreWashingCategory extends ScreenMain implements IRecipeCategory<Or
     }
 
     @Override
-    public void draw(OreWashingHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX, double mouseY) {
+    public void draw(OreWashingHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX,
+            double mouseY) {
         progress++;
         if (this.energy < 100) {
             energy++;
@@ -117,10 +115,10 @@ public class OreWashingCategory extends ScreenMain implements IRecipeCategory<Or
         this.slots.drawBackground(stack, 0, 0);
 
         progress_bar.renderBar(stack, 0, 0, xScale);
-        draw(stack, Fluids.WATER.getFluidType().getDescription().getString() + ": " + recipe.getTemperature() + " " + Localization.translate(
+        draw(stack, Fluids.WATER.getFluidType().getDescription().getString() + ": " + recipe.getTemperature()
+                + " " + Localization.translate(
                 "iu" + ".generic.text.mb"), 88, 44, 4210752);
     }
-
 
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, OreWashingHandler recipe, IFocusGroup focuses) {
@@ -128,16 +126,15 @@ public class OreWashingCategory extends ScreenMain implements IRecipeCategory<Or
         final List<ItemStack> inputs = Collections.singletonList(recipe.getInput());
         int i = 0;
         for (; i < inputs.size(); i++) {
-            JeiIngredientHelper.addInputSlot(builder, RecipeIngredientRole.INPUT, slots1.get(i).getJeiX(), slots1.get(i).getJeiY(), recipe, i, inputs.get(i));
-
-
+            JeiIngredientHelper.addInputSlot(builder, RecipeIngredientRole.INPUT, slots1.get(i).getJeiX(),
+                    slots1.get(i).getJeiY(), recipe, i, inputs.get(i));
         }
         final List<SlotInvSlot> outputSlots = container1.findClassSlots(InventoryOutput.class);
         final List<ItemStack> outputs = recipe.getOutput();
         for (i = 0; i < outputs.size(); i++) {
-            builder.addSlot(RecipeIngredientRole.OUTPUT, outputSlots.get(i).getJeiX(), outputSlots.get(i).getJeiY()).addItemStack(outputs.get(i));
+            builder.addSlot(RecipeIngredientRole.OUTPUT, outputSlots.get(i).getJeiX(), outputSlots.get(i).getJeiY()).addItemStack(outputs
+                    .get(i));
         }
-
     }
 
     @Override
@@ -148,6 +145,4 @@ public class OreWashingCategory extends ScreenMain implements IRecipeCategory<Or
     protected ResourceLocation getTexture() {
         return ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/GUIMachine.png".toLowerCase());
     }
-
-
 }

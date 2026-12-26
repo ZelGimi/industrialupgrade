@@ -1,5 +1,6 @@
 package com.denfop.api.pollution.radiation;
 
+import com.denfop.config.ModConfig;
 import com.denfop.network.packet.PacketRadiationUpdateValue;
 import com.denfop.potion.IUPotion;
 import net.minecraft.ChatFormatting;
@@ -21,18 +22,16 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import java.util.Locale;
 
 public class RadiationFoodSystem {
-
     private static final int CONTAMINATION_INTERVAL_TICKS = 120;
 
     @SubscribeEvent
     public void onPlayerTick(PlayerTickEvent.Post event) {
-
-
         Player player = event.getEntity();
         if (player.level().isClientSide || player.level().dimension() != Level.OVERWORLD) {
             return;
         }
-
+        if (!ModConfig.COMMON.radiationChunksEnabled.get())
+            return;
         if (player.level().getGameTime() % CONTAMINATION_INTERVAL_TICKS != 0L) {
             return;
         }

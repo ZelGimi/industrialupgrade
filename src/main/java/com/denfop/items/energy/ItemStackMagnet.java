@@ -19,7 +19,6 @@ import java.util.Collections;
 import java.util.List;
 
 public class ItemStackMagnet extends ItemStackInventory {
-
     public final int inventorySize;
     public final ItemStack itemStack1;
     public final List<ItemStack> list;
@@ -42,13 +41,11 @@ public class ItemStackMagnet extends ItemStackInventory {
         this.list = containerAdditionItem.listItem();
         this.inventorySize = inventorySize;
         this.itemStack1 = stack;
-
     }
 
     @Override
     public ItemStack getItem(int slot) {
         return slot >= inventorySize ? this.list.get(slot - inventorySize) : this.inventory.get(slot);
-
     }
 
     public void save() {
@@ -81,7 +78,6 @@ public class ItemStackMagnet extends ItemStackInventory {
                         this.player.getInventory().setItem(idx, this.containerStack);
                     }
                 }
-
             }
         }
     }
@@ -137,13 +133,10 @@ public class ItemStackMagnet extends ItemStackInventory {
         this.itemStack1.set(DataComponentsInit.DESCRIPTIONS_CONTAINER, list);
     }
 
-
     private boolean addWithoutSave(List<ItemStack> stacks, boolean simulate) {
-
         if (stacks != null && !stacks.isEmpty()) {
             boolean white = itemStack1.getOrDefault(DataComponentsInit.BLACK_LIST, false);
             for (ItemStack stack : stacks) {
-
                 boolean can = false;
                 if (white) {
                     for (ItemStack stack1 : this.list) {
@@ -187,7 +180,6 @@ public class ItemStackMagnet extends ItemStackInventory {
                                         if (!simulate) {
                                             this.get(i).grow(stack.getCount());
                                             stack.setCount(0);
-
                                         }
                                         return true;
                                     }
@@ -202,7 +194,6 @@ public class ItemStackMagnet extends ItemStackInventory {
         return true;
     }
 
-
     public boolean addWithoutSave(ItemStack stack) {
         if (stack == null) {
             throw new NullPointerException("null ItemStack");
@@ -210,7 +201,6 @@ public class ItemStackMagnet extends ItemStackInventory {
             return this.addWithoutSave(Collections.singletonList(stack), false);
         }
     }
-
 
     public void putWithoutSave(int index, ItemStack content) {
         if (ModUtils.isEmpty(content)) {
@@ -261,7 +251,6 @@ public class ItemStackMagnet extends ItemStackInventory {
         }
     }
 
-
     @Override
     @OnlyIn(Dist.CLIENT)
     public ScreenIndustrialUpgrade<ContainerMenuBase<?>> getGui(Player var1, ContainerMenuBase<?> menu) {
@@ -269,11 +258,9 @@ public class ItemStackMagnet extends ItemStackInventory {
         return new ScreenMagnet(containerLeadBox, this.itemStack1);
     }
 
-
     public ContainerMenuMagnet getGuiContainer(Player player) {
         return new ContainerMenuMagnet(player, this);
     }
-
 
     @Override
     public boolean canPlaceItem(int p_18952_, ItemStack itemstack) {
@@ -305,6 +292,4 @@ public class ItemStackMagnet extends ItemStackInventory {
 
         return !itemstack.isEmpty();
     }
-
-
 }

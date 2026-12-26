@@ -16,7 +16,6 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
 public class BlockEntityMainSocket extends BlockEntityMultiBlockElement implements ISocket {
-
     private final Energy energy;
 
     public BlockEntityMainSocket(int Capacity, MultiBlockEntity block, BlockPos pos, BlockState state) {
@@ -35,8 +34,8 @@ public class BlockEntityMainSocket extends BlockEntityMultiBlockElement implemen
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
-
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenHeatSocket((ContainerMenuHeatSocket) menu);
     }
 
@@ -44,5 +43,4 @@ public class BlockEntityMainSocket extends BlockEntityMultiBlockElement implemen
     public ContainerMenuHeatSocket getGuiContainer(final Player var1) {
         return new ContainerMenuHeatSocket(this, var1);
     }
-
 }

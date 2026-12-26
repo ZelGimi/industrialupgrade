@@ -1,0 +1,20 @@
+{
+  "type": "industrialupgrade:rolling",
+  "inputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "c:storage_blocks/adamantium",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "tag",
+      "amount": 9,
+      "id": "c:plates/adamantium",
+      "toFluidRecipe": false
+    }
+  ]
+}

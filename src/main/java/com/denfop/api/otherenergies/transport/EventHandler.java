@@ -10,11 +10,9 @@ import net.neoforged.neoforge.event.level.LevelEvent;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
 
 public class EventHandler {
-
     public EventHandler() {
         NeoForge.EVENT_BUS.register(this);
     }
-
 
     @SubscribeEvent(priority = EventPriority.HIGH)
     public void onEnergyTileLoad(final TransportTileLoadEvent event) {
@@ -28,7 +26,6 @@ public class EventHandler {
         }
     }
 
-
     @SubscribeEvent(priority = EventPriority.HIGH)
     public void onEnergyTileUnLoad(final TransportTileUnLoadEvent event) {
         if (event.getLevel().isClientSide()) {
@@ -41,7 +38,6 @@ public class EventHandler {
             local.removeTile(event.tile);
         }
     }
-
 
     @SubscribeEvent
     public void tick(final LevelTickEvent.Post event) {
@@ -58,5 +54,4 @@ public class EventHandler {
         }
         TransportNetGlobal.onWorldUnload((Level) event.getLevel());
     }
-
 }

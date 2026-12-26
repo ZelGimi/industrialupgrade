@@ -1,0 +1,23 @@
+{
+  "type": "industrialupgrade:ore_purifier",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:nuclearresource/unprocessed_radioactive_thorium",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:reactors/toriy",
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "se": 0.0
+  }
+}

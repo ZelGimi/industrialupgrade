@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.Recipes;
@@ -35,7 +34,6 @@ import java.util.Set;
 
 public class BlockEntitySocketFactory extends BlockEntityElectricMachine implements
         IUpgradableBlock, IUpdateTick, IUpdatableTileEvent, IHasRecipe {
-
     public final InventoryUpgrade upgradeSlot;
     public final ComponentUpgradeSlots componentUpgrade;
     public final ComponentProgress componentProgress;
@@ -47,7 +45,8 @@ public class BlockEntitySocketFactory extends BlockEntityElectricMachine impleme
     public MachineRecipe output;
 
     public BlockEntitySocketFactory(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismDouble("socket_factory_energy_storage", 400.0D), 1, 1, BlockBaseMachine3Entity.socket_factory, pos, state);
+        super(ModConfig.mechanismDouble("socket_factory_energy_storage", 400.0D), 1, 1, BlockBaseMachine3Entity.socket_factory,
+                pos, state);
         Recipes.recipes.addInitRecipes(this);
         this.upgradeSlot = new InventoryUpgrade(this, 4);
         this.componentUpgrade = this.addComponent(new ComponentUpgradeSlots(this, upgradeSlot));
@@ -59,8 +58,10 @@ public class BlockEntitySocketFactory extends BlockEntityElectricMachine impleme
         this.componentProcess.setHasAudio(false);
         this.componentProcess.setSlotOutput(outputSlot);
         this.componentProcess.setInvSlotRecipes(this.inputSlotA);
-        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("socket_factory_soil_pollution_amount", 0.1D)));
-        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("socket_factory_air_pollution_amount", 0.1D)));
+        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("socket_factory_soil_pollution_amount",
+                0.1D)));
+        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("socket_factory_air_pollution_amount",
+                0.1D)));
         this.componentUpgrades = this.addComponent(new ComponentUpgrade(this, TypeUpgrade.INSTANT, TypeUpgrade.STACK));
     }
 
@@ -70,13 +71,15 @@ public class BlockEntitySocketFactory extends BlockEntityElectricMachine impleme
                 "socket_factory",
                 new BaseMachineRecipe(
                         new Input(
-                                input.getInput(new ItemStack(IUItem.crafting_elements.getStack(container), 1)), // 0
-                                input.getInput(new ItemStack(IUItem.crafting_elements.getStack(fill1), 1)), // 1
-                                input.getInput(new ItemStack(IUItem.crafting_elements.getStack(fill2), 1))// 2
-                                , input.getInput(new ItemStack(IUItem.crafting_elements.getStack(fill3), 1)), // 3
-                                input.getInput(new ItemStack(IUItem.crafting_elements.getStack(container), 1)),// 4
+                                input.getInput(new ItemStack(IUItem.crafting_elements.getStack(container),
+                1)),
+                                input.getInput(new ItemStack(IUItem.crafting_elements.getStack(fill1), 1)),
+                                input.getInput(new ItemStack(IUItem.crafting_elements.getStack(fill2), 1))
+                                , input.getInput(new ItemStack(IUItem.crafting_elements.getStack(fill3), 1)),
+                                input.getInput(new ItemStack(IUItem.crafting_elements.getStack(container),
+                1)),
                                 input.getInput(new ItemStack(IUItem.crafting_elements.getStack(fill1), 1))
-                        ),// 5
+                        ),
                         new RecipeOutput(null, new ItemStack(IUItem.solar_output.getStack(output), 1))
                 )
         );
@@ -89,7 +92,8 @@ public class BlockEntitySocketFactory extends BlockEntityElectricMachine impleme
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenSocketFactory((ContainerMenuSocket) menu);
     }
 
@@ -118,12 +122,12 @@ public class BlockEntitySocketFactory extends BlockEntityElectricMachine impleme
             tooltip.add(Localization.translate("press.lshift"));
         }
         if (Keyboard.isKeyDown(Keyboard.KEY_LSHIFT)) {
-            tooltip.add(Localization.translate("iu.machines_work_energy") + this.componentProcess.getEnergyConsume() + Localization.translate(
+            tooltip.add(Localization.translate("iu.machines_work_energy") + this.componentProcess.getEnergyConsume()
+                    + Localization.translate(
                     "iu.machines_work_energy_type_eu"));
             tooltip.add(Localization.translate("iu.machines_work_length") + this.componentProcess.getDefaultOperationLength());
         }
         super.addInformation(stack, tooltip);
-
     }
 
     @Override
@@ -138,7 +142,6 @@ public class BlockEntitySocketFactory extends BlockEntityElectricMachine impleme
 
     @Override
     public void onUpdate() {
-
     }
 
     public void onLoaded() {
@@ -147,8 +150,6 @@ public class BlockEntitySocketFactory extends BlockEntityElectricMachine impleme
             inputSlotA.load();
             this.getOutput();
         }
-
-
     }
 
     @Override
@@ -176,6 +177,4 @@ public class BlockEntitySocketFactory extends BlockEntityElectricMachine impleme
                 UpgradableProperty.ItemInput
         );
     }
-
-
 }

@@ -28,12 +28,10 @@ import java.util.Locale;
 import java.util.Random;
 
 public class BlockOres3<T extends Enum<T> & ISubEnum> extends BlockCore<T> implements IBlockTag {
-
-
     public BlockOres3(T[] elements, T element, DataBlock<T, ? extends BlockCore<T>, ? extends ItemBlockCore<T>> dataBlock) {
-        super(Properties.of().mapColor(MapColor.STONE).destroyTime(1f).explosionResistance(5F).sound(SoundType.STONE).requiresCorrectToolForDrops(), elements, element, dataBlock);
+        super(Properties.of().mapColor(MapColor.STONE).destroyTime(1f).explosionResistance(5F).sound(SoundType.STONE).requiresCorrectToolForDrops(),
+                elements, element, dataBlock);
         BlockTagsProvider.list.add(this);
-
     }
 
     @Override
@@ -51,19 +49,18 @@ public class BlockOres3<T extends Enum<T> & ISubEnum> extends BlockCore<T> imple
         return getElement().getId();
     }
 
-
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> p_49915_) {
-
     }
 
     @Override
-    public <T extends Enum<T> & ISubEnum> BlockState getStateForPlacement(T element, BlockPlaceContext context) {
+    public<T extends Enum<T> & ISubEnum> BlockState getStateForPlacement(T element, BlockPlaceContext context) {
         return this.stateDefinition.any();
     }
 
     @Override
-    public <T extends Enum<T> & ISubEnum> void fillItemCategory(CreativeModeTab p40569, NonNullList<ItemStack> p40570, T element) {
+    public<T extends Enum<T> & ISubEnum> void fillItemCategory(CreativeModeTab p40569, NonNullList<ItemStack> p40570,
+            T element) {
         p40570.add(new ItemStack(this.stateDefinition.any().getBlock()));
     }
 
@@ -78,12 +75,12 @@ public class BlockOres3<T extends Enum<T> & ISubEnum> extends BlockCore<T> imple
 
         final int meta = this.getMetaFromState(state);
         if (meta == 15) {
-            return Collections.singletonList((new ItemStack(IUItem.iudust.getStack(31), rand.nextInt(2) + 1 + rand.nextInt(fortune + 1))));
+            return Collections.singletonList((new ItemStack(IUItem.iudust.getStack(31), rand.nextInt(2) + 1
+                    + rand.nextInt(fortune + 1))));
         } else {
-            return Collections.singletonList((new ItemStack(IUItem.rawMetals.getStack(getMetaFromState(state) + 25), 1 + getDrop(fortune))));
-
+            return Collections.singletonList((new ItemStack(IUItem.rawMetals.getStack(getMetaFromState(state)
+                    + 25), 1 + getDrop(fortune))));
         }
-
     }
 
     private int getDrop(int fortune) {
@@ -162,7 +159,5 @@ public class BlockOres3<T extends Enum<T> & ISubEnum> extends BlockCore<T> imple
         public int getLight() {
             return 0;
         }
-
-
     }
 }

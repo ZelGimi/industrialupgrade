@@ -1,0 +1,15 @@
+{
+  "type": "industrialupgrade:body_resource",
+  "body": "asteroid",
+  "chance": 75,
+  "inputs": [
+    {
+      "type": "fluid",
+      "amount": 2500,
+      "id": "industrialupgrade:iufluidhydrogen"
+    }
+  ],
+  "maxChance": 100,
+  "percent": 95,
+  "roverType": "rocket"
+}

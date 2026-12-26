@@ -4,7 +4,6 @@ import com.denfop.blockentity.base.BlockEntityBaseHandlerHeavyOre;
 import net.minecraft.world.entity.player.Player;
 
 public class ContainerMenuHandlerHeavyOre extends ContainerMenuFullInv<BlockEntityBaseHandlerHeavyOre> {
-
     public ContainerMenuHandlerHeavyOre(Player entityPlayer, BlockEntityBaseHandlerHeavyOre tileEntity1) {
         this(entityPlayer, tileEntity1, 166, 152, 8);
     }
@@ -24,11 +23,9 @@ public class ContainerMenuHandlerHeavyOre extends ContainerMenuFullInv<BlockEnti
         }
 
         for (int i = 0; i < tileEntity1.outputSlot.size(); i++) {
-
             addSlotToContainer(new SlotInvSlot(tileEntity1.outputSlot,
                     i, 111 + (18 * (i / 3)), 18 + 18 * (i % 3)
             ));
-
         }
 
         for (int i = 0; i < 4; i++) {
@@ -37,6 +34,4 @@ public class ContainerMenuHandlerHeavyOre extends ContainerMenuFullInv<BlockEnti
             ));
         }
     }
-
-
 }

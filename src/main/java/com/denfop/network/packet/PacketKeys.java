@@ -5,11 +5,9 @@ import net.minecraft.core.RegistryAccess;
 import net.minecraft.world.entity.player.Player;
 
 public class PacketKeys implements IPacket {
-
     private CustomPacketBuffer buffer;
 
     public PacketKeys() {
-
     }
 
     public PacketKeys(int keyState, RegistryAccess registryAccess) {
@@ -40,12 +38,10 @@ public class PacketKeys implements IPacket {
     public void readPacket(final CustomPacketBuffer is, final Player player) {
         final int keyState = is.readInt();
         IUCore.keyboard.processKeyUpdate(player, keyState);
-
     }
 
     @Override
     public EnumTypePacket getPacketType() {
         return EnumTypePacket.CLIENT;
     }
-
 }

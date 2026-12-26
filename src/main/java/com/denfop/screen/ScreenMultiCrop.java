@@ -10,7 +10,6 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
 
 public class ScreenMultiCrop<T extends ContainerMenuMultiCrop> extends ScreenMain<ContainerMenuMultiCrop> {
-
     public ScreenMultiCrop(ContainerMenuMultiCrop guiContainer) {
         super(guiContainer);
         this.imageWidth += 40;
@@ -31,12 +30,12 @@ public class ScreenMultiCrop<T extends ContainerMenuMultiCrop> extends ScreenMai
             final int finalI = i;
             this.addWidget(new TooltipWidget(this, xDisplayPosition1 + 2, 38 + 18, 13, 17).withTooltip(() -> {
                 if (guiContainer.base.maxTickSoil[finalI] != 0) {
-                    return ModUtils.getString(guiContainer.base.tickSoil[finalI] * 100D / guiContainer.base.maxTickSoil[finalI]) + "%";
+                    return ModUtils.getString(guiContainer.base.tickSoil[finalI] * 100D / guiContainer.base.maxTickSoil[finalI])
+                            + "%";
                 }
                 return "0%";
             }));
         }
-
     }
 
     @Override
@@ -45,12 +44,12 @@ public class ScreenMultiCrop<T extends ContainerMenuMultiCrop> extends ScreenMai
     }
 
     @Override
-    protected void drawGuiContainerBackgroundLayer(GuiGraphics poseStack, final float partialTicks, final int mouseX, final int mouseY) {
+    protected void drawGuiContainerBackgroundLayer(GuiGraphics poseStack, final float partialTicks, final int mouseX,
+            final int mouseY) {
         super.drawGuiContainerBackgroundLayer(poseStack, partialTicks, mouseX, mouseY);
         String name = Localization.translate(this.container.base.getName());
         int textWidth = this.getStringWidth(name);
         float scale = 1.0f;
-
 
         if (textWidth > 120) {
             scale = 120f / textWidth;
@@ -60,17 +59,12 @@ public class ScreenMultiCrop<T extends ContainerMenuMultiCrop> extends ScreenMai
         pose.pushPose();
         pose.scale(scale, scale, 1.0f);
 
-
         int centerX = this.guiLeft + this.imageWidth / 2;
-        int textX = (int) ((centerX / scale) - (textWidth / 2.0f));
-        int textY = (int) ((this.guiTop + 6) / scale);
-
+        int textX = (int)((centerX / scale) - (textWidth / 2.0f));
+        int textY = (int)((this.guiTop + 6) / scale);
 
         draw(poseStack, name, textX, textY, 4210752);
 
-
         pose.popPose();
     }
-
-
 }

@@ -26,7 +26,6 @@ import java.util.Iterator;
 import java.util.List;
 
 public class ScreenHeatController<T extends ContainerMenuHeatReactor> extends ScreenMain<ContainerMenuHeatReactor> {
-
     private boolean visible;
     private boolean visible1;
     private boolean visible2;
@@ -41,31 +40,32 @@ public class ScreenHeatController<T extends ContainerMenuHeatReactor> extends Sc
                 new WidgetDefault<>(new ComponentButton(this.container.base, 0, "") {
                     @Override
                     public String getText() {
-                        return ((BlockEntityMainController) this.getEntityBlock()).work ? Localization.translate("turn_off") :
+                        return ((BlockEntityMainController) this.getEntityBlock()).work ? Localization.translate("turn_off")
+                        :
                                 Localization.translate("turn_on");
-                    }
+            }
 
                     @Override
                     public boolean active() {
                         return !((BlockEntityMainController) this.getEntityBlock()).work;
-                    }
-                })
+            }
+        })
         ));
         this.addComponent(new ScreenWidget(this, 0, 75, 182 - 163, 60 - 41,
                 new WidgetDefault<>(new ComponentButton(this.container.base, -1) {
                     @Override
                     public String getText() {
                         return Localization.translate("iu.reactor_heat");
-                    }
-                })
+            }
+        })
         ));
         this.addComponent(new ScreenWidget(this, 0, 97, 182 - 163, 60 - 41,
                 new WidgetDefault<>(new ComponentButton(this.container.base, -2) {
                     @Override
                     public String getText() {
                         return Localization.translate("iu.reactor_stable");
-                    }
-                })
+            }
+        })
         ));
     }
 
@@ -74,7 +74,7 @@ public class ScreenHeatController<T extends ContainerMenuHeatReactor> extends Sc
             List<String> text = new ArrayList<>();
             text.add(Localization.translate("reactor.guide.heat_reactor"));
             List<String> compatibleUpgrades = new ArrayList<>();
-            for (int i = 1; i < 22; i++) {
+            for (int i = 1; i < 23; i++) {
                 compatibleUpgrades.add(Localization.translate("reactor.guide.heat_reactor" + i));
             }
             Iterator<String> var5 = compatibleUpgrades.iterator();
@@ -110,7 +110,6 @@ public class ScreenHeatController<T extends ContainerMenuHeatReactor> extends Sc
         if (x >= 200 && y >= 88 && x <= 217 && y <= 105) {
             new PacketUpdateServerTile(this.container.base, 3);
         }
-
     }
 
     @Override
@@ -134,11 +133,13 @@ public class ScreenHeatController<T extends ContainerMenuHeatReactor> extends Sc
                                 if (slot instanceof SlotInvSlot) {
                                     SlotInvSlot slotInvSlot = (SlotInvSlot) slot;
                                     if (slotInvSlot.inventory == this.container.base.reactorsElements) {
-                                        if (slotInvSlot.index == component.getY() * this.container.base.getWidth() + component.getX()) {
+                                        if (slotInvSlot.index == component.getY() * this.container.base.getWidth()
+                                                + component.getX()) {
                                             if (this.container.base.heat_sensor) {
                                                 PoseStack pose = poseStack.pose();
                                                 pose.pushPose();
-                                                pose.translate(slotInvSlot.x + 22 / 2 - getStringWidth(String.valueOf((int) component.getHeat())) / 2, slotInvSlot.y + 5, 0);
+                                                pose.translate(slotInvSlot.x + 22 / 2 - getStringWidth(String.valueOf((int) component
+                                                        .getHeat())) / 2, slotInvSlot.y + 5, 0);
                                                 pose.scale(0.75f, 0.75f, 1f);
                                                 draw(poseStack,
                                                         String.valueOf((int) component.getHeat()),
@@ -155,7 +156,9 @@ public class ScreenHeatController<T extends ContainerMenuHeatReactor> extends Sc
                                                     .getType() != EnumTypeComponent.ROD) {
                                                 PoseStack pose = poseStack.pose();
                                                 pose.pushPose();
-                                                pose.translate(slotInvSlot.x + 22 / 2 - getStringWidth(String.valueOf(-1 * component.getDamage())) / 2, slotInvSlot.y + 5, 0);
+                                                pose.translate(slotInvSlot.x + 22 / 2 - getStringWidth(String.valueOf(
+                                                        -1 * component.getDamage())) / 2, slotInvSlot.y + 5,
+                                                        0);
                                                 pose.scale(0.75f, 0.75f, 1f);
                                                 draw(poseStack,
                                                         String.valueOf(-1 * component.getDamage()),
@@ -166,7 +169,6 @@ public class ScreenHeatController<T extends ContainerMenuHeatReactor> extends Sc
                                                         )
                                                 );
                                                 pose.popPose();
-
                                             }
                                         }
                                     }
@@ -184,26 +186,32 @@ public class ScreenHeatController<T extends ContainerMenuHeatReactor> extends Sc
         if (this.container.base.security == EnumTypeSecurity.UNSTABLE) {
             time = this.container.base.yellow_timer.getDisplay();
         }
-        new AdvancedTooltipWidget(this, 158, 76, 188, 98).withTooltip(Localization.translate("iu.reactor_info.radiation") + ": " + ModUtils.getString(this.container.base
+        new AdvancedTooltipWidget(this, 158, 76, 188, 98).withTooltip(Localization.translate("iu.reactor_info.radiation")
+                + ": " + ModUtils.getString(this.container.base
                 .getRad()
                 .getEnergy()) +
-                "/" + ModUtils.getString(this.container.base.getRad().getCapacity()) + " ☢" + "\n" + Localization.translate(IUPotion.radiation.getDescriptionId()) + ": " + ModUtils.getString(
+                "/" + ModUtils.getString(this.container.base.getRad().getCapacity()) + " ☢" + "\n" + Localization.translate(IUPotion
+                .radiation.getDescriptionId()) + ": " + ModUtils.getString(
                 this.container.base
                         .getReactor()
-                        .getRadGeneration()) + " ☢/t \n" + ((this.container.base.getLevelReactor() < this.container.base.getMaxLevelReactor())
+                        .getRadGeneration()) + " ☢/t \n" + ((this.container.base.getLevelReactor() < this.container.base
+                .getMaxLevelReactor())
                 ?
                 Localization.translate("reactor.canupgrade")
                 : Localization.translate("reactor.notcanupgrade")) + "\n" + Localization.translate(
                 "gui.SuperSolarPanel.generating") + ": " + ModUtils.getString(
-                this.container.base.output) + " EF/t" + (!time.isEmpty() ? ("\n" + time) : time)).drawForeground(poseStack, par1, par2);
+                this.container.base.output) + " EF/t" + (!time.isEmpty() ? ("\n" + time) : time)).drawForeground(poseStack,
+                par1, par2);
         String name = this.container.base.security.name().toLowerCase().equals("") ? "none" :
                 this.container.base.security.name().toLowerCase();
-        new AdvancedTooltipWidget(this, 158, 43, 188, 73).withTooltip(Localization.translate("waterreactor.security." + name)).drawForeground(
+        new AdvancedTooltipWidget(this, 158, 43, 188, 73).withTooltip(Localization.translate("waterreactor.security."
+                + name)).drawForeground(
                 poseStack, par1,
                 par2
         );
         new AdvancedTooltipWidget(this, 21, 139, 148, 162)
-                .withTooltip(Localization.translate("iu.reactor_info.heat") + ": " + ModUtils.getString(this.container.base.getHeat()) +
+                .withTooltip(Localization.translate("iu.reactor_info.heat") + ": " + ModUtils.getString(this.container.base
+                .getHeat()) +
                         "/" + ModUtils.getString(this.container.base.getMaxHeat()) + "°C" + "\n" + Localization.translate(
                         "iu.reactor_info.stable_heat") + ": " + this.container.base.getStableMaxHeat() + "°C")
                 .drawForeground(
@@ -218,7 +226,8 @@ public class ScreenHeatController<T extends ContainerMenuHeatReactor> extends Sc
                 );
         if (this.container.base.typeWork == EnumTypeWork.LEVEL_INCREASE) {
             new AdvancedTooltipWidget(this, 201, 10, 215, 85)
-                    .withTooltip(Localization.translate("iu.reactor_info.energy") + ": " + ModUtils.getString(this.container.base.energy.getEnergy()) +
+                    .withTooltip(Localization.translate("iu.reactor_info.energy") + ": " + ModUtils.getString(this.container
+                    .base.energy.getEnergy()) +
                             "/" + ModUtils.getString(this.container.base.energy.getCapacity()))
                     .drawForeground(poseStack, par1, par2);
         } else {
@@ -229,9 +238,9 @@ public class ScreenHeatController<T extends ContainerMenuHeatReactor> extends Sc
         handleUpgradeTooltip(par1, par2);
     }
 
-
     @Override
-    protected void drawBackgroundAndTitle(GuiGraphics poseStack, final float partialTicks, final int mouseX, final int mouseY) {
+    protected void drawBackgroundAndTitle(GuiGraphics poseStack, final float partialTicks, final int mouseX,
+            final int mouseY) {
         this.bindTexture();
         this.drawTexturedModalRect(poseStack, this.guiLeft, this.guiTop, 0, 0, this.imageWidth, this.imageHeight);
         if (this.visible) {
@@ -303,9 +312,8 @@ public class ScreenHeatController<T extends ContainerMenuHeatReactor> extends Sc
         if (this.container.base.typeWork == EnumTypeWork.LEVEL_INCREASE) {
             double bar = this.container.base.energy.getFillRatio();
             bar = Math.min(1, bar);
-            drawTexturedModalRect(poseStack, this.guiLeft + 204, (int) (this.guiTop + 84 - (bar * 70))
-                    , 228, (int) (72 - (bar * 70)), 9, (int) (bar * 70));
-
+            drawTexturedModalRect(poseStack, this.guiLeft + 204,(int)(this.guiTop + 84 - (bar * 70))
+                    , 228,(int)(72 - (bar * 70)), 9,(int)(bar * 70));
         }
         switch (this.container.base.security) {
             case NONE:
@@ -313,7 +321,7 @@ public class ScreenHeatController<T extends ContainerMenuHeatReactor> extends Sc
             case ERROR:
             case UNSTABLE:
                 drawTexturedModalRect(poseStack, this.guiLeft + 165, this.guiTop + 50
-                        , 238, 68, 5, 11);
+                        , 238, 68, 17, 17);
                 break;
             case STABLE:
                 drawTexturedModalRect(poseStack, this.guiLeft + 165, this.guiTop + 50
@@ -325,7 +333,7 @@ public class ScreenHeatController<T extends ContainerMenuHeatReactor> extends Sc
         double bar = this.container.base.heat / this.container.base.getMaxHeat();
         bar = Math.min(bar, 1);
         drawTexturedModalRect(poseStack, this.guiLeft + 26, this.guiTop + 143
-                , 6, 165, (int) (bar * 118), 16);
+                , 6, 165,(int)(bar * 118), 16);
     }
 
     @Override
@@ -339,9 +347,7 @@ public class ScreenHeatController<T extends ContainerMenuHeatReactor> extends Sc
                 return ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guiheat2.png");
             case 4:
                 return ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guiheat3.png");
-
         }
         return ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guiheat4.png");
     }
-
 }

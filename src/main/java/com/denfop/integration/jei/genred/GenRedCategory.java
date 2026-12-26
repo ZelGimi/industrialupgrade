@@ -24,29 +24,28 @@ import net.minecraft.resources.ResourceLocation;
 import javax.annotation.Nonnull;
 
 public class GenRedCategory extends ScreenMain implements IRecipeCategory<GenRedHandler> {
-
     private final IDrawableStatic bg;
     private final JeiInform jeiInform;
 
     public GenRedCategory(
             IGuiHelper guiHelper, JeiInform jeiInform
     ) {
-        super(((BlockEntityNuclearWasteRecycler) BlockBaseMachine3Entity.nuclear_waste_recycler.getDummyTe()).getGuiContainer(Minecraft.getInstance().player));
+        super(((BlockEntityNuclearWasteRecycler) BlockBaseMachine3Entity.nuclear_waste_recycler.getDummyTe()).getGuiContainer(Minecraft
+                .getInstance().player));
         this.jeiInform = jeiInform;
         this.title = net.minecraft.network.chat.Component.literal(getTitles());
-        bg = guiHelper.createDrawable(ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guimachine" +
+        bg = guiHelper.createDrawable(ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guimachine"
+                +
                         ".png"), 5, 5, 140,
                 75
         );
     }
-
 
     @Nonnull
     @Override
     public String getTitles() {
         return Localization.translate(JEICompat.getBlockStack(BlockBaseMachine3Entity.redstone_generator).getDescriptionId());
     }
-
 
     @Nonnull
     @Override
@@ -55,7 +54,8 @@ public class GenRedCategory extends ScreenMain implements IRecipeCategory<GenRed
     }
 
     @Override
-    public void draw(GenRedHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX, double mouseY) {
+    public void draw(GenRedHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX,
+            double mouseY) {
         drawSplitString(stack,
                 Localization.translate("iu.windgenerator1"),
                 10,
@@ -85,6 +85,4 @@ public class GenRedCategory extends ScreenMain implements IRecipeCategory<GenRed
     protected ResourceLocation getTexture() {
         return ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guimachine.png");
     }
-
-
 }

@@ -1,6 +1,5 @@
 package com.denfop.blockentity.panels.entity;
 
-
 import com.denfop.IUItem;
 import com.denfop.dataregistry.DataBlockEntity;
 import net.minecraft.world.item.ItemStack;
@@ -158,7 +157,6 @@ public enum EnumSolarPanels {
             true
     ),
 
-
     ;
 
     public final int tier;
@@ -181,7 +179,6 @@ public enum EnumSolarPanels {
             double producing,
             boolean register
     ) {
-
         this.tier = tier;
         this.genday = genday;
         this.gennight = genday / 2;
@@ -199,11 +196,8 @@ public enum EnumSolarPanels {
 
     public static void registerTile() {
         for (EnumSolarPanels machine : EnumSolarPanels.values()) {
-
             if (machine.block != null)
                 IUItem.map3.put(new ItemStack(machine.block.getItem(machine.meta), 1), machine);
         }
     }
-
-
 }

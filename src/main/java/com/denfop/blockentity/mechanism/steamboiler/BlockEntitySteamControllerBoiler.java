@@ -14,12 +14,11 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import net.minecraft.world.level.block.entity.BlockEntity;
 
 import java.util.List;
 
 public class BlockEntitySteamControllerBoiler extends BlockEntityMultiBlockBase implements IController {
-
     ITank waterTank;
     ITank steamTank;
 
@@ -28,7 +27,8 @@ public class BlockEntitySteamControllerBoiler extends BlockEntityMultiBlockBase 
     IExchanger exchanger;
 
     public BlockEntitySteamControllerBoiler(BlockPos pos, BlockState state) {
-        super(InitMultiBlockSystem.SteamBoilerMultiBlock, BlockSteamBoilerEntity.steam_boiler_controller, pos, state);
+        super(InitMultiBlockSystem.SteamBoilerMultiBlock, BlockSteamBoilerEntity.steam_boiler_controller, pos,
+                state);
     }
 
     @Override
@@ -40,17 +40,40 @@ public class BlockEntitySteamControllerBoiler extends BlockEntityMultiBlockBase 
     @Override
     public void updateEntityServer() {
         super.updateEntityServer();
-        if (this.isFull()) {
-            if (this.exchanger.isWork() && this.heater.isWork() && this.waterTank.getTank().getFluidAmount() >= 4 && this.steamTank
-                    .getTank()
-                    .getFluidAmount() + 8 <= this.steamTank.getTank().getCapacity()) {
-                this.steamTank.getSteam().addEnergy(8);
-                this.waterTank.getTank().drain(4, IFluidHandler.FluidAction.EXECUTE);
-                this.setActive(true);
-            } else {
-                this.setActive(false);
+        if (!this.isFull() || this.waterTank == null || this.steamTank == null
+                || this.waterTank == this.steamTank || this.heater == null || this.exchanger == null) {
+            this.setActive(false);
+            return;
+        }
+
+        if (!(this.waterTank instanceof BlockEntity waterBlock) || waterBlock.isRemoved()
+                || !(this.steamTank instanceof BlockEntity steamBlock) || steamBlock.isRemoved()
+                || !this.isChunkLoaded(this.getLevel(), waterBlock.getBlockPos())
+                || !this.isChunkLoaded(this.getLevel(), steamBlock.getBlockPos())
+                || this.getLevel().getBlockEntity(waterBlock.getBlockPos()) != waterBlock
+                || this.getLevel().getBlockEntity(steamBlock.getBlockPos()) != steamBlock) {
+            this.setActive(false);
+            return;
+        }
+
+        if (this.waterTank.getTank().getFluid().isEmpty()
+                || this.waterTank.getTank().getFluid().getFluid() == net.minecraft.world.level.material.Fluids.WATER) {
+            if (this.waterTank.getTank().isOutput()) {
+                this.waterTank.getTank().setTypeItemSlot(Inventory.TypeItemSlot.INPUT);
             }
         }
+        if (!this.steamTank.getSteam().loaded
+                || (!this.steamTank.getTank().getFluid().isEmpty()
+                && this.steamTank.getTank().getFluid().getFluid() != FluidName.fluidsteam.getInstance().get())) {
+            this.steamTank.setSteam();
+        }
+        boolean worked = this.exchanger.isWork() && this.heater.isWork()
+                && this.steamTank.getSteam().boilWater(this.waterTank.getTank());
+        if (worked) {
+            waterBlock.setChanged();
+            steamBlock.setChanged();
+        }
+        this.setActive(worked);
     }
 
     @Override
@@ -65,7 +88,6 @@ public class BlockEntitySteamControllerBoiler extends BlockEntityMultiBlockBase 
 
     @Override
     public void updateTileServer(final Player var1, final double var2) {
-
     }
 
     @Override
@@ -79,6 +101,8 @@ public class BlockEntitySteamControllerBoiler extends BlockEntityMultiBlockBase 
                 this.steamTank = null;
             }
             if (waterTank != null) {
+                this.waterTank.setMainMultiElement(null);
+                this.waterTank.setUnloaded();
                 this.waterTank.getTank().setAcceptedFluids(Fluids.fluidPredicate());
                 this.waterTank.getTank().setTypeItemSlot(Inventory.TypeItemSlot.NONE);
                 this.waterTank = null;
@@ -86,8 +110,6 @@ public class BlockEntitySteamControllerBoiler extends BlockEntityMultiBlockBase 
             this.exchanger = null;
             this.heater = null;
         }
-
-
     }
 
     @Override
@@ -98,7 +120,6 @@ public class BlockEntitySteamControllerBoiler extends BlockEntityMultiBlockBase 
                         IExchanger.class
                 );
         this.exchanger = (IExchanger) this.getWorld().getBlockEntity(pos1.get(0));
-
 
         pos1 = this
                 .getMultiBlockStucture()
@@ -113,30 +134,21 @@ public class BlockEntitySteamControllerBoiler extends BlockEntityMultiBlockBase 
                         ITank.class
                 );
         this.waterTank = (ITank) this.getWorld().getBlockEntity(pos1.get(0));
-        this.waterTank.getTank().setTypeItemSlot(Inventory.TypeItemSlot.INPUT);
-        this.waterTank.getTank().setAcceptedFluids(Fluids.fluidPredicate(net.minecraft.world.level.material.Fluids.WATER));
-        if (this.waterTank.getTank().getFluidAmount() > 0 && this.waterTank
-                .getTank()
-                .getFluid()
-                .getFluid() != net.minecraft.world.level.material.Fluids.WATER) {
-            this.waterTank.getTank().drain(this.waterTank.getTank().getFluidAmount(), IFluidHandler.FluidAction.EXECUTE);
-        }
         this.steamTank = (ITank) this.getWorld().getBlockEntity(pos1.get(1));
-        if (this.steamTank.getTank().getFluidAmount() > 0 && this.steamTank
-                .getTank()
-                .getFluid()
-                .getFluid() != FluidName.fluidsteam.getInstance().get()) {
-            this.steamTank.getTank().drain(this.steamTank.getTank().getFluidAmount(), IFluidHandler.FluidAction.EXECUTE);
+        if (this.waterTank == null || this.steamTank == null || this.waterTank == this.steamTank) {
+            return;
         }
-        this.steamTank.getTank().setTypeItemSlot(Inventory.TypeItemSlot.OUTPUT);
-        this.steamTank.getTank().setAcceptedFluids(Fluids.fluidPredicate(FluidName.fluidsteam.getInstance().get()));
         this.waterTank.setUnloaded();
+        this.waterTank.getTank().setAcceptedFluids(Fluids.fluidPredicate(net.minecraft.world.level.material.Fluids.WATER));
+        boolean hasWrongWater = !this.waterTank.getTank().getFluid().isEmpty()
+                && this.waterTank.getTank().getFluid().getFluid() != net.minecraft.world.level.material.Fluids.WATER;
+        this.waterTank.getTank().setTypeItemSlot(hasWrongWater ? Inventory.TypeItemSlot.OUTPUT : Inventory.TypeItemSlot
+                .INPUT);
+        this.steamTank.getTank().setAcceptedFluids(Fluids.fluidPredicate(FluidName.fluidsteam.getInstance().get()));
         this.steamTank.setSteam();
     }
 
     @Override
     public void usingBeforeGUI() {
-
     }
-
 }

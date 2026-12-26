@@ -136,7 +136,6 @@ public class ItemLeadBox extends Item implements IItemStackInventory, IItemTab {
         }
     }
 
-
     @Override
     @OnlyIn(Dist.CLIENT)
     public void appendHoverText(
@@ -154,7 +153,8 @@ public class ItemLeadBox extends Item implements IItemStackInventory, IItemTab {
         if (!Screen.hasShiftDown()) {
             tooltip.add(Component.translatable("press.lshift"));
         } else {
-            tooltip.add(Component.translatable("iu.changemode_key").append(Component.translatable("iu.changemode_rcm1")).append(" + SHIFT"));
+            tooltip.add(Component.translatable("iu.changemode_key").append(Component.translatable("iu.changemode_rcm1"))
+                    .append(" + SHIFT"));
         }
         super.appendHoverText(stack, world, tooltip, flag);
     }
@@ -186,9 +186,7 @@ public class ItemLeadBox extends Item implements IItemStackInventory, IItemTab {
             growingBuffer.flip();
             player.openMenu(getInventory(player, player.getItemInHand(hand)), buf -> buf.writeBytes(growingBuffer));
 
-
             return InteractionResultHolder.success(player.getItemInHand(hand));
-
         } else if (!world.isClientSide && player.isShiftKeyDown()) {
             boolean rod = !stack.getOrDefault(DataComponentsInit.ACTIVE, false);
             stack.set(DataComponentsInit.ACTIVE, rod);

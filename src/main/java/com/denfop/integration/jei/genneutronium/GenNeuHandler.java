@@ -1,6 +1,5 @@
 package com.denfop.integration.jei.genneutronium;
 
-
 import com.denfop.blocks.FluidName;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -9,11 +8,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class GenNeuHandler {
-
     private static final List<GenNeuHandler> recipes = new ArrayList<>();
     private final FluidStack input2;
     private final double input;
-
 
     public GenNeuHandler(
             double input, FluidStack input2
@@ -51,19 +48,14 @@ public class GenNeuHandler {
     }
 
     public static void initRecipes() {
-
         addRecipe(16250000.0D * 1000 / 100, new FluidStack(FluidName.fluidneutron.getInstance().get(), 1000));
-
-
     }
 
-
-    public double getEnergy() { // Получатель входного предмета рецепта.
+    public double getEnergy() {
         return input;
     }
 
-    public FluidStack getOutput() { // Получатель входного предмета рецепта.
+    public FluidStack getOutput() {
         return input2;
     }
-
 }

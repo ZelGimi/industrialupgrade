@@ -1,6 +1,5 @@
 package com.denfop.integration.jei.genobs;
 
-
 import com.denfop.api.Recipes;
 import com.denfop.api.recipe.BaseFluidMachineRecipe;
 import net.minecraft.world.item.ItemStack;
@@ -10,12 +9,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class GenObsHandler {
-
     private static final List<GenObsHandler> recipes = new ArrayList<>();
     private final FluidStack input2;
     private final FluidStack input;
     private final ItemStack output;
-
 
     public GenObsHandler(
             FluidStack input, FluidStack input2, ItemStack output
@@ -54,27 +51,23 @@ public class GenObsHandler {
     }
 
     public static void initRecipes() {
-
         for (BaseFluidMachineRecipe container :
                 Recipes.recipes.getRecipeFluid().getRecipeList("obsidian")) {
             addRecipe(container.getInput().getInputs().get(0), container.getInput().getInputs().get(1),
                     container.getOutput().items.get(0)
             );
-
         }
     }
 
-
-    public FluidStack getInput() { // Получатель входного предмета рецепта.
+    public FluidStack getInput() {
         return input;
     }
 
-    public FluidStack getInput1() { // Получатель входного предмета рецепта.
+    public FluidStack getInput1() {
         return input2;
     }
 
-    public ItemStack getOutput() { // Получатель входного предмета рецепта.
+    public ItemStack getOutput() {
         return output;
     }
-
 }

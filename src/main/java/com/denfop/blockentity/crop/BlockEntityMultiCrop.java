@@ -1,6 +1,5 @@
 package com.denfop.blockentity.crop;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.blockentity.MultiBlockEntity;
@@ -62,7 +61,6 @@ import static com.denfop.api.crop.genetics.GeneticsManager.geneticTraitsMap;
 import static com.denfop.api.crop.genetics.Genome.geneticBiomes;
 
 public class BlockEntityMultiCrop extends BlockEntityInventory {
-
     public final Inventory downBlockSlot;
     public final Inventory upBlockSlot;
     public final Fluids.InternalFluidTank fluidPestTank;
@@ -98,10 +96,13 @@ public class BlockEntityMultiCrop extends BlockEntityInventory {
         maxTickSoil = new int[col];
         this.fluids = this.addComponent(new Fluids(this));
         this.fluidWaterTank = fluids.addTankInsert("waterTank", 16000, Fluids.fluidPredicate(Fluids.WATER));
-        this.fluidPestTank = fluids.addTankInsert("pestTank", 16000, Fluids.fluidPredicate(FluidName.fluidweed_ex.getInstance().get()));
+        this.fluidPestTank = fluids.addTankInsert("pestTank", 16000, Fluids.fluidPredicate(FluidName.fluidweed_ex.getInstance()
+                .get()));
         this.outputSlot = new InventoryOutput(this, 9);
-        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("multi_crop_soil_pollution_formula_base_value", 0.1D) * col / 2D));
-        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("multi_crop_air_pollution_formula_base_value", 0.1D) * col / 2D));
+        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("multi_crop_soil_pollution_formula_base_value",
+                0.1D) * col / 2D));
+        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("multi_crop_air_pollution_formula_base_value",
+                0.1D) * col / 2D));
         this.fertilizerSlot = new Inventory(this, Inventory.TypeItemSlot.INPUT, 1) {
             @Override
             public boolean canPlaceItem(final int index, final ItemStack stack) {
@@ -175,13 +176,11 @@ public class BlockEntityMultiCrop extends BlockEntityInventory {
                 return content;
             }
         };
-
     }
 
     @Override
     public boolean onActivated(Player player, InteractionHand hand, Direction side, Vec3 vec3) {
         if (!this.getWorld().isClientSide && FluidHandlerFix.hasFluidHandler(player.getItemInHand(hand))) {
-
             return ModUtils.interactWithFluidHandler(player, hand,
                     fluids.getCapability(Capabilities.FluidHandler.BLOCK, side)
             );
@@ -220,8 +219,8 @@ public class BlockEntityMultiCrop extends BlockEntityInventory {
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
-
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenMultiCrop((ContainerMenuMultiCrop) menu);
     }
 
@@ -299,15 +298,33 @@ public class BlockEntityMultiCrop extends BlockEntityInventory {
                 PollutionManager.pollutionManager.addChunkLevelSoil(chunkLevel);
             }
             this.chunkLevel = chunkLevel;
-
-
         }
     }
 
+    private long cropDefinitionRevision = -1;
 
     @Override
     public void updateEntityServer() {
         super.updateEntityServer();
+        long revision = com.denfop.api.crop.CropRegistryData.revision();
+        if (cropDefinitionRevision != revision) {
+            cropDefinitionRevision = revision;
+            for (int i = 0; i < crop.length; i++) {
+                if (crop[i] == null)
+                    continue;
+                var template = CropNetwork.instance.getCrop(crop[i].getId());
+                if (template == null)
+                    continue;
+                int ticks = crop[i].getTick(), generation = crop[i].getGeneration();
+                crop[i] = template.copy();
+                crop[i].setGeneration(generation);
+                if (genome[i] != null)
+                    genome[i].loadCrop(crop[i]);
+                crop[i].setTick(Math.max(0, Math.min(ticks, crop[i].getMaxTick())));
+                biomeCoef[i] = crop[i].canGrowInBiome(biome) ? 1 : 0.5;
+            }
+            setChanged();
+        }
         if (this.getWorld().getGameTime() % 20 == 0) {
             for (int i = 0; i < downBlockSlot.size(); i++) {
                 ICrop crop = this.crop[i];
@@ -355,11 +372,11 @@ public class BlockEntityMultiCrop extends BlockEntityInventory {
                             canAdaptationCrop(i);
                         }
                         if (crop.getTick() < crop.getMaxTick()) {
-                            crop.addTick((int) (biomeCoef[i] * 20 * crop.getGrowthSpeed()));
+                            crop.addTick((int)(biomeCoef[i] * 20 * crop.getGrowthSpeed()));
                             this.useWater(crop);
                             if (pestUse[i] < 40 && !fertilizerSlot.get(0).isEmpty()) {
                                 pestUse[i]++;
-                                crop.addTick((int) (crop.getMaxTick() * 0.2));
+                                crop.addTick((int)(crop.getMaxTick() * 0.2));
                                 fertilizerSlot.get(0).shrink(1);
                             }
                             if (crop.getTick() >= crop.getMaxTick()) {
@@ -481,7 +498,6 @@ public class BlockEntityMultiCrop extends BlockEntityInventory {
                                                 genome.removeGenome(traits, cropItem);
                                                 crop.setAirRequirements(LevelPollution.LOW);
                                             }
-
                                         } else {
                                             GeneticTraits traits = genome.getGenome(enumGenetic);
                                             GeneticTraits traits1 = geneticTraitsMap.get(traits);
@@ -525,8 +541,6 @@ public class BlockEntityMultiCrop extends BlockEntityInventory {
                                                 crop.setSoilRequirements(traits1.getValue(LevelPollution.class));
                                             }
                                         }
-
-
                                     }
                                     break cycle;
                                 case WATER:
@@ -547,7 +561,7 @@ public class BlockEntityMultiCrop extends BlockEntityInventory {
                                         GeneticTraits geneticTraits = genetic.get(WorldBaseGen.random.nextInt(genetic.size()));
                                         int level = geneticTraits.getValue(Integer.class);
                                         genome.addGenome(geneticTraits, cropItem);
-                                        crop.setPestResistance(level);
+                                        GeneticsManager.applyPestBonus(crop, level);
                                     } else {
                                         GeneticTraits traits = genome.getGenome(enumGenetic);
                                         int level = traits.getValue(Integer.class);
@@ -557,23 +571,19 @@ public class BlockEntityMultiCrop extends BlockEntityInventory {
                                             if (traits.getPrev() != null) {
                                                 genome.removeGenome(traits, cropItem);
                                                 genome.addGenome(traits.getPrev(), cropItem);
-                                                crop.setPestResistance(crop.getPestResistance() - level + traits
-                                                        .getPrev()
-                                                        .getValue(Integer.class));
+                                                GeneticsManager.applyPestBonus(crop, traits.getPrev().getValue(Integer.class));
                                             } else {
                                                 genome.removeGenome(traits, cropItem);
-                                                crop.setPestResistance(crop.getPestResistance() - level);
+                                                crop.setPestResistance(crop.getDefaultPestResistance());
                                             }
                                         } else {
                                             GeneticTraits traits1 = geneticTraitsMap.get(traits);
                                             if (traits1 != null) {
                                                 genome.removeGenome(traits, cropItem);
                                                 genome.addGenome(traits1, cropItem);
-                                                crop.setPestResistance(crop.getPestResistance() - level + traits1.getValue(Integer.class));
+                                                GeneticsManager.applyPestBonus(crop, traits1.getValue(Integer.class));
                                             }
                                         }
-
-
                                     }
                                     break cycle;
                                 case WEED:
@@ -581,7 +591,7 @@ public class BlockEntityMultiCrop extends BlockEntityInventory {
                                         GeneticTraits geneticTraits = genetic.get(WorldBaseGen.random.nextInt(genetic.size()));
                                         int level = geneticTraits.getValue(Integer.class);
                                         genome.addGenome(geneticTraits, cropItem);
-                                        crop.addChanceWeed(level);
+                                        GeneticsManager.applyWeedBonus(crop, level);
                                     } else {
                                         GeneticTraits traits = genome.getGenome(enumGenetic);
                                         int level = traits.getValue(Integer.class);
@@ -591,21 +601,19 @@ public class BlockEntityMultiCrop extends BlockEntityInventory {
                                             if (traits.getPrev() != null) {
                                                 genome.removeGenome(traits, cropItem);
                                                 genome.addGenome(traits.getPrev(), cropItem);
-                                                crop.addChanceWeed(-level + traits.getPrev().getValue(Integer.class));
+                                                GeneticsManager.applyWeedBonus(crop, traits.getPrev().getValue(Integer.class));
                                             } else {
                                                 genome.removeGenome(traits, cropItem);
-                                                crop.addChanceWeed(-level);
+                                                crop.setChanceWeed(crop.getDefaultChanceWeed());
                                             }
                                         } else {
                                             GeneticTraits traits1 = geneticTraitsMap.get(traits);
                                             if (traits1 != null) {
                                                 genome.removeGenome(traits, cropItem);
                                                 genome.addGenome(traits1, cropItem);
-                                                crop.addChanceWeed(-level + traits1.getValue(Integer.class));
+                                                GeneticsManager.applyWeedBonus(crop, traits1.getValue(Integer.class));
                                             }
                                         }
-
-
                                     }
                                     break cycle;
                                 case LIGHT:
@@ -635,8 +643,6 @@ public class BlockEntityMultiCrop extends BlockEntityInventory {
                                                 crop.setLight(traits1.getValue(Integer.class));
                                             }
                                         }
-
-
                                     }
                                     break cycle;
                                 case RADIATION:
@@ -673,8 +679,6 @@ public class BlockEntityMultiCrop extends BlockEntityInventory {
                                                 crop.setRadiationRequirements(traits1.getValue(EnumLevelRadiation.class));
                                             }
                                         }
-
-
                                     }
                                     break cycle;
                                 case SEED:
@@ -705,8 +709,6 @@ public class BlockEntityMultiCrop extends BlockEntityInventory {
                                                 crop.addSizeSeed(-level + traits1.getValue(Integer.class));
                                             }
                                         }
-
-
                                     }
                                     break cycle;
                                 case YIELD:
@@ -724,7 +726,8 @@ public class BlockEntityMultiCrop extends BlockEntityInventory {
                                             if (traits.getPrev() != null) {
                                                 genome.removeGenome(traits, cropItem);
                                                 genome.addGenome(traits.getPrev(), cropItem);
-                                                crop.setYield(crop.getYield() - level + traits.getPrev().getValue(Integer.class));
+                                                crop.setYield(crop.getYield() - level + traits.getPrev().getValue(Integer
+                                                        .class));
                                             } else {
                                                 genome.removeGenome(traits, cropItem);
                                                 crop.setYield(crop.getYield() - level);
@@ -737,8 +740,6 @@ public class BlockEntityMultiCrop extends BlockEntityInventory {
                                                 crop.setYield(crop.getYield() - level + traits1.getValue(Integer.class));
                                             }
                                         }
-
-
                                     }
                                     break cycle;
                                 case BEE:
@@ -789,8 +790,6 @@ public class BlockEntityMultiCrop extends BlockEntityInventory {
                                                 crop.setChance(crop.getChance() - level + traits1.getValue(Integer.class));
                                             }
                                         }
-
-
                                     }
                                     break cycle;
                                 case GROW_SPEED:
@@ -813,7 +812,7 @@ public class BlockEntityMultiCrop extends BlockEntityInventory {
                                                         .getValue(Double.class));
                                             } else {
                                                 genome.removeGenome(traits, cropItem);
-                                                crop.setGrowthSpeed(1);
+                                                crop.setGrowthSpeed(crop.getDefaultGrowthSpeed());
                                             }
                                         } else {
                                             GeneticTraits traits1 = geneticTraitsMap.get(traits);
@@ -823,8 +822,6 @@ public class BlockEntityMultiCrop extends BlockEntityInventory {
                                                 crop.setGrowthSpeed(traits1.getValue(Double.class));
                                             }
                                         }
-
-
                                     }
                                     break cycle;
                                 case WEATHER:
@@ -854,8 +851,6 @@ public class BlockEntityMultiCrop extends BlockEntityInventory {
                                                 crop.setWeatherResistance(traits1.getValue(Integer.class));
                                             }
                                         }
-
-
                                     }
                                     break cycle;
                                 case GENOME_ADAPTIVE:
@@ -885,11 +880,10 @@ public class BlockEntityMultiCrop extends BlockEntityInventory {
                                             if (traits1 != null) {
                                                 genome.removeGenome(traits, cropItem);
                                                 genome.addGenome(traits1, cropItem);
-                                                crop.setGenomeAdaptive(crop.getGenomeAdaptive() - level + traits1.getValue(Integer.class));
+                                                crop.setGenomeAdaptive(crop.getGenomeAdaptive() - level + traits1.getValue(Integer
+                                                        .class));
                                             }
                                         }
-
-
                                     }
                                     break cycle;
                                 case GENOME_RESISTANCE:
@@ -907,7 +901,8 @@ public class BlockEntityMultiCrop extends BlockEntityInventory {
                                             if (traits.getPrev() != null) {
                                                 genome.removeGenome(traits, cropItem);
                                                 genome.addGenome(traits.getPrev(), cropItem);
-                                                crop.setGenomeResistance(crop.getGenomeResistance() - level + traits
+                                                crop.setGenomeResistance(crop.getGenomeResistance() - level
+                                                        + traits
                                                         .getPrev()
                                                         .getValue(Integer.class));
                                             } else {
@@ -919,12 +914,11 @@ public class BlockEntityMultiCrop extends BlockEntityInventory {
                                             if (traits1 != null) {
                                                 genome.removeGenome(traits, cropItem);
                                                 genome.addGenome(traits1, cropItem);
-                                                crop.setGenomeResistance(crop.getGenomeResistance() - level + traits1.getValue(
+                                                crop.setGenomeResistance(crop.getGenomeResistance() - level
+                                                        + traits1.getValue(
                                                         Integer.class));
                                             }
                                         }
-
-
                                     }
                                     break cycle;
                             }
@@ -934,5 +928,4 @@ public class BlockEntityMultiCrop extends BlockEntityInventory {
             }
         }
     }
-
 }

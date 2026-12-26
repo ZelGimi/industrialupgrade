@@ -8,15 +8,12 @@ import net.minecraft.world.entity.player.Player;
 import java.io.IOException;
 
 public class PacketRadiationChunk implements IPacket {
-
     private CustomPacketBuffer buffer;
 
     public PacketRadiationChunk() {
-
     }
 
     public PacketRadiationChunk(Radiation radiation) {
-
     }
 
     @Override
@@ -50,5 +47,4 @@ public class PacketRadiationChunk implements IPacket {
     public EnumTypePacket getPacketType() {
         return EnumTypePacket.SERVER;
     }
-
 }

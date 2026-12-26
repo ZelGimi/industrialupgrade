@@ -1,6 +1,5 @@
 package com.denfop.utils;
 
-
 import com.denfop.datacomponent.DataComponentsInit;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -41,11 +40,11 @@ public final class CapturedMobUtils {
                 buf.writeBoolean(value.getCustomName() != null);
                 if (value.getCustomName() != null) {
                     buf.writeUtf(value.getCustomName());
-                }
+        }
                 buf.writeDouble(value.getCoefficient());
                 buf.writeInt(value.getColor());
                 buf.writeUtf(value.getResource());
-            },
+    },
             buf -> {
                 ResourceLocation id = buf.readResourceLocation();
                 String name = buf.readBoolean() ? buf.readUtf() : null;
@@ -53,9 +52,10 @@ public final class CapturedMobUtils {
                 int color = buf.readInt();
                 String resource = buf.readUtf();
                 return new CapturedMobUtils(id, name, coeff, color, resource);
-            }
+    }
     );
-    public static CapturedMobUtils EMPTY = new CapturedMobUtils(ResourceLocation.tryParse("pig"), "", 0, 0, "");
+    public static CapturedMobUtils EMPTY = new CapturedMobUtils(ResourceLocation.tryParse("pig"), "", 0, 0,
+            "");
     public static DataEntities data = new DataEntities();
     private final ResourceLocation entityId;
     @Nullable
@@ -64,7 +64,8 @@ public final class CapturedMobUtils {
     private final String resource;
     private final int color;
 
-    public CapturedMobUtils(ResourceLocation entityId, @Nullable String customName, double coefficient, int color, String resource) {
+    public CapturedMobUtils(ResourceLocation entityId, @Nullable String customName, double coefficient, int color,
+            String resource) {
         this.entityId = entityId;
         this.customName = customName;
         this.coefficient = coefficient;
@@ -101,7 +102,8 @@ public final class CapturedMobUtils {
     }
 
     public static CapturedMobUtils create(@Nullable Entity entity) {
-        return entity instanceof LivingEntity && entity.isAlive() && !entity.level().isClientSide() && !(entity instanceof Player) && !isBlacklisted(
+        return entity instanceof LivingEntity && entity.isAlive() && !entity.level().isClientSide() && !(entity instanceof Player)
+                && !isBlacklisted(
                 entity) ? new CapturedMobUtils((LivingEntity) entity) : CapturedMobUtils.EMPTY;
     }
 
@@ -133,7 +135,8 @@ public final class CapturedMobUtils {
         return entityId;
     }
 
-    public @Nullable String getCustomName() {
+    public @Nullable
+    String getCustomName() {
         return customName;
     }
 
@@ -143,10 +146,13 @@ public final class CapturedMobUtils {
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
+        if (this == o)
+            return true;
+        if (o == null || getClass() != o.getClass())
+            return false;
         CapturedMobUtils that = (CapturedMobUtils) o;
-        return Double.compare(coefficient, that.coefficient) == 0 && color == that.color && Objects.equals(entityId, that.entityId) && Objects.equals(customName, that.customName) && Objects.equals(resource, that.resource);
+        return Double.compare(coefficient, that.coefficient) == 0 && color == that.color && Objects.equals(entityId,
+                that.entityId) && Objects.equals(customName, that.customName) && Objects.equals(resource, that.resource);
     }
 
     @Override
@@ -157,7 +163,6 @@ public final class CapturedMobUtils {
     public double getCoefficient() {
         return coefficient;
     }
-
 
     @Nonnull
     public CompoundTag toNbt(@Nullable CompoundTag nbt) {
@@ -200,7 +205,6 @@ public final class CapturedMobUtils {
 
                 return entity;
             }
-
         }
     }
 

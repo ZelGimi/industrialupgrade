@@ -1,12 +1,10 @@
 package com.denfop.api.windsystem;
 
-
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 
 public interface IWindMechanism {
-
     EnumRotorSide getRotorSide();
 
     void setRotorSide(EnumRotorSide rotorSide);

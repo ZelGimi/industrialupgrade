@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.blockentity.MultiBlockEntity;
@@ -12,10 +11,9 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityPhotonicScanner extends BlockEntityScanner {
-
-
     public BlockEntityPhotonicScanner(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismInt("photonic_scanner_operation_length", 1000), BlocksPhotonicMachine.photonic_scanner, pos, state);
+        super(ModConfig.mechanismInt("photonic_scanner_operation_length", 1000), BlocksPhotonicMachine.photonic_scanner,
+                pos, state);
     }
 
     @Override
@@ -30,5 +28,4 @@ public class BlockEntityPhotonicScanner extends BlockEntityScanner {
     public BlockTileEntity getBlock() {
         return IUItem.pho_machine.getBlock(getTeBlock().getId());
     }
-
 }

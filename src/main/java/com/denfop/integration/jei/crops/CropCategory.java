@@ -27,7 +27,6 @@ import java.util.Arrays;
 import java.util.List;
 
 public class CropCategory extends ScreenMain implements IRecipeCategory<CropHandler> {
-
     private final IDrawableStatic bg;
     private final JeiInform jeiInform;
 
@@ -56,7 +55,6 @@ public class CropCategory extends ScreenMain implements IRecipeCategory<CropHand
         return Localization.translate("crop.jei1");
     }
 
-
     @SuppressWarnings("removal")
     @Nonnull
     @Override
@@ -65,7 +63,8 @@ public class CropCategory extends ScreenMain implements IRecipeCategory<CropHand
     }
 
     @Override
-    public void draw(CropHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX, double mouseY) {
+    public void draw(CropHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX,
+            double mouseY) {
         draw(stack, "->", 65, 48, 4210752);
     }
 
@@ -77,15 +76,11 @@ public class CropCategory extends ScreenMain implements IRecipeCategory<CropHand
         for (int i = 0; i < list.size(); i++) {
             int yDisplayPosition1 = 75 + (20 - list.size()) * i - list.size() * 16;
             builder.addSlot(RecipeIngredientRole.INPUT, 60 - 21, yDisplayPosition1).addItemStack(list.get(i));
-
         }
         builder.addSlot(RecipeIngredientRole.INPUT, 85, 44).addItemStack(recipes.getOutputs());
     }
 
-
     protected ResourceLocation getTexture() {
         return ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guivein.png");
     }
-
-
 }

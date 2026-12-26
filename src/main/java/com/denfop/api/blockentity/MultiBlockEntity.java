@@ -1,6 +1,5 @@
 package com.denfop.api.blockentity;
 
-
 import com.denfop.IUCore;
 import com.denfop.blockentity.base.BlockEntityBase;
 import com.denfop.blocks.ISubEnum;
@@ -19,9 +18,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Set;
 
-
 public interface MultiBlockEntity extends ISubEnum {
-
     MapColor CABLE = MapColor.WOOL;
 
     boolean hasItem();
@@ -29,7 +26,6 @@ public interface MultiBlockEntity extends ISubEnum {
     default boolean hasUniqueName() {
         return false;
     }
-
 
     default String getUniqueName() {
         return "";

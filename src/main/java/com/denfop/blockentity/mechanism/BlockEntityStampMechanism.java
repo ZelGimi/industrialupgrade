@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.Recipes;
@@ -40,7 +39,6 @@ import java.util.Set;
 
 public class BlockEntityStampMechanism extends BlockEntityElectricMachine implements
         IUpgradableBlock, IUpdateTick, IUpdatableTileEvent, IHasRecipe {
-
     public final InventoryUpgrade upgradeSlot;
     public final ComponentUpgradeSlots componentUpgrade;
     public final ComponentProgress componentProgress;
@@ -53,7 +51,8 @@ public class BlockEntityStampMechanism extends BlockEntityElectricMachine implem
     public MachineRecipe output;
 
     public BlockEntityStampMechanism(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismDouble("stamping_machine_energy_storage", 200.0D), 1, 1, BlockBaseMachine3Entity.stamp_mechanism, pos, state);
+        super(ModConfig.mechanismDouble("stamping_machine_energy_storage", 200.0D), 1, 1, BlockBaseMachine3Entity.stamp_mechanism,
+                pos, state);
         Recipes.recipes.addInitRecipes(this);
         this.upgradeSlot = new InventoryUpgrade(this, 4);
         this.componentUpgrade = this.addComponent(new ComponentUpgradeSlots(this, upgradeSlot));
@@ -65,8 +64,10 @@ public class BlockEntityStampMechanism extends BlockEntityElectricMachine implem
         this.componentProcess.setHasAudio(false);
         this.componentProcess.setSlotOutput(outputSlot);
         this.componentProcess.setInvSlotRecipes(this.inputSlotA);
-        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("stamping_machine_soil_pollution_amount", 0.1D)));
-        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("stamping_machine_air_pollution_amount", 0.1D)));
+        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("stamping_machine_soil_pollution_amount",
+                0.1D)));
+        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("stamping_machine_air_pollution_amount",
+                0.1D)));
         this.inputSlotB = new Inventory(this, Inventory.TypeItemSlot.INPUT, 1) {
             @Override
             public boolean canPlaceItem(final int index, final ItemStack stack) {
@@ -107,7 +108,6 @@ public class BlockEntityStampMechanism extends BlockEntityElectricMachine implem
         };
 
         this.componentUpgrades = this.addComponent(new ComponentUpgrade(this, TypeUpgrade.INSTANT, TypeUpgrade.STACK));
-
     }
 
     public static void addRecipe(String name, ItemStack output, Object... objects) {
@@ -129,34 +129,37 @@ public class BlockEntityStampMechanism extends BlockEntityElectricMachine implem
         return new ContainerMenuStamp(this, var1);
     }
 
-
     public void addInformation(ItemStack stack, List<String> tooltip) {
         if (!Keyboard.isKeyDown(Keyboard.KEY_LSHIFT)) {
             tooltip.add(Localization.translate("press.lshift"));
         }
         if (Keyboard.isKeyDown(Keyboard.KEY_LSHIFT)) {
-            tooltip.add(Localization.translate("iu.machines_work_energy") + this.componentProcess.getEnergyConsume() + Localization.translate(
+            tooltip.add(Localization.translate("iu.machines_work_energy") + this.componentProcess.getEnergyConsume()
+                    + Localization.translate(
                     "iu.machines_work_energy_type_eu"));
             tooltip.add(Localization.translate("iu.machines_work_length") + this.componentProcess.getDefaultOperationLength());
         }
         super.addInformation(stack, tooltip);
-
     }
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenStamp((ContainerMenuStamp) menu);
     }
 
     @Override
     public void init() {
-        addRecipe("stamp_plate", new ItemStack(IUItem.reactor_plate.getItem()), "c:plates/Iron", "c:ingots/Lead", "c:ingots/Tin", "c:gems/Quartz");
-        addRecipe("stamp_plate", new ItemStack(IUItem.adv_reactor_plate.getItem()), "c:plates/Bronze", new ItemStack(IUItem.reactor_plate.getItem()),
+        addRecipe("stamp_plate", new ItemStack(IUItem.reactor_plate.getItem()), "c:plates/Iron", "c:ingots/Lead",
+                "c:ingots/Tin", "c:gems/Quartz");
+        addRecipe("stamp_plate", new ItemStack(IUItem.adv_reactor_plate.getItem()), "c:plates/Bronze", new ItemStack(IUItem
+                .reactor_plate.getItem()),
                 "c:storage_blocks/Redstone",
                 "c:ingots/Spinel"
         );
-        addRecipe("stamp_plate", new ItemStack(IUItem.imp_reactor_plate.getItem()), ModUtils.setSize(IUItem.advancedAlloy, 4),
+        addRecipe("stamp_plate", new ItemStack(IUItem.imp_reactor_plate.getItem()), ModUtils.setSize(IUItem.advancedAlloy,
+                4),
                 "c:ingots/Aluminium",
                 "c:ingots/Vanadoalumite", new ItemStack(IUItem.adv_reactor_plate.getItem())
         );
@@ -165,13 +168,16 @@ public class BlockEntityStampMechanism extends BlockEntityElectricMachine implem
                 new ItemStack(IUItem.plast.getItem()), new ItemStack(IUItem.imp_reactor_plate.getItem())
         );
 
-        addRecipe("stamp_vent", new ItemStack(IUItem.vent.getItem()), "c:gears/Chromium", "c:storage_blocks/Copper", new ItemStack(Items.REDSTONE, 4),
+        addRecipe("stamp_vent", new ItemStack(IUItem.vent.getItem()), "c:gears/Chromium", "c:storage_blocks/Copper",
+                new ItemStack(Items.REDSTONE, 4),
                 "c:ingots/Iron"
         );
-        addRecipe("stamp_vent", new ItemStack(IUItem.adv_Vent.getItem()), new ItemStack(IUItem.vent.getItem()), "c:plates/Gold", "c:ingots/Electrum",
+        addRecipe("stamp_vent", new ItemStack(IUItem.adv_Vent.getItem()), new ItemStack(IUItem.vent.getItem()),
+                "c:plates/Gold", "c:ingots/Electrum",
                 "c:ingots/Bronze"
         );
-        addRecipe("stamp_vent", new ItemStack(IUItem.imp_Vent.getItem()), new ItemStack(IUItem.adv_Vent.getItem()), "c:gems/Diamond", "c:plates/Platinum",
+        addRecipe("stamp_vent", new ItemStack(IUItem.imp_Vent.getItem()), new ItemStack(IUItem.adv_Vent.getItem()),
+                "c:gems/Diamond", "c:plates/Platinum",
                 "c:rods/Iridium"
         );
         addRecipe(
@@ -183,13 +189,13 @@ public class BlockEntityStampMechanism extends BlockEntityElectricMachine implem
                 "c:plates/Germanium"
         );
 
-
         addRecipe("stamp_vent", new ItemStack(IUItem.componentVent.getItem()), new ItemStack(IUItem.vent.getItem()),
                 new ItemStack(IUItem.plastic_plate.getItem(), 4),
                 "c:plates/Iron",
                 "c:ingots/Tungsten"
         );
-        addRecipe("stamp_vent", new ItemStack(IUItem.adv_componentVent.getItem()), new ItemStack(IUItem.componentVent.getItem()), "c:plates/Aluminium",
+        addRecipe("stamp_vent", new ItemStack(IUItem.adv_componentVent.getItem()), new ItemStack(IUItem.componentVent.getItem()),
+                "c:plates/Aluminium",
                 "c:ingots/Iron",
                 new ItemStack(IUItem.iudust.getStack(29), 8)
         );
@@ -201,34 +207,37 @@ public class BlockEntityStampMechanism extends BlockEntityElectricMachine implem
                 "c:ingots/Duralumin",
                 "c:storage_blocks/Redstone"
         );
-        addRecipe("stamp_vent", new ItemStack(IUItem.per_componentVent.getItem()), new ItemStack(IUItem.imp_componentVent.getItem()),
+        addRecipe("stamp_vent", new ItemStack(IUItem.per_componentVent.getItem()), new ItemStack(IUItem.imp_componentVent
+                .getItem()),
                 "c:storage_blocks/Diamond",
                 new ItemStack(IUItem.crafting_elements.getStack(319), 4),
                 "c:plates/Iridium"
         );
 
-
-        addRecipe("stamp_exchanger", new ItemStack(IUItem.heat_exchange.getItem()), new ItemStack(IUItem.crafting_elements.getStack(122), 2),
+        addRecipe("stamp_exchanger", new ItemStack(IUItem.heat_exchange.getItem()), new ItemStack(IUItem.crafting_elements
+                .getStack(122), 2),
                 new ItemStack(IUItem.crafting_elements.getStack(280), 4),
                 new ItemStack(IUItem.crafting_elements.getStack(277), 1),
                 "c:ingots/Zinc"
         );
-        addRecipe("stamp_exchanger", new ItemStack(IUItem.adv_heat_exchange.getItem()), new ItemStack(IUItem.heat_exchange.getItem()),
+        addRecipe("stamp_exchanger", new ItemStack(IUItem.adv_heat_exchange.getItem()), new ItemStack(IUItem.heat_exchange
+                .getItem()),
                 new ItemStack(IUItem.plastic_plate.getItem(), 4),
                 "c:storage_blocks/Redstone",
                 "c:ingots/Redbrass"
         );
-        addRecipe("stamp_exchanger", new ItemStack(IUItem.imp_heat_exchange.getItem()), new ItemStack(IUItem.adv_heat_exchange.getItem()),
+        addRecipe("stamp_exchanger", new ItemStack(IUItem.imp_heat_exchange.getItem()), new ItemStack(IUItem.adv_heat_exchange
+                .getItem()),
                 new ItemStack(IUItem.crafting_elements.getStack(320), 1),
                 "c:ingots/Titanium",
                 "c:plates/Germanium"
         );
-        addRecipe("stamp_exchanger", new ItemStack(IUItem.per_heat_exchange.getItem()), new ItemStack(IUItem.imp_heat_exchange.getItem()),
+        addRecipe("stamp_exchanger", new ItemStack(IUItem.per_heat_exchange.getItem()), new ItemStack(IUItem.imp_heat_exchange
+                .getItem()),
                 IUItem.compresscarbon.getItem(),
                 IUItem.compressAlloy.getItem(),
                 new ItemStack(IUItem.iudust.getStack(24), 16)
         );
-
 
         addRecipe("stamp_capacitor", new ItemStack(IUItem.capacitor.getItem()), new ItemStack(IUItem.reactor_plate.getItem()),
                 "c:storage_blocks/Bronze",
@@ -251,7 +260,8 @@ public class BlockEntityStampMechanism extends BlockEntityElectricMachine implem
                 "c:plates/Vitalium"
         );
 
-        addRecipe("stamp_coolant", new ItemStack(IUItem.coolant.getItem()), ModUtils.getCellFromFluid(FluidName.fluidhydrogen.getInstance().get()),
+        addRecipe("stamp_coolant", new ItemStack(IUItem.coolant.getItem()), ModUtils.getCellFromFluid(FluidName.fluidhydrogen
+                .getInstance().get()),
                 "c:storage_blocks/Iron",
                 "c:ingots/Lithium",
                 "c:ingots/Tin"
@@ -278,7 +288,6 @@ public class BlockEntityStampMechanism extends BlockEntityElectricMachine implem
 
     @Override
     public void onUpdate() {
-
     }
 
     @Override
@@ -311,8 +320,6 @@ public class BlockEntityStampMechanism extends BlockEntityElectricMachine implem
             inputSlotA.load();
             this.getOutput();
         }
-
-
     }
 
     @Override
@@ -340,6 +347,4 @@ public class BlockEntityStampMechanism extends BlockEntityElectricMachine implem
                 UpgradableProperty.ItemInput
         );
     }
-
-
 }

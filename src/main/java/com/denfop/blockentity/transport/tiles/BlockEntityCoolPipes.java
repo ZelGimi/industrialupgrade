@@ -25,10 +25,7 @@ import net.neoforged.neoforge.common.NeoForge;
 import java.io.IOException;
 import java.util.*;
 
-
 public class BlockEntityCoolPipes extends BlockEntityMultiCable implements ICoolConductor {
-
-
     private final ConductorInfo conductorCool;
     public boolean addedToEnergyNet;
     protected CoolType cableType;
@@ -59,7 +56,6 @@ public class BlockEntityCoolPipes extends BlockEntityMultiCable implements ICool
         double capacity;
         capacity = type.capacity;
         info.add(Localization.translate("iu.transport.cold") + "-" + ModUtils.getString(capacity) + " °C");
-
     }
 
     public ICableItem getCableItem() {
@@ -133,7 +129,7 @@ public class BlockEntityCoolPipes extends BlockEntityMultiCable implements ICool
 
     public CompoundTag writeToNBT(CompoundTag nbt) {
         super.writeToNBT(nbt);
-        nbt.putByte("cableType", (byte) this.cableType.ordinal());
+        nbt.putByte("cableType",(byte) this.cableType.ordinal());
         return nbt;
     }
 
@@ -145,9 +141,7 @@ public class BlockEntityCoolPipes extends BlockEntityMultiCable implements ICool
             NeoForge.EVENT_BUS.post(new CoolTileLoadEvent(this, this.getWorld()));
             this.addedToEnergyNet = true;
             this.updateConnectivity();
-
         }
-
     }
 
     @Override
@@ -179,7 +173,6 @@ public class BlockEntityCoolPipes extends BlockEntityMultiCable implements ICool
             this.addedToEnergyNet = false;
         }
 
-
         super.onUnloaded();
     }
 
@@ -188,7 +181,6 @@ public class BlockEntityCoolPipes extends BlockEntityMultiCable implements ICool
         if (!this.getWorld().isClientSide) {
             this.updateConnectivity();
         }
-
     }
 
     @Override
@@ -201,13 +193,12 @@ public class BlockEntityCoolPipes extends BlockEntityMultiCable implements ICool
         typeColdCable = cable;
     }
 
-
     public void updateConnectivity() {
         byte newConnectivity = 0;
         Direction[] var4 = Direction.values();
 
         for (Direction dir : var4) {
-            newConnectivity = (byte) (newConnectivity << 1);
+            newConnectivity = (byte)(newConnectivity << 1);
             ICoolTile tile = energyCoolConductorMap.get(dir);
             if (!this.getBlackList().contains(dir)) {
                 if ((tile instanceof ICoolAcceptor && ((ICoolAcceptor) tile).acceptsCoolFrom(
@@ -217,11 +208,9 @@ public class BlockEntityCoolPipes extends BlockEntityMultiCable implements ICool
                         this,
                         dir.getOpposite()
                 )) && this.canInteractWith()) {
-                    newConnectivity = (byte) (newConnectivity + 1);
+                    newConnectivity = (byte)(newConnectivity + 1);
                 }
             }
-
-
         }
 
         setConnectivity(newConnectivity);
@@ -241,7 +230,6 @@ public class BlockEntityCoolPipes extends BlockEntityMultiCable implements ICool
     }
 
     public boolean canInteractWith() {
-
         return true;
     }
 
@@ -249,14 +237,12 @@ public class BlockEntityCoolPipes extends BlockEntityMultiCable implements ICool
         return this.cableType.capacity + 1;
     }
 
-
     @Override
     public void update_render() {
         if (!this.getWorld().isClientSide) {
             this.updateConnectivity();
         }
     }
-
 
     public CustomPacketBuffer writePacket() {
         final CustomPacketBuffer packet = super.writePacket();
@@ -280,11 +266,8 @@ public class BlockEntityCoolPipes extends BlockEntityMultiCable implements ICool
         }
     }
 
-
     @Override
     public BlockEntity getTile() {
         return this;
     }
-
-
 }

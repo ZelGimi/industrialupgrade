@@ -1,0 +1,20 @@
+{
+  "type": "industrialupgrade:refrigerator",
+  "inputs": [
+    {
+      "type": "fluid",
+      "amount": 250,
+      "id": "industrialupgrade:iufluidhot_coolant",
+      "toFluidRecipe": true
+    }
+  ],
+  "isFluidRecipe": true,
+  "outputs": [
+    {
+      "type": "fluid",
+      "amount": 150,
+      "id": "industrialupgrade:iufluidcoolant",
+      "toFluidRecipe": true
+    }
+  ]
+}

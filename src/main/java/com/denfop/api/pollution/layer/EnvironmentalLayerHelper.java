@@ -10,17 +10,18 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 
 public final class EnvironmentalLayerHelper {
-
     private EnvironmentalLayerHelper() {
     }
 
-    public static boolean tryAccumulate(ServerLevel level, ChunkPos chunkPos, Block block, float baseChance, boolean boostFromWeather) {
+    public static boolean tryAccumulate(ServerLevel level, ChunkPos chunkPos, Block block, float baseChance,
+            boolean boostFromWeather) {
         int worldX = (chunkPos.x << 4) + level.random.nextInt(16);
         int worldZ = (chunkPos.z << 4) + level.random.nextInt(16);
         return tryAccumulate(level, worldX, worldZ, block, baseChance, boostFromWeather);
     }
 
-    public static boolean tryAccumulate(ServerLevel level, int worldX, int worldZ, Block block, float baseChance, boolean boostFromWeather) {
+    public static boolean tryAccumulate(ServerLevel level, int worldX, int worldZ, Block block, float baseChance,
+            boolean boostFromWeather) {
         if (!(block instanceof AbstractLayerDustBlock<?>)) {
             return false;
         }

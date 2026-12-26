@@ -63,8 +63,6 @@ import java.util.Set;
 ;
 
 public enum BlockGasReactorEntity implements MultiBlockEntity {
-
-
     gas_cell(BlockEntitySimpleCell.class, 0),
     adv_gas_cell(BlockEntityAdvCell.class, 1),
     imp_gas_cell(BlockEntityImpCell.class, 2),
@@ -107,7 +105,6 @@ public enum BlockGasReactorEntity implements MultiBlockEntity {
     per_gas_chamber(BlockEntityPerChamber.class, 39),
     ;
 
-
     private final Class<? extends BlockEntityBase> teClass;
     private final int itemMeta;
     private final Rarity rarity;
@@ -120,7 +117,6 @@ public enum BlockGasReactorEntity implements MultiBlockEntity {
 
     BlockGasReactorEntity(final Class<? extends BlockEntityBase> teClass, final int itemMeta) {
         this(teClass, itemMeta, Rarity.UNCOMMON);
-
     }
 
     ;
@@ -129,10 +125,7 @@ public enum BlockGasReactorEntity implements MultiBlockEntity {
         this.teClass = teClass;
         this.itemMeta = itemMeta;
         this.rarity = rarity;
-
-
     }
-
 
     public int getIDBlock() {
         return idBlock;
@@ -149,14 +142,12 @@ public enum BlockGasReactorEntity implements MultiBlockEntity {
 
     public void buildDummies() {
         final ModContainer mc = IUCore.instance.modContainer;
-        if (mc == null || !Constants.MOD_ID.equals(mc.getModId())) {
-            throw new IllegalAccessError("Don't mess with this please.");
-        }
+
         if (this.getTeClass() != null) {
             try {
-                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO, defaultState);
+                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO,
+                        defaultState);
             } catch (Exception e) {
-
             }
         }
     }
@@ -181,7 +172,6 @@ public enum BlockGasReactorEntity implements MultiBlockEntity {
         return "gas_reactor";
     }
 
-
     @Override
     public String getName() {
         return this.name();
@@ -191,7 +181,6 @@ public enum BlockGasReactorEntity implements MultiBlockEntity {
     public int getId() {
         return this.itemMeta;
     }
-
 
     @Override
     public boolean hasItem() {
@@ -205,7 +194,6 @@ public enum BlockGasReactorEntity implements MultiBlockEntity {
 
     @Override
     public boolean hasActive() {
-        // TODO Auto-generated method stub
         return true;
     }
 

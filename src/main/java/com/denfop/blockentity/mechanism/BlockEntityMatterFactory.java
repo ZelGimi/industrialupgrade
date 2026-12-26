@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.Recipes;
@@ -27,7 +26,6 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
 public class BlockEntityMatterFactory extends BlockEntityElectricMachine implements IUpdateTick, IHasRecipe {
-
     public final InventoryRecipes inputSlotA;
     public final ComponentTimer timer;
     private final SoilPollutionComponent pollutionSoil;
@@ -35,12 +33,15 @@ public class BlockEntityMatterFactory extends BlockEntityElectricMachine impleme
     public MachineRecipe output;
 
     public BlockEntityMatterFactory(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismDouble("active_matter_factory_energy_storage", 2000.0D), 14, 1, BlockBaseMachine3Entity.matter_factory, pos, state);
+        super(ModConfig.mechanismDouble("active_matter_factory_energy_storage", 2000.0D), 14, 1, BlockBaseMachine3Entity
+                .matter_factory, pos, state);
         this.inputSlotA = new InventoryRecipes(this, "active_matter_factory", this);
         this.timer = this.addComponent(new ComponentTimer(this, new Timer(0, 1, 0)));
         Recipes.recipes.addInitRecipes(this);
-        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("active_matter_factory_soil_pollution_amount", 0.1D)));
-        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("active_matter_factory_air_pollution_amount", 0.1D)));
+        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("active_matter_factory_soil_pollution_amount",
+                0.1D)));
+        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("active_matter_factory_air_pollution_amount",
+                0.1D)));
     }
 
     public static void addRecipe(ItemStack container, int output) {
@@ -66,7 +67,8 @@ public class BlockEntityMatterFactory extends BlockEntityElectricMachine impleme
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenMatterFactory((ContainerMenuMatterFactory) menu);
     }
 
@@ -77,7 +79,6 @@ public class BlockEntityMatterFactory extends BlockEntityElectricMachine impleme
 
     @Override
     public void onUpdate() {
-
     }
 
     public void onLoaded() {
@@ -86,8 +87,6 @@ public class BlockEntityMatterFactory extends BlockEntityElectricMachine impleme
             inputSlotA.load();
             this.getOutput();
         }
-
-
     }
 
     @Override
@@ -147,5 +146,4 @@ public class BlockEntityMatterFactory extends BlockEntityElectricMachine impleme
         addRecipe(new ItemStack(IUItem.sunnariumpanel.getStack(11), 2), 318);
         addRecipe(new ItemStack(IUItem.sunnariumpanel.getStack(12), 2), 353);
     }
-
 }

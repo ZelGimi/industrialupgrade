@@ -1,8 +1,13 @@
 package com.denfop.villager;
 
+import net.minecraft.util.RandomSource;
 import net.minecraft.util.Tuple;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.neoforged.neoforge.common.BasicItemListing;
+
+import java.util.Objects;
+import java.util.function.Function;
 
 public class TradeBuilder {
     Profession profession;
@@ -10,10 +15,10 @@ public class TradeBuilder {
     int xp = 2;
     int maxUse = 8;
     private ItemStack result;
+    private Function<RandomSource, ItemStack> resultFactory;
     private ItemStack second = ItemStack.EMPTY;
     private ItemStack first = ItemStack.EMPTY;
 
-    //  MerchantOffers
     public TradeBuilder(ItemStack stack) {
         this.result = stack;
     }
@@ -47,6 +52,13 @@ public class TradeBuilder {
 
     public TradeBuilder setResult(ItemStack result) {
         this.result = result;
+        this.resultFactory = null;
+        return this;
+    }
+
+    public TradeBuilder setResultFactory(Function<RandomSource, ItemStack> factory) {
+        this.resultFactory = Objects.requireNonNull(factory);
+        this.result = null;
         return this;
     }
 
@@ -67,7 +79,23 @@ public class TradeBuilder {
 
     public void build() {
         Tuple<Profession, Integer> professionLevel = new Tuple<>(this.profession, level);
-        MerchantOffer offer = new MerchantOffer(first, second, result, maxUse, xp, 0.05f);
-        TradingSystem.instance.register(professionLevel, offer);
+        if (resultFactory == null) {
+            MerchantOffer offer = new MerchantOffer(first, second, result, maxUse, xp, 0.05f);
+            TradingSystem.instance.register(professionLevel, offer);
+            return;
+        }
+
+        final var factory = resultFactory;
+        final ItemStack price = first.copy();
+        final ItemStack price2 = second.copy();
+        final int uses = maxUse;
+        final int experience = xp;
+        TradingSystem.instance.registerListing(professionLevel,(trader, random) -> {
+            ItemStack generated = factory.apply(random);
+            if (generated == null || generated.isEmpty())
+                return null;
+            return new BasicItemListing(price.copy(), price2.copy(), generated.copy(),
+                    uses, experience, 0.05f).getOffer(trader, random);
+        });
     }
 }

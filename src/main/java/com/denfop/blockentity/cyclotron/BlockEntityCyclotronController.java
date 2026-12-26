@@ -39,7 +39,6 @@ import java.io.IOException;
 import java.util.List;
 
 public class BlockEntityCyclotronController extends BlockEntityMultiBlockBase implements IController, IHasRecipe {
-
     public ICoolant coolant;
     public ICryogen cryogen;
     public IElectrostaticDeflector electrostaticDeflector;
@@ -93,22 +92,26 @@ public class BlockEntityCyclotronController extends BlockEntityMultiBlockBase im
         try {
             FluidTank fluidTank2 = (FluidTank) DecoderHandler.decode(customPacketBuffer);
             if (fluidTank2 != null) {
-                this.coolant.getCoolantTank().readFromNBT(customPacketBuffer.registryAccess(), fluidTank2.writeToNBT(customPacketBuffer.registryAccess(), new CompoundTag()));
+                this.coolant.getCoolantTank().readFromNBT(customPacketBuffer.registryAccess(), fluidTank2.writeToNBT(customPacketBuffer
+                        .registryAccess(), new CompoundTag()));
             }
             fluidTank2 = (FluidTank) DecoderHandler.decode(customPacketBuffer);
             if (fluidTank2 != null) {
-                this.cryogen.getCryogenTank().readFromNBT(customPacketBuffer.registryAccess(), fluidTank2.writeToNBT(customPacketBuffer.registryAccess(), new CompoundTag()));
+                this.cryogen.getCryogenTank().readFromNBT(customPacketBuffer.registryAccess(), fluidTank2.writeToNBT(customPacketBuffer
+                        .registryAccess(), new CompoundTag()));
             }
             positrons.getPositrons().onNetworkUpdate(customPacketBuffer);
             quantum.getQuantum().onNetworkUpdate(customPacketBuffer);
             bombardmentChamber
                     .getInputSlot()
-                    .readFromNbt(customPacketBuffer.registryAccess(), ((Inventory) (DecoderHandler.decode(customPacketBuffer))).writeToNbt(customPacketBuffer.registryAccess(), new CompoundTag()));
+                    .readFromNbt(customPacketBuffer.registryAccess(),((Inventory)(DecoderHandler.decode(customPacketBuffer)))
+                    .writeToNbt(customPacketBuffer.registryAccess(), new CompoundTag()));
             boolean empty = customPacketBuffer.readBoolean();
             if (empty && !bombardmentChamber.getInputSlot().isEmpty()) {
                 bombardmentChamber.getInputSlot().set(0, ItemStack.EMPTY);
             }
-            electrostaticDeflector.getOutputSlot().readFromNbt(customPacketBuffer.registryAccess(), ((Inventory) (DecoderHandler.decode(customPacketBuffer))).writeToNbt(customPacketBuffer.registryAccess(),
+            electrostaticDeflector.getOutputSlot().readFromNbt(customPacketBuffer.registryAccess(),((Inventory)(DecoderHandler
+                    .decode(customPacketBuffer))).writeToNbt(customPacketBuffer.registryAccess(),
                     new CompoundTag()));
             empty = customPacketBuffer.readBoolean();
             if (empty && !electrostaticDeflector.getOutputSlot().isEmpty()) {
@@ -126,10 +129,10 @@ public class BlockEntityCyclotronController extends BlockEntityMultiBlockBase im
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenCyclotronController((ContainerMenuCyclotronController) menu);
     }
-
 
     @Override
     public void updateEntityServer() {
@@ -139,7 +142,8 @@ public class BlockEntityCyclotronController extends BlockEntityMultiBlockBase im
                     .getQuantum()
                     .getEnergy() > 10 && this.positrons
                     .getPositrons()
-                    .getEnergy() > this.bombardmentChamber.getPositrons() && this.bombardmentChamber.getRecipeOutput() != null && this.bombardmentChamber
+                    .getEnergy() > this.bombardmentChamber.getPositrons() && this.bombardmentChamber.getRecipeOutput() != null
+                    && this.bombardmentChamber
                     .getInputSlot()
                     .continue_process(this.bombardmentChamber.getRecipeOutput()) && this.electrostaticDeflector
                     .getOutputSlot()
@@ -150,9 +154,11 @@ public class BlockEntityCyclotronController extends BlockEntityMultiBlockBase im
                 this.progress += 1;
                 this.quantum.getQuantum().useEnergy(10);
                 this.positrons.getPositrons().useEnergy(this.bombardmentChamber.getPositrons());
-                this.cryogen.getCryogenTank().drain(2 * this.bombardmentChamber.getCryogen(), IFluidHandler.FluidAction.EXECUTE);
+                this.cryogen.getCryogenTank().drain(2 * this.bombardmentChamber.getCryogen(), IFluidHandler.FluidAction
+                        .EXECUTE);
                 if (this.coolant.getCoolantTank().getFluidAmount() + 1 < this.coolant.getCoolantTank().getCapacity()) {
-                    this.coolant.getCoolantTank().fill(new FluidStack(FluidName.fluidcoolant.getInstance().get(), 1), IFluidHandler.FluidAction.EXECUTE);
+                    this.coolant.getCoolantTank().fill(new FluidStack(FluidName.fluidcoolant.getInstance().get(),
+                            1), IFluidHandler.FluidAction.EXECUTE);
                 }
                 if (this.progress >= 1000) {
                     this.progress = 0;
@@ -199,13 +205,10 @@ public class BlockEntityCyclotronController extends BlockEntityMultiBlockBase im
             quantum = null;
             bombardmentChamber = null;
         }
-
-
     }
 
     @Override
     public void updateAfterAssembly() {
-
         List<BlockPos> pos1 = this
                 .getMultiBlockStucture()
                 .getPosFromClass(this.getFacing(), this.getBlockPos(),
@@ -242,12 +245,10 @@ public class BlockEntityCyclotronController extends BlockEntityMultiBlockBase im
                         IElectrostaticDeflector.class
                 );
         this.electrostaticDeflector = (IElectrostaticDeflector) this.getWorld().getBlockEntity(pos1.get(0));
-
     }
 
     @Override
     public void usingBeforeGUI() {
-
     }
 
     @Override
@@ -298,7 +299,8 @@ public class BlockEntityCyclotronController extends BlockEntityMultiBlockBase im
         Recipes.recipes.addRecipe(
                 "cyclotron",
                 new BaseMachineRecipe(
-                        new Input(input_recipe.getInput(new ItemStack(IUItem.radiationresources.getStack(0), 1))),
+                        new Input(input_recipe.getInput(new ItemStack(IUItem.radiationresources.getStack(0),
+                1))),
                         new RecipeOutput(
                                 nbt,
                                 new ItemStack(IUItem.radiationresources.getStack(2), 1)
@@ -310,7 +312,8 @@ public class BlockEntityCyclotronController extends BlockEntityMultiBlockBase im
         Recipes.recipes.addRecipe(
                 "cyclotron",
                 new BaseMachineRecipe(
-                        new Input(input_recipe.getInput(new ItemStack(IUItem.radiationresources.getStack(11), 1))),
+                        new Input(input_recipe.getInput(new ItemStack(IUItem.radiationresources.getStack(11),
+                1))),
                         new RecipeOutput(
                                 nbt,
                                 new ItemStack(IUItem.radiationresources.getStack(5), 1)
@@ -323,7 +326,8 @@ public class BlockEntityCyclotronController extends BlockEntityMultiBlockBase im
         Recipes.recipes.addRecipe(
                 "cyclotron",
                 new BaseMachineRecipe(
-                        new Input(input_recipe.getInput(new ItemStack(IUItem.radiationresources.getStack(5), 1))),
+                        new Input(input_recipe.getInput(new ItemStack(IUItem.radiationresources.getStack(5),
+                1))),
                         new RecipeOutput(
                                 nbt,
                                 new ItemStack(IUItem.radiationresources.getStack(10), 1)
@@ -337,7 +341,8 @@ public class BlockEntityCyclotronController extends BlockEntityMultiBlockBase im
         Recipes.recipes.addRecipe(
                 "cyclotron",
                 new BaseMachineRecipe(
-                        new Input(input_recipe.getInput(new ItemStack(IUItem.radiationresources.getStack(10), 1))),
+                        new Input(input_recipe.getInput(new ItemStack(IUItem.radiationresources.getStack(10),
+                1))),
                         new RecipeOutput(
                                 nbt,
                                 new ItemStack(IUItem.radiationresources.getStack(9), 1)
@@ -352,7 +357,8 @@ public class BlockEntityCyclotronController extends BlockEntityMultiBlockBase im
         Recipes.recipes.addRecipe(
                 "cyclotron",
                 new BaseMachineRecipe(
-                        new Input(input_recipe.getInput(new ItemStack(IUItem.crafting_elements.getStack(641), 1))),
+                        new Input(input_recipe.getInput(new ItemStack(IUItem.crafting_elements.getStack(641),
+                1))),
                         new RecipeOutput(
                                 nbt,
                                 new ItemStack(IUItem.crafting_elements.getStack(647), 1)
@@ -360,5 +366,4 @@ public class BlockEntityCyclotronController extends BlockEntityMultiBlockBase im
                 )
         );
     }
-
 }

@@ -9,7 +9,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityHydroTurbineStabilizer extends BlockEntityMultiBlockElement implements IStabilizer {
-
     public BlockEntityHydroTurbineStabilizer(BlockPos pos, BlockState state) {
         super(BlockHydroTurbineEntity.hydro_turbine_stabilizer, pos, state);
     }
@@ -23,5 +22,4 @@ public class BlockEntityHydroTurbineStabilizer extends BlockEntityMultiBlockElem
     public BlockTileEntity getBlock() {
         return IUItem.hydroTurbine.getBlock(getTeBlock());
     }
-
 }

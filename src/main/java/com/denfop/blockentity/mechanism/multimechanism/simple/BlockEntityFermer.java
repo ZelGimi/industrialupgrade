@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism.multimechanism.simple;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.Recipes;
@@ -28,14 +27,14 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityFermer extends BlockEntityMultiMachine implements IFarmer {
-
     private final Inventory fertilizerSlot;
     private final AirPollutionComponent pollutionAir;
     private final SoilPollutionComponent pollutionSoil;
     int col = 0;
 
     public BlockEntityFermer(BlockPos pos, BlockState state) {
-        super(EnumMultiMachine.Fermer.usagePerTick, EnumMultiMachine.Fermer.lenghtOperation, BlockMoreMachine3Entity.farmer, pos, state);
+        super(EnumMultiMachine.Fermer.usagePerTick, EnumMultiMachine.Fermer.lenghtOperation, BlockMoreMachine3Entity.farmer,
+                pos, state);
         this.fertilizerSlot = new Inventory(this, Inventory.TypeItemSlot.INPUT, 1) {
             @Override
             public boolean canPlaceItem(final int index, final ItemStack stack) {
@@ -47,8 +46,10 @@ public class BlockEntityFermer extends BlockEntityMultiMachine implements IFarme
             }
         };
         Recipes.recipes.addInitRecipes(this);
-        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("fermer_soil_pollution_amount", 0.1D)));
-        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("fermer_air_pollution_amount", 0.15D)));
+        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("fermer_soil_pollution_amount",
+                0.1D)));
+        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("fermer_air_pollution_amount",
+                0.15D)));
     }
 
     public static void addrecipe(ItemStack input, Item output) {
@@ -90,7 +91,6 @@ public class BlockEntityFermer extends BlockEntityMultiMachine implements IFarme
                         )
                 )
         );
-
     }
 
     public static void addrecipe(Item input, Item output) {
@@ -178,7 +178,6 @@ public class BlockEntityFermer extends BlockEntityMultiMachine implements IFarme
     public int getSize(int size) {
         size = Math.min(super.getSize(size), fertilizerSlot.get(0).getCount() * 8 + col);
         return size;
-
     }
 
     @Override
@@ -202,7 +201,6 @@ public class BlockEntityFermer extends BlockEntityMultiMachine implements IFarme
                 col = 0;
             }
         }
-
     }
 
     public MultiBlockEntity getTeBlock() {
@@ -216,7 +214,8 @@ public class BlockEntityFermer extends BlockEntityMultiMachine implements IFarme
     public void init() {
         addrecipe(Items.WHEAT_SEEDS, Items.WHEAT, 2);
         addrecipe(Items.WHEAT, Items.WHEAT_SEEDS, 1);
-        addrecipe(new ItemStack(IUItem.rubberSapling.getItem()), new ItemStack(IUItem.rubWood.getItem(0)), 1);
+        addrecipe(new ItemStack(IUItem.rubberSapling.getItem()), new ItemStack(IUItem.rubWood.getItem(0)),
+                1);
         addrecipe(new ItemStack(IUItem.rubWood.getItem(0)), new ItemStack(IUItem.rawLatex.getItem(), 2), 2);
         addrecipe(IUItem.rawLatex.getItem(), new ItemStack(IUItem.rubberSapling.getItem()), 1);
         addrecipe(Items.CARROT, Items.CARROT, 2);
@@ -241,7 +240,8 @@ public class BlockEntityFermer extends BlockEntityMultiMachine implements IFarme
         addrecipe(new ItemStack(Blocks.DARK_OAK_LOG, 1), new ItemStack(Blocks.DARK_OAK_SAPLING, 2));
         addrecipe(new ItemStack(Blocks.SPRUCE_LOG, 1), new ItemStack(Blocks.SPRUCE_SAPLING, 2));
 
-
+        addrecipe(new ItemStack(IUItem.nitrate_mud.getItem()), new ItemStack(IUItem.raw_saltpeter.getItem(0)),
+                1);
     }
 
     @Override
@@ -260,6 +260,4 @@ public class BlockEntityFermer extends BlockEntityMultiMachine implements IFarme
     public String getInterruptSoundFile() {
         return "Machines/InterruptOne.ogg";
     }
-
-
 }

@@ -41,7 +41,7 @@ public class OreConfigLoader extends SimpleJsonResourceReloadListener {
                 CustomOreConfig config = CustomOreConfig.CODEC.parse(JsonOps.INSTANCE, entry.getValue())
                         .resultOrPartial(err -> {
                             LOGGER.warn("[OreConfigLoader] Error parsing " + entry.getKey() + ": " + err);
-                        })
+                })
                         .orElse(null);
 
                 if (config != null) {

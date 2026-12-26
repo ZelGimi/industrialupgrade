@@ -1,0 +1,29 @@
+{
+  "type": "industrialupgrade:centrifuge",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:purifiedcrushed/gadolinium",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:itemdust/gadolinium_dust",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 2,
+      "id": "industrialupgrade:smalldust/zirconium",
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "minHeat": 2000
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "type": "industrialupgrade:molecular",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 3,
+      "id": "industrialupgrade:itemcore/neucore",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:itemcore/barcore",
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "energy": 4.5E9
+  }
+}

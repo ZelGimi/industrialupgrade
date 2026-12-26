@@ -21,7 +21,6 @@ import static com.denfop.recipes.BaseRecipes.getBlockStack;
 import static com.denfop.utils.ModUtils.getUnit;
 
 public class ScreenSoilAnalyzer<T extends ContainerMenuSoilAnalyzer> extends ScreenMain<ContainerMenuSoilAnalyzer> {
-
     public ScreenSoilAnalyzer(ContainerMenuSoilAnalyzer guiContainer) {
         super(guiContainer);
         this.imageHeight = 123;
@@ -36,27 +35,32 @@ public class ScreenSoilAnalyzer<T extends ContainerMenuSoilAnalyzer> extends Scr
         super.drawForegroundLayer(poseStack, par1, par2);
         if (!this.container.base.analyzed) {
             new AdvancedTooltipWidget(this, 28, 24, 147, 73)
-                    .withTooltip(Localization.translate("gui.MolecularTransformer.progress") + ": " + (int) (this.container.base.progress.getBar() * 100) + " %")
+                    .withTooltip(Localization.translate("gui.MolecularTransformer.progress") + ": " + (int)(this.container
+                    .base.progress.getBar() * 100) + " %")
                     .drawForeground(poseStack, par1, par2);
         } else {
             Radiation radiation = this.container.base.radiation;
             if (radiation == null) {
-                new AdvancedTooltipWidget(this, 28, 24, 147, 73).withTooltip(Localization.translate("radiation.info_not")).drawForeground(
+                new AdvancedTooltipWidget(this, 28, 24, 147, 73).withTooltip(Localization.translate("radiation.info_not"))
+                        .drawForeground(
                         poseStack, par1,
                         par2
                 );
-
             } else {
-                new AdvancedTooltipWidget(this, 28, 24, 147, 73).withTooltip(Localization.translate("radiation." + radiation
+                new AdvancedTooltipWidget(this, 28, 24, 147, 73).withTooltip(Localization.translate("radiation."
+                        + radiation
                         .getLevel()
                         .name()
                         .toLowerCase()) + (this.container.base.radiation.getLevel().ordinal() > 1 ?
                         ("\n" + Localization.translate(
                                 "radiation" +
                                         ".info1") + "\n" +
-                                Localization.translate(MobEffects.HUNGER.value().getDescriptionId()) + "\n" +
-                                Localization.translate(MobEffects.BLINDNESS.value().getDescriptionId()) + "\n" +
-                                Localization.translate(MobEffects.MOVEMENT_SLOWDOWN.value().getDescriptionId()) + "\n" +
+                                Localization.translate(MobEffects.HUNGER.value().getDescriptionId()) + "\n"
+                        +
+                                Localization.translate(MobEffects.BLINDNESS.value().getDescriptionId()) + "\n"
+                        +
+                                Localization.translate(MobEffects.MOVEMENT_SLOWDOWN.value().getDescriptionId())
+                        + "\n" +
                                 Localization.translate(MobEffects.POISON.value().getDescriptionId())) : "")
 
                         + (this.container.base.radiation.getLevel().ordinal() == 3 ?
@@ -76,8 +80,8 @@ public class ScreenSoilAnalyzer<T extends ContainerMenuSoilAnalyzer> extends Scr
                                 "radiation.info5")) : "")
                         + ("\n" + Localization.translate(
                         "radiation.info4") + "\n" +
-                        com.denfop.utils.ModUtils.cleanComponentString(getBlockStack(BlockBaseMachine3Entity.radiation_purifier)
-                                .getDisplayName().getString()))
+                        getBlockStack(BlockBaseMachine3Entity.radiation_purifier)
+                                .getHoverName().getString())
 
                 ).drawForeground(poseStack, par1
                         , par2);
@@ -85,13 +89,16 @@ public class ScreenSoilAnalyzer<T extends ContainerMenuSoilAnalyzer> extends Scr
         }
         if (this.container.base.analyzed) {
             if (this.container.base.radiation != null) {
-                new AdvancedTooltipWidget(this, 39, 91, 76, 103).withTooltip(Localization.translate("radiation.dose") + Math.max(
+                new AdvancedTooltipWidget(this, 39, 91, 76, 103).withTooltip(Localization.translate("radiation.dose")
+                        + Math.max(
                         1,
                         (int) this.container.base.radiation.getRadiation()
-                ) + " " + getUnit(this.container.base.radiation.getCoef()) + "Sv").drawForeground(poseStack, par1
+                ) + " " + getUnit(this.container.base.radiation.getCoef()) + "Sv").drawForeground(poseStack,
+                        par1
                         , par2);
             } else {
-                new AdvancedTooltipWidget(this, 39, 91, 76, 103).withTooltip(Localization.translate("radiation.dose") + Math.max(
+                new AdvancedTooltipWidget(this, 39, 91, 76, 103).withTooltip(Localization.translate("radiation.dose")
+                        + Math.max(
                         0.5,
                         0
                 ) + " " + getUnit(EnumCoefficient.NANO) + "Sv").drawForeground(poseStack, par1
@@ -101,7 +108,8 @@ public class ScreenSoilAnalyzer<T extends ContainerMenuSoilAnalyzer> extends Scr
     }
 
     @Override
-    protected void drawGuiContainerBackgroundLayer(GuiGraphics poseStack, final float partialTicks, final int mouseX, final int mouseY) {
+    protected void drawGuiContainerBackgroundLayer(GuiGraphics poseStack, final float partialTicks, final int mouseX,
+            final int mouseY) {
         super.drawGuiContainerBackgroundLayer(poseStack, partialTicks, mouseX, mouseY);
         this.bindTexture();
         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
@@ -129,7 +137,8 @@ public class ScreenSoilAnalyzer<T extends ContainerMenuSoilAnalyzer> extends Scr
     }
 
     @Override
-    protected void drawBackgroundAndTitle(GuiGraphics poseStack, final float partialTicks, final int mouseX, final int mouseY) {
+    protected void drawBackgroundAndTitle(GuiGraphics poseStack, final float partialTicks, final int mouseX,
+            final int mouseY) {
         this.bindTexture();
         this.drawTexturedModalRect(poseStack, this.guiLeft, this.guiTop, 0, 0, this.imageWidth, this.imageHeight);
     }
@@ -138,5 +147,4 @@ public class ScreenSoilAnalyzer<T extends ContainerMenuSoilAnalyzer> extends Scr
     protected ResourceLocation getTexture() {
         return ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guisoilanalyzer.png");
     }
-
 }

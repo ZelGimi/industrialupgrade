@@ -1,0 +1,20 @@
+{
+  "type": "industrialupgrade:extruding",
+  "inputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "c:ingots/mikhail",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "tag",
+      "amount": 2,
+      "id": "c:rods/mikhail",
+      "toFluidRecipe": false
+    }
+  ]
+}

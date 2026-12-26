@@ -12,7 +12,6 @@ import net.minecraft.world.entity.player.Player;
 import java.io.IOException;
 
 public class PacketGasSensorScanResult implements IPacket {
-
     CustomPacketBuffer buffer;
 
     public PacketGasSensorScanResult() {

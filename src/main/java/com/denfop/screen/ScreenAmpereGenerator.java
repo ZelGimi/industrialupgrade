@@ -10,7 +10,6 @@ import com.denfop.utils.Localization;
 import net.minecraft.resources.ResourceLocation;
 
 public class ScreenAmpereGenerator<T extends ContainerMenuAmpereGenerator> extends ScreenMain<ContainerMenuAmpereGenerator> {
-
     public ContainerMenuAmpereGenerator container;
     public String name;
 
@@ -30,12 +29,8 @@ public class ScreenAmpereGenerator<T extends ContainerMenuAmpereGenerator> exten
         ));
     }
 
-
     @Override
     protected ResourceLocation getTexture() {
         return ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guimachine.png");
-
     }
-
-
 }

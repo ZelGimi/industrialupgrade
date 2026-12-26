@@ -90,5 +90,4 @@ public class ItemAlloysNugget<T extends Enum<T> & ISubEnum> extends ItemMain<T> 
             return this.ID;
         }
     }
-
 }

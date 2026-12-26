@@ -13,12 +13,13 @@ import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import java.util.concurrent.CompletableFuture;
 
 public class PaintingVariantTagsProvider extends TagsProvider<PaintingVariant> {
-
-    public PaintingVariantTagsProvider(PackOutput pOutput, CompletableFuture<HolderLookup.Provider> pProvider, @org.jetbrains.annotations.Nullable ExistingFileHelper existingFileHelper) {
+    public PaintingVariantTagsProvider(PackOutput pOutput, CompletableFuture<HolderLookup.Provider> pProvider,
+            @org.jetbrains.annotations.Nullable ExistingFileHelper existingFileHelper) {
         super(pOutput, Registries.PAINTING_VARIANT, pProvider, Constants.MOD_ID, existingFileHelper);
     }
 
     protected void addTags(HolderLookup.Provider pProvider) {
-        this.tag(PaintingVariantTags.PLACEABLE).addOptional(ResourceLocation.fromNamespaceAndPath(Constants.MOD_ID, "chemist_picture"));
+        this.tag(PaintingVariantTags.PLACEABLE).addOptional(ResourceLocation.fromNamespaceAndPath(Constants.MOD_ID,
+                "chemist_picture"));
     }
 }

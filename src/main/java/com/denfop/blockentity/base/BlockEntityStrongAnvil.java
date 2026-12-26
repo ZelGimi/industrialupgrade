@@ -40,7 +40,6 @@ import java.util.Map;
 import java.util.UUID;
 
 public class BlockEntityStrongAnvil extends BlockEntityInventory implements IUpdateTick, IHasRecipe, AudioFixer {
-
     private static final List<AABB> aabbs = Collections.singletonList(new AABB(0, 0.0D, -1, 1, 1.0D,
             2
     ));
@@ -60,9 +59,7 @@ public class BlockEntityStrongAnvil extends BlockEntityInventory implements IUpd
         this.inputSlotA = new InventoryRecipes(this, "strong_anvil", this) {
             @Override
             public boolean canPlaceItem(final int index, final ItemStack itemStack) {
-
                 return super.canPlaceItem(0, itemStack);
-
             }
         };
         this.progress = 0;
@@ -83,8 +80,6 @@ public class BlockEntityStrongAnvil extends BlockEntityInventory implements IUpd
                         new RecipeOutput(null, stack)
                 )
         );
-
-
     }
 
     @Override
@@ -126,8 +121,8 @@ public class BlockEntityStrongAnvil extends BlockEntityInventory implements IUpd
     @Override
     public void addInformation(final ItemStack stack, final List<String> tooltip) {
         tooltip.add(Localization.translate("primitive_rcm.info"));
-        tooltip.add(Localization.translate("primitive_use.info") + IUItem.ObsidianForgeHammer.getItem().getDescription().getString());
-
+        tooltip.add(Localization.translate("primitive_use.info") + IUItem.ObsidianForgeHammer.getItem().getDescription()
+                .getString());
     }
 
     @Override
@@ -140,23 +135,19 @@ public class BlockEntityStrongAnvil extends BlockEntityInventory implements IUpd
         return BlockStrongAnvilEntity.block_strong_anvil;
     }
 
-
     @Override
     public List<ItemStack> getSelfDrops(final int fortune, final boolean wrench) {
         List<ItemStack> drop = super.getSelfDrops(fortune, wrench);
         return drop;
     }
 
-
     @Override
     public void onLoaded() {
         super.onLoaded();
         this.data = PrimitiveHandler.getPlayersData(EnumPrimitive.STRONG_ANVIL);
         if (!this.getWorld().isClientSide) {
-
             new PacketUpdateFieldTile(this, "slot", this.inputSlotA);
             new PacketUpdateFieldTile(this, "slot1", this.outputSlot);
-
         }
         this.output = inputSlotA.process();
     }
@@ -166,14 +157,16 @@ public class BlockEntityStrongAnvil extends BlockEntityInventory implements IUpd
         super.updateField(name, is);
         if (name.equals("slot")) {
             try {
-                inputSlotA.readFromNbt(is.registryAccess(), ((Inventory) (DecoderHandler.decode(is))).writeToNbt(is.registryAccess(), new CompoundTag()));
+                inputSlotA.readFromNbt(is.registryAccess(),((Inventory)(DecoderHandler.decode(is))).writeToNbt(is.registryAccess(),
+                        new CompoundTag()));
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
         }
         if (name.equals("slot1")) {
             try {
-                outputSlot.readFromNbt(is.registryAccess(), ((Inventory) (DecoderHandler.decode(is))).writeToNbt(is.registryAccess(), new CompoundTag()));
+                outputSlot.readFromNbt(is.registryAccess(),((Inventory)(DecoderHandler.decode(is))).writeToNbt(is.registryAccess(),
+                        new CompoundTag()));
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
@@ -190,8 +183,10 @@ public class BlockEntityStrongAnvil extends BlockEntityInventory implements IUpd
     public void readPacket(final CustomPacketBuffer customPacketBuffer) {
         super.readPacket(customPacketBuffer);
         try {
-            inputSlotA.readFromNbt(customPacketBuffer.registryAccess(), ((Inventory) (DecoderHandler.decode(customPacketBuffer))).writeToNbt(customPacketBuffer.registryAccess(), new CompoundTag()));
-            outputSlot.readFromNbt(customPacketBuffer.registryAccess(), ((Inventory) (DecoderHandler.decode(customPacketBuffer))).writeToNbt(customPacketBuffer.registryAccess(), new CompoundTag()));
+            inputSlotA.readFromNbt(customPacketBuffer.registryAccess(),((Inventory)(DecoderHandler.decode(customPacketBuffer)))
+                    .writeToNbt(customPacketBuffer.registryAccess(), new CompoundTag()));
+            outputSlot.readFromNbt(customPacketBuffer.registryAccess(),((Inventory)(DecoderHandler.decode(customPacketBuffer)))
+                    .writeToNbt(customPacketBuffer.registryAccess(), new CompoundTag()));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -226,7 +221,7 @@ public class BlockEntityStrongAnvil extends BlockEntityInventory implements IUpd
             if (!this.getWorld().isClientSide) {
                 this.initiate(0);
             }
-            progress += (int) (data.getOrDefault(player.getUUID(), 0.0) / 2.5D);
+            progress += (int)(data.getOrDefault(player.getUUID(), 0.0) / 2.5D);
             if (progress >= 100) {
                 this.progress = 0;
                 player.setItemInHand(hand, stack.getItem().getCraftingRemainingItem(stack));
@@ -246,13 +241,10 @@ public class BlockEntityStrongAnvil extends BlockEntityInventory implements IUpd
                 this.inputSlotA.consume(0, this.output.getRecipe().input.getInputs().get(0).getAmount());
                 if (this.inputSlotA.isEmpty() || this.outputSlot.get(0).getCount() >= 64) {
                     this.output = null;
-
                 }
                 if (!level.isClientSide) {
                     new PacketUpdateFieldTile(this, "slot", this.inputSlotA);
                     new PacketUpdateFieldTile(this, "slot1", this.outputSlot);
-
-
                 }
             }
 
@@ -302,16 +294,12 @@ public class BlockEntityStrongAnvil extends BlockEntityInventory implements IUpd
             }
         }
 
-
         return false;
     }
 
-
     @Override
     public void onUpdate() {
-
     }
-
 
     @Override
     public MachineRecipe getRecipeOutput() {
@@ -334,8 +322,6 @@ public class BlockEntityStrongAnvil extends BlockEntityInventory implements IUpd
                 case 2:
                     s = "vanadium";
                     break;
-
-
             }
             if (s.equals("uranium")) {
                 continue;
@@ -370,7 +356,6 @@ public class BlockEntityStrongAnvil extends BlockEntityInventory implements IUpd
 
     @Override
     public void setType(final EnumTypeAudio type) {
-
     }
 
     @Override
@@ -389,5 +374,4 @@ public class BlockEntityStrongAnvil extends BlockEntityInventory implements IUpd
     public boolean getEnable() {
         return true;
     }
-
 }

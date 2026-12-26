@@ -30,7 +30,6 @@ import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 import java.util.List;
 
 public class BlockEntityGeoGenerator extends BlockEntityBaseGenerator implements IType {
-
     public final InventoryFluid fluidSlot;
     public final InventoryOutput outputSlot;
 
@@ -38,10 +37,10 @@ public class BlockEntityGeoGenerator extends BlockEntityBaseGenerator implements
     public final Fluids fluids = this.addComponent(new Fluids(this));
     private final double coef;
 
-
     public BlockEntityGeoGenerator(int size, double coef, int tier, MultiBlockEntity block, BlockPos pos, BlockState state) {
-        super(20.0D * coef, tier, (int) (2400 * coef), block, pos, state);
-        this.fluidTank = this.fluids.addTankInsert("fluid", size * 1000, Fluids.fluidPredicate(net.minecraft.world.level.material.Fluids.LAVA));
+        super(20.0D * coef, tier,(int)(2400 * coef), block, pos, state);
+        this.fluidTank = this.fluids.addTankInsert("fluid", size * 1000, Fluids.fluidPredicate(net.minecraft.world.level
+                .material.Fluids.LAVA));
         this.production = Math.round(20.0F * coef * 1);
         this.fluidSlot = new InventoryTank(
                 this,
@@ -59,7 +58,6 @@ public class BlockEntityGeoGenerator extends BlockEntityBaseGenerator implements
         this.coef = coef;
     }
 
-
     public void addInformation(ItemStack stack, List<String> tooltip) {
         if (!Keyboard.isKeyDown(Keyboard.KEY_LSHIFT)) {
             tooltip.add(Localization.translate("press.lshift"));
@@ -69,7 +67,6 @@ public class BlockEntityGeoGenerator extends BlockEntityBaseGenerator implements
         }
 
         super.addInformation(stack, tooltip);
-
     }
 
     @Override
@@ -84,7 +81,6 @@ public class BlockEntityGeoGenerator extends BlockEntityBaseGenerator implements
     public void updateEntityServer() {
         super.updateEntityServer();
         this.fluidSlot.processIntoTank(this.fluidTank, this.outputSlot);
-
     }
 
     public ContainerMenuGeoGenerator getGuiContainer(Player entityPlayer) {
@@ -92,7 +88,8 @@ public class BlockEntityGeoGenerator extends BlockEntityBaseGenerator implements
     }
 
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player entityPlayer, ContainerMenuBase<? extends CustomWorldContainer> isAdmin) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player entityPlayer,
+            ContainerMenuBase<? extends CustomWorldContainer> isAdmin) {
         return new ScreenGeoGenerator((ContainerMenuGeoGenerator) isAdmin);
     }
 
@@ -114,7 +111,5 @@ public class BlockEntityGeoGenerator extends BlockEntityBaseGenerator implements
 
     public void onBlockBreak(boolean wrench) {
         super.onBlockBreak(false);
-
     }
-
 }

@@ -3,7 +3,6 @@ package com.denfop.api.bee.genetics;
 import net.minecraft.world.item.ItemStack;
 
 public interface GenomeBase {
-
     boolean hasGenome(EnumGenetic genome);
 
     <T> T getLevelGenome(final EnumGenetic genome, Class<T> tClass);
@@ -13,6 +12,4 @@ public interface GenomeBase {
     Genome copy();
 
     void writeNBT(ItemStack nbtTagCompound);
-
-
 }

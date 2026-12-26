@@ -24,8 +24,8 @@ import net.neoforged.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
 public class ScreenScanner<T extends ContainerMenuScanner> extends ScreenMain<ContainerMenuScanner> {
-
-    private static final ResourceLocation background = ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/GUIScanner.png".toLowerCase());
+    private static final ResourceLocation background = ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/GUIScanner.png"
+            .toLowerCase());
     private final String[] info = new String[9];
 
     public ScreenScanner(final ContainerMenuScanner container) {
@@ -59,15 +59,19 @@ public class ScreenScanner<T extends ContainerMenuScanner> extends ScreenMain<Co
         super.mouseClicked(i, j, k);
         i -= this.guiLeft;
         j -= this.guiTop;
-        if (container.base.getState() == BlockEntityScanner.State.COMPLETED || container.base.getState() == BlockEntityScanner.State.TRANSFER_ERROR || container.base.getState() == BlockEntityScanner.State.FAILED) {
+        if (container.base.getState() == BlockEntityScanner.State.COMPLETED || container.base.getState() == BlockEntityScanner
+                .State.TRANSFER_ERROR || container.base.getState() == BlockEntityScanner.State.FAILED) {
             if (i >= 102 && i <= 102 + 12 && j >= 49 && j <= 49 + 12) {
-                Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+                Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK,
+                        1.0F));
                 new PacketUpdateServerTile(this.container.base, 0);
             }
         }
-        if (container.base.getState() == BlockEntityScanner.State.COMPLETED || container.base.getState() == BlockEntityScanner.State.TRANSFER_ERROR || container.base.getState() == BlockEntityScanner.State.FAILED) {
+        if (container.base.getState() == BlockEntityScanner.State.COMPLETED || container.base.getState() == BlockEntityScanner
+                .State.TRANSFER_ERROR || container.base.getState() == BlockEntityScanner.State.FAILED) {
             if (i >= 143 && i <= 143 + 24 && j >= 49 && j <= 49 + 24) {
-                Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+                Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK,
+                        1.0F));
                 new PacketUpdateServerTile(this.container.base, 1);
             }
         }
@@ -111,11 +115,15 @@ public class ScreenScanner<T extends ContainerMenuScanner> extends ScreenMain<Co
                 draw(poseStack, ModUtils.getString(te.patternUu) + "B UUM", 105, 25, 16777215);
                 draw(poseStack, ModUtils.getString(te.patternEu) + "EF", 105, 36, 16777215);
         }
-        if (container.base.getState() == BlockEntityScanner.State.COMPLETED || container.base.getState() == BlockEntityScanner.State.TRANSFER_ERROR || container.base.getState() == BlockEntityScanner.State.FAILED) {
-            new TooltipWidget(this, 102, 49, 12, 12).withTooltip(Localization.translate("Scanner.gui.button.delete")).drawForeground(poseStack, mouseX, mouseY);
+        if (container.base.getState() == BlockEntityScanner.State.COMPLETED || container.base.getState() == BlockEntityScanner
+                .State.TRANSFER_ERROR || container.base.getState() == BlockEntityScanner.State.FAILED) {
+            new TooltipWidget(this, 102, 49, 12, 12).withTooltip(Localization.translate("Scanner.gui.button.delete")).drawForeground(poseStack,
+                    mouseX, mouseY);
         }
-        if (container.base.getState() == BlockEntityScanner.State.COMPLETED || container.base.getState() == BlockEntityScanner.State.TRANSFER_ERROR || container.base.getState() == BlockEntityScanner.State.FAILED) {
-            new TooltipWidget(this, 143, 49, 24, 12).withTooltip(Localization.translate("Scanner.gui.button.save")).drawForeground(poseStack, mouseX, mouseY);
+        if (container.base.getState() == BlockEntityScanner.State.COMPLETED || container.base.getState() == BlockEntityScanner
+                .State.TRANSFER_ERROR || container.base.getState() == BlockEntityScanner.State.FAILED) {
+            new TooltipWidget(this, 143, 49, 24, 12).withTooltip(Localization.translate("Scanner.gui.button.save")).drawForeground(poseStack,
+                    mouseX, mouseY);
         }
     }
 
@@ -130,19 +138,24 @@ public class ScreenScanner<T extends ContainerMenuScanner> extends ScreenMain<Co
             this.drawTexturedRect(poseStack, 3.0D, 3.0D, 10.0D, 10.0D, 0.0D, 0.0D);
         }
         this.bindTexture();
-        if (container.base.getState() == BlockEntityScanner.State.COMPLETED || container.base.getState() == BlockEntityScanner.State.TRANSFER_ERROR || container.base.getState() == BlockEntityScanner.State.FAILED) {
+        if (container.base.getState() == BlockEntityScanner.State.COMPLETED || container.base.getState() == BlockEntityScanner
+                .State.TRANSFER_ERROR || container.base.getState() == BlockEntityScanner.State.FAILED) {
             this.drawTexturedRect(poseStack, 102, 49, 12.0D, 12.0D, 176, 57);
-
         }
-        if (container.base.getState() == BlockEntityScanner.State.COMPLETED || container.base.getState() == BlockEntityScanner.State.TRANSFER_ERROR) {
+        if (container.base.getState() == BlockEntityScanner.State.COMPLETED || container.base.getState() == BlockEntityScanner
+                .State.TRANSFER_ERROR) {
             this.drawTexturedRect(poseStack, 143, 49, 24, 12.0D, 176, 69);
         }
 
-        if (container.base.getState() == BlockEntityScanner.State.COMPLETED || container.base.getState() == BlockEntityScanner.State.TRANSFER_ERROR || container.base.getState() == BlockEntityScanner.State.FAILED) {
-            new TooltipWidget(this, 102, 49, 12, 12).withTooltip(Localization.translate("Scanner.gui.button.delete")).drawBackground(poseStack, mouseX, mouseY);
+        if (container.base.getState() == BlockEntityScanner.State.COMPLETED || container.base.getState() == BlockEntityScanner
+                .State.TRANSFER_ERROR || container.base.getState() == BlockEntityScanner.State.FAILED) {
+            new TooltipWidget(this, 102, 49, 12, 12).withTooltip(Localization.translate("Scanner.gui.button.delete")).drawBackground(poseStack,
+                    mouseX, mouseY);
         }
-        if (container.base.getState() == BlockEntityScanner.State.COMPLETED || container.base.getState() == BlockEntityScanner.State.TRANSFER_ERROR || container.base.getState() == BlockEntityScanner.State.FAILED) {
-            new TooltipWidget(this, 143, 49, 24, 12).withTooltip(Localization.translate("Scanner.gui.button.save")).drawBackground(poseStack, mouseX, mouseY);
+        if (container.base.getState() == BlockEntityScanner.State.COMPLETED || container.base.getState() == BlockEntityScanner
+                .State.TRANSFER_ERROR || container.base.getState() == BlockEntityScanner.State.FAILED) {
+            new TooltipWidget(this, 143, 49, 24, 12).withTooltip(Localization.translate("Scanner.gui.button.save")).drawBackground(poseStack,
+                    mouseX, mouseY);
         }
         this.bindTexture();
         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
@@ -150,16 +163,15 @@ public class ScreenScanner<T extends ContainerMenuScanner> extends ScreenMain<Co
         BlockEntityScanner te = this.container.base;
         int scanningloop = te.getSubPercentageDoneScaled(66);
         if (scanningloop > 0) {
-            this.drawTexturedModalRect(poseStack, this.guiLeft + 30, this.guiTop + 20, 176, 14, scanningloop, 43);
+            this.drawTexturedModalRect(poseStack, this.guiLeft + 30, this.guiTop + 20, 176, 14, scanningloop,
+                    43);
         }
         for (ScreenWidget element : this.componentList) {
             element.drawBackground(poseStack, this.guiLeft, this.guiTop);
         }
-
     }
 
     protected ResourceLocation getTexture() {
         return background;
     }
-
 }

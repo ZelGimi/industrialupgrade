@@ -1,6 +1,5 @@
 package com.denfop.blockentity.base;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.blockentity.MultiBlockEntity;
@@ -30,7 +29,6 @@ import net.neoforged.api.distmarker.OnlyIn;
 import java.util.List;
 
 public class BlockEntityAutoDigger extends BlockEntityInventory {
-
     public final InventoryOutput outputSlot;
     public final Energy energy;
     public final InventoryInput inputslot;
@@ -56,11 +54,11 @@ public class BlockEntityAutoDigger extends BlockEntityInventory {
         this.energyconsume = ModConfig.mechanismInt("excavator_energy_use", 500);
         this.consume = 500;
         this.slot_upgrade = new InventoryDigger(this);
-        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("excavator_soil_pollution_amount", 0.5D)));
-        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("excavator_air_pollution_amount", 0.5D)));
-
+        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("excavator_soil_pollution_amount",
+                0.5D)));
+        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("excavator_air_pollution_amount",
+                0.5D)));
     }
-
 
     public void addInformation(ItemStack stack, List<String> tooltip) {
         tooltip.add(Localization.translate("iu.excavator.info"));
@@ -82,7 +80,6 @@ public class BlockEntityAutoDigger extends BlockEntityInventory {
         super.onLoaded();
         this.slot_upgrade.update();
         this.inputslot.update();
-
     }
 
     @Override
@@ -115,7 +112,6 @@ public class BlockEntityAutoDigger extends BlockEntityInventory {
         this.baseMachineRecipe[slotid] = baseMachineRecipe;
     }
 
-
     @Override
     public ContainerMenuDigger getGuiContainer(final Player entityPlayer) {
         return new ContainerMenuDigger(this, entityPlayer);
@@ -123,9 +119,8 @@ public class BlockEntityAutoDigger extends BlockEntityInventory {
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenDigger((ContainerMenuDigger) menu);
     }
-
-
 }

@@ -13,7 +13,6 @@ import net.minecraft.world.item.ItemStack;
 import java.util.Map;
 
 public class InventoryWaterUpgrade extends Inventory implements ITypeSlot {
-
     private final IWindUpgradeBlock tile;
 
     public InventoryWaterUpgrade(IWindUpgradeBlock base1) {
@@ -21,7 +20,6 @@ public class InventoryWaterUpgrade extends Inventory implements ITypeSlot {
         setStackSizeLimit(1);
         this.tile = base1;
     }
-
 
     @Override
     public int getMaxStackSize() {
@@ -41,7 +39,8 @@ public class InventoryWaterUpgrade extends Inventory implements ITypeSlot {
             return false;
         }
 
-        EnumInfoRotorUpgradeModules enumInfoRotorUpgradeModules = EnumInfoRotorUpgradeModules.getFromID(((ItemWaterRotorsUpgrade<?>) stack.getItem()).getElement().getId());
+        EnumInfoRotorUpgradeModules enumInfoRotorUpgradeModules = EnumInfoRotorUpgradeModules.getFromID(((ItemWaterRotorsUpgrade<
+                ?>) stack.getItem()).getElement().getId());
         int col = 0;
         for (ItemStack stack1 : this.contents) {
             if (stack1.isEmpty()) {
@@ -79,7 +78,6 @@ public class InventoryWaterUpgrade extends Inventory implements ITypeSlot {
         super.set(i, empty);
         ((IUpdatableTileEvent) this.base).updateTileServer(null, 0);
         return empty;
-
     }
 
     @Override

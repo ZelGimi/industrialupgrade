@@ -34,9 +34,9 @@ public class ItemAdditionModule<T extends Enum<T> & ISubEnum> extends ItemMain<T
         super(new Item.Properties(), element);
     }
 
-
     @Override
-    public void appendHoverText(ItemStack itemStack, @Nullable TooltipContext p_41422_, List<Component> info, TooltipFlag p_41424_) {
+    public void appendHoverText(ItemStack itemStack, @Nullable TooltipContext p_41422_, List<Component> info,
+            TooltipFlag p_41424_) {
         super.appendHoverText(itemStack, p_41422_, info, p_41424_);
         int meta = this.getElement().getId();
         switch (meta) {
@@ -84,10 +84,8 @@ public class ItemAdditionModule<T extends Enum<T> & ISubEnum> extends ItemMain<T
                     info.add(Component.literal(Localization.translate("iu.Zcoord") + ": " + wirelessConnection.z()));
                     if (wirelessConnection.change()) {
                         info.add(Component.literal(Localization.translate("mode.storage")));
-
                     } else {
                         info.add(Component.literal(Localization.translate("mode.panel")));
-
                     }
                 }
         }
@@ -101,22 +99,26 @@ public class ItemAdditionModule<T extends Enum<T> & ISubEnum> extends ItemMain<T
         Direction side = context.getClickedFace();
         InteractionHand hand = context.getHand();
 
-
         if (this.getElement().getId() == 10) {
             BlockEntity be = level.getBlockEntity(pos);
             if (be instanceof BlockEntityInventory tile) {
                 if (tile.getComp(Energy.class) != null) {
-                    WirelessConnection wirelessConnection = stack.getOrDefault(DataComponentsInit.WIRELESS, WirelessConnection.EMPTY);
+                    WirelessConnection wirelessConnection = stack.getOrDefault(DataComponentsInit.WIRELESS,
+                            WirelessConnection.EMPTY);
                     boolean charge = wirelessConnection.change();
                     if (tile instanceof BlockEntityElectricBlock && charge) {
                         return InteractionResult.PASS;
                     }
-                    wirelessConnection = new WirelessConnection(level.dimension().location(), tile.getComp(Energy.class).getSinkTier(), tile.getBlockPos().getX(), tile.getBlockPos().getY(), tile.getBlockPos().getZ(), wirelessConnection.change());
+                    wirelessConnection = new WirelessConnection(level.dimension().location(), tile.getComp(Energy.class)
+                            .getSinkTier(), tile.getBlockPos().getX(), tile.getBlockPos().getY(), tile.getBlockPos().getZ(),
+                            wirelessConnection.change());
                     stack.set(DataComponentsInit.WIRELESS, wirelessConnection);
                     return InteractionResult.SUCCESS;
                 } else if (tile instanceof BlockEntityAnalyzerChest) {
-                    WirelessConnection wirelessConnection = stack.getOrDefault(DataComponentsInit.WIRELESS, WirelessConnection.EMPTY);
-                    wirelessConnection = new WirelessConnection(level.dimension().location(), 0, tile.getBlockPos().getX(), tile.getBlockPos().getY(), tile.getBlockPos().getZ(), wirelessConnection.change());
+                    WirelessConnection wirelessConnection = stack.getOrDefault(DataComponentsInit.WIRELESS,
+                            WirelessConnection.EMPTY);
+                    wirelessConnection = new WirelessConnection(level.dimension().location(), 0, tile.getBlockPos().getX(),
+                            tile.getBlockPos().getY(), tile.getBlockPos().getZ(), wirelessConnection.change());
                     stack.set(DataComponentsInit.WIRELESS, wirelessConnection);
                     return InteractionResult.SUCCESS;
                 }

@@ -10,7 +10,6 @@ import java.util.List;
 import java.util.Objects;
 
 public class LogicCreativeComponent {
-
     private final IReactorItem item;
     private final ItemStack stack;
     private final IAdvReactor reactor;
@@ -24,7 +23,6 @@ public class LogicCreativeComponent {
     private int damageItem;
     private int count;
     private List<LogicCreativeComponent> logicComponents;
-
 
     public LogicCreativeComponent(IReactorItem item, int x, int y, ItemStack stack, IAdvReactor reactor) {
         this.item = item;
@@ -43,6 +41,11 @@ public class LogicCreativeComponent {
             this.maxDamage = ((DamageItem) stack.getItem()).getMaxCustomDamage(stack);
         }
         this.damageItem = this.maxDamage;
+        if ((item.getType() == EnumTypeComponent.ENERGY_COUPLER
+                || item.getType() == EnumTypeComponent.NEUTRON_PROTECTOR)
+                && stack.getItem() instanceof DamageItem damageItem) {
+            this.damageItem = Math.max(0, this.maxDamage - damageItem.getCustomDamage(stack));
+        }
     }
 
     public int getX() {
@@ -104,7 +107,6 @@ public class LogicCreativeComponent {
                     this.heat += cmp.heat / 4;
                     cmp.heat += temp_heat / 4;
                 }
-
             }
             if (cmp.equals(LogicCreativeReactor.NULL)) {
                 this.count++;
@@ -154,6 +156,14 @@ public class LogicCreativeComponent {
         if (this.getItem().getType() == EnumTypeComponent.ROD) {
             return false;
         }
+        if (this.getItem().getType() == EnumTypeComponent.ENERGY_COUPLER
+                || this.getItem().getType() == EnumTypeComponent.NEUTRON_PROTECTOR) {
+            if (this.stack.getItem() instanceof DamageItem damageItem) {
+                this.item.damageItem(this.stack, 1);
+                this.damageItem = Math.max(0, this.maxDamage - damageItem.getCustomDamage(this.stack));
+            }
+            return this.damageItem <= 0;
+        }
         if (componentVent) {
             if (this.damage > 150 * this.getItem().getLevel()) {
                 this.damageItem = 0;
@@ -184,5 +194,4 @@ public class LogicCreativeComponent {
             return this.heat;
         }
     }
-
 }

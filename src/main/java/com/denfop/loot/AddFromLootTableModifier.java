@@ -14,7 +14,6 @@ import net.neoforged.neoforge.common.loot.LootModifier;
 import net.neoforged.neoforge.registries.DeferredHolder;
 
 public class AddFromLootTableModifier extends LootModifier {
-
     public static final MapCodec<AddFromLootTableModifier> CODEC = RecordCodecBuilder.mapCodec(instance ->
             LootModifier.codecStart(instance)
                     .and(ResourceKey.codec(net.minecraft.core.registries.Registries.LOOT_TABLE)

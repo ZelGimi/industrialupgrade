@@ -15,7 +15,6 @@ import net.neoforged.neoforge.fluids.FluidStack;
 import java.util.List;
 
 public class ClientItemGridTooltipComponent implements ClientTooltipComponent {
-
     private static final int CELL_SIZE = 18;
     private static final int COLUMNS = 9;
 
@@ -26,15 +25,18 @@ public class ClientItemGridTooltipComponent implements ClientTooltipComponent {
     }
 
     private static String formatCount(long value) {
-        if (value >= 1_000_000_000L) return String.format("%.1fB", value / 1_000_000_000.0);
-        if (value >= 1_000_000L) return String.format("%.1fM", value / 1_000_000.0);
-        if (value >= 1_000L) return String.format("%.1fK", value / 1_000.0);
+        if (value >= 1_000_000_000L)
+            return String.format("%.1fB", value / 1_000_000_000.0);
+        if (value >= 1_000_000L)
+            return String.format("%.1fM", value / 1_000_000.0);
+        if (value >= 1_000L)
+            return String.format("%.1fK", value / 1_000.0);
         return String.valueOf(value);
     }
 
     @Override
     public int getHeight() {
-        int rows = Math.max(1, (int) Math.ceil(entries.size() / (double) COLUMNS));
+        int rows = Math.max(1,(int) Math.ceil(entries.size() / (double) COLUMNS));
         return rows * CELL_SIZE;
     }
 
@@ -64,14 +66,14 @@ public class ClientItemGridTooltipComponent implements ClientTooltipComponent {
     }
 
     private void renderItemEntry(Font font, GuiGraphics guiGraphics, int x, int y,
-                                 ItemGridTooltipComponent.EntryItem entry) {
+            ItemGridTooltipComponent.EntryItem entry) {
         ItemStack stack = entry.stack();
         guiGraphics.renderItem(stack, x, y);
         guiGraphics.renderItemDecorations(font, stack, x, y, formatCount(entry.count()));
     }
 
     private void renderFluidEntry(Font font, GuiGraphics guiGraphics, int x, int y,
-                                  ItemGridTooltipComponent.EntryFluid entry) {
+            ItemGridTooltipComponent.EntryFluid entry) {
         FluidStack fluidStack = entry.stack();
         if (fluidStack.isEmpty()) {
             return;

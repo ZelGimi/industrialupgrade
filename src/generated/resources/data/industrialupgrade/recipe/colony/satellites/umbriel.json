@@ -1,0 +1,30 @@
+{
+  "type": "industrialupgrade:colony_resource_add",
+  "body": "umbriel",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:blockspace4/umbriel_spinel_ore",
+      "level": 15
+    },
+    {
+      "type": "fluid",
+      "amount": 1,
+      "id": "industrialupgrade:iufluidfluor",
+      "level": 10
+    },
+    {
+      "type": "fluid",
+      "amount": 1,
+      "id": "industrialupgrade:iufluidhelium",
+      "level": 20
+    },
+    {
+      "type": "fluid",
+      "amount": 1,
+      "id": "industrialupgrade:iufluidmethane",
+      "level": 25
+    }
+  ]
+}

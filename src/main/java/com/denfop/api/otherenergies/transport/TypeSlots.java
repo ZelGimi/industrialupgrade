@@ -1,12 +1,10 @@
 package com.denfop.api.otherenergies.transport;
 
-
 import net.minecraft.world.item.ItemStack;
 
 import java.util.List;
 
 public class TypeSlots {
-
     private final EnumTypeList enumTypeList;
     private final List<ItemStack> list;
 
@@ -22,5 +20,4 @@ public class TypeSlots {
     public EnumTypeList getEnumTypeList() {
         return enumTypeList;
     }
-
 }

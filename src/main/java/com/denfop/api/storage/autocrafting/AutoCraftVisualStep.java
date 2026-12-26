@@ -7,5 +7,4 @@ public record AutoCraftVisualStep(
         int need,
         int willBeCreate
 ) {
-
 }

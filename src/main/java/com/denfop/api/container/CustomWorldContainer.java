@@ -12,7 +12,6 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
 public interface CustomWorldContainer extends Container, MenuProvider {
-
     Level getWorld();
 
     void addInventorySlot(Inventory var1);
@@ -24,6 +23,6 @@ public interface CustomWorldContainer extends Container, MenuProvider {
     ContainerMenuBase<?> getGuiContainer(Player var1);
 
     @OnlyIn(Dist.CLIENT)
-    ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> var2);
-
+    ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> var2);
 }

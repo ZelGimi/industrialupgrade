@@ -10,26 +10,18 @@ import com.denfop.recipe.InputItemStack;
 import com.denfop.recipe.InputOreDict;
 import com.denfop.recipe.ShapedRecipePattern;
 import com.denfop.register.Register;
-import com.denfop.utils.ModUtils;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.HolderSet;
 import net.minecraft.core.NonNullList;
-import net.minecraft.core.component.DataComponentPredicate;
-import net.minecraft.core.component.TypedDataComponent;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.level.Level;
-import net.neoforged.neoforge.common.crafting.DataComponentIngredient;
 
 import java.io.IOException;
 import java.util.*;
-import java.util.stream.Collectors;
 
 public class BaseRecipe implements CraftingRecipe {
-
     private final ItemStack output;
     private final int[][] inputIndex;
 
@@ -49,7 +41,8 @@ public class BaseRecipe implements CraftingRecipe {
     private final CraftingBookCategory category;
     private final String grop;
 
-    public BaseRecipe(String p_250221_, CraftingBookCategory p_250716_, ItemStack output, RecipeGrid recipeGrid, List<PartRecipe> partRecipe) {
+    public BaseRecipe(String p_250221_, CraftingBookCategory p_250716_, ItemStack output, RecipeGrid recipeGrid,
+            List<PartRecipe> partRecipe) {
         this.output = output;
         this.category = p_250716_;
         this.grop = p_250221_;
@@ -78,16 +71,8 @@ public class BaseRecipe implements CraftingRecipe {
         for (int x = 0; x < 9; ++x) {
             if (this.inputIndex[0][x] != 0) {
                 IInputItemStack recipeInput = this.input[0][x];
-                if (recipeInput.getInputs().size() == 1 && !recipeInput.getInputs().get(0).getComponents().isEmpty()) {
-                    HolderSet<Item> holders = HolderSet.direct(recipeInput.getInputs().get(0).getItemHolder());
-                    listIngridient.add(new Ingredient(new DataComponentIngredient(holders, DataComponentPredicate.allOf(recipeInput.getInputs().get(0).getComponents()), false)));
-                } else {
-                    if (recipeInput instanceof InputOreDict)
-                        listIngridient.add(Ingredient.of(recipeInput.getTag()));
-                    else
-                        listIngridient.add(Ingredient.of(recipeInput.getInputs().toArray(new ItemStack[0])));
-                    this.listInput.add(this.input[0][x]);
-                }
+                listIngridient.add(CraftingIngredients.of(recipeInput));
+                this.listInput.add(recipeInput);
             } else {
                 this.listInput.add(InputItemStack.EMPTY);
                 listIngridient.add(Ingredient.EMPTY);
@@ -140,16 +125,8 @@ public class BaseRecipe implements CraftingRecipe {
         for (int x = 0; x < 9; ++x) {
             if (this.inputIndex[0][x] != 0) {
                 IInputItemStack recipeInput = this.input[0][x];
-                if (recipeInput.getInputs().size() == 1 && !recipeInput.getInputs().get(0).getComponents().isEmpty()) {
-                    HolderSet<Item> holders = HolderSet.direct(recipeInput.getInputs().get(0).getItemHolder());
-                    listIngridient.add(new Ingredient(new DataComponentIngredient(holders, DataComponentPredicate.allOf(recipeInput.getInputs().get(0).getComponents()), false)));
-                } else {
-                    if (recipeInput instanceof InputOreDict)
-                        listIngridient.add(Ingredient.of(recipeInput.getTag()));
-                    else
-                        listIngridient.add(Ingredient.of(recipeInput.getInputs().toArray(new ItemStack[0])));
-                    this.listInput.add(this.input[0][x]);
-                }
+                listIngridient.add(CraftingIngredients.of(recipeInput));
+                this.listInput.add(recipeInput);
             } else {
                 this.listInput.add(InputItemStack.EMPTY);
                 listIngridient.add(Ingredient.EMPTY);
@@ -183,7 +160,8 @@ public class BaseRecipe implements CraftingRecipe {
             List<PartRecipe> partRecipes = new ArrayList<>();
             int size = (int) customPacketBuffer.readInt();
             for (int i = 0; i < size; i++) {
-                partRecipes.add(new PartRecipe((String) DecoderHandler.decode(customPacketBuffer), InputItemStack.create((CompoundTag) DecoderHandler.decode(customPacketBuffer), customPacketBuffer.registryAccess())));
+                partRecipes.add(new PartRecipe((String) DecoderHandler.decode(customPacketBuffer), InputItemStack.create((CompoundTag) DecoderHandler
+                        .decode(customPacketBuffer), customPacketBuffer.registryAccess())));
             }
             return new BaseRecipe(group, CraftingBookCategory.values()[category], output, grid, partRecipes);
         } catch (IOException e) {
@@ -284,9 +262,11 @@ public class BaseRecipe implements CraftingRecipe {
             inv2 = new CraftingInputIndustrial(3, 1, List.of(ItemStack.EMPTY, ItemStack.EMPTY, inv2.getItem(0)));
             craftingInputIndustrials.add(inv2);
         } else if (height == 2 && width == 2) {
-            inv2 = new CraftingInputIndustrial(3, 2, List.of(inv2.getItem(0), inv2.getItem(1), ItemStack.EMPTY, inv2.getItem(2), inv2.getItem(3), ItemStack.EMPTY));
+            inv2 = new CraftingInputIndustrial(3, 2, List.of(inv2.getItem(0), inv2.getItem(1), ItemStack.EMPTY,
+                    inv2.getItem(2), inv2.getItem(3), ItemStack.EMPTY));
             craftingInputIndustrials.add(inv2);
-            inv2 = new CraftingInputIndustrial(3, 2, List.of(ItemStack.EMPTY, inv2.getItem(0), inv2.getItem(1), ItemStack.EMPTY, inv2.getItem(2), inv2.getItem(3)));
+            inv2 = new CraftingInputIndustrial(3, 2, List.of(ItemStack.EMPTY, inv2.getItem(0), inv2.getItem(1),
+                    ItemStack.EMPTY, inv2.getItem(2), inv2.getItem(3)));
             craftingInputIndustrials.add(inv2);
         } else if (height == 1 && width == 2) {
             inv2 = new CraftingInputIndustrial(3, 1, List.of(inv2.getItem(0), inv2.getItem(1), ItemStack.EMPTY));
@@ -307,7 +287,6 @@ public class BaseRecipe implements CraftingRecipe {
             List<Map<Integer, ItemStack>> inventories = new ArrayList<>();
 
             if (width > 2 || height > 2) {
-
                 if (width == 2) {
                     Map<Integer, ItemStack> inventory = new HashMap<>();
                     for (int j = 0; j < height; j++) {
@@ -345,7 +324,6 @@ public class BaseRecipe implements CraftingRecipe {
                         inventory.put((j * 3) + 2, ItemStack.EMPTY);
                     }
                     inventories.add(new HashMap<>(inventory));
-
                 } else if (height == 2) {
                     Map<Integer, ItemStack> inventory = new HashMap<>();
                     inventory.put(0, ItemStack.EMPTY);
@@ -426,7 +404,8 @@ public class BaseRecipe implements CraftingRecipe {
                                     if (this.inputIndex[j][i] == 0 && offer.isEmpty()) {
                                         continue;
                                     }
-                                    if (input[j][i] instanceof InputOreDict && input[j][i].hasTag() && input[j][i].getInputs().isEmpty())
+                                    if (input[j][i] instanceof InputOreDict && input[j][i].hasTag() && input[j][i].getInputs()
+                                            .isEmpty())
                                         input[j][i] = new InputOreDict(this.input[j][i].getTag(), this.input[j][i].getAmount());
 
                                     if (!this.input[j][i].matches(offer)) {
@@ -452,7 +431,8 @@ public class BaseRecipe implements CraftingRecipe {
                                     if (this.inputIndex[j][i] == 0 && offer.isEmpty()) {
                                         continue;
                                     }
-                                    if (input[j][i] instanceof InputOreDict && input[j][i].hasTag() && input[j][i].getInputs().isEmpty())
+                                    if (input[j][i] instanceof InputOreDict && input[j][i].hasTag() && input[j][i].getInputs()
+                                            .isEmpty())
                                         input[j][i] = new InputOreDict(this.input[j][i].getTag(), this.input[j][i].getAmount());
 
                                     if (!this.input[j][i].matches(offer)) {
@@ -483,7 +463,8 @@ public class BaseRecipe implements CraftingRecipe {
                                 if (this.inputIndex[j][i] == 0 && offer.isEmpty()) {
                                     continue;
                                 }
-                                if (input[j][i] instanceof InputOreDict && input[j][i].hasTag() && input[j][i].getInputs().isEmpty())
+                                if (input[j][i] instanceof InputOreDict && input[j][i].hasTag() && input[j][i].getInputs()
+                                        .isEmpty())
                                     input[j][i] = new InputOreDict(this.input[j][i].getTag(), this.input[j][i].getAmount());
 
                                 if (!this.input[j][i].matches(offer)) {
@@ -506,7 +487,8 @@ public class BaseRecipe implements CraftingRecipe {
                                 if (this.inputIndex[j][i] == 0 && offer.isEmpty()) {
                                     continue;
                                 }
-                                if (input[j][i] instanceof InputOreDict && input[j][i].hasTag() && input[j][i].getInputs().isEmpty())
+                                if (input[j][i] instanceof InputOreDict && input[j][i].hasTag() && input[j][i].getInputs()
+                                        .isEmpty())
                                     input[j][i] = new InputOreDict(this.input[j][i].getTag(), this.input[j][i].getAmount());
 
                                 if (!this.input[j][i].matches(offer)) {
@@ -521,33 +503,13 @@ public class BaseRecipe implements CraftingRecipe {
         }
 
         return ItemStack.EMPTY;
-
     }
 
     public ShapedRecipePattern getPattern() {
         Map<Character, Ingredient> map = new HashMap<>();
 
         for (PartRecipe recipe : partRecipe) {
-            Ingredient ingredient;
-            if (recipe.getInput().getInputs().size() == 1 && !recipe.getInput().getInputs().get(0).getComponents().isEmpty()) {
-                List<TypedDataComponent<?>> list = recipe.getInput().getInputs().get(0).getComponents().stream().collect(Collectors.toList());
-                list.removeIf(typedDataComponent -> ModUtils.ignoredNbtKeys.contains(typedDataComponent.type()));
-                if (!list.isEmpty()) {
-                    HolderSet<Item> holders = HolderSet.direct(recipe.getInput().getInputs().get(0).getItemHolder());
-                    ingredient = new Ingredient(new DataComponentIngredient(holders, DataComponentPredicate.allOf(recipe.getInput().getInputs().get(0).getComponents()), false));
-                } else {
-                    if (recipe.getInput() instanceof InputOreDict)
-                        ingredient = Ingredient.of(recipe.getInput().getTag());
-                    else
-                        ingredient = (Ingredient.of(recipe.getInput().getInputs().toArray(new ItemStack[0])));
-                }
-            } else {
-                if (recipe.getInput() instanceof InputOreDict)
-                    ingredient = Ingredient.of(recipe.getInput().getTag());
-                else
-                    ingredient = (Ingredient.of(recipe.getInput().getInputs().toArray(new ItemStack[0])));
-            }
-            map.put(recipe.getIndex().charAt(0), ingredient);
+            map.put(recipe.getIndex().charAt(0), CraftingIngredients.of(recipe.getInput()));
         }
         return ShapedRecipePattern.of(map, recipeGrid.getArgs());
     }

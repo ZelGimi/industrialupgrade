@@ -1,0 +1,26 @@
+{
+  "type": "industrialupgrade:plasticplate",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:crafting_elements/crafting_271_element",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "fluid",
+      "amount": 100,
+      "id": "industrialupgrade:iufluidbutadiene_nitrile",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 4,
+      "id": "industrialupgrade:synthetic_rubber",
+      "toFluidRecipe": false
+    }
+  ]
+}

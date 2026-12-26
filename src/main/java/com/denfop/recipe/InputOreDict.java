@@ -1,6 +1,5 @@
 package com.denfop.recipe;
 
-
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -22,10 +21,8 @@ import java.util.Objects;
 import static com.denfop.datagen.itemtag.ItemTagProvider.mapItems;
 
 public class InputOreDict implements IInputItemStack {
-
-    public final Integer meta;
     private final TagKey<Item> tag;
-    private final List<ItemStack> ores;
+    private List<ItemStack> ores;
     public int amount;
 
     public InputOreDict(String input) {
@@ -33,78 +30,38 @@ public class InputOreDict implements IInputItemStack {
     }
 
     public InputOreDict(String input, int amount) {
-        this(input.toLowerCase(), amount, 0);
-    }
-
-    public InputOreDict(String input, int amount, Integer meta) {
         ResourceLocation input1 = ResourceLocation.parse(input.toLowerCase());
         this.amount = amount;
-        this.meta = meta;
         this.tag = ItemTags.create(input1);
-        ores = new ArrayList<>();
-        Iterable<Holder<Item>> holder = BuiltInRegistries.ITEM.getTagOrEmpty(this.tag);
-        holder.forEach(itemHolder -> ores.add(new ItemStack(itemHolder)));
-        if (ores.isEmpty()) {
-            if (mapItems.containsKey(tag.location())) {
-                mapItems.get(tag.location()).forEach(items -> ores.add(items.copy()));
-            }
-        }
-        for (ItemStack stack : ores) {
-            stack.setCount(this.getAmount());
-        }
     }
 
     public InputOreDict(TagKey<Item> tag, int amount) {
         this.amount = amount;
-        this.meta = 0;
         this.tag = tag;
-        ores = new ArrayList<>();
-        BuiltInRegistries.ITEM.getTagOrEmpty(this.tag).forEach(itemHolder -> ores.add(new ItemStack(itemHolder)));
-        if (ores.isEmpty()) {
-            if (mapItems.containsKey(tag.location())) {
-                mapItems.get(tag.location()).forEach(items -> ores.add(items.copy()));
-            }
-        }
-        for (ItemStack stack : ores) {
-            stack.setCount(this.getAmount());
-        }
     }
 
-    public InputOreDict(CompoundTag tagCompound, HolderLookup.Provider provider) {
+    public InputOreDict(CompoundTag tagCompound) {
         this.amount = tagCompound.getInt("Amount");
 
-        this.meta = tagCompound.contains("Meta") ? tagCompound.getInt("Meta") : 0;
-
-
         this.tag = TagKey.create(Registries.ITEM, ResourceLocation.parse(tagCompound.getString("ItemTag")));
-
-
-        this.ores = new ArrayList<>();
-        ListTag list = tagCompound.getList("Ores", Tag.TAG_COMPOUND);
-        for (int i = 0; i < list.size(); i++) {
-            ores.add(ItemStack.parseOptional(provider, list.getCompound(i)));
-        }
     }
-
+    public boolean matches(IInputItemStack subject) {
+        if (subject instanceof InputItemStack inputItemStack) {
+            if (!this.getInputs().isEmpty())
+                return inputItemStack.matches(this.getInputs().get(0));
+            return inputItemStack.input.is(tag);
+        }
+        if (subject instanceof InputOreDict inputOreDict)
+            return inputOreDict.tag.equals(tag);
+        return false;
+    }
     public InputOreDict(int amount, TagKey<Item> tag) {
         this.amount = amount;
-        this.meta = 0;
         this.tag = tag;
-        ores = new ArrayList<>();
-        BuiltInRegistries.ITEM.getTagOrEmpty(this.tag).forEach(itemHolder -> ores.add(new ItemStack(itemHolder)));
-        if (ores.isEmpty()) {
-            if (mapItems.containsKey(tag.location())) {
-                mapItems.get(tag.location()).forEach(items -> ores.add(items.copy()));
-            }
-        }
-        for (ItemStack stack : ores) {
-            stack.setCount(this.getAmount());
-        }
     }
 
     public InputOreDict(FriendlyByteBuf buffer) {
         this(buffer.readInt(), TagKey.create(Registries.ITEM, buffer.readResourceLocation()));
-
     }
 
     public static ItemStack setSize(ItemStack stack, int col) {
@@ -122,34 +79,32 @@ public class InputOreDict implements IInputItemStack {
     }
 
     @Override
+    public void reload() {
+        ores = null;
+    }
+
+    @Override
     public CompoundTag writeNBT(HolderLookup.Provider provider) {
         CompoundTag tagCompound = new CompoundTag();
-        tagCompound.putByte("id", (byte) 1);
+        tagCompound.putByte("id",(byte) 1);
         tagCompound.putInt("Amount", amount);
-
-        if (meta != null) {
-            tagCompound.putInt("Meta", meta);
-        }
-
         if (tag != null) {
             tagCompound.putString("ItemTag", tag.location().toString());
         }
 
-        ListTag list = new ListTag();
-        for (ItemStack stack : ores) {
-            list.add(stack.save(provider, new CompoundTag()));
-        }
-        tagCompound.put("Ores", list);
-
         return tagCompound;
     }
+    boolean isToFluid = false;
 
+    public boolean isToFluid() {
+        return isToFluid;
+    }
+
+    public IInputItemStack setToFluid(boolean toFluid) {
+        isToFluid = toFluid;
+        return this;
+    }
     public boolean matches(ItemStack subject) {
-        List<ItemStack> inputs = this.getOres();
-        boolean useOreStackMeta = this.meta == null;
-        Item subjectItem = subject.getItem();
-        int subjectMeta = 0;
-
         return subject.is(tag);
     }
 
@@ -164,7 +119,6 @@ public class InputOreDict implements IInputItemStack {
         if (allSuitableEntries) {
             return ores;
         } else {
-
             return ores.stream()
                     .filter(stack -> stack.getItem() != ItemStack.EMPTY.getItem())
                     .map(stack -> stack.getCount() == this.getAmount() ? stack : setSize(
@@ -172,8 +126,6 @@ public class InputOreDict implements IInputItemStack {
                             this.getAmount()
                     )).toList();
         }
-
-
     }
 
     @Override
@@ -186,18 +138,25 @@ public class InputOreDict implements IInputItemStack {
         return this.tag;
     }
 
-
     public boolean equals(Object obj) {
         InputOreDict other;
-        if (obj != null && this.getClass() == obj.getClass() && this.tag.equals((other = (InputOreDict) obj).tag) && other.amount == this.amount) {
-            return Objects.equals(this.meta, other.meta);
-        } else {
-            return false;
-        }
+        return obj != null && this.getClass() == obj.getClass() && this.tag.equals((other = (InputOreDict) obj).tag)
+                && other.amount == this.amount;
     }
 
     private List<ItemStack> getOres() {
+        if (ores == null) {
+            ores = new ArrayList<>();
+            BuiltInRegistries.ITEM.getTagOrEmpty(this.tag).forEach(itemHolder -> ores.add(new ItemStack(itemHolder)));
+            if (ores.isEmpty()) {
+                if (mapItems.containsKey(tag.location())) {
+                    mapItems.get(tag.location()).forEach(items -> ores.add(items.copy()));
+                }
+            }
+            for (ItemStack stack : ores) {
+                stack.setCount(this.getAmount());
+            }
+        }
         return this.ores;
     }
-
 }

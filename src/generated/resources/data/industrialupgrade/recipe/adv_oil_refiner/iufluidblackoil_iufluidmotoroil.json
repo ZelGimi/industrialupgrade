@@ -1,0 +1,26 @@
+{
+  "type": "industrialupgrade:adv_oil_refiner",
+  "inputs": [
+    {
+      "type": "fluid",
+      "amount": 10,
+      "id": "industrialupgrade:iufluidindustrialoil",
+      "toFluidRecipe": true
+    }
+  ],
+  "isFluidRecipe": true,
+  "outputs": [
+    {
+      "type": "fluid",
+      "amount": 4,
+      "id": "industrialupgrade:iufluidblackoil",
+      "toFluidRecipe": true
+    },
+    {
+      "type": "fluid",
+      "amount": 2,
+      "id": "industrialupgrade:iufluidmotoroil",
+      "toFluidRecipe": true
+    }
+  ]
+}

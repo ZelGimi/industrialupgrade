@@ -13,15 +13,14 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class PacketStopSound implements IPacket {
-
     private CustomPacketBuffer buffer;
 
     public PacketStopSound() {
-
     }
 
     public PacketStopSound(Level world, BlockPos pos) {
-        if (world == null || pos == null || world.isClientSide() || WorldData.isStoppingOrUnloading(world) || world.getServer() == null || !world.getServer().isRunning()) {
+        if (world == null || pos == null || world.isClientSide() || WorldData.isStoppingOrUnloading(world)
+                || world.getServer() == null || !world.getServer().isRunning()) {
             return;
         }
         List<ServerPlayer> playersInRange = NetworkManager.getPlayersInRange(
@@ -37,7 +36,6 @@ public class PacketStopSound implements IPacket {
             this.buffer = buffer;
             IUCore.network.getServer().sendPacket(this, buffer, player);
         }
-
     }
 
     @Override
@@ -59,12 +57,10 @@ public class PacketStopSound implements IPacket {
     public void readPacket(final CustomPacketBuffer customPacketBuffer, final Player entityPlayer) {
         BlockPos pos = customPacketBuffer.readBlockPos();
         SoundHandler.stopSound(pos);
-
     }
 
     @Override
     public EnumTypePacket getPacketType() {
         return EnumTypePacket.SERVER;
     }
-
 }

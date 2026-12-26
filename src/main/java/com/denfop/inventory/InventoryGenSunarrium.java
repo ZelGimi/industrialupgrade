@@ -11,9 +11,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class InventoryGenSunarrium extends Inventory {
-
     private final BlockEntitySolarGeneratorEnergy tile;
-    private int stackSizeLimit;
 
     public InventoryGenSunarrium(BlockEntitySolarGeneratorEnergy base1) {
         super(base1, TypeItemSlot.INPUT, 4);
@@ -22,7 +20,7 @@ public class InventoryGenSunarrium extends Inventory {
     }
 
     public boolean canPlaceItem(final int index, ItemStack itemStack) {
-        return itemStack.getItem() instanceof ItemBaseModules && (IUItem.basemodules.getMeta((ItemBaseModules) itemStack.getItem()) < 6 || IUItem.basemodules.getMeta((ItemBaseModules) itemStack.getItem()) > 14);
+        return supportedSolarModule(itemStack) != null;
     }
 
     @Override
@@ -38,10 +36,8 @@ public class InventoryGenSunarrium extends Inventory {
         double coef2 = 0;
         List<Double> lst = new ArrayList<>();
         for (int i = 0; i < this.size(); i++) {
-            if (!this.get(i).isEmpty() && EnumModule.getFromID(IUItem.basemodules.getMeta((ItemBaseModules) this.get(i).getItem())) != null && this
-                    .get(i)
-                    .getItem() instanceof ItemBaseModules) {
-                EnumModule module = EnumModule.getFromID(IUItem.basemodules.getMeta((ItemBaseModules) this.get(i).getItem()));
+            EnumModule module = supportedSolarModule(this.get(i));
+            if (module != null) {
                 EnumBaseType type = module.type;
                 double percent = module.percent;
                 switch (type) {
@@ -52,7 +48,7 @@ public class InventoryGenSunarrium extends Inventory {
                         coef1 += percent;
                         break;
                     case MOON_LINSE:
-                        coef2 = percent;
+                        coef2 = Math.max(coef2, percent);
                         break;
                 }
             }
@@ -71,5 +67,25 @@ public class InventoryGenSunarrium extends Inventory {
         this.stackSizeLimit = stackSizeLimit;
     }
 
-
+    public static EnumModule supportedSolarModule(ItemStack stack) {
+        if (stack.isEmpty() || !(stack.getItem() instanceof ItemBaseModules item))
+            return null;
+        int id = IUItem.basemodules.getMeta(item);
+        if (id < 0 || id >= EnumModule.values().length || IUItem.basemodules.getItemFromMeta(id) != stack.getItem())
+            return null;
+        EnumModule module = EnumModule.getFromID(id);
+        return switch (module.type) {
+            case DAY, NIGHT, MOON_LINSE -> module;
+            default -> null;
+        };
+    }
+    public static List<ItemStack> getSupportedSolarModules() {
+        List<ItemStack> result = new ArrayList<>();
+        for (EnumModule module : EnumModule.values()) {
+            ItemStack stack = new ItemStack(IUItem.basemodules.getItemFromMeta(module.meta), 1);
+            if (supportedSolarModule(stack) != null)
+                result.add(stack);
+        }
+        return result;
+    }
 }

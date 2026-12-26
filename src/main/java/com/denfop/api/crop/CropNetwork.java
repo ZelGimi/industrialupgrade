@@ -25,9 +25,9 @@ import java.util.List;
 import java.util.Map;
 
 public class CropNetwork {
-
     public static CropNetwork instance;
-    Map<Integer, ICrop> cropMap = new HashMap<>();
+    volatile Map<Integer, ICrop> cropMap = new HashMap<>();
+    final ThreadLocal<Map<Integer, ICrop>> definitionBuild = new ThreadLocal<>();
 
     Map<ResourceKey<Level>, Map<ChunkPos, List<TileEntityCrop>>> mapWorldCrop = new HashMap<>();
 
@@ -93,7 +93,6 @@ public class CropNetwork {
         }
     }
 
-
     public ICrop getCropFromStack(ItemStack stack) {
         if (stack.getItem() instanceof ICropItem) {
             return ((ICropItem) stack.getItem()).getCrop(stack.getDamageValue(), stack);
@@ -102,10 +101,14 @@ public class CropNetwork {
         }
     }
 
+    public ICrop getCrop(net.minecraft.resources.ResourceLocation key) {
+        Integer id = com.denfop.datagen.loader.SpeciesDataLoader.cropId(key);
+        return id == null ? null : getCrop(id);
+    }
+
     public ICrop getCrop(int id) {
         return cropMap.get(id);
     }
-
 
     public ICrop canCropCombine(List<ICrop> crops) {
         for (ICrop crop : cropMap.values()) {
@@ -122,26 +125,40 @@ public class CropNetwork {
         if (crop == null) {
             return false;
         }
-        if (crop.isIgnoreSoil() || ((crop.getSoil().getState().getBlock() == downBlock.getBlock() && !crop.getSoil().isIgnore()) || (crop
+        if (crop.isIgnoreSoil() || ((crop.getSoil().getState().getBlock() == downBlock.getBlock() && !crop.getSoil().isIgnore())
+                || (crop
                 .getSoil()
-                .getBlock() == downBlock.getBlock() && crop.getSoil().isIgnore())) || (crop.getSoil() == EnumSoil.FARMLAND && downBlock.getBlock() == IUItem.humus.getBlock(0))) {
+                .getBlock() == downBlock.getBlock() && crop.getSoil().isIgnore())) || (crop.getSoil() == EnumSoil.FARMLAND
+                && downBlock.getBlock() == IUItem.humus.getBlock(0))) {
             return true;
         }
         return false;
     }
 
     public void addCrop(ICrop cropBase) {
-        this.cropMap.putIfAbsent(cropBase.getId(), cropBase);
+        var target = definitionBuild.get();
+        if (target != null)
+            target.putIfAbsent(cropBase.getId(), cropBase);
+        else if (!this.cropMap.containsKey(cropBase.getId())) {
+            synchronized (this) {
+                if (!this.cropMap.containsKey(cropBase.getId())) {
+                    var next = new HashMap<>(this.cropMap);
+                    next.put(cropBase.getId(), cropBase);
+                    this.cropMap = next;
+                }
+            }
+        }
     }
 
     public boolean canGrow(
             Level world, BlockPos pos, ChunkPos chunkPos, ICrop crop, final Radiation radLevel,
             final ChunkAccess chunk, Holder<Biome> biome, final ChunkLevel chunkLevel
     ) {
-        if ((radLevel == null || radLevel.getLevel().ordinal() <= crop.getRadiationRequirements().ordinal()) && isWaterNearby(world
+        if ((radLevel == null || radLevel.getLevel().ordinal() <= crop.getRadiationRequirements().ordinal())
+                && isWaterNearby(world
                 , pos,
                 crop)) {
-            int light = (int) (world.getRawBrightness(pos, 0));
+            int light = (int)(world.getRawBrightness(pos, 0));
             if (light >= crop.getLightLevel()) {
                 final ChunkLevel air = PollutionManager.pollutionManager.getChunkLevelAir(chunkPos);
                 if ((air == null || air.getLevelPollution().ordinal() <= crop
@@ -153,7 +170,8 @@ public class CropNetwork {
                     if ((day && crop.isSun()) || (!day && crop.isNight())) {
                         boolean rain = world.isRaining();
                         boolean thundering = world.isThundering();
-                        if ((rain && crop.getWeatherResistance() >= 1) || (thundering && crop.getWeatherResistance() >= 2) || (!rain && !thundering)) {
+                        if ((rain && crop.getWeatherResistance() >= 1) || (thundering && crop.getWeatherResistance() >= 2)
+                                || (!rain && !thundering)) {
                             return true;
                         }
                     }
@@ -168,7 +186,7 @@ public class CropNetwork {
             final ChunkAccess chunk, Holder<Biome> biome, final ChunkLevel chunkLevel
     ) {
         if (radLevel.getLevel().ordinal() <= crop.getRadiationRequirements().ordinal()) {
-            int light = (int) (world.getRawBrightness(pos, 0));
+            int light = (int)(world.getRawBrightness(pos, 0));
             if (light >= crop.getLightLevel()) {
                 final ChunkLevel air = PollutionManager.pollutionManager.getChunkLevelAir(chunkPos);
                 if ((air == null || air.getLevelPollution().ordinal() <= crop
@@ -180,7 +198,8 @@ public class CropNetwork {
                     if ((day && crop.isSun()) || (!day && crop.isNight())) {
                         boolean rain = world.isRaining();
                         boolean thundering = world.isThundering();
-                        if ((rain && crop.getWeatherResistance() >= 1) || (thundering && crop.getWeatherResistance() >= 2) || (!rain && !thundering)) {
+                        if ((rain && crop.getWeatherResistance() >= 1) || (thundering && crop.getWeatherResistance() >= 2)
+                                || (!rain && !thundering)) {
                             return true;
                         }
                     }
@@ -195,7 +214,6 @@ public class CropNetwork {
             return true;
         int radius = crop.getWaterRequirement() + 1;
 
-
         for (int x = -radius; x <= radius; x++) {
             for (int z = -radius; z <= radius; z++) {
                 BlockPos checkPos = pos.offset(x, -1, z);
@@ -208,5 +226,4 @@ public class CropNetwork {
 
         return false;
     }
-
 }

@@ -1,9 +1,10 @@
 package com.denfop.datacomponent;
 
 import com.denfop.api.space.upgrades.info.SpaceUpgradeItemInform;
+import com.denfop.network.packet.CustomPacketBuffer;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.ItemStack;
 
@@ -17,7 +18,6 @@ public record UpgradeRover(
         int amount,
         boolean canupgrade
 ) {
-
     public static final UpgradeRover EMPTY = new UpgradeRover(new ArrayList<>(), false, 0, true);
     public static final Codec<UpgradeRover> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             SpaceUpgradeItemInform.CODEC.listOf().fieldOf("upgradeItemInforms").forGetter(UpgradeRover::upgradeItemInforms),
@@ -25,19 +25,23 @@ public record UpgradeRover(
             Codec.INT.fieldOf("amount").forGetter(UpgradeRover::amount),
             Codec.BOOL.fieldOf("canUpgrade").forGetter(UpgradeRover::canupgrade)
     ).apply(instance, UpgradeRover::new));
-    public static final StreamCodec<FriendlyByteBuf, UpgradeRover> STREAM_CODEC = StreamCodec.of(
+    public static final StreamCodec<RegistryFriendlyByteBuf, UpgradeRover> STREAM_CODEC = StreamCodec.of(
             (buf, value) -> {
-                buf.writeCollection(value.upgradeItemInforms(), (b, v) -> SpaceUpgradeItemInform.STREAM_CODEC.encode(b, v));
-                buf.writeBoolean(value.isRegistry());
-                buf.writeInt(value.amount());
-                buf.writeBoolean(value.canupgrade());
-            },
-            buf -> new UpgradeRover(
-                    new ArrayList<>(buf.readList(SpaceUpgradeItemInform.STREAM_CODEC::decode)),
-                    buf.readBoolean(),
-                    buf.readInt(),
-                    buf.readBoolean()
-            )
+                CustomPacketBuffer packetBuffer = new CustomPacketBuffer(buf);
+                packetBuffer.writeCollections(value.upgradeItemInforms(), SpaceUpgradeItemInform.STREAM_CODEC);
+                packetBuffer.writeBoolean(value.isRegistry());
+                packetBuffer.writeInt(value.amount());
+                packetBuffer.writeBoolean(value.canupgrade());
+    },
+            buf -> {
+                CustomPacketBuffer packetBuffer = new CustomPacketBuffer(buf);
+                return new UpgradeRover(
+                        new ArrayList<>(packetBuffer.readLists(SpaceUpgradeItemInform.STREAM_CODEC)),
+                        packetBuffer.readBoolean(),
+                        packetBuffer.readInt(),
+                        packetBuffer.readBoolean()
+                );
+    }
     );
 
     public UpgradeRover {

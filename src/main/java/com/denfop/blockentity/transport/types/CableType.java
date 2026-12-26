@@ -34,13 +34,10 @@ public enum CableType implements StringRepresentable, ICableItem {
     private static final Map<String, CableType> nameMap = new HashMap<>();
 
     static {
-
         for (CableType type : values) {
             nameMap.put(type.getName(), type);
         }
-
     }
-
 
     public final float thickness;
     public final double loss;
@@ -50,7 +47,6 @@ public enum CableType implements StringRepresentable, ICableItem {
     private final ResourceLocation texture;
 
     CableType(float thickness, double loss, double capacity) {
-
         this.thickness = thickness;
         this.loss = loss;
         this.capacity = capacity;
@@ -63,7 +59,6 @@ public enum CableType implements StringRepresentable, ICableItem {
     }
 
     CableType(float thickness, double loss, double capacity, int insulation) {
-
         this.thickness = thickness;
         this.loss = loss;
         this.capacity = capacity;
@@ -103,12 +98,10 @@ public enum CableType implements StringRepresentable, ICableItem {
         return "cable";
     }
 
-
     @Override
     public ResourceLocation getRecourse() {
         return texture;
     }
-
 
     @Override
     public String getSerializedName() {

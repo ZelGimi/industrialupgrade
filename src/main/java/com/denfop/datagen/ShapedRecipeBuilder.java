@@ -114,13 +114,13 @@ public class ShapedRecipeBuilder implements RecipeBuilder {
 
     @Override
     public void save(RecipeOutput p_301098_, ResourceLocation p_126142_) {
-        Advancement.Builder advancement$builder = p_301098_.advancement().addCriterion("has_the_recipe", RecipeUnlockedTrigger.unlocked(p_126142_)).rewards(Builder.recipe(p_126142_)).requirements(Strategy.OR);
+        Advancement.Builder advancement$builder = p_301098_.advancement().addCriterion("has_the_recipe", RecipeUnlockedTrigger
+                .unlocked(p_126142_)).rewards(Builder.recipe(p_126142_)).requirements(Strategy.OR);
         Objects.requireNonNull(advancement$builder);
         this.criteria.forEach(advancement$builder::addCriterion);
-        p_301098_.accept(p_126142_, baseRecipe, advancement$builder.build(p_126142_.withPrefix("recipes/" + this.category.getFolderName() + "/")));
-
+        p_301098_.accept(p_126142_, baseRecipe, advancement$builder.build(p_126142_.withPrefix("recipes/" + this.category
+                .getFolderName() + "/")));
     }
-
 
     private ShapedRecipePattern ensureValid(ResourceLocation p_126144_) {
         if (this.criteria.isEmpty()) {

@@ -21,11 +21,11 @@ import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 
 import java.util.HashMap;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.LinkedList;
 import java.util.Map;
 import java.util.Random;
-
-import static com.denfop.world.WorldBaseGen.veinTypes;
 
 public class GeneratorVolcano {
     public static final int[][] protrusionOffsets = {
@@ -49,7 +49,8 @@ public class GeneratorVolcano {
     private static BlockState basalt_boron_ore = IUItem.basalts.getState(BlockBasalts.Type.basalt_boron_ore);
     private static BlockState basalt_spongy = IUItem.basalts.getState(BlockBasalts.Type.basalt_spongy);
     private static BlockState basalt_blocked = IUItem.basalts.getState(BlockBasalts.Type.basalt_blocked);
-    private static BlockState[][] basalts_ores = null;
+    private BlockState[][] basalts_ores = null;
+    private List<VeinType> volcanoVeins;
     private final BlockPos position2;
     private final Thread thread;
     boolean genChest = false;
@@ -70,10 +71,7 @@ public class GeneratorVolcano {
     private int y;
     private int maxbaseHeight;
 
-
     public GeneratorVolcano(FeaturePlaceContext<NoneFeatureConfiguration> p159749) {
-
-
         this.position2 = new BlockPos(p159749.origin().getX(), 30, p159749.origin().getZ());
         this.chunkPos = new ChunkPos(position2);
         this.chunk = p159749.level().getChunk(chunkPos.x, chunkPos.z, ChunkStatus.EMPTY, false);
@@ -149,7 +147,8 @@ public class GeneratorVolcano {
                                 setBlockState1(
                                         world,
                                         belowPos,
-                                        FluidName.fluidpahoehoe_lava.getInstance().get().getSource().defaultFluidState().createLegacyBlock(),
+                                        FluidName.fluidpahoehoe_lava.getInstance().get().getSource().defaultFluidState()
+                                        .createLegacyBlock(),
                                         3
                                 );
                             }
@@ -163,7 +162,6 @@ public class GeneratorVolcano {
                                     FluidName.fluidpahoehoe_lava.getInstance().get().getSource().defaultFluidState().createLegacyBlock(),
                                     3
                             );
-
                         } else {
                             if (y == 0) {
                                 if (rand.nextDouble() < protrusionChance) {
@@ -200,7 +198,6 @@ public class GeneratorVolcano {
                                             }
                                         }
 
-
                                         for (int[] offset : protrusionOffsets) {
                                             for (int yy = 0; yy < offset[1]; yy++) {
                                                 BlockPos protrusionPos = pos.offset(offset[0], yy, offset[2]);
@@ -212,9 +209,7 @@ public class GeneratorVolcano {
                                                         3
                                                 );
                                             }
-
                                         }
-
                                     } else if (type == 3) {
                                         for (int x1 = -1; x1 < 2; x1++) {
                                             for (int z1 = -1; z1 < 2; z1++) {
@@ -246,17 +241,17 @@ public class GeneratorVolcano {
                                             for (int z1 = -1; z1 < 2; z1 += 2) {
                                                 final BlockPos pos1 = protrusionPos.east(z1);
                                                 blockPosList.add(pos1);
-                                                setBlockState1(world, pos1, getBlockState(maxbaseHeight, y, rand), 32);
+                                                setBlockState1(world, pos1, getBlockState(maxbaseHeight, y,
+                                                        rand), 32);
                                             }
                                             for (int x1 = -1; x1 < 2; x1 += 2) {
                                                 final BlockPos pos1 = protrusionPos.north(x1);
                                                 blockPosList.add(pos1);
 
-                                                setBlockState1(world, pos1, getBlockState(maxbaseHeight, y, rand), 3);
+                                                setBlockState1(world, pos1, getBlockState(maxbaseHeight, y,
+                                                        rand), 3);
                                             }
                                         }
-
-
                                     } else {
                                         for (int x1 = -1; x1 < 2; x1++) {
                                             for (int z1 = -1; z1 < 2; z1++) {
@@ -275,7 +270,8 @@ public class GeneratorVolcano {
                                         for (int i = 0; i < protrusionSize; i++) {
                                             BlockPos protrusionPos = pos.above(i);
                                             blockPosList.add(protrusionPos);
-                                            setBlockState1(world, protrusionPos, getBlockState(maxbaseHeight, y, rand), 3);
+                                            setBlockState1(world, protrusionPos, getBlockState(maxbaseHeight,
+                                                    y, rand), 3);
                                         }
                                         protrusionSize = rand.nextInt(protrusionSize);
                                         for (int i = 0; i < protrusionSize; i++) {
@@ -285,23 +281,21 @@ public class GeneratorVolcano {
                                                     BlockPos pos1 = protrusionPos.east(z1);
                                                     pos1 = pos1.north(x1);
                                                     blockPosList.add(pos1);
-                                                    setBlockState1(world, pos1, getBlockState(maxbaseHeight, y, rand), 3);
+                                                    setBlockState1(world, pos1, getBlockState(maxbaseHeight,
+                                                            y, rand), 3);
                                                 }
                                             }
-
                                         }
-
                                     }
-
                                 } else {
                                     final boolean remove = blockPosList.remove(pos);
                                     if (!remove) {
-                                        setBlockState1(world, pos, FluidName.fluidpahoehoe_lava.getInstance().get().getSource().defaultFluidState().createLegacyBlock(), 3);
+                                        setBlockState1(world, pos, FluidName.fluidpahoehoe_lava.getInstance().get().getSource()
+                                                .defaultFluidState().createLegacyBlock(), 3);
                                     }
                                 }
                             } else {
                                 if (blockPosList.isEmpty() || y > 10) {
-
                                     setBlockState1(world, pos, Blocks.AIR.defaultBlockState(), 3);
                                 } else {
                                     boolean remove = blockPosList.remove(pos);
@@ -320,9 +314,8 @@ public class GeneratorVolcano {
     }
 
     public void generateChest(BlockPos pos) {
-
-
-        IUItem.volcanoChest.getItem().placeTeBlock(new ItemStack(IUItem.volcanoChest.getItem()),new FakePlayerSpawner(world),world,pos);
+        IUItem.volcanoChest.getItem().placeTeBlock(new ItemStack(IUItem.volcanoChest.getItem()), FakePlayerSpawner.playerSpawner == null
+                ? new FakePlayerSpawner(world) : FakePlayerSpawner.playerSpawner, world, pos);
 
         return;
     }
@@ -355,11 +348,11 @@ public class GeneratorVolcano {
         }
     }
 
-
     private void initBasaltsOres() {
-        basalts_ores = new BlockState[veinTypes.size()][];
-        for (int i = 0; i < veinTypes.size(); i++) {
-            VeinType type = veinTypes.get(i);
+        volcanoVeins = new ArrayList<>(com.denfop.world.WorldBaseGen.veinTypes);
+        basalts_ores = new BlockState[volcanoVeins.size()][];
+        for (int i = 0; i < volcanoVeins.size(); i++) {
+            VeinType type = volcanoVeins.get(i);
             int mineral = type.getHeavyOre() == null ? 0 : 1;
             basalts_ores[i] = new BlockState[mineral + type.getOres().size()];
             if (type.getHeavyOre() != null) {
@@ -367,6 +360,8 @@ public class GeneratorVolcano {
                     basalts_ores[i][0] = IUItem.basaltheavyore.getStateFromMeta(type.getMeta());
                 } else if (type.getHeavyOre() instanceof BlockMineral) {
                     basalts_ores[i][0] = IUItem.basaltheavyore1.getStateFromMeta(type.getMeta());
+                } else {
+                    basalts_ores[i][0] = type.getHeavyOre().getStateMeta(type.getMeta());
                 }
                 for (int j = 0; j < type.getOres().size(); j++) {
                     ChanceOre chanceOre = type.getOres().get(j);
@@ -379,20 +374,18 @@ public class GeneratorVolcano {
                 }
             }
         }
-
     }
 
     public BlockState getBlockDownState(int y, Random random) {
-
         final double chance = random.nextDouble();
         if (chance < 0.7) {
             final double chance1 = random.nextDouble();
             if (chance1 < 0.9) {
                 return basalt_blocked;
             } else {
-                int meta = random.nextInt(veinTypes.size());
-                while (veinTypes.get(meta).getHeavyOre() == null) {
-                    meta = random.nextInt(veinTypes.size());
+                int meta = random.nextInt(volcanoVeins.size());
+                while (volcanoVeins.get(meta).getHeavyOre() == null) {
+                    meta = random.nextInt(volcanoVeins.size());
                 }
                 return basalts_ores[meta][0];
             }
@@ -411,9 +404,9 @@ public class GeneratorVolcano {
                 if (chance1 < 0.9) {
                     return basalt_melted;
                 } else {
-                    int meta = random.nextInt(veinTypes.size());
-                    while (veinTypes.get(meta).getHeavyOre() == null) {
-                        meta = random.nextInt(veinTypes.size());
+                    int meta = random.nextInt(volcanoVeins.size());
+                    while (volcanoVeins.get(meta).getHeavyOre() == null) {
+                        meta = random.nextInt(volcanoVeins.size());
                     }
                     return basalts_ores[meta][0];
                 }
@@ -429,9 +422,9 @@ public class GeneratorVolcano {
                 if (chance1 < 0.9) {
                     return basalt;
                 } else {
-                    int meta = random.nextInt(veinTypes.size());
-                    while (veinTypes.get(meta).getHeavyOre() == null) {
-                        meta = random.nextInt(veinTypes.size());
+                    int meta = random.nextInt(volcanoVeins.size());
+                    while (volcanoVeins.get(meta).getHeavyOre() == null) {
+                        meta = random.nextInt(volcanoVeins.size());
                     }
                     return basalts_ores[meta][0];
                 }
@@ -440,8 +433,8 @@ public class GeneratorVolcano {
                 if (chance1 < 0.9) {
                     return basalt_spongy;
                 } else {
-                    int meta = random.nextInt(veinTypes.size());
-                    final VeinType vein = veinTypes.get(meta);
+                    int meta = random.nextInt(volcanoVeins.size());
+                    final VeinType vein = volcanoVeins.get(meta);
                     int index = vein.getHeavyOre() == null ? 0 : 1;
                     final int typeOreMeta = random.nextInt(vein.getOres().size());
                     return basalts_ores[meta][index + typeOreMeta];
@@ -464,8 +457,8 @@ public class GeneratorVolcano {
                     }
                     return Blocks.STONE.defaultBlockState();
                 } else {
-                    int meta = random.nextInt(veinTypes.size());
-                    final VeinType vein = veinTypes.get(meta);
+                    int meta = random.nextInt(volcanoVeins.size());
+                    final VeinType vein = volcanoVeins.get(meta);
                     int index = vein.getHeavyOre() == null ? 0 : 1;
                     final int typeOreMeta = random.nextInt(vein.getOres().size());
                     return basalts_ores[meta][index + typeOreMeta];
@@ -482,9 +475,9 @@ public class GeneratorVolcano {
                 if (chance1 < 0.9) {
                     return basalt_pylon;
                 } else {
-                    int meta = random.nextInt(veinTypes.size());
-                    while (veinTypes.get(meta).getHeavyOre() == null) {
-                        meta = random.nextInt(veinTypes.size());
+                    int meta = random.nextInt(volcanoVeins.size());
+                    while (volcanoVeins.get(meta).getHeavyOre() == null) {
+                        meta = random.nextInt(volcanoVeins.size());
                     }
                     return basalts_ores[meta][0];
                 }
@@ -500,9 +493,9 @@ public class GeneratorVolcano {
                 if (chance1 < 0.9) {
                     return basalt_pylon;
                 } else {
-                    int meta = random.nextInt(veinTypes.size());
-                    while (veinTypes.get(meta).getHeavyOre() == null) {
-                        meta = random.nextInt(veinTypes.size());
+                    int meta = random.nextInt(volcanoVeins.size());
+                    while (volcanoVeins.get(meta).getHeavyOre() == null) {
+                        meta = random.nextInt(volcanoVeins.size());
                     }
                     return basalts_ores[meta][0];
                 }
@@ -511,8 +504,8 @@ public class GeneratorVolcano {
                 if (chance1 < 0.9) {
                     return basalt_pylon;
                 } else {
-                    int meta = random.nextInt(veinTypes.size());
-                    final VeinType vein = veinTypes.get(meta);
+                    int meta = random.nextInt(volcanoVeins.size());
+                    final VeinType vein = volcanoVeins.get(meta);
                     int index = vein.getHeavyOre() == null ? 0 : 1;
                     final int typeOreMeta = random.nextInt(vein.getOres().size());
                     return basalts_ores[meta][index + typeOreMeta];
@@ -529,8 +522,8 @@ public class GeneratorVolcano {
                 if (chance1 < 0.9) {
                     return basalt_pylon;
                 } else {
-                    int meta = random.nextInt(veinTypes.size());
-                    final VeinType vein = veinTypes.get(meta);
+                    int meta = random.nextInt(volcanoVeins.size());
+                    final VeinType vein = volcanoVeins.get(meta);
                     int index = vein.getHeavyOre() == null ? 0 : 1;
                     final int typeOreMeta = random.nextInt(vein.getOres().size());
                     return basalts_ores[meta][index + typeOreMeta];

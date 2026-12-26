@@ -8,7 +8,6 @@ import java.util.Collections;
 import java.util.List;
 
 public class UpgradeSlot1 implements VirtualSlot {
-
     private final ItemStackUpgradeModules itemStacks;
 
     public UpgradeSlot1(ItemStackUpgradeModules itemStacks) {
@@ -32,7 +31,6 @@ public class UpgradeSlot1 implements VirtualSlot {
 
     @Override
     public void setFluidList(final List<FluidStack> fluidStackList) {
-
     }
 
     @Override
@@ -44,5 +42,4 @@ public class UpgradeSlot1 implements VirtualSlot {
     public boolean canPlaceVirtualItem(final int index, final ItemStack stack) {
         return true;
     }
-
 }

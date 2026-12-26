@@ -1,6 +1,5 @@
 package com.denfop.integration.jei.biomass;
 
-
 import com.denfop.IUItem;
 import com.denfop.blocks.FluidName;
 import net.minecraft.world.item.ItemStack;
@@ -10,7 +9,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class BiomassHandler {
-
     private static final List<BiomassHandler> recipes = new ArrayList<>();
     private final ItemStack input;
     private final FluidStack output;
@@ -42,7 +40,6 @@ public class BiomassHandler {
         return recipe;
     }
 
-
     public static void initRecipes() {
         addRecipe(
                 IUItem.biochaff,
@@ -61,6 +58,4 @@ public class BiomassHandler {
     public FluidStack getOutput() {
         return output;
     }
-
-
 }

@@ -9,7 +9,6 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 
 @Mixin(RecipeManager.class)
 public interface RecipeManagerAccessor {
-
     @Accessor
     Multimap<RecipeType<?>, RecipeHolder<?>> getByType();
 }

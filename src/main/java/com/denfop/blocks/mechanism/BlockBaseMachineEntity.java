@@ -35,7 +35,6 @@ import java.util.Set;
 ;
 
 public enum BlockBaseMachineEntity implements MultiBlockEntity {
-
     adv_matter(BlockEntityAdvancedMatter.class, 1),
     imp_matter(BlockEntityImprovedMatter.class, 2),
     per_matter(BlockEntityUltimateMatter.class, 3),
@@ -53,7 +52,6 @@ public enum BlockBaseMachineEntity implements MultiBlockEntity {
     per_quantum_quarry(BlockEntityPerQuantumQuarry.class, 15),
     ;
 
-
     private final Class<? extends BlockEntityBase> teClass;
     private final int itemMeta;
     int idBlock;
@@ -66,8 +64,6 @@ public enum BlockBaseMachineEntity implements MultiBlockEntity {
     BlockBaseMachineEntity(final Class<? extends BlockEntityBase> teClass, final int itemMeta) {
         this.teClass = teClass;
         this.itemMeta = itemMeta;
-
-
     }
 
     ;
@@ -82,14 +78,12 @@ public enum BlockBaseMachineEntity implements MultiBlockEntity {
 
     public void buildDummies() {
         final ModContainer mc = IUCore.instance.modContainer;
-        if (mc == null || !Constants.MOD_ID.equals(mc.getModId())) {
-            throw new IllegalAccessError("Don't mess with this please.");
-        }
+
         if (this.getTeClass() != null) {
             try {
-                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO, defaultState);
+                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO,
+                        defaultState);
             } catch (Exception e) {
-
             }
         }
     }
@@ -114,7 +108,6 @@ public enum BlockBaseMachineEntity implements MultiBlockEntity {
         return "basemachine";
     }
 
-
     @Override
     public String getName() {
         return this.name();
@@ -124,7 +117,6 @@ public enum BlockBaseMachineEntity implements MultiBlockEntity {
     public int getId() {
         return this.itemMeta;
     }
-
 
     @Override
     public boolean hasItem() {
@@ -138,7 +130,6 @@ public enum BlockBaseMachineEntity implements MultiBlockEntity {
 
     @Override
     public boolean hasActive() {
-        // TODO Auto-generated method stub
         return true;
     }
 

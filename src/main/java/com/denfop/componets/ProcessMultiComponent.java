@@ -35,7 +35,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class ProcessMultiComponent extends AbstractComponent implements IMultiUpdateTick {
-
     public final InventoryOutput outputSlot;
     public final InventoryUpgrade upgradeSlot;
     public final Energy energy;
@@ -96,9 +95,10 @@ public class ProcessMultiComponent extends AbstractComponent implements IMultiUp
         double coefenergy = getcoef();
         double speed = getspeed();
         this.mode = 0;
-        this.defaultEnergyConsume = this.energyConsume = Math.max((int) (enumMultiMachine.usagePerTick * coefenergy), 1);
+        this.defaultEnergyConsume = this.energyConsume = Math.max((int)(enumMultiMachine.usagePerTick * coefenergy),
+                1);
         this.defaultOperationLength = this.operationChange = this.operationLength =
-                Math.max((int) (enumMultiMachine.lenghtOperation * 1D / speed), 1);
+                Math.max((int)(enumMultiMachine.lenghtOperation * 1D / speed), 1);
         this.defaultTier = this.energy.getSinkTier();
         this.defaultEnergyStorage = this.defaultEnergyConsume * this.defaultOperationLength;
         this.quickly = false;
@@ -131,7 +131,6 @@ public class ProcessMultiComponent extends AbstractComponent implements IMultiUp
 
     @Override
     public void onUpdate() {
-
     }
 
     public MachineRecipe getRecipeOutput() {
@@ -142,6 +141,7 @@ public class ProcessMultiComponent extends AbstractComponent implements IMultiUp
         this.output[0] = output;
     }
 
+    private Object loadedRecipeList;
 
     private void getsOutputs() {
         for (int i = 0; i < this.sizeWorkingSlot; i++) {
@@ -192,7 +192,7 @@ public class ProcessMultiComponent extends AbstractComponent implements IMultiUp
                 this.multimachine.consume(size);
                 if (random) {
                     this.inputSlots.consume(slotId, size, 1);
-                    size = (int) ((min * 1D / max) * size);
+                    size = (int)((min * 1D / max) * size);
                     this.outputSlot.add(outputStack, size);
                 } else {
                     this.inputSlots.consume(slotId, size, output.getList().get(0));
@@ -253,7 +253,6 @@ public class ProcessMultiComponent extends AbstractComponent implements IMultiUp
             }
         } else {
             for (int i = 0; i < Math.max(size, this.operationsPerTick); i++) {
-
                 operateOnce(slotId, output.getRecipe().output.items, size);
                 if (this.multimachine.getTank() != null) {
                     this.multimachine.getTank().drain(1000, IFluidHandler.FluidAction.EXECUTE);
@@ -281,7 +280,6 @@ public class ProcessMultiComponent extends AbstractComponent implements IMultiUp
                         }
                     }
                 }
-
             }
         }
     }
@@ -296,7 +294,6 @@ public class ProcessMultiComponent extends AbstractComponent implements IMultiUp
     }
 
     public void operateOnce(int slotId, List<ItemStack> processResult, int size) {
-
         for (int i = 0; i < size; i++) {
             if (!random) {
                 boolean can = this.outputSlot.addWithoutIgnoring(processResult, true);
@@ -304,7 +301,6 @@ public class ProcessMultiComponent extends AbstractComponent implements IMultiUp
                     break;
                 }
                 this.inputSlots.consume(slotId);
-
 
                 for (ItemStack stack : processResult) {
                     this.outputSlot.add(stack);
@@ -319,12 +315,10 @@ public class ProcessMultiComponent extends AbstractComponent implements IMultiUp
                     this.outputSlot.add(processResult);
                 }
             }
-
         }
         if (!(this.timer != null && this.timer.canWork())) {
             this.cold.addEnergy(0.15 * (this.isCentrifuge ? 2.5 : 1));
         }
-
     }
 
     public MachineRecipe getOutput(int slotId) {
@@ -352,7 +346,8 @@ public class ProcessMultiComponent extends AbstractComponent implements IMultiUp
         if (stack.getItem().equals(IUItem.canister.getItem())) {
             IFluidHandlerItem handler = stack.getCapability(Capabilities.FluidHandler.ITEM, null);
             FluidStack fluid = handler.getFluidInTank(0);
-            if (!fluid.isEmpty() && fluid.getFluid() == FluidName.fluidmotoroil.getInstance().get() && fluid.getAmount() >= 125 && (!timer1.canWork() || timer1.getBar() == 0) && (timer == null || !timer.canWork())) {
+            if (!fluid.isEmpty() && fluid.getFluid() == FluidName.fluidmotoroil.getInstance().get() && fluid.getAmount() >= 125
+                    && (!timer1.canWork() || timer1.getBar() == 0) && (timer == null || !timer.canWork())) {
                 this.timer = new Timer(0, 0, 35);
                 handler.drain(125, IFluidHandler.FluidAction.EXECUTE);
                 return true;
@@ -363,12 +358,20 @@ public class ProcessMultiComponent extends AbstractComponent implements IMultiUp
 
     @Override
     public void updateEntityServer() {
+        final Object currentRecipes = this.inputSlots.getRecipe_list();
+        if (this.loadedRecipeList != currentRecipes) {
+            if (this.loadedRecipeList != null) {
+                java.util.Arrays.fill(this.progress,(short) 0);
+                java.util.Arrays.fill(this.guiProgress, 0);
+            }
+            this.loadedRecipeList = currentRecipes;
+            this.getsOutputs();
+        }
 
         int quickly = 1;
         if (this.parent.getLevel().getGameTime() % 20 == 0) {
             if (this.module_separate && !this.inputSlots.isEmpty()) {
                 if (sizeWorkingSlot > 1) {
-
                     for (int i = 1; i < sizeWorkingSlot; i++) {
                         ItemStack stack = this.inputSlots.get(0);
                         if (!stack.isEmpty()) {
@@ -399,10 +402,8 @@ public class ProcessMultiComponent extends AbstractComponent implements IMultiUp
 
         if (this.parent.getLevel().getGameTime() % 10 == 0) {
             if (this.modulestorage && !this.inputSlots.isEmpty()) {
-
                 List<StackGroup> groups = new ArrayList<>();
                 int emptySlots = 0;
-
 
                 for (int i = 0; i < sizeWorkingSlot; i++) {
                     ItemStack stack = this.inputSlots.get(i);
@@ -433,11 +434,9 @@ public class ProcessMultiComponent extends AbstractComponent implements IMultiUp
                     return;
                 }
 
-
                 for (int i = 0; i < sizeWorkingSlot; i++) {
                     this.inputSlots.set(i, ItemStack.EMPTY);
                 }
-
 
                 int[] slotsForGroup = new int[groups.size()];
                 int remainingEmpty = emptySlots;
@@ -450,14 +449,12 @@ public class ProcessMultiComponent extends AbstractComponent implements IMultiUp
                     slotsForGroup[i] = Math.max(group.usedSlots, minSlotsNeeded);
                 }
 
-
                 boolean changed = true;
                 while (remainingEmpty > 0 && changed) {
                     changed = false;
 
                     for (int i = 0; i < groups.size() && remainingEmpty > 0; i++) {
                         StackGroup group = groups.get(i);
-
 
                         int maxUsefulSlots = Math.min(group.totalCount, sizeWorkingSlot);
 
@@ -468,7 +465,6 @@ public class ProcessMultiComponent extends AbstractComponent implements IMultiUp
                         }
                     }
                 }
-
 
                 int slotIndex = 0;
 
@@ -481,7 +477,6 @@ public class ProcessMultiComponent extends AbstractComponent implements IMultiUp
                     if (slotsToUse <= 0) {
                         continue;
                     }
-
 
                     int minPossibleSlots = (total + maxStackSize - 1) / maxStackSize;
                     if (slotsToUse < minPossibleSlots) {
@@ -507,7 +502,6 @@ public class ProcessMultiComponent extends AbstractComponent implements IMultiUp
                     }
                 }
 
-
                 while (slotIndex < sizeWorkingSlot) {
                     this.inputSlots.set(slotIndex++, ItemStack.EMPTY);
                 }
@@ -527,7 +521,8 @@ public class ProcessMultiComponent extends AbstractComponent implements IMultiUp
             if (this.output[i] != null && !this.inputSlots.get(i).isEmpty()) {
                 if (this.module_infinity_water) {
                     if (this.multimachine.getTank() != null && this.multimachine.getTank().getFluidAmount() < 32000) {
-                        this.multimachine.getTank().fill(new FluidStack(Fluids.WATER, 64000), IFluidHandler.FluidAction.EXECUTE);
+                        this.multimachine.getTank().fill(new FluidStack(Fluids.WATER, 64000), IFluidHandler.FluidAction
+                                .EXECUTE);
                     }
                 }
                 if (this.multimachine.getTank() != null) {
@@ -536,13 +531,13 @@ public class ProcessMultiComponent extends AbstractComponent implements IMultiUp
                     }
                 }
                 if (this.multimachine.getHeat() != null) {
-                    if (output.getRecipe().output.metadata.getShort("minHeat") == 0 || output.getRecipe().output.metadata.getShort(
+                    if (output.getRecipe().output.metadata.getShort("minHeat") == 0 || output.getRecipe().output.metadata
+                            .getShort(
                             "minHeat") > this.heat.getEnergy()) {
                         if (!(this).heat.buffer.need) {
                             (this).heat.buffer.need = true;
                         }
                         return;
-
                     } else if ((this).heat.buffer.need) {
                         (this).heat.buffer.need = false;
                     }
@@ -559,11 +554,11 @@ public class ProcessMultiComponent extends AbstractComponent implements IMultiUp
                 if (this.cold.buffer.storage > 0) {
                     this.cold.buffer.storage = 0;
                 }
-
             }
             size = this.multimachine.getSize(size);
 
-            if (!(this.cold != null && !this.cold.upgrade && this.cold.getEnergy() >= this.cold.getCapacity()) && output != null && this.inputSlots.continue_proccess(
+            if (!(this.cold != null && !this.cold.upgrade && this.cold.getEnergy() >= this.cold.getCapacity())
+                    && output != null && this.inputSlots.continue_proccess(
                     this.outputSlot,
                     i
             ) && (this.energy.canUseEnergy(this.energyConsume * quickly * size)) && this.multimachine.canoperate(size)) {
@@ -582,7 +577,7 @@ public class ProcessMultiComponent extends AbstractComponent implements IMultiUp
                 }
 
                 if (this.inputSlots.get(i).getCount() != col[i] && this.modulesize) {
-                    this.progress[i] = (short) (col[i] * this.progress[i] / this.inputSlots.get(i).getCount());
+                    this.progress[i] = (short)(col[i] * this.progress[i] / this.inputSlots.get(i).getCount());
                     col[i] = this.inputSlots.get(i).getCount();
                 }
                 this.energy.useEnergy(this.energyConsume * quickly * size);
@@ -590,7 +585,6 @@ public class ProcessMultiComponent extends AbstractComponent implements IMultiUp
                 if (timer != null && timer.canWork()) {
                     this.progress[i]++;
                     progress[i] = (short) Math.min(this.progress[i], operationLength);
-
                 }
                 this.guiProgress[i] = (double) this.progress[i] / this.operationLength;
 
@@ -598,14 +592,13 @@ public class ProcessMultiComponent extends AbstractComponent implements IMultiUp
                     this.guiProgress[i] = 0;
                     this.progress[i] = 0;
                     if (this.enumMultiMachine.type == EnumTypeMachines.ELECTRICFURNACE) {
-
-
                         int exp = this.getParent().getLevel().random.nextInt(3) + 1;
                         this.exp.addEnergy(exp * size);
                     }
 
                     operate(i, output, size);
-                    if (this.operationLength > this.defaultOperationLength * 0.1 || (this.multimachine.getTypeAudio() != EnumTypeAudio.values()[2 % EnumTypeAudio.values().length])) {
+                    if (this.operationLength > this.defaultOperationLength * 0.1 || (this.multimachine.getTypeAudio() != EnumTypeAudio
+                            .values()[2 % EnumTypeAudio.values().length])) {
                         if (type == -1) {
                             this.multimachine.initiate(2);
                             type = 2;
@@ -614,7 +607,8 @@ public class ProcessMultiComponent extends AbstractComponent implements IMultiUp
                 }
             } else {
                 if (this.progress[i] != 0 && this.parent.getActive()) {
-                    if (this.operationLength > this.defaultOperationLength * 0.1 || (this.multimachine.getTypeAudio() != EnumTypeAudio.values()[1 % EnumTypeAudio.values().length])) {
+                    if (this.operationLength > this.defaultOperationLength * 0.1 || (this.multimachine.getTypeAudio() != EnumTypeAudio
+                            .values()[1 % EnumTypeAudio.values().length])) {
                         if (type == -1) {
                             this.multimachine.initiate(1);
                             type = 1;
@@ -624,9 +618,7 @@ public class ProcessMultiComponent extends AbstractComponent implements IMultiUp
                 if (output == null) {
                     this.progress[i] = 0;
                 }
-
             }
-
         }
         if (this.multimachine.getHeat() != null) {
             this.multimachine.getHeat().useEnergy(1);
@@ -644,7 +636,7 @@ public class ProcessMultiComponent extends AbstractComponent implements IMultiUp
             this.operationLength = Integer.MAX_VALUE;
         }
         if (fillratio >= 0.5 && fillratio < 0.75) {
-            this.operationLength = (int) (this.operationLength * 1.5);
+            this.operationLength = (int)(this.operationLength * 1.5);
         }
         if (this.parent.getLevel().getGameTime() % 20 == 0) {
             if (this.timer != null && this.timer.canWork()) {
@@ -694,13 +686,12 @@ public class ProcessMultiComponent extends AbstractComponent implements IMultiUp
         if (!this.parent.getLevel().isClientSide) {
             this.setOverclockRates();
             inputSlots.load();
+            this.loadedRecipeList = this.inputSlots.getRecipe_list();
             this.getsOutputs();
         }
     }
 
     public void setOverclockRates() {
-
-
         this.operationsPerTick = this.upgradeSlot.getOperationsPerTick1(this.defaultOperationLength);
         this.operationLength = this.upgradeSlot.getOperationLength1(this.defaultOperationLength);
 
@@ -724,7 +715,6 @@ public class ProcessMultiComponent extends AbstractComponent implements IMultiUp
         this.energy.setCapacity(this.upgradeSlot.getEnergyStorage(
                 this.defaultEnergyStorage
         ));
-
     }
 
     public double getProgress(int slotId) {
@@ -864,7 +854,8 @@ public class ProcessMultiComponent extends AbstractComponent implements IMultiUp
                 return true;
             }
         }
-        if (this.enumMultiMachine.type == EnumTypeMachines.COMPRESSOR && heldItem.getItem().equals(IUItem.module_separate.getItem())) {
+        if (this.enumMultiMachine.type == EnumTypeMachines.COMPRESSOR && heldItem.getItem().equals(IUItem.module_separate
+                .getItem())) {
             if (!this.module_separate && this.module < 2) {
                 this.module_separate = true;
                 this.module++;
@@ -911,5 +902,4 @@ public class ProcessMultiComponent extends AbstractComponent implements IMultiUp
             this.template = stack.copyWithCount(1);
         }
     }
-
 }

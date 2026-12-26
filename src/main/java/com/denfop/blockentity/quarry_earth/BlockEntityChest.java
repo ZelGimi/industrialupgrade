@@ -18,7 +18,6 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
 public class BlockEntityChest extends BlockEntityMultiBlockElement implements IEarthChest {
-
     private final Inventory slot;
 
     public BlockEntityChest(BlockPos pos, BlockState state) {
@@ -53,8 +52,8 @@ public class BlockEntityChest extends BlockEntityMultiBlockElement implements IE
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenEarthChest((ContainerMenuEarthChest) menu);
     }
-
 }

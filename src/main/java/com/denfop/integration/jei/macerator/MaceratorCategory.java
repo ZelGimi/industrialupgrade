@@ -50,7 +50,8 @@ public class MaceratorCategory extends ScreenMain implements IRecipeCategory<Mac
                 ((BlockEntityMacerator) BlockSimpleMachineEntity.macerator_iu.getDummyTe()), 1, true
         ));
         this.jeiInform = jeiInform;
-        bg = guiHelper.createDrawable(ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guimachine" +
+        bg = guiHelper.createDrawable(ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guimachine"
+                +
                         ".png"), 3, 3, 140,
                 80
         );
@@ -73,13 +74,11 @@ public class MaceratorCategory extends ScreenMain implements IRecipeCategory<Mac
                     this.progress_bar.setX(xX);
                     this.progress_bar.setY(yY + 19);
                 }
-
             }
         }
 
         this.title = net.minecraft.network.chat.Component.literal(getTitles());
         this.componentList.add(progress_bar);
-
     }
 
     @Override
@@ -115,9 +114,8 @@ public class MaceratorCategory extends ScreenMain implements IRecipeCategory<Mac
         final List<ItemStack> inputs = Collections.singletonList(recipe.getInput());
         int i = 0;
         for (; i < inputs.size(); i++) {
-            JeiIngredientHelper.addInputSlot(layout, RecipeIngredientRole.INPUT, slots1.get(i).getJeiX(), slots1.get(i).getJeiY(), recipe, i, inputs.get(i));
-
-
+            JeiIngredientHelper.addInputSlot(layout, RecipeIngredientRole.INPUT, slots1.get(i).getJeiX(), slots1.get(i)
+                    .getJeiY(), recipe, i, inputs.get(i));
         }
         final SlotInvSlot outputSlot = container1.findClassSlot(InventoryOutput.class);
         layout.addInvisibleIngredients(RecipeIngredientRole.INPUT).addItemStacks(recipe.getContainer().input.getAllStackInputs());
@@ -126,7 +124,8 @@ public class MaceratorCategory extends ScreenMain implements IRecipeCategory<Mac
     }
 
     @Override
-    public void draw(MaceratorHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics poseStack, double mouseX, double mouseY) {
+    public void draw(MaceratorHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics poseStack, double mouseX,
+            double mouseY) {
         progress++;
         if (this.energy < 100) {
             energy++;

@@ -1,8 +1,8 @@
 package com.denfop.blockentity.mechanism;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
+import com.denfop.utils.Localization;
 import com.denfop.api.Recipes;
 import com.denfop.api.blockentity.MultiBlockEntity;
 import com.denfop.api.container.CustomWorldContainer;
@@ -29,23 +29,32 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
 import java.util.EnumSet;
+import java.util.List;
 import java.util.Set;
 
 public class BlockEntityNightConverter extends BlockEntityElectricMachine implements
         IUpgradableBlock, IUpdateTick, IUpdatableTileEvent {
-
-
     public final InventoryRecipes inputSlotA;
     public final ComponentBaseEnergy ne;
     public final ComponentProgress progress;
     public MachineRecipe output;
 
     public BlockEntityNightConverter(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismDouble("night_converter_energy_storage", 0.0D), 14, 1, BlockBaseMachine3Entity.night_converter, pos, state);
+        super(ModConfig.mechanismDouble("night_converter_energy_storage", 0.0D), 14, 1, BlockBaseMachine3Entity.night_converter,
+                pos, state);
         inputSlotA = new InventoryRecipes(this, "solar_glass_recipe", this);
         inputSlotA.setStackSizeLimit(1);
         this.ne = this.addComponent(ComponentBaseEnergy.asBasicSink(EnergyType.NIGHT, this, 10000));
         this.progress = this.addComponent(new ComponentProgress(this, 1, 80));
+    }
+
+    @Override
+    public void addInformation(ItemStack stack, List<String> tooltip) {
+        super.addInformation(stack, tooltip);
+        tooltip.add(Localization.translate("iu.night_glass_converter.info"));
+        tooltip.add(Localization.translate("iu.night_glass_converter.info.input"));
+        tooltip.add(Localization.translate("iu.night_glass_converter.info.energy"));
+        tooltip.add(Localization.translate("iu.night_glass_converter.info.output"));
     }
 
     public static void addRecipe(int container) {
@@ -55,11 +64,11 @@ public class BlockEntityNightConverter extends BlockEntityElectricMachine implem
                 new BaseMachineRecipe(
                         new Input(
                                 input.getInput(new ItemStack(IUItem.solar_day_glass.getStack(container), 1))),
-                        new RecipeOutput(null, new ItemStack(IUItem.solar_night_glass.getStack(container), 1))
+                        new RecipeOutput(null, new ItemStack(IUItem.solar_night_glass.getStack(container),
+                1))
                 )
         );
     }
-
 
     @Override
     public BlockTileEntity getBlock() {
@@ -73,7 +82,6 @@ public class BlockEntityNightConverter extends BlockEntityElectricMachine implem
 
     @Override
     public void onUpdate() {
-
     }
 
     public void onLoaded() {
@@ -82,8 +90,6 @@ public class BlockEntityNightConverter extends BlockEntityElectricMachine implem
             inputSlotA.load();
             this.getOutput();
         }
-
-
     }
 
     @Override
@@ -126,8 +132,8 @@ public class BlockEntityNightConverter extends BlockEntityElectricMachine implem
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
-
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenNightConverter((ContainerMenuNightConverter) menu);
     }
 
@@ -140,6 +146,4 @@ public class BlockEntityNightConverter extends BlockEntityElectricMachine implem
                 UpgradableProperty.ItemInput
         );
     }
-
-
 }

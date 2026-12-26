@@ -13,7 +13,6 @@ import org.jetbrains.annotations.Nullable;
 import java.util.function.Consumer;
 
 public class IUFluidType extends FluidType {
-
     private final FluidName fluidName;
 
     public IUFluidType(FluidName fluidName, Properties properties) {
@@ -29,8 +28,6 @@ public class IUFluidType extends FluidType {
     @Override
     public void initializeClient(Consumer<IClientFluidTypeExtensions> consumer) {
         consumer.accept(new IClientFluidTypeExtensions() {
-
-
             @Override
             public ResourceLocation getStillTexture() {
                 return fluidName.getTextureLocation(false);
@@ -42,12 +39,14 @@ public class IUFluidType extends FluidType {
             }
 
             @Override
-            public @Nullable ResourceLocation getOverlayTexture() {
+            public @Nullable
+            ResourceLocation getOverlayTexture() {
                 return fluidName.getTextureLocation(false);
             }
 
             @Override
-            public void modifyFogRender(Camera camera, FogRenderer.FogMode mode, float renderDistance, float partialTick, float nearDistance, float farDistance, FogShape shape) {
+            public void modifyFogRender(Camera camera, FogRenderer.FogMode mode, float renderDistance, float partialTick,
+                    float nearDistance, float farDistance, FogShape shape) {
                 RenderSystem.setShaderFogStart(1f);
                 RenderSystem.setShaderFogEnd(6f);
             }

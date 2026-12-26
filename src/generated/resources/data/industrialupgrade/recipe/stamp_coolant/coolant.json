@@ -1,0 +1,44 @@
+{
+  "type": "industrialupgrade:stamp_coolant",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "components": {
+        "industrialupgrade:fluid": {
+          "amount": 1000,
+          "id": "industrialupgrade:iufluidhydrogen"
+        }
+      },
+      "id": "industrialupgrade:itemcell/itemcell",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "c:storage_blocks/iron",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "c:ingots/lithium",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "c:ingots/tin",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:reactors/coolant",
+      "toFluidRecipe": false
+    }
+  ]
+}

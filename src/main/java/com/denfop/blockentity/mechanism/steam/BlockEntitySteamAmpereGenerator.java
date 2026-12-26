@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism.steam;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.blockentity.MultiBlockEntity;
@@ -44,8 +43,6 @@ import java.io.IOException;
 import java.util.List;
 
 public class BlockEntitySteamAmpereGenerator extends BlockEntityElectricMachine implements IUpdatableTileEvent {
-
-
     public final ComponentBaseEnergy pressure;
     private final ComponentSteamEnergy steam;
     public FluidTank fluidTank;
@@ -54,24 +51,22 @@ public class BlockEntitySteamAmpereGenerator extends BlockEntityElectricMachine 
     public short maxpressure;
 
     public BlockEntitySteamAmpereGenerator(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismDouble("steam_current_converter_energy_storage", 0.0D), 0, 1, BlockBaseMachine3Entity.steam_ampere_generator, pos, state);
-
+        super(ModConfig.mechanismDouble("steam_current_converter_energy_storage", 0.0D), 0, 1, BlockBaseMachine3Entity.steam_ampere_generator,
+                pos, state);
 
         this.fluids = this.addComponent(new Fluids(this));
-        this.fluidTank = this.fluids.addTank("fluidTank1", 4000, Inventory.TypeItemSlot.NONE, Fluids.fluidPredicate(
+        this.fluidTank = this.fluids.addTank("fluidTank1", 4000, Inventory.TypeItemSlot.INPUT, Fluids.fluidPredicate(
                 FluidName.fluidsteam.getInstance().get()
         ));
         this.steam = this.addComponent(ComponentSteamEnergy.asBasicSink(this, 4000));
         this.steam.setFluidTank(fluidTank);
         this.pressure = this.addComponent(ComponentBaseEnergy.asBasicSource(EnergyType.AMPERE, this, 2000));
         this.maxpressure = 0;
-
     }
 
     @Override
     public boolean onActivated(Player player, InteractionHand hand, Direction side, Vec3 vec3) {
         if (!this.getWorld().isClientSide && FluidHandlerFix.hasFluidHandler(player.getItemInHand(hand))) {
-
             return ModUtils.interactWithFluidHandler(player, hand,
                     fluids.getCapability(Capabilities.FluidHandler.BLOCK, side)
             );
@@ -98,14 +93,13 @@ public class BlockEntitySteamAmpereGenerator extends BlockEntityElectricMachine 
         try {
             FluidTank fluidTank1 = (FluidTank) DecoderHandler.decode(customPacketBuffer);
             if (fluidTank1 != null) {
-                this.fluidTank.readFromNBT(customPacketBuffer.registryAccess(), fluidTank1.writeToNBT(customPacketBuffer.registryAccess(), new CompoundTag()));
+                this.fluidTank.readFromNBT(customPacketBuffer.registryAccess(), fluidTank1.writeToNBT(customPacketBuffer
+                        .registryAccess(), new CompoundTag()));
             }
             this.maxpressure = (short) DecoderHandler.decode(customPacketBuffer);
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
-
     }
 
     @Override
@@ -129,7 +123,6 @@ public class BlockEntitySteamAmpereGenerator extends BlockEntityElectricMachine 
         try {
             EncoderHandler.encode(packet, fluidTank);
             EncoderHandler.encode(packet, maxpressure);
-
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -140,22 +133,18 @@ public class BlockEntitySteamAmpereGenerator extends BlockEntityElectricMachine 
     public void onLoaded() {
         super.onLoaded();
         if (!this.getWorld().isClientSide) {
-
             FluidState blockState = level.getFluidState(this.pos.below());
             if (blockState.getType() != net.minecraft.world.level.material.Fluids.EMPTY) {
                 this.work = blockState.getType().isSame(Fluids.LAVA);
             } else {
                 work = false;
             }
-
         }
     }
 
     @Override
     public void updateTileServer(final Player entityPlayer, final double i) {
-
     }
-
 
     public void readFromNBT(CompoundTag nbttagcompound) {
         super.readFromNBT(nbttagcompound);
@@ -166,14 +155,11 @@ public class BlockEntitySteamAmpereGenerator extends BlockEntityElectricMachine 
         super.writeToNBT(nbttagcompound);
         nbttagcompound.putShort("maxpressure", maxpressure);
         return nbttagcompound;
-
     }
-
 
     public void updateEntityServer() {
         super.updateEntityServer();
         if (this.work) {
-
             if (this.steam.getEnergy() >= 2 && this.pressure.getEnergy() + 1 <= this.pressure.getCapacity()) {
                 this.pressure.addEnergy(1);
                 this.steam.useEnergy(2);
@@ -181,18 +167,14 @@ public class BlockEntitySteamAmpereGenerator extends BlockEntityElectricMachine 
             } else {
                 setActive(false);
             }
-
         } else {
             setActive(false);
         }
-
     }
-
 
     public FluidTank getFluidTank() {
         return this.fluidTank;
     }
-
 
     @Override
     public ContainerMenuSteamAmpereGenerator getGuiContainer(final Player entityPlayer) {
@@ -201,14 +183,13 @@ public class BlockEntitySteamAmpereGenerator extends BlockEntityElectricMachine 
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenSteamAmpereGenerator((ContainerMenuSteamAmpereGenerator) menu);
     }
-
 
     @Override
     public SoundEvent getSound() {
         return null;
     }
-
 }

@@ -24,7 +24,6 @@ import java.util.List;
 import static com.denfop.api.widget.TankWidget.getSafeFluidSprite;
 
 public class ScreenCyclotronController<T extends ContainerMenuCyclotronController> extends ScreenMain<ContainerMenuCyclotronController> {
-
     private boolean hover = false;
 
     public ScreenCyclotronController(ContainerMenuCyclotronController guiContainer) {
@@ -50,7 +49,7 @@ public class ScreenCyclotronController<T extends ContainerMenuCyclotronControlle
             List<String> text = new ArrayList<>();
             text.add(Localization.translate("iu.cyclotron.info"));
             List<String> compatibleUpgrades = new ArrayList<>();
-            for (int i = 1; i < 6; i++) {
+            for (int i = 1; i < 8; i++) {
                 compatibleUpgrades.add(Localization.translate("iu.cyclotron.info" + i));
             }
             Iterator<String> var5 = compatibleUpgrades.iterator();
@@ -71,7 +70,7 @@ public class ScreenCyclotronController<T extends ContainerMenuCyclotronControlle
         if (container.base.progress > 0) {
             final double progress = Math.min(1, container.base.progress / 1000D);
             drawTexturedModalRect(poseStack, this.guiLeft + 72, guiTop + 31, 232,
-                    55, (int) (23 * progress), 16
+                    55,(int)(23 * progress), 16
             );
         }
         (new FluidDefaultWidget(this, 11, 28, container.base.cryogen.getCryogenTank().getFluid()) {
@@ -106,7 +105,8 @@ public class ScreenCyclotronController<T extends ContainerMenuCyclotronControlle
 
             @Override
             public void drawForeground(GuiGraphics poseStack, final int mouseX, final int mouseY) {
-                if (mouseX >= this.x - 4 && mouseX <= this.x + 15 && mouseY >= this.y - 4 && mouseY <= this.y + 51) {
+                if (mouseX >= this.x - 4 && mouseX <= this.x + 15 && mouseY >= this.y - 4 && mouseY <= this.y
+                        + 51) {
                     List<String> lines = this.getToolTip();
                     if (this.getTooltipProvider() != null) {
                         String tooltip = this.getTooltipProvider().get();
@@ -156,7 +156,8 @@ public class ScreenCyclotronController<T extends ContainerMenuCyclotronControlle
 
             @Override
             public void drawForeground(GuiGraphics poseStack1, final int mouseX, final int mouseY) {
-                if (mouseX >= this.x - 4 && mouseX <= this.x + 15 && mouseY >= this.y - 4 && mouseY <= this.y + 51) {
+                if (mouseX >= this.x - 4 && mouseX <= this.x + 15 && mouseY >= this.y - 4 && mouseY <= this.y
+                        + 51) {
                     List<String> lines = this.getToolTip();
                     if (this.getTooltipProvider() != null) {
                         String tooltip = this.getTooltipProvider().get();
@@ -180,16 +181,16 @@ public class ScreenCyclotronController<T extends ContainerMenuCyclotronControlle
                 31,
                 () -> this.container.base.bombardmentChamber.getInputSlot().get(0)
         ).drawBackground(poseStack, this.guiLeft, this.guiTop);
-        new ItemStackWidget(this, 103, 31, () -> this.container.base.electrostaticDeflector.getOutputSlot().get(0)).drawBackground(
+        new ItemStackWidget(this, 103, 31,() -> this.container.base.electrostaticDeflector.getOutputSlot().get(0)).drawBackground(
                 poseStack, this.guiLeft,
                 this.guiTop
         );
         this.bindTexture();
         drawTexturedModalRect(poseStack, this.guiLeft + 130, guiTop + 26, 216,
-                5, (int) (35 * this.container.base.positrons.getPositrons().getFillRatio()), 8
+                5,(int)(35 * this.container.base.positrons.getPositrons().getFillRatio()), 8
         );
         drawTexturedModalRect(poseStack, this.guiLeft + 130, guiTop + 44, 216,
-                23, (int) (35 * this.container.base.quantum.getQuantum().getFillRatio()), 8
+                23,(int)(35 * this.container.base.quantum.getQuantum().getFillRatio()), 8
         );
         if (hover) {
             drawTexturedModalRect(poseStack, this.guiLeft + 51, guiTop + 59, 237,
@@ -209,8 +210,6 @@ public class ScreenCyclotronController<T extends ContainerMenuCyclotronControlle
 
         bindTexture(ResourceLocation.tryBuild("industrialupgrade", "textures/gui/infobutton.png"));
         drawTexturedModalRect(poseStack, this.guiLeft, this.guiTop, 0, 0, 10, 10);
-
-
     }
 
     @Override
@@ -219,21 +218,22 @@ public class ScreenCyclotronController<T extends ContainerMenuCyclotronControlle
         handleUpgradeTooltip(par1, par2);
         this.hover = par1 >= 51 && par1 <= 68 && par2 >= 59 && par2 <= 76;
         new AdvancedTooltipWidget(this, 72, 31, 94, 47)
-                .withTooltip((int) (Math.min(1, container.base.progress / 1000D) * 100) + "%")
+                .withTooltip((int)(Math.min(1, container.base.progress / 1000D) * 100) + "%")
                 .drawForeground(
                         poseStack, par1,
                         par2
                 );
 
-        new AdvancedTooltipWidget(this, 51, 59, 68, 76).withTooltip(((BlockEntityCyclotronController) this.container.base).work ?
+        new AdvancedTooltipWidget(this, 51, 59, 68, 76).withTooltip(((BlockEntityCyclotronController) this.container.base)
+                .work ?
                 Localization.translate(
                         "turn_off") :
                 Localization.translate("turn_on")).drawForeground(poseStack, par1, par2);
         (new FluidDefaultWidget(this, 11, 28, container.base.cryogen.getCryogenTank().getFluid()) {
-
             @Override
             public void drawForeground(GuiGraphics poseStack, final int mouseX, final int mouseY) {
-                if (mouseX >= this.x - 4 && mouseX <= this.x + 15 && mouseY >= this.y - 4 && mouseY <= this.y + 51) {
+                if (mouseX >= this.x - 4 && mouseX <= this.x + 15 && mouseY >= this.y - 4 && mouseY <= this.y
+                        + 51) {
                     List<String> lines = this.getToolTip();
                     if (this.getTooltipProvider() != null) {
                         String tooltip = this.getTooltipProvider().get();
@@ -249,10 +249,10 @@ public class ScreenCyclotronController<T extends ContainerMenuCyclotronControlle
             }
         }).drawForeground(poseStack, par1, par2);
         (new FluidDefaultWidget(this, 33, 28, container.base.coolant.getCoolantTank().getFluid()) {
-
             @Override
             public void drawForeground(GuiGraphics poseStack, final int mouseX, final int mouseY) {
-                if (mouseX >= this.x - 4 && mouseX <= this.x + 15 && mouseY >= this.y - 4 && mouseY <= this.y + 51) {
+                if (mouseX >= this.x - 4 && mouseX <= this.x + 15 && mouseY >= this.y - 4 && mouseY <= this.y
+                        + 51) {
                     List<String> lines = this.getToolTip();
                     if (this.getTooltipProvider() != null) {
                         String tooltip = this.getTooltipProvider().get();
@@ -274,21 +274,19 @@ public class ScreenCyclotronController<T extends ContainerMenuCyclotronControlle
                 new WidgetDefault<>(this.container.base.quantum.getQuantum())
         ).drawForeground(poseStack, par1, par2);
         new ItemStackWidget(this, 52,
-                31, () -> this.container.base.bombardmentChamber.getInputSlot().get(0)
+                31,() -> this.container.base.bombardmentChamber.getInputSlot().get(0)
         ).drawForeground(
                 poseStack, par1,
                 par2
         );
-        new ItemStackWidget(this, 103, 31, () -> this.container.base.electrostaticDeflector.getOutputSlot().get(0)).drawForeground(
+        new ItemStackWidget(this, 103, 31,() -> this.container.base.electrostaticDeflector.getOutputSlot().get(0)).drawForeground(
                 poseStack, par1,
                 par2
         );
-
     }
 
     @Override
     protected ResourceLocation getTexture() {
         return ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guicyclotroncontroller.png");
     }
-
 }

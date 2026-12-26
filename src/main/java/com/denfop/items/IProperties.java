@@ -7,7 +7,6 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
 public interface IProperties {
-
     String[] properties();
 
     @OnlyIn(Dist.CLIENT)

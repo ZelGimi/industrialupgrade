@@ -40,11 +40,14 @@ import java.util.List;
 import java.util.function.Function;
 
 public class BlockEntityMiniSmeltery extends BlockEntityInventory implements IHasRecipe {
-
     public final FluidHandlerRecipe fluid_handler;
     public final Fluids.InternalFluidTank fluidTank1;
     public InventoryOutput outputSlot;
     protected short progress;
+
+    public int getPrimitiveProgress() {
+        return progress;
+    }
     private int amount;
 
     public BlockEntityMiniSmeltery(BlockPos pos, BlockState blockState) {
@@ -59,7 +62,6 @@ public class BlockEntityMiniSmeltery extends BlockEntityInventory implements IHa
         this.fluidTank1.setAcceptedFluids(Fluids.fluidPredicate(this.fluid_handler.getFluids(0)));
 
         Recipes.recipes.getRecipeFluid().addInitRecipes(this);
-
     }
 
     public static int applyModifier(int base, int extra, double multiplier) {
@@ -76,185 +78,179 @@ public class BlockEntityMiniSmeltery extends BlockEntityInventory implements IHa
 
     public List<AABB> getAabbs(boolean forCollision) {
         return Collections.singletonList(new AABB(0.0D, 0.0D, 0.0D, 1.0D, 1D, 1.0D));
-
     }
 
     @Override
     public void init() {
         Recipes.recipes.getRecipeFluid().addRecipe("mini_smeltery", new BaseFluidMachineRecipe(
                 new InputFluid(new FluidStack(FluidName.fluidmoltenmikhail.getInstance().get(), 90)),
-                new RecipeOutput(null, new ItemStack(IUItem.rawIngot.getStack(0))) // mikhail
+                new RecipeOutput(null, new ItemStack(IUItem.rawIngot.getStack(0)))
         ));
         Recipes.recipes.getRecipeFluid().addRecipe("mini_smeltery", new BaseFluidMachineRecipe(
                 new InputFluid(new FluidStack(FluidName.fluidmoltenaluminium.getInstance().get(), 90)),
-                new RecipeOutput(null, new ItemStack(IUItem.rawIngot.getStack(1))) // aluminium
+                new RecipeOutput(null, new ItemStack(IUItem.rawIngot.getStack(1)))
         ));
         Recipes.recipes.getRecipeFluid().addRecipe("mini_smeltery", new BaseFluidMachineRecipe(
                 new InputFluid(new FluidStack(FluidName.fluidmoltenvanadium.getInstance().get(), 90)),
-                new RecipeOutput(null, new ItemStack(IUItem.rawIngot.getStack(2))) // vanadium
+                new RecipeOutput(null, new ItemStack(IUItem.rawIngot.getStack(2)))
         ));
         Recipes.recipes.getRecipeFluid().addRecipe("mini_smeltery", new BaseFluidMachineRecipe(
                 new InputFluid(new FluidStack(FluidName.fluidmoltentungsten.getInstance().get(), 90)),
-                new RecipeOutput(null, new ItemStack(IUItem.rawIngot.getStack(3))) // tungsten
+                new RecipeOutput(null, new ItemStack(IUItem.rawIngot.getStack(3)))
         ));
         Recipes.recipes.getRecipeFluid().addRecipe("mini_smeltery", new BaseFluidMachineRecipe(
                 new InputFluid(new FluidStack(FluidName.fluidmoltencobalt.getInstance().get(), 90)),
-                new RecipeOutput(null, new ItemStack(IUItem.rawIngot.getStack(4))) // cobalt
+                new RecipeOutput(null, new ItemStack(IUItem.rawIngot.getStack(4)))
         ));
         Recipes.recipes.getRecipeFluid().addRecipe("mini_smeltery", new BaseFluidMachineRecipe(
                 new InputFluid(new FluidStack(FluidName.fluidmoltenmagnesium.getInstance().get(), 90)),
-                new RecipeOutput(null, new ItemStack(IUItem.rawIngot.getStack(5))) // magnesium
+                new RecipeOutput(null, new ItemStack(IUItem.rawIngot.getStack(5)))
         ));
         Recipes.recipes.getRecipeFluid().addRecipe("mini_smeltery", new BaseFluidMachineRecipe(
                 new InputFluid(new FluidStack(FluidName.fluidmoltennickel.getInstance().get(), 90)),
-                new RecipeOutput(null, new ItemStack(IUItem.rawIngot.getStack(6))) // nickel
+                new RecipeOutput(null, new ItemStack(IUItem.rawIngot.getStack(6)))
         ));
         Recipes.recipes.getRecipeFluid().addRecipe("mini_smeltery", new BaseFluidMachineRecipe(
                 new InputFluid(new FluidStack(FluidName.fluidmoltenplatinum.getInstance().get(), 90)),
-                new RecipeOutput(null, new ItemStack(IUItem.rawIngot.getStack(7))) // platinum
+                new RecipeOutput(null, new ItemStack(IUItem.rawIngot.getStack(7)))
         ));
         Recipes.recipes.getRecipeFluid().addRecipe("mini_smeltery", new BaseFluidMachineRecipe(
                 new InputFluid(new FluidStack(FluidName.fluidmoltentitanium.getInstance().get(), 90)),
-                new RecipeOutput(null, new ItemStack(IUItem.rawIngot.getStack(8))) // titanium
+                new RecipeOutput(null, new ItemStack(IUItem.rawIngot.getStack(8)))
         ));
         Recipes.recipes.getRecipeFluid().addRecipe("mini_smeltery", new BaseFluidMachineRecipe(
                 new InputFluid(new FluidStack(FluidName.fluidmoltenchromium.getInstance().get(), 90)),
-                new RecipeOutput(null, new ItemStack(IUItem.rawIngot.getStack(9))) // chromium
+                new RecipeOutput(null, new ItemStack(IUItem.rawIngot.getStack(9)))
         ));
         Recipes.recipes.getRecipeFluid().addRecipe("mini_smeltery", new BaseFluidMachineRecipe(
                 new InputFluid(new FluidStack(FluidName.fluidmoltenspinel.getInstance().get(), 90)),
-                new RecipeOutput(null, new ItemStack(IUItem.rawIngot.getStack(10))) // spinel
+                new RecipeOutput(null, new ItemStack(IUItem.rawIngot.getStack(10)))
         ));
         Recipes.recipes.getRecipeFluid().addRecipe("mini_smeltery", new BaseFluidMachineRecipe(
                 new InputFluid(new FluidStack(FluidName.fluidmoltensilver.getInstance().get(), 90)),
-                new RecipeOutput(null, new ItemStack(IUItem.rawIngot.getStack(11))) // silver
+                new RecipeOutput(null, new ItemStack(IUItem.rawIngot.getStack(11)))
         ));
         Recipes.recipes.getRecipeFluid().addRecipe("mini_smeltery", new BaseFluidMachineRecipe(
                 new InputFluid(new FluidStack(FluidName.fluidmoltenzinc.getInstance().get(), 90)),
-                new RecipeOutput(null, new ItemStack(IUItem.rawIngot.getStack(12))) // zinc
+                new RecipeOutput(null, new ItemStack(IUItem.rawIngot.getStack(12)))
         ));
         Recipes.recipes.getRecipeFluid().addRecipe("mini_smeltery", new BaseFluidMachineRecipe(
                 new InputFluid(new FluidStack(FluidName.fluidmoltenmanganese.getInstance().get(), 90)),
-                new RecipeOutput(null, new ItemStack(IUItem.rawIngot.getStack(13))) // manganese
+                new RecipeOutput(null, new ItemStack(IUItem.rawIngot.getStack(13)))
         ));
         Recipes.recipes.getRecipeFluid().addRecipe("mini_smeltery", new BaseFluidMachineRecipe(
                 new InputFluid(new FluidStack(FluidName.fluidmolteniridium.getInstance().get(), 90)),
-                new RecipeOutput(null, new ItemStack(IUItem.rawIngot.getStack(14))) // iridium
+                new RecipeOutput(null, new ItemStack(IUItem.rawIngot.getStack(14)))
         ));
         Recipes.recipes.getRecipeFluid().addRecipe("mini_smeltery", new BaseFluidMachineRecipe(
                 new InputFluid(new FluidStack(FluidName.fluidmoltengermanium.getInstance().get(), 90)),
-                new RecipeOutput(null, new ItemStack(IUItem.rawIngot.getStack(15))) // germanium
+                new RecipeOutput(null, new ItemStack(IUItem.rawIngot.getStack(15)))
         ));
         Recipes.recipes.getRecipeFluid().addRecipe("mini_smeltery", new BaseFluidMachineRecipe(
                 new InputFluid(new FluidStack(FluidName.fluidmoltencopper.getInstance().get(), 90)),
-                new RecipeOutput(null, new ItemStack(IUItem.rawIngot.getStack(16))) // copper
+                new RecipeOutput(null, new ItemStack(IUItem.rawIngot.getStack(16)))
         ));
         Recipes.recipes.getRecipeFluid().addRecipe("mini_smeltery", new BaseFluidMachineRecipe(
                 new InputFluid(new FluidStack(FluidName.fluidmoltengold.getInstance().get(), 90)),
-                new RecipeOutput(null, new ItemStack(IUItem.rawIngot.getStack(17))) // gold
+                new RecipeOutput(null, new ItemStack(IUItem.rawIngot.getStack(17)))
         ));
         Recipes.recipes.getRecipeFluid().addRecipe("mini_smeltery", new BaseFluidMachineRecipe(
                 new InputFluid(new FluidStack(FluidName.fluidmolteniron.getInstance().get(), 90)),
-                new RecipeOutput(null, new ItemStack(IUItem.rawIngot.getStack(18))) // iron
+                new RecipeOutput(null, new ItemStack(IUItem.rawIngot.getStack(18)))
         ));
         Recipes.recipes.getRecipeFluid().addRecipe("mini_smeltery", new BaseFluidMachineRecipe(
                 new InputFluid(new FluidStack(FluidName.fluidmoltenlead.getInstance().get(), 90)),
-                new RecipeOutput(null, new ItemStack(IUItem.rawIngot.getStack(19))) // lead
+                new RecipeOutput(null, new ItemStack(IUItem.rawIngot.getStack(19)))
         ));
         Recipes.recipes.getRecipeFluid().addRecipe("mini_smeltery", new BaseFluidMachineRecipe(
                 new InputFluid(new FluidStack(FluidName.fluidmoltentin.getInstance().get(), 90)),
-                new RecipeOutput(null, new ItemStack(IUItem.rawIngot.getStack(20))) // tin
+                new RecipeOutput(null, new ItemStack(IUItem.rawIngot.getStack(20)))
         ));
 
         Recipes.recipes.getRecipeFluid().addRecipe("mini_smeltery", new BaseFluidMachineRecipe(
                 new InputFluid(new FluidStack(FluidName.fluidmoltenosmium.getInstance().get(), 90)),
-                new RecipeOutput(null, new ItemStack(IUItem.rawIngot.getStack(22))) // osmium
+                new RecipeOutput(null, new ItemStack(IUItem.rawIngot.getStack(22)))
         ));
         Recipes.recipes.getRecipeFluid().addRecipe("mini_smeltery", new BaseFluidMachineRecipe(
                 new InputFluid(new FluidStack(FluidName.fluidmoltentantalum.getInstance().get(), 90)),
-                new RecipeOutput(null, new ItemStack(IUItem.rawIngot.getStack(23))) // tantalum
+                new RecipeOutput(null, new ItemStack(IUItem.rawIngot.getStack(23)))
         ));
         Recipes.recipes.getRecipeFluid().addRecipe("mini_smeltery", new BaseFluidMachineRecipe(
                 new InputFluid(new FluidStack(FluidName.fluidmoltencadmium.getInstance().get(), 90)),
-                new RecipeOutput(null, new ItemStack(IUItem.rawIngot.getStack(24))) // cadmium
+                new RecipeOutput(null, new ItemStack(IUItem.rawIngot.getStack(24)))
         ));
         Recipes.recipes.getRecipeFluid().addRecipe("mini_smeltery", new BaseFluidMachineRecipe(
                 new InputFluid(new FluidStack(FluidName.fluidmoltenarsenic.getInstance().get(), 90)),
-                new RecipeOutput(null, new ItemStack(IUItem.rawIngot.getStack(25))) // arsenic
+                new RecipeOutput(null, new ItemStack(IUItem.rawIngot.getStack(25)))
         ));
         Recipes.recipes.getRecipeFluid().addRecipe("mini_smeltery", new BaseFluidMachineRecipe(
                 new InputFluid(new FluidStack(FluidName.fluidmoltenbarium.getInstance().get(), 90)),
-                new RecipeOutput(null, new ItemStack(IUItem.rawIngot.getStack(26))) // barium
+                new RecipeOutput(null, new ItemStack(IUItem.rawIngot.getStack(26)))
         ));
         Recipes.recipes.getRecipeFluid().addRecipe("mini_smeltery", new BaseFluidMachineRecipe(
                 new InputFluid(new FluidStack(FluidName.fluidmoltenbismuth.getInstance().get(), 90)),
-                new RecipeOutput(null, new ItemStack(IUItem.rawIngot.getStack(27))) // bismuth
+                new RecipeOutput(null, new ItemStack(IUItem.rawIngot.getStack(27)))
         ));
         Recipes.recipes.getRecipeFluid().addRecipe("mini_smeltery", new BaseFluidMachineRecipe(
                 new InputFluid(new FluidStack(FluidName.fluidmoltengadolinium.getInstance().get(), 90)),
-                new RecipeOutput(null, new ItemStack(IUItem.rawIngot.getStack(28))) // gadolinium
+                new RecipeOutput(null, new ItemStack(IUItem.rawIngot.getStack(28)))
         ));
         Recipes.recipes.getRecipeFluid().addRecipe("mini_smeltery", new BaseFluidMachineRecipe(
                 new InputFluid(new FluidStack(FluidName.fluidmoltengallium.getInstance().get(), 90)),
-                new RecipeOutput(null, new ItemStack(IUItem.rawIngot.getStack(29))) // gallium
+                new RecipeOutput(null, new ItemStack(IUItem.rawIngot.getStack(29)))
         ));
         Recipes.recipes.getRecipeFluid().addRecipe("mini_smeltery", new BaseFluidMachineRecipe(
                 new InputFluid(new FluidStack(FluidName.fluidmoltenhafnium.getInstance().get(), 90)),
-                new RecipeOutput(null, new ItemStack(IUItem.rawIngot.getStack(30))) // hafnium
+                new RecipeOutput(null, new ItemStack(IUItem.rawIngot.getStack(30)))
         ));
         Recipes.recipes.getRecipeFluid().addRecipe("mini_smeltery", new BaseFluidMachineRecipe(
                 new InputFluid(new FluidStack(FluidName.fluidmoltenyttrium.getInstance().get(), 90)),
-                new RecipeOutput(null, new ItemStack(IUItem.rawIngot.getStack(31))) // yttrium
+                new RecipeOutput(null, new ItemStack(IUItem.rawIngot.getStack(31)))
         ));
         Recipes.recipes.getRecipeFluid().addRecipe("mini_smeltery", new BaseFluidMachineRecipe(
                 new InputFluid(new FluidStack(FluidName.fluidmoltenmolybdenum.getInstance().get(), 90)),
-                new RecipeOutput(null, new ItemStack(IUItem.rawIngot.getStack(32))) // molybdenum
+                new RecipeOutput(null, new ItemStack(IUItem.rawIngot.getStack(32)))
         ));
         Recipes.recipes.getRecipeFluid().addRecipe("mini_smeltery", new BaseFluidMachineRecipe(
                 new InputFluid(new FluidStack(FluidName.fluidmoltenneodymium.getInstance().get(), 90)),
-                new RecipeOutput(null, new ItemStack(IUItem.rawIngot.getStack(33))) // neodymium
+                new RecipeOutput(null, new ItemStack(IUItem.rawIngot.getStack(33)))
         ));
         Recipes.recipes.getRecipeFluid().addRecipe("mini_smeltery", new BaseFluidMachineRecipe(
                 new InputFluid(new FluidStack(FluidName.fluidmoltenniobium.getInstance().get(), 90)),
-                new RecipeOutput(null, new ItemStack(IUItem.rawIngot.getStack(34))) // niobium
+                new RecipeOutput(null, new ItemStack(IUItem.rawIngot.getStack(34)))
         ));
         Recipes.recipes.getRecipeFluid().addRecipe("mini_smeltery", new BaseFluidMachineRecipe(
                 new InputFluid(new FluidStack(FluidName.fluidmoltenpalladium.getInstance().get(), 90)),
-                new RecipeOutput(null, new ItemStack(IUItem.rawIngot.getStack(35))) // palladium
+                new RecipeOutput(null, new ItemStack(IUItem.rawIngot.getStack(35)))
         ));
         Recipes.recipes.getRecipeFluid().addRecipe("mini_smeltery", new BaseFluidMachineRecipe(
                 new InputFluid(new FluidStack(FluidName.fluidmoltenpolonium.getInstance().get(), 90)),
-                new RecipeOutput(null, new ItemStack(IUItem.rawIngot.getStack(36))) // polonium
+                new RecipeOutput(null, new ItemStack(IUItem.rawIngot.getStack(36)))
         ));
         Recipes.recipes.getRecipeFluid().addRecipe("mini_smeltery", new BaseFluidMachineRecipe(
                 new InputFluid(new FluidStack(FluidName.fluidmoltenstrontium.getInstance().get(), 90)),
-                new RecipeOutput(null, new ItemStack(IUItem.rawIngot.getStack(37))) // strontium
+                new RecipeOutput(null, new ItemStack(IUItem.rawIngot.getStack(37)))
         ));
         Recipes.recipes.getRecipeFluid().addRecipe("mini_smeltery", new BaseFluidMachineRecipe(
                 new InputFluid(new FluidStack(FluidName.fluidmoltenthallium.getInstance().get(), 90)),
-                new RecipeOutput(null, new ItemStack(IUItem.rawIngot.getStack(38))) // thallium
+                new RecipeOutput(null, new ItemStack(IUItem.rawIngot.getStack(38)))
         ));
         Recipes.recipes.getRecipeFluid().addRecipe("mini_smeltery", new BaseFluidMachineRecipe(
                 new InputFluid(new FluidStack(FluidName.fluidmoltenzirconium.getInstance().get(), 90)),
-                new RecipeOutput(null, new ItemStack(IUItem.rawIngot.getStack(39))) // zirconium
+                new RecipeOutput(null, new ItemStack(IUItem.rawIngot.getStack(39)))
         ));
-
-
     }
 
     public void readFromNBT(CompoundTag nbttagcompound) {
         super.readFromNBT(nbttagcompound);
         this.progress = nbttagcompound.getShort("progress");
-
     }
-
 
     public CompoundTag writeToNBT(CompoundTag nbttagcompound) {
         super.writeToNBT(nbttagcompound);
         nbttagcompound.putShort("progress", this.progress);
         return nbttagcompound;
     }
-
 
     public void onLoaded() {
         super.onLoaded();
@@ -327,15 +323,16 @@ public class BlockEntityMiniSmeltery extends BlockEntityInventory implements IHa
         return true;
     }
 
-
     @Override
     public void readPacket(final CustomPacketBuffer customPacketBuffer) {
         super.readPacket(customPacketBuffer);
         try {
-            outputSlot.readFromNbt(customPacketBuffer.registryAccess(), ((Inventory) (DecoderHandler.decode(customPacketBuffer))).writeToNbt(customPacketBuffer.registryAccess(), new CompoundTag()));
+            outputSlot.readFromNbt(customPacketBuffer.registryAccess(),((Inventory)(DecoderHandler.decode(customPacketBuffer)))
+                    .writeToNbt(customPacketBuffer.registryAccess(), new CompoundTag()));
             FluidTank fluidTank1 = (FluidTank) DecoderHandler.decode(customPacketBuffer);
             if (fluidTank1 != null) {
-                this.fluidTank1.readFromNBT(customPacketBuffer.registryAccess(), fluidTank1.writeToNBT(customPacketBuffer.registryAccess(), new CompoundTag()));
+                this.fluidTank1.readFromNBT(customPacketBuffer.registryAccess(), fluidTank1.writeToNBT(customPacketBuffer
+                        .registryAccess(), new CompoundTag()));
             }
         } catch (IOException e) {
             throw new RuntimeException(e);
@@ -363,31 +360,23 @@ public class BlockEntityMiniSmeltery extends BlockEntityInventory implements IHa
             }
         }
 
-
         if (this.fluid_handler.output() != null && this.outputSlot.isEmpty() && this.outputSlot.canAdd(this.fluid_handler
                 .output()
                 .getOutput().items) && this.fluid_handler.canOperate()) {
-
-
-            this.progress = (short) (this.progress + 2);
+            this.progress = (short)(this.progress + 2);
             double k = this.progress;
 
             if (this.progress >= 100) {
-
                 operate();
                 new PacketUpdateFieldTile(this, "fluidtank", fluidTank1);
                 new PacketUpdateFieldTile(this, "slot", outputSlot);
                 this.progress = 0;
             }
         } else {
-
-
             if (this.fluid_handler.output() == null) {
                 this.progress = 0;
             }
-
         }
-
     }
 
     @Override
@@ -395,7 +384,8 @@ public class BlockEntityMiniSmeltery extends BlockEntityInventory implements IHa
         super.updateField(name, is);
         if (name.equals("slot")) {
             try {
-                outputSlot.readFromNbt(is.registryAccess(), ((Inventory) (DecoderHandler.decode(is))).writeToNbt(is.registryAccess(), new CompoundTag()));
+                outputSlot.readFromNbt(is.registryAccess(),((Inventory)(DecoderHandler.decode(is))).writeToNbt(is.registryAccess(),
+                        new CompoundTag()));
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
@@ -404,7 +394,8 @@ public class BlockEntityMiniSmeltery extends BlockEntityInventory implements IHa
             try {
                 FluidTank fluidTank1 = (FluidTank) DecoderHandler.decode(is);
                 if (fluidTank1 != null) {
-                    this.fluidTank1.readFromNBT(is.registryAccess(), fluidTank1.writeToNBT(is.registryAccess(), new CompoundTag()));
+                    this.fluidTank1.readFromNBT(is.registryAccess(), fluidTank1.writeToNBT(is.registryAccess(),
+                            new CompoundTag()));
                 }
             } catch (IOException e) {
                 throw new RuntimeException(e);
@@ -414,7 +405,6 @@ public class BlockEntityMiniSmeltery extends BlockEntityInventory implements IHa
             outputSlot.set(0, ItemStack.EMPTY);
         }
     }
-
 
     public void operate() {
         for (int i = 0; i < 1; i++) {
@@ -434,7 +424,6 @@ public class BlockEntityMiniSmeltery extends BlockEntityInventory implements IHa
         new PacketUpdateFieldTile(this, "fluidtank", fluidTank1);
     }
 
-
     public MultiBlockEntity getTeBlock() {
         return BlockMiniSmelteryEntity.mini_smeltery;
     }
@@ -442,6 +431,4 @@ public class BlockEntityMiniSmeltery extends BlockEntityInventory implements IHa
     public BlockTileEntity getBlock() {
         return IUItem.mini_smeltery.getBlock();
     }
-
-
 }

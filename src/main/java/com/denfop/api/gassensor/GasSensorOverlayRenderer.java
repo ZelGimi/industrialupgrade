@@ -16,7 +16,6 @@ import java.util.List;
 import java.util.Locale;
 
 public final class GasSensorOverlayRenderer {
-
     private static final int HUD_BG = 0xD0120904;
     private static final int HUD_BORDER = 0xFFE39B3A;
     private static final int HUD_BORDER_DARK = 0xFF5B3510;
@@ -62,7 +61,7 @@ public final class GasSensorOverlayRenderer {
         double dz = target.z() - minecraft.player.getZ();
         double distance = Math.sqrt(dx * dx + dy * dy + dz * dz);
 
-        float angleToTarget = (float) (Math.toDegrees(Math.atan2(dz, dx)) - 90.0D);
+        float angleToTarget = (float)(Math.toDegrees(Math.atan2(dz, dx)) - 90.0D);
         float relativeYaw = Mth.wrapDegrees(angleToTarget - minecraft.player.getYRot());
 
         int cx = x + 18;
@@ -211,7 +210,8 @@ public final class GasSensorOverlayRenderer {
         }
     }
 
-    private static void drawVerticalBeam(Matrix4f matrix, float cx, float y0, float cz, float half, float y1, int color) {
+    private static void drawVerticalBeam(Matrix4f matrix, float cx, float y0, float cz, float half, float y1,
+            int color) {
         float zHalf = half * 0.45F;
         float xHalf = half * 0.45F;
 
@@ -230,7 +230,8 @@ public final class GasSensorOverlayRenderer {
         );
     }
 
-    private static void drawGroundCross(Matrix4f matrix, float cx, float y, float cz, float half, float thickness, int color) {
+    private static void drawGroundCross(Matrix4f matrix, float cx, float y, float cz, float half, float thickness,
+            int color) {
         drawFlatQuad(
                 matrix,
                 cx - half, y, cz - thickness,
@@ -273,7 +274,8 @@ public final class GasSensorOverlayRenderer {
         BufferUploader.drawWithShader(builder.buildOrThrow());
     }
 
-    private static void drawQuad(Matrix4f matrix, float x0, float y0, float z0, float x1, float y1, float z1, int color) {
+    private static void drawQuad(Matrix4f matrix, float x0, float y0, float z0, float x1, float y1, float z1,
+            int color) {
         int a = (color >>> 24) & 0xFF;
         int r = (color >>> 16) & 0xFF;
         int g = (color >>> 8) & 0xFF;
@@ -289,7 +291,8 @@ public final class GasSensorOverlayRenderer {
         BufferUploader.drawWithShader(builder.buildOrThrow());
     }
 
-    private static void drawFlatQuad(Matrix4f matrix, float x0, float y, float z0, float x1, float y2, float z1, int color) {
+    private static void drawFlatQuad(Matrix4f matrix, float x0, float y, float z0, float x1, float y2, float z1,
+            int color) {
         int a = (color >>> 24) & 0xFF;
         int r = (color >>> 16) & 0xFF;
         int g = (color >>> 8) & 0xFF;

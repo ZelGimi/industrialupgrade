@@ -1,6 +1,5 @@
 package com.denfop.integration.jei.fluidintegrator;
 
-
 import com.denfop.integration.jei.IJeiVariantRecipe;
 import com.denfop.integration.jei.JeiIngredientHelper;
 import com.denfop.api.Recipes;
@@ -13,9 +12,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class FluidIntegratorHandler implements IJeiVariantRecipe {
-
     private static final List<FluidIntegratorHandler> recipes = new ArrayList<>();
-    
+
     private List<List<ItemStack>> inputVariants = new ArrayList<>();
 private final ItemStack input;
     private final ItemStack output;
@@ -23,8 +21,8 @@ private final ItemStack input;
     private final FluidStack outputFluid;
     private final BaseMachineRecipe container;
 
-
-    public FluidIntegratorHandler(ItemStack input, ItemStack output, FluidStack inputFluid, FluidStack outputFluid, BaseMachineRecipe baseMachineRecipe) {
+    public FluidIntegratorHandler(ItemStack input, ItemStack output, FluidStack inputFluid, FluidStack outputFluid,
+            BaseMachineRecipe baseMachineRecipe) {
         this.input = input;
         this.output = output;
         this.inputFluid = inputFluid;
@@ -58,13 +56,10 @@ private final ItemStack input;
             FluidStack inputFluid = baseMachineRecipe.input.getFluid();
             FluidStack outputFluid = baseFluidMachineRecipe.output_fluid.get(0);
 
-
             JeiIngredientHelper.attachInputVariants(addRecipe(input, output,
                     inputFluid, outputFluid, baseMachineRecipe
             ), baseMachineRecipe);
         }
-
-
     }
 
     private static FluidIntegratorHandler addRecipe(
@@ -73,7 +68,8 @@ private final ItemStack input;
             FluidStack inputFluid,
             FluidStack outputFluid,
             BaseMachineRecipe baseMachineRecipe) {
-        FluidIntegratorHandler recipe = new FluidIntegratorHandler(input, output, inputFluid, outputFluid, baseMachineRecipe);
+        FluidIntegratorHandler recipe = new FluidIntegratorHandler(input, output, inputFluid, outputFluid,
+                baseMachineRecipe);
         if (recipes.contains(recipe)) {
             return null;
         }
@@ -100,8 +96,6 @@ private final ItemStack input;
     public FluidStack getOutputFluid() {
         return outputFluid;
     }
-
-
 
     @Override
     public void setInputVariants(final List<List<ItemStack>> inputVariants) {

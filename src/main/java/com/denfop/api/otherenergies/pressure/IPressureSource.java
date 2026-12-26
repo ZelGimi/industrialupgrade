@@ -1,7 +1,6 @@
 package com.denfop.api.otherenergies.pressure;
 
 public interface IPressureSource extends IPressureEmitter {
-
     double getOfferedPressure();
 
     void drawPressure(double var1);
@@ -9,5 +8,4 @@ public interface IPressureSource extends IPressureEmitter {
     boolean isAllowed();
 
     boolean setAllowed(boolean allowed);
-
 }

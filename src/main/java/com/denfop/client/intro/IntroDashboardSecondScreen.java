@@ -12,7 +12,6 @@ import net.minecraft.util.Mth;
 import java.util.*;
 
 public class IntroDashboardSecondScreen extends Screen {
-
     private static final int FRAME_FILL = 0xD911151D;
     private static final int FRAME_BORDER = 0xFF394A63;
     private static final int PANEL_FILL = 0xFF101923;
@@ -170,13 +169,15 @@ public class IntroDashboardSecondScreen extends Screen {
         int formerMax = Math.max(0, getFormerWorkersContentHeight(l.former().contentW()) - l.former().contentH());
         formerScroll = formerAutoScroll.update(now, deltaMs, formerScroll, formerMax);
 
-        int previewMax = Math.max(0, getWrappedLinesHeight(buildWrappedLines(getPreviewChangelogSource(), l.changelog().contentW())) - l.changelog().contentH());
+        int previewMax = Math.max(0, getWrappedLinesHeight(buildWrappedLines(getPreviewChangelogSource(), l.changelog()
+                .contentW())) - l.changelog().contentH());
         changelogPreviewScroll = changelogPreviewAutoScroll.update(now, deltaMs, changelogPreviewScroll, previewMax);
 
         if (fullChangelogOpen) {
             Rect modal = getModalRect(l);
             ScrollArea modalArea = createScrollArea(modal.x(), modal.y(), modal.w(), modal.h());
-            int modalMax = Math.max(0, getWrappedLinesHeight(buildWrappedLines(getFullChangelogSource(), modalArea.contentW())) - modalArea.contentH());
+            int modalMax = Math.max(0, getWrappedLinesHeight(buildWrappedLines(getFullChangelogSource(), modalArea.contentW()))
+                    - modalArea.contentH());
             fullChangelogScroll = fullChangelogAutoScroll.update(now, deltaMs, fullChangelogScroll, modalMax);
         }
     }
@@ -186,14 +187,17 @@ public class IntroDashboardSecondScreen extends Screen {
             float current = faqAnimation.getOrDefault(i, expandedFaq.contains(i) ? 1.0F : 0.0F);
             float target = expandedFaq.contains(i) ? 1.0F : 0.0F;
             float next = approach(current, target, FAQ_ANIM_SPEED);
-            if (Math.abs(next - target) < 0.001F) next = target;
+            if (Math.abs(next - target) < 0.001F)
+                next = target;
             faqAnimation.put(i, next);
         }
     }
 
     private float approach(float current, float target, float speed) {
-        if (current < target) return Math.min(current + speed, target);
-        if (current > target) return Math.max(current - speed, target);
+        if (current < target)
+            return Math.min(current + speed, target);
+        if (current > target)
+            return Math.max(current - speed, target);
         return current;
     }
 
@@ -233,7 +237,8 @@ public class IntroDashboardSecondScreen extends Screen {
         Layout l = layout();
         clampAll(l);
 
-        IntroDrawUtil.drawPanel(guiGraphics, l.frame().x(), l.frame().y(), l.frame().w(), l.frame().h(), FRAME_FILL, FRAME_BORDER);
+        IntroDrawUtil.drawPanel(guiGraphics, l.frame().x(), l.frame().y(), l.frame().w(), l.frame().h(), FRAME_FILL,
+                FRAME_BORDER);
         renderPageHeader(guiGraphics, l);
 
         List<Component> tooltip = null;
@@ -247,14 +252,14 @@ public class IntroDashboardSecondScreen extends Screen {
             renderFullChangelogModal(guiGraphics, l);
         }
 
-
         if (!fullChangelogOpen && tooltip != null) {
             guiGraphics.renderTooltip(font, tooltip, Optional.empty(), mouseX, mouseY);
         }
     }
 
     private void renderPageHeader(GuiGraphics guiGraphics, Layout l) {
-        IntroDrawUtil.drawPanel(guiGraphics, l.nav().x(), l.nav().y(), l.nav().w(), l.nav().h(), PANEL_FILL_DARK, PANEL_BORDER);
+        IntroDrawUtil.drawPanel(guiGraphics, l.nav().x(), l.nav().y(), l.nav().w(), l.nav().h(), PANEL_FILL_DARK,
+                PANEL_BORDER);
         drawNavButton(guiGraphics, getPrevPageButtonPage2(l), "<<", false);
         drawNavButton(guiGraphics, getNextPageButtonPage2(l), ">>", false);
     }
@@ -268,13 +273,15 @@ public class IntroDashboardSecondScreen extends Screen {
     }
 
     private void drawNavButton(GuiGraphics guiGraphics, Rect rect, String label, boolean active) {
-        IntroDrawUtil.drawPanel(guiGraphics, rect.x(), rect.y(), rect.w(), rect.h(), active ? BUTTON_ACTIVE : BUTTON_FILL, active ? 0xFFFFFFFF : BUTTON_BORDER);
+        IntroDrawUtil.drawPanel(guiGraphics, rect.x(), rect.y(), rect.w(), rect.h(), active ? BUTTON_ACTIVE
+                : BUTTON_FILL, active ? 0xFFFFFFFF : BUTTON_BORDER);
         drawCenteredScaledText(guiGraphics, label, rect.x() + rect.w() / 2, rect.y() + 3, 0.65F, 0xFFFFFFFF);
     }
 
     private void renderLanguagesPanel(GuiGraphics guiGraphics, Rect panel) {
         IntroDrawUtil.drawPanel(guiGraphics, panel.x(), panel.y(), panel.w(), panel.h(), PANEL_FILL, PANEL_BORDER);
-        drawCenteredText(guiGraphics, tr("intro.page2.language_support"), panel.x() + panel.w() / 2, panel.y() + 4, TEXT_MAIN);
+        drawCenteredText(guiGraphics, tr("intro.page2.language_support"), panel.x() + panel.w() / 2, panel.y()
+                + 4, TEXT_MAIN);
 
         String currentCode = Minecraft.getInstance().getLanguageManager().getSelected();
         Rect viewport = getLanguagesViewport(panel);
@@ -306,8 +313,10 @@ public class IntroDashboardSecondScreen extends Screen {
                 int badgeY = row.y() + 3;
                 int textW = barX - textX - 6;
                 drawMarqueeText(guiGraphics, entry.displayName(), textX, textY, textW, TEXT_MAIN, now);
-                drawLanguageProgressBar(guiGraphics, barX, barY, barW, 4, getLanguageProgress(entry.state()), statusColor);
-                drawLanguageSmallBadge(guiGraphics, badgeX, badgeY, badgeW, getLanguageStateText(entry.state()), statusColor);
+                drawLanguageProgressBar(guiGraphics, barX, barY, barW, 4, getLanguageProgress(entry.state()),
+                        statusColor);
+                drawLanguageSmallBadge(guiGraphics, badgeX, badgeY, badgeW, getLanguageStateText(entry.state()),
+                        statusColor);
             }
             rowY += rowH + rowGap;
         }
@@ -339,7 +348,8 @@ public class IntroDashboardSecondScreen extends Screen {
         };
     }
 
-    private void drawLanguageProgressBar(GuiGraphics guiGraphics, int x, int y, int w, int h, float progress, int fillColor) {
+    private void drawLanguageProgressBar(GuiGraphics guiGraphics, int x, int y, int w, int h, float progress,
+            int fillColor) {
         progress = Mth.clamp(progress, 0.0F, 1.0F);
         guiGraphics.fill(x, y, x + w, y + h, 0xFF0E1620);
         guiGraphics.fill(x, y, x + w, y + 1, 0xFF3A4D66);
@@ -361,10 +371,13 @@ public class IntroDashboardSecondScreen extends Screen {
     }
 
     private List<Component> renderFaqPanel(GuiGraphics guiGraphics, ScrollArea panel, int mouseX, int mouseY) {
-        IntroDrawUtil.drawPanel(guiGraphics, panel.panelX(), panel.panelY(), panel.panelW(), panel.panelH(), PANEL_FILL, PANEL_BORDER);
-        drawCenteredText(guiGraphics, tr("intro.page2.faq"), panel.panelX() + panel.panelW() / 2, panel.panelY() + 4, TEXT_MAIN);
+        IntroDrawUtil.drawPanel(guiGraphics, panel.panelX(), panel.panelY(), panel.panelW(), panel.panelH(),
+                PANEL_FILL, PANEL_BORDER);
+        drawCenteredText(guiGraphics, tr("intro.page2.faq"), panel.panelX() + panel.panelW() / 2, panel.panelY()
+                + 4, TEXT_MAIN);
 
-        guiGraphics.enableScissor(panel.contentX(), panel.contentY(), panel.contentX() + panel.contentW(), panel.contentY() + panel.contentH());
+        guiGraphics.enableScissor(panel.contentX(), panel.contentY(), panel.contentX() + panel.contentW(),
+                panel.contentY() + panel.contentH());
         int y = panel.contentY() - faqScroll;
         String lastMain = null;
         List<Component> hovered = null;
@@ -393,23 +406,28 @@ public class IntroDashboardSecondScreen extends Screen {
             String q = font.plainSubstrByWidth(text(entry.question()), row.w() - 24);
             guiGraphics.drawString(font, q, row.x() + 16, row.y() + 4, TEXT_MAIN, false);
 
-            if (hoveredRow) hovered = List.of(component(entry.question()));
+            if (hoveredRow)
+                hovered = List.of(component(entry.question()));
             y += 16 + 4;
 
-            List<FormattedCharSequence> lines = font.split(Component.literal(text(entry.answer())), panel.contentW() - 12);
+            List<FormattedCharSequence> lines = font.split(Component.literal(text(entry.answer())), panel.contentW()
+                    - 12);
             int animatedHeight = getAnimatedFaqAnswerHeight(i, panel.contentW());
             if (animatedHeight > 0) {
                 int answerX = panel.contentX() + 4;
                 int answerY = y;
                 int answerW = panel.contentW() - 8;
-                IntroDrawUtil.drawPanel(guiGraphics, answerX, answerY, answerW, animatedHeight, FAQ_ANSWER_FILL, FAQ_ANSWER_BORDER);
+                IntroDrawUtil.drawPanel(guiGraphics, answerX, answerY, answerW, animatedHeight, FAQ_ANSWER_FILL,
+                        FAQ_ANSWER_BORDER);
                 int textY = answerY + 4;
                 int textBottom = answerY + animatedHeight - 4;
                 float textAlpha = Mth.clamp(progress, 0.0F, 1.0F);
                 for (FormattedCharSequence line : lines) {
                     if (textY + font.lineHeight <= textBottom)
-                        guiGraphics.drawString(font, line, answerX + 5, textY, withAlpha(TEXT_SUB, textAlpha), false);
-                    else break;
+                        guiGraphics.drawString(font, line, answerX + 5, textY, withAlpha(TEXT_SUB, textAlpha),
+                                false);
+                    else
+                        break;
                     textY += font.lineHeight + 1;
                 }
                 y += animatedHeight + 5;
@@ -420,11 +438,15 @@ public class IntroDashboardSecondScreen extends Screen {
         return hovered;
     }
 
-    private List<Component> renderFormerWorkersPanel(GuiGraphics guiGraphics, ScrollArea panel, int mouseX, int mouseY) {
-        IntroDrawUtil.drawPanel(guiGraphics, panel.panelX(), panel.panelY(), panel.panelW(), panel.panelH(), PANEL_FILL, PANEL_BORDER);
-        drawCenteredText(guiGraphics, tr("intro.page2.former_workers"), panel.panelX() + panel.panelW() / 2, panel.panelY() + 4, TEXT_MAIN);
+    private List<Component> renderFormerWorkersPanel(GuiGraphics guiGraphics, ScrollArea panel, int mouseX,
+            int mouseY) {
+        IntroDrawUtil.drawPanel(guiGraphics, panel.panelX(), panel.panelY(), panel.panelW(), panel.panelH(),
+                PANEL_FILL, PANEL_BORDER);
+        drawCenteredText(guiGraphics, tr("intro.page2.former_workers"), panel.panelX() + panel.panelW() / 2,
+                panel.panelY() + 4, TEXT_MAIN);
 
-        guiGraphics.enableScissor(panel.contentX(), panel.contentY(), panel.contentX() + panel.contentW(), panel.contentY() + panel.contentH());
+        guiGraphics.enableScissor(panel.contentX(), panel.contentY(), panel.contentX() + panel.contentW(),
+                panel.contentY() + panel.contentH());
         int y = panel.contentY() - formerScroll;
         int centerX = panel.panelX() + panel.panelW() / 2;
         List<Component> hovered = null;
@@ -440,12 +462,14 @@ public class IntroDashboardSecondScreen extends Screen {
                 headProfileCache.renderHead(guiGraphics, entry.nickname(), headX, headY, FORMER_HEAD_SIZE);
             }
 
-            String displayName = font.plainSubstrByWidth(text(entry.displayName()), Math.max(1, (int) ((panel.contentW() - 6) / NAME_SCALE)));
+            String displayName = font.plainSubstrByWidth(text(entry.displayName()), Math.max(1,(int)((panel.contentW()
+                    - 6) / NAME_SCALE)));
             int nameY = headY + FORMER_HEAD_SIZE + 4;
             drawCenteredScaledText(guiGraphics, displayName, centerX, nameY, NAME_SCALE, TEXT_MAIN);
             int nameH = Math.max(8, Math.round(font.lineHeight * NAME_SCALE));
             int badgeY = nameY + nameH + 4;
-            drawWrapBadge(guiGraphics, centerX, badgeY, panel.contentW() - 6, text(entry.role()), getFormerRoleBadgeFillColor(entry.role()), ROLE_SCALE);
+            drawWrapBadge(guiGraphics, centerX, badgeY, panel.contentW() - 6, text(entry.role()), getFormerRoleBadgeFillColor(entry
+                    .role()), ROLE_SCALE);
 
             if (isInside(mouseX, mouseY, new Rect(panel.contentX(), y, panel.contentW(), itemH))) {
                 hovered = List.of(component(entry.displayName()), component(entry.role()), Component.literal(entry.period()));
@@ -460,24 +484,30 @@ public class IntroDashboardSecondScreen extends Screen {
 
     private List<Component> renderBillboardPanel(GuiGraphics guiGraphics, Rect panel, int mouseX, int mouseY) {
         IntroDrawUtil.drawPanel(guiGraphics, panel.x(), panel.y(), panel.w(), panel.h(), PANEL_FILL, PANEL_BORDER);
-        drawCenteredText(guiGraphics, tr("intro.page2.screenshots_billboard"), panel.x() + panel.w() / 2, panel.y() + 4, TEXT_MAIN);
+        drawCenteredText(guiGraphics, tr("intro.page2.screenshots_billboard"), panel.x() + panel.w() / 2, panel.y()
+                + 4, TEXT_MAIN);
 
         if (billboardSlides.isEmpty()) {
-            guiGraphics.drawString(font, tr("intro.page2.no_slides"), panel.x() + 8, panel.y() + 20, TEXT_SUB, false);
+            guiGraphics.drawString(font, tr("intro.page2.no_slides"), panel.x() + 8, panel.y() + 20, TEXT_SUB,
+                    false);
             return null;
         }
 
         Rect imageRect = new Rect(panel.x() + 6, panel.y() + 18, panel.w() - 12, panel.h() - 36);
-        IntroDrawUtil.drawPanel(guiGraphics, imageRect.x(), imageRect.y(), imageRect.w(), imageRect.h(), 0xFF0C121B, 0xFF243548);
+        IntroDrawUtil.drawPanel(guiGraphics, imageRect.x(), imageRect.y(), imageRect.w(), imageRect.h(), 0xFF0C121B,
+                0xFF243548);
         Rect viewport = new Rect(imageRect.x() + 1, imageRect.y() + 1, imageRect.w() - 2, imageRect.h() - 2);
         long now = Util.getMillis();
         guiGraphics.enableScissor(viewport.x(), viewport.y(), viewport.x() + viewport.w(), viewport.y() + viewport.h());
         if (billboardPreviousIndex != -1) {
             float t = smootherStep(getBillboardTransitionProgress(now));
-            renderBillboardSlide(guiGraphics, billboardSlides.get(Mth.clamp(billboardPreviousIndex, 0, billboardSlides.size() - 1)), viewport, 1.0F - t);
-            renderBillboardSlide(guiGraphics, billboardSlides.get(Mth.clamp(billboardIndex, 0, billboardSlides.size() - 1)), viewport, t);
+            renderBillboardSlide(guiGraphics, billboardSlides.get(Mth.clamp(billboardPreviousIndex, 0, billboardSlides.size()
+                    - 1)), viewport, 1.0F - t);
+            renderBillboardSlide(guiGraphics, billboardSlides.get(Mth.clamp(billboardIndex, 0, billboardSlides.size()
+                    - 1)), viewport, t);
         } else {
-            renderBillboardSlide(guiGraphics, billboardSlides.get(Mth.clamp(billboardIndex, 0, billboardSlides.size() - 1)), viewport, 1.0F);
+            renderBillboardSlide(guiGraphics, billboardSlides.get(Mth.clamp(billboardIndex, 0, billboardSlides.size()
+                    - 1)), viewport, 1.0F);
         }
         guiGraphics.disableScissor();
 
@@ -491,7 +521,8 @@ public class IntroDashboardSecondScreen extends Screen {
         }
 
         if (isInside(mouseX, mouseY, viewport)) {
-            IntroBillboardSlide currentSlide = billboardSlides.get(Mth.clamp(billboardIndex, 0, billboardSlides.size() - 1));
+            IntroBillboardSlide currentSlide = billboardSlides.get(Mth.clamp(billboardIndex, 0, billboardSlides.size()
+                    - 1));
             return List.of(component(currentSlide.title()));
         }
         return null;
@@ -499,39 +530,49 @@ public class IntroDashboardSecondScreen extends Screen {
 
     private void renderBillboardSlide(GuiGraphics guiGraphics, IntroBillboardSlide slide, Rect viewport, float alpha) {
         alpha = Mth.clamp(alpha, 0.0F, 1.0F);
-        if (alpha <= 0.001F) return;
+        if (alpha <= 0.001F)
+            return;
         IntroRemoteImage image = imageManager.get(slide.source());
         RenderSystem.enableBlend();
         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, alpha);
         if (image.isReady()) {
-            IntroDrawUtil.drawFittedImageBiased(guiGraphics, image, viewport.x(), viewport.y(), viewport.w(), viewport.h(), getAutoBillboardVerticalBias(image, viewport));
+            IntroDrawUtil.drawFittedImageBiased(guiGraphics, image, viewport.x(), viewport.y(), viewport.w(),
+                    viewport.h(), getAutoBillboardVerticalBias(image, viewport));
         } else {
-            guiGraphics.fill(viewport.x(), viewport.y(), viewport.x() + viewport.w(), viewport.y() + viewport.h(), withAlpha(0xFF1A2330, alpha));
+            guiGraphics.fill(viewport.x(), viewport.y(), viewport.x() + viewport.w(), viewport.y() + viewport.h(),
+                    withAlpha(0xFF1A2330, alpha));
             String status = image.isFailed() ? tr("intro.image.unavailable") : tr("intro.image.loading");
-            drawCenteredText(guiGraphics, status, viewport.x() + viewport.w() / 2, viewport.y() + viewport.h() / 2 - 4, withAlpha(TEXT_SUB, alpha));
+            drawCenteredText(guiGraphics, status, viewport.x() + viewport.w() / 2, viewport.y() + viewport.h() / 2
+                    - 4, withAlpha(TEXT_SUB, alpha));
         }
         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
     }
 
     private float getAutoBillboardVerticalBias(IntroRemoteImage image, Rect viewport) {
-        if (!image.isReady()) return 0.5F;
+        if (!image.isReady())
+            return 0.5F;
         float scale = Math.min(viewport.w() / (float) image.getWidth(), viewport.h() / (float) image.getHeight());
         int fittedHeight = Math.max(1, Math.round(image.getHeight() * scale));
         int freeY = viewport.h() - fittedHeight;
-        if (freeY <= 4) return 0.5F;
+        if (freeY <= 4)
+            return 0.5F;
         float aspect = image.getWidth() / (float) image.getHeight();
         return aspect >= 1.45F ? 0.18F : 0.5F;
     }
 
     private void renderChangelogPanel(GuiGraphics guiGraphics, ScrollArea panel) {
-        IntroDrawUtil.drawPanel(guiGraphics, panel.panelX(), panel.panelY(), panel.panelW(), panel.panelH(), PANEL_FILL, PANEL_BORDER);
-        drawCenteredText(guiGraphics, tr("intro.page2.changelog"), panel.panelX() + panel.panelW() / 2, panel.panelY() + 4, TEXT_MAIN);
+        IntroDrawUtil.drawPanel(guiGraphics, panel.panelX(), panel.panelY(), panel.panelW(), panel.panelH(),
+                PANEL_FILL, PANEL_BORDER);
+        drawCenteredText(guiGraphics, tr("intro.page2.changelog"), panel.panelX() + panel.panelW() / 2, panel.panelY()
+                + 4, TEXT_MAIN);
         Rect button = getChangelogButton(panel);
         IntroDrawUtil.drawPanel(guiGraphics, button.x(), button.y(), button.w(), button.h(), BUTTON_FILL, BUTTON_BORDER);
-        drawCenteredScaledText(guiGraphics, tr("intro.page2.view_full"), button.x() + button.w() / 2, button.y() + 3, 0.70F, 0xFFFFFFFF);
+        drawCenteredScaledText(guiGraphics, tr("intro.page2.view_full"), button.x() + button.w() / 2, button.y()
+                + 3, 0.70F, 0xFFFFFFFF);
 
         List<FormattedCharSequence> previewLines = buildWrappedLines(getPreviewChangelogSource(), panel.contentW());
-        guiGraphics.enableScissor(panel.contentX(), panel.contentY(), panel.contentX() + panel.contentW(), panel.contentY() + panel.contentH());
+        guiGraphics.enableScissor(panel.contentX(), panel.contentY(), panel.contentX() + panel.contentW(),
+                panel.contentY() + panel.contentH());
         int y = panel.contentY() - changelogPreviewScroll;
         for (FormattedCharSequence line : previewLines) {
             guiGraphics.drawString(font, line, panel.contentX(), y, TEXT_SUB, false);
@@ -546,14 +587,16 @@ public class IntroDashboardSecondScreen extends Screen {
         guiGraphics.fill(0, 0, width, height, 0x90000000);
         Rect modal = getModalRect(l);
         IntroDrawUtil.drawPanel(guiGraphics, modal.x(), modal.y(), modal.w(), modal.h(), 0xFF111822, 0xFF6A88B4);
-        drawCenteredText(guiGraphics, tr("intro.page2.full_changelog"), modal.x() + modal.w() / 2, modal.y() + 6, TEXT_MAIN);
+        drawCenteredText(guiGraphics, tr("intro.page2.full_changelog"), modal.x() + modal.w() / 2, modal.y()
+                + 6, TEXT_MAIN);
         Rect close = getModalCloseRect(modal);
         IntroDrawUtil.drawPanel(guiGraphics, close.x(), close.y(), close.w(), close.h(), 0xFF5A2630, 0xFFFFFFFF);
         drawCenteredText(guiGraphics, "X", close.x() + close.w() / 2, close.y() + 3, 0xFFFFFFFF);
 
         ScrollArea panel = createScrollArea(modal.x(), modal.y(), modal.w(), modal.h());
         List<FormattedCharSequence> lines = buildWrappedLines(getFullChangelogSource(), panel.contentW());
-        guiGraphics.enableScissor(panel.contentX(), panel.contentY(), panel.contentX() + panel.contentW(), panel.contentY() + panel.contentH());
+        guiGraphics.enableScissor(panel.contentX(), panel.contentY(), panel.contentX() + panel.contentW(),
+                panel.contentY() + panel.contentH());
         int y = panel.contentY() - fullChangelogScroll;
         for (FormattedCharSequence line : lines) {
             guiGraphics.drawString(font, line, panel.contentX(), y, TEXT_MAIN, false);
@@ -573,31 +616,33 @@ public class IntroDashboardSecondScreen extends Screen {
             if (isInside(mouseX, mouseY, modal)) {
                 notifyFullChangelogUserInput();
                 ScrollArea modalArea = createScrollArea(modal.x(), modal.y(), modal.w(), modal.h());
-                int max = Math.max(0, getWrappedLinesHeight(buildWrappedLines(getFullChangelogSource(), modalArea.contentW())) - modalArea.contentH());
-                fullChangelogScroll = Mth.clamp(fullChangelogScroll - (int) (delta * 18), 0, max);
+                int max = Math.max(0, getWrappedLinesHeight(buildWrappedLines(getFullChangelogSource(), modalArea.contentW()))
+                        - modalArea.contentH());
+                fullChangelogScroll = Mth.clamp(fullChangelogScroll - (int)(delta * 18), 0, max);
                 return true;
             }
             return true;
         }
         if (isInside(mouseX, mouseY, l.languages())) {
-            languageScroll = Mth.clamp(languageScroll - (int) (delta * 18), 0, getLanguagesMaxScroll(l.languages()));
+            languageScroll = Mth.clamp(languageScroll - (int)(delta * 18), 0, getLanguagesMaxScroll(l.languages()));
             return true;
         }
         if (isInside(mouseX, mouseY, l.faq().toRect())) {
             int max = Math.max(0, getFaqContentHeight(l.faq().contentW()) - l.faq().contentH());
-            faqScroll = Mth.clamp(faqScroll - (int) (delta * 18), 0, max);
+            faqScroll = Mth.clamp(faqScroll - (int)(delta * 18), 0, max);
             return true;
         }
         if (isInside(mouseX, mouseY, l.former().toRect())) {
             notifyFormerUserInput();
             int max = Math.max(0, getFormerWorkersContentHeight(l.former().contentW()) - l.former().contentH());
-            formerScroll = Mth.clamp(formerScroll - (int) (delta * 18), 0, max);
+            formerScroll = Mth.clamp(formerScroll - (int)(delta * 18), 0, max);
             return true;
         }
         if (isInside(mouseX, mouseY, l.changelog().toRect())) {
             notifyChangelogPreviewUserInput();
-            int max = Math.max(0, getWrappedLinesHeight(buildWrappedLines(getPreviewChangelogSource(), l.changelog().contentW())) - l.changelog().contentH());
-            changelogPreviewScroll = Mth.clamp(changelogPreviewScroll - (int) (delta * 18), 0, max);
+            int max = Math.max(0, getWrappedLinesHeight(buildWrappedLines(getPreviewChangelogSource(), l.changelog().contentW()))
+                    - l.changelog().contentH());
+            changelogPreviewScroll = Mth.clamp(changelogPreviewScroll - (int)(delta * 18), 0, max);
             return true;
         }
         return super.mouseScrolled(mouseX, mouseY, deltaX, delta);
@@ -607,7 +652,8 @@ public class IntroDashboardSecondScreen extends Screen {
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
         Layout l = layout();
         clampAll(l);
-        if (button != 0) return super.mouseClicked(mouseX, mouseY, button);
+        if (button != 0)
+            return super.mouseClicked(mouseX, mouseY, button);
 
         if (fullChangelogOpen) {
             Rect modal = getModalRect(l);
@@ -637,7 +683,8 @@ public class IntroDashboardSecondScreen extends Screen {
             clampAll(l);
             return true;
         }
-        if (handleBillboardClick(l.billboard(), mouseX, mouseY)) return true;
+        if (handleBillboardClick(l.billboard(), mouseX, mouseY))
+            return true;
         if (isInside(mouseX, mouseY, getChangelogButton(l.changelog()))) {
             fullChangelogOpen = true;
             fullChangelogScroll = 0;
@@ -645,14 +692,19 @@ public class IntroDashboardSecondScreen extends Screen {
             notifyFullChangelogUserInput();
             return true;
         }
-        if (tryStartLanguageDrag(mouseX, mouseY, l.languages())) return true;
+        if (tryStartLanguageDrag(mouseX, mouseY, l.languages()))
+            return true;
         if (tryStartDrag(mouseX, mouseY, l.faq(), DragTarget.FAQ, faqScroll, getFaqContentHeight(l.faq().contentW())))
             return true;
-        if (isInside(mouseX, mouseY, l.former().toRect())) notifyFormerUserInput();
-        if (tryStartDrag(mouseX, mouseY, l.former(), DragTarget.FORMER, formerScroll, getFormerWorkersContentHeight(l.former().contentW())))
+        if (isInside(mouseX, mouseY, l.former().toRect()))
+            notifyFormerUserInput();
+        if (tryStartDrag(mouseX, mouseY, l.former(), DragTarget.FORMER, formerScroll, getFormerWorkersContentHeight(l.former()
+                .contentW())))
             return true;
-        if (isInside(mouseX, mouseY, l.changelog().toRect())) notifyChangelogPreviewUserInput();
-        if (tryStartDrag(mouseX, mouseY, l.changelog(), DragTarget.CHANGELOG_PREVIEW, changelogPreviewScroll, getWrappedLinesHeight(buildWrappedLines(getPreviewChangelogSource(), l.changelog().contentW()))))
+        if (isInside(mouseX, mouseY, l.changelog().toRect()))
+            notifyChangelogPreviewUserInput();
+        if (tryStartDrag(mouseX, mouseY, l.changelog(), DragTarget.CHANGELOG_PREVIEW, changelogPreviewScroll,
+                getWrappedLinesHeight(buildWrappedLines(getPreviewChangelogSource(), l.changelog().contentW()))))
             return true;
         return super.mouseClicked(mouseX, mouseY, button);
     }
@@ -670,19 +722,23 @@ public class IntroDashboardSecondScreen extends Screen {
             Rect row = new Rect(panel.contentX(), y, panel.contentW(), 16);
             if (isInside(mouseX, mouseY, row)) {
                 faqAnimation.put(i, getFaqProgress(i));
-                if (expandedFaq.contains(i)) expandedFaq.remove(i);
-                else expandedFaq.add(i);
+                if (expandedFaq.contains(i))
+                    expandedFaq.remove(i);
+                else
+                    expandedFaq.add(i);
                 return true;
             }
             y += 16 + 4;
             int animatedHeight = getAnimatedFaqAnswerHeight(i, panel.contentW());
-            if (animatedHeight > 0) y += animatedHeight + 5;
+            if (animatedHeight > 0)
+                y += animatedHeight + 5;
         }
         return false;
     }
 
     private boolean handleBillboardClick(Rect panel, double mouseX, double mouseY) {
-        if (billboardSlides.isEmpty()) return false;
+        if (billboardSlides.isEmpty())
+            return false;
         int totalW = billboardSlides.size() * DOT_SIZE + Math.max(0, billboardSlides.size() - 1) * DOT_GAP;
         int startX = panel.x() + (panel.w() - totalW) / 2;
         int dotY = panel.y() + panel.h() - 11;
@@ -717,14 +773,16 @@ public class IntroDashboardSecondScreen extends Screen {
             }
             case CHANGELOG_PREVIEW -> {
                 notifyChangelogPreviewUserInput();
-                dragScroll(l.changelog(), mouseY, getWrappedLinesHeight(buildWrappedLines(getPreviewChangelogSource(), l.changelog().contentW())), ScrollSetter.CHANGELOG_PREVIEW);
+                dragScroll(l.changelog(), mouseY, getWrappedLinesHeight(buildWrappedLines(getPreviewChangelogSource(),
+                        l.changelog().contentW())), ScrollSetter.CHANGELOG_PREVIEW);
                 return true;
             }
             case MODAL_CHANGELOG -> {
                 notifyFullChangelogUserInput();
                 Rect modal = getModalRect(l);
                 ScrollArea modalArea = createScrollArea(modal.x(), modal.y(), modal.w(), modal.h());
-                dragScroll(modalArea, mouseY, getWrappedLinesHeight(buildWrappedLines(getFullChangelogSource(), modalArea.contentW())), ScrollSetter.MODAL_CHANGELOG);
+                dragScroll(modalArea, mouseY, getWrappedLinesHeight(buildWrappedLines(getFullChangelogSource(),
+                        modalArea.contentW())), ScrollSetter.MODAL_CHANGELOG);
                 return true;
             }
             default -> {
@@ -749,9 +807,11 @@ public class IntroDashboardSecondScreen extends Screen {
         return super.keyPressed(keyCode, scanCode, modifiers);
     }
 
-    private boolean tryStartDrag(double mouseX, double mouseY, ScrollArea panel, DragTarget target, int scroll, int contentHeight) {
+    private boolean tryStartDrag(double mouseX, double mouseY, ScrollArea panel, DragTarget target, int scroll,
+            int contentHeight) {
         int maxScroll = Math.max(0, contentHeight - panel.contentH());
-        if (maxScroll <= 0) return false;
+        if (maxScroll <= 0)
+            return false;
         int thumbH = getSectionThumbHeight(panel.contentH(), panel.scrollH(), contentHeight);
         int thumbY = getThumbY(scroll, maxScroll, panel.scrollY(), panel.scrollH(), thumbH);
         Rect thumbRect = new Rect(panel.scrollX(), thumbY, panel.scrollW(), thumbH);
@@ -765,10 +825,11 @@ public class IntroDashboardSecondScreen extends Screen {
 
     private void dragScroll(ScrollArea panel, double mouseY, int contentHeight, ScrollSetter setter) {
         int maxScroll = Math.max(0, contentHeight - panel.contentH());
-        if (maxScroll <= 0) return;
+        if (maxScroll <= 0)
+            return;
         int thumbH = getSectionThumbHeight(panel.contentH(), panel.scrollH(), contentHeight);
         double thumbY = mouseY - scrollbarGrabOffset;
-        double ratio = (thumbY - panel.scrollY()) / Math.max(1.0, (panel.scrollH() - thumbH));
+        double ratio = (thumbY - panel.scrollY()) / Math.max(1.0,(panel.scrollH() - thumbH));
         ratio = Mth.clamp((float) ratio, 0.0F, 1.0F);
         int scroll = (int) Math.round(ratio * maxScroll);
         switch (setter) {
@@ -780,16 +841,19 @@ public class IntroDashboardSecondScreen extends Screen {
     }
 
     private void switchBillboard(int newIndex) {
-        if (billboardSlides.isEmpty()) return;
+        if (billboardSlides.isEmpty())
+            return;
         newIndex = Mth.clamp(newIndex, 0, billboardSlides.size() - 1);
-        if (newIndex == billboardIndex) return;
+        if (newIndex == billboardIndex)
+            return;
         billboardPreviousIndex = billboardIndex;
         billboardIndex = newIndex;
         billboardTransitionStartAt = Util.getMillis();
     }
 
     private float getBillboardTransitionProgress(long now) {
-        if (billboardPreviousIndex == -1 || billboardTransitionStartAt < 0L) return 1.0F;
+        if (billboardPreviousIndex == -1 || billboardTransitionStartAt < 0L)
+            return 1.0F;
         float t = (now - billboardTransitionStartAt) / (float) BILLBOARD_TRANSITION_MS;
         return Mth.clamp(t, 0.0F, 1.0F);
     }
@@ -812,8 +876,10 @@ public class IntroDashboardSecondScreen extends Screen {
         List<FormattedCharSequence> out = new ArrayList<>();
         for (String line : source) {
             String resolved = text(line);
-            if (resolved.isEmpty()) out.add(Component.empty().getVisualOrderText());
-            else out.addAll(font.split(Component.literal(resolved), width));
+            if (resolved.isEmpty())
+                out.add(Component.empty().getVisualOrderText());
+            else
+                out.addAll(font.split(Component.literal(resolved), width));
         }
         return out;
     }
@@ -834,13 +900,14 @@ public class IntroDashboardSecondScreen extends Screen {
             }
             total += 16 + 4;
             int animatedHeight = getAnimatedFaqAnswerHeight(i, width);
-            if (animatedHeight > 0) total += animatedHeight + 5;
+            if (animatedHeight > 0)
+                total += animatedHeight + 5;
         }
         return Math.max(total, 1);
     }
 
     private int withAlpha(int rgb, float alpha) {
-        int a = Mth.clamp((int) (alpha * 255.0F), 0, 255);
+        int a = Mth.clamp((int)(alpha * 255.0F), 0, 255);
         return (a << 24) | (rgb & 0x00FFFFFF);
     }
 
@@ -848,7 +915,8 @@ public class IntroDashboardSecondScreen extends Screen {
         int total = 0;
         for (int i = 0; i < formerWorkers.size(); i++) {
             total += getFormerWorkerItemHeight(width, formerWorkers.get(i));
-            if (i < formerWorkers.size() - 1) total += FORMER_GAP;
+            if (i < formerWorkers.size() - 1)
+                total += FORMER_GAP;
         }
         return Math.max(total, 1);
     }
@@ -860,24 +928,29 @@ public class IntroDashboardSecondScreen extends Screen {
     }
 
     private int getFormerRoleBadgeFillColor(String role) {
-        if (role == null || role.isBlank()) return 0xFF4A5C74;
+        if (role == null || role.isBlank())
+            return 0xFF4A5C74;
         String lower = text(role).toLowerCase(java.util.Locale.ROOT);
         if (lower.contains("developer") || lower.contains("разработчик") || lower.contains("розробник"))
             return 0xFFE06A1A;
-        if (lower.contains("designer") || lower.contains("дизайнер")) return 0xFF7B4DFF;
+        if (lower.contains("designer") || lower.contains("дизайнер"))
+            return 0xFF7B4DFF;
         if (lower.contains("localizer") || lower.contains("локализатор") || lower.contains("локалізатор"))
             return 0xFF2C6DDA;
-        if (lower.contains("artist") || lower.contains("художник")) return 0xFF00A896;
-        if (lower.contains("tester") || lower.contains("тестер")) return 0xFF5A8F29;
+        if (lower.contains("artist") || lower.contains("художник"))
+            return 0xFF00A896;
+        if (lower.contains("tester") || lower.contains("тестер"))
+            return 0xFF5A8F29;
         return 0xFF4A5C74;
     }
 
     private LabelBadgeMetrics getBadgeMetrics(int maxWidth, String label, float scale) {
         int safeWidth = Math.max(28, maxWidth);
-        int wrapWidth = Math.max(1, (int) ((safeWidth - 8) / scale));
+        int wrapWidth = Math.max(1,(int)((safeWidth - 8) / scale));
         List<FormattedCharSequence> lines = font.split(Component.literal(label), wrapWidth);
         int maxLineWidth = 0;
-        for (FormattedCharSequence line : lines) maxLineWidth = Math.max(maxLineWidth, font.width(line));
+        for (FormattedCharSequence line : lines)
+            maxLineWidth = Math.max(maxLineWidth, font.width(line));
         int scaledTextWidth = Math.max(1, Math.round(maxLineWidth * scale));
         int badgeWidth = Math.max(28, scaledTextWidth + 8);
         badgeWidth = Math.min(badgeWidth, safeWidth);
@@ -886,7 +959,8 @@ public class IntroDashboardSecondScreen extends Screen {
         return new LabelBadgeMetrics(lines, badgeWidth, badgeHeight, scaledLineHeight);
     }
 
-    private void drawWrapBadge(GuiGraphics guiGraphics, int centerX, int y, int maxWidth, String label, int fillColor, float scale) {
+    private void drawWrapBadge(GuiGraphics guiGraphics, int centerX, int y, int maxWidth, String label, int fillColor,
+            float scale) {
         LabelBadgeMetrics metrics = getBadgeMetrics(maxWidth, label, scale);
         int x = centerX - metrics.width() / 2;
         guiGraphics.fill(x, y, x + metrics.width(), y + metrics.height(), fillColor);
@@ -906,7 +980,8 @@ public class IntroDashboardSecondScreen extends Screen {
         guiGraphics.drawString(font, label, centerX - w / 2, y, color, false);
     }
 
-    private void drawCenteredScaledText(GuiGraphics guiGraphics, String label, int centerX, int y, float scale, int color) {
+    private void drawCenteredScaledText(GuiGraphics guiGraphics, String label, int centerX, int y, float scale,
+            int color) {
         int scaledW = Math.round(font.width(label) * scale);
         int x = centerX - scaledW / 2;
         guiGraphics.pose().pushPose();
@@ -916,7 +991,8 @@ public class IntroDashboardSecondScreen extends Screen {
         guiGraphics.pose().popPose();
     }
 
-    private void drawCenteredScaledLine(GuiGraphics guiGraphics, FormattedCharSequence label, int centerX, int y, float scale, int color) {
+    private void drawCenteredScaledLine(GuiGraphics guiGraphics, FormattedCharSequence label, int centerX,
+            int y, float scale, int color) {
         int scaledW = Math.round(font.width(label) * scale);
         int x = centerX - scaledW / 2;
         guiGraphics.pose().pushPose();
@@ -926,27 +1002,32 @@ public class IntroDashboardSecondScreen extends Screen {
         guiGraphics.pose().popPose();
     }
 
-    private <T> T firstNonNull(T a, T b) {
+    private<T> T firstNonNull(T a, T b) {
         return a != null ? a : b;
     }
 
     private void clampAll(Layout l) {
         languageScroll = Mth.clamp(languageScroll, 0, getLanguagesMaxScroll(l.languages()));
         faqScroll = Mth.clamp(faqScroll, 0, Math.max(0, getFaqContentHeight(l.faq().contentW()) - l.faq().contentH()));
-        formerScroll = Mth.clamp(formerScroll, 0, Math.max(0, getFormerWorkersContentHeight(l.former().contentW()) - l.former().contentH()));
-        changelogPreviewScroll = Mth.clamp(changelogPreviewScroll, 0, Math.max(0, getWrappedLinesHeight(buildWrappedLines(getPreviewChangelogSource(), l.changelog().contentW())) - l.changelog().contentH()));
+        formerScroll = Mth.clamp(formerScroll, 0, Math.max(0, getFormerWorkersContentHeight(l.former().contentW())
+                - l.former().contentH()));
+        changelogPreviewScroll = Mth.clamp(changelogPreviewScroll, 0, Math.max(0, getWrappedLinesHeight(buildWrappedLines(getPreviewChangelogSource(),
+                l.changelog().contentW())) - l.changelog().contentH()));
         Rect modal = getModalRect(l);
         ScrollArea modalArea = createScrollArea(modal.x(), modal.y(), modal.w(), modal.h());
-        fullChangelogScroll = Mth.clamp(fullChangelogScroll, 0, Math.max(0, getWrappedLinesHeight(buildWrappedLines(getFullChangelogSource(), modalArea.contentW())) - modalArea.contentH()));
+        fullChangelogScroll = Mth.clamp(fullChangelogScroll, 0, Math.max(0, getWrappedLinesHeight(buildWrappedLines(getFullChangelogSource(),
+                modalArea.contentW())) - modalArea.contentH()));
     }
 
     private int getSectionThumbHeight(int viewportHeight, int trackHeight, int contentHeight) {
-        if (contentHeight <= 0) return trackHeight;
-        return Mth.clamp((int) ((trackHeight * (double) viewportHeight) / contentHeight), 18, trackHeight);
+        if (contentHeight <= 0)
+            return trackHeight;
+        return Mth.clamp((int)((trackHeight * (double) viewportHeight) / contentHeight), 18, trackHeight);
     }
 
     private int getThumbY(int scroll, int maxScroll, int trackY, int trackH, int thumbH) {
-        if (maxScroll <= 0) return trackY;
+        if (maxScroll <= 0)
+            return trackY;
         return trackY + Math.round((trackH - thumbH) * (scroll / (float) maxScroll));
     }
 
@@ -968,7 +1049,8 @@ public class IntroDashboardSecondScreen extends Screen {
 
     private int getLanguagesContentHeight() {
         int rows = languageEntries.size();
-        if (rows <= 0) return 1;
+        if (rows <= 0)
+            return 1;
         return rows * getLanguageRowHeight() + Math.max(0, rows - 1) * getLanguageRowGap();
     }
 
@@ -985,7 +1067,8 @@ public class IntroDashboardSecondScreen extends Screen {
     }
 
     private void renderLanguagesScrollbar(GuiGraphics guiGraphics, Rect panel) {
-        if (!isLanguagesScrollbarVisible(panel)) return;
+        if (!isLanguagesScrollbarVisible(panel))
+            return;
         Rect track = getLanguagesScrollbarTrack(panel);
         int maxScroll = getLanguagesMaxScroll(panel);
         int contentHeight = getLanguagesContentHeight();
@@ -996,7 +1079,8 @@ public class IntroDashboardSecondScreen extends Screen {
     }
 
     private boolean tryStartLanguageDrag(double mouseX, double mouseY, Rect panel) {
-        if (!isLanguagesScrollbarVisible(panel)) return false;
+        if (!isLanguagesScrollbarVisible(panel))
+            return false;
         Rect track = getLanguagesScrollbarTrack(panel);
         int maxScroll = getLanguagesMaxScroll(panel);
         int contentHeight = getLanguagesContentHeight();
@@ -1015,16 +1099,19 @@ public class IntroDashboardSecondScreen extends Screen {
         Rect track = getLanguagesScrollbarTrack(panel);
         int maxScroll = getLanguagesMaxScroll(panel);
         int contentHeight = getLanguagesContentHeight();
-        if (maxScroll <= 0) return;
+        if (maxScroll <= 0)
+            return;
         int thumbH = getSectionThumbHeight(track.h(), track.h(), contentHeight);
         double thumbY = mouseY - scrollbarGrabOffset;
-        double ratio = (thumbY - track.y()) / Math.max(1.0, (track.h() - thumbH));
+        double ratio = (thumbY - track.y()) / Math.max(1.0,(track.h() - thumbH));
         ratio = Mth.clamp((float) ratio, 0.0F, 1.0F);
         languageScroll = (int) Math.round(ratio * maxScroll);
     }
 
-    private void drawMarqueeText(GuiGraphics guiGraphics, String label, int x, int y, int width, int color, long now) {
-        if (label == null || label.isEmpty() || width <= 4) return;
+    private void drawMarqueeText(GuiGraphics guiGraphics, String label, int x, int y, int width, int color,
+            long now) {
+        if (label == null || label.isEmpty() || width <= 4)
+            return;
         String fitted = font.plainSubstrByWidth(label, width);
         if (font.width(label) <= width || fitted.length() >= label.length()) {
             guiGraphics.drawString(font, label, x, y, color, false);
@@ -1042,10 +1129,14 @@ public class IntroDashboardSecondScreen extends Screen {
         long cycleMs = holdStartMs + travelMs + holdEndMs + travelMs;
         long t = now % cycleMs;
         float pos;
-        if (t < holdStartMs) pos = 0.0F;
-        else if (t < holdStartMs + travelMs) pos = maxStart * smootherStep((t - holdStartMs) / (float) travelMs);
-        else if (t < holdStartMs + travelMs + holdEndMs) pos = maxStart;
-        else pos = maxStart * (1.0F - smootherStep((t - holdStartMs - travelMs - holdEndMs) / (float) travelMs));
+        if (t < holdStartMs)
+            pos = 0.0F;
+        else if (t < holdStartMs + travelMs)
+            pos = maxStart * smootherStep((t - holdStartMs) / (float) travelMs);
+        else if (t < holdStartMs + travelMs + holdEndMs)
+            pos = maxStart;
+        else
+            pos = maxStart * (1.0F - smootherStep((t - holdStartMs - travelMs - holdEndMs) / (float) travelMs));
         int currentStart = Mth.clamp((int) Math.floor(pos), 0, maxStart);
         int nextStart = Math.min(maxStart, currentStart + 1);
         float frac = pos - currentStart;
@@ -1089,11 +1180,14 @@ public class IntroDashboardSecondScreen extends Screen {
 
     private void renderScrollBar(GuiGraphics guiGraphics, ScrollArea panel, int scroll, int contentHeight) {
         int maxScroll = Math.max(0, contentHeight - panel.contentH());
-        if (maxScroll <= 0) return;
-        IntroDrawUtil.drawPanel(guiGraphics, panel.scrollX(), panel.scrollY(), panel.scrollW(), panel.scrollH(), 0xFF111822, 0xFF283546);
+        if (maxScroll <= 0)
+            return;
+        IntroDrawUtil.drawPanel(guiGraphics, panel.scrollX(), panel.scrollY(), panel.scrollW(), panel.scrollH(),
+                0xFF111822, 0xFF283546);
         int thumbH = getSectionThumbHeight(panel.contentH(), panel.scrollH(), contentHeight);
         int thumbY = getThumbY(scroll, maxScroll, panel.scrollY(), panel.scrollH(), thumbH);
-        IntroDrawUtil.drawPanel(guiGraphics, panel.scrollX() + 1, thumbY, panel.scrollW() - 2, thumbH, 0xFF4C78B8, 0xFF8DBAFF);
+        IntroDrawUtil.drawPanel(guiGraphics, panel.scrollX() + 1, thumbY, panel.scrollW() - 2, thumbH, 0xFF4C78B8,
+                0xFF8DBAFF);
     }
 
     private ScrollArea createScrollArea(int panelX, int panelY, int panelW, int panelH) {
@@ -1105,7 +1199,8 @@ public class IntroDashboardSecondScreen extends Screen {
         int scrollY = contentY;
         int scrollW = 6;
         int scrollH = contentH;
-        return new ScrollArea(panelX, panelY, panelW, panelH, contentX, contentY, contentW, contentH, scrollX, scrollY, scrollW, scrollH);
+        return new ScrollArea(panelX, panelY, panelW, panelH, contentX, contentY, contentW, contentH, scrollX,
+                scrollY, scrollW, scrollH);
     }
 
     private Layout layout() {
@@ -1135,29 +1230,37 @@ public class IntroDashboardSecondScreen extends Screen {
         int billboardH = 155;
         int changelogH = bodyH - billboardH - GAP;
         Rect billboard = new Rect(bodyX + leftW + GAP + centerW + GAP, bodyY, rightW, billboardH);
-        ScrollArea changelog = createScrollArea(bodyX + leftW + GAP + centerW + GAP, bodyY + billboardH + GAP, rightW, changelogH);
+        ScrollArea changelog = createScrollArea(bodyX + leftW + GAP + centerW + GAP, bodyY + billboardH + GAP,
+                rightW, changelogH);
         return new Layout(frame, nav, page1Btn, page2Btn, languages, former, faq, billboard, changelog);
     }
 
     private boolean isInside(double mouseX, double mouseY, Rect rect) {
-        return mouseX >= rect.x() && mouseX < rect.x() + rect.w() && mouseY >= rect.y() && mouseY < rect.y() + rect.h();
+        return mouseX >= rect.x() && mouseX < rect.x() + rect.w() && mouseY >= rect.y() && mouseY < rect.y()
+                + rect.h();
     }
 
-    private enum DragTarget {NONE, LANGUAGES, FAQ, FORMER, CHANGELOG_PREVIEW, MODAL_CHANGELOG}
+    private enum DragTarget {
+        NONE, LANGUAGES, FAQ, FORMER, CHANGELOG_PREVIEW, MODAL_CHANGELOG
+    }
 
-    private enum ScrollSetter {FAQ, FORMER, CHANGELOG_PREVIEW, MODAL_CHANGELOG}
+    private enum ScrollSetter {
+        FAQ, FORMER, CHANGELOG_PREVIEW, MODAL_CHANGELOG
+    }
 
-    private enum LanguageSupportState {FULL, PARTIAL, UNSUPPORTED}
+    private enum LanguageSupportState {
+        FULL, PARTIAL, UNSUPPORTED
+    }
 
     private record Layout(Rect frame, Rect nav, Rect page1Btn, Rect page2Btn, Rect languages, ScrollArea former,
-                          ScrollArea faq, Rect billboard, ScrollArea changelog) {
+            ScrollArea faq, Rect billboard, ScrollArea changelog) {
     }
 
     private record Rect(int x, int y, int w, int h) {
     }
 
     private record ScrollArea(int panelX, int panelY, int panelW, int panelH, int contentX, int contentY, int contentW,
-                              int contentH, int scrollX, int scrollY, int scrollW, int scrollH) {
+            int contentH, int scrollX, int scrollY, int scrollW, int scrollH) {
         Rect toRect() {
             return new Rect(panelX, panelY, panelW, panelH);
         }
@@ -1200,12 +1303,14 @@ public class IntroDashboardSecondScreen extends Screen {
             }
             if (!autoActive) {
                 exactScroll = currentScroll;
-                if (now - lastUserInputAt < AUTO_SCROLL_IDLE_MS) return currentScroll;
+                if (now - lastUserInputAt < AUTO_SCROLL_IDLE_MS)
+                    return currentScroll;
                 autoActive = true;
                 direction = currentScroll >= maxScroll ? -1 : 1;
                 edgePauseUntil = now + 350L;
             }
-            if (now < edgePauseUntil) return Mth.clamp(Math.round(exactScroll), 0, maxScroll);
+            if (now < edgePauseUntil)
+                return Mth.clamp(Math.round(exactScroll), 0, maxScroll);
             float delta = AUTO_SCROLL_SPEED_PX_PER_SEC * (deltaMs / 1000.0F);
             exactScroll += direction * delta;
             if (exactScroll <= 0.0F) {

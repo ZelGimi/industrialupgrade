@@ -1,5 +1,8 @@
 package com.denfop.items.energy;
 
+import java.util.List;
+import net.minecraft.network.chat.Component;
+import com.denfop.items.RepairMaterial;
 import com.denfop.IUCore;
 import com.denfop.datagen.itemtag.IItemTag;
 import com.denfop.datagen.itemtag.ItemTagProvider;
@@ -16,7 +19,8 @@ public class ItemAxe extends AxeItem implements IItemTab, IItemTag {
     private String nameItem;
 
     public ItemAxe(String name) {
-        super(IUTiers.RUBY, new Properties().stacksTo(1).attributes(DiggerItem.createAttributes(IUTiers.RUBY, IUTiers.RUBY.getAttackDamageBonus(), IUTiers.RUBY.getSpeed())));
+        super(IUTiers.RUBY, new Properties().stacksTo(1).attributes(DiggerItem.createAttributes(IUTiers.RUBY,
+                IUTiers.RUBY.getAttackDamageBonus(), IUTiers.RUBY.getSpeed())));
         this.name = name;
         ItemTagProvider.list.add(this);
     }
@@ -60,4 +64,17 @@ public class ItemAxe extends AxeItem implements IItemTab, IItemTag {
         return new String[]{AXES.location().toString()};
     }
 
+    @Override
+    public boolean isValidRepairItem(ItemStack stack, ItemStack ingredient) {
+        RepairMaterial material = RepairMaterial.forTool(this.name);
+        return material != null ? material.matches(ingredient) : false;
+    }
+
+    @Override
+    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
+        super.appendHoverText(stack, context, tooltip, flag);
+        RepairMaterial material = RepairMaterial.forTool(this.name);
+        if (material != null)
+            material.appendTooltip(tooltip);
+    }
 }

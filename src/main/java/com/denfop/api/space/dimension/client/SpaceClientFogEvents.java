@@ -1,5 +1,6 @@
 package com.denfop.api.space.dimension.client;
 
+import com.denfop.Constants;
 import com.denfop.IUCore;
 import com.denfop.api.space.dimension.SpaceBodyProfiles;
 import com.denfop.api.space.dimension.SpaceDimensionProfile;
@@ -13,7 +14,6 @@ import net.neoforged.neoforge.client.event.ViewportEvent;
 
 @EventBusSubscriber(modid = IUCore.MODID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.GAME)
 public final class SpaceClientFogEvents {
-
     private SpaceClientFogEvents() {
     }
 
@@ -23,6 +23,8 @@ public final class SpaceClientFogEvents {
         if (minecraft.level == null) {
             return;
         }
+        if (!minecraft.level.dimension().location().getNamespace().equals(Constants.MOD_ID))
+            return;
         SpaceDimensionProfile profile = SpaceBodyProfiles.byDimensionPath(minecraft.level.dimension().location().getPath());
         if (profile == null) {
             return;
@@ -39,9 +41,10 @@ public final class SpaceClientFogEvents {
         if (minecraft.level == null || event.getType() != FogType.NONE) {
             return;
         }
+        if (!minecraft.level.dimension().location().getNamespace().equals(Constants.MOD_ID))
+            return;
         SpaceDimensionProfile profile = SpaceBodyProfiles.byDimensionPath(minecraft.level.dimension().location().getPath());
         if (profile == null) {
-
             return;
         }
         float far = event.getFarPlaneDistance() * profile.fogDistanceFactor();

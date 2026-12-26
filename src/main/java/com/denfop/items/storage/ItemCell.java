@@ -19,14 +19,12 @@ import net.minecraft.world.item.TooltipFlag;
 import java.util.List;
 
 public class ItemCell extends Item implements ICellItem, IItemTab {
-
     public final CellInfo cellInfo;
     protected String nameItem;
 
     public ItemCell(CellInfo cellInfo) {
         super(new Properties().setNoRepair().stacksTo(1));
         this.cellInfo = cellInfo;
-
     }
 
     @Override
@@ -35,8 +33,9 @@ public class ItemCell extends Item implements ICellItem, IItemTab {
         try {
             ItemStackCell stackCell = getCell(p_41421_);
             if (stackCell != null) {
-                p_41423_.add(Component.literal(ModUtils.getString(stackCell.getStorage()) + "/" + ModUtils.getString(this.cellInfo.capacity())));
-
+                p_41423_.add(Component.translatable(this.cellInfo.typeCell() == com.denfop.api.storage.cell.TypeCell.FLUID
+                        ? "iu.cell.capacity.fluid" : "iu.cell.capacity.bytes",
+                        ModUtils.getString(stackCell.getStorage()), ModUtils.getString(this.cellInfo.capacity())));
             }
         } catch (Exception e) {
         }
@@ -45,7 +44,6 @@ public class ItemCell extends Item implements ICellItem, IItemTab {
             p_41423_.add(Component.translatable("iu.tooltip.shift_contents"));
         }
     }
-
 
     @Override
     public void fillItemCategory(CreativeModeTab p_41391_, NonNullList<ItemStack> p_41392_) {
@@ -77,7 +75,6 @@ public class ItemCell extends Item implements ICellItem, IItemTab {
         return this.nameItem;
     }
 
-
     @Override
     public CellInfo getCellInfo() {
         return cellInfo;
@@ -87,5 +84,4 @@ public class ItemCell extends Item implements ICellItem, IItemTab {
     public ItemStackCell getCell(ItemStack itemStack) {
         return new ItemStackCell(itemStack, cellInfo);
     }
-
 }

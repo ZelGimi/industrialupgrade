@@ -23,7 +23,6 @@ import java.util.*;
 import static com.denfop.register.Register.inventory_container;
 
 public abstract class ItemStackInventory implements CustomWorldContainer, IUpdatableItemStack {
-
     public final Player player;
     public final int inventorySize;
     public List<ItemStack> inventory;
@@ -33,30 +32,37 @@ public abstract class ItemStackInventory implements CustomWorldContainer, IUpdat
     public int containerId;
 
     public ItemStackInventory(Player player, ItemStack containerStack, int inventorySize) {
+        this(player, containerStack, inventorySize, true);
+    }
+
+    protected ItemStackInventory(Player player, ItemStack containerStack, int inventorySize, boolean initializeContainerMetadata) {
         this.containerStack = containerStack;
+        this.player = player;
+        this.inventorySize = inventorySize;
+        if (!initializeContainerMetadata) {
+            this.containerItem = ContainerItem.EMPTY;
+            this.inventory = new ArrayList<>(Collections.nCopies(inventorySize, ItemStack.EMPTY));
+            return;
+        }
         this.containerItem = containerStack.get(DataComponentsInit.CONTAINER);
         if (this.containerItem == null) {
             this.containerItem = ContainerItem.EMPTY.updateOpen(containerStack, false);
             containerStack.set(DataComponentsInit.CONTAINER, containerItem);
         }
-        this.inventorySize = inventorySize;
         if (containerItem.listItem().isEmpty()) {
-
             ItemStack[] object = new ItemStack[inventorySize];
             Arrays.fill(object, ItemStack.EMPTY);
             List<ItemStack> list = Arrays.asList(object);
             containerItem = containerItem.updateItems(containerStack, list);
         }
-        this.inventory = containerItem.listItem();
+        this.inventory = new ArrayList<>(containerItem.listItem());
 
-        this.player = player;
         if (player != null)
             if (!player.level().isClientSide()) {
                 if (containerItem.uid() == 0) {
                     containerItem = containerItem.updateUUID(containerStack, IUCore.random.nextInt());
                 }
             }
-
     }
 
     @Override
@@ -66,7 +72,6 @@ public abstract class ItemStackInventory implements CustomWorldContainer, IUpdat
 
     @Override
     public void readContainer(final CustomPacketBuffer buffer) {
-
     }
 
     public List<ItemStack> getInventory() {
@@ -84,7 +89,6 @@ public abstract class ItemStackInventory implements CustomWorldContainer, IUpdat
     }
 
     public boolean isEmpty() {
-
         for (ItemStack stack : this.inventory) {
             if (!ModUtils.isEmpty(stack)) {
                 return false;
@@ -96,13 +100,11 @@ public abstract class ItemStackInventory implements CustomWorldContainer, IUpdat
 
     public boolean add(List<ItemStack> stacks, boolean simulate) {
         if (stacks != null && !stacks.isEmpty()) {
-
             for (ItemStack stack : stacks) {
                 for (int i = 0; i < this.inventory.size(); i++) {
                     if (this.get(i) == null || this.get(i).isEmpty()) {
                         if (!simulate) {
                             this.put(i, stack.copy());
-
                         }
                         return true;
                     } else {
@@ -118,7 +120,6 @@ public abstract class ItemStackInventory implements CustomWorldContainer, IUpdat
                                             stack.getComponents().equals(this.get(i).getComponents())) {
                                         if (!simulate) {
                                             this.get(i).grow(stack.getCount());
-
                                         }
                                         return true;
                                     }
@@ -265,7 +266,6 @@ public abstract class ItemStackInventory implements CustomWorldContainer, IUpdat
         return this.inventory.get(slot);
     }
 
-
     @Override
     public ItemStack removeItem(int index, int amount) {
         ItemStack stack;
@@ -286,7 +286,6 @@ public abstract class ItemStackInventory implements CustomWorldContainer, IUpdat
         }
     }
 
-
     @Override
     public ItemStack removeItemNoUpdate(int index) {
         ItemStack ret = this.getItem(index);
@@ -296,7 +295,6 @@ public abstract class ItemStackInventory implements CustomWorldContainer, IUpdat
 
         return ret;
     }
-
 
     @Override
     public void setItem(int slot, ItemStack stack) {
@@ -323,7 +321,6 @@ public abstract class ItemStackInventory implements CustomWorldContainer, IUpdat
         save();
     }
 
-
     @Override
     public boolean stillValid(Player player) {
         return player == this.player && this.getPlayerInventoryIndex() >= -1;
@@ -333,7 +330,6 @@ public abstract class ItemStackInventory implements CustomWorldContainer, IUpdat
         return containerStack;
     }
 
-
     public int getInventoryStackLimit() {
         return 64;
     }
@@ -341,7 +337,6 @@ public abstract class ItemStackInventory implements CustomWorldContainer, IUpdat
     public boolean isItemValidForSlot(int slot, ItemStack stack1) {
         return false;
     }
-
 
     public String getName() {
         return "";
@@ -362,10 +357,8 @@ public abstract class ItemStackInventory implements CustomWorldContainer, IUpdat
     }
 
     protected int getUid() {
-
         return this.containerItem.uid();
     }
-
 
     protected int getPlayerInventoryIndex() {
         for (int i = -1; i < this.player.getInventory().getContainerSize(); ++i) {
@@ -393,7 +386,6 @@ public abstract class ItemStackInventory implements CustomWorldContainer, IUpdat
                     }
                 }
 
-
                 if (dropItself) {
                     this.containerStack = ModUtils.setSize(this.containerStack, 1);
                     ModUtils.dropAsEntity(this.player.level(), this.player.blockPosition(), this.containerStack);
@@ -408,14 +400,13 @@ public abstract class ItemStackInventory implements CustomWorldContainer, IUpdat
                         this.player.getInventory().setItem(idx, this.containerStack);
                     }
                 }
-
             }
         }
         player.containerMenu.broadcastChanges();
     }
 
     public void saveAsThrown(ItemStack stack) {
-        assert !player.level().isClientSide();
+        assert!player.level().isClientSide();
 
         this.containerItem = this.containerItem.updateItems(containerStack, inventory);
         stack.getOrDefault(DataComponentsInit.CONTAINER, ContainerItem.EMPTY).updateItems(stack, inventory);
@@ -437,12 +428,9 @@ public abstract class ItemStackInventory implements CustomWorldContainer, IUpdat
         this.clear();
     }
 
-
     @Override
     public void addInventorySlot(Inventory var1) {
-
     }
-
 
     @Override
     public MenuType<?> getMenuType() {
@@ -454,28 +442,25 @@ public abstract class ItemStackInventory implements CustomWorldContainer, IUpdat
         return this.containerId;
     }
 
-
     @Override
     public ContainerMenuBase<?> getGuiContainer(Player var1) {
         return null;
     }
 
-
     @Override
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> var2) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> var2) {
         return null;
     }
 
-
     @Override
     public void clearContent() {
-
     }
-
 
     @Nullable
     @Override
-    public AbstractContainerMenu createMenu(int p_39954_, net.minecraft.world.entity.player.Inventory p_39955_, Player p_39956_) {
+    public AbstractContainerMenu createMenu(int p_39954_, net.minecraft.world.entity.player.Inventory p_39955_,
+            Player p_39956_) {
         containerId = p_39954_;
         return getGuiContainer(p_39956_);
     }

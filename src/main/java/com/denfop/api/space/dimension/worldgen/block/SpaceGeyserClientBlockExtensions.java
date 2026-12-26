@@ -13,7 +13,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.neoforge.client.extensions.common.IClientBlockExtensions;
 
 public class SpaceGeyserClientBlockExtensions implements IClientBlockExtensions {
-
     private static BlockState resolveSourceState(final Level level, final BlockPos pos) {
         final var be = level.getBlockEntity(pos);
         if (be instanceof SpaceGeyserBlockEntity geyser) {
@@ -77,9 +76,9 @@ public class SpaceGeyserClientBlockExtensions implements IClientBlockExtensions 
         final double maxY = shape.max(Direction.Axis.Y);
         final double maxZ = shape.max(Direction.Axis.Z);
 
-        double x = pos.getX() + minX + level.random.nextDouble() * Math.max(0.001D, (maxX - minX) - 0.2D) + 0.1D;
-        double y = pos.getY() + minY + level.random.nextDouble() * Math.max(0.001D, (maxY - minY) - 0.2D) + 0.1D;
-        double z = pos.getZ() + minZ + level.random.nextDouble() * Math.max(0.001D, (maxZ - minZ) - 0.2D) + 0.1D;
+        double x = pos.getX() + minX + level.random.nextDouble() * Math.max(0.001D,(maxX - minX) - 0.2D) + 0.1D;
+        double y = pos.getY() + minY + level.random.nextDouble() * Math.max(0.001D,(maxY - minY) - 0.2D) + 0.1D;
+        double z = pos.getZ() + minZ + level.random.nextDouble() * Math.max(0.001D,(maxZ - minZ) - 0.2D) + 0.1D;
 
         final Direction side = hitResult.getDirection();
         switch (side) {

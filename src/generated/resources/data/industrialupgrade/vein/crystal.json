@@ -1,0 +1,48 @@
+{
+  "type": "small",
+  "colors": [],
+  "deposit_meta": 34,
+  "enabled": true,
+  "heavy_ore": {
+    "id": "industrialupgrade:mineral/crystal",
+    "meta": 13
+  },
+  "inputs": [
+    {
+      "chance": 38,
+      "id": "minecraft:coal_ore",
+      "meta": 0
+    },
+    {
+      "chance": 15,
+      "id": "industrialupgrade:blockpreciousore/quartz_ore",
+      "meta": 3
+    },
+    {
+      "chance": 15,
+      "id": "industrialupgrade:baseore/spinel",
+      "meta": 10
+    },
+    {
+      "chance": 9,
+      "id": "industrialupgrade:blockpreciousore/ruby_ore",
+      "meta": 0
+    },
+    {
+      "chance": 9,
+      "id": "industrialupgrade:blockpreciousore/sapphire_ore",
+      "meta": 1
+    },
+    {
+      "chance": 9,
+      "id": "industrialupgrade:blockpreciousore/topaz_ore",
+      "meta": 2
+    },
+    {
+      "chance": 5,
+      "id": "industrialupgrade:baseore2/sulfur",
+      "meta": 15
+    }
+  ],
+  "meta": 13
+}

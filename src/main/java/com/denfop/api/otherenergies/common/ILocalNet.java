@@ -6,7 +6,6 @@ import net.minecraft.core.BlockPos;
 import java.util.List;
 
 public interface ILocalNet {
-
     void TickEnd();
 
     void addTile(ITile tile1);

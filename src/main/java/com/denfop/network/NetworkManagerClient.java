@@ -13,17 +13,12 @@ import java.lang.reflect.InvocationTargetException;
 
 @OnlyIn(Dist.CLIENT)
 public class NetworkManagerClient extends NetworkManager {
-
-
     public NetworkManagerClient() {
-
-
     }
 
     @Override
     public void sendPacket(IPacket buffer) {
         PacketDistributor.sendToServer(makePacket(buffer));
-
     }
 
     public void sendPacket(IPacket packet, Player player, CustomPacketBuffer buffer) {
@@ -52,7 +47,6 @@ public class NetworkManagerClient extends NetworkManager {
     protected boolean isClient() {
         return true;
     }
-
 
     public void onTickEnd(WorldData worldData) {
     }

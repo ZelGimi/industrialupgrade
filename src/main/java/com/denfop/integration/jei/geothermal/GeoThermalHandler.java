@@ -1,6 +1,5 @@
 package com.denfop.integration.jei.geothermal;
 
-
 import com.denfop.blocks.FluidName;
 import net.neoforged.neoforge.fluids.FluidStack;
 
@@ -8,7 +7,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class GeoThermalHandler {
-
     private static final List<GeoThermalHandler> recipes = new ArrayList<>();
     private final FluidStack input;
     private final FluidStack output;
@@ -40,7 +38,6 @@ public class GeoThermalHandler {
         return recipe;
     }
 
-
     public static void initRecipes() {
         addRecipe(
                 new FluidStack(FluidName.fluidhot_coolant.getInstance().get(), 3),
@@ -55,6 +52,4 @@ public class GeoThermalHandler {
     public FluidStack getOutput() {
         return output;
     }
-
-
 }

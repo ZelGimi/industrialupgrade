@@ -9,7 +9,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Redstone extends AbstractComponent {
-
     private final List<RedstoneHandler> changeSubscribers = new ArrayList<>();
     protected int redstoneInput;
 
@@ -32,13 +31,11 @@ public class Redstone extends AbstractComponent {
         this.update();
     }
 
-
     public void update() {
         try {
             Level world = parent.getLevel();
 
             int input = world.getBestNeighborSignal(parent.getBlockPos());
-
 
             if (input != redstoneInput) {
                 redstoneInput = input;
@@ -68,5 +65,4 @@ public class Redstone extends AbstractComponent {
             this.changeSubscribers.add(handler);
         }
     }
-
 }

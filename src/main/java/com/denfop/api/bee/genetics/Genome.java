@@ -7,7 +7,6 @@ import net.minecraft.world.item.ItemStack;
 import java.util.*;
 
 public class Genome implements GenomeBase {
-
     private Map<EnumGenetic, GeneticTraits> geneticTraitsMap = new EnumMap<>(EnumGenetic.class);
     private ItemStack stack = ItemStack.EMPTY;
 
@@ -101,7 +100,7 @@ public class Genome implements GenomeBase {
     }
 
     @Override
-    public <T> T getLevelGenome(final EnumGenetic genome, Class<T> tClass) {
+    public<T> T getLevelGenome(final EnumGenetic genome, Class<T> tClass) {
         GeneticTraits traits = geneticTraitsMap.get(genome);
         return traits == null ? null : traits.getValue(tClass);
     }

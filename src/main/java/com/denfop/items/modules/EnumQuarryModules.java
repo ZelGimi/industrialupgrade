@@ -1,6 +1,5 @@
 package com.denfop.items.modules;
 
-
 public enum EnumQuarryModules {
     FURNACE(0, EnumQuarryType.FURNACE, 1, 5),
     SPEED_I(1, EnumQuarryType.SPEED, 1, -5),
@@ -36,6 +35,4 @@ public enum EnumQuarryModules {
     public static EnumQuarryModules getFromID(final int ID) {
         return values()[ID % values().length];
     }
-
-
 }

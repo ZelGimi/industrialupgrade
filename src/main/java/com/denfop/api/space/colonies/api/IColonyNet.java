@@ -14,7 +14,6 @@ import java.util.Map;
 import java.util.UUID;
 
 public interface IColonyNet {
-
     Map<UUID, List<IColony>> getMap();
 
     boolean canAddColony(IBody body, Player player);
@@ -36,7 +35,8 @@ public interface IColonyNet {
     void addFluidStack(IBody body, int level, FluidStack fluidStack);
 
     void addItemStack(IBody body, int level, ItemStack fluidStack);
-
+    Map<IBody, List<DataItem<FluidStack>>> getFluidsFromBody();
+    Map<IBody, List<DataItem<ItemStack>>> getItemsFromBody();
     List<DataItem<FluidStack>> getFluidsFromBody(IBody body);
 
     List<DataItem<ItemStack>> getItemsFromBody(IBody body);
@@ -52,5 +52,4 @@ public interface IColonyNet {
     void sendResourceToPlanet(UUID uniqueID, IBody body1);
 
     void setAutoSends(UUID uniqueID, IBody body1);
-
 }

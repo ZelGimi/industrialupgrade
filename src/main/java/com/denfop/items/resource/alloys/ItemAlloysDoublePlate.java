@@ -26,7 +26,8 @@ public class ItemAlloysDoublePlate<T extends Enum<T> & ISubEnum> extends ItemMai
 
     @Override
     public String[] getTags() {
-        return new String[]{"c:doubleplate/" + getElement().getName().replace("_alloy", "").replace("_", ""), "c:doubleplate"};
+        return new String[]{"c:doubleplate/" + getElement().getName().replace("_alloy", "").replace("_", ""),
+                    "c:doubleplate"};
     }
 
     public enum Type implements ISubEnum {

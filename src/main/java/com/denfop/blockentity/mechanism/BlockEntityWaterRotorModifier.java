@@ -36,7 +36,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class BlockEntityWaterRotorModifier extends BlockEntityInventory implements IWindUpgradeBlock, IUpdatableTileEvent {
-
     public final InventoryWaterUpgrade slot;
     public final InventoryRotorWater rotor_slot;
 
@@ -74,13 +73,11 @@ public class BlockEntityWaterRotorModifier extends BlockEntityInventory implemen
         return IUItem.basemachine2.getBlock(getTeBlock());
     }
 
-
     @Override
     public void readContainerPacket(final CustomPacketBuffer customPacketBuffer) {
         super.readContainerPacket(customPacketBuffer);
         rotor_slot.readFromNbt(customPacketBuffer.registryAccess(), getNBTFromSlot(customPacketBuffer));
         slot.readFromNbt(customPacketBuffer.registryAccess(), getNBTFromSlot(customPacketBuffer));
-
     }
 
     @Override
@@ -115,11 +112,10 @@ public class BlockEntityWaterRotorModifier extends BlockEntityInventory implemen
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
-
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenWaterRotorUpgrade((ContainerMenuWaterRotorUpgrade) menu);
     }
-
 
     @Override
     public void updateTileServer(final Player var1, final double var2) {
@@ -130,9 +126,12 @@ public class BlockEntityWaterRotorModifier extends BlockEntityInventory implemen
                 this.slot.update();
                 for (int i = 0; i < stacks.size(); i++) {
                     if (!stacks.get(i).isEmpty()) {
-                        RotorUpgradeSystem.instance.addUpdate(this.getItemStack(), this.getWorld(), (com.denfop.api.water.upgrade.EnumInfoRotorUpgradeModules.getFromID(((ItemWaterRotorsUpgrade<?>) stacks.get(i).getItem()).getElement().getId())));
+                        RotorUpgradeSystem.instance.addUpdate(this.getItemStack(), this.getWorld(),(com.denfop.api.water
+                                .upgrade.EnumInfoRotorUpgradeModules.getFromID(((ItemWaterRotorsUpgrade<?>) stacks.get(i)
+                                .getItem()).getElement().getId())));
 
-                        NeoForge.EVENT_BUS.post(new com.denfop.api.water.upgrade.event.EventRotorItemLoad(this.getWorld(), (com.denfop.api.water.upgrade.IRotorUpgradeItem) this
+                        NeoForge.EVENT_BUS.post(new com.denfop.api.water.upgrade.event.EventRotorItemLoad(this.getWorld(),
+                                (com.denfop.api.water.upgrade.IRotorUpgradeItem) this
                                 .getItemStack().getItem(), this
                                 .getItemStack()));
                     }
@@ -143,10 +142,8 @@ public class BlockEntityWaterRotorModifier extends BlockEntityInventory implemen
             if (!this.rotor_slot.get(0).isEmpty()) {
                 for (int i = 0; i < this.slot.size(); i++) {
                     RotorUpgradeSystem.instance.removeUpdate(this.getItemStack(), this.getWorld(), i);
-
                 }
             }
         }
     }
-
 }

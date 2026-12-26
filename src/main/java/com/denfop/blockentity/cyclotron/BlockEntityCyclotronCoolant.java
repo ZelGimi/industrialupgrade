@@ -26,7 +26,6 @@ import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 
 public class BlockEntityCyclotronCoolant extends BlockEntityMultiBlockElement implements ICoolant {
-
     private final Fluids fluids;
     private final Fluids.InternalFluidTank fluidTank;
 
@@ -39,8 +38,8 @@ public class BlockEntityCyclotronCoolant extends BlockEntityMultiBlockElement im
 
     @Override
     public boolean onActivated(Player player, InteractionHand hand, Direction side, Vec3 vec3) {
-        if (!this.getWorld().isClientSide && FluidHandlerFix.getFluidHandler(player.getItemInHand(hand)) != null && this.getMain() != null) {
-
+        if (!this.getWorld().isClientSide && FluidHandlerFix.getFluidHandler(player.getItemInHand(hand)) != null
+                && this.getMain() != null) {
             return ModUtils.interactWithFluidHandler(player, hand,
                     fluids.getCapability(Capabilities.FluidHandler.BLOCK, side)
             );
@@ -48,7 +47,6 @@ public class BlockEntityCyclotronCoolant extends BlockEntityMultiBlockElement im
             return super.onActivated(player, hand, side, vec3);
         }
     }
-
 
     @Override
     public boolean hasOwnInventory() {
@@ -62,7 +60,8 @@ public class BlockEntityCyclotronCoolant extends BlockEntityMultiBlockElement im
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenCyclotronCoolant((ContainerMenuCyclotronCoolant) menu);
     }
 
@@ -80,5 +79,4 @@ public class BlockEntityCyclotronCoolant extends BlockEntityMultiBlockElement im
     public FluidTank getCoolantTank() {
         return fluidTank;
     }
-
 }

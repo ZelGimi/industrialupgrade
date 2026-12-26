@@ -1,13 +1,11 @@
 package com.denfop.api.item.armor;
 
-
 import com.denfop.api.pollution.radiation.EnumLevelRadiation;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 
 public interface HazmatLike {
-
     static boolean hasCompleteHazmat(LivingEntity living) {
         return hasCompleteHazmat(living, EnumLevelRadiation.LOW);
     }
@@ -56,7 +54,6 @@ public interface HazmatLike {
                         break;
                 }
             }
-
         }
 
         return true;
@@ -71,5 +68,4 @@ public interface HazmatLike {
     default boolean fullyProtects(LivingEntity entity, EquipmentSlot slot, ItemStack stack) {
         return false;
     }
-
 }

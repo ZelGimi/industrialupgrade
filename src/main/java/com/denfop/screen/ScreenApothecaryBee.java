@@ -8,7 +8,6 @@ import com.denfop.containermenu.ContainerMenuApothecaryBee;
 import net.minecraft.resources.ResourceLocation;
 
 public class ScreenApothecaryBee<T extends ContainerMenuApothecaryBee> extends ScreenMain<ContainerMenuApothecaryBee> {
-
     public ScreenApothecaryBee(ContainerMenuApothecaryBee guiContainer) {
         super(guiContainer);
 
@@ -17,10 +16,8 @@ public class ScreenApothecaryBee<T extends ContainerMenuApothecaryBee> extends S
         ));
     }
 
-
     @Override
     protected ResourceLocation getTexture() {
         return ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guimachine.png");
     }
-
 }

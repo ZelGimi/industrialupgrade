@@ -23,7 +23,6 @@ import net.neoforged.api.distmarker.OnlyIn;
 
 public class BlockEntityGraphiteController extends BlockEntityMultiBlockElement implements IGraphiteController,
         IUpdatableTileEvent {
-
     public final Inventory slot;
     private final int levelBlock;
     public double fuel;
@@ -92,7 +91,8 @@ public class BlockEntityGraphiteController extends BlockEntityMultiBlockElement 
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenGraphiteGraphiteController((ContainerMenuGraphiteController) menu);
     }
 
@@ -200,5 +200,4 @@ public class BlockEntityGraphiteController extends BlockEntityMultiBlockElement 
             graphiteReactor.updateDataReactor();
         }
     }
-
 }

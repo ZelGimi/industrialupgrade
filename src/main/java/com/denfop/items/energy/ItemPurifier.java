@@ -51,6 +51,8 @@ public class ItemPurifier extends BaseEnergyItem implements UpgradeItem {
     public void appendHoverText(ItemStack p_41421_, TooltipContext p_339594_, List<Component> p_41423_, TooltipFlag p_41424_) {
         super.appendHoverText(p_41421_, p_339594_, p_41423_, p_41424_);
         p_41423_.add(Component.literal(Localization.translate("iu.purifier.info")));
+        p_41423_.add(Component.translatable("iu.purifier.modules"));
+        p_41423_.add(Component.translatable("iu.purifier.productivity"));
     }
 
     protected String getOrCreateDescriptionId() {
@@ -85,7 +87,8 @@ public class ItemPurifier extends BaseEnergyItem implements UpgradeItem {
     }
 
     @Override
-    public @NotNull InteractionResult useOn(UseOnContext context) {
+    public @NotNull
+    InteractionResult useOn(UseOnContext context) {
         Level world = context.getLevel();
         BlockPos pos = context.getClickedPos();
         Player player = context.getPlayer();
@@ -151,7 +154,8 @@ public class ItemPurifier extends BaseEnergyItem implements UpgradeItem {
                 if (base.solartype != null) {
                     panel = new ItemStack(IUItem.module6.getStack(base.solartype.meta), 1);
                 }
-                if (!stack_quickly.isEmpty() || !stack_modulesize.isEmpty() || !panel.isEmpty() || !module_infinity_water.isEmpty() || !module_separate.isEmpty()) {
+                if (!stack_quickly.isEmpty() || !stack_modulesize.isEmpty() || !panel.isEmpty() || !module_infinity_water
+                        .isEmpty() || !module_separate.isEmpty()) {
                     ItemEntity item = new ItemEntity(world, player.getX(), player.getY(), player.getZ(), ItemStack.EMPTY);
 
                     if (!stack_quickly.isEmpty()) {
@@ -184,7 +188,6 @@ public class ItemPurifier extends BaseEnergyItem implements UpgradeItem {
                         ElectricItem.manager.use(itemstack, 500 * coef, player);
                         if (player.level().isClientSide) {
                             player.playSound(EnumSound.purifier.getSoundEvent(), 1F, 1);
-
                         }
                         return InteractionResult.SUCCESS;
                     }
@@ -209,31 +212,25 @@ public class ItemPurifier extends BaseEnergyItem implements UpgradeItem {
                     stack_list.add(new ItemStack(IUItem.module_storage.getItem()));
                     base.multi_process.setModulestorage(false);
                     base.multi_process.shrinkModule(1);
-
                 }
                 if (base.multi_process.module_infinity_water) {
                     stack_list.add(new ItemStack(IUItem.module_infinity_water.getItem()));
                     base.multi_process.module_infinity_water = false;
                     base.multi_process.shrinkModule(1);
-
                 }
                 if (base.multi_process.module_separate) {
                     stack_list.add(new ItemStack(IUItem.module_separate.getItem()));
                     base.multi_process.module_separate = false;
                     base.multi_process.shrinkModule(1);
-
                 }
                 for (ItemStack stack : stack_list) {
                     ItemEntity item = new ItemEntity(world, player.getX(), player.getY(), player.getZ(), stack);
                     if (!player.level().isClientSide) {
                         item.setPickUpDelay(0);
                         world.addFreshEntity(item);
-
-
                     }
                     if (player.level().isClientSide) {
                         player.playSound(EnumSound.purifier.getSoundEvent(), 1F, 1);
-
                     }
                 }
                 ElectricItem.manager.use(itemstack, 500 * coef, player);
@@ -241,7 +238,6 @@ public class ItemPurifier extends BaseEnergyItem implements UpgradeItem {
             }
             ElectricItem.manager.use(itemstack, 500 * coef, player);
             return InteractionResult.SUCCESS;
-
         }
 
         if (tile instanceof IManufacturerBlock base) {
@@ -255,7 +251,6 @@ public class ItemPurifier extends BaseEnergyItem implements UpgradeItem {
 
         return InteractionResult.PASS;
     }
-
 
     private void dropUpgrade(Level world, Player player, IManufacturerBlock base) {
         int level = base.getLevelMechanism();
@@ -277,7 +272,8 @@ public class ItemPurifier extends BaseEnergyItem implements UpgradeItem {
             ItemEntity itemEntity = new ItemEntity(world, player.getX(), player.getY(), player.getZ(), stack);
             itemEntity.setPickUpDelay(0);
             world.addFreshEntity(itemEntity);
-            world.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS, 1.0F, 1.0F);
+            world.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS,
+                    1.0F, 1.0F);
         }
     }
 }

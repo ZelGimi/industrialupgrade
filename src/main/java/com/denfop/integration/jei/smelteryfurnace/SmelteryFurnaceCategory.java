@@ -33,7 +33,6 @@ import javax.annotation.Nonnull;
 import java.util.List;
 
 public class SmelteryFurnaceCategory extends ScreenMain implements IRecipeCategory<SmelteryFurnaceHandler> {
-
     private final IDrawableStatic bg;
     private final ContainerMenuFluidIntegrator container1;
     private final ScreenWidget slots1;
@@ -44,10 +43,12 @@ public class SmelteryFurnaceCategory extends ScreenMain implements IRecipeCatego
     public SmelteryFurnaceCategory(
             IGuiHelper guiHelper, JeiInform jeiInform
     ) {
-        super(((BlockEntityFluidIntegrator) BlockBaseMachine3Entity.fluid_integrator.getDummyTe()).getGuiContainer(Minecraft.getInstance().player));
+        super(((BlockEntityFluidIntegrator) BlockBaseMachine3Entity.fluid_integrator.getDummyTe()).getGuiContainer(Minecraft
+                .getInstance().player));
         this.jeiInform = jeiInform;
         this.title = net.minecraft.network.chat.Component.literal(getTitles());
-        bg = guiHelper.createDrawable(ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guimachine" +
+        bg = guiHelper.createDrawable(ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guimachine"
+                +
                         ".png"), 3, 3, 140,
                 107
         );
@@ -60,7 +61,7 @@ public class SmelteryFurnaceCategory extends ScreenMain implements IRecipeCatego
         );
         this.container1 = (ContainerMenuFluidIntegrator) this.getContainer();
         progress_bar = new ScreenWidget(this, 70, 35, EnumTypeComponent.PROCESS,
-                new WidgetDefault<>(new ComponentProgress(this.container1.base, 1, (short) 100))
+                new WidgetDefault<>(new ComponentProgress(this.container1.base, 1,(short) 100))
         );
         this.componentList.add(progress_bar);
     }
@@ -76,7 +77,6 @@ public class SmelteryFurnaceCategory extends ScreenMain implements IRecipeCatego
         return Localization.translate((JEICompat.getBlockStack(BlockSmelteryEntity.smeltery_furnace)).getDescriptionId());
     }
 
-
     @Nonnull
     @Override
     public IDrawable getBackground() {
@@ -84,7 +84,8 @@ public class SmelteryFurnaceCategory extends ScreenMain implements IRecipeCatego
     }
 
     @Override
-    public void draw(SmelteryFurnaceHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX, double mouseY) {
+    public void draw(SmelteryFurnaceHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX,
+            double mouseY) {
         progress++;
         double xScale = progress / 100D;
         if (xScale >= 1) {
@@ -100,16 +101,12 @@ public class SmelteryFurnaceCategory extends ScreenMain implements IRecipeCatego
 
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, SmelteryFurnaceHandler recipe, IFocusGroup focuses) {
-        builder.addSlot(RecipeIngredientRole.OUTPUT, 85, 44).setFluidRenderer(recipe.getOutputFluid().getAmount(), true, 16, 16).addFluidStack(recipe.getOutputFluid().getFluid(), recipe.getOutputFluid().getAmount());
+        builder.addSlot(RecipeIngredientRole.OUTPUT, 85, 44).setFluidRenderer(recipe.getOutputFluid().getAmount(),
+                true, 16, 16).addFluidStack(recipe.getOutputFluid().getFluid(), recipe.getOutputFluid().getAmount());
         JeiIngredientHelper.addInputSlot(builder, RecipeIngredientRole.INPUT, 60 - 20, 44 - 0, recipe, 0, recipe.getInput());
-
-
     }
-
 
     protected ResourceLocation getTexture() {
         return ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guimachine.png");
     }
-
-
 }

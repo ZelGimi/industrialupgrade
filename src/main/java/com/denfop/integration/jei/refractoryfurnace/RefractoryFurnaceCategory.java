@@ -38,7 +38,6 @@ import java.util.Collections;
 import java.util.List;
 
 public class RefractoryFurnaceCategory extends ScreenMain implements IRecipeCategory<RefractoryFurnaceHandler> {
-
     private final IDrawableStatic bg;
     private final ContainerMenuItemDivider container1;
     private final ScreenWidget progress_bar;
@@ -49,8 +48,10 @@ public class RefractoryFurnaceCategory extends ScreenMain implements IRecipeCate
     public RefractoryFurnaceCategory(
             IGuiHelper guiHelper, JeiInform jeiInform
     ) {
-        super(((BlockEntityItemDivider) BlockBaseMachine3Entity.item_divider.getDummyTe()).getGuiContainer(Minecraft.getInstance().player));
-        bg = guiHelper.createDrawable(ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guimachine" +
+        super(((BlockEntityItemDivider) BlockBaseMachine3Entity.item_divider.getDummyTe()).getGuiContainer(Minecraft.getInstance()
+                .player));
+        bg = guiHelper.createDrawable(ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guimachine"
+                +
                         ".png"), 3, 3, 140,
                 77
         );
@@ -62,15 +63,13 @@ public class RefractoryFurnaceCategory extends ScreenMain implements IRecipeCate
         this.componentList.clear();
         this.container1 = (ContainerMenuItemDivider) this.getContainer();
         progress_bar = new ScreenWidget(this, 70, 35, EnumTypeComponent.PROCESS,
-                new WidgetDefault<>(new ComponentProgress(this.container1.base, 1, (short) 100))
+                new WidgetDefault<>(new ComponentProgress(this.container1.base, 1,(short) 100))
         );
         this.componentList.add(slots);
         this.componentList.add(progress_bar);
         this.addWidget(TankWidget.createNormal(this, 100, 4,
                 ((BlockEntityItemDivider) BlockBaseMachine3Entity.item_divider.getDummyTe()).fluidTank1
         ));
-
-
     }
 
     @Override
@@ -84,7 +83,6 @@ public class RefractoryFurnaceCategory extends ScreenMain implements IRecipeCate
         return Localization.translate(JEICompat.getBlockStack(BlockRefractoryFurnaceEntity.refractory_furnace).getDescriptionId());
     }
 
-
     @Nonnull
     @Override
     public IDrawable getBackground() {
@@ -92,7 +90,8 @@ public class RefractoryFurnaceCategory extends ScreenMain implements IRecipeCate
     }
 
     @Override
-    public void draw(RefractoryFurnaceHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX, double mouseY) {
+    public void draw(RefractoryFurnaceHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack,
+            double mouseX, double mouseY) {
         progress++;
         if (this.energy < 100) {
             energy++;
@@ -111,26 +110,20 @@ public class RefractoryFurnaceCategory extends ScreenMain implements IRecipeCate
         }
     }
 
-
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, RefractoryFurnaceHandler recipe, IFocusGroup focuses) {
         final List<SlotInvSlot> slots1 = container1.findClassSlots(InventoryRecipes.class);
         final List<ItemStack> inputs = Collections.singletonList(recipe.getInput());
         int i = 0;
         for (; i < inputs.size(); i++) {
-            JeiIngredientHelper.addInputSlot(builder, RecipeIngredientRole.INPUT, slots1.get(i).getJeiX(), slots1.get(i).getJeiY() - 10, recipe, i, inputs.get(i));
-
-
+            JeiIngredientHelper.addInputSlot(builder, RecipeIngredientRole.INPUT, slots1.get(i).getJeiX(),
+                    slots1.get(i).getJeiY() - 10, recipe, i, inputs.get(i));
         }
-        builder.addSlot(RecipeIngredientRole.OUTPUT, 104, 8).setFluidRenderer(10000, true, 12, 47).addFluidStack(recipe.getOutput().getFluid(), recipe.getOutput().getAmount());
-
-
+        builder.addSlot(RecipeIngredientRole.OUTPUT, 104, 8).setFluidRenderer(10000, true, 12, 47).addFluidStack(recipe
+                .getOutput().getFluid(), recipe.getOutput().getAmount());
     }
-
 
     protected ResourceLocation getTexture() {
         return ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guimachine.png");
     }
-
-
 }

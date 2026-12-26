@@ -7,7 +7,6 @@ import net.minecraft.world.item.ItemStack;
 import java.awt.*;
 
 public interface WindRotor extends DamageItem {
-
     int getDiameter(ItemStack var1);
 
     ResourceLocation getRotorRenderTexture(ItemStack var1);

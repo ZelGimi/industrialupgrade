@@ -15,8 +15,6 @@ import net.neoforged.api.distmarker.OnlyIn;
 import java.io.IOException;
 
 public class PacketAbstractComponent implements IPacket {
-
-
     private CustomPacketBuffer buffer;
 
     public PacketAbstractComponent() {
@@ -76,7 +74,6 @@ public class PacketAbstractComponent implements IPacket {
 
             if (component != null) {
                 try {
-
                     component.onNetworkUpdate(new CustomPacketBuffer(data, is.registryAccess()));
                 } catch (IOException var6) {
                     throw new RuntimeException(var6);
@@ -85,11 +82,8 @@ public class PacketAbstractComponent implements IPacket {
         }
     }
 
-
     @Override
     public EnumTypePacket getPacketType() {
         return EnumTypePacket.SERVER;
     }
-
-
 }

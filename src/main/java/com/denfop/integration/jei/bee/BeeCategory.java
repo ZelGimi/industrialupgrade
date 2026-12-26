@@ -26,14 +26,14 @@ import net.minecraft.world.item.ItemStack;
 import javax.annotation.Nonnull;
 
 public class BeeCategory extends ScreenMain implements IRecipeCategory<BeeHandler> {
-
     private final IDrawableStatic bg;
     JeiInform jeiInform;
 
     public BeeCategory(
             final IGuiHelper guiHelper, JeiInform jeiInform
     ) {
-        super(((BlockEntityBatteryFactory) BlockBaseMachine3Entity.battery_factory.getDummyTe()).getGuiContainer(Minecraft.getInstance().player));
+        super(((BlockEntityBatteryFactory) BlockBaseMachine3Entity.battery_factory.getDummyTe()).getGuiContainer(Minecraft
+                .getInstance().player));
         this.jeiInform = jeiInform;
         bg = guiHelper.createDrawable(ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/common3" +
                         ".png"), 3, 3, 140,
@@ -42,13 +42,11 @@ public class BeeCategory extends ScreenMain implements IRecipeCategory<BeeHandle
         this.title = net.minecraft.network.chat.Component.literal(getTitles());
     }
 
-
     @Nonnull
     @Override
     public String getTitles() {
         return Localization.translate(JEICompat.getBlockStack(BlockHiveEntity.forest_hive).getDescriptionId());
     }
-
 
     @Override
     public RecipeType<BeeHandler> getRecipeType() {
@@ -63,7 +61,8 @@ public class BeeCategory extends ScreenMain implements IRecipeCategory<BeeHandle
     }
 
     @Override
-    public void draw(BeeHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX, double mouseY) {
+    public void draw(BeeHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX,
+            double mouseY) {
         this.drawSplitString(stack, "+", 27, 28,
                 140 - 5, 4210752
         );
@@ -79,10 +78,7 @@ public class BeeCategory extends ScreenMain implements IRecipeCategory<BeeHandle
         builder.addSlot(RecipeIngredientRole.OUTPUT, 60, 25).addItemStack(recipes.getOutput());
     }
 
-
     protected ResourceLocation getTexture() {
         return ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guivein.png");
     }
-
-
 }

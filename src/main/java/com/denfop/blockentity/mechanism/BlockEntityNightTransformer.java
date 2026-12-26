@@ -28,7 +28,6 @@ import net.neoforged.api.distmarker.OnlyIn;
 import java.util.List;
 
 public class BlockEntityNightTransformer extends BlockEntityInventory implements IManufacturerBlock {
-
     public final ComponentBaseEnergy ne;
     public final ComponentBaseEnergy se;
     public final ComponentBaseEnergy qe;
@@ -45,6 +44,9 @@ public class BlockEntityNightTransformer extends BlockEntityInventory implements
     public void addInformation(ItemStack stack, List<String> tooltip) {
         super.addInformation(stack, tooltip);
         tooltip.add(Localization.translate("iu.night_converter.info"));
+        tooltip.add(Localization.translate("iu.night_converter.info.input"));
+        tooltip.add(Localization.translate("iu.night_converter.info.output"));
+        tooltip.add(Localization.translate("iu.night_converter.info.time"));
     }
 
     @Override
@@ -80,7 +82,6 @@ public class BlockEntityNightTransformer extends BlockEntityInventory implements
         }
     }
 
-
     public List<ItemStack> getWrenchDrops(Player player, int fortune) {
         List<ItemStack> ret = super.getWrenchDrops(player, fortune);
         if (this.levelBlock != 0) {
@@ -93,7 +94,8 @@ public class BlockEntityNightTransformer extends BlockEntityInventory implements
     @Override
     public void readFromNBT(final CompoundTag nbttagcompound) {
         super.readFromNBT(nbttagcompound);
-        this.levelBlock = Math.max(0, Math.min(10, nbttagcompound.contains("level") ? nbttagcompound.getInt("level") : nbttagcompound.getInt("levelMech")));
+        this.levelBlock = Math.max(0, Math.min(10, nbttagcompound.contains("level") ? nbttagcompound.getInt("level")
+                : nbttagcompound.getInt("levelMech")));
     }
 
     @Override
@@ -105,8 +107,8 @@ public class BlockEntityNightTransformer extends BlockEntityInventory implements
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
-
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenNightTransformer((ContainerMenuNightTransformer) menu);
     }
 
@@ -121,7 +123,7 @@ public class BlockEntityNightTransformer extends BlockEntityInventory implements
         if (this.qe.getEnergy() >= 5 && this.se.getEnergy() >= 2 && this.ne.getEnergy() + 1 <= this.ne.getCapacity()) {
             int max = (int) Math.min((levelBlock + 1) * 5, qe.getEnergy() / ((levelBlock + 1) * 5));
             max = (int) Math.min(max, se.getEnergy() / ((levelBlock + 1) * 2));
-            max = (int) Math.min(max, (this.ne.getCapacity() - ne.getEnergy()) / ((levelBlock + 1)));
+            max = (int) Math.min(max,(this.ne.getCapacity() - ne.getEnergy()) / ((levelBlock + 1)));
             this.qe.useEnergy(max * 5);
             this.se.useEnergy(max * 2);
             this.ne.addEnergy(max);
@@ -137,5 +139,4 @@ public class BlockEntityNightTransformer extends BlockEntityInventory implements
     public BlockTileEntity getBlock() {
         return IUItem.basemachine2.getBlock(getTeBlock());
     }
-
 }

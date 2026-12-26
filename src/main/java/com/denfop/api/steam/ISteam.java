@@ -8,8 +8,6 @@ import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 import java.util.List;
 
 public interface ISteam extends IMainMultiBlock {
-
-
     ISocket getEnergy();
 
     List<com.denfop.blockentity.mechanism.steamturbine.ICoolant> getCoolant();

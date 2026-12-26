@@ -15,7 +15,6 @@ import net.neoforged.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
 public class ScreenOilRefiner<T extends ContainerMenuOilRefiner> extends ScreenMain<ContainerMenuOilRefiner> {
-
     private static final ResourceLocation background;
 
     static {
@@ -69,7 +68,6 @@ public class ScreenOilRefiner<T extends ContainerMenuOilRefiner> extends ScreenM
 
     protected void drawForegroundLayer(GuiGraphics poseStack, int par1, int par2) {
         super.drawForegroundLayer(poseStack, par1, par2);
-
     }
 
     @Override
@@ -85,7 +83,5 @@ public class ScreenOilRefiner<T extends ContainerMenuOilRefiner> extends ScreenM
             bindTexture(ResourceLocation.tryBuild("industrialupgrade", "textures/gui/infobutton.png"));
             this.drawTexturedRect(poseStack, 3.0D, 3.0D, 10.0D, 10.0D, 0.0D, 0.0D);
         }
-
     }
-
 }

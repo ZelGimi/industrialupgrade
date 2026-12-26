@@ -54,7 +54,6 @@ import java.util.List;
 import static com.denfop.blocks.BlockTileEntity.*;
 
 public class BlockEntityMultiCable extends BlockEntityInventory implements IUpdatableTileEvent {
-
     public static final NumberFormat lossFormat = new DecimalFormat("0.00#");
     private static final String NBT_BLACKLIST = "list";
     private static final String NBT_FACADE_SIDES = "facadeSides";
@@ -212,7 +211,6 @@ public class BlockEntityMultiCable extends BlockEntityInventory implements IUpda
     }
 
     private ItemStack extractFacadeFromFacadeItem(ItemStack facadeToolStack) {
-
         if (facadeToolStack == null || facadeToolStack.isEmpty()) {
             return ItemStack.EMPTY;
         }
@@ -228,7 +226,6 @@ public class BlockEntityMultiCable extends BlockEntityInventory implements IUpda
         if (extracted.isEmpty()) {
             return ItemStack.EMPTY;
         }
-
 
         return this.normalizeFacadeStack(extracted);
     }
@@ -334,13 +331,12 @@ public class BlockEntityMultiCable extends BlockEntityInventory implements IUpda
     }
 
     @Override
-    public <T> T getCapability(@NotNull BlockCapability<T, Direction> cap, @Nullable Direction side) {
+    public<T> T getCapability(@NotNull BlockCapability<T, Direction> cap, @Nullable Direction side) {
         if (cap == Capabilities.ItemHandler.BLOCK) {
             return null;
         }
         return super.getCapability(cap, side);
     }
-
 
     @Override
     public void readFromNBT(final CompoundTag nbtTagCompound) {
@@ -378,7 +374,6 @@ public class BlockEntityMultiCable extends BlockEntityInventory implements IUpda
 
             this.updateLegacyFacadeSnapshot();
         } else if (nbtTagCompound.contains(NBT_LEGACY_STACK_FACADE, 10)) {
-
             ItemStack legacyFacade = ItemStack.parseOptional(provider, nbtTagCompound.getCompound(NBT_LEGACY_STACK_FACADE));
             this.applyLegacyFacadePayload(legacyFacade);
         } else {
@@ -476,7 +471,6 @@ public class BlockEntityMultiCable extends BlockEntityInventory implements IUpda
             ret.add(new AABB(xS, yS, zS, xE, yE, zE));
         }
 
-
         if (this.hasAnyFacade()) {
             for (Direction direction : Direction.values()) {
                 if (this.hasFacade(direction)) {
@@ -512,6 +506,8 @@ public class BlockEntityMultiCable extends BlockEntityInventory implements IUpda
     public void setConnectivity(final byte connectivity) {
         if (this.connectivity != connectivity) {
             this.connectivity = connectivity;
+
+            isChangeShape = true;
             new PacketUpdateFieldTile(this, "connectivity", this.connectivity);
 
             Direction[] directions = Direction.values();
@@ -541,14 +537,12 @@ public class BlockEntityMultiCable extends BlockEntityInventory implements IUpda
 
         final ItemStack stack = player.getItemInHand(hand);
 
-
         if (stack.isEmpty()) {
             if (this.clearAllFacades()) {
                 return true;
             }
             return super.onSneakingActivated(player, hand, side, vec3);
         }
-
 
         if (stack.getItem() == IUItem.facadeItem.getItem()) {
             ItemStack facadeStack = this.extractFacadeFromFacadeItem(stack);
@@ -564,7 +558,8 @@ public class BlockEntityMultiCable extends BlockEntityInventory implements IUpda
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<?>> getGui(final Player player, final ContainerMenuBase<?> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<?>> getGui(final Player player, final ContainerMenuBase<
+            ?> menu) {
         return new ScreenCable(getGuiContainer(player));
     }
 
@@ -631,7 +626,6 @@ public class BlockEntityMultiCable extends BlockEntityInventory implements IUpda
         return false;
     }
 
-
     public void rerenderCable(ItemStack stack) {
         if (stack != null && !stack.isEmpty()) {
             this.applyLegacyFacadePayload(stack);
@@ -649,6 +643,7 @@ public class BlockEntityMultiCable extends BlockEntityInventory implements IUpda
             try {
                 this.connectivity = (byte) DecoderHandler.decode(is);
 
+                isChangeShape = true;
                 Direction[] directions = Direction.values();
                 HashMap<Direction, Boolean> booleanMap = new HashMap<>();
                 for (Direction facing : directions) {
@@ -748,6 +743,5 @@ public class BlockEntityMultiCable extends BlockEntityInventory implements IUpda
             this.blackList.add(facing1);
         }
         this.onNeighborChange(this.getWorld().getBlockState(pos.offset(facing1.getNormal())), pos.offset(facing1.getNormal()));
-
     }
 }

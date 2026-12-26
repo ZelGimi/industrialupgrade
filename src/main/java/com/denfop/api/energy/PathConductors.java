@@ -25,5 +25,4 @@ public class PathConductors<T> {
     public void rework() {
         conductorList = new ArrayList<>(conductorList);
     }
-
 }

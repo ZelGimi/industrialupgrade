@@ -1,7 +1,6 @@
 package com.denfop.api.recipe;
 
 public interface IUpdateTick {
-
     void onUpdate();
 
     MachineRecipe getRecipeOutput();
@@ -19,5 +18,4 @@ public interface IUpdateTick {
     }
 
     ;
-
 }

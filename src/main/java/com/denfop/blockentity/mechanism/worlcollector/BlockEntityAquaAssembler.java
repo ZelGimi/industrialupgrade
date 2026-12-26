@@ -12,13 +12,11 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityAquaAssembler extends BlockEntityBaseWorldCollector {
-
     public BlockEntityAquaAssembler(BlockPos pos, BlockState state) {
         super(EnumTypeCollector.AQUA, BlockBaseMachine3Entity.aqua_assembler, pos, state);
     }
 
     public void init() {
-
         addRecipe(new ItemStack(Items.LIME_DYE), 32, new ItemStack(Items.SLIME_BALL));
         addRecipe(new ItemStack(Items.YELLOW_DYE), 8, new ItemStack(Items.WHITE_DYE));
         addRecipe(new ItemStack(Items.WATER_BUCKET), 8, new ItemStack(Items.ICE));
@@ -35,10 +33,7 @@ public class BlockEntityAquaAssembler extends BlockEntityBaseWorldCollector {
         addRecipe(new ItemStack(Items.BLACK_WOOL), 32, new ItemStack(Items.COAL_BLOCK));
 
         addRecipe(new ItemStack(Items.WHEAT_SEEDS), 2, new ItemStack(Items.SUGAR_CANE));
-
-
     }
-
 
     public MultiBlockEntity getTeBlock() {
         return BlockBaseMachine3Entity.aqua_assembler;
@@ -47,5 +42,4 @@ public class BlockEntityAquaAssembler extends BlockEntityBaseWorldCollector {
     public BlockTileEntity getBlock() {
         return IUItem.basemachine2.getBlock(getTeBlock());
     }
-
 }

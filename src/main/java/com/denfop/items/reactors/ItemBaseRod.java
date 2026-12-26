@@ -1,6 +1,5 @@
 package com.denfop.items.reactors;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.Constants;
 import com.denfop.IUCore;
@@ -28,9 +27,7 @@ import org.jetbrains.annotations.Nullable;
 import javax.annotation.Nonnull;
 import java.util.List;
 
-
 public class ItemBaseRod extends ItemDamage implements IRadioactiveItemType, IReactorItem, IItemTab {
-
     public final int numberOfCells;
     private final int heat;
     private final float power;
@@ -65,7 +62,8 @@ public class ItemBaseRod extends ItemDamage implements IRadioactiveItemType, IRe
                     index = pathBuilder.indexOf(targetString, index + replacement.length());
                 }
             }
-            this.nameItem = res.getNamespace().startsWith(Constants.MOD_ID) ? "iu." + pathBuilder.toString().split("\\.")[2] : res.getNamespace() + "." + pathBuilder.toString().split("\\.")[2];
+            this.nameItem = res.getNamespace().startsWith(Constants.MOD_ID) ? "iu." + pathBuilder.toString().split("\\.")[2]
+                    : res.getNamespace() + "." + pathBuilder.toString().split("\\.")[2];
         }
 
         return this.nameItem;
@@ -85,20 +83,20 @@ public class ItemBaseRod extends ItemDamage implements IRadioactiveItemType, IRe
         }
     }
 
-
     @Override
-    public void appendHoverText(ItemStack p_41421_, @Nullable TooltipContext p_41422_, List<Component> p_41423_, TooltipFlag p_41424_) {
+    public void appendHoverText(ItemStack p_41421_, @Nullable TooltipContext p_41422_, List<Component> p_41423_,
+            TooltipFlag p_41424_) {
         super.appendHoverText(p_41421_, p_41422_, p_41423_, p_41424_);
         double temp = Math.log10(this.numberOfCells);
         double temp1 = Math.log10(2);
         double m = temp / temp1;
-        p_41423_.add(Component.literal(Localization.translate("reactor.info") + ModUtils.getString(p[(int) m] * this.power * this.level * 1.25) + " EF"));
+        p_41423_.add(Component.literal(Localization.translate("reactor.info") + ModUtils.getString(p[(int) m] * this.power * this
+                .level * 1.25) + " EF"));
         p_41423_.add(Component.literal(Localization.translate("reactor.rod.radiation") + (int) this.radiation));
         p_41423_.add(Component.literal(Localization.translate("reactor.rod.heat") + this.heat));
         p_41423_.add(Component.literal(Localization.translate("reactor.rod_level") + this.level));
         p_41423_.add(Component.literal(Localization.translate("reactor.rod_level1")));
     }
-
 
     @Override
     public int getRadiationDuration() {
@@ -109,7 +107,6 @@ public class ItemBaseRod extends ItemDamage implements IRadioactiveItemType, IRe
     public int getRadiationAmplifier() {
         return 100;
     }
-
 
     @Override
     public EnumTypeComponent getType() {
@@ -152,7 +149,6 @@ public class ItemBaseRod extends ItemDamage implements IRadioactiveItemType, IRe
 
     @Override
     public void damageItem(ItemStack stack, final int damage) {
-
     }
 
     @Override
@@ -178,5 +174,4 @@ public class ItemBaseRod extends ItemDamage implements IRadioactiveItemType, IRe
         return this.getMaxCustomDamage(stack) - this.getCustomDamage(
                 stack) == 0;
     }
-
 }

@@ -30,7 +30,6 @@ import javax.annotation.Nullable;
 import static com.denfop.api.space.dimension.worldgen.AbstractSpaceExoticFeature.resolveProfile;
 
 public class SpaceGeyserBlockEntity extends BlockEntity {
-
     private static final String TAG_TIMER = "Timer";
     private static final String TAG_ACTIVE = "Active";
     private static final String TAG_SOURCE_STATE = "SourceState";
@@ -106,7 +105,8 @@ public class SpaceGeyserBlockEntity extends BlockEntity {
             return;
         }
 
-        for (Entity entity : level.getEntities(null, new net.minecraft.world.phys.AABB(pos).inflate(1.2D, 2.6D, 1.2D))) {
+        for (Entity entity : level.getEntities(null, new net.minecraft.world.phys.AABB(pos).inflate(1.2D, 2.6D,
+                1.2D))) {
             entity.push(0.0D, 0.25D + level.random.nextDouble() * 0.15D, 0.0D);
             if (entity instanceof LivingEntity living) {
                 switch (state.getValue(SpaceGeyserBlock.VENT_TYPE)) {
@@ -163,7 +163,7 @@ public class SpaceGeyserBlockEntity extends BlockEntity {
         final GeyserVisualProfile profile = VISUAL_PROFILES[type.ordinal()];
 
         final double centerY = pos.getY() + profile.baseSpawnY;
-        final int cycle = (int) ((tick / lod.emissionInterval + phase) % 3L);
+        final int cycle = (int)((tick / lod.emissionInterval + phase) % 3L);
 
         switch (cycle) {
             case 0 -> spawnCoreColumn(level, centerX, centerY, centerZ, type, profile, lod);
@@ -184,10 +184,11 @@ public class SpaceGeyserBlockEntity extends BlockEntity {
         }
 
         if (lod.burstEnabled && be.clientBurstCooldown <= 0) {
-            final float chance = (float) (profile.burstChance * lod.burstChanceScale);
+            final float chance = (float)(profile.burstChance * lod.burstChanceScale);
             if (level.random.nextFloat() < chance) {
                 spawnBurst(level, centerX, centerY, centerZ, type, profile, lod);
-                be.clientBurstCooldown = profile.burstCooldownMin + level.random.nextInt(profile.burstCooldownRandom + 1);
+                be.clientBurstCooldown = profile.burstCooldownMin + level.random.nextInt(profile.burstCooldownRandom
+                        + 1);
             }
         }
     }
@@ -779,7 +780,6 @@ public class SpaceGeyserBlockEntity extends BlockEntity {
         }
 
         try {
-
             this.cachedPlanetSurfaceState = profile.topBlock();
         } catch (final Throwable ignored) {
             this.cachedPlanetSurfaceState = Blocks.STONE.defaultBlockState();
@@ -796,7 +796,6 @@ public class SpaceGeyserBlockEntity extends BlockEntity {
             this.profile = SpaceBodyProfiles.byDimensionPath(this.level.dimension().location().getPath());
             this.captureSourceState(true);
         }
-
     }
 
     @Override

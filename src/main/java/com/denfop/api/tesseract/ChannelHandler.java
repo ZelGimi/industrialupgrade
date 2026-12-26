@@ -4,7 +4,6 @@ import java.util.LinkedList;
 import java.util.List;
 
 public class ChannelHandler {
-
     List<Channel> listEnergy = new LinkedList<>();
     List<Channel> listFluid = new LinkedList<>();
     List<Channel> listItem = new LinkedList<>();
@@ -43,5 +42,4 @@ public class ChannelHandler {
     public List<Channel> getListItem() {
         return listItem;
     }
-
 }

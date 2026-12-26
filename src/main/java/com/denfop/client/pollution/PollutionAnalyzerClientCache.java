@@ -8,7 +8,6 @@ import net.neoforged.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
 public final class PollutionAnalyzerClientCache {
-
     private static PollutionAnalyzerSnapshot snapshot;
 
     private PollutionAnalyzerClientCache() {

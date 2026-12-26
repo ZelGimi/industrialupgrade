@@ -10,10 +10,8 @@ import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 
 public class SystemRecipe implements Recipe<CraftingInput> {
-
-
     private String name;
-    private Integer distance;
+    public Integer distance;
 
     public SystemRecipe(String name, Integer distance) {
         this.name = name;
@@ -30,7 +28,6 @@ public class SystemRecipe implements Recipe<CraftingInput> {
         return ItemStack.EMPTY;
     }
 
-
     @Override
     public boolean canCraftInDimensions(int width, int height) {
         return true;
@@ -40,7 +37,6 @@ public class SystemRecipe implements Recipe<CraftingInput> {
     public ItemStack getResultItem(HolderLookup.Provider provider) {
         return ItemStack.EMPTY;
     }
-
 
     @Override
     public RecipeSerializer<?> getSerializer() {

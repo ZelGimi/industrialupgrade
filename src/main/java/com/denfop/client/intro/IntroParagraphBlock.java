@@ -5,7 +5,6 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 
 public class IntroParagraphBlock extends IntroMarkdownBlock {
-
     private final String text;
 
     public IntroParagraphBlock(String text) {
@@ -18,7 +17,8 @@ public class IntroParagraphBlock extends IntroMarkdownBlock {
     }
 
     @Override
-    public void render(GuiGraphics guiGraphics, Font font, IntroImageManager imageManager, int x, int y, int width, int mouseX, int mouseY, float partialTick) {
+    public void render(GuiGraphics guiGraphics, Font font, IntroImageManager imageManager, int x, int y, int width,
+            int mouseX, int mouseY, float partialTick) {
         IntroDrawUtil.drawWrappedText(guiGraphics, font, text, x, y, width, 0xFFD4DCEA);
     }
 }

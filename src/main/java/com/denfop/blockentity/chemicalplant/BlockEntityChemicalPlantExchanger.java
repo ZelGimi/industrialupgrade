@@ -24,7 +24,6 @@ import net.neoforged.api.distmarker.OnlyIn;
 import net.neoforged.neoforge.capabilities.Capabilities;
 
 public class BlockEntityChemicalPlantExchanger extends BlockEntityMultiBlockElement implements IExchanger {
-
     private final Fluids fluids;
     private final Fluids.InternalFluidTank fluidTank;
 
@@ -36,8 +35,8 @@ public class BlockEntityChemicalPlantExchanger extends BlockEntityMultiBlockElem
     }
     @Override
     public boolean onActivated(Player player, InteractionHand hand, Direction side, Vec3 vec3) {
-        if (!this.getWorld().isClientSide && FluidHandlerFix.getFluidHandler(player.getItemInHand(hand)) != null && this.getMain() != null) {
-
+        if (!this.getWorld().isClientSide && FluidHandlerFix.getFluidHandler(player.getItemInHand(hand)) != null
+                && this.getMain() != null) {
             return ModUtils.interactWithFluidHandler(player, hand,
                     fluids.getCapability(Capabilities.FluidHandler.BLOCK, side)
             );
@@ -57,7 +56,8 @@ public class BlockEntityChemicalPlantExchanger extends BlockEntityMultiBlockElem
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<?>> getGui(final Player var1, final ContainerMenuBase<?> var2) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<?>> getGui(final Player var1, final ContainerMenuBase<
+            ?> var2) {
         return new ScreenChemicalExchanger((ContainerMenuDefaultMultiElement) var2);
     }
 
@@ -75,5 +75,4 @@ public class BlockEntityChemicalPlantExchanger extends BlockEntityMultiBlockElem
     public Fluids.InternalFluidTank getFluidTank() {
         return this.fluidTank;
     }
-
 }

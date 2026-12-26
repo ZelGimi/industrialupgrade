@@ -6,7 +6,6 @@ import com.simplyquarries.SimplyQuarries;
 
 public class RecipeSimplyQuarries {
     public static void register() {
-
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(SimplyQuarries.quarry, 1), new Object[]{
                 " D ", "ABE", " C ",
 
@@ -73,6 +72,5 @@ public class RecipeSimplyQuarries {
                 ItemStackHelper.fromData(IUItem.crafting_elements, 1, 623),
 
                 Character.valueOf('E'), ItemStackHelper.fromData(IUItem.crafting_elements, 1, 52)});
-
     }
 }

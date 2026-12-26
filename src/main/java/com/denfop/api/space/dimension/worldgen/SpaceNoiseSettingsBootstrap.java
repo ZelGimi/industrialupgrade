@@ -12,7 +12,6 @@ import net.minecraft.world.level.levelgen.SurfaceRules;
 import net.minecraft.world.level.levelgen.VerticalAnchor;
 
 public final class SpaceNoiseSettingsBootstrap {
-
     private SpaceNoiseSettingsBootstrap() {
     }
 
@@ -49,7 +48,7 @@ public final class SpaceNoiseSettingsBootstrap {
                         profile.seaLevel(),
                         false,
                         base.aquifersEnabled(),
-                        false, // вимикає ванільні iron/copper ore veins
+                        false,
                         base.useLegacyRandomSource()
                 );
             }

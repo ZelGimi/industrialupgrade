@@ -11,16 +11,12 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
 public class ItemStackLeadBox extends ItemStackInventory {
-
-
     public final ItemStack itemStack1;
-
 
     public ItemStackLeadBox(Player player, ItemStack stack, int inventorySize) {
         super(player, stack, inventorySize);
         this.itemStack1 = stack;
     }
-
 
     @OnlyIn(Dist.CLIENT)
     @Override
@@ -32,6 +28,4 @@ public class ItemStackLeadBox extends ItemStackInventory {
     public ContainerMenuLeadBox getGuiContainer(Player player) {
         return new ContainerMenuLeadBox(player, this);
     }
-
-
 }

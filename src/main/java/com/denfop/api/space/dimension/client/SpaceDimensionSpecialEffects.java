@@ -11,7 +11,6 @@ import org.joml.Matrix4f;
 import org.joml.Vector3f;
 
 public class SpaceDimensionSpecialEffects extends DimensionSpecialEffects {
-
     private final SpaceDimensionProfile profile;
 
     public SpaceDimensionSpecialEffects(final SpaceDimensionProfile profile) {
@@ -42,10 +41,10 @@ public class SpaceDimensionSpecialEffects extends DimensionSpecialEffects {
         return this.profile.atmosphereDensity() >= 0.70F;
     }
 
-
     @Override
     public boolean renderSky(
-            ClientLevel level, int ticks, float partialTick, Matrix4f modelViewMatrix, Camera camera, Matrix4f projectionMatrix, boolean isFoggy, Runnable setupFog
+            ClientLevel level, int ticks, float partialTick, Matrix4f modelViewMatrix, Camera camera, Matrix4f projectionMatrix,
+            boolean isFoggy, Runnable setupFog
     ) {
         final PoseStack poseStack = new PoseStack();
         poseStack.mulPose(modelViewMatrix);
@@ -65,10 +64,10 @@ public class SpaceDimensionSpecialEffects extends DimensionSpecialEffects {
     }
 
     @Override
-    public boolean renderClouds(ClientLevel level, int ticks, float partialTick, PoseStack poseStack, double camX, double camY, double camZ, Matrix4f modelViewMatrix, Matrix4f projectionMatrix) {
+    public boolean renderClouds(ClientLevel level, int ticks, float partialTick, PoseStack poseStack, double camX,
+            double camY, double camZ, Matrix4f modelViewMatrix, Matrix4f projectionMatrix) {
         return !this.profile.hasAtmosphere();
     }
-
 
     @Override
     public boolean renderSnowAndRain(

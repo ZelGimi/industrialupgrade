@@ -1,10 +1,8 @@
 package com.denfop.api.otherenergies.heat;
 
-
 import java.util.ArrayList;
 
 public class HeatTickList<T extends HeatTick<IHeatSource, Path>> extends ArrayList<T> {
-
     @Override
     public boolean contains(final Object o) {
         if (o instanceof IHeatSource) {

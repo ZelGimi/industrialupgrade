@@ -36,7 +36,7 @@ public record WirelessConnection(
                 buf.writeInt(value.y());
                 buf.writeInt(value.z());
                 buf.writeBoolean(value.change());
-            },
+    },
             buf -> new WirelessConnection(
                     buf.readResourceLocation(),
                     buf.readInt(),
@@ -46,7 +46,8 @@ public record WirelessConnection(
                     buf.readBoolean()
             )
     );
-    public static WirelessConnection EMPTY = new WirelessConnection(Level.OVERWORLD.location(), 14, 0, 0, 0, false);
+    public static WirelessConnection EMPTY = new WirelessConnection(Level.OVERWORLD.location(), 14, 0, 0, 0,
+            false);
 
     public WirelessConnection updateChange(ItemStack stack, boolean change) {
         WirelessConnection wirelessConnection = new WirelessConnection(world, tier, x, y, z, change);

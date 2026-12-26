@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism.dual;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.Recipes;
@@ -46,9 +45,10 @@ import java.util.*;
 import static com.denfop.events.IUEventHandler.getUpgradeItem;
 
 public class BlockEntityUpgradeBlock extends BlockEntityDoubleElectricMachine implements IHasRecipe {
-
     public BlockEntityUpgradeBlock(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismInt("update_energy_per_tick", 1), ModConfig.mechanismInt("update_operation_length", 300), 1, EnumDoubleElectricMachine.UPGRADE, false, BlockUpgradeBlockEntity.upgrade_block, pos, state);
+        super(ModConfig.mechanismInt("update_energy_per_tick", 1), ModConfig.mechanismInt("update_operation_length",
+                300), 1, EnumDoubleElectricMachine.UPGRADE, false, BlockUpgradeBlockEntity.upgrade_block, pos,
+                state);
         Recipes.recipes.addInitRecipes(this);
 
         this.componentUpgrade = this.addComponent(new ComponentUpgradeSlots(this, upgradeSlot) {
@@ -59,9 +59,8 @@ public class BlockEntityUpgradeBlock extends BlockEntityDoubleElectricMachine im
             }
         });
 
-        this.componentProgress = this.addComponent(new ComponentProgress(this, 1, (short) 300));
+        this.componentProgress = this.addComponent(new ComponentProgress(this, 1,(short) 300));
         this.componentProcess = this.addComponent(new ComponentProcess(this, 300, 1) {
-
             @Override
             public void operateWithMax(final MachineRecipe output, final int size) {
                 this.operateWithMax(output);
@@ -126,10 +125,9 @@ public class BlockEntityUpgradeBlock extends BlockEntityDoubleElectricMachine im
                         ElectricItem.manager.charge(stack, 1, Integer.MAX_VALUE, true, false);
                         ElectricItem.manager.use(stack, 1, null);
 
-                        NeoForge.EVENT_BUS.post(new EventItemLoad(level, (UpgradeItem) stack.getItem(), stack));
+                        NeoForge.EVENT_BUS.post(new EventItemLoad(level,(UpgradeItem) stack.getItem(), stack));
                     } else if (module.getItem() instanceof ItemQuarryModule
                             && IUItem.module9.getMeta((ItemQuarryModule) module.getItem()) == 12) {
-
                         List<String> stringList = module.getOrDefault(DataComponentsInit.LIST_STRING, Collections.emptyList());
 
                         ItemStack stack = stack1.copy();
@@ -178,7 +176,7 @@ public class BlockEntityUpgradeBlock extends BlockEntityDoubleElectricMachine im
                     ElectricItem.manager.charge(stack, 1, Integer.MAX_VALUE, true, false);
                     ElectricItem.manager.use(stack, 1, null);
 
-                    NeoForge.EVENT_BUS.post(new EventItemLoad(level, (UpgradeItem) stack.getItem(), stack));
+                    NeoForge.EVENT_BUS.post(new EventItemLoad(level,(UpgradeItem) stack.getItem(), stack));
                 }
             }
         });

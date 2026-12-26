@@ -12,7 +12,6 @@ public class ItemBlockFoam extends ItemBlockCore<BlockFoam.FoamType> {
 
     public String getDescriptionId() {
         if (this.nameItem == null) {
-
             this.nameItem = "iu.foam";
         }
 

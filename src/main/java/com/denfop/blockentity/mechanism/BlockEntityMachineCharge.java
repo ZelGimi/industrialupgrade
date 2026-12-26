@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.blockentity.MultiBlockEntity;
@@ -33,7 +32,6 @@ import java.util.List;
 import java.util.Map;
 
 public class BlockEntityMachineCharge extends BlockEntityInventory {
-
     private final Energy energy;
     private final ComponentVisibleArea visible;
     Map<ChunkPos, List<EnergySink>> chunkPosListMap = new HashMap<>();
@@ -42,8 +40,10 @@ public class BlockEntityMachineCharge extends BlockEntityInventory {
         super(BlockBaseMachine3Entity.machine_charger, pos, state);
         this.energy = this.addComponent(Energy.asBasicSink(this, 1000000000, 14));
 
-        this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("machine_charge_soil_pollution_amount", 0.1D)));
-        this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("machine_charge_air_pollution_amount", 0.1D)));
+        this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("machine_charge_soil_pollution_amount",
+                0.1D)));
+        this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("machine_charge_air_pollution_amount",
+                0.1D)));
         visible = this.addComponent(new ComponentVisibleArea(this));
     }
 
@@ -67,10 +67,14 @@ public class BlockEntityMachineCharge extends BlockEntityInventory {
                 int chunkX = (chunkPos.x + dx) * 16;
                 int chunkZ = (chunkPos.z + dz) * 16;
 
-                if (chunkX < minX) minX = chunkX;
-                if (chunkZ < minZ) minZ = chunkZ;
-                if (chunkX + 15 > maxX) maxX = chunkX + 15;
-                if (chunkZ + 15 > maxZ) maxZ = chunkZ + 15;
+                if (chunkX < minX)
+                    minX = chunkX;
+                if (chunkZ < minZ)
+                    minZ = chunkZ;
+                if (chunkX + 15 > maxX)
+                    maxX = chunkX + 15;
+                if (chunkZ + 15 > maxZ)
+                    maxZ = chunkZ + 15;
             }
         }
 
@@ -92,10 +96,10 @@ public class BlockEntityMachineCharge extends BlockEntityInventory {
         return new ContainerMenuMachineCharger(this, var1);
     }
 
-
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenMachineCharger((ContainerMenuMachineCharger) menu);
     }
 
@@ -137,9 +141,7 @@ public class BlockEntityMachineCharge extends BlockEntityInventory {
         }
     }
 
-
     public Energy getEnergy() {
         return energy;
     }
-
 }

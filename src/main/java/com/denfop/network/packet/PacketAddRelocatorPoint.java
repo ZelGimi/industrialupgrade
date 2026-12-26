@@ -9,7 +9,6 @@ public class PacketAddRelocatorPoint implements IPacket {
     private CustomPacketBuffer buffer;
 
     public PacketAddRelocatorPoint() {
-
     }
 
     public PacketAddRelocatorPoint(Player player, Point point) {
@@ -48,5 +47,4 @@ public class PacketAddRelocatorPoint implements IPacket {
     public EnumTypePacket getPacketType() {
         return EnumTypePacket.CLIENT;
     }
-
 }

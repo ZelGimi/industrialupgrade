@@ -1,6 +1,5 @@
 package com.denfop.items.modules;
 
-
 public enum EnumModule {
     DAY(0, EnumBaseType.DAY, 5, "iu.module1"),
     DAY_I(1, EnumBaseType.DAY, 5 * 2, "iu.module1"),
@@ -39,6 +38,4 @@ public enum EnumModule {
     public static EnumModule getFromID(final int ID) {
         return values()[ID % values().length];
     }
-
-
 }

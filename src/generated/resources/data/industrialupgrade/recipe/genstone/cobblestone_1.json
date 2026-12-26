@@ -1,0 +1,38 @@
+{
+  "type": "industrialupgrade:genstone",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "components": {
+        "industrialupgrade:fluid": {
+          "amount": 1000,
+          "id": "minecraft:lava"
+        }
+      },
+      "id": "industrialupgrade:itemcell/itemcell",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "components": {
+        "industrialupgrade:fluid": {
+          "amount": 1000,
+          "id": "minecraft:water"
+        }
+      },
+      "id": "industrialupgrade:itemcell/itemcell",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 8,
+      "id": "minecraft:cobblestone",
+      "toFluidRecipe": false
+    }
+  ]
+}

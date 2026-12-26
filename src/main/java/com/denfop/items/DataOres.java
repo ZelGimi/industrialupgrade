@@ -1,10 +1,8 @@
 package com.denfop.items;
 
-
 import net.minecraft.world.level.block.state.BlockState;
 
 public class DataOres {
-
     private final int color;
     private final BlockState blockState;
 
@@ -20,5 +18,4 @@ public class DataOres {
     public int getColor() {
         return color;
     }
-
 }

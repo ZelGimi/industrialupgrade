@@ -7,7 +7,6 @@ import net.neoforged.neoforge.fluids.FluidStack;
 import java.util.List;
 
 public class UpgradeSlot implements VirtualSlot {
-
     private final ItemStackUpgradeModules itemStacks;
 
     public UpgradeSlot(ItemStackUpgradeModules itemStacks) {
@@ -43,5 +42,4 @@ public class UpgradeSlot implements VirtualSlot {
     public boolean canPlaceVirtualItem(final int index, final ItemStack stack) {
         return true;
     }
-
 }

@@ -20,7 +20,6 @@ import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 import java.util.function.BiConsumer;
 
 public class IUChestLoot implements LootTableSubProvider {
-
     @SuppressWarnings("unused")
     private final HolderLookup.Provider registries;
 
@@ -52,8 +51,10 @@ public class IUChestLoot implements LootTableSubProvider {
 
         addAllIndustrialIngots(pool, 7, 2, 6);
 
-        pool.add(addItem(ItemStackHelper.fromData(IUItem.crafting_elements, 1, ItemCraftingElements.Types.crafting_291_element.getId()), 10, 6, 14));
-        pool.add(addItem(ItemStackHelper.fromData(IUItem.crafting_elements, 1, ItemCraftingElements.Types.crafting_275_element.getId()), 4, 1, 2));
+        pool.add(addItem(ItemStackHelper.fromData(IUItem.crafting_elements, 1, ItemCraftingElements.Types.crafting_291_element
+                .getId()), 10, 6, 14));
+        pool.add(addItem(ItemStackHelper.fromData(IUItem.crafting_elements, 1, ItemCraftingElements.Types.crafting_275_element
+                .getId()), 4, 1, 2));
         pool.add(EmptyLootItem.emptyItem().setWeight(15));
 
         return LootTable.lootTable().withPool(pool);
@@ -109,10 +110,14 @@ public class IUChestLoot implements LootTableSubProvider {
 
         addAllIndustrialIngots(pool, 7, 2, 6);
 
-        pool.add(addItem(ItemStackHelper.fromData(IUItem.crafting_elements, 1, ItemCraftingElements.Types.crafting_291_element.getId()), 6, 2, 5));
-        pool.add(addItem(ItemStackHelper.fromData(IUItem.crafting_elements, 1, ItemCraftingElements.Types.crafting_290_element.getId()), 7, 5, 10));
-        pool.add(addItem(ItemStackHelper.fromData(IUItem.crafting_elements, 1, ItemCraftingElements.Types.crafting_271_element.getId()), 7, 5, 10));
-        pool.add(addItem(ItemStackHelper.fromData(IUItem.crafting_elements, 1, ItemCraftingElements.Types.crafting_295_element.getId()), 7, 5, 10));
+        pool.add(addItem(ItemStackHelper.fromData(IUItem.crafting_elements, 1, ItemCraftingElements.Types.crafting_291_element
+                .getId()), 6, 2, 5));
+        pool.add(addItem(ItemStackHelper.fromData(IUItem.crafting_elements, 1, ItemCraftingElements.Types.crafting_290_element
+                .getId()), 7, 5, 10));
+        pool.add(addItem(ItemStackHelper.fromData(IUItem.crafting_elements, 1, ItemCraftingElements.Types.crafting_271_element
+                .getId()), 7, 5, 10));
+        pool.add(addItem(ItemStackHelper.fromData(IUItem.crafting_elements, 1, ItemCraftingElements.Types.crafting_295_element
+                .getId()), 7, 5, 10));
         pool.add(EmptyLootItem.emptyItem().setWeight(15));
 
         return LootTable.lootTable().withPool(pool);
@@ -124,7 +129,8 @@ public class IUChestLoot implements LootTableSubProvider {
 
         addAllIndustrialIngots(pool, 7, 2, 6);
 
-        pool.add(addItem(ItemStackHelper.fromData(IUItem.crafting_elements, 1, ItemCraftingElements.Types.crafting_291_element.getId()), 6, 2, 5));
+        pool.add(addItem(ItemStackHelper.fromData(IUItem.crafting_elements, 1, ItemCraftingElements.Types.crafting_291_element
+                .getId()), 6, 2, 5));
         pool.add(addItem(ItemStackHelper.fromData(IUItem.bronze_boots), 3, 1, 1));
         pool.add(addItem(ItemStackHelper.fromData(IUItem.bronze_helmet), 3, 1, 1));
         pool.add(addItem(ItemStackHelper.fromData(IUItem.bronze_chestplate), 3, 1, 1));
@@ -178,7 +184,8 @@ public class IUChestLoot implements LootTableSubProvider {
         pool.add(addIngot(ItemIngots.ItemIngotsTypes.tin_ingot, weight, min, max));
     }
 
-    private LootPoolSingletonContainer.Builder<?> addIngot(ItemIngots.ItemIngotsTypes type, int weight, int min, int max) {
+    private LootPoolSingletonContainer.Builder<?> addIngot(ItemIngots.ItemIngotsTypes type, int weight, int min,
+            int max) {
         return addItem(ItemStackHelper.fromData(IUItem.iuingot, 1, type.getId()), weight, min, max);
     }
 

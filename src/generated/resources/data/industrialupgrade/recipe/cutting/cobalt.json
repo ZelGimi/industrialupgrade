@@ -1,0 +1,20 @@
+{
+  "type": "industrialupgrade:cutting",
+  "inputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "c:ingots/cobalt",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 2,
+      "id": "industrialupgrade:stick/cobalt",
+      "toFluidRecipe": false
+    }
+  ]
+}

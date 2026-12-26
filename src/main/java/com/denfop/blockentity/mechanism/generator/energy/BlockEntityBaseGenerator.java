@@ -21,7 +21,6 @@ import net.neoforged.api.distmarker.OnlyIn;
 import java.util.List;
 
 public abstract class BlockEntityBaseGenerator extends BlockEntityInventory {
-
     public final InventoryCharge chargeSlot;
     public final Energy energy;
 
@@ -30,7 +29,8 @@ public abstract class BlockEntityBaseGenerator extends BlockEntityInventory {
     private int ticksSinceLastActiveUpdate;
     private int activityMeter = 0;
 
-    public BlockEntityBaseGenerator(double production, int tier, int maxStorage, MultiBlockEntity multiTileBlock, BlockPos pos, BlockState state) {
+    public BlockEntityBaseGenerator(double production, int tier, int maxStorage, MultiBlockEntity multiTileBlock,
+            BlockPos pos, BlockState state) {
         super(multiTileBlock, pos, state);
         this.production = production;
         this.ticksSinceLastActiveUpdate = IUCore.random.nextInt(256);
@@ -39,9 +39,7 @@ public abstract class BlockEntityBaseGenerator extends BlockEntityInventory {
                 this.addComponent(Energy.asBasicSource(this, maxStorage, tier).addManagedSlot(this.chargeSlot));
     }
 
-
     public void addInformation(ItemStack stack, List<String> tooltip) {
-
         if (this.getComp(Energy.class) != null) {
             Energy energy = this.getComp(Energy.class);
             if (!energy.getSourceDirs().isEmpty()) {
@@ -63,7 +61,6 @@ public abstract class BlockEntityBaseGenerator extends BlockEntityInventory {
         nbt.putInt("fuel", this.fuel);
         return nbt;
     }
-
 
     public double charge(double amount, ItemStack stack, boolean simulate, boolean ignore) {
         if (amount < 0.0) {
@@ -112,7 +109,6 @@ public abstract class BlockEntityBaseGenerator extends BlockEntityInventory {
 
             ++this.ticksSinceLastActiveUpdate;
         }
-
     }
 
     public boolean gainEnergy() {
@@ -139,15 +135,13 @@ public abstract class BlockEntityBaseGenerator extends BlockEntityInventory {
         return false;
     }
 
-
     public ContainerMenuBase<? extends BlockEntityBaseGenerator> getGuiContainer(Player player) {
         return null;
     }
 
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player player, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player player,
+            ContainerMenuBase<? extends CustomWorldContainer> menu) {
         return null;
     }
-
-
 }

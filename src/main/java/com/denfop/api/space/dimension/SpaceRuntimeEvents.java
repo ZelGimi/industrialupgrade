@@ -1,5 +1,6 @@
 package com.denfop.api.space.dimension;
 
+import com.denfop.Constants;
 import com.denfop.IUCore;
 import com.denfop.api.item.upgrade.UpgradeItem;
 import com.denfop.api.item.upgrade.UpgradeSystem;
@@ -28,7 +29,6 @@ import java.util.Locale;
 
 @EventBusSubscriber(modid = IUCore.MODID, bus = EventBusSubscriber.Bus.GAME)
 public final class SpaceRuntimeEvents {
-
     private static final String INERTIA_X = "iu_space_inertia_x";
     private static final String INERTIA_Y = "iu_space_inertia_y";
     private static final String INERTIA_Z = "iu_space_inertia_z";
@@ -43,6 +43,8 @@ public final class SpaceRuntimeEvents {
         }
 
         final SpaceDimensionProfile profile = SpaceBodyProfiles.byDimensionPath(level.dimension().location().getPath());
+        if (!level.dimension().location().getNamespace().equals(Constants.MOD_ID))
+            return;
         if (profile == null) {
             return;
         }
@@ -63,8 +65,10 @@ public final class SpaceRuntimeEvents {
         if (entity.level().isClientSide()) {
             return;
         }
-
+        if (!entity.level().dimension().location().getNamespace().equals(Constants.MOD_ID))
+            return;
         final SpaceDimensionProfile profile = SpaceBodyProfiles.byDimensionPath(entity.level().dimension().location().getPath());
+
         if (profile == null) {
             clearInertia(entity);
             return;
@@ -91,10 +95,8 @@ public final class SpaceRuntimeEvents {
                 && profile.atmosphereDensity() >= 0.15F;
 
         if (oxygenSafe || hasArmorUpgrade(entity, EnumInfoUpgradeModules.OXYGEN, 1)) {
-
             return;
         }
-
 
         if (entity.tickCount % 20 == 0) {
             entity.hurt(entity.damageSources().dryOut(), 2.0F);
@@ -107,7 +109,6 @@ public final class SpaceRuntimeEvents {
         }
 
         final int thermalLevel = getArmorUpgradeLevel(entity, EnumInfoUpgradeModules.THERMAL);
-
 
         final int maxSafeTemperature = 45 + (thermalLevel * 120);
         final int minSafeTemperature = -35 - (thermalLevel * 55);
@@ -155,7 +156,6 @@ public final class SpaceRuntimeEvents {
         if (hasArmorUpgrade(entity, EnumInfoUpgradeModules.PRESSURE, 1)) {
             return;
         }
-
 
         entity.hurt(entity.damageSources().generic(), 1000.0F);
     }
@@ -393,6 +393,8 @@ public final class SpaceRuntimeEvents {
     @SubscribeEvent
     public static void onLivingJump(final LivingEvent.LivingJumpEvent event) {
         final LivingEntity entity = event.getEntity();
+        if (!entity.level().dimension().location().getNamespace().equals(Constants.MOD_ID))
+            return;
         final SpaceDimensionProfile profile = SpaceBodyProfiles.byDimensionPath(entity.level().dimension().location().getPath());
         if (profile == null) {
             return;
@@ -411,13 +413,17 @@ public final class SpaceRuntimeEvents {
         if (profile.gravity() < 1.0D) {
             entity.setDeltaMovement(motion.x, motion.y * (1.0D + (1.0D - profile.gravity()) * 0.80D), motion.z);
         } else if (profile.gravity() > 1.0D) {
-            entity.setDeltaMovement(motion.x, motion.y * Math.max(0.65D, 1.0D - (profile.gravity() - 1.0D) * 0.35D), motion.z);
+            entity.setDeltaMovement(motion.x, motion.y * Math.max(0.65D, 1.0D - (profile.gravity() - 1.0D) * 0.35D),
+                    motion.z);
         }
     }
 
     @SubscribeEvent
     public static void onLivingFall(final LivingFallEvent event) {
-        final SpaceDimensionProfile profile = SpaceBodyProfiles.byDimensionPath(event.getEntity().level().dimension().location().getPath());
+        final SpaceDimensionProfile profile = SpaceBodyProfiles.byDimensionPath(event.getEntity().level().dimension().location()
+                .getPath());
+        if (!event.getEntity().level().dimension().location().getNamespace().equals(Constants.MOD_ID))
+            return;
         if (profile == null) {
             return;
         }
@@ -451,7 +457,6 @@ public final class SpaceRuntimeEvents {
     }
 
     private record JetpackControlState(boolean available, boolean active, boolean hoverMode) {
-
         private static JetpackControlState resolve(final LivingEntity entity) {
             if (!(entity instanceof Player player)) {
                 return new JetpackControlState(false, false, false);
@@ -465,14 +470,16 @@ public final class SpaceRuntimeEvents {
             final CompoundTag nbt = ModUtils.nbt(chest);
             final String simpleName = chest.getItem().getClass().getSimpleName().toLowerCase(Locale.ROOT);
             final boolean looksLikeJetpack = simpleName.contains("jetpack")
-                    || (nbt != null && (chest.getOrDefault(DataComponentsInit.JETPACK, false) || nbt.contains("hoverMode") || nbt.contains("vertical") || nbt.contains("canFly")));
+                    || (nbt != null && (chest.getOrDefault(DataComponentsInit.JETPACK, false) || nbt.contains("hoverMode")
+                    || nbt.contains("vertical") || nbt.contains("canFly")));
 
             if (!looksLikeJetpack) {
                 return new JetpackControlState(false, false, false);
             }
 
             final boolean active = nbt != null && chest.getOrDefault(DataComponentsInit.JETPACK, false);
-            final boolean hover = nbt != null && (nbt.getBoolean("hoverMode") || nbt.getBoolean("vertical") || nbt.getBoolean("canFly"));
+            final boolean hover = nbt != null && (nbt.getBoolean("hoverMode") || nbt.getBoolean("vertical")
+                    || nbt.getBoolean("canFly"));
             return new JetpackControlState(true, active, hover);
         }
     }

@@ -12,8 +12,6 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 public class Recipes {
-
-
     public static IInputHandler inputFactory;
     public static com.denfop.recipe.CraftingManager recipe;
     public static IRecipes recipes;
@@ -21,7 +19,6 @@ public class Recipes {
     private static int recipeID = 0;
 
     public static void registerWithSorter() {
-
     }
 
     public static void registerRecipe(RecipeOutput consumer, RecipeBuilder recipe) {

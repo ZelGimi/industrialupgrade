@@ -10,8 +10,6 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
 public class ItemStackBook extends ItemStackInventory {
-
-
     public final ItemStack itemStack1;
 
     public ItemStackBook(Player player, ItemStack stack) {
@@ -23,15 +21,13 @@ public class ItemStackBook extends ItemStackInventory {
         return new ContainerMenuBook(this);
     }
 
-
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player player, ContainerMenuBase<? extends CustomWorldContainer> isAdmin) {
-        return new ScreenBook(player, itemStack1, (ContainerMenuBook) isAdmin);
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player player,
+            ContainerMenuBase<? extends CustomWorldContainer> isAdmin) {
+        return new ScreenBook(player, itemStack1,(ContainerMenuBook) isAdmin);
     }
-
 
     public boolean isItemValidForSlot(int i, ItemStack itemstack) {
         return false;
     }
-
 }

@@ -9,7 +9,6 @@ import java.util.Comparator;
 import java.util.List;
 
 public class GasSensorVeinEntry {
-
     private final String id;
     private final String translationKey;
     private final String typeName;
@@ -227,7 +226,6 @@ public class GasSensorVeinEntry {
     }
 
     public record PreviewCell(int relativeX, int relativeY, int relativeZ, int amountMb) {
-
         public static PreviewCell fromTag(CompoundTag tag) {
             return new PreviewCell(
                     tag.getInt("relativeX"),

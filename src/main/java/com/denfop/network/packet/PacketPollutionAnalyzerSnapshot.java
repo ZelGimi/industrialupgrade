@@ -14,7 +14,6 @@ import net.neoforged.api.distmarker.OnlyIn;
 import java.io.IOException;
 
 public class PacketPollutionAnalyzerSnapshot implements IPacket {
-
     private CustomPacketBuffer buffer;
 
     public PacketPollutionAnalyzerSnapshot() {

@@ -1,0 +1,54 @@
+{
+  "bee_combine": false,
+  "biome_groups": [
+    "biome"
+  ],
+  "chance": 5,
+  "combine": false,
+  "drops": [
+    {
+      "count": 1,
+      "item": "minecraft:beetroot"
+    }
+  ],
+  "growth_speed": 1.0,
+  "growth_ticks": 5000,
+  "ignore_soil": false,
+  "incompatible": [],
+  "light": 5,
+  "name": "beet",
+  "night": false,
+  "parents": [],
+  "pest_resistance": 70,
+  "planting_items": [
+    "minecraft:beetroot"
+  ],
+  "render": 0,
+  "seed_count": 1,
+  "soil": "farmland",
+  "stage_count": 4,
+  "stages": [
+    {
+      "model": 0,
+      "texture": "industrialupgrade:block/crop/beet_0"
+    },
+    {
+      "model": 0,
+      "texture": "industrialupgrade:block/crop/beet_1"
+    },
+    {
+      "model": 0,
+      "texture": "industrialupgrade:block/crop/beet_2"
+    },
+    {
+      "model": 0,
+      "texture": "industrialupgrade:block/crop/beet_3"
+    }
+  ],
+  "sun": true,
+  "texture_base": "industrialupgrade:blocks/crop/beetroots_stage",
+  "water_requirement": 4,
+  "weather_resistance": 1,
+  "weed_chance": 70,
+  "yield": 1
+}

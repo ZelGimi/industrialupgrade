@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.blockentity.MultiBlockEntity;
@@ -39,7 +38,6 @@ import java.io.IOException;
 
 public class BlockEntitySteamGenerator extends BlockEntityInventory implements
         AudioFixer, IUpdatableTileEvent {
-
     public final InventoryCharge chargeSlot = new InventoryCharge(this, 1);
     public final double coef;
     public final Energy energy;
@@ -60,14 +58,15 @@ public class BlockEntitySteamGenerator extends BlockEntityInventory implements
         fluids = this.addComponent(new Fluids(this));
         this.fluidTank1 = fluids.addTank("fluidTank2", 4000, Fluids.fluidPredicate(
                 FluidName.fluidsteam.getInstance().get()
-        ), Inventory.TypeItemSlot.NONE);
+        ), Inventory.TypeItemSlot.INPUT);
         this.steam = this.addComponent(ComponentSteamEnergy.asBasicSink(this, 4000));
         this.steam.setFluidTank(fluidTank1);
-        this.energy = this.addComponent(Energy.asBasicSource(this, (double) 25000 * coef, 1));
-        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("electric_steam_generator_soil_pollution_amount", 0.1D)));
-        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("electric_steam_generator_air_pollution_amount", 0.1D)));
+        this.energy = this.addComponent(Energy.asBasicSource(this,(double) 25000 * coef, 1));
+        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("electric_steam_generator_soil_pollution_amount",
+                0.1D)));
+        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("electric_steam_generator_air_pollution_amount",
+                0.1D)));
     }
-
 
     @Override
     public void updateTileServer(final Player entityPlayer, final double i) {
@@ -78,7 +77,6 @@ public class BlockEntitySteamGenerator extends BlockEntityInventory implements
             if (this.getTypeAudio() == EnumTypeAudio.ON) {
                 setType(EnumTypeAudio.OFF);
                 initiate(2);
-
             }
         }
     }
@@ -91,7 +89,6 @@ public class BlockEntitySteamGenerator extends BlockEntityInventory implements
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     @Override
@@ -109,7 +106,6 @@ public class BlockEntitySteamGenerator extends BlockEntityInventory implements
     public void readFromNBT(final CompoundTag nbttagcompound) {
         super.readFromNBT(nbttagcompound);
         this.sound = nbttagcompound.getBoolean("sound");
-
     }
 
     public MultiBlockEntity getTeBlock() {
@@ -155,7 +151,8 @@ public class BlockEntitySteamGenerator extends BlockEntityInventory implements
             this.getWorld().playSound(null, this.pos, getSound(), SoundSource.BLOCKS, 1F, 1);
         } else if (soundEvent == 1) {
             new PacketStopSound(getWorld(), this.pos);
-            this.getWorld().playSound(null, this.pos, EnumSound.interruptone_steam.getSoundEvent(), SoundSource.BLOCKS, 1F, 1);
+            this.getWorld().playSound(null, this.pos, EnumSound.interruptone_steam.getSoundEvent(), SoundSource.BLOCKS,
+                    1F, 1);
         } else {
             new PacketStopSound(getWorld(), this.pos);
         }
@@ -166,18 +163,16 @@ public class BlockEntitySteamGenerator extends BlockEntityInventory implements
         return EnumSound.steam.getSoundEvent();
     }
 
-
     public void updateEntityServer() {
         super.updateEntityServer();
-
 
         boolean newActive = this.gainEnergy();
 
         if (this.energy.getEnergy() >= 1.0D && !this.chargeSlot.get(0).isEmpty()) {
-            double used = ElectricItem.manager.charge(this.chargeSlot.get(0), this.energy.getEnergy(), 1, false, false);
+            double used = ElectricItem.manager.charge(this.chargeSlot.get(0), this.energy.getEnergy(), 1, false,
+                    false);
             this.energy.useEnergy(used);
         }
-
 
         if (this.getActive() != newActive) {
             this.setActive(newActive);
@@ -186,7 +181,6 @@ public class BlockEntitySteamGenerator extends BlockEntityInventory implements
             initiate(2);
         }
     }
-
 
     public float getWrenchDropRate() {
         return 0.9F;
@@ -201,7 +195,6 @@ public class BlockEntitySteamGenerator extends BlockEntityInventory implements
             }
             return true;
         } else {
-
             initiate(2);
             return false;
         }
@@ -211,22 +204,18 @@ public class BlockEntitySteamGenerator extends BlockEntityInventory implements
         return this.steam.canUseEnergy(4) && this.energy.getEnergy() + (double) 6 <= this.energy.getCapacity();
     }
 
-
     public ContainerMenuSteamGenerator getGuiContainer(Player entityPlayer) {
         return new ContainerMenuSteamGenerator(entityPlayer, this);
     }
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
-
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenSteamGenerator((ContainerMenuSteamGenerator) menu);
     }
 
-
     @Override
     public void onNetworkEvent(final int var1) {
-
     }
-
 }

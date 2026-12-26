@@ -59,7 +59,6 @@ public enum BlocksPhotonicMachine implements MultiBlockEntity {
     photonic_generator(BlockEntityPhoGenerator.class, 24),
     ;
 
-
     private final Class<? extends BlockEntityBase> teClass;
     private final int itemMeta;
     int idBlock;
@@ -74,8 +73,6 @@ public enum BlocksPhotonicMachine implements MultiBlockEntity {
     BlocksPhotonicMachine(final Class<? extends BlockEntityBase> teClass, final int itemMeta) {
         this.teClass = teClass;
         this.itemMeta = itemMeta;
-
-
     }
 
     public int getIDBlock() {
@@ -88,14 +85,12 @@ public enum BlocksPhotonicMachine implements MultiBlockEntity {
 
     public void buildDummies() {
         final ModContainer mc = IUCore.instance.modContainer;
-        if (mc == null || !Constants.MOD_ID.equals(mc.getModId())) {
-            throw new IllegalAccessError("Don't mess with this please.");
-        }
+
         if (this.getTeClass() != null) {
             try {
-                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO, defaultState);
+                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO,
+                        defaultState);
             } catch (Exception e) {
-
             }
         }
     }
@@ -130,7 +125,6 @@ public enum BlocksPhotonicMachine implements MultiBlockEntity {
         return this.itemMeta;
     }
 
-
     @Override
     public boolean hasItem() {
         return true;
@@ -143,7 +137,6 @@ public enum BlocksPhotonicMachine implements MultiBlockEntity {
 
     @Override
     public boolean hasActive() {
-        // TODO Auto-generated method stub
         return true;
     }
 

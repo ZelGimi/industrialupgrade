@@ -11,11 +11,11 @@ import java.util.List;
 import java.util.function.Supplier;
 
 public class ItemStackTooltipWidget extends ScreenWidget {
-
     private final Supplier<ItemStack> itemSupplier;
     private final String text;
 
-    public ItemStackTooltipWidget(ScreenIndustrialUpgrade<?> gui, int x, int y, Supplier<ItemStack> itemSupplier, String text) {
+    public ItemStackTooltipWidget(ScreenIndustrialUpgrade<?> gui, int x, int y, Supplier<ItemStack> itemSupplier,
+            String text) {
         super(gui, x, y, 16, 16);
         this.itemSupplier = itemSupplier;
         this.text = text;
@@ -27,7 +27,6 @@ public class ItemStackTooltipWidget extends ScreenWidget {
         if (!ModUtils.isEmpty(stack)) {
             this.gui.drawItemStack(poseStack, this.x, this.y, stack);
         }
-
     }
 
     public void drawForeground(GuiGraphics poseStack, int mouseX, int mouseY) {
@@ -39,7 +38,5 @@ public class ItemStackTooltipWidget extends ScreenWidget {
                 this.gui.drawTooltipOnlyName(poseStack, mouseX, mouseY, stack, stringList);
             }
         }
-
     }
-
 }

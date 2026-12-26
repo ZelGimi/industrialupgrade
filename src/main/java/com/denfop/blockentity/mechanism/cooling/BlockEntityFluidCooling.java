@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism.cooling;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.blockentity.MultiBlockEntity;
@@ -42,8 +41,6 @@ import java.util.Arrays;
 import java.util.List;
 
 public class BlockEntityFluidCooling extends BlockEntityElectricMachine implements IUpdatableTileEvent {
-
-
     public final Fluids.InternalFluidTank tank;
     public final InventoryFluidByList fluidSlot1;
     private final Fluids fluid;
@@ -52,20 +49,20 @@ public class BlockEntityFluidCooling extends BlockEntityElectricMachine implemen
     public boolean work;
 
     public BlockEntityFluidCooling(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismDouble("fluid_refrigerator_energy_storage", 0.0D), 0, 1, BlockBaseMachine3Entity.fluid_cooling, pos, state);
+        super(ModConfig.mechanismDouble("fluid_refrigerator_energy_storage", 0.0D), 0, 1, BlockBaseMachine3Entity.fluid_cooling,
+                pos, state);
         this.cold = this.addComponent(CoolComponent.asBasicSource(this, 4, 14));
         this.max = 4;
         this.componentClientEffectRender = new ComponentClientEffectRender(this, EffectType.REFRIGERATOR);
         this.fluid = this.addComponent(new Fluids(this));
-        this.tank = this.fluid.addTankInsert("insert", 5000, Fluids.fluidPredicate(FluidName.fluidnitrogen.getInstance().get(),
+        this.tank = this.fluid.addTankInsert("insert", 5000, Fluids.fluidPredicate(FluidName.fluidnitrogen.getInstance()
+                .get(),
                 FluidName.fluidhydrogen.getInstance().get(), FluidName.fluidhelium.getInstance().get()
         ));
         this.fluidSlot1 = new InventoryFluidByList(this, 1, Arrays.asList(FluidName.fluidnitrogen.getInstance().get(),
                 FluidName.fluidhydrogen.getInstance().get(), FluidName.fluidhelium.getInstance().get()
         ));
-
     }
-
 
     @Override
     public boolean needUpdate() {
@@ -102,7 +99,6 @@ public class BlockEntityFluidCooling extends BlockEntityElectricMachine implemen
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     @Override
@@ -156,9 +152,7 @@ public class BlockEntityFluidCooling extends BlockEntityElectricMachine implemen
         nbttagcompound.putInt("max", this.max);
         nbttagcompound.putBoolean("work", this.work);
         return nbttagcompound;
-
     }
-
 
     @Override
     public void updateTileServer(final Player entityPlayer, final double i) {
@@ -166,7 +160,6 @@ public class BlockEntityFluidCooling extends BlockEntityElectricMachine implemen
             this.cold.setCapacity(this.max + 4);
             if (this.cold.getCapacity() > 16) {
                 this.cold.setCapacity(16);
-
             }
             this.max = (int) this.cold.getCapacity();
         }
@@ -174,7 +167,6 @@ public class BlockEntityFluidCooling extends BlockEntityElectricMachine implemen
             this.cold.setCapacity(this.max - 4);
             if (this.cold.getCapacity() < 4) {
                 this.cold.setCapacity(4);
-
             }
             this.max = (int) this.cold.getCapacity();
         }
@@ -185,7 +177,6 @@ public class BlockEntityFluidCooling extends BlockEntityElectricMachine implemen
             super.updateTileServer(entityPlayer, i);
         }
     }
-
 
     @Override
     public void addInformation(final ItemStack stack, final List<String> tooltip) {
@@ -200,7 +191,6 @@ public class BlockEntityFluidCooling extends BlockEntityElectricMachine implemen
     @Override
     public void onLoaded() {
         super.onLoaded();
-
     }
 
     public void updateEntityServer() {
@@ -230,12 +220,12 @@ public class BlockEntityFluidCooling extends BlockEntityElectricMachine implemen
             }
         }
         if (this.cold.buffer.allow || work) {
-            if (!this.tank.getFluid().isEmpty() && this.tank.getFluidAmount() >= coef && this.cold.getEnergy() < this.cold.getCapacity()) {
+            if (!this.tank.getFluid().isEmpty() && this.tank.getFluidAmount() >= coef && this.cold.getEnergy() < this.cold
+                    .getCapacity()) {
                 this.cold.addEnergy(1);
                 this.tank.drain(coef, IFluidHandler.FluidAction.EXECUTE);
                 initiate(0);
                 this.setActive(true);
-
             }
             if (this.level.getGameTime() % 400 == 0) {
                 initiate(2);
@@ -247,7 +237,6 @@ public class BlockEntityFluidCooling extends BlockEntityElectricMachine implemen
             } else {
                 initiate(0);
             }
-
         } else {
             initiate(2);
             this.setActive(false);
@@ -257,7 +246,6 @@ public class BlockEntityFluidCooling extends BlockEntityElectricMachine implemen
         }
     }
 
-
     @Override
     public ContainerMenuFluidCoolMachine getGuiContainer(final Player entityPlayer) {
         return new ContainerMenuFluidCoolMachine(entityPlayer, this);
@@ -265,14 +253,13 @@ public class BlockEntityFluidCooling extends BlockEntityElectricMachine implemen
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenFluidCoolMachine((ContainerMenuFluidCoolMachine) menu);
     }
-
 
     @Override
     public SoundEvent getSound() {
         return EnumSound.cooling.getSoundEvent();
     }
-
 }

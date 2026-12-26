@@ -5,7 +5,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.Slot;
 
 public class ContainerMenuSolarGeneratorEnergy extends ContainerMenuFullInv<BlockEntitySolarGeneratorEnergy> {
-
     public ContainerMenuSolarGeneratorEnergy(Player player, BlockEntitySolarGeneratorEnergy tileEntity) {
         super(null, tileEntity, 166);
         this.player = player;
@@ -34,6 +33,4 @@ public class ContainerMenuSolarGeneratorEnergy extends ContainerMenuFullInv<Bloc
             this.addSlotToContainer(new Slot(player.getInventory(), col, xStart + col * 18, height + -24));
         }
     }
-
-
 }

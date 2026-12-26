@@ -7,6 +7,5 @@ public interface IExchangerItem {
 
     int getLevelExchanger();
 
-
     boolean damageItem(ItemStack stack, int damage);
 }

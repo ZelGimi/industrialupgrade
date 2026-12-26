@@ -14,7 +14,6 @@ import static com.denfop.dataregistry.DataItem.objects;
 import static com.denfop.register.Register.ITEMS;
 
 public class DataSimpleItem<E extends Item, T extends ResourceLocation> {
-
     DeferredHolder<Item, E> registryObject;
 
     public DataSimpleItem(T resource, Supplier<E> supplier) {
@@ -33,7 +32,6 @@ public class DataSimpleItem<E extends Item, T extends ResourceLocation> {
         }
 
         registryObject = ret;
-
     }
 
     public DeferredHolder<Item, E> getRegistryObject() {

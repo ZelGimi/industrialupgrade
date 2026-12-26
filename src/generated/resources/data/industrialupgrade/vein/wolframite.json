@@ -1,0 +1,23 @@
+{
+  "type": "small",
+  "colors": [],
+  "deposit_meta": 26,
+  "enabled": true,
+  "heavy_ore": {
+    "id": "industrialupgrade:mineral/wolframite",
+    "meta": 2
+  },
+  "inputs": [
+    {
+      "chance": 50,
+      "id": "industrialupgrade:baseore2/molybdenum",
+      "meta": 7
+    },
+    {
+      "chance": 50,
+      "id": "industrialupgrade:baseore/tungsten",
+      "meta": 3
+    }
+  ],
+  "meta": 2
+}

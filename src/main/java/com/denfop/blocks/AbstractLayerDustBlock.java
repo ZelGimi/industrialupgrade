@@ -1,6 +1,5 @@
 package com.denfop.blocks;
 
-
 import com.denfop.datagen.blocktags.BlockTagsProvider;
 import com.denfop.datagen.blocktags.IBlockTag;
 import com.denfop.dataregistry.DataBlock;
@@ -34,7 +33,6 @@ import oshi.util.tuples.Pair;
 import javax.annotation.Nullable;
 
 public abstract class AbstractLayerDustBlock<T extends Enum<T> & ISubEnum> extends BlockCore<T> implements IBlockTag {
-
     public static final IntegerProperty LAYERS = BlockStateProperties.LAYERS;
 
     protected static final VoxelShape[] LAYER_SHAPES = new VoxelShape[]{
@@ -60,7 +58,6 @@ public abstract class AbstractLayerDustBlock<T extends Enum<T> & ISubEnum> exten
         this.registerDefaultState(this.stateDefinition.any().setValue(LAYERS, 1));
     }
 
-
     @Override
     public int getMetaFromState(BlockState state) {
         return getElement().getId();
@@ -83,7 +80,7 @@ public abstract class AbstractLayerDustBlock<T extends Enum<T> & ISubEnum> exten
     }
 
     @Override
-    public <E extends Enum<E> & ISubEnum> BlockState getStateForPlacement(E element, BlockPlaceContext context) {
+    public<E extends Enum<E> & ISubEnum> BlockState getStateForPlacement(E element, BlockPlaceContext context) {
         return this.getStateForPlacement(context);
     }
 
@@ -172,7 +169,6 @@ public abstract class AbstractLayerDustBlock<T extends Enum<T> & ISubEnum> exten
         return 1.0F;
     }
 
-
     @Override
     protected boolean isPathfindable(BlockState state, PathComputationType p_60478_) {
         return state.getValue(LAYERS) <= 2;
@@ -220,7 +216,8 @@ public abstract class AbstractLayerDustBlock<T extends Enum<T> & ISubEnum> exten
         return 5;
     }
 
-    protected abstract void applyDustEffects(BlockState state, Level level, BlockPos pos, LivingEntity living, int layers);
+    protected abstract void applyDustEffects(BlockState state, Level level, BlockPos pos, LivingEntity living,
+            int layers);
 
     protected abstract ParticleOptions getAmbientParticle();
 
@@ -239,5 +236,6 @@ public abstract class AbstractLayerDustBlock<T extends Enum<T> & ISubEnum> exten
     }
 
     @Override
-    public abstract <E extends Enum<E> & ISubEnum> void fillItemCategory(CreativeModeTab tab, net.minecraft.core.NonNullList<ItemStack> items, E element);
+    public abstract<E extends Enum<E> & ISubEnum> void fillItemCategory(CreativeModeTab tab, net.minecraft.core.NonNullList<ItemStack> items,
+            E element);
 }

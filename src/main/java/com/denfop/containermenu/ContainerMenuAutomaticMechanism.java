@@ -5,7 +5,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.Slot;
 
 public class ContainerMenuAutomaticMechanism extends ContainerMenuBase<BlockEntityAutomaticMechanism> {
-
     public ContainerMenuAutomaticMechanism(BlockEntityAutomaticMechanism tileEntityAutomaticMechanism, Player player) {
         super(tileEntityAutomaticMechanism, null);
         this.player = player;
@@ -16,7 +15,8 @@ public class ContainerMenuAutomaticMechanism extends ContainerMenuBase<BlockEnti
             ));
         }
         for (int i = 0; i < 24; i++) {
-            addSlotToContainer(new SlotInvSlot(tileEntityAutomaticMechanism.slotOI, i, 134 + (i % 4) * 18, 25 + (i / 4) * 18
+            addSlotToContainer(new SlotInvSlot(tileEntityAutomaticMechanism.slotOI, i, 134 + (i % 4) * 18,
+                    25 + (i / 4) * 18
             ));
         }
         final int width = 214;
@@ -38,7 +38,5 @@ public class ContainerMenuAutomaticMechanism extends ContainerMenuBase<BlockEnti
         for (col = 0; col < 9; ++col) {
             this.addSlotToContainer(new Slot(player.getInventory(), col, xStart + col * 18, height + -24));
         }
-
     }
-
 }

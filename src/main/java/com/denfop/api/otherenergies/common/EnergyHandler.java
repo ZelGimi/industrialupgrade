@@ -7,7 +7,6 @@ import net.neoforged.neoforge.event.level.LevelEvent;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
 
 public class EnergyHandler {
-
     public EnergyHandler() {
         NeoForge.EVENT_BUS.register(this);
     }
@@ -21,7 +20,6 @@ public class EnergyHandler {
         for (IGlobalNet globalNet : EnergyBase.listGlobal) {
             globalNet.TickEnd(event.getLevel().dimension());
         }
-
     }
 
     @SubscribeEvent
@@ -32,12 +30,10 @@ public class EnergyHandler {
         for (IGlobalNet globalNet : EnergyBase.listGlobal) {
             globalNet.onUnload(((Level) event.getLevel()).dimension());
         }
-
     }
 
     @SubscribeEvent
     public void tick(final EnergyEvent event) {
-
         IGlobalNet globalNet = EnergyBase.globalNetMap.get(event.getEnergyType());
         if (globalNet != null) {
             if (event.getEvent() == EnumTypeEvent.LOAD) {
@@ -46,8 +42,5 @@ public class EnergyHandler {
                 globalNet.removeTile((Level) event.getLevel(), event.getTile());
             }
         }
-
-
     }
-
 }

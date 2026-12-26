@@ -26,7 +26,6 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import java.util.List;
 
 public class BlockEntityBarrel extends BlockEntityInventory {
-
     private final Fluids fluids;
     private final Fluids.InternalFluidTank tank;
     EnumBeerVariety beerVariety;
@@ -40,14 +39,14 @@ public class BlockEntityBarrel extends BlockEntityInventory {
     public BlockEntityBarrel(BlockPos pos, BlockState state) {
         super(BlockBarrelEntity.barrel, pos, state);
         this.fluids = this.addComponent(new Fluids(this));
-        this.tank = this.fluids.addTankInsert("tank", 64000, Fluids.fluidPredicate(net.minecraft.world.level.material.Fluids.WATER));
+        this.tank = this.fluids.addTankInsert("tank", 64000, Fluids.fluidPredicate(net.minecraft.world.level.material.Fluids
+                .WATER));
     }
 
     @Override
     public BlockTileEntity getBlock() {
         return IUItem.barrel.getBlock();
     }
-
 
     @Override
     public MultiBlockEntity getTeBlock() {
@@ -67,7 +66,8 @@ public class BlockEntityBarrel extends BlockEntityInventory {
             tooltip.add(Localization.translate("iu.beer.recipe3") + " " + tank.getFluidAmount() / 1000);
             tooltip.add(Localization.translate("iu.beer.recipe4") + " " + new Timer(time / 20).getDisplay());
             if (this.waterVariety != null && this.timeVariety != null && this.beerVariety != null) {
-                tooltip.add(Localization.translate("iu.beer.recipe5") + " " + waterVariety.name() + " " + beerVariety.name() + " " + timeVariety.name());
+                tooltip.add(Localization.translate("iu.beer.recipe5") + " " + waterVariety.name() + " " + beerVariety.name()
+                        + " " + timeVariety.name());
             }
         }
     }
@@ -96,7 +96,8 @@ public class BlockEntityBarrel extends BlockEntityInventory {
         if (!this.getWorld().isClientSide && hops + this.wheat == 10 && beerVariety == null) {
             beerVariety = EnumBeerVariety.getBeerVarietyFromRatio(this.wheat, hops);
         }
-        if (!this.getWorld().isClientSide && stack.getItem() == IUItem.booze_mug.getItem() && !stack.has(DataComponentsInit.BEER) && waterVariety != null && beerVariety != null) {
+        if (!this.getWorld().isClientSide && stack.getItem() == IUItem.booze_mug.getItem() && !stack.has(DataComponentsInit
+                .BEER) && waterVariety != null && beerVariety != null) {
             stack.set(DataComponentsInit.BEER, new BeerInfo(waterVariety, timeVariety, beerVariety, 5));
             hops = 0;
             wheat = 0;
@@ -109,7 +110,6 @@ public class BlockEntityBarrel extends BlockEntityInventory {
         }
         return super.onActivated(player, hand, side, vec3);
     }
-
 
     @Override
     public void updateEntityServer() {
@@ -150,16 +150,16 @@ public class BlockEntityBarrel extends BlockEntityInventory {
     public CompoundTag writeToNBT(CompoundTag nbt) {
         final CompoundTag nbtTagCompound = super.writeToNBT(nbt);
         nbtTagCompound.putInt("prev", this.prev);
-        nbtTagCompound.putByte("timeVariety", (byte) this.timeVariety.ordinal());
+        nbtTagCompound.putByte("timeVariety",(byte) this.timeVariety.ordinal());
         if (this.beerVariety != null) {
             nbtTagCompound.putBoolean("hasBeerVariety", true);
-            nbtTagCompound.putByte("beerVariety", (byte) this.beerVariety.ordinal());
+            nbtTagCompound.putByte("beerVariety",(byte) this.beerVariety.ordinal());
         } else {
             nbtTagCompound.putBoolean("hasBeerVariety", false);
         }
         if (this.waterVariety != null) {
             nbtTagCompound.putBoolean("hasWaterVariety", true);
-            nbtTagCompound.putByte("waterVariety", (byte) this.waterVariety.ordinal());
+            nbtTagCompound.putByte("waterVariety",(byte) this.waterVariety.ordinal());
         } else {
             nbtTagCompound.putBoolean("hasWaterVariety", false);
         }
@@ -168,5 +168,4 @@ public class BlockEntityBarrel extends BlockEntityInventory {
         nbtTagCompound.putByte("hops", this.hops);
         return nbtTagCompound;
     }
-
 }

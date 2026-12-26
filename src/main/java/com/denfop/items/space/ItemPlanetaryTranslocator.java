@@ -1,7 +1,5 @@
 package com.denfop.items.space;
 
-
-
 import com.denfop.config.ModConfig;
 import com.denfop.items.BaseEnergyItem;
 import com.denfop.items.space.teleport.SpaceTeleportController;
@@ -19,7 +17,6 @@ import net.minecraft.world.level.Level;
 import java.util.List;
 
 public class ItemPlanetaryTranslocator extends BaseEnergyItem {
-
     public ItemPlanetaryTranslocator() {
         super(20_000_000D, ModConfig.itemDouble("planetary_translocator_transfer_limit", 8192.0D), 5);
     }
@@ -44,7 +41,6 @@ public class ItemPlanetaryTranslocator extends BaseEnergyItem {
         p_41423_.add(Component.literal(Localization.translate("iu.space.tp.item.info2")));
         p_41423_.add(Component.literal(Localization.translate("iu.space.tp.item.info3")));
     }
-
 
     @Override
     protected String getOrCreateDescriptionId() {

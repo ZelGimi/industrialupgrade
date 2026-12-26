@@ -18,7 +18,6 @@ import java.util.List;
 import static com.denfop.api.widget.TankWidget.getSafeFluidSprite;
 
 public class ScreenChemicalExchanger<T extends ContainerMenuDefaultMultiElement> extends ScreenMain<ContainerMenuDefaultMultiElement> {
-
     public ScreenChemicalExchanger(ContainerMenuDefaultMultiElement guiContainer) {
         super(guiContainer);
         this.componentList.clear();
@@ -59,7 +58,8 @@ public class ScreenChemicalExchanger<T extends ContainerMenuDefaultMultiElement>
 
             @Override
             public void drawForeground(GuiGraphics poseStack, final int mouseX, final int mouseY) {
-                if (mouseX >= this.x - 4 && mouseX <= this.x + 15 && mouseY >= this.y - 4 && mouseY <= this.y + 51) {
+                if (mouseX >= this.x - 4 && mouseX <= this.x + 15 && mouseY >= this.y - 4 && mouseY <= this.y
+                        + 51) {
                     List<String> lines = this.getToolTip();
                     if (this.getTooltipProvider() != null) {
                         String tooltip = this.getTooltipProvider().get();
@@ -82,7 +82,8 @@ public class ScreenChemicalExchanger<T extends ContainerMenuDefaultMultiElement>
     }
 
     @Override
-    protected void drawGuiContainerBackgroundLayer(GuiGraphics poseStack, final float partialTicks, final int mouseX, final int mouseY) {
+    protected void drawGuiContainerBackgroundLayer(GuiGraphics poseStack, final float partialTicks, final int mouseX,
+            final int mouseY) {
         super.drawGuiContainerBackgroundLayer(poseStack, partialTicks, mouseX, mouseY);
         bindTexture();
         RenderSystem.setShaderColor(1, 1, 1, 1);
@@ -98,5 +99,4 @@ public class ScreenChemicalExchanger<T extends ContainerMenuDefaultMultiElement>
     protected ResourceLocation getTexture() {
         return ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guichemicalplant.png");
     }
-
 }

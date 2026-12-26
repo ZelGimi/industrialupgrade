@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.Recipes;
@@ -45,7 +44,6 @@ import java.util.Set;
 
 public class BlockEntityGraphiteHandler extends BlockEntityElectricMachine implements
         IUpgradableBlock, IUpdateTick, IUpdatableTileEvent, IHasRecipe, IManufacturerBlock {
-
     public final ComponentTimer timer;
     public final InventoryRecipes inputSlotA;
     public final Inventory flintSlot;
@@ -57,7 +55,8 @@ public class BlockEntityGraphiteHandler extends BlockEntityElectricMachine imple
     private int levelBlock;
 
     public BlockEntityGraphiteHandler(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismDouble("graphite_crystallizer_energy_storage", 1000.0D), 1, 1, BlockBaseMachine3Entity.graphite_handler, pos, state);
+        super(ModConfig.mechanismDouble("graphite_crystallizer_energy_storage", 1000.0D), 1, 1, BlockBaseMachine3Entity
+                .graphite_handler, pos, state);
         Recipes.recipes.addInitRecipes(this);
         inputSlotA = new InventoryRecipes(this, "graphite_recipe", this);
 
@@ -68,8 +67,10 @@ public class BlockEntityGraphiteHandler extends BlockEntityElectricMachine imple
                 return (int) Math.max(1, 20 - ((BlockEntityGraphiteHandler) this.parent).levelBlock * 1.75);
             }
         });
-        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("graphite_crystallizer_soil_pollution_amount", 0.1D)));
-        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("graphite_crystallizer_air_pollution_amount", 0.1D)));
+        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("graphite_crystallizer_soil_pollution_amount",
+                0.1D)));
+        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("graphite_crystallizer_air_pollution_amount",
+                0.1D)));
         this.flintSlot = new Inventory(this, Inventory.TypeItemSlot.INPUT, 1) {
             @Override
             public boolean canPlaceItem(final int index, final ItemStack stack) {
@@ -85,7 +86,8 @@ public class BlockEntityGraphiteHandler extends BlockEntityElectricMachine imple
                 "graphite_recipe",
                 new BaseMachineRecipe(
                         new Input(
-                                input.getInput(new ItemStack(IUItem.crafting_elements.getStack(container), 1)),
+                                input.getInput(new ItemStack(IUItem.crafting_elements.getStack(container),
+                1)),
                                 input.getInput(new ItemStack(Blocks.SAND, 1))
                         ),
                         new RecipeOutput(null, new ItemStack(IUItem.crafting_elements.getStack(output), 1))
@@ -142,7 +144,6 @@ public class BlockEntityGraphiteHandler extends BlockEntityElectricMachine imple
 
     @Override
     public void onUpdate() {
-
     }
 
     public void onLoaded() {
@@ -152,8 +153,6 @@ public class BlockEntityGraphiteHandler extends BlockEntityElectricMachine imple
             this.getOutput();
             this.setUpgradestat();
         }
-
-
     }
 
     @Override
@@ -163,10 +162,10 @@ public class BlockEntityGraphiteHandler extends BlockEntityElectricMachine imple
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenGraphite((ContainerMenuGraphite) menu);
     }
-
 
     @Override
     public void updateEntityServer() {
@@ -197,7 +196,6 @@ public class BlockEntityGraphiteHandler extends BlockEntityElectricMachine imple
         }
         this.setActive(true);
         if (!this.timer.isCanWork()) {
-
             this.timer.setCanWork(true);
         }
         if (this.getWorld().getGameTime() % 40 == 0) {
@@ -214,11 +212,9 @@ public class BlockEntityGraphiteHandler extends BlockEntityElectricMachine imple
         }
     }
 
-
     public void setUpgradestat() {
         this.energy.setSinkTier(this.tier + this.upgradeSlot.extraTier);
     }
-
 
     @Override
     public MachineRecipe getRecipeOutput() {
@@ -256,11 +252,9 @@ public class BlockEntityGraphiteHandler extends BlockEntityElectricMachine imple
                 return true;
             }
         } else {
-
             return super.onActivated(player, hand, side, vec3);
         }
     }
-
 
     public List<ItemStack> getWrenchDrops(Player player, int fortune) {
         List<ItemStack> ret = super.getWrenchDrops(player, fortune);
@@ -274,7 +268,8 @@ public class BlockEntityGraphiteHandler extends BlockEntityElectricMachine imple
     @Override
     public void readFromNBT(final CompoundTag nbttagcompound) {
         super.readFromNBT(nbttagcompound);
-        this.levelBlock = Math.max(0, Math.min(10, nbttagcompound.contains("level") ? nbttagcompound.getInt("level") : nbttagcompound.getInt("levelMech")));
+        this.levelBlock = Math.max(0, Math.min(10, nbttagcompound.contains("level") ? nbttagcompound.getInt("level")
+                : nbttagcompound.getInt("levelMech")));
     }
 
     @Override
@@ -286,6 +281,4 @@ public class BlockEntityGraphiteHandler extends BlockEntityElectricMachine imple
                 UpgradableProperty.ItemInput
         );
     }
-
-
 }

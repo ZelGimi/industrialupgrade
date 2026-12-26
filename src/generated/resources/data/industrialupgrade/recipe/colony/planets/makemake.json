@@ -1,0 +1,36 @@
+{
+  "type": "industrialupgrade:colony_resource_add",
+  "body": "makemake",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:blockspace2/makemake_bismuth",
+      "level": 25
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:blockspace2/makemake_gold",
+      "level": 10
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:blockspace2/makemake_silver",
+      "level": 15
+    },
+    {
+      "type": "fluid",
+      "amount": 1,
+      "id": "industrialupgrade:iufluidsulfuricacid",
+      "level": 20
+    },
+    {
+      "type": "fluid",
+      "amount": 1,
+      "id": "industrialupgrade:iufluiddecane",
+      "level": 35
+    }
+  ]
+}

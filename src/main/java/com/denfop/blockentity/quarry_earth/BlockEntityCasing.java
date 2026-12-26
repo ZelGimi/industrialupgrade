@@ -9,8 +9,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityCasing extends BlockEntityMultiBlockElement implements ICasing {
-
-
     public BlockEntityCasing(BlockPos pos, BlockState state) {
         super(BlockEarthQuarryEntity.earth_casing, pos, state);
     }
@@ -24,5 +22,4 @@ public class BlockEntityCasing extends BlockEntityMultiBlockElement implements I
     public MultiBlockEntity getTeBlock() {
         return BlockEarthQuarryEntity.earth_casing;
     }
-
 }

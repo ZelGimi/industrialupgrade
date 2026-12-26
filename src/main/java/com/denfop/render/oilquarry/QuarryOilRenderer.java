@@ -22,10 +22,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.joml.Matrix4f;
 
 public class QuarryOilRenderer implements BlockEntityRenderer<BlockEntityQuarryVein> {
-
     private final BlockEntityRendererProvider.Context contex;
-    private float rotation = 0;
-    private float prevRotation = 0;
 
     public QuarryOilRenderer(BlockEntityRendererProvider.Context context) {
         this.contex = context;
@@ -33,9 +30,12 @@ public class QuarryOilRenderer implements BlockEntityRenderer<BlockEntityQuarryV
 
     @Override
     public void render(BlockEntityQuarryVein tile, float partialTicks, PoseStack poseStack, MultiBufferSource bufferSource,
-                       int packedLight, int packedOverlay) {
-
-        if (tile.vein == null || !tile.vein.get()) return;
+            int packedLight, int packedOverlay) {
+        MachineryRenderer.renderMachine(tile, partialTicks, poseStack, bufferSource, packedLight, packedOverlay);
+        if (tile.getLevel() == null || !MachineryRenderer.visible(tile) || tile.vein == null || !tile.vein.get()
+                || MachineryRenderer.distanceSquared(tile) > 48 * 48)
+            return;
+        float rotation = (float)((tile.getLevel().getGameTime() % 720L + partialTicks) * .5);
 
         if (tile.vein.getType() != Type.EMPTY) {
             poseStack.pushPose();
@@ -45,6 +45,7 @@ public class QuarryOilRenderer implements BlockEntityRenderer<BlockEntityQuarryV
             poseStack.mulPose(Axis.YP.rotationDegrees(rotation));
             poseStack.mulPose(Axis.ZP.rotationDegrees(rotation));
 
+            poseStack.translate(-.5, -.5, -.5);
             BlockState state = null;
             if (state == null) {
                 if (tile.vein.getType() == Type.VEIN) {
@@ -52,10 +53,10 @@ public class QuarryOilRenderer implements BlockEntityRenderer<BlockEntityQuarryV
                             ? IUItem.heavyore.getStateFromMeta(tile.vein.getMeta())
                             : IUItem.mineral.getStateFromMeta(tile.vein.getMeta());
                 } else {
-                    state = tile.vein.getType() == Type.OIL ? IUItem.oilblock.getBlock(0).defaultBlockState() : IUItem.gasBlock.getBlock(0).defaultBlockState();
+                    state = tile.vein.getType() == Type.OIL ? IUItem.oilblock.getBlock(0).defaultBlockState()
+                            : IUItem.gasBlock.getBlock(0).defaultBlockState();
                 }
             }
-
 
             BlockRenderDispatcher dispatcher = Minecraft.getInstance().getBlockRenderer();
             BakedModel model = dispatcher.getBlockModel(state);
@@ -65,20 +66,19 @@ public class QuarryOilRenderer implements BlockEntityRenderer<BlockEntityQuarryV
 
             poseStack.popPose();
 
-            rotation += 0.25f;
             String stack = null;
             if (tile.vein.getType() == Type.VEIN) {
                 if (tile.vein.isOldMineral()) {
-                    stack = Localization.translate(new ItemStack(IUItem.heavyore.getItem(tile.vein.getMeta()), 1).getDescriptionId());
+                    stack = Localization.translate(new ItemStack(IUItem.heavyore.getItem(tile.vein.getMeta()),
+                            1).getDescriptionId());
                 } else {
-                    stack = Localization.translate(new ItemStack(IUItem.mineral.getItem(tile.vein.getMeta()), 1).getDescriptionId());
+                    stack = Localization.translate(new ItemStack(IUItem.mineral.getItem(tile.vein.getMeta()),
+                            1).getDescriptionId());
                 }
-
             } else if (tile.vein.getType() == Type.OIL) {
                 stack = Localization.translate(new ItemStack(IUItem.oilblock.getItem()).getDescriptionId());
             } else if (tile.vein.getType() == Type.GAS) {
                 stack = Localization.translate(FluidName.fluidgas.getInstance().get().getFluidType().getDescriptionId());
-
             }
 
             final int col = tile.vein.getCol();
@@ -94,7 +94,7 @@ public class QuarryOilRenderer implements BlockEntityRenderer<BlockEntityQuarryV
                 if (tile.vein.getType() != Type.GAS) {
                     itextcomponent =
                             Component.literal(Localization.translate(varietyString) + " " + Localization.translate(
-                                    typeString)).append(Component.literal(" " + stack));
+                            typeString)).append(Component.literal(" " + stack));
                 } else {
                     itextcomponent = Component.literal(
                             stack);
@@ -102,26 +102,37 @@ public class QuarryOilRenderer implements BlockEntityRenderer<BlockEntityQuarryV
             } else {
                 itextcomponent = Component.literal(
                         stack);
-
-
             }
-
 
             Component itextcomponent1 = Component.literal(col + (isOil ? "mb" :
                     "") + "/" + colmax + (
                     isOil
-                            ?
-                            "mb"
-                            : ""));
+                    ?
+                    "mb"
+                    : ""));
+            poseStack.pushPose();
             poseStack.translate(0.5, 2.15f, 0.5);
             drawNameplate(itextcomponent, poseStack, bufferSource, packedLight);
             poseStack.translate(0, -0.25f, 0);
             drawNameplate(itextcomponent1, poseStack, bufferSource, packedLight);
+            poseStack.popPose();
         }
-
-
     }
 
+    @Override
+    public int getViewDistance() {
+        return MachineryRenderer.viewDistance();
+    }
+
+    @Override
+    public boolean shouldRenderOffScreen(BlockEntityQuarryVein tile) {
+        return true;
+    }
+
+    @Override
+    public net.minecraft.world.phys.AABB getRenderBoundingBox(BlockEntityQuarryVein tile) {
+        return MachineryRenderer.bounds(tile);
+    }
 
     private void drawNameplate(Component text, PoseStack poseStack, MultiBufferSource buffer, int packedLight) {
         boolean flag = true;
@@ -132,14 +143,14 @@ public class QuarryOilRenderer implements BlockEntityRenderer<BlockEntityQuarryV
         poseStack.scale(0.025F, -0.025F, 0.025F);
         Matrix4f matrix4f = poseStack.last().pose();
         float f = Minecraft.getInstance().options.getBackgroundOpacity(0.25F);
-        int j = (int) (f * 255.0F) << 24;
+        int j = (int)(f * 255.0F) << 24;
         Font font = Minecraft.getInstance().font;
-        float f1 = (float) (-font.width(text) / 2);
+        float f1 = (float)(-font.width(text) / 2);
         font.drawInBatch(
-                text, f1, (float) i, 553648127, false, matrix4f, buffer, Font.DisplayMode.SEE_THROUGH, j, packedLight
+                text, f1,(float) i, 553648127, false, matrix4f, buffer, Font.DisplayMode.SEE_THROUGH, j, packedLight
         );
         if (flag) {
-            font.drawInBatch(text, f1, (float) i, -1, false, matrix4f, buffer, Font.DisplayMode.NORMAL, 0, packedLight);
+            font.drawInBatch(text, f1,(float) i, -1, false, matrix4f, buffer, Font.DisplayMode.NORMAL, 0, packedLight);
         }
 
         poseStack.popPose();

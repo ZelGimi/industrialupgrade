@@ -10,7 +10,6 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
 
 public class ScreenRefrigerator<T extends ContainerMenuRefrigerator> extends ScreenMain<ContainerMenuRefrigerator> {
-
     public ScreenRefrigerator(ContainerMenuRefrigerator guiContainer) {
         super(guiContainer);
         this.addComponent(new ScreenWidget(this, 130, 55, EnumTypeComponent.ENERGY,
@@ -25,16 +24,15 @@ public class ScreenRefrigerator<T extends ContainerMenuRefrigerator> extends Scr
     }
 
     @Override
-    protected void drawGuiContainerBackgroundLayer(GuiGraphics poseStack, final float partialTicks, final int mouseX, final int mouseY) {
+    protected void drawGuiContainerBackgroundLayer(GuiGraphics poseStack, final float partialTicks, final int mouseX,
+            final int mouseY) {
         super.drawGuiContainerBackgroundLayer(poseStack, partialTicks, mouseX, mouseY);
 
         TankWidget.createNormal(this, 12, 20, container.base.tank).drawBackground(poseStack, guiLeft, guiTop);
     }
 
-
     @Override
     protected ResourceLocation getTexture() {
         return ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guimachine.png");
     }
-
 }

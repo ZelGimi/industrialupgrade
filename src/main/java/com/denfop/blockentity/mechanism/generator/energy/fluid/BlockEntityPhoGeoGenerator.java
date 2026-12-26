@@ -10,11 +10,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityPhoGeoGenerator extends BlockEntityGeoGenerator {
-
-
     public BlockEntityPhoGeoGenerator(BlockPos pos, BlockState state) {
         super(64, 6, 8, BlocksPhotonicMachine.photonic_geogenerator, pos, state);
-
     }
 
     @Override
@@ -29,5 +26,4 @@ public class BlockEntityPhoGeoGenerator extends BlockEntityGeoGenerator {
     public BlockTileEntity getBlock() {
         return IUItem.pho_machine.getBlock(getTeBlock().getId());
     }
-
 }

@@ -9,7 +9,6 @@ import com.denfop.containermenu.ContainerMenuDigger;
 import net.minecraft.resources.ResourceLocation;
 
 public class ScreenDigger<T extends ContainerMenuDigger> extends ScreenMain<ContainerMenuDigger> {
-
     public ScreenDigger(ContainerMenuDigger guiContainer) {
         super(guiContainer);
         this.imageWidth = 206;
@@ -25,7 +24,5 @@ public class ScreenDigger<T extends ContainerMenuDigger> extends ScreenMain<Cont
     @Override
     protected ResourceLocation getTexture() {
         return ResourceLocation.tryBuild(Constants.TEXTURES, "textures/gui/guimachine.png");
-
     }
-
 }

@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism.steam;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.blockentity.MultiBlockEntity;
@@ -45,19 +44,17 @@ import java.io.IOException;
 import java.util.List;
 
 public class BlockEntitySteamPeatGenerator extends BlockEntityElectricMachine implements IType {
-
-
     public final Inventory slot;
     public final Fluids.InternalFluidTank fluidTank1;
     public final ComponentSteamEnergy steam;
     public FluidTank fluidTank;
     public Fluids fluids;
 
-
     public int fuel = 0;
 
     public BlockEntitySteamPeatGenerator(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismDouble("steam_peat_generator_energy_storage", 0.0D), 1, 0, BlockBaseMachine3Entity.steam_peat_generator, pos, state);
+        super(ModConfig.mechanismDouble("steam_peat_generator_energy_storage", 0.0D), 1, 0, BlockBaseMachine3Entity.steam_peat_generator,
+                pos, state);
         this.slot = new Inventory(this, Inventory.TypeItemSlot.INPUT, 1) {
             @Override
             public boolean canPlaceItem(final int index, final ItemStack stack) {
@@ -68,7 +65,7 @@ public class BlockEntitySteamPeatGenerator extends BlockEntityElectricMachine im
         this.fluidTank = this.fluids.addTank("fluidTank", 4000, Inventory.TypeItemSlot.INPUT, Fluids.fluidPredicate(
                 Fluids.WATER
         ));
-        this.fluidTank1 = this.fluids.addTank("fluidTank1", 4000, Inventory.TypeItemSlot.NONE, Fluids.fluidPredicate(
+        this.fluidTank1 = this.fluids.addTank("fluidTank1", 4000, Inventory.TypeItemSlot.OUTPUT, Fluids.fluidPredicate(
                 FluidName.fluidsteam.getInstance().get()
         ));
         this.steam = this.addComponent(ComponentSteamEnergy.asBasicSource(this, 4000));
@@ -81,7 +78,6 @@ public class BlockEntitySteamPeatGenerator extends BlockEntityElectricMachine im
         if (this.getActive()) {
             ModUtils.showFlames(this.getWorld(), this.pos, this.getFacing());
         }
-
     }
 
     @Override
@@ -92,7 +88,6 @@ public class BlockEntitySteamPeatGenerator extends BlockEntityElectricMachine im
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     public MultiBlockEntity getTeBlock() {
@@ -114,7 +109,6 @@ public class BlockEntitySteamPeatGenerator extends BlockEntityElectricMachine im
         return packet;
     }
 
-
     public void addInformation(ItemStack stack, List<String> tooltip) {
         if (!Keyboard.isKeyDown(Keyboard.KEY_LSHIFT)) {
             tooltip.add(Localization.translate("press.lshift"));
@@ -127,14 +121,11 @@ public class BlockEntitySteamPeatGenerator extends BlockEntityElectricMachine im
                 tooltip.add(Localization.translate("iu.item.tooltip.PowerTier", energy.getSinkTier()));
             }
         }
-
-
     }
 
     @Override
     public void onLoaded() {
         super.onLoaded();
-
     }
 
     @Override
@@ -156,7 +147,8 @@ public class BlockEntitySteamPeatGenerator extends BlockEntityElectricMachine im
         }
         for (int i = 0; i < ComponentSteamEnergy.speedGeneration; i++)
             if (fuel > 0 &&
-                    !this.fluidTank.getFluid().isEmpty() && this.fluidTank.getFluid().getAmount() >= 4 && this.steam.getEnergy() + 4 <= this.steam.getCapacity()) {
+                    !this.fluidTank.getFluid().isEmpty() && this.fluidTank.getFluid().getAmount() >= 4 && this.steam.getEnergy()
+                    + 4 <= this.steam.getCapacity()) {
                 this.steam.addEnergy(4);
                 this.fluidTank.drain(4, IFluidHandler.FluidAction.EXECUTE);
                 this.setActive(true);
@@ -164,16 +156,12 @@ public class BlockEntitySteamPeatGenerator extends BlockEntityElectricMachine im
             } else {
                 setActive(false);
             }
-
-
     }
 
     public int gaugeFuelScaled(int i) {
         if (this.fuel <= 0) {
             return 0;
         } else {
-
-
             return (int) Math.min(this.fuel * i / 500D, i);
         }
     }
@@ -184,7 +172,7 @@ public class BlockEntitySteamPeatGenerator extends BlockEntityElectricMachine im
     }
 
     public int gaugeStorageScaled(int i) {
-        return (int) (this.energy.getEnergy() * (double) i / this.energy.getCapacity());
+        return (int)(this.energy.getEnergy() * (double) i / this.energy.getCapacity());
     }
 
     public CompoundTag writeToNBT(CompoundTag nbt) {
@@ -199,14 +187,14 @@ public class BlockEntitySteamPeatGenerator extends BlockEntityElectricMachine im
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenSteamPeatGenerator((ContainerMenuSteamPeatGenerator) menu);
     }
 
     @Override
     public boolean onActivated(Player player, InteractionHand hand, Direction side, Vec3 vec3) {
         if (!this.getWorld().isClientSide && FluidHandlerFix.hasFluidHandler(player.getItemInHand(hand))) {
-
             return ModUtils.interactWithFluidHandler(player, hand,
                     fluids.getCapability(Capabilities.FluidHandler.BLOCK, side)
             );
@@ -224,5 +212,4 @@ public class BlockEntitySteamPeatGenerator extends BlockEntityElectricMachine im
     public SoundEvent getSound() {
         return null;
     }
-
 }

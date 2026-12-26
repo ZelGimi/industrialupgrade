@@ -85,7 +85,6 @@ public class ItemBaseCircuit<T extends Enum<T> & ISubEnum> extends ItemMain<T> i
             return values()[ID % values().length];
         }
 
-
         @Override
         public String getName() {
             return name;

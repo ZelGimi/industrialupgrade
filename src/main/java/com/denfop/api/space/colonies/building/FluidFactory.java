@@ -19,7 +19,6 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 public class FluidFactory extends Building implements IColonyMiningFactory {
-
     private final EnumMiningFactory type;
     private byte people;
 
@@ -70,16 +69,19 @@ public class FluidFactory extends Building implements IColonyMiningFactory {
         if (WorldBaseGen.random.nextInt(100) < this.type.getChance()) {
             for (IStorage storage : storageList) {
                 if (storage.work()) {
-                    List<DataItem<FluidStack>> fluidStacks = SpaceNet.instance.getColonieNet().getFluidsFromBody(getColony().getBody());
+                    List<DataItem<FluidStack>> fluidStacks = SpaceNet.instance.getColonieNet().getFluidsFromBody(getColony()
+                            .getBody());
                     if (fluidStacks.isEmpty()) {
                         return;
                     }
-                    fluidStacks = fluidStacks.stream().filter(fluidStackDataItem -> fluidStackDataItem.getLevel() <= this.getColony().getLevel()).collect(Collectors.toList());
+                    fluidStacks = fluidStacks.stream().filter(fluidStackDataItem -> fluidStackDataItem.getLevel() <= this
+                            .getColony().getLevel()).collect(Collectors.toList());
                     if (fluidStacks.isEmpty()) {
                         return;
                     }
                     FluidStack fluidStack = fluidStacks.get(WorldBaseGen.random.nextInt(fluidStacks.size())).getElement();
-                    int amount = (int) ((WorldBaseGen.random.nextInt(type.getMaxValue() / 2) + (type.getMaxValue() / 2)) * this.getColony().getPercentEntertainment());
+                    int amount = (int)((WorldBaseGen.random.nextInt(type.getMaxValue() / 2) + (type.getMaxValue() / 2)) * this
+                            .getColony().getPercentEntertainment());
                     amount = Math.min(amount, this.getColony().getAvailableFluid());
                     if (amount != 0) {
                         this.getColony().removeAvailableFluid(amount);
@@ -107,7 +109,7 @@ public class FluidFactory extends Building implements IColonyMiningFactory {
     @Override
     public CompoundTag writeTag(final CompoundTag tag, HolderLookup.Provider p_323640_) {
         super.writeTag(tag, p_323640_);
-        tag.putByte("id", (byte) this.type.ordinal());
+        tag.putByte("id",(byte) this.type.ordinal());
         tag.putByte("people", people);
         return tag;
     }
@@ -117,12 +119,10 @@ public class FluidFactory extends Building implements IColonyMiningFactory {
         return this.type.getLevel();
     }
 
-
     @Override
     public int getEnergy() {
         return this.type.getEnergy();
     }
-
 
     @Override
     public EnumMiningFactory getFactory() {
@@ -148,5 +148,4 @@ public class FluidFactory extends Building implements IColonyMiningFactory {
     public void removeWorkers(final int remove) {
         people -= remove;
     }
-
 }

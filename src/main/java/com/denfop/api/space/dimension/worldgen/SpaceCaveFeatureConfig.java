@@ -19,7 +19,6 @@ public record SpaceCaveFeatureConfig(
         boolean openToSurface,
         boolean flooded
 ) implements FeatureConfiguration {
-
     public static final Codec<SpaceCaveFeatureConfig> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             StringRepresentableCodec.of(SpaceCaveKind.values()).fieldOf("kind").forGetter(SpaceCaveFeatureConfig::kind),
             BlockState.CODEC.fieldOf("primary").forGetter(SpaceCaveFeatureConfig::primary),

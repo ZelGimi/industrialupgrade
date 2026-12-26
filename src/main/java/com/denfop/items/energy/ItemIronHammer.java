@@ -1,5 +1,6 @@
 package com.denfop.items.energy;
 
+import com.denfop.items.RepairMaterial;
 import com.denfop.items.energy.instruments.EnumTypeInstruments;
 import com.denfop.utils.ExperienceUtils;
 import com.denfop.utils.Localization;
@@ -46,7 +47,7 @@ public class ItemIronHammer extends ItemToolIU {
     private final List<TagKey<Block>> item_tools;
 
     public ItemIronHammer() {
-        super(BlockTags.MINEABLE_WITH_PICKAXE);
+        super(BlockTags.MINEABLE_WITH_PICKAXE, new Properties().stacksTo(1), Tiers.IRON);
         this.mineableBlocks = EnumTypeInstruments.DRILL.getMineableBlocks();
         this.item_tools = EnumTypeInstruments.DRILL.getListItems();
     }
@@ -55,7 +56,6 @@ public class ItemIronHammer extends ItemToolIU {
     public boolean isEnchantable(ItemStack p_41456_) {
         return true;
     }
-
 
     @Override
     public int getEnchantmentValue(ItemStack stack) {
@@ -75,6 +75,7 @@ public class ItemIronHammer extends ItemToolIU {
     @Override
     public void appendHoverText(ItemStack p_41421_, TooltipContext p_339594_, List<Component> p_41423_, TooltipFlag p_41424_) {
         super.appendHoverText(p_41421_, p_339594_, p_41423_, p_41424_);
+        RepairMaterial.IRON_PLATE.appendTooltip(p_41423_);
         p_41423_.add(Component.literal(Localization.translate("iu.hammer.info")));
     }
 
@@ -98,9 +99,8 @@ public class ItemIronHammer extends ItemToolIU {
             }
         }
 
-        return breakBlock(world, block, mop, (byte) (1 + aoe), player, pos, stack);
+        return breakBlock(world, block, mop,(byte)(1 + aoe), player, pos, stack);
     }
-
 
     @Override
     public boolean isCorrectToolForDrops(ItemStack stack, BlockState state) {
@@ -113,7 +113,6 @@ public class ItemIronHammer extends ItemToolIU {
                 return true;
         return false;
     }
-
 
     private int getExperience(
             BlockState state,
@@ -131,7 +130,6 @@ public class ItemIronHammer extends ItemToolIU {
             Level level, Block block, BlockHitResult mop, byte modeItem, Player player, BlockPos pos,
             ItemStack stack
     ) {
-
         byte xRange = modeItem;
         byte yRange = modeItem;
         byte zRange = modeItem;
@@ -155,8 +153,10 @@ public class ItemIronHammer extends ItemToolIU {
                 break;
         }
 
-        boolean silkTouch = EnchantmentHelper.getItemEnchantmentLevel(player.registryAccess().registryOrThrow(Registries.ENCHANTMENT).getHolderOrThrow(Enchantments.SILK_TOUCH), stack) > 0;
-        int fortune = EnchantmentHelper.getItemEnchantmentLevel(player.registryAccess().registryOrThrow(Registries.ENCHANTMENT).getHolderOrThrow(Enchantments.FORTUNE), stack);
+        boolean silkTouch = EnchantmentHelper.getItemEnchantmentLevel(player.registryAccess().registryOrThrow(Registries
+                .ENCHANTMENT).getHolderOrThrow(Enchantments.SILK_TOUCH), stack) > 0;
+        int fortune = EnchantmentHelper.getItemEnchantmentLevel(player.registryAccess().registryOrThrow(Registries.ENCHANTMENT)
+                .getHolderOrThrow(Enchantments.FORTUNE), stack);
         fortune = Math.min(3, fortune);
 
         int yOffset = yRange > 0 ? yRange - 1 : 0;
@@ -177,7 +177,8 @@ public class ItemIronHammer extends ItemToolIU {
                                     breakBlocks = onDestroyed(stack, level, state, blockPos, player) || breakBlocks;
                                 }
                                 if (!silkTouch) {
-                                    ExperienceUtils.addPlayerXP(player, getExperience(state, level, blockPos, player, stack, localBlock));
+                                    ExperienceUtils.addPlayerXP(player, getExperience(state, level, blockPos,
+                                            player, stack, localBlock));
                                 }
                             }
                         } else {
@@ -187,7 +188,6 @@ public class ItemIronHammer extends ItemToolIU {
                 }
             }
         } else {
-
             BlockState state = level.getBlockState(pos);
             Block localBlock = state.getBlock();
             if ((localBlock != Blocks.AIR && isCorrectToolForDrops(stack, state)
@@ -213,9 +213,9 @@ public class ItemIronHammer extends ItemToolIU {
 
     @Override
     public float getDestroySpeed(ItemStack stack, BlockState state) {
-        return state.is(BlockTags.MINEABLE_WITH_PICKAXE) || state.is(BlockTags.MINEABLE_WITH_SHOVEL) ? this.getTier().getSpeed() : 1.0F;
+        return state.is(BlockTags.MINEABLE_WITH_PICKAXE) || state.is(BlockTags.MINEABLE_WITH_SHOVEL) ? this.getTier().getSpeed()
+                : 1.0F;
     }
-
 
     @Override
     public boolean canPerformAction(ItemStack stack, ItemAbility toolAction) {
@@ -240,18 +240,19 @@ public class ItemIronHammer extends ItemToolIU {
             ServerLevel serverWorld = (ServerLevel) world;
             ServerPlayer serverPlayer = (ServerPlayer) player;
 
-            if (CommonHooks.fireBlockBreak(serverWorld, serverPlayer.gameMode.getGameModeForPlayer(), serverPlayer, pos, state).isCanceled()) {
+            if (CommonHooks.fireBlockBreak(serverWorld, serverPlayer.gameMode.getGameModeForPlayer(), serverPlayer,
+                    pos, state).isCanceled()) {
                 return false;
             }
             BlockEntity blockEntity = world.getBlockEntity(pos);
-            if (block.onDestroyedByPlayer(state, world, pos, (ServerPlayer) entity, true, world.getFluidState(pos))) {
+            if (block.onDestroyedByPlayer(state, world, pos,(ServerPlayer) entity, true, world.getFluidState(pos))) {
                 block.destroy(world, pos, state);
-                block.playerDestroy(world, (ServerPlayer) entity, pos, state, blockEntity, stack);
-
+                block.playerDestroy(world,(ServerPlayer) entity, pos, state, blockEntity, stack);
 
                 List<ItemEntity> items = world.getEntitiesOfClass(
                         ItemEntity.class,
-                        new AABB(Vec3.atLowerCornerOf(pos.offset(-1, -1, -1)), Vec3.atLowerCornerOf(pos.offset(1, 1, 1)))
+                        new AABB(Vec3.atLowerCornerOf(pos.offset(-1, -1, -1)), Vec3.atLowerCornerOf(pos.offset(1,
+                        1, 1)))
                 );
 
                 serverPlayer.causeFoodExhaustion(-0.025F);
@@ -265,16 +266,19 @@ public class ItemIronHammer extends ItemToolIU {
                     }
                 }
             }
-
         } else {
             BlockEntity blockEntity = world.getBlockEntity(pos);
-            if (block.onDestroyedByPlayer(state, world, pos, (Player) entity, true, world.getFluidState(pos))) {
+            if (block.onDestroyedByPlayer(state, world, pos,(Player) entity, true, world.getFluidState(pos))) {
                 block.destroy(world, pos, state);
-                block.playerDestroy(world, (Player) entity, pos, state, blockEntity, stack);
+                block.playerDestroy(world,(Player) entity, pos, state, blockEntity, stack);
             }
-
         }
 
         return true;
+    }
+
+    @Override
+    public boolean isValidRepairItem(ItemStack stack, ItemStack ingredient) {
+        return RepairMaterial.IRON_PLATE.matches(ingredient);
     }
 }

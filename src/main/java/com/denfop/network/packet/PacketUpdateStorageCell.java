@@ -17,14 +17,13 @@ import java.util.LinkedList;
 import java.util.List;
 
 public class PacketUpdateStorageCell implements IPacket {
-
     private CustomPacketBuffer buffer;
 
     public PacketUpdateStorageCell() {
-
     }
 
-    public PacketUpdateStorageCell(List<SameStack> stacks, boolean isFluid, boolean canCreate, BlockPos pos, Level level) {
+    public PacketUpdateStorageCell(List<SameStack> stacks, boolean isFluid, boolean canCreate, BlockPos pos,
+            Level level) {
         CustomPacketBuffer customPacketBuffer = new CustomPacketBuffer(level.registryAccess());
         customPacketBuffer.writeByte(getId());
         try {
@@ -86,11 +85,9 @@ public class PacketUpdateStorageCell implements IPacket {
                     }
                     controller.setStack(isFluid, isCreate, new ArrayList<>(stacks));
                 }
-
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     @Override

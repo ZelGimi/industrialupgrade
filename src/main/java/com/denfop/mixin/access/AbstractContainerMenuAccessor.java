@@ -9,8 +9,6 @@ import java.util.function.Supplier;
 
 @Mixin(AbstractContainerMenu.class)
 public interface AbstractContainerMenuAccessor {
-
-
     @Invoker("synchronizeCarriedToRemote")
     void invokeSynchronizeCarriedToRemote();
 
@@ -19,5 +17,4 @@ public interface AbstractContainerMenuAccessor {
 
     @Invoker("synchronizeSlotToRemote")
     void invokeSynchronizeSlotToRemote(int index, ItemStack stack, Supplier<ItemStack> supplier);
-
 }

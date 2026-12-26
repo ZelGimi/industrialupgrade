@@ -8,17 +8,14 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
 public class FacadeItemInventory extends ItemStackInventory {
-
     public final int inventorySize;
     public final ItemStack itemStack1;
-
 
     public FacadeItemInventory(Player player, ItemStack stack, int inventorySize) {
         super(player, stack, inventorySize);
         this.inventorySize = inventorySize;
         this.itemStack1 = stack;
     }
-
 
     @OnlyIn(Dist.CLIENT)
     @Override
@@ -30,6 +27,4 @@ public class FacadeItemInventory extends ItemStackInventory {
     public ContainerMenuFacadeItem getGuiContainer(Player player) {
         return new ContainerMenuFacadeItem(player, this);
     }
-
-
 }

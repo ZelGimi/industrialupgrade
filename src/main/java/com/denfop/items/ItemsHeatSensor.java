@@ -83,5 +83,4 @@ public class ItemsHeatSensor extends Item implements IItemTab {
         }
         return InteractionResult.PASS;
     }
-
 }

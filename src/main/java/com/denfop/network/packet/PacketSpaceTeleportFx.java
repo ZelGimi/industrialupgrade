@@ -7,7 +7,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 
 public class PacketSpaceTeleportFx implements IPacket {
-
     private CustomPacketBuffer buffer;
 
     public PacketSpaceTeleportFx() {
@@ -28,6 +27,24 @@ public class PacketSpaceTeleportFx implements IPacket {
         buffer.writeBoolean(reverse);
         this.buffer = buffer;
         IUCore.network.getServer().sendPacket(this, buffer, player);
+        try {
+        com.denfop.items.space.teleport.TeleportWorldFx.pulse(player, type);
+        SpaceTeleportFxType observer = switch (type) {
+                case OUTBOUND_CHARGE, RETURN_CHARGE -> SpaceTeleportFxType.OBSERVER_CHARGE;
+                case ARRIVAL, RETURN_ARRIVAL -> SpaceTeleportFxType.OBSERVER_ARRIVAL;
+                case NONE -> SpaceTeleportFxType.OBSERVER_CANCEL;
+                default -> null;
+            };
+        if (observer != null) {
+            for (ServerPlayer other : player.serverLevel().players()) {
+                if (other != player && other.distanceToSqr(player) <= 4096D)
+                        new PacketSpaceTeleportFx(other, observer, durationTicks, player.getUUID().toString(),
+                                reverse);
+                }
+            }
+        } catch (RuntimeException e) {
+            com.mojang.logging.LogUtils.getLogger().warn("[IU/Teleport] Cosmetic observer effect failed", e);
+        }
     }
 
     @Override

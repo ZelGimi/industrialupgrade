@@ -31,7 +31,6 @@ import java.util.List;
 
 public abstract class BlockEntityBaseObsidianGenerator extends BlockEntityElectricMachine
         implements IUpgradableBlock {
-
     public final InventoryOutput outputSlot1;
     public final InventoryFluidByList fluidSlot1;
     public final InventoryFluidByList fluidSlot2;
@@ -49,8 +48,8 @@ public abstract class BlockEntityBaseObsidianGenerator extends BlockEntityElectr
     protected short progress;
     protected double guiProgress;
 
-
-    public BlockEntityBaseObsidianGenerator(int energyPerTick, int length, int outputSlots, MultiBlockEntity block, BlockPos pos, BlockState state) {
+    public BlockEntityBaseObsidianGenerator(int energyPerTick, int length, int outputSlots, MultiBlockEntity block,
+            BlockPos pos, BlockState state) {
         super(energyPerTick * length, 1, outputSlots, block, pos, state);
         this.progress = 0;
         this.defaultEnergyConsume = this.energyConsume = energyPerTick;
@@ -85,11 +84,9 @@ public abstract class BlockEntityBaseObsidianGenerator extends BlockEntityElectr
         return (ret > 2.147483647E9D) ? Integer.MAX_VALUE : (int) ret;
     }
 
-
     public void readFromNBT(CompoundTag nbttagcompound) {
         super.readFromNBT(nbttagcompound);
         this.progress = nbttagcompound.getShort("progress");
-
     }
 
     public void addInformation(ItemStack stack, List<String> tooltip) {
@@ -102,7 +99,6 @@ public abstract class BlockEntityBaseObsidianGenerator extends BlockEntityElectr
             tooltip.add(Localization.translate("iu.machines_work_length") + this.defaultOperationLength);
         }
         super.addInformation(stack, tooltip);
-
     }
 
     public CompoundTag writeToNBT(CompoundTag nbttagcompound) {
@@ -119,7 +115,6 @@ public abstract class BlockEntityBaseObsidianGenerator extends BlockEntityElectr
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     @Override
@@ -147,9 +142,7 @@ public abstract class BlockEntityBaseObsidianGenerator extends BlockEntityElectr
 
     public void onUnloaded() {
         super.onUnloaded();
-
     }
-
 
     public void updateEntityServer() {
         super.updateEntityServer();
@@ -188,8 +181,8 @@ public abstract class BlockEntityBaseObsidianGenerator extends BlockEntityElectr
             }
         }
 
-
-        if (this.fluid_handler.output() != null && this.fluid_handler.canOperate() && this.energy.canUseEnergy(energyConsume) && this.outputSlot.canAdd(
+        if (this.fluid_handler.output() != null && this.fluid_handler.canOperate() && this.energy.canUseEnergy(energyConsume)
+                && this.outputSlot.canAdd(
                 this.fluid_handler.output().getOutput().items.get(0))) {
             if (!this.getActive()) {
                 setActive(true);
@@ -197,7 +190,7 @@ public abstract class BlockEntityBaseObsidianGenerator extends BlockEntityElectr
             if (this.progress == 0) {
                 initiate(0);
             }
-            this.progress = (short) (this.progress + 1);
+            this.progress = (short)(this.progress + 1);
             this.energy.useEnergy(energyConsume);
             double k = this.progress;
 
@@ -222,7 +215,6 @@ public abstract class BlockEntityBaseObsidianGenerator extends BlockEntityElectr
         if (this.upgradeSlot.tickNoMark()) {
             setOverclockRates();
         }
-
     }
 
     public void setOverclockRates() {
@@ -256,7 +248,6 @@ public abstract class BlockEntityBaseObsidianGenerator extends BlockEntityElectr
         this.outputSlot.add(processResult);
     }
 
-
     public abstract String getInventoryName();
 
     public ContainerMenuObsidianGenerator getGuiContainer(Player entityPlayer) {
@@ -267,6 +258,4 @@ public abstract class BlockEntityBaseObsidianGenerator extends BlockEntityElectr
     public SoundEvent getSound() {
         return EnumSound.gen_obsidiant.getSoundEvent();
     }
-
-
 }

@@ -1,6 +1,5 @@
 package com.denfop.sound;
 
-
 import net.minecraft.sounds.SoundEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 

@@ -13,7 +13,6 @@ import java.util.List;
 public class EnergyNetDelegateDual extends EnergyNetDelegate implements IDual {
     List<ISource> systemTicks = new LinkedList<>();
 
-
     public EnergyNetDelegateDual(ComponentBaseEnergy baseEnergy) {
         super(baseEnergy);
     }
@@ -25,7 +24,6 @@ public class EnergyNetDelegateDual extends EnergyNetDelegate implements IDual {
     public boolean emitsTo(IAcceptor receiver, Direction dir) {
         return this.sourceDirections.contains(dir);
     }
-
 
     public double canProvideEnergy() {
         return !this.sendingSidabled && !this.sourceDirections.isEmpty()
@@ -132,6 +130,4 @@ public class EnergyNetDelegateDual extends EnergyNetDelegate implements IDual {
     public List<ISource> getEnergyTickList() {
         return systemTicks;
     }
-
-
 }

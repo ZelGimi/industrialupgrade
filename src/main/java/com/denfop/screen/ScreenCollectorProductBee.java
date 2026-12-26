@@ -7,7 +7,6 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
 
 public class ScreenCollectorProductBee<T extends ContainerMenuCollectorProductBee> extends ScreenMain<ContainerMenuCollectorProductBee> {
-
     public ScreenCollectorProductBee(ContainerMenuCollectorProductBee guiContainer) {
         super(guiContainer);
         this.imageHeight += 40;
@@ -21,18 +20,16 @@ public class ScreenCollectorProductBee<T extends ContainerMenuCollectorProductBe
         ));
     }
 
-
     @Override
-    protected void drawGuiContainerBackgroundLayer(GuiGraphics poseStack, final float partialTicks, final int mouseX, final int mouseY) {
+    protected void drawGuiContainerBackgroundLayer(GuiGraphics poseStack, final float partialTicks, final int mouseX,
+            final int mouseY) {
         super.drawGuiContainerBackgroundLayer(poseStack, partialTicks, mouseX, mouseY);
         bindTexture(ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/infobutton.png"));
         drawTexturedModalRect(poseStack, this.guiLeft + 3, guiTop + 3, 0, 0, 10, 10);
     }
 
-
     @Override
     protected ResourceLocation getTexture() {
         return ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guimachine.png");
     }
-
 }

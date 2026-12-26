@@ -14,7 +14,6 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class SmallBeeRenderer extends MobRenderer<SmallBee, BeeModel<SmallBee>> {
-
     private static final ResourceLocation ANGRY_BEE_TEXTURE =
             ResourceLocation.tryBuild("minecraft", "textures/entity/bee/bee_angry.png");
     private static final ResourceLocation ANGRY_NECTAR_BEE_TEXTURE =
@@ -68,7 +67,8 @@ public class SmallBeeRenderer extends MobRenderer<SmallBee, BeeModel<SmallBee>> 
 
         return TEXTURE_CACHE.computeIfAbsent(
                 key,
-                k -> ResourceLocation.tryBuild(Constants.MOD_ID, "textures/entity/bee/" + beeName + variant + ".png")
+                k -> ResourceLocation.tryBuild(Constants.MOD_ID, "textures/entity/bee/" + beeName + variant
+                + ".png")
         );
     }
 }

@@ -4,7 +4,6 @@ import com.denfop.api.energy.interfaces.EnergyConductor;
 import net.minecraft.core.Direction;
 
 public class InfoCable {
-
     private final EnergyConductor conductor;
     private final Direction facing;
     private final InfoCable cable;
@@ -26,5 +25,4 @@ public class InfoCable {
     public InfoCable getPrev() {
         return cable;
     }
-
 }

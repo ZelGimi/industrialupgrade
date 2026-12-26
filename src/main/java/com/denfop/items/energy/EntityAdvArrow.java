@@ -28,7 +28,6 @@ public class EntityAdvArrow extends Arrow {
     }
 
     protected void setPickupItemStack(ItemStack p_331667_) {
-
     }
 
     protected void doKnockback(LivingEntity p_346111_, DamageSource p_346412_) {
@@ -40,7 +39,6 @@ public class EntityAdvArrow extends Arrow {
                 p_346111_.push(vec3.x, 0.1, vec3.z);
             }
         }
-
     }
 
     @Override

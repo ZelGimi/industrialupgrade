@@ -10,7 +10,6 @@ import net.neoforged.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
 public class ScreenTank<T extends ContainerMenuTank> extends ScreenMain<ContainerMenuTank> {
-
     public final ContainerMenuTank container;
 
     public ScreenTank(ContainerMenuTank container1) {
@@ -26,23 +25,20 @@ public class ScreenTank<T extends ContainerMenuTank> extends ScreenMain<Containe
     }
 
     protected void drawForegroundLayer(GuiGraphics poseStack, int par1, int par2) {
-
         super.drawForegroundLayer(poseStack, par1, par2);
-        TankWidget.createNormal(this, 96, 22, container.base.getFluidTank()).drawForeground(poseStack, par1, par2);
+        TankWidget.createNormal(this, 96, 22, container.base.getFluidTank()).drawForeground(poseStack, par1,
+                par2);
     }
 
     protected void drawGuiContainerBackgroundLayer(GuiGraphics poseStack, float f, int x, int y) {
         super.drawGuiContainerBackgroundLayer(poseStack, f, x, y);
         int xOffset = (this.width - this.imageWidth) / 2;
         int yOffset = (this.height - this.imageHeight) / 2;
-        TankWidget.createNormal(this, 96, 22, container.base.getFluidTank()).drawBackground(poseStack, xOffset, yOffset);
-
-
+        TankWidget.createNormal(this, 96, 22, container.base.getFluidTank()).drawBackground(poseStack, xOffset,
+                yOffset);
     }
-
 
     public ResourceLocation getTexture() {
         return ResourceLocation.tryBuild(Constants.TEXTURES, "textures/gui/guimachine.png");
     }
-
 }

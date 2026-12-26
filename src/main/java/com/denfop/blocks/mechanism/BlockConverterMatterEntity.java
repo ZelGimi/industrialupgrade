@@ -26,7 +26,6 @@ import java.util.Set;
 public enum BlockConverterMatterEntity implements MultiBlockEntity, IElectricBlock {
     converter_matter(BlockEntityConverterSolidMatter.class, 0);
 
-
     private final Class<? extends BlockEntityBase> teClass;
     private final int itemMeta;
     private final Rarity rarity;
@@ -37,7 +36,6 @@ public enum BlockConverterMatterEntity implements MultiBlockEntity, IElectricBlo
 
     BlockConverterMatterEntity(final Class<? extends BlockEntityBase> teClass, final int itemMeta) {
         this(teClass, itemMeta, Rarity.UNCOMMON);
-
     }
 
     ;
@@ -46,8 +44,6 @@ public enum BlockConverterMatterEntity implements MultiBlockEntity, IElectricBlo
         this.teClass = teClass;
         this.itemMeta = itemMeta;
         this.rarity = rarity;
-
-
     }
 
     ;
@@ -62,14 +58,12 @@ public enum BlockConverterMatterEntity implements MultiBlockEntity, IElectricBlo
 
     public void buildDummies() {
         final ModContainer mc = IUCore.instance.modContainer;
-        if (mc == null || !Constants.MOD_ID.equals(mc.getModId())) {
-            throw new IllegalAccessError("Don't mess with this please.");
-        }
+
         if (this.getTeClass() != null) {
             try {
-                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO, defaultState);
+                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO,
+                        defaultState);
             } catch (Exception e) {
-
             }
         }
     }
@@ -94,7 +88,6 @@ public enum BlockConverterMatterEntity implements MultiBlockEntity, IElectricBlo
         return "converter_matter";
     }
 
-
     @Override
     public String getName() {
         return this.name();
@@ -104,7 +97,6 @@ public enum BlockConverterMatterEntity implements MultiBlockEntity, IElectricBlo
     public int getId() {
         return this.itemMeta;
     }
-
 
     @Override
     public boolean hasItem() {

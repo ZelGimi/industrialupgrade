@@ -47,7 +47,8 @@ import java.util.List;
 
 import static com.denfop.IUCore.runnableListAfterRegisterItem;
 
-public class ItemEnergyBags extends Item implements IItemStackInventory, IProperties, IUpdatableItemStackEvent, IItemTab, UpgradeItem, EnergyItem {
+public class ItemEnergyBags extends Item implements IItemStackInventory, IProperties, IUpdatableItemStackEvent,
+        IItemTab, UpgradeItem, EnergyItem {
     private final int slots;
     private final int maxStorage;
     private final int getTransferLimit;
@@ -62,7 +63,6 @@ public class ItemEnergyBags extends Item implements IItemStackInventory, IProper
         runnableListAfterRegisterItem.add(() -> UpgradeSystem.system.addRecipe(this, EnumUpgrades.BAGS.list));
         IUCore.proxy.addProperties(this);
     }
-
 
     @Override
     public void appendHoverText(
@@ -80,7 +80,6 @@ public class ItemEnergyBags extends Item implements IItemStackInventory, IProper
             }
 
             List<BagsDescription> list = stack.getOrDefault(DataComponentsInit.DESCRIPTIONS_CONTAINER, Collections.emptyList());
-
 
             for (BagsDescription description : list) {
                 tooltip.add(Component.literal(description.getCount() + "x ")
@@ -122,8 +121,7 @@ public class ItemEnergyBags extends Item implements IItemStackInventory, IProper
     }
 
     public int getBarWidth(ItemStack stack) {
-
-        return 13 - (int) (13.0F * Math.min(
+        return 13 - (int)(13.0F * Math.min(
                 Math.max(
                         1 - ElectricItem.manager.getCharge(stack) / ElectricItem.manager.getMaxCharge(stack),
                         0.0
@@ -152,7 +150,6 @@ public class ItemEnergyBags extends Item implements IItemStackInventory, IProper
         return new ItemStackBags(player, stack, this.slots);
     }
 
-
     @Override
     public boolean isEnchantable(ItemStack p_41456_) {
         return false;
@@ -172,13 +169,11 @@ public class ItemEnergyBags extends Item implements IItemStackInventory, IProper
     @Override
     @OnlyIn(Dist.CLIENT)
     public void updateField(final String name, final CustomPacketBuffer buffer, final ItemStack stack) {
-
     }
 
     @Override
     public void updateEvent(final int event, final ItemStack stack) {
         stack.set(DataComponentsInit.BLACK_LIST, !stack.getOrDefault(DataComponentsInit.BLACK_LIST, false));
-
     }
 
     public boolean canInsert(Player player, ItemStack stack, ItemStack stack1) {
@@ -231,10 +226,7 @@ public class ItemEnergyBags extends Item implements IItemStackInventory, IProper
                 containerItem.updateOpen(stack, false);
             }
         }
-
-
     }
-
 
     @Override
     public boolean onDroppedByPlayer(@Nonnull ItemStack stack, @Nonnull Player player) {
@@ -252,8 +244,10 @@ public class ItemEnergyBags extends Item implements IItemStackInventory, IProper
     @Nonnull
     public InteractionResultHolder<ItemStack> use(@Nonnull Level world, @Nonnull Player player, @Nonnull InteractionHand hand) {
         ItemStack stack = ModUtils.get(player, hand);
-        double coef = 1D - (UpgradeSystem.system.hasModules(EnumInfoUpgradeModules.ENERGY, player.getItemInHand(hand)) ?
-                UpgradeSystem.system.getModules(EnumInfoUpgradeModules.ENERGY, player.getItemInHand(hand)).number * 0.25D : 0);
+        double coef = 1D - (UpgradeSystem.system.hasModules(EnumInfoUpgradeModules.ENERGY, player.getItemInHand(hand))
+                ?
+                UpgradeSystem.system.getModules(EnumInfoUpgradeModules.ENERGY, player.getItemInHand(hand)).number * 0.25D
+                : 0);
 
         if (ElectricItem.manager.canUse(player.getItemInHand(hand), 350 * coef)) {
             ElectricItem.manager.use(player.getItemInHand(hand), 350 * coef, player);
@@ -267,24 +261,21 @@ public class ItemEnergyBags extends Item implements IItemStackInventory, IProper
                 growingBuffer.flip();
                 player.openMenu(getInventory(player, player.getItemInHand(hand)), buf -> buf.writeBytes(growingBuffer));
 
-
                 return InteractionResultHolder.success(player.getItemInHand(hand));
-
             }
         }
         return InteractionResultHolder.pass(player.getItemInHand(hand));
     }
-
 
     @Override
     public String[] properties() {
         return new String[]{"open"};
     }
 
-
     @OnlyIn(Dist.CLIENT)
     @Override
-    public float getItemProperty(ItemStack itemStack, ClientLevel level, LivingEntity entity, int p174679, String property) {
+    public float getItemProperty(ItemStack itemStack, ClientLevel level, LivingEntity entity, int p174679,
+            String property) {
         return itemStack.getOrDefault(DataComponentsInit.CONTAINER, ContainerItem.EMPTY).open() ? 1 : 0;
     }
 

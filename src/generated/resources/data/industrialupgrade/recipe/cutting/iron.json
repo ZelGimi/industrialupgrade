@@ -1,0 +1,20 @@
+{
+  "type": "industrialupgrade:cutting",
+  "inputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "c:plates/iron",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 4,
+      "id": "industrialupgrade:wiring/iron",
+      "toFluidRecipe": false
+    }
+  ]
+}

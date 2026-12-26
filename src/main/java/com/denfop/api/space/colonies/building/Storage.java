@@ -14,7 +14,6 @@ import java.util.List;
 import java.util.Objects;
 
 public class Storage implements IStorage {
-
     private final StorageBuilding storageBuilding;
     private final int maxvaluefluid;
     List<ItemStack> itemStackList;
@@ -116,7 +115,6 @@ public class Storage implements IStorage {
             this.getFluidStacks().add(fluidStack);
             return true;
         }
-
     }
 
     @Override
@@ -237,7 +235,6 @@ public class Storage implements IStorage {
         for (int i = 0; i < size; i++) {
             this.fluidStackList.add(FluidStack.parseOptional(tag.registryAccess(), nbt1.getCompound(String.valueOf(i))));
         }
-
     }
 
     @Override
@@ -284,5 +281,4 @@ public class Storage implements IStorage {
         }
         customPacketBuffer.writeNbt(nbt1);
     }
-
 }

@@ -1,0 +1,86 @@
+{
+  "type": "industrialupgrade:upgrade_machine",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:alloydoubleplate/duralumin",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:itemcore/phocore",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:alloydoubleplate/duralumin",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "components": {
+        "industrialupgrade:level_microchip": 9
+      },
+      "id": "industrialupgrade:circuit/spectralcircuit",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:upgradekitmachine/upgradepanelkitmachine2",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "components": {
+        "industrialupgrade:level_microchip": 9
+      },
+      "id": "industrialupgrade:circuit/spectralcircuit",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:quantumitems3",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:quantumitems4",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:quantumitems3",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "components": {
+        "industrialupgrade:upgrade_kit": {
+          "input": {
+            "count": 1,
+            "id": "industrialupgrade:basemachine/imp_matter"
+          },
+          "output": {
+            "count": 1,
+            "id": "industrialupgrade:basemachine/per_matter"
+          }
+        }
+      },
+      "id": "industrialupgrade:upgradekitmachine/upgradepanelkitmachine2",
+      "toFluidRecipe": false
+    }
+  ]
+}

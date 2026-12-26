@@ -30,7 +30,8 @@ public class ItemQuarryModule<T extends Enum<T> & ISubEnum> extends ItemMain<T> 
     }
 
     @Override
-    public void appendHoverText(ItemStack itemStack, @Nullable TooltipContext p_41422_, List<Component> p_41423_, TooltipFlag p_41424_) {
+    public void appendHoverText(ItemStack itemStack, @Nullable TooltipContext p_41422_, List<Component> p_41423_,
+            TooltipFlag p_41424_) {
         super.appendHoverText(itemStack, p_41422_, p_41423_, p_41424_);
         int meta = getElement().getId();
         switch (meta) {
@@ -51,8 +52,19 @@ public class ItemQuarryModule<T extends Enum<T> & ISubEnum> extends ItemMain<T> 
                 List<String> stringList = itemStack.getOrDefault(DataComponentsInit.LIST_STRING, Collections.emptyList());
 
                 for (String ore : stringList) {
-                    ItemStack stack = new ItemStack(BuiltInRegistries.ITEM.getTagOrEmpty(ItemTags.create(ResourceLocation.parse(ore))).iterator().next().value());
-                    p_41423_.add(stack.getDisplayName());
+                    if (ore == null || ore.isBlank())
+                        continue;
+                    ResourceLocation id = ResourceLocation.tryParse(ore);
+                    if (id == null) {
+                        p_41423_.add(Component.literal(ore));
+                        continue;
+                    }
+                    var entries = BuiltInRegistries.ITEM.getTagOrEmpty(ItemTags.create(id)).iterator();
+                    if (entries.hasNext()) {
+                        p_41423_.add(new ItemStack(entries.next().value()).getHoverName());
+                    } else {
+                        p_41423_.add(Component.literal(ore));
+                    }
                 }
                 break;
             case 13:
@@ -60,8 +72,19 @@ public class ItemQuarryModule<T extends Enum<T> & ISubEnum> extends ItemMain<T> 
                 stringList = itemStack.getOrDefault(DataComponentsInit.LIST_STRING, Collections.emptyList());
 
                 for (String ore : stringList) {
-                    ItemStack stack = new ItemStack(BuiltInRegistries.ITEM.getTagOrEmpty(ItemTags.create(ResourceLocation.parse(ore))).iterator().next().value());
-                    p_41423_.add(stack.getDisplayName());
+                    if (ore == null || ore.isBlank())
+                        continue;
+                    ResourceLocation id = ResourceLocation.tryParse(ore);
+                    if (id == null) {
+                        p_41423_.add(Component.literal(ore));
+                        continue;
+                    }
+                    var entries = BuiltInRegistries.ITEM.getTagOrEmpty(ItemTags.create(id)).iterator();
+                    if (entries.hasNext()) {
+                        p_41423_.add(new ItemStack(entries.next().value()).getHoverName());
+                    } else {
+                        p_41423_.add(Component.literal(ore));
+                    }
                 }
 
                 break;
@@ -74,10 +97,12 @@ public class ItemQuarryModule<T extends Enum<T> & ISubEnum> extends ItemMain<T> 
         }
         EnumQuarryModules enumQuarryModules = EnumQuarryModules.values()[meta];
         if (enumQuarryModules.cost < 0) {
-            p_41423_.add(Component.literal(ChatFormatting.GREEN + Localization.translate("iu.quarry_energy1") + (int) (Math.abs(enumQuarryModules.cost) * 100) +
+            p_41423_.add(Component.literal(ChatFormatting.GREEN + Localization.translate("iu.quarry_energy1")
+                    + (int)(Math.abs(enumQuarryModules.cost) * 100) +
                     "%"));
         } else if (enumQuarryModules.cost > 0) {
-            p_41423_.add(Component.literal(ChatFormatting.RED + Localization.translate("iu.quarry_energy") + (int) (enumQuarryModules.cost * 100) + "%"));
+            p_41423_.add(Component.literal(ChatFormatting.RED + Localization.translate("iu.quarry_energy")
+                    + (int)(enumQuarryModules.cost * 100) + "%"));
         }
     }
 

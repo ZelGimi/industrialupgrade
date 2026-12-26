@@ -24,7 +24,6 @@ import java.util.Set;
 ;
 
 public enum BlockCableEntity implements MultiBlockEntity, MultiBlockItem {
-
     glass(BlockEntityGlassCable.class, 0),
     glass1(BlockEntityGlass1Cable.class, 1),
     glass2(BlockEntityGlass2Cable.class, 2),
@@ -48,8 +47,8 @@ public enum BlockCableEntity implements MultiBlockEntity, MultiBlockItem {
 
     ;
 
-
-    static String[] name = {"itemcable", "itemcableo", "itemgoldcable", "itemgoldcablei", "itemgoldcableii", "itemironcable", "itemironcablei",
+    static String[] name = {"itemcable", "itemcableo", "itemgoldcable", "itemgoldcablei", "itemgoldcableii",
+                "itemironcable", "itemironcablei",
             "itemironcableii",
             "itemironcableiiii"
             , "itemglasscable"
@@ -70,8 +69,6 @@ public enum BlockCableEntity implements MultiBlockEntity, MultiBlockItem {
     BlockCableEntity(final Class<? extends BlockEntityBase> teClass, final int itemMeta) {
         this.teClass = teClass;
         this.itemMeta = itemMeta;
-
-
     }
 
     ;
@@ -86,14 +83,12 @@ public enum BlockCableEntity implements MultiBlockEntity, MultiBlockItem {
 
     public void buildDummies() {
         final ModContainer mc = IUCore.instance.modContainer;
-        if (mc == null || !Constants.MOD_ID.equals(mc.getModId())) {
-            throw new IllegalAccessError("Don't mess with this please.");
-        }
+
         if (this.teClass != null) {
             try {
-                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO, defaultState);
+                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO,
+                        defaultState);
             } catch (Exception e) {
-
             }
         }
     }
@@ -113,7 +108,6 @@ public enum BlockCableEntity implements MultiBlockEntity, MultiBlockItem {
         this.blockType = blockEntityType;
     }
 
-
     @Override
     public MapColor getMaterial() {
         return CABLE;
@@ -124,7 +118,6 @@ public enum BlockCableEntity implements MultiBlockEntity, MultiBlockItem {
         return this.name();
     }
 
-
     @Override
     public String getMainPath() {
         return "wiring";
@@ -134,7 +127,6 @@ public enum BlockCableEntity implements MultiBlockEntity, MultiBlockItem {
     public int getId() {
         return this.itemMeta;
     }
-
 
     @Override
     public boolean hasItem() {
@@ -184,7 +176,6 @@ public enum BlockCableEntity implements MultiBlockEntity, MultiBlockItem {
         return this.dummyTe;
     }
 
-
     @Override
     public boolean hasUniqueRender(ItemStack var1) {
         return true;
@@ -199,5 +190,4 @@ public enum BlockCableEntity implements MultiBlockEntity, MultiBlockItem {
     public String getUniqueName() {
         return "iu." + name[this.itemMeta];
     }
-
 }

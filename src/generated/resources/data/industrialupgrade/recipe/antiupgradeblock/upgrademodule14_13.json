@@ -1,0 +1,23 @@
+{
+  "type": "industrialupgrade:antiupgradeblock",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:armour/quantum_chestplate",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:upgrademodules/upgrademodule14",
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "mode_module": "flyspeed"
+  }
+}

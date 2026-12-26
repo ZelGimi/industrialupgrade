@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.Recipes;
@@ -38,12 +37,13 @@ import java.util.List;
 import java.util.Set;
 
 public class BlockEntitySunnariumPanelMaker extends BlockEntityDoubleElectricMachine implements IHasRecipe {
-
     public final ComponentBaseEnergy sunenergy;
     public final Inventory input_slot;
 
     public BlockEntitySunnariumPanelMaker(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismInt("sunnarium_panel_maker_energy_per_tick", 1), ModConfig.mechanismInt("sunnarium_panel_maker_operation_length", 300), 1, EnumDoubleElectricMachine.SUNNARIUM_PANEL, BlockSunnariumMakerEntity.gen_sunnarium_plate, pos, state);
+        super(ModConfig.mechanismInt("sunnarium_panel_maker_energy_per_tick", 1), ModConfig.mechanismInt("sunnarium_panel_maker_operation_length",
+                300), 1, EnumDoubleElectricMachine.SUNNARIUM_PANEL, BlockSunnariumMakerEntity.gen_sunnarium_plate,
+                pos, state);
         this.sunenergy = this.addComponent(ComponentBaseEnergy
                 .asBasicSink(EnergyType.SOLARIUM, this, 10000, 1));
         this.componentProcess.setHasAudio(false);
@@ -74,7 +74,8 @@ public class BlockEntitySunnariumPanelMaker extends BlockEntityDoubleElectricMac
 
     public static void addsunnuriumpanel(ItemStack container, ItemStack fill, ItemStack output) {
         final IInputHandler input = com.denfop.api.Recipes.inputFactory;
-        List<TagKey<Item>> tags = fill.getTags().filter(itemTagKey -> itemTagKey.location().getPath().split("/").length > 1).toList();
+        List<TagKey<Item>> tags = fill.getTags().filter(itemTagKey -> itemTagKey.location().getPath().split("/").length > 1)
+                .toList();
         TagKey<Item> tag = null;
         if (!tags.isEmpty())
             tag = tags.get(0);
@@ -125,7 +126,6 @@ public class BlockEntitySunnariumPanelMaker extends BlockEntityDoubleElectricMac
     }
 
     public void init() {
-
         addsunnuriumpanel(
                 new ItemStack(IUItem.sunnarium.getStack(2)),
                 new ItemStack(IUItem.plate.getStack(9)),
@@ -196,16 +196,12 @@ public class BlockEntitySunnariumPanelMaker extends BlockEntityDoubleElectricMac
                 new ItemStack(IUItem.plate.getStack(5)),
                 new ItemStack(IUItem.sunnariumpanel.getStack(12))
         );
-
     }
-
 
     @OnlyIn(Dist.CLIENT)
     public ScreenIndustrialUpgrade<ContainerMenuBase<?>> getGui(Player entityPlayer, ContainerMenuBase<?> isAdmin) {
         return new ScreenSunnariumPanelMaker((ContainerMenuDoubleElectricMachine) isAdmin);
-
     }
-
 
     public String getStartSoundFile() {
         return null;
@@ -214,7 +210,6 @@ public class BlockEntitySunnariumPanelMaker extends BlockEntityDoubleElectricMac
     public String getInterruptSoundFile() {
         return "Machines/InterruptOne.ogg";
     }
-
 
     public Set<UpgradableProperty> getUpgradableProperties() {
         return EnumSet.of(UpgradableProperty.Processing, UpgradableProperty.Transformer,
@@ -226,5 +221,4 @@ public class BlockEntitySunnariumPanelMaker extends BlockEntityDoubleElectricMac
     public SoundEvent getSound() {
         return null;
     }
-
 }

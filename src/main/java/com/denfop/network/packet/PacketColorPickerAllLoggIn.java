@@ -8,11 +8,9 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class PacketColorPickerAllLoggIn implements IPacket {
-
     private CustomPacketBuffer buffer;
 
     public PacketColorPickerAllLoggIn() {
-
     }
 
     public PacketColorPickerAllLoggIn(Player player) {
@@ -46,7 +44,6 @@ public class PacketColorPickerAllLoggIn implements IPacket {
     public void readPacket(final CustomPacketBuffer is, final Player entityPlayer) {
         int size = is.readInt();
         for (int i = 0; i < size; i++) {
-
             final String nick = is.readString();
             final PlayerStreakInfo playerStreakInfo = new PlayerStreakInfo(is);
             IUCore.mapStreakInfo.remove(nick);
@@ -58,5 +55,4 @@ public class PacketColorPickerAllLoggIn implements IPacket {
     public EnumTypePacket getPacketType() {
         return EnumTypePacket.SERVER;
     }
-
 }

@@ -10,7 +10,6 @@ import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 
 public class SpaceVolcanoFeature extends Feature<SpaceBodyFeatureConfig> {
-
     public SpaceVolcanoFeature(final Codec<SpaceBodyFeatureConfig> codec) {
         super(codec);
     }

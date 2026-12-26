@@ -4,7 +4,6 @@ import com.denfop.blockentity.mechanism.BlockEntityUpgradeMachineFactory;
 import net.minecraft.world.entity.player.Player;
 
 public class ContainerMenuUpgradeMachineFactory extends ContainerMenuFullInv<BlockEntityUpgradeMachineFactory> {
-
     public ContainerMenuUpgradeMachineFactory(BlockEntityUpgradeMachineFactory tileEntityBatteryFactory, Player var1) {
         super(tileEntityBatteryFactory, var1);
         for (int i = 0; i < 9; i++) {
@@ -20,5 +19,4 @@ public class ContainerMenuUpgradeMachineFactory extends ContainerMenuFullInv<Blo
             addSlotToContainer(new SlotInvSlot(tileEntityBatteryFactory.upgradeSlot, i, 152, 8 + i * 18));
         }
     }
-
 }

@@ -26,14 +26,14 @@ import net.minecraft.world.item.ItemStack;
 import javax.annotation.Nonnull;
 
 public class PrimalRollingCategory extends ScreenMain implements IRecipeCategory<PrimalRollingHandler> {
-
     private final IDrawableStatic bg;
     private final JeiInform jeiInform;
 
     public PrimalRollingCategory(
             IGuiHelper guiHelper, JeiInform jeiInform
     ) {
-        super(((BlockEntityFluidIntegrator) BlockBaseMachine3Entity.fluid_integrator.getDummyTe()).getGuiContainer(Minecraft.getInstance().player));
+        super(((BlockEntityFluidIntegrator) BlockBaseMachine3Entity.fluid_integrator.getDummyTe()).getGuiContainer(Minecraft
+                .getInstance().player));
         this.jeiInform = jeiInform;
         this.title = net.minecraft.network.chat.Component.literal(getTitles());
         bg = guiHelper.createDrawable(ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/common3" +
@@ -53,16 +53,15 @@ public class PrimalRollingCategory extends ScreenMain implements IRecipeCategory
         return Localization.translate(JEICompat.getBlockStack(BlockBaseMachine3Entity.rolling_machine).getDescriptionId());
     }
 
-
     @Nonnull
     @Override
     public IDrawable getBackground() {
         return bg;
     }
 
-
     @Override
-    public void draw(PrimalRollingHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX, double mouseY) {
+    public void draw(PrimalRollingHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX,
+            double mouseY) {
         drawSplitString(stack, Localization.translate("iu.rolling.jei"), 5, 3,
                 150 - 5, 4210752
         );
@@ -84,13 +83,9 @@ public class PrimalRollingCategory extends ScreenMain implements IRecipeCategory
 
         builder.addSlot(RecipeIngredientRole.INPUT, 30, 25).addItemStack(new ItemStack(IUItem.cutter.getItem()));
         builder.addSlot(RecipeIngredientRole.OUTPUT, 60, 25).addItemStack(recipe.getOutput());
-
     }
-
 
     protected ResourceLocation getTexture() {
         return ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guivein.png");
     }
-
-
 }

@@ -14,11 +14,10 @@ import net.minecraft.resources.ResourceLocation;
 import java.util.Collections;
 
 public class ScreenPerAlloySmelter<T extends ContainerMenuPerAlloySmelter> extends ScreenMain<ContainerMenuPerAlloySmelter> {
-
     public final ContainerMenuPerAlloySmelter container;
 
     public ScreenPerAlloySmelter(ContainerMenuPerAlloySmelter container1) {
-        super(container1, ((BlockEntityPerAlloySmelter) container1.base).getStyle());
+        super(container1,((BlockEntityPerAlloySmelter) container1.base).getStyle());
         this.container = container1;
 
         componentList.clear();
@@ -35,7 +34,8 @@ public class ScreenPerAlloySmelter<T extends ContainerMenuPerAlloySmelter> exten
         this.addComponent(new ScreenWidget(this, 30, 59, EnumTypeComponent.HEAT,
                 new WidgetDefault<>(((BlockEntityPerAlloySmelter) this.container.base).heat)
         ));
-        this.addComponent(new ScreenWidget(this, 10, 60, EnumTypeComponent.ENERGY, new WidgetDefault<>(this.container.base.energy)));
+        this.addComponent(new ScreenWidget(this, 10, 60, EnumTypeComponent.ENERGY, new WidgetDefault<>(this.container.base
+                .energy)));
         this.addComponent(new ScreenWidget(this, 3, 14, EnumTypeComponent.SOUND_BUTTON,
                 new WidgetDefault<>(new ComponentSoundButton(this.container.base, 10, this.container.base))
         ));
@@ -50,11 +50,8 @@ public class ScreenPerAlloySmelter<T extends ContainerMenuPerAlloySmelter> exten
         ));
     }
 
-
     @Override
     protected ResourceLocation getTexture() {
         return ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guimachine.png");
     }
-
-
 }

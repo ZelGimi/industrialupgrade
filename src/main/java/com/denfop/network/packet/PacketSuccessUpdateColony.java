@@ -8,7 +8,6 @@ import net.minecraft.world.item.ItemStack;
 import java.util.UUID;
 
 public class PacketSuccessUpdateColony implements IPacket {
-
     private CustomPacketBuffer buffer;
 
     ;
@@ -21,7 +20,7 @@ public class PacketSuccessUpdateColony implements IPacket {
         customPacketBuffer.writeByte(getId());
         customPacketBuffer.writeUUID(entityPlayer.getUUID());
         this.buffer = customPacketBuffer;
-        IUCore.network.getServer().sendPacket(this, customPacketBuffer, (ServerPlayer) entityPlayer);
+        IUCore.network.getServer().sendPacket(this, customPacketBuffer,(ServerPlayer) entityPlayer);
     }
 
     @Override
@@ -56,5 +55,4 @@ public class PacketSuccessUpdateColony implements IPacket {
     public EnumTypePacket getPacketType() {
         return EnumTypePacket.SERVER;
     }
-
 }

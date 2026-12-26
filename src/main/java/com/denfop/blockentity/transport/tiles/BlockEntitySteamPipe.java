@@ -1,6 +1,5 @@
 package com.denfop.blockentity.transport.tiles;
 
-
 import com.denfop.api.blockentity.MultiBlockEntity;
 import com.denfop.api.energy.networking.ConductorInfo;
 import com.denfop.api.otherenergies.common.*;
@@ -22,10 +21,7 @@ import net.neoforged.neoforge.common.NeoForge;
 import java.io.IOException;
 import java.util.*;
 
-
 public class BlockEntitySteamPipe extends BlockEntityMultiCable implements IConductor {
-
-
     public boolean addedToEnergyNet;
     protected SteamType cableType;
     Map<Direction, ITile> energyConductorMap = new HashMap<>();
@@ -125,7 +121,6 @@ public class BlockEntitySteamPipe extends BlockEntityMultiCable implements ICond
         }
     }
 
-
     public ICableItem getCableItem() {
         return cableType;
     }
@@ -142,7 +137,7 @@ public class BlockEntitySteamPipe extends BlockEntityMultiCable implements ICond
 
     public CompoundTag writeToNBT(CompoundTag nbt) {
         super.writeToNBT(nbt);
-        nbt.putByte("cableType", (byte) this.cableType.ordinal());
+        nbt.putByte("cableType",(byte) this.cableType.ordinal());
         return nbt;
     }
 
@@ -159,7 +154,8 @@ public class BlockEntitySteamPipe extends BlockEntityMultiCable implements ICond
         if (this.needUpdate) {
             this.energyConductorMap.clear();
             validReceivers.clear();
-            NeoForge.EVENT_BUS.post(new EnergyEvent(this.getWorld(), EnumTypeEvent.LOAD, EnergyType.STEAM, this));
+            NeoForge.EVENT_BUS.post(new EnergyEvent(this.getWorld(), EnumTypeEvent.LOAD, EnergyType.STEAM,
+                    this));
             this.needUpdate = false;
             this.updateConnectivity();
         }
@@ -174,40 +170,36 @@ public class BlockEntitySteamPipe extends BlockEntityMultiCable implements ICond
         if (!this.getWorld().isClientSide && !addedToEnergyNet) {
             this.energyConductorMap.clear();
             this.validReceivers.clear();
-            NeoForge.EVENT_BUS.post(new EnergyEvent(this.getWorld(), EnumTypeEvent.LOAD, EnergyType.STEAM, this));
+            NeoForge.EVENT_BUS.post(new EnergyEvent(this.getWorld(), EnumTypeEvent.LOAD, EnergyType.STEAM,
+                    this));
             this.addedToEnergyNet = true;
             this.updateConnectivity();
-
         }
-
     }
 
     public void onUnloaded() {
         if (!this.getWorld().isClientSide && this.addedToEnergyNet) {
-            NeoForge.EVENT_BUS.post(new EnergyEvent(this.getWorld(), EnumTypeEvent.UNLOAD, EnergyType.STEAM, this));
+            NeoForge.EVENT_BUS.post(new EnergyEvent(this.getWorld(), EnumTypeEvent.UNLOAD, EnergyType.STEAM,
+                    this));
             this.addedToEnergyNet = false;
         }
 
-
         super.onUnloaded();
     }
-
 
     public void onNeighborChange(BlockState neighbor, BlockPos neighborPos) {
         super.onNeighborChange(neighbor, neighborPos);
         if (!this.getWorld().isClientSide) {
             this.updateConnectivity();
         }
-
     }
-
 
     public void updateConnectivity() {
         byte newConnectivity = 0;
         Direction[] var4 = Direction.values();
         final Map<Direction, ITile> map = this.energyConductorMap;
         for (Direction dir : var4) {
-            newConnectivity = (byte) (newConnectivity << 1);
+            newConnectivity = (byte)(newConnectivity << 1);
             final ITile tile = map.get(dir);
             if (dir != null && !getBlackList().contains(dir)) {
                 if (tile instanceof IAcceptor && ((IAcceptor) tile).acceptsFrom(
@@ -217,17 +209,14 @@ public class BlockEntitySteamPipe extends BlockEntityMultiCable implements ICond
                         this,
                         dir.getOpposite()
                 )) {
-                    newConnectivity = (byte) (newConnectivity + 1);
+                    newConnectivity = (byte)(newConnectivity + 1);
                 }
             }
-
-
         }
 
         setConnectivity(newConnectivity);
         this.cableItem = cableType;
     }
-
 
     public boolean wrenchCanRemove(Player player) {
         return false;
@@ -242,14 +231,12 @@ public class BlockEntitySteamPipe extends BlockEntityMultiCable implements ICond
     }
 
     public boolean canInteractWith() {
-
         return true;
     }
 
     public double getConductorBreakdownEnergy(EnergyType type) {
         return this.cableType.capacity + 1;
     }
-
 
     @Override
     public EnergyType getEnergyType() {
@@ -265,7 +252,6 @@ public class BlockEntitySteamPipe extends BlockEntityMultiCable implements ICond
     public List<EnergyType> getEnergies() {
         return null;
     }
-
 
     public CustomPacketBuffer writePacket() {
         final CustomPacketBuffer packet = super.writePacket();
@@ -289,11 +275,8 @@ public class BlockEntitySteamPipe extends BlockEntityMultiCable implements ICond
         }
     }
 
-
     @Override
     public BlockEntity getTile() {
         return this;
     }
-
-
 }

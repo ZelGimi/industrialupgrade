@@ -7,16 +7,17 @@ import net.minecraft.client.renderer.GameRenderer;
 import org.joml.Matrix4f;
 
 public final class ColorPickerRenderUtil {
-
     private ColorPickerRenderUtil() {
     }
 
-    public static void drawPanel(GuiGraphics graphics, int x, int y, int width, int height, int fillColor, int borderColor) {
+    public static void drawPanel(GuiGraphics graphics, int x, int y, int width, int height, int fillColor,
+            int borderColor) {
         graphics.fill(x, y, x + width, y + height, fillColor);
         drawBorder(graphics, x, y, width, height, borderColor);
     }
 
-    public static void drawInsetPanel(GuiGraphics graphics, int x, int y, int width, int height, int fillColor, int borderColor) {
+    public static void drawInsetPanel(GuiGraphics graphics, int x, int y, int width, int height, int fillColor,
+            int borderColor) {
         graphics.fill(x, y, x + width, y + height, fillColor);
         drawBorder(graphics, x, y, width, height, borderColor);
         graphics.fill(x + 1, y + 1, x + width - 1, y + 2, 0x1FFFFFFF);
@@ -36,7 +37,8 @@ public final class ColorPickerRenderUtil {
             for (int xx = 0; xx < width; xx += size) {
                 boolean odd = (((xx / size) + (yy / size)) & 1) == 0;
                 int color = odd ? 0xFF2A2F38 : 0xFF20252E;
-                graphics.fill(x + xx, y + yy, Math.min(x + xx + size, x + width), Math.min(y + yy + size, y + height), color);
+                graphics.fill(x + xx, y + yy, Math.min(x + xx + size, x + width), Math.min(y + yy + size, y
+                        + height), color);
             }
         }
     }
@@ -59,11 +61,13 @@ public final class ColorPickerRenderUtil {
         RenderSystem.disableBlend();
     }
 
-    public static void drawHorizontalGradient(PoseStack poseStack, float x, float y, float width, float height, int leftColor, int rightColor) {
+    public static void drawHorizontalGradient(PoseStack poseStack, float x, float y, float width, float height,
+            int leftColor, int rightColor) {
         drawGradientRect(poseStack, x, y, width, height, leftColor, rightColor, rightColor, leftColor);
     }
 
-    public static void drawVerticalGradient(PoseStack poseStack, float x, float y, float width, float height, int topColor, int bottomColor) {
+    public static void drawVerticalGradient(PoseStack poseStack, float x, float y, float width, float height,
+            int topColor, int bottomColor) {
         drawGradientRect(poseStack, x, y, width, height, topColor, topColor, bottomColor, bottomColor);
     }
 

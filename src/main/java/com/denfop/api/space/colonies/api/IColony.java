@@ -15,7 +15,6 @@ import java.util.List;
 import java.util.UUID;
 
 public interface IColony {
-
     CustomPacketBuffer writePacket(RegistryAccess registryAccess);
 
     boolean isAuto();
@@ -128,13 +127,11 @@ public interface IColony {
 
     void addOxygen(int oxygen);
 
-
     void addEnergy(int energy);
 
     void addMaxOxygen(int oxygen);
 
     void addMaxEnergy(int energy);
-
 
     CompoundTag writeNBT(CompoundTag tag, HolderLookup.Provider p_323640_);
 
@@ -143,7 +140,6 @@ public interface IColony {
     List<IStorage> getStorageList();
 
     void addStorage(IStorage storage);
-
 
     int getNeededWorkers();
 
@@ -170,5 +166,4 @@ public interface IColony {
     boolean canUseOxygen(EnumHouses houses);
 
     void addFreeWorkers(int prev);
-
 }

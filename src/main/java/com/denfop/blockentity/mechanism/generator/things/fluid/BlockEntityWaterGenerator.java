@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism.generator.things.fluid;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.blockentity.MultiBlockEntity;
@@ -38,7 +37,6 @@ import java.util.EnumSet;
 import java.util.Set;
 
 public class BlockEntityWaterGenerator extends BlockEntityElectricMachine implements IUpgradableBlock {
-
     public final InventoryUpgrade upgradeSlot;
     public final InventoryOutput outputSlot;
     public final InventoryFluid containerslot;
@@ -48,7 +46,8 @@ public class BlockEntityWaterGenerator extends BlockEntityElectricMachine implem
     private double lastEnergy;
 
     public BlockEntityWaterGenerator(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismDouble("water_generator_energy_storage", 10000.0D), 1, 1, BlockBaseMachine3Entity.watergenerator, pos, state);
+        super(ModConfig.mechanismDouble("water_generator_energy_storage", 10000.0D), 1, 1, BlockBaseMachine3Entity.watergenerator,
+                pos, state);
 
         this.energycost = 40;
         this.outputSlot = new InventoryOutput(this, 1);
@@ -65,9 +64,10 @@ public class BlockEntityWaterGenerator extends BlockEntityElectricMachine implem
                 Fluids.fluidPredicate(net.minecraft.world.level.material.Fluids.WATER)
         );
         this.upgradeSlot = new InventoryUpgrade(this, 4);
-        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("water_generator_soil_pollution_amount", 0.25D)));
-        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("water_generator_air_pollution_amount", 0.25D)));
-
+        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("water_generator_soil_pollution_amount",
+                0.25D)));
+        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("water_generator_air_pollution_amount",
+                0.25D)));
     }
 
     private static int applyModifier(int extra) {
@@ -99,13 +99,10 @@ public class BlockEntityWaterGenerator extends BlockEntityElectricMachine implem
         if (!this.getWorld().isClientSide) {
             this.setUpgradestat();
         }
-
     }
-
 
     public void updateEntityServer() {
         super.updateEntityServer();
-
 
         if (!(this.energy.getEnergy() <= 0.0D) && this.fluidTank.getFluidAmount() < this.fluidTank.getCapacity()) {
             if (!this.getActive()) {
@@ -124,7 +121,6 @@ public class BlockEntityWaterGenerator extends BlockEntityElectricMachine implem
             }
 
             this.lastEnergy = this.energy.getEnergy();
-
         } else {
             if (this.getActive()) {
                 this.setActive(false);
@@ -142,19 +138,20 @@ public class BlockEntityWaterGenerator extends BlockEntityElectricMachine implem
     }
 
     public void attemptGeneration() {
-        int k = (int) (this.energy.getEnergy() / this.energycost);
+        int k = (int)(this.energy.getEnergy() / this.energycost);
         int m;
 
         if (this.fluidTank.getFluidAmount() + 1 > this.fluidTank.getCapacity()) {
             return;
         }
         m = this.fluidTank.getCapacity() - this.fluidTank.getFluidAmount();
-        this.fluidTank.fill(new FluidStack(net.minecraft.world.level.material.Fluids.WATER, Math.min(m, k)), IFluidHandler.FluidAction.EXECUTE);
+        this.fluidTank.fill(new FluidStack(net.minecraft.world.level.material.Fluids.WATER, Math.min(m, k)),
+                IFluidHandler.FluidAction.EXECUTE);
         this.energy.useEnergy(this.energycost * Math.min(m, k));
     }
 
     public String getProgressAsString() {
-        int p = Math.min((int) (this.energy.getEnergy() * 100.0D / this.energycost), 100);
+        int p = Math.min((int)(this.energy.getEnergy() * 100.0D / this.energycost), 100);
         return "" + p + "%";
     }
 
@@ -164,10 +161,10 @@ public class BlockEntityWaterGenerator extends BlockEntityElectricMachine implem
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenWaterGenerator((ContainerMenuWaterGenerator) menu);
     }
-
 
     public void setUpgradestat() {
         this.energy.setSinkTier(applyModifier(this.upgradeSlot.extraTier));
@@ -180,10 +177,8 @@ public class BlockEntityWaterGenerator extends BlockEntityElectricMachine implem
         );
     }
 
-
     @Override
     public SoundEvent getSound() {
         return null;
     }
-
 }

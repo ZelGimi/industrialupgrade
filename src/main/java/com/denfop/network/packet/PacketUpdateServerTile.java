@@ -10,11 +10,9 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import java.io.IOException;
 
 public class PacketUpdateServerTile implements IPacket {
-
     private CustomPacketBuffer buffer;
 
     public PacketUpdateServerTile() {
-
     }
 
     public PacketUpdateServerTile(BlockEntity te, double event) {
@@ -65,6 +63,4 @@ public class PacketUpdateServerTile implements IPacket {
     public EnumTypePacket getPacketType() {
         return EnumTypePacket.CLIENT;
     }
-
-
 }

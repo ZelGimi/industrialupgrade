@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism.combpump;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.api.blockentity.MultiBlockEntity;
 import com.denfop.api.container.CustomWorldContainer;
@@ -44,8 +43,8 @@ import java.util.EnumSet;
 import java.util.List;
 import java.util.Set;
 
-public class BlockEntityCombinedPump extends BlockEntityElectricLiquidTankInventory implements IUpgradableBlock, IType {
-
+public class BlockEntityCombinedPump extends BlockEntityElectricLiquidTankInventory implements IUpgradableBlock,
+        IType {
     public final int defaultTier;
     public final double defaultEnergyStorage;
     public final double defaultEnergyConsume;
@@ -65,7 +64,8 @@ public class BlockEntityCombinedPump extends BlockEntityElectricLiquidTankInvent
     public int y;
     boolean canWork = true;
 
-    public BlockEntityCombinedPump(int size, int operationLength, EnumTypePump typePump, MultiBlockEntity block, BlockPos pos, BlockState state) {
+    public BlockEntityCombinedPump(int size, int operationLength, EnumTypePump typePump, MultiBlockEntity block,
+            BlockPos pos, BlockState state) {
         super(ModConfig.mechanismDouble("combined_pump_energy_storage", 0.0D), 0, size, block, pos, state);
         this.containerSlot = new InventoryFluid(
                 this,
@@ -82,7 +82,6 @@ public class BlockEntityCombinedPump extends BlockEntityElectricLiquidTankInvent
         this.defaultTier = 1;
         this.defaultEnergyStorage = this.operationLength;
         this.fluidTank.setTypeItemSlot(Inventory.TypeItemSlot.OUTPUT);
-
     }
 
     private static int applyModifier(int base, int extra, double multiplier) {
@@ -106,7 +105,6 @@ public class BlockEntityCombinedPump extends BlockEntityElectricLiquidTankInvent
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     @Override
@@ -116,7 +114,8 @@ public class BlockEntityCombinedPump extends BlockEntityElectricLiquidTankInvent
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(final Player var1, final ContainerMenuBase<? extends CustomWorldContainer> var2) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(final Player var1,
+            final ContainerMenuBase<? extends CustomWorldContainer> var2) {
         return new ScreenCompPump((ContainerMenuCombPump) var2);
     }
 
@@ -138,7 +137,6 @@ public class BlockEntityCombinedPump extends BlockEntityElectricLiquidTankInvent
     public void updateEntityServer() {
         super.updateEntityServer();
         if (canWork && this.energyQe.canUseEnergy((this.energyConsume))) {
-
             if (this.progress < this.operationLength) {
                 ++this.progress;
                 this.energyQe.useEnergy(energyConsume);
@@ -160,7 +158,6 @@ public class BlockEntityCombinedPump extends BlockEntityElectricLiquidTankInvent
                         this.progress = 0;
                     }
                 }
-
             }
         }
 
@@ -176,13 +173,10 @@ public class BlockEntityCombinedPump extends BlockEntityElectricLiquidTankInvent
             }
         }
 
-
         this.guiProgress = (float) this.progress / (float) this.operationLength;
         if (this.upgradeSlot.tickNoMark()) {
             setUpgradestat();
         }
-
-
     }
 
     public boolean operate(int x, int y, int z) {
@@ -192,7 +186,6 @@ public class BlockEntityCombinedPump extends BlockEntityElectricLiquidTankInvent
         FluidStack liquid;
         boolean canOperate = false;
 
-
         if (this.fluidTank.getFluidAmount() >= this.fluidTank.getCapacity()) {
             return false;
         }
@@ -201,10 +194,7 @@ public class BlockEntityCombinedPump extends BlockEntityElectricLiquidTankInvent
         if (this.getFluidTank().fill(liquid, IFluidHandler.FluidAction.SIMULATE) > 0) {
             this.getFluidTank().fill(liquid, IFluidHandler.FluidAction.EXECUTE);
             canOperate = true;
-
-
         }
-
 
         return canOperate;
     }
@@ -243,12 +233,12 @@ public class BlockEntityCombinedPump extends BlockEntityElectricLiquidTankInvent
             y = this.pos.getY() - 1;
             z = this.pos.getZ();
         }
-
     }
 
     public void setUpgradestat() {
         double previousProgress = (double) this.progress / (double) this.operationLength;
-        double stackOpLen = ((double) this.defaultOperationLength + (double) this.upgradeSlot.extraProcessTime) * 64.0D * this.upgradeSlot.processTimeMultiplier;
+        double stackOpLen = ((double) this.defaultOperationLength + (double) this.upgradeSlot.extraProcessTime) * 64.0D * this
+                .upgradeSlot.processTimeMultiplier;
         this.operationsPerTick = (int) Math.min(Math.ceil(64.0D / stackOpLen), 2.147483647E9D);
         this.operationLength = (int) Math.round(stackOpLen * (double) this.operationsPerTick / 64.0D);
         this.energyConsume = applyModifier(this.defaultEnergyConsume, this.upgradeSlot.extraEnergyDemand, 1);
@@ -262,9 +252,8 @@ public class BlockEntityCombinedPump extends BlockEntityElectricLiquidTankInvent
             this.operationLength = 1;
         }
 
-        this.progress = (short) ((int) Math.floor(previousProgress * (double) this.operationLength + 0.1D));
+        this.progress = (short)((int) Math.floor(previousProgress * (double) this.operationLength + 0.1D));
     }
-
 
     public void addInformation(ItemStack stack, List<String> tooltip) {
         if (!Keyboard.isKeyDown(Keyboard.KEY_LSHIFT)) {
@@ -276,7 +265,6 @@ public class BlockEntityCombinedPump extends BlockEntityElectricLiquidTankInvent
             tooltip.add(Localization.translate("iu.machines_work_length") + this.defaultOperationLength);
         }
         super.addInformation(stack, tooltip);
-
     }
 
     public double getEnergy() {
@@ -320,7 +308,6 @@ public class BlockEntityCombinedPump extends BlockEntityElectricLiquidTankInvent
         );
     }
 
-
     @Override
     public EnumTypeStyle getStyle() {
         return null;
@@ -330,5 +317,4 @@ public class BlockEntityCombinedPump extends BlockEntityElectricLiquidTankInvent
     public SoundEvent getSound() {
         return EnumSound.PumpOp.getSoundEvent();
     }
-
 }

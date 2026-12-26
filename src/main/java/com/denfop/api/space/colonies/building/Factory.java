@@ -12,7 +12,6 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 
 public class Factory extends Building implements IFactory {
-
     public final EnumTypeFactory typeFactory;
     byte people;
 
@@ -55,7 +54,7 @@ public class Factory extends Building implements IFactory {
     @Override
     public CompoundTag writeTag(final CompoundTag tag, HolderLookup.Provider p_323640_) {
         super.writeTag(tag, p_323640_);
-        tag.putByte("id", (byte) this.getType().ordinal());
+        tag.putByte("id",(byte) this.getType().ordinal());
         tag.putByte("people", people);
         return tag;
     }
@@ -69,7 +68,7 @@ public class Factory extends Building implements IFactory {
     public void work() {
         if (this.getColony().getEnergy() >= this.typeFactory.getEnergy()) {
             this.getColony().useEnergy(this.typeFactory.getEnergy());
-            this.getColony().addFood((int) (this.people * 2 * this.getColony().getPercentEntertainment()));
+            this.getColony().addFood((int)(this.people * 2 * this.getColony().getPercentEntertainment()));
         } else {
             if (!(this.getColony().getProblems().contains(EnumProblems.ENERGY))) {
                 this.getColony().getProblems().add(EnumProblems.ENERGY);
@@ -86,7 +85,6 @@ public class Factory extends Building implements IFactory {
     public int getPeople() {
         return people;
     }
-
 
     @Override
     public int getWorkers() {
@@ -117,5 +115,4 @@ public class Factory extends Building implements IFactory {
     public void removeWorkers(final int remove) {
         people -= remove;
     }
-
 }

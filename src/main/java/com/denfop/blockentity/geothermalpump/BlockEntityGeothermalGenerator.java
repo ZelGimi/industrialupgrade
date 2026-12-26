@@ -21,7 +21,6 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
 public class BlockEntityGeothermalGenerator extends BlockEntityMultiBlockElement implements IGenerator {
-
     private final ComponentBaseEnergy energy;
     private final Fluids fluids;
     private final Fluids.InternalFluidTank fluidTank;
@@ -50,8 +49,8 @@ public class BlockEntityGeothermalGenerator extends BlockEntityMultiBlockElement
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
-
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenGeothermalGenerator((ContainerMenuGeothermalgenerator) menu);
     }
 
@@ -69,5 +68,4 @@ public class BlockEntityGeothermalGenerator extends BlockEntityMultiBlockElement
     public BlockTileEntity getBlock() {
         return IUItem.geothermalpump.getBlock(getTeBlock());
     }
-
 }

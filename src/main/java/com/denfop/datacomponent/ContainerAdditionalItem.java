@@ -16,7 +16,6 @@ import java.util.List;
 import java.util.Objects;
 
 public record ContainerAdditionalItem(List<ItemStack> listItem) {
-
     public static final ContainerAdditionalItem EMPTY = new ContainerAdditionalItem(new ArrayList<>());
 
     public static final Codec<ItemStack> CUSTOM_ITEMSTACK_CODEC = Codec.either(
@@ -26,9 +25,9 @@ public record ContainerAdditionalItem(List<ItemStack> listItem) {
             either -> {
                 if (either.left().isPresent() && either.left().get().equals("empty")) {
                     return ItemStack.EMPTY;
-                }
+        }
                 return either.right().orElse(ItemStack.EMPTY);
-            },
+    },
             stack -> stack.isEmpty() ? Either.left("empty") : Either.right(stack)
     );
 
@@ -41,18 +40,18 @@ public record ContainerAdditionalItem(List<ItemStack> listItem) {
                 CustomPacketBuffer packetBuffer = new CustomPacketBuffer(buf);
                 try {
                     EncoderHandler.encode(packetBuffer, value.listItem());
-                } catch (IOException e) {
+        } catch (IOException e) {
                     throw new RuntimeException(e);
-                }
-            },
+        }
+    },
             buf -> {
                 CustomPacketBuffer packetBuffer = new CustomPacketBuffer(buf);
                 try {
                     return new ContainerAdditionalItem((List<ItemStack>) DecoderHandler.decode(packetBuffer));
-                } catch (IOException e) {
+        } catch (IOException e) {
                     throw new RuntimeException(e);
-                }
-            }
+        }
+    }
     );
 
     private static List<ItemStack> copyStacks(List<ItemStack> source) {

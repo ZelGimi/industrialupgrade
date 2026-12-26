@@ -37,7 +37,6 @@ import java.util.Collections;
 import java.util.stream.Collectors;
 
 public class BlockEntityLimiter extends BlockEntityInventory implements IUpdatableTileEvent, AudioFixer {
-
     private final Energy energy;
     public EnumTypeAudio typeAudio = EnumTypeAudio.OFF;
     public EnumTypeAudio[] valuesAudio;
@@ -72,7 +71,6 @@ public class BlockEntityLimiter extends BlockEntityInventory implements IUpdatab
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     @Override
@@ -128,12 +126,12 @@ public class BlockEntityLimiter extends BlockEntityInventory implements IUpdatab
             this.getWorld().playSound(null, this.pos, getSound(), SoundSource.BLOCKS, 1F, 1);
         } else if (soundEvent == 1) {
             new PacketStopSound(getWorld(), this.pos);
-            this.getWorld().playSound(null, this.pos, EnumSound.InterruptOne.getSoundEvent(), SoundSource.BLOCKS, 1F, 1);
+            this.getWorld().playSound(null, this.pos, EnumSound.InterruptOne.getSoundEvent(), SoundSource.BLOCKS,
+                    1F, 1);
         } else {
             new PacketStopSound(getWorld(), this.pos);
         }
     }
-
 
     @Override
     public void onLoaded() {
@@ -164,13 +162,11 @@ public class BlockEntityLimiter extends BlockEntityInventory implements IUpdatab
         } else {
             this.max_value = 0;
         }
-
     }
 
     @Override
     public void updateEntityServer() {
         super.updateEntityServer();
-
     }
 
     @Override
@@ -192,7 +188,6 @@ public class BlockEntityLimiter extends BlockEntityInventory implements IUpdatab
 
     @Override
     public void updateTileServer(final Player entityPlayer, final double i) {
-
         this.energy.limit_amount += i;
         this.energy.limit_amount = (int) Math.min(this.max_value, this.energy.limit_amount);
         this.energy.limit_amount = (int) Math.max(0, this.energy.limit_amount);
@@ -204,7 +199,6 @@ public class BlockEntityLimiter extends BlockEntityInventory implements IUpdatab
         this.energy.setCapacity(this.energy.limit_amount);
         initiate(2);
         initiate(0);
-
     }
 
     @Override
@@ -214,9 +208,8 @@ public class BlockEntityLimiter extends BlockEntityInventory implements IUpdatab
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenBlockLimiter((ContainerMenuBlockLimiter) menu);
     }
-
-
 }

@@ -1,7 +1,6 @@
 package com.denfop.render.panel;
 
 public class DataPollution {
-
     private PollutionModel model;
     private int index;
 
@@ -25,5 +24,4 @@ public class DataPollution {
     public void setModel(final PollutionModel model) {
         this.model = model;
     }
-
 }

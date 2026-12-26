@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.blockentity.MultiBlockEntity;
@@ -30,14 +29,11 @@ import java.util.List;
 
 public class BlockEntityTunerWireless extends BlockEntityElectricMachine
         implements IUpdatableTileEvent {
-
-
     public final InventoryTuner inputslot;
 
-
     public BlockEntityTunerWireless(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismDouble("wireless_adjuster_energy_storage", 0.0D), 10, 1, BlockBaseMachine3Entity.tuner, pos, state);
-
+        super(ModConfig.mechanismDouble("wireless_adjuster_energy_storage", 0.0D), 10, 1, BlockBaseMachine3Entity.tuner,
+                pos, state);
 
         this.inputslot = new InventoryTuner(this);
     }
@@ -57,7 +53,6 @@ public class BlockEntityTunerWireless extends BlockEntityElectricMachine
     }
 
     public void updateEntityServer() {
-
         super.updateEntityServer();
         if (getWorld().getGameTime() % 40 == 0) {
             if (getActive()) {
@@ -66,18 +61,16 @@ public class BlockEntityTunerWireless extends BlockEntityElectricMachine
         }
     }
 
-
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
-
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenTunerWireless((ContainerMenuTunerWireless) menu);
     }
 
     public ContainerMenuTunerWireless getGuiContainer(Player entityPlayer) {
         return new ContainerMenuTunerWireless(entityPlayer, this);
     }
-
 
     @Override
     public SoundEvent getSound() {
@@ -88,15 +81,13 @@ public class BlockEntityTunerWireless extends BlockEntityElectricMachine
     public void updateTileServer(Player player, double event) {
         if (!this.inputslot.isEmpty()) {
             initiate(1);
-            WirelessConnection wirelessConnection = this.inputslot.get(0).getOrDefault(DataComponentsInit.WIRELESS, WirelessConnection.EMPTY);
+            WirelessConnection wirelessConnection = this.inputslot.get(0).getOrDefault(DataComponentsInit.WIRELESS,
+                    WirelessConnection.EMPTY);
 
             boolean change = wirelessConnection.change();
             change = !change;
             wirelessConnection.updateChange(this.inputslot.get(0), change);
             setActive(true);
         }
-
-
     }
-
 }

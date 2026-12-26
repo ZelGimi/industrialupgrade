@@ -23,11 +23,10 @@ import java.util.Collections;
 import java.util.List;
 
 public class ItemRecipeSchedule extends Item implements IItemTab, IProperties {
-
     private final String name;
 
     public ItemRecipeSchedule() {
-        super(new Properties().stacksTo(1).setNoRepair());
+        super(new Properties().stacksTo(64).setNoRepair());
         this.name = "recipe_schedule";
         IUCore.proxy.addProperties(this);
     }
@@ -37,18 +36,16 @@ public class ItemRecipeSchedule extends Item implements IItemTab, IProperties {
         return new String[]{"mode"};
     }
 
-
     @OnlyIn(Dist.CLIENT)
     @Override
-    public float getItemProperty(ItemStack itemStack, ClientLevel level, LivingEntity entity, int p174679, String property) {
+    public float getItemProperty(ItemStack itemStack, ClientLevel level, LivingEntity entity, int p174679,
+            String property) {
         return itemStack.getOrDefault(DataComponentsInit.BLACK_LIST, false) ? 1 : 0;
     }
 
     public List<ItemStack> getItems(ItemStack stack) {
-
         return stack.getOrDefault(DataComponentsInit.LIST_STACK, Collections.emptyList());
     }
-
 
     @Override
     public void appendHoverText(
@@ -60,14 +57,14 @@ public class ItemRecipeSchedule extends Item implements IItemTab, IProperties {
         if (!Keyboard.isKeyDown(Keyboard.KEY_LSHIFT)) {
             tooltip.add(Component.translatable("press.lshift"));
         } else {
-
             for (ItemStack description : getItems(stack)) {
-                tooltip.add(Component.literal(ChatFormatting.GREEN + com.denfop.utils.ModUtils.cleanComponentString(description.getHoverName().getString())));
+                tooltip.add(Component.empty().withStyle(ChatFormatting.GREEN).append(description.getHoverName().copy()));
             }
         }
     }
 
-    public RecipeArrayList<IRecipeInputStack> getInputs(HolderLookup.Provider provider, IBaseRecipe baseRecipe, ItemStack stack) {
+    public RecipeArrayList<IRecipeInputStack> getInputs(HolderLookup.Provider provider, IBaseRecipe baseRecipe,
+            ItemStack stack) {
         return getInputs(baseRecipe, stack);
     }
 
@@ -118,8 +115,6 @@ public class ItemRecipeSchedule extends Item implements IItemTab, IProperties {
                 }
             }
             return recipeArrayList;
-
-
         }
     }
 
@@ -127,35 +122,4 @@ public class ItemRecipeSchedule extends Item implements IItemTab, IProperties {
     public CreativeModeTab getItemCategory() {
         return IUCore.ItemTab;
     }
-
-  /*  @Override
-    @SideOnly(Side.CLIENT)
-    public void addInformation(
-            final ItemStack stack,
-            @Nullable final World worldIn,
-            final List<String> tooltip,
-            final ITooltipFlag flagIn
-    ) {
-        if (!Keyboard.isKeyDown(Keyboard.KEY_LSHIFT)) {
-            tooltip.add(Localization.translate("press.lshift"));
-        } else {
-            final NBTTagCompound nbt = ModUtils.nbt(stack);
-            List<BagsDescription> list = new ArrayList<>();
-            for (int i = 0; i < 9; i++) {
-                if (!nbt.hasKey("recipe_" + i)) {
-                    continue;
-                }
-                ItemStack stack1 = new ItemStack(nbt.getCompoundTag("recipe_" + i));
-                if (!stack1.isEmpty()) {
-                    list.add(new BagsDescription(stack1));
-                }
-            }
-            for (BagsDescription description : list) {
-                tooltip.add(TextFormatting.GREEN + description.getStack().getDisplayName());
-            }
-        }
-        super.addInformation(stack, worldIn, tooltip, flagIn);
-    }*/
-
-
 }

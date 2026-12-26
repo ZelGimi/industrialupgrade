@@ -18,7 +18,6 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 public final class IntroChangelogService {
-
     private static final String MOD_ID = Constants.MOD_ID;
     private static final String RAW_URL_PATTERN =
             "https://raw.githubusercontent.com/ZelGimi/industrialupgrade/%s/changelog.txt";
@@ -248,7 +247,6 @@ public final class IntroChangelogService {
     }
 
     public record VersionBase(int major, int minor) implements Comparable<VersionBase> {
-
         public static VersionBase from(String version) {
             if (version == null || version.isBlank()) {
                 return new VersionBase(0, 0);

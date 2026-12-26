@@ -7,7 +7,6 @@ import com.denfop.api.recipe.MachineRecipe;
 import com.denfop.componets.ComponentProgress;
 
 public interface IFurnace extends IUpdateTick, IMultiElement {
-
     InventoryRecipes getInvSlot();
 
     MachineRecipe getOutput();
@@ -21,5 +20,4 @@ public interface IFurnace extends IUpdateTick, IMultiElement {
     boolean isChangeRecipe();
 
     void setChangeRecipe(final boolean changeRecipe);
-
 }

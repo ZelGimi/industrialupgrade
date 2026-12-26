@@ -9,7 +9,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityUEVTransformer extends BlockEntityTransformer {
-
     public BlockEntityUEVTransformer(BlockPos pos, BlockState state) {
         super(7, BlockTransformerEntity.uev, pos, state);
     }

@@ -1,0 +1,30 @@
+{
+  "type": "industrialupgrade:converter",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:itemdoubleplates/magnesium_doubleplate",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:itemdoubleplates/magnesium_doubleplate",
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "quantitysolid_0": 108.0,
+    "quantitysolid_1": 0.0,
+    "quantitysolid_2": 0.0,
+    "quantitysolid_3": 0.0,
+    "quantitysolid_4": 0.0,
+    "quantitysolid_5": 288.0,
+    "quantitysolid_6": 0.0,
+    "quantitysolid_7": 0.0
+  }
+}

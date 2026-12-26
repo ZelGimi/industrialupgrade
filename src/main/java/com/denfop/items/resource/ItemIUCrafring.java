@@ -60,7 +60,6 @@ public class ItemIUCrafring<T extends Enum<T> & ISubEnum> extends ItemMain<T> {
         @Override
         public String getMainPath() {
             return "itemiucrafring";
-
         }
 
         public int getId() {

@@ -7,7 +7,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 
 public class PacketPlanetaryTeleportRequest implements IPacket {
-
     private CustomPacketBuffer buffer;
 
     public PacketPlanetaryTeleportRequest() {

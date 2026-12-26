@@ -1,0 +1,51 @@
+{
+  "bee_combine": false,
+  "biome_groups": [
+    "biome",
+    "biome_i",
+    "biome_ii",
+    "biome_iii",
+    "biome_iv"
+  ],
+  "chance": 0,
+  "combine": false,
+  "drops": [],
+  "growth_speed": 1.0,
+  "growth_ticks": 400,
+  "ignore_soil": true,
+  "incompatible": [],
+  "light": 0,
+  "name": "weed_seed",
+  "night": true,
+  "parents": [],
+  "pest_resistance": 0,
+  "planting_items": [],
+  "render": 0,
+  "seed_count": 1,
+  "soil": "sand",
+  "stage_count": 4,
+  "stages": [
+    {
+      "model": 0,
+      "texture": "industrialupgrade:block/crop/weed_seed_0"
+    },
+    {
+      "model": 0,
+      "texture": "industrialupgrade:block/crop/weed_seed_1"
+    },
+    {
+      "model": 0,
+      "texture": "industrialupgrade:block/crop/weed_seed_2"
+    },
+    {
+      "model": 0,
+      "texture": "industrialupgrade:block/crop/weed_seed_3"
+    }
+  ],
+  "sun": true,
+  "texture_base": "industrialupgrade:blocks/crop/weed_seed",
+  "water_requirement": 0,
+  "weather_resistance": 2,
+  "weed_chance": 0,
+  "yield": 1
+}

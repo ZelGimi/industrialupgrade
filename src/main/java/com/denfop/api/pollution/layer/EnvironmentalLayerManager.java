@@ -26,7 +26,6 @@ import java.util.HashMap;
 import java.util.Map;
 
 public final class EnvironmentalLayerManager {
-
     private static final float MIN_SOOT_SEVERITY = 0.08F;
     private static final float MIN_RAD_SEVERITY = 0.08F;
     private static final float MIN_AIR_GROWTH_SEVERITY = 0.10F;
@@ -336,7 +335,6 @@ public final class EnvironmentalLayerManager {
             float severity,
             Vec2f windVector
     ) {
-
         addContributionLimited(
                 targets,
                 sourceChunk,
@@ -377,8 +375,6 @@ public final class EnvironmentalLayerManager {
                     MAX_LAYER_SPREAD_CHUNKS
             );
         }
-
-
     }
 
     private static void accumulateRadiationTargets(
@@ -411,8 +407,6 @@ public final class EnvironmentalLayerManager {
                 true,
                 MAX_LAYER_SPREAD_CHUNKS
         );
-
-
     }
 
     private static void accumulateAirGrowthTargets(
@@ -440,7 +434,7 @@ public final class EnvironmentalLayerManager {
         }
 
         if (severity >= 0.45F) {
-            float secondRingFactor = Math.max(0.0F, (severity - 0.45F) / 0.55F);
+            float secondRingFactor = Math.max(0.0F,(severity - 0.45F) / 0.55F);
             addWindBiasedSecondRing(targets, coreChunk, severity, secondRingFactor * 0.85F, dirX, dirZ);
         }
     }
@@ -479,12 +473,16 @@ public final class EnvironmentalLayerManager {
         }
 
         if (radiationOrdinal >= 4 || severity >= 0.85F) {
-            float secondRingFactor = Math.max(0.0F, (severity - 0.75F) / 0.25F);
+            float secondRingFactor = Math.max(0.0F,(severity - 0.75F) / 0.25F);
 
-            addContribution(targets, sourceChunk.x + 2, sourceChunk.z, severity * 0.10F * secondRingFactor, false);
-            addContribution(targets, sourceChunk.x - 2, sourceChunk.z, severity * 0.10F * secondRingFactor, false);
-            addContribution(targets, sourceChunk.x, sourceChunk.z + 2, severity * 0.10F * secondRingFactor, false);
-            addContribution(targets, sourceChunk.x, sourceChunk.z - 2, severity * 0.10F * secondRingFactor, false);
+            addContribution(targets, sourceChunk.x + 2, sourceChunk.z, severity * 0.10F * secondRingFactor,
+                    false);
+            addContribution(targets, sourceChunk.x - 2, sourceChunk.z, severity * 0.10F * secondRingFactor,
+                    false);
+            addContribution(targets, sourceChunk.x, sourceChunk.z + 2, severity * 0.10F * secondRingFactor,
+                    false);
+            addContribution(targets, sourceChunk.x, sourceChunk.z - 2, severity * 0.10F * secondRingFactor,
+                    false);
         }
     }
 
@@ -536,15 +534,23 @@ public final class EnvironmentalLayerManager {
         addContribution(targets, coreChunk.x, coreChunk.z + 2, severity * cardinalWeight * ringFactor, false);
         addContribution(targets, coreChunk.x, coreChunk.z - 2, severity * cardinalWeight * ringFactor, false);
 
-        addContribution(targets, coreChunk.x + 2, coreChunk.z + 1, severity * diagonalWeight * ringFactor, false);
-        addContribution(targets, coreChunk.x + 2, coreChunk.z - 1, severity * diagonalWeight * ringFactor, false);
-        addContribution(targets, coreChunk.x - 2, coreChunk.z + 1, severity * diagonalWeight * ringFactor, false);
-        addContribution(targets, coreChunk.x - 2, coreChunk.z - 1, severity * diagonalWeight * ringFactor, false);
+        addContribution(targets, coreChunk.x + 2, coreChunk.z + 1, severity * diagonalWeight * ringFactor,
+                false);
+        addContribution(targets, coreChunk.x + 2, coreChunk.z - 1, severity * diagonalWeight * ringFactor,
+                false);
+        addContribution(targets, coreChunk.x - 2, coreChunk.z + 1, severity * diagonalWeight * ringFactor,
+                false);
+        addContribution(targets, coreChunk.x - 2, coreChunk.z - 1, severity * diagonalWeight * ringFactor,
+                false);
 
-        addContribution(targets, coreChunk.x + 1, coreChunk.z + 2, severity * diagonalWeight * ringFactor, false);
-        addContribution(targets, coreChunk.x + 1, coreChunk.z - 2, severity * diagonalWeight * ringFactor, false);
-        addContribution(targets, coreChunk.x - 1, coreChunk.z + 2, severity * diagonalWeight * ringFactor, false);
-        addContribution(targets, coreChunk.x - 1, coreChunk.z - 2, severity * diagonalWeight * ringFactor, false);
+        addContribution(targets, coreChunk.x + 1, coreChunk.z + 2, severity * diagonalWeight * ringFactor,
+                false);
+        addContribution(targets, coreChunk.x + 1, coreChunk.z - 2, severity * diagonalWeight * ringFactor,
+                false);
+        addContribution(targets, coreChunk.x - 1, coreChunk.z + 2, severity * diagonalWeight * ringFactor,
+                false);
+        addContribution(targets, coreChunk.x - 1, coreChunk.z - 2, severity * diagonalWeight * ringFactor,
+                false);
     }
 
     private static void addWindBiasedFirstRing(
@@ -563,7 +569,8 @@ public final class EnvironmentalLayerManager {
         addContribution(targets, coreChunk.x + dirX, coreChunk.z + dirZ, severity * 0.46F * ringFactor, false);
 
         addContribution(targets, coreChunk.x + leftX, coreChunk.z + leftZ, severity * 0.22F * ringFactor, false);
-        addContribution(targets, coreChunk.x + rightX, coreChunk.z + rightZ, severity * 0.22F * ringFactor, false);
+        addContribution(targets, coreChunk.x + rightX, coreChunk.z + rightZ, severity * 0.22F * ringFactor,
+                false);
 
         addContribution(
                 targets,
@@ -581,7 +588,8 @@ public final class EnvironmentalLayerManager {
         );
 
         if (severity >= 0.40F) {
-            addContribution(targets, coreChunk.x - dirX, coreChunk.z - dirZ, severity * 0.08F * ringFactor, false);
+            addContribution(targets, coreChunk.x - dirX, coreChunk.z - dirZ, severity * 0.08F * ringFactor,
+                    false);
         }
     }
 
@@ -1104,16 +1112,21 @@ public final class EnvironmentalLayerManager {
         if (airLevel == null) {
             return 0.0F;
         }
-
-        float levelSeverity = airLevel.getLevelPollution().ordinal() * 0.22F;
-        float storedSeverity = Mth.clamp((float) (airLevel.getPollution() / 500.0D), 0.0F, 1.0F) * 0.20F;
+        if (airLevel.getLevelPollution().ordinal() <= 1) {
+            return 0;
+        }
+        float levelSeverity = (airLevel.getLevelPollution().ordinal() - 2) * 0.22F;
+        float storedSeverity = Mth.clamp((float)(airLevel.getPollution() / 500.0D), 0.0F, 1.0F) * 0.20F;
 
         return Mth.clamp(levelSeverity + storedSeverity, 0.0F, 1.0F);
     }
 
     private static float computeRadiationSeverity(Radiation radiation) {
-        float levelSeverity = radiation.getLevel().ordinal() * 0.22F;
-        float storedSeverity = Mth.clamp((float) (radiation.getRadiation() / 200.0D), 0.0F, 1.0F) * 0.20F;
+        if (radiation.getLevel().ordinal() <= 1) {
+            return 0;
+        }
+        float levelSeverity = (radiation.getLevel().ordinal() - 2) * 0.22F;
+        float storedSeverity = Mth.clamp((float)(radiation.getRadiation() / 200.0D), 0.0F, 1.0F) * 0.20F;
         return Mth.clamp(levelSeverity + storedSeverity, 0.0F, 1.0F);
     }
 
@@ -1121,9 +1134,11 @@ public final class EnvironmentalLayerManager {
         if (airLevel == null) {
             return 0.0F;
         }
-
-        float levelSeverity = airLevel.getLevelPollution().ordinal() * 0.24F;
-        float storedSeverity = Mth.clamp((float) (airLevel.getPollution() / 450.0D), 0.0F, 1.0F) * 0.22F;
+        if (airLevel.getLevelPollution().ordinal() <= 1) {
+            return 0;
+        }
+        float levelSeverity = (airLevel.getLevelPollution().ordinal() - 2) * 0.24F;
+        float storedSeverity = Mth.clamp((float)(airLevel.getPollution() / 450.0D), 0.0F, 1.0F) * 0.22F;
         return Mth.clamp(levelSeverity + storedSeverity, 0.0F, 1.0F);
     }
 
@@ -1178,7 +1193,6 @@ public final class EnvironmentalLayerManager {
         }
         return 240;
     }
-
 
     private static int getOvergrowthAttemptsBySeverity(float severity) {
         if (severity >= 0.80F) {

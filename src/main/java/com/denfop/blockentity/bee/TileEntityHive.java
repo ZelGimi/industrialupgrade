@@ -21,14 +21,12 @@ import java.util.List;
 import static com.denfop.blockentity.bee.BlockEntityApiary.hasDamagePlayer;
 
 public class TileEntityHive extends BlockEntityBase {
-
     private final Bee bee;
 
     public TileEntityHive(Bee bee, MultiBlockEntity tileBlock, BlockPos pos, BlockState state) {
         super(tileBlock, pos, state);
         this.bee = bee;
     }
-
 
     @Override
     public boolean canEntityDestroy(final Entity entity) {
@@ -66,5 +64,4 @@ public class TileEntityHive extends BlockEntityBase {
     public BlockTileEntity getBlock() {
         return null;
     }
-
 }

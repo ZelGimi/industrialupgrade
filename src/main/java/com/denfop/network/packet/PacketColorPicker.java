@@ -7,11 +7,9 @@ import net.minecraft.core.RegistryAccess;
 import net.minecraft.world.entity.player.Player;
 
 public class PacketColorPicker implements IPacket {
-
     private CustomPacketBuffer buffer;
 
     public PacketColorPicker() {
-
     }
 
     public PacketColorPicker(PlayerStreakInfo playerStreakInfo, String nick, RegistryAccess registryAccess) {
@@ -52,5 +50,4 @@ public class PacketColorPicker implements IPacket {
     public EnumTypePacket getPacketType() {
         return EnumTypePacket.CLIENT;
     }
-
 }

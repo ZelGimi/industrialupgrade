@@ -21,7 +21,6 @@ import java.util.List;
 import java.util.Map;
 
 public class RadiationSystem {
-
     public static RadiationSystem rad_system;
     public List<Radiation> radiationList = new ArrayList<>();
     Map<ChunkPos, Radiation> map = new HashMap<>();
@@ -42,19 +41,18 @@ public class RadiationSystem {
         if (player.level().dimension() != Level.OVERWORLD || player.level().isClientSide) {
             return;
         }
-
+        if (!ModConfig.COMMON.radiationChunksEnabled.get())
+            return;
         if (player.level().getGameTime() % 200 == 0) {
             ChunkPos pos = new ChunkPos(player.blockPosition());
             Radiation rad = this.map.get(pos);
             if (rad != null) {
-
                 if (!HazmatLike.hasCompleteHazmat(player, rad.getLevel())) {
                     rad.process(player);
                 }
             } else {
                 if (!ModConfig.COMMON.radiationDamageEnabled.get()) {
                     return;
-
                 }
                 double radiation = player.getPersistentData().getDouble("radiation");
                 if (radiation >= 50) {
@@ -92,7 +90,6 @@ public class RadiationSystem {
             this.map.put(radiation.getPos(), radiation);
             this.radiationList.add(radiation);
         }
-
     }
 
     public void update(Player player) {
@@ -112,8 +109,7 @@ public class RadiationSystem {
                 if (!ModConfig.COMMON.radiationChunksEnabled.get()) {
                     radiation.setRadiation(0);
                     radiation.setLevel(EnumLevelRadiation.LOW);
-                    new PacketUpdateRadiation(radiation, (ServerLevel) world);
-
+                    new PacketUpdateRadiation(radiation,(ServerLevel) world);
                 }
                 if (radiation.getRadiation() > 0) {
                     switch (radiation.getLevel()) {
@@ -124,7 +120,7 @@ public class RadiationSystem {
                                 } else {
                                     radiation.removeRadiation(radiation.getRadiation());
                                 }
-                                new PacketUpdateRadiation(radiation, (ServerLevel) world);
+                                new PacketUpdateRadiation(radiation,(ServerLevel) world);
                             }
                             break;
                         case DEFAULT:
@@ -134,7 +130,7 @@ public class RadiationSystem {
                                 } else {
                                     radiation.removeRadiation(radiation.getRadiation());
                                 }
-                                new PacketUpdateRadiation(radiation, (ServerLevel) world);
+                                new PacketUpdateRadiation(radiation,(ServerLevel) world);
                             }
                             break;
                         case MEDIUM:
@@ -144,7 +140,7 @@ public class RadiationSystem {
                                 } else {
                                     radiation.removeRadiation(radiation.getRadiation());
                                 }
-                                new PacketUpdateRadiation(radiation, (ServerLevel) world);
+                                new PacketUpdateRadiation(radiation,(ServerLevel) world);
                             }
                             break;
                         case HIGH:
@@ -154,7 +150,7 @@ public class RadiationSystem {
                                 } else {
                                     radiation.removeRadiation(radiation.getRadiation());
                                 }
-                                new PacketUpdateRadiation(radiation, (ServerLevel) world);
+                                new PacketUpdateRadiation(radiation,(ServerLevel) world);
                             }
                             break;
                         case VERY_HIGH:
@@ -164,7 +160,7 @@ public class RadiationSystem {
                                 } else {
                                     radiation.removeRadiation(radiation.getRadiation());
                                 }
-                                new PacketUpdateRadiation(radiation, (ServerLevel) world);
+                                new PacketUpdateRadiation(radiation,(ServerLevel) world);
                             }
                             break;
                     }

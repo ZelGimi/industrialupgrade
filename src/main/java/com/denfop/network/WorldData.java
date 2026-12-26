@@ -12,7 +12,6 @@ import net.neoforged.fml.loading.FMLEnvironment;
 import java.util.*;
 
 public class WorldData {
-
     public static Map<ResourceKey<Level>, WorldData> idxClient = FMLEnvironment.dist.isClient()
             ? new HashMap<>()
             : null;
@@ -154,5 +153,4 @@ public class WorldData {
     public Level getWorld() {
         return world;
     }
-
 }

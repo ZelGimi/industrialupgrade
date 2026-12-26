@@ -9,7 +9,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class TileEntityWinterHive extends TileEntityHive {
-
     public TileEntityWinterHive(BlockPos pos, BlockState state) {
         super(BeeInit.WINTER_BEE, BlockHiveEntity.winter_hive, pos, state);
     }
@@ -23,5 +22,4 @@ public class TileEntityWinterHive extends TileEntityHive {
     public MultiBlockEntity getTeBlock() {
         return BlockHiveEntity.winter_hive;
     }
-
 }

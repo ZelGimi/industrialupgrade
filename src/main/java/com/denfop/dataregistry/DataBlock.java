@@ -23,8 +23,8 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Supplier;
 
 public class DataBlock<T extends Enum<T> & ISubEnum, E extends Block, F extends ItemBlockCore<T>> {
-    public static List<DeferredHolder<Item, ?>> objects =  Collections.synchronizedList(new ArrayList<>());
-    public static List<DeferredHolder<Block, ?>> objectsBlock =  Collections.synchronizedList(new ArrayList<>());
+    public static List<DeferredHolder<Item, ?>> objects = Collections.synchronizedList(new ArrayList<>());
+    public static List<DeferredHolder<Block, ?>> objectsBlock = Collections.synchronizedList(new ArrayList<>());
     private final Map<T, DeferredHolder<Block, E>> block = new ConcurrentHashMap<>();
     private final Map<Integer, T> elementsMeta = new ConcurrentHashMap<>();
     private final T[] collections;
@@ -34,7 +34,8 @@ public class DataBlock<T extends Enum<T> & ISubEnum, E extends Block, F extends 
         this(typeClass, blockClass, itemClass, Register.BLOCKS, Register.ITEMS, Constants.MOD_ID);
     }
 
-    public DataBlock(Class<T> typeClass, Class<E> blockClass, Class<F> itemClass, DeferredRegister<Block> BLOCKS, DeferredRegister<Item> ITEMS, String modId) {
+    public DataBlock(Class<T> typeClass, Class<E> blockClass, Class<F> itemClass, DeferredRegister<Block> BLOCKS,
+            DeferredRegister<Item> ITEMS, String modId) {
         T[] collections = typeClass.getEnumConstants();
         T element = collections[0];
         this.collections = collections;
@@ -52,7 +53,8 @@ public class DataBlock<T extends Enum<T> & ISubEnum, E extends Block, F extends 
                         }
                     };
 
-                    final ResourceLocation key = ResourceLocation.tryBuild(modId, type.getMainPath() + "/" + type.getSerializedName().toLowerCase());
+                    final ResourceLocation key = ResourceLocation.tryBuild(modId, type.getMainPath() + "/"
+                            + type.getSerializedName().toLowerCase());
                     DeferredHolder<Block, E> ret = DeferredHolder.create(BLOCKS.getRegistryKey(), key);
                     objectsBlock.add(ret);
                     var entries = ((DeferredRegisterAccessor) BLOCKS).getEntries();
@@ -64,7 +66,6 @@ public class DataBlock<T extends Enum<T> & ISubEnum, E extends Block, F extends 
                         registerBlockItem(type, ret, itemClass, ITEMS, modId);
                     else
                         registerBlockItem(type, ret, itemClass, ITEMS, modId);
-
                 } catch (Exception e) {
                     throw new RuntimeException(e);
                 }
@@ -72,8 +73,8 @@ public class DataBlock<T extends Enum<T> & ISubEnum, E extends Block, F extends 
         }
     }
 
-
-    private void registerBlockItem(T type, DeferredHolder<Block, E> block, Class<F> itemClass, DeferredRegister<Item> ITEMS, String modId) {
+    private void registerBlockItem(T type, DeferredHolder<Block, E> block, Class<F> itemClass, DeferredRegister<Item> ITEMS,
+            String modId) {
         int indexMax = 0;
         if (!type.register())
             return;
@@ -87,7 +88,8 @@ public class DataBlock<T extends Enum<T> & ISubEnum, E extends Block, F extends 
                 }
             };
 
-            final ResourceLocation key = ResourceLocation.tryBuild(modId, type.getMainPath() + "/" + type.getSerializedName().toLowerCase());
+            final ResourceLocation key = ResourceLocation.tryBuild(modId, type.getMainPath() + "/" + type.getSerializedName()
+                    .toLowerCase());
             if (indexMax < type.getId())
                 indexMax = type.getId();
 
@@ -101,7 +103,6 @@ public class DataBlock<T extends Enum<T> & ISubEnum, E extends Block, F extends 
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
-
     }
 
     public T getElementFromID(int meta) {
@@ -117,7 +118,6 @@ public class DataBlock<T extends Enum<T> & ISubEnum, E extends Block, F extends 
     }
 
     public BlockState getBlockState(int meta) {
-
         return block.get(getElementFromID(meta)).get().defaultBlockState();
     }
 

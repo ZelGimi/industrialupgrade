@@ -1,6 +1,5 @@
 package com.denfop.api.space.fakebody;
 
-
 import com.denfop.api.space.SpaceNet;
 import com.denfop.api.space.research.api.IResearchTable;
 import com.denfop.api.space.research.api.IRocketLaunchPad;
@@ -21,7 +20,6 @@ import java.util.Map;
 import java.util.UUID;
 
 public class EventHandlerPlanet {
-
     public static WorldSavedDataIU data;
     private static volatile boolean serverStopping;
     private final boolean load;
@@ -42,10 +40,7 @@ public class EventHandlerPlanet {
             SpaceNet.instance.getFakeSpaceSystem().working();
             SpaceNet.instance.getColonieNet().working();
         }
-
-
     }
-
 
     @SubscribeEvent
     public void load(final ResearchTableLoadEvent event) {
@@ -58,7 +53,6 @@ public class EventHandlerPlanet {
         if (!map.containsKey(event.table.getPlayer())) {
             map.put(event.table.getPlayer(), event.table);
         }
-
     }
 
     @SubscribeEvent
@@ -69,8 +63,7 @@ public class EventHandlerPlanet {
         final Map<UUID, IResearchTable> map = SpaceNet.instance
                 .getFakeSpaceSystem()
                 .getResearchTableMap();
-        map.remove(event.table.getPlayer());
-
+        map.remove(event.table.getPlayer(), event.table);
     }
 
     @SubscribeEvent
@@ -84,7 +77,6 @@ public class EventHandlerPlanet {
         if (!map.containsKey(event.table.getPlayer())) {
             map.put(event.table.getPlayer(), event.table);
         }
-
     }
 
     @SubscribeEvent
@@ -96,9 +88,7 @@ public class EventHandlerPlanet {
                 .getFakeSpaceSystem()
                 .getRocketPadMap();
         map.remove(event.table.getPlayer());
-
     }
-
 
     @SubscribeEvent
     public void onServerStopping(ServerStoppingEvent event) {
@@ -131,6 +121,4 @@ public class EventHandlerPlanet {
             data = null;
         }
     }
-
-
 }

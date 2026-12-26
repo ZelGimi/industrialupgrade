@@ -1,0 +1,23 @@
+{
+  "type": "industrialupgrade:compressor",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "minecraft:orange_tulip",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "components": {
+        "industrialupgrade:crop": 9
+      },
+      "id": "industrialupgrade:crops/crop",
+      "toFluidRecipe": false
+    }
+  ]
+}

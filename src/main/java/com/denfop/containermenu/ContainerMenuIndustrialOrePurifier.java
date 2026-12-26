@@ -4,7 +4,6 @@ import com.denfop.blockentity.mechanism.BlockEntityIndustrialOrePurifier;
 import net.minecraft.world.entity.player.Player;
 
 public class ContainerMenuIndustrialOrePurifier extends ContainerMenuFullInv<BlockEntityIndustrialOrePurifier> {
-
     public ContainerMenuIndustrialOrePurifier(Player var1, BlockEntityIndustrialOrePurifier tileEntity1) {
         super(var1, tileEntity1);
 
@@ -17,5 +16,4 @@ public class ContainerMenuIndustrialOrePurifier extends ContainerMenuFullInv<Blo
             ));
         }
     }
-
 }

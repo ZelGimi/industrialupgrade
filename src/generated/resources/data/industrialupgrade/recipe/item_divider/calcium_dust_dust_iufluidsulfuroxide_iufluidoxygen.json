@@ -1,0 +1,38 @@
+{
+  "type": "industrialupgrade:item_divider",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 2,
+      "id": "industrialupgrade:itemdust/calcium_sulfate_dust",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 2,
+      "id": "industrialupgrade:itemdust/calcium_sulfate_dust",
+      "toFluidRecipe": true
+    }
+  ],
+  "isFluidRecipe": true,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 2,
+      "id": "industrialupgrade:itemdust/calcium_dust_dust",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "fluid",
+      "amount": 400,
+      "id": "industrialupgrade:iufluidsulfuroxide",
+      "toFluidRecipe": true
+    },
+    {
+      "type": "fluid",
+      "amount": 100,
+      "id": "industrialupgrade:iufluidoxygen",
+      "toFluidRecipe": true
+    }
+  ]
+}

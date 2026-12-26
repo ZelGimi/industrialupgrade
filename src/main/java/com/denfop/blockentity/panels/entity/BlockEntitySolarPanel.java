@@ -1,6 +1,5 @@
 package com.denfop.blockentity.panels.entity;
 
-
 import com.denfop.api.blockentity.MultiBlockEntity;
 import com.denfop.api.blockentity.Wrenchable;
 import com.denfop.api.container.CustomWorldContainer;
@@ -60,7 +59,6 @@ import java.util.*;
 
 public class BlockEntitySolarPanel extends BlockEntityInventory implements EnergySource,
         Wrenchable, IUpdatableTileEvent {
-
     public static List<BlockEntityType<? extends BlockEntitySolarPanel>> list = new ArrayList<>();
 
     public final ComponentTimer timer;
@@ -114,7 +112,8 @@ public class BlockEntitySolarPanel extends BlockEntityInventory implements Energ
 
     public BlockEntitySolarPanel(
             final int tier, final double gDay,
-            final double gOutput, final double gmaxStorage, EnumSolarPanels type, MultiBlockEntity block, BlockPos pos, BlockState state
+            final double gOutput, final double gmaxStorage, EnumSolarPanels type, MultiBlockEntity block, BlockPos pos,
+            BlockState state
     ) {
         super(block, pos, state);
         this.solarType = 0;
@@ -144,7 +143,8 @@ public class BlockEntitySolarPanel extends BlockEntityInventory implements Energ
         this.pastEnergy = 0;
         this.perenergy = 0;
         this.pollution = this.addComponent(new ComponentPollution(this));
-        this.timer = this.addComponent(new ComponentTimer(this, new Timer(8, 0, 0), new Timer(4, 0, 0), new Timer(4, 0, 0)) {
+        this.timer = this.addComponent(new ComponentTimer(this, new Timer(8, 0, 0), new Timer(4, 0, 0), new Timer(4,
+                0, 0)) {
             @Override
             public boolean needWriteNBTToDrops() {
                 return true;
@@ -171,10 +171,9 @@ public class BlockEntitySolarPanel extends BlockEntityInventory implements Energ
         }
     }
 
-
     public BlockEntitySolarPanel(EnumSolarPanels solarpanels, MultiBlockEntity block, BlockPos pos, BlockState state) {
-        this(solarpanels.tier, solarpanels.genday, solarpanels.producing, solarpanels.maxstorage, solarpanels, block, pos, state);
-
+        this(solarpanels.tier, solarpanels.genday, solarpanels.producing, solarpanels.maxstorage, solarpanels,
+                block, pos, state);
     }
 
     @Override
@@ -259,7 +258,6 @@ public class BlockEntitySolarPanel extends BlockEntityInventory implements Energ
     public void readContainerPacket(final CustomPacketBuffer customPacketBuffer) {
         super.readContainerPacket(customPacketBuffer);
         try {
-
             deptPercent = customPacketBuffer.readDouble();
             debt = customPacketBuffer.readDouble();
             sunIsUp = (boolean) DecoderHandler.decode(customPacketBuffer);
@@ -286,7 +284,6 @@ public class BlockEntitySolarPanel extends BlockEntityInventory implements Energ
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     @Override
@@ -344,8 +341,6 @@ public class BlockEntitySolarPanel extends BlockEntityInventory implements Energ
 
     @Override
     public void addInformation(final ItemStack itemStack, final List<String> info) {
-
-
         if (this.getWorld() == null || getBlockPos().equals(BlockPos.ZERO)) {
             info.add(Localization.translate("supsolpans.iu.GenerationDay.tooltip") + " "
                     + ModUtils.getString(this.genDay) + " EF/t ");
@@ -369,8 +364,6 @@ public class BlockEntitySolarPanel extends BlockEntityInventory implements Energ
         info.add(Localization.translate("iu.item.tooltip.Capacity") + " "
                 + ModUtils.getString(this.maxStorage) + " EF ");
         info.add(Localization.translate("iu.tier") + ModUtils.getString(this.tier));
-
-
     }
 
     public EnumSolarPanels getPanels() {
@@ -416,7 +409,6 @@ public class BlockEntitySolarPanel extends BlockEntityInventory implements Energ
             case NONE:
                 this.generating = 0;
                 break;
-
         }
         double coefficient_phase;
         coefficient_phase = experimental_generating();
@@ -451,14 +443,14 @@ public class BlockEntitySolarPanel extends BlockEntityInventory implements Energ
             NeoForge.EVENT_BUS.post(new EnergyTileUnLoadEvent(this.getWorld(), this));
             this.addedToEnergyNet = false;
         }
-
     }
 
     public void onLoaded() {
         super.onLoaded();
         if (!this.getWorld().isClientSide()) {
             this.biome = this.getWorld().getBiome(this.pos);
-            this.canRain = (biome.value().getPrecipitationAt(pos) == Biome.Precipitation.RAIN || biome.value().getModifiedClimateSettings().downfall() > 0.0F);
+            this.canRain = (biome.value().getPrecipitationAt(pos) == Biome.Precipitation.RAIN || biome.value().getModifiedClimateSettings()
+                    .downfall() > 0.0F);
             this.hasSky = !(this.getLevel().dimension() == Level.NETHER);
 
             updateVisibility();
@@ -472,10 +464,7 @@ public class BlockEntitySolarPanel extends BlockEntityInventory implements Energ
                 validReceivers.clear();
                 NeoForge.EVENT_BUS.post(new EnergyTileLoadEvent(this.getWorld(), this));
             }
-
-
         }
-
     }
 
     private double experimental_generating() {
@@ -486,7 +475,6 @@ public class BlockEntitySolarPanel extends BlockEntityInventory implements Energ
         double coef = this.coef;
 
         return Math.max(coef, k);
-
     }
 
     public void readFromNBT(CompoundTag nbttagcompound) {
@@ -495,7 +483,6 @@ public class BlockEntitySolarPanel extends BlockEntityInventory implements Energ
         this.storage = nbttagcompound.getDouble("storage");
         this.debt = nbttagcompound.getDouble("debt");
         this.deptPercent = nbttagcompound.getDouble("deptPercent");
-
     }
 
     public CompoundTag writeToNBT(CompoundTag nbttagcompound) {
@@ -510,7 +497,8 @@ public class BlockEntitySolarPanel extends BlockEntityInventory implements Energ
         super.updateEntityServer();
         if (this.debt > 0) {
             if (!this.slotDept.isEmpty()) {
-                final double amount = ElectricItem.manager.discharge(this.slotDept.get(0), debt, this.tier, false, false, false);
+                final double amount = ElectricItem.manager.discharge(this.slotDept.get(0), debt, this.tier,
+                        false, false, false);
                 this.debt -= amount;
             }
         }
@@ -524,7 +512,6 @@ public class BlockEntitySolarPanel extends BlockEntityInventory implements Energ
             }
         }
 
-
         if (this.charge) {
             this.inputslot.charge();
         }
@@ -533,7 +520,6 @@ public class BlockEntitySolarPanel extends BlockEntityInventory implements Energ
             return;
         }
         gainFuel();
-
 
         if (this.generating > 0) {
             if (this.storage + this.generating <= this.maxStorage) {
@@ -561,7 +547,6 @@ public class BlockEntitySolarPanel extends BlockEntityInventory implements Energ
                 this.storage = this.maxStorage;
             }
         }
-
     }
 
     public void updateVisibility() {
@@ -574,7 +559,8 @@ public class BlockEntitySolarPanel extends BlockEntityInventory implements Energ
         this.rain = this.wetBiome && (this.getLevel().isRaining() || this.getLevel().isThundering());
         this.sunIsUp = this.getLevel().isDay();
         this.skyIsVisible = this.getLevel().canSeeSky(this.worldPosition) &&
-                (this.getLevel().getBlockState(this.worldPosition.above()).getMapColor(getLevel(), this.worldPosition.above()) == MapColor.NONE) &&
+                (this.getLevel().getBlockState(this.worldPosition.above()).getMapColor(getLevel(), this.worldPosition.above()) == MapColor
+                .NONE) &&
                 !this.noSunWorld;
 
         if (!this.skyIsVisible) {
@@ -586,7 +572,6 @@ public class BlockEntitySolarPanel extends BlockEntityInventory implements Energ
             } else {
                 this.activeState = GenerationState.RAINDAY;
             }
-
         }
         if (!this.sunIsUp && this.skyIsVisible) {
             if (!(rain)) {
@@ -601,7 +586,6 @@ public class BlockEntitySolarPanel extends BlockEntityInventory implements Energ
         if (this.level.dimension() == Level.NETHER) {
             this.activeState = GenerationState.NETHER;
         }
-
     }
 
     public boolean emitsEnergyTo(EnergyAcceptor receiver, Direction side) {
@@ -661,12 +645,12 @@ public class BlockEntitySolarPanel extends BlockEntityInventory implements Energ
     }
 
     public double canExtractEnergy() {
-
         return Math.min(this.output, this.storage);
     }
 
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player player, ContainerMenuBase<? extends CustomWorldContainer> isAdmin) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player player,
+            ContainerMenuBase<? extends CustomWorldContainer> isAdmin) {
         if (this.twoContainer) {
             this.twoContainer = false;
             ((ContainerMenuSolarPanels1) isAdmin).tileentity.twoContainer = false;
@@ -676,14 +660,11 @@ public class BlockEntitySolarPanel extends BlockEntityInventory implements Energ
     }
 
     public double gaugeEnergyScaled(final float i) {
-
         if ((this.storage * i / this.maxStorage) > 84) {
             return 84;
         }
 
-        return (float) (this.storage * i / (this.maxStorage));
-
-
+        return (float)(this.storage * i / (this.maxStorage));
     }
 
     public CustomPacketBuffer writePacket() {
@@ -765,7 +746,6 @@ public class BlockEntitySolarPanel extends BlockEntityInventory implements Energ
                     return 7;
                 }
                 break;
-
         }
         setType(EnumType.DEFAULT);
         return 0;
@@ -796,11 +776,9 @@ public class BlockEntitySolarPanel extends BlockEntityInventory implements Energ
         return true;
     }
 
-
     public boolean canRender() {
         return true;
     }
-
 
     public enum GenerationState {
         DAY,
@@ -811,6 +789,4 @@ public class BlockEntitySolarPanel extends BlockEntityInventory implements Energ
         END,
         NONE
     }
-
-
 }

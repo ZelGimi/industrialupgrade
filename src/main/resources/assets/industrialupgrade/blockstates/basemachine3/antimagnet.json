@@ -1,33 +1,33 @@
 {
   "variants": {
     "facing=north,type=antimagnet": {
-      "model": "industrialupgrade:block/basemachine/antimagnet"
+      "model": "industrialupgrade:block/basemachine/antimagnet_visual_base"
     },
     "facing=south,type=antimagnet": {
-      "model": "industrialupgrade:block/basemachine/antimagnet",
+      "model": "industrialupgrade:block/basemachine/antimagnet_visual_base",
       "y": 180
     },
     "facing=west,type=antimagnet": {
-      "model": "industrialupgrade:block/basemachine/antimagnet",
+      "model": "industrialupgrade:block/basemachine/antimagnet_visual_base",
       "y": 270
     },
     "facing=east,type=antimagnet": {
-      "model": "industrialupgrade:block/basemachine/antimagnet",
+      "model": "industrialupgrade:block/basemachine/antimagnet_visual_base",
       "y": 90
     },
     "facing=north,type=antimagnet_active": {
-      "model": "industrialupgrade:block/basemachine/antimagnet"
+      "model": "industrialupgrade:block/basemachine/antimagnet_visual_base"
     },
     "facing=south,type=antimagnet_active": {
-      "model": "industrialupgrade:block/basemachine/antimagnet",
+      "model": "industrialupgrade:block/basemachine/antimagnet_visual_base",
       "y": 180
     },
     "facing=west,type=antimagnet_active": {
-      "model": "industrialupgrade:block/basemachine/antimagnet",
+      "model": "industrialupgrade:block/basemachine/antimagnet_visual_base",
       "y": 270
     },
     "facing=east,type=antimagnet_active": {
-      "model": "industrialupgrade:block/basemachine/antimagnet",
+      "model": "industrialupgrade:block/basemachine/antimagnet_visual_base",
       "y": 90
     }
   }

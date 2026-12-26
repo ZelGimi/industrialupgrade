@@ -1,6 +1,5 @@
 package com.denfop.integration.jei.crops;
 
-
 import com.denfop.IUItem;
 import com.denfop.api.crop.CropNetwork;
 import com.denfop.api.crop.ICrop;
@@ -11,11 +10,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class CropCrossoverHandler {
-
     private static final List<CropCrossoverHandler> recipes = new ArrayList<>();
     public final ICrop output;
     public final List<ICrop> inputs;
-
 
     public CropCrossoverHandler(
             ICrop output, List<ICrop> inputs
@@ -48,14 +45,11 @@ public class CropCrossoverHandler {
     }
 
     public static void initRecipes() {
-
         CropNetwork.instance.getCropMap().forEach((integer, crop) -> {
             if (crop.isCombine() && !crop.getCropCombine().isEmpty()) {
                 addRecipe(crop, crop.getCropCombine());
             }
         });
-
-
     }
 
     public ItemStack getOutputs() {
@@ -73,6 +67,4 @@ public class CropCrossoverHandler {
         });
         return itemStackList;
     }
-
-
 }

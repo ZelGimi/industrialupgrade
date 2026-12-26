@@ -39,7 +39,6 @@ import java.util.Collections;
 import java.util.List;
 
 public class ExtruderCategory extends ScreenMain implements IRecipeCategory<ExtruderHandler> {
-
     private final IDrawableStatic bg;
     private final ContainerMenuMultiMachine container1;
     private final ScreenWidget progress_bar;
@@ -53,7 +52,8 @@ public class ExtruderCategory extends ScreenMain implements IRecipeCategory<Extr
         super(new ContainerMenuMultiMachine(Minecraft.getInstance().player,
                 ((BlockEntityExtruding) BlockMoreMachine2Entity.extruder.getDummyTe()), 1, true
         ));
-        bg = guiHelper.createDrawable(ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guimachine" +
+        bg = guiHelper.createDrawable(ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guimachine"
+                +
                         ".png"), 3, 3, 140,
                 80
         );
@@ -78,19 +78,16 @@ public class ExtruderCategory extends ScreenMain implements IRecipeCategory<Extr
                     this.progress_bar.setX(xX);
                     this.progress_bar.setY(yY + 19);
                 }
-
             }
         }
         this.componentList.add(progress_bar);
     }
-
 
     @Nonnull
     @Override
     public String getTitles() {
         return Localization.translate(ItemStackHelper.fromData(IUItem.machines_base2, 1, 4).getDescriptionId());
     }
-
 
     @Nonnull
     @Override
@@ -99,7 +96,8 @@ public class ExtruderCategory extends ScreenMain implements IRecipeCategory<Extr
     }
 
     @Override
-    public void draw(ExtruderHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX, double mouseY) {
+    public void draw(ExtruderHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX,
+            double mouseY) {
         progress++;
         if (this.energy < 100) {
             energy++;
@@ -115,22 +113,18 @@ public class ExtruderCategory extends ScreenMain implements IRecipeCategory<Extr
         bindTexture(getTexture());
     }
 
-
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, ExtruderHandler recipes, IFocusGroup focuses) {
         final List<SlotInvSlot> slots1 = container1.findClassSlots(InventoryMultiRecipes.class);
         final List<ItemStack> inputs = Collections.singletonList(recipes.getInput());
         int i = 0;
         for (; i < inputs.size(); i++) {
-            JeiIngredientHelper.addInputSlot(builder, RecipeIngredientRole.INPUT, slots1.get(i).getJeiX(), slots1.get(i).getJeiY(), recipes, i, inputs.get(i));
-
-
-
+            JeiIngredientHelper.addInputSlot(builder, RecipeIngredientRole.INPUT, slots1.get(i).getJeiX(),
+                    slots1.get(i).getJeiY(), recipes, i, inputs.get(i));
         }
 
         final SlotInvSlot outputSlot = container1.findClassSlot(InventoryOutput.class);
         builder.addSlot(RecipeIngredientRole.OUTPUT, outputSlot.getJeiX(), outputSlot.getJeiY()).addItemStack(recipes.getOutput());
-
     }
 
     @Override
@@ -141,6 +135,4 @@ public class ExtruderCategory extends ScreenMain implements IRecipeCategory<Extr
     protected ResourceLocation getTexture() {
         return ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/GUIMachine2.png".toLowerCase());
     }
-
-
 }

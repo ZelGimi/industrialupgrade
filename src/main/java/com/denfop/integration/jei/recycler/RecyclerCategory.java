@@ -36,7 +36,6 @@ import javax.annotation.Nonnull;
 import java.util.List;
 
 public class RecyclerCategory extends ScreenMain implements IRecipeCategory<RecyclerHandler> {
-
     private final IDrawableStatic bg;
     private final ContainerMenuMultiMachine container1;
     private final ScreenWidget progress_bar;
@@ -52,7 +51,8 @@ public class RecyclerCategory extends ScreenMain implements IRecipeCategory<Recy
         ));
         this.jeiInform = jeiInform;
         this.title = net.minecraft.network.chat.Component.literal(getTitles());
-        bg = guiHelper.createDrawable(ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guimachine" +
+        bg = guiHelper.createDrawable(ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guimachine"
+                +
                         ".png"), 3, 3, 140,
                 80
         );
@@ -75,7 +75,6 @@ public class RecyclerCategory extends ScreenMain implements IRecipeCategory<Recy
                     this.progress_bar.setX(xX);
                     this.progress_bar.setY(yY + 19);
                 }
-
             }
         }
         this.componentList.add(progress_bar);
@@ -92,7 +91,6 @@ public class RecyclerCategory extends ScreenMain implements IRecipeCategory<Recy
         return Localization.translate(ItemStackHelper.fromData(IUItem.simplemachine, 1, 5).getDescriptionId());
     }
 
-
     @Nonnull
     @Override
     public IDrawable getBackground() {
@@ -100,7 +98,8 @@ public class RecyclerCategory extends ScreenMain implements IRecipeCategory<Recy
     }
 
     @Override
-    public void draw(RecyclerHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX, double mouseY) {
+    public void draw(RecyclerHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX,
+            double mouseY) {
         progress++;
         if (this.energy < 100) {
             energy++;
@@ -125,10 +124,7 @@ public class RecyclerCategory extends ScreenMain implements IRecipeCategory<Recy
         builder.addSlot(RecipeIngredientRole.OUTPUT, outputSlot.getJeiX(), outputSlot.getJeiY()).addItemStack(recipe.getOutput());
     }
 
-
     protected ResourceLocation getTexture() {
         return ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/GUIMachine2.png".toLowerCase());
     }
-
-
 }

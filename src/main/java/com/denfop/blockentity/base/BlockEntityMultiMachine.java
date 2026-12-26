@@ -64,8 +64,6 @@ import java.util.Set;
 
 public abstract class BlockEntityMultiMachine extends BlockEntityInventory implements
         AudioFixer, IUpgradableBlock, IUpdatableTileEvent, IHasRecipe, IMultiMachine {
-
-
     public final Energy energy;
     public final InventoryDischarge dischargeSlot;
     public final ProcessMultiComponent multi_process;
@@ -84,12 +82,13 @@ public abstract class BlockEntityMultiMachine extends BlockEntityInventory imple
     private int tick;
     private BlockEntitySolarPanel panel;
 
-    public BlockEntityMultiMachine(EnumMultiMachine enumMultiMachine, MultiBlockEntity block, BlockPos pos, BlockState state) {
+    public BlockEntityMultiMachine(EnumMultiMachine enumMultiMachine, MultiBlockEntity block, BlockPos pos,
+            BlockState state) {
         this(1, enumMultiMachine.usagePerTick, enumMultiMachine.lenghtOperation, block, pos, state);
     }
 
-
-    public BlockEntityMultiMachine(int energyconsume, int OperationsPerTick, MultiBlockEntity block, BlockPos pos, BlockState state) {
+    public BlockEntityMultiMachine(int energyconsume, int OperationsPerTick, MultiBlockEntity block, BlockPos pos,
+            BlockState state) {
         this(1, energyconsume, OperationsPerTick, block, pos, state);
     }
 
@@ -102,7 +101,7 @@ public abstract class BlockEntityMultiMachine extends BlockEntityInventory imple
         this.sizeWorkingSlot = this.getMachine().sizeWorkingSlot;
         this.dischargeSlot = new InventoryDischarge(this, Inventory.TypeItemSlot.INPUT, aDefaultTier, false);
         this.energy = this.addComponent(Energy
-                .asBasicSink(this, (double) energyconsume * OperationsPerTick, (int) Math.min(14, Math.pow(
+                .asBasicSink(this,(double) energyconsume * OperationsPerTick,(int) Math.min(14, Math.pow(
                         2,
                         this.sizeWorkingSlot - 1
                 )))
@@ -120,7 +119,8 @@ public abstract class BlockEntityMultiMachine extends BlockEntityInventory imple
 
         this.exp = null;
         if (this.getMachine().type == EnumTypeMachines.ELECTRICFURNACE) {
-            this.exp = this.addComponent(ComponentBaseEnergy.asBasicSource(EnergyType.EXPERIENCE, this, 5000, 14));
+            this.exp = this.addComponent(ComponentBaseEnergy.asBasicSource(EnergyType.EXPERIENCE, this, 5000,
+                    14));
         }
         if (this.getMachine().type == EnumTypeMachines.Centrifuge) {
             this.heat = this.addComponent(HeatComponent.asBasicSink(this, 5000));
@@ -230,7 +230,6 @@ public abstract class BlockEntityMultiMachine extends BlockEntityInventory imple
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     @Override
@@ -246,7 +245,6 @@ public abstract class BlockEntityMultiMachine extends BlockEntityInventory imple
     }
 
     public void init() {
-
     }
 
     @Override
@@ -254,10 +252,11 @@ public abstract class BlockEntityMultiMachine extends BlockEntityInventory imple
         return this.getMachine().type.getSound();
     }
 
-
     public void addInformation(ItemStack stack, List<String> tooltip) {
-        if (this.getMachine().type == EnumTypeMachines.FARMER)
+        if (this.getMachine().type == EnumTypeMachines.FARMER) {
             tooltip.add(Localization.translate("iu.farmer.info"));
+            tooltip.add(Localization.translate("iu.farmer.info1"));
+        }
         if (!Keyboard.isKeyDown(Keyboard.KEY_LSHIFT)) {
             tooltip.add(Localization.translate("press.lshift"));
         }
@@ -268,7 +267,8 @@ public abstract class BlockEntityMultiMachine extends BlockEntityInventory imple
             if (this.heat != null) {
                 tooltip.add(Localization.translate("iu.heatmachine.info"));
             }
-            tooltip.add(Localization.translate("iu.machines_work_energy") + this.multi_process.energyConsume + Localization.translate(
+            tooltip.add(Localization.translate("iu.machines_work_energy") + this.multi_process.energyConsume
+                    + Localization.translate(
                     "iu.machines_work_energy_type_eu"));
             tooltip.add(Localization.translate("iu.machines_work_length") + this.multi_process.operationLength);
         }
@@ -284,13 +284,13 @@ public abstract class BlockEntityMultiMachine extends BlockEntityInventory imple
         final CompoundTag nbt = ModUtils.nbt(stack);
         final double energy1 = nbt.getDouble("energy");
         if (energy1 != 0) {
-            tooltip.add(Localization.translate("iu.item.tooltip.Store") + " " + ModUtils.getString(energy1) + "/" + ModUtils.getString(
+            tooltip.add(Localization.translate("iu.item.tooltip.Store") + " " + ModUtils.getString(energy1)
+                    + "/" + ModUtils.getString(
                     energy.getCapacity())
                     + " EF");
         }
         super.addInformation(stack, tooltip);
     }
-
 
     public EnumTypeAudio getTypeAudio() {
         return typeAudio;
@@ -319,16 +319,15 @@ public abstract class BlockEntityMultiMachine extends BlockEntityInventory imple
                 this.getWorld().playSound(null, this.pos, getSound(), SoundSource.BLOCKS, 1F, 1);
             } else if (soundEvent == 1) {
                 new PacketStopSound(getWorld(), this.pos);
-                this.getWorld().playSound(null, this.pos, EnumSound.InterruptOne.getSoundEvent(), SoundSource.BLOCKS, 1F, 1);
+                this.getWorld().playSound(null, this.pos, EnumSound.InterruptOne.getSoundEvent(), SoundSource.BLOCKS,
+                        1F, 1);
             } else {
                 new PacketStopSound(getWorld(), this.pos);
             }
         }
     }
 
-
     public void onUpdate() {
-
     }
 
     public CoolComponent getComponent() {
@@ -336,9 +335,7 @@ public abstract class BlockEntityMultiMachine extends BlockEntityInventory imple
     }
 
     public List<ItemStack> getDrop() {
-
         return getAuxDrops(0);
-
     }
 
     @Override
@@ -437,9 +434,9 @@ public abstract class BlockEntityMultiMachine extends BlockEntityInventory imple
 
         if (this.cold.upgrade && this.getMachine().type != EnumTypeMachines.Centrifuge) {
             colling = new ItemStack(IUItem.coolupgrade.getStack(this.cold.meta), 1);
-
         }
-        if (!stack_modulestorage.isEmpty() || !stack_quickly.isEmpty() || !module_separate.isEmpty() || !module_infinity_water.isEmpty() || !stack_modulesize.isEmpty() || !panel.isEmpty() || !colling.isEmpty()) {
+        if (!stack_modulestorage.isEmpty() || !stack_quickly.isEmpty() || !module_separate.isEmpty() || !module_infinity_water
+                .isEmpty() || !stack_modulesize.isEmpty() || !panel.isEmpty() || !colling.isEmpty()) {
             if (!stack_modulestorage.isEmpty()) {
                 ret.add(stack_modulestorage);
                 this.multi_process.shrinkModule(1);
@@ -478,7 +475,6 @@ public abstract class BlockEntityMultiMachine extends BlockEntityInventory imple
         return ret;
     }
 
-
     @Override
     public boolean onActivated(
             final Player entityPlayer,
@@ -486,7 +482,6 @@ public abstract class BlockEntityMultiMachine extends BlockEntityInventory imple
             final Direction side,
             final Vec3 hitX
     ) {
-
         if (!entityPlayer.getItemInHand(hand).isEmpty()) {
             if (entityPlayer.getItemInHand(hand).getItem() instanceof ItemModuleTypePanel) {
                 if (this.solartype != null) {
@@ -496,33 +491,30 @@ public abstract class BlockEntityMultiMachine extends BlockEntityInventory imple
                     if (!entityPlayer.getInventory().add(stack)) {
                         ItemEntity item = new ItemEntity(
                                 entityPlayer.level(),
-                                (int) (entityPlayer.getX()),
+                                (int)(entityPlayer.getX()),
                                 (int) entityPlayer.getY() - 1,
-                                (int) (entityPlayer.getZ()), stack
+                                (int)(entityPlayer.getZ()), stack
                         );
 
                         item.setDefaultPickUpDelay();
                         level.addFreshEntity(item);
                     }
-
                 }
-                this.solartype = ItemModuleTypePanel.getSolarType(IUItem.module6.getMeta((ItemModuleTypePanel) entityPlayer.getItemInHand(hand).getItem()));
+                this.solartype = ItemModuleTypePanel.getSolarType(IUItem.module6.getMeta((ItemModuleTypePanel) entityPlayer
+                        .getItemInHand(hand).getItem()));
                 entityPlayer.getItemInHand(hand).shrink(1);
                 return true;
             } else if (this.multi_process.onActivated(entityPlayer.getItemInHand(hand))) {
                 return true;
-            } else if (!this.getWorld().isClientSide && FluidHandlerFix.getFluidHandler(entityPlayer.getItemInHand(hand)) != null && this.fluid != null) {
-
+            } else if (!this.getWorld().isClientSide && FluidHandlerFix.getFluidHandler(entityPlayer.getItemInHand(hand)) != null
+                    && this.fluid != null) {
                 return ModUtils.interactWithFluidHandler(entityPlayer, hand,
                         this.fluid.getCapability(Capabilities.FluidHandler.BLOCK, side)
                 );
             }
-
-
         }
         return super.onActivated(entityPlayer, hand, side, hitX);
     }
-
 
     public abstract EnumMultiMachine getMachine();
 
@@ -533,7 +525,6 @@ public abstract class BlockEntityMultiMachine extends BlockEntityInventory imple
             this.solartype = IUItem.map1.get(id);
         }
         this.sound = nbttagcompound.getBoolean("sound");
-
     }
 
     public CompoundTag writeToNBT(CompoundTag nbttagcompound) {
@@ -552,7 +543,6 @@ public abstract class BlockEntityMultiMachine extends BlockEntityInventory imple
         if (event == 0) {
             this.multi_process.cycleMode();
         } else {
-
             sound = !sound;
             new PacketUpdateFieldTile(this, "sound", this.sound);
 
@@ -560,8 +550,6 @@ public abstract class BlockEntityMultiMachine extends BlockEntityInventory imple
                 if (this.getTypeAudio() == EnumTypeAudio.ON) {
                     setType(EnumTypeAudio.OFF);
                     new PacketStopSound(getWorld(), this.pos);
-
-
                 }
             }
         }
@@ -577,11 +565,9 @@ public abstract class BlockEntityMultiMachine extends BlockEntityInventory imple
                 (this).multi_process.inputSlots.changeAccepts(this.input_slot.get(0));
             }
         }
-
     }
 
     public void updateField(String name, CustomPacketBuffer is) {
-
         if (name.equals("sound")) {
             try {
                 this.sound = (boolean) DecoderHandler.decode(is);
@@ -596,13 +582,9 @@ public abstract class BlockEntityMultiMachine extends BlockEntityInventory imple
         return this.getMachine().type;
     }
 
-
     public void onUnloaded() {
         super.onUnloaded();
-
-
     }
-
 
     public void updateEntityServer() {
         super.updateEntityServer();
@@ -625,19 +607,20 @@ public abstract class BlockEntityMultiMachine extends BlockEntityInventory imple
                 case ELECTRICFURNACE ->
                         ParticleUtils.showFlames((ServerLevel) this.getWorld(), this.getBlockPos(), this.getFacing());
             }
-
         }
         if (solartype != null) {
             if (this.energy.getEnergy() < this.energy.getCapacity()) {
                 if (panel == null) {
-                    this.panel = new BlockEntitySolarPanel(solartype, (MultiBlockEntity) solartype.block.getBlock(solartype.meta).getValue(), pos, solartype.block.getBlock(solartype.meta).defaultBlockState());
+                    this.panel = new BlockEntitySolarPanel(solartype,(MultiBlockEntity) solartype.block.getBlock(solartype
+                            .meta).getValue(), pos, solartype.block.getBlock(solartype.meta).defaultBlockState());
                     panel.setLevel(this.getWorld());
                     EnergyNet advEnergyNet = EnergyNetGlobal.instance;
                     if (panel.biome == null) {
                         panel.biome = this.getLevel().getBiome(this.pos);
                     }
                     panel.sunCoef = advEnergyNet.getSunCoefficient(this.level);
-                    panel.canRain = (panel.biome.value().getPrecipitationAt(pos) == Biome.Precipitation.RAIN || panel.biome.value().getModifiedClimateSettings().downfall() > 0.0F);
+                    panel.canRain = (panel.biome.value().getPrecipitationAt(pos) == Biome.Precipitation.RAIN
+                            || panel.biome.value().getModifiedClimateSettings().downfall() > 0.0F);
                     panel.hasSky = !(this.getLevel().dimension() == Level.NETHER);
 
                     panel.wetBiome = panel.biome.value().getModifiedClimateSettings().downfall() > 0.0F;
@@ -646,9 +629,9 @@ public abstract class BlockEntityMultiMachine extends BlockEntityInventory imple
                     panel.rain = panel.wetBiome && (this.getLevel().isRaining() || this.getLevel().isThundering());
                     panel.sunIsUp = this.getLevel().isDay();
                     panel.skyIsVisible = this.getLevel().canSeeSky(this.worldPosition) &&
-                            (this.getLevel().getBlockState(this.worldPosition.above()).getMapColor(getLevel(), this.worldPosition.above()) == MapColor.NONE) &&
+                            (this.getLevel().getBlockState(this.worldPosition.above()).getMapColor(getLevel(),
+                            this.worldPosition.above()) == MapColor.NONE) &&
                             !panel.noSunWorld;
-
                 }
 
                 if (panel.activeState == null || this.getWorld().getGameTime() % 40 == 0) {
@@ -678,19 +661,15 @@ public abstract class BlockEntityMultiMachine extends BlockEntityInventory imple
         }
     }
 
-
     public ContainerMenuMultiMachine getGuiContainer(Player player) {
         return new ContainerMenuMultiMachine(player, this, this.sizeWorkingSlot);
     }
 
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player player, ContainerMenuBase<? extends CustomWorldContainer> isAdmin) {
-
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player player,
+            ContainerMenuBase<? extends CustomWorldContainer> isAdmin) {
         return new ScreenMultiMachine((ContainerMenuMultiMachine) isAdmin);
-
-
     }
-
 
     @Override
     public Set<UpgradableProperty> getUpgradableProperties() {
@@ -702,7 +681,6 @@ public abstract class BlockEntityMultiMachine extends BlockEntityInventory imple
                 UpgradableProperty.ItemInput
         );
     }
-
 
     public int getMode() {
         return 0;
@@ -718,5 +696,4 @@ public abstract class BlockEntityMultiMachine extends BlockEntityInventory imple
 
     public void consume(int size) {
     }
-
 }

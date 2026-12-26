@@ -33,7 +33,6 @@ import javax.annotation.Nonnull;
 import java.util.List;
 
 public class FluidAdapterCategory extends ScreenMain implements IRecipeCategory<FluidAdapterHandler> {
-
     private final IDrawableStatic bg;
     private final ContainerMenuFluidAdapter container1;
     private final ScreenWidget slots1;
@@ -41,14 +40,15 @@ public class FluidAdapterCategory extends ScreenMain implements IRecipeCategory<
     private final JeiInform jeiInform;
     private int progress;
 
-
     public FluidAdapterCategory(
             final IGuiHelper guiHelper, JeiInform jeiInform
     ) {
-        super(((BlockEntityFluidAdapter) BlockBaseMachine3Entity.fluid_adapter.getDummyTe()).getGuiContainer(Minecraft.getInstance().player));
+        super(((BlockEntityFluidAdapter) BlockBaseMachine3Entity.fluid_adapter.getDummyTe()).getGuiContainer(Minecraft.getInstance()
+                .player));
         this.jeiInform = jeiInform;
         this.title = net.minecraft.network.chat.Component.literal(getTitles());
-        bg = guiHelper.createDrawable(ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guimachine" +
+        bg = guiHelper.createDrawable(ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guimachine"
+                +
                         ".png"), 3, 3, 140,
                 107
         );
@@ -61,7 +61,7 @@ public class FluidAdapterCategory extends ScreenMain implements IRecipeCategory<
         );
         this.container1 = (ContainerMenuFluidAdapter) this.getContainer();
         progress_bar = new ScreenWidget(this, 70, 35, EnumTypeComponent.PROCESS,
-                new WidgetDefault<>(new ComponentProgress(this.container1.base, 1, (short) 100))
+                new WidgetDefault<>(new ComponentProgress(this.container1.base, 1,(short) 100))
         );
         this.componentList.add(progress_bar);
         this.addWidget(TankWidget.createNormal(this, 10, 17, container1.base.fluidTank1));
@@ -79,7 +79,6 @@ public class FluidAdapterCategory extends ScreenMain implements IRecipeCategory<
         return Localization.translate((JEICompat.getBlockStack(BlockBaseMachine3Entity.fluid_adapter)).getDescriptionId());
     }
 
-
     @Nonnull
     @Override
     public IDrawable getBackground() {
@@ -87,7 +86,8 @@ public class FluidAdapterCategory extends ScreenMain implements IRecipeCategory<
     }
 
     @Override
-    public void draw(FluidAdapterHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX, double mouseY) {
+    public void draw(FluidAdapterHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX,
+            double mouseY) {
         progress++;
         double xScale = progress / 100D;
         if (xScale >= 1) {
@@ -98,24 +98,20 @@ public class FluidAdapterCategory extends ScreenMain implements IRecipeCategory<
         for (final ScreenWidget element : ((List<ScreenWidget>) this.elements)) {
             element.drawBackground(stack, this.guiLeft, this.guiTop);
         }
-
     }
 
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, FluidAdapterHandler recipe, IFocusGroup focuses) {
-        builder.addSlot(RecipeIngredientRole.INPUT, 14, 21).setFluidRenderer(10000, true, 12, 47).addFluidStack(recipe.getInputFluid().getFluid(), recipe.getInputFluid().getAmount());
-        builder.addSlot(RecipeIngredientRole.OUTPUT, 50 + 71, 21).setFluidRenderer(10000, true, 12, 47).addFluidStack(recipe.getOutputFluid().getFluid(), recipe.getOutputFluid().getAmount());
+        builder.addSlot(RecipeIngredientRole.INPUT, 14, 21).setFluidRenderer(10000, true, 12, 47).addFluidStack(recipe.getInputFluid()
+                .getFluid(), recipe.getInputFluid().getAmount());
+        builder.addSlot(RecipeIngredientRole.OUTPUT, 50 + 71, 21).setFluidRenderer(10000, true, 12, 47).addFluidStack(recipe
+                .getOutputFluid().getFluid(), recipe.getOutputFluid().getAmount());
         JeiIngredientHelper.addInputSlot(builder, RecipeIngredientRole.INPUT, 61 - 21, 44, recipe, 0, recipe.getInput());
 
         JeiIngredientHelper.addInputSlot(builder, RecipeIngredientRole.INPUT, 116 - 46, 44, recipe, 1, recipe.getOutput());
-
-
     }
-
 
     protected ResourceLocation getTexture() {
         return ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guimachine.png");
     }
-
-
 }

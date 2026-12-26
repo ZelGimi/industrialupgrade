@@ -5,7 +5,6 @@ import com.denfop.componets.HeatComponent;
 import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 
 public interface IBioMachine {
-
     FluidTank getTank();
 
     HeatComponent getHeat();
@@ -13,5 +12,4 @@ public interface IBioMachine {
     void initiate(int soundEvent);
 
     EnumTypeAudio getTypeAudio();
-
 }

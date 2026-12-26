@@ -99,10 +99,7 @@ public class ItemBeeAnalyzer extends Item implements IItemStackInventory, IItemT
                 }
             }
         }
-
-
     }
-
 
     @Override
     public boolean onDroppedByPlayer(@Nonnull ItemStack stack, @Nonnull Player player) {
@@ -133,11 +130,9 @@ public class ItemBeeAnalyzer extends Item implements IItemStackInventory, IItemT
         }
 
         return InteractionResultHolder.success(player.getItemInHand(hand));
-
     }
 
     public boolean canInsert(Player player, ItemStack stack, ItemStack stack1) {
-
         return true;
     }
 

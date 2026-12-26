@@ -5,7 +5,6 @@ import com.denfop.api.reactors.EnumTypeSecurity;
 import com.denfop.utils.Timer;
 
 public interface ISecurity extends IMultiElement {
-
     void setActive(String s);
 
     EnumTypeSecurity getSecurity();
@@ -14,7 +13,5 @@ public interface ISecurity extends IMultiElement {
 
     public Timer getYellow_timer();
 
-
     public Timer getRed_timer();
-
 }

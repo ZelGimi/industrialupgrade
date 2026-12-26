@@ -12,8 +12,6 @@ import java.util.List;
 import java.util.Map;
 
 public interface EnergyNet {
-
-
     double getPowerFromTier(int var1);
 
     int getTierFromPower(double var1);
@@ -40,7 +38,5 @@ public interface EnergyNet {
 
     EnergyTile getTile(Level var1, BlockPos var2);
 
-
     NodeStats getNodeStats(EnergyTile var1, Level level);
-
 }

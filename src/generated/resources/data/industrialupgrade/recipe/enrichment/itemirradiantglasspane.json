@@ -1,0 +1,29 @@
+{
+  "type": "industrialupgrade:enrichment",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:itemiucrafring/itemirradianturanium",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:glass/reinforced",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 2,
+      "id": "industrialupgrade:itemiucrafring/itemirradiantglasspane",
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "rad_amount": 10
+  }
+}

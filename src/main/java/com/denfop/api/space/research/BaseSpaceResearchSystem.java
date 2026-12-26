@@ -6,129 +6,223 @@ import com.denfop.api.space.research.api.IResearchSystem;
 import com.denfop.api.space.research.api.IResearchTable;
 import com.denfop.api.space.research.api.IRocketLaunchPad;
 import com.denfop.api.space.rovers.api.IRovers;
+import com.denfop.api.space.rovers.enums.EnumTypeUpgrade;
+import com.denfop.api.space.upgrades.SpaceUpgradeSystem;
 import com.denfop.utils.ElectricItem;
 import com.denfop.utils.FluidHandlerFix;
+import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.FluidUtil;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import net.neoforged.neoforge.fluids.capability.IFluidHandlerItem;
 
 import java.util.LinkedList;
 import java.util.List;
 import java.util.UUID;
 
 public class BaseSpaceResearchSystem implements IResearchSystem {
-
-
     public BaseSpaceResearchSystem() {
-
-    }
-
-    public Data getDataFromPlayer(final IResearchTable table, IBody body) {
-        return SpaceNet.instance.getFakeSpaceSystem().getDataFromUUID(table.getPlayer()).computeIfAbsent(
-                body,
-                k -> new Data(table.getPlayer(), body)
-        );
     }
 
     @Override
-    public void sendingAutoOperation(final IRovers rovers, final IBody body, final IResearchTable table) {
-        if (canSendingOperation(rovers, body, table)) {
-            if (body instanceof IPlanet) {
-                UUID uuid = table.getPlayer();
-                final FakePlanet fakeplanet = new FakePlanet(uuid,
-                        (IPlanet) body, rovers,
-                        SpaceNet.instance.getFakeSpaceSystem().getDataFromUUID(uuid).computeIfAbsent(body, k -> new Data(
-                                uuid,
-                                body
-                        )),
-                        new SpaceOperation(
-                                body,
-                                EnumOperation.WAIT, true
-                        )
-                );
-                FluidStack fluidStack = FluidHandlerFix.getFluidHandler(rovers.getItemStack()).drain(Integer.MAX_VALUE, IFluidHandler.FluidAction.SIMULATE);
-                if (!fluidStack.isEmpty() && fluidStack.getAmount() >= (fakeplanet.getTimerFrom().getTime() + fakeplanet
-                        .getTimerTo()
-                        .getTime())) {
-                    SpaceNet.instance.getFakeSpaceSystem().addFakePlanet(fakeplanet);
-                    SpaceNet.instance
-                            .getFakeSpaceSystem()
-                            .getBodyMap()
-                            .computeIfAbsent(uuid, l -> new LinkedList<>())
-                            .add(fakeplanet);
-                    SpaceNet.instance.getFakeSpaceSystem().getSpaceTable(uuid).put(body, fakeplanet.getSpaceOperation());
-                } else {
-                    IRocketLaunchPad rocketLaunchPad = SpaceNet.instance
-                            .getFakeSpaceSystem()
-                            .getRocketPadMap()
-                            .get(table.getPlayer());
-                    rocketLaunchPad.getSlotOutput().add(rovers.getItemStack());
-                }
-            }
-            if (body instanceof ISatellite) {
-                UUID uuid = table.getPlayer();
-                final FakeSatellite fakeSatellite = new FakeSatellite(uuid,
-                        (ISatellite) body, rovers,
-                        SpaceNet.instance.getFakeSpaceSystem().getDataFromUUID(uuid).computeIfAbsent(body, k -> new Data(
-                                uuid,
-                                body
-                        )),
-                        new SpaceOperation(
-                                body,
-                                EnumOperation.WAIT, true
-                        )
-                );
-                FluidStack fluidStack = FluidHandlerFix.getFluidHandler(rovers.getItemStack()).drain(Integer.MAX_VALUE, IFluidHandler.FluidAction.SIMULATE);
-                if (!fluidStack.isEmpty() && fluidStack.getAmount() >= (fakeSatellite.getTimerFrom().getTime() + fakeSatellite
-                        .getTimerTo()
-                        .getTime())) {
-                    SpaceNet.instance.getFakeSpaceSystem().addFakeSatellite(fakeSatellite);
-                    SpaceNet.instance.getFakeSpaceSystem().getBodyMap().computeIfAbsent(uuid, l -> new LinkedList<>()).add(
-                            fakeSatellite);
-                    SpaceNet.instance.getFakeSpaceSystem().getSpaceTable(uuid).put(body, fakeSatellite.getSpaceOperation());
+    public boolean sendingAutoOperation(
+            final IRovers rovers,
+            final IBody body,
+            final IResearchTable table
+    ) {
+        final IRocketLaunchPad rocketLaunchPad = SpaceNet.instance
+                .getFakeSpaceSystem()
+                .getRocketPadMap()
+                .get(table.getPlayer());
 
-                } else {
-                    IRocketLaunchPad rocketLaunchPad = SpaceNet.instance
-                            .getFakeSpaceSystem()
-                            .getRocketPadMap()
-                            .get(table.getPlayer());
-                    rocketLaunchPad.getSlotOutput().add(rovers.getItemStack());
-                }
-            }
-            if (body instanceof IAsteroid) {
-                UUID uuid = table.getPlayer();
-                final FakeAsteroid fakeSatellite = new FakeAsteroid(uuid,
-                        (IAsteroid) body, rovers,
-                        SpaceNet.instance.getFakeSpaceSystem().getDataFromUUID(uuid).computeIfAbsent(body, k -> new Data(
-                                uuid,
-                                body
-                        )),
-                        new SpaceOperation(
-                                body,
-                                EnumOperation.WAIT, true
-                        )
-                );
-                FluidStack fluidStack = FluidHandlerFix.getFluidHandler(rovers.getItemStack()).drain(Integer.MAX_VALUE, IFluidHandler.FluidAction.SIMULATE);
-                if (!fluidStack.isEmpty() && fluidStack.getAmount() >= (fakeSatellite.getTimerFrom().getTime() + fakeSatellite
-                        .getTimerTo()
-                        .getTime())) {
-                    SpaceNet.instance.getFakeSpaceSystem().addFakeAsteroid(fakeSatellite);
-                    SpaceNet.instance.getFakeSpaceSystem().getBodyMap().computeIfAbsent(uuid, l -> new LinkedList<>()).add(
-                            fakeSatellite);
-                    SpaceNet.instance.getFakeSpaceSystem().getSpaceTable(uuid).put(body, fakeSatellite.getSpaceOperation());
-
-                } else {
-                    IRocketLaunchPad rocketLaunchPad = SpaceNet.instance
-                            .getFakeSpaceSystem()
-                            .getRocketPadMap()
-                            .get(table.getPlayer());
-                    rocketLaunchPad.getSlotOutput().add(rovers.getItemStack());
-                }
-            }
-            IRocketLaunchPad rocketLaunchPad = SpaceNet.instance.getFakeSpaceSystem().getRocketPadMap().get(table.getPlayer());
-            rocketLaunchPad.consumeRover();
+        if (rocketLaunchPad == null) {
+            return false;
         }
-    }
 
+        if (!canSendingOperation(rovers, body, table)) {
+            rocketLaunchPad.getSlotOutput().add(rovers.getItemStack());
+            return false;
+        }
+
+        final UUID uuid = table.getPlayer();
+
+        if (body instanceof IPlanet) {
+            final FakePlanet fakePlanet = new FakePlanet(
+                    uuid,
+                    (IPlanet) body,
+                    rovers,
+                    new SpaceOperation(
+                            EnumOperation.WAIT,
+                            true
+                    )
+            );
+
+            if (!canSafelyStartAutoOperation(fakePlanet)) {
+                rocketLaunchPad.getSlotOutput().add(rovers.getItemStack());
+                return false;
+            }
+
+            SpaceNet.instance
+                    .getFakeSpaceSystem()
+                    .addFakePlanet(fakePlanet);
+
+            SpaceNet.instance
+                    .getFakeSpaceSystem()
+                    .getBodyMap()
+                    .computeIfAbsent(uuid, l -> new LinkedList<>())
+                    .add(fakePlanet);
+
+            SpaceNet.instance
+                    .getFakeSpaceSystem()
+                    .getSpaceTable(uuid)
+                    .put(
+                            body.getName(),
+                            fakePlanet.getSpaceOperation()
+                    );
+
+            rocketLaunchPad.addDataRocket(rovers.getItemStack());
+            rocketLaunchPad.consumeRover();
+            return true;
+        }
+
+        if (body instanceof ISatellite) {
+            final FakeSatellite fakeSatellite = new FakeSatellite(
+                    uuid,
+                    (ISatellite) body,
+                    rovers,
+                    new SpaceOperation(
+                            EnumOperation.WAIT,
+                            true
+                    )
+            );
+
+            if (!canSafelyStartAutoOperation(fakeSatellite)) {
+                rocketLaunchPad.getSlotOutput().add(rovers.getItemStack());
+                return false;
+            }
+
+            SpaceNet.instance
+                    .getFakeSpaceSystem()
+                    .addFakeSatellite(fakeSatellite);
+
+            SpaceNet.instance
+                    .getFakeSpaceSystem()
+                    .getBodyMap()
+                    .computeIfAbsent(uuid, l -> new LinkedList<>())
+                    .add(fakeSatellite);
+
+            SpaceNet.instance
+                    .getFakeSpaceSystem()
+                    .getSpaceTable(uuid)
+                    .put(
+                            body.getName(),
+                            fakeSatellite.getSpaceOperation()
+                    );
+
+            rocketLaunchPad.addDataRocket(rovers.getItemStack());
+            rocketLaunchPad.consumeRover();
+            return true;
+        }
+
+        if (body instanceof IAsteroid) {
+            final FakeAsteroid fakeAsteroid = new FakeAsteroid(
+                    uuid,
+                    (IAsteroid) body,
+                    rovers,
+                    new SpaceOperation(
+                            EnumOperation.WAIT,
+                            true
+                    )
+            );
+
+            if (!canSafelyStartAutoOperation(fakeAsteroid)) {
+                rocketLaunchPad.getSlotOutput().add(rovers.getItemStack());
+                return false;
+            }
+
+            SpaceNet.instance
+                    .getFakeSpaceSystem()
+                    .addFakeAsteroid(fakeAsteroid);
+
+            SpaceNet.instance
+                    .getFakeSpaceSystem()
+                    .getBodyMap()
+                    .computeIfAbsent(uuid, l -> new LinkedList<>())
+                    .add(fakeAsteroid);
+
+            SpaceNet.instance
+                    .getFakeSpaceSystem()
+                    .getSpaceTable(uuid)
+                    .put(
+                            body.getName(),
+                            fakeAsteroid.getSpaceOperation()
+                    );
+
+            rocketLaunchPad.addDataRocket(rovers.getItemStack());
+            rocketLaunchPad.consumeRover();
+            return true;
+        }
+        return false;
+    }
+    private boolean canSafelyStartAutoOperation(final IFakeBody fakeBody) {
+        final ItemStack itemStack = fakeBody.getRover().getItemStack();
+
+        final int totalTime =
+                fakeBody.getTimerTo().getTime()
+                        + fakeBody.getTimerFrom().getTime();
+
+        if (totalTime <= 0) {
+            return false;
+        }
+
+        final IFluidHandler fluidHandler = fakeBody
+                .getRover()
+                .getItem()
+                .getFluidHandler(itemStack);
+
+        if (fluidHandler == null) {
+            return false;
+        }
+
+        final int requiredFluid = totalTime * 2;
+
+        final FluidStack simulatedFluid = fluidHandler.drain(
+                requiredFluid,
+                IFluidHandler.FluidAction.SIMULATE
+        );
+
+        if (simulatedFluid.isEmpty()
+                || simulatedFluid.getAmount() < requiredFluid) {
+            return false;
+        }
+
+        final int solarModules =
+                SpaceUpgradeSystem.system.hasModules(
+                        EnumTypeUpgrade.SOLAR,
+                        itemStack
+                )
+                        ? SpaceUpgradeSystem.system.getModules(
+                        EnumTypeUpgrade.SOLAR,
+                        itemStack
+                ).number
+                        : 0;
+
+        final int energyPerTick = Math.max(
+                0,
+                100 - (30 * solarModules)
+        );
+
+        final long requiredEnergy =
+                (long) totalTime * energyPerTick;
+
+        final double currentEnergy =
+                ElectricItem.manager.getCharge(itemStack);
+
+        final long requiredWithReserve =
+                Math.max(10L, requiredEnergy);
+
+        return !(currentEnergy < requiredWithReserve);
+    }
     @Override
     public void sendingOperation(final IRovers rovers, final IBody body, final IResearchTable table) {
         if (canSendingOperation(rovers, body, table)) {
@@ -136,12 +230,7 @@ public class BaseSpaceResearchSystem implements IResearchSystem {
                 UUID uuid = table.getPlayer();
                 final FakePlanet fakeplanet = new FakePlanet(uuid,
                         (IPlanet) body, rovers,
-                        SpaceNet.instance.getFakeSpaceSystem().getDataFromUUID(uuid).computeIfAbsent(body, k -> new Data(
-                                uuid,
-                                body
-                        )),
                         new SpaceOperation(
-                                body,
                                 EnumOperation.WAIT
                         )
                 );
@@ -153,18 +242,13 @@ public class BaseSpaceResearchSystem implements IResearchSystem {
                         .getBodyMap()
                         .computeIfAbsent(uuid, l -> new LinkedList<>())
                         .add(fakeplanet);
-                SpaceNet.instance.getFakeSpaceSystem().getSpaceTable(uuid).put(body, fakeplanet.getSpaceOperation());
+                SpaceNet.instance.getFakeSpaceSystem().getSpaceTable(uuid).put(body.getName(), fakeplanet.getSpaceOperation());
             }
             if (body instanceof ISatellite) {
                 UUID uuid = table.getPlayer();
                 final FakeSatellite fakeSatellite = new FakeSatellite(uuid,
                         (ISatellite) body, rovers,
-                        SpaceNet.instance.getFakeSpaceSystem().getDataFromUUID(uuid).computeIfAbsent(body, k -> new Data(
-                                uuid,
-                                body
-                        )),
                         new SpaceOperation(
-                                body,
                                 EnumOperation.WAIT
                         )
                 );
@@ -173,18 +257,13 @@ public class BaseSpaceResearchSystem implements IResearchSystem {
                 rocketLaunchPad.addDataRocket(fakeSatellite.getRover().getItemStack());
                 SpaceNet.instance.getFakeSpaceSystem().getBodyMap().computeIfAbsent(uuid, l -> new LinkedList<>()).add(
                         fakeSatellite);
-                SpaceNet.instance.getFakeSpaceSystem().getSpaceTable(uuid).put(body, fakeSatellite.getSpaceOperation());
+                SpaceNet.instance.getFakeSpaceSystem().getSpaceTable(uuid).put(body.getName(), fakeSatellite.getSpaceOperation());
             }
             if (body instanceof IAsteroid) {
                 UUID uuid = table.getPlayer();
                 final FakeAsteroid fakeSatellite = new FakeAsteroid(uuid,
                         (IAsteroid) body, rovers,
-                        SpaceNet.instance.getFakeSpaceSystem().getDataFromUUID(uuid).computeIfAbsent(body, k -> new Data(
-                                uuid,
-                                body
-                        )),
                         new SpaceOperation(
-                                body,
                                 EnumOperation.WAIT
                         )
                 );
@@ -193,12 +272,11 @@ public class BaseSpaceResearchSystem implements IResearchSystem {
                 rocketLaunchPad.addDataRocket(fakeSatellite.getRover().getItemStack());
                 SpaceNet.instance.getFakeSpaceSystem().getBodyMap().computeIfAbsent(uuid, l -> new LinkedList<>()).add(
                         fakeSatellite);
-                SpaceNet.instance.getFakeSpaceSystem().getSpaceTable(uuid).put(body, fakeSatellite.getSpaceOperation());
+                SpaceNet.instance.getFakeSpaceSystem().getSpaceTable(uuid).put(body.getName(), fakeSatellite.getSpaceOperation());
             }
             IRocketLaunchPad rocketLaunchPad = SpaceNet.instance.getFakeSpaceSystem().getRocketPadMap().get(table.getPlayer());
             rocketLaunchPad.consumeRover();
         }
-
     }
 
     @Override
@@ -208,7 +286,7 @@ public class BaseSpaceResearchSystem implements IResearchSystem {
                 k -> new LinkedList<>()
         );
         for (IFakeBody fakeBody : list) {
-            if (fakeBody.matched(body)) {
+            if (fakeBody.matched(body.getName())) {
                 return false;
             }
         }
@@ -220,33 +298,33 @@ public class BaseSpaceResearchSystem implements IResearchSystem {
         if (rovers == null) {
             return false;
         }
-        if (FluidHandlerFix.getFluidHandler(rovers.getItemStack()).drain(10, IFluidHandler.FluidAction.SIMULATE).isEmpty()) {
+        if (FluidUtil.getFluidHandler(rovers.getItemStack()).orElse(rovers.getItem().getFluidHandler(rovers.getItemStack()))
+                .drain(10, IFluidHandler.FluidAction.SIMULATE).isEmpty()) {
             return false;
         }
-        Data data = SpaceNet.instance.getFakeSpaceSystem().getDataFromUUID(table.getPlayer()).computeIfAbsent(
-                body,
-                k -> new Data(table.getPlayer(), body)
-        );
+        double data = SpaceNet.instance.getFakeSpaceSystem().getDataFromUUID(table.getPlayer()).computeIfAbsent(
+                body.getName(),
+                k -> 0.0);
 
         switch (rovers.getItem().getType()) {
             case ROVERS:
-                if (data.getPercent() >= 0) {
+                if (data >= 0) {
                     break;
                 }
             case PROBE:
-                if (data.getPercent() >= 20) {
+                if (data >= 20) {
                     break;
                 } else {
                     return false;
                 }
             case SATELLITE:
-                if (data.getPercent() >= 50) {
+                if (data >= 50) {
                     break;
                 } else {
                     return false;
                 }
             case ROCKET:
-                if (data.getPercent() >= 80) {
+                if (data >= 80) {
                     break;
                 } else {
                     return false;
@@ -287,7 +365,7 @@ public class BaseSpaceResearchSystem implements IResearchSystem {
                     .get(table.getPlayer());
             IFakePlanet fakePlanet = null;
             for (IFakeBody fakeBody : list) {
-                if (fakeBody.matched(body)) {
+                if (fakeBody.matched(body.getName())) {
                     fakePlanet = (IFakePlanet) fakeBody;
                     break;
                 }
@@ -296,7 +374,6 @@ public class BaseSpaceResearchSystem implements IResearchSystem {
                 fakePlanet.getTimerTo().setCanWork(false);
                 fakePlanet.getTimerFrom().setCanWork(true);
                 fakePlanet.getTimerFrom().getTimeFromTimerRemove(fakePlanet.getTimerTo());
-
             }
         } else if (body instanceof ISatellite) {
             final List<IFakeBody> list = SpaceNet.instance.getFakeSpaceSystem()
@@ -304,7 +381,7 @@ public class BaseSpaceResearchSystem implements IResearchSystem {
                     .get(table.getPlayer());
             IFakeSatellite fakeSatellite = null;
             for (IFakeBody fakeBody : list) {
-                if (fakeBody.matched(body)) {
+                if (fakeBody.matched(body.getName())) {
                     fakeSatellite = (IFakeSatellite) fakeBody;
                     break;
                 }
@@ -313,7 +390,6 @@ public class BaseSpaceResearchSystem implements IResearchSystem {
                 fakeSatellite.getTimerTo().setCanWork(false);
                 fakeSatellite.getTimerFrom().setCanWork(true);
                 fakeSatellite.getTimerFrom().getTimeFromTimerRemove(fakeSatellite.getTimerTo());
-
             }
         } else if (body instanceof IAsteroid) {
             final List<IFakeBody> list = SpaceNet.instance.getFakeSpaceSystem()
@@ -321,7 +397,7 @@ public class BaseSpaceResearchSystem implements IResearchSystem {
                     .get(table.getPlayer());
             IFakeAsteroid fakeSatellite = null;
             for (IFakeBody fakeBody : list) {
-                if (fakeBody.matched(body)) {
+                if (fakeBody.matched(body.getName())) {
                     fakeSatellite = (IFakeAsteroid) fakeBody;
                     break;
                 }
@@ -330,9 +406,7 @@ public class BaseSpaceResearchSystem implements IResearchSystem {
                 fakeSatellite.getTimerTo().setCanWork(false);
                 fakeSatellite.getTimerFrom().setCanWork(true);
                 fakeSatellite.getTimerFrom().getTimeFromTimerRemove(fakeSatellite.getTimerTo());
-
             }
         }
     }
-
 }

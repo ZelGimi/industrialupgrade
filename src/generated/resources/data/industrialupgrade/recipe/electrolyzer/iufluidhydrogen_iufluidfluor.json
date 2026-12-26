@@ -1,0 +1,26 @@
+{
+  "type": "industrialupgrade:electrolyzer",
+  "inputs": [
+    {
+      "type": "fluid",
+      "amount": 5,
+      "id": "industrialupgrade:iufluidfluorhyd",
+      "toFluidRecipe": true
+    }
+  ],
+  "isFluidRecipe": true,
+  "outputs": [
+    {
+      "type": "fluid",
+      "amount": 3,
+      "id": "industrialupgrade:iufluidhydrogen",
+      "toFluidRecipe": true
+    },
+    {
+      "type": "fluid",
+      "amount": 1,
+      "id": "industrialupgrade:iufluidfluor",
+      "toFluidRecipe": true
+    }
+  ]
+}

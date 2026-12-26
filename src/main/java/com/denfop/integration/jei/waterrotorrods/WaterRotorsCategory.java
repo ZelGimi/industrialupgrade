@@ -25,16 +25,17 @@ import net.minecraft.resources.ResourceLocation;
 import javax.annotation.Nonnull;
 
 public class WaterRotorsCategory extends ScreenMain implements IRecipeCategory<WaterRotorsHandler> {
-
     private final IDrawableStatic bg;
     JeiInform jeiInform;
 
     public WaterRotorsCategory(
             IGuiHelper guiHelper, JeiInform jeiInform
     ) {
-        super(((BlockEntityUpgradeMachineFactory) BlockBaseMachine3Entity.upgrade_machine.getDummyTe()).getGuiContainer(Minecraft.getInstance().player));
+        super(((BlockEntityUpgradeMachineFactory) BlockBaseMachine3Entity.upgrade_machine.getDummyTe()).getGuiContainer(Minecraft
+                .getInstance().player));
 
-        bg = guiHelper.createDrawable(ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guirotorsr_jei" +
+        bg = guiHelper.createDrawable(ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guirotorsr_jei"
+                +
                         ".png"), 5, 5, 140,
                 80
         );
@@ -53,17 +54,15 @@ public class WaterRotorsCategory extends ScreenMain implements IRecipeCategory<W
         return Localization.translate(ItemStackHelper.fromData(IUItem.basemachine2, 1, 44).getDescriptionId());
     }
 
-
     @Nonnull
     @Override
     public IDrawable getBackground() {
         return bg;
     }
 
-
     @Override
-    public void draw(WaterRotorsHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX, double mouseY) {
-
+    public void draw(WaterRotorsHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX,
+            double mouseY) {
     }
 
     @Override
@@ -81,10 +80,7 @@ public class WaterRotorsCategory extends ScreenMain implements IRecipeCategory<W
         builder.addSlot(RecipeIngredientRole.OUTPUT, 113, 37).addItemStack(recipe.getOutput());
     }
 
-
     protected ResourceLocation getTexture() {
         return ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guirotorsr_jei.png");
     }
-
-
 }

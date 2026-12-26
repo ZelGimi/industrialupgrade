@@ -2,13 +2,13 @@ package com.denfop.integration.jei.multiblock;
 
 import com.denfop.api.multiblock.MultiBlockStructure;
 import com.denfop.api.multiblock.MultiBlockSystem;
+import com.denfop.api.multiblock.preview.MultiblockPreviewModel;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 
 import java.util.*;
 
 public class MultiBlockHandler {
-
     private static final List<MultiBlockHandler> RECIPES = new ArrayList<>();
 
     private final String name;
@@ -75,40 +75,18 @@ public class MultiBlockHandler {
 
     private static List<ItemStack> collectIngredientStacks(final MultiBlockStructure structure) {
         final List<ItemStack> result = new ArrayList<>();
-
-        if (structure.itemStackList != null && !structure.itemStackList.isEmpty()) {
-            for (final ItemStack stack : structure.itemStackList) {
-                if (stack != null && !stack.isEmpty()) {
-                    result.add(stack.copy());
-                }
-            }
+        if (structure.ItemStackMap == null || structure.ItemStackMap.entrySet().stream()
+                .noneMatch(entry -> entry.getKey() != null && entry.getValue() != null && !entry.getValue().isEmpty())) {
             return result;
         }
-
-        if (structure.ItemStackMap == null || structure.ItemStackMap.isEmpty()) {
-            return result;
+        final MultiblockPreviewModel model = MultiblockPreviewModel.fromMap(
+                structure.ItemStackMap, structure.RotationMap);
+        for (final MultiblockPreviewModel.UsedStackEntry entry : model.usedStacks()) {
+            final ItemStack stack = entry.stack().copy();
+            stack.setCount(entry.count());
+            result.add(stack);
         }
-
-        for (final ItemStack stack : structure.ItemStackMap.values()) {
-            if (stack == null || stack.isEmpty()) {
-                continue;
-            }
-
-            addOrGrow(result, stack);
-        }
-
         return result;
-    }
-
-    private static void addOrGrow(final List<ItemStack> result, final ItemStack stack) {
-        for (final ItemStack existing : result) {
-            if (ItemStack.isSameItemSameComponents(existing, stack)) {
-                existing.grow(stack.getCount());
-                return;
-            }
-        }
-
-        result.add(stack.copy());
     }
 
     private static ItemStack resolveCatalystStack(
@@ -158,7 +136,7 @@ public class MultiBlockHandler {
     }
 
     public int getBlockCount() {
-        return this.structure.ItemStackMap == null ? 0 : this.structure.ItemStackMap.size();
+        return this.ingredientStacks.stream().mapToInt(ItemStack::getCount).sum();
     }
 
     public int getLayerCount() {

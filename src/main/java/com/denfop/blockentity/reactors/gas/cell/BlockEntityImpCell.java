@@ -9,7 +9,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityImpCell extends BlockEntityMainTank implements ICell {
-
     public BlockEntityImpCell(BlockPos pos, BlockState state) {
         super(120000, BlockGasReactorEntity.imp_gas_cell, pos, state);
     }
@@ -28,5 +27,4 @@ public class BlockEntityImpCell extends BlockEntityMainTank implements ICell {
     public int getBlockLevel() {
         return 2;
     }
-
 }

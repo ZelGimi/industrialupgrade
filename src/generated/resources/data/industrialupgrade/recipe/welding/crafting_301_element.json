@@ -1,0 +1,29 @@
+{
+  "type": "industrialupgrade:welding",
+  "inputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "c:nuggets/vanadium",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "c:ingots/vanadium",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:crafting_elements/crafting_301_element",
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "temperature": 3000
+  }
+}

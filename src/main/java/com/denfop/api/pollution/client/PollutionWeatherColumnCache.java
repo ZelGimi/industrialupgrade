@@ -11,7 +11,6 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import java.util.Arrays;
 
 public final class PollutionWeatherColumnCache {
-
     private boolean initialized;
     private ResourceKey<Level> dimension;
     private int centerBlockX;
@@ -31,7 +30,7 @@ public final class PollutionWeatherColumnCache {
     }
 
     private static float toUnit(long value) {
-        return (float) ((value & 1023L) / 1023.0D);
+        return (float)((value & 1023L) / 1023.0D);
     }
 
     public void ensureFresh(Minecraft minecraft, int radius, long gameTime) {
@@ -116,7 +115,7 @@ public final class PollutionWeatherColumnCache {
 
         for (int dz = -radius; dz <= radius; dz++) {
             for (int dx = -radius; dx <= radius; dx++) {
-                float distance = Mth.sqrt((float) (dx * dx + dz * dz));
+                float distance = Mth.sqrt((float)(dx * dx + dz * dz));
                 if (distance > radius) {
                     continue;
                 }
@@ -137,7 +136,7 @@ public final class PollutionWeatherColumnCache {
                 float seed01 = toUnit(seed);
                 float seed01b = toUnit(seed >> 24);
                 float seed01c = toUnit(seed >> 41);
-                int densitySeed = Math.floorMod((int) (seed ^ (seed >>> 32)), 4);
+                int densitySeed = Math.floorMod((int)(seed ^ (seed >>> 32)), 4);
 
                 temp[count++] = new ColumnEntry(
                         worldX,

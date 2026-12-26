@@ -50,8 +50,54 @@ public class ItemFrame<T extends Enum<T> & ISubEnum> extends ItemMain<T> impleme
     @Override
     public void appendHoverText(ItemStack p_41421_, @Nullable Level p_41422_, List<Component> p_41423_, TooltipFlag p_41424_) {
         super.appendHoverText(p_41421_, p_41422_, p_41423_, p_41424_);
-        p_41423_.add(Component.literal(Localization.translate("iu.reactoritem.durability") + " " + (this.getMaxCustomDamage(p_41421_) - this.getCustomDamage(
+        final FrameAttributeLevel attribute = getAttribute(0);
+        final double value = attribute.getValue();
+        final int percent = (int) Math.round(value * 100);
+        switch (attribute.getAttribute()) {
+            case SLOW_AGING -> p_41423_.add(Component.literal(Localization.translate("iu.frame.info.aging",
+                    percent)));
+            case PRODUCING -> p_41423_.add(Component.literal(Localization.translate("iu.frame.info.producing",
+                    percent)));
+            case SPEED_CROP -> p_41423_.add(Component.literal(Localization.translate("iu.frame.info.crop",
+                    value * 10)));
+            case SPEED_BIRTH_RATE -> p_41423_.add(Component.literal(Localization.translate("iu.frame.info.birth",
+                    percent)));
+            case CHANCE_CROSSING -> p_41423_.add(Component.literal(Localization.translate("iu.frame.info.crossing",
+                    (int) value)));
+            case STORAGE_JELLY -> p_41423_.add(Component.literal(Localization.translate("iu.frame.info.jelly",
+                    value)));
+            case STORAGE_FOOD -> p_41423_.add(Component.literal(Localization.translate("iu.frame.info.food",
+                    value)));
+            case CHANCE_HEALING -> p_41423_.add(Component.literal(Localization.translate("iu.frame.info.healing",
+                    percent)));
+        }
+        String stacking = switch (attribute.getAttribute()) {
+            case SLOW_AGING -> "iu.frame.info.stack_aging";
+            case STORAGE_FOOD, STORAGE_JELLY, CHANCE_CROSSING -> "iu.frame.info.stack_max";
+            default -> "iu.frame.info.stack_sum";
+        };
+        p_41423_.add(Component.literal(Localization.translate(stacking)));
+        p_41423_.add(Component.literal(Localization.translate("iu.reactoritem.durability") + " " + (this.getMaxCustomDamage(p_41421_)
+                - this.getCustomDamage(
                 p_41421_)) + "/" + this.getMaxCustomDamage(p_41421_)));
+        p_41423_.add(Component.literal(
+                Localization.translate("iu.frame.info.work_time")
+                        + " " + this.getRemainingWorkTime(p_41421_)
+        ));
+    }
+
+    public String getRemainingWorkTime(ItemStack stack) {
+        int remaining = Math.max(0, this.getMaxCustomDamage(stack)
+                - Math.max(0, this.getCustomDamage(stack)));
+
+        int totalSeconds = (int) ((remaining + 19L) / 20L);
+        int hours = totalSeconds / 3600;
+        int minutes = (totalSeconds % 3600) / 60;
+        int seconds = totalSeconds % 60;
+
+        return hours + " " + Localization.translate("iu.hour").stripTrailing() + " "
+                + minutes + " " + Localization.translate("iu.minutes").stripTrailing() + " "
+                + seconds + " " + Localization.translate("iu.seconds").stripTrailing();
     }
 
     public boolean isBarVisible(@Nonnull ItemStack stack) {
@@ -64,7 +110,8 @@ public class ItemFrame<T extends Enum<T> & ISubEnum> extends ItemMain<T> impleme
 
     @Override
     public int getBarColor(ItemStack stack) {
-        return Mth.hsvToRgb((float) (Math.max(0.0F, 1.0F - (this.getCustomDamage(stack) / (double) this.getMaxCustomDamage(stack))) / 3.0F), 1.0F, 1.0F);
+        return Mth.hsvToRgb((float) (Math.max(0.0F, 1.0F - (this.getCustomDamage(stack) / (double) this.getMaxCustomDamage(stack))) / 3.0F),
+                1.0F, 1.0F);
     }
 
     @Override
@@ -80,19 +127,16 @@ public class ItemFrame<T extends Enum<T> & ISubEnum> extends ItemMain<T> impleme
     @Override
     public void setCustomDamage(final ItemStack stack, int damage) {
         CompoundTag nbt = ModUtils.nbt(stack);
-        if (damage > getMaxCustomDamage(stack)) {
-            damage = getMaxCustomDamage(stack);
-        }
+        damage = Math.max(0, Math.min(getMaxCustomDamage(stack), damage));
         nbt.putInt("damage", damage);
     }
 
     public boolean applyCustomDamage(ItemStack stack, int damage, LivingEntity src) {
-        int damage1 = this.getCustomDamage(stack) - damage;
-        if (damage1 <= 0) {
-            damage1 = 0;
-        }
+        long next = (long) this.getCustomDamage(stack) - damage;
+        int maximum = getMaxCustomDamage(stack);
+        int damage1 = (int) Math.max(0, Math.min(maximum, next));
         this.setCustomDamage(stack, damage1);
-        return getMaxCustomDamage(stack) - damage1 == 0;
+        return damage1 >= maximum;
     }
 
     public enum Types implements ISubEnum {

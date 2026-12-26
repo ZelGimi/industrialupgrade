@@ -12,7 +12,6 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
 
 public class ScreenImpOilRefiner<T extends ContainerMenuImpOilRefiner> extends ScreenMain<ContainerMenuImpOilRefiner> {
-
     private static final ResourceLocation background;
 
     static {
@@ -64,7 +63,6 @@ public class ScreenImpOilRefiner<T extends ContainerMenuImpOilRefiner> extends S
         ));
     }
 
-
     @Override
     protected ResourceLocation getTexture() {
         return ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guimachine_main1.png");
@@ -77,7 +75,5 @@ public class ScreenImpOilRefiner<T extends ContainerMenuImpOilRefiner> extends S
             bindTexture(ResourceLocation.tryBuild("industrialupgrade", "textures/gui/infobutton.png"));
             this.drawTexturedRect(poseStack, 3.0D, 3.0D, 10.0D, 10.0D, 0.0D, 0.0D);
         }
-
     }
-
 }

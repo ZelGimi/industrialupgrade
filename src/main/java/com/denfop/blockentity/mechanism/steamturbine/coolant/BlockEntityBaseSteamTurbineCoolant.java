@@ -31,7 +31,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class BlockEntityBaseSteamTurbineCoolant extends BlockEntityMultiBlockElement implements ICoolant, IUpdatableTileEvent {
-
     private final Fluids fluids;
     private final int blockLevel;
     private final Fluids.InternalFluidTank tank;
@@ -71,16 +70,14 @@ public class BlockEntityBaseSteamTurbineCoolant extends BlockEntityMultiBlockEle
                 fluidList.add(FluidName.fluidhelium.getInstance().get());
                 fluidList.add(FluidName.fluidcryogen.getInstance().get());
                 break;
-
-
         }
         this.tank.setAcceptedFluids(Fluids.fluidPredicate(fluidList));
     }
 
     @Override
     public boolean onActivated(Player player, InteractionHand hand, Direction side, Vec3 vec3) {
-        if (!this.getWorld().isClientSide && FluidHandlerFix.getFluidHandler(player.getItemInHand(hand)) != null && this.getMain() != null) {
-
+        if (!this.getWorld().isClientSide && FluidHandlerFix.getFluidHandler(player.getItemInHand(hand)) != null
+                && this.getMain() != null) {
             return ModUtils.interactWithFluidHandler(player, hand,
                     fluids.getCapability(Capabilities.FluidHandler.BLOCK, side)
             );
@@ -88,7 +85,6 @@ public class BlockEntityBaseSteamTurbineCoolant extends BlockEntityMultiBlockEle
             return super.onActivated(player, hand, side, vec3);
         }
     }
-
 
     @Override
     public CustomPacketBuffer writeContainerPacket() {
@@ -107,10 +103,10 @@ public class BlockEntityBaseSteamTurbineCoolant extends BlockEntityMultiBlockEle
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenSteamTurbineCoolant((ContainerMenuSteamTurbineCoolant) menu);
     }
-
 
     @Override
     public ContainerMenuSteamTurbineCoolant getGuiContainer(final Player var1) {
@@ -198,5 +194,4 @@ public class BlockEntityBaseSteamTurbineCoolant extends BlockEntityMultiBlockEle
     public int getBlockLevel() {
         return -1;
     }
-
 }

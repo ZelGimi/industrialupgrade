@@ -12,11 +12,9 @@ import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtension
 
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.LinkedList;
 import java.util.List;
 
 public class PollutionAnalyzerWorldPreviewCache {
-
     public static final int RADIUS = 1;
     public static final int CHUNK_SIZE = 16;
     public static final int MIN_BODY_THICKNESS = 16;
@@ -139,8 +137,8 @@ public class PollutionAnalyzerWorldPreviewCache {
         List<PreviewChunk> built = new ArrayList<>(tempChunks.size());
 
         for (TempChunkData data : tempChunks) {
-            List<PreviewSolid> solids = new LinkedList<>();
-            List<PreviewFluidCell> fluids = new LinkedList<>();
+            List<PreviewSolid> solids = new ArrayList<>();
+            List<PreviewFluidCell> fluids = new ArrayList<>();
 
             int centerIndex = 8 + 8 * CHUNK_SIZE;
             int centerGroundY = data.groundY[centerIndex];
@@ -157,15 +155,6 @@ public class PollutionAnalyzerWorldPreviewCache {
 
                     int worldX = (data.chunkX << 4) + localX;
                     int worldZ = (data.chunkZ << 4) + localZ;
-
-                    boolean perimeter = localX == 0 || localX == 15 || localZ == 0 || localZ == 15;
-
-                    if (perimeter) {
-                        int bodyBottom = groundY - (MIN_BODY_THICKNESS - 1);
-                        for (int y = bodyBottom; y <= groundY; y++) {
-                            addSolid(level, solids, worldX, y, worldZ, localX, localZ);
-                        }
-                    }
 
                     int upperBottom = Math.max(groundY - MAX_UPPER_BLOCKS + 1, this.globalBaseY);
                     for (int y = topY; y >= upperBottom; y--) {
@@ -190,8 +179,8 @@ public class PollutionAnalyzerWorldPreviewCache {
                     data.chunkZ,
                     centerGroundY,
                     maxTopY,
-                    new ArrayList<>(solids),
-                    new ArrayList<>(fluids)
+                    solids,
+                    fluids
             ));
         }
 
@@ -217,15 +206,13 @@ public class PollutionAnalyzerWorldPreviewCache {
         if (state.isAir()) {
             return;
         }
-        if (!state.getFluidState().isEmpty()) {
-            return;
-        }
+
         if (state.getRenderShape() == RenderShape.INVISIBLE) {
             return;
         }
 
         int exposureMask = computeExposureMask(level, pos, state);
-        if (exposureMask == 0) {
+        if (exposureMask == 0 && localX != 0 && localX != 15 && localZ != 0 && localZ != 15) {
             return;
         }
 
@@ -328,7 +315,8 @@ public class PollutionAnalyzerWorldPreviewCache {
                 continue;
             }
 
-            int tint = IClientFluidTypeExtensions.of(fluidState.getType()).getTintColor(fluidState, level, pos);
+            int tint = IClientFluidTypeExtensions.of(fluidState.getType()).getTintColor(fluidState, level,
+                    pos);
             float height = Math.max(0.10F, fluidState.getHeight(level, pos));
 
             fluids.add(new PreviewFluidCell(
@@ -421,11 +409,11 @@ public class PollutionAnalyzerWorldPreviewCache {
         }
 
         public float displayX() {
-            return this.localX - 7.5F;
+            return this.localX - 8.0F;
         }
 
         public float displayZ() {
-            return this.localZ - 7.5F;
+            return this.localZ - 8.0F;
         }
 
         public float displayY(int globalBaseY) {

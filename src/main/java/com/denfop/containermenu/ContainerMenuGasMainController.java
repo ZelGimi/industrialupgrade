@@ -4,7 +4,6 @@ import com.denfop.blockentity.reactors.gas.controller.BlockEntityMainController;
 import net.minecraft.world.entity.player.Player;
 
 public class ContainerMenuGasMainController extends ContainerMenuFullInv<BlockEntityMainController> {
-
     public ContainerMenuGasMainController(BlockEntityMainController tileEntityMainController, Player entityPlayer) {
         super(entityPlayer, tileEntityMainController, 214, 250);
         addSlotToContainer(new SlotInvSlot(
@@ -64,15 +63,12 @@ public class ContainerMenuGasMainController extends ContainerMenuFullInv<BlockEn
                 break;
         }
         for (int i = 0; i < 4; i++) {
-
             addSlotToContainer(new SlotInvSlot(
                     tileEntityMainController.reactorsModules,
                     i,
                     203,
                     112 + i * 19
             ));
-
         }
     }
-
 }

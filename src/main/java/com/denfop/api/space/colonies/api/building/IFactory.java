@@ -4,7 +4,6 @@ import com.denfop.api.space.colonies.api.IColonyBuilding;
 import com.denfop.api.space.colonies.enums.EnumTypeFactory;
 
 public interface IFactory extends IColonyBuilding {
-
     int getWorkers();
 
     int needWorkers();
@@ -16,6 +15,4 @@ public interface IFactory extends IColonyBuilding {
     int getEnergy();
 
     EnumTypeFactory getType();
-
-
 }

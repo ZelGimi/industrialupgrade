@@ -1,0 +1,32 @@
+{
+  "type": "industrialupgrade:plastic",
+  "inputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "c:ores/thorium",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 2,
+      "id": "industrialupgrade:itemdust/palladium_dust",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "fluid",
+      "amount": 100,
+      "id": "industrialupgrade:iufluidnitricacid",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 9,
+      "id": "industrialupgrade:nuclearresource/thorium_shard",
+      "toFluidRecipe": false
+    }
+  ]
+}

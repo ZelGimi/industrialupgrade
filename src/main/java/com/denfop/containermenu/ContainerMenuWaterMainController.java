@@ -4,7 +4,6 @@ import com.denfop.blockentity.reactors.water.controller.BlockEntityMainControlle
 import net.minecraft.world.entity.player.Player;
 
 public class ContainerMenuWaterMainController extends ContainerMenuFullInv<BlockEntityMainController> {
-
     public ContainerMenuWaterMainController(BlockEntityMainController tileEntityMainController, Player entityPlayer) {
         super(entityPlayer, tileEntityMainController, 214, 250);
         switch (this.base.getMaxLevelReactor()) {
@@ -71,8 +70,5 @@ public class ContainerMenuWaterMainController extends ContainerMenuFullInv<Block
                 165,
                 144
         ));
-
-
     }
-
 }

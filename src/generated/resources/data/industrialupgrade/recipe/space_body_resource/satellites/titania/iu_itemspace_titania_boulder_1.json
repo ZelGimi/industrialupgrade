@@ -1,0 +1,15 @@
+{
+  "type": "industrialupgrade:body_resource",
+  "body": "titania",
+  "chance": 35,
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 2,
+      "id": "industrialupgrade:itemspace/titania_boulder"
+    }
+  ],
+  "maxChance": 100,
+  "percent": 12,
+  "roverType": "rover"
+}

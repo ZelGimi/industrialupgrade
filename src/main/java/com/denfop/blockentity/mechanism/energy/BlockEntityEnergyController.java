@@ -39,7 +39,6 @@ import java.util.*;
 
 public class BlockEntityEnergyController extends BlockEntityInventory implements
         IUpdatableTileEvent, EnergyController {
-
     public List<Path> energyPathList = new ArrayList<>();
     public boolean work = false;
     public int size;
@@ -61,7 +60,6 @@ public class BlockEntityEnergyController extends BlockEntityInventory implements
     public BlockTileEntity getBlock() {
         return IUItem.basemachine2.getBlock(getTeBlock());
     }
-
 
     public void addInformation(ItemStack stack, List<String> tooltip) {
         tooltip.add(Localization.translate("iu.controller.info"));
@@ -115,7 +113,6 @@ public class BlockEntityEnergyController extends BlockEntityInventory implements
         return energyConductorMap;
     }
 
-
     @Override
     public void readContainerPacket(final CustomPacketBuffer customPacketBuffer) {
         super.readContainerPacket(customPacketBuffer);
@@ -124,7 +121,6 @@ public class BlockEntityEnergyController extends BlockEntityInventory implements
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     @Override
@@ -145,9 +141,7 @@ public class BlockEntityEnergyController extends BlockEntityInventory implements
             this.energyConductorMap.clear();
             validReceivers.clear();
             NeoForge.EVENT_BUS.post(new EventLoadController(this, level));
-
         }
-
     }
 
     @Override
@@ -158,7 +152,6 @@ public class BlockEntityEnergyController extends BlockEntityInventory implements
         super.onUnloaded();
     }
 
-
     @Override
     public ContainerMenuController getGuiContainer(final Player entityPlayer) {
         return new ContainerMenuController(this, entityPlayer);
@@ -166,10 +159,10 @@ public class BlockEntityEnergyController extends BlockEntityInventory implements
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenEnergyController((ContainerMenuController) menu);
     }
-
 
     @Override
     public CompoundTag writeToNBT(final CompoundTag nbt) {
@@ -181,7 +174,6 @@ public class BlockEntityEnergyController extends BlockEntityInventory implements
     public void readFromNBT(final CompoundTag nbtTagCompound) {
         super.readFromNBT(nbtTagCompound);
         this.work = nbtTagCompound.getBoolean("work");
-
     }
 
     @Override
@@ -244,8 +236,5 @@ public class BlockEntityEnergyController extends BlockEntityInventory implements
     @Override
     public void unload() {
         energyPathList.forEach(energyPath -> energyPath.setHasController(false));
-
     }
-
-
 }

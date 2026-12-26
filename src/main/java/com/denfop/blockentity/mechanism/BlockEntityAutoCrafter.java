@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.Recipes;
@@ -52,7 +51,6 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 public class BlockEntityAutoCrafter extends BlockEntityElectricMachine implements IUpgradableBlock {
-
     public final InventoryUpgrade upgradeSlot;
     public final double defaultEnergyConsume;
     public final int defaultOperationLength;
@@ -68,7 +66,8 @@ public class BlockEntityAutoCrafter extends BlockEntityElectricMachine implement
     private boolean canRecipe = false;
 
     public BlockEntityAutoCrafter(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismDouble("automatic_crafting_table_energy_storage", 1000.0D), 4, 1, BlockBaseMachine3Entity.autocrafter, pos, state);
+        super(ModConfig.mechanismDouble("automatic_crafting_table_energy_storage", 1000.0D), 4, 1, BlockBaseMachine3Entity
+                .autocrafter, pos, state);
         this.slot = new Inventory(this, Inventory.TypeItemSlot.INPUT, 18) {
             @Override
             public ItemStack set(final int index, final ItemStack content) {
@@ -77,19 +76,20 @@ public class BlockEntityAutoCrafter extends BlockEntityElectricMachine implement
                 return content;
             }
         };
-        this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("auto_crafter_soil_pollution_amount", 0.1D)));
-        this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("auto_crafter_air_pollution_amount", 0.1D)));
-        this.defaultEnergyConsume = this.energyConsume = ModConfig.mechanismInt("auto_crafter_energy_use", 1);
+        this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("auto_crafter_soil_pollution_amount",
+                0.1D)));
+        this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("auto_crafter_air_pollution_amount",
+                0.1D)));
+        this.defaultEnergyConsume = this.energyConsume = ModConfig.mechanismInt("auto_crafter_energy_use",
+                1);
         this.defaultOperationLength = operationsPerTick = 100;
         this.defaultTier = 4;
         this.defaultEnergyStorage = 2 * 100;
         this.autoCrafter = new InventoryAutoCrafter(this, null, 9);
         this.crafingTable = new InventoryAutoCrafting(this);
         this.upgradeSlot = new InventoryUpgrade(this, 4);
-        this.componentProgress = this.addComponent(new ComponentProgress(this, 1, (short) defaultOperationLength));
-
+        this.componentProgress = this.addComponent(new ComponentProgress(this, 1,(short) defaultOperationLength));
     }
-
 
     public void addInformation(ItemStack stack, List<String> tooltip) {
         if (!Keyboard.isKeyDown(Keyboard.KEY_LSHIFT)) {
@@ -101,7 +101,6 @@ public class BlockEntityAutoCrafter extends BlockEntityElectricMachine implement
             tooltip.add(Localization.translate("iu.machines_work_length") + this.defaultOperationLength);
         }
         super.addInformation(stack, tooltip);
-
     }
 
     @Override
@@ -111,7 +110,8 @@ public class BlockEntityAutoCrafter extends BlockEntityElectricMachine implement
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenAutoCrafter((ContainerMenuAutoCrafter) menu);
     }
 
@@ -158,13 +158,10 @@ public class BlockEntityAutoCrafter extends BlockEntityElectricMachine implement
                     .filter(itemStack -> !itemStack.isEmpty())
                     .toList();
 
-
             final List<IInputItemStack> input = recipe.input.getInputs();
-
 
             for (IInputItemStack needed : input) {
                 int totalFound = 0;
-
 
                 for (ItemStack stack : list) {
                     if (needed.matches(stack)) {
@@ -176,12 +173,10 @@ public class BlockEntityAutoCrafter extends BlockEntityElectricMachine implement
                     }
                 }
 
-
                 if (totalFound < needed.getAmount()) {
                     return;
                 }
             }
-
 
             canRecipe = true;
         }
@@ -195,14 +190,13 @@ public class BlockEntityAutoCrafter extends BlockEntityElectricMachine implement
             updateCraft();
             this.checkRecipe();
         }
-
-
     }
 
     @Override
     public void updateEntityServer() {
         super.updateEntityServer();
-        if (recipe != null && this.energy.getEnergy() >= this.energyConsume && outputSlot.canAdd(recipe.getOutput().items) && canRecipe) {
+        if (recipe != null && this.energy.getEnergy() >= this.energyConsume && outputSlot.canAdd(recipe.getOutput().items)
+                && canRecipe) {
             if (!this.getActive()) {
                 setActive(true);
             }
@@ -265,21 +259,17 @@ public class BlockEntityAutoCrafter extends BlockEntityElectricMachine implement
                 if (needed.matches(stack) && remaining > 0) {
                     int available = stack.getCount();
                     if (available >= remaining) {
-
                         stack.shrink(remaining);
                         remaining = 0;
                         break;
                     } else {
-
                         stack.shrink(available);
                         remaining -= available;
-
                     }
                 }
             }
 
             if (remaining > 0) {
-
                 return;
             }
         }
@@ -323,7 +313,6 @@ public class BlockEntityAutoCrafter extends BlockEntityElectricMachine implement
                 List<IInputItemStack> list = new ArrayList<>();
                 for (ItemStack stack : this.autoCrafter) {
                     if (!stack.isEmpty()) {
-
                         boolean find = false;
                         for (IInputItemStack iInputItemStack : list) {
                             if (iInputItemStack.matches(stack)) {
@@ -354,5 +343,4 @@ public class BlockEntityAutoCrafter extends BlockEntityElectricMachine implement
                 UpgradableProperty.ItemInput
         );
     }
-
 }

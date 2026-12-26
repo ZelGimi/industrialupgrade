@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.blockentity.MultiBlockEntity;
@@ -32,21 +31,18 @@ import net.neoforged.api.distmarker.OnlyIn;
 
 import java.util.List;
 
-public class BlockEntityAmpereGenerator extends BlockEntityElectricMachine implements IUpdatableTileEvent, IManufacturerBlock {
-
-
+public class BlockEntityAmpereGenerator extends BlockEntityElectricMachine implements IUpdatableTileEvent,
+        IManufacturerBlock {
     public final ComponentBaseEnergy pressure;
     public final Energy energy;
     public int levelBlock;
 
     public BlockEntityAmpereGenerator(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismDouble("current_converter_energy_storage", 0.0D), 0, 1, BlockBaseMachine3Entity.ampere_generator, pos, state);
-
+        super(ModConfig.mechanismDouble("current_converter_energy_storage", 0.0D), 0, 1, BlockBaseMachine3Entity.ampere_generator,
+                pos, state);
 
         this.energy = this.addComponent(Energy.asBasicSink(this, 4000, 14));
         this.pressure = this.addComponent(ComponentBaseEnergy.asBasicSource(EnergyType.AMPERE, this, 2000));
-
-
     }
 
     @Override
@@ -79,11 +75,9 @@ public class BlockEntityAmpereGenerator extends BlockEntityElectricMachine imple
                 return true;
             }
         } else {
-
             return super.onActivated(player, hand, side, vec3);
         }
     }
-
 
     public List<ItemStack> getWrenchDrops(Player player, int fortune) {
         List<ItemStack> ret = super.getWrenchDrops(player, fortune);
@@ -97,7 +91,8 @@ public class BlockEntityAmpereGenerator extends BlockEntityElectricMachine imple
     @Override
     public void readFromNBT(final CompoundTag nbttagcompound) {
         super.readFromNBT(nbttagcompound);
-        this.levelBlock = Math.max(0, Math.min(10, nbttagcompound.contains("level") ? nbttagcompound.getInt("level") : nbttagcompound.getInt("levelMech")));
+        this.levelBlock = Math.max(0, Math.min(10, nbttagcompound.contains("level") ? nbttagcompound.getInt("level")
+                : nbttagcompound.getInt("levelMech")));
     }
 
     @Override
@@ -106,7 +101,6 @@ public class BlockEntityAmpereGenerator extends BlockEntityElectricMachine imple
         nbttagcompound.putInt("level", this.levelBlock);
         return nbttagcompound;
     }
-
 
     @Override
     public MultiBlockEntity getTeBlock() {
@@ -131,27 +125,21 @@ public class BlockEntityAmpereGenerator extends BlockEntityElectricMachine imple
 
     @Override
     public void updateTileServer(final Player entityPlayer, final double i) {
-
     }
-
 
     public void updateEntityServer() {
         super.updateEntityServer();
 
-
         if (this.energy.getEnergy() >= 2 && this.pressure.getEnergy() + 1 <= this.pressure.getCapacity()) {
             int max = (int) Math.min(levelBlock + 1, energy.getEnergy() / ((levelBlock + 1) * 2));
-            max = (int) Math.min(max, (this.pressure.getCapacity() - pressure.getEnergy()) / ((levelBlock + 1)));
+            max = (int) Math.min(max,(this.pressure.getCapacity() - pressure.getEnergy()) / ((levelBlock + 1)));
             this.pressure.addEnergy(max);
             this.energy.useEnergy(max * 2);
             this.setActive(true);
         } else {
             setActive(false);
         }
-
-
     }
-
 
     @Override
     public ContainerMenuAmpereGenerator getGuiContainer(final Player entityPlayer) {
@@ -160,15 +148,13 @@ public class BlockEntityAmpereGenerator extends BlockEntityElectricMachine imple
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
-
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenAmpereGenerator((ContainerMenuAmpereGenerator) menu);
     }
-
 
     @Override
     public SoundEvent getSound() {
         return null;
     }
-
 }

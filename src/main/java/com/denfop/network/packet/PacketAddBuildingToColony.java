@@ -12,7 +12,6 @@ import java.io.IOException;
 import java.util.UUID;
 
 public class PacketAddBuildingToColony implements IPacket {
-
     private CustomPacketBuffer buffer;
 
     public PacketAddBuildingToColony() {
@@ -60,7 +59,6 @@ public class PacketAddBuildingToColony implements IPacket {
             String body = customPacketBuffer.readString();
             IBody body1 = SpaceNet.instance.getBodyFromName(body);
             SpaceNet.instance.getColonieNet().addItemToColony(body1, entityPlayer);
-
         }
     }
 
@@ -68,5 +66,4 @@ public class PacketAddBuildingToColony implements IPacket {
     public EnumTypePacket getPacketType() {
         return EnumTypePacket.CLIENT;
     }
-
 }

@@ -1,0 +1,23 @@
+{
+  "type": "industrialupgrade:antiupgradeblock",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:armour/spectral_boots",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:upgrademodules/upgrademodule47",
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "mode_module": "oxygen"
+  }
+}

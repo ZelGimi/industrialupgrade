@@ -1,0 +1,32 @@
+{
+  "type": "industrialupgrade:fluid_mixer",
+  "inputs": [
+    {
+      "type": "fluid",
+      "amount": 100,
+      "id": "industrialupgrade:iufluidaniline",
+      "toFluidRecipe": true
+    },
+    {
+      "type": "fluid",
+      "amount": 300,
+      "id": "industrialupgrade:iufluidchlorum",
+      "toFluidRecipe": true
+    }
+  ],
+  "isFluidRecipe": true,
+  "outputs": [
+    {
+      "type": "fluid",
+      "amount": 100,
+      "id": "industrialupgrade:iufluidtrichloroaniline",
+      "toFluidRecipe": true
+    },
+    {
+      "type": "fluid",
+      "amount": 150,
+      "id": "industrialupgrade:iufluidhydrogenchloride",
+      "toFluidRecipe": true
+    }
+  ]
+}

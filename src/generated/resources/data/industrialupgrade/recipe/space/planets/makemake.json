@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:planet_add",
+  "angle": 1,
+  "colonies": true,
+  "distance": 9.3,
+  "level": "seven",
+  "name": "makemake",
+  "oxygen": false,
+  "pressure": false,
+  "rotation": 1.0,
+  "size": 0.03,
+  "star": "sun",
+  "system": "solarsystem",
+  "temperature": -243,
+  "texture": "industrialupgrade:textures/planet/makemake.png",
+  "time": 0.075,
+  "type_body": "neutral"
+}

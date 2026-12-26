@@ -14,18 +14,18 @@ import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 
 import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
 
 public class FakeSpaceSystemBase implements IFakeSpaceSystemBase {
-
-    private final Map<UUID, List<IFakeBody>> uuidListMap = new HashMap<>();
-    private final HashMap<UUID, Map<IBody, Data>> dataMap = new HashMap<>();
+    private final Map<UUID, List<IFakeBody>> uuidListMap = new ConcurrentHashMap<>();
+    private final Map<UUID, Map<String, Double>> dataMap = new ConcurrentHashMap<>();
     private final List<FakePlanet> fakePlanetList;
     private final List<FakeSatellite> fakeSatelliteList;
     private final Map<UUID, IResearchTable> MapEntityPlayer;
-    private final Map<UUID, IRocketLaunchPad> rocketLaunchPadMap = new HashMap<>();
+    private final Map<UUID, IRocketLaunchPad> rocketLaunchPadMap = new ConcurrentHashMap<>();
     private final List<FakeAsteroid> fakeAsteroids;
     private final Random rand;
-    Map<UUID, Map<IBody, SpaceOperation>> fakeBodyMap = new HashMap<>();
+    Map<UUID, Map<String, SpaceOperation>> fakeBodyMap = new ConcurrentHashMap<>();
     List<IFakeBody> deletingBody = new LinkedList<>();
 
     public FakeSpaceSystemBase() {
@@ -34,12 +34,24 @@ public class FakeSpaceSystemBase implements IFakeSpaceSystemBase {
         this.fakeSatelliteList = new LinkedList<>();
         this.rand = new Random();
         this.rand.setSeed(rand.nextLong());
-        this.MapEntityPlayer = new HashMap<>();
+        this.MapEntityPlayer = new ConcurrentHashMap<>();
         this.fakeAsteroids = new LinkedList<>();
     }
 
-    public Map<IBody, Data> getDataFromUUID(UUID uuid) {
-        return dataMap.computeIfAbsent(uuid, k -> new HashMap<>());
+    public Map<String, Double> getDataFromUUID(UUID uuid) {
+        return dataMap.computeIfAbsent(uuid, k -> new ConcurrentHashMap<>());
+    }
+
+    @Override
+    public void reload() {
+        for (IBody body : SpaceNet.instance.getBodyList()) {
+            dataMap.forEach((uuid, research) -> research.putIfAbsent(body.getName(), 0D));
+        }
+    }
+
+    @Override
+    public Set<UUID> getResearchPlayers() {
+        return new HashSet<>(dataMap.keySet());
     }
 
     @Override
@@ -48,8 +60,8 @@ public class FakeSpaceSystemBase implements IFakeSpaceSystemBase {
     }
 
     @Override
-    public Map<IBody, SpaceOperation> getSpaceTable(final UUID player) {
-        return this.fakeBodyMap.computeIfAbsent(player, k -> new HashMap<>());
+    public Map<String, SpaceOperation> getSpaceTable(final UUID player) {
+        return this.fakeBodyMap.computeIfAbsent(player, k -> new ConcurrentHashMap<>());
     }
 
     @Override
@@ -74,7 +86,6 @@ public class FakeSpaceSystemBase implements IFakeSpaceSystemBase {
 
     @Override
     public void working() {
-
         for (FakePlanet fakePlanet : this.fakePlanetList) {
             processFakeBody(fakePlanet, getBodyMap());
         }
@@ -97,26 +108,22 @@ public class FakeSpaceSystemBase implements IFakeSpaceSystemBase {
         deletingBody.clear();
     }
 
-    private <T extends IFakeBody> void processFakeBody(T fakeBody, List<T> bodyList) {
+    private<T extends IFakeBody> void processFakeBody(T fakeBody, List<T> bodyList) {
         bodyList.remove(fakeBody);
         if (fakeBody.getSpaceOperation().getOperation() == EnumOperation.SUCCESS) {
             IRocketLaunchPad rocketLaunchPad = rocketLaunchPadMap.get(fakeBody.getPlayer());
             IResearchTable researchTable = getResearchTableMap().get(fakeBody.getPlayer());
             if (rocketLaunchPad != null) {
-
                 handleSuccessfulOperation(fakeBody, rocketLaunchPad, researchTable);
             }
         }
     }
 
-    private <T extends IFakeBody> void handleSuccessfulOperation(
+    private<T extends IFakeBody> void handleSuccessfulOperation(
             T fakeBody, IRocketLaunchPad rocketLaunchPad,
             IResearchTable researchTable
     ) {
-
-
         if (fakeBody.getSpaceOperation().getAuto()) {
-
             rocketLaunchPad.charge(fakeBody.getRover().getItemStack());
             rocketLaunchPad.refuel(
                     fakeBody.getRover().getItemStack(),
@@ -124,7 +131,6 @@ public class FakeSpaceSystemBase implements IFakeSpaceSystemBase {
             );
 
             Object target = getTarget(fakeBody);
-            rocketLaunchPad.addDataRocket(fakeBody.getRover().getItemStack());
             SpaceNet.instance.getResearchSystem().sendingAutoOperation(
                     fakeBody.getRover(),
                     (IBody) target,
@@ -154,12 +160,10 @@ public class FakeSpaceSystemBase implements IFakeSpaceSystemBase {
     @Override
     public void addFakeSatellite(final FakeSatellite satellite) {
         this.fakeSatelliteList.add(satellite);
-
     }
 
     private void processFakeBody(IFakeBody fakeBody, Map<UUID, List<IFakeBody>> uuidListMap) {
         UUID playerId = fakeBody.getPlayer();
-
 
         if (fakeBody.getSpaceOperation().getOperation() == EnumOperation.SUCCESS) {
             removeFakeBody(fakeBody, playerId, uuidListMap);
@@ -176,7 +180,6 @@ public class FakeSpaceSystemBase implements IFakeSpaceSystemBase {
             failOperation(fakeBody, playerId, uuidListMap);
             return;
         }
-
 
         processTimers(fakeBody);
         manageEnergy(fakeBody);
@@ -249,7 +252,7 @@ public class FakeSpaceSystemBase implements IFakeSpaceSystemBase {
 
     @Override
     public List<IBaseResource> getBaseResource(final FakePlanet planet, final int percent) {
-        List<IBaseResource> list = planet.getPlanet().getResources();
+        List<IBaseResource> list = SpaceNet.instance.getBodyFromName(planet.getPlanet()).getResources();
         List<IBaseResource> newlist = new ArrayList<>();
         for (IBaseResource resource : list) {
             if (resource.getTypeRovers() == planet.getRover().getType()) {
@@ -265,7 +268,7 @@ public class FakeSpaceSystemBase implements IFakeSpaceSystemBase {
 
     @Override
     public List<IBaseResource> getBaseResource(final FakeSatellite satellite, final int percent) {
-        List<IBaseResource> list = satellite.getSatellite().getResources();
+        List<IBaseResource> list = SpaceNet.instance.getBodyFromName(satellite.getSatellite()).getResources();
         List<IBaseResource> newlist = new ArrayList<>();
         for (IBaseResource resource : list) {
             if (resource.getTypeRovers() == satellite.getRover().getType()) {
@@ -280,22 +283,22 @@ public class FakeSpaceSystemBase implements IFakeSpaceSystemBase {
         return newlist;
     }
 
-    public List<IBaseResource> getBaseResource(final IFakeBody planet, final int percent) {
+    public List<IBaseResource> getBaseResource(final IFakeBody planet, final double percent) {
         if (planet instanceof IFakePlanet) {
-            return getBaseResource((FakePlanet) planet, percent);
+            return getBaseResource((FakePlanet) planet,(int) percent);
         }
         if (planet instanceof IFakeSatellite) {
-            return getBaseResource((FakeSatellite) planet, percent);
+            return getBaseResource((FakeSatellite) planet,(int) percent);
         }
         if (planet instanceof IFakeAsteroid) {
-            return getBaseResource((FakeAsteroid) planet, percent);
+            return getBaseResource((FakeAsteroid) planet,(int) percent);
         }
         return Collections.emptyList();
     }
 
     @Override
     public List<IBaseResource> getBaseResource(final FakeAsteroid planet, final int percent) {
-        List<IBaseResource> list = planet.getAsteroid().getResources();
+        List<IBaseResource> list = SpaceNet.instance.getBodyFromName(planet.getAsteroid()).getResources();
         List<IBaseResource> newlist = new LinkedList<>();
         for (IBaseResource resource : list) {
             if (resource.getTypeRovers() == planet.getRover().getType()) {
@@ -311,6 +314,7 @@ public class FakeSpaceSystemBase implements IFakeSpaceSystemBase {
 
     @Override
     public void unload() {
+        this.deletingBody.clear();
         this.fakePlanetList.clear();
         this.fakeSatelliteList.clear();
         this.MapEntityPlayer.clear();
@@ -322,39 +326,28 @@ public class FakeSpaceSystemBase implements IFakeSpaceSystemBase {
     }
 
     @Override
-    public void addDataBody(final UUID name, final Map<IBody, Data> map) {
-        if (!dataMap.containsKey(name)) {
-            dataMap.put(name, map);
-        }
+    public void addDataBody(final UUID name, final Map<String, Double> map) {
+        copyData(map, name);
     }
 
     @Override
-    public void copyData(final Map<IBody, Data> data, final UUID uniqueID) {
+    public void copyData(final Map<String, Double> data, final UUID uniqueID) {
         if (data == null || data.isEmpty()) {
             return;
         }
 
-        final Map<IBody, Data> dataPlayer = dataMap.computeIfAbsent(uniqueID, id -> new HashMap<>());
+        final Map<String, Double> dataPlayer =
+                dataMap.computeIfAbsent(uniqueID, id -> new ConcurrentHashMap<>());
 
-        for (Map.Entry<IBody, Data> entry : data.entrySet()) {
-            final IBody body = entry.getKey();
-            final Data incoming = entry.getValue();
+        for (Map.Entry<String, Double> entry : data.entrySet()) {
+            final String body = entry.getKey();
+            final Double incoming = entry.getValue();
 
             if (body == null || incoming == null) {
                 continue;
             }
 
-            final Data existing = dataPlayer.get(body);
-
-            if (existing != null) {
-                if (existing.getPercent() < incoming.getPercent()) {
-                    existing.setInformation(incoming.getPercent());
-                }
-            } else {
-                final Data newData = new Data(uniqueID, body);
-                newData.setInformation(incoming.getPercent());
-                dataPlayer.put(body, newData);
-            }
+            dataPlayer.merge(body, incoming, Math::max);
         }
     }
 
@@ -389,7 +382,7 @@ public class FakeSpaceSystemBase implements IFakeSpaceSystemBase {
             drill += SpaceUpgradeSystem.system.getModules(EnumTypeUpgrade.DRILL, fakeBody.getRover().getItemStack()).number;
         }
         for (int i = 0; i < drill; i++) {
-            List<IBaseResource> baseResource = getBaseResource(fakeBody, (int) fakeBody.getData().getPercent());
+            List<IBaseResource> baseResource = getBaseResource(fakeBody, fakeBody.getData());
             for (IBaseResource resource : baseResource) {
                 if (resource != null) {
                     fakeBody.addBaseResource(resource);
@@ -399,7 +392,7 @@ public class FakeSpaceSystemBase implements IFakeSpaceSystemBase {
     }
 
     private void validateEnvironment(IFakeBody fakeBody, UUID playerId, Map<UUID, List<IFakeBody>> uuidListMap) {
-        int temperature = fakeBody.getBody().getTemperature();
+        int temperature = SpaceNet.instance.getBodyFromName(fakeBody.getBody()).getTemperature();
         int[] tempLimits = SpaceNet.instance.getFakeSpaceSystem().getLimitTemperatureFromRovers(fakeBody.getRover());
 
         if (temperature > tempLimits[0] || temperature < tempLimits[1]) {
@@ -420,10 +413,10 @@ public class FakeSpaceSystemBase implements IFakeSpaceSystemBase {
             }
             fakeBody.getSpaceOperation().setOperation(EnumOperation.SUCCESS);
             if (fakeBody.getTimerTo().getTime() == 0) {
-                SpaceNet.instance.getFakeSpaceSystem().getDataFromUUID(playerId).computeIfAbsent(fakeBody.getBody(), k -> new Data(
-                        playerId,
-                        fakeBody.getBody()
-                )).addInformation(5);
+                SpaceNet.instance.getFakeSpaceSystem().getDataFromUUID(fakeBody.getPlayer()).merge(fakeBody.getBody(),
+                        5D,(existing, value) ->
+                        Math.min(existing + value, 100D)
+                );
             }
             removeFakeBody(fakeBody, playerId, uuidListMap);
         }
@@ -439,5 +432,4 @@ public class FakeSpaceSystemBase implements IFakeSpaceSystemBase {
         fakeBody.getSpaceOperation().setOperation(EnumOperation.FAIL);
         removeFakeBody(fakeBody, playerId, uuidListMap);
     }
-
 }

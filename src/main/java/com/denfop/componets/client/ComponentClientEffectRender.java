@@ -1,6 +1,5 @@
 package com.denfop.componets.client;
 
-
 import com.denfop.api.windsystem.WindSystem;
 import com.denfop.blockentity.base.BlockEntityInventory;
 import com.denfop.blockentity.hydroturbine.BlockEntityHydroTurbineController;
@@ -17,7 +16,6 @@ import net.neoforged.api.distmarker.OnlyIn;
 import org.joml.Vector3f;
 
 public class ComponentClientEffectRender extends AbstractComponent {
-
     private final EffectType effectType;
 
     public ComponentClientEffectRender(final BlockEntityInventory parent, EffectType effectType) {
@@ -36,7 +34,7 @@ public class ComponentClientEffectRender extends AbstractComponent {
 
                 RandomSource rnd = this.parent.getLevel().random;
                 if (rnd.nextInt(8) == 0) {
-                    int puffs = (int) (comp.getEnergy() / 10);
+                    int puffs = (int)(comp.getEnergy() / 10);
 
                     if (puffs > 0) {
                         puffs = rnd.nextInt(puffs);
@@ -84,7 +82,8 @@ public class ComponentClientEffectRender extends AbstractComponent {
                             break;
                         }
                         Vector3f vec = baseWaterGenerator.getFacing().step();
-                        BlockPos pos1 = baseWaterGenerator.pos.offset(new BlockPos((int) vec.x(), (int) vec.y(), (int) vec.z()));
+                        BlockPos pos1 = baseWaterGenerator.pos.offset(new BlockPos((int) vec.x(),(int) vec.y(),
+                                (int) vec.z()));
 
                         switch (baseWaterGenerator.getFacing().getAxis()) {
                             case Y:
@@ -160,7 +159,8 @@ public class ComponentClientEffectRender extends AbstractComponent {
                         break;
                     }
                     Vector3f vec = baseWaterGenerator.getFacing().step();
-                    BlockPos pos1 = baseWaterGenerator.pos.offset(new BlockPos((int) vec.x(), (int) vec.y(), (int) vec.z()));
+                    BlockPos pos1 = baseWaterGenerator.pos.offset(new BlockPos((int) vec.x(),(int) vec.y(),
+                            (int) vec.z()));
 
                     switch (baseWaterGenerator.getFacing().getAxis()) {
                         case Y:
@@ -222,7 +222,6 @@ public class ComponentClientEffectRender extends AbstractComponent {
                 }
                 break;
 
-
             case REFRIGERATOR:
                 comp = parent.getComp(CoolComponent.class);
                 if (comp == null) {
@@ -232,8 +231,7 @@ public class ComponentClientEffectRender extends AbstractComponent {
                 rnd = this.parent.getLevel().random;
 
                 if (rnd.nextInt(8) == 0) {
-
-                    int puffs = (int) (comp.getEnergy() / 4);
+                    int puffs = (int)(comp.getEnergy() / 4);
 
                     if (puffs > 0) {
                         puffs = rnd.nextInt(puffs);
@@ -253,6 +251,4 @@ public class ComponentClientEffectRender extends AbstractComponent {
                 break;
         }
     }
-
-
 }

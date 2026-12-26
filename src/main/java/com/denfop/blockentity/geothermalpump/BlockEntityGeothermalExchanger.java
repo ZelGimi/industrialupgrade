@@ -19,7 +19,6 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
 public class BlockEntityGeothermalExchanger extends BlockEntityMultiBlockElement implements IExchanger {
-
     private final Fluids fluids;
     private final Fluids.InternalFluidTank fluidTank;
 
@@ -42,8 +41,8 @@ public class BlockEntityGeothermalExchanger extends BlockEntityMultiBlockElement
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
-
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenGeothermalExchanger((ContainerMenuGeothermalExchanger) menu);
     }
 
@@ -61,5 +60,4 @@ public class BlockEntityGeothermalExchanger extends BlockEntityMultiBlockElement
     public BlockTileEntity getBlock() {
         return IUItem.geothermalpump.getBlock(getTeBlock());
     }
-
 }

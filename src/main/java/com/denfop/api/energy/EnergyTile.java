@@ -8,12 +8,10 @@ import java.util.List;
 import java.util.Map;
 
 public class EnergyTile implements com.denfop.api.energy.interfaces.EnergyTile {
-
     @Override
     public List<InfoTile<com.denfop.api.energy.interfaces.EnergyTile>> getValidReceivers() {
         return null;
     }
-
 
     @Override
     public BlockPos getPos() {
@@ -27,17 +25,14 @@ public class EnergyTile implements com.denfop.api.energy.interfaces.EnergyTile {
 
     @Override
     public void setId(final long id) {
-
     }
 
     @Override
     public void AddTile(final com.denfop.api.energy.interfaces.EnergyTile tile, final Direction dir) {
-
     }
 
     @Override
     public void RemoveTile(final com.denfop.api.energy.interfaces.EnergyTile tile, final Direction dir) {
-
     }
 
     @Override
@@ -52,7 +47,5 @@ public class EnergyTile implements com.denfop.api.energy.interfaces.EnergyTile {
 
     @Override
     public void setHashCodeSource(final int hashCode) {
-
     }
-
 }

@@ -47,7 +47,6 @@ import java.util.Collections;
 import java.util.List;
 
 public class BlockEntitySteamQuarry extends BlockEntityInventory {
-
     public final Fluids fluids;
     public final Fluids.InternalFluidTank fluidTank1;
     public final ComponentSteamEnergy steam;
@@ -66,7 +65,7 @@ public class BlockEntitySteamQuarry extends BlockEntityInventory {
         fluids = this.addComponent(new Fluids(this));
         this.fluidTank1 = fluids.addTank("fluidTank2", 4000, Fluids.fluidPredicate(
                 FluidName.fluidsteam.getInstance().get()
-        ), Inventory.TypeItemSlot.NONE);
+        ), Inventory.TypeItemSlot.INPUT);
         this.output = new InventoryOutput(this, 24);
         this.steam = this.addComponent(ComponentSteamEnergy.asBasicSink(this, 4000));
         this.steam.setFluidTank(fluidTank1);
@@ -76,7 +75,8 @@ public class BlockEntitySteamQuarry extends BlockEntityInventory {
         this.inventory = new Inventory(this, Inventory.TypeItemSlot.INPUT, 1) {
             @Override
             public boolean canPlaceItem(final int index, final ItemStack stack) {
-                return stack.getItem() instanceof ItemCraftingElements && ((ItemCraftingElements<?>) stack.getItem()).getElement().getId() == 508;
+                return stack.getItem() instanceof ItemCraftingElements && ((ItemCraftingElements<?>) stack.getItem()).getElement()
+                        .getId() == 508;
             }
 
             @Override
@@ -138,7 +138,6 @@ public class BlockEntitySteamQuarry extends BlockEntityInventory {
 
         BlockState currentState = this.level.getBlockState(targetPos);
 
-
         if (!currentState.isAir() || hasFluid(targetPos)) {
             return false;
         }
@@ -156,7 +155,6 @@ public class BlockEntitySteamQuarry extends BlockEntityInventory {
         onePipe.setCount(1);
 
         blockTileEntity.placeTeBlock(onePipe, this.entity, this.level, targetPos);
-
 
         if (isQuarryPipe(this.level.getBlockState(targetPos))) {
             pipeStack.shrink(1);
@@ -190,7 +188,8 @@ public class BlockEntitySteamQuarry extends BlockEntityInventory {
     public static int onBlockBreakEvent(Level level, GameType gameType, ServerPlayer entityPlayer, BlockPos pos) {
         Boolean preCancelEvent = false;
         ItemStack itemstack = entityPlayer.getMainHandItem();
-        if (!itemstack.isEmpty() && !itemstack.getItem().canAttackBlock(level.getBlockState(pos), level, pos, entityPlayer)) {
+        if (!itemstack.isEmpty() && !itemstack.getItem().canAttackBlock(level.getBlockState(pos), level, pos,
+                entityPlayer)) {
             preCancelEvent = true;
         }
 
@@ -199,27 +198,22 @@ public class BlockEntitySteamQuarry extends BlockEntityInventory {
                 preCancelEvent = true;
 
             if (!entityPlayer.mayBuild()) {
-                if (itemstack.isEmpty() || !itemstack.canBreakBlockInAdventureMode(new BlockInWorld(level, pos, false)))
+                if (itemstack.isEmpty() || !itemstack.canBreakBlockInAdventureMode(new BlockInWorld(level,
+                        pos, false)))
                     preCancelEvent = true;
             }
         }
 
-
-        // Post the block break event
         BlockState state = level.getBlockState(pos);
         BlockEvent.BreakEvent event = new BlockEvent.BreakEvent(level, pos, state, entityPlayer);
         event.setCanceled(preCancelEvent);
         NeoForge.EVENT_BUS.post(event);
 
-        // Handle if the event is canceled
         if (event.isCanceled()) {
-            // Let the client know the block still exists
             entityPlayer.connection.send(new ClientboundBlockUpdatePacket(level, pos));
 
-            // Update any tile entity data for this block
             BlockEntity blockEntity = level.getBlockEntity(pos);
             if (blockEntity != null) {
-
             }
         }
         return event.isCanceled() ? -1 : 1;
@@ -254,8 +248,8 @@ public class BlockEntitySteamQuarry extends BlockEntityInventory {
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
-
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenSteamQuarry((ContainerMenuSteamQuarry) menu);
     }
 
@@ -267,7 +261,7 @@ public class BlockEntitySteamQuarry extends BlockEntityInventory {
     public void onLoaded() {
         super.onLoaded();
         if (!this.getWorld().isClientSide) {
-            entity = new FakePlayerSpawner(this.level);
+            entity = FakePlayerSpawner.playerSpawner == null ? new FakePlayerSpawner(getWorld()) : FakePlayerSpawner.playerSpawner;
             entity.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.DIAMOND_PICKAXE));
         }
     }
@@ -308,7 +302,6 @@ public class BlockEntitySteamQuarry extends BlockEntityInventory {
             return;
         }
 
-
         if (pipeColumn && hasFluid(targetPos)) {
             return;
         }
@@ -339,24 +332,21 @@ public class BlockEntitySteamQuarry extends BlockEntityInventory {
             return;
         }
 
-       if (onBlockBreakEvent(this.level, GameType.SURVIVAL, this.entity, targetPos) == -1) {
+        if (onBlockBreakEvent(this.level, GameType.SURVIVAL, this.entity, targetPos) == -1) {
             advanceCursor();
             return;
         }
-
 
         BlockEntity brokenBlockEntity = this.level.getBlockEntity(targetPos);
 
         if (!(block instanceof BlockTileEntity)
                 && block.onDestroyedByPlayer(state, this.level, targetPos, this.entity, true, this.level.getFluidState(targetPos))) {
-
             block.destroy(this.level, targetPos, state);
             block.playerDestroy(this.level, this.entity, targetPos, state, brokenBlockEntity, this.entity.getMainHandItem());
 
             collectDrops(targetPos);
 
             if (pipeColumn) {
-
                 if (!placePipe(targetPos)) {
                     return;
                 }
@@ -365,5 +355,4 @@ public class BlockEntitySteamQuarry extends BlockEntityInventory {
 
         advanceCursor();
     }
-
 }

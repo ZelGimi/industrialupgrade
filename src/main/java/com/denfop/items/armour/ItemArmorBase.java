@@ -22,22 +22,28 @@ public class ItemArmorBase extends ArmorItem implements IItemTab {
     String nameItem;
 
     public ItemArmorBase(Holder<ArmorMaterial> p_40386_, String armorName, Type p_40387_) {
-        super(p_40386_, p_40387_, new Properties().stacksTo(1).setNoRepair());
+        this(p_40386_, armorName, p_40387_, false);
+    }
+
+    protected ItemArmorBase(Holder<ArmorMaterial> p_40386_, String armorName, Type p_40387_, boolean repairable) {
+        super(p_40386_, p_40387_, repairable ? new Properties().stacksTo(1).durability(64) : new Properties().stacksTo(1)
+                .setNoRepair());
         this.armorName = armorName;
     }
 
     @Override
     public void inventoryTick(ItemStack p_41404_, Level p_41405_, Entity p_41406_, int p_41407_, boolean p_41408_) {
         super.inventoryTick(p_41404_, p_41405_, p_41406_, p_41407_, p_41408_);
-
     }
 
     @Override
-    public @Nullable ResourceLocation getArmorTexture(ItemStack stack, Entity entity, EquipmentSlot slot, ArmorMaterial.Layer layer, boolean innerModel) {
+    public @Nullable
+    ResourceLocation getArmorTexture(ItemStack stack, Entity entity, EquipmentSlot slot, ArmorMaterial.Layer layer,
+            boolean innerModel) {
         int suffix1 = slot == EquipmentSlot.LEGS ? 2 : 1;
-        return ResourceLocation.parse(Constants.MOD_ID + ":textures/armor/" + this.armorName + '_' + suffix1 + ".png");
+        return ResourceLocation.parse(Constants.MOD_ID + ":textures/armor/" + this.armorName + '_' + suffix1
+                + ".png");
     }
-
 
     protected String getOrCreateDescriptionId() {
         if (this.nameItem == null) {

@@ -1,33 +1,33 @@
 {
   "variants": {
     "facing=north,type=rocket_assembler": {
-      "model": "industrialupgrade:block/basemachine/rocket_assembler"
+      "model": "industrialupgrade:block/animation/aerospace/rocket/body"
     },
     "facing=south,type=rocket_assembler": {
-      "model": "industrialupgrade:block/basemachine/rocket_assembler",
+      "model": "industrialupgrade:block/animation/aerospace/rocket/body",
       "y": 180
     },
     "facing=west,type=rocket_assembler": {
-      "model": "industrialupgrade:block/basemachine/rocket_assembler",
+      "model": "industrialupgrade:block/animation/aerospace/rocket/body",
       "y": 270
     },
     "facing=east,type=rocket_assembler": {
-      "model": "industrialupgrade:block/basemachine/rocket_assembler",
+      "model": "industrialupgrade:block/animation/aerospace/rocket/body",
       "y": 90
     },
     "facing=north,type=rocket_assembler_active": {
-      "model": "industrialupgrade:block/basemachine/rocket_assembler"
+      "model": "industrialupgrade:block/animation/aerospace/rocket/body"
     },
     "facing=south,type=rocket_assembler_active": {
-      "model": "industrialupgrade:block/basemachine/rocket_assembler",
+      "model": "industrialupgrade:block/animation/aerospace/rocket/body",
       "y": 180
     },
     "facing=west,type=rocket_assembler_active": {
-      "model": "industrialupgrade:block/basemachine/rocket_assembler",
+      "model": "industrialupgrade:block/animation/aerospace/rocket/body",
       "y": 270
     },
     "facing=east,type=rocket_assembler_active": {
-      "model": "industrialupgrade:block/basemachine/rocket_assembler",
+      "model": "industrialupgrade:block/animation/aerospace/rocket/body",
       "y": 90
     }
   }

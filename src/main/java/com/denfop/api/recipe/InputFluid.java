@@ -1,6 +1,5 @@
 package com.denfop.api.recipe;
 
-
 import com.denfop.api.Recipes;
 import com.denfop.recipe.IInputItemStack;
 import com.denfop.recipe.InputItemStack;
@@ -17,7 +16,6 @@ import java.util.Collections;
 import java.util.List;
 
 public class InputFluid implements IInputFluid {
-
     private final List<FluidStack> inputsfluid;
     private IInputItemStack stack = null;
 
@@ -49,31 +47,47 @@ public class InputFluid implements IInputFluid {
         this.stack = Recipes.inputFactory.getInput(stack);
         inputsfluid = Arrays.asList(inputs);
     }
-
+    public InputFluid(IInputItemStack stack, List<FluidStack> inputs) {
+        this.stack = Recipes.inputFactory.getInput(stack);
+        inputsfluid = inputs;
+    }
     public InputFluid(List<FluidStack> inputs) {
         this.inputsfluid = inputs;
     }
 
     public static InputFluid readNBT(CompoundTag tag, RegistryAccess access) {
         List<FluidStack> fluids = new ArrayList<>();
-        ListTag fluidsTag = tag.getList("Fluids", Tag.TAG_COMPOUND);
-        for (Tag fluidTag : fluidsTag) {
-            if (fluidTag instanceof CompoundTag fluidCompound) {
-                if (!fluidCompound.isEmpty())
-                    fluids.add(FluidStack.parseOptional(access, fluidCompound));
-                else
+
+        if (tag.contains("Fluids", Tag.TAG_LIST)) {
+            ListTag fluidsTag = tag.getList("Fluids", Tag.TAG_COMPOUND);
+
+            for (int i = 0; i < fluidsTag.size(); i++) {
+                CompoundTag fluidCompound = fluidsTag.getCompound(i);
+
+                if (fluidCompound.isEmpty()) {
                     fluids.add(FluidStack.EMPTY);
+                } else {
+                    FluidStack fluid = FluidStack.parseOptional(access, fluidCompound);
+                    fluids.add(fluid);
+                }
             }
         }
 
-
         IInputItemStack stack = null;
+
         if (tag.contains("Stack", Tag.TAG_COMPOUND)) {
-            stack = InputItemStack.create(tag.getCompound("Stack"), access);
+            CompoundTag stackTag = tag.getCompound("Stack");
+
+            if (!stackTag.isEmpty()) {
+                stack = InputItemStack.create(stackTag, access);
+            }
         }
 
         InputFluid inputFluid = new InputFluid(fluids);
-        if (stack != null) inputFluid.setStack(stack);
+
+        if (stack != null) {
+            inputFluid.setStack(stack);
+        }
 
         return inputFluid;
     }
@@ -97,11 +111,8 @@ public class InputFluid implements IInputFluid {
         CompoundTag tag = new CompoundTag();
         ListTag fluidsTag = new ListTag();
         for (FluidStack fluid : inputsfluid) {
-            CompoundTag fluidTag = new CompoundTag();
             if (!fluid.isEmpty())
-                fluid.save(access, fluidTag);
-
-            fluidsTag.add(fluidTag);
+                fluidsTag.add(fluid.save(access));
         }
         tag.put("Fluids", fluidsTag);
 

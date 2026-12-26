@@ -1,6 +1,5 @@
 package com.denfop.integration.jei.gas_chamber;
 
-
 import com.denfop.api.Recipes;
 import com.denfop.api.recipe.BaseFluidMachineRecipe;
 import net.minecraft.world.item.ItemStack;
@@ -10,7 +9,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class GasChamberHandler {
-
     private static final List<GasChamberHandler> recipes = new ArrayList<>();
     private final FluidStack output1;
     private final FluidStack input, output;
@@ -51,7 +49,6 @@ public class GasChamberHandler {
     }
 
     public static void initRecipes() {
-
         for (BaseFluidMachineRecipe machineRecipe : Recipes.recipes.getRecipeFluid().getRecipeList(
                 "gas_chamber")) {
             FluidStack fluidStack = machineRecipe.getInput().getInputs().get(0);
@@ -62,10 +59,7 @@ public class GasChamberHandler {
                     fluidStack2
             );
         }
-
-
     }
-
 
     public FluidStack getInput() {
         return input;
@@ -78,5 +72,4 @@ public class GasChamberHandler {
     public FluidStack getOutput1() {
         return output1;
     }
-
 }

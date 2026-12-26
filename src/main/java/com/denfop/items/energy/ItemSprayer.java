@@ -1,6 +1,5 @@
 package com.denfop.items.energy;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUCore;
 import com.denfop.IUItem;
@@ -34,7 +33,6 @@ import org.jetbrains.annotations.Nullable;
 import java.util.*;
 
 public class ItemSprayer extends ItemFluidContainer implements IItemTab {
-
     public ItemSprayer() {
         super(8000, ModConfig.itemInt("sprayer_capacity", 1));
     }
@@ -48,7 +46,8 @@ public class ItemSprayer extends ItemFluidContainer implements IItemTab {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, @Nullable Item.TooltipContext level, List<Component> list, TooltipFlag tooltipFlag) {
+    public void appendHoverText(ItemStack stack, @Nullable Item.TooltipContext level, List<Component> list,
+            TooltipFlag tooltipFlag) {
         super.appendHoverText(stack, level, list, tooltipFlag);
         list.add(Component.literal(Localization.translate("iu.sprayer.info")));
     }
@@ -148,7 +147,6 @@ public class ItemSprayer extends ItemFluidContainer implements IItemTab {
         return 100;
     }
 
-
     public boolean canfill(Fluid fluid) {
         return fluid == FluidName.fluidconstruction_foam.getInstance().get();
     }
@@ -166,7 +164,6 @@ public class ItemSprayer extends ItemFluidContainer implements IItemTab {
         return IUCore.EnergyTab;
     }
 
-
     private enum Target {
         Any,
         Scaffold;
@@ -174,6 +171,4 @@ public class ItemSprayer extends ItemFluidContainer implements IItemTab {
         Target() {
         }
     }
-
-
 }

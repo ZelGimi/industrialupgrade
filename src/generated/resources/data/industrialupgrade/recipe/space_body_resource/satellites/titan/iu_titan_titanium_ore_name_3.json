@@ -1,0 +1,15 @@
+{
+  "type": "industrialupgrade:body_resource",
+  "body": "titan",
+  "chance": 100,
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 2,
+      "id": "industrialupgrade:blockspace4/titan_titanium_ore"
+    }
+  ],
+  "maxChance": 100,
+  "percent": 100,
+  "roverType": "rocket"
+}

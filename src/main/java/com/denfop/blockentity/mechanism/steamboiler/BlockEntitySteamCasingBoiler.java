@@ -9,7 +9,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntitySteamCasingBoiler extends BlockEntityMultiBlockElement implements ICasing {
-
     public BlockEntitySteamCasingBoiler(BlockPos pos, BlockState state) {
         super(BlockSteamBoilerEntity.steam_boiler_casing, pos, state);
     }
@@ -23,5 +22,4 @@ public class BlockEntitySteamCasingBoiler extends BlockEntityMultiBlockElement i
     public BlockTileEntity getBlock() {
         return IUItem.steam_boiler.getBlock(getTeBlock());
     }
-
 }

@@ -25,7 +25,6 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
 public class BlockEntityGasWellAnalyzer extends BlockEntityMultiBlockElement implements IAnalyzer, IUpdatableTileEvent {
-
     public int progress;
     public GasVeinBase vein;
     public int col;
@@ -34,7 +33,6 @@ public class BlockEntityGasWellAnalyzer extends BlockEntityMultiBlockElement imp
     public BlockEntityGasWellAnalyzer(BlockPos pos, BlockState state) {
         super(BlockGasWellEntity.gas_well_analyzer, pos, state);
     }
-
 
     @Override
     public BlockTileEntity getBlock() {
@@ -53,7 +51,8 @@ public class BlockEntityGasWellAnalyzer extends BlockEntityMultiBlockElement imp
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenGasWellAnalyzer((ContainerMenuGasWellAnalyzer) menu);
     }
 
@@ -114,7 +113,6 @@ public class BlockEntityGasWellAnalyzer extends BlockEntityMultiBlockElement imp
             }
             this.vein = GasVeinSystem.system.getVein(chunkpos);
 
-
             if (this.vein.isFind()) {
                 this.progress = 1200;
             }
@@ -131,7 +129,6 @@ public class BlockEntityGasWellAnalyzer extends BlockEntityMultiBlockElement imp
             return;
         }
 
-
         if (work && this.progress < 1200 && ((IController) this.getMain()).getEnergy().getEnergy() >= 5 && !this.vein.isFind()) {
             progress++;
             ((IController) this.getMain()).getEnergy().useEnergy(5);
@@ -139,16 +136,12 @@ public class BlockEntityGasWellAnalyzer extends BlockEntityMultiBlockElement imp
                 this.progress = 1200;
                 this.vein.setFind(true);
             }
-
-
         } else {
             if (work) {
                 work = false;
             }
-
         }
     }
-
 
     @Override
     public void updateTileServer(final Player var1, final double var2) {
@@ -156,5 +149,4 @@ public class BlockEntityGasWellAnalyzer extends BlockEntityMultiBlockElement imp
             work = !work;
         }
     }
-
 }

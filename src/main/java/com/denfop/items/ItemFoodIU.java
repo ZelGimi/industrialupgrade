@@ -23,7 +23,6 @@ public class ItemFoodIU extends Item implements IItemTab {
     private final String path;
     private String nameItem;
 
-
     public ItemFoodIU(String name, int amount, float saturation) {
         this(name, "", amount, saturation);
     }
@@ -92,5 +91,4 @@ public class ItemFoodIU extends Item implements IItemTab {
         }
         return super.finishUsingItem(stack, world, player);
     }
-
 }

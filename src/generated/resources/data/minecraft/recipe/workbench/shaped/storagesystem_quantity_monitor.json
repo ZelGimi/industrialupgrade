@@ -1,0 +1,28 @@
+{
+  "type": "industrialupgrade:shaped_recipe",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "minecraft:redstone"
+    },
+    "B": {
+      "tag": "c:plates/hafnium"
+    },
+    "C": {
+      "item": "industrialupgrade:storagesystem/monitor"
+    },
+    "D": {
+      "item": "industrialupgrade:crafting_elements/crafting_42_element"
+    }
+  },
+  "pattern": [
+    " A ",
+    "BCB",
+    " D "
+  ],
+  "result": {
+    "count": 1,
+    "id": "industrialupgrade:storagesystem/quantity_monitor"
+  },
+  "show_notification": false
+}

@@ -1,6 +1,5 @@
 package com.denfop.integration.jei.genhelium;
 
-
 import com.denfop.blocks.FluidName;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -9,11 +8,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class GenHeliumHandler {
-
     private static final List<GenHeliumHandler> recipes = new ArrayList<>();
     private final FluidStack input2;
     private final int input;
-
 
     public GenHeliumHandler(
             int input, FluidStack input2
@@ -51,19 +48,14 @@ public class GenHeliumHandler {
     }
 
     public static void initRecipes() {
-
         addRecipe(1000000, new FluidStack(FluidName.fluidhelium.getInstance().get(), 1000));
-
-
     }
 
-
-    public int getEnergy() { // Получатель входного предмета рецепта.
+    public int getEnergy() {
         return input;
     }
 
-    public FluidStack getOutput() { // Получатель входного предмета рецепта.
+    public FluidStack getOutput() {
         return input2;
     }
-
 }

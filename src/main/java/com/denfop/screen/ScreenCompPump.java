@@ -12,7 +12,6 @@ import net.neoforged.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
 public class ScreenCompPump<T extends ContainerMenuCombPump> extends ScreenMain<ContainerMenuCombPump> {
-
     public final ContainerMenuCombPump container;
 
     public ScreenCompPump(ContainerMenuCombPump container1) {
@@ -25,7 +24,8 @@ public class ScreenCompPump<T extends ContainerMenuCombPump> extends ScreenMain<
                 new WidgetDefault<>(this.container.base.energyQe)
         ));
         this.addWidget(TankWidget.createNormal(this, 70, 16, container.base.fluidTank));
-        this.addComponent(new ScreenWidget(this, 10, 27, EnumTypeComponent.ENERGY, new WidgetDefault<>(this.container.base.energy)));
+        this.addComponent(new ScreenWidget(this, 10, 27, EnumTypeComponent.ENERGY, new WidgetDefault<>(this.container.base
+                .energy)));
         this.addComponent(new ScreenWidget(this, 36, 35, EnumTypeComponent.PROCESS2,
                 new WidgetDefault<>(new ComponentProgress(
                         this.container.base,
@@ -35,8 +35,8 @@ public class ScreenCompPump<T extends ContainerMenuCombPump> extends ScreenMain<
                     @Override
                     public double getBar() {
                         return container.base.guiProgress;
-                    }
-                })
+            }
+        })
         ));
         this.addComponent(new ScreenWidget(this, 93, 36, EnumTypeComponent.FLUID_PART3,
                 new WidgetDefault<>(new EmptyWidget())
@@ -45,19 +45,13 @@ public class ScreenCompPump<T extends ContainerMenuCombPump> extends ScreenMain<
 
     protected void drawForegroundLayer(GuiGraphics poseStack, int par1, int par2) {
         super.drawForegroundLayer(poseStack, par1, par2);
-
-
     }
 
     protected void drawGuiContainerBackgroundLayer(GuiGraphics poseStack, float f, int x, int y) {
         super.drawGuiContainerBackgroundLayer(poseStack, f, x, y);
-
-
     }
-
 
     public ResourceLocation getTexture() {
         return ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guimachine.png");
     }
-
 }

@@ -43,7 +43,6 @@ import java.util.Set;
 ;
 
 public enum BlockSteamTurbineEntity implements MultiBlockEntity {
-
     steam_turbine_casing(BlockEntitySteamTurbineCasing.class, 0),
     steam_turbine_casing_glass(BlockEntitySteamTurbineGlass.class, 1),
     steam_turbine_socket(BlockEntitySteamTurbineSocket.class, 2),
@@ -77,7 +76,6 @@ public enum BlockSteamTurbineEntity implements MultiBlockEntity {
     steam_turbine_per_pressure(BlockEntityPerSteamTurbinePressure.class, 24),
     ;
 
-
     private final Class<? extends BlockEntityBase> teClass;
     private final int itemMeta;
     private final Rarity rarity;
@@ -90,7 +88,6 @@ public enum BlockSteamTurbineEntity implements MultiBlockEntity {
 
     BlockSteamTurbineEntity(final Class<? extends BlockEntityBase> teClass, final int itemMeta) {
         this(teClass, itemMeta, Rarity.UNCOMMON);
-
     }
 
     ;
@@ -99,8 +96,6 @@ public enum BlockSteamTurbineEntity implements MultiBlockEntity {
         this.teClass = teClass;
         this.itemMeta = itemMeta;
         this.rarity = rarity;
-
-
     }
 
     public int getIDBlock() {
@@ -118,14 +113,12 @@ public enum BlockSteamTurbineEntity implements MultiBlockEntity {
 
     public void buildDummies() {
         final ModContainer mc = IUCore.instance.modContainer;
-        if (mc == null || !Constants.MOD_ID.equals(mc.getModId())) {
-            throw new IllegalAccessError("Don't mess with this please.");
-        }
+
         if (this.getTeClass() != null) {
             try {
-                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO, defaultState);
+                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO,
+                        defaultState);
             } catch (Exception e) {
-
             }
         }
     }
@@ -150,7 +143,6 @@ public enum BlockSteamTurbineEntity implements MultiBlockEntity {
         return "steam_turbine";
     }
 
-
     @Override
     public String getName() {
         return this.name();
@@ -160,7 +152,6 @@ public enum BlockSteamTurbineEntity implements MultiBlockEntity {
     public int getId() {
         return this.itemMeta;
     }
-
 
     @Override
     public boolean hasItem() {
@@ -174,7 +165,6 @@ public enum BlockSteamTurbineEntity implements MultiBlockEntity {
 
     @Override
     public boolean hasActive() {
-        // TODO Auto-generated method stub
         return true;
     }
 

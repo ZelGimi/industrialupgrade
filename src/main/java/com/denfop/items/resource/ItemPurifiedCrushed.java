@@ -34,8 +34,6 @@ public class ItemPurifiedCrushed<T extends Enum<T> & ISubEnum> extends ItemMain<
             case 2:
                 name = "vanadium";
                 break;
-
-
         }
         return new String[]{"c:purifiedcrushed/" + name, "c:purifiedcrushed"};
     }
@@ -108,5 +106,4 @@ public class ItemPurifiedCrushed<T extends Enum<T> & ISubEnum> extends ItemMain<
             return this.ID;
         }
     }
-
 }

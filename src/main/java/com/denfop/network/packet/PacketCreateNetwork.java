@@ -12,11 +12,9 @@ import java.io.IOException;
 import java.util.List;
 
 public class PacketCreateNetwork implements IPacket {
-
     private CustomPacketBuffer buffer;
 
     public PacketCreateNetwork() {
-
     }
 
     public PacketCreateNetwork(BlockPos pos, Level level, List<BlockPos> blockPoses) {
@@ -61,7 +59,6 @@ public class PacketCreateNetwork implements IPacket {
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     @Override

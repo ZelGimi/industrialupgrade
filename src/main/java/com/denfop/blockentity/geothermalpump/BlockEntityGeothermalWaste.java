@@ -18,7 +18,6 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
 public class BlockEntityGeothermalWaste extends BlockEntityMultiBlockElement implements IWaste {
-
     private final Inventory slot;
 
     public BlockEntityGeothermalWaste(BlockPos pos, BlockState state) {
@@ -41,8 +40,8 @@ public class BlockEntityGeothermalWaste extends BlockEntityMultiBlockElement imp
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
-
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenGeothermalWaste((ContainerMenuGeothermalWaste) menu);
     }
 
@@ -55,5 +54,4 @@ public class BlockEntityGeothermalWaste extends BlockEntityMultiBlockElement imp
     public BlockTileEntity getBlock() {
         return IUItem.geothermalpump.getBlock(getTeBlock());
     }
-
 }

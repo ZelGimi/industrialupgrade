@@ -63,7 +63,6 @@ public class BlockEntityAutoLatexCollector extends BlockEntityInventory {
             return (!rwState.isPlain() && rwState.facing == direction);
         }
         return false;
-
     }
 
     @Override
@@ -71,15 +70,14 @@ public class BlockEntityAutoLatexCollector extends BlockEntityInventory {
         super.onNeighborChange(neighbor, neighborPos);
         if (neighborPos.equals(pos.offset(getFacing().getOpposite().getNormal()))) {
             BlockState state = neighbor;
-            work = state.getBlock() == IUItem.swampRubWood.getBlock().get() || state.getBlock() == IUItem.tropicalRubWood.getBlock().get() || state.getBlock() == IUItem.rubWood.getBlock().get();
-
+            work = state.getBlock() == IUItem.swampRubWood.getBlock().get() || state.getBlock() == IUItem.tropicalRubWood
+                    .getBlock().get() || state.getBlock() == IUItem.rubWood.getBlock().get();
         }
     }
 
     @Override
     public boolean onActivated(Player player, InteractionHand hand, Direction side, Vec3 vec3) {
         if (!this.getWorld().isClientSide && FluidHandlerFix.hasFluidHandler(player.getItemInHand(hand))) {
-
             return ModUtils.interactWithFluidHandler(player, hand,
                     fluids.getCapability(Capabilities.FluidHandler.BLOCK, side)
             );
@@ -104,7 +102,8 @@ public class BlockEntityAutoLatexCollector extends BlockEntityInventory {
     public void onLoaded() {
         super.onLoaded();
         BlockState state = level.getBlockState(pos.offset(getFacing().getOpposite().getNormal()));
-        work = state.getBlock() == IUItem.swampRubWood.getBlock().get() || state.getBlock() == IUItem.tropicalRubWood.getBlock().get() || state.getBlock() == IUItem.rubWood.getBlock().get();
+        work = state.getBlock() == IUItem.swampRubWood.getBlock().get() || state.getBlock() == IUItem.tropicalRubWood.getBlock()
+                .get() || state.getBlock() == IUItem.rubWood.getBlock().get();
         if (!this.level.isClientSide)
             new PacketUpdateFieldTile(this, "tank", tank.getFluid());
     }
@@ -118,22 +117,27 @@ public class BlockEntityAutoLatexCollector extends BlockEntityInventory {
             if (state.getBlock() == IUItem.swampRubWood.getBlock().get()) {
                 BlockSwampRubWood.RubberWoodState rwState = state.getValue(BlockSwampRubWood.stateProperty);
                 if (rwState.wet) {
-                    level.setBlock(pos1, state.setValue(BlockSwampRubWood.stateProperty, rwState.getDry()), 3);
-                    tank.fill(new FluidStack(FluidName.fluidrawlatex.getInstance().get(), 100 * (level.random.nextInt(3) + 1)), IFluidHandler.FluidAction.EXECUTE);
+                    level.setBlock(pos1, state.setValue(BlockSwampRubWood.stateProperty, rwState.getDry()),
+                            3);
+                    tank.fill(new FluidStack(FluidName.fluidrawlatex.getInstance().get(), 100 * (level.random.nextInt(3)
+                            + 1)), IFluidHandler.FluidAction.EXECUTE);
                 }
             }
             if (state.getBlock() == IUItem.tropicalRubWood.getBlock().get()) {
                 BlockTropicalRubWood.RubberWoodState rwState = state.getValue(BlockTropicalRubWood.stateProperty);
                 if (rwState.wet) {
-                    level.setBlock(pos1, state.setValue(BlockTropicalRubWood.stateProperty, rwState.getDry()), 3);
-                    tank.fill(new FluidStack(FluidName.fluidrawlatex.getInstance().get(), 100 * (level.random.nextInt(3) + 1)), IFluidHandler.FluidAction.EXECUTE);
+                    level.setBlock(pos1, state.setValue(BlockTropicalRubWood.stateProperty, rwState.getDry()),
+                            3);
+                    tank.fill(new FluidStack(FluidName.fluidrawlatex.getInstance().get(), 100 * (level.random.nextInt(3)
+                            + 1)), IFluidHandler.FluidAction.EXECUTE);
                 }
             }
             if (state.getBlock() == IUItem.rubWood.getBlock().get()) {
                 BlockRubWood.RubberWoodState rwState = state.getValue(BlockRubWood.stateProperty);
                 if (rwState.wet) {
                     level.setBlock(pos1, state.setValue(BlockRubWood.stateProperty, rwState.getDry()), 3);
-                    tank.fill(new FluidStack(FluidName.fluidrawlatex.getInstance().get(), 100 * (level.random.nextInt(3) + 1)), IFluidHandler.FluidAction.EXECUTE);
+                    tank.fill(new FluidStack(FluidName.fluidrawlatex.getInstance().get(), 100 * (level.random.nextInt(3)
+                            + 1)), IFluidHandler.FluidAction.EXECUTE);
                 }
             }
             new PacketUpdateFieldTile(this, "tank", tank.getFluid());
@@ -149,5 +153,4 @@ public class BlockEntityAutoLatexCollector extends BlockEntityInventory {
     public BlockTileEntity getBlock() {
         return IUItem.basemachine2.getBlock(getTeBlock());
     }
-
 }

@@ -2,6 +2,7 @@ package com.denfop.api.pollution.client;
 
 import com.denfop.Constants;
 import com.denfop.api.pollution.radiation.RadiationFoodHelper;
+import com.denfop.config.ModConfig;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.world.inventory.Slot;
@@ -13,7 +14,6 @@ import net.neoforged.neoforge.client.event.ScreenEvent;
 
 @EventBusSubscriber(modid = Constants.MOD_ID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.GAME)
 public final class RadiationFoodClientOverlay {
-
     private static final int BAR_WIDTH = 13;
     private static final int BAR_HEIGHT = 2;
 
@@ -25,7 +25,9 @@ public final class RadiationFoodClientOverlay {
         if (!(event.getScreen() instanceof AbstractContainerScreen<?> screen)) {
             return;
         }
-
+        if (!ModConfig.COMMON.radiationRenderEnabled.get()) {
+            return;
+        }
         GuiGraphics graphics = event.getGuiGraphics();
         int left = screen.getGuiLeft();
         int top = screen.getGuiTop();

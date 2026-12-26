@@ -1,8 +1,6 @@
 package com.denfop.api.storage.autocrafting;
 
 public record AutoCraftStorage(SameStack stack, int amount) {
-
-
     @Override
     public boolean equals(Object o) {
         return (this == o) || (o instanceof AutoCraftStorage other && stack.equals(other.stack));

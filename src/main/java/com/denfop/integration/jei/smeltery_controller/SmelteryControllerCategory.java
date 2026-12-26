@@ -32,7 +32,6 @@ import javax.annotation.Nonnull;
 import java.util.List;
 
 public class SmelteryControllerCategory extends ScreenMain implements IRecipeCategory<SmelteryControllerHandler> {
-
     private final IDrawableStatic bg;
     private final ContainerMenuFluidIntegrator container1;
     private final ScreenWidget slots1;
@@ -43,10 +42,12 @@ public class SmelteryControllerCategory extends ScreenMain implements IRecipeCat
     public SmelteryControllerCategory(
             IGuiHelper guiHelper, JeiInform jeiInform
     ) {
-        super(((BlockEntityFluidIntegrator) BlockBaseMachine3Entity.fluid_integrator.getDummyTe()).getGuiContainer(Minecraft.getInstance().player));
+        super(((BlockEntityFluidIntegrator) BlockBaseMachine3Entity.fluid_integrator.getDummyTe()).getGuiContainer(Minecraft
+                .getInstance().player));
         this.jeiInform = jeiInform;
         this.title = net.minecraft.network.chat.Component.literal(getTitles());
-        bg = guiHelper.createDrawable(ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guimachine" +
+        bg = guiHelper.createDrawable(ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guimachine"
+                +
                         ".png"), 3, 3, 140,
                 107
         );
@@ -59,7 +60,7 @@ public class SmelteryControllerCategory extends ScreenMain implements IRecipeCat
         );
         this.container1 = (ContainerMenuFluidIntegrator) this.getContainer();
         progress_bar = new ScreenWidget(this, 70, 35, EnumTypeComponent.PROCESS,
-                new WidgetDefault<>(new ComponentProgress(this.container1.base, 1, (short) 100))
+                new WidgetDefault<>(new ComponentProgress(this.container1.base, 1,(short) 100))
         );
         this.componentList.add(progress_bar);
     }
@@ -75,7 +76,6 @@ public class SmelteryControllerCategory extends ScreenMain implements IRecipeCat
         return Localization.translate((JEICompat.getBlockStack(BlockSmelteryEntity.smeltery_controller)).getDescriptionId());
     }
 
-
     @Nonnull
     @Override
     public IDrawable getBackground() {
@@ -83,7 +83,8 @@ public class SmelteryControllerCategory extends ScreenMain implements IRecipeCat
     }
 
     @Override
-    public void draw(SmelteryControllerHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX, double mouseY) {
+    public void draw(SmelteryControllerHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack,
+            double mouseX, double mouseY) {
         progress++;
         double xScale = progress / 100D;
         if (xScale >= 1) {
@@ -100,16 +101,15 @@ public class SmelteryControllerCategory extends ScreenMain implements IRecipeCat
     public void setRecipe(IRecipeLayoutBuilder builder, SmelteryControllerHandler recipe, IFocusGroup focuses) {
         for (int i = 0; i < recipe.getInput().size(); i++) {
             int yDisplayPosition1 = 60 + (30 - recipe.getInput().size()) * i - recipe.getInput().size() * 16;
-            builder.addSlot(RecipeIngredientRole.INPUT, 60 - 21, yDisplayPosition1).setFluidRenderer(recipe.getInput().get(i).getAmount(), true, 16, 16).addFluidStack(recipe.getInput().get(i).getFluid(), recipe.getInput().get(i).getAmount());
+            builder.addSlot(RecipeIngredientRole.INPUT, 60 - 21, yDisplayPosition1).setFluidRenderer(recipe.getInput().get(i)
+                    .getAmount(), true, 16, 16).addFluidStack(recipe.getInput().get(i).getFluid(), recipe.getInput().get(i)
+                    .getAmount());
         }
-        builder.addSlot(RecipeIngredientRole.OUTPUT, 85, 44).setFluidRenderer(recipe.getOutputFluid().getAmount(), true, 16, 16).addFluidStack(recipe.getOutputFluid().getFluid(), recipe.getOutputFluid().getAmount());
-
+        builder.addSlot(RecipeIngredientRole.OUTPUT, 85, 44).setFluidRenderer(recipe.getOutputFluid().getAmount(),
+                true, 16, 16).addFluidStack(recipe.getOutputFluid().getFluid(), recipe.getOutputFluid().getAmount());
     }
-
 
     protected ResourceLocation getTexture() {
         return ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guimachine.png");
     }
-
-
 }

@@ -35,7 +35,6 @@ import java.util.Arrays;
 import java.util.List;
 
 public class QuantumMinerCategory extends ScreenMain implements IRecipeCategory<QuantumMinerHandler> {
-
     private final IDrawableStatic bg;
     private final ContainerMenuLaserPolisher container1;
     private final ScreenWidget progress_bar;
@@ -45,8 +44,10 @@ public class QuantumMinerCategory extends ScreenMain implements IRecipeCategory<
     public QuantumMinerCategory(
             IGuiHelper guiHelper, JeiInform jeiInform
     ) {
-        super(((BlockEntityLaserPolisher) BlockBaseMachine3Entity.laser_polisher.getDummyTe()).getGuiContainer1(Minecraft.getInstance().player));
-        bg = guiHelper.createDrawable(ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guimachine" +
+        super(((BlockEntityLaserPolisher) BlockBaseMachine3Entity.laser_polisher.getDummyTe()).getGuiContainer1(Minecraft
+                .getInstance().player));
+        bg = guiHelper.createDrawable(ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guimachine"
+                +
                         ".png"), 5, 5, 140,
                 75
         );
@@ -75,7 +76,6 @@ public class QuantumMinerCategory extends ScreenMain implements IRecipeCategory<
         return Localization.translate(JEICompat.getBlockStack(BlockBaseMachine3Entity.quantum_miner).getDescriptionId());
     }
 
-
     @Nonnull
     @Override
     public IDrawable getBackground() {
@@ -83,7 +83,8 @@ public class QuantumMinerCategory extends ScreenMain implements IRecipeCategory<
     }
 
     @Override
-    public void draw(QuantumMinerHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX, double mouseY) {
+    public void draw(QuantumMinerHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX,
+            double mouseY) {
         progress++;
         double xScale = progress / 100D;
         if (xScale >= 1) {
@@ -99,7 +100,6 @@ public class QuantumMinerCategory extends ScreenMain implements IRecipeCategory<
         this.slots.drawBackground(stack, +50, -10);
 
         progress_bar.renderBar(stack, -10, -10, xScale);
-
     }
 
     @Override
@@ -108,16 +108,12 @@ public class QuantumMinerCategory extends ScreenMain implements IRecipeCategory<
         final List<ItemStack> inputs = Arrays.asList(recipe.getInput1());
         int i = 0;
         for (; i < inputs.size(); i++) {
-            builder.addSlot(RecipeIngredientRole.OUTPUT, slots1.get(i).getJeiX() + 51, slots1.get(i).getJeiY() - 9).addItemStack(inputs.get(i));
-
-
+            builder.addSlot(RecipeIngredientRole.OUTPUT, slots1.get(i).getJeiX() + 51, slots1.get(i).getJeiY()
+                    - 9).addItemStack(inputs.get(i));
         }
     }
-
 
     protected ResourceLocation getTexture() {
         return ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guimachine.png");
     }
-
-
 }

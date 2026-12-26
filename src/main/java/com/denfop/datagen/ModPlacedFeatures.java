@@ -56,12 +56,12 @@ public class ModPlacedFeatures {
     }
 
     private static void registerPlaced(BootstrapContext<PlacedFeature> context, ResourceKey<PlacedFeature> key,
-                                       Holder<ConfiguredFeature<?, ?>> configuredFeature, PlacementModifier... modifiers) {
+            Holder<ConfiguredFeature<?, ?>> configuredFeature, PlacementModifier... modifiers) {
         context.register(key, new PlacedFeature(configuredFeature, List.of(modifiers)));
     }
 
     private static void registerPlaced(BootstrapContext<PlacedFeature> context, ResourceKey<PlacedFeature> key,
-                                       Holder<ConfiguredFeature<?, ?>> configuredFeature) {
+            Holder<ConfiguredFeature<?, ?>> configuredFeature) {
         context.register(key, new PlacedFeature(configuredFeature, List.of(
                 InSquarePlacement.spread(),
                 PlacementUtils.HEIGHTMAP,

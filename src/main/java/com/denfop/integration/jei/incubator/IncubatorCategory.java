@@ -33,7 +33,6 @@ import javax.annotation.Nonnull;
 import java.util.List;
 
 public class IncubatorCategory extends ScreenMain implements IRecipeCategory<IncubatorHandler> {
-
     private final IDrawableStatic bg;
     private final ContainerMenuSingleFluidAdapter container1;
     private final ScreenWidget slots1;
@@ -44,10 +43,12 @@ public class IncubatorCategory extends ScreenMain implements IRecipeCategory<Inc
     public IncubatorCategory(
             IGuiHelper guiHelper, JeiInform jeiInform
     ) {
-        super(((BlockEntitySingleFluidAdapter) BlockBaseMachine3Entity.single_fluid_adapter.getDummyTe()).getGuiContainer(Minecraft.getInstance().player));
+        super(((BlockEntitySingleFluidAdapter) BlockBaseMachine3Entity.single_fluid_adapter.getDummyTe()).getGuiContainer(Minecraft
+                .getInstance().player));
         this.jeiInform = jeiInform;
         this.title = net.minecraft.network.chat.Component.literal(getTitles());
-        bg = guiHelper.createDrawable(ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guimachine" +
+        bg = guiHelper.createDrawable(ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guimachine"
+                +
                         ".png"), 3, 3, 140,
                 107
         );
@@ -60,20 +61,18 @@ public class IncubatorCategory extends ScreenMain implements IRecipeCategory<Inc
         );
         this.container1 = (ContainerMenuSingleFluidAdapter) this.getContainer();
         progress_bar = new ScreenWidget(this, 70, 35, EnumTypeComponent.PROCESS,
-                new WidgetDefault<>(new ComponentProgress(this.container1.base, 1, (short) 100))
+                new WidgetDefault<>(new ComponentProgress(this.container1.base, 1,(short) 100))
         );
         this.componentList.add(progress_bar);
         this.addWidget(TankWidget.createNormal(this, 10, 17, container1.base.fluidTank1));
         this.addWidget(TankWidget.createNormal(this, 46 + 71, 17, container1.base.fluidTank2));
     }
 
-
     @Nonnull
     @Override
     public String getTitles() {
         return Localization.translate((JEICompat.getBlockStack(BlockBaseMachine3Entity.incubator)).getDescriptionId());
     }
-
 
     @Nonnull
     @Override
@@ -82,7 +81,8 @@ public class IncubatorCategory extends ScreenMain implements IRecipeCategory<Inc
     }
 
     @Override
-    public void draw(IncubatorHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX, double mouseY) {
+    public void draw(IncubatorHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX,
+            double mouseY) {
         progress++;
         double xScale = progress / 100D;
         if (xScale >= 1) {
@@ -102,26 +102,18 @@ public class IncubatorCategory extends ScreenMain implements IRecipeCategory<Inc
 
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, IncubatorHandler recipe, IFocusGroup focuses) {
-
-
         builder.addSlot(RecipeIngredientRole.INPUT, 14, 21)
                 .setFluidRenderer(10000, true, 12, 47)
                 .addFluidStack(recipe.getInputFluid().getFluid(), recipe.getInputFluid().getAmount());
-
 
         builder.addSlot(RecipeIngredientRole.OUTPUT, 121, 21)
                 .setFluidRenderer(10000, true, 12, 47)
                 .addFluidStack(recipe.getOutputFluid().getFluid(), recipe.getOutputFluid().getAmount());
 
-
         JeiIngredientHelper.addInputSlot(builder, RecipeIngredientRole.INPUT, 55, 44, recipe, 0, recipe.getInput());
-
     }
-
 
     protected ResourceLocation getTexture() {
         return ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guimachine.png");
     }
-
-
 }

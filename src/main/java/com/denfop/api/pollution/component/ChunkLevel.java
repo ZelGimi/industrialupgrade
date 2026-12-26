@@ -6,7 +6,6 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.ChunkPos;
 
 public class ChunkLevel implements INetworkObject {
-
     private ChunkPos pos;
     private ChunkPos defaultPos;
     private LevelPollution levelPollution;
@@ -24,7 +23,6 @@ public class ChunkLevel implements INetworkObject {
         this.levelPollution = LevelPollution.values()[tagCompound.getByte("level")];
         this.pos = new ChunkPos(tagCompound.getInt("x"), tagCompound.getInt("z"));
         this.defaultPos = new ChunkPos(tagCompound.getInt("x1"), tagCompound.getInt("z1"));
-
     }
 
     public ChunkLevel(CustomPacketBuffer packetBuffer) {
@@ -37,7 +35,7 @@ public class ChunkLevel implements INetworkObject {
     public CompoundTag writeCompound() {
         CompoundTag tag = new CompoundTag();
         tag.putDouble("pollution", this.pollution);
-        tag.putByte("level", (byte) this.levelPollution.ordinal());
+        tag.putByte("level",(byte) this.levelPollution.ordinal());
         tag.putInt("x", this.pos.x);
         tag.putInt("z", this.pos.z);
         tag.putInt("x1", this.defaultPos.x);
@@ -92,7 +90,6 @@ public class ChunkLevel implements INetworkObject {
         this.pos = new ChunkPos(this.pos.x + x, this.pos.z + z);
     }
 
-
     public boolean removePollution(double pollution) {
         boolean removed;
 
@@ -144,12 +141,10 @@ public class ChunkLevel implements INetworkObject {
             removed = true;
         }
         return removed;
-
     }
 
     public void addPollution(double pollution) {
         while (pollution > 0) {
-
             if (this.levelPollution == LevelPollution.LOW) {
                 pollution /= 10;
             }
@@ -181,5 +176,4 @@ public class ChunkLevel implements INetworkObject {
             }
         }
     }
-
 }

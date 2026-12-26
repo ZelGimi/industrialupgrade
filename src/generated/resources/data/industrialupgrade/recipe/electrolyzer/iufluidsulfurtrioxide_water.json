@@ -1,0 +1,26 @@
+{
+  "type": "industrialupgrade:electrolyzer",
+  "inputs": [
+    {
+      "type": "fluid",
+      "amount": 2,
+      "id": "industrialupgrade:iufluidwastesulfuricacid",
+      "toFluidRecipe": true
+    }
+  ],
+  "isFluidRecipe": true,
+  "outputs": [
+    {
+      "type": "fluid",
+      "amount": 1,
+      "id": "industrialupgrade:iufluidsulfurtrioxide",
+      "toFluidRecipe": true
+    },
+    {
+      "type": "fluid",
+      "amount": 1,
+      "id": "minecraft:water",
+      "toFluidRecipe": true
+    }
+  ]
+}

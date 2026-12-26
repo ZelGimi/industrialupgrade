@@ -20,7 +20,6 @@ import net.minecraft.world.inventory.Slot;
 import java.util.*;
 
 public class ScreenBaseProcessor<T extends ContainerBaseProcessor> extends ScreenMain<ContainerBaseProcessor> {
-
     private final StorageButtonWidget cancelButton;
     Map<String, Map<SameStack, Integer>> fluids = new HashMap<>();
     Map<String, Map<SameStack, Integer>> items = new HashMap<>();
@@ -58,7 +57,7 @@ public class ScreenBaseProcessor<T extends ContainerBaseProcessor> extends Scree
                 if (this.visible() && this.contains(mouseX, mouseY) && container.base.index != -1) {
                     this.getGui().getMinecraft().getSoundManager()
                             .play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
-                    new PacketUpdateServerTile(container.base, (container.base.index + 1) * -1);
+                    new PacketUpdateServerTile(container.base,(container.base.index + 1) * -1);
                 }
             }
 
@@ -179,7 +178,8 @@ public class ScreenBaseProcessor<T extends ContainerBaseProcessor> extends Scree
 
         if (container.base.index != -1 && container.base.autoCraftSystem != null) {
             recomputeOtherIfNeeded();
-            maxValue1 = ((container.base.autoCraftSystem.getAutoStacks().size() + cachedOtherSize + 1) / 3) - 5;
+            maxValue1 = ((container.base.autoCraftSystem.getAutoStacks().size() + cachedOtherSize + 1) / 3)
+                    - 5;
         } else {
             maxValue1 = 0;
         }
@@ -353,8 +353,8 @@ public class ScreenBaseProcessor<T extends ContainerBaseProcessor> extends Scree
 
     @Override
     public boolean mouseScrolled(double d, double d2, double d4, double d3) {
-        int mouseX = (int) (d - this.guiLeft);
-        int mouseY = (int) (d2 - this.guiTop);
+        int mouseX = (int)(d - this.guiLeft);
+        int mouseY = (int)(d2 - this.guiTop);
 
         if (this.container.base.index != -1L) {
             ScrollDirection direction = d3 != 0.0
@@ -423,7 +423,8 @@ public class ScreenBaseProcessor<T extends ContainerBaseProcessor> extends Scree
             String mb = step.getSameStack().isItem() ? "" : "mb";
 
             lines.add(Localization.translate("iu.monitor.create") + ModUtils.getString(step.getAll()) + mb);
-            lines.add(Localization.translate("iu.monitor.require") + ModUtils.getString(step.getAmount() * step.getSameStack().getAmount()) + mb);
+            lines.add(Localization.translate("iu.monitor.require") + ModUtils.getString(step.getAmount() * step.getSameStack()
+                    .getAmount()) + mb);
 
             SameStack item = step.getSameStack();
 
@@ -465,8 +466,10 @@ public class ScreenBaseProcessor<T extends ContainerBaseProcessor> extends Scree
                     List<String> lines = new LinkedList<>();
                     String mb = step.getSameStack().isItem() ? "" : "mb";
 
-                    lines.add(Localization.translate("iu.monitor.create") + ModUtils.getString(step.getAll()) + mb);
-                    lines.add(Localization.translate("iu.monitor.require") + ModUtils.getString(step.getAmount() * step.getSameStack().getAmount()) + mb);
+                    lines.add(Localization.translate("iu.monitor.create") + ModUtils.getString(step.getAll())
+                            + mb);
+                    lines.add(Localization.translate("iu.monitor.require") + ModUtils.getString(step.getAmount() * step
+                            .getSameStack().getAmount()) + mb);
 
                     SameStack item = step.getSameStack();
 
@@ -499,13 +502,16 @@ public class ScreenBaseProcessor<T extends ContainerBaseProcessor> extends Scree
                     }
 
                     SameStack item = step.getSameStack();
-                    lines.add(Localization.translate("iu.monitor.create") + ModUtils.getString(step.getAll()) + mb);
-                    lines.add(Localization.translate("iu.monitor.will_create") + ModUtils.getString(step.getCreate()) + mb);
+                    lines.add(Localization.translate("iu.monitor.create") + ModUtils.getString(step.getAll())
+                            + mb);
+                    lines.add(Localization.translate("iu.monitor.will_create") + ModUtils.getString(step.getCreate())
+                            + mb);
 
                     if (map != null) {
                         int amount = map.getOrDefault(item, 0);
                         if (amount != 0) {
-                            lines.add(Localization.translate("iu.monitor.available") + ModUtils.getString(amount) + mb);
+                            lines.add(Localization.translate("iu.monitor.available") + ModUtils.getString(amount)
+                                    + mb);
                         }
                     }
 
@@ -530,7 +536,8 @@ public class ScreenBaseProcessor<T extends ContainerBaseProcessor> extends Scree
                     String mb = step.getSameStack().isItem() ? "" : "mb";
 
                     SameStack item = step.getSameStack();
-                    lines.add(Localization.translate("iu.monitor.available") + ModUtils.getString(step.getAmount()) + mb);
+                    lines.add(Localization.translate("iu.monitor.available") + ModUtils.getString(step.getAmount())
+                            + mb);
 
                     int col = (i - startIndex) % cols;
                     int row = (i - startIndex) / cols;
@@ -647,8 +654,10 @@ public class ScreenBaseProcessor<T extends ContainerBaseProcessor> extends Scree
             return;
         }
 
-        drawTexturedModalRect(poseStack, guiLeft + 65, (int) (guiTop + 13 + (value * pointScroll)), 65, 170, 9, 13);
-        drawTexturedModalRect(poseStack, guiLeft + 240, (int) (guiTop + 14 + (value1 * pointScroll1)), 65, 170, 9, 13);
+        drawTexturedModalRect(poseStack, guiLeft + 65,(int)(guiTop + 13 + (value * pointScroll)), 65, 170,
+                9, 13);
+        drawTexturedModalRect(poseStack, guiLeft + 240,(int)(guiTop + 14 + (value1 * pointScroll1)), 65, 170,
+                9, 13);
 
         List<AutoCraftOutput> outputs = new ArrayList<>(this.container.base.getCraftOutputs());
         int startIndex = value;
@@ -663,9 +672,11 @@ public class ScreenBaseProcessor<T extends ContainerBaseProcessor> extends Scree
             x = 10;
             y = 18 + (i - startIndex) * 23;
 
-            drawTexturedModalRect(poseStack, guiLeft + 8, guiTop + 16 + (i - startIndex) * 23, 9, 170, 55, 23);
+            drawTexturedModalRect(poseStack, guiLeft + 8, guiTop + 16 + (i - startIndex) * 23, 9, 170, 55,
+                    23);
             if (autoCraftOutput.getIndex() == this.container.base.index) {
-                drawTexturedModalRect(poseStack, guiLeft + 8, guiTop + 16 + (i - startIndex) * 23, 9, 194, 55, 23);
+                drawTexturedModalRect(poseStack, guiLeft + 8, guiTop + 16 + (i - startIndex) * 23, 9, 194,
+                        55, 23);
             }
 
             SameStack stack = autoCraftOutput.getSameStack();
@@ -674,14 +685,17 @@ public class ScreenBaseProcessor<T extends ContainerBaseProcessor> extends Scree
                 this.drawItem(poseStack, x, y, stack.getStack());
             }
             if (stack.isFluid()) {
-                new FluidDefaultWidget(this, x, y, stack.getFluidStack()).drawBackground(poseStack, guiLeft, guiTop);
+                new FluidDefaultWidget(this, x, y, stack.getFluidStack()).drawBackground(poseStack, guiLeft,
+                        guiTop);
             }
 
             List<String> lines = new ArrayList<>();
             String mb = stack.isItem() ? "" : "mb";
 
-            lines.add(Localization.translate("iu.monitor.create") + ModUtils.getString(autoCraftOutput.getAll()) + mb);
-            lines.add(Localization.translate("iu.monitor.require") + ModUtils.getString(autoCraftOutput.getAmount() * stack.getAmount()) + mb);
+            lines.add(Localization.translate("iu.monitor.create") + ModUtils.getString(autoCraftOutput.getAll())
+                    + mb);
+            lines.add(Localization.translate("iu.monitor.require") + ModUtils.getString(autoCraftOutput.getAmount() * stack
+                    .getAmount()) + mb);
 
             float textX = guiLeft + 10 + 18;
             float textY = guiTop + y + 2 + 2 * (3 - lines.size());
@@ -738,23 +752,28 @@ public class ScreenBaseProcessor<T extends ContainerBaseProcessor> extends Scree
                     int y1 = startY + row * 21 + 2;
 
                     if (step.getCreate() > 0) {
-                        ScreenIndustrialUpgrade.bindTexture(ResourceLocation.tryBuild("industrialupgrade", "textures/gui/guicreatecraft.png"));
+                        ScreenIndustrialUpgrade.bindTexture(ResourceLocation.tryBuild("industrialupgrade",
+                                "textures/gui/guicreatecraft.png"));
                         RenderSystem.setShaderColor(1, 1, 1, 1);
-                        drawTexturedModalRect(poseStack, guiLeft + x1 - 1, guiTop + y2 - 1, 85, 170, slotSize, 20);
+                        drawTexturedModalRect(poseStack, guiLeft + x1 - 1, guiTop + y2 - 1, 85, 170, slotSize,
+                                20);
                     }
 
                     if (step.getSameStack().isItem()) {
                         this.drawItem(poseStack, x, y1, step.getSameStack().getStack());
                     }
                     if (step.getSameStack().isFluid()) {
-                        new FluidDefaultWidget(this, x, y1, step.getSameStack().getFluidStack()).drawBackground(poseStack, guiLeft, guiTop);
+                        new FluidDefaultWidget(this, x, y1, step.getSameStack().getFluidStack()).drawBackground(poseStack,
+                                guiLeft, guiTop);
                     }
 
                     List<String> lines = new ArrayList<>();
                     String mb = step.getSameStack().isItem() ? "" : "mb";
 
-                    lines.add(Localization.translate("iu.monitor.create") + ModUtils.getString(step.getAll()) + mb);
-                    lines.add(Localization.translate("iu.monitor.require") + ModUtils.getString(step.getAmount() * step.getSameStack().getAmount()) + mb);
+                    lines.add(Localization.translate("iu.monitor.create") + ModUtils.getString(step.getAll())
+                            + mb);
+                    lines.add(Localization.translate("iu.monitor.require") + ModUtils.getString(step.getAmount() * step
+                            .getSameStack().getAmount()) + mb);
 
                     float textX = guiLeft + x1 + 20f;
                     float textY = guiTop + y2 + 4 + 2 * (3 - lines.size());
@@ -776,7 +795,6 @@ public class ScreenBaseProcessor<T extends ContainerBaseProcessor> extends Scree
                     }
 
                     poseStack.pose().popPose();
-
                 } else if (steps.get(i) instanceof AutoCraftStack step) {
                     int col = (i - startIndex) % cols;
                     int row = (i - startIndex) / cols;
@@ -789,16 +807,19 @@ public class ScreenBaseProcessor<T extends ContainerBaseProcessor> extends Scree
                     int y1 = startY + row * 21 + 2;
 
                     if (step.getCreate() > 0) {
-                        ScreenIndustrialUpgrade.bindTexture(ResourceLocation.tryBuild("industrialupgrade", "textures/gui/guicreatecraft.png"));
+                        ScreenIndustrialUpgrade.bindTexture(ResourceLocation.tryBuild("industrialupgrade",
+                                "textures/gui/guicreatecraft.png"));
                         RenderSystem.setShaderColor(1, 1, 1, 1);
-                        drawTexturedModalRect(poseStack, guiLeft + x1 - 1, guiTop + y2 - 1, 85, 170, slotSize, 20);
+                        drawTexturedModalRect(poseStack, guiLeft + x1 - 1, guiTop + y2 - 1, 85, 170, slotSize,
+                                20);
                     }
 
                     if (step.getSameStack().isItem()) {
                         this.drawItem(poseStack, x, y1, step.getSameStack().getStack());
                     }
                     if (step.getSameStack().isFluid()) {
-                        new FluidDefaultWidget(this, x, y1, step.getSameStack().getFluidStack()).drawBackground(poseStack, guiLeft, guiTop);
+                        new FluidDefaultWidget(this, x, y1, step.getSameStack().getFluidStack()).drawBackground(poseStack,
+                                guiLeft, guiTop);
                     }
 
                     List<String> lines = new ArrayList<>();
@@ -813,13 +834,16 @@ public class ScreenBaseProcessor<T extends ContainerBaseProcessor> extends Scree
                     }
 
                     SameStack item = step.getSameStack();
-                    lines.add(Localization.translate("iu.monitor.create") + ModUtils.getString(step.getAll()) + mb);
-                    lines.add(Localization.translate("iu.monitor.will_create") + ModUtils.getString(step.getCreate()) + mb);
+                    lines.add(Localization.translate("iu.monitor.create") + ModUtils.getString(step.getAll())
+                            + mb);
+                    lines.add(Localization.translate("iu.monitor.will_create") + ModUtils.getString(step.getCreate())
+                            + mb);
 
                     if (map != null) {
                         int amount = map.getOrDefault(item, 0);
                         if (amount != 0) {
-                            lines.add(Localization.translate("iu.monitor.available") + ModUtils.getString(amount) + mb);
+                            lines.add(Localization.translate("iu.monitor.available") + ModUtils.getString(amount)
+                                    + mb);
                         }
                     }
 
@@ -858,12 +882,14 @@ public class ScreenBaseProcessor<T extends ContainerBaseProcessor> extends Scree
                         this.drawItem(poseStack, x, y1, step.getSameStack().getStack());
                     }
                     if (step.getSameStack().isFluid()) {
-                        new FluidDefaultWidget(this, x, y1, step.getSameStack().getFluidStack()).drawBackground(poseStack, guiLeft, guiTop);
+                        new FluidDefaultWidget(this, x, y1, step.getSameStack().getFluidStack()).drawBackground(poseStack,
+                                guiLeft, guiTop);
                     }
 
                     List<String> lines = new ArrayList<>();
                     String mb = step.getSameStack().isItem() ? "" : "mb";
-                    lines.add(Localization.translate("iu.monitor.available") + ModUtils.getString(step.getAmount()) + mb);
+                    lines.add(Localization.translate("iu.monitor.available") + ModUtils.getString(step.getAmount())
+                            + mb);
 
                     float textX = guiLeft + x1 + 20f;
                     float textY = guiTop + y2 + 4 + 2 * (3 - lines.size());

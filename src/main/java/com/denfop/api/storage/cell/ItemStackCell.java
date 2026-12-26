@@ -30,7 +30,6 @@ import javax.annotation.Nullable;
 import java.util.*;
 
 public class ItemStackCell extends ItemStackInventory implements ICell {
-
     public final int inventorySize;
     public final ItemStack itemStack1;
     protected final FluidStack[] inventory_fluid;
@@ -71,6 +70,7 @@ public class ItemStackCell extends ItemStackInventory implements ICell {
 
         loadForStacks(this.storageCellData);
         loadContentFromComponents();
+        normalizeCraftReservations();
         rebuildFreeSlots();
     }
 
@@ -166,6 +166,39 @@ public class ItemStackCell extends ItemStackInventory implements ICell {
         }
     }
 
+    private void normalizeCraftReservations() {
+        Iterator<Map.Entry<Integer, Integer>> iterator = this.stacksForCraft.entrySet().iterator();
+        while (iterator.hasNext()) {
+            Map.Entry<Integer, Integer> entry = iterator.next();
+            int slot = entry.getKey();
+            int reserved = entry.getValue() == null ? 0 : entry.getValue();
+
+            if (slot < 0 || slot >= this.inventorySize || reserved <= 0) {
+                iterator.remove();
+                this.save = true;
+                continue;
+            }
+
+            int physicalAmount;
+            if (this.isFluid) {
+                FluidStack fluid = this.inventory_fluid[slot];
+                physicalAmount = fluid == null || fluid.isEmpty() ? 0 : fluid.getAmount();
+            } else {
+                ItemStack item = this.inventory.get(slot);
+                physicalAmount = ModUtils.isEmpty(item) ? 0 : item.getCount();
+            }
+
+            int normalized = Math.min(reserved, physicalAmount);
+            if (normalized <= 0) {
+                iterator.remove();
+                this.save = true;
+            } else if (normalized != reserved) {
+                entry.setValue(normalized);
+                this.save = true;
+            }
+        }
+    }
+
     private void loadContentFromComponents() {
         this.storageMap.clear();
         this.storage = 0;
@@ -255,7 +288,6 @@ public class ItemStackCell extends ItemStackInventory implements ICell {
 
         int request = stack.getCount();
 
-
         if (this.storage >= this.maxCapacity) {
             return 0;
         }
@@ -292,7 +324,6 @@ public class ItemStackCell extends ItemStackInventory implements ICell {
         }
 
         int request = amount;
-
 
         if (this.storage >= this.maxCapacity) {
             return 0;
@@ -335,7 +366,6 @@ public class ItemStackCell extends ItemStackInventory implements ICell {
 
         int allowedByCapacity = Math.min(amount, this.maxCapacity - this.storage);
 
-
         int canInsert = 0;
         if (equalComponents(storageStack.getTag(), tag)) {
             canInsert = getInventoryStackLimit() - storageStack.getCount();
@@ -343,7 +373,6 @@ public class ItemStackCell extends ItemStackInventory implements ICell {
             return canInsert;
         }
         return canInsert;
-
     }
 
     @Override
@@ -360,7 +389,6 @@ public class ItemStackCell extends ItemStackInventory implements ICell {
         }
 
         int allowedByCapacity = Math.min(amount, this.maxCapacity - this.storage);
-
 
         int canInsert = 0;
         if (equalComponents(storageStack.getTag(), tag)) {
@@ -385,7 +413,6 @@ public class ItemStackCell extends ItemStackInventory implements ICell {
             return 0;
         }
         int allowedByCapacity = Math.min(stack.getAmount(), this.maxCapacity - this.storage);
-
 
         ResourceLocation rl = BuiltInRegistries.FLUID.getKey(stack.getFluid());
         List<StorageStack> list = storageMap.get(rl.toString());
@@ -421,7 +448,6 @@ public class ItemStackCell extends ItemStackInventory implements ICell {
             return 0;
         }
         int allowedByCapacity = Math.min(amount, this.maxCapacity - this.storage);
-
 
         ResourceLocation rl = BuiltInRegistries.FLUID.getKey(fluid);
         List<StorageStack> list = storageMap.get(rl.toString());
@@ -819,48 +845,15 @@ public class ItemStackCell extends ItemStackInventory implements ICell {
 
     @Override
     public int removeFluid(FluidStack request) {
-        if (request.isEmpty()) {
+        if (request == null || request.isEmpty()) {
             return 0;
         }
-
-        ResourceLocation rl = BuiltInRegistries.FLUID.getKey(request.getFluid());
-        List<StorageStack> list = this.storageMap.get(rl.toString());
-        if (list == null || list.isEmpty()) {
-            return 0;
-        }
-
-        for (Iterator<StorageStack> it = list.iterator(); it.hasNext(); ) {
-            StorageStack entry = it.next();
-            if (equalComponents(entry.getTag(), request.getComponents())) {
-                int available = entry.getCount();
-                int reserved = this.stacksForCraft.getOrDefault(entry.getSlot(), 0);
-                int toExtract = Math.min(available - reserved, request.getAmount());
-
-                if (toExtract <= 0) {
-                    return 0;
-                }
-
-                entry.addCount(-toExtract);
-                this.storage -= toExtract;
-                this.removeFluid(entry.getSlot(), toExtract);
-
-                if (entry.getCount() <= 0) {
-                    it.remove();
-                }
-                if (list.isEmpty()) {
-                    this.storageMap.remove(rl.toString());
-                }
-
-                return toExtract;
-            }
-        }
-
-        return 0;
+        return removeFluid(request.getFluid(), request.getComponents(), request.getAmount());
     }
 
     @Override
-    public int removeFluid(Fluid item, DataComponentMap tag, int remaining) {
-        if (item == Fluids.EMPTY || remaining <= 0) {
+    public int removeFluid(Fluid item, DataComponentMap tag, int remainingAmount) {
+        if (item == null || item == Fluids.EMPTY || remainingAmount <= 0) {
             return 0;
         }
 
@@ -870,38 +863,48 @@ public class ItemStackCell extends ItemStackInventory implements ICell {
             return 0;
         }
 
-        for (Iterator<StorageStack> it = list.iterator(); it.hasNext(); ) {
-            StorageStack entry = it.next();
-            if (equalComponents(entry.getTag(), tag)) {
-                int available = entry.getCount();
-                int reserved = this.stacksForCraft.getOrDefault(entry.getSlot(), 0);
-                int toExtract = Math.min(available - reserved, remaining);
+        int remaining = remainingAmount;
+        int extracted = 0;
 
-                if (toExtract <= 0) {
-                    return 0;
-                }
+        for (Iterator<StorageStack> iterator = list.iterator(); iterator.hasNext() && remaining > 0;) {
+            StorageStack entry = iterator.next();
+            if (!equalComponents(entry.getTag(), tag)) {
+                continue;
+            }
 
-                entry.addCount(-toExtract);
-                this.storage -= toExtract;
-                this.removeFluid(entry.getSlot(), toExtract);
+            int physical = Math.max(0, entry.getCount());
+            int reserved = Math.max(0, this.stacksForCraft.getOrDefault(entry.getSlot(), 0));
+            reserved = Math.min(reserved, physical);
+            int available = physical - reserved;
+            int toExtract = Math.min(available, remaining);
+            if (toExtract <= 0) {
+                continue;
+            }
 
-                if (entry.getCount() <= 0) {
-                    it.remove();
-                }
-                if (list.isEmpty()) {
-                    this.storageMap.remove(rl.toString());
-                }
+            entry.addCount(-toExtract);
+            this.storage = Math.max(0, this.storage - toExtract);
+            this.removeFluid(entry.getSlot(), toExtract);
+            this.save = true;
 
-                return toExtract;
+            remaining -= toExtract;
+            extracted += toExtract;
+
+            if (entry.getCount() <= 0) {
+                this.stacksForCraft.remove(entry.getSlot());
+                iterator.remove();
             }
         }
 
-        return 0;
+        if (list.isEmpty()) {
+            this.storageMap.remove(rl.toString());
+        }
+
+        return extracted;
     }
 
     @Override
-    public int removeFluidCrafting(Fluid item, DataComponentMap tag, int remaining) {
-        if (item == Fluids.EMPTY || remaining <= 0) {
+    public int removeFluidCrafting(Fluid item, DataComponentMap tag, int remainingAmount) {
+        if (item == null || item == Fluids.EMPTY || remainingAmount <= 0) {
             return 0;
         }
 
@@ -911,71 +914,88 @@ public class ItemStackCell extends ItemStackInventory implements ICell {
             return 0;
         }
 
-        for (Iterator<StorageStack> it = list.iterator(); it.hasNext(); ) {
-            StorageStack entry = it.next();
-            if (equalComponents(entry.getTag(), tag) && this.stacksForCraft.containsKey(entry.getSlot())) {
-                int reserved = this.stacksForCraft.get(entry.getSlot());
-                int available = Math.min(entry.getCount(), reserved);
-                int toExtract = Math.min(available, remaining);
+        int remaining = remainingAmount;
+        int extracted = 0;
 
-                if (toExtract <= 0) {
-                    return 0;
-                }
+        for (Iterator<StorageStack> iterator = list.iterator(); iterator.hasNext() && remaining > 0;) {
+            StorageStack entry = iterator.next();
+            if (!equalComponents(entry.getTag(), tag)) {
+                continue;
+            }
 
-                int leftReserved = reserved - toExtract;
-                if (leftReserved <= 0) {
-                    this.stacksForCraft.remove(entry.getSlot());
-                } else {
-                    this.stacksForCraft.put(entry.getSlot(), leftReserved);
-                }
+            int physical = Math.max(0, entry.getCount());
+            int reserved = Math.max(0, this.stacksForCraft.getOrDefault(entry.getSlot(), 0));
+            int toExtract = Math.min(Math.min(physical, reserved), remaining);
+            if (toExtract <= 0) {
+                continue;
+            }
 
-                entry.addCount(-toExtract);
-                this.storage -= toExtract;
-                this.removeFluid(entry.getSlot(), toExtract);
+            int leftReserved = reserved - toExtract;
+            if (leftReserved <= 0) {
+                this.stacksForCraft.remove(entry.getSlot());
+            } else {
+                this.stacksForCraft.put(entry.getSlot(), leftReserved);
+            }
 
-                if (entry.getCount() <= 0) {
-                    it.remove();
-                }
-                if (list.isEmpty()) {
-                    this.storageMap.remove(rl.toString());
-                }
+            entry.addCount(-toExtract);
+            this.storage = Math.max(0, this.storage - toExtract);
+            this.removeFluid(entry.getSlot(), toExtract);
+            this.save = true;
 
-                this.save = true;
-                return toExtract;
+            remaining -= toExtract;
+            extracted += toExtract;
+
+            if (entry.getCount() <= 0) {
+                this.stacksForCraft.remove(entry.getSlot());
+                iterator.remove();
             }
         }
 
-        return 0;
+        if (list.isEmpty()) {
+            this.storageMap.remove(rl.toString());
+        }
+
+        return extracted;
     }
 
     private FluidStack removeFluid(int index, int amount) {
-        if (index < 0 || index >= this.inventory_fluid.length) {
+        if (index < 0 || index >= this.inventory_fluid.length || amount <= 0) {
             return FluidStack.EMPTY;
         }
 
         FluidStack stack = this.inventory_fluid[index];
         if (stack == null || stack.isEmpty()) {
+            this.stacksForCraft.remove(index);
             return FluidStack.EMPTY;
         }
 
-        FluidStack ret;
-        if (amount >= stack.getAmount()) {
-            ret = stack.copy();
+        int toRemove = Math.min(amount, stack.getAmount());
+        FluidStack result = stack.copy();
+        result.setAmount(toRemove);
+
+        if (toRemove >= stack.getAmount()) {
             this.inventory_fluid[index] = FluidStack.EMPTY;
+            this.stacksForCraft.remove(index);
             if (!this.freeSlots.contains(index)) {
                 this.freeSlots.add(index);
             }
         } else {
-            ret = stack.copy();
-            ret.setAmount(amount);
-
             FluidStack left = stack.copy();
-            left.shrink(amount);
+            left.shrink(toRemove);
             this.inventory_fluid[index] = left;
+
+            int reserved = this.stacksForCraft.getOrDefault(index, 0);
+            if (reserved > left.getAmount()) {
+                if (left.getAmount() <= 0) {
+                    this.stacksForCraft.remove(index);
+                } else {
+                    this.stacksForCraft.put(index, left.getAmount());
+                }
+            }
         }
 
         markSlotDirty(index);
-        return ret;
+        return result;
     }
 
     @Override
@@ -1062,14 +1082,38 @@ public class ItemStackCell extends ItemStackInventory implements ICell {
     }
 
     private void setFluid(int slot, FluidStack stack) {
-        if (stack == null || stack.isEmpty()) {
+        if (slot < 0 || slot >= this.inventorySize) {
+            return;
+        }
+
+        FluidStack previous = this.inventory_fluid[slot];
+        boolean incomingEmpty = stack == null || stack.isEmpty();
+        boolean sameStoredFluid = !incomingEmpty
+                && previous != null
+                && !previous.isEmpty()
+                && previous.getFluid() == stack.getFluid()
+                && equalComponents(previous.getComponents(), stack.getComponents());
+
+        if (incomingEmpty) {
             this.inventory_fluid[slot] = FluidStack.EMPTY;
+            this.stacksForCraft.remove(slot);
             if (!this.freeSlots.contains(slot)) {
                 this.freeSlots.add(slot);
             }
         } else {
             this.inventory_fluid[slot] = stack;
             this.freeSlots.remove(slot);
+            if (!sameStoredFluid) {
+                this.stacksForCraft.remove(slot);
+            } else {
+                int reserved = this.stacksForCraft.getOrDefault(slot, 0);
+                int normalized = Math.max(0, Math.min(reserved, stack.getAmount()));
+                if (normalized == 0) {
+                    this.stacksForCraft.remove(slot);
+                } else if (normalized != reserved) {
+                    this.stacksForCraft.put(slot, normalized);
+                }
+            }
         }
 
         markSlotDirty(slot);
@@ -1154,170 +1198,165 @@ public class ItemStackCell extends ItemStackInventory implements ICell {
 
     @Override
     public int removeStackWithIgnoringAmount(Item request, DataComponentMap tag, int amount) {
+        if (request == null || request == Items.AIR || amount <= 0) {
+            return 0;
+        }
+
         ResourceLocation rl = BuiltInRegistries.ITEM.getKey(request);
         List<StorageStack> list = this.storageMap.get(rl.toString());
         if (list == null || list.isEmpty()) {
             return 0;
         }
 
-        for (Iterator<StorageStack> it = list.iterator(); it.hasNext(); ) {
-            StorageStack entry = it.next();
-            if (strictEqualComponents(entry.getTag(), tag)) {
-                int available = entry.getCount();
-                int toExtract = Math.min(available, amount);
+        int remaining = amount;
+        int extracted = 0;
 
-                if (toExtract <= 0) {
-                    return 0;
-                }
+        for (Iterator<StorageStack> iterator = list.iterator(); iterator.hasNext() && remaining > 0;) {
+            StorageStack entry = iterator.next();
+            if (!strictEqualComponents(entry.getTag(), tag)) {
+                continue;
+            }
 
-                this.storage -= toExtract;
-                entry.addCount(-toExtract);
-                this.removeItem(entry.getSlot(), toExtract);
-                this.save = true;
+            int physical = Math.max(0, entry.getCount());
+            int reserved = Math.max(0, this.stacksForCraft.getOrDefault(entry.getSlot(), 0));
+            reserved = Math.min(reserved, physical);
+            int available = physical - reserved;
+            int toExtract = Math.min(available, remaining);
+            if (toExtract <= 0) {
+                continue;
+            }
 
-                if (entry.getCount() <= 0) {
-                    it.remove();
-                }
-                if (list.isEmpty()) {
-                    this.storageMap.remove(rl.toString());
-                }
+            entry.addCount(-toExtract);
+            this.storage = Math.max(0, this.storage - toExtract);
+            this.removeItem(entry.getSlot(), toExtract);
+            this.save = true;
 
-                return toExtract;
+            remaining -= toExtract;
+            extracted += toExtract;
+
+            if (entry.getCount() <= 0) {
+                this.stacksForCraft.remove(entry.getSlot());
+                iterator.remove();
             }
         }
 
-        return 0;
+        if (list.isEmpty()) {
+            this.storageMap.remove(rl.toString());
+        }
+
+        return extracted;
     }
 
     @Override
     public int removeStackWithIgnoringAmountCrafting(Item request, DataComponentMap tag, int amount) {
+        if (request == null || request == Items.AIR || amount <= 0) {
+            return 0;
+        }
+
         ResourceLocation rl = BuiltInRegistries.ITEM.getKey(request);
         List<StorageStack> list = this.storageMap.get(rl.toString());
         if (list == null || list.isEmpty()) {
             return 0;
         }
 
-        for (Iterator<StorageStack> it = list.iterator(); it.hasNext(); ) {
-            StorageStack entry = it.next();
-            if (strictEqualComponents(entry.getTag(), tag) && this.stacksForCraft.containsKey(entry.getSlot())) {
-                int reserved = this.stacksForCraft.get(entry.getSlot());
-                int available = Math.min(entry.getCount(), reserved);
-                int toExtract = Math.min(available, amount);
+        int remaining = amount;
+        int extracted = 0;
 
-                if (toExtract <= 0) {
-                    return 0;
-                }
+        for (Iterator<StorageStack> iterator = list.iterator(); iterator.hasNext() && remaining > 0;) {
+            StorageStack entry = iterator.next();
+            if (!equalComponents(entry.getTag(), tag)) {
+                continue;
+            }
 
-                this.storage -= toExtract;
-                entry.addCount(-toExtract);
+            int physical = Math.max(0, entry.getCount());
+            int reserved = Math.max(0, this.stacksForCraft.getOrDefault(entry.getSlot(), 0));
+            int toExtract = Math.min(Math.min(physical, reserved), remaining);
+            if (toExtract <= 0) {
+                continue;
+            }
 
-                int leftReserved = reserved - toExtract;
-                if (leftReserved <= 0) {
-                    this.stacksForCraft.remove(entry.getSlot());
-                } else {
-                    this.stacksForCraft.put(entry.getSlot(), leftReserved);
-                }
+            int leftReserved = reserved - toExtract;
+            if (leftReserved <= 0) {
+                this.stacksForCraft.remove(entry.getSlot());
+            } else {
+                this.stacksForCraft.put(entry.getSlot(), leftReserved);
+            }
 
-                this.removeItem(entry.getSlot(), toExtract);
-                this.save = true;
+            entry.addCount(-toExtract);
+            this.storage = Math.max(0, this.storage - toExtract);
+            this.removeItem(entry.getSlot(), toExtract);
+            this.save = true;
 
-                if (entry.getCount() <= 0) {
-                    it.remove();
-                }
-                if (list.isEmpty()) {
-                    this.storageMap.remove(rl.toString());
-                }
+            remaining -= toExtract;
+            extracted += toExtract;
 
-                return toExtract;
+            if (entry.getCount() <= 0) {
+                this.stacksForCraft.remove(entry.getSlot());
+                iterator.remove();
             }
         }
 
-        return 0;
+        if (list.isEmpty()) {
+            this.storageMap.remove(rl.toString());
+        }
+
+        return extracted;
     }
 
     @Override
     public int removeStack(Item item, DataComponentMap requestTag, int toRemove) {
+        if (item == null || item == Items.AIR || toRemove <= 0) {
+            return 0;
+        }
+
         ResourceLocation rl = BuiltInRegistries.ITEM.getKey(item);
         List<StorageStack> list = this.storageMap.get(rl.toString());
         if (list == null || list.isEmpty()) {
             return 0;
         }
 
-        for (Iterator<StorageStack> it = list.iterator(); it.hasNext(); ) {
-            StorageStack entry = it.next();
+        int remaining = toRemove;
+        int extracted = 0;
 
-            if (equalComponents(entry.getTag(), requestTag)) {
-                int available = entry.getCount();
-                int reserved = this.stacksForCraft.getOrDefault(entry.getSlot(), 0);
-                int toExtract = Math.min(available - reserved, toRemove);
+        for (Iterator<StorageStack> iterator = list.iterator(); iterator.hasNext() && remaining > 0;) {
+            StorageStack entry = iterator.next();
+            if (!equalComponents(entry.getTag(), requestTag)) {
+                continue;
+            }
 
-                if (toExtract <= 0) {
-                    return 0;
-                }
+            int physical = Math.max(0, entry.getCount());
+            int reserved = Math.max(0, this.stacksForCraft.getOrDefault(entry.getSlot(), 0));
+            reserved = Math.min(reserved, physical);
+            int available = physical - reserved;
+            int toExtract = Math.min(available, remaining);
+            if (toExtract <= 0) {
+                continue;
+            }
 
-                this.storage -= toExtract;
-                entry.addCount(-toExtract);
-                this.removeItem(entry.getSlot(), toExtract);
-                this.save = true;
+            entry.addCount(-toExtract);
+            this.storage = Math.max(0, this.storage - toExtract);
+            this.removeItem(entry.getSlot(), toExtract);
+            this.save = true;
 
-                if (entry.getCount() <= 0) {
-                    it.remove();
-                }
-                if (list.isEmpty()) {
-                    this.storageMap.remove(rl.toString());
-                }
+            remaining -= toExtract;
+            extracted += toExtract;
 
-                return toExtract;
+            if (entry.getCount() <= 0) {
+                this.stacksForCraft.remove(entry.getSlot());
+                iterator.remove();
             }
         }
 
-        return 0;
+        if (list.isEmpty()) {
+            this.storageMap.remove(rl.toString());
+        }
+
+        return extracted;
     }
 
     @Override
     public int removeStackCrafting(Item item, DataComponentMap requestTag, int toRemove) {
-        ResourceLocation rl = BuiltInRegistries.ITEM.getKey(item);
-        List<StorageStack> list = this.storageMap.get(rl.toString());
-        if (list == null || list.isEmpty()) {
-            return 0;
-        }
-
-        for (Iterator<StorageStack> it = list.iterator(); it.hasNext(); ) {
-            StorageStack entry = it.next();
-
-            if (strictEqualComponents(entry.getTag(), requestTag) && this.stacksForCraft.containsKey(entry.getSlot())) {
-                int reserved = this.stacksForCraft.get(entry.getSlot());
-                int available = Math.min(entry.getCount(), reserved);
-                int toExtract = Math.min(available, toRemove);
-
-                if (toExtract <= 0) {
-                    return 0;
-                }
-
-                int leftReserved = reserved - toExtract;
-                if (leftReserved <= 0) {
-                    this.stacksForCraft.remove(entry.getSlot());
-                } else {
-                    this.stacksForCraft.put(entry.getSlot(), leftReserved);
-                }
-
-                this.storage -= toExtract;
-                entry.addCount(-toExtract);
-                this.removeItem(entry.getSlot(), toExtract);
-                this.save = true;
-
-                if (entry.getCount() <= 0) {
-                    it.remove();
-                }
-                if (list.isEmpty()) {
-                    this.storageMap.remove(rl.toString());
-                }
-
-                return toExtract;
-            }
-        }
-
-        return 0;
+        return removeStackWithIgnoringAmountCrafting(item, requestTag, toRemove);
     }
 
     @Override
@@ -1350,33 +1389,43 @@ public class ItemStackCell extends ItemStackInventory implements ICell {
 
     @Override
     public ItemStack removeItem(int index, int amount) {
-        if (index < 0 || index >= this.inventory.size()) {
+        if (index < 0 || index >= this.inventory.size() || amount <= 0) {
             return ItemStack.EMPTY;
         }
 
         ItemStack stack = this.inventory.get(index);
         if (ModUtils.isEmpty(stack)) {
+            this.stacksForCraft.remove(index);
             return ItemStack.EMPTY;
         }
 
-        ItemStack ret;
-        if (amount >= stack.getCount()) {
-            ret = stack.copy();
+        int toRemove = Math.min(amount, stack.getCount());
+        ItemStack result = stack.copy();
+        result.setCount(toRemove);
+
+        if (toRemove >= stack.getCount()) {
             this.inventory.set(index, ItemStack.EMPTY);
+            this.stacksForCraft.remove(index);
             if (!this.freeSlots.contains(index)) {
                 this.freeSlots.add(index);
             }
         } else {
-            ret = stack.copy();
-            ret.setCount(amount);
-
             ItemStack left = stack.copy();
-            left.shrink(amount);
+            left.shrink(toRemove);
             this.inventory.set(index, left);
+
+            int reserved = this.stacksForCraft.getOrDefault(index, 0);
+            if (reserved > left.getCount()) {
+                if (left.getCount() <= 0) {
+                    this.stacksForCraft.remove(index);
+                } else {
+                    this.stacksForCraft.put(index, left.getCount());
+                }
+            }
         }
 
         markSlotDirty(index);
-        return ret;
+        return result;
     }
 
     @Override
@@ -1418,18 +1467,42 @@ public class ItemStackCell extends ItemStackInventory implements ICell {
 
     @Override
     public void setItem(int slot, ItemStack stack) {
-        if (!ModUtils.isEmpty(stack) && ModUtils.getSize(stack) > this.getInventoryStackLimit()) {
-            stack = ModUtils.setSize(stack, this.getInventoryStackLimit());
+        if (slot < 0 || slot >= this.inventorySize) {
+            return;
         }
 
-        if (ModUtils.isEmpty(stack)) {
+        ItemStack previous = this.inventory.get(slot);
+        boolean incomingEmpty = stack == null || ModUtils.isEmpty(stack);
+        boolean sameStoredStack = !incomingEmpty
+                && !ModUtils.isEmpty(previous)
+                && previous.is(stack.getItem())
+                && equalComponents(previous.getComponents(), stack.getComponents());
+
+        if (incomingEmpty) {
             this.inventory.set(slot, ItemStack.EMPTY);
+            this.stacksForCraft.remove(slot);
             if (!this.freeSlots.contains(slot)) {
                 this.freeSlots.add(slot);
             }
         } else {
-            this.inventory.set(slot, stack);
+            ItemStack value = stack;
+            if (ModUtils.getSize(value) > this.getInventoryStackLimit()) {
+                value = ModUtils.setSize(value, this.getInventoryStackLimit());
+            }
+            this.inventory.set(slot, value);
             this.freeSlots.remove(slot);
+
+            if (!sameStoredStack) {
+                this.stacksForCraft.remove(slot);
+            } else {
+                int reserved = this.stacksForCraft.getOrDefault(slot, 0);
+                int normalized = Math.max(0, Math.min(reserved, value.getCount()));
+                if (normalized == 0) {
+                    this.stacksForCraft.remove(slot);
+                } else if (normalized != reserved) {
+                    this.stacksForCraft.put(slot, normalized);
+                }
+            }
         }
 
         markSlotDirty(slot);
@@ -1437,7 +1510,6 @@ public class ItemStackCell extends ItemStackInventory implements ICell {
 
     @Override
     public void save() {
-
         if (this.cleared) {
             return;
         }

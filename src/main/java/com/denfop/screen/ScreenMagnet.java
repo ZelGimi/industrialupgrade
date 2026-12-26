@@ -13,7 +13,6 @@ import net.neoforged.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
 public class ScreenMagnet<T extends ContainerMenuMagnet> extends ScreenMain<ContainerMenuMagnet> {
-
     public final ContainerMenuMagnet container;
 
     public ScreenMagnet(ContainerMenuMagnet container1) {
@@ -38,18 +37,16 @@ public class ScreenMagnet<T extends ContainerMenuMagnet> extends ScreenMain<Cont
                     @Override
                     public String getText() {
                         return "x: +1";
-                    }
-
-                })
+            }
+        })
         ));
         this.componentList.add(new ScreenWidget(this, 35, 85, EnumTypeComponent.MINUS_BUTTON,
                 new WidgetDefault<>(new ComponentButton(this.container.base, 0, "") {
                     @Override
                     public String getText() {
                         return "x: -1";
-                    }
-
-                })
+            }
+        })
         ));
 
         this.componentList.add(new ScreenWidget(this, 60, 85, EnumTypeComponent.PLUS_BUTTON,
@@ -57,36 +54,32 @@ public class ScreenMagnet<T extends ContainerMenuMagnet> extends ScreenMain<Cont
                     @Override
                     public String getText() {
                         return "y: +1";
-                    }
-
-                })
+            }
+        })
         ));
         this.componentList.add(new ScreenWidget(this, 85, 85, EnumTypeComponent.MINUS_BUTTON,
                 new WidgetDefault<>(new ComponentButton(this.container.base, 2, "") {
                     @Override
                     public String getText() {
                         return "y: -1";
-                    }
-
-                })
+            }
+        })
         ));
         this.componentList.add(new ScreenWidget(this, 110, 85, EnumTypeComponent.PLUS_BUTTON,
                 new WidgetDefault<>(new ComponentButton(this.container.base, 5, "") {
                     @Override
                     public String getText() {
                         return "z: +1";
-                    }
-
-                })
+            }
+        })
         ));
         this.componentList.add(new ScreenWidget(this, 135, 85, EnumTypeComponent.MINUS_BUTTON,
                 new WidgetDefault<>(new ComponentButton(this.container.base, 4, "") {
                     @Override
                     public String getText() {
                         return "z: -1";
-                    }
-
-                })
+            }
+        })
         ));
 
         this.addWidget(new AdvancedTooltipWidget(
@@ -103,28 +96,28 @@ public class ScreenMagnet<T extends ContainerMenuMagnet> extends ScreenMain<Cont
                 202 + 18,
                 18 + 9 * 18
         ).withTooltip(Localization.translate("iu.whitelist_tube")));
-
     }
 
     @Override
     protected void drawForegroundLayer(GuiGraphics poseStack, final int mouseX, final int mouseY) {
         super.drawForegroundLayer(poseStack, mouseX, mouseY);
-        draw(poseStack, String.valueOf(this.container.base.x), 29 - getStringWidth(String.valueOf(this.container.base.x)) / 2, 87,
+        draw(poseStack, String.valueOf(this.container.base.x), 29 - getStringWidth(String.valueOf(this.container.base.x)) / 2,
+                87,
                 4210752
         );
-        draw(poseStack, String.valueOf(this.container.base.y), 79 - getStringWidth(String.valueOf(this.container.base.y)) / 2, 87,
+        draw(poseStack, String.valueOf(this.container.base.y), 79 - getStringWidth(String.valueOf(this.container.base.y)) / 2,
+                87,
                 4210752
         );
-        draw(poseStack, String.valueOf(this.container.base.z), 129 - getStringWidth(String.valueOf(this.container.base.z)) / 2, 87,
+        draw(poseStack, String.valueOf(this.container.base.z), 129 - getStringWidth(String.valueOf(this.container.base.z)) / 2,
+                87,
                 4210752
         );
     }
 
     protected void renderBg(GuiGraphics poseStack, float f, int x, int y) {
         super.renderBg(poseStack, f, x, y);
-
     }
-
 
     public String getName() {
         return null;
@@ -133,5 +126,4 @@ public class ScreenMagnet<T extends ContainerMenuMagnet> extends ScreenMain<Cont
     public ResourceLocation getTexture() {
         return ResourceLocation.tryBuild(Constants.TEXTURES, "textures/gui/guimachine.png");
     }
-
 }

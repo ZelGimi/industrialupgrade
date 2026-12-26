@@ -1,0 +1,26 @@
+{
+  "type": "industrialupgrade:electrolyzer",
+  "inputs": [
+    {
+      "type": "fluid",
+      "amount": 4,
+      "id": "minecraft:water",
+      "toFluidRecipe": true
+    }
+  ],
+  "isFluidRecipe": true,
+  "outputs": [
+    {
+      "type": "fluid",
+      "amount": 2,
+      "id": "industrialupgrade:iufluidhydrogen",
+      "toFluidRecipe": true
+    },
+    {
+      "type": "fluid",
+      "amount": 1,
+      "id": "industrialupgrade:iufluidoxygen",
+      "toFluidRecipe": true
+    }
+  ]
+}

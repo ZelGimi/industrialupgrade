@@ -4,7 +4,6 @@ import com.denfop.blockentity.mechanism.BlockEntityImpOilRefiner;
 import net.minecraft.world.entity.player.Player;
 
 public class ContainerMenuImpOilRefiner extends ContainerMenuFullInv<BlockEntityImpOilRefiner> {
-
     public ContainerMenuImpOilRefiner(Player entityPlayer, BlockEntityImpOilRefiner tileEntity1) {
         super(entityPlayer, tileEntity1, 202);
         this.addSlotToContainer(new SlotInvSlot(tileEntity1.fluidSlot1, 0, 39, 21));
@@ -16,8 +15,5 @@ public class ContainerMenuImpOilRefiner extends ContainerMenuFullInv<BlockEntity
             addSlotToContainer(
                     new SlotInvSlot((tileEntity1).upgradeSlot, i, 152, 42 + i * 18));
         }
-
     }
-
-
 }

@@ -21,10 +21,6 @@ public abstract class MixinInventory {
     @Shadow
     public int selected;
 
-    /**
-     * @author Denfop
-     * @reason remove check for items from mod stack inventory
-     */
     @Overwrite
     public int findSlotMatchingItem(ItemStack p_36031_) {
         for (int i = 0; i < this.items.size(); ++i) {

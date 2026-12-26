@@ -22,9 +22,14 @@ import com.denfop.items.storage.ItemGridTooltipComponent;
 import com.denfop.mixin.invoker.ParticleInvoker;
 import com.denfop.utils.ModUtils;
 import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.blaze3d.vertex.BufferBuilder;
+import com.mojang.blaze3d.vertex.BufferUploader;
+import com.mojang.blaze3d.vertex.DefaultVertexFormat;
+import com.mojang.blaze3d.vertex.MeshData;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.Tesselator;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import com.mojang.blaze3d.vertex.VertexFormat;
 import com.mojang.datafixers.util.Either;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
@@ -73,7 +78,6 @@ import org.joml.Matrix4f;
 import java.util.*;
 
 import static com.denfop.items.ItemVeinSensor.dataColors;
-import static com.denfop.render.base.RenderType.LEASH;
 
 public class TickHandler {
     final int latitudeSegments = 4;
@@ -456,11 +460,10 @@ public class TickHandler {
         ItemStack[] allStacks = cell.getStacks();
         FluidStack[] allFluids = cell.getFluids();
 
-
         List<Either<FormattedText, TooltipComponent>> elements = event.getTooltipElements();
 
-        elements.add(Either.<FormattedText, TooltipComponent>left(Component.literal(" ")));
-        elements.add(Either.<FormattedText, TooltipComponent>left(Component.translatable("tooltip.iu.cell_contents")));
+        elements.add(Either.<FormattedText, TooltipComponent> left(Component.literal(" ")));
+        elements.add(Either.<FormattedText, TooltipComponent> left(Component.translatable("tooltip.iu.cell_contents")));
 
         int maxLines = 81;
         int shown = 0;
@@ -500,7 +503,6 @@ public class TickHandler {
                     }
 
                     entries.add(new ItemGridTooltipComponent.EntryFluid(stored.copy(), storageStack.getCount()));
-
                 }
                 shown++;
 
@@ -521,7 +523,7 @@ public class TickHandler {
         int total = countTotalStacks(storageMap, allStacks);
         int left = total - shown;
         if (left > 0) {
-            elements.add(Either.<FormattedText, TooltipComponent>left(
+            elements.add(Either.<FormattedText, TooltipComponent> left(
                     Component.translatable("tooltip.iu.more_stacks", left)
             ));
         }
@@ -539,7 +541,6 @@ public class TickHandler {
     public void showRadiationEffects(LocalPlayer player, Level world, ChunkPos chunkPos, int tier) {
         ParticleEngine particleEngine = Minecraft.getInstance().particleEngine;
         int particleCount = clamp(tier * 30, 30, 120);
-
 
         double minX = chunkPos.getMinBlockX();
         double maxX = chunkPos.getMaxBlockX() + 1;
@@ -572,11 +573,12 @@ public class TickHandler {
 
             Vec3 position = new Vec3(x, y, z);
 
-
             boolean isPortal = rand.nextBoolean();
             Particle particle = isPortal
-                    ? particleEngine.createParticle(ParticleTypes.PORTAL, position.x, position.y, position.z, 0, 0, 0)
-                    : particleEngine.createParticle(ParticleTypes.SMOKE, position.x, position.y, position.z, 0, 0, 0);
+                    ? particleEngine.createParticle(ParticleTypes.PORTAL, position.x, position.y, position.z,
+                    0, 0, 0)
+                    : particleEngine.createParticle(ParticleTypes.SMOKE, position.x, position.y, position.z,
+                    0, 0, 0);
 
             if (particle != null) {
                 if (isPortal) {
@@ -592,7 +594,7 @@ public class TickHandler {
     }
 
     public Direction getDirection(ItemStack stack) {
-        int rawDir = stack.getOrDefault(DataComponentsInit.DIRECTION, (byte) 0);
+        int rawDir = stack.getOrDefault(DataComponentsInit.DIRECTION,(byte) 0);
         return rawDir >= 1 && rawDir <= 6 ? Direction.values()[rawDir - 1] : null;
     }
 
@@ -602,9 +604,11 @@ public class TickHandler {
         Minecraft mc = Minecraft.getInstance();
         LocalPlayer player = mc.player;
 
-        if (player == null || mc.level == null) return;
+        if (player == null || mc.level == null)
+            return;
 
-        if (!(player.getMainHandItem().getItem() instanceof IUpgradeItem upgradeItem)) return;
+        if (!(player.getMainHandItem().getItem() instanceof IUpgradeItem upgradeItem))
+            return;
         if (!upgradeItem.isSuitableFor(player.getMainHandItem(), set)) {
             return;
         }
@@ -628,7 +632,6 @@ public class TickHandler {
             int yRange = 0;
             int zRange = 0;
 
-
             Vec3 camera = event.getCamera().getPosition();
 
             double x = camera.x;
@@ -650,16 +653,15 @@ public class TickHandler {
                     .getBuffer(RenderType.lines());
             RenderSystem.lineWidth(10F);
             Vec3 lookVec = player.getLookAngle();
-            for (int xPos = (int) (x - xRange); xPos <= x + xRange; xPos++) {
-                for (int yPos = (int) (y - yRange); yPos <= y + yRange; yPos++) {
-                    for (int zPos = (int) (z - zRange); zPos <= z + zRange; zPos++) {
+            for (int xPos = (int)(x - xRange); xPos <= x + xRange; xPos++) {
+                for (int yPos = (int)(y - yRange); yPos <= y + yRange; yPos++) {
+                    for (int zPos = (int)(z - zRange); zPos <= z + zRange; zPos++) {
                         BlockPos currentPos = new BlockPos(xPos, yPos, zPos);
                         Vec3 blockVec = new Vec3(
                                 currentPos.getX() + 0.5 - player.getX(),
                                 currentPos.getY() + 0.5 - player.getY(),
                                 currentPos.getZ() + 0.5 - player.getZ()
                         );
-
 
                         float p_109630_ = 1.0f;
                         float p_109635_ = 1.0f;
@@ -676,31 +678,54 @@ public class TickHandler {
                         int f3 = currentPos.getX() + 1;
                         int f4 = currentPos.getY() + 1;
                         int f5 = currentPos.getZ() + 1;
-                        p_109623_.addVertex(matrix4f, f, f1, f2).setColor(p_109630_, p_109635_, p_109636_, p_109633_).setNormal(poseStack.last(), 1.0F, 0.0F, 0.0F);
-                        p_109623_.addVertex(matrix4f, f3, f1, f2).setColor(p_109630_, p_109635_, p_109636_, p_109633_).setNormal(poseStack.last(), 1.0F, 0.0F, 0.0F);
-                        p_109623_.addVertex(matrix4f, f, f1, f2).setColor(p_109634_, p_109631_, p_109636_, p_109633_).setNormal(poseStack.last(), 0.0F, 1.0F, 0.0F);
-                        p_109623_.addVertex(matrix4f, f, f4, f2).setColor(p_109634_, p_109631_, p_109636_, p_109633_).setNormal(poseStack.last(), 0.0F, 1.0F, 0.0F);
-                        p_109623_.addVertex(matrix4f, f, f1, f2).setColor(p_109634_, p_109635_, p_109632_, p_109633_).setNormal(poseStack.last(), 0.0F, 0.0F, 1.0F);
-                        p_109623_.addVertex(matrix4f, f, f1, f5).setColor(p_109634_, p_109635_, p_109632_, p_109633_).setNormal(poseStack.last(), 0.0F, 0.0F, 1.0F);
-                        p_109623_.addVertex(matrix4f, f3, f1, f2).setColor(p_109630_, p_109631_, p_109632_, p_109633_).setNormal(poseStack.last(), 0.0F, 1.0F, 0.0F);
-                        p_109623_.addVertex(matrix4f, f3, f4, f2).setColor(p_109630_, p_109631_, p_109632_, p_109633_).setNormal(poseStack.last(), 0.0F, 1.0F, 0.0F);
-                        p_109623_.addVertex(matrix4f, f3, f4, f2).setColor(p_109630_, p_109631_, p_109632_, p_109633_).setNormal(poseStack.last(), -1.0F, 0.0F, 0.0F);
-                        p_109623_.addVertex(matrix4f, f, f4, f2).setColor(p_109630_, p_109631_, p_109632_, p_109633_).setNormal(poseStack.last(), -1.0F, 0.0F, 0.0F);
-                        p_109623_.addVertex(matrix4f, f, f4, f2).setColor(p_109630_, p_109631_, p_109632_, p_109633_).setNormal(poseStack.last(), 0.0F, 0.0F, 1.0F);
-                        p_109623_.addVertex(matrix4f, f, f4, f5).setColor(p_109630_, p_109631_, p_109632_, p_109633_).setNormal(poseStack.last(), 0.0F, 0.0F, 1.0F);
-                        p_109623_.addVertex(matrix4f, f, f4, f5).setColor(p_109630_, p_109631_, p_109632_, p_109633_).setNormal(poseStack.last(), 0.0F, -1.0F, 0.0F);
-                        p_109623_.addVertex(matrix4f, f, f1, f5).setColor(p_109630_, p_109631_, p_109632_, p_109633_).setNormal(poseStack.last(), 0.0F, -1.0F, 0.0F);
-                        p_109623_.addVertex(matrix4f, f, f1, f5).setColor(p_109630_, p_109631_, p_109632_, p_109633_).setNormal(poseStack.last(), 1.0F, 0.0F, 0.0F);
-                        p_109623_.addVertex(matrix4f, f3, f1, f5).setColor(p_109630_, p_109631_, p_109632_, p_109633_).setNormal(poseStack.last(), 1.0F, 0.0F, 0.0F);
-                        p_109623_.addVertex(matrix4f, f3, f1, f5).setColor(p_109630_, p_109631_, p_109632_, p_109633_).setNormal(poseStack.last(), 0.0F, 0.0F, -1.0F);
-                        p_109623_.addVertex(matrix4f, f3, f1, f2).setColor(p_109630_, p_109631_, p_109632_, p_109633_).setNormal(poseStack.last(), 0.0F, 0.0F, -1.0F);
-                        p_109623_.addVertex(matrix4f, f, f4, f5).setColor(p_109630_, p_109631_, p_109632_, p_109633_).setNormal(poseStack.last(), 1.0F, 0.0F, 0.0F);
-                        p_109623_.addVertex(matrix4f, f3, f4, f5).setColor(p_109630_, p_109631_, p_109632_, p_109633_).setNormal(poseStack.last(), 1.0F, 0.0F, 0.0F);
-                        p_109623_.addVertex(matrix4f, f3, f1, f5).setColor(p_109630_, p_109631_, p_109632_, p_109633_).setNormal(poseStack.last(), 0.0F, 1.0F, 0.0F);
-                        p_109623_.addVertex(matrix4f, f3, f4, f5).setColor(p_109630_, p_109631_, p_109632_, p_109633_).setNormal(poseStack.last(), 0.0F, 1.0F, 0.0F);
-                        p_109623_.addVertex(matrix4f, f3, f4, f2).setColor(p_109630_, p_109631_, p_109632_, p_109633_).setNormal(poseStack.last(), 0.0F, 0.0F, 1.0F);
-                        p_109623_.addVertex(matrix4f, f3, f4, f5).setColor(p_109630_, p_109631_, p_109632_, p_109633_).setNormal(poseStack.last(), 0.0F, 0.0F, 1.0F);
-
+                        p_109623_.addVertex(matrix4f, f, f1, f2).setColor(p_109630_, p_109635_, p_109636_,
+                                p_109633_).setNormal(poseStack.last(), 1.0F, 0.0F, 0.0F);
+                        p_109623_.addVertex(matrix4f, f3, f1, f2).setColor(p_109630_, p_109635_, p_109636_,
+                                p_109633_).setNormal(poseStack.last(), 1.0F, 0.0F, 0.0F);
+                        p_109623_.addVertex(matrix4f, f, f1, f2).setColor(p_109634_, p_109631_, p_109636_,
+                                p_109633_).setNormal(poseStack.last(), 0.0F, 1.0F, 0.0F);
+                        p_109623_.addVertex(matrix4f, f, f4, f2).setColor(p_109634_, p_109631_, p_109636_,
+                                p_109633_).setNormal(poseStack.last(), 0.0F, 1.0F, 0.0F);
+                        p_109623_.addVertex(matrix4f, f, f1, f2).setColor(p_109634_, p_109635_, p_109632_,
+                                p_109633_).setNormal(poseStack.last(), 0.0F, 0.0F, 1.0F);
+                        p_109623_.addVertex(matrix4f, f, f1, f5).setColor(p_109634_, p_109635_, p_109632_,
+                                p_109633_).setNormal(poseStack.last(), 0.0F, 0.0F, 1.0F);
+                        p_109623_.addVertex(matrix4f, f3, f1, f2).setColor(p_109630_, p_109631_, p_109632_,
+                                p_109633_).setNormal(poseStack.last(), 0.0F, 1.0F, 0.0F);
+                        p_109623_.addVertex(matrix4f, f3, f4, f2).setColor(p_109630_, p_109631_, p_109632_,
+                                p_109633_).setNormal(poseStack.last(), 0.0F, 1.0F, 0.0F);
+                        p_109623_.addVertex(matrix4f, f3, f4, f2).setColor(p_109630_, p_109631_, p_109632_,
+                                p_109633_).setNormal(poseStack.last(), -1.0F, 0.0F, 0.0F);
+                        p_109623_.addVertex(matrix4f, f, f4, f2).setColor(p_109630_, p_109631_, p_109632_,
+                                p_109633_).setNormal(poseStack.last(), -1.0F, 0.0F, 0.0F);
+                        p_109623_.addVertex(matrix4f, f, f4, f2).setColor(p_109630_, p_109631_, p_109632_,
+                                p_109633_).setNormal(poseStack.last(), 0.0F, 0.0F, 1.0F);
+                        p_109623_.addVertex(matrix4f, f, f4, f5).setColor(p_109630_, p_109631_, p_109632_,
+                                p_109633_).setNormal(poseStack.last(), 0.0F, 0.0F, 1.0F);
+                        p_109623_.addVertex(matrix4f, f, f4, f5).setColor(p_109630_, p_109631_, p_109632_,
+                                p_109633_).setNormal(poseStack.last(), 0.0F, -1.0F, 0.0F);
+                        p_109623_.addVertex(matrix4f, f, f1, f5).setColor(p_109630_, p_109631_, p_109632_,
+                                p_109633_).setNormal(poseStack.last(), 0.0F, -1.0F, 0.0F);
+                        p_109623_.addVertex(matrix4f, f, f1, f5).setColor(p_109630_, p_109631_, p_109632_,
+                                p_109633_).setNormal(poseStack.last(), 1.0F, 0.0F, 0.0F);
+                        p_109623_.addVertex(matrix4f, f3, f1, f5).setColor(p_109630_, p_109631_, p_109632_,
+                                p_109633_).setNormal(poseStack.last(), 1.0F, 0.0F, 0.0F);
+                        p_109623_.addVertex(matrix4f, f3, f1, f5).setColor(p_109630_, p_109631_, p_109632_,
+                                p_109633_).setNormal(poseStack.last(), 0.0F, 0.0F, -1.0F);
+                        p_109623_.addVertex(matrix4f, f3, f1, f2).setColor(p_109630_, p_109631_, p_109632_,
+                                p_109633_).setNormal(poseStack.last(), 0.0F, 0.0F, -1.0F);
+                        p_109623_.addVertex(matrix4f, f, f4, f5).setColor(p_109630_, p_109631_, p_109632_,
+                                p_109633_).setNormal(poseStack.last(), 1.0F, 0.0F, 0.0F);
+                        p_109623_.addVertex(matrix4f, f3, f4, f5).setColor(p_109630_, p_109631_, p_109632_,
+                                p_109633_).setNormal(poseStack.last(), 1.0F, 0.0F, 0.0F);
+                        p_109623_.addVertex(matrix4f, f3, f1, f5).setColor(p_109630_, p_109631_, p_109632_,
+                                p_109633_).setNormal(poseStack.last(), 0.0F, 1.0F, 0.0F);
+                        p_109623_.addVertex(matrix4f, f3, f4, f5).setColor(p_109630_, p_109631_, p_109632_,
+                                p_109633_).setNormal(poseStack.last(), 0.0F, 1.0F, 0.0F);
+                        p_109623_.addVertex(matrix4f, f3, f4, f2).setColor(p_109630_, p_109631_, p_109632_,
+                                p_109633_).setNormal(poseStack.last(), 0.0F, 0.0F, 1.0F);
+                        p_109623_.addVertex(matrix4f, f3, f4, f5).setColor(p_109630_, p_109631_, p_109632_,
+                                p_109633_).setNormal(poseStack.last(), 0.0F, 0.0F, 1.0F);
                     }
                 }
             }
@@ -714,7 +739,6 @@ public class TickHandler {
                 int xRange = 0;
                 int yRange = 0;
                 int zRange = 0;
-
 
                 Vec3 camera = event.getCamera().getPosition();
 
@@ -737,16 +761,15 @@ public class TickHandler {
                         .getBuffer(RenderType.lines());
                 RenderSystem.lineWidth(10F);
                 Vec3 lookVec = player.getLookAngle();
-                for (int xPos = (int) (x - xRange); xPos <= x + xRange; xPos++) {
-                    for (int yPos = (int) (y - yRange); yPos <= y + yRange; yPos++) {
-                        for (int zPos = (int) (z - zRange); zPos <= z + zRange; zPos++) {
+                for (int xPos = (int)(x - xRange); xPos <= x + xRange; xPos++) {
+                    for (int yPos = (int)(y - yRange); yPos <= y + yRange; yPos++) {
+                        for (int zPos = (int)(z - zRange); zPos <= z + zRange; zPos++) {
                             BlockPos currentPos = new BlockPos(xPos, yPos, zPos);
                             Vec3 blockVec = new Vec3(
                                     currentPos.getX() + 0.5 - player.getX(),
                                     currentPos.getY() + 0.5 - player.getY(),
                                     currentPos.getZ() + 0.5 - player.getZ()
                             );
-
 
                             float p_109630_ = 1.0f;
                             float p_109635_ = 1.0f;
@@ -763,31 +786,54 @@ public class TickHandler {
                             int f3 = currentPos.getX() + 1;
                             int f4 = currentPos.getY() + 1;
                             int f5 = currentPos.getZ() + 1;
-                            p_109623_.addVertex(matrix4f, f, f1, f2).setColor(p_109630_, p_109635_, p_109636_, p_109633_).setNormal(poseStack.last(), 1.0F, 0.0F, 0.0F);
-                            p_109623_.addVertex(matrix4f, f3, f1, f2).setColor(p_109630_, p_109635_, p_109636_, p_109633_).setNormal(poseStack.last(), 1.0F, 0.0F, 0.0F);
-                            p_109623_.addVertex(matrix4f, f, f1, f2).setColor(p_109634_, p_109631_, p_109636_, p_109633_).setNormal(poseStack.last(), 0.0F, 1.0F, 0.0F);
-                            p_109623_.addVertex(matrix4f, f, f4, f2).setColor(p_109634_, p_109631_, p_109636_, p_109633_).setNormal(poseStack.last(), 0.0F, 1.0F, 0.0F);
-                            p_109623_.addVertex(matrix4f, f, f1, f2).setColor(p_109634_, p_109635_, p_109632_, p_109633_).setNormal(poseStack.last(), 0.0F, 0.0F, 1.0F);
-                            p_109623_.addVertex(matrix4f, f, f1, f5).setColor(p_109634_, p_109635_, p_109632_, p_109633_).setNormal(poseStack.last(), 0.0F, 0.0F, 1.0F);
-                            p_109623_.addVertex(matrix4f, f3, f1, f2).setColor(p_109630_, p_109631_, p_109632_, p_109633_).setNormal(poseStack.last(), 0.0F, 1.0F, 0.0F);
-                            p_109623_.addVertex(matrix4f, f3, f4, f2).setColor(p_109630_, p_109631_, p_109632_, p_109633_).setNormal(poseStack.last(), 0.0F, 1.0F, 0.0F);
-                            p_109623_.addVertex(matrix4f, f3, f4, f2).setColor(p_109630_, p_109631_, p_109632_, p_109633_).setNormal(poseStack.last(), -1.0F, 0.0F, 0.0F);
-                            p_109623_.addVertex(matrix4f, f, f4, f2).setColor(p_109630_, p_109631_, p_109632_, p_109633_).setNormal(poseStack.last(), -1.0F, 0.0F, 0.0F);
-                            p_109623_.addVertex(matrix4f, f, f4, f2).setColor(p_109630_, p_109631_, p_109632_, p_109633_).setNormal(poseStack.last(), 0.0F, 0.0F, 1.0F);
-                            p_109623_.addVertex(matrix4f, f, f4, f5).setColor(p_109630_, p_109631_, p_109632_, p_109633_).setNormal(poseStack.last(), 0.0F, 0.0F, 1.0F);
-                            p_109623_.addVertex(matrix4f, f, f4, f5).setColor(p_109630_, p_109631_, p_109632_, p_109633_).setNormal(poseStack.last(), 0.0F, -1.0F, 0.0F);
-                            p_109623_.addVertex(matrix4f, f, f1, f5).setColor(p_109630_, p_109631_, p_109632_, p_109633_).setNormal(poseStack.last(), 0.0F, -1.0F, 0.0F);
-                            p_109623_.addVertex(matrix4f, f, f1, f5).setColor(p_109630_, p_109631_, p_109632_, p_109633_).setNormal(poseStack.last(), 1.0F, 0.0F, 0.0F);
-                            p_109623_.addVertex(matrix4f, f3, f1, f5).setColor(p_109630_, p_109631_, p_109632_, p_109633_).setNormal(poseStack.last(), 1.0F, 0.0F, 0.0F);
-                            p_109623_.addVertex(matrix4f, f3, f1, f5).setColor(p_109630_, p_109631_, p_109632_, p_109633_).setNormal(poseStack.last(), 0.0F, 0.0F, -1.0F);
-                            p_109623_.addVertex(matrix4f, f3, f1, f2).setColor(p_109630_, p_109631_, p_109632_, p_109633_).setNormal(poseStack.last(), 0.0F, 0.0F, -1.0F);
-                            p_109623_.addVertex(matrix4f, f, f4, f5).setColor(p_109630_, p_109631_, p_109632_, p_109633_).setNormal(poseStack.last(), 1.0F, 0.0F, 0.0F);
-                            p_109623_.addVertex(matrix4f, f3, f4, f5).setColor(p_109630_, p_109631_, p_109632_, p_109633_).setNormal(poseStack.last(), 1.0F, 0.0F, 0.0F);
-                            p_109623_.addVertex(matrix4f, f3, f1, f5).setColor(p_109630_, p_109631_, p_109632_, p_109633_).setNormal(poseStack.last(), 0.0F, 1.0F, 0.0F);
-                            p_109623_.addVertex(matrix4f, f3, f4, f5).setColor(p_109630_, p_109631_, p_109632_, p_109633_).setNormal(poseStack.last(), 0.0F, 1.0F, 0.0F);
-                            p_109623_.addVertex(matrix4f, f3, f4, f2).setColor(p_109630_, p_109631_, p_109632_, p_109633_).setNormal(poseStack.last(), 0.0F, 0.0F, 1.0F);
-                            p_109623_.addVertex(matrix4f, f3, f4, f5).setColor(p_109630_, p_109631_, p_109632_, p_109633_).setNormal(poseStack.last(), 0.0F, 0.0F, 1.0F);
-
+                            p_109623_.addVertex(matrix4f, f, f1, f2).setColor(p_109630_, p_109635_, p_109636_,
+                                    p_109633_).setNormal(poseStack.last(), 1.0F, 0.0F, 0.0F);
+                            p_109623_.addVertex(matrix4f, f3, f1, f2).setColor(p_109630_, p_109635_, p_109636_,
+                                    p_109633_).setNormal(poseStack.last(), 1.0F, 0.0F, 0.0F);
+                            p_109623_.addVertex(matrix4f, f, f1, f2).setColor(p_109634_, p_109631_, p_109636_,
+                                    p_109633_).setNormal(poseStack.last(), 0.0F, 1.0F, 0.0F);
+                            p_109623_.addVertex(matrix4f, f, f4, f2).setColor(p_109634_, p_109631_, p_109636_,
+                                    p_109633_).setNormal(poseStack.last(), 0.0F, 1.0F, 0.0F);
+                            p_109623_.addVertex(matrix4f, f, f1, f2).setColor(p_109634_, p_109635_, p_109632_,
+                                    p_109633_).setNormal(poseStack.last(), 0.0F, 0.0F, 1.0F);
+                            p_109623_.addVertex(matrix4f, f, f1, f5).setColor(p_109634_, p_109635_, p_109632_,
+                                    p_109633_).setNormal(poseStack.last(), 0.0F, 0.0F, 1.0F);
+                            p_109623_.addVertex(matrix4f, f3, f1, f2).setColor(p_109630_, p_109631_, p_109632_,
+                                    p_109633_).setNormal(poseStack.last(), 0.0F, 1.0F, 0.0F);
+                            p_109623_.addVertex(matrix4f, f3, f4, f2).setColor(p_109630_, p_109631_, p_109632_,
+                                    p_109633_).setNormal(poseStack.last(), 0.0F, 1.0F, 0.0F);
+                            p_109623_.addVertex(matrix4f, f3, f4, f2).setColor(p_109630_, p_109631_, p_109632_,
+                                    p_109633_).setNormal(poseStack.last(), -1.0F, 0.0F, 0.0F);
+                            p_109623_.addVertex(matrix4f, f, f4, f2).setColor(p_109630_, p_109631_, p_109632_,
+                                    p_109633_).setNormal(poseStack.last(), -1.0F, 0.0F, 0.0F);
+                            p_109623_.addVertex(matrix4f, f, f4, f2).setColor(p_109630_, p_109631_, p_109632_,
+                                    p_109633_).setNormal(poseStack.last(), 0.0F, 0.0F, 1.0F);
+                            p_109623_.addVertex(matrix4f, f, f4, f5).setColor(p_109630_, p_109631_, p_109632_,
+                                    p_109633_).setNormal(poseStack.last(), 0.0F, 0.0F, 1.0F);
+                            p_109623_.addVertex(matrix4f, f, f4, f5).setColor(p_109630_, p_109631_, p_109632_,
+                                    p_109633_).setNormal(poseStack.last(), 0.0F, -1.0F, 0.0F);
+                            p_109623_.addVertex(matrix4f, f, f1, f5).setColor(p_109630_, p_109631_, p_109632_,
+                                    p_109633_).setNormal(poseStack.last(), 0.0F, -1.0F, 0.0F);
+                            p_109623_.addVertex(matrix4f, f, f1, f5).setColor(p_109630_, p_109631_, p_109632_,
+                                    p_109633_).setNormal(poseStack.last(), 1.0F, 0.0F, 0.0F);
+                            p_109623_.addVertex(matrix4f, f3, f1, f5).setColor(p_109630_, p_109631_, p_109632_,
+                                    p_109633_).setNormal(poseStack.last(), 1.0F, 0.0F, 0.0F);
+                            p_109623_.addVertex(matrix4f, f3, f1, f5).setColor(p_109630_, p_109631_, p_109632_,
+                                    p_109633_).setNormal(poseStack.last(), 0.0F, 0.0F, -1.0F);
+                            p_109623_.addVertex(matrix4f, f3, f1, f2).setColor(p_109630_, p_109631_, p_109632_,
+                                    p_109633_).setNormal(poseStack.last(), 0.0F, 0.0F, -1.0F);
+                            p_109623_.addVertex(matrix4f, f, f4, f5).setColor(p_109630_, p_109631_, p_109632_,
+                                    p_109633_).setNormal(poseStack.last(), 1.0F, 0.0F, 0.0F);
+                            p_109623_.addVertex(matrix4f, f3, f4, f5).setColor(p_109630_, p_109631_, p_109632_,
+                                    p_109633_).setNormal(poseStack.last(), 1.0F, 0.0F, 0.0F);
+                            p_109623_.addVertex(matrix4f, f3, f1, f5).setColor(p_109630_, p_109631_, p_109632_,
+                                    p_109633_).setNormal(poseStack.last(), 0.0F, 1.0F, 0.0F);
+                            p_109623_.addVertex(matrix4f, f3, f4, f5).setColor(p_109630_, p_109631_, p_109632_,
+                                    p_109633_).setNormal(poseStack.last(), 0.0F, 1.0F, 0.0F);
+                            p_109623_.addVertex(matrix4f, f3, f4, f2).setColor(p_109630_, p_109631_, p_109632_,
+                                    p_109633_).setNormal(poseStack.last(), 0.0F, 0.0F, 1.0F);
+                            p_109623_.addVertex(matrix4f, f3, f4, f5).setColor(p_109630_, p_109631_, p_109632_,
+                                    p_109633_).setNormal(poseStack.last(), 0.0F, 0.0F, 1.0F);
                         }
                     }
                 }
@@ -798,7 +844,6 @@ public class TickHandler {
             }
         }
     }
-
 
     @SubscribeEvent
     public void onRenderWorld(RenderLevelStageEvent event) {
@@ -832,11 +877,15 @@ public class TickHandler {
             List<Integer> list;
             switch (operations) {
                 case BIGHOLES:
-                    aoe = UpgradeSystem.system.hasModules(EnumInfoUpgradeModules.AOE_DIG, stack, upgradeItemInforms) ?
-                            UpgradeSystem.system.getModules(EnumInfoUpgradeModules.AOE_DIG, stack, upgradeItemInforms).number : 0;
+                    aoe = UpgradeSystem.system.hasModules(EnumInfoUpgradeModules.AOE_DIG, stack, upgradeItemInforms)
+                            ?
+                            UpgradeSystem.system.getModules(EnumInfoUpgradeModules.AOE_DIG, stack, upgradeItemInforms).number
+                            : 0;
                     aoe += 1;
-                    dig_depth = (UpgradeSystem.system.hasModules(EnumInfoUpgradeModules.DIG_DEPTH, stack, upgradeItemInforms) ?
-                            UpgradeSystem.system.getModules(EnumInfoUpgradeModules.DIG_DEPTH, stack, upgradeItemInforms).number : 0);
+                    dig_depth = (UpgradeSystem.system.hasModules(EnumInfoUpgradeModules.DIG_DEPTH, stack, upgradeItemInforms)
+                            ?
+                            UpgradeSystem.system.getModules(EnumInfoUpgradeModules.DIG_DEPTH, stack, upgradeItemInforms)
+                            .number : 0);
 
                     list = UpgradeSystem.system.getUpgradeFromList(stack);
                     if (list != null && list.size() >= 5) {
@@ -844,22 +893,30 @@ public class TickHandler {
                     }
                     break;
                 case MEGAHOLES:
-                    aoe = UpgradeSystem.system.hasModules(EnumInfoUpgradeModules.AOE_DIG, stack, upgradeItemInforms) ?
-                            UpgradeSystem.system.getModules(EnumInfoUpgradeModules.AOE_DIG, stack, upgradeItemInforms).number : 0;
+                    aoe = UpgradeSystem.system.hasModules(EnumInfoUpgradeModules.AOE_DIG, stack, upgradeItemInforms)
+                            ?
+                            UpgradeSystem.system.getModules(EnumInfoUpgradeModules.AOE_DIG, stack, upgradeItemInforms).number
+                            : 0;
                     aoe += 2;
-                    dig_depth = (UpgradeSystem.system.hasModules(EnumInfoUpgradeModules.DIG_DEPTH, stack, upgradeItemInforms) ?
-                            UpgradeSystem.system.getModules(EnumInfoUpgradeModules.DIG_DEPTH, stack, upgradeItemInforms).number : 0);
+                    dig_depth = (UpgradeSystem.system.hasModules(EnumInfoUpgradeModules.DIG_DEPTH, stack, upgradeItemInforms)
+                            ?
+                            UpgradeSystem.system.getModules(EnumInfoUpgradeModules.DIG_DEPTH, stack, upgradeItemInforms)
+                            .number : 0);
                     list = UpgradeSystem.system.getUpgradeFromList(stack);
                     if (list != null && list.size() >= 5) {
                         dig_depth += list.get(4);
                     }
                     break;
                 case ULTRAHOLES:
-                    aoe = UpgradeSystem.system.hasModules(EnumInfoUpgradeModules.AOE_DIG, stack, upgradeItemInforms) ?
-                            UpgradeSystem.system.getModules(EnumInfoUpgradeModules.AOE_DIG, stack, upgradeItemInforms).number : 0;
+                    aoe = UpgradeSystem.system.hasModules(EnumInfoUpgradeModules.AOE_DIG, stack, upgradeItemInforms)
+                            ?
+                            UpgradeSystem.system.getModules(EnumInfoUpgradeModules.AOE_DIG, stack, upgradeItemInforms).number
+                            : 0;
                     aoe += 3;
-                    dig_depth = (UpgradeSystem.system.hasModules(EnumInfoUpgradeModules.DIG_DEPTH, stack, upgradeItemInforms) ?
-                            UpgradeSystem.system.getModules(EnumInfoUpgradeModules.DIG_DEPTH, stack, upgradeItemInforms).number : 0);
+                    dig_depth = (UpgradeSystem.system.hasModules(EnumInfoUpgradeModules.DIG_DEPTH, stack, upgradeItemInforms)
+                            ?
+                            UpgradeSystem.system.getModules(EnumInfoUpgradeModules.DIG_DEPTH, stack, upgradeItemInforms)
+                            .number : 0);
                     list = UpgradeSystem.system.getUpgradeFromList(stack);
                     if (list != null && list.size() >= 5) {
                         dig_depth += list.get(4);
@@ -890,7 +947,6 @@ public class TickHandler {
             int Yy;
             Yy = yRange > 0 ? yRange - 1 : 0;
 
-
             poseStack.pushPose();
             double camX = mc.gameRenderer.getMainCamera().getPosition().x();
             double camY = mc.gameRenderer.getMainCamera().getPosition().y();
@@ -912,15 +968,14 @@ public class TickHandler {
                     .getBuffer(RenderType.lines());
             RenderSystem.lineWidth(10F);
             Vec3 lookVec = player.getLookAngle();
-            for (int xPos = (int) (x - xRange); xPos <= x + xRange; xPos++) {
-                for (int yPos = (int) (y - yRange + Yy); yPos <= y + yRange + Yy; yPos++) {
-                    for (int zPos = (int) (z - zRange); zPos <= z + zRange; zPos++) {
+            for (int xPos = (int)(x - xRange); xPos <= x + xRange; xPos++) {
+                for (int yPos = (int)(y - yRange + Yy); yPos <= y + yRange + Yy; yPos++) {
+                    for (int zPos = (int)(z - zRange); zPos <= z + zRange; zPos++) {
                         BlockPos currentPos = new BlockPos(xPos, yPos, zPos);
                         BlockState state = player.level().getBlockState(currentPos);
                         if (state.isAir()) {
                             continue;
                         }
-
 
                         float p_109630_ = 1.0f;
                         float p_109635_ = 1.0f;
@@ -937,153 +992,238 @@ public class TickHandler {
                         int f3 = currentPos.getX() + 1;
                         int f4 = currentPos.getY() + 1;
                         int f5 = currentPos.getZ() + 1;
-                        p_109623_.addVertex(matrix4f, f, f1, f2).setColor(0, p_109635_, 0, p_109633_).setNormal(poseStack.last(), 1.0F, 0.0F, 0.0F);
-                        p_109623_.addVertex(matrix4f, f3, f1, f2).setColor(0, p_109635_, 0, p_109633_).setNormal(poseStack.last(), 1.0F, 0.0F, 0.0F);
-                        p_109623_.addVertex(matrix4f, f, f1, f2).setColor(0, p_109631_, 0, p_109633_).setNormal(poseStack.last(), 0.0F, 1.0F, 0.0F);
-                        p_109623_.addVertex(matrix4f, f, f4, f2).setColor(0, p_109631_, 0, p_109633_).setNormal(poseStack.last(), 0.0F, 1.0F, 0.0F);
-                        p_109623_.addVertex(matrix4f, f, f1, f2).setColor(0, p_109635_, 0, p_109633_).setNormal(poseStack.last(), 0.0F, 0.0F, 1.0F);
-                        p_109623_.addVertex(matrix4f, f, f1, f5).setColor(0, p_109635_, 0, p_109633_).setNormal(poseStack.last(), 0.0F, 0.0F, 1.0F);
-                        p_109623_.addVertex(matrix4f, f3, f1, f2).setColor(0, p_109631_, 0, p_109633_).setNormal(poseStack.last(), 0.0F, 1.0F, 0.0F);
-                        p_109623_.addVertex(matrix4f, f3, f4, f2).setColor(0, p_109631_, 0, p_109633_).setNormal(poseStack.last(), 0.0F, 1.0F, 0.0F);
-                        p_109623_.addVertex(matrix4f, f3, f4, f2).setColor(0, p_109631_, 0, p_109633_).setNormal(poseStack.last(), -1.0F, 0.0F, 0.0F);
-                        p_109623_.addVertex(matrix4f, f, f4, f2).setColor(0, p_109631_, 0, p_109633_).setNormal(poseStack.last(), -1.0F, 0.0F, 0.0F);
-                        p_109623_.addVertex(matrix4f, f, f4, f2).setColor(0, p_109631_, 0, p_109633_).setNormal(poseStack.last(), 0.0F, 0.0F, 1.0F);
-                        p_109623_.addVertex(matrix4f, f, f4, f5).setColor(0, p_109631_, 0, p_109633_).setNormal(poseStack.last(), 0.0F, 0.0F, 1.0F);
-                        p_109623_.addVertex(matrix4f, f, f4, f5).setColor(0, p_109631_, 0, p_109633_).setNormal(poseStack.last(), 0.0F, -1.0F, 0.0F);
-                        p_109623_.addVertex(matrix4f, f, f1, f5).setColor(0, p_109631_, 0, p_109633_).setNormal(poseStack.last(), 0.0F, -1.0F, 0.0F);
-                        p_109623_.addVertex(matrix4f, f, f1, f5).setColor(0, p_109631_, 0, p_109633_).setNormal(poseStack.last(), 1.0F, 0.0F, 0.0F);
-                        p_109623_.addVertex(matrix4f, f3, f1, f5).setColor(0, p_109631_, 0, p_109633_).setNormal(poseStack.last(), 1.0F, 0.0F, 0.0F);
-                        p_109623_.addVertex(matrix4f, f3, f1, f5).setColor(0, p_109631_, 0, p_109633_).setNormal(poseStack.last(), 0.0F, 0.0F, -1.0F);
-                        p_109623_.addVertex(matrix4f, f3, f1, f2).setColor(0, p_109631_, 0, p_109633_).setNormal(poseStack.last(), 0.0F, 0.0F, -1.0F);
-                        p_109623_.addVertex(matrix4f, f, f4, f5).setColor(0, p_109631_, 0, p_109633_).setNormal(poseStack.last(), 1.0F, 0.0F, 0.0F);
-                        p_109623_.addVertex(matrix4f, f3, f4, f5).setColor(0, p_109631_, 0, p_109633_).setNormal(poseStack.last(), 1.0F, 0.0F, 0.0F);
-                        p_109623_.addVertex(matrix4f, f3, f1, f5).setColor(0, p_109631_, 0, p_109633_).setNormal(poseStack.last(), 0.0F, 1.0F, 0.0F);
-                        p_109623_.addVertex(matrix4f, f3, f4, f5).setColor(0, p_109631_, 0, p_109633_).setNormal(poseStack.last(), 0.0F, 1.0F, 0.0F);
-                        p_109623_.addVertex(matrix4f, f3, f4, f2).setColor(0, p_109631_, 0, p_109633_).setNormal(poseStack.last(), 0.0F, 0.0F, 1.0F);
-                        p_109623_.addVertex(matrix4f, f3, f4, f5).setColor(0, p_109631_, 0, p_109633_).setNormal(poseStack.last(), 0.0F, 0.0F, 1.0F);
-
+                        p_109623_.addVertex(matrix4f, f, f1, f2).setColor(0, p_109635_, 0, p_109633_).setNormal(poseStack
+                                .last(), 1.0F, 0.0F, 0.0F);
+                        p_109623_.addVertex(matrix4f, f3, f1, f2).setColor(0, p_109635_, 0, p_109633_).setNormal(poseStack
+                                .last(), 1.0F, 0.0F, 0.0F);
+                        p_109623_.addVertex(matrix4f, f, f1, f2).setColor(0, p_109631_, 0, p_109633_).setNormal(poseStack
+                                .last(), 0.0F, 1.0F, 0.0F);
+                        p_109623_.addVertex(matrix4f, f, f4, f2).setColor(0, p_109631_, 0, p_109633_).setNormal(poseStack
+                                .last(), 0.0F, 1.0F, 0.0F);
+                        p_109623_.addVertex(matrix4f, f, f1, f2).setColor(0, p_109635_, 0, p_109633_).setNormal(poseStack
+                                .last(), 0.0F, 0.0F, 1.0F);
+                        p_109623_.addVertex(matrix4f, f, f1, f5).setColor(0, p_109635_, 0, p_109633_).setNormal(poseStack
+                                .last(), 0.0F, 0.0F, 1.0F);
+                        p_109623_.addVertex(matrix4f, f3, f1, f2).setColor(0, p_109631_, 0, p_109633_).setNormal(poseStack
+                                .last(), 0.0F, 1.0F, 0.0F);
+                        p_109623_.addVertex(matrix4f, f3, f4, f2).setColor(0, p_109631_, 0, p_109633_).setNormal(poseStack
+                                .last(), 0.0F, 1.0F, 0.0F);
+                        p_109623_.addVertex(matrix4f, f3, f4, f2).setColor(0, p_109631_, 0, p_109633_).setNormal(poseStack
+                                .last(), -1.0F, 0.0F, 0.0F);
+                        p_109623_.addVertex(matrix4f, f, f4, f2).setColor(0, p_109631_, 0, p_109633_).setNormal(poseStack
+                                .last(), -1.0F, 0.0F, 0.0F);
+                        p_109623_.addVertex(matrix4f, f, f4, f2).setColor(0, p_109631_, 0, p_109633_).setNormal(poseStack
+                                .last(), 0.0F, 0.0F, 1.0F);
+                        p_109623_.addVertex(matrix4f, f, f4, f5).setColor(0, p_109631_, 0, p_109633_).setNormal(poseStack
+                                .last(), 0.0F, 0.0F, 1.0F);
+                        p_109623_.addVertex(matrix4f, f, f4, f5).setColor(0, p_109631_, 0, p_109633_).setNormal(poseStack
+                                .last(), 0.0F, -1.0F, 0.0F);
+                        p_109623_.addVertex(matrix4f, f, f1, f5).setColor(0, p_109631_, 0, p_109633_).setNormal(poseStack
+                                .last(), 0.0F, -1.0F, 0.0F);
+                        p_109623_.addVertex(matrix4f, f, f1, f5).setColor(0, p_109631_, 0, p_109633_).setNormal(poseStack
+                                .last(), 1.0F, 0.0F, 0.0F);
+                        p_109623_.addVertex(matrix4f, f3, f1, f5).setColor(0, p_109631_, 0, p_109633_).setNormal(poseStack
+                                .last(), 1.0F, 0.0F, 0.0F);
+                        p_109623_.addVertex(matrix4f, f3, f1, f5).setColor(0, p_109631_, 0, p_109633_).setNormal(poseStack
+                                .last(), 0.0F, 0.0F, -1.0F);
+                        p_109623_.addVertex(matrix4f, f3, f1, f2).setColor(0, p_109631_, 0, p_109633_).setNormal(poseStack
+                                .last(), 0.0F, 0.0F, -1.0F);
+                        p_109623_.addVertex(matrix4f, f, f4, f5).setColor(0, p_109631_, 0, p_109633_).setNormal(poseStack
+                                .last(), 1.0F, 0.0F, 0.0F);
+                        p_109623_.addVertex(matrix4f, f3, f4, f5).setColor(0, p_109631_, 0, p_109633_).setNormal(poseStack
+                                .last(), 1.0F, 0.0F, 0.0F);
+                        p_109623_.addVertex(matrix4f, f3, f1, f5).setColor(0, p_109631_, 0, p_109633_).setNormal(poseStack
+                                .last(), 0.0F, 1.0F, 0.0F);
+                        p_109623_.addVertex(matrix4f, f3, f4, f5).setColor(0, p_109631_, 0, p_109633_).setNormal(poseStack
+                                .last(), 0.0F, 1.0F, 0.0F);
+                        p_109623_.addVertex(matrix4f, f3, f4, f2).setColor(0, p_109631_, 0, p_109633_).setNormal(poseStack
+                                .last(), 0.0F, 0.0F, 1.0F);
+                        p_109623_.addVertex(matrix4f, f3, f4, f5).setColor(0, p_109631_, 0, p_109633_).setNormal(poseStack
+                                .last(), 0.0F, 0.0F, 1.0F);
                     }
                 }
             }
 
-
             RenderSystem.disableDepthTest();
-
 
             poseStack.popPose();
         }
-
     }
-
 
     @SubscribeEvent
     public void onRenderOres(RenderLevelStageEvent event) {
-
-
         Minecraft mc = Minecraft.getInstance();
-        if (mc.level == null) {
+
+        if (mc.level == null
+                || mc.player == null
+                || event.getStage() != RenderLevelStageEvent.Stage.AFTER_PARTICLES) {
             return;
         }
+
         LocalPlayer player = mc.player;
-        if (player == null || mc.level == null || event.getStage() != RenderLevelStageEvent.Stage.AFTER_PARTICLES) {
+
+        if (!(player.getMainHandItem().getItem() instanceof ItemEnergyInstruments instruments)) {
             return;
         }
-        if (!(player.getMainHandItem().getItem() instanceof ItemEnergyInstruments)) {
-            return;
-        }
+
         if (!write) {
             writeData();
         }
-        HitResult ray = mc.hitResult;
-        if (!(ray instanceof BlockHitResult blockRay)) {
+
+        HitResult hitResult = mc.hitResult;
+        if (!(hitResult instanceof BlockHitResult blockRay)) {
             return;
         }
 
         ItemStack stack = player.getMainHandItem();
-        ItemEnergyInstruments instruments = (ItemEnergyInstruments) stack.getItem();
         int toolMode = instruments.readToolMode(stack);
+
         EnumOperations operations = instruments.getOperations().get(toolMode);
         if (operations != EnumOperations.ORE) {
             return;
         }
 
-        PoseStack poseStack = event.getPoseStack();
-
-
         BlockPos centerPos = blockRay.getBlockPos();
+
+        PoseStack poseStack = event.getPoseStack();
+        Tesselator tessellator = Tesselator.getInstance();
+
+        BufferBuilder buffer = tessellator.begin(
+                VertexFormat.Mode.TRIANGLES,
+                DefaultVertexFormat.POSITION_COLOR
+        );
+
         double camX = mc.gameRenderer.getMainCamera().getPosition().x();
         double camY = mc.gameRenderer.getMainCamera().getPosition().y();
         double camZ = mc.gameRenderer.getMainCamera().getPosition().z();
+
+        poseStack.pushPose();
+        poseStack.translate(-camX, -camY, -camZ);
+
+        Matrix4f matrix = poseStack.last().pose();
+
         for (int x = centerPos.getX() - 5; x <= centerPos.getX() + 5; x++) {
             for (int y = centerPos.getY() - 5; y <= centerPos.getY() + 5; y++) {
                 for (int z = centerPos.getZ() - 5; z <= centerPos.getZ() + 5; z++) {
                     BlockPos pos = new BlockPos(x, y, z);
                     BlockState state = player.level().getBlockState(pos);
-                    if (isOre(state)) {
-                        int color = getOreColor(state);
-                        float r = ((color >> 16) & 0xFF) / 255.0F;
-                        float g = ((color >> 8) & 0xFF) / 255.0F;
-                        float b = (color & 0xFF) / 255.0F;
 
-                        poseStack.pushPose();
-                        VertexConsumer bufferSource = Minecraft.getInstance()
-                                .renderBuffers()
-                                .bufferSource()
-                                .getBuffer(LEASH);
-                        poseStack.translate(-camX, -camY, -camZ);
-                        RenderSystem.enableDepthTest();
-                        drawCircle(poseStack, bufferSource, pos, r, g, b, 0.5F);
-                        RenderSystem.disableDepthTest();
-
-                        poseStack.popPose();
+                    if (!isOre(state)) {
+                        continue;
                     }
+
+                    int color = getOreColor(state);
+
+                    float r = ((color >> 16) & 0xFF) / 255.0F;
+                    float g = ((color >> 8) & 0xFF) / 255.0F;
+                    float b = (color & 0xFF) / 255.0F;
+
+                    drawCircle(buffer, matrix, pos, r, g, b, 1.0F);
                 }
             }
         }
 
+        MeshData meshData = buffer.build();
+        if (meshData == null) {
+            poseStack.popPose();
+            return;
+        }
+
+        try {
+            RenderSystem.disableDepthTest();
+            RenderSystem.disableCull();
+            RenderSystem.enableBlend();
+            RenderSystem.defaultBlendFunc();
+
+            RenderSystem.setShader(GameRenderer::getPositionColorShader);
+            RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+
+            BufferUploader.drawWithShader(meshData);
+        } finally {
+            meshData.close();
+            RenderSystem.disableBlend();
+            RenderSystem.enableCull();
+            RenderSystem.enableDepthTest();
+            RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+
+            poseStack.popPose();
+        }
     }
 
-    private void drawCircle(PoseStack poseStack, VertexConsumer bufferSource, BlockPos pos, float r, float g, float b, float alpha) {
-
-        float x = pos.getX() + 0.5F;
-        float y = pos.getY() + 0.5F;
-        float z = pos.getZ() + 0.5F;
+    private void drawCircle(
+            BufferBuilder buffer,
+            Matrix4f matrix,
+            BlockPos pos,
+            float r,
+            float g,
+            float b,
+            float alpha
+    ) {
+        float centerX = pos.getX() + 0.5F;
+        float centerY = pos.getY() + 0.5F;
+        float centerZ = pos.getZ() + 0.5F;
         float radius = 0.35F;
-        Matrix4f matrix = poseStack.last().pose();
-        Matrix3f matrix3f = poseStack.last().normal();
+
         for (int i = 0; i < latitudeSegments; i++) {
             for (int j = 0; j < longitudeSegments; j++) {
-
-
                 double x1 = this.x1[i][j];
                 double y1 = this.y1[i][j];
                 double z1 = this.z1[i][j];
-
 
                 double x2 = this.x2[i][j];
                 double y2 = this.y2[i][j];
                 double z2 = this.z2[i][j];
 
-
                 double x3 = this.x3[i][j];
                 double y3 = this.y3[i][j];
                 double z3 = this.z3[i][j];
-
 
                 double x4 = this.x4[i][j];
                 double y4 = this.y4[i][j];
                 double z4 = this.z4[i][j];
 
-                RenderSystem.setShaderColor(1, 1, 1, 1);
-                bufferSource.addVertex(matrix, (float) (x + x1 * radius), (float) (y + y1 * radius), (float) (z + z1 * radius)).setColor(r, g, b, 1f);
-                bufferSource.addVertex(matrix, (float) (x + x2 * radius), (float) (y + y2 * radius), (float) (z + z2 * radius)).setColor(r, g, b, 1f);
-                bufferSource.addVertex(matrix, (float) (x + x3 * radius), (float) (y + y3 * radius), (float) (z + z3 * radius)).setColor(r, g, b, 1f);
+                buffer.addVertex(
+                        matrix,
+                        (float)(centerX + x1 * radius),
+                        (float)(centerY + y1 * radius),
+                        (float)(centerZ + z1 * radius)
+                ).setColor(r, g, b, alpha);
 
-                bufferSource.addVertex(matrix, (float) (x + x3 * radius), (float) (y + y3 * radius), (float) (z + z3 * radius)).setColor(r, g, b, 1f);
-                bufferSource.addVertex(matrix, (float) (x + x4 * radius), (float) (y + y4 * radius), (float) (z + z4 * radius)).setColor(r, g, b, 1f);
-                bufferSource.addVertex(matrix, (float) (x + x1 * radius), (float) (y + y1 * radius), (float) (z + z1 * radius)).setColor(r, g, b, 1f);
+                buffer.addVertex(
+                        matrix,
+                        (float)(centerX + x2 * radius),
+                        (float)(centerY + y2 * radius),
+                        (float)(centerZ + z2 * radius)
+                ).setColor(r, g, b, alpha);
+
+                buffer.addVertex(
+                        matrix,
+                        (float)(centerX + x3 * radius),
+                        (float)(centerY + y3 * radius),
+                        (float)(centerZ + z3 * radius)
+                ).setColor(r, g, b, alpha);
+
+                buffer.addVertex(
+                        matrix,
+                        (float)(centerX + x3 * radius),
+                        (float)(centerY + y3 * radius),
+                        (float)(centerZ + z3 * radius)
+                ).setColor(r, g, b, alpha);
+
+                buffer.addVertex(
+                        matrix,
+                        (float)(centerX + x4 * radius),
+                        (float)(centerY + y4 * radius),
+                        (float)(centerZ + z4 * radius)
+                ).setColor(r, g, b, alpha);
+
+                buffer.addVertex(
+                        matrix,
+                        (float)(centerX + x1 * radius),
+                        (float)(centerY + y1 * radius),
+                        (float)(centerZ + z1 * radius)
+                ).setColor(r, g, b, alpha);
             }
-
         }
     }
 
@@ -1095,7 +1235,6 @@ public class TickHandler {
             cosLat[i] = Math.cos(lat);
         }
 
-
         for (int j = 0; j <= longitudeSegments; j++) {
             double lng = 2 * Math.PI * j / longitudeSegments;
             sinLng[j] = Math.sin(lng);
@@ -1103,21 +1242,17 @@ public class TickHandler {
         }
         for (int i = 0; i < latitudeSegments; i++) {
             for (int j = 0; j < longitudeSegments; j++) {
-
                 x1[i][j] = cosLng[j] * cosLat[i];
                 y1[i][j] = sinLat[i];
                 z1[i][j] = sinLng[j] * cosLat[i];
-
 
                 x2[i][j] = cosLng[j] * cosLat[i + 1];
                 y2[i][j] = sinLat[i + 1];
                 z2[i][j] = sinLng[j] * cosLat[i + 1];
 
-
                 x3[i][j] = cosLng[j + 1] * cosLat[i + 1];
                 y3[i][j] = sinLat[i + 1];
                 z3[i][j] = sinLng[j + 1] * cosLat[i + 1];
-
 
                 x4[i][j] = cosLng[j + 1] * cosLat[i];
                 y4[i][j] = sinLat[i];
@@ -1134,8 +1269,6 @@ public class TickHandler {
     @SubscribeEvent
     public void renderTick(RenderGuiEvent.Post event) {
         ClientTickHandler.onTickRender1(event.getGuiGraphics());
-
-
     }
 
     @OnlyIn(Dist.CLIENT)
@@ -1146,14 +1279,11 @@ public class TickHandler {
             Level world = player.level();
             ChunkPos chunkPos = new ChunkPos(player.getOnPos());
 
-
             int tier = getRadiationTier(world, chunkPos);
-
 
             if (tier > 1) {
                 showRadiationEffects(player, world, chunkPos, tier);
             }
         }
     }
-
 }

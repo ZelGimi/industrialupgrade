@@ -1,0 +1,32 @@
+{
+  "type": "industrialupgrade:inoculator",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "components": {
+        "industrialupgrade:crop": 37
+      },
+      "id": "industrialupgrade:crops/crop",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:crop_genome/crop_genomeradiation_iii",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "components": {
+        "industrialupgrade:crop": 37
+      },
+      "id": "industrialupgrade:crops/crop",
+      "toFluidRecipe": false
+    }
+  ]
+}

@@ -4,7 +4,6 @@ import com.denfop.blockentity.mechanism.BlockEntityInoculator;
 import net.minecraft.world.entity.player.Player;
 
 public class ContainerMenuInoculator extends ContainerMenuFullInv<BlockEntityInoculator> {
-
     public ContainerMenuInoculator(final Player player, final BlockEntityInoculator base) {
         super(player, base);
         this.addSlotToContainer(new SlotInvSlot(base.inputSlotA, 0, 50, 35));
@@ -14,6 +13,4 @@ public class ContainerMenuInoculator extends ContainerMenuFullInv<BlockEntityIno
             addSlotToContainer(new SlotInvSlot(base.upgradeSlot, i, 152, 8 + i * 18));
         }
     }
-
-
 }

@@ -15,11 +15,10 @@ import java.util.Objects;
 import java.util.Set;
 
 public class SameStack {
-
     public static DataComponentMap EMPTY = new DataComponentMap() {
         @Nullable
         @Override
-        public <T> T get(DataComponentType<? extends T> dataComponentType) {
+        public<T> T get(DataComponentType<? extends T> dataComponentType) {
             return null;
         }
 
@@ -55,7 +54,6 @@ public class SameStack {
 
         ItemStack copy = stack.copy();
 
-
         copy.setCount(1);
 
         return copy;
@@ -84,7 +82,6 @@ public class SameStack {
             }
         }
 
-
         if (sameStack.isItem() && sameStack.isFluid()) {
             sameStack.stack.setCount(1);
         }
@@ -94,8 +91,10 @@ public class SameStack {
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
+        if (this == o)
+            return true;
+        if (o == null || getClass() != o.getClass())
+            return false;
 
         SameStack sameStack = (SameStack) o;
 
@@ -103,7 +102,9 @@ public class SameStack {
                 && this.stack.isEmpty()
                 && !fluidStack.isEmpty()
                 && !sameStack.fluidStack.isEmpty()) {
-            return fluidStack.getFluid() == sameStack.fluidStack.getFluid();
+            return fluidStack.getFluid() == sameStack.fluidStack.getFluid()
+                    && ModUtils.compareNbt(fluidStack.getComponents(), sameStack.fluidStack.getComponents(),
+                    true);
         }
 
         if (!sameStack.stack.isEmpty()
@@ -138,14 +139,27 @@ public class SameStack {
     @Override
     public int hashCode() {
         if (this.isItem()) {
-            return Objects.hash(stack.getItem(), this.getTag());
+            return Objects.hash(stack.getItem(), componentHash(stack.getComponents()));
         } else {
-            return Objects.hash(fluidStack.getFluid());
+            return Objects.hash(fluidStack.getFluid(), componentHash(fluidStack.getComponents()));
         }
     }
 
+    public static int componentHash(@Nullable DataComponentMap components) {
+        int hash = 0;
+        if (components != null) {
+            for (DataComponentType<?> type : components.keySet()) {
+                if (!ModUtils.ignoredNbtKeys.contains(type)) {
+                    hash += Objects.hashCode(type) ^ Objects.hashCode(components.get(type));
+                }
+            }
+        }
+        return hash;
+    }
+
     public boolean isCorrect(FluidStack stack) {
-        return stack != null && !stack.isEmpty() && fluidStack.getFluid() == stack.getFluid();
+        return stack != null && !stack.isEmpty() && fluidStack.getFluid() == stack.getFluid()
+                && ModUtils.compareNbt(fluidStack.getComponents(), stack.getComponents(), true);
     }
 
     public boolean isCorrect(ItemStack stack) {

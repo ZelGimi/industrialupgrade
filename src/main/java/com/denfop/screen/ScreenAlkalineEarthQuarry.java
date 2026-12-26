@@ -8,7 +8,6 @@ import com.denfop.containermenu.ContainerMenuAlkalineEarthQuarry;
 import net.minecraft.resources.ResourceLocation;
 
 public class ScreenAlkalineEarthQuarry<T extends ContainerMenuAlkalineEarthQuarry> extends ScreenMain<ContainerMenuAlkalineEarthQuarry> {
-
     public ScreenAlkalineEarthQuarry(ContainerMenuAlkalineEarthQuarry guiContainer) {
         super(guiContainer);
         this.addComponent(new ScreenWidget(this, 130, 55, EnumTypeComponent.ENERGY,
@@ -19,10 +18,8 @@ public class ScreenAlkalineEarthQuarry<T extends ContainerMenuAlkalineEarthQuarr
         ));
     }
 
-
     @Override
     protected ResourceLocation getTexture() {
         return ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guimachine.png");
     }
-
 }

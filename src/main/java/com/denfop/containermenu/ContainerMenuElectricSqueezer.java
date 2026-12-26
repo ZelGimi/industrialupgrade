@@ -4,7 +4,6 @@ import com.denfop.blockentity.mechanism.BlockEntityElectricSqueezer;
 import net.minecraft.world.entity.player.Player;
 
 public class ContainerMenuElectricSqueezer extends ContainerMenuFullInv<BlockEntityElectricSqueezer> {
-
     public ContainerMenuElectricSqueezer(Player var1, BlockEntityElectricSqueezer tileEntity1) {
         super(var1, tileEntity1, 206);
 
@@ -17,5 +16,4 @@ public class ContainerMenuElectricSqueezer extends ContainerMenuFullInv<BlockEnt
             ));
         }
     }
-
 }

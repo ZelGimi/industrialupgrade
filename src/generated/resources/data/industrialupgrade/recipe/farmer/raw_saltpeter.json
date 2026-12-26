@@ -1,0 +1,20 @@
+{
+  "type": "industrialupgrade:farmer",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:nitrate_mud/nitrate_mud",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:raw_saltpeter/raw_saltpeter",
+      "toFluidRecipe": false
+    }
+  ]
+}

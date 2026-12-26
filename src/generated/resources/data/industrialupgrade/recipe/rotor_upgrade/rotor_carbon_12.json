@@ -1,0 +1,26 @@
+{
+  "type": "industrialupgrade:rotor_upgrade",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:rotor/rotor_carbon",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:rotors_upgrade/rotorupgrade12",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:rotor/rotor_carbon",
+      "toFluidRecipe": false
+    }
+  ]
+}

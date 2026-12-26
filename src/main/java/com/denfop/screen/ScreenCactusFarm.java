@@ -8,7 +8,6 @@ import com.denfop.containermenu.ContainerMenuCactusFarm;
 import net.minecraft.resources.ResourceLocation;
 
 public class ScreenCactusFarm<T extends ContainerMenuCactusFarm> extends ScreenMain<ContainerMenuCactusFarm> {
-
     public ScreenCactusFarm(ContainerMenuCactusFarm guiContainer) {
         super(guiContainer);
         this.addComponent(new ScreenWidget(this, 98, 45, EnumTypeComponent.ENERGY_WEIGHT,
@@ -20,5 +19,4 @@ public class ScreenCactusFarm<T extends ContainerMenuCactusFarm> extends ScreenM
     protected ResourceLocation getTexture() {
         return ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guimachine.png");
     }
-
 }

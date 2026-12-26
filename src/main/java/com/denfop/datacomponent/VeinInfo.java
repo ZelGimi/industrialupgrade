@@ -17,7 +17,7 @@ public record VeinInfo(String type, int x, int z) {
                 buf.writeUtf(info.type());
                 buf.writeInt(info.x());
                 buf.writeInt(info.z());
-            },
+    },
             buf -> new VeinInfo(
                     buf.readUtf(),
                     buf.readInt(),

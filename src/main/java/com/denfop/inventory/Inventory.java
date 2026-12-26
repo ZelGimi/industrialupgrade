@@ -4,34 +4,35 @@ import com.denfop.api.container.CustomWorldContainer;
 import com.denfop.api.widget.ITypeSlot;
 import com.denfop.recipe.IInputItemStack;
 import com.denfop.utils.ModUtils;
+import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.Container;
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.ItemEnchantments;
 
 import java.util.AbstractList;
 import java.util.Collections;
 import java.util.List;
 
 public class Inventory extends AbstractList<ItemStack> implements ITypeSlot, Container {
-
     public CustomWorldContainer base;
     protected TypeItemSlot typeItemSlot;
     protected NonNullList<ItemStack> contents;
     protected int stackSizeLimit;
 
-
     public Inventory(CustomWorldContainer base, TypeItemSlot typeItemSlot, int count) {
-
         this.contents = NonNullList.withSize(count, ItemStack.EMPTY);
         this.base = base;
         this.typeItemSlot = typeItemSlot;
         this.stackSizeLimit = 64;
         base.addInventorySlot(this);
-
     }
 
     public Inventory(int count) {
@@ -106,7 +107,6 @@ public class Inventory extends AbstractList<ItemStack> implements ITypeSlot, Con
         set(pSlot, pStack);
     }
 
-
     @Override
     public boolean stillValid(Player pPlayer) {
         return true;
@@ -132,10 +132,36 @@ public class Inventory extends AbstractList<ItemStack> implements ITypeSlot, Con
     }
 
     public CompoundTag writeToNbt(CompoundTag nbt, HolderLookup.Provider p_332027_) {
+        for (ItemStack stack : this.contents) {
+            if (!stack.isEmpty()) {
+                rebindEnchantments(stack, p_332027_);
+            }
+        }
         ContainerHelper.saveAllItems(nbt, this.contents, p_332027_);
         return nbt;
     }
+    private static void rebindEnchantments(ItemStack stack, HolderLookup.Provider provider) {
+        ItemEnchantments enchants = stack.get(DataComponents.ENCHANTMENTS);
+        if (enchants == null || enchants.isEmpty()) {
+            return;
+        }
 
+        HolderLookup.RegistryLookup<Enchantment> lookup =
+                provider.lookupOrThrow(Registries.ENCHANTMENT);
+
+        ItemEnchantments.Mutable mutable = new ItemEnchantments.Mutable(enchants);
+
+        for (Holder<Enchantment> holder : enchants.keySet()) {
+            int level = enchants.getLevel(holder);
+
+            Holder<Enchantment> rebound = lookup.getOrThrow(holder.getKey());
+
+            mutable.removeIf(h -> h.equals(holder));
+            mutable.set(rebound, level);
+        }
+
+        stack.set(DataComponents.ENCHANTMENTS, mutable.toImmutable());
+    }
     public boolean add(List<ItemStack> stacks) {
         boolean added = false;
         for (ItemStack stack : stacks) {
@@ -161,9 +187,7 @@ public class Inventory extends AbstractList<ItemStack> implements ITypeSlot, Con
     }
 
     public int addExperimental(ItemStack stack, boolean simulate) {
-
         if (stack != null && !stack.isEmpty()) {
-
             int count = stack.getCount();
             int minSlot = this.size();
 
@@ -185,7 +209,6 @@ public class Inventory extends AbstractList<ItemStack> implements ITypeSlot, Con
                                 if (ModUtils.checkNbtEquality(stack.getComponents(), this.get(i).getComponents())) {
                                     if (!simulate) {
                                         stack1.grow(count);
-
                                     }
                                     return 0;
                                 }
@@ -214,7 +237,6 @@ public class Inventory extends AbstractList<ItemStack> implements ITypeSlot, Con
             return count;
         }
         return 0;
-
     }
 
     public boolean canAdd(List<ItemStack> stacks) {
@@ -234,10 +256,8 @@ public class Inventory extends AbstractList<ItemStack> implements ITypeSlot, Con
     }
 
     public boolean add(List<ItemStack> stacks, boolean simulate) {
-
         if (stacks != null && !stacks.isEmpty()) {
             for (ItemStack stack : stacks) {
-
                 int minSlot = this.size();
                 for (int i = 0; i < this.size(); i++) {
                     if (this.get(i).isEmpty()) {
@@ -256,7 +276,6 @@ public class Inventory extends AbstractList<ItemStack> implements ITypeSlot, Con
                                     if (ModUtils.checkNbtEquality(stack.getComponents(), this.get(i).getComponents())) {
                                         if (!simulate) {
                                             this.get(i).grow(stack.getCount());
-
                                         }
                                         return true;
                                     }
@@ -268,7 +287,6 @@ public class Inventory extends AbstractList<ItemStack> implements ITypeSlot, Con
                 if (minSlot != this.size()) {
                     if (!simulate) {
                         this.set(minSlot, stack.copy());
-
                     }
                     return true;
                 }
@@ -278,13 +296,11 @@ public class Inventory extends AbstractList<ItemStack> implements ITypeSlot, Con
         return true;
     }
 
-
     public int size() {
         return this.contents.size();
     }
 
     public boolean isEmpty() {
-
         for (ItemStack stack : this.contents) {
             if (!ModUtils.isEmpty(stack)) {
                 return false;
@@ -293,7 +309,6 @@ public class Inventory extends AbstractList<ItemStack> implements ITypeSlot, Con
 
         return true;
     }
-
 
     public ItemStack get(int index) {
         return this.contents.get(index % this.size());
@@ -359,7 +374,6 @@ public class Inventory extends AbstractList<ItemStack> implements ITypeSlot, Con
         return Collections.emptyList();
     }
 
-
     public enum TypeItemSlot {
         INPUT,
         OUTPUT,
@@ -377,5 +391,4 @@ public class Inventory extends AbstractList<ItemStack> implements ITypeSlot, Con
             return this == OUTPUT || this == INPUT_OUTPUT;
         }
     }
-
 }

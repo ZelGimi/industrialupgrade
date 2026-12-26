@@ -11,11 +11,9 @@ import net.minecraft.world.level.Level;
 import java.io.IOException;
 
 public class PacketItemStackUpdate implements IPacket {
-
     private CustomPacketBuffer buffer;
 
     public PacketItemStackUpdate() {
-
     }
 
     public PacketItemStackUpdate(String name, Object o, ServerPlayer playerMP) {
@@ -54,7 +52,6 @@ public class PacketItemStackUpdate implements IPacket {
                 byte[] bytes = new byte[is.writerIndex() - is.readerIndex()];
                 is.readBytes(bytes);
                 if (!(is.readerIndex() < is.writerIndex())) {
-
                     Level world = entityPlayer.level();
                     apply(stack, bytes, world);
                 }
@@ -62,18 +59,15 @@ public class PacketItemStackUpdate implements IPacket {
         }
     }
 
-
     private void apply(ItemStack stack, byte[] is, Level world) {
         final CustomPacketBuffer buf = new CustomPacketBuffer(world.registryAccess());
         buf.writeBytes(is);
 
         ((IUpdatableItemStackEvent) stack.getItem()).updateField(buf.readString(), buf, stack);
-
     }
 
     @Override
     public EnumTypePacket getPacketType() {
         return EnumTypePacket.SERVER;
     }
-
 }

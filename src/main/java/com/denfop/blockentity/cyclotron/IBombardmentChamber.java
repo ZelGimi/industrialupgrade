@@ -6,7 +6,6 @@ import com.denfop.api.recipe.InventoryRecipes;
 import com.denfop.api.recipe.MachineRecipe;
 
 public interface IBombardmentChamber extends IMultiElement, IUpdateTick {
-
     InventoryRecipes getInputSlot();
 
     MachineRecipe getOutput();
@@ -16,5 +15,4 @@ public interface IBombardmentChamber extends IMultiElement, IUpdateTick {
     int getCryogen();
 
     int getPositrons();
-
 }

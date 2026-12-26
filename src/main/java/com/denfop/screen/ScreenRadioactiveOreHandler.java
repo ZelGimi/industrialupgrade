@@ -8,7 +8,6 @@ import com.denfop.containermenu.ContainerMenuRadioactiveOreHandler;
 import net.minecraft.resources.ResourceLocation;
 
 public class ScreenRadioactiveOreHandler<T extends ContainerMenuRadioactiveOreHandler> extends ScreenMain<ContainerMenuRadioactiveOreHandler> {
-
     public ScreenRadioactiveOreHandler(ContainerMenuRadioactiveOreHandler guiContainer) {
         super(guiContainer);
         this.addComponent(new ScreenWidget(this, 130, 55, EnumTypeComponent.ENERGY,
@@ -22,10 +21,8 @@ public class ScreenRadioactiveOreHandler<T extends ContainerMenuRadioactiveOreHa
         ));
     }
 
-
     @Override
     protected ResourceLocation getTexture() {
         return ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guimachine.png");
     }
-
 }

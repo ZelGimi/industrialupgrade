@@ -1,33 +1,33 @@
 {
   "variants": {
     "facing=north,type=macerator": {
-      "model": "industrialupgrade:block/macerator"
+      "model": "industrialupgrade:block/animation/primal/macerator/body"
     },
     "facing=south,type=macerator": {
-      "model": "industrialupgrade:block/macerator",
+      "model": "industrialupgrade:block/animation/primal/macerator/body",
       "y": 180
     },
     "facing=west,type=macerator": {
-      "model": "industrialupgrade:block/macerator",
+      "model": "industrialupgrade:block/animation/primal/macerator/body",
       "y": 270
     },
     "facing=east,type=macerator": {
-      "model": "industrialupgrade:block/macerator",
+      "model": "industrialupgrade:block/animation/primal/macerator/body",
       "y": 90
     },
     "facing=north,type=macerator_active": {
-      "model": "industrialupgrade:block/macerator_active"
+      "model": "industrialupgrade:block/animation/primal/macerator/body"
     },
     "facing=south,type=macerator_active": {
-      "model": "industrialupgrade:block/macerator_active",
+      "model": "industrialupgrade:block/animation/primal/macerator/body",
       "y": 180
     },
     "facing=west,type=macerator_active": {
-      "model": "industrialupgrade:block/macerator_active",
+      "model": "industrialupgrade:block/animation/primal/macerator/body",
       "y": 270
     },
     "facing=east,type=macerator_active": {
-      "model": "industrialupgrade:block/macerator_active",
+      "model": "industrialupgrade:block/animation/primal/macerator/body",
       "y": 90
     }
   }

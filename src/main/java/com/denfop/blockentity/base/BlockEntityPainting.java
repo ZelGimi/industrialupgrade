@@ -1,6 +1,5 @@
 package com.denfop.blockentity.base;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.Recipes;
@@ -37,12 +36,12 @@ import java.util.List;
 import java.util.Set;
 
 public class BlockEntityPainting extends BlockEntityDoubleElectricMachine implements IHasRecipe {
-
     private final SoilPollutionComponent pollutionSoil;
     private final AirPollutionComponent pollutionAir;
 
     public BlockEntityPainting(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismInt("painting_energy_per_tick", 1), ModConfig.mechanismInt("painting_operation_length", 300), 1, EnumDoubleElectricMachine.PAINTING, false, BlockBaseMachine2Entity.painter, pos, state);
+        super(ModConfig.mechanismInt("painting_energy_per_tick", 1), ModConfig.mechanismInt("painting_operation_length",
+                300), 1, EnumDoubleElectricMachine.PAINTING, false, BlockBaseMachine2Entity.painter, pos, state);
         Recipes.recipes.addInitRecipes(this);
         this.componentUpgrade = this.addComponent(new ComponentUpgradeSlots(this, upgradeSlot) {
             @Override
@@ -54,20 +53,20 @@ public class BlockEntityPainting extends BlockEntityDoubleElectricMachine implem
         this.componentProgress = this.addComponent(new ComponentProgress(this, 1,
                 (short) 300
         ));
-        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("painting_soil_pollution_amount", 0.05D)));
-        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("painting_air_pollution_amount", 0.1D)));
+        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("painting_soil_pollution_amount",
+                0.05D)));
+        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("painting_air_pollution_amount",
+                0.1D)));
         this.componentProcess = this.addComponent(new ComponentProcess(this, 300, 1) {
             @Override
             public void operateWithMax(final MachineRecipe output) {
                 operate(output);
-
             }
 
             @Override
             public void operateWithMax(final MachineRecipe output, final int size) {
                 operate(output);
             }
-
 
             public void operateOnce(List<ItemStack> processResult) {
                 ItemStack stack1 = this.invSlotRecipes.get(1).getItem() instanceof EnergyItem
@@ -86,7 +85,6 @@ public class BlockEntityPainting extends BlockEntityDoubleElectricMachine implem
                 ElectricItem.manager.charge(stack, newCharge, Integer.MAX_VALUE, true, false);
                 EnchantmentHelper.setEnchantments(stack, enchantmentMap);
                 stack.setDamageValue(damage);
-
             }
         });
         this.componentProcess.setHasAudio(true);
@@ -129,17 +127,7 @@ public class BlockEntityPainting extends BlockEntityDoubleElectricMachine implem
                 ),
                 new RecipeOutput(nbt2, container)
         ));
-        /*    CompoundTag nbt3 = ModUtils.nbt();
-        name = "Cold";
-        nbt3.putString("mode", name);
 
-        Recipes.recipes.addRecipe("painter", new BaseMachineRecipe(
-                new Input(
-                        input.getInput(container),
-                        input.getInput(new ItemStack(IUItem.paints.getStack(1), 4))
-                ),
-                new RecipeOutput(nbt3, container)
-        ));*/
         CompoundTag nbt4 = ModUtils.nbt();
         name = "Ender";
         nbt4.putString("mode", name);
@@ -151,7 +139,6 @@ public class BlockEntityPainting extends BlockEntityDoubleElectricMachine implem
                 ),
                 new RecipeOutput(nbt4, container)
         ));
-
 
         CompoundTag nbt6 = ModUtils.nbt();
         name = "Ukraine";
@@ -188,7 +175,6 @@ public class BlockEntityPainting extends BlockEntityDoubleElectricMachine implem
                 ),
                 new RecipeOutput(nbt8, container)
         ));
-
 
         CompoundTag nbt9 = ModUtils.nbt();
         name = "Snow";
@@ -266,30 +252,13 @@ public class BlockEntityPainting extends BlockEntityDoubleElectricMachine implem
         addpainting(new ItemStack(IUItem.nanoshovel.getItem(), 1));
         addpainting(new ItemStack(IUItem.quantumshovel.getItem(), 1));
         addpainting(new ItemStack(IUItem.spectralshovel.getItem(), 1));
-
-
-        //    addpainting(new ItemStack(IUItem.spectral_helmet, 1, OreDictionary.WILDCARD_VALUE));
-        //      addpainting(new ItemStack(IUItem.spectral_leggings, 1, OreDictionary.WILDCARD_VALUE));
-        //      addpainting(new ItemStack(IUItem.spectral_chestplate, 1, OreDictionary.WILDCARD_VALUE));
-        //      addpainting(new ItemStack(IUItem.spectral_boots, 1, OreDictionary.WILDCARD_VALUE));
-        //      addpainting(new ItemStack(IUItem.adv_nano_chestplate, 1, OreDictionary.WILDCARD_VALUE));
-        //       addpainting(new ItemStack(IUItem.adv_nano_boots, 1, OreDictionary.WILDCARD_VALUE));
-        //       addpainting(new ItemStack(IUItem.adv_nano_helmet, 1, OreDictionary.WILDCARD_VALUE));
-        //      addpainting(new ItemStack(IUItem.adv_nano_leggings, 1, OreDictionary.WILDCARD_VALUE));
-        //      addpainting(new ItemStack(IUItem.nano_chestplate, 1, OreDictionary.WILDCARD_VALUE));
-        //     addpainting(new ItemStack(IUItem.nano_boots, 1, OreDictionary.WILDCARD_VALUE));
-        //      addpainting(new ItemStack(IUItem.nano_helmet, 1, OreDictionary.WILDCARD_VALUE));
-        //      addpainting(new ItemStack(IUItem.nano_leggings, 1, OreDictionary.WILDCARD_VALUE));
-
-
     }
-
 
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player entityPlayer, ContainerMenuBase<? extends CustomWorldContainer> isAdmin) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player entityPlayer,
+            ContainerMenuBase<? extends CustomWorldContainer> isAdmin) {
         return new ScreenPainting((ContainerMenuDoubleElectricMachine) isAdmin);
     }
-
 
     public Set<UpgradableProperty> getUpgradableProperties() {
         return EnumSet.of(UpgradableProperty.Processing, UpgradableProperty.Transformer,
@@ -304,7 +273,5 @@ public class BlockEntityPainting extends BlockEntityDoubleElectricMachine implem
 
     @Override
     public void onNetworkEvent(final int var1) {
-
     }
-
 }

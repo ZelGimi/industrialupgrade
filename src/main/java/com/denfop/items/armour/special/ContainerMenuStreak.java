@@ -13,8 +13,6 @@ import net.minecraft.world.item.ItemStack;
 import java.util.Objects;
 
 public class ContainerMenuStreak extends ContainerMenuHandHeldInventory<ItemStackStreakSettings> {
-
-
     private final ItemStackStreakSettings Toolbox1;
     private final int current;
 
@@ -22,13 +20,9 @@ public class ContainerMenuStreak extends ContainerMenuHandHeldInventory<ItemStac
         super(Toolbox1, player);
         this.Toolbox1 = Toolbox1;
         this.current = -1;
-
-
     }
 
     protected void addPlayerInventorySlots(Player player, int width, int height) {
-
-
     }
 
     @Override
@@ -65,7 +59,8 @@ public class ContainerMenuStreak extends ContainerMenuHandHeldInventory<ItemStac
                 }
                 assert this.getSlotFromInventory(player.getInventory(), button) != null;
 
-                boolean swapOut = this.base.isThisContainer(this.getSlotFromInventory(player.getInventory(), button).getItem());
+                boolean swapOut = this.base.isThisContainer(this.getSlotFromInventory(player.getInventory(),
+                        button).getItem());
                 boolean swapTo = this.base.isThisContainer(this.slots.get(slot).getItem());
                 if (swapOut || swapTo) {
                     for (int i = 0; i < 9; ++i) {
@@ -92,13 +87,11 @@ public class ContainerMenuStreak extends ContainerMenuHandHeldInventory<ItemStac
             ItemStack held = player.getInventory().getSelected();
             if (this.base.isThisContainer(held)) {
                 held.getOrDefault(DataComponentsInit.CONTAINER, ContainerItem.EMPTY).updateUUID(held, 0);
-
             }
         }
 
         this.setCarried(stack);
     }
-
 
     public ItemStack slotClick1(int slotId, int dragType, ClickType clickType, Player player) {
         super.clicked(
@@ -109,5 +102,4 @@ public class ContainerMenuStreak extends ContainerMenuHandHeldInventory<ItemStac
         );
         return getCarried();
     }
-
 }

@@ -1,6 +1,5 @@
 package com.denfop.api.otherenergies.cool;
 
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.Level;
@@ -9,7 +8,6 @@ import java.util.Map;
 import java.util.WeakHashMap;
 
 public class CoolNetGlobal implements ICoolNet {
-
     private static Map<ResourceKey<Level>, CoolNetLocal> worldToEnergyNetMap;
 
     static {
@@ -38,7 +36,6 @@ public class CoolNetGlobal implements ICoolNet {
         return CoolNetGlobal.worldToEnergyNetMap.get(world.dimension());
     }
 
-
     public static void onTickEnd(final Level world) {
         final CoolNetLocal energyNet = getForWorld(world);
         if (energyNet != null) {
@@ -54,6 +51,4 @@ public class CoolNetGlobal implements ICoolNet {
         }
         return null;
     }
-
-
 }

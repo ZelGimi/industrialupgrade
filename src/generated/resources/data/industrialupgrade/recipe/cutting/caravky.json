@@ -1,0 +1,20 @@
+{
+  "type": "industrialupgrade:cutting",
+  "inputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "c:ingots/caravky",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 2,
+      "id": "industrialupgrade:stick/caravky",
+      "toFluidRecipe": false
+    }
+  ]
+}

@@ -17,8 +17,6 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 public class SlotInfo extends Inventory implements VirtualSlot {
-
-
     List<FluidStack> fluidStackList;
     private List<ItemStack> listBlack;
     private List<ItemStack> listWhite;
@@ -42,7 +40,6 @@ public class SlotInfo extends Inventory implements VirtualSlot {
         return listWhite;
     }
 
-
     @Override
     public void readFromNbt(final CompoundTag nbt, HolderLookup.Provider p_332027_) {
         super.readFromNbt(nbt, p_332027_);
@@ -53,7 +50,8 @@ public class SlotInfo extends Inventory implements VirtualSlot {
             for (int i = 0; i < size(); i++) {
                 if (!this.get(i).isEmpty()) {
                     if (FluidHandlerFix.hasFluidHandler(this.get(i))) {
-                        fluidStackList.set(i, new FluidStack(FluidHandlerFix.getFluidHandler(this.get(i)).drain(Integer.MAX_VALUE, IFluidHandler.FluidAction.SIMULATE).getFluid(), 1));
+                        fluidStackList.set(i, new FluidStack(FluidHandlerFix.getFluidHandler(this.get(i)).drain(Integer
+                                .MAX_VALUE, IFluidHandler.FluidAction.SIMULATE).getFluid(), 1));
                     }
                 }
             }
@@ -82,7 +80,8 @@ public class SlotInfo extends Inventory implements VirtualSlot {
     @Override
     public void setFluidList(final List<FluidStack> fluidStackList) {
         this.fluidStackList = fluidStackList;
-        listFluidBlack = this.getFluidStackList().subList(0, 9).stream().filter(fluidStack -> !fluidStack.isEmpty()).collect(Collectors.toList());
+        listFluidBlack = this.getFluidStackList().subList(0, 9).stream().filter(fluidStack -> !fluidStack.isEmpty()).collect(Collectors
+                .toList());
         listFluidWhite =
                 this.getFluidStackList()
                         .subList(9, this.fluidStackList.size())
@@ -161,5 +160,4 @@ public class SlotInfo extends Inventory implements VirtualSlot {
     public ItemStack get() {
         return this.get(0);
     }
-
 }

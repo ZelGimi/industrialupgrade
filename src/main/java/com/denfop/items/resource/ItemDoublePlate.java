@@ -46,7 +46,6 @@ public class ItemDoublePlate<T extends Enum<T> & ISubEnum> extends ItemMain<T> i
             case 50:
                 name = "mithril";
                 break;
-
         }
         return new String[]{"c:doubleplate/" + name.replace("_doubleplate", ""), "c:doubleplate"};
     }

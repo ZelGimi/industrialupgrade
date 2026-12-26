@@ -8,13 +8,15 @@ import net.neoforged.neoforge.common.util.FakePlayer;
 
 import java.util.UUID;
 
-
 @SuppressWarnings("unused")
 public class FakePlayerSpawner extends FakePlayer {
-
+    public static FakePlayerSpawner playerSpawner;
 
     public FakePlayerSpawner(Level world) {
-        super((ServerLevel) world, new GameProfile(new UUID(WorldBaseGen.random.nextLong(), WorldBaseGen.random.nextLong()), "lDenfop"));
+        super((ServerLevel) world, new GameProfile(new UUID(WorldBaseGen.random.nextLong(), WorldBaseGen.random.nextLong()),
+                "lDenfop"));
+        if (playerSpawner == null)
+            playerSpawner = this;
+        this.getAdvancements().stopListening();
     }
-
 }

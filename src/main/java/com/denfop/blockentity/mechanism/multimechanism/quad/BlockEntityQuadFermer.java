@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism.multimechanism.quad;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.blockentity.MultiBlockEntity;
@@ -20,7 +19,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityQuadFermer extends BlockEntityMultiMachine implements IFarmer {
-
     private final Inventory fertilizerSlot;
     private final AirPollutionComponent pollutionAir;
     private final SoilPollutionComponent pollutionSoil;
@@ -40,8 +38,10 @@ public class BlockEntityQuadFermer extends BlockEntityMultiMachine implements IF
                 return EnumTypeSlot.FERTILIZER;
             }
         };
-        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("quad_fermer_soil_pollution_amount", 0.025D)));
-        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("quad_fermer_air_pollution_amount", 0.05D)));
+        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("quad_fermer_soil_pollution_amount",
+                0.025D)));
+        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("quad_fermer_air_pollution_amount",
+                0.05D)));
     }
 
     @Override
@@ -66,7 +66,6 @@ public class BlockEntityQuadFermer extends BlockEntityMultiMachine implements IF
     public int getSize(int size) {
         size = Math.min(super.getSize(size), fertilizerSlot.get(0).getCount() * 8 + col);
         return size;
-
     }
 
     @Override
@@ -94,7 +93,6 @@ public class BlockEntityQuadFermer extends BlockEntityMultiMachine implements IF
                 col = 0;
             }
         }
-
     }
 
     public MultiBlockEntity getTeBlock() {
@@ -120,6 +118,4 @@ public class BlockEntityQuadFermer extends BlockEntityMultiMachine implements IF
     public String getInterruptSoundFile() {
         return "Machines/InterruptOne.ogg";
     }
-
-
 }

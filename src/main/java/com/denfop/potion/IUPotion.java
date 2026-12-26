@@ -1,6 +1,5 @@
 package com.denfop.potion;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.damagesource.IUDamageSource;
 import net.minecraft.core.Holder;
@@ -15,7 +14,6 @@ import net.minecraft.world.entity.LivingEntity;
 import net.neoforged.neoforge.registries.DeferredHolder;
 
 public class IUPotion extends MobEffect {
-
     public static IUPotion radiation;
     public static IUPotion frostbite;
     public static IUPotion poison_gas;
@@ -25,14 +23,12 @@ public class IUPotion extends MobEffect {
 
     public IUPotion(MobEffectCategory typeIn, int liquidColorIn) {
         super(typeIn, liquidColorIn);
-
     }
 
     @Override
     public boolean shouldApplyEffectTickThisTick(int duration, int amplifier) {
         return true;
     }
-
 
     @Override
     public boolean applyEffectTick(LivingEntity entity, int amplifier) {
@@ -43,23 +39,26 @@ public class IUPotion extends MobEffect {
             if (ModConfig.COMMON.damageRadiation.get())
                 if (entity.getHealth() > 1.0F) {
                     Registry<DamageType> dTypeReg = entity.damageSources().damageTypes;
-                    Holder.Reference<DamageType> dType = dTypeReg.getHolder(com.denfop.datagen.DamageTypes.radiationObject).orElse(dTypeReg.getHolderOrThrow(DamageTypes.MAGIC));
-                    entity.hurt(new DamageSource(dType), (float) (amplifier / 100) + 0.5F);
+                    Holder.Reference<DamageType> dType = dTypeReg.getHolder(com.denfop.datagen.DamageTypes.radiationObject)
+                            .orElse(dTypeReg.getHolderOrThrow(DamageTypes.MAGIC));
+                    entity.hurt(new DamageSource(dType),(float)(amplifier / 100) + 0.5F);
                 }
             return true;
         }
         if (this == frostbite) {
             Registry<DamageType> dTypeReg = entity.damageSources().damageTypes;
-            Holder.Reference<DamageType> dType = dTypeReg.getHolder(com.denfop.datagen.DamageTypes.frostbiteObject).orElse(dTypeReg.getHolderOrThrow(DamageTypes.MAGIC));
+            Holder.Reference<DamageType> dType = dTypeReg.getHolder(com.denfop.datagen.DamageTypes.frostbiteObject).orElse(dTypeReg
+                    .getHolderOrThrow(DamageTypes.MAGIC));
 
-            entity.hurt(new DamageSource(dType), (float) (amplifier / 100) + 0.5F);
+            entity.hurt(new DamageSource(dType),(float)(amplifier / 100) + 0.5F);
             return true;
         }
         if (this == poison_gas) {
             Registry<DamageType> dTypeReg = entity.damageSources().damageTypes;
-            Holder.Reference<DamageType> dType = dTypeReg.getHolder(com.denfop.datagen.DamageTypes.poison_gasObject).orElse(dTypeReg.getHolderOrThrow(DamageTypes.MAGIC));
+            Holder.Reference<DamageType> dType = dTypeReg.getHolder(com.denfop.datagen.DamageTypes.poison_gasObject).orElse(dTypeReg
+                    .getHolderOrThrow(DamageTypes.MAGIC));
 
-            entity.hurt(new DamageSource(dType), (float) (amplifier / 100) + 0.5F);
+            entity.hurt(new DamageSource(dType),(float)(amplifier / 100) + 0.5F);
             return true;
         }
         return false;

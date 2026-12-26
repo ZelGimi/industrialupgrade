@@ -1,12 +1,10 @@
 package com.denfop.api.otherenergies.common;
 
-
 import com.denfop.api.energy.networking.ConductorInfo;
 
 import java.util.List;
 
 public interface IConductor extends IEmitter, IAcceptor {
-
     double getConductorBreakdownEnergy(EnergyType type);
 
     InfoCable getCable(EnergyType type);

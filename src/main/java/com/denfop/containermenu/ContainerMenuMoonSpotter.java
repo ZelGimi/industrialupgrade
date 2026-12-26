@@ -4,7 +4,6 @@ import com.denfop.blockentity.mechanism.BlockEntityMoonSpotter;
 import net.minecraft.world.entity.player.Player;
 
 public class ContainerMenuMoonSpotter extends ContainerMenuFullInv<BlockEntityMoonSpotter> {
-
     public ContainerMenuMoonSpotter(BlockEntityMoonSpotter tleEntityMatterFactory, Player var1) {
         super(tleEntityMatterFactory, var1);
         this.addSlotToContainer(new SlotInvSlot(tleEntityMatterFactory.inputSlotA, 0, 70, 17));
@@ -15,5 +14,4 @@ public class ContainerMenuMoonSpotter extends ContainerMenuFullInv<BlockEntityMo
             ));
         }
     }
-
 }

@@ -7,7 +7,6 @@ import net.minecraft.nbt.CompoundTag;
 import java.util.Objects;
 
 public class Channel {
-
     private final int channel;
     private TypeMode mode;
     private TypeChannel typeChannel;
@@ -78,7 +77,6 @@ public class Channel {
         return Objects.hash(channel, tesseract);
     }
 
-
     public CompoundTag writeNBT() {
         CompoundTag tagCompound = new CompoundTag();
         tagCompound.putInt("channel", channel);
@@ -132,5 +130,4 @@ public class Channel {
     public void setMode(final TypeMode mode) {
         this.mode = mode;
     }
-
 }

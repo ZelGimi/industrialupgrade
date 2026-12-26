@@ -1,10 +1,10 @@
 package com.denfop.blockentity.mechanism.generator.energy.fluid;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.blockentity.MultiBlockEntity;
 import com.denfop.api.container.CustomWorldContainer;
+import com.denfop.api.energy.networking.EnergyNetGlobal;
 import com.denfop.api.recipe.InventoryOutput;
 import com.denfop.api.sound.AudioFixer;
 import com.denfop.api.sound.EnumTypeAudio;
@@ -49,7 +49,6 @@ import java.io.IOException;
 
 public class BlockEntityDieselGenerator extends BlockEntityLiquidTankInventory implements AudioFixer,
         IUpdatableTileEvent {
-
     public final InventoryCharge chargeSlot = new InventoryCharge(this, 1);
     public final InventoryFluid fluidSlot;
     public final InventoryOutput outputSlot;
@@ -65,7 +64,8 @@ public class BlockEntityDieselGenerator extends BlockEntityLiquidTankInventory i
     private boolean sound = true;
 
     public BlockEntityDieselGenerator(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismInt("diesel_generator_tank_capacity", 12), BlockBaseMachine2Entity.gen_disel, pos, state);
+        super(ModConfig.mechanismInt("diesel_generator_tank_capacity", 12), BlockBaseMachine2Entity.gen_disel,
+                pos, state);
         this.coef = 1;
         this.fluidSlot = new InventoryFluidByList(this, Inventory.TypeItemSlot.INPUT, 1, InventoryFluid.TypeFluidSlot.INPUT,
                 FluidName.fluiddiesel.getInstance().get(),
@@ -78,12 +78,15 @@ public class BlockEntityDieselGenerator extends BlockEntityLiquidTankInventory i
                 (double) 10000000,
                 4
         ).addManagedSlot(chargeSlot));
-        ((Fluids.InternalFluidTank) this.getFluidTank()).setAcceptedFluids(Fluids.fluidPredicate(FluidName.fluiddiesel.getInstance().get(),
+        ((Fluids.InternalFluidTank) this.getFluidTank()).setAcceptedFluids(Fluids.fluidPredicate(FluidName.fluiddiesel.getInstance()
+                .get(),
                 FluidName.fluida_diesel.getInstance().get(), FluidName.fluidaa_diesel.getInstance().get(),
                 FluidName.fluidaaa_diesel.getInstance().get(), FluidName.fluidaaaa_diesel.getInstance().get()
         ));
-        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("diesel_generator_soil_pollution_amount", 0.45D)));
-        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("diesel_generator_air_pollution_amount", 0.75D)));
+        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("diesel_generator_soil_pollution_amount",
+                0.45D)));
+        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("diesel_generator_air_pollution_amount",
+                0.75D)));
     }
 
     @Override
@@ -94,7 +97,6 @@ public class BlockEntityDieselGenerator extends BlockEntityLiquidTankInventory i
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     @Override
@@ -145,7 +147,8 @@ public class BlockEntityDieselGenerator extends BlockEntityLiquidTankInventory i
             this.getWorld().playSound(null, this.pos, getSound(), SoundSource.BLOCKS, 1F, 1);
         } else if (soundEvent == 1) {
             new PacketStopSound(getWorld(), this.pos);
-            this.getWorld().playSound(null, this.pos, EnumSound.InterruptOne.getSoundEvent(), SoundSource.BLOCKS, 1F, 1);
+            this.getWorld().playSound(null, this.pos, EnumSound.InterruptOne.getSoundEvent(), SoundSource.BLOCKS,
+                    1F, 1);
         } else {
             new PacketStopSound(getWorld(), this.pos);
         }
@@ -158,14 +161,12 @@ public class BlockEntityDieselGenerator extends BlockEntityLiquidTankInventory i
 
     public void onUnloaded() {
         super.onUnloaded();
-
     }
 
     @Override
     public void readFromNBT(final CompoundTag nbttagcompound) {
         super.readFromNBT(nbttagcompound);
         this.sound = nbttagcompound.getBoolean("sound");
-
     }
 
     public CompoundTag writeToNBT(CompoundTag nbttagcompound) {
@@ -174,29 +175,10 @@ public class BlockEntityDieselGenerator extends BlockEntityLiquidTankInventory i
         return nbttagcompound;
     }
 
-
     public void updateEntityServer() {
         super.updateEntityServer();
         if (this.getActive() && this.level.getGameTime() % 5 == 0) {
             ParticleUtils.spawnDieselGeneratorParticles(level, pos, level.random);
-        }
-        if (!this.fluidTank.getFluid().isEmpty()) {
-            Fluid fluid = this.fluidTank.getFluid().getFluid();
-            if (fluid == FluidName.fluiddiesel.getInstance().get()) {
-                coef = 1;
-            } else if (fluid == FluidName.fluida_diesel.getInstance().get()) {
-                coef = 2;
-
-            } else if (fluid == FluidName.fluidaa_diesel.getInstance().get()) {
-                coef = 4;
-
-            } else if (fluid == FluidName.fluidaaa_diesel.getInstance().get()) {
-                coef = 8;
-
-            } else if (fluid == FluidName.fluidaaaa_diesel.getInstance().get()) {
-                coef = 16;
-
-            }
         }
         if (this.needsFluid()) {
             MutableObject<ItemStack> output = new MutableObject<>();
@@ -212,8 +194,26 @@ public class BlockEntityDieselGenerator extends BlockEntityLiquidTankInventory i
             }
         }
 
-        boolean newActive = this.gainEnergy();
+        if (!this.fluidTank.getFluid().isEmpty()) {
+            Fluid fluid = this.fluidTank.getFluid().getFluid();
+            if (fluid == FluidName.fluiddiesel.getInstance().get()) {
+                coef = 1;
+            } else if (fluid == FluidName.fluida_diesel.getInstance().get()) {
+                coef = 2;
+            } else if (fluid == FluidName.fluidaa_diesel.getInstance().get()) {
+                coef = 4;
+            } else if (fluid == FluidName.fluidaaa_diesel.getInstance().get()) {
+                coef = 8;
+            } else if (fluid == FluidName.fluidaaaa_diesel.getInstance().get()) {
+                coef = 16;
+            }
+        }
+        int sourceTier = Math.max(4, EnergyNetGlobal.instance.getTierFromPower(this.production * this.coef));
+        if (this.energy.getSourceTier() != sourceTier) {
+            this.energy.setSourceTier(sourceTier);
+        }
 
+        boolean newActive = this.gainEnergy();
 
         if (this.getActive() != newActive) {
             this.setActive(newActive);
@@ -243,16 +243,15 @@ public class BlockEntityDieselGenerator extends BlockEntityLiquidTankInventory i
         return this.getTankAmount() > 1 && this.energy.getEnergy() + (double) this.production * coef <= this.energy.getCapacity();
     }
 
-
     public ContainerMenuDieselGenerator getGuiContainer(Player entityPlayer) {
         return new ContainerMenuDieselGenerator(entityPlayer, this);
     }
 
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player entityPlayer, ContainerMenuBase<? extends CustomWorldContainer> isAdmin) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player entityPlayer,
+            ContainerMenuBase<? extends CustomWorldContainer> isAdmin) {
         return new ScreenDieselGenerator((ContainerMenuDieselGenerator) isAdmin);
     }
-
 
     @Override
     public void updateTileServer(final Player entityPlayer, final double i) {
@@ -263,13 +262,11 @@ public class BlockEntityDieselGenerator extends BlockEntityLiquidTankInventory i
             if (this.getTypeAudio() == EnumTypeAudio.ON) {
                 setType(EnumTypeAudio.OFF);
                 initiate(2);
-
             }
         }
     }
 
     public void updateField(String name, CustomPacketBuffer is) {
-
         if (name.equals("sound")) {
             try {
                 this.sound = (boolean) DecoderHandler.decode(is);
@@ -279,5 +276,4 @@ public class BlockEntityDieselGenerator extends BlockEntityLiquidTankInventory i
         }
         super.updateField(name, is);
     }
-
 }

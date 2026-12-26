@@ -1,33 +1,33 @@
 {
   "variants": {
     "facing=north,type=probe_assembler": {
-      "model": "industrialupgrade:block/basemachine/probe_assembler"
+      "model": "industrialupgrade:block/animation/aerospace/probe/body"
     },
     "facing=south,type=probe_assembler": {
-      "model": "industrialupgrade:block/basemachine/probe_assembler",
+      "model": "industrialupgrade:block/animation/aerospace/probe/body",
       "y": 180
     },
     "facing=west,type=probe_assembler": {
-      "model": "industrialupgrade:block/basemachine/probe_assembler",
+      "model": "industrialupgrade:block/animation/aerospace/probe/body",
       "y": 270
     },
     "facing=east,type=probe_assembler": {
-      "model": "industrialupgrade:block/basemachine/probe_assembler",
+      "model": "industrialupgrade:block/animation/aerospace/probe/body",
       "y": 90
     },
     "facing=north,type=probe_assembler_active": {
-      "model": "industrialupgrade:block/basemachine/probe_assembler"
+      "model": "industrialupgrade:block/animation/aerospace/probe/body"
     },
     "facing=south,type=probe_assembler_active": {
-      "model": "industrialupgrade:block/basemachine/probe_assembler",
+      "model": "industrialupgrade:block/animation/aerospace/probe/body",
       "y": 180
     },
     "facing=west,type=probe_assembler_active": {
-      "model": "industrialupgrade:block/basemachine/probe_assembler",
+      "model": "industrialupgrade:block/animation/aerospace/probe/body",
       "y": 270
     },
     "facing=east,type=probe_assembler_active": {
-      "model": "industrialupgrade:block/basemachine/probe_assembler",
+      "model": "industrialupgrade:block/animation/aerospace/probe/body",
       "y": 90
     }
   }

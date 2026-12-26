@@ -1,0 +1,15 @@
+{
+  "type": "industrialupgrade:body_resource",
+  "body": "charon",
+  "chance": 90,
+  "inputs": [
+    {
+      "type": "fluid",
+      "amount": 5000,
+      "id": "industrialupgrade:iufluidethylene"
+    }
+  ],
+  "maxChance": 100,
+  "percent": 90,
+  "roverType": "rocket"
+}

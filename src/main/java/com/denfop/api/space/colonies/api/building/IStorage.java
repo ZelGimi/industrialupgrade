@@ -10,7 +10,6 @@ import net.neoforged.neoforge.fluids.FluidStack;
 import java.util.List;
 
 public interface IStorage {
-
     StorageBuilding getStorageBuilding();
 
     List<ItemStack> getStacks();

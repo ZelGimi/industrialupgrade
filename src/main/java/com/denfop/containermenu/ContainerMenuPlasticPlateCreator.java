@@ -4,7 +4,6 @@ import com.denfop.blockentity.mechanism.BlockEntityPlasticPlateCreator;
 import net.minecraft.world.entity.player.Player;
 
 public class ContainerMenuPlasticPlateCreator extends ContainerMenuFullInv<BlockEntityPlasticPlateCreator> {
-
     public ContainerMenuPlasticPlateCreator(Player entityPlayer, BlockEntityPlasticPlateCreator tileEntity1) {
         this(entityPlayer, tileEntity1, 166, 56, 53, 116, 35, 152, 8);
     }
@@ -14,7 +13,6 @@ public class ContainerMenuPlasticPlateCreator extends ContainerMenuFullInv<Block
             int dischargeY, int outputX, int outputY, int upgradeX, int upgradeY
     ) {
         super(entityPlayer, tileEntity1, height);
-
 
         if (tileEntity1.inputSlotA != null) {
             addSlotToContainer(new SlotInvSlot(tileEntity1.inputSlotA,
@@ -41,6 +39,4 @@ public class ContainerMenuPlasticPlateCreator extends ContainerMenuFullInv<Block
             ));
         }
     }
-
-
 }

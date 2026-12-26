@@ -10,14 +10,12 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityGasWellEnergy extends BlockEntityMultiBlockElement implements ISocket {
-
     Energy energy;
 
     public BlockEntityGasWellEnergy(BlockPos pos, BlockState state) {
         super(BlockGasWellEntity.gas_well_socket, pos, state);
         energy = this.addComponent(Energy.asBasicSink(this, 4000, 14));
     }
-
 
     @Override
     public MultiBlockEntity getTeBlock() {
@@ -33,5 +31,4 @@ public class BlockEntityGasWellEnergy extends BlockEntityMultiBlockElement imple
     public Energy getEnergy() {
         return energy;
     }
-
 }

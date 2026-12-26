@@ -22,7 +22,6 @@ public enum EnumTypeComponent {
     SPACE_FLUID(1, 20, 238, 0, 18, 18, EnumTypeRender.WIDTH, 0, 0, true, false, false, false, true),
     SPACE_MULTI_PROCESS(48, 16, 66, 16, 16, 24, EnumTypeRender.WIDTH, 0, 0, true, false, false, false, true),
 
-
     MULTI_PROCESS(102, 54, 23, 50, 16, 24, EnumTypeRender.WIDTH, 0, 0, true),
     STEAM_MULTI_PROCESS(48, 16, 66, 16, 16, 24, EnumTypeRender.WIDTH, 0, 0, true, false, true),
     BIO_MULTI_PROCESS(48, 16, 66, 16, 16, 24, EnumTypeRender.WIDTH, 0, 0, true, false, false, true),
@@ -48,7 +47,6 @@ public enum EnumTypeComponent {
     WIND(2, 141, 132, 24, 19, 16, EnumTypeRender.WIDTH, 0, 0, false),
     CHANGEMODE(146, 79, 132, 24, 163 - 145, 96 - 78, EnumTypeRender.WIDTH, 0, 0, false),
 
-
     WATER(132, 0, 142, 0, 4, 16, EnumTypeRender.HEIGHT, 0, 0, true),
     SOLARIUM_ENERGY_WEIGHT(170, 51, 213, 51, 43, 16, EnumTypeRender.WIDTH, 0, 0, true),
     NIGHT_ENERGY_WEIGHT(112, 114, 155, 114, 43, 17, EnumTypeRender.WIDTH, 0, 0, true, false, true),
@@ -68,7 +66,6 @@ public enum EnumTypeComponent {
     UPGRADE(82, 91, 34, 78, 11, 14, EnumTypeRender.WIDTH, 0, 0, true),
     ANTIUPGRADE(82, 75, 34, 78, 11, 14, EnumTypeRender.WIDTH, 0, 0, true),
     NO(85, 60, 34, 78, 11, 11, EnumTypeRender.WIDTH, 0, 0, true),
-
 
     LEFT(84, 172, 239, 98, 9, 18, EnumTypeRender.WIDTH, 0, 0, true),
     RIGHT(95, 172, 239, 98, 9, 18, EnumTypeRender.WIDTH, 0, 0, true),
@@ -140,7 +137,6 @@ public enum EnumTypeComponent {
     private final boolean steam;
     private final boolean space;
     private boolean bio = false;
-
 
     EnumTypeComponent(
             int x,

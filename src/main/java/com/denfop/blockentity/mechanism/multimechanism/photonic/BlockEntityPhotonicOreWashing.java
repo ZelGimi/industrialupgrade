@@ -10,12 +10,10 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityPhotonicOreWashing extends BlockEntityMultiMachine {
-
     public BlockEntityPhotonicOreWashing(BlockPos pos, BlockState state) {
         super(
                 EnumMultiMachine.Pho_OreWashing, BlocksPhotonicMachine.photonic_orewashing, pos, state
         );
-
     }
 
     public int getSize(int size) {
@@ -40,6 +38,4 @@ public class BlockEntityPhotonicOreWashing extends BlockEntityMultiMachine {
     public EnumMultiMachine getMachine() {
         return EnumMultiMachine.Pho_OreWashing;
     }
-
-
 }

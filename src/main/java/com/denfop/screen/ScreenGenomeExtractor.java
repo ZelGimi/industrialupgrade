@@ -15,14 +15,12 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class ScreenGenomeExtractor<T extends ContainerMenuGenomeExtractor> extends ScreenMain<ContainerMenuGenomeExtractor> {
-
     public ScreenGenomeExtractor(ContainerMenuGenomeExtractor guiContainer) {
         super(guiContainer);
         this.addComponent(new ScreenWidget(this, 117, 65, EnumTypeComponent.QUANTUM_ENERGY_WEIGHT,
                 new WidgetDefault<>(this.container.base.energy)
         ));
         this.addWidget(new ButtonWidget(this, 7, 64, 100, 18, container.base, -1, Localization.translate("iu.remove_genome")));
-
     }
 
     @Override
@@ -67,7 +65,7 @@ public class ScreenGenomeExtractor<T extends ContainerMenuGenomeExtractor> exten
             List<GeneticTraits> geneticTraitsList = new ArrayList<>(container.base.genCrop.getGeneticTraitsMap().values());
             for (int i = 0; i < geneticTraitsList.size(); i++) {
                 final int finalI = i;
-                new ItemStackWidget(this, 40 + (i % 7) * 18, 6 + (i / 7) * 18, () -> new ItemStack(IUItem.genome_crop.getStack(
+                new ItemStackWidget(this, 40 + (i % 7) * 18, 6 + (i / 7) * 18,() -> new ItemStack(IUItem.genome_crop.getStack(
                         geneticTraitsList.get(finalI).ordinal())
                 )).drawForeground(poseStack, par1, par2);
             }
@@ -78,7 +76,7 @@ public class ScreenGenomeExtractor<T extends ContainerMenuGenomeExtractor> exten
                     .values());
             for (int i = 0; i < geneticTraitsList.size(); i++) {
                 final int finalI = i;
-                new ItemStackWidget(this, 40 + (i % 7) * 18, 6 + (i / 7) * 18, () -> new ItemStack(IUItem.genome_bee.getStack(
+                new ItemStackWidget(this, 40 + (i % 7) * 18, 6 + (i / 7) * 18,() -> new ItemStack(IUItem.genome_bee.getStack(
                         geneticTraitsList.get(finalI).ordinal())
                 )).drawForeground(poseStack, par1, par2);
             }
@@ -86,13 +84,14 @@ public class ScreenGenomeExtractor<T extends ContainerMenuGenomeExtractor> exten
     }
 
     @Override
-    protected void drawGuiContainerBackgroundLayer(GuiGraphics poseStack, final float partialTicks, final int mouseX, final int mouseY) {
+    protected void drawGuiContainerBackgroundLayer(GuiGraphics poseStack, final float partialTicks, final int mouseX,
+            final int mouseY) {
         super.drawGuiContainerBackgroundLayer(poseStack, partialTicks, mouseX, mouseY);
         if (container.base.genCrop != null) {
             List<GeneticTraits> geneticTraitsList = new ArrayList<>(container.base.genCrop.getGeneticTraitsMap().values());
             for (int i = 0; i < geneticTraitsList.size(); i++) {
                 final int finalI = i;
-                new ItemStackWidget(this, 40 + (i % 7) * 18, 6 + (i / 7) * 18, () -> new ItemStack(IUItem.genome_crop.getStack(
+                new ItemStackWidget(this, 40 + (i % 7) * 18, 6 + (i / 7) * 18,() -> new ItemStack(IUItem.genome_crop.getStack(
                         geneticTraitsList.get(finalI).ordinal())
                 )).drawBackground(poseStack, this.guiLeft, guiTop);
             }
@@ -103,7 +102,7 @@ public class ScreenGenomeExtractor<T extends ContainerMenuGenomeExtractor> exten
                     .values());
             for (int i = 0; i < geneticTraitsList.size(); i++) {
                 final int finalI = i;
-                new ItemStackWidget(this, 40 + (i % 7) * 18, 6 + (i / 7) * 18, () -> new ItemStack(IUItem.genome_bee.getStack(
+                new ItemStackWidget(this, 40 + (i % 7) * 18, 6 + (i / 7) * 18,() -> new ItemStack(IUItem.genome_bee.getStack(
                         geneticTraitsList.get(finalI).ordinal())
                 )).drawBackground(poseStack, this.guiLeft, guiTop);
             }
@@ -111,15 +110,14 @@ public class ScreenGenomeExtractor<T extends ContainerMenuGenomeExtractor> exten
     }
 
     @Override
-    protected void drawBackgroundAndTitle(GuiGraphics poseStack, final float partialTicks, final int mouseX, final int mouseY) {
+    protected void drawBackgroundAndTitle(GuiGraphics poseStack, final float partialTicks, final int mouseX,
+            final int mouseY) {
         this.bindTexture();
         this.drawTexturedModalRect(poseStack, this.guiLeft, this.guiTop, 0, 0, this.imageWidth, this.imageHeight);
-
     }
 
     @Override
     protected ResourceLocation getTexture() {
         return ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guimachine.png");
     }
-
 }

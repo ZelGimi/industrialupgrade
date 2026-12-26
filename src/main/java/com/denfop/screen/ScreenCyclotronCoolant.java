@@ -6,7 +6,6 @@ import com.denfop.containermenu.ContainerMenuCyclotronCoolant;
 import net.minecraft.resources.ResourceLocation;
 
 public class ScreenCyclotronCoolant<T extends ContainerMenuCyclotronCoolant> extends ScreenMain<ContainerMenuCyclotronCoolant> {
-
     public ScreenCyclotronCoolant(ContainerMenuCyclotronCoolant guiContainer) {
         super(guiContainer);
         this.componentList.clear();
@@ -17,5 +16,4 @@ public class ScreenCyclotronCoolant<T extends ContainerMenuCyclotronCoolant> ext
     protected ResourceLocation getTexture() {
         return ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guicyclotron2.png");
     }
-
 }

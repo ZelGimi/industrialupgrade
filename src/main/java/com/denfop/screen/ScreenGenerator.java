@@ -13,8 +13,6 @@ import net.neoforged.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
 public class ScreenGenerator<T extends ContainerMenuGenerator> extends ScreenMain<ContainerMenuGenerator> {
-
-
     public ContainerMenuGenerator container;
     public String name;
 
@@ -23,24 +21,20 @@ public class ScreenGenerator<T extends ContainerMenuGenerator> extends ScreenMai
         this.container = container1;
         this.name = Localization.translate(this.container.base.getName());
         this.addComponent(new ScreenWidget(this, 66, 36, EnumTypeComponent.FIRE,
-                new WidgetDefault<>(new ComponentProgress(this.container.base, 1, (short) 1) {
+                new WidgetDefault<>(new ComponentProgress(this.container.base, 1,(short) 1) {
                     @Override
                     public double getBar() {
                         return container.base.gaugeFuelScaled(12) / 12D;
-                    }
-
-                })
+            }
+        })
         ));
         this.addComponent(new ScreenWidget(this, 86, 36, EnumTypeComponent.ENERGY_WEIGHT_1,
                 new WidgetDefault<>(this.container.base.energy)
         ));
     }
 
-
     @Override
     protected ResourceLocation getTexture() {
         return ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guimachine.png");
     }
-
-
 }

@@ -14,7 +14,6 @@ import net.minecraft.world.item.ItemStack;
 import java.util.Map;
 
 public class InventoryUpgrade extends Inventory implements ITypeSlot {
-
     private final IWindUpgradeBlock tile;
 
     public InventoryUpgrade(IWindUpgradeBlock base1) {
@@ -46,7 +45,8 @@ public class InventoryUpgrade extends Inventory implements ITypeSlot {
             return false;
         }
 
-        EnumInfoRotorUpgradeModules enumInfoRotorUpgradeModules = EnumInfoRotorUpgradeModules.getFromID(IUItem.rotors_upgrade.getMeta((ItemRotorsUpgrade) stack.getItem()));
+        EnumInfoRotorUpgradeModules enumInfoRotorUpgradeModules = EnumInfoRotorUpgradeModules.getFromID(IUItem.rotors_upgrade
+                .getMeta((ItemRotorsUpgrade) stack.getItem()));
         int col = 0;
         for (ItemStack stack1 : this.contents) {
             if (stack1.isEmpty()) {
@@ -84,6 +84,5 @@ public class InventoryUpgrade extends Inventory implements ITypeSlot {
         super.set(i, empty);
         ((IUpdatableTileEvent) this.base).updateTileServer(null, 0);
         return empty;
-
     }
 }

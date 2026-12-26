@@ -14,57 +14,136 @@ import java.util.Set;
 import static com.denfop.IUItem.COLLISION_PROXY;
 
 public final class MultiCellCollisionManager {
-
     private MultiCellCollisionManager() {
     }
-
-    public static void refresh(Level level, BlockPos masterPos) {
+    public static void refresh(
+            Level level,
+            BlockPos masterPos
+    ) {
         if (level == null || level.isClientSide) {
             return;
         }
 
-        BlockEntity blockEntity = level.getBlockEntity(masterPos);
-        if (!(blockEntity instanceof BlockEntityBase master)) {
-            removeAll(level, masterPos);
+        if (!level.hasChunkAt(masterPos)) {
             return;
         }
 
-        IMultiCellCollisionProvider provider = master;
+        BlockEntity blockEntity =
+                level.getBlockEntity(masterPos);
+
+        if (!(blockEntity instanceof BlockEntityBase master)) {
+            return;
+        }
+
+        if (!(master instanceof IMultiCellCollisionProvider provider)) {
+            return;
+        }
+
         if (!provider.useMultiCellCollision()) {
             removeAll(level, masterPos);
             return;
         }
 
-        Set<BlockPos> desired = MultiCellCollisionShapeHelper.collectCoveredCells(master, masterPos, true);
-        Set<BlockPos> existing = collectExisting(level, masterPos);
+        Set<BlockPos> desired =
+                MultiCellCollisionShapeHelper.collectCoveredCells(
+                        master,
+                        masterPos,
+                        true
+                );
+
+        Set<BlockPos> existing =
+                collectExisting(
+                        level,
+                        masterPos
+                );
 
         for (BlockPos pos : existing) {
-            if (!desired.contains(pos)) {
-                BlockState state = level.getBlockState(pos);
-                if (state.is(COLLISION_PROXY.get())) {
-                    level.removeBlock(pos, false);
-                }
+            if (desired.contains(pos)) {
+                continue;
+            }
+
+            BlockState state =
+                    level.getBlockState(pos);
+
+            if (state.is(IUItem.COLLISION_PROXY.get())) {
+                level.removeBlock(
+                        pos,
+                        false
+                );
             }
         }
 
         for (BlockPos pos : desired) {
-            BlockState state = level.getBlockState(pos);
-
             if (pos.equals(masterPos)) {
                 continue;
             }
 
-            if (state.isAir()) {
-                level.setBlock(pos, COLLISION_PROXY.get().defaultBlockState(), 3);
-                BlockEntity be = level.getBlockEntity(pos);
+            if (!level.hasChunkAt(pos)) {
+                continue;
+            }
+
+            BlockState state =
+                    level.getBlockState(pos);
+
+            if (state.is(IUItem.COLLISION_PROXY.get())) {
+                BlockEntity be =
+                        level.getBlockEntity(pos);
+
                 if (be instanceof BlockEntityCollisionProxy proxy) {
-                    proxy.setMasterPos(masterPos);
+                    if (!masterPos.equals(
+                            proxy.getMasterPos()
+                    )) {
+                        proxy.setMasterPos(masterPos);
+
+                        proxy.setChanged();
+
+                        level.sendBlockUpdated(
+                                pos,
+                                state,
+                                state,
+                                3
+                        );
+                    }
                 }
-            } else if (state.is(COLLISION_PROXY.get())) {
-                BlockEntity be = level.getBlockEntity(pos);
-                if (be instanceof BlockEntityCollisionProxy proxy) {
-                    proxy.setMasterPos(masterPos);
-                }
+
+                continue;
+            }
+
+            if (!state.isAir()
+                    && !state.canBeReplaced()) {
+                continue;
+            }
+
+            boolean placed =
+                    level.setBlock(
+                            pos,
+                            IUItem.COLLISION_PROXY
+                                    .get()
+                                    .defaultBlockState(),
+                            3
+                    );
+
+            if (!placed) {
+                continue;
+            }
+
+            BlockEntity be =
+                    level.getBlockEntity(pos);
+
+            if (be instanceof BlockEntityCollisionProxy proxy) {
+                proxy.setMasterPos(masterPos);
+
+                proxy.setChanged();
+
+                BlockState proxyState =
+                        level.getBlockState(pos);
+
+                level.sendBlockUpdated(
+                        pos,
+                        proxyState,
+                        proxyState,
+                        3
+                );
             }
         }
     }

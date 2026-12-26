@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.Recipes;
@@ -48,7 +47,6 @@ import java.util.Set;
 
 public class BlockEntityElectricSqueezer extends BlockEntityElectricMachine implements
         IUpgradableBlock, IUpdateTick, IUpdatableTileEvent, IHasRecipe {
-
     public final InventoryUpgrade upgradeSlot;
     public final InventoryRecipes inputSlotA;
     public final Fluids.InternalFluidTank fluidTank1;
@@ -65,23 +63,27 @@ public class BlockEntityElectricSqueezer extends BlockEntityElectricMachine impl
     public int operationsPerTick;
     public double guiProgress;
     protected short progress;
+    private List<BaseMachineRecipe> loadedItemRecipes;
 
     public BlockEntityElectricSqueezer(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismDouble("electric_latex_extractor_energy_storage", 200.0D), 1, 0, BlockBaseMachine3Entity.electric_squeezer, pos, state);
+        super(ModConfig.mechanismDouble("electric_latex_extractor_energy_storage", 200.0D), 1, 0, BlockBaseMachine3Entity
+                .electric_squeezer, pos, state);
         Recipes.recipes.addInitRecipes(this);
         this.progress = 0;
-        this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("electric_latex_extractor_soil_pollution_amount", 0.1D)));
-        this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("electric_latex_extractor_air_pollution_amount", 0.1D)));
-        this.defaultEnergyConsume = this.energyConsume = ModConfig.mechanismInt("electric_latex_extractor_energy_use", 1);
+        this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("electric_latex_extractor_soil_pollution_amount",
+                0.1D)));
+        this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("electric_latex_extractor_air_pollution_amount",
+                0.1D)));
+        this.defaultEnergyConsume = this.energyConsume = ModConfig.mechanismInt("electric_latex_extractor_energy_use",
+                1);
         this.defaultOperationLength = this.operationLength = 100;
         this.defaultTier = 1;
-        this.defaultEnergyStorage = 100;
+        this.defaultEnergyStorage = ModConfig.mechanismDouble("electric_latex_extractor_energy_storage", 200.0D);
 
         this.inputSlotA = new InventoryRecipes(this, "squeezer", this);
         Fluids fluids = this.addComponent(new Fluids(this));
         this.fluidTank1 = fluids.addTank("fluidTank1", 12 * 1000, Inventory.TypeItemSlot.OUTPUT);
         this.output1 = new InventoryOutput(this, 2);
-
 
         this.fluid_handler = new FluidHandlerRecipe("squeezer", fluids);
         this.fluidTank1.setAcceptedFluids(Fluids.fluidPredicate(this.fluid_handler.getOutputFluids(0)));
@@ -89,12 +91,9 @@ public class BlockEntityElectricSqueezer extends BlockEntityElectricMachine impl
         this.fluidSlot1.setTypeFluidSlot(InventoryFluid.TypeFluidSlot.OUTPUT);
 
         this.upgradeSlot = new InventoryUpgrade(this, 4);
-
     }
 
     public static void addRecipe(ItemStack container, FluidStack... fluidStack) {
-
-
     }
 
     public void addInformation(ItemStack stack, List<String> tooltip) {
@@ -107,7 +106,6 @@ public class BlockEntityElectricSqueezer extends BlockEntityElectricMachine impl
             tooltip.add(Localization.translate("iu.machines_work_length") + defaultOperationLength);
         }
         super.addInformation(stack, tooltip);
-
     }
 
     @Override
@@ -117,19 +115,17 @@ public class BlockEntityElectricSqueezer extends BlockEntityElectricMachine impl
 
     public ContainerMenuElectricSqueezer getGuiContainer(final Player var1) {
         return new ContainerMenuElectricSqueezer(var1, this);
-
     }
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
-
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenElectricSqueezer((ContainerMenuElectricSqueezer) menu);
     }
 
     @Override
     public void init() {
-
     }
 
     @Override
@@ -144,24 +140,22 @@ public class BlockEntityElectricSqueezer extends BlockEntityElectricMachine impl
 
     @Override
     public void onUpdate() {
-
     }
 
     public void onLoaded() {
         super.onLoaded();
         if (!level.isClientSide) {
+            setOverclockRates();
             inputSlotA.load();
+            this.loadedItemRecipes = this.inputSlotA.getRecipe_list();
             this.fluid_handler.load(this.inputSlotA.get(0));
             this.getOutput();
         }
-
-
     }
 
     public void readFromNBT(CompoundTag nbttagcompound) {
         super.readFromNBT(nbttagcompound);
         this.progress = nbttagcompound.getShort("progress");
-
     }
 
     public CompoundTag writeToNBT(CompoundTag nbttagcompound) {
@@ -178,7 +172,6 @@ public class BlockEntityElectricSqueezer extends BlockEntityElectricMachine impl
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     @Override
@@ -211,6 +204,18 @@ public class BlockEntityElectricSqueezer extends BlockEntityElectricMachine impl
 
     public void updateEntityServer() {
         super.updateEntityServer();
+        var currentItemRecipes = this.inputSlotA.getRecipe_list();
+        if (this.loadedItemRecipes != currentItemRecipes) {
+            this.loadedItemRecipes = currentItemRecipes;
+            this.progress = 0;
+            this.guiProgress = 0;
+            this.getOutput();
+        }
+        if (this.fluid_handler.refreshRecipesIfNeeded()) {
+            this.progress = 0;
+            this.guiProgress = 0;
+            this.fluidTank1.setAcceptedFluids(Fluids.fluidPredicate(this.fluid_handler.getOutputFluids(0)));
+        }
         MutableObject<ItemStack> output1 = new MutableObject<>();
         boolean check = false;
         if (this.fluidTank1.getFluidAmount() >= 1000 && this.fluidSlot1.transferFromTank(
@@ -225,7 +230,6 @@ public class BlockEntityElectricSqueezer extends BlockEntityElectricMachine impl
             check = true;
         }
 
-
         if (check || (this.fluid_handler.output() == null && this.output != null)) {
             this.fluid_handler.getOutput(this.inputSlotA.get(0));
         } else {
@@ -234,8 +238,8 @@ public class BlockEntityElectricSqueezer extends BlockEntityElectricMachine impl
             }
         }
 
-
-        if (this.output != null && !this.inputSlotA.isEmpty() && this.inputSlotA.continue_process(this.output) && this.fluid_handler.output() != null && this.fluid_handler.canFillFluid() && this.energy.canUseEnergy(
+        if (this.output != null && !this.inputSlotA.isEmpty() && this.inputSlotA.continue_process(this.output)
+                && this.fluid_handler.output() != null && this.fluid_handler.canFillFluid() && this.energy.canUseEnergy(
                 energyConsume)) {
             if (!this.getActive()) {
                 setActive(true);
@@ -243,7 +247,7 @@ public class BlockEntityElectricSqueezer extends BlockEntityElectricMachine impl
             if (this.progress == 0) {
                 initiate(0);
             }
-            this.progress = (short) (this.progress + 1);
+            this.progress = (short)(this.progress + 1);
             this.energy.useEnergy(energyConsume);
             double k = this.progress;
 
@@ -269,7 +273,6 @@ public class BlockEntityElectricSqueezer extends BlockEntityElectricMachine impl
         if (this.upgradeSlot.tickNoMark()) {
             setOverclockRates();
         }
-
     }
 
     public void setOverclockRates() {
@@ -284,7 +287,6 @@ public class BlockEntityElectricSqueezer extends BlockEntityElectricMachine impl
         if (this.operationLength < 1) {
             this.operationLength = 1;
         }
-
     }
 
     public void operate() {
@@ -314,9 +316,7 @@ public class BlockEntityElectricSqueezer extends BlockEntityElectricMachine impl
         );
     }
 
-
     public double getProgress() {
         return this.guiProgress;
     }
-
 }

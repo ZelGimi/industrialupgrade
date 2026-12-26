@@ -27,7 +27,6 @@ import java.io.IOException;
 import java.util.*;
 
 public class ComponentMiniPanel extends AbstractComponent {
-
     public final boolean fullEnergy;
     private final double defaultCapacity;
     public double tick;
@@ -54,7 +53,6 @@ public class ComponentMiniPanel extends AbstractComponent {
     public ComponentMiniPanel(BlockEntityMiniPanels parent, double capacity) {
         this(parent, capacity, Collections.emptySet(), 1);
     }
-
 
     public ComponentMiniPanel(
             BlockEntityInventory parent,
@@ -126,7 +124,6 @@ public class ComponentMiniPanel extends AbstractComponent {
         if (tile == null) {
             return;
         }
-
     }
 
     @Override
@@ -137,7 +134,7 @@ public class ComponentMiniPanel extends AbstractComponent {
                         (int) Math.min(Math.min(
                                 this.getEnergy() / 4,
                                 Integer.MAX_VALUE - 1
-                        ), ((EnergySource) this.getDelegate()).canExtractEnergy() / 4),
+                        ),((EnergySource) this.getDelegate()).canExtractEnergy() / 4),
                         false
                 ));
                 if (this.getEnergy() <= 0) {
@@ -198,20 +195,16 @@ public class ComponentMiniPanel extends AbstractComponent {
             }
             this.loaded = true;
         }
-
     }
 
     public int getComparatorValue() {
-        return Math.min((int) (this.storage * 15.0 / this.capacity), 15);
+        return Math.min((int)(this.storage * 15.0 / this.capacity), 15);
     }
 
     private void createDelegate() {
         if (this.delegate != null) {
         } else {
-
-
             this.delegate = new ComponentMiniPanel.EnergyNetDelegateSource();
-
 
             this.delegate.setLevel(this.parent.getWorld());
         }
@@ -247,7 +240,6 @@ public class ComponentMiniPanel extends AbstractComponent {
     }
 
     public void onNetworkUpdate(CustomPacketBuffer is) throws IOException {
-
         this.capacity = is.readDouble();
         this.storage = is.readDouble();
         this.bonusCapacity = is.readDouble();
@@ -325,7 +317,6 @@ public class ComponentMiniPanel extends AbstractComponent {
     }
 
     public void setOverclockRates(InventoryUpgrade invSlotUpgrade) {
-
     }
 
     public int getSourceTier() {
@@ -350,8 +341,7 @@ public class ComponentMiniPanel extends AbstractComponent {
 
     public void setDirections(Set<Direction> sourceDirections) {
         if (this.delegate != null) {
-
-            assert !this.parent.getWorld().isClientSide;
+            assert!this.parent.getWorld().isClientSide;
 
             NeoForge.EVENT_BUS.post(new EnergyTileUnLoadEvent(this.parent.getWorld(), this.delegate));
         }
@@ -363,14 +353,10 @@ public class ComponentMiniPanel extends AbstractComponent {
             this.createDelegate();
         }
         if (this.delegate != null) {
-
-
-            assert !this.parent.getWorld().isClientSide;
+            assert!this.parent.getWorld().isClientSide;
 
             NeoForge.EVENT_BUS.post(new EnergyTileLoadEvent(this.parent.getWorld(), this.delegate));
         }
-
-
     }
 
     public ChunkPos getChunkPos() {
@@ -418,22 +404,18 @@ public class ComponentMiniPanel extends AbstractComponent {
     }
 
     private abstract class EnergyNetDelegate extends BlockEntity implements EnergyTile {
-
         private EnergyNetDelegate() {
-            super(ComponentMiniPanel.this.parent.getType(), ComponentMiniPanel.this.parent.getBlockPos(), ComponentMiniPanel.this.parent.getBlockState());
+            super(ComponentMiniPanel.this.parent.getType(), ComponentMiniPanel.this.parent.getBlockPos(), ComponentMiniPanel
+                    .this.parent.getBlockState());
         }
-
     }
 
     private class EnergyNetDelegateSource extends ComponentMiniPanel.EnergyNetDelegate implements EnergySource {
-
-
         int hashCodeSource;
         private long id;
 
         private EnergyNetDelegateSource() {
             super();
-
         }
 
         @Override
@@ -461,10 +443,8 @@ public class ComponentMiniPanel extends AbstractComponent {
         public void RemoveTile(EnergyTile tile, final Direction facing1) {
             if (!parent.getWorld().isClientSide) {
                 ComponentMiniPanel.this.RemoveTile(tile, facing1);
-
             }
         }
-
 
         public void AddTile(EnergyTile tile, final Direction facing1) {
             if (!parent.getWorld().isClientSide) {
@@ -477,7 +457,8 @@ public class ComponentMiniPanel extends AbstractComponent {
         }
 
         @Override
-        public @NotNull BlockPos getBlockPos() {
+        public @NotNull
+        BlockPos getBlockPos() {
             return ComponentMiniPanel.this.parent.getPos();
         }
 
@@ -490,10 +471,8 @@ public class ComponentMiniPanel extends AbstractComponent {
         }
 
         public double canExtractEnergy() {
-
             return !ComponentMiniPanel.this.sendingSidabled ? ComponentMiniPanel.this.getSourceEnergy() : 0.0D;
         }
-
 
         public void extractEnergy(double amount) {
             assert amount <= ComponentMiniPanel.this.storage;
@@ -526,13 +505,9 @@ public class ComponentMiniPanel extends AbstractComponent {
             return true;
         }
 
-
         @Override
         public BlockPos getPos() {
             return ComponentMiniPanel.this.parent.getPos();
         }
-
     }
-
-
 }

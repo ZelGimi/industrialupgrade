@@ -6,7 +6,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 
 public class PollutionAnalyzerSourceSnapshot {
-
     private final String id;
     private final String name;
     private final String registryName;

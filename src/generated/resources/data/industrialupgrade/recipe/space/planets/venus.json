@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:planet_add",
+  "angle": 177,
+  "colonies": true,
+  "distance": 0.7,
+  "level": "first",
+  "name": "venus",
+  "oxygen": false,
+  "pressure": true,
+  "rotation": 5.5,
+  "size": 0.075,
+  "star": "sun",
+  "system": "solarsystem",
+  "temperature": 464,
+  "texture": "industrialupgrade:textures/planet/venus.png",
+  "time": 0.75,
+  "type_body": "dangerous"
+}

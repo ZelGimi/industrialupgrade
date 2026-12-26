@@ -9,7 +9,6 @@ import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 
 @EventBusSubscriber(modid = IUCore.MODID)
 public final class AbilityEvents {
-
     private AbilityEvents() {
     }
 

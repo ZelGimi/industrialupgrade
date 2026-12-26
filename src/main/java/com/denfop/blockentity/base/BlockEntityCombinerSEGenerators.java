@@ -37,8 +37,6 @@ import java.util.Set;
 
 public class BlockEntityCombinerSEGenerators extends BlockEntityInventory implements
         IUpgradableBlock {
-
-
     public final InventoryCombinerSEG inputSlot;
     public final InventoryUpgrade upgradeSlot;
     public final InventoryOutput outputSlot;
@@ -88,7 +86,6 @@ public class BlockEntityCombinerSEGenerators extends BlockEntityInventory implem
         return 4;
     }
 
-
     @Override
     public void readContainerPacket(final CustomPacketBuffer customPacketBuffer) {
         super.readContainerPacket(customPacketBuffer);
@@ -97,7 +94,6 @@ public class BlockEntityCombinerSEGenerators extends BlockEntityInventory implem
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     @Override
@@ -110,7 +106,6 @@ public class BlockEntityCombinerSEGenerators extends BlockEntityInventory implem
         }
         return packet;
     }
-
 
     public void onLoaded() {
         super.onLoaded();
@@ -125,7 +120,8 @@ public class BlockEntityCombinerSEGenerators extends BlockEntityInventory implem
 
     public void updateVisibility() {
         this.skyIsVisible = this.getLevel().canSeeSky(this.worldPosition) &&
-                (this.getLevel().getBlockState(this.worldPosition.above()).getMapColor(getLevel(), this.worldPosition.above()) == MapColor.NONE) &&
+                (this.getLevel().getBlockState(this.worldPosition.above()).getMapColor(getLevel(), this.worldPosition.above()) == MapColor
+                .NONE) &&
                 !this.noSunWorld;
         this.sunIsUp = this.getLevel().isDay();
     }
@@ -171,9 +167,7 @@ public class BlockEntityCombinerSEGenerators extends BlockEntityInventory implem
             }
             generation = k * this.coef * (this.update_night - 1) * (1 + this.coef_night);
             this.sunenergy.addEnergy(generation);
-
         }
-
     }
 
     public void updateEntityServer() {
@@ -195,22 +189,18 @@ public class BlockEntityCombinerSEGenerators extends BlockEntityInventory implem
 
     public void onUnloaded() {
         super.onUnloaded();
-
-
     }
-
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
-
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenCombinerSE((ContainerMenuCombinerSE) menu);
     }
 
     public ContainerMenuCombinerSE getGuiContainer(Player entityPlayer) {
         return new ContainerMenuCombinerSE(entityPlayer, this);
     }
-
 
     public String getStartSoundFile() {
         return null;
@@ -220,7 +210,6 @@ public class BlockEntityCombinerSEGenerators extends BlockEntityInventory implem
         return null;
     }
 
-
     @Override
     public Set<UpgradableProperty> getUpgradableProperties() {
         return EnumSet.of(
@@ -228,10 +217,7 @@ public class BlockEntityCombinerSEGenerators extends BlockEntityInventory implem
         );
     }
 
-
     public String getInventoryName() {
         return null;
     }
-
-
 }

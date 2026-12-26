@@ -23,7 +23,6 @@ import static com.denfop.api.space.dimension.worldgen.SpaceWorldgenContent.SPACE
 import static com.denfop.api.space.dimension.worldgen.SpaceWorldgenContent.SPACE_GENERIC_ORE;
 
 public final class SpaceConfiguredFeaturesBootstrap {
-
     private SpaceConfiguredFeaturesBootstrap() {
     }
 
@@ -52,7 +51,8 @@ public final class SpaceConfiguredFeaturesBootstrap {
             }
             context.register(
                     SpaceDimensionKeys.craterAdditionConfiguredKey(body.name()),
-                    new ConfiguredFeature<>(SpaceWorldgenContent.SPACE_ADDITION_CRATER.get(), SpaceCraterFeatureConfig.defaultConfig(profile.topBlock(), profile.rimBlock(), profile.topBlock()))
+                    new ConfiguredFeature<>(SpaceWorldgenContent.SPACE_ADDITION_CRATER.get(), SpaceCraterFeatureConfig.defaultConfig(profile
+                    .topBlock(), profile.rimBlock(), profile.topBlock()))
             );
             if (profile.generateVolcanoes()) {
                 context.register(
@@ -129,16 +129,19 @@ public final class SpaceConfiguredFeaturesBootstrap {
                     SpaceCaveKind.HALL_SYSTEM, stone, rim, cobble, caveFluid, 4, 7, 12, 22, 24, false, false
             ));
             registerCave(context, bodyName, "fractures", SpaceWorldgenContent.FRACTURE.get(), new SpaceCaveFeatureConfig(
-                    SpaceCaveKind.FRACTURE, stone, rim, cobble, caveFluid, 2, 5, 18, 34, 24, true, volcanic || icy
+                    SpaceCaveKind.FRACTURE, stone, rim, cobble, caveFluid, 2, 5, 18, 34, 24, true, volcanic
+                    || icy
             ));
             registerCave(context, bodyName, "porous", SpaceWorldgenContent.POROUS_CAVE.get(), new SpaceCaveFeatureConfig(
                     SpaceCaveKind.POROUS, stone, rim, cobble, caveFluid, 1, 3, 6, 12, 20, false, false
             ));
             registerCave(context, bodyName, "shafts", SpaceWorldgenContent.TUNNEL_SYSTEM.get(), new SpaceCaveFeatureConfig(
-                    SpaceCaveKind.VERTICAL_SHAFT, stone, rim, cobble, caveFluid, 2, 4, 18, 36, 12, true, volcanic || icy
+                    SpaceCaveKind.VERTICAL_SHAFT, stone, rim, cobble, caveFluid, 2, 4, 18, 36, 12, true, volcanic
+                    || icy
             ));
             registerCave(context, bodyName, "volcanic_chamber", SpaceWorldgenContent.CHAMBER.get(), new SpaceCaveFeatureConfig(
-                    SpaceCaveKind.VOLCANIC_CHAMBER, stone, rim, cobble, caveFluid, 4, 7, 6, 12, 20, false, false
+                    SpaceCaveKind.VOLCANIC_CHAMBER, stone, rim, cobble, caveFluid, 4, 7, 6, 12, 20, false,
+                    false
             ));
             registerCave(context, bodyName, "frozen_chamber", SpaceWorldgenContent.CHAMBER.get(), new SpaceCaveFeatureConfig(
                     SpaceCaveKind.FROZEN_CHAMBER, stone, top, accent, caveFluid, 4, 7, 6, 12, 20, false, false
@@ -150,17 +153,20 @@ public final class SpaceConfiguredFeaturesBootstrap {
                     SpaceCaveKind.LIQUID_CHAMBER, stone, rim, accent, caveFluid, 4, 7, 6, 10, 20, false, true
             ));
             registerCave(context, bodyName, "crater_chamber", SpaceWorldgenContent.CHAMBER.get(), new SpaceCaveFeatureConfig(
-                    SpaceCaveKind.CRATER_LINKED_CHAMBER, stone, rim, cobble, caveFluid, 4, 8, 8, 12, 28, true, false
+                    SpaceCaveKind.CRATER_LINKED_CHAMBER, stone, rim, cobble, caveFluid, 4, 8, 8, 12, 28, true,
+                    false
             ));
 
             registerCave(context, bodyName, "tunnel_caves", SpaceWorldgenContent.ADVANCED_CAVE.get(), new SpaceCaveFeatureConfig(
                     SpaceCaveKind.TUNNEL_CAVES, stone, rim, cobble, caveFluid, 2, 4, 18, 30, 16, false, false
             ));
             registerCave(context, bodyName, "labyrinth_caves", SpaceWorldgenContent.ADVANCED_CAVE.get(), new SpaceCaveFeatureConfig(
-                    SpaceCaveKind.LABYRINTH_CAVES, stone, rim, accent, caveFluid, 2, 4, 10, 18, 18, false, false
+                    SpaceCaveKind.LABYRINTH_CAVES, stone, rim, accent, caveFluid, 2, 4, 10, 18, 18, false,
+                    false
             ));
             registerCave(context, bodyName, "shaft_caves", SpaceWorldgenContent.ADVANCED_CAVE.get(), new SpaceCaveFeatureConfig(
-                    SpaceCaveKind.SHAFT_CAVES, stone, rim, cobble, caveFluid, 2, 4, 22, 42, 18, true, volcanic || icy
+                    SpaceCaveKind.SHAFT_CAVES, stone, rim, cobble, caveFluid, 2, 4, 22, 42, 18, true, volcanic
+                    || icy
             ));
             registerCave(context, bodyName, "dome_caves", SpaceWorldgenContent.ADVANCED_CAVE.get(), new SpaceCaveFeatureConfig(
                     SpaceCaveKind.DOME_CAVES, stone, rim, accent, caveFluid, 5, 8, 10, 16, 20, false, false
@@ -169,7 +175,8 @@ public final class SpaceConfiguredFeaturesBootstrap {
                     SpaceCaveKind.WELL_CAVES, stone, rim, cobble, caveFluid, 2, 4, 24, 48, 14, true, icy
             ));
             registerCave(context, bodyName, "multi_tier_caves", SpaceWorldgenContent.ADVANCED_CAVE.get(), new SpaceCaveFeatureConfig(
-                    SpaceCaveKind.MULTI_TIER_CAVES, stone, rim, accent, caveFluid, 4, 7, 10, 18, 22, false, false
+                    SpaceCaveKind.MULTI_TIER_CAVES, stone, rim, accent, caveFluid, 4, 7, 10, 18, 22, false,
+                    false
             ));
             registerCave(context, bodyName, "branched_caves", SpaceWorldgenContent.ADVANCED_CAVE.get(), new SpaceCaveFeatureConfig(
                     SpaceCaveKind.BRANCHED_CAVES, stone, rim, cobble, caveFluid, 2, 4, 16, 28, 18, false, false
@@ -192,11 +199,14 @@ public final class SpaceConfiguredFeaturesBootstrap {
             registerCave(context, bodyName, "crevice_caves", SpaceWorldgenContent.ADVANCED_CAVE.get(), new SpaceCaveFeatureConfig(
                     SpaceCaveKind.CREVICE_CAVES, stone, rim, cobble, caveFluid, 1, 2, 20, 40, 32, true, volcanic
             ));
-            registerCave(context, bodyName, "amphitheater_caves", SpaceWorldgenContent.ADVANCED_CAVE.get(), new SpaceCaveFeatureConfig(
-                    SpaceCaveKind.AMPHITHEATER_CAVES, stone, rim, accent, caveFluid, 5, 9, 12, 18, 18, false, false
+            registerCave(context, bodyName, "amphitheater_caves", SpaceWorldgenContent.ADVANCED_CAVE.get(),
+                    new SpaceCaveFeatureConfig(
+                    SpaceCaveKind.AMPHITHEATER_CAVES, stone, rim, accent, caveFluid, 5, 9, 12, 18, 18, false,
+                    false
             ));
             registerCave(context, bodyName, "cathedral_caves", SpaceWorldgenContent.ADVANCED_CAVE.get(), new SpaceCaveFeatureConfig(
-                    SpaceCaveKind.CATHEDRAL_CAVES, stone, rim, accent, caveFluid, 5, 8, 14, 24, 30, false, false
+                    SpaceCaveKind.CATHEDRAL_CAVES, stone, rim, accent, caveFluid, 5, 8, 14, 24, 30, false,
+                    false
             ));
             registerCave(context, bodyName, "gallery_caves", SpaceWorldgenContent.ADVANCED_CAVE.get(), new SpaceCaveFeatureConfig(
                     SpaceCaveKind.GALLERY_CAVES, stone, rim, cobble, caveFluid, 2, 4, 20, 30, 16, false, false
@@ -205,13 +215,16 @@ public final class SpaceConfiguredFeaturesBootstrap {
                     SpaceCaveKind.WINDING_CAVES, stone, rim, cobble, caveFluid, 2, 4, 20, 34, 24, false, false
             ));
             registerCave(context, bodyName, "cascade_caves", SpaceWorldgenContent.ADVANCED_CAVE.get(), new SpaceCaveFeatureConfig(
-                    SpaceCaveKind.CASCADE_CAVES, stone, rim, accent, caveFluid, 3, 6, 12, 22, 22, false, volcanic || icy
+                    SpaceCaveKind.CASCADE_CAVES, stone, rim, accent, caveFluid, 3, 6, 12, 22, 22, false, volcanic
+                    || icy
             ));
             registerCave(context, bodyName, "collapse_caves", SpaceWorldgenContent.ADVANCED_CAVE.get(), new SpaceCaveFeatureConfig(
                     SpaceCaveKind.COLLAPSE_CAVES, stone, rim, cobble, caveFluid, 5, 10, 18, 30, 40, true, false
             ));
-            registerCave(context, bodyName, "vertical_collectors", SpaceWorldgenContent.ADVANCED_CAVE.get(), new SpaceCaveFeatureConfig(
-                    SpaceCaveKind.VERTICAL_COLLECTORS, stone, rim, cobble, caveFluid, 2, 4, 18, 28, 28, true, volcanic || icy
+            registerCave(context, bodyName, "vertical_collectors", SpaceWorldgenContent.ADVANCED_CAVE.get(),
+                    new SpaceCaveFeatureConfig(
+                    SpaceCaveKind.VERTICAL_COLLECTORS, stone, rim, cobble, caveFluid, 2, 4, 18, 28, 28, true,
+                    volcanic || icy
             ));
 
             registerFormation(context, bodyName, "pillars", new SpaceFormationFeatureConfig(
@@ -238,7 +251,8 @@ public final class SpaceConfiguredFeaturesBootstrap {
                     rim,
                     stone,
                     accent,
-                    fluid.isAir() ? FluidName.fluidpahoehoe_lava.getInstance().get().getSource().defaultFluidState().createLegacyBlock() : fluid,
+                    fluid.isAir() ? FluidName.fluidpahoehoe_lava.getInstance().get().getSource().defaultFluidState().createLegacyBlock()
+                    : fluid,
                     2,
                     5,
                     8,
@@ -320,7 +334,8 @@ public final class SpaceConfiguredFeaturesBootstrap {
         );
     }
 
-    private static void registerBodyOres(final BootstrapContext<ConfiguredFeature<?, ?>> context, final SpaceDimensionProfile body, int oreIndex) {
+    private static void registerBodyOres(final BootstrapContext<ConfiguredFeature<?, ?>> context, final SpaceDimensionProfile body,
+            int oreIndex) {
         final List<String> replaceableBlockIds = buildReplaceableBlockIds(body);
 
         for (final SpaceOreEntry entry : body.ores()) {
@@ -431,7 +446,8 @@ public final class SpaceConfiguredFeaturesBootstrap {
         return entry != null && entry.state() != null ? entry.state() : fallback;
     }
 
-    private static List<OreConfiguration.TargetBlockState> buildTargets(final SpaceDimensionProfile profile, final BlockState oreState) {
+    private static List<OreConfiguration.TargetBlockState> buildTargets(final SpaceDimensionProfile profile,
+            final BlockState oreState) {
         final LinkedHashSet<Block> baseBlocks = new LinkedHashSet<>();
         addIfValid(baseBlocks, profile.defaultBlock().getBlock());
         addIfValid(baseBlocks, profile.topBlock().getBlock());

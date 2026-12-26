@@ -9,7 +9,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityCoolant extends BlockEntityMultiBlockElement implements ICooling {
-
     public final CoolComponent cold;
     private final int levelBlock;
     private IGraphiteReactor gasReactor;
@@ -37,16 +36,13 @@ public class BlockEntityCoolant extends BlockEntityMultiBlockElement implements 
         }
     }
 
-
     @Override
     public int getBlockLevel() {
         return levelBlock;
     }
 
-
     @Override
     public double work(double heat) {
         return Math.max(1, heat - this.getWorld().random.nextInt(40 * (levelBlock + 1)));
     }
-
 }

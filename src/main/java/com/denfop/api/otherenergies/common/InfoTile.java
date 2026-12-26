@@ -3,8 +3,6 @@ package com.denfop.api.otherenergies.common;
 import net.minecraft.core.Direction;
 
 public class InfoTile<T> {
-
-
     public final T tileEntity;
     public final Direction direction;
 
@@ -12,6 +10,4 @@ public class InfoTile<T> {
         this.tileEntity = tileEntity;
         this.direction = direction;
     }
-
 }
-

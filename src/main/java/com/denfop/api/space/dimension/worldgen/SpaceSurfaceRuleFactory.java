@@ -6,7 +6,6 @@ import net.minecraft.world.level.levelgen.SurfaceRules;
 import net.minecraft.world.level.levelgen.VerticalAnchor;
 
 public final class SpaceSurfaceRuleFactory {
-
     public static final int BEDROCK_LAYERS = 3;
 
     private SpaceSurfaceRuleFactory() {
@@ -27,14 +26,16 @@ public final class SpaceSurfaceRuleFactory {
 
         SurfaceRules.RuleSource underground = SurfaceRules.ifTrue(SurfaceRules.UNDER_FLOOR, SurfaceRules.state(profile.subsurfaceBlock()));
         SurfaceRules.RuleSource volcanic = SurfaceRules.ifTrue(
-                SurfaceRules.yBlockCheck(net.minecraft.world.level.levelgen.VerticalAnchor.absolute(profile.seaLevel() - 8), 0),
+                SurfaceRules.yBlockCheck(net.minecraft.world.level.levelgen.VerticalAnchor.absolute(profile.seaLevel()
+                - 8), 0),
                 SurfaceRules.state(profile.cobbleBlock())
         );
         SurfaceRules.RuleSource bedrockFloor = addBedrockFloor(SurfaceRules.state(profile.subsurfaceBlock()));
 
         return switch (profile.generationMode()) {
             case VOLCANIC ->
-                    SurfaceRules.sequence(floor, volcanic, underground, SurfaceRules.state(profile.defaultBlock()), bedrockFloor);
+                    SurfaceRules.sequence(floor, volcanic, underground, SurfaceRules.state(profile.defaultBlock()),
+                    bedrockFloor);
             case ICY_SHELL, CRYO_CHEMICAL -> SurfaceRules.sequence(
                     SurfaceRules.ifTrue(SurfaceRules.ON_CEILING, SurfaceRules.state(profile.subsurfaceBlock())),
                     floor,

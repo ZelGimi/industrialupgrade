@@ -1,33 +1,33 @@
 {
   "variants": {
     "facing=north,type=gas_combiner": {
-      "model": "industrialupgrade:block/basemachine/gas_combiner"
+      "model": "industrialupgrade:block/animation/gas_combiner/body"
     },
     "facing=south,type=gas_combiner": {
-      "model": "industrialupgrade:block/basemachine/gas_combiner",
+      "model": "industrialupgrade:block/animation/gas_combiner/body",
       "y": 180
     },
     "facing=west,type=gas_combiner": {
-      "model": "industrialupgrade:block/basemachine/gas_combiner",
+      "model": "industrialupgrade:block/animation/gas_combiner/body",
       "y": 270
     },
     "facing=east,type=gas_combiner": {
-      "model": "industrialupgrade:block/basemachine/gas_combiner",
+      "model": "industrialupgrade:block/animation/gas_combiner/body",
       "y": 90
     },
     "facing=north,type=gas_combiner_active": {
-      "model": "industrialupgrade:block/basemachine/gas_combiner"
+      "model": "industrialupgrade:block/animation/gas_combiner/body"
     },
     "facing=south,type=gas_combiner_active": {
-      "model": "industrialupgrade:block/basemachine/gas_combiner",
+      "model": "industrialupgrade:block/animation/gas_combiner/body",
       "y": 180
     },
     "facing=west,type=gas_combiner_active": {
-      "model": "industrialupgrade:block/basemachine/gas_combiner",
+      "model": "industrialupgrade:block/animation/gas_combiner/body",
       "y": 270
     },
     "facing=east,type=gas_combiner_active": {
-      "model": "industrialupgrade:block/basemachine/gas_combiner",
+      "model": "industrialupgrade:block/animation/gas_combiner/body",
       "y": 90
     }
   }

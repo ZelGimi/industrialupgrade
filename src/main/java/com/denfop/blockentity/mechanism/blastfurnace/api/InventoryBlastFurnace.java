@@ -7,10 +7,7 @@ import com.denfop.items.resource.ItemIngots;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
-
 public class InventoryBlastFurnace extends Inventory {
-
-
     private int stackSizeLimit;
 
     public InventoryBlastFurnace(BlockEntityBlastFurnaceMain base1) {
@@ -31,7 +28,6 @@ public class InventoryBlastFurnace extends Inventory {
                     ((BlockEntityBlastFurnaceMain) this.base).outputStack = new ItemStack(IUItem.crafting_elements.getStack(480));
                 } else {
                     ((BlockEntityBlastFurnaceMain) this.base).outputStack = new ItemStack(IUItem.crafting_elements.getStack(479));
-
                 }
             }
         }
@@ -39,10 +35,10 @@ public class InventoryBlastFurnace extends Inventory {
     }
 
     public boolean canPlaceItem(final int index, ItemStack itemStack) {
-
         return itemStack
                 .getItem()
-                .equals(Items.IRON_INGOT) || (itemStack.getItem() instanceof ItemIngots && IUItem.iuingot.getMeta((ItemIngots) itemStack.getItem()) == 3) || (itemStack
+                .equals(Items.IRON_INGOT) || (itemStack.getItem() instanceof ItemIngots && IUItem.iuingot.getMeta((ItemIngots) itemStack
+                .getItem()) == 3) || (itemStack
                 .getItem()
                 .equals(IUItem.plastic_plate.getItem()));
     }
@@ -54,6 +50,4 @@ public class InventoryBlastFurnace extends Inventory {
     public void setStackSizeLimit(int stackSizeLimit) {
         this.stackSizeLimit = stackSizeLimit;
     }
-
-
 }

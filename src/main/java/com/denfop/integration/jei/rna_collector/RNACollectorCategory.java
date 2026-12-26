@@ -33,7 +33,6 @@ import javax.annotation.Nonnull;
 import java.util.List;
 
 public class RNACollectorCategory extends ScreenMain implements IRecipeCategory<RNACollectorHandler> {
-
     private final IDrawableStatic bg;
     private final ContainerMenuSingleFluidAdapter container1;
     private final ScreenWidget slots1;
@@ -41,14 +40,15 @@ public class RNACollectorCategory extends ScreenMain implements IRecipeCategory<
     JeiInform jeiInform;
     private int progress;
 
-
     public RNACollectorCategory(
             IGuiHelper guiHelper, JeiInform jeiInform
     ) {
-        super(((BlockEntitySingleFluidAdapter) BlockBaseMachine3Entity.single_fluid_adapter.getDummyTe()).getGuiContainer(Minecraft.getInstance().player));
+        super(((BlockEntitySingleFluidAdapter) BlockBaseMachine3Entity.single_fluid_adapter.getDummyTe()).getGuiContainer(Minecraft
+                .getInstance().player));
         this.jeiInform = jeiInform;
         this.title = net.minecraft.network.chat.Component.literal(getTitles());
-        bg = guiHelper.createDrawable(ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guimachine" +
+        bg = guiHelper.createDrawable(ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guimachine"
+                +
                         ".png"), 3, 3, 140,
                 107
         );
@@ -61,7 +61,7 @@ public class RNACollectorCategory extends ScreenMain implements IRecipeCategory<
         );
         this.container1 = (ContainerMenuSingleFluidAdapter) this.getContainer();
         progress_bar = new ScreenWidget(this, 70, 35, EnumTypeComponent.PROCESS,
-                new WidgetDefault<>(new ComponentProgress(this.container1.base, 1, (short) 100))
+                new WidgetDefault<>(new ComponentProgress(this.container1.base, 1,(short) 100))
         );
         this.componentList.add(progress_bar);
         this.addWidget(TankWidget.createNormal(this, 10, 17, container1.base.fluidTank1));
@@ -79,7 +79,6 @@ public class RNACollectorCategory extends ScreenMain implements IRecipeCategory<
         return Localization.translate((JEICompat.getBlockStack(BlockBaseMachine3Entity.rna_collector)).getDescriptionId());
     }
 
-
     @Nonnull
     @Override
     public IDrawable getBackground() {
@@ -87,7 +86,8 @@ public class RNACollectorCategory extends ScreenMain implements IRecipeCategory<
     }
 
     @Override
-    public void draw(RNACollectorHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX, double mouseY) {
+    public void draw(RNACollectorHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX,
+            double mouseY) {
         progress++;
         double xScale = progress / 100D;
         if (xScale >= 1) {
@@ -100,19 +100,16 @@ public class RNACollectorCategory extends ScreenMain implements IRecipeCategory<
         }
     }
 
-
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, RNACollectorHandler recipe, IFocusGroup focuses) {
-        builder.addSlot(RecipeIngredientRole.INPUT, 14, 21).setFluidRenderer(10000, true, 12, 47).addFluidStack(recipe.getInputFluid().getFluid(), recipe.getInputFluid().getAmount());
-        builder.addSlot(RecipeIngredientRole.OUTPUT, 50 + 71, 21).setFluidRenderer(10000, true, 12, 47).addFluidStack(recipe.getOutputFluid().getFluid(), recipe.getOutputFluid().getAmount());
+        builder.addSlot(RecipeIngredientRole.INPUT, 14, 21).setFluidRenderer(10000, true, 12, 47).addFluidStack(recipe.getInputFluid()
+                .getFluid(), recipe.getInputFluid().getAmount());
+        builder.addSlot(RecipeIngredientRole.OUTPUT, 50 + 71, 21).setFluidRenderer(10000, true, 12, 47).addFluidStack(recipe
+                .getOutputFluid().getFluid(), recipe.getOutputFluid().getAmount());
         JeiIngredientHelper.addInputSlot(builder, RecipeIngredientRole.INPUT, 60 - 5, 44 - 0, recipe, 0, recipe.getInput());
-
     }
-
 
     protected ResourceLocation getTexture() {
         return ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guimachine.png");
     }
-
-
 }

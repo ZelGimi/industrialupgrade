@@ -9,7 +9,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityCyclotronCasing extends BlockEntityMultiBlockElement implements ICasing {
-
     public BlockEntityCyclotronCasing(BlockPos pos, BlockState state) {
         super(BlockCyclotronEntity.cyclotron_casing, pos, state);
     }
@@ -23,5 +22,4 @@ public class BlockEntityCyclotronCasing extends BlockEntityMultiBlockElement imp
     public BlockTileEntity getBlock() {
         return IUItem.cyclotron.getBlock(getTeBlock());
     }
-
 }

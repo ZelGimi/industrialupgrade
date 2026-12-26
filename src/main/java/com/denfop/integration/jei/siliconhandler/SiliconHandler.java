@@ -1,6 +1,5 @@
 package com.denfop.integration.jei.siliconhandler;
 
-
 import com.denfop.integration.jei.IJeiVariantRecipe;
 import com.denfop.integration.jei.JeiIngredientHelper;
 import com.denfop.api.Recipes;
@@ -12,9 +11,8 @@ import java.util.Arrays;
 import java.util.List;
 
 public class SiliconHandler implements IJeiVariantRecipe {
-
     private static final List<SiliconHandler> recipes = new ArrayList<>();
-    
+
     private List<List<ItemStack>> inputVariants = new ArrayList<>();
 private final ItemStack input, input1, output;
 
@@ -65,11 +63,8 @@ private final ItemStack input, input1, output;
                     container.input.getInputs().get(1).getInputs().get(0),
                     container.getOutput().items.get(0)
             ), container);
-
-
         }
     }
-
 
     public ItemStack getInput() {
         return input;
@@ -90,7 +85,6 @@ private final ItemStack input, input1, output;
     public List<ItemStack> getInputs1() {
         return Arrays.asList(input, input1);
     }
-
 
     @Override
     public void setInputVariants(final List<List<ItemStack>> inputVariants) {

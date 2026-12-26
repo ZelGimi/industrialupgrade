@@ -6,7 +6,6 @@ import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.event.level.LevelEvent;
 
 public class EventRotorItemLoad extends LevelEvent {
-
     public final IRotorUpgradeItem item;
     public final ItemStack stack;
 
@@ -15,5 +14,4 @@ public class EventRotorItemLoad extends LevelEvent {
         this.item = item;
         this.stack = stack;
     }
-
 }

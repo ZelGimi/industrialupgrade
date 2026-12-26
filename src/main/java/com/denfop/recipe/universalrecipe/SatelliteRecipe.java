@@ -12,8 +12,6 @@ import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 
 public class SatelliteRecipe implements Recipe<CraftingInput> {
-
-
     public String name;
     public String systemName;
     public String texturePath;
@@ -30,7 +28,9 @@ public class SatelliteRecipe implements Recipe<CraftingInput> {
     public Double size;
     public Double rotation;
 
-    public SatelliteRecipe(String name, String systemName, String texturePath, EnumLevels level, String planetName, Integer temperature, Boolean pressure, Double distance, EnumType type, Boolean oxygen, Boolean colonies, Integer angle, Double time, Double size, Double rotation) {
+    public SatelliteRecipe(String name, String systemName, String texturePath, EnumLevels level, String planetName,
+            Integer temperature, Boolean pressure, Double distance, EnumType type, Boolean oxygen, Boolean colonies,
+            Integer angle, Double time, Double size, Double rotation) {
         this.name = name;
         this.systemName = systemName;
         this.texturePath = texturePath;
@@ -58,7 +58,6 @@ public class SatelliteRecipe implements Recipe<CraftingInput> {
         return ItemStack.EMPTY;
     }
 
-
     @Override
     public boolean canCraftInDimensions(int width, int height) {
         return true;
@@ -69,7 +68,6 @@ public class SatelliteRecipe implements Recipe<CraftingInput> {
         return ItemStack.EMPTY;
     }
 
-
     @Override
     public RecipeSerializer<?> getSerializer() {
         return Register.RECIPE_SERIALIZER_SATELLITE_RECIPE.get();
@@ -79,5 +77,4 @@ public class SatelliteRecipe implements Recipe<CraftingInput> {
     public RecipeType<?> getType() {
         return Register.SATELLITE_RECIPE.get();
     }
-
 }

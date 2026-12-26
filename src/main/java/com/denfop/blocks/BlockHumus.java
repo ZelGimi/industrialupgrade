@@ -26,27 +26,24 @@ import javax.annotation.Nonnull;
 import java.util.Locale;
 
 public class BlockHumus<T extends Enum<T> & ISubEnum> extends BlockCore<T> implements IBlockTag {
-
     protected static final VoxelShape SHAPE = Block.box(0.0D, 0.0D, 0.0D, 16.0D, 15.0D, 16.0D);
 
     public BlockHumus(T[] elements, T element, DataBlock<T, ? extends BlockCore<T>, ? extends ItemBlockCore<T>> dataBlock) {
-        super(Properties.of().mapColor(MapColor.PLANT).destroyTime(1f).sound(SoundType.GRASS).requiresCorrectToolForDrops(), elements, element, dataBlock);
+        super(Properties.of().mapColor(MapColor.PLANT).destroyTime(1f).sound(SoundType.GRASS).requiresCorrectToolForDrops(),
+                elements, element, dataBlock);
         BlockTagsProvider.list.add(this);
-
     }
 
     @Override
     protected boolean canSurvive(BlockState p_60525_, LevelReader p_53273_, BlockPos p_53274_) {
         BlockState blockstate = p_53273_.getBlockState(p_53274_.above());
         return !blockstate.isSolid() || blockstate.getBlock() instanceof FenceGateBlock || blockstate.getBlock() instanceof MovingPistonBlock;
-
     }
 
     @Override
     protected boolean isPathfindable(BlockState p_60475_, PathComputationType p_60478_) {
         return false;
     }
-
 
     @Override
     int getMetaFromState(BlockState state) {
@@ -63,12 +60,13 @@ public class BlockHumus<T extends Enum<T> & ISubEnum> extends BlockCore<T> imple
     }
 
     @Override
-    public <T extends Enum<T> & ISubEnum> BlockState getStateForPlacement(T element, BlockPlaceContext context) {
+    public<T extends Enum<T> & ISubEnum> BlockState getStateForPlacement(T element, BlockPlaceContext context) {
         return this.stateDefinition.any();
     }
 
     @Override
-    public <T extends Enum<T> & ISubEnum> void fillItemCategory(CreativeModeTab p40569, NonNullList<ItemStack> p40570, T element) {
+    public<T extends Enum<T> & ISubEnum> void fillItemCategory(CreativeModeTab p40569, NonNullList<ItemStack> p40570,
+            T element) {
         p40570.add(new ItemStack(this.stateDefinition.any().getBlock()));
     }
 
@@ -124,7 +122,5 @@ public class BlockHumus<T extends Enum<T> & ISubEnum> extends BlockCore<T> imple
         public int getLight() {
             return 0;
         }
-
-
     }
 }

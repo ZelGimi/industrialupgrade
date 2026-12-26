@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism.generator.energy.fluid;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.blockentity.MultiBlockEntity;
@@ -13,14 +12,15 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityGeoGenerator extends com.denfop.blockentity.mechanism.generator.energy.BlockEntityGeoGenerator {
-
     private final SoilPollutionComponent pollutionSoil;
     private final AirPollutionComponent pollutionAir;
 
     public BlockEntityGeoGenerator(BlockPos pos, BlockState state) {
         super(10, 1, 1, BlockBaseMachine3Entity.geogenerator_iu, pos, state);
-        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("geo_generator_soil_pollution_amount", 0.35D)));
-        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("geo_generator_air_pollution_amount", 0.85D)));
+        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("geo_generator_soil_pollution_amount",
+                0.35D)));
+        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("geo_generator_air_pollution_amount",
+                0.85D)));
     }
 
     @Override
@@ -35,5 +35,4 @@ public class BlockEntityGeoGenerator extends com.denfop.blockentity.mechanism.ge
     public BlockTileEntity getBlock() {
         return IUItem.basemachine2.getBlock(getTeBlock());
     }
-
 }

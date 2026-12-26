@@ -35,7 +35,6 @@ public class ItemPattern extends Item implements PatternItem, IItemTab, IPropert
     public ItemPattern() {
         super(new Properties().setNoRepair().stacksTo(64));
         IUCore.proxy.addProperties(this);
-
     }
 
     @Override
@@ -56,7 +55,6 @@ public class ItemPattern extends Item implements PatternItem, IItemTab, IPropert
     @Override
     @OnlyIn(Dist.CLIENT)
     public float getItemProperty(ItemStack stack, ClientLevel level, LivingEntity entity, int p174679, String property) {
-
         if (property.trim().equals("written")) {
             if (stack.getItem() instanceof ItemPattern patternItem) {
                 if (!patternItem.hasPattern(stack)) {
@@ -64,7 +62,6 @@ public class ItemPattern extends Item implements PatternItem, IItemTab, IPropert
                 }
                 return Screen.hasShiftDown() ? 1.0F : 0.5F;
             }
-
         }
 
         return 0.0F;
@@ -76,7 +73,6 @@ public class ItemPattern extends Item implements PatternItem, IItemTab, IPropert
             p_41392_.add(new ItemStack(this, 1));
         }
     }
-
 
     public ItemStack getPreviewStack(ItemStack stack, HolderLookup.Provider provider) {
         if (!hasPattern(stack)) {
@@ -161,16 +157,14 @@ public class ItemPattern extends Item implements PatternItem, IItemTab, IPropert
     public void appendHoverText(ItemStack stack, TooltipContext p_339594_, List<Component> tooltip, TooltipFlag p_41424_) {
         super.appendHoverText(stack, p_339594_, tooltip, p_41424_);
         PatternStack pattern = getPattern(stack, p_339594_.registries());
-        if (pattern == null) return;
-
+        if (pattern == null)
+            return;
 
         tooltip.add(Component.translatable("iu.pattern_type")
                 .append(": ")
                 .append(Component.translatable("iu.pattern_type_" + pattern.typeRecipe().name().toLowerCase())));
 
-
         if (!pattern.output().isEmpty()) {
-
             List<Component> parts = new ArrayList<>();
 
             for (SameStack s : pattern.output()) {
@@ -190,9 +184,7 @@ public class ItemPattern extends Item implements PatternItem, IItemTab, IPropert
                     .append(joinComponents(parts)));
         }
 
-
         if (!pattern.inputs().isEmpty() && pattern.typeRecipe() != TypeRecipe.WORKBENCH) {
-
             List<Component> parts = new ArrayList<>();
 
             for (SameStack s : pattern.inputs()) {
@@ -212,10 +204,8 @@ public class ItemPattern extends Item implements PatternItem, IItemTab, IPropert
                     .append(joinComponents(parts)));
         }
 
-
         stack.set(DataComponentsInit.MODE, Keyboard.isKeyDown(Keyboard.KEY_LSHIFT) ? 1 : 0);
     }
-
 
     @Override
     public PatternStack getPattern(ItemStack stack, HolderLookup.Provider provider) {

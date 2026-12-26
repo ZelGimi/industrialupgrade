@@ -1,6 +1,5 @@
 package com.denfop.network.packet;
 
-
 import com.denfop.IUCore;
 import com.denfop.IUItem;
 import com.denfop.api.storage.autocrafting.SameStack;
@@ -19,13 +18,10 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import java.io.IOException;
 
 public class PacketUpdatePreCraft implements IPacket {
-
     private CustomPacketBuffer buffer;
 
     public PacketUpdatePreCraft() {
-
     }
-
 
     public PacketUpdatePreCraft(BlockEntityPreCraft base, boolean input, int slotId, SameStack sameStack, boolean item_to_fluid) {
         CustomPacketBuffer customPacketBuffer = new CustomPacketBuffer(base.registryAccess());
@@ -82,7 +78,8 @@ public class PacketUpdatePreCraft implements IPacket {
             BlockEntityPreCraft preCraft = (BlockEntityPreCraft) level.getBlockEntity(pos);
             if (level.getBlockEntity(pos) instanceof BlockEntityPreCraft controller && controller.network != null) {
                 int slotId = customPacketBuffer.readInt();
-                SameStack sameStack = SameStack.readFromNBT((CompoundTag) DecoderHandler.decode(customPacketBuffer), controller.registryAccess());
+                SameStack sameStack = SameStack.readFromNBT((CompoundTag) DecoderHandler.decode(customPacketBuffer),
+                        controller.registryAccess());
                 if (!sameStack.isItem() && sameStack.isFluid()) {
                     ItemStack stack = new ItemStack(IUItem.reinforcedFluidCell.getItem());
                     stack.set(DataComponentsInit.TYPE_RECIPE, true);
@@ -104,13 +101,10 @@ public class PacketUpdatePreCraft implements IPacket {
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
-
 
     @Override
     public EnumTypePacket getPacketType() {
         return EnumTypePacket.CLIENT;
     }
 }
-

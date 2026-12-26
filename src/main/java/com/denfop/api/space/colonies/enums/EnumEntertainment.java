@@ -35,5 +35,4 @@ public enum EnumEntertainment {
     public int getNeedPeople() {
         return needPeople;
     }
-
 }

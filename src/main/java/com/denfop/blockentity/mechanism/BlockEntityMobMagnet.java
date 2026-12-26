@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.blockentity.MultiBlockEntity;
@@ -20,17 +19,17 @@ import net.minecraft.world.phys.Vec3;
 import java.util.List;
 
 public class BlockEntityMobMagnet extends BlockEntityInventory {
-
     private final Energy energy;
 
     public BlockEntityMobMagnet(BlockPos pos, BlockState state) {
         super(BlockBaseMachine3Entity.mob_magnet, pos, state);
         this.energy = this.addComponent(Energy.asBasicSink(this, 10000, 14));
 
-        this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("mob_magnet_soil_pollution_amount", 0.1D)));
-        this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("mob_magnet_air_pollution_amount", 0.1D)));
+        this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("mob_magnet_soil_pollution_amount",
+                0.1D)));
+        this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("mob_magnet_air_pollution_amount",
+                0.1D)));
     }
-
 
     @Override
     public void updateEntityServer() {
@@ -38,15 +37,19 @@ public class BlockEntityMobMagnet extends BlockEntityInventory {
         if (this.level.getGameTime() % 4 == 0) {
             if (this.energy.getEnergy() > 20) {
                 AABB aabb = new AABB(
-                        this.worldPosition.getX() - 7, this.worldPosition.getY() - 4, this.worldPosition.getZ() - 7,
-                        this.worldPosition.getX() + 7, this.worldPosition.getY() + 4, this.worldPosition.getZ() + 7
+                        this.worldPosition.getX() - 7, this.worldPosition.getY() - 4, this.worldPosition.getZ()
+                        - 7,
+                        this.worldPosition.getX() + 7, this.worldPosition.getY() + 4, this.worldPosition.getZ()
+                        + 7
                 );
 
                 List<LivingEntity> entities = this.level.getEntitiesOfClass(LivingEntity.class, aabb);
 
                 for (LivingEntity entity : entities) {
-                    if (entity instanceof Player) continue;
-                    if (this.energy.getEnergy() < 20) break;
+                    if (entity instanceof Player)
+                        continue;
+                    if (this.energy.getEnergy() < 20)
+                        break;
 
                     this.energy.useEnergy(20);
 
@@ -58,7 +61,8 @@ public class BlockEntityMobMagnet extends BlockEntityInventory {
                     double y1 = this.worldPosition.getY() + 0.5D;
                     double z1 = this.worldPosition.getZ() + 0.5D;
 
-                    float distanceSqrd = (float) ((x1 - x2) * (x1 - x2) + (y1 - y2) * (y1 - y2) + (z1 - z2) * (z1 - z2));
+                    float distanceSqrd = (float)((x1 - x2) * (x1 - x2) + (y1 - y2) * (y1 - y2) + (z1 - z2) * (z1
+                            - z2));
                     if (distanceSqrd > 1.0F) {
                         Vec3 originalPos = new Vec3(x1, y1, z1);
                         Vec3 entityPos = entity.position().add(0.0D, entity.getBbHeight() / 2.0D, 0.0D);
@@ -69,12 +73,8 @@ public class BlockEntityMobMagnet extends BlockEntityInventory {
                     }
                 }
             }
-
         }
-
-
     }
-
 
     public MultiBlockEntity getTeBlock() {
         return BlockBaseMachine3Entity.mob_magnet;
@@ -83,5 +83,4 @@ public class BlockEntityMobMagnet extends BlockEntityInventory {
     public BlockTileEntity getBlock() {
         return IUItem.basemachine2.getBlock(getTeBlock());
     }
-
 }

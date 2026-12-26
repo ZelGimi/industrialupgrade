@@ -11,7 +11,6 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
 
 public class ScreenWirelessMatterCollector<T extends ContainerMenuWirelessMatterCollector> extends ScreenMain<ContainerMenuWirelessMatterCollector> {
-
     public ScreenWirelessMatterCollector(ContainerMenuWirelessMatterCollector guiContainer) {
         super(guiContainer);
         this.addWidget(TankWidget.createNormal(this, 96, 23, guiContainer.base.getFluidTank()));
@@ -36,6 +35,4 @@ public class ScreenWirelessMatterCollector<T extends ContainerMenuWirelessMatter
     public ResourceLocation getTexture() {
         return ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guimachine.png");
     }
-
-
 }

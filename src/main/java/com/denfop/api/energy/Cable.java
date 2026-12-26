@@ -1,10 +1,8 @@
 package com.denfop.api.energy;
 
-
 import net.minecraft.core.BlockPos;
 
 public class Cable {
-
     private final double limit;
     private final BlockPos pos;
 
@@ -20,5 +18,4 @@ public class Cable {
     public double getLimit() {
         return limit;
     }
-
 }

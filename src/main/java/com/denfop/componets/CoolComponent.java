@@ -1,6 +1,8 @@
 package com.denfop.componets;
 
 import com.denfop.IUItem;
+import com.denfop.api.item.armor.HazmatLike;
+import com.denfop.api.item.armor.VolcanoArmor;
 import com.denfop.api.otherenergies.cool.ICoolSink;
 import com.denfop.api.otherenergies.cool.ICoolTile;
 import com.denfop.api.otherenergies.cool.event.CoolTileLoadEvent;
@@ -22,6 +24,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.common.NeoForge;
 
 import java.io.IOException;
@@ -29,6 +32,10 @@ import java.util.Collections;
 import java.util.Set;
 
 public class CoolComponent extends AbstractComponent {
+    private static final double BURN_HEAT_RATIO = 0.90D;
+    private static final double BURN_RANGE = 0.75D;
+    private static final int BURN_SECONDS = 4;
+    private static final int BURN_CHECK_INTERVAL = 10;
 
     public static boolean cooling = true;
     public final Level world;
@@ -113,7 +120,6 @@ public class CoolComponent extends AbstractComponent {
         if (!this.parent.getLevel().isClientSide) {
             if (this.sinkDirections.isEmpty() && this.sourceDirections.isEmpty()) {
             } else {
-
                 this.createDelegate();
                 NeoForge.EVENT_BUS.post(new CoolTileLoadEvent(this.delegate, this.parent.getLevel()));
             }
@@ -121,7 +127,6 @@ public class CoolComponent extends AbstractComponent {
             this.loaded = true;
 
             Level world = parent.getLevel();
-
 
             BlockPos pos = parent.getBlockPos();
 
@@ -134,27 +139,23 @@ public class CoolComponent extends AbstractComponent {
                 coef = 1;
             }
         }
-
     }
 
     public void createDelegate() {
         if (this.delegate != null) {
         } else {
-            assert !this.sinkDirections.isEmpty() || !this.sourceDirections.isEmpty();
+            assert!this.sinkDirections.isEmpty() || !this.sourceDirections.isEmpty();
 
             if (this.sinkDirections.isEmpty()) {
                 this.delegate = new EnergyNetDelegateSource(this);
             } else {
                 this.delegate = new EnergyNetDelegateSink(this);
             }
-
         }
     }
 
     public void onUnloaded() {
         if (this.delegate != null) {
-
-
             NeoForge.EVENT_BUS.post(new CoolTileUnloadEvent(this.delegate, this.parent.getLevel()));
             this.delegate = null;
         }
@@ -164,12 +165,17 @@ public class CoolComponent extends AbstractComponent {
 
     @Override
     public boolean onBlockActivated(Player player, InteractionHand hand) {
-        if (!player.level().isClientSide() && player != null) {
-            if (this.getParent() instanceof BlockEntityMultiMachine multiMachine && player.getItemInHand(hand).getItem() instanceof ItemCoolingUpgrade<?>) {
+        if (player != null && !player.level().isClientSide()) {
+            if (isDangerouslyHot() && getBurnArea().intersects(player.getBoundingBox())) {
+                tryIgnitePlayer(player);
+            }
+            if (this.getParent() instanceof BlockEntityMultiMachine multiMachine && player.getItemInHand(hand).getItem() instanceof ItemCoolingUpgrade<
+                    ?>) {
+                ItemCoolingUpgrade<ItemCoolingUpgrade.Types> coolingUpgrade = (ItemCoolingUpgrade) player.getItemInHand(hand)
+                        .getItem();
 
-                ItemCoolingUpgrade<ItemCoolingUpgrade.Types> coolingUpgrade = (ItemCoolingUpgrade) player.getItemInHand(hand).getItem();
-
-                if (multiMachine.multi_process.getSizeWorkingSlot() <= coolingUpgrade.getTypeUpgrade(player.getItemInHand(hand)).getLevel()
+                if (multiMachine.multi_process.getSizeWorkingSlot() <= coolingUpgrade.getTypeUpgrade(player.getItemInHand(hand))
+                        .getLevel()
                         && !this.upgrade) {
                     this.upgrade = true;
                     this.meta = coolingUpgrade.getElement().getId();
@@ -177,8 +183,6 @@ public class CoolComponent extends AbstractComponent {
                     return true;
                 }
             }
-
-
         }
         return super.onBlockActivated(player, hand);
     }
@@ -214,7 +218,46 @@ public class CoolComponent extends AbstractComponent {
 
     @Override
     public boolean isServer() {
-        return false;
+        return true;
+    }
+
+    private boolean isDangerouslyHot() {
+        if (!cooling || !this.loaded || this.upgrade || this.sinkDirections.isEmpty())
+            return false;
+        double capacity = this.getCapacity();
+        double heat = this.getEnergy();
+        return capacity > 0.0D && Double.isFinite(capacity) && Double.isFinite(heat)
+                && heat >= capacity * BURN_HEAT_RATIO;
+    }
+
+    private AABB getBurnArea() {
+        return new AABB(this.parent.getBlockPos()).inflate(BURN_RANGE);
+    }
+
+    private void tryIgnitePlayer(Player player) {
+        if (!player.isAlive() || player.isCreative() || player.isSpectator())
+            return;
+
+        if (player.getRemainingFireTicks() > 20)
+            return;
+        if (VolcanoArmor.hasCompleteHazmat(player) || HazmatLike.hasCompleteHazmat(player))
+            return;
+        player.igniteForSeconds(BURN_SECONDS);
+    }
+
+    @Override
+    public void updateEntityServer() {
+        if (!isDangerouslyHot())
+            return;
+        Level level = this.parent.getLevel();
+        if (level == null || level.isClientSide() || this.parent.isRemoved())
+            return;
+
+        if (Math.floorMod(level.getGameTime() + this.parent.getBlockPos().asLong(), BURN_CHECK_INTERVAL) != 0)
+            return;
+        for (Player player : level.getEntitiesOfClass(Player.class, getBurnArea())) {
+            tryIgnitePlayer(player);
+        }
     }
 
     public double getCapacity() {
@@ -237,7 +280,6 @@ public class CoolComponent extends AbstractComponent {
     }
 
     public double addEnergy(double amount) {
-
         this.buffer.storage += amount * this.coef;
         this.buffer.storage = Math.min(this.buffer.storage, this.buffer.capacity);
         this.buffer.storage = Math.max(this.buffer.storage, 0);
@@ -247,7 +289,6 @@ public class CoolComponent extends AbstractComponent {
         if (this.delegate instanceof ICoolSink) {
             if (!cooling)
                 this.buffer.storage = 0;
-
         }
         return amount;
     }
@@ -265,7 +306,6 @@ public class CoolComponent extends AbstractComponent {
         this.meta = 0;
         return new ItemStack(IUItem.coolupgrade.getStack(meta));
     }
-
 
     public boolean canUseEnergy(double amount) {
         return this.buffer.storage >= amount;
@@ -315,13 +355,9 @@ public class CoolComponent extends AbstractComponent {
         this.buffer.sourceTier = tier;
     }
 
-
     public void setDirections(Set<Direction> sinkDirections, Set<Direction> sourceDirections) {
-
         if (this.delegate != null) {
-
-
-            assert !this.parent.getLevel().isClientSide;
+            assert!this.parent.getLevel().isClientSide;
             delegate.sinkDirections = sinkDirections;
             delegate.sourceDirections = sourceDirections;
             NeoForge.EVENT_BUS.post(new CoolTileUnloadEvent(this.delegate, this.world));
@@ -338,11 +374,9 @@ public class CoolComponent extends AbstractComponent {
         if (this.delegate != null) {
             delegate.sinkDirections = sinkDirections;
             delegate.sourceDirections = sourceDirections;
-            assert !this.parent.getLevel().isClientSide;
+            assert!this.parent.getLevel().isClientSide;
             NeoForge.EVENT_BUS.post(new CoolTileLoadEvent(this.delegate, this.world));
         }
-
-
     }
 
     public Set<Direction> getSourceDirs() {
@@ -360,6 +394,4 @@ public class CoolComponent extends AbstractComponent {
     private double getSourceEnergy() {
         return this.buffer.storage;
     }
-
-
 }

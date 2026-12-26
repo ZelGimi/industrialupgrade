@@ -9,7 +9,6 @@ import net.minecraft.world.item.ItemStack;
 import java.util.Objects;
 
 public record UpgradeKit(ItemStack input, ItemStack output) {
-
     public static final Codec<UpgradeKit> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             ContainerItem.CUSTOM_ITEMSTACK_CODEC.fieldOf("input").forGetter(UpgradeKit::input),
             ContainerItem.CUSTOM_ITEMSTACK_CODEC.fieldOf("output").forGetter(UpgradeKit::output)

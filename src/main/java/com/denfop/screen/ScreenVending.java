@@ -9,7 +9,6 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
 
 public class ScreenVending<T extends ContainerMenuVending> extends ScreenMain<ContainerMenuVending> {
-
     private final boolean contains;
 
     public ScreenVending(ContainerMenuVending guiContainer, final boolean contains) {
@@ -21,7 +20,6 @@ public class ScreenVending<T extends ContainerMenuVending> extends ScreenMain<Co
             this.inventory.addY(89);
             this.addWidget(new ImageInterfaceWidget(this, 0, 0, this.imageWidth, this.imageHeight));
         }
-
     }
 
     @Override
@@ -42,26 +40,25 @@ public class ScreenVending<T extends ContainerMenuVending> extends ScreenMain<Co
                 if (!this.container.base.inventoryBuyPrivate
                         .get(i).isEmpty()) {
                     final int finalI = i;
-                    new TooltipWidget(this, xDisplayPosition2, 16, 18, 18).withTooltip(() ->   com.denfop.utils.ModUtils.cleanComponentString(this.container.base.inventoryBuyPrivate
-                      .get(finalI)
-                            .getDisplayName().getString())).drawForeground(poseStack, par1, par2);
+                    new TooltipWidget(this, xDisplayPosition2, 16, 18, 18).withTooltip(() -> this.container.base.inventoryBuyPrivate
+                            .get(finalI)
+                            .getHoverName().getString()).drawForeground(poseStack, par1, par2);
                 }
                 if (!this.container.base.inventorySellPrivate
                         .get(i).isEmpty()) {
                     final int finalI = i;
-                    new TooltipWidget(this, xDisplayPosition2, 60, 18, 18).withTooltip(() ->   com.denfop.utils.ModUtils.cleanComponentString(this.container.base.inventorySellPrivate
-                           .get(finalI)
-                            .getDisplayName().getString())).drawForeground(poseStack, par1, par2);
-
+                    new TooltipWidget(this, xDisplayPosition2, 60, 18, 18).withTooltip(() -> this.container.base.inventorySellPrivate
+                            .get(finalI)
+                            .getHoverName().getString()).drawForeground(poseStack, par1, par2);
                 }
             }
         }
     }
 
     @Override
-    protected void drawGuiContainerBackgroundLayer(GuiGraphics poseStack, final float partialTicks, final int mouseX, final int mouseY) {
+    protected void drawGuiContainerBackgroundLayer(GuiGraphics poseStack, final float partialTicks, final int mouseX,
+            final int mouseY) {
         super.drawGuiContainerBackgroundLayer(poseStack, partialTicks, mouseX, mouseY);
-
 
         int sizeWorkingSlot = container.base.getStyle().ordinal() + 1;
         int startPosX = -sizeWorkingSlot * 10;
@@ -73,8 +70,6 @@ public class ScreenVending<T extends ContainerMenuVending> extends ScreenMain<Co
         }
 
         for (int i = 0; i < sizeWorkingSlot; i++) {
-
-
             int xDisplayPosition2 = dop + (46 - sizeWorkingSlot) * i - sizeWorkingSlot * 10 + 20;
             if (contains) {
                 bindTexture(ScreenWidget.commonTexture1);
@@ -94,9 +89,7 @@ public class ScreenVending<T extends ContainerMenuVending> extends ScreenMain<Co
                         6,
                         6
                 );
-
             } else {
-
                 if (!this.container.base.inventoryBuyPrivate.get(i).isEmpty()) {
                     this.drawItemStack(poseStack, xDisplayPosition2, 17,
                             this.container.base.inventoryBuyPrivate.get(i)
@@ -105,15 +98,12 @@ public class ScreenVending<T extends ContainerMenuVending> extends ScreenMain<Co
                 if (!this.container.base.inventorySellPrivate.get(i).isEmpty()) {
                     this.drawItemStack(poseStack, xDisplayPosition2, 61, this.container.base.inventorySellPrivate.get(i));
                 }
-
             }
         }
     }
-
 
     @Override
     protected ResourceLocation getTexture() {
         return ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guimachine.png");
     }
-
 }

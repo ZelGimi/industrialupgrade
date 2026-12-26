@@ -20,11 +20,9 @@ public enum CoolType implements ISubEnum, ICableItem {
     private static final Map<String, CoolType> nameMap = new HashMap<>();
 
     static {
-
         for (CoolType type : values) {
             nameMap.put(type.getName(), type);
         }
-
     }
 
     public final int maxInsulation;
@@ -73,7 +71,6 @@ public enum CoolType implements ISubEnum, ICableItem {
     public String getMainPath() {
         return "cool";
     }
-
 
     @Override
     public ResourceLocation getRecourse() {

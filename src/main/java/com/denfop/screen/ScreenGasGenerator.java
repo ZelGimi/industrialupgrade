@@ -10,14 +10,13 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
 
 public class ScreenGasGenerator<T extends ContainerMenuGasGenerator> extends ScreenMain<ContainerMenuGasGenerator> {
-
     public ContainerMenuGasGenerator container;
     public String name;
 
     public ScreenGasGenerator(ContainerMenuGasGenerator container1) {
         super(container1);
         this.container = container1;
-        this.addWidget(TankWidget.createNormal(this, 70, 20, (container.base).fluidTank));
+        this.addWidget(TankWidget.createNormal(this, 70, 20,(container.base).fluidTank));
         this.addComponent(new ScreenWidget(this, 3, 14, EnumTypeComponent.SOUND_BUTTON,
                 new WidgetDefault<>(new ComponentSoundButton(this.container.base, 10, this.container.base))
         ));
@@ -27,9 +26,7 @@ public class ScreenGasGenerator<T extends ContainerMenuGasGenerator> extends Scr
         this.addComponent(new ScreenWidget(this, 32, 40, EnumTypeComponent.FLUID_PART2,
                 new WidgetDefault<>(new EmptyWidget())
         ));
-
     }
-
 
     @Override
     protected ResourceLocation getTexture() {
@@ -44,8 +41,5 @@ public class ScreenGasGenerator<T extends ContainerMenuGasGenerator> extends Scr
             bindTexture(ResourceLocation.tryBuild("industrialupgrade", "textures/gui/infobutton.png"));
             this.drawTexturedRect(poseStack, 3.0D, 3.0D, 10.0D, 10.0D, 0.0D, 0.0D);
         }
-
     }
-
-
 }

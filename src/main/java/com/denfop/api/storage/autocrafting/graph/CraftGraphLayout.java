@@ -3,83 +3,74 @@ package com.denfop.api.storage.autocrafting.graph;
 import java.util.*;
 
 public class CraftGraphLayout {
-    public static final float NODE_WIDTH = 18.0f;
-    public static final float NODE_HEIGHT = 18.0f;
-    public static final float H_SPACING = 10.0f;
-    public static final float V_SPACING = 20.0f;
+    public static final float NODE_WIDTH = 124, NODE_HEIGHT = 52,
+            H_SPACING = 28, V_SPACING = 92;
 
     public void layout(CraftGraph graph) {
-        if (graph == null || !graph.isLayoutDirty()) {
+        if (graph == null || !graph.isLayoutDirty())
             return;
+        Map<Integer, Integer> degrees = new HashMap<>(), ranks = new HashMap<>();
+        PriorityQueue<Integer> ready = new PriorityQueue<>();
+        for (CraftNode n : graph.getNodes()) {
+            degrees.put(n.getId(), n.getParents().size());
+            ranks.put(n.getId(), 0);
+            if (n.getParents().isEmpty())
+                ready.add(n.getId());
         }
-        Map<Integer, List<CraftNode>> layers = new TreeMap<>();
-        for (CraftNode node : graph.getNodes()) {
-            layers.computeIfAbsent(node.getDepth(), d -> new ArrayList<>()).add(node);
-        }
-        for (Map.Entry<Integer, List<CraftNode>> entry : layers.entrySet()) {
-            int depth = entry.getKey();
-            List<CraftNode> layer = entry.getValue();
-            layer.sort(Comparator.comparingInt(CraftNode::getId));
-            float totalWidth = layer.size() * NODE_WIDTH + Math.max(0, layer.size() - 1) * H_SPACING;
-            float startX = -totalWidth / 2.0f + NODE_WIDTH / 2.0f;
-            float y = depth * V_SPACING;
-            for (int i = 0; i < layer.size(); i++) {
-                CraftNode node = layer.get(i);
-                node.setX(startX + i * (NODE_WIDTH + H_SPACING));
-                node.setY(y);
+        int processed = 0;
+        while (!ready.isEmpty()) {
+            int id = ready.remove();
+            processed++;
+            CraftNode n = graph.getNode(id);
+            for (int child : n.getChildren()) {
+                ranks.merge(child, ranks.get(id) + 1, Math::max);
+                if (degrees.computeIfPresent(child,(k, d) -> d - 1) == 0)
+                    ready.add(child);
             }
         }
-        relaxToParents(graph, layers, 2);
-        graph.setLayoutDirty(false);
-    }
-
-    private void relaxToParents(CraftGraph graph, Map<Integer, List<CraftNode>> layers, int passes) {
-        for (int pass = 0; pass < passes; pass++) {
-            for (Map.Entry<Integer, List<CraftNode>> entry : layers.entrySet()) {
-                List<CraftNode> layer = entry.getValue();
-                for (CraftNode node : layer) {
-                    if (node.getParents().isEmpty()) {
-                        continue;
-                    }
-                    float avgParentX = 0.0f;
+        if (processed != graph.size())
+            graph.setIncomplete(true);
+        Map<Integer, List<CraftNode>> layers = new TreeMap<>();
+        for (CraftNode n : graph.getNodes()) {
+            n.setDepth(ranks.getOrDefault(n.getId(), 0));
+            layers.computeIfAbsent(n.getDepth(), k -> new ArrayList<>()).add(n);
+        }
+        for (List<CraftNode> layer : layers.values()) {
+            layer.sort(Comparator.comparingInt(CraftNode::getId));
+            position(layer);
+        }
+        List<List<CraftNode>> order = new ArrayList<>(layers.values());
+        for (int pass = 0; pass < 6; pass++) {
+            boolean down = pass % 2 == 0;
+            for (int i = 0; i < order.size(); i++) {
+                List<CraftNode> layer = order.get(down ? i : order.size() - 1 - i);
+                Map<Integer, Double> bary = new HashMap<>();
+                for (CraftNode n : layer) {
+                    List<Integer> peers = down ? n.getParents() : n.getChildren();
+                    double sum = 0;
                     int count = 0;
-                    for (Integer parentId : node.getParents()) {
-                        CraftNode parent = graph.getNode(parentId);
-                        if (parent != null) {
-                            avgParentX += parent.getX();
+                    for (int peer : peers) {
+                        CraftNode p = graph.getNode(peer);
+                        if (p != null) {
+                            sum += p.getX();
                             count++;
                         }
                     }
-                    if (count > 0) {
-                        avgParentX /= count;
-                        node.setX((node.getX() * 0.65f) + (avgParentX * 0.35f));
-                    }
+                    bary.put(n.getId(), count == 0 ? (double) n.getX() : sum / count);
                 }
-                enforceSpacing(layer);
+                layer.sort(Comparator.<CraftNode> comparingDouble(n -> bary.get(n.getId())).thenComparingInt(CraftNode::getId));
+                position(layer);
             }
         }
+        graph.setLayoutDirty(false);
     }
 
-    private void enforceSpacing(List<CraftNode> layer) {
-        layer.sort(Comparator.comparingDouble(CraftNode::getX));
-        float minDist = NODE_WIDTH + H_SPACING;
-        for (int i = 1; i < layer.size(); i++) {
-            CraftNode prev = layer.get(i - 1);
-            CraftNode curr = layer.get(i);
-            float wanted = prev.getX() + minDist;
-            if (curr.getX() < wanted) {
-                curr.setX(wanted);
-            }
-        }
-        float min = Float.MAX_VALUE;
-        float max = -Float.MAX_VALUE;
-        for (CraftNode node : layer) {
-            min = Math.min(min, node.getX());
-            max = Math.max(max, node.getX());
-        }
-        float center = (min + max) * 0.5f;
-        for (CraftNode node : layer) {
-            node.setX(node.getX() - center);
+    private static void position(List<CraftNode> layer) {
+        float step = NODE_WIDTH + H_SPACING;
+        for (int i = 0; i < layer.size(); i++) {
+            CraftNode n = layer.get(i);
+            n.setX((i - (layer.size() - 1) / 2f) * step);
+            n.setY(n.getDepth() * V_SPACING);
         }
     }
 }

@@ -10,7 +10,6 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.client.ClientHooks;
 
@@ -20,39 +19,54 @@ import static net.minecraft.world.item.ItemDisplayContext.GROUND;
 public class TileEntityRenderApiary implements BlockEntityRenderer<BlockEntityApiary> {
     public static boolean register = false;
     private final BlockEntityRendererProvider.Context contex;
-    private ItemStack flower;
     private float rotation;
     private float prevRotation;
 
     public TileEntityRenderApiary(BlockEntityRendererProvider.Context p_173636_) {
         this.contex = p_173636_;
-
     }
 
     @Override
     public void render(BlockEntityApiary te, float partialTicks, PoseStack poseStack,
-                       MultiBufferSource bufferSource, int packedLight, int combinedOverlay) {
-        if (te.problemList != null && !te.problemList.isEmpty()) {
-            if (!register) {
-                register = true;
-                this.flower = new ItemStack(Items.POPPY);
+            MultiBufferSource bufferSource, int packedLight, int combinedOverlay) {
+        if (te.problemList == null || te.problemList.isEmpty()) {
+            return;
+        }
+        register = true;
+        if (!te.problemList.contains(EnumProblem.FOOD) && !te.problemList.contains(EnumProblem.JELLY)) {
+            return;
+        }
+
+        final var queen = te.getQueen();
+        if (queen == null) {
+            return;
+        }
+        final var crop = queen.getCropFlower();
+        if (crop == null) {
+            return;
+        }
+
+        ItemStack flower = ItemStack.EMPTY;
+        for (ItemStack drop : crop.getDrops()) {
+            if (drop != null && !drop.isEmpty()) {
+                flower = drop;
+                break;
             }
-            if (flower == null)
-                this.flower = new ItemStack(Items.POPPY);
-            if (te.problemList.contains(EnumProblem.FOOD) || te.problemList.contains(EnumProblem.JELLY))
-                renderItem(flower, te.getLevel(), poseStack, bufferSource, packedLight, combinedOverlay, partialTicks);
+        }
+        if (flower.isEmpty()) {
+            flower = crop.getStack();
+        }
+        if (flower != null && !flower.isEmpty() && te.getLevel() != null) {
+            renderItem(flower, te.getLevel(), poseStack, bufferSource, packedLight, combinedOverlay, partialTicks);
         }
     }
 
     private int transformModelCount(PoseStack poseStack, float partialTicks
     ) {
-
         int modelCount = 1;
         float offsetY = 1.0F;
 
-
         poseStack.translate(0.5, 0.25F * offsetY + 0.25, 0.5);
-
 
         poseStack.scale(0.75F, 0.75F, 0.75F);
 
@@ -63,11 +77,11 @@ public class TileEntityRenderApiary implements BlockEntityRenderer<BlockEntityAp
 
         poseStack.mulPose(Axis.YP.rotationDegrees(rotation));
 
-
         return modelCount;
     }
 
-    public void renderItem(ItemStack itemStack, Level level, PoseStack poseStack, MultiBufferSource buffer, int light, int overlay, float partialTicks) {
+    public void renderItem(ItemStack itemStack, Level level, PoseStack poseStack, MultiBufferSource buffer,
+            int light, int overlay, float partialTicks) {
         if (itemStack.isEmpty()) {
             return;
         }
@@ -104,7 +118,8 @@ public class TileEntityRenderApiary implements BlockEntityRenderer<BlockEntityAp
                         GROUND,
                         false
                 );
-                contex.getItemRenderer().render(itemStack, FIXED, false, poseStack, buffer, light, overlay, transformedModel);
+                contex.getItemRenderer().render(itemStack, FIXED, false, poseStack, buffer, light, overlay,
+                        transformedModel);
                 poseStack.popPose();
             }
 

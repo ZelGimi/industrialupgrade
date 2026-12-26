@@ -24,11 +24,9 @@ import java.util.Set;
 ;
 
 public enum BlockImpSolarEnergyEntity implements MultiBlockEntity, MultiBlockItem {
-
     imp_se_gen(BlockEntityImpSolarGenerator.class, 0),
 
     ;
-
 
     private final Class<? extends BlockEntityBase> teClass;
     private final int itemMeta;
@@ -40,27 +38,22 @@ public enum BlockImpSolarEnergyEntity implements MultiBlockEntity, MultiBlockIte
 
     BlockImpSolarEnergyEntity(final Class<? extends BlockEntityBase> teClass, final int itemMeta) {
         this(teClass, itemMeta, Rarity.UNCOMMON);
-
     }
 
     BlockImpSolarEnergyEntity(final Class<? extends BlockEntityBase> teClass, final int itemMeta, final Rarity rarity) {
         this.teClass = teClass;
         this.itemMeta = itemMeta;
         this.rarity = rarity;
-
-
     }
 
     public void buildDummies() {
         final ModContainer mc = IUCore.instance.modContainer;
-        if (mc == null || !Constants.MOD_ID.equals(mc.getModId())) {
-            throw new IllegalAccessError("Don't mess with this please.");
-        }
+
         if (this.getTeClass() != null) {
             try {
-                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO, defaultState);
+                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO,
+                        defaultState);
             } catch (Exception e) {
-
             }
         }
     }
@@ -107,7 +100,6 @@ public enum BlockImpSolarEnergyEntity implements MultiBlockEntity, MultiBlockIte
         return this.itemMeta;
     }
 
-
     @Override
     public boolean hasItem() {
         return true;
@@ -120,7 +112,6 @@ public enum BlockImpSolarEnergyEntity implements MultiBlockEntity, MultiBlockIte
 
     @Override
     public boolean hasActive() {
-        // TODO Auto-generated method stub
         return true;
     }
 
@@ -161,5 +152,4 @@ public enum BlockImpSolarEnergyEntity implements MultiBlockEntity, MultiBlockIte
     public boolean hasUniqueRender(final ItemStack itemStack) {
         return false;
     }
-
 }

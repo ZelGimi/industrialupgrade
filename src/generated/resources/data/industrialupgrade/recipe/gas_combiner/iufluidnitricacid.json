@@ -1,0 +1,26 @@
+{
+  "type": "industrialupgrade:gas_combiner",
+  "inputs": [
+    {
+      "type": "fluid",
+      "amount": 400,
+      "id": "industrialupgrade:iufluidnitrogendioxide",
+      "toFluidRecipe": true
+    },
+    {
+      "type": "fluid",
+      "amount": 300,
+      "id": "minecraft:water",
+      "toFluidRecipe": true
+    }
+  ],
+  "isFluidRecipe": true,
+  "outputs": [
+    {
+      "type": "fluid",
+      "amount": 400,
+      "id": "industrialupgrade:iufluidnitricacid",
+      "toFluidRecipe": true
+    }
+  ]
+}

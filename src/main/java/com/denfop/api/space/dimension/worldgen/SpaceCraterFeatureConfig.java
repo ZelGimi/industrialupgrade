@@ -14,7 +14,6 @@ public record SpaceCraterFeatureConfig(
         boolean centralPeaks,
         boolean ejectaBlanket
 ) implements FeatureConfiguration {
-
     public static final Codec<SpaceCraterFeatureConfig> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             BlockState.CODEC.fieldOf("primary").forGetter(SpaceCraterFeatureConfig::primary),
             BlockState.CODEC.fieldOf("rim").forGetter(SpaceCraterFeatureConfig::rim),

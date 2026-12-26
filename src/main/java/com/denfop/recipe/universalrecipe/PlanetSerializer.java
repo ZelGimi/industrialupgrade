@@ -16,37 +16,31 @@ import java.util.List;
 import static com.denfop.api.space.SpaceInit.regPlanet;
 
 public class PlanetSerializer implements RecipeSerializer<PlanetRecipe> {
-    public static List<String> stringList = new ArrayList<>();
     public static final MapCodec<PlanetRecipe> MAP_CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
             Codec.STRING.fieldOf("name").forGetter(p -> p.name),
             Codec.STRING.fieldOf("system").forGetter(p -> p.systemName),
             Codec.STRING.fieldOf("texture").forGetter(p -> p.texturePath),
-            Codec.STRING.xmap(EnumLevels::valueOf, EnumLevels::name)
-                    .fieldOf("level").forGetter(p -> p.level),
+            Codec.STRING.xmap(str -> EnumLevels.valueOf(str.toUpperCase()), EnumLevels::name).fieldOf("level").forGetter(s
+            -> s.level),
+
             Codec.STRING.fieldOf("star").forGetter(p -> p.starName),
             Codec.INT.fieldOf("temperature").forGetter(p -> p.temperature),
             Codec.BOOL.fieldOf("pressure").forGetter(p -> p.pressure),
             Codec.DOUBLE.fieldOf("distance").forGetter(p -> p.distance),
-            Codec.STRING.xmap(EnumType::valueOf, EnumType::name)
-                    .fieldOf("type").forGetter(p -> p.type),
+            Codec.STRING.xmap(str -> EnumType.valueOf(str.toUpperCase()), EnumType::name).fieldOf("type_body").forGetter(s
+            -> s.type),
+
             Codec.BOOL.fieldOf("oxygen").forGetter(p -> p.oxygen),
             Codec.BOOL.fieldOf("colonies").forGetter(p -> p.colonies),
             Codec.INT.fieldOf("angle").forGetter(p -> p.angle),
             Codec.DOUBLE.fieldOf("time").forGetter(p -> p.time),
             Codec.DOUBLE.fieldOf("size").forGetter(p -> p.size),
-            Codec.DOUBLE.fieldOf("rotation").forGetter(p -> p.rotation)
-    ).apply(instance, (name, systemStr, textureStr, levelStr, starStr, temp, pressure, distance, typeStr, oxygen, colonies, angle, time, size, rotation) -> {
-
-        ResourceLocation texture = ResourceLocation.parse(textureStr + ".png");
-        if (!stringList.contains("planet_" + name)) {
-            regPlanet.add(() -> new Planet(name, SpaceNet.instance.getSystem().stream()
-                    .filter(s -> s.getName().equals(systemStr.toLowerCase()))
-                    .findFirst()
-                    .orElseThrow(() -> new IllegalArgumentException("System not found: " + systemStr)), texture, levelStr, (IStar) SpaceNet.instance.getBodyFromName(starStr), temp, pressure, distance, typeStr,
-                    oxygen, colonies, angle, time, size, rotation));
-            stringList.add("planet_" + name);
-        }
-        return new PlanetRecipe(name, systemStr, textureStr, levelStr, starStr, temp, pressure, distance, typeStr, oxygen, colonies, angle, time, size, rotation);
+            Codec.DOUBLE.fieldOf("rotation").forGetter(p -> p.rotation),
+            Codec.STRING.optionalFieldOf("ring", "").forGetter(p -> p.ring == null ? "" : p.ring.name())
+    ).apply(instance,(name, systemStr, textureStr, levelStr, starStr, temp, pressure, distance, typeStr, oxygen,
+            colonies, angle, time, size, rotation, ring) -> {
+        return new PlanetRecipe(name, systemStr, textureStr, levelStr, starStr, temp, pressure, distance, typeStr,
+                oxygen, colonies, angle, time, size, rotation, PlanetRecipe.parseRing(ring));
     }));
     public static final StreamCodec<RegistryFriendlyByteBuf, PlanetRecipe> STREAM_CODEC =
             StreamCodec.of(
@@ -66,7 +60,8 @@ public class PlanetSerializer implements RecipeSerializer<PlanetRecipe> {
                         ByteBufCodecs.DOUBLE.encode(buf, recipe.time);
                         ByteBufCodecs.DOUBLE.encode(buf, recipe.size);
                         ByteBufCodecs.DOUBLE.encode(buf, recipe.rotation);
-                    },
+                        ByteBufCodecs.STRING_UTF8.encode(buf, recipe.ring == null ? "" : recipe.ring.name());
+    },
                     buf -> {
                         String name = ByteBufCodecs.STRING_UTF8.decode(buf);
                         String systemStr = ByteBufCodecs.STRING_UTF8.decode(buf);
@@ -83,21 +78,14 @@ public class PlanetSerializer implements RecipeSerializer<PlanetRecipe> {
                         double time = ByteBufCodecs.DOUBLE.decode(buf);
                         double size = ByteBufCodecs.DOUBLE.decode(buf);
                         double rotation = ByteBufCodecs.DOUBLE.decode(buf);
-                        ResourceLocation texture = ResourceLocation.parse(textureStr + ".png");
-                        if (!stringList.contains("planet_" + name)) {
-                            regPlanet.add(() -> new Planet(name, SpaceNet.instance.getSystem().stream()
-                                    .filter(s -> s.getName().equals(systemStr.toLowerCase()))
-                                    .findFirst()
-                                    .orElseThrow(() -> new IllegalArgumentException("System not found: " + systemStr)), texture, level, (IStar) SpaceNet.instance.getBodyFromName(starStr), temp, pressure, distance, typeStr,
-                                    oxygen, colonies, angle, time, size, rotation));
-                            stringList.add("planet_" + name);
-                        }
+                        EnumRing ring = PlanetRecipe.parseRing(ByteBufCodecs.STRING_UTF8.decode(buf));
+
                         return new PlanetRecipe(
                                 name, systemStr, textureStr, level, starStr,
                                 temp, pressure, distance, typeStr,
-                                oxygen, colonies, angle, time, size, rotation
+                                oxygen, colonies, angle, time, size, rotation, ring
                         );
-                    }
+    }
             );
 
     @Override
@@ -108,5 +96,4 @@ public class PlanetSerializer implements RecipeSerializer<PlanetRecipe> {
     public StreamCodec<RegistryFriendlyByteBuf, PlanetRecipe> streamCodec() {
         return STREAM_CODEC;
     }
-
 }

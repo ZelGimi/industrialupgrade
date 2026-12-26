@@ -1,0 +1,29 @@
+{
+  "type": "industrialupgrade:orewashing",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:crushed/mikhail",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:purifiedcrushed/mikhail",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:itemdust/stone_dust",
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "amount": 1000
+  }
+}

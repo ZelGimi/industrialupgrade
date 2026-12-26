@@ -1,23 +1,21 @@
 package com.denfop.network;
 
-
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.fml.loading.FMLEnvironment;
 
 public final class Sides<T> {
-
     private final T clientInstance;
     private final T serverInstance;
 
     public Sides(String serverClass, String clientClass) {
         try {
-            this.clientInstance = FMLEnvironment.dist == Dist.CLIENT ? (T) Class.forName(clientClass).newInstance() : null;
+            this.clientInstance = FMLEnvironment.dist == Dist.CLIENT ? (T) Class.forName(clientClass).newInstance()
+                    : null;
             this.serverInstance = (T) Class.forName(serverClass).newInstance();
         } catch (Exception var4) {
             throw new RuntimeException(var4);
         }
     }
-
 
     public T getClient() {
         return clientInstance;
@@ -26,5 +24,4 @@ public final class Sides<T> {
     public T getServer() {
         return serverInstance;
     }
-
 }

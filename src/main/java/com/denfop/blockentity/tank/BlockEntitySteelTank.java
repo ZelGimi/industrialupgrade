@@ -1,6 +1,5 @@
 package com.denfop.blockentity.tank;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.blockentity.MultiBlockEntity;
@@ -19,9 +18,9 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
 public class BlockEntitySteelTank extends BlockEntityLiquedTank {
-
     public BlockEntitySteelTank(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismInt("steel_tank_tank_capacity", 10), BlockBaseMachine3Entity.steel_tank, pos, state);
+        super(ModConfig.mechanismInt("steel_tank_tank_capacity", 10), BlockBaseMachine3Entity.steel_tank, pos,
+                state);
         this.containerslot1.setTypeItemSlot(Inventory.TypeItemSlot.NONE);
     }
 
@@ -31,7 +30,8 @@ public class BlockEntitySteelTank extends BlockEntityLiquedTank {
     }
 
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player entityPlayer, ContainerMenuBase<? extends CustomWorldContainer> isAdmin) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player entityPlayer,
+            ContainerMenuBase<? extends CustomWorldContainer> isAdmin) {
         return null;
     }
 
@@ -42,5 +42,4 @@ public class BlockEntitySteelTank extends BlockEntityLiquedTank {
     public BlockTileEntity getBlock() {
         return IUItem.basemachine2.getBlock(getTeBlock());
     }
-
 }

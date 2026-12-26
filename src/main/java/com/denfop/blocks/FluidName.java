@@ -7,7 +7,6 @@ import net.minecraft.world.level.material.Fluid;
 import net.neoforged.neoforge.registries.DeferredHolder;
 
 public enum FluidName implements ISubEnum {
-
     fluidneutron,
     fluidhelium,
     fluidgasoline,
@@ -113,7 +112,6 @@ public enum FluidName implements ISubEnum {
     fluidnitrogenhydride(),
     fluidnitrogendioxide(),
     fluidnitricacid(),
-
 
     fluidbenzene,
 
@@ -226,7 +224,6 @@ public enum FluidName implements ISubEnum {
     private DeferredHolder<Fluid, IUFluid> instance;
     private FluidHandler handler;
 
-
     FluidName(FluidName fluidName) {
         this(true);
         this.fluidname = fluidName;
@@ -274,14 +271,16 @@ public enum FluidName implements ISubEnum {
                 return ResourceLocation.tryBuild(Constants.MOD_ID, "block/fluid/molten_flow");
             } else {
                 String type = flowing && this.hasFlowTexture ? "flow" : "still";
-                return ResourceLocation.tryBuild(Constants.MOD_ID, "block/fluid/" + this.name().substring(5).toLowerCase() + "_" + type);
+                return ResourceLocation.tryBuild(Constants.MOD_ID, "block/fluid/" + this.name().substring(5).toLowerCase()
+                        + "_" + type);
             }
         } else {
             if (fluidname.name().startsWith("fluidmolten")) {
                 return ResourceLocation.tryBuild(Constants.MOD_ID, "block/fluid/molten_flow");
             } else {
                 String type = flowing && this.hasFlowTexture ? "flow" : "still";
-                return ResourceLocation.tryBuild(Constants.MOD_ID, "block/fluid/" + fluidname.name().substring(5).toLowerCase() + "_" + type);
+                return ResourceLocation.tryBuild(Constants.MOD_ID, "block/fluid/" + fluidname.name().substring(5).toLowerCase()
+                        + "_" + type);
             }
         }
     }
@@ -289,7 +288,6 @@ public enum FluidName implements ISubEnum {
     public boolean hasInstance() {
         return this.instance != null;
     }
-
 
     public DeferredHolder<Fluid, IUFluid> getInstance() {
         if (this.instance == null) {

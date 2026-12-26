@@ -14,7 +14,6 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandlerItem;
 import org.apache.commons.lang3.mutable.MutableObject;
 
 public class InventoryFluid extends Inventory {
-
     private TypeFluidSlot typeFluidSlot;
 
     public InventoryFluid(CustomWorldContainer base1, int count) {
@@ -41,7 +40,6 @@ public class InventoryFluid extends Inventory {
         try {
             handler = singleStack.getCapability(Capabilities.FluidHandler.ITEM, null);
         } catch (Exception e) {
-
         }
         if (ModUtils.isEmpty(singleStack)) {
             return false;
@@ -57,10 +55,10 @@ public class InventoryFluid extends Inventory {
                 }
             }
 
-            return (this.typeFluidSlot == TypeFluidSlot.OUTPUT || this.typeFluidSlot == TypeFluidSlot.INPUT_OUTPUT) && handler.getFluidInTank(0).isEmpty();
+            return (this.typeFluidSlot == TypeFluidSlot.OUTPUT || this.typeFluidSlot == TypeFluidSlot.INPUT_OUTPUT)
+                    && handler.getFluidInTank(0).isEmpty();
         }
     }
-
 
     public FluidStack drain(Fluid fluid, int maxAmount, MutableObject<ItemStack> output, boolean simulate) {
         output.setValue(null);
@@ -79,13 +77,12 @@ public class InventoryFluid extends Inventory {
                 if (fluid == Fluids.EMPTY) {
                     fs = handler.drain(maxAmount, IFluidHandler.FluidAction.EXECUTE);
                 } else {
-                    fs = handler.drain(new FluidStack(fluid, Math.min(maxAmount, handler.getFluidInTank(0).getAmount())), IFluidHandler.FluidAction.EXECUTE);
+                    fs = handler.drain(new FluidStack(fluid, Math.min(maxAmount, handler.getFluidInTank(0).getAmount())),
+                            IFluidHandler.FluidAction.EXECUTE);
                 }
                 if (!fs.isEmpty() && fs.getAmount() > 0) {
-
                     ItemStack inPlace;
                     inPlace = handler.getContainer();
-
 
                     assert fs.getAmount() > 0;
 
@@ -128,7 +125,6 @@ public class InventoryFluid extends Inventory {
                         fillTestFs.setAmount(Integer.MAX_VALUE);
                         handler.fill(fillTestFs, IFluidHandler.FluidAction.SIMULATE);
                         stack = handler.getContainer();
-
 
                         ItemStack inPlace;
                         inPlace = stack;
@@ -246,8 +242,5 @@ public class InventoryFluid extends Inventory {
         INPUT,
         OUTPUT,
         INPUT_OUTPUT
-
-
     }
-
 }

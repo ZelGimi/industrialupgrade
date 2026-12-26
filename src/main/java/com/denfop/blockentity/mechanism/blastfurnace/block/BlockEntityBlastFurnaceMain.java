@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism.blastfurnace.block;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.blockentity.MultiBlockEntity;
@@ -71,7 +70,6 @@ import java.util.List;
 public class BlockEntityBlastFurnaceMain extends BlockEntityMultiBlockBase implements IBlastMain,
         IUpdatableTileEvent,
         AudioFixer {
-
     public final FluidTank tank;
     public final InventoryOutput output1;
     public final InventoryFluidByList fluidSlot;
@@ -94,9 +92,9 @@ public class BlockEntityBlastFurnaceMain extends BlockEntityMultiBlockBase imple
 
     private boolean sound = true;
 
-
     public BlockEntityBlastFurnaceMain(BlockPos pos, BlockState state) {
-        super(InitMultiBlockSystem.blastFurnaceMultiBlock, BlockBlastFurnaceEntity.blast_furnace_main, pos, state);
+        super(InitMultiBlockSystem.blastFurnaceMultiBlock, BlockBlastFurnaceEntity.blast_furnace_main, pos,
+                state);
         this.full = false;
         final Fluids fluids = this.addComponent(new Fluids(this));
 
@@ -107,8 +105,10 @@ public class BlockEntityBlastFurnaceMain extends BlockEntityMultiBlockBase imple
         this.fluidSlot = new InventoryFluidByList(this, 1, net.minecraft.world.level.material.Fluids.WATER);
         this.output1 = new InventoryOutput(this, 1);
         this.heat = this.addComponent(HeatComponent.asBasicSink(this, 1000));
-        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("blast_furnace_controller_soil_pollution_amount", 0.2D)));
-        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("blast_furnace_controller_air_pollution_amount", 0.5D)));
+        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("blast_furnace_controller_soil_pollution_amount",
+                0.2D)));
+        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("blast_furnace_controller_air_pollution_amount",
+                0.5D)));
     }
 
     @Override
@@ -133,7 +133,8 @@ public class BlockEntityBlastFurnaceMain extends BlockEntityMultiBlockBase imple
                     }
 
                     Level world = getLevel();
-                    if (world == null) return;
+                    if (world == null)
+                        return;
 
                     Vec3 particlePos = new Vec3(
                             pos.getX() + 0.5 + dx + offsetX * -1 + rand.nextDouble() * 0.2 - 0.1,
@@ -141,17 +142,16 @@ public class BlockEntityBlastFurnaceMain extends BlockEntityMultiBlockBase imple
                             pos.getZ() + 0.5 + dz + offsetZ * -1 + rand.nextDouble() * 0.2 - 0.1
                     );
 
-
                     for (int i = 0; i < 1 + rand.nextInt(2); i++) {
-                        world.addParticle(ParticleTypes.FLAME, particlePos.x, particlePos.y, particlePos.z, 0, 0.05, 0);
+                        world.addParticle(ParticleTypes.FLAME, particlePos.x, particlePos.y, particlePos.z,
+                                0, 0.05, 0);
                     }
 
-                    // Частицы дыма
                     for (int j = 0; j < 1 + rand.nextInt(2); j++) {
-                        world.addParticle(ParticleTypes.SMOKE, particlePos.x, particlePos.y + 0.3, particlePos.z, 0, 0.02, 0);
+                        world.addParticle(ParticleTypes.SMOKE, particlePos.x, particlePos.y + 0.3, particlePos.z,
+                                0, 0.02, 0);
                     }
 
-                    // Частицы красного камня
                     if (rand.nextInt(3) == 0) {
                         world.addParticle(new DustParticleOptions(new Vector3f(1, 0, 0), 1),
                                 pos.getX() + 0.5 + dx + offsetX * -1 + rand.nextDouble() * 0.4 - 0.2,
@@ -160,7 +160,6 @@ public class BlockEntityBlastFurnaceMain extends BlockEntityMultiBlockBase imple
                                 1.0f, 0.3f, 0.1f);
                     }
 
-                    // Частицы лавы
                     if (rand.nextInt(5) == 0) {
                         world.addParticle(ParticleTypes.LAVA,
                                 pos.getX() + 0.5 + dx + offsetX * -4 + rand.nextDouble() * 0.4 - 0.2,
@@ -173,93 +172,6 @@ public class BlockEntityBlastFurnaceMain extends BlockEntityMultiBlockBase imple
         }
     }
 
-
-    /*  @SideOnly(Side.CLIENT)
-      public void renderUniqueMultiBlock() {
-          if (this.dataBlock.getBlockState().getBlock() == IUItem.invalid)
-              return;
-          IBakedModel model2 = this.dataBlock.getState();
-          Class<?> clazz = model2.getClass();
-          Class<?> clazz1 = null;
-
-          while (clazz != null) {
-              if (clazz.getName().equals("net.minecraftforge.client.model.FancyMissingModel$BakedModel")) {
-                  clazz1 = clazz;
-                  break;
-              }
-              clazz = clazz.getSuperclass();
-          }
-          if (clazz1 != null){
-              IBlockState blockState1 = this.block
-                      .getDefaultState()
-                      .withProperty(this.block.typeProperty, this.block.typeProperty.getState(this.teBlock, "global"))
-                      .withProperty(
-                              BlockTileEntity.facingProperty,
-                              this.getFacing()
-                      );
-              this.dataBlock = new DataBlock(blockState1);
-              IBakedModel model = Minecraft
-                      .getMinecraft()
-                      .getBlockRendererDispatcher()
-                      .getModelForState(blockState1);
-              this.dataBlock.setState(model);
-
-              blockState1 = this.block
-                      .getDefaultState()
-                      .withProperty(this.block.typeProperty, this.block.typeProperty.getState(this.teBlock, "global_active"))
-                      .withProperty(
-                              BlockTileEntity.facingProperty,
-                              this.getFacing()
-                      );
-              this.dataBlock_active = new DataBlock(blockState1);
-              model = Minecraft
-                      .getMinecraft()
-                      .getBlockRendererDispatcher()
-                      .getModelForState(blockState1);
-              this.dataBlock_active.setState(model);
-          }
-          GlStateManager.popMatrix();
-          switch (facing) {
-              case 2:
-                  GlStateManager.translate(this.pos.getX() - 1.05, this.pos.getY() - 1, this.pos.getZ() - 0.05);
-                  break;
-              case 3:
-                  GlStateManager.translate(this.pos.getX() - 1.05, this.pos.getY() - 1.05, this.pos.getZ() - 2.05);
-                  break;
-              case 4:
-                  GlStateManager.translate(this.pos.getX() - 0.05, this.pos.getY() - 1.05, this.pos.getZ() - 1);
-                  break;
-              case 5:
-                  GlStateManager.translate(this.pos.getX() - 2.05, this.pos.getY() - 1.05, this.pos.getZ() - 1.05);
-                  break;
-          }
-
-          GlStateManager.scale(3.08, 3.08, 3.08);
-
-          GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
-
-
-
-          if (!this.getActive()) {
-
-              final IBakedModel model = dataBlock.getState();
-              final IBlockState state = dataBlock.getBlockState();
-              for (EnumFacing enumfacing : EnumFacing.values()) {
-                  render(model, state, enumfacing);
-              }
-
-              render(model, state, null);
-          }else{
-              final IBakedModel model = dataBlock_active.getState();
-              final IBlockState state = dataBlock_active.getBlockState();
-              for (EnumFacing enumfacing : EnumFacing.values()) {
-                  render(model, state, enumfacing);
-              }
-              render(model, state, null);
-          }
-          GlStateManager.pushMatrix();
-      }
-      */
     public MultiBlockEntity getTeBlock() {
         return BlockBlastFurnaceEntity.blast_furnace_main;
     }
@@ -278,11 +190,9 @@ public class BlockEntityBlastFurnaceMain extends BlockEntityMultiBlockBase imple
             bar = (int) DecoderHandler.decode(customPacketBuffer);
             sound = (boolean) DecoderHandler.decode(customPacketBuffer);
             heat.buffer.storage = (double) DecoderHandler.decode(customPacketBuffer);
-
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     @Override
@@ -309,7 +219,8 @@ public class BlockEntityBlastFurnaceMain extends BlockEntityMultiBlockBase imple
                 IUItem.blastfurnace.getItem(0)
         ).getDescriptionId()));
         tooltip.add(Localization.translate("iu.blastfurnace.info4"));
-        tooltip.add(Localization.translate("iu.blastfurnace.info5") + com.denfop.utils.ModUtils.cleanComponentString(new ItemStack(IUItem.ForgeHammer.getItem()).getDisplayName().getString()));
+        tooltip.add(Localization.translate("iu.blastfurnace.info5") + new ItemStack(IUItem.ForgeHammer.getItem()).getHoverName()
+                .getString());
         tooltip.add(Localization.translate("iu.blastfurnace.info6"));
     }
 
@@ -347,12 +258,12 @@ public class BlockEntityBlastFurnaceMain extends BlockEntityMultiBlockBase imple
             this.getWorld().playSound(null, this.pos, getSound(), SoundSource.BLOCKS, 1F, 1);
         } else if (soundEvent == 1) {
             new PacketStopSound(getWorld(), this.pos);
-            this.getWorld().playSound(null, this.pos, EnumSound.InterruptOne.getSoundEvent(), SoundSource.BLOCKS, 1F, 1);
+            this.getWorld().playSound(null, this.pos, EnumSound.InterruptOne.getSoundEvent(), SoundSource.BLOCKS,
+                    1F, 1);
         } else {
             new PacketStopSound(getWorld(), this.pos);
         }
     }
-
 
     @Override
     public void updateAfterAssembly() {
@@ -372,10 +283,7 @@ public class BlockEntityBlastFurnaceMain extends BlockEntityMultiBlockBase imple
 
     @Override
     public void usingBeforeGUI() {
-
-
     }
-
 
     @Override
     public void onLoaded() {
@@ -393,48 +301,16 @@ public class BlockEntityBlastFurnaceMain extends BlockEntityMultiBlockBase imple
                         this.outputStack = new ItemStack(IUItem.crafting_elements.getStack(480));
                     } else {
                         this.outputStack = new ItemStack(IUItem.crafting_elements.getStack(479), 1);
-
                     }
                 }
             }
         } else {
-
-        /*    IBlockState blockState1 = this.block
-                    .getDefaultState()
-                    .withProperty(this.block.typeProperty, this.block.typeProperty.getState(this.teBlock, "global"))
-                    .withProperty(
-                            BlockTileEntity.facingProperty,
-                            this.getFacing()
-                    );
-            this.dataBlock = new DataBlock(blockState1);
-            IBakedModel model = Minecraft
-                    .getMinecraft()
-                    .getBlockRendererDispatcher()
-                    .getModelForState(blockState1);
-            this.dataBlock.setState(model);
-            IBlockState  blockState2 = this.block
-                    .getDefaultState()
-                    .withProperty(this.block.typeProperty, this.block.typeProperty.getState(this.teBlock, "global_active"))
-                    .withProperty(
-                            BlockTileEntity.facingProperty,
-                            this.getFacing()
-                    );
-            this.dataBlock_active = new DataBlock(blockState2);
-            IBakedModel model1 = Minecraft
-                    .getMinecraft()
-                    .getBlockRendererDispatcher()
-                    .getModelForState(blockState2);
-            this.dataBlock_active.setState(model1);
-
-         */
         }
-
     }
 
     @Override
     public void onUnloaded() {
         super.onUnloaded();
-
     }
 
     @Override
@@ -459,7 +335,6 @@ public class BlockEntityBlastFurnaceMain extends BlockEntityMultiBlockBase imple
                 this.output1.add(output1.getValue());
             }
         }
-
 
         if (!this.invSlotBlastFurnace.isEmpty() && !outputStack.isEmpty() && this.output.canAdd(outputStack)) {
             int amount_stream = tank.getFluidAmount();
@@ -495,20 +370,18 @@ public class BlockEntityBlastFurnaceMain extends BlockEntityMultiBlockBase imple
                 if (size1 > 0) {
                     int add = Math.min(size_stream / 2, size1);
                     if (add > 0) {
-                        this.tank.fill(new FluidStack(FluidName.fluidsteam.getInstance().get(), add * 2), IFluidHandler.FluidAction.EXECUTE);
+                        this.tank.fill(new FluidStack(FluidName.fluidsteam.getInstance().get(), add * 2), IFluidHandler
+                                .FluidAction.EXECUTE);
                         this.getInputFluid().getFluidTank().drain(add * 5, IFluidHandler.FluidAction.EXECUTE);
-
                     }
                 }
             }
-
         } else if (this.getActive()) {
             this.setActive(false);
         }
         if (heat.getEnergy() > 0) {
             heat.useEnergy(1);
         }
-
     }
 
     @Override
@@ -546,12 +419,10 @@ public class BlockEntityBlastFurnaceMain extends BlockEntityMultiBlockBase imple
         }
     }
 
-
     public void readFromNBT(CompoundTag nbttagcompound) {
         super.readFromNBT(nbttagcompound);
         this.sound = nbttagcompound.getBoolean("sound");
         this.bar = nbttagcompound.getInt("bar");
-
     }
 
     public CompoundTag writeToNBT(CompoundTag nbttagcompound) {
@@ -565,7 +436,6 @@ public class BlockEntityBlastFurnaceMain extends BlockEntityMultiBlockBase imple
     public double getProgress() {
         return this.progress;
     }
-
 
     @Override
     public void updateTileServer(final Player entityPlayer, final double i) {
@@ -585,7 +455,6 @@ public class BlockEntityBlastFurnaceMain extends BlockEntityMultiBlockBase imple
                     if (this.getTypeAudio() == EnumTypeAudio.ON) {
                         setType(EnumTypeAudio.OFF);
                         initiate(2);
-
                     }
                 }
                 break;
@@ -593,7 +462,6 @@ public class BlockEntityBlastFurnaceMain extends BlockEntityMultiBlockBase imple
     }
 
     public void updateField(String name, CustomPacketBuffer is) {
-
         if (name.equals("sound")) {
             try {
                 this.sound = (boolean) DecoderHandler.decode(is);
@@ -621,7 +489,6 @@ public class BlockEntityBlastFurnaceMain extends BlockEntityMultiBlockBase imple
         return super.onActivated(player, hand, side, vec3);
     }
 
-
     @Override
     public ContainerMenuBlastFurnace getGuiContainer(final Player entityPlayer) {
         return new ContainerMenuBlastFurnace(entityPlayer, this);
@@ -629,11 +496,10 @@ public class BlockEntityBlastFurnaceMain extends BlockEntityMultiBlockBase imple
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(final Player entityPlayer, final ContainerMenuBase<? extends CustomWorldContainer> b) {
-
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(final Player entityPlayer,
+            final ContainerMenuBase<? extends CustomWorldContainer> b) {
         return new ScreenBlastFurnace((ContainerMenuBlastFurnace) b);
     }
-
 
     @Override
     public IMainMultiBlock getMain() {
@@ -642,7 +508,6 @@ public class BlockEntityBlastFurnaceMain extends BlockEntityMultiBlockBase imple
 
     @Override
     public void setMainMultiElement(final IMainMultiBlock main) {
-
     }
 
     @Override
@@ -650,12 +515,9 @@ public class BlockEntityBlastFurnaceMain extends BlockEntityMultiBlockBase imple
         return true;
     }
 
-
     @Override
     public void onNetworkEvent(final int var1) {
-
     }
-
 
     @Override
     public int getBlockLevel() {

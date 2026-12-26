@@ -27,7 +27,6 @@ import java.util.LinkedList;
 import java.util.List;
 
 public class BaseSpaceUpgradeSystem implements ISpaceUpgradeSystem {
-
     public static List<Runnable> list = new ArrayList<>();
 
     int max;
@@ -36,7 +35,6 @@ public class BaseSpaceUpgradeSystem implements ISpaceUpgradeSystem {
         this.max = 0;
 
         NeoForge.EVENT_BUS.register(this);
-
     }
 
     public static void addupgrade(Item container, ItemStack fill) {
@@ -55,7 +53,6 @@ public class BaseSpaceUpgradeSystem implements ISpaceUpgradeSystem {
 
     @SubscribeEvent
     public void loadItem(EventItemLoad event) {
-
         this.updateListFromNBT(event.item, event.stack);
     }
 
@@ -66,8 +63,8 @@ public class BaseSpaceUpgradeSystem implements ISpaceUpgradeSystem {
 
     @Override
     public boolean hasInMap(final ItemStack stack) {
-        return stack.has(DataComponentsInit.UPGRADE_ROVER) && !stack.get(DataComponentsInit.UPGRADE_ROVER).equals(UpgradeRover.EMPTY);
-
+        return stack.has(DataComponentsInit.UPGRADE_ROVER) && !stack.get(DataComponentsInit.UPGRADE_ROVER).equals(UpgradeRover
+                .EMPTY);
     }
 
     @Override
@@ -113,8 +110,6 @@ public class BaseSpaceUpgradeSystem implements ISpaceUpgradeSystem {
         int modesTagList = upgradeItem.amount();
         int ost = 24 - modesTagList;
         upgradeItem = upgradeItem.updateCanUpgrade(stack, ost > 0);
-
-
     }
 
     @Override
@@ -132,7 +127,6 @@ public class BaseSpaceUpgradeSystem implements ISpaceUpgradeSystem {
 
     @Override
     public void write(final IRoversItem item, final List<EnumTypeUpgrade> lst, ItemStack stack) {
-
     }
 
     private int getModulesValue(EnumTypeUpgrade module, ItemStack stack) {
@@ -144,8 +138,6 @@ public class BaseSpaceUpgradeSystem implements ISpaceUpgradeSystem {
 
     @Override
     public void removeUpdate(final ItemStack stack, final Level world, final int index) {
-
-
     }
 
     @Override
@@ -159,7 +151,6 @@ public class BaseSpaceUpgradeSystem implements ISpaceUpgradeSystem {
     public void addRecipe(final Item stack, final EnumTypeUpgrade... lst) {
         for (EnumTypeUpgrade upgrades : lst) {
             addupgrade(stack, new ItemStack(IUItem.spaceupgrademodule.getStack(upgrades.ordinal()), 1));
-
         }
     }
 
@@ -187,22 +178,21 @@ public class BaseSpaceUpgradeSystem implements ISpaceUpgradeSystem {
             for (SpaceUpgradeItemInform upgradeItemInform : list) {
                 if (upgradeItemInform.upgrade.equals(enumInfoUpgradeModules)) {
                     if (upgradeItemInform.number < upgradeItemInform.upgrade.getMax()) {
-                        stringList.add(ChatFormatting.GREEN + "" + (upgradeItemInform.upgrade.getMax() - upgradeItemInform.number) +
-                                "x " + (com.denfop.utils.ModUtils.cleanComponentString(new ItemStack(
+                        stringList.add(ChatFormatting.GREEN + "" + (upgradeItemInform.upgrade.getMax() - upgradeItemInform
+                                .number) +
+                                "x " + (new ItemStack(
                                 IUItem.spaceupgrademodule.getStack(enumInfoUpgradeModules.ordinal()),
                                 1
-                        ).getDisplayName().getString())));
+                        ).getHoverName().getString()));
                     }
                     continue cycle;
                 }
             }
-            stringList.add(ChatFormatting.GREEN + "" + (enumInfoUpgradeModules.getMax()) + "x " + (com.denfop.utils.ModUtils.cleanComponentString(new ItemStack(
+            stringList.add(ChatFormatting.GREEN + "" + (enumInfoUpgradeModules.getMax()) + "x " + (new ItemStack(
                     IUItem.spaceupgrademodule.getStack(enumInfoUpgradeModules.ordinal()),
                     1
-            ).getDisplayName().getString())));
-
+            ).getHoverName().getString()));
         }
         return list != null ? stringList : Collections.emptyList();
     }
-
 }

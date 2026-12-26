@@ -1,0 +1,15 @@
+{
+  "type": "industrialupgrade:body_resource",
+  "body": "mimas",
+  "chance": 90,
+  "inputs": [
+    {
+      "type": "fluid",
+      "amount": 5000,
+      "id": "industrialupgrade:iufluidpropane"
+    }
+  ],
+  "maxChance": 100,
+  "percent": 100,
+  "roverType": "rocket"
+}

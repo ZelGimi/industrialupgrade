@@ -10,7 +10,6 @@ import java.util.List;
 import java.util.Objects;
 
 public class LogicComponent {
-
     private final IReactorItem item;
     private final ItemStack stack;
     private final IAdvReactor reactor;
@@ -24,7 +23,6 @@ public class LogicComponent {
     private int maxDamageItem;
     private byte count;
     private List<LogicComponent> logicComponents;
-
 
     public LogicComponent(IReactorItem item, int x, int y, ItemStack stack, IAdvReactor reactor) {
         this.item = item;
@@ -106,7 +104,6 @@ public class LogicComponent {
                     this.heat += cmp.heat / 4;
                     cmp.heat += temp_heat / 4;
                 }
-
             }
             if (cmp.equals(LogicReactor.NULL)) {
                 this.count++;
@@ -152,7 +149,10 @@ public class LogicComponent {
                 .getItem()
                 .getType() == EnumTypeComponent.NEUTRON_PROTECTOR) {
             this.item.damageItem(this.stack, 1);
-            this.maxDamageItem += 1;
+            if (this.stack.getItem() instanceof DamageItem damageItem) {
+                this.maxDamageItem = damageItem.getCustomDamage(this.stack);
+            }
+            return this.maxDamageItem >= this.maxDamage;
         } else {
             if (damage != 0) {
                 if (!componentVent) {
@@ -197,5 +197,4 @@ public class LogicComponent {
             return this.heat;
         }
     }
-
 }

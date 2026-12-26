@@ -1,0 +1,36 @@
+{
+  "type": "small",
+  "colors": [],
+  "deposit_meta": 5,
+  "enabled": true,
+  "heavy_ore": {
+    "id": "industrialupgrade:heavyore/quartzite",
+    "meta": 5
+  },
+  "inputs": [
+    {
+      "chance": 16,
+      "id": "industrialupgrade:baseore/zinc",
+      "meta": 12
+    },
+    {
+      "chance": 26,
+      "id": "industrialupgrade:baseore/silver",
+      "meta": 11
+    },
+    {
+      "chance": 24,
+      "id": "industrialupgrade:classicore/tin",
+      "meta": 1,
+      "properties": {
+        "hasdamage": "true"
+      }
+    },
+    {
+      "chance": 34,
+      "id": "industrialupgrade:baseore/spinel",
+      "meta": 10
+    }
+  ],
+  "meta": 5
+}

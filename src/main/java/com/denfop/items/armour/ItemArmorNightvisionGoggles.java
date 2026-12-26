@@ -24,7 +24,6 @@ import net.minecraft.world.level.Level;
 import java.util.List;
 
 public class ItemArmorNightvisionGoggles extends ItemArmorUtility implements EnergyItem {
-
     public ItemArmorNightvisionGoggles() {
         super("nightvision", Type.HELMET);
         this.armorName = "nightvision_goggles";
@@ -67,8 +66,7 @@ public class ItemArmorNightvisionGoggles extends ItemArmorUtility implements Ene
     }
 
     public int getBarWidth(ItemStack stack) {
-
-        return 13 - (int) (13.0F * Math.min(
+        return 13 - (int)(13.0F * Math.min(
                 Math.max(
                         1 - ElectricItem.manager.getCharge(stack) / ElectricItem.manager.getMaxCharge(stack),
                         0.0
@@ -81,9 +79,7 @@ public class ItemArmorNightvisionGoggles extends ItemArmorUtility implements Ene
     public void appendHoverText(ItemStack p_41421_, TooltipContext p_339594_, List<Component> p_41423_, TooltipFlag p_41424_) {
         super.appendHoverText(p_41421_, p_339594_, p_41423_, p_41424_);
         p_41423_.add(Component.translatable("iu.tooltip.nightvision_key").append(KeyboardClient.armormode.getKey().getDisplayName()));
-
     }
-
 
     public boolean canProvideEnergy(ItemStack stack) {
         return false;
@@ -101,12 +97,11 @@ public class ItemArmorNightvisionGoggles extends ItemArmorUtility implements Ene
         return 200.0;
     }
 
-
     @Override
     public void inventoryTick(ItemStack p_41404_, Level p_41405_, Entity p_41406_, int p_41407_, boolean p_41408_) {
         super.inventoryTick(p_41404_, p_41405_, p_41406_, p_41407_, p_41408_);
         if (p_41407_ >= Inventory.INVENTORY_SIZE && p_41407_ < Inventory.INVENTORY_SIZE + 4 && p_41406_ instanceof Player player)
-            this.onArmorTick(p_41404_, p_41405_, (Player) p_41406_);
+            this.onArmorTick(p_41404_, p_41405_,(Player) p_41406_);
     }
 
     public void onArmorTick(ItemStack stack, Level world, Player player) {
@@ -150,8 +145,5 @@ public class ItemArmorNightvisionGoggles extends ItemArmorUtility implements Ene
         if (ret) {
             player.containerMenu.broadcastChanges();
         }
-
     }
-
-
 }

@@ -7,12 +7,9 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 
 public class PacketUpdatePollution implements IPacket {
-
-
     private CustomPacketBuffer buffer;
 
     public PacketUpdatePollution() {
-
     }
 
     public PacketUpdatePollution(Level world, ChunkLevel chunkLevel, EnumPollutionSyncType type) {
@@ -34,7 +31,6 @@ public class PacketUpdatePollution implements IPacket {
     public void setPacketBuffer(CustomPacketBuffer customPacketBuffer) {
         this.buffer = customPacketBuffer;
     }
-
 
     @Override
     public byte getId() {

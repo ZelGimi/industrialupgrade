@@ -1,6 +1,5 @@
 package com.denfop.blockentity.panels.entity;
 
-
 import com.denfop.Constants;
 import net.minecraft.resources.ResourceLocation;
 

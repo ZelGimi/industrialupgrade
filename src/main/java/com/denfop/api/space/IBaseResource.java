@@ -7,7 +7,6 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.fluids.FluidStack;
 
 public interface IBaseResource {
-
     ItemStack getItemStack();
 
     FluidStack getFluidStack();
@@ -25,5 +24,4 @@ public interface IBaseResource {
     CompoundTag writeNBTTag(CompoundTag tagCompound, HolderLookup.Provider p_323640_);
 
     EnumTypeRovers getTypeRovers();
-
 }

@@ -62,7 +62,9 @@ public class ItemKatana extends TieredItem implements EnergyItem, UpgradeItem, I
     private String nameItem;
 
     public ItemKatana() {
-        super(Tiers.DIAMOND, new Properties().setNoRepair().setNoRepair().stacksTo(1).component(DataComponentsInit.ENERGY, 0D).component(DataComponentsInit.ACTIVE, false).component(DataComponentsInit.MODE, 0).component(DataComponentsInit.SKIN, "").component(DataComponents.TOOL, createToolProperties()));
+        super(Tiers.DIAMOND, new Properties().setNoRepair().setNoRepair().stacksTo(1).component(DataComponentsInit.ENERGY,
+                0D).component(DataComponentsInit.ACTIVE, false).component(DataComponentsInit.MODE, 0).component(DataComponentsInit
+                .SKIN, "").component(DataComponents.TOOL, createToolProperties()));
         this.soundTicker = 0;
         this.maxCharge = 500000;
         this.transferLimit = 5000;
@@ -99,8 +101,7 @@ public class ItemKatana extends TieredItem implements EnergyItem, UpgradeItem, I
     }
 
     public int getBarWidth(ItemStack stack) {
-
-        return 13 - (int) (13.0F * Math.min(
+        return 13 - (int)(13.0F * Math.min(
                 Math.max(
                         1 - ElectricItem.manager.getCharge(stack) / ElectricItem.manager.getMaxCharge(stack),
                         0.0
@@ -116,7 +117,6 @@ public class ItemKatana extends TieredItem implements EnergyItem, UpgradeItem, I
     @OnlyIn(Dist.CLIENT)
     @Override
     public float getItemProperty(ItemStack stack, ClientLevel world, LivingEntity entityIn, int p174679, String property) {
-
         switch (stack.getOrDefault(DataComponentsInit.SKIN, "")) {
             case "":
                 return 0;
@@ -134,7 +134,6 @@ public class ItemKatana extends TieredItem implements EnergyItem, UpgradeItem, I
         int saberenergy = (UpgradeSystem.system.hasModules(EnumInfoUpgradeModules.SABERENERGY, itemStack) ?
                 UpgradeSystem.system.getModules(EnumInfoUpgradeModules.SABERENERGY, itemStack).number : 0);
 
-
         return ElectricItem.manager.use(itemStack, amount - amount * 0.15 * saberenergy, null);
     }
 
@@ -143,27 +142,24 @@ public class ItemKatana extends TieredItem implements EnergyItem, UpgradeItem, I
         return this.maxCharge;
     }
 
-
     @Override
     public boolean canProvideEnergy(ItemStack itemStack) {
         return true;
     }
 
-
     @Override
     public ItemAttributeModifiers getDefaultAttributeModifiers(ItemStack stack) {
-
         int saberdamage = UpgradeSystem.system.hasModules(EnumInfoUpgradeModules.SABER_DAMAGE, stack) ?
                 UpgradeSystem.system.getModules(EnumInfoUpgradeModules.SABER_DAMAGE, stack).number : 0;
-        int dmg = (int) (damage1 + damage1 * 0.15 * saberdamage);
-
+        int dmg = (int)(damage1 + damage1 * 0.15 * saberdamage);
 
         ItemAttributeModifiers.Builder builder = ItemAttributeModifiers.builder();
-        builder.add(Attributes.ATTACK_SPEED, new AttributeModifier(BASE_ATTACK_SPEED_ID, 2, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND);
-        builder.add(Attributes.ATTACK_DAMAGE, new AttributeModifier(BASE_ATTACK_DAMAGE_ID, dmg, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND);
+        builder.add(Attributes.ATTACK_SPEED, new AttributeModifier(BASE_ATTACK_SPEED_ID, 2, AttributeModifier.Operation
+                .ADD_VALUE), EquipmentSlotGroup.MAINHAND);
+        builder.add(Attributes.ATTACK_DAMAGE, new AttributeModifier(BASE_ATTACK_DAMAGE_ID, dmg, AttributeModifier.Operation
+                .ADD_VALUE), EquipmentSlotGroup.MAINHAND);
 
         return builder.build();
-
     }
 
     @Override
@@ -202,7 +198,6 @@ public class ItemKatana extends TieredItem implements EnergyItem, UpgradeItem, I
 
             if (!(source instanceof ServerPlayer) || !(target instanceof Player) ||
                     ((ServerPlayer) source).canHarmPlayer((Player) target)) {
-
                 Iterator<EquipmentSlot> armorSlots = Arrays
                         .stream(EquipmentSlot.values())
                         .filter(slot -> slot != EquipmentSlot.MAINHAND && slot != EquipmentSlot.OFFHAND)
@@ -249,7 +244,6 @@ public class ItemKatana extends TieredItem implements EnergyItem, UpgradeItem, I
             ItemCooldowns cooldownTracker = player.getCooldowns();
             nbt.putBoolean("cooldown", cooldownTracker.isOnCooldown(itemStack.getItem()));
         }
-
     }
 
     @Nonnull
@@ -281,13 +275,10 @@ public class ItemKatana extends TieredItem implements EnergyItem, UpgradeItem, I
 
     @Override
     public short getTierItem(ItemStack itemStack) {
-
         return (short) this.tier;
     }
 
     protected void removeAudioSource() {
-
-
     }
 
     @Override
@@ -315,10 +306,8 @@ public class ItemKatana extends TieredItem implements EnergyItem, UpgradeItem, I
         return ItemAbilities.DEFAULT_SWORD_ACTIONS.contains(itemAbility);
     }
 
-
     @Override
     public double getTransferEnergy(ItemStack itemStack) {
-
         return this.transferLimit;
     }
 
@@ -327,7 +316,6 @@ public class ItemKatana extends TieredItem implements EnergyItem, UpgradeItem, I
         this.removeAudioSource();
         return super.onDroppedByPlayer(item, player);
     }
-
 
     @Override
     public void appendHoverText(

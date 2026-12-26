@@ -19,8 +19,6 @@ import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
 
 public class TickHandlerIU {
-
-
     public static void requestSingleWorldTick(Level world, IWorldTickCallback callback) {
         if (world == null || callback == null || WorldData.isStoppingOrUnloading(world)) {
             return;
@@ -29,7 +27,6 @@ public class TickHandlerIU {
         if (worldData != null) {
             worldData.singleUpdates.add(callback);
         }
-
     }
 
     private static void processUpdates(Level world, WorldData worldData) {
@@ -49,8 +46,6 @@ public class TickHandlerIU {
             }
             callback.onTick(world);
         }
-
-
     }
 
     @SubscribeEvent
@@ -58,12 +53,14 @@ public class TickHandlerIU {
         if (event.getEntity() instanceof LivingEntity) {
             if (!(event.getEntity().isBlocking() && !event.getSource().is(DamageTypeTags.BYPASSES_SHIELD))) {
                 NonNullList<ItemStack> armorList = NonNullList.withSize(4, ItemStack.EMPTY);
-                armorList.set(0, (event.getEntity().getItemBySlot(EquipmentSlot.FEET)));
-                armorList.set(1, (event.getEntity().getItemBySlot(EquipmentSlot.LEGS)));
-                armorList.set(2, (event.getEntity().getItemBySlot(EquipmentSlot.CHEST)));
-                armorList.set(3, (event.getEntity().getItemBySlot(EquipmentSlot.HEAD)));
-                float damageAmount = ISpecialArmor.ArmorProperties.applyArmor(event.getEntity(), armorList, event.getSource(), event.getNewDamage());
-                damageAmount = ISpecialArmor.ArmorProperties.applyArmor(event.getEntity(), armorList, event.getSource(), damageAmount);
+                armorList.set(0,(event.getEntity().getItemBySlot(EquipmentSlot.FEET)));
+                armorList.set(1,(event.getEntity().getItemBySlot(EquipmentSlot.LEGS)));
+                armorList.set(2,(event.getEntity().getItemBySlot(EquipmentSlot.CHEST)));
+                armorList.set(3,(event.getEntity().getItemBySlot(EquipmentSlot.HEAD)));
+                float damageAmount = ISpecialArmor.ArmorProperties.applyArmor(event.getEntity(), armorList,
+                        event.getSource(), event.getNewDamage());
+                damageAmount = ISpecialArmor.ArmorProperties.applyArmor(event.getEntity(), armorList, event.getSource(),
+                        damageAmount);
                 event.setNewDamage(damageAmount);
             }
         }
@@ -75,8 +72,6 @@ public class TickHandlerIU {
         WorldData worldData = WorldData.get(world, false);
         if (worldData != null)
             processUpdates(world, worldData);
-
-
     }
 
     @SubscribeEvent
@@ -84,14 +79,11 @@ public class TickHandlerIU {
         Level world = event.getLevel();
         WorldData worldData = WorldData.get(world, false);
         if (worldData != null) {
-
             if (world.isClientSide) {
                 IUCore.network.getClient().onTickEnd(worldData);
             } else {
                 IUCore.network.getServer().onTickEnd(worldData);
             }
-
-
         }
     }
 
@@ -109,10 +101,6 @@ public class TickHandlerIU {
 
             Level world = event.getLevel();
             processUpdates(world, WorldData.get(world));
-
         }
-
-
     }
-
 }

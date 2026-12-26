@@ -49,7 +49,6 @@ import java.util.Map;
 
 public class ItemSolarPanelHelmet extends ItemArmorEnergy implements EnergyItem, ISpecialArmor,
         UpgradeItem {
-
     protected static final Map<Holder<MobEffect>, Integer> potionRemovalCost = new HashMap<>();
     private final int solarType;
     private final String name;
@@ -88,7 +87,6 @@ public class ItemSolarPanelHelmet extends ItemArmorEnergy implements EnergyItem,
             this.damageAbsorptionRatio = 0.9;
             this.storage = 0;
             this.maxStorage = 3200D / 2;
-
         }
         if (this.solarType == 2) {
             this.genDay = 20;
@@ -154,8 +152,6 @@ public class ItemSolarPanelHelmet extends ItemArmorEnergy implements EnergyItem,
 
     public void setDamage(ItemStack stack, int damage) {
         int prev = this.getDamage(stack);
-
-
     }
 
     protected String getOrCreateDescriptionId() {
@@ -177,16 +173,17 @@ public class ItemSolarPanelHelmet extends ItemArmorEnergy implements EnergyItem,
     }
 
     @Override
-    public @Nullable ResourceLocation getArmorTexture(ItemStack stack, Entity entity, EquipmentSlot slot, ArmorMaterial.Layer layer, boolean innerModel) {
+    public @Nullable
+    ResourceLocation getArmorTexture(ItemStack stack, Entity entity, EquipmentSlot slot, ArmorMaterial.Layer layer,
+            boolean innerModel) {
         CompoundTag nbtData = ModUtils.nbt(stack);
         if (!nbtData.getString("mode").isEmpty()) {
-            return ResourceLocation.parse(Constants.TEXTURES + ":textures/armor/" + this.name + "_" + nbtData.getString("mode").toLowerCase() + ".png");
+            return ResourceLocation.parse(Constants.TEXTURES + ":textures/armor/" + this.name + "_" + nbtData.getString("mode")
+                    .toLowerCase() + ".png");
         }
-
 
         return ResourceLocation.parse(Constants.TEXTURES + ":textures/armor/" + this.name + ".png");
     }
-
 
     public boolean isBookEnchantable(ItemStack stack, ItemStack book) {
         return false;
@@ -210,9 +207,7 @@ public class ItemSolarPanelHelmet extends ItemArmorEnergy implements EnergyItem,
             k = 1 - celestialAngle / 90;
         }
 
-
         return k;
-
     }
 
     public void onArmorTick(@Nonnull ItemStack itemStack, Level worldObj, @Nonnull Player player) {
@@ -244,7 +239,7 @@ public class ItemSolarPanelHelmet extends ItemArmorEnergy implements EnergyItem,
             }
         }
         if (!player.level().isClientSide() && toggleTimer > 0) {
-            toggleTimer = (byte) (toggleTimer - 1);
+            toggleTimer = (byte)(toggleTimer - 1);
             nbtData.putByte("toggleTimer", toggleTimer);
         }
         if (Nightvision && !player.level().isClientSide() &&
@@ -260,12 +255,10 @@ public class ItemSolarPanelHelmet extends ItemArmorEnergy implements EnergyItem,
                     IUCore.proxy.removePotion(player, MobEffects.NIGHT_VISION);
                     if (with) {
                         player.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 100, 0, true, true));
-
                     }
                 } else {
                     if (with) {
                         IUCore.proxy.removePotion(player, MobEffects.BLINDNESS);
-
                     }
                     player.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 300, 0));
                 }
@@ -302,23 +295,20 @@ public class ItemSolarPanelHelmet extends ItemArmorEnergy implements EnergyItem,
             this.storage = itemStack.getOrDefault(DataComponentsInit.STORAGE, 0D);
             this.storage = this.storage + (this.genDay + this.genDay * 0.05 * genday) * k;
             itemStack.set(DataComponentsInit.STORAGE, this.storage);
-
         }
         if (this.skyIsVisible) {
             this.storage = itemStack.getOrDefault(DataComponentsInit.STORAGE, 0D);
             this.storage = this.storage + (this.genNight + this.genNight * 0.05 * gennight) * k;
             itemStack.set(DataComponentsInit.STORAGE, this.storage);
-
         }
         if (itemStack.getOrDefault(DataComponentsInit.STORAGE, 0D) >= (maxStorage + maxStorage * 0.05 * storage)) {
-            itemStack.set(DataComponentsInit.STORAGE, (maxStorage + maxStorage * 0.05 * storage));
+            itemStack.set(DataComponentsInit.STORAGE,(maxStorage + maxStorage * 0.05 * storage));
         }
         if (itemStack.getOrDefault(DataComponentsInit.STORAGE, 0D) < 0) {
             itemStack.set(DataComponentsInit.STORAGE, 0D);
         }
 
         for (MobEffectInstance effect : new LinkedList<>(player.getActiveEffects())) {
-
             Integer cost = potionRemovalCost.get(effect.getEffect());
             if (cost != null) {
                 cost = cost * (effect.getAmplifier() + 1);
@@ -337,7 +327,8 @@ public class ItemSolarPanelHelmet extends ItemArmorEnergy implements EnergyItem,
                 if (energyLeft > 0) {
                     if (!player.getInventory().armor.get(i).isEmpty()
                             && player.getInventory().armor.get(i).getItem() instanceof EnergyItem) {
-                        double sentPacket = ElectricItem.manager.charge(player.getInventory().armor.get(i), energyLeft,
+                        double sentPacket = ElectricItem.manager.charge(player.getInventory().armor.get(i),
+                                energyLeft,
                                 2147483647, true, false
                         );
 
@@ -345,7 +336,6 @@ public class ItemSolarPanelHelmet extends ItemArmorEnergy implements EnergyItem,
                             energyLeft = (energyLeft - sentPacket);
                             itemStack.set(DataComponentsInit.STORAGE, energyLeft);
                             ret = true;
-
                         }
                     }
                 } else {
@@ -356,18 +346,16 @@ public class ItemSolarPanelHelmet extends ItemArmorEnergy implements EnergyItem,
                 if (energyLeft > 0) {
                     if (!player.getInventory().items.get(j).isEmpty()
                             && player.getInventory().items.get(j).getItem() instanceof EnergyItem) {
-                        double sentPacket = ElectricItem.manager.charge(player.getInventory().items.get(j), energyLeft,
+                        double sentPacket = ElectricItem.manager.charge(player.getInventory().items.get(j),
+                                energyLeft,
                                 2147483647, true, false
                         );
                         if (sentPacket > 0.0D) {
                             energyLeft -= sentPacket;
                             itemStack.set(DataComponentsInit.STORAGE, energyLeft);
                             ret = true;
-
                         }
-
                     }
-
                 } else {
                     return;
                 }
@@ -383,20 +371,16 @@ public class ItemSolarPanelHelmet extends ItemArmorEnergy implements EnergyItem,
         if (UpgradeSystem.system.hasModules(EnumInfoUpgradeModules.WATER, itemStack)) {
             player.addEffect(new MobEffectInstance(MobEffects.WATER_BREATHING, 300));
         }
-
-
     }
 
     public void gainFuel(Player player) {
         if (player.level().getGameTime() % 128 == 0) {
             updateVisibility(player);
         }
-
     }
 
-
     public void updateVisibility(Player player) {
-        BlockPos pos = new BlockPos((int) player.getX(), (int) player.getY(), (int) player.getZ());
+        BlockPos pos = new BlockPos((int) player.getX(),(int) player.getY(),(int) player.getZ());
         boolean noSunWorld = !(player.level().dimension() == Level.OVERWORLD);
         boolean rainWeather = player.level().isRaining() || player.level().isThundering();
         this.sunIsUp = player.level().isDay() && !rainWeather;
@@ -406,19 +390,16 @@ public class ItemSolarPanelHelmet extends ItemArmorEnergy implements EnergyItem,
                         MapColor.NONE) && !noSunWorld;
     }
 
-
     public ISpecialArmor.ArmorProperties getProperties(
             final LivingEntity player, @Nonnull final ItemStack armor,
             final DamageSource source, final double damage, final int slot
     ) {
-
-
         final double absorptionRatio = this.getBaseAbsorptionRatio() * this.getDamageAbsorptionRatio();
         int protect = (UpgradeSystem.system.hasModules(EnumInfoUpgradeModules.PROTECTION, armor) ?
                 UpgradeSystem.system.getModules(EnumInfoUpgradeModules.PROTECTION, armor).number : 0);
 
-        final int energyPerDamage = (int) (this.getEnergyPerDamage() - this.getEnergyPerDamage() * 0.2 * protect);
-        final int damageLimit = (int) ((energyPerDamage > 0)
+        final int energyPerDamage = (int)(this.getEnergyPerDamage() - this.getEnergyPerDamage() * 0.2 * protect);
+        final int damageLimit = (int)((energyPerDamage > 0)
                 ? (25.0 * ElectricItem.manager.getCharge(armor) / energyPerDamage)
                 : 0.0);
         return new ISpecialArmor.ArmorProperties(0, absorptionRatio, damageLimit, this);
@@ -456,11 +437,9 @@ public class ItemSolarPanelHelmet extends ItemArmorEnergy implements EnergyItem,
         return this.damageAbsorptionRatio;
     }
 
-
     public boolean canProvideEnergy(final ItemStack itemStack) {
         return false;
     }
-
 
     public double getMaxEnergy(final ItemStack itemStack) {
         return this.maxCharge;
@@ -474,9 +453,9 @@ public class ItemSolarPanelHelmet extends ItemArmorEnergy implements EnergyItem,
         return this.transferLimit;
     }
 
-
     @Override
-    public void appendHoverText(ItemStack itemStack, @Nullable TooltipContext p_41422_, List<Component> info, TooltipFlag p_41424_) {
+    public void appendHoverText(ItemStack itemStack, @Nullable TooltipContext p_41422_, List<Component> info,
+            TooltipFlag p_41424_) {
         super.appendHoverText(itemStack, p_41422_, info, p_41424_);
         CompoundTag nbtData1 = ModUtils.nbt(itemStack);
 
@@ -487,7 +466,8 @@ public class ItemSolarPanelHelmet extends ItemArmorEnergy implements EnergyItem,
         boolean without = this.solarType == 2 || this.solarType == 3;
         boolean auto = this.solarType > 3;
         if (with || without || auto) {
-            info.add(Component.literal(Localization.translate("iu.special_armor_nightvision") + com.denfop.utils.ModUtils.cleanComponentString(KeyboardClient.armormode.getKey().getDisplayName().getString())));
+            info.add(Component.literal(Localization.translate("iu.special_armor_nightvision") + KeyboardClient.armormode
+                    .getKey().getDisplayName().getString()));
             if (with) {
                 info.add(Component.literal(Localization.translate("iu.special_armor_nightvision_1")));
             }
@@ -500,17 +480,14 @@ public class ItemSolarPanelHelmet extends ItemArmorEnergy implements EnergyItem,
         }
     }
 
-
     @Override
     public void inventoryTick(ItemStack itemStack, Level world, Entity p_41406_, int p_41407_, boolean p_41408_) {
-
         if (!UpgradeSystem.system.hasInMap(itemStack)) {
             NeoForge.EVENT_BUS.post(new EventItemLoad(world, this, itemStack));
         }
         if (p_41407_ >= Inventory.INVENTORY_SIZE && p_41407_ < Inventory.INVENTORY_SIZE + 4 && p_41406_ instanceof Player player)
-            this.onArmorTick(itemStack, world, (Player) p_41406_);
+            this.onArmorTick(itemStack, world,(Player) p_41406_);
     }
-
 
     @Override
     public List<EnumInfoUpgradeModules> getUpgradeModules() {

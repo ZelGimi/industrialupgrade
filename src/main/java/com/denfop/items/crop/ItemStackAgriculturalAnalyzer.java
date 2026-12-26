@@ -14,12 +14,9 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
 public class ItemStackAgriculturalAnalyzer extends ItemStackInventory {
-
-
     public final ItemStack itemStack1;
     public Genome genome;
     public ICrop crop;
-
 
     public ItemStackAgriculturalAnalyzer(Player player, ItemStack stack, int inventorySize) {
         super(player, stack, inventorySize);
@@ -27,10 +24,8 @@ public class ItemStackAgriculturalAnalyzer extends ItemStackInventory {
     }
 
     public boolean isItemValidForSlot(int i, ItemStack itemstack) {
-
         return itemstack.getItem() instanceof ICropItem;
     }
-
 
     public ContainerMenuAgriculturalAnalyzer getGuiContainer(Player player) {
         return new ContainerMenuAgriculturalAnalyzer(player, this);
@@ -40,6 +35,4 @@ public class ItemStackAgriculturalAnalyzer extends ItemStackInventory {
     public ScreenIndustrialUpgrade<ContainerMenuBase<?>> getGui(Player player, ContainerMenuBase<?> isAdmin) {
         return new ScreenAgriculturalAnalyzer((ContainerMenuAgriculturalAnalyzer) isAdmin, itemStack1);
     }
-
-
 }

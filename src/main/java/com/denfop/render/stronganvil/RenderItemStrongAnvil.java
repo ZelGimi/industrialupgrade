@@ -13,8 +13,6 @@ import net.minecraft.world.item.ItemStack;
 import static net.minecraft.world.item.ItemDisplayContext.GROUND;
 
 public class RenderItemStrongAnvil implements BlockEntityRenderer<BlockEntityStrongAnvil> {
-
-
     private final ItemRenderer itemRenderer;
 
     public RenderItemStrongAnvil(BlockEntityRendererProvider.Context p_173636_) {
@@ -23,7 +21,7 @@ public class RenderItemStrongAnvil implements BlockEntityRenderer<BlockEntityStr
 
     @Override
     public void render(BlockEntityStrongAnvil tile, float partialTicks, PoseStack poseStack,
-                       MultiBufferSource buffer, int combinedLight, int combinedOverlay) {
+            MultiBufferSource buffer, int combinedLight, int combinedOverlay) {
         ItemStack itemStack = tile.inputSlotA.get(0);
         if (!itemStack.isEmpty()) {
             poseStack.pushPose();
@@ -34,7 +32,6 @@ public class RenderItemStrongAnvil implements BlockEntityRenderer<BlockEntityStr
                     combinedLight, combinedOverlay, poseStack, buffer, tile.getLevel(), 0);
             if (tile.facing == 5 || tile.facing == 4) {
                 poseStack.translate(0, -1, -0.05);
-
             } else {
                 poseStack.translate(-1, 0, -0.05);
             }
@@ -46,7 +43,6 @@ public class RenderItemStrongAnvil implements BlockEntityRenderer<BlockEntityStr
             poseStack.popPose();
         }
 
-
         ItemStack outputStack = tile.outputSlot.get(0);
         if (!outputStack.isEmpty()) {
             poseStack.pushPose();
@@ -55,7 +51,6 @@ public class RenderItemStrongAnvil implements BlockEntityRenderer<BlockEntityStr
             poseStack.mulPose(Axis.XP.rotationDegrees(90));
             if (tile.facing == 5 || tile.facing == 4) {
                 poseStack.translate(-0.75, 1, 0.0);
-
             } else {
                 poseStack.translate(0, 0, 0.0);
             }
@@ -64,9 +59,7 @@ public class RenderItemStrongAnvil implements BlockEntityRenderer<BlockEntityStr
                 poseStack.translate(0, 0, -0.0075);
                 itemRenderer.renderStatic(outputStack, GROUND,
                         combinedLight, combinedOverlay, poseStack, buffer, tile.getLevel(), 0);
-
             }
-
 
             poseStack.popPose();
         }

@@ -8,7 +8,6 @@ import com.denfop.containermenu.ContainerMenuUpgradeMachineFactory;
 import net.minecraft.resources.ResourceLocation;
 
 public class ScreenUpgradeMachineFactory<T extends ContainerMenuUpgradeMachineFactory> extends ScreenMain<ContainerMenuUpgradeMachineFactory> {
-
     public ScreenUpgradeMachineFactory(ContainerMenuUpgradeMachineFactory guiContainer) {
         super(guiContainer);
         this.addComponent(new ScreenWidget(this, 130, 55, EnumTypeComponent.ENERGY,
@@ -19,10 +18,8 @@ public class ScreenUpgradeMachineFactory<T extends ContainerMenuUpgradeMachineFa
         ));
     }
 
-
     @Override
     protected ResourceLocation getTexture() {
         return ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guimachine.png");
     }
-
 }

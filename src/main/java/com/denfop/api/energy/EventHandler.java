@@ -1,6 +1,5 @@
 package com.denfop.api.energy;
 
-
 import com.denfop.api.energy.event.load.EnergyTileLoadEvent;
 import com.denfop.api.energy.event.load.EventLoadController;
 import com.denfop.api.energy.event.unload.EnergyTileUnLoadEvent;
@@ -16,11 +15,9 @@ import net.neoforged.neoforge.event.level.LevelEvent;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
 
 public class EventHandler {
-
     public EventHandler() {
         NeoForge.EVENT_BUS.register(this);
     }
-
 
     @SubscribeEvent(priority = EventPriority.HIGH)
     public void onEnergyTileLoad(EventLoadController event) {
@@ -52,11 +49,9 @@ public class EventHandler {
 
         EnergyNetLocal local = EnergyNetGlobal.getForWorld((Level) event.getLevel());
         if (local != null) {
-
             local.addTile(event.tile);
         }
     }
-
 
     @SubscribeEvent(priority = EventPriority.HIGH)
     public void onEnergyTileUnLoad(EnergyTileUnLoadEvent event) {
@@ -69,16 +64,13 @@ public class EventHandler {
         }
     }
 
-
     @SubscribeEvent
     public void tick(LevelTickEvent.Post event) {
         if (event.getLevel().isClientSide) {
             return;
         }
 
-
         EnergyNetGlobal.onTickEnd(event.getLevel());
-
     }
 
     @SubscribeEvent
@@ -88,5 +80,4 @@ public class EventHandler {
         }
         EnergyNetGlobal.onWorldUnload((Level) event.getLevel());
     }
-
 }

@@ -30,7 +30,6 @@ import net.neoforged.api.distmarker.OnlyIn;
 import java.util.List;
 
 public class BlockEntityAutoFuse extends BlockEntityInventory {
-
     public final Inventory slotBomb;
     public final ComponentBaseEnergy rad_energy;
     private final Redstone redstone;
@@ -53,9 +52,8 @@ public class BlockEntityAutoFuse extends BlockEntityInventory {
                                     public void action(final int input) {
                                         fuse = !fuse;
                                         new PacketUpdateFieldTile(getParent(), "fuse", fuse);
-                                    }
-
-                                }
+            }
+        }
         );
     }
 
@@ -96,7 +94,8 @@ public class BlockEntityAutoFuse extends BlockEntityInventory {
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenAutoFuse((ContainerMenuAutoFuse) menu);
     }
 
@@ -118,7 +117,6 @@ public class BlockEntityAutoFuse extends BlockEntityInventory {
         if (name.equals("fuse")) {
             is.readUnsignedByte();
             this.fuse = is.readBoolean();
-
         }
     }
 
@@ -164,7 +162,6 @@ public class BlockEntityAutoFuse extends BlockEntityInventory {
                             0.0D, 0.0D, 0.0D);
                 }
             }
-
         }
     }
 
@@ -185,10 +182,7 @@ public class BlockEntityAutoFuse extends BlockEntityInventory {
                     this.slotBomb.get(0).shrink(1);
                     timer = 60;
                 }
-
-
             }
         }
     }
-
 }

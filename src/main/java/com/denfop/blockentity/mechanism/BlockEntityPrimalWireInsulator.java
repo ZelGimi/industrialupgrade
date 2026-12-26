@@ -38,7 +38,6 @@ import java.util.Map;
 import java.util.UUID;
 
 public class BlockEntityPrimalWireInsulator extends BlockEntityInventory implements IUpdateTick, AudioFixer {
-
     private static final List<AABB> aabbs = Collections.singletonList(new AABB(0, 0.0D, 0, 1, 1.25D,
             1
     ));
@@ -50,7 +49,6 @@ public class BlockEntityPrimalWireInsulator extends BlockEntityInventory impleme
     ItemStack prevInput = ItemStack.EMPTY;
     ItemStack prevInput1 = ItemStack.EMPTY;
     ItemStack prevOutput = ItemStack.EMPTY;
-
 
     public BlockEntityPrimalWireInsulator(BlockPos pos, BlockState state) {
         super(BlockPrimalWireInsulatorEntity.primal_wire_insulator, pos, state);
@@ -117,7 +115,6 @@ public class BlockEntityPrimalWireInsulator extends BlockEntityInventory impleme
 
     @Override
     public void setType(final EnumTypeAudio type) {
-
     }
 
     @Override
@@ -152,16 +149,16 @@ public class BlockEntityPrimalWireInsulator extends BlockEntityInventory impleme
         super.updateField(name, is);
         if (name.equals("slot")) {
             try {
-                inputSlotA.readFromNbt(is.registryAccess(), ((Inventory) (DecoderHandler.decode(is))).writeToNbt(is.registryAccess(), new CompoundTag()));
-
+                inputSlotA.readFromNbt(is.registryAccess(),((Inventory)(DecoderHandler.decode(is))).writeToNbt(is.registryAccess(),
+                        new CompoundTag()));
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
         }
         if (name.equals("slot1")) {
             try {
-                outputSlot.readFromNbt(is.registryAccess(), ((Inventory) (DecoderHandler.decode(is))).writeToNbt(is.registryAccess(), new CompoundTag()));
-
+                outputSlot.readFromNbt(is.registryAccess(),((Inventory)(DecoderHandler.decode(is))).writeToNbt(is.registryAccess(),
+                        new CompoundTag()));
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
@@ -179,8 +176,10 @@ public class BlockEntityPrimalWireInsulator extends BlockEntityInventory impleme
     public void readPacket(final CustomPacketBuffer customPacketBuffer) {
         super.readPacket(customPacketBuffer);
         try {
-            inputSlotA.readFromNbt(customPacketBuffer.registryAccess(), ((Inventory) (DecoderHandler.decode(customPacketBuffer))).writeToNbt(customPacketBuffer.registryAccess(), new CompoundTag()));
-            outputSlot.readFromNbt(customPacketBuffer.registryAccess(), ((Inventory) (DecoderHandler.decode(customPacketBuffer))).writeToNbt(customPacketBuffer.registryAccess(), new CompoundTag()));
+            inputSlotA.readFromNbt(customPacketBuffer.registryAccess(),((Inventory)(DecoderHandler.decode(customPacketBuffer)))
+                    .writeToNbt(customPacketBuffer.registryAccess(), new CompoundTag()));
+            outputSlot.readFromNbt(customPacketBuffer.registryAccess(),((Inventory)(DecoderHandler.decode(customPacketBuffer)))
+                    .writeToNbt(customPacketBuffer.registryAccess(), new CompoundTag()));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -206,10 +205,12 @@ public class BlockEntityPrimalWireInsulator extends BlockEntityInventory impleme
     public boolean onActivated(Player player, InteractionHand hand, Direction side, Vec3 vec3) {
         ItemStack stack = player.getItemInHand(hand);
         if (!this.getWorld().isClientSide) {
-            if (stack.getItem() == IUItem.cutter.getItem() && this.output != null && this.outputSlot.isEmpty() && this.inputSlotA.continue_process(
+            if (stack.getItem() == IUItem.cutter.getItem() && this.output != null && this.outputSlot.isEmpty()
+                    && this.inputSlotA.continue_process(
                     this.output)) {
                 this.getCooldownTracker().setTick(10);
-                progress += (short) (20 + (short) (data.getOrDefault(player.getUUID(), 0.0) / 3.3d));
+                progress += (short)(20 + (short)(data.getOrDefault(player.getUUID(), 0.0) / 3.3d));
+                sendPrimalVisualProgress(progress, 100);
                 if (!this.getWorld().isClientSide) {
                     this.initiate(0);
                 }
@@ -307,7 +308,6 @@ public class BlockEntityPrimalWireInsulator extends BlockEntityInventory impleme
             }
         }
 
-
         return this.level.isClientSide;
     }
 
@@ -329,7 +329,8 @@ public class BlockEntityPrimalWireInsulator extends BlockEntityInventory impleme
             new PacketUpdateFieldTile(this, "slot", this.inputSlotA);
             changeState();
         }
-        if (!prevInput1.isEmpty() && !this.inputSlotA.get(1).isEmpty() && prevInput1.getCount() != this.inputSlotA.get(1).getCount()) {
+        if (!prevInput1.isEmpty() && !this.inputSlotA.get(1).isEmpty() && prevInput1.getCount() != this.inputSlotA.get(1)
+                .getCount()) {
             prevInput1 = this.inputSlotA.get(1);
             new PacketUpdateFieldTile(this, "slot", this.inputSlotA);
             changeState();
@@ -358,8 +359,6 @@ public class BlockEntityPrimalWireInsulator extends BlockEntityInventory impleme
             new PacketUpdateFieldTile(this, "slot2", false);
             changeState();
         }
-
-
     }
 
     private void changeState() {
@@ -421,9 +420,7 @@ public class BlockEntityPrimalWireInsulator extends BlockEntityInventory impleme
 
     @Override
     public void onUpdate() {
-
     }
-
 
     @Override
     public MachineRecipe getRecipeOutput() {
@@ -434,6 +431,4 @@ public class BlockEntityPrimalWireInsulator extends BlockEntityInventory impleme
     public void setRecipeOutput(final MachineRecipe output) {
         this.output = output;
     }
-
-
 }

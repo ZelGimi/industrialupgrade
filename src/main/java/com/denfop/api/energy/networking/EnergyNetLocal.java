@@ -28,8 +28,6 @@ import net.neoforged.neoforge.common.NeoForge;
 import java.util.*;
 
 public class EnergyNetLocal {
-
-
     public static EnergyNetLocal EMPTY = new EnergyNetLocal();
     final EnergyTickList<EnergyTick> energyTickList = new EnergyTickList<>();
     final List<EnergySource> sourceToUpdateList = new LinkedList<>();
@@ -76,14 +74,12 @@ public class EnergyNetLocal {
     }
 
     public void explodeTiles(EnergySink sink) {
-
         if (!(sink instanceof EnergySource)) {
             explodeMachineAt(getTileFromIEnergy(sink));
             removeTile(sink);
         } else {
             energySourceList.add((EnergySource) sink);
         }
-
     }
 
     void explodeMachineAt(BlockEntity entity) {
@@ -107,7 +103,8 @@ public class EnergyNetLocal {
                     ));
                 }
             }
-            Explosion explosion = new Explosion(this.world, null, pos.getX(), pos.getY() + 1, pos.getZ(), 4, false, Explosion.BlockInteraction.KEEP);
+            Explosion explosion = new Explosion(this.world, null, pos.getX(), pos.getY() + 1, pos.getZ(), 4,
+                    false, Explosion.BlockInteraction.KEEP);
             this.world.playSound(
                     null,
                     pos.getX(),
@@ -121,7 +118,6 @@ public class EnergyNetLocal {
 
             world.setBlock(pos, Blocks.AIR.defaultBlockState(), 3);
             new PacketExplosion(explosion, 4, false, false);
-
         }
     }
 
@@ -142,25 +138,17 @@ public class EnergyNetLocal {
     }
 
     public void addTile(EnergyTile tile1) {
-
         try {
             this.addTileEntity(tile1.getPos(), tile1);
         } catch (Exception ignored) {
-
         }
-
-
     }
 
     public void addTile(EnergyTile tile, BlockEntity tileentity) {
-
         try {
             this.addTileEntity(tileentity.getBlockPos(), tile);
         } catch (Exception ignored) {
-
         }
-
-
     }
 
     public BlockPos getPos(final EnergyTile tile) {
@@ -195,9 +183,7 @@ public class EnergyNetLocal {
         }
         if (tile instanceof EnergySource) {
             energyTickList.add(new EnergyTick((EnergySource) tile, null));
-
         }
-
     }
 
     private void updateAdd(BlockPos pos, EnergyTile tile) {
@@ -238,18 +224,14 @@ public class EnergyNetLocal {
                     }
                 }
             }
-
         }
     }
-
 
     public void removeTile(EnergyTile tile1) {
         if (tile1 != EnergyNetGlobal.EMPTY) {
             this.removeTileEntity(tile1);
         }
-
     }
-
 
     public void removeTileEntity(EnergyTile tile) {
         if (tile.getPos() != null) {
@@ -288,10 +270,8 @@ public class EnergyNetLocal {
             if (tile1 != EnergyNetGlobal.EMPTY && tile1 != null) {
                 tile1.RemoveTile(tile, dir.getOpposite());
             }
-
         }
     }
-
 
     public double emitEnergyFrom(final EnergySource energySource, double amount, final EnergyTick tick) {
         List<Path> energyPaths = tick.getList();
@@ -308,14 +288,12 @@ public class EnergyNetLocal {
                 tick.setConductors(triple.getB());
             }
 
-
             tick.setList(energyPaths);
             tick.rework();
             if (!this.controllerList.isEmpty()) {
                 this.controllerList.forEach(EnergyController::work);
             }
         }
-
 
         if (amount > 0) {
             for (Path energyPath : energyPaths) {
@@ -345,7 +323,6 @@ public class EnergyNetLocal {
                     continue;
                 }
                 if (this.ignoring) {
-
                     int tier = energySink.getSinkTier(energyPath.targetDirection);
                     if (!(energySink instanceof MultiDual)) {
                         int tier1 = EnergyNetGlobal.instance.getTierFromPower(adding);
@@ -387,7 +364,6 @@ public class EnergyNetLocal {
                         }
                     }
                 }
-
             }
         }
 
@@ -409,7 +385,6 @@ public class EnergyNetLocal {
             } else if ((advEnergySource instanceof Dual) && advEnergySource.isSource()) {
                 Dual dual = (Dual) advEnergySource;
                 ret = Math.max(0, dual.getPerEnergy1() - dual.getPastEnergy1());
-
             }
         }
 
@@ -435,9 +410,7 @@ public class EnergyNetLocal {
                 ) {
                     ret = Math.max(0, advEnergySink.getPerEnergy() - advEnergySink.getPastEnergy());
                 }
-
             }
-
         }
         return ret;
     }
@@ -446,7 +419,6 @@ public class EnergyNetLocal {
         if (tile instanceof BlockEntity) {
             return (BlockEntity) tile;
         }
-
 
         return world.getBlockEntity(tile.getPos());
     }
@@ -480,7 +452,6 @@ public class EnergyNetLocal {
                         EnergyConductor conductor = (EnergyConductor) validReceiver.tileEntity;
                         conductor.setCable(new InfoCable(conductor, validReceiver.direction, cable));
                         tileEntitiesToCheck.push(validReceiver.tileEntity);
-
                     }
                 }
             }
@@ -502,7 +473,6 @@ public class EnergyNetLocal {
             InfoCable prev;
             InfoCable cable = ((EnergyConductor) tileEntity).getCable();
             while (cable != null) {
-
                 final EnergyConductor energyConductor = cable.getConductor();
                 pathConductorsList.add(energyConductor.getInfo());
                 if (energyConductor.getHashCodeSource() != id1) {
@@ -531,13 +501,11 @@ public class EnergyNetLocal {
             if (direction != null)
                 energyPath.sourceDirection = direction.getOpposite();
             energyPath.conductorList = new ArrayList<>(pathConductorsList);
-
         }
         return new Tuple<>(energyPaths, set);
     }
 
     public List<InfoTile<EnergyTile>> getValidReceivers(final EnergyTile emitter) {
-
         final BlockPos tile1;
         tile1 = emitter.getPos();
         if (tile1 != null) {
@@ -592,16 +560,12 @@ public class EnergyNetLocal {
                 }
                 return validReceivers;
             }
-
         }
-
 
         return Collections.emptyList();
     }
 
-
     public void remove1(final EnergySource par1) {
-
         for (EnergyTick ticks : this.energyTickList) {
             if (ticks.getSource() == par1) {
                 if (ticks.getList() != null) {
@@ -613,7 +577,6 @@ public class EnergyNetLocal {
                 break;
             }
         }
-
     }
 
     public void remove(final EnergySource par1) {
@@ -621,13 +584,10 @@ public class EnergyNetLocal {
         if (energyTick != null)
             if (energyTick.getList() != null) {
                 for (Path path : energyTick.getList()) {
-                    path.target.getEnergyTickList().remove((Object) energyTick.hashCode());
+                    path.target.getEnergyTickList().remove((Object) par1.hashCode());
                 }
-
-
             }
     }
-
 
     public void removeAll(final List<EnergyTick> par1) {
         if (par1 == null) {
@@ -645,7 +605,6 @@ public class EnergyNetLocal {
         }
     }
 
-
     public List<Path> getPaths(final EnergyAcceptor par1) {
         final List<Path> paths = new ArrayList<>();
         if (par1 instanceof EnergyConductor) {
@@ -658,7 +617,6 @@ public class EnergyNetLocal {
                             break;
                         }
                     }
-
                 }
             }
             return paths;
@@ -696,11 +654,9 @@ public class EnergyNetLocal {
         }
     }
 
-
     public void clear() {
         this.energyTickList.clear();
     }
-
 
     public List<InfoTile<EnergyTile>> getValidReceiversSubstitute(final EnergyTile emitter) {
         final BlockPos tile1;
@@ -734,15 +690,17 @@ public class EnergyNetLocal {
             } else {
                 return emitter.getValidReceivers();
             }
-
         }
-
 
         return Collections.emptyList();
     }
 
-
+    private int initializationTicks = 0;
     public void onTickEnd() {
+        if (initializationTicks < 20) {
+            initializationTicks++;
+            return;
+        }
         for (EnergySource source : energySourceList) {
             removeTile(source);
             explodeMachineAt(getTileFromIEnergy(source));
@@ -787,8 +745,6 @@ public class EnergyNetLocal {
                         }
                     }
                 }
-
-
             }
         }
 
@@ -806,11 +762,9 @@ public class EnergyNetLocal {
     }
 
     public NodeStats getNodeStats(final EnergyTile tile) {
-
         final double emitted = this.getTotalEnergyEmitted(tile);
         final double received = this.getTotalEnergySunken(tile);
         return new NodeStats(received, emitted);
-
     }
 
     public List<Path> getEnergyPaths(EnergyTile energyTile) {
@@ -824,18 +778,15 @@ public class EnergyNetLocal {
         return energyPathList;
     }
 
-
     public Map<BlockPos, EnergyTile> getChunkCoordinatesIEnergyTileMap() {
         return chunkCoordinatesIEnergyTileMap;
     }
-
 
     public void onUnload() {
         this.energyTickList.clear();
         this.chunkCoordinatesIEnergyTileMap.clear();
         this.controllerList.clear();
         suncoef = null;
-
     }
 
     public void onTileEntityAdded(final EnergyAcceptor tile) {
@@ -855,12 +806,10 @@ public class EnergyNetLocal {
 
                     if (validReceiver.tileEntity instanceof EnergyConductor) {
                         tileEntitiesToCheck.push(validReceiver.tileEntity);
-
                     }
                 }
             }
         }
-
     }
 
     private void removeTile(BlockPos coord) {
@@ -871,9 +820,6 @@ public class EnergyNetLocal {
     }
 
     public void onTileEntityRemoved(final EnergyAcceptor par1) {
-
         this.onTileEntityAdded(par1);
     }
-
-
 }

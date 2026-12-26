@@ -9,11 +9,9 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityImpTank extends BlockEntityLiquedTank {
-
     public BlockEntityImpTank(BlockPos pos, BlockState state) {
         super(480, BlockTankEntity.imp_tank, pos, state);
     }
-
 
     public MultiBlockEntity getTeBlock() {
         return BlockTankEntity.imp_tank;
@@ -22,5 +20,4 @@ public class BlockEntityImpTank extends BlockEntityLiquedTank {
     public BlockTileEntity getBlock() {
         return IUItem.tank.getBlock(getTeBlock().getId());
     }
-
 }

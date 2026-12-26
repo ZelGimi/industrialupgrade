@@ -6,7 +6,6 @@ public class ComponentValue<T> {
     Supplier<T> value;
 
     public ComponentValue() {
-
     }
 
     public T getValue() {
@@ -17,5 +16,4 @@ public class ComponentValue<T> {
         this.value = value;
         return this;
     }
-
 }

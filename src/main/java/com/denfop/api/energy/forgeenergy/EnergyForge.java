@@ -23,7 +23,8 @@ public class EnergyForge implements EnergyTile {
         this.isClientSide = blockEntity.getLevel().isClientSide;
         this.storages = new HashMap<>();
         for (Direction direction : Direction.values()) {
-            storages.put(direction, blockEntity.getLevel().getCapability(Capabilities.EnergyStorage.BLOCK, blockEntity.getBlockPos(), direction));
+            storages.put(direction, blockEntity.getLevel().getCapability(Capabilities.EnergyStorage.BLOCK,
+                    blockEntity.getBlockPos(), direction));
         }
     }
 
@@ -86,6 +87,5 @@ public class EnergyForge implements EnergyTile {
 
     @Override
     public void setHashCodeSource(int hashCode) {
-
     }
 }

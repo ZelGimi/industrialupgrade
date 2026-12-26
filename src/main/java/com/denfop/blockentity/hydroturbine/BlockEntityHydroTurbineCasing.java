@@ -9,7 +9,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityHydroTurbineCasing extends BlockEntityMultiBlockElement implements ICasing {
-
     public BlockEntityHydroTurbineCasing(BlockPos pos, BlockState state) {
         super(BlockHydroTurbineEntity.hydro_turbine_casing_1, pos, state);
     }
@@ -23,5 +22,4 @@ public class BlockEntityHydroTurbineCasing extends BlockEntityMultiBlockElement 
     public BlockTileEntity getBlock() {
         return IUItem.hydroTurbine.getBlock(getTeBlock());
     }
-
 }

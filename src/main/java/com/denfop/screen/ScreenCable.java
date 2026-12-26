@@ -22,7 +22,6 @@ import net.minecraft.world.phys.Vec3;
 import java.util.*;
 
 public class ScreenCable<T extends ContainerMenuCable> extends ScreenMain<ContainerMenuCable> {
-
     private static final int PREVIEW_X = 20;
     private static final int PREVIEW_Y = 18;
     private static final int PREVIEW_W = 196;
@@ -179,7 +178,8 @@ public class ScreenCable<T extends ContainerMenuCable> extends ScreenMain<Contai
     }
 
     @Override
-    protected void drawGuiContainerBackgroundLayer(GuiGraphics guiGraphics, float partialTicks, int mouseX, int mouseY) {
+    protected void drawGuiContainerBackgroundLayer(GuiGraphics guiGraphics, float partialTicks, int mouseX,
+            int mouseY) {
         super.drawGuiContainerBackgroundLayer(guiGraphics, partialTicks, mouseX, mouseY);
 
         int previewAbsX = this.guiLeft + PREVIEW_X;
@@ -263,8 +263,10 @@ public class ScreenCable<T extends ContainerMenuCable> extends ScreenMain<Contai
                 0xA0060910
         );
 
-        guiGraphics.fill(previewAbsX - 2, previewAbsY - 2, previewAbsX + PREVIEW_W + 2, previewAbsY + PREVIEW_H + 2, 0xC0080A10);
-        guiGraphics.fill(previewAbsX - 1, previewAbsY - 1, previewAbsX + PREVIEW_W + 1, previewAbsY + PREVIEW_H + 1, 0xFF2B3245);
+        guiGraphics.fill(previewAbsX - 2, previewAbsY - 2, previewAbsX + PREVIEW_W + 2, previewAbsY + PREVIEW_H
+                + 2, 0xC0080A10);
+        guiGraphics.fill(previewAbsX - 1, previewAbsY - 1, previewAbsX + PREVIEW_W + 1, previewAbsY + PREVIEW_H
+                + 1, 0xFF2B3245);
         guiGraphics.fill(previewAbsX, previewAbsY, previewAbsX + PREVIEW_W, previewAbsY + PREVIEW_H, 0xFF0F1726);
 
         int contentLeft = this.guiLeft + CONTENT_X;
@@ -325,11 +327,12 @@ public class ScreenCable<T extends ContainerMenuCable> extends ScreenMain<Contai
         int contentWidth = CONTENT_W - 4;
 
         int totalWidth = connectedWidth + gap + disconnectedWidth;
-        int startX = contentLeft + Math.max(0, (contentWidth - totalWidth) / 2);
+        int startX = contentLeft + Math.max(0,(contentWidth - totalWidth) / 2);
         int y = this.guiTop + STATUS_PANEL_Y + 4;
 
         drawChip(guiGraphics, startX, y, connectedWidth, 14, 0xCC17301F, connectedText, 0x8BFFAC);
-        drawChip(guiGraphics, startX + connectedWidth + gap, y, disconnectedWidth, 14, 0xCC341A1A, disconnectedText, 0xFF9B90);
+        drawChip(guiGraphics, startX + connectedWidth + gap, y, disconnectedWidth, 14, 0xCC341A1A, disconnectedText,
+                0xFF9B90);
 
         if (!this.pendingExpectedBlacklistState.isEmpty()) {
             Component syncText = tr("iu.cable.preview.status.sync");
@@ -374,12 +377,12 @@ public class ScreenCable<T extends ContainerMenuCable> extends ScreenMain<Contai
     }
 
     private int drawWrappedTextBlock(GuiGraphics guiGraphics,
-                                     Component text,
-                                     int x,
-                                     int y,
-                                     int maxWidth,
-                                     int color,
-                                     int maxBottom) {
+            Component text,
+            int x,
+            int y,
+            int maxWidth,
+            int color,
+            int maxBottom) {
         List<FormattedCharSequence> lines = this.font.split(text, maxWidth);
         int lineHeight = this.font.lineHeight + 1;
         int currentY = y;
@@ -396,7 +399,8 @@ public class ScreenCable<T extends ContainerMenuCable> extends ScreenMain<Contai
         return currentY;
     }
 
-    private void drawChip(GuiGraphics guiGraphics, int x, int y, int w, int h, int bgColor, Component text, int textColor) {
+    private void drawChip(GuiGraphics guiGraphics, int x, int y, int w, int h, int bgColor, Component text,
+            int textColor) {
         guiGraphics.fill(x, y, x + w, y + h, 0xA0000000);
         guiGraphics.fill(x + 1, y + 1, x + w - 1, y + h - 1, bgColor);
         guiGraphics.drawCenteredString(this.font, text, x + (w / 2), y + (h - 8) / 2, textColor);
@@ -421,8 +425,10 @@ public class ScreenCable<T extends ContainerMenuCable> extends ScreenMain<Contai
 
             int badgeW = 16;
             int badgeH = 12;
-            int x = Mth.clamp(Math.round(projection.x()) - badgeW / 2, previewAbsX + 2, previewAbsX + PREVIEW_W - badgeW - 2);
-            int y = Mth.clamp(Math.round(projection.y()) - badgeH / 2, previewAbsY + 2, previewAbsY + PREVIEW_H - badgeH - 2);
+            int x = Mth.clamp(Math.round(projection.x()) - badgeW / 2, previewAbsX + 2, previewAbsX + PREVIEW_W
+                    - badgeW - 2);
+            int y = Mth.clamp(Math.round(projection.y()) - badgeH / 2, previewAbsY + 2, previewAbsY + PREVIEW_H
+                    - badgeH - 2);
 
             boolean hovered = this.hoveredHit != null && direction == this.hoveredHit.direction();
             boolean disconnected = displayBlacklist.contains(direction);
@@ -534,9 +540,9 @@ public class ScreenCable<T extends ContainerMenuCable> extends ScreenMain<Contai
 
         boolean intersectsCenter =
                 x < centerSafeRight &&
-                        x + width > centerSafeLeft &&
-                        y < centerSafeBottom &&
-                        y + height > centerSafeTop;
+                x + width > centerSafeLeft &&
+                y < centerSafeBottom &&
+                y + height > centerSafeTop;
 
         if (intersectsCenter) {
             x = Math.round(anchorProjection.x() + nx * (distance + 26.0F) - width / 2.0F);

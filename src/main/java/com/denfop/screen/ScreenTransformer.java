@@ -19,7 +19,6 @@ import net.neoforged.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
 public class ScreenTransformer<T extends ContainerMenuTransformer> extends ScreenMain<ContainerMenuTransformer> {
-
     public String[] mode = new String[]{"", "", "", ""};
 
     public ScreenTransformer(ContainerMenuTransformer container) {
@@ -42,17 +41,14 @@ public class ScreenTransformer<T extends ContainerMenuTransformer> extends Scree
         this.addWidget(new ButtonWidget(this, 7, 94, 144, 20, container.base, 2, this.mode[3]));
         this.addComponent(new ScreenWidget(this, 153, 28, EnumTypeComponent.CHANGEMODE,
                 new WidgetDefault<>(new ComponentButton(container.base, 3) {
-
-
                     @Override
                     public void ClickEvent() {
                         super.ClickEvent();
                         Minecraft.getInstance().getSoundManager().play(
                                 SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F)
                         );
-
-                    }
-                })
+            }
+        })
         ));
         this.addWidget(new ImageScreenWidget(this, 7, 16, 144, 30));
     }
@@ -67,22 +63,22 @@ public class ScreenTransformer<T extends ContainerMenuTransformer> extends Scree
                 Constants.ABBREVIATION + ".generic.text.EUt"), 62, 35, 2157374);
         switch (this.container.base.getMode()) {
             case redstone:
-                new ItemWidget(this, 152, 52, () -> new ItemStack(IUItem.wrench.getItem())).drawForeground(poseStack, guiLeft, guiTop);
+                new ItemWidget(this, 152, 52,() -> new ItemStack(IUItem.wrench.getItem())).drawForeground(poseStack,
+                        guiLeft, guiTop);
                 break;
             case stepdown:
-                new ItemWidget(this, 152, 74, () -> new ItemStack(IUItem.wrench.getItem())).drawForeground(poseStack, guiLeft, guiTop);
+                new ItemWidget(this, 152, 74,() -> new ItemStack(IUItem.wrench.getItem())).drawForeground(poseStack,
+                        guiLeft, guiTop);
 
                 break;
             case stepup:
-                new ItemWidget(this, 152, 96, () -> new ItemStack(IUItem.wrench.getItem())).drawForeground(poseStack, guiLeft, guiTop);
+                new ItemWidget(this, 152, 96,() -> new ItemStack(IUItem.wrench.getItem())).drawForeground(poseStack,
+                        guiLeft, guiTop);
                 break;
         }
-
     }
-
 
     protected ResourceLocation getTexture() {
         return ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guimachine_main1.png");
     }
-
 }

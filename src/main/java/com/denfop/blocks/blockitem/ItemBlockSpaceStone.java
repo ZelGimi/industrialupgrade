@@ -9,6 +9,4 @@ public class ItemBlockSpaceStone extends ItemBlockCore<BlockSpaceStone.Type> {
     public ItemBlockSpaceStone(BlockCore p_40565_, BlockSpaceStone.Type element) {
         super(p_40565_, element, new Properties(), IUCore.RecourseTab);
     }
-
-
 }

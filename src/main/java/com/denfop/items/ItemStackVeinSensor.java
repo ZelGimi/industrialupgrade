@@ -13,12 +13,9 @@ import net.neoforged.api.distmarker.OnlyIn;
 import java.util.Map;
 
 public class ItemStackVeinSensor extends ItemStackInventory {
-
-
     public final ItemStack itemStack1;
     private final Map<Integer, Map<Vector2, DataOres>> map;
     public Vector2 vector;
-
 
     public ItemStackVeinSensor(
             Player player, ItemStack stack, final Map<Integer, Map<Vector2, DataOres>> map,
@@ -38,7 +35,6 @@ public class ItemStackVeinSensor extends ItemStackInventory {
         return map;
     }
 
-
     public ContainerMenuBase<ItemStackVeinSensor> getGuiContainer(Player player) {
         return new ContainerMenuVeinSensor(player, this);
     }
@@ -47,6 +43,4 @@ public class ItemStackVeinSensor extends ItemStackInventory {
     public ScreenIndustrialUpgrade<ContainerMenuBase<?>> getGui(Player player, ContainerMenuBase<?> isAdmin) {
         return new ScreenVeinSensor((ContainerMenuVeinSensor) isAdmin, itemStack1);
     }
-
-
 }

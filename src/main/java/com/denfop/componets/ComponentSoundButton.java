@@ -5,7 +5,6 @@ import com.denfop.blockentity.base.BlockEntityBase;
 import com.denfop.utils.Localization;
 
 public class ComponentSoundButton extends ComponentButton {
-
     private final AudioFixer audioFixer;
 
     public ComponentSoundButton(final BlockEntityBase entityBlock, final int event, AudioFixer audioFixer) {
@@ -29,5 +28,4 @@ public class ComponentSoundButton extends ComponentButton {
     public AudioFixer getAudioFixer() {
         return audioFixer;
     }
-
 }

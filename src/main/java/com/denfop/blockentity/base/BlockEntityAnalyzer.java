@@ -1,6 +1,5 @@
 package com.denfop.blockentity.base;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.blockentity.MultiBlockEntity;
@@ -29,16 +28,13 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.material.MapColor;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
@@ -48,7 +44,6 @@ import java.util.Collections;
 import java.util.List;
 
 public class BlockEntityAnalyzer extends BlockEntityElectricMachine implements IUpdatableTileEvent {
-
     public final InventoryAnalyzer inputslot;
     public final InventoryAnalyzer inputslotA;
     private final SoilPollutionComponent pollutionSoil;
@@ -89,9 +84,43 @@ public class BlockEntityAnalyzer extends BlockEntityElectricMachine implements I
     private int indexOre;
     private int indexPos;
     private int indexVein;
+    private boolean filtersReady;
+    private boolean filterRescanPending;
+    private int filterDataVersion;
+    private static final int FILTER_DATA_VERSION = 1;
+
+    public void refreshFilters(List<String> black, List<String> white) {
+        boolean changed = !this.blacklist.equals(black) || !this.whitelist.equals(white);
+        if (!changed)
+            return;
+        this.blacklist = new ArrayList<>(black);
+        this.whitelist = new ArrayList<>(white);
+        if (filtersReady && (analysis || quarry || xendcoord > 0 || !dataOreList.isEmpty())) {
+            filterRescanPending = true;
+            if (this.getWorld() != null && !this.getWorld().isClientSide)
+                setChanged();
+        }
+    }
+
+    private void restartFilteredScan() {
+        filterRescanPending = false;
+        this.quarry = false;
+        this.analysis = true;
+        this.start = true;
+        this.indexOre = this.indexPos = this.indexVein = 0;
+        this.numberores = this.breakblock = 0;
+        this.dataOreList = new DataOreList<>();
+        this.filterDataVersion = FILTER_DATA_VERSION;
+        setChanged();
+    }
+
+    private boolean allows(ItemStack stack) {
+        return InventoryAnalyzer.allows(stack, blacklist, whitelist);
+    }
 
     public BlockEntityAnalyzer(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismDouble("analyze_energy_storage", 10000000.0D), 14, 1, BlockBaseMachine2Entity.analyzer, pos, state);
+        super(ModConfig.mechanismDouble("analyze_energy_storage", 10000000.0D), 14, 1, BlockBaseMachine2Entity.analyzer,
+                pos, state);
 
         this.analysis = false;
         this.numberores = 0;
@@ -100,7 +129,7 @@ public class BlockEntityAnalyzer extends BlockEntityElectricMachine implements I
         this.quarry = false;
         this.inputslot = new InventoryAnalyzer(this, "input", 3, 0);
         this.inputslotA = new InventoryAnalyzer(this, "input1", 1, 1);
-        this.y = 257;
+        this.y = 0;
         this.blacklist = new ArrayList<>();
         this.whitelist = new ArrayList<>();
         this.furnace = false;
@@ -108,8 +137,10 @@ public class BlockEntityAnalyzer extends BlockEntityElectricMachine implements I
         this.size = 0;
         this.chunkx = 0;
         this.chunkz = 0;
-        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("analyze_soil_pollution_amount", 0.5D)));
-        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("analyze_air_pollution_amount", 1.0D)));
+        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("analyze_soil_pollution_amount",
+                0.5D)));
+        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("analyze_air_pollution_amount",
+                1.0D)));
     }
 
     public DataOreList<DataOre> getDataOreList() {
@@ -121,7 +152,6 @@ public class BlockEntityAnalyzer extends BlockEntityElectricMachine implements I
         return 1;
     }
 
-
     public void update_chunk() {
         this.chunkx = this.getWorld().getChunk(this.pos).getPos().x * 16;
         this.chunkz = this.getWorld().getChunk(this.pos).getPos().z * 16;
@@ -132,13 +162,13 @@ public class BlockEntityAnalyzer extends BlockEntityElectricMachine implements I
         this.zendChunk = chunkz + 16 + 16 * size;
     }
 
-
     public void addInformation(final ItemStack stack, final List<String> tooltip) {
         if (!Keyboard.isKeyDown(Keyboard.KEY_LSHIFT)) {
             tooltip.add(Localization.translate("press.lshift"));
         }
         if (Keyboard.isKeyDown(Keyboard.KEY_LSHIFT)) {
-            tooltip.add(Localization.translate("iu.machines_work_energy") + 512 + Localization.translate("iu" +
+            tooltip.add(Localization.translate("iu.machines_work_energy") + 512 + Localization.translate("iu"
+                    +
                     ".machines_work_energy_type_eu"));
         }
         super.addInformation(stack, tooltip);
@@ -176,7 +206,6 @@ public class BlockEntityAnalyzer extends BlockEntityElectricMachine implements I
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     @Override
@@ -204,25 +233,19 @@ public class BlockEntityAnalyzer extends BlockEntityElectricMachine implements I
         return packet;
     }
 
-
     public double getProgress() {
-
-        double temp = xChunk - xendChunk;
-        double temp1 = zChunk - zendChunk;
-        if (temp < 0) {
-            temp *= -1;
-        }
-        if (temp1 < 0) {
-            temp1 *= -1;
-        }
-        return Math.min(((temp * temp1 * this.y) / (temp * temp1 * 256)), 1);
+        if (this.getWorld() == null)
+            return 0;
+        int min = this.getWorld().getMinBuildHeight();
+        int height = this.getWorld().getMaxBuildHeight() - min;
+        return Math.max(0, Math.min(1,(this.y - min) / (double) Math.max(1, height)));
     }
 
     public void readFromNBT(CompoundTag nbttagcompound) {
         super.readFromNBT(nbttagcompound);
 
-
         this.start = nbttagcompound.getBoolean("start");
+        this.filterDataVersion = nbttagcompound.getInt("filterDataVersion");
         this.xChunk = nbttagcompound.getInt("xChunk");
         this.zChunk = nbttagcompound.getInt("zChunk");
         this.xendChunk = nbttagcompound.getInt("xendChunk");
@@ -234,7 +257,10 @@ public class BlockEntityAnalyzer extends BlockEntityElectricMachine implements I
 
         int size = nbttagcompound.getInt("size_DataOre");
         final CompoundTag dataOreTag = nbttagcompound.getCompound("DataOre");
-        for (int i = 0; i < size; i++) {
+        this.dataOreList.clear();
+        this.filterRescanPending = nbttagcompound.getBoolean("filterRescanPending") || (filterDataVersion != FILTER_DATA_VERSION
+                && size > 0);
+        for (int i = 0; filterDataVersion == FILTER_DATA_VERSION && i < size; i++) {
             this.dataOreList.add(new DataOre(this.provider, dataOreTag.getCompound(String.valueOf(i))));
         }
 
@@ -259,10 +285,10 @@ public class BlockEntityAnalyzer extends BlockEntityElectricMachine implements I
     }
 
     public void updateTileServer(Player player, double event) {
-        if (event == 1 && this.inputslot.quarry() && !this.analysis) {
+        if (event == 1 && this.inputslot.quarry() && !this.analysis && this.start && !filterRescanPending) {
             this.quarry = !this.quarry;
         }
-        if (event == 0 && this.y >= 256 && !this.quarry) {
+        if (event == 0 && this.start && !this.quarry) {
             this.analysis = !this.analysis;
         }
         if (event == 10) {
@@ -273,6 +299,9 @@ public class BlockEntityAnalyzer extends BlockEntityElectricMachine implements I
     public void updateEntityServer() {
         super.updateEntityServer();
 
+        refreshFilters(this.inputslot.getblacklist(), this.inputslot.getwhitelist());
+        if (filterRescanPending)
+            restartFilteredScan();
         if (this.analysis) {
             analyze();
         }
@@ -305,7 +334,6 @@ public class BlockEntityAnalyzer extends BlockEntityElectricMachine implements I
                         if (tile instanceof BlockEntityAnalyzerChest) {
                             BlockEntityAnalyzerChest target1 = (BlockEntityAnalyzerChest) tile;
                             quarry(Collections.singletonList(target1));
-
                         }
                     }
                 } else {
@@ -320,22 +348,18 @@ public class BlockEntityAnalyzer extends BlockEntityElectricMachine implements I
                         if (target instanceof BlockEntityAnalyzerChest) {
                             BlockEntityAnalyzerChest target1 = (BlockEntityAnalyzerChest) target;
                             list.add(target1);
-
                         }
                     }
                     quarry(list);
                 }
-
             }
         }
-
     }
 
     public void analyze() {
-
-
-        if (this.y >= 257 && this.start) {
-            this.y = 0;
+        if (this.start) {
+            this.y = this.getWorld().getMinBuildHeight();
+            this.filterDataVersion = FILTER_DATA_VERSION;
             this.breakblock = 0;
             this.numberores = 0;
             if (!this.getActive()) {
@@ -355,16 +379,8 @@ public class BlockEntityAnalyzer extends BlockEntityElectricMachine implements I
             this.zendcoord = size1;
             for (int i = 0; i < size1; i++) {
                 for (int j = 0; j < size1; j++) {
-                    int m1 = 1;
-                    int m2 = 1;
-                    if (i < size) {
-                        m1 = -1;
-                    }
-                    if (j < size) {
-                        m2 = -1;
-                    }
-                    this.chunksx[i][j] = chunkx + 16 * i * m1;
-                    this.chunksz[i][j] = chunkz + 16 * j * m2;
+                    this.chunksx[i][j] = chunkx + 16 * (i - size);
+                    this.chunksz[i][j] = chunkz + 16 * (j - size);
                 }
             }
             this.xChunk = chunkx - 16 * size;
@@ -374,77 +390,48 @@ public class BlockEntityAnalyzer extends BlockEntityElectricMachine implements I
             this.zendChunk = chunkz + 16 + 16 * size;
             this.start = false;
         }
+        if (this.chunksx == null || this.chunksz == null || this.xcoord < 0 || this.zcoord < 0
+                || this.xcoord >= this.xendcoord || this.zcoord >= this.zendcoord) {
+            this.start = true;
+            return;
+        }
         int tempx = this.chunksx[this.xcoord][this.zcoord];
         int tempz = this.chunksz[this.xcoord][this.zcoord];
-        List<String> blacklist = this.blacklist;
-        List<String> whitelist = this.whitelist;
+        int endY = Math.min(this.y + 4, this.getWorld().getMaxBuildHeight());
+        int scanCost = 16 * 16 * (endY - this.y);
+        if (this.energy.getEnergy() < scanCost)
+            return;
         for (int x = tempx; x < tempx + 16; x++) {
             for (int z = tempz; z < tempz + 16; z++) {
-                for (int yy = this.y; yy < this.y + 4; yy++) {
-                    if (this.energy.getEnergy() < 1) {
-                        break;
-                    }
+                for (int yy = this.y; yy < endY; yy++) {
                     this.energy.useEnergy(1);
-                    final BlockPos pos1 = new BlockPos(
-                            x,
-                            yy,
-                            z
-                    );
-                    final BlockState blockstate = this.getWorld().getBlockState(pos1);
-                    if (!(blockstate.isAir())) {
-                        this.breakblock++;
-
-                        Block block = blockstate.getBlock();
-                        ItemStack stack = new ItemStack(block, 1);
-                        if (stack.isEmpty()) {
-                            continue;
-                        }
-                        List<TagKey<Item>> ints = stack.getItemHolder().tags().toList();
-                        if (!stack.isEmpty()) {
-                            if ((blockstate
-                                    .getMapColor(level, pos1) == MapColor.METAL || blockstate
-                                    .getMapColor(level, pos1) == MapColor.STONE) && !ints.isEmpty()) {
-
-                                for (TagKey<Item> id : ints) {
-                                    String name = id.location().getPath();
-                                    if (name.startsWith("ores") && !name.equals("ores")) {
-                                        if (!this.inputslot.CheckBlackList(
-                                                blacklist,
-                                                name
-                                        ) && this.inputslot.CheckWhiteList(whitelist, name)) {
-
-                                            DataOre dataOre = this.dataOreList.get(name);
-                                            if (dataOre == null) {
-                                                dataOre = new DataOre(name, 1, yy, pos1, stack, blockstate);
-                                                this.dataOreList.add(dataOre);
-                                                numberores++;
-                                            } else {
-
-                                                dataOre.addNumber(1);
-                                                dataOre.addY(yy);
-                                                dataOre.addPos(pos1);
-                                                numberores++;
-
-                                            }
-                                            break;
-
-
-                                        }
-                                    }
-                                }
-                            }
-                        }
-
+                    BlockPos pos1 = new BlockPos(x, yy, z);
+                    BlockState blockstate = this.getWorld().getBlockState(pos1);
+                    if (blockstate.isAir())
+                        continue;
+                    this.breakblock++;
+                    ItemStack stack = new ItemStack(blockstate.getBlock(), 1);
+                    if (stack.isEmpty())
+                        continue;
+                    String name = InventoryAnalyzer.oreGroup(stack, whitelist);
+                    if (name == null || !allows(stack))
+                        continue;
+                    DataOre dataOre = this.dataOreList.get(name);
+                    if (dataOre == null) {
+                        this.dataOreList.add(new DataOre(name, 1, yy, pos1, stack, blockstate));
+                    } else {
+                        dataOre.addNumber(1);
+                        dataOre.addY(yy);
+                        dataOre.addPos(pos1);
                     }
+                    numberores++;
                 }
             }
         }
 
+        this.y = endY;
 
-        this.y += 4;
-
-
-        if (this.y >= 256) {
+        if (this.y >= this.getWorld().getMaxBuildHeight()) {
             final VeinBase vein = VeinSystem.system.getVein(this
                     .getWorld()
                     .getChunk(new BlockPos(tempx, 0, tempz))
@@ -457,31 +444,29 @@ public class BlockEntityAnalyzer extends BlockEntityElectricMachine implements I
                     } else {
                         stack = new ItemStack(IUItem.mineral.getItem(vein.getMeta()), 1);
                     }
-                    TagKey<Item> id = stack.getItemHolder().tags().toList().get(0);
-                    String name = id.location().getPath();
-                    DataOre dataOre = this.dataOreList.get(name);
-                    if (dataOre == null) {
-                        dataOre = new DataOre(name, vein.getCol(), 0, null, stack, ((BlockItem) stack.getItem()).getBlock().defaultBlockState());
-                        this.dataOreList.add(dataOre);
-                    } else {
-                        dataOre.addNumber(vein.getCol());
+                    String name = InventoryAnalyzer.oreGroup(stack, whitelist);
+                    if (name != null && stack.getItem() instanceof BlockItem blockItem && allows(stack)) {
+                        DataOre dataOre = this.dataOreList.get(name);
+                        if (dataOre == null) {
+                            dataOre = new DataOre(name, vein.getCol(), 0, null, stack, blockItem.getBlock().defaultBlockState());
+                            this.dataOreList.add(dataOre);
+                        } else {
+                            dataOre.addNumber(vein.getCol());
+                        }
+                        dataOre.addVein(vein);
+                        numberores += vein.getCol();
                     }
-                    dataOre.addVein(vein);
-                    numberores += vein.getCol();
                 }
             }
             zcoord++;
-            this.y = 0;
+            this.y = this.getWorld().getMinBuildHeight();
             if (zcoord == zendcoord) {
                 xcoord++;
                 zcoord = 0;
                 if (xcoord == xendcoord) {
                     zcoord = zendcoord;
                 }
-
-
             }
-
         }
 
         if (xcoord == xendcoord && zcoord == zendcoord) {
@@ -489,11 +474,11 @@ public class BlockEntityAnalyzer extends BlockEntityElectricMachine implements I
             this.setActive(false);
             this.xTempChunk = this.chunksx[this.xcoord - 1][this.zcoord - 1];
             this.zTempChunk = this.chunksz[this.xcoord - 1][this.zcoord - 1];
-            this.y = 257;
+            this.y = this.getWorld().getMaxBuildHeight();
             this.start = true;
+            setChanged();
             initiate(2);
         }
-
     }
 
     public void quarry(List<BlockEntityAnalyzerChest> target1) {
@@ -501,13 +486,17 @@ public class BlockEntityAnalyzer extends BlockEntityElectricMachine implements I
             return;
         }
 
-        List<String> blacklist = this.blacklist;
-        List<String> whitelist = this.whitelist;
-
+        if (this.indexOre >= this.dataOreList.size()) {
+            this.quarry = false;
+            this.analysis = true;
+            this.start = true;
+            return;
+        }
         DataOre dataOre = this.dataOreList.get(this.indexOre);
-        if (dataOre.getListPos().isEmpty() && (dataOre.getVeinsList().isEmpty() || indexVein == dataOre.getVeinsList().size())) {
+        if (dataOre.getListPos().isEmpty() && (dataOre.getVeinsList().isEmpty() || indexVein >= dataOre.getVeinsList().size())) {
             this.indexOre++;
             this.indexPos = 0;
+            this.indexVein = 0;
             if (this.dataOreList.size() == indexOre) {
                 quarry = false;
                 this.analysis = true;
@@ -525,84 +514,32 @@ public class BlockEntityAnalyzer extends BlockEntityElectricMachine implements I
             final BlockPos pos1 = dataOre.getListPos().get(indexPos);
             final BlockState blockstate = this.getWorld().getBlockState(pos1);
             final ItemStack stack4 = new ItemStack(blockstate.getBlock(), 1);
-            if (stack4.isEmpty()) {
-                if (dataOre.getListPos().size() == this.indexPos) {
-                    this.indexOre++;
-                    this.indexPos = 0;
-                    if (this.dataOreList.size() == indexOre) {
-                        quarry = false;
-                        this.setActive(false);
-                        this.analysis = true;
-                        this.analyze();
-                        return;
-                    }
-                }
+            if (stack4.isEmpty())
+                continue;
+            if (!allows(stack4) || !InventoryAnalyzer.getOreTagIds(stack4).contains(dataOre.getName())) {
                 continue;
             }
-            List<TagKey<Item>> ints = stack4.getItemHolder().tags().toList();
-            if (ints.isEmpty()) {
-                if (dataOre.getListPos().size() == this.indexPos) {
-                    this.indexOre++;
-                    this.indexPos = 0;
-                    if (this.dataOreList.size() == indexOre) {
-                        quarry = false;
-                        this.setActive(false);
-                        this.analysis = true;
-                        this.analyze();
-                        return;
+            this.breakblock++;
+            boolean need = false;
+            for (BlockEntityAnalyzerChest analyzerChest : target1) {
+                List<ItemStack> drop = dataOre.getRecipe_stack(this, pos1);
+                for (ItemStack stack : drop) {
+                    if (this.energy.getEnergy() >= consume && analyzerChest.outputSlot.add(stack)) {
+                        need = true;
+                        this.energy.useEnergy(consume);
                     }
                 }
-                continue;
-            }
-            for (TagKey<Item> id3 : ints) {
-                String name3 = id3.location().getPath();
-                if (name3.startsWith("ores") && !name3.equals("ores")) {
-                    if (name3.equals(dataOre.getName())) {
-                        this.breakblock++;
-                        String name = dataOre.getName();
-
-                        if (name.startsWith("ores")) {
-                            if (!(!this.inputslot.CheckBlackList(
-                                    blacklist,
-                                    name
-                            ) && this.inputslot.CheckWhiteList(
-                                    whitelist,
-                                    name
-                            ))) {
-                                continue;
-                            }
-
-
-                            boolean need = false;
-
-                            for (BlockEntityAnalyzerChest analyzerChest : target1) {
-                                List<ItemStack> drop = dataOre.getRecipe_stack(this, pos1);
-                                for (ItemStack stack : drop) {
-                                    if (this.energy.getEnergy() >= consume &&
-                                            analyzerChest.outputSlot.add(stack)) {
-                                        need = true;
-                                        this.energy.useEnergy(consume);
-                                    }
-                                }
-                                if (need) {
-                                    break;
-                                }
-                            }
-                            if (need) {
-                                level.setBlock(pos1, Blocks.AIR.defaultBlockState(), 3);
-
-                            }
-                        }
-
-                    }
+                if (need)
                     break;
-                }
             }
+            if (need)
+                level.setBlock(pos1, Blocks.AIR.defaultBlockState(), 3);
         }
         if (dataOre.getListPos().size() == this.indexPos) {
-            if (this.indexVein == dataOre.getVeinsList().size()) {
+            if (this.indexVein >= dataOre.getVeinsList().size()) {
                 this.indexOre++;
                 this.indexPos = 0;
+                this.indexVein = 0;
                 if (this.dataOreList.size() == indexOre) {
                     quarry = false;
                     this.setActive(false);
@@ -626,6 +563,8 @@ public class BlockEntityAnalyzer extends BlockEntityElectricMachine implements I
                             } else {
                                 stack = new ItemStack(IUItem.mineral.getItem(vein.getMeta()), col1);
                             }
+                            if (!allows(stack))
+                                break;
                             while (analyzerChest.outputSlot.add(stack)) {
                                 vein.removeCol(col1);
                                 stack.setCount(Math.min(vein.getCol(), 64));
@@ -641,8 +580,6 @@ public class BlockEntityAnalyzer extends BlockEntityElectricMachine implements I
                 }
             }
         }
-
-
     }
 
     public CompoundTag writeToNBT(CompoundTag nbttagcompound) {
@@ -656,8 +593,9 @@ public class BlockEntityAnalyzer extends BlockEntityElectricMachine implements I
                 }
             }
 
-
         nbttagcompound.putBoolean("start", this.start);
+        nbttagcompound.putInt("filterDataVersion", this.filterDataVersion);
+        nbttagcompound.putBoolean("filterRescanPending", this.filterRescanPending);
         nbttagcompound.putInt("xcoord", this.xcoord);
         nbttagcompound.putInt("xendcoord", this.xendcoord);
         nbttagcompound.putInt("zcoord", this.zcoord);
@@ -665,7 +603,6 @@ public class BlockEntityAnalyzer extends BlockEntityElectricMachine implements I
 
         nbttagcompound.putInt("xTempChunk", this.xTempChunk);
         nbttagcompound.putInt("zTempChunk", this.zTempChunk);
-
 
         nbttagcompound.putInt("xChunk", this.xChunk);
         nbttagcompound.putInt("zChunk", this.zChunk);
@@ -692,16 +629,26 @@ public class BlockEntityAnalyzer extends BlockEntityElectricMachine implements I
     public void onLoaded() {
         super.onLoaded();
         this.inputslot.update();
+        if (this.getWorld() != null && !this.getWorld().isClientSide) {
+            if (filterRescanPending || analysis || quarry || (filterDataVersion != FILTER_DATA_VERSION && (xendcoord > 0
+                    || !dataOreList.isEmpty()))) {
+                restartFilteredScan();
+            } else {
+                this.start = true;
+                this.y = this.getWorld().getMaxBuildHeight();
+            }
+            filtersReady = true;
+        }
     }
 
     public void onUnloaded() {
         super.onUnloaded();
     }
 
-
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player entityPlayer, ContainerMenuBase<? extends CustomWorldContainer> isAdmin) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player entityPlayer,
+            ContainerMenuBase<? extends CustomWorldContainer> isAdmin) {
         return new ScreenAnalyzer((ContainerMenuAnalyzer) isAdmin);
     }
 
@@ -713,5 +660,4 @@ public class BlockEntityAnalyzer extends BlockEntityElectricMachine implements I
     public SoundEvent getSound() {
         return EnumSound.analyzer.getSoundEvent();
     }
-
 }

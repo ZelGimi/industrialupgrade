@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.blockentity.MultiBlockEntity;
@@ -36,11 +35,11 @@ import java.io.IOException;
 import java.util.List;
 
 public class BlockEntityMagnetGenerator extends BlockEntityElectricMachine {
-
     public int timer;
 
     public BlockEntityMagnetGenerator(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismDouble("magnetic_generator_energy_storage", 0.0D), 14, 1, BlockBaseMachine1Entity.magnet_generator, pos, state);
+        super(ModConfig.mechanismDouble("magnetic_generator_energy_storage", 0.0D), 14, 1, BlockBaseMachine1Entity.magnet_generator,
+                pos, state);
         this.timer = 86400;
         this.energy = this.addComponent(Energy.asBasicSource(
                 this,
@@ -63,7 +62,6 @@ public class BlockEntityMagnetGenerator extends BlockEntityElectricMachine {
     public void readFromNBT(CompoundTag nbttagcompound) {
         super.readFromNBT(nbttagcompound);
         this.timer = nbttagcompound.getInt("timer");
-
     }
 
     @Override
@@ -74,7 +72,6 @@ public class BlockEntityMagnetGenerator extends BlockEntityElectricMachine {
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     @Override
@@ -131,13 +128,11 @@ public class BlockEntityMagnetGenerator extends BlockEntityElectricMachine {
             CompoundTag nbt = ModUtils.nbt(drop);
             nbt.putInt("timer", this.timer);
             nbt.putBoolean("work", true);
-
         }
         return drop;
     }
 
     public void updateEntityServer() {
-
         super.updateEntityServer();
         if (timer == 0) {
             if (this.getActive()) {
@@ -161,7 +156,6 @@ public class BlockEntityMagnetGenerator extends BlockEntityElectricMachine {
             initiate(2);
             initiate(0);
         }
-
     }
 
     public String getStartSoundFile() {
@@ -179,8 +173,8 @@ public class BlockEntityMagnetGenerator extends BlockEntityElectricMachine {
 
     @OnlyIn(Dist.CLIENT)
     @Override
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(final Player entityPlayer, ContainerMenuBase<? extends CustomWorldContainer> b) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(final Player entityPlayer,
+            ContainerMenuBase<? extends CustomWorldContainer> b) {
         return new ScreenMagnetGenerator(new ContainerMenuMagnetGenerator(entityPlayer, this));
     }
-
 }

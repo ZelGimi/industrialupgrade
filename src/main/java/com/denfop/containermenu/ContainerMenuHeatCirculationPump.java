@@ -4,10 +4,8 @@ import com.denfop.blockentity.reactors.heat.circulationpump.BlockEntityBaseCircu
 import net.minecraft.world.entity.player.Player;
 
 public class ContainerMenuHeatCirculationPump extends ContainerMenuFullInv<BlockEntityBaseCirculationPump> {
-
     public ContainerMenuHeatCirculationPump(BlockEntityBaseCirculationPump tileEntityExchanger, Player var1) {
         super(var1, tileEntityExchanger, 188, 210);
         this.addSlotToContainer(new SlotInvSlot(tileEntityExchanger.getSlot(), 0, 84, 58));
     }
-
 }

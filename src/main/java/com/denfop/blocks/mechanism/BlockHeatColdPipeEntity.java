@@ -24,7 +24,6 @@ import java.util.Set;
 ;
 
 public enum BlockHeatColdPipeEntity implements MultiBlockEntity, MultiBlockItem {
-
     heatcool(BlockEntityHeatColdPipe.class, 0),
     heatcool1(BlockEntityHeatColdPipe1.class, 1),
     heatcool2(BlockEntityHeatColdPipe2.class, 2),
@@ -33,8 +32,8 @@ public enum BlockHeatColdPipeEntity implements MultiBlockEntity, MultiBlockItem 
 
     ;
 
-
-    static final String[] name = {"heatcoldpipes", "heatcoldpipes1", "heatcoldpipes2", "heatcoldpipes3", "heatcoldpipes4",};
+    static final String[] name = {"heatcoldpipes", "heatcoldpipes1", "heatcoldpipes2", "heatcoldpipes3", "heatcoldpipes4",
+            };
     private final Class<? extends BlockEntityBase> teClass;
     private final int itemMeta;
     int idBlock;
@@ -49,8 +48,6 @@ public enum BlockHeatColdPipeEntity implements MultiBlockEntity, MultiBlockItem 
     BlockHeatColdPipeEntity(final Class<? extends BlockEntityBase> teClass, final int itemMeta) {
         this.teClass = teClass;
         this.itemMeta = itemMeta;
-
-
     }
 
     public int getIDBlock() {
@@ -63,14 +60,12 @@ public enum BlockHeatColdPipeEntity implements MultiBlockEntity, MultiBlockItem 
 
     public void buildDummies() {
         final ModContainer mc = IUCore.instance.modContainer;
-        if (mc == null || !Constants.MOD_ID.equals(mc.getModId())) {
-            throw new IllegalAccessError("Don't mess with this please.");
-        }
+
         if (this.teClass != null) {
             try {
-                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO, defaultState);
+                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO,
+                        defaultState);
             } catch (Exception e) {
-
             }
         }
     }
@@ -110,7 +105,6 @@ public enum BlockHeatColdPipeEntity implements MultiBlockEntity, MultiBlockItem 
         return this.name();
     }
 
-
     @Override
     public String getMainPath() {
         return "wiring";
@@ -120,7 +114,6 @@ public enum BlockHeatColdPipeEntity implements MultiBlockEntity, MultiBlockItem 
     public int getId() {
         return this.itemMeta;
     }
-
 
     @Override
     public boolean hasItem() {
@@ -170,11 +163,8 @@ public enum BlockHeatColdPipeEntity implements MultiBlockEntity, MultiBlockItem 
         return this.dummyTe;
     }
 
-
     @Override
     public boolean hasUniqueRender(ItemStack var1) {
         return true;
     }
-
-
 }

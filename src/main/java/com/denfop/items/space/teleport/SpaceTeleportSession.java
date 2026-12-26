@@ -3,7 +3,6 @@ package com.denfop.items.space.teleport;
 import net.minecraft.nbt.CompoundTag;
 
 public class SpaceTeleportSession {
-
     public static final String TAG_NAME = "space_teleport_session";
 
     public String trackedItemUuid = "";

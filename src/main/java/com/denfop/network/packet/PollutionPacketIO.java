@@ -4,7 +4,6 @@ import com.denfop.api.pollution.PollutionManager;
 import com.denfop.api.pollution.component.ChunkLevel;
 
 public final class PollutionPacketIO {
-
     private PollutionPacketIO() {
     }
 

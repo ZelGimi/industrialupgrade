@@ -10,7 +10,6 @@ import net.neoforged.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
 public class ScreenGeoGenerator<T extends ContainerMenuGeoGenerator> extends ScreenMain<ContainerMenuGeoGenerator> {
-
     public ContainerMenuGeoGenerator container;
     public String name;
 
@@ -18,7 +17,7 @@ public class ScreenGeoGenerator<T extends ContainerMenuGeoGenerator> extends Scr
         super(container1, container1.base.getStyle());
         this.container = container1;
         this.name = Localization.translate((container.base).getName());
-        this.addWidget(TankWidget.createNormal(this, 62, 20, (container.base).fluidTank));
+        this.addWidget(TankWidget.createNormal(this, 62, 20,(container.base).fluidTank));
         this.addComponent(new ScreenWidget(this, 34, 40, EnumTypeComponent.FLUID_PART2,
                 new WidgetDefault<>(new EmptyWidget())
         ));
@@ -30,11 +29,8 @@ public class ScreenGeoGenerator<T extends ContainerMenuGeoGenerator> extends Scr
         ));
     }
 
-
     @Override
     protected ResourceLocation getTexture() {
         return ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guimachine.png");
     }
-
-
 }

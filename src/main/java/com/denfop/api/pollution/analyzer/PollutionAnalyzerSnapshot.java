@@ -11,7 +11,6 @@ import java.util.List;
 import java.util.Map;
 
 public class PollutionAnalyzerSnapshot {
-
     private final boolean supportedDimension;
     private final String dimensionName;
     private final long worldGameTime;

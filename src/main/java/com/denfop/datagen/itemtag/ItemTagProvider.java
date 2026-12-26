@@ -1,6 +1,5 @@
 package com.denfop.datagen.itemtag;
 
-
 import com.denfop.Constants;
 import com.denfop.IUItem;
 import com.denfop.register.Register;
@@ -27,7 +26,8 @@ public class ItemTagProvider extends ItemTagsProvider {
     public static List<IItemTag> list = new ArrayList<>();
     public static Map<ResourceLocation, List<ItemStack>> mapItems = new HashMap<>();
 
-    public ItemTagProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider, CompletableFuture<TagsProvider.TagLookup<Block>> blockTagProvider, ExistingFileHelper existingFileHelper) {
+    public ItemTagProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider, CompletableFuture<TagsProvider
+            .TagLookup<Block>> blockTagProvider, ExistingFileHelper existingFileHelper) {
         super(output, lookupProvider, blockTagProvider, Constants.MOD_ID, existingFileHelper);
     }
 
@@ -96,7 +96,6 @@ public class ItemTagProvider extends ItemTagsProvider {
         if (actualTag == null) {
             return false;
         }
-
 
         if (actualTag.equals(requiredTag)) {
             return true;
@@ -207,11 +206,14 @@ public class ItemTagProvider extends ItemTagsProvider {
         addIngot("Uranium", IUItem.itemiu.getStack(2));
         this.tag(TagKey.create(Registries.ITEM, ResourceLocation.parse("c:crystal/proton"))).add(IUItem.proton.getItem());
         this.tag(TagKey.create(Registries.ITEM, ResourceLocation.parse("c:crystal/photon"))).add(IUItem.photoniy.getItem());
-        this.tag(TagKey.create(Registries.ITEM, ResourceLocation.parse("c:crystalingot/photon"))).add(IUItem.photoniy_ingot.getItem());
+        this.tag(TagKey.create(Registries.ITEM, ResourceLocation.parse("c:crystalingot/photon"))).add(IUItem.photoniy_ingot
+                .getItem());
         this.tag(TagKey.create(Registries.ITEM, ResourceLocation.parse("c:nuggets/neutron"))).add(IUItem.neutronium.getItem());
         TagKey<Item> logRubber = TagKey.create(Registries.ITEM, ResourceLocation.parse("c:logs/rubber"));
         this.tag(logRubber).add(IUItem.swampRubWood.getItem(0));
         this.tag(logRubber).add(IUItem.rubWood.getItem(0));
         this.tag(logRubber).add(IUItem.tropicalRubWood.getItem(0));
+        addGem("Quartz", Items.QUARTZ);
+        addGem("Lapis", Items.LAPIS_LAZULI);
     }
 }

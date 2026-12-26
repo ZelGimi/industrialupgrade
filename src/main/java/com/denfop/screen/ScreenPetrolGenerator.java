@@ -14,7 +14,6 @@ import net.neoforged.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
 public class ScreenPetrolGenerator<T extends ContainerMenuPetrolGenerator> extends ScreenMain<ContainerMenuPetrolGenerator> {
-
     public ContainerMenuPetrolGenerator container;
     public String name;
 
@@ -22,7 +21,7 @@ public class ScreenPetrolGenerator<T extends ContainerMenuPetrolGenerator> exten
         super(container1);
         this.container = container1;
         this.name = Localization.translate((container.base).getName());
-        this.addWidget(TankWidget.createNormal(this, 70, 20, (container.base).fluidTank));
+        this.addWidget(TankWidget.createNormal(this, 70, 20,(container.base).fluidTank));
         this.addComponent(new ScreenWidget(this, 3, 14, EnumTypeComponent.SOUND_BUTTON,
                 new WidgetDefault<>(new ComponentSoundButton(this.container.base, 10, this.container.base))
         ));
@@ -34,12 +33,10 @@ public class ScreenPetrolGenerator<T extends ContainerMenuPetrolGenerator> exten
         ));
     }
 
-
     @Override
     protected ResourceLocation getTexture() {
         return ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guimachine.png");
     }
-
 
     protected void drawGuiContainerBackgroundLayer(GuiGraphics poseStack, float f, int x, int y) {
         super.drawGuiContainerBackgroundLayer(poseStack, f, x, y);
@@ -49,6 +46,4 @@ public class ScreenPetrolGenerator<T extends ContainerMenuPetrolGenerator> exten
             this.drawTexturedRect(poseStack, 3.0D, 3.0D, 10.0D, 10.0D, 0.0D, 0.0D);
         }
     }
-
-
 }

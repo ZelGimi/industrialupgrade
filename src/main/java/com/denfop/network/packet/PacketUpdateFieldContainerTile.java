@@ -15,7 +15,6 @@ public class PacketUpdateFieldContainerTile implements IPacket {
     private CustomPacketBuffer buffer;
 
     public PacketUpdateFieldContainerTile() {
-
     }
 
     public PacketUpdateFieldContainerTile(BlockEntityBase te, ServerPlayer player) {
@@ -23,7 +22,6 @@ public class PacketUpdateFieldContainerTile implements IPacket {
     }
 
     public PacketUpdateFieldContainerTile(CustomPacketBuffer customPacketBuffer, ServerPlayer entityPlayer) {
-
         this.buffer = customPacketBuffer;
         IUCore.network.getServer().sendPacket(this, customPacketBuffer, entityPlayer);
     }
@@ -36,7 +34,6 @@ public class PacketUpdateFieldContainerTile implements IPacket {
             if (te != null) {
                 ((BlockEntityBase) te).readContainerPacket(buf);
             }
-
         }
     }
 

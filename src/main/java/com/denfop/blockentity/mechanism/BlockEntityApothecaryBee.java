@@ -33,8 +33,6 @@ import java.util.List;
 import static com.denfop.utils.ModUtils.getVecFromVec3i;
 
 public class BlockEntityApothecaryBee extends BlockEntityInventory {
-
-
     private static final int RADIUS = 4;
     public final ComponentBaseEnergy energy;
     AABB searchArea = new AABB(
@@ -99,8 +97,8 @@ public class BlockEntityApothecaryBee extends BlockEntityInventory {
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
-
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenApothecaryBee((ContainerMenuApothecaryBee) menu);
     }
 
@@ -144,6 +142,4 @@ public class BlockEntityApothecaryBee extends BlockEntityInventory {
             }
         }
     }
-
-
 }

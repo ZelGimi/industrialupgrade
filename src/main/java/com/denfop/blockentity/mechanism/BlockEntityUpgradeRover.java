@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.Recipes;
@@ -46,9 +45,10 @@ import java.util.List;
 import java.util.Set;
 
 public class BlockEntityUpgradeRover extends BlockEntityDoubleElectricMachine implements IHasRecipe {
-
     public BlockEntityUpgradeRover(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismInt("rover_upgrade_station_energy_per_tick", 1), ModConfig.mechanismInt("rover_upgrade_station_operation_length", 300), 1, EnumDoubleElectricMachine.UPGRADE_ROVER, false, BlockBaseMachine3Entity.upgrade_rover, pos, state);
+        super(ModConfig.mechanismInt("rover_upgrade_station_energy_per_tick", 1), ModConfig.mechanismInt("rover_upgrade_station_operation_length",
+                300), 1, EnumDoubleElectricMachine.UPGRADE_ROVER, false, BlockBaseMachine3Entity.upgrade_rover,
+                pos, state);
         Recipes.recipes.addInitRecipes(this);
         this.componentUpgrade = this.addComponent(new ComponentUpgradeSlots(this, upgradeSlot) {
             @Override
@@ -61,10 +61,11 @@ public class BlockEntityUpgradeRover extends BlockEntityDoubleElectricMachine im
                 (short) 300
         ));
 
-        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("rover_upgrade_station_soil_pollution_amount", 0.1D)));
-        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("rover_upgrade_station_air_pollution_amount", 0.1D)));
+        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("rover_upgrade_station_soil_pollution_amount",
+                0.1D)));
+        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("rover_upgrade_station_air_pollution_amount",
+                0.1D)));
         this.componentProcess = this.addComponent(new ComponentProcess(this, 300, 1) {
-
             @Override
             public void operateWithMax(final MachineRecipe output, final int size) {
                 this.operateWithMax(output);
@@ -73,7 +74,6 @@ public class BlockEntityUpgradeRover extends BlockEntityDoubleElectricMachine im
             @Override
             public void operateWithMax(final MachineRecipe output) {
                 final List<ItemStack> processResult = this.updateTick.getRecipeOutput().getRecipe().output.items;
-
 
                 ItemStack stack1 = getUpgradeItem(this.invSlotRecipes.get(0))
                         ? this.invSlotRecipes.get(0)
@@ -93,7 +93,8 @@ public class BlockEntityUpgradeRover extends BlockEntityDoubleElectricMachine im
                         return;
                     }
 
-                    EnumTypeUpgrade type = ItemSpaceUpgradeModule.getType(((ItemSpaceUpgradeModule<?>) module.getItem()).getElement().getId());
+                    EnumTypeUpgrade type = ItemSpaceUpgradeModule.getType(((ItemSpaceUpgradeModule<?>) module.getItem())
+                            .getElement().getId());
                     boolean should = SpaceUpgradeSystem.system.shouldUpdate(type, stack1);
                     if (!should) {
                         this.updateTick.setRecipeOutput(null);
@@ -102,7 +103,8 @@ public class BlockEntityUpgradeRover extends BlockEntityDoubleElectricMachine im
                     this.invSlotRecipes.consume();
                     this.outputSlot.add(processResult);
                     ItemStack stack = this.outputSlot.get(0);
-                    components.stream().forEach(typedDataComponent -> stack.set((DataComponentType<Object>) typedDataComponent.type(), (Object) typedDataComponent.value()));
+                    components.stream().forEach(typedDataComponent -> stack.set((DataComponentType<Object>) typedDataComponent
+                            .type(),(Object) typedDataComponent.value()));
                     UpgradeRover upgradeItem = stack.get(DataComponentsInit.UPGRADE_ROVER);
                     boolean find = false;
                     List<SpaceUpgradeItemInform> upgradeItemInformList = new ArrayList<>(upgradeItem.upgradeItemInforms());
@@ -120,12 +122,9 @@ public class BlockEntityUpgradeRover extends BlockEntityDoubleElectricMachine im
                     upgradeItem = upgradeItem.updateAmount(stack, upgradeItem.amount() + 1);
                     ElectricItem.manager.charge(stack, 1, Integer.MAX_VALUE, true, false);
                     ElectricItem.manager.use(stack, 1, null);
-                    NeoForge.EVENT_BUS.post(new EventItemLoad(level, (IRoversItem) stack.getItem(), stack));
+                    NeoForge.EVENT_BUS.post(new EventItemLoad(level,(IRoversItem) stack.getItem(), stack));
                 }
-
             }
-
-
         });
         this.componentProcess.setHasAudio(true);
         this.componentProcess.setSlotOutput(outputSlot);
@@ -135,11 +134,9 @@ public class BlockEntityUpgradeRover extends BlockEntityDoubleElectricMachine im
     public static boolean getUpgradeItem(ItemStack stack) {
         Item item = stack.getItem();
         return item instanceof IRoversItem;
-
     }
 
     public void init() {
-
     }
 
     public MultiBlockEntity getTeBlock() {
@@ -157,7 +154,8 @@ public class BlockEntityUpgradeRover extends BlockEntityDoubleElectricMachine im
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenRoverUpgradeBlock((ContainerMenuDoubleElectricMachine) menu);
     }
 
@@ -175,7 +173,8 @@ public class BlockEntityUpgradeRover extends BlockEntityDoubleElectricMachine im
                 this.energy.addEnergy(this.componentProcess.getDefaultEnergyConsume() * this.componentProcess.getDefaultOperationLength());
                 return null;
             }
-            EnumTypeUpgrade type = ItemSpaceUpgradeModule.getType(((ItemSpaceUpgradeModule<?>) module.getItem()).getElement().getId());
+            EnumTypeUpgrade type = ItemSpaceUpgradeModule.getType(((ItemSpaceUpgradeModule<?>) module.getItem()).getElement()
+                    .getId());
             boolean should = SpaceUpgradeSystem.system.shouldUpdate(type, stack1);
             if (!should) {
                 this.energy.addEnergy(this.componentProcess.getDefaultEnergyConsume() * this.componentProcess.getDefaultOperationLength());
@@ -185,7 +184,6 @@ public class BlockEntityUpgradeRover extends BlockEntityDoubleElectricMachine im
         }
 
         return output;
-
     }
 
     public String getStartSoundFile() {
@@ -205,5 +203,4 @@ public class BlockEntityUpgradeRover extends BlockEntityDoubleElectricMachine im
                 UpgradableProperty.EnergyStorage, UpgradableProperty.ItemExtract, UpgradableProperty.ItemInput
         );
     }
-
 }

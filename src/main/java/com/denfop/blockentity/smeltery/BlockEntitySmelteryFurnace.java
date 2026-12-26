@@ -27,8 +27,6 @@ import net.neoforged.neoforge.fluids.FluidStack;
 import java.util.Arrays;
 
 public class BlockEntitySmelteryFurnace extends BlockEntityMultiBlockElement implements IFurnace, IHasRecipe {
-
-
     public final InventoryRecipes smeltery;
     public final ComponentProgress progress;
     private MachineRecipe output;
@@ -110,7 +108,8 @@ public class BlockEntitySmelteryFurnace extends BlockEntityMultiBlockElement imp
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenSmelteryFurnace((ContainerMenuSmelteryFurnace) menu);
     }
 
@@ -131,7 +130,6 @@ public class BlockEntitySmelteryFurnace extends BlockEntityMultiBlockElement imp
 
     @Override
     public void onUpdate() {
-
     }
 
     @Override
@@ -149,7 +147,6 @@ public class BlockEntitySmelteryFurnace extends BlockEntityMultiBlockElement imp
 
     @Override
     public void init() {
-
         addRecipe(
                 "",
                 new ItemStack(IUItem.crafting_elements.getStack(503)),
@@ -165,7 +162,8 @@ public class BlockEntitySmelteryFurnace extends BlockEntityMultiBlockElement imp
                 new ItemStack(IUItem.crafting_elements.getStack(499)),
                 new FluidStack(FluidName.fluidcarbon.getInstance().get(), 90)
         );
-        String[] names = new String[]{"c:ingots/", "c:plates/", "c:casings/", "c:raw_materials/", "c:storage_blocks/", "c:gears/"};
+        String[] names = new String[]{"c:ingots/", "c:plates/", "c:casings/", "c:raw_materials/", "c:storage_blocks/",
+                    "c:gears/"};
         int[] amount = new int[]{1, 1, 2, 1, 1, 1};
         int[] amount1 = new int[]{1, 1, 1, 1, 9, 4};
         for (int i = 0; i < names.length; i++) {
@@ -305,5 +303,4 @@ public class BlockEntitySmelteryFurnace extends BlockEntityMultiBlockElement imp
             );
         }
     }
-
 }

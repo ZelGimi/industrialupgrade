@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.Recipes;
@@ -35,6 +34,16 @@ import java.util.Set;
 
 public class BlockEntityRocketAssembler extends BlockEntityElectricMachine implements
         IUpgradableBlock, IUpdateTick, IUpdatableTileEvent, IHasRecipe {
+    public final com.denfop.render.animation.EnergyMatterVisual aerospaceVisual = new com.denfop.render.animation.EnergyMatterVisual();
+
+    @Override
+    public void updateField(String name, com.denfop.network.packet.CustomPacketBuffer buffer) {
+        if (com.denfop.render.animation.EnergyMatterVisual.FIELD.equals(name)) {
+            aerospaceVisual.receive(this, buffer);
+            return;
+        }
+        super.updateField(name, buffer);
+    }
 
     private static final List<AABB> aabbs = Collections.singletonList(new AABB(-0.5, 0.0D, -0.5, 1.5, 2.0D,
             1.5
@@ -50,7 +59,8 @@ public class BlockEntityRocketAssembler extends BlockEntityElectricMachine imple
     public MachineRecipe output;
 
     public BlockEntityRocketAssembler(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismDouble("rocket_assembler_energy_storage", 800.0D), 1, 1, BlockBaseMachine3Entity.rocket_assembler, pos, state);
+        super(ModConfig.mechanismDouble("rocket_assembler_energy_storage", 800.0D), 1, 1, BlockBaseMachine3Entity.rocket_assembler,
+                pos, state);
         Recipes.recipes.addInitRecipes(this);
         this.upgradeSlot = new InventoryUpgrade(this, 4);
         this.componentUpgrade = this.addComponent(new ComponentUpgradeSlots(this, upgradeSlot));
@@ -69,8 +79,10 @@ public class BlockEntityRocketAssembler extends BlockEntityElectricMachine imple
         this.componentProcess.setInvSlotRecipes(this.inputSlotA);
 
         this.componentUpgrades = this.addComponent(new ComponentUpgrade(this, TypeUpgrade.INSTANT, TypeUpgrade.STACK));
-        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("rocket_assembler_soil_pollution_amount", 0.1D)));
-        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("rocket_assembler_air_pollution_amount", 0.1D)));
+        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("rocket_assembler_soil_pollution_amount",
+                0.1D)));
+        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("rocket_assembler_air_pollution_amount",
+                0.1D)));
     }
 
     public static void addRecipe(
@@ -127,7 +139,6 @@ public class BlockEntityRocketAssembler extends BlockEntityElectricMachine imple
 
     @Override
     public void onUpdate() {
-
     }
 
     public void onLoaded() {
@@ -136,8 +147,6 @@ public class BlockEntityRocketAssembler extends BlockEntityElectricMachine imple
             inputSlotA.load();
             this.getOutput();
         }
-
-
     }
 
     @Override
@@ -162,8 +171,8 @@ public class BlockEntityRocketAssembler extends BlockEntityElectricMachine imple
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
-
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenRocketAssembler((ContainerMenuRocketAssembler) menu);
     }
 
@@ -185,7 +194,6 @@ public class BlockEntityRocketAssembler extends BlockEntityElectricMachine imple
     public BlockTileEntity getBlock() {
         return IUItem.basemachine2.getBlock(getTeBlock());
     }
-
 
     public List<AABB> getAabbs(boolean forCollision) {
         return aabbs;
@@ -214,5 +222,4 @@ public class BlockEntityRocketAssembler extends BlockEntityElectricMachine imple
                 new ItemStack(IUItem.per_rocket.getItem())
         );
     }
-
 }

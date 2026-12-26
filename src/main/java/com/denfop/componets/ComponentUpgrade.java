@@ -13,7 +13,6 @@ import java.util.Arrays;
 import java.util.List;
 
 public class ComponentUpgrade extends AbstractComponent {
-
     private final List<TypeUpgrade> listUpgrade;
     private final List<TypeUpgrade> listActiveUpgrade = new ArrayList<>();
     private boolean change = true;
@@ -30,7 +29,6 @@ public class ComponentUpgrade extends AbstractComponent {
     public void setChange(final boolean change) {
         this.change = change;
     }
-
 
     public boolean hasUpgrade(TypeUpgrade typeUpgrade) {
         return listActiveUpgrade.contains(typeUpgrade);
@@ -97,7 +95,6 @@ public class ComponentUpgrade extends AbstractComponent {
         buffer.writeInt(this.listActiveUpgrade.size());
         for (TypeUpgrade upgrade : this.listActiveUpgrade) {
             buffer.writeInt(upgrade.ordinal());
-
         }
         return buffer;
     }
@@ -109,7 +106,6 @@ public class ComponentUpgrade extends AbstractComponent {
         for (int j = 0; j < i; j++) {
             this.listActiveUpgrade.add(TypeUpgrade.values()[is.readInt()]);
         }
-
     }
 
     @Override
@@ -121,5 +117,4 @@ public class ComponentUpgrade extends AbstractComponent {
             this.listActiveUpgrade.add(values[nbt.getInt(String.valueOf(i))]);
         }
     }
-
 }

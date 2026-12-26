@@ -19,7 +19,6 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 
 public class BaseRecipes {
-
     public static Item DEFAULT_SENSOR = IUItem.crafting_elements.getItemFromMeta(21);
 
     public static Item ADV_SENSOR = IUItem.crafting_elements.getItemFromMeta(25);
@@ -67,7 +66,8 @@ public class BaseRecipes {
         );
         Recipes.recipe.addShapelessRecipe(
                 IUItem.tinBlock,
-                "c:ingots/Tin", "c:ingots/Tin", "c:ingots/Tin", "c:ingots/Tin", "c:ingots/Tin", "c:ingots/Tin", "c:ingots/Tin", "c:ingots/Tin", "c:ingots/Tin"
+                "c:ingots/Tin", "c:ingots/Tin", "c:ingots/Tin", "c:ingots/Tin", "c:ingots/Tin", "c:ingots/Tin",
+                "c:ingots/Tin", "c:ingots/Tin", "c:ingots/Tin"
         );
         Recipes.recipe.addShapelessRecipe(
                 IUItem.leadBlock,
@@ -148,69 +148,76 @@ public class BaseRecipes {
         Recipes.recipe.addShapelessRecipe(ModUtils.setSize(IUItem.bronzeIngot, 9), IUItem.bronzeBlock);
         Recipes.recipe.addShapelessRecipe(ItemStackHelper.fromData(IUItem.itemiu.getStack(2), 9), IUItem.uraniumBlock);
 
-
         Recipes.recipe.addRecipe(IUItem.efReader.getItemStack(), " A ", "BCB", "B B",
 
-                ('A'), Items.GLOWSTONE_DUST, ('B'),
-                IUItem.insulatedCopperCableItem, ('C'), BlockEntityGenerationMicrochip.getLevelCircuit(IUItem.electronicCircuit, 1)
+                ('A'), Items.GLOWSTONE_DUST,('B'),
+                IUItem.insulatedCopperCableItem,('C'), BlockEntityGenerationMicrochip.getLevelCircuit(IUItem.electronicCircuit,
+                1)
         );
 
         Recipes.recipe.addRecipe(IUItem.module_infinity_water.getItemStack(), "BBB", "CAC", "DED",
 
-                ('A'), IUItem.module_schedule, ('B'),
-                ModUtils.getCellFromFluid(Fluids.WATER), ('C'),
+                ('A'), IUItem.module_schedule,('B'),
+                ModUtils.getCellFromFluid(Fluids.WATER),('C'),
                 IUItem.advnanobox, 'D', IUItem.quantumtool, 'E',
                 "c:doubleplate/Iridium"
         );
         Recipes.recipe.addRecipe(IUItem.module_separate.getItemStack(), "BBB", " A ", "DED",
 
-                ('A'), IUItem.module_storage, ('B'),
-                "c:plates/Carbon", ('C'), BlockEntityGenerationMicrochip.getLevelCircuit(IUItem.circuitNano, 5), 'D', "c:gears/Electrum", 'E',
+                ('A'), IUItem.module_storage,('B'),
+                "c:plates/Carbon",('C'), BlockEntityGenerationMicrochip.getLevelCircuit(IUItem.circuitNano,
+                5), 'D', "c:gears/Electrum", 'E',
                 "c:doubleplate/Aluminumbronze"
         );
 
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.ruby_boots.getItem()), "   ", "A A", "A A",
-                ('A'), ("c:gems/Ruby")
+                ('A'),("c:gems/Ruby")
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.sapphire_boots.getItem()), "   ", "A A", "A A",
-                ('A'), ("c:gems/Sapphire")
+                ('A'),("c:gems/Sapphire")
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.topaz_boots.getItem()), "   ", "A A", "A A",
-                ('A'), ("c:gems/Topaz")
+                ('A'),("c:gems/Topaz")
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.ruby_chestplate.getItem()), "A A", "AAA", "AAA",
-                ('A'), ("c:gems/Ruby")
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.ruby_chestplate.getItem()), "A A", "AAA",
+                "AAA",
+                ('A'),("c:gems/Ruby")
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.blockResource.getItem(11), 1), "AAA", "AAA", "AAA",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.blockResource.getItem(11), 1), "AAA", "AAA",
+                "AAA",
                 ('A'), IUItem.peat_balls
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.sapphire_chestplate.getItem()), "A A", "AAA", "AAA",
-                ('A'), ("c:gems/Sapphire")
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.sapphire_chestplate.getItem()), "A A", "AAA",
+                "AAA",
+                ('A'),("c:gems/Sapphire")
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.topaz_chestplate.getItem()), "A A", "AAA", "AAA",
-                ('A'), ("c:gems/Topaz")
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.topaz_chestplate.getItem()), "A A", "AAA",
+                "AAA",
+                ('A'),("c:gems/Topaz")
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.ruby_leggings.getItem()), "AAA", "A A", "A A",
-                ('A'), ("c:gems/Ruby")
+                ('A'),("c:gems/Ruby")
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.sapphire_leggings.getItem()), "AAA", "A A", "A A",
-                ('A'), ("c:gems/Sapphire")
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.sapphire_leggings.getItem()), "AAA", "A A",
+                "A A",
+                ('A'),("c:gems/Sapphire")
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.topaz_leggings.getItem()), "AAA", "A A", "A A",
-                ('A'), ("c:gems/Topaz")
+                ('A'),("c:gems/Topaz")
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.ruby_helmet.getItem()), "AAA", "A A", "   ",
-                ('A'), ("c:gems/Ruby")
+                ('A'),("c:gems/Ruby")
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.sapphire_helmet.getItem()), "AAA", "A A", "   ",
-                ('A'), ("c:gems/Sapphire")
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.sapphire_helmet.getItem()), "AAA", "A A",
+                "   ",
+                ('A'),("c:gems/Sapphire")
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.topaz_helmet.getItem()), "AAA", "A A", "   ",
-                ('A'), ("c:gems/Topaz")
+                ('A'),("c:gems/Topaz")
         );
 
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.electricblock, 1, 2), "ABA", "CCC", "AAA",
-                ('A'), ("planks"), ('C'), ItemStackHelper.fromData(IUItem.advBattery.getItem(), 1),
+                ('A'),("planks"),('C'), ItemStackHelper.fromData(IUItem.advBattery.getItem(), 1),
 
                 ('B'), IUItem.tinCableItem
         );
@@ -220,7 +227,8 @@ public class BaseRecipes {
                 ("c:plates/Bronze"),
                 ('C'), ItemStackHelper.fromData(IUItem.reBattery, 1),
 
-                ('B'), IUItem.insulatedCopperCableItem, 'D', ItemStackHelper.fromData(IUItem.electricblock, 1, 2)
+                ('B'), IUItem.insulatedCopperCableItem, 'D', ItemStackHelper.fromData(IUItem.electricblock,
+                1, 2)
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.electricblock, 1, 3), "ACA", "CBC", "ACA",
 
@@ -314,7 +322,8 @@ public class BaseRecipes {
                 ('B'), ItemStackHelper.fromData(IUItem.AdvlapotronCrystal, 1)
         );
 
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.voltage_sensor_for_mechanism), "AAA", "BCB", "   ",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.voltage_sensor_for_mechanism), "AAA", "BCB",
+                "   ",
 
                 ('A'), ItemStackHelper.fromData(IUItem.nanoBox),
 
@@ -323,7 +332,8 @@ public class BaseRecipes {
                 ('C'), ItemStackHelper.fromData(IUItem.efReader)
         );
 
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.polonium_palladium_composite), "AAA", "BBB", "CCC",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.polonium_palladium_composite), "AAA", "BBB",
+                "CCC",
 
                 ('A'), "c:plates/Polonium",
 
@@ -332,7 +342,8 @@ public class BaseRecipes {
                 ('C'), IUItem.advancedAlloy
         );
 
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.medium_current_converter_to_low), "AAA", "BDB", "C C",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.medium_current_converter_to_low), "AAA", "BDB",
+                "C C",
 
                 ('A'), IUItem.graphene_plate,
 
@@ -344,7 +355,8 @@ public class BaseRecipes {
 
                 ('E'), IUItem.motors_with_improved_bearings_
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.high_current_converter_to_low), "AAA", "BDB", "C C",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.high_current_converter_to_low), "AAA", "BDB",
+                "C C",
 
                 ('A'), ItemStackHelper.fromData(IUItem.crafting_elements, 1, 320),
 
@@ -356,7 +368,8 @@ public class BaseRecipes {
 
                 ('E'), IUItem.adv_motors_with_improved_bearings_
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.extreme_current_converter_to_low), "AAA", "BDB", "C C",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.extreme_current_converter_to_low), "AAA",
+                "BDB", "C C",
 
                 ('A'), IUItem.synthetic_plate,
 
@@ -368,7 +381,8 @@ public class BaseRecipes {
 
                 ('E'), IUItem.imp_motors_with_improved_bearings_
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.motors_with_improved_bearings_), " A ", "BDB", "CEC",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.motors_with_improved_bearings_), " A ", "BDB",
+                "CEC",
 
                 ('A'), IUItem.compressed_redstone,
 
@@ -388,7 +402,8 @@ public class BaseRecipes {
                 ('B'), "c:plates/Lapis"
         );
 
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.adv_motors_with_improved_bearings_), " A ", "BDB", "CEC",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.adv_motors_with_improved_bearings_), " A ",
+                "BDB", "CEC",
 
                 ('A'), IUItem.compressed_redstone,
 
@@ -400,7 +415,8 @@ public class BaseRecipes {
 
                 ('E'), ItemStackHelper.fromData(IUItem.crafting_elements, 1, 598)
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.imp_motors_with_improved_bearings_), " A ", "BDB", "CEC",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.imp_motors_with_improved_bearings_), " A ",
+                "BDB", "CEC",
 
                 ('A'), IUItem.compressed_redstone,
 
@@ -413,7 +429,7 @@ public class BaseRecipes {
                 ('E'), ItemStackHelper.fromData(IUItem.crafting_elements, 1, 592)
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.advnanobox), " C ", "CAC", " C ",
-                ('C'), ItemStackHelper.fromData(IUItem.photoniy, 1), ('A'), ItemStackHelper.fromData(IUItem.nanoBox)
+                ('C'), ItemStackHelper.fromData(IUItem.photoniy, 1),('A'), ItemStackHelper.fromData(IUItem.nanoBox)
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.advQuantumtool), "CDC", "BAB", "CFC",
 
@@ -501,71 +517,70 @@ public class BaseRecipes {
         );
 
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.nanopickaxe), "ADB", "CFC", "CHC",
-                ('F'), ItemStackHelper.fromData(IUItem.crafting_elements, 1, 524), ('B'),
+                ('F'), ItemStackHelper.fromData(IUItem.crafting_elements, 1, 524),('B'),
                 ItemStackHelper.fromData(IUItem.crafting_elements, 1, 523), 'C',
-                ("c:doubleplate/Ferromanganese"), ('D'), new ItemStack(Items.DIAMOND_PICKAXE), ('E'),
+                ("c:doubleplate/Ferromanganese"),('D'), new ItemStack(Items.DIAMOND_PICKAXE),('E'),
                 BlockEntityGenerationMicrochip.getLevelCircuit(IUItem.circuitNano, 5),
                 ('A'), ItemStackHelper.fromData(IUItem.crafting_elements, 1, 520), 'H', "c:rods/Molybdenum"
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.nanoaxe), "ADB", "CFC", "CHC",
-                ('F'), ItemStackHelper.fromData(IUItem.crafting_elements, 1, 524), ('B'),
+                ('F'), ItemStackHelper.fromData(IUItem.crafting_elements, 1, 524),('B'),
                 ItemStackHelper.fromData(IUItem.crafting_elements, 1, 522), 'C',
-                ("c:doubleplate/Ferromanganese"), ('D'), new ItemStack(Items.DIAMOND_AXE), ('E'),
+                ("c:doubleplate/Ferromanganese"),('D'), new ItemStack(Items.DIAMOND_AXE),('E'),
                 BlockEntityGenerationMicrochip.getLevelCircuit(IUItem.circuitNano, 5),
                 ('A'), ItemStackHelper.fromData(IUItem.crafting_elements, 1, 519), 'H', "c:rods/Molybdenum"
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.nanoshovel), "ADB", "CFC", "CHC",
-                ('F'), ItemStackHelper.fromData(IUItem.crafting_elements, 1, 524), ('B'),
+                ('F'), ItemStackHelper.fromData(IUItem.crafting_elements, 1, 524),('B'),
                 ItemStackHelper.fromData(IUItem.crafting_elements, 1, 521), 'C',
-                ("c:doubleplate/Ferromanganese"), ('D'), new ItemStack(Items.DIAMOND_SHOVEL), ('E'),
+                ("c:doubleplate/Ferromanganese"),('D'), new ItemStack(Items.DIAMOND_SHOVEL),('E'),
                 BlockEntityGenerationMicrochip.getLevelCircuit(IUItem.circuitNano, 5),
                 ('A'), ItemStackHelper.fromData(IUItem.crafting_elements, 1, 518), 'H', "c:rods/Molybdenum"
         );
-        //
+
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.quantumpickaxe), "BDA", "CFC", "CHC",
-                ('F'), ItemStackHelper.fromData(IUItem.crafting_elements, 1, 516), ('B'),
+                ('F'), ItemStackHelper.fromData(IUItem.crafting_elements, 1, 516),('B'),
                 ItemStackHelper.fromData(IUItem.crafting_elements, 1, 512), 'C',
-                ("c:doubleplate/Muntsa"), ('D'), ItemStackHelper.fromData(IUItem.nanopickaxe), ('E'),
+                ("c:doubleplate/Muntsa"),('D'), ItemStackHelper.fromData(IUItem.nanopickaxe),('E'),
                 BlockEntityGenerationMicrochip.getLevelCircuit(IUItem.cirsuitQuantum, 7),
                 ('A'), ItemStackHelper.fromData(IUItem.crafting_elements, 1, 515), 'H', "c:rods/Electrum"
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.quantumaxe), "ADB", "CFC", "CHC",
-                ('F'), ItemStackHelper.fromData(IUItem.crafting_elements, 1, 516), ('B'),
+                ('F'), ItemStackHelper.fromData(IUItem.crafting_elements, 1, 516),('B'),
                 ItemStackHelper.fromData(IUItem.crafting_elements, 1, 514), 'C',
-                ("c:doubleplate/Muntsa"), ('D'), ItemStackHelper.fromData(IUItem.nanoaxe), ('E'),
+                ("c:doubleplate/Muntsa"),('D'), ItemStackHelper.fromData(IUItem.nanoaxe),('E'),
                 BlockEntityGenerationMicrochip.getLevelCircuit(IUItem.cirsuitQuantum, 7),
                 ('A'), ItemStackHelper.fromData(IUItem.crafting_elements, 1, 511), 'H', "c:rods/Electrum"
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.quantumshovel), "ADB", "CFC", "CHC",
-                ('F'), ItemStackHelper.fromData(IUItem.crafting_elements, 1, 516), ('B'),
+                ('F'), ItemStackHelper.fromData(IUItem.crafting_elements, 1, 516),('B'),
                 ItemStackHelper.fromData(IUItem.crafting_elements, 1, 513), 'C',
-                ("c:doubleplate/Muntsa"), ('D'), ItemStackHelper.fromData(IUItem.nanoshovel), ('E'),
+                ("c:doubleplate/Muntsa"),('D'), ItemStackHelper.fromData(IUItem.nanoshovel),('E'),
                 BlockEntityGenerationMicrochip.getLevelCircuit(IUItem.cirsuitQuantum, 7),
                 ('A'), ItemStackHelper.fromData(IUItem.crafting_elements, 1, 510), 'H', "c:rods/Electrum"
         );
-        //
+
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.spectralpickaxe), "ADB", "CFC", "CHC",
-                ('F'), ItemStackHelper.fromData(IUItem.crafting_elements, 1, 532), ('B'),
+                ('F'), ItemStackHelper.fromData(IUItem.crafting_elements, 1, 532),('B'),
                 ItemStackHelper.fromData(IUItem.crafting_elements, 1, 531), 'C',
-                IUItem.iridiumPlate, ('D'), ItemStackHelper.fromData(IUItem.quantumpickaxe), ('E'),
+                IUItem.iridiumPlate,('D'), ItemStackHelper.fromData(IUItem.quantumpickaxe),('E'),
                 BlockEntityGenerationMicrochip.getLevelCircuit(IUItem.circuitSpectral, 9),
                 ('A'), ItemStackHelper.fromData(IUItem.crafting_elements, 1, 528), 'H', "c:rods/Iridium"
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.spectralaxe), "ADB", "CFC", "CHC",
-                ('F'), ItemStackHelper.fromData(IUItem.crafting_elements, 1, 532), ('B'),
+                ('F'), ItemStackHelper.fromData(IUItem.crafting_elements, 1, 532),('B'),
                 ItemStackHelper.fromData(IUItem.crafting_elements, 1, 530), 'C',
-                IUItem.iridiumPlate, ('D'), ItemStackHelper.fromData(IUItem.quantumaxe), ('E'),
+                IUItem.iridiumPlate,('D'), ItemStackHelper.fromData(IUItem.quantumaxe),('E'),
                 BlockEntityGenerationMicrochip.getLevelCircuit(IUItem.circuitSpectral, 9),
                 ('A'), ItemStackHelper.fromData(IUItem.crafting_elements, 1, 527), 'H', "c:rods/Iridium"
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.spectralshovel), "ADB", "CFC", "CHC",
-                ('F'), ItemStackHelper.fromData(IUItem.crafting_elements, 1, 532), ('B'),
+                ('F'), ItemStackHelper.fromData(IUItem.crafting_elements, 1, 532),('B'),
                 ItemStackHelper.fromData(IUItem.crafting_elements, 1, 529), 'C',
-                IUItem.iridiumPlate, ('D'), ItemStackHelper.fromData(IUItem.quantumshovel), ('E'),
+                IUItem.iridiumPlate,('D'), ItemStackHelper.fromData(IUItem.quantumshovel),('E'),
                 BlockEntityGenerationMicrochip.getLevelCircuit(IUItem.circuitSpectral, 9),
                 ('A'), ItemStackHelper.fromData(IUItem.crafting_elements, 1, 526), 'H', "c:rods/Iridium"
         );
-        //
 
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.impBatChargeCrystal), "BCB", "BAB", "BCB",
 
@@ -601,9 +616,11 @@ public class BaseRecipes {
 
                 ('D'), ItemStackHelper.fromData(IUItem.spectralpickaxe, 1),
 
-                ('C'), BlockEntityGenerationMicrochip.getLevelCircuit(ItemStackHelper.fromData(IUItem.basecircuit, 1, 21), 11)
+                ('C'), BlockEntityGenerationMicrochip.getLevelCircuit(ItemStackHelper.fromData(IUItem.basecircuit,
+                1, 21), 11)
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.ult_vajra), "CAC", "DBD", "", 'A', ItemStackHelper.fromData(IUItem.vajra), 'B',
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.ult_vajra), "CAC", "DBD", "", 'A', ItemStackHelper.fromData(IUItem
+                .vajra), 'B',
                 ItemStackHelper.fromData(IUItem.perfect_drill), 'C', "c:plates/Nimonic", 'D', "c:plates/SuperalloyRene"
         );
 
@@ -620,13 +637,15 @@ public class BaseRecipes {
 
                 ('D'), ItemStackHelper.fromData(IUItem.quantumpickaxe, 1),
 
-                ('C'), BlockEntityGenerationMicrochip.getLevelCircuit(ItemStackHelper.fromData(IUItem.basecircuit, 1, 21), 12)
+                ('C'), BlockEntityGenerationMicrochip.getLevelCircuit(ItemStackHelper.fromData(IUItem.basecircuit,
+                1, 21), 12)
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.quantumSaber), "AB ", "AC ", "DEB",
-                ('C'), ItemStackHelper.fromData(IUItem.nanosaber, 1), ('E'), ItemStackHelper.fromData(IUItem.lapotron_crystal, 1),
+                ('C'), ItemStackHelper.fromData(IUItem.nanosaber, 1),('E'), ItemStackHelper.fromData(IUItem.lapotron_crystal,
+                1),
                 ('D'), new ItemStack(Blocks.GLOWSTONE),
                 ('B'),
-                "c:plates/adamantium", ('A'), ItemStackHelper.fromData(IUItem.compresscarbon)
+                "c:plates/adamantium",('A'), ItemStackHelper.fromData(IUItem.compresscarbon)
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.spectralSaber), "AB ", "AC ", "DEB",
 
@@ -660,10 +679,11 @@ public class BaseRecipes {
                 ("c:doubleplate/Muntsa")
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.purifier), "   ", " B ", "A  ",
-                ('A'), IUItem.powerunitsmall, ('B'), "wool"
+                ('A'), IUItem.powerunitsmall,('B'), "wool"
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.itemiu, 1, 3), "MDM", "M M", "MDM",
-                ('D'), BlockEntityGenerationMicrochip.getLevelCircuit(IUItem.advancedCircuit, 4), ('M'), ItemStackHelper.fromData(
+                ('D'), BlockEntityGenerationMicrochip.getLevelCircuit(IUItem.advancedCircuit, 4),('M'), ItemStackHelper
+                .fromData(
                         IUItem.itemiu,
                         1,
                         1
@@ -924,8 +944,9 @@ public class BaseRecipes {
                 ("c:plates/vanadium")
         );
 
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.electricJetpack), "ADA", "ACA", "B B", ('A'), IUItem.casingiron,
-                ('B'), Items.GLOWSTONE_DUST, ('C'), ItemStackHelper.fromData(IUItem.electricblock, 1, 2), ('D'),
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.electricJetpack), "ADA", "ACA", "B B",('A'),
+                IUItem.casingiron,
+                ('B'), Items.GLOWSTONE_DUST,('C'), ItemStackHelper.fromData(IUItem.electricblock, 1, 2),('D'),
                 BlockEntityGenerationMicrochip.getLevelCircuit(IUItem.advancedCircuit, 3)
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.module7, 1, 1), "ACA", " B ", "   ",
@@ -975,16 +996,17 @@ public class BaseRecipes {
                 ('A'), ItemStackHelper.fromData(IUItem.compressAlloy)
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.module7, 1, 5), "ABA",
-                ('B'), IUItem.module8, ('A'), ItemStackHelper.fromData(IUItem.module7, 1, 3)
+                ('B'), IUItem.module8,('A'), ItemStackHelper.fromData(IUItem.module7, 1, 3)
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.module7, 1, 6), "AB",
-                ('B'), IUItem.module8, ('A'), ItemStackHelper.fromData(IUItem.module7, 1, 3)
+                ('B'), IUItem.module8,('A'), ItemStackHelper.fromData(IUItem.module7, 1, 3)
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.module7, 1, 7), "ABA",
-                ('B'), IUItem.module8, ('A'), ItemStackHelper.fromData(IUItem.module7, 1, 8)
+                ('B'), IUItem.module8,('A'), ItemStackHelper.fromData(IUItem.module7, 1, 8)
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.module7, 1, 8), "ABA",
-                ('B'), ItemStackHelper.fromData(IUItem.module7, 1, 4), ('A'), ItemStackHelper.fromData(IUItem.module7, 1, 6)
+                ('B'), ItemStackHelper.fromData(IUItem.module7, 1, 4),('A'), ItemStackHelper.fromData(IUItem.module7,
+                1, 6)
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.module9), "BCA", "DED", "BHA",
 
@@ -1049,10 +1071,10 @@ public class BaseRecipes {
 
                 ('C'), ItemStackHelper.fromData(IUItem.module9, 1, 4),
 
-                ('A'), ItemStackHelper.fromData(IUItem.core, 1, 6), ('E'), BlockEntityGenerationMicrochip.getLevelCircuit(IUItem.circuitSpectral, 10)
+                ('A'), ItemStackHelper.fromData(IUItem.core, 1, 6),('E'), BlockEntityGenerationMicrochip.getLevelCircuit(IUItem
+                .circuitSpectral, 10)
         );
         Recipes.recipe.addRecipe(IUItem.module8, "   ", " A ", " B ",
-
 
                 ('B'),
                 ItemStackHelper.fromData(IUItem.crafting_elements, 1, 90),
@@ -1103,10 +1125,10 @@ public class BaseRecipes {
                 ('A'), ItemStackHelper.fromData(IUItem.module9, 1, 10)
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.module9, 1, 12), "ABA", "BCB", "ABA",
-                ('C'), ItemStackHelper.fromData(IUItem.module_schedule, 1), ('B'), new ItemStack(
+                ('C'), ItemStackHelper.fromData(IUItem.module_schedule, 1),('B'), new ItemStack(
                         Blocks.REDSTONE_BLOCK,
                         1
-                ), ('A'), new ItemStack(Items.PAPER, 1)
+                ),('A'), new ItemStack(Items.PAPER, 1)
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.module9, 1, 6), "ABA", "BCB", "ADA",
 
@@ -1114,7 +1136,8 @@ public class BaseRecipes {
 
                 ('B'), ItemStackHelper.fromData(IUItem.photoniy, 1),
 
-                ('A'), ItemStackHelper.fromData(IUItem.core, 1, 2), 'D', ItemStackHelper.fromData(IUItem.module_schedule, 1)
+                ('A'), ItemStackHelper.fromData(IUItem.core, 1, 2), 'D', ItemStackHelper.fromData(IUItem.module_schedule,
+                1)
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.module9, 1, 7), "A A", "BCB", "ADA",
 
@@ -1139,7 +1162,8 @@ public class BaseRecipes {
                 ItemStackHelper.fromData(IUItem.core, 1, 5)
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.module9, 1, 13), "A A", " C ", "A A",
-                ('C'), ItemStackHelper.fromData(IUItem.module_schedule, 1), ('A'), new ItemStack(Items.PAPER, 1)
+                ('C'), ItemStackHelper.fromData(IUItem.module_schedule, 1),('A'), new ItemStack(Items.PAPER,
+                1)
         );
         Recipes.recipe.addRecipe(IUItem.module1, "AAA", "BCB", "EDE",
 
@@ -1155,7 +1179,8 @@ public class BaseRecipes {
                 IUItem.iridiumPlate
         );
         Recipes.recipe.addShapelessRecipe(ItemStackHelper.fromData(IUItem.fertilizer, 16),
-                ItemStackHelper.fromData(IUItem.iudust, 1, 69), ItemStackHelper.fromData(IUItem.iudust, 1, 70), ItemStackHelper.fromData(IUItem.iudust, 1, 66)
+                ItemStackHelper.fromData(IUItem.iudust, 1, 69), ItemStackHelper.fromData(IUItem.iudust, 1,
+                70), ItemStackHelper.fromData(IUItem.iudust, 1, 66)
         );
         Recipes.recipe.addRecipe(IUItem.module2, "AAA", "BCB", "EDE",
 
@@ -1224,7 +1249,6 @@ public class BaseRecipes {
                         ItemStackHelper.fromData(IUItem.iuingot, 9, i),
                         ItemStackHelper.fromData(IUItem.block1, 1, i - 16)
                 );
-
             }
             Recipes.recipe.addShapelessRecipe(
                     ItemStackHelper.fromData(IUItem.nugget, 9, i),
@@ -1238,13 +1262,10 @@ public class BaseRecipes {
                 Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.block1, 1, i - 16),
                         "AAA", "AAA", "AAA", 'A', "c:ingots/" + RegisterOreDictionary.list_string.get(i)
                 );
-
             }
             Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.iuingot, 1, i),
                     "AAA", "AAA", "AAA", 'A', ItemStackHelper.fromData(IUItem.nugget, 1, i)
             );
-
-
         }
 
         Recipes.recipe.addShapelessRecipe(
@@ -1259,7 +1280,6 @@ public class BaseRecipes {
                 "AAA", "AAA", "AAA", 'A', ItemStackHelper.fromData(IUItem.nugget, 1, 19)
         );
 
-
         Recipes.recipe.addShapelessRecipe(
                 ItemStackHelper.fromData(IUItem.iuingot, 9, 26),
                 ItemStackHelper.fromData(IUItem.block1, 1, 4)
@@ -1272,7 +1292,6 @@ public class BaseRecipes {
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.iuingot, 1, 26),
                 "AAA", "AAA", "AAA", 'A', ItemStackHelper.fromData(IUItem.nugget, 1, 20)
         );
-
 
         Recipes.recipe.addShapelessRecipe(
                 ItemStackHelper.fromData(IUItem.iuingot, 9, 27),
@@ -1293,16 +1312,18 @@ public class BaseRecipes {
                         ItemStackHelper.fromData(IUItem.alloysingot, 9, j),
                         ItemStackHelper.fromData(IUItem.alloysblock1, 1, j - 16)
                 );
-                Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.alloysblock1, 1, j - 16), "AAA", "AAA", "AAA",
-                        ('A'), ("c:ingots/" + RegisterOreDictionary.list_string1.get(j))
+                Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.alloysblock1, 1, j - 16), "AAA", "AAA",
+                        "AAA",
+                        ('A'),("c:ingots/" + RegisterOreDictionary.list_string1.get(j))
                 );
             } else {
                 Recipes.recipe.addShapelessRecipe(
                         ItemStackHelper.fromData(IUItem.alloysingot, 9, j),
                         ItemStackHelper.fromData(IUItem.alloysblock, 1, j)
                 );
-                Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.alloysblock, 1, j), "AAA", "AAA", "AAA",
-                        ('A'), ("c:ingots/" + RegisterOreDictionary.list_string1.get(j))
+                Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.alloysblock, 1, j), "AAA", "AAA",
+                        "AAA",
+                        ('A'),("c:ingots/" + RegisterOreDictionary.list_string1.get(j))
                 );
             }
             Recipes.recipe.addShapelessRecipe(
@@ -1316,13 +1337,12 @@ public class BaseRecipes {
         }
 
         for (j = 0; j < RegisterOreDictionary.list_baseore1.size(); j++) {
-
             Recipes.recipe.addShapelessRecipe(
                     ItemStackHelper.fromData(IUItem.iuingot, 9, j + 28),
                     ItemStackHelper.fromData(IUItem.block2, 1, j)
             );
             Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.block2, 1, j), "AAA", "AAA", "AAA",
-                    ('A'), ("c:ingots/" + RegisterOreDictionary.list_baseore1.get(j))
+                    ('A'),("c:ingots/" + RegisterOreDictionary.list_baseore1.get(j))
             );
 
             Recipes.recipe.addShapelessRecipe(
@@ -1333,15 +1353,13 @@ public class BaseRecipes {
             Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.iuingot, 1, j + 28), "AAA", "AAA", "AAA",
                     ('A'), ItemStackHelper.fromData(IUItem.nugget, 1, j + 22)
             );
-
-
         }
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.canister), "BBA", " AA", " AA",
                 ('A'), "c:plates/Chromium", 'B', "c:plates/Titanium"
         );
 
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.cable, 1, 0), " A ", "BBB", " C ",
-                ('A'), IUItem.glassFiberCableItem, ('B'), ItemStackHelper.fromData(IUItem.itemiu, 1, 0), 'C',
+                ('A'), IUItem.glassFiberCableItem,('B'), ItemStackHelper.fromData(IUItem.itemiu, 1, 0), 'C',
                 ItemStackHelper.fromData(IUItem.synthetic_rubber)
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.cable, 1, 1), " A ", "BCB", " A ",
@@ -1410,7 +1428,8 @@ public class BaseRecipes {
                 ('A'), ItemStackHelper.fromData(IUItem.cable, 1, 6)
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.cable, 1, 8), "BBB", "AAA", "BBB",
-                ('A'), ItemStackHelper.fromData(IUItem.photoniy_ingot), ('B'), ItemStackHelper.fromData(IUItem.cable, 1, 7)
+                ('A'), ItemStackHelper.fromData(IUItem.photoniy_ingot),('B'), ItemStackHelper.fromData(IUItem.cable,
+                1, 7)
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.cable, 1, 9), "BBB", "ACA", "BBB",
 
@@ -1432,20 +1451,22 @@ public class BaseRecipes {
                 new ItemStack(Items.GOLD_INGOT)
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.basecircuit, 1, 16), "BBB", "BAB", "BBB",
-                ('B'), ItemStackHelper.fromData(IUItem.stik, 1, 15), ('A'), ItemStackHelper.fromData(IUItem.basecircuit, 1, 15)
+                ('B'), ItemStackHelper.fromData(IUItem.stik, 1, 15),('A'), ItemStackHelper.fromData(IUItem.basecircuit,
+                1, 15)
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.basecircuit, 1, 17), "CCC", "A A", "DDD",
-                ('D'), ("c:plates/Silver"), ('C'), IUItem.insulatedCopperCableItem,
+                ('D'),("c:plates/Silver"),('C'), IUItem.insulatedCopperCableItem,
 
                 ('A'), ItemStackHelper.fromData(IUItem.basecircuit, 1, 15)
         );
 
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.cable, 1, 10), "BBB", "ACA", "BBB",
-                ('C'), ("c:doubleplate/Vanadoalumite"), ('A'), ItemStackHelper.fromData(IUItem.basecircuit, 1, 11),
+                ('C'),("c:doubleplate/Vanadoalumite"),('A'), ItemStackHelper.fromData(IUItem.basecircuit, 1,
+                11),
                 ('B'), ItemStackHelper.fromData(IUItem.cable, 1, 9)
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.basemachine2, 1, 27), " D ", "ABA", " D ",
-                ('D'), ("c:plates/Germanium"), ('B'), new ItemStack(Blocks.CHEST),
+                ('D'),("c:plates/Germanium"),('B'), new ItemStack(Blocks.CHEST),
                 ('A'), ItemStackHelper.fromData(IUItem.quantumtool)
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.adv_lappack), "ABA", "CEC", "ADA",
@@ -1635,7 +1656,8 @@ public class BaseRecipes {
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.corewind, 1, 13), "ECE", "CBC", "ACA",
 
-                ('E'), BlockEntityGenerationMicrochip.getLevelCircuit(ItemStackHelper.fromData(IUItem.basecircuit, 1, 21), 11),
+                ('E'), BlockEntityGenerationMicrochip.getLevelCircuit(ItemStackHelper.fromData(IUItem.basecircuit,
+                1, 21), 11),
 
                 ('A'), ItemStackHelper.fromData(IUItem.doublecompressIridiumplate),
 
@@ -1760,7 +1782,8 @@ public class BaseRecipes {
                 ('A'),
                 ItemStackHelper.fromData(IUItem.crafting_elements, 1, 623),
                 ('B'),
-                BlockEntityGenerationMicrochip.getLevelCircuit(ItemStackHelper.fromData(IUItem.basecircuit, 1, 21), 11),
+                BlockEntityGenerationMicrochip.getLevelCircuit(ItemStackHelper.fromData(IUItem.basecircuit,
+                1, 21), 11),
 
                 ('C'),
                 ItemStackHelper.fromData(IUItem.machines, 1, 3),
@@ -1793,7 +1816,8 @@ public class BaseRecipes {
                 BlockEntityGenerationMicrochip.getLevelCircuit(IUItem.cirsuitQuantum, 8),
                 BlockEntityGenerationMicrochip.getLevelCircuit(IUItem.circuitSpectral, 9),
                 BlockEntityGenerationMicrochip.getLevelCircuit(IUItem.circuitSpectral, 10),
-                BlockEntityGenerationMicrochip.getLevelCircuit(ItemStackHelper.fromData(IUItem.basecircuit, 1, 21), 11)};
+                BlockEntityGenerationMicrochip.getLevelCircuit(ItemStackHelper.fromData(IUItem.basecircuit,
+                    1, 21), 11)};
         int k;
         for (k = 0; k < 11; k++) {
             Recipes.recipe.addRecipe(
@@ -1816,7 +1840,8 @@ public class BaseRecipes {
                 BlockEntityGenerationMicrochip.getLevelCircuit(IUItem.cirsuitQuantum, 8),
                 BlockEntityGenerationMicrochip.getLevelCircuit(IUItem.circuitSpectral, 9),
                 BlockEntityGenerationMicrochip.getLevelCircuit(IUItem.circuitSpectral, 10),
-                BlockEntityGenerationMicrochip.getLevelCircuit(ItemStackHelper.fromData(IUItem.basecircuit, 1, 21), 11)};
+                BlockEntityGenerationMicrochip.getLevelCircuit(ItemStackHelper.fromData(IUItem.basecircuit,
+                    1, 21), 11)};
         for (k = 0; k < 7; k++) {
             if (k < 3) {
                 if (k == 0) {
@@ -1828,7 +1853,8 @@ public class BaseRecipes {
                                     210
                             )
                     );
-                    Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 210), " A ", "BCD", " A ",
+                    Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 210), " A ",
+                            "BCD", " A ",
 
                             ('D'), ItemStackHelper.fromData(IUItem.lapotron_crystal, 1),
 
@@ -1848,7 +1874,8 @@ public class BaseRecipes {
                                     k - 1
                             ), ItemStackHelper.fromData(IUItem.crafting_elements, 1, 210 + k)
                     );
-                    Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 210 + k), " A ", "BCD", " A ",
+                    Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 210 + k),
+                            " A ", "BCD", " A ",
 
                             ('D'), ItemStackHelper.fromData(IUItem.AdvlapotronCrystal, 1),
 
@@ -1869,7 +1896,8 @@ public class BaseRecipes {
                                 210 + k
                         )
                 );
-                Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 210 + k), " A ", "BCD", " A ",
+                Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 210 + k), " A ",
+                        "BCD", " A ",
 
                         ('D'), ItemStackHelper.fromData(IUItem.AdvlapotronCrystal, 1),
 
@@ -1896,11 +1924,11 @@ public class BaseRecipes {
                 ('A'), ItemStackHelper.fromData(IUItem.core, 1, 4)
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.photonglass, 1, 0), "CCC", "ABA", "CCC",
-                ('B'), ItemStackHelper.fromData(IUItem.itemiu, 1, 1), ('C'), ItemStackHelper.fromData(
+                ('B'), ItemStackHelper.fromData(IUItem.itemiu, 1, 1),('C'), ItemStackHelper.fromData(
                         IUItem.stik,
                         1,
                         0
-                ), ('A'), ItemStackHelper.fromData(IUItem.sunnarium, 1, 2)
+                ),('A'), ItemStackHelper.fromData(IUItem.sunnarium, 1, 2)
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.photonglass, 1, 1), "CCC", "ABA", "CCC",
 
@@ -2024,7 +2052,8 @@ public class BaseRecipes {
                 ItemStackHelper.fromData(IUItem.basecircuit, 1, 0)
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.basecircuit, 1, 7), "CCC", "ABA", "DDD",
-                ('D'), ("c:plates/Steel"), ('C'), IUItem.carbonPlate, ('B'), ItemStackHelper.fromData(IUItem.crafting_elements, 1, 549),
+                ('D'),("c:plates/Steel"),('C'), IUItem.carbonPlate,('B'), ItemStackHelper.fromData(IUItem.crafting_elements,
+                1, 549),
 
                 ('A'),
                 ItemStackHelper.fromData(IUItem.basecircuit, 1, 1)
@@ -2053,18 +2082,21 @@ public class BaseRecipes {
                 ItemStackHelper.fromData(IUItem.basecircuit, 1, 18)
         );
 
-
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.basecircuit, 1, 3), "BBB", "BAB", "BBB",
-                ('B'), ItemStackHelper.fromData(IUItem.stik, 1, 10), ('A'), ItemStackHelper.fromData(IUItem.basecircuit, 1, 0)
+                ('B'), ItemStackHelper.fromData(IUItem.stik, 1, 10),('A'), ItemStackHelper.fromData(IUItem.basecircuit,
+                1, 0)
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.basecircuit, 1, 4), "BBB", "BAB", "BBB",
-                ('B'), ItemStackHelper.fromData(IUItem.stik, 1, 14), ('A'), ItemStackHelper.fromData(IUItem.basecircuit, 1, 1)
+                ('B'), ItemStackHelper.fromData(IUItem.stik, 1, 14),('A'), ItemStackHelper.fromData(IUItem.basecircuit,
+                1, 1)
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.basecircuit, 1, 5), "BBB", "BAB", "BBB",
-                ('B'), ItemStackHelper.fromData(IUItem.stik, 1, 16), ('A'), ItemStackHelper.fromData(IUItem.basecircuit, 1, 2)
+                ('B'), ItemStackHelper.fromData(IUItem.stik, 1, 16),('A'), ItemStackHelper.fromData(IUItem.basecircuit,
+                1, 2)
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.basecircuit, 1, 13), "BBB", "BAB", "BBB",
-                ('B'), ItemStackHelper.fromData(IUItem.stik, 1, 6), ('A'), ItemStackHelper.fromData(IUItem.basecircuit, 1, 12)
+                ('B'), ItemStackHelper.fromData(IUItem.stik, 1, 6),('A'), ItemStackHelper.fromData(IUItem.basecircuit,
+                1, 12)
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.basecircuit, 1, 14), "CCC", "ABA", "DDD",
 
@@ -2128,10 +2160,14 @@ public class BaseRecipes {
                 BlockEntityGenerationMicrochip.getLevelCircuit(IUItem.circuitPhotonic, 12),
                 BlockEntityGenerationMicrochip.getLevelCircuit(IUItem.circuitPhotonic, 12)};
         ItemStack[] iridium = {
-                ItemStackHelper.fromData(IUItem.sunnarium, 1, 1), IUItem.iridiumOre, IUItem.iridiumPlate, ItemStackHelper.fromData(IUItem.compressIridiumplate), ItemStackHelper.fromData(
-                IUItem.compressIridiumplate), ItemStackHelper.fromData(IUItem.compressIridiumplate), ItemStackHelper.fromData(IUItem.doublecompressIridiumplate), ItemStackHelper.fromData(
-                IUItem.doublecompressIridiumplate), ItemStackHelper.fromData(IUItem.doublecompressIridiumplate), ItemStackHelper.fromData(IUItem.doublecompressIridiumplate),
-                ItemStackHelper.fromData(IUItem.doublecompressIridiumplate), ItemStackHelper.fromData(IUItem.doublecompressIridiumplate), ItemStackHelper.fromData(
+                ItemStackHelper.fromData(IUItem.sunnarium, 1, 1), IUItem.iridiumOre, IUItem.iridiumPlate, ItemStackHelper
+                    .fromData(IUItem.compressIridiumplate), ItemStackHelper.fromData(
+                IUItem.compressIridiumplate), ItemStackHelper.fromData(IUItem.compressIridiumplate), ItemStackHelper.fromData(IUItem
+                    .doublecompressIridiumplate), ItemStackHelper.fromData(
+                IUItem.doublecompressIridiumplate), ItemStackHelper.fromData(IUItem.doublecompressIridiumplate),
+                    ItemStackHelper.fromData(IUItem.doublecompressIridiumplate),
+                ItemStackHelper.fromData(IUItem.doublecompressIridiumplate), ItemStackHelper.fromData(IUItem.doublecompressIridiumplate),
+                    ItemStackHelper.fromData(
                 IUItem.doublecompressIridiumplate), ItemStackHelper.fromData(IUItem.doublecompressIridiumplate)};
         int m;
         for (m = 0; m < 14; m++) {
@@ -2147,9 +2183,10 @@ public class BaseRecipes {
                         ('D'),
                         ItemStackHelper.fromData(IUItem.blockpanel, 1, m - 1),
 
-                        ('E'), circuit[m], 'H', circuit1[m]
+                        ('E'), m >= 4 ? circuit1[m] : circuit[m], 'H', circuit1[m]
                 );
-                Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.upgradepanelkit, 1, m), "ABA", "CJC", "HEH",
+                Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.upgradepanelkit, 1, m), "ABA", "CJC",
+                        "HEH",
 
                         ('A'), ItemStackHelper.fromData(IUItem.solar_night_day_glass, 1, m),
 
@@ -2160,11 +2197,13 @@ public class BaseRecipes {
                         ('D'),
                         ItemStackHelper.fromData(IUItem.blockpanel, 1, m - 1),
 
-                        ('E'), circuit[m], 'J', ItemStackHelper.fromData(IUItem.wrench), 'H', circuit1[m]
+                        ('E'), m >= 4 ? circuit1[m] : circuit[m], 'J', ItemStackHelper.fromData(IUItem.wrench),
+                        'H', circuit1[m]
                 );
             } else {
                 if (m == 0) {
-                    Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.blockpanel, 1, m), "ABA", "CDC", "HEH",
+                    Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.blockpanel, 1, m), "ABA", "CDC",
+                            "HEH",
 
                             ('A'), ItemStackHelper.fromData(IUItem.solar_night_day_glass, 1, m),
 
@@ -2176,7 +2215,8 @@ public class BaseRecipes {
                             getBlockStack(BlockBaseMachine3Entity.solar_iu),
                             ('E'), circuit[m], 'H', circuit1[m]
                     );
-                    Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.upgradepanelkit, 1, m), "ABA", "CJC", "HEH",
+                    Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.upgradepanelkit, 1, m), "ABA",
+                            "CJC", "HEH",
 
                             ('A'), ItemStackHelper.fromData(IUItem.solar_night_day_glass, 1, m),
 
@@ -2216,7 +2256,7 @@ public class BaseRecipes {
         );
         Recipes.recipe.addRecipe(
                 ItemStackHelper.fromData(IUItem.paints, 1, 1),
-                "AB ", ('A'), ItemStackHelper.fromData(IUItem.paints), ('B'), new ItemStack(Items.LIGHT_BLUE_DYE)
+                "AB ",('A'), ItemStackHelper.fromData(IUItem.paints),('B'), new ItemStack(Items.LIGHT_BLUE_DYE)
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.paints, 1, 2), "AB ",
 
@@ -2311,7 +2351,6 @@ public class BaseRecipes {
 
                 ('E'), ItemStackHelper.fromData(IUItem.machinekit, 1, 0),
 
-
                 ('B'),
                 ("c:doubleplate/Platinum"),
                 ('A'),
@@ -2320,7 +2359,6 @@ public class BaseRecipes {
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.machinekit, 1, 2), "ABA", " E ", "   ",
 
                 ('E'), ItemStackHelper.fromData(IUItem.machinekit, 1, 1),
-
 
                 ('B'),
                 ("c:doubleplate/Spinel"),
@@ -2400,7 +2438,7 @@ public class BaseRecipes {
                 ('A'), ItemStackHelper.fromData(IUItem.module9, 1, 6),
 
                 ('B'),
-                ("c:doubleplate/tantalum"), ('C'),
+                ("c:doubleplate/tantalum"),('C'),
                 ("c:doubleplate/thallium")
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.spawnermodules, 1, 1), "ABA", "DCD", "EEE",
@@ -2439,13 +2477,13 @@ public class BaseRecipes {
                 ('A'), ItemStackHelper.fromData(IUItem.module9, 1, 1),
 
                 ('B'),
-                ("c:doubleplate/tantalum"), ('C'),
+                ("c:doubleplate/tantalum"),('C'),
                 ("c:doubleplate/thallium")
         );
         Recipes.recipe.addRecipe(
                 ItemStackHelper.fromData(IUItem.spawnermodules, 1, 4),
-                " C ", "ABA", " C ", ('B'), ItemStackHelper.fromData(IUItem.module_schedule, 1),
-                ('A'), ("c:doubleplate/Nichrome"), ('C'), new ItemStack(Items.EXPERIENCE_BOTTLE)
+                " C ", "ABA", " C ",('B'), ItemStackHelper.fromData(IUItem.module_schedule, 1),
+                ('A'),("c:doubleplate/Nichrome"),('C'), new ItemStack(Items.EXPERIENCE_BOTTLE)
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.spawnermodules, 1, 5), "ABA", "ECE", " D ",
 
@@ -2494,18 +2532,25 @@ public class BaseRecipes {
         );
         for (int i = 0; i < 30; i++) {
             Recipes.recipe.addShapelessRecipe(ItemStackHelper.fromData(IUItem.spaceItem, 1, i),
-                    ItemStackHelper.fromData(IUItem.spaceItem, 1, i + 30), ItemStackHelper.fromData(IUItem.spaceItem, 1, i + 30),
-                    ItemStackHelper.fromData(IUItem.spaceItem, 1, i + 30), ItemStackHelper.fromData(IUItem.spaceItem, 1, i + 30)
+                    ItemStackHelper.fromData(IUItem.spaceItem, 1, i + 30), ItemStackHelper.fromData(IUItem.spaceItem,
+                    1, i + 30),
+                    ItemStackHelper.fromData(IUItem.spaceItem, 1, i + 30), ItemStackHelper.fromData(IUItem.spaceItem,
+                    1, i + 30)
             );
             if (i < 16) {
                 Recipes.recipe.addShapelessRecipe(ItemStackHelper.fromData(IUItem.space_cobblestone, 1, i),
-                        ItemStackHelper.fromData(IUItem.spaceItem, 1, i), ItemStackHelper.fromData(IUItem.spaceItem, 1, i),
-                        ItemStackHelper.fromData(IUItem.spaceItem, 1, i), ItemStackHelper.fromData(IUItem.spaceItem, 1, i)
+                        ItemStackHelper.fromData(IUItem.spaceItem, 1, i), ItemStackHelper.fromData(IUItem.spaceItem,
+                        1, i),
+                        ItemStackHelper.fromData(IUItem.spaceItem, 1, i), ItemStackHelper.fromData(IUItem.spaceItem,
+                        1, i)
                 );
             } else {
-                Recipes.recipe.addShapelessRecipe(ItemStackHelper.fromData(IUItem.space_cobblestone1, 1, i - 16),
-                        ItemStackHelper.fromData(IUItem.spaceItem, 1, i), ItemStackHelper.fromData(IUItem.spaceItem, 1, i),
-                        ItemStackHelper.fromData(IUItem.spaceItem, 1, i), ItemStackHelper.fromData(IUItem.spaceItem, 1, i)
+                Recipes.recipe.addShapelessRecipe(ItemStackHelper.fromData(IUItem.space_cobblestone1, 1, i
+                        - 16),
+                        ItemStackHelper.fromData(IUItem.spaceItem, 1, i), ItemStackHelper.fromData(IUItem.spaceItem,
+                        1, i),
+                        ItemStackHelper.fromData(IUItem.spaceItem, 1, i), ItemStackHelper.fromData(IUItem.spaceItem,
+                        1, i)
                 );
             }
         }
@@ -2539,7 +2584,7 @@ public class BaseRecipes {
         );
         Recipes.recipe.addRecipe(
                 ItemStackHelper.fromData(IUItem.expmodule),
-                " A ", " B ", "   ", ('A'), ItemStackHelper.fromData(IUItem.module_schedule),
+                " A ", " B ", "   ",('A'), ItemStackHelper.fromData(IUItem.module_schedule),
                 ('B'), new ItemStack(Items.EXPERIENCE_BOTTLE)
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.module_stack), "DCD", "BAB", "DCD",
@@ -2565,7 +2610,8 @@ public class BaseRecipes {
 
                 ('D'), ItemStackHelper.fromData(IUItem.diamond_drill),
 
-                ('B'), ItemStackHelper.fromData(IUItem.advnanobox), 'H', ItemStackHelper.fromData(IUItem.crafting_elements, 1, 517),
+                ('B'), ItemStackHelper.fromData(IUItem.advnanobox), 'H', ItemStackHelper.fromData(IUItem.crafting_elements,
+                1, 517),
 
                 ('A'),
                 ItemStackHelper.fromData(IUItem.nanopickaxe, 1),
@@ -2780,7 +2826,7 @@ public class BaseRecipes {
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.module_storage, 1), "AAA", "CBC", "DDD",
 
-                ('D'), ("c:plates/Manganese"), ('C'), ("c:plates/Nickel"), ('A'),
+                ('D'),("c:plates/Manganese"),('C'),("c:plates/Nickel"),('A'),
                 ("c:plates/Invar"),
                 ('B'),
                 ItemStackHelper.fromData(IUItem.module_schedule)
@@ -2907,11 +2953,9 @@ public class BaseRecipes {
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.blastfurnace, 1, 5), "AA ", "AA ", "   ",
 
-
                 ('A'),
                 ItemStackHelper.fromData(IUItem.crafting_elements, 1, 771)
         );
-
 
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.blastfurnace, 1, 2), " A ", "ABA", " A ",
 
@@ -2978,76 +3022,85 @@ public class BaseRecipes {
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.windmeter, 1), " A ", "ABA", " AC",
 
-                ('A'), IUItem.casingtin, ('B'), IUItem.casingbronze, ('C'), IUItem.powerunitsmall
+                ('A'), IUItem.casingtin,('B'), IUItem.casingbronze,('C'), IUItem.powerunitsmall
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.rotorupgrade_schemes), "ADA", "CBC", "ADA",
 
                 ('A'), ItemStackHelper.fromData(IUItem.plastic_plate),
-                ('D'), "c:doubleplate/Vanadoalumite", ('B'), ItemStackHelper.fromData(IUItem.photoniy_ingot), ('C'),
+                ('D'), "c:doubleplate/Vanadoalumite",('B'), ItemStackHelper.fromData(IUItem.photoniy_ingot),
+                ('C'),
                 "c:plates/Orichalcum"
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.rotors_upgrade, 1, 0), "A A", "CBC", "A A",
 
                 ('A'), ItemStackHelper.fromData(IUItem.nanoBox),
-                ('B'), ItemStackHelper.fromData(IUItem.rotorupgrade_schemes), ('C'), "c:casings/Nichrome"
+                ('B'), ItemStackHelper.fromData(IUItem.rotorupgrade_schemes),('C'), "c:casings/Nichrome"
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.rotors_upgrade, 1, 1), "   ", "DBD", "ACA",
 
-                ('A'), ItemStackHelper.fromData(IUItem.quantumtool), ('B'), ItemStackHelper.fromData(IUItem.core, 1, 2),
-                ('C'), ItemStackHelper.fromData(IUItem.rotors_upgrade, 1, 0), ('D'),
+                ('A'), ItemStackHelper.fromData(IUItem.quantumtool),('B'), ItemStackHelper.fromData(IUItem.core,
+                1, 2),
+                ('C'), ItemStackHelper.fromData(IUItem.rotors_upgrade, 1, 0),('D'),
                 "c:casings/Redbrass"
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.rotors_upgrade, 1, 2), "   ", "DBD", "ACA",
 
-                ('A'), ItemStackHelper.fromData(IUItem.spectral_box), ('B'), ItemStackHelper.fromData(IUItem.core, 1, 4),
-                ('C'), ItemStackHelper.fromData(IUItem.rotors_upgrade, 1, 1), ('D'),
+                ('A'), ItemStackHelper.fromData(IUItem.spectral_box),('B'), ItemStackHelper.fromData(IUItem.core,
+                1, 4),
+                ('C'), ItemStackHelper.fromData(IUItem.rotors_upgrade, 1, 1),('D'),
                 "c:casings/Muntsa"
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.rotors_upgrade, 1, 3), "A A", "CBC", "A A",
 
                 ('A'), ItemStackHelper.fromData(IUItem.nanoBox),
-                ('B'), ItemStackHelper.fromData(IUItem.rotorupgrade_schemes), ('C'), IUItem.iridiumPlate
+                ('B'), ItemStackHelper.fromData(IUItem.rotorupgrade_schemes),('C'), IUItem.iridiumPlate
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.rotors_upgrade, 1, 4), "   ", "DBD", "ACA",
 
-                ('A'), ItemStackHelper.fromData(IUItem.quantumtool), ('B'), ItemStackHelper.fromData(IUItem.core, 1, 3),
-                ('C'), ItemStackHelper.fromData(IUItem.rotors_upgrade, 1, 3), ('D'),
+                ('A'), ItemStackHelper.fromData(IUItem.quantumtool),('B'), ItemStackHelper.fromData(IUItem.core,
+                1, 3),
+                ('C'), ItemStackHelper.fromData(IUItem.rotors_upgrade, 1, 3),('D'),
                 IUItem.compressIridiumplate
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.rotors_upgrade, 1, 5), "   ", "DBD", "ACA",
 
-                ('A'), ItemStackHelper.fromData(IUItem.spectral_box), ('B'), ItemStackHelper.fromData(IUItem.core, 1, 5),
-                ('C'), ItemStackHelper.fromData(IUItem.rotors_upgrade, 1, 4), ('D'),
+                ('A'), ItemStackHelper.fromData(IUItem.spectral_box),('B'), ItemStackHelper.fromData(IUItem.core,
+                1, 5),
+                ('C'), ItemStackHelper.fromData(IUItem.rotors_upgrade, 1, 4),('D'),
                 IUItem.doublecompressIridiumplate
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.rotors_upgrade, 1, 6), "ADA", "CBC", "ADA",
 
                 ('A'), ItemStackHelper.fromData(IUItem.nanoBox),
-                ('B'), ItemStackHelper.fromData(IUItem.rotorupgrade_schemes), ('C'), IUItem.iridiumPlate, ('D'),
+                ('B'), ItemStackHelper.fromData(IUItem.rotorupgrade_schemes),('C'), IUItem.iridiumPlate,('D'),
                 "c:casings/Duralumin"
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.rotors_upgrade, 1, 7), "   ", "DBD", "ACA",
 
-                ('A'), ItemStackHelper.fromData(IUItem.quantumtool), ('B'), ItemStackHelper.fromData(IUItem.core, 1, 4),
-                ('C'), ItemStackHelper.fromData(IUItem.rotors_upgrade, 1, 6), ('D'),
+                ('A'), ItemStackHelper.fromData(IUItem.quantumtool),('B'), ItemStackHelper.fromData(IUItem.core,
+                1, 4),
+                ('C'), ItemStackHelper.fromData(IUItem.rotors_upgrade, 1, 6),('D'),
                 IUItem.compressIridiumplate
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.rotors_upgrade, 1, 8), "   ", "DBD", "ACA",
 
-                ('A'), ItemStackHelper.fromData(IUItem.spectral_box), ('B'), ItemStackHelper.fromData(IUItem.core, 1, 5),
-                ('C'), ItemStackHelper.fromData(IUItem.rotors_upgrade, 1, 7), ('D'),
+                ('A'), ItemStackHelper.fromData(IUItem.spectral_box),('B'), ItemStackHelper.fromData(IUItem.core,
+                1, 5),
+                ('C'), ItemStackHelper.fromData(IUItem.rotors_upgrade, 1, 7),('D'),
                 IUItem.doublecompressIridiumplate
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.rotors_upgrade, 1, 9), " D ", "CBC", "ADA",
 
                 ('A'), ItemStackHelper.fromData(IUItem.adv_spectral_box),
-                ('B'), ItemStackHelper.fromData(IUItem.rotorupgrade_schemes), ('C'), IUItem.compressIridiumplate, ('D'),
+                ('B'), ItemStackHelper.fromData(IUItem.rotorupgrade_schemes),('C'), IUItem.compressIridiumplate,
+                ('D'),
                 "c:doubleplate/Alumel"
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.rotors_upgrade, 1, 10), "ADA", "CBC", "ADA",
 
                 ('A'), ItemStackHelper.fromData(IUItem.core, 1, 3),
-                ('B'), ItemStackHelper.fromData(IUItem.rotorupgrade_schemes), ('C'), IUItem.compressIridiumplate, ('D'),
+                ('B'), ItemStackHelper.fromData(IUItem.rotorupgrade_schemes),('C'), IUItem.compressIridiumplate,
+                ('D'),
                 "c:doubleplate/Invar"
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.electric_hoe), "AA ", " A ", " B ",
@@ -3057,32 +3110,36 @@ public class BaseRecipes {
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.spawnermodules, 1, 8), "E E", "BAB", "CDC",
 
-                ('A'), ItemStackHelper.fromData(IUItem.module_schedule), ('E'), ItemStackHelper.fromData(IUItem.core, 1, 4),
-                ('B'), ItemStackHelper.fromData(IUItem.quantumtool), ('C'),
-                IUItem.iridiumPlate, ('D'), BlockEntityGenerationMicrochip.getLevelCircuit(IUItem.cirsuitQuantum, 8)
+                ('A'), ItemStackHelper.fromData(IUItem.module_schedule),('E'), ItemStackHelper.fromData(IUItem.core,
+                1, 4),
+                ('B'), ItemStackHelper.fromData(IUItem.quantumtool),('C'),
+                IUItem.iridiumPlate,('D'), BlockEntityGenerationMicrochip.getLevelCircuit(IUItem.cirsuitQuantum,
+                8)
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.volcano_hazmat_helmet, 1), "ACA", "BAB", "A A",
 
                 ('A'), "c:plates/Carbon",
-                ('B'), ItemStackHelper.fromData(IUItem.crafting_elements, 1, 478), ('C'),
+                ('B'), ItemStackHelper.fromData(IUItem.crafting_elements, 1, 478),('C'),
                 "c:gems/Topaz"
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.volcano_hazmat_leggings, 1), "ACA", "B B", "A A",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.volcano_hazmat_leggings, 1), "ACA", "B B",
+                "A A",
 
                 ('A'), "c:plates/Carbon",
-                ('B'), ItemStackHelper.fromData(IUItem.crafting_elements, 1, 478), ('C'),
+                ('B'), ItemStackHelper.fromData(IUItem.crafting_elements, 1, 478),('C'),
                 "c:gems/Topaz"
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.volcano_rubber_boots, 1), "A A", "C C", "B B",
 
                 ('A'), "c:plates/Carbon",
-                ('B'), ItemStackHelper.fromData(IUItem.crafting_elements, 1, 478), ('C'),
+                ('B'), ItemStackHelper.fromData(IUItem.crafting_elements, 1, 478),('C'),
                 "c:gems/Topaz"
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.volcano_hazmat_chestplate, 1), "AAA", "BCB", "AAA",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.volcano_hazmat_chestplate, 1), "AAA", "BCB",
+                "AAA",
 
                 ('A'), "c:plates/Carbon",
-                ('B'), ItemStackHelper.fromData(IUItem.crafting_elements, 1, 478), ('C'),
+                ('B'), ItemStackHelper.fromData(IUItem.crafting_elements, 1, 478),('C'),
                 "c:gems/Topaz"
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.basemachine2, 1, 38), "CBC", "ADA", "EBE",
@@ -3117,37 +3174,41 @@ public class BaseRecipes {
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.rotors_upgrade, 1, 11), "ADA", "CBC", "DED",
 
                 ('A'), ItemStackHelper.fromData(IUItem.nanoBox),
-                ('B'), ItemStackHelper.fromData(IUItem.rotorupgrade_schemes), ('C'), IUItem.iridiumPlate, ('D'),
-                "c:doubleplate/Platinum", ('E'), ItemStackHelper.fromData(IUItem.core, 1, 3)
+                ('B'), ItemStackHelper.fromData(IUItem.rotorupgrade_schemes),('C'), IUItem.iridiumPlate,('D'),
+                "c:doubleplate/Platinum",('E'), ItemStackHelper.fromData(IUItem.core, 1, 3)
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.rotors_upgrade, 1, 12), "   ", "DBD", "ACA",
 
-                ('A'), ItemStackHelper.fromData(IUItem.advQuantumtool), ('B'), ItemStackHelper.fromData(IUItem.core, 1, 3),
-                ('C'), ItemStackHelper.fromData(IUItem.rotors_upgrade, 1, 11), ('D'),
+                ('A'), ItemStackHelper.fromData(IUItem.advQuantumtool),('B'), ItemStackHelper.fromData(IUItem.core,
+                1, 3),
+                ('C'), ItemStackHelper.fromData(IUItem.rotors_upgrade, 1, 11),('D'),
                 IUItem.compressIridiumplate
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.rotors_upgrade, 1, 13), "   ", "DBD", "ACA",
 
-                ('A'), ItemStackHelper.fromData(IUItem.adv_spectral_box), ('B'), ItemStackHelper.fromData(IUItem.core, 1, 4),
-                ('C'), ItemStackHelper.fromData(IUItem.rotors_upgrade, 1, 12), ('D'),
+                ('A'), ItemStackHelper.fromData(IUItem.adv_spectral_box),('B'), ItemStackHelper.fromData(IUItem.core,
+                1, 4),
+                ('C'), ItemStackHelper.fromData(IUItem.rotors_upgrade, 1, 12),('D'),
                 IUItem.doublecompressIridiumplate
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.rotors_upgrade, 1, 14), "ADA", "CBC", "DED",
 
                 ('A'), ItemStackHelper.fromData(IUItem.nanoBox),
-                ('B'), ItemStackHelper.fromData(IUItem.rotorupgrade_schemes), ('C'), IUItem.iridiumPlate, ('D'),
-                "c:doubleplate/Vitalium", ('E'), ItemStackHelper.fromData(IUItem.core, 1, 3)
+                ('B'), ItemStackHelper.fromData(IUItem.rotorupgrade_schemes),('C'), IUItem.iridiumPlate,('D'),
+                "c:doubleplate/Vitalium",('E'), ItemStackHelper.fromData(IUItem.core, 1, 3)
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.rotors_upgrade, 1, 15), "   ", "DBD", "ACA",
 
-                ('A'), ItemStackHelper.fromData(IUItem.quantumtool), ('B'), ItemStackHelper.fromData(IUItem.core, 1, 4),
-                ('C'), ItemStackHelper.fromData(IUItem.rotors_upgrade, 1, 14), ('D'),
+                ('A'), ItemStackHelper.fromData(IUItem.quantumtool),('B'), ItemStackHelper.fromData(IUItem.core,
+                1, 4),
+                ('C'), ItemStackHelper.fromData(IUItem.rotors_upgrade, 1, 14),('D'),
                 IUItem.compressIridiumplate
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.rotors_upgrade, 1, 16), "   ", "DBD", "ACA",
 
-                ('A'), ItemStackHelper.fromData(IUItem.spectral_box), ('B'), ItemStackHelper.fromData(IUItem.core, 1, 5),
-                ('C'), ItemStackHelper.fromData(IUItem.rotors_upgrade, 1, 15), ('D'),
+                ('A'), ItemStackHelper.fromData(IUItem.spectral_box),('B'), ItemStackHelper.fromData(IUItem.core,
+                1, 5),
+                ('C'), ItemStackHelper.fromData(IUItem.rotors_upgrade, 1, 15),('D'),
                 IUItem.doublecompressIridiumplate
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.rotors_upgrade, 1, 17), "ADA", "CBC", "DED",
@@ -3165,14 +3226,16 @@ public class BaseRecipes {
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.rotors_upgrade, 1, 18), "   ", "DBD", "ACA",
 
-                ('A'), ItemStackHelper.fromData(IUItem.advQuantumtool), ('B'), ItemStackHelper.fromData(IUItem.core, 1, 4),
-                ('C'), ItemStackHelper.fromData(IUItem.rotors_upgrade, 1, 17), ('D'),
+                ('A'), ItemStackHelper.fromData(IUItem.advQuantumtool),('B'), ItemStackHelper.fromData(IUItem.core,
+                1, 4),
+                ('C'), ItemStackHelper.fromData(IUItem.rotors_upgrade, 1, 17),('D'),
                 IUItem.compressIridiumplate
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.rotors_upgrade, 1, 19), "   ", "DBD", "ACA",
 
-                ('A'), ItemStackHelper.fromData(IUItem.adv_spectral_box), ('B'), ItemStackHelper.fromData(IUItem.core, 1, 5),
-                ('C'), ItemStackHelper.fromData(IUItem.rotors_upgrade, 1, 18), ('D'),
+                ('A'), ItemStackHelper.fromData(IUItem.adv_spectral_box),('B'), ItemStackHelper.fromData(IUItem.core,
+                1, 5),
+                ('C'), ItemStackHelper.fromData(IUItem.rotors_upgrade, 1, 18),('D'),
                 IUItem.doublecompressIridiumplate
         );
         recipe_machines();
@@ -3191,13 +3254,15 @@ public class BaseRecipes {
 
     public static void recipe_machines() {
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 21), "CCC", "BAB", "DBD",
-                ('A'), ItemStackHelper.fromData(IUItem.crafting_elements, 1, 42), ('B'), "c:ingots/Gold", ('C'), "c:ingots/Iron",
+                ('A'), ItemStackHelper.fromData(IUItem.crafting_elements, 1, 42),('B'), "c:ingots/Gold",('C'),
+                "c:ingots/Iron",
                 'D', ItemStackHelper.fromData(IUItem.crafting_elements, 1, 650)
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 20), "ABA", "ECD", "  ",
 
-                ('A'), "c:doubleplate/Electrum", ('B'), "c:doubleplate/Alumel", ('C'), IUItem.elemotor, ('D'),
-                ItemStackHelper.fromData(IUItem.crafting_elements, 1, 16), 'E', ItemStackHelper.fromData(IUItem.crafting_elements, 1, 614)
+                ('A'), "c:doubleplate/Electrum",('B'), "c:doubleplate/Alumel",('C'), IUItem.elemotor,('D'),
+                ItemStackHelper.fromData(IUItem.crafting_elements, 1, 16), 'E', ItemStackHelper.fromData(IUItem.crafting_elements,
+                1, 614)
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 96), " B ", "ACA", " D ",
 
@@ -3210,26 +3275,28 @@ public class BaseRecipes {
                 ('D'),
                 ItemStackHelper.fromData(IUItem.crafting_elements, 1, 92)
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 120), " B ", "ACA", " D ",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 120), " B ", "ACA",
+                " D ",
 
-                ('A'), "c:doubleplate/Spinel", ('B'), "c:doubleplate/Manganese", ('C'), ItemStackHelper.fromData(
+                ('A'), "c:doubleplate/Spinel",('B'), "c:doubleplate/Manganese",('C'), ItemStackHelper.fromData(
                         IUItem.crafting_elements,
                         1,
                         96
-                ), ('D'),
+                ),('D'),
                 ItemStackHelper.fromData(IUItem.crafting_elements, 1, 116)
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 60), "AAA", " B ", "   ",
 
-                ('A'), ItemStackHelper.fromData(IUItem.advBattery, 1), ('B'), ItemStackHelper.fromData(
+                ('A'), ItemStackHelper.fromData(IUItem.advBattery, 1),('B'), ItemStackHelper.fromData(
                         IUItem.crafting_elements,
                         1,
                         21
                 )
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 614), "AAA", " B ", "   ",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 614), "AAA", " B ",
+                "   ",
 
-                ('A'), ItemStackHelper.fromData(IUItem.reBattery, 1), ('B'), ItemStackHelper.fromData(
+                ('A'), ItemStackHelper.fromData(IUItem.reBattery, 1),('B'), ItemStackHelper.fromData(
                         IUItem.crafting_elements,
                         1,
                         21
@@ -3237,41 +3304,49 @@ public class BaseRecipes {
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 16), "AAA", "CBC", "   ",
 
-                ('A'), "c:plates/Bronze", ('C'), "c:plates/Tin", ('B'), ItemStackHelper.fromData(IUItem.crafting_elements, 1, 42)
+                ('A'), "c:plates/Bronze",('C'), "c:plates/Tin",('B'), ItemStackHelper.fromData(IUItem.crafting_elements,
+                1, 42)
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 92), "AAA", "CBC", "   ",
 
-                ('A'), "c:plates/Platinum", ('C'), "c:plates/Cobalt", ('B'), ItemStackHelper.fromData(IUItem.crafting_elements, 1, 16)
+                ('A'), "c:plates/Platinum",('C'), "c:plates/Cobalt",('B'), ItemStackHelper.fromData(IUItem.crafting_elements,
+                1, 16)
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 116), "AAA", "CBC", "   ",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 116), "AAA", "CBC",
+                "   ",
 
-                ('A'), "c:plates/Spinel", ('C'), "c:plates/Manganese", ('B'), ItemStackHelper.fromData(IUItem.crafting_elements, 1, 92)
+                ('A'), "c:plates/Spinel",('C'), "c:plates/Manganese",('B'), ItemStackHelper.fromData(IUItem.crafting_elements,
+                1, 92)
         );
         Recipes.recipe.addRecipe(IUItem.elemotor, " A ", "BCB", " D ",
-                ('A'), IUItem.casingtin, ('B'), IUItem.coil, ('C'), ItemStackHelper.fromData(IUItem.crafting_elements, 1, 60),
+                ('A'), IUItem.casingtin,('B'), IUItem.coil,('C'), ItemStackHelper.fromData(IUItem.crafting_elements,
+                1, 60),
                 ('D'),
                 BlockEntityGenerationMicrochip.getLevelCircuit(IUItem.electronicCircuit, 2)
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 2, 25), "ACA", "DBD", "ECE",
-                ('B'), BlockEntityGenerationMicrochip.getLevelCircuit(IUItem.circuitNano, 6), ('A'),
-                ItemStackHelper.fromData(IUItem.crafting_elements, 1, 21), ('C'), ItemStackHelper.fromData(
+                ('B'), BlockEntityGenerationMicrochip.getLevelCircuit(IUItem.circuitNano, 6),('A'),
+                ItemStackHelper.fromData(IUItem.crafting_elements, 1, 21),('C'), ItemStackHelper.fromData(
                         IUItem.nanoBox),
                 ('D'),
-                ItemStackHelper.fromData(IUItem.crafting_elements, 1, 16), 'E', ItemStackHelper.fromData(IUItem.crafting_elements, 1, 651)
+                ItemStackHelper.fromData(IUItem.crafting_elements, 1, 16), 'E', ItemStackHelper.fromData(IUItem.crafting_elements,
+                1, 651)
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 2, 23), "ACA", "DBD", "ECE",
-                ('B'), BlockEntityGenerationMicrochip.getLevelCircuit(IUItem.cirsuitQuantum, 8), ('A'),
-                ItemStackHelper.fromData(IUItem.crafting_elements, 1, 25), ('C'), ItemStackHelper.fromData(
+                ('B'), BlockEntityGenerationMicrochip.getLevelCircuit(IUItem.cirsuitQuantum, 8),('A'),
+                ItemStackHelper.fromData(IUItem.crafting_elements, 1, 25),('C'), ItemStackHelper.fromData(
                         IUItem.quantumtool),
                 ('D'),
-                ItemStackHelper.fromData(IUItem.crafting_elements, 1, 92), 'E', ItemStackHelper.fromData(IUItem.crafting_elements, 1, 652)
+                ItemStackHelper.fromData(IUItem.crafting_elements, 1, 92), 'E', ItemStackHelper.fromData(IUItem.crafting_elements,
+                1, 652)
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 2, 24), "ACA", "DBD", "ECE",
-                ('B'), BlockEntityGenerationMicrochip.getLevelCircuit(IUItem.circuitSpectral, 10), ('A'),
-                ItemStackHelper.fromData(IUItem.crafting_elements, 1, 23), ('C'), ItemStackHelper.fromData(
+                ('B'), BlockEntityGenerationMicrochip.getLevelCircuit(IUItem.circuitSpectral, 10),('A'),
+                ItemStackHelper.fromData(IUItem.crafting_elements, 1, 23),('C'), ItemStackHelper.fromData(
                         IUItem.spectral_box),
                 ('D'),
-                ItemStackHelper.fromData(IUItem.crafting_elements, 1, 116), 'E', ItemStackHelper.fromData(IUItem.crafting_elements, 1, 653)
+                ItemStackHelper.fromData(IUItem.crafting_elements, 1, 116), 'E', ItemStackHelper.fromData(IUItem.crafting_elements,
+                1, 653)
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 42), "AAA", "CBC", "   ",
 
@@ -3281,10 +3356,10 @@ public class BaseRecipes {
                 ('A'), "c:ingots/Tungsten"
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 41), "AAA", "BCB", "AAA",
-                ('A'), Items.FLINT, ('B'), "c:ingots/Iron", ('C'), "c:ingots/Titanium"
+                ('A'), Items.FLINT,('B'), "c:ingots/Iron",('C'), "c:ingots/Titanium"
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 46), " A ", "ABA", "ABA",
-                ('A'), "c:plates/Iron", ('B'), "c:plates/Aluminium"
+                ('A'), "c:plates/Iron",('B'), "c:plates/Aluminium"
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 35), " B ", "BAB", "B B",
 
@@ -3315,117 +3390,149 @@ public class BaseRecipes {
         craft_modules(132, 144, 21);
         craft_modules(165, 164, 21);
 
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 142), "AAA", "BCB", " D ",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 142), "AAA", "BCB",
+                " D ",
 
-                ('A'), "c:plates/Platinum", ('C'), "c:plates/Titanium",
-                ('B'), "c:plates/Cobalt", ('D'),
+                ('A'), "c:plates/Platinum",('C'), "c:plates/Titanium",
+                ('B'), "c:plates/Cobalt",('D'),
                 "c:plates/Iron"
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 200), "AAA", "BCB", "   ",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 200), "AAA", "BCB",
+                "   ",
 
-                ('A'), "c:plates/Zinc", ('B'), "c:plates/Titanium",
+                ('A'), "c:plates/Zinc",('B'), "c:plates/Titanium",
                 ('C'), "c:plates/Aluminium"
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 141), "ABB", "C D", " AA",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 141), "ABB", "C D",
+                " AA",
 
-                ('A'), "c:plates/Cobalt", ('B'), "c:plates/Nickel",
-                ('C'), "c:plates/Iron", ('D'),
+                ('A'), "c:plates/Cobalt",('B'), "c:plates/Nickel",
+                ('C'), "c:plates/Iron",('D'),
                 "c:plates/Titanium"
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 144), "AAA", " B ", " C ",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 144), "AAA", " B ",
+                " C ",
 
-                ('A'), "c:plates/Nickel", ('B'), "c:plates/Cobalt",
+                ('A'), "c:plates/Nickel",('B'), "c:plates/Cobalt",
                 ('C'), "c:plates/Iron"
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 76), "AAA", " B ", "AAA",
 
-                ('A'), "c:plates/Iron", ('B'), "c:plates/Tungsten"
+                ('A'), "c:plates/Iron",('B'), "c:plates/Tungsten"
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 164), "BAB", "B B", "BAB",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 164), "BAB", "B B",
+                "BAB",
 
                 ('A'), ItemStackHelper.fromData(IUItem.crafting_elements, 1, 200),
                 ('B'), "c:plates/Tungsten"
         );
 
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 2, 137), "BA ", "AB ", "   ",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 2, 137), "BA ", "AB ",
+                "   ",
                 ('A'), "c:plates/Steel", 'B', ItemStackHelper.fromData(IUItem.crafting_elements, 1, 501)
         );
 
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.blockResource, 1, 12), "AAA", "A A", "AAA",
                 ('A'), "c:plates/Aluminumbronze"
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 138), "BA ", "CC ", "   ",
-                ('A'), "c:plates/Electrum", ('B'), ItemStackHelper.fromData(IUItem.crafting_elements, 1, 137), 'C', IUItem.plastic_plate
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 138), "BA ", "CC ",
+                "   ",
+                ('A'), "c:plates/Electrum",('B'), ItemStackHelper.fromData(IUItem.crafting_elements, 1, 137),
+                'C', IUItem.plastic_plate
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 139), "BA ", "CC ", "   ",
-                ('A'), ItemStackHelper.fromData(IUItem.crafting_elements, 1, 479), ('B'), ItemStackHelper.fromData(IUItem.crafting_elements, 1, 138),
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 139), "BA ", "CC ",
+                "   ",
+                ('A'), ItemStackHelper.fromData(IUItem.crafting_elements, 1, 479),('B'), ItemStackHelper.fromData(IUItem
+                .crafting_elements, 1, 138),
                 'C', "c:casings/Bloodstone"
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 140), "BC ", "AA ", "   ",
-                ('A'), "c:casings/Draconid", ('B'), ItemStackHelper.fromData(IUItem.crafting_elements, 1, 139), 'C', "c:plates/Woods"
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 140), "BC ", "AA ",
+                "   ",
+                ('A'), "c:casings/Draconid",('B'), ItemStackHelper.fromData(IUItem.crafting_elements, 1, 139),
+                'C', "c:plates/Woods"
         );
         Recipes.recipe.addShapelessRecipe(Blocks.STICKY_PISTON, Blocks.PISTON, IUItem.latex);
         Recipes.recipe.addRecipe(IUItem.machine, "AA ", "AA ", "   ",
                 ('A'), ItemStackHelper.fromData(IUItem.crafting_elements, 1, 137)
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 121), "AAA", "ABA", "AAA",
-                ('A'), "c:plates/Cobalt", ('B'), Items.STRING
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 121), "AAA", "ABA",
+                "AAA",
+                ('A'), "c:plates/Cobalt",('B'), Items.STRING
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 8, 122), "AAA", "BBB", "CCC",
-                ('A'), "c:plates/Tungsten", ('B'), "c:plates/Titanium", 'C', ItemStackHelper.fromData(IUItem.crafting_elements, 1, 480)
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 8, 122), "AAA", "BBB",
+                "CCC",
+                ('A'), "c:plates/Tungsten",('B'), "c:plates/Titanium", 'C', ItemStackHelper.fromData(IUItem.crafting_elements,
+                1, 480)
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 201), "AAA", "BBB", "   ",
-                ('A'), "c:plates/Titanium", ('B'), "c:plates/Iron"
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 201), "AAA", "BBB",
+                "   ",
+                ('A'), "c:plates/Titanium",('B'), "c:plates/Iron"
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 2, 0), "AAA", "ABA", "AAA",
-                ('A'), ItemStackHelper.fromData(IUItem.crafting_elements, 1, 444), ('B'), "c:plates/Cobalt"
+                ('A'), ItemStackHelper.fromData(IUItem.crafting_elements, 1, 444),('B'), "c:plates/Cobalt"
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 180), "ABA", "   ", "   ",
-                ('A'), "c:plates/Copper", ('B'), "c:plates/Iron"
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 180), "ABA", "   ",
+                "   ",
+                ('A'), "c:plates/Copper",('B'), "c:plates/Iron"
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 181), " A ", "ABA", "   ",
-                ('A'), "c:plates/Copper", ('B'), "c:plates/Iron"
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 181), " A ", "ABA",
+                "   ",
+                ('A'), "c:plates/Copper",('B'), "c:plates/Iron"
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 182), " A ", " B ", " A ",
-                ('A'), "c:plates/Copper", ('B'), "c:plates/Iron"
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 182), " A ", " B ",
+                " A ",
+                ('A'), "c:plates/Copper",('B'), "c:plates/Iron"
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 183), "   ", "ABA", " A ",
-                ('A'), "c:plates/Copper", ('B'), "c:plates/Iron"
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 183), "   ", "ABA",
+                " A ",
+                ('A'), "c:plates/Copper",('B'), "c:plates/Iron"
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 184), "   ", "A A", " A ",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 184), "   ", "A A",
+                " A ",
                 ('A'), "c:plates/Iron"
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 185), " A ", "A A", "   ",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 185), " A ", "A A",
+                "   ",
                 ('A'), "c:plates/Iron"
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 186), " A ", "A  ", " A ",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 186), " A ", "A  ",
+                " A ",
                 ('A'), "c:plates/Iron"
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 187), " A ", "  A", " A ",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 187), " A ", "  A",
+                " A ",
                 ('A'), "c:plates/Iron"
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 188), "ABA", "   ", "   ",
-                ('A'), "c:plates/Duralumin", ('B'), "c:plates/Silver"
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 188), "ABA", "   ",
+                "   ",
+                ('A'), "c:plates/Duralumin",('B'), "c:plates/Silver"
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 191), " A ", "ABA", "   ",
-                ('A'), "c:plates/Duralumin", ('B'), "c:plates/Silver"
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 191), " A ", "ABA",
+                "   ",
+                ('A'), "c:plates/Duralumin",('B'), "c:plates/Silver"
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 189), " A ", " B ", " A ",
-                ('A'), "c:plates/Duralumin", ('B'), "c:plates/Silver"
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 189), " A ", " B ",
+                " A ",
+                ('A'), "c:plates/Duralumin",('B'), "c:plates/Silver"
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 190), "   ", "ABA", " A ",
-                ('A'), "c:plates/Duralumin", ('B'), "c:plates/Silver"
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 190), "   ", "ABA",
+                " A ",
+                ('A'), "c:plates/Duralumin",('B'), "c:plates/Silver"
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 194), " A ", "A A", "   ",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 194), " A ", "A A",
+                "   ",
                 ('A'), "c:plates/Spinel"
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 195), "   ", "A A", " A ",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 195), "   ", "A A",
+                " A ",
                 ('A'), "c:plates/Spinel"
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 193), " A ", "A  ", " A ",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 193), " A ", "A  ",
+                " A ",
                 ('A'), "c:plates/Spinel"
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 192), " A ", "  A", " A ",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 192), " A ", "  A",
+                " A ",
                 ('A'), "c:plates/Spinel"
         );
         craft_modules(196, 201, 21);
@@ -3542,111 +3649,121 @@ public class BaseRecipes {
 
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 27), "CBC", "CBC", "CAC",
                 ('A'), DEFAULT_SENSOR,
-                ('C'), IUItem.FluidCell, ('B'), "c:gears/Magnesium"
+                ('C'), IUItem.FluidCell,('B'), "c:gears/Magnesium"
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 6), "CBC", "CBC", "CAC",
                 ('A'), ADV_SENSOR,
-                ('C'), IUItem.FluidCell, ('B'), "c:gears/Magnesium"
+                ('C'), IUItem.FluidCell,('B'), "c:gears/Magnesium"
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 83), "CBC", "CBC", "CAC",
                 ('A'), IMP_SENSOR,
-                ('C'), IUItem.FluidCell, ('B'), "c:gears/Magnesium"
+                ('C'), IUItem.FluidCell,('B'), "c:gears/Magnesium"
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 107), "CBC", "CBC", "CAC",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 107), "CBC", "CBC",
+                "CAC",
                 ('A'), PER_SENSOR,
-                ('C'), IUItem.FluidCell, ('B'), "c:gears/Magnesium"
+                ('C'), IUItem.FluidCell,('B'), "c:gears/Magnesium"
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 603), "CBC", "CBC", "CAC",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 603), "CBC", "CBC",
+                "CAC",
                 ('A'), PHOTON_SENSOR,
-                ('C'), IUItem.FluidCell, ('B'), "c:gears/Magnesium"
+                ('C'), IUItem.FluidCell,('B'), "c:gears/Magnesium"
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 31), "CCC", "BAB", "   ",
                 ('A'), DEFAULT_SENSOR,
-                ('B'), "c:gears/vanadium", ('C'), "c:gears/Iridium"
+                ('B'), "c:gears/vanadium",('C'), "c:gears/Iridium"
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 7), "CCC", "BAB", "   ",
                 ('A'), ADV_SENSOR,
-                ('B'), "c:gears/vanadium", ('C'), "c:gears/Iridium"
+                ('B'), "c:gears/vanadium",('C'), "c:gears/Iridium"
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 84), "CCC", "BAB", "   ",
                 ('A'), IMP_SENSOR,
-                ('B'), "c:gears/vanadium", ('C'), "c:gears/Iridium"
+                ('B'), "c:gears/vanadium",('C'), "c:gears/Iridium"
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 108), "CCC", "BAB", "   ",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 108), "CCC", "BAB",
+                "   ",
                 ('A'), PER_SENSOR,
-                ('B'), "c:gears/vanadium", ('C'), "c:gears/Iridium"
+                ('B'), "c:gears/vanadium",('C'), "c:gears/Iridium"
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 33), "DCD", "BAB", "EFE",
                 ('A'), DEFAULT_SENSOR,
-                ('B'), "c:plates/vanadium", ('D'), "c:gears/Manganese", ('C'),
-                "c:casings/Nickel", ('E'), "c:casings/Mikhail", ('F'), "c:doubleplate/Titanium"
+                ('B'), "c:plates/vanadium",('D'), "c:gears/Manganese",('C'),
+                "c:casings/Nickel",('E'), "c:casings/Mikhail",('F'), "c:doubleplate/Titanium"
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 9), "DCD", "BAB", "EFE",
                 ('A'), ADV_SENSOR,
-                ('B'), "c:plates/vanadium", ('D'), "c:gears/Manganese", ('C'),
-                "c:casings/Nickel", ('E'), "c:casings/Mikhail", ('F'), "c:doubleplate/Titanium"
+                ('B'), "c:plates/vanadium",('D'), "c:gears/Manganese",('C'),
+                "c:casings/Nickel",('E'), "c:casings/Mikhail",('F'), "c:doubleplate/Titanium"
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 86), "DCD", "BAB", "EFE",
                 ('A'), IMP_SENSOR,
-                ('B'), "c:plates/vanadium", ('D'), "c:gears/Manganese", ('C'),
-                "c:casings/Nickel", ('E'), "c:casings/Mikhail", ('F'), "c:doubleplate/Titanium"
+                ('B'), "c:plates/vanadium",('D'), "c:gears/Manganese",('C'),
+                "c:casings/Nickel",('E'), "c:casings/Mikhail",('F'), "c:doubleplate/Titanium"
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 110), "DCD", "BAB", "EFE",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 110), "DCD", "BAB",
+                "EFE",
                 ('A'), PER_SENSOR,
-                ('B'), "c:plates/vanadium", ('D'), "c:gears/Manganese", ('C'),
-                "c:casings/Nickel", ('E'), "c:casings/Mikhail", ('F'), "c:doubleplate/Titanium"
+                ('B'), "c:plates/vanadium",('D'), "c:gears/Manganese",('C'),
+                "c:casings/Nickel",('E'), "c:casings/Mikhail",('F'), "c:doubleplate/Titanium"
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 607), "DCD", "BAB", "EFE",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 607), "DCD", "BAB",
+                "EFE",
                 ('A'), PHOTON_SENSOR,
-                ('B'), "c:plates/vanadium", ('D'), "c:gears/Manganese", ('C'),
-                "c:casings/Nickel", ('E'), "c:casings/Mikhail", ('F'), "c:doubleplate/Titanium"
+                ('B'), "c:plates/vanadium",('D'), "c:gears/Manganese",('C'),
+                "c:casings/Nickel",('E'), "c:casings/Mikhail",('F'), "c:doubleplate/Titanium"
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 34), "CBC", "BCB", " A ",
-                ('A'), DEFAULT_SENSOR, ('B'), "c:plates/Manganese",
+                ('A'), DEFAULT_SENSOR,('B'), "c:plates/Manganese",
                 ('C'), "c:gears/Aluminium"
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 12), "CBC", "BCB", " A ",
-                ('A'), ADV_SENSOR, ('B'), "c:plates/Manganese",
+                ('A'), ADV_SENSOR,('B'), "c:plates/Manganese",
                 ('C'), "c:gears/Aluminium"
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 87), "CBC", "BCB", " A ",
-                ('A'), IMP_SENSOR, ('B'), "c:plates/Manganese",
+                ('A'), IMP_SENSOR,('B'), "c:plates/Manganese",
                 ('C'), "c:gears/Aluminium"
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 111), "CBC", "BCB", " A ",
-                ('A'), PER_SENSOR, ('B'), "c:plates/Manganese",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 111), "CBC", "BCB",
+                " A ",
+                ('A'), PER_SENSOR,('B'), "c:plates/Manganese",
                 ('C'), "c:gears/Aluminium"
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 610), "CBC", "BCB", " A ",
-                ('A'), PHOTON_SENSOR, ('B'), "c:plates/Manganese",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 610), "CBC", "BCB",
+                " A ",
+                ('A'), PHOTON_SENSOR,('B'), "c:plates/Manganese",
                 ('C'), "c:gears/Aluminium"
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 36), " B ", "BAB", " B ",
-                ('A'), DEFAULT_SENSOR, ('B'), "c:ingots/Uranium"
+                ('A'), DEFAULT_SENSOR,('B'), "c:ingots/Uranium"
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 13), " B ", "BAB", " B ",
-                ('A'), ADV_SENSOR, ('B'), "c:ingots/Uranium"
+                ('A'), ADV_SENSOR,('B'), "c:ingots/Uranium"
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 88), " B ", "BAB", " B ",
-                ('A'), IMP_SENSOR, ('B'), "c:ingots/Uranium"
+                ('A'), IMP_SENSOR,('B'), "c:ingots/Uranium"
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 113), " B ", "BAB", " B ",
-                ('A'), PER_SENSOR, ('B'), "c:ingots/Uranium"
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 113), " B ", "BAB",
+                " B ",
+                ('A'), PER_SENSOR,('B'), "c:ingots/Uranium"
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 39), "CCC", "BAB", "BBB",
-                ('A'), DEFAULT_SENSOR, ('B'), "c:plates/Muntsa", ('C'), "c:plates/Nichrome"
+                ('A'), DEFAULT_SENSOR,('B'), "c:plates/Muntsa",('C'), "c:plates/Nichrome"
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 15), "CCC", "BAB", "BBB",
-                ('A'), ADV_SENSOR, ('B'), "c:plates/Muntsa", ('C'), "c:plates/Nichrome"
+                ('A'), ADV_SENSOR,('B'), "c:plates/Muntsa",('C'), "c:plates/Nichrome"
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 91), "CCC", "BAB", "BBB",
-                ('A'), IMP_SENSOR, ('B'), "c:plates/Muntsa", ('C'), "c:plates/Nichrome"
+                ('A'), IMP_SENSOR,('B'), "c:plates/Muntsa",('C'), "c:plates/Nichrome"
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 115), "CCC", "BAB", "BBB",
-                ('A'), PER_SENSOR, ('B'), "c:plates/Muntsa", ('C'), "c:plates/Nichrome"
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 115), "CCC", "BAB",
+                "BBB",
+                ('A'), PER_SENSOR,('B'), "c:plates/Muntsa",('C'), "c:plates/Nichrome"
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 613), "CCC", "BAB", "BBB",
-                ('A'), PHOTON_SENSOR, ('B'), "c:plates/Muntsa", ('C'), "c:plates/Nichrome"
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 613), "CCC", "BAB",
+                "BBB",
+                ('A'), PHOTON_SENSOR,('B'), "c:plates/Muntsa",('C'), "c:plates/Nichrome"
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 43), "BCB", "BAB", "BCB",
 
@@ -3694,7 +3811,7 @@ public class BaseRecipes {
                 ('E'), "c:ores/Diamond"
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 54), "BBB", "CAC", "EEE",
-                ('A'), DEFAULT_SENSOR, ('B'), new ItemStack(Items.WITHER_SKELETON_SKULL),
+                ('A'), DEFAULT_SENSOR,('B'), new ItemStack(Items.WITHER_SKELETON_SKULL),
 
                 ('C'), "c:plates/Aluminumbronze",
 
@@ -3703,15 +3820,15 @@ public class BaseRecipes {
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 56), "FBG", "CAD", "HEJ",
                 ('A'), DEFAULT_SENSOR,
-                ('B'), "c:plates/Alcled", ('C'), "c:plates/Alumel",
+                ('B'), "c:plates/Alcled",('C'), "c:plates/Alumel",
                 ('D'),
-                "c:plates/Vitalium", ('E'), "c:plates/Redbrass",
-                ('F'), "c:plates/Muntsa", ('G'), "c:plates/Nichrome",
-                ('H'), "c:plates/Vanadoalumite", ('J'),
+                "c:plates/Vitalium",('E'), "c:plates/Redbrass",
+                ('F'), "c:plates/Muntsa",('G'), "c:plates/Nichrome",
+                ('H'), "c:plates/Vanadoalumite",('J'),
                 "c:plates/Duralumin"
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 57), "   ", " AB", "   ",
-                ('A'), DEFAULT_SENSOR, ('B'), ItemStackHelper.fromData(IUItem.module7, 1, 4)
+                ('A'), DEFAULT_SENSOR,('B'), ItemStackHelper.fromData(IUItem.module7, 1, 4)
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 58), "EDE", "BBB", "CAC",
 
@@ -3752,7 +3869,8 @@ public class BaseRecipes {
 
                 ('E'), IUItem.reinforcedStone
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 117), "EDE", "BBB", "CAC",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 117), "EDE", "BBB",
+                "CAC",
 
                 ('A'), ItemStackHelper.fromData(IUItem.electricblock, 1, 6),
 
@@ -3765,7 +3883,8 @@ public class BaseRecipes {
 
                 ('E'), IUItem.reinforcedStone
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 634), "EDE", "BBB", "CAC",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 634), "EDE", "BBB",
+                "CAC",
 
                 ('A'), ItemStackHelper.fromData(IUItem.electricblock, 1, 7),
 
@@ -3779,108 +3898,116 @@ public class BaseRecipes {
                 ('E'), IUItem.reinforcedStone
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 61), "DDD", "CAC", "BBB",
-                ('A'), DEFAULT_SENSOR, ('B'), Blocks.DIRT, ('C'), Items.STICK,
+                ('A'), DEFAULT_SENSOR,('B'), Blocks.DIRT,('C'), Items.STICK,
                 ('D'),
                 Blocks.GLASS
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 18), "DDD", "CAC", "BBB",
-                ('A'), ADV_SENSOR, ('B'), Blocks.DIRT, ('C'), Items.STICK,
+                ('A'), ADV_SENSOR,('B'), Blocks.DIRT,('C'), Items.STICK,
                 ('D'),
                 Blocks.GLASS
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 94), "DDD", "CAC", "BBB",
-                ('A'), IMP_SENSOR, ('B'), Blocks.DIRT, ('C'), Items.STICK,
+                ('A'), IMP_SENSOR,('B'), Blocks.DIRT,('C'), Items.STICK,
                 ('D'),
                 Blocks.GLASS
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 118), "DDD", "CAC", "BBB",
-                ('A'), PER_SENSOR, ('B'), Blocks.DIRT, ('C'), Items.STICK,
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 118), "DDD", "CAC",
+                "BBB",
+                ('A'), PER_SENSOR,('B'), Blocks.DIRT,('C'), Items.STICK,
                 ('D'),
                 Blocks.GLASS
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 604), "DDD", "CAC", "BBB",
-                ('A'), PHOTON_SENSOR, ('B'), Blocks.DIRT, ('C'), Items.STICK,
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 604), "DDD", "CAC",
+                "BBB",
+                ('A'), PHOTON_SENSOR,('B'), Blocks.DIRT,('C'), Items.STICK,
                 ('D'),
                 Blocks.GLASS
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 62), "CBC", "BAB", "CBC",
-                ('A'), DEFAULT_SENSOR, ('B'), IUItem.paints, ('C'), IUItem.carbonPlate
+                ('A'), DEFAULT_SENSOR,('B'), IUItem.paints,('C'), IUItem.carbonPlate
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 64), "BCD", "EAF", "GHJ",
                 ('A'), DEFAULT_SENSOR,
-                ('B'), Blocks.OAK_SAPLING, ('C'), Blocks.DANDELION,
+                ('B'), Blocks.OAK_SAPLING,('C'), Blocks.DANDELION,
                 ('D'),
-                Blocks.POPPY, ('E'), Items.NETHER_WART,
-                ('F'), Blocks.VINE, ('G'), Blocks.LILY_PAD,
-                ('H'), Blocks.BROWN_MUSHROOM, ('J'),
+                Blocks.POPPY,('E'), Items.NETHER_WART,
+                ('F'), Blocks.VINE,('G'), Blocks.LILY_PAD,
+                ('H'), Blocks.BROWN_MUSHROOM,('J'),
                 Blocks.RED_MUSHROOM
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 19), "BCD", "EAF", "GHJ",
                 ('A'), ADV_SENSOR,
-                ('B'), Blocks.OAK_SAPLING, ('C'), Blocks.DANDELION,
+                ('B'), Blocks.OAK_SAPLING,('C'), Blocks.DANDELION,
                 ('D'),
-                Blocks.POPPY, ('E'), Items.NETHER_WART,
-                ('F'), Blocks.VINE, ('G'), Blocks.LILY_PAD,
-                ('H'), Blocks.BROWN_MUSHROOM, ('J'),
+                Blocks.POPPY,('E'), Items.NETHER_WART,
+                ('F'), Blocks.VINE,('G'), Blocks.LILY_PAD,
+                ('H'), Blocks.BROWN_MUSHROOM,('J'),
                 Blocks.RED_MUSHROOM
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 95), "BCD", "EAF", "GHJ",
                 ('A'), IMP_SENSOR,
-                ('B'), Blocks.OAK_SAPLING, ('C'), Blocks.DANDELION,
+                ('B'), Blocks.OAK_SAPLING,('C'), Blocks.DANDELION,
                 ('D'),
-                Blocks.POPPY, ('E'), Items.NETHER_WART,
-                ('F'), Blocks.VINE, ('G'), Blocks.LILY_PAD,
-                ('H'), Blocks.BROWN_MUSHROOM, ('J'),
+                Blocks.POPPY,('E'), Items.NETHER_WART,
+                ('F'), Blocks.VINE,('G'), Blocks.LILY_PAD,
+                ('H'), Blocks.BROWN_MUSHROOM,('J'),
                 Blocks.RED_MUSHROOM
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 119), "BCD", "EAF", "GHJ",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 119), "BCD", "EAF",
+                "GHJ",
                 ('A'), PER_SENSOR,
-                ('B'), Blocks.OAK_SAPLING, ('C'), Blocks.DANDELION,
+                ('B'), Blocks.OAK_SAPLING,('C'), Blocks.DANDELION,
                 ('D'),
-                Blocks.POPPY, ('E'), Items.NETHER_WART,
-                ('F'), Blocks.VINE, ('G'), Blocks.LILY_PAD,
-                ('H'), Blocks.BROWN_MUSHROOM, ('J'),
+                Blocks.POPPY,('E'), Items.NETHER_WART,
+                ('F'), Blocks.VINE,('G'), Blocks.LILY_PAD,
+                ('H'), Blocks.BROWN_MUSHROOM,('J'),
                 Blocks.RED_MUSHROOM
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 611), "BCD", "EAF", "GHJ",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 611), "BCD", "EAF",
+                "GHJ",
                 ('A'), PHOTON_SENSOR,
-                ('B'), Blocks.OAK_SAPLING, ('C'), Blocks.DANDELION,
+                ('B'), Blocks.OAK_SAPLING,('C'), Blocks.DANDELION,
                 ('D'),
-                Blocks.POPPY, ('E'), Items.NETHER_WART,
-                ('F'), Blocks.VINE, ('G'), Blocks.LILY_PAD,
-                ('H'), Blocks.BROWN_MUSHROOM, ('J'),
+                Blocks.POPPY,('E'), Items.NETHER_WART,
+                ('F'), Blocks.VINE,('G'), Blocks.LILY_PAD,
+                ('H'), Blocks.BROWN_MUSHROOM,('J'),
                 Blocks.RED_MUSHROOM
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 66), "DDD", "BAB", "   ",
-                ('A'), DEFAULT_SENSOR, ('B'), IUItem.overclockerUpgrade,
+                ('A'), DEFAULT_SENSOR,('B'), IUItem.overclockerUpgrade,
                 ('D'), "c:plates/Ferromanganese"
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 67), "DDD", "BAB", "   ",
-                ('A'), DEFAULT_SENSOR, ('B'), IUItem.overclockerUpgrade,
+                ('A'), DEFAULT_SENSOR,('B'), IUItem.overclockerUpgrade,
                 ('D'), "c:plates/Vitalium"
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 68), "CCC", "BAB", " B ",
-                ('A'), DEFAULT_SENSOR, ('B'), ItemStackHelper.fromData(IUItem.core, 1, 2),
+                ('A'), DEFAULT_SENSOR,('B'), ItemStackHelper.fromData(IUItem.core, 1, 2),
 
                 ('C'), "c:doubleplate/Muntsa"
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 179), "CCC", "BAB", " B ",
-                ('A'), ADV_SENSOR, ('B'), ItemStackHelper.fromData(IUItem.core, 1, 3),
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 179), "CCC", "BAB",
+                " B ",
+                ('A'), ADV_SENSOR,('B'), ItemStackHelper.fromData(IUItem.core, 1, 3),
 
                 ('C'), "c:doubleplate/Muntsa"
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 177), "CCC", "BAB", " B ",
-                ('A'), IMP_SENSOR, ('B'), ItemStackHelper.fromData(IUItem.core, 1, 4),
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 177), "CCC", "BAB",
+                " B ",
+                ('A'), IMP_SENSOR,('B'), ItemStackHelper.fromData(IUItem.core, 1, 4),
 
                 ('C'), "c:doubleplate/Muntsa"
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 178), "CCC", "BAB", " B ",
-                ('A'), PER_SENSOR, ('B'), ItemStackHelper.fromData(IUItem.core, 1, 5),
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 178), "CCC", "BAB",
+                " B ",
+                ('A'), PER_SENSOR,('B'), ItemStackHelper.fromData(IUItem.core, 1, 5),
 
                 ('C'), "c:doubleplate/Muntsa"
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 626), "CCC", "BAB", " B ",
-                ('A'), PHOTON_SENSOR, ('B'), ItemStackHelper.fromData(IUItem.core, 1, 6),
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 626), "CCC", "BAB",
+                " B ",
+                ('A'), PHOTON_SENSOR,('B'), ItemStackHelper.fromData(IUItem.core, 1, 6),
 
                 ('C'), "c:doubleplate/Muntsa"
         );
@@ -3906,69 +4033,71 @@ public class BaseRecipes {
                 ('B'), IUItem.advancedAlloy
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 3), "CCC", "BAB", "DED",
-                ('A'), ADV_SENSOR, ('C'), "c:gears/Germanium", ('B'), "c:doubleplate/Iridium",
+                ('A'), ADV_SENSOR,('C'), "c:gears/Germanium",('B'), "c:doubleplate/Iridium",
                 ('D'),
-                "c:gears/Redbrass", ('E'), IUItem.iridiumOre
+                "c:gears/Redbrass",('E'), IUItem.iridiumOre
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 80), "CCC", "BAB", "DED",
-                ('A'), IMP_SENSOR, ('C'), "c:gears/Germanium", ('B'), "c:doubleplate/Iridium",
+                ('A'), IMP_SENSOR,('C'), "c:gears/Germanium",('B'), "c:doubleplate/Iridium",
                 ('D'),
-                "c:gears/Redbrass", ('E'), IUItem.compressIridiumplate
+                "c:gears/Redbrass",('E'), IUItem.compressIridiumplate
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 104), "CCC", "BAB", "DED",
-                ('A'), PER_SENSOR, ('C'), "c:gears/Germanium", ('B'), "c:doubleplate/Iridium",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 104), "CCC", "BAB",
+                "DED",
+                ('A'), PER_SENSOR,('C'), "c:gears/Germanium",('B'), "c:doubleplate/Iridium",
                 ('D'),
-                "c:gears/Redbrass", ('E'), IUItem.doublecompressIridiumplate
+                "c:gears/Redbrass",('E'), IUItem.doublecompressIridiumplate
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 75), "CCC", " A ", " B ",
-                ('A'), DEFAULT_SENSOR, ('B'), ItemStackHelper.fromData(IUItem.itemiu, 1, 3),
+                ('A'), DEFAULT_SENSOR,('B'), ItemStackHelper.fromData(IUItem.itemiu, 1, 3),
                 ('C'), "c:plates/Cobalt"
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 10), "CCC", "BAB", "   ",
-                ('A'), ADV_SENSOR, ('B'), ItemStackHelper.fromData(IUItem.itemiu, 1, 3),
+                ('A'), ADV_SENSOR,('B'), ItemStackHelper.fromData(IUItem.itemiu, 1, 3),
                 ('C'), "c:plates/Silver"
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 98), "CBC", "BAB", "DBD",
-                ('A'), DEFAULT_SENSOR, ('B'), ModUtils.getCellFromFluid(FluidName.fluidpetroleum.getInstance().get()),
-                ('C'), "c:gears/Magnesium", ('D'),
+                ('A'), DEFAULT_SENSOR,('B'), ModUtils.getCellFromFluid(FluidName.fluidpetroleum.getInstance().get()),
+                ('C'), "c:gears/Magnesium",('D'),
                 "c:plates/Titanium"
         );
 
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 98), "CBC", "BAB", "DBD",
-                ('A'), DEFAULT_SENSOR, ('B'), ModUtils.getCellFromFluid(FluidName.fluidsour_light_oil.getInstance().get()),
-                ('C'), "c:gears/Magnesium", ('D'),
+                ('A'), DEFAULT_SENSOR,('B'), ModUtils.getCellFromFluid(FluidName.fluidsour_light_oil.getInstance().get()),
+                ('C'), "c:gears/Magnesium",('D'),
                 "c:plates/Titanium"
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 98), "CBC", "BAB", "DBD",
-                ('A'), DEFAULT_SENSOR, ('B'), ModUtils.getCellFromFluid(FluidName.fluidsour_medium_oil.getInstance().get()),
-                ('C'), "c:gears/Magnesium", ('D'),
-                "c:plates/Titanium"
-        );
-
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 98), "CBC", "BAB", "DBD",
-                ('A'), DEFAULT_SENSOR, ('B'), ModUtils.getCellFromFluid(FluidName.fluidsour_heavy_oil.getInstance().get()),
-                ('C'), "c:gears/Magnesium", ('D'),
+                ('A'), DEFAULT_SENSOR,('B'), ModUtils.getCellFromFluid(FluidName.fluidsour_medium_oil.getInstance().get()),
+                ('C'), "c:gears/Magnesium",('D'),
                 "c:plates/Titanium"
         );
 
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 98), "CBC", "BAB", "DBD",
-                ('A'), DEFAULT_SENSOR, ('B'), ModUtils.getCellFromFluid(FluidName.fluidsweet_medium_oil.getInstance().get()),
-                ('C'), "c:gears/Magnesium", ('D'),
+                ('A'), DEFAULT_SENSOR,('B'), ModUtils.getCellFromFluid(FluidName.fluidsour_heavy_oil.getInstance().get()),
+                ('C'), "c:gears/Magnesium",('D'),
                 "c:plates/Titanium"
         );
 
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 98), "CBC", "BAB", "DBD",
-                ('A'), DEFAULT_SENSOR, ('B'), ModUtils.getCellFromFluid(FluidName.fluidsweet_heavy_oil.getInstance().get()),
-                ('C'), "c:gears/Magnesium", ('D'),
+                ('A'), DEFAULT_SENSOR,('B'), ModUtils.getCellFromFluid(FluidName.fluidsweet_medium_oil.getInstance().get()),
+                ('C'), "c:gears/Magnesium",('D'),
+                "c:plates/Titanium"
+        );
+
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 98), "CBC", "BAB", "DBD",
+                ('A'), DEFAULT_SENSOR,('B'), ModUtils.getCellFromFluid(FluidName.fluidsweet_heavy_oil.getInstance().get()),
+                ('C'), "c:gears/Magnesium",('D'),
                 "c:plates/Titanium"
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 99), "CBC", "BAB", "DBD",
-                ('A'), DEFAULT_SENSOR, ('B'), IUItem.Uran238,
-                ('C'), "c:gears/vanadium", ('D'),
+                ('A'), DEFAULT_SENSOR,('B'), IUItem.Uran238,
+                ('C'), "c:gears/vanadium",('D'),
                 "c:plates/Chromium"
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 100), "CBC", "BAB", "CBC",
-                ('A'), DEFAULT_SENSOR, ('B'), IUItem.iridiumPlate,
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 100), "CBC", "BAB",
+                "CBC",
+                ('A'), DEFAULT_SENSOR,('B'), IUItem.iridiumPlate,
                 ('C'), IUItem.photoniy_ingot
         );
         Recipes.recipe.addRecipe(
@@ -4085,9 +4214,9 @@ public class BaseRecipes {
 
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.nuclear_bomb),
-                "ABA", "BAB", "ABA", 'A', new ItemStack(Blocks.TNT), 'B', ItemStackHelper.fromData(IUItem.nuclear_res, 1)
+                "ABA", "BAB", "ABA", 'A', new ItemStack(Blocks.TNT), 'B', ItemStackHelper.fromData(IUItem.nuclear_res,
+                1)
         );
-
 
         Recipes.recipe.addRecipe(
                 ItemStackHelper.fromData(IUItem.pump),
@@ -4103,11 +4232,13 @@ public class BaseRecipes {
         );
 
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.adv_pump),
-                "A A", "CBC", "A A", 'A', "c:plates/Carbon", 'C', ItemStackHelper.fromData(IUItem.crafting_elements, 1, 344), 'B', IUItem.pump
+                "A A", "CBC", "A A", 'A', "c:plates/Carbon", 'C', ItemStackHelper.fromData(IUItem.crafting_elements,
+                1, 344), 'B', IUItem.pump
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 641),
                 " AB", "ACD", "BD ", 'A', ItemStackHelper.fromData(IUItem.crafting_elements, 1, 640), 'D',
-                ItemStackHelper.fromData(IUItem.crafting_elements, 1, 639), 'B', "c:ingots/SuperalloyRene", 'C', ItemStackHelper.fromData(IUItem.core, 1, 7)
+                ItemStackHelper.fromData(IUItem.crafting_elements, 1, 639), 'B', "c:ingots/SuperalloyRene",
+                'C', ItemStackHelper.fromData(IUItem.core, 1, 7)
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.basemachine2, 1, 195),
                 "AFB", "ECE", "BDA",
@@ -4169,7 +4300,6 @@ public class BaseRecipes {
                 "ABA", "ABA", "AAA", 'A', "c:plates/Iron", 'B', IUItem.reactor_plate
         );
 
-
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.adv_exchanger_item),
                 "ABA", "ABA", "AAA", 'A', "c:plates/Aluminium", 'B', IUItem.adv_reactor_plate
         );
@@ -4181,7 +4311,6 @@ public class BaseRecipes {
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.per_exchanger_item),
                 "ABA", "ABA", "AAA", 'A', "c:plates/Duralumin", 'B', IUItem.per_reactor_plate
         );
-
 
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.nuclear_res, 1, 8),
                 "ABA", "BCB", "ABA", 'A', IUItem.quad_uranium_fuel_rod, 'B', "c:plates/Lead", 'C', IUItem.radcable_item
@@ -4253,19 +4382,22 @@ public class BaseRecipes {
                 IUItem.nanoBox
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.radiationModule, 1, 1),
-                "BCB", "DED", "BAB", 'A', ItemStackHelper.fromData(IUItem.radiationModule, 1, 0), 'B', "c:plates/Cadmium", 'C',
+                "BCB", "DED", "BAB", 'A', ItemStackHelper.fromData(IUItem.radiationModule, 1, 0), 'B', "c:plates/Cadmium",
+                'C',
                 BlockEntityGenerationMicrochip.getLevelCircuit(IUItem.advancedCircuit, 3), 'D',
                 "c:plates/Nickel", 'E', IUItem.quantumtool
         );
 
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.radiationModule, 1, 2),
-                "BCB", "DED", "BAB", 'A', ItemStackHelper.fromData(IUItem.radiationModule, 1, 1), 'B', "c:doubleplate/Cadmium", 'C',
+                "BCB", "DED", "BAB", 'A', ItemStackHelper.fromData(IUItem.radiationModule, 1, 1), 'B', "c:doubleplate/Cadmium",
+                'C',
                 BlockEntityGenerationMicrochip.getLevelCircuit(IUItem.circuitNano, 5), 'D',
                 "c:plates/Nickel", 'E', IUItem.advQuantumtool
         );
 
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.radiationModule, 1, 3),
-                "BCB", "DED", "BAB", 'A', ItemStackHelper.fromData(IUItem.radiationModule, 1, 2), 'B', "c:doubleplate/Duralumin", 'C',
+                "BCB", "DED", "BAB", 'A', ItemStackHelper.fromData(IUItem.radiationModule, 1, 2), 'B', "c:doubleplate/Duralumin",
+                'C',
                 BlockEntityGenerationMicrochip.getLevelCircuit(IUItem.cirsuitQuantum, 7), 'D',
                 "c:plates/Nickel", 'E', IUItem.spectral_box
         );
@@ -4286,19 +4418,22 @@ public class BaseRecipes {
                 IUItem.nanoBox
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.radiationModule, 1, 5),
-                "BCB", "DED", "BAB", 'A', ItemStackHelper.fromData(IUItem.radiationModule, 1, 4), 'B', "c:plates/Cadmium", 'C',
+                "BCB", "DED", "BAB", 'A', ItemStackHelper.fromData(IUItem.radiationModule, 1, 4), 'B', "c:plates/Cadmium",
+                'C',
                 BlockEntityGenerationMicrochip.getLevelCircuit(IUItem.advancedCircuit, 3), 'D',
                 ItemStackHelper.fromData(IUItem.radiationresources, 1, 0), 'E', IUItem.quantumtool
         );
 
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.radiationModule, 1, 6),
-                "BCB", "DED", "BAB", 'A', ItemStackHelper.fromData(IUItem.radiationModule, 1, 5), 'B', "c:doubleplate/Cadmium", 'C',
+                "BCB", "DED", "BAB", 'A', ItemStackHelper.fromData(IUItem.radiationModule, 1, 5), 'B', "c:doubleplate/Cadmium",
+                'C',
                 BlockEntityGenerationMicrochip.getLevelCircuit(IUItem.circuitNano, 6), 'D',
                 ItemStackHelper.fromData(IUItem.radiationresources, 1, 0), 'E', IUItem.advQuantumtool
         );
 
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.radiationModule, 1, 7),
-                "BCB", "DED", "BAB", 'A', ItemStackHelper.fromData(IUItem.radiationModule, 1, 6), 'B', "c:doubleplate/Duralumin", 'C',
+                "BCB", "DED", "BAB", 'A', ItemStackHelper.fromData(IUItem.radiationModule, 1, 6), 'B', "c:doubleplate/Duralumin",
+                'C',
                 BlockEntityGenerationMicrochip.getLevelCircuit(IUItem.cirsuitQuantum, 7), 'D',
                 ItemStackHelper.fromData(IUItem.radiationresources, 1, 0), 'E', IUItem.spectral_box
         );
@@ -4319,19 +4454,22 @@ public class BaseRecipes {
                 IUItem.nanoBox
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.radiationModule, 1, 9),
-                "BCB", "DED", "BAB", 'A', ItemStackHelper.fromData(IUItem.radiationModule, 1, 8), 'B', "c:plates/Cadmium", 'C',
+                "BCB", "DED", "BAB", 'A', ItemStackHelper.fromData(IUItem.radiationModule, 1, 8), 'B', "c:plates/Cadmium",
+                'C',
                 BlockEntityGenerationMicrochip.getLevelCircuit(IUItem.advancedCircuit, 4), 'D',
                 "c:doubleplate/Alumel", 'E', IUItem.quantumtool
         );
 
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.radiationModule, 1, 10),
-                "BCB", "DED", "BAB", 'A', ItemStackHelper.fromData(IUItem.radiationModule, 1, 9), 'B', "c:doubleplate/Cadmium", 'C',
+                "BCB", "DED", "BAB", 'A', ItemStackHelper.fromData(IUItem.radiationModule, 1, 9), 'B', "c:doubleplate/Cadmium",
+                'C',
                 BlockEntityGenerationMicrochip.getLevelCircuit(IUItem.circuitNano, 6), 'D',
                 "c:doubleplate/Alumel", 'E', IUItem.advQuantumtool
         );
 
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.radiationModule, 1, 11),
-                "BCB", "DED", "BAB", 'A', ItemStackHelper.fromData(IUItem.radiationModule, 1, 10), 'B', "c:doubleplate/Duralumin", 'C',
+                "BCB", "DED", "BAB", 'A', ItemStackHelper.fromData(IUItem.radiationModule, 1, 10), 'B', "c:doubleplate/Duralumin",
+                'C',
                 BlockEntityGenerationMicrochip.getLevelCircuit(IUItem.cirsuitQuantum, 7), 'D',
                 "c:doubleplate/Alumel", 'E', IUItem.spectral_box
         );
@@ -4352,19 +4490,22 @@ public class BaseRecipes {
                 IUItem.nanoBox
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.radiationModule, 1, 13),
-                "BCB", "DED", "BAB", 'A', ItemStackHelper.fromData(IUItem.radiationModule, 1, 12), 'B', "c:plates/Cadmium", 'C',
+                "BCB", "DED", "BAB", 'A', ItemStackHelper.fromData(IUItem.radiationModule, 1, 12), 'B', "c:plates/Cadmium",
+                'C',
                 BlockEntityGenerationMicrochip.getLevelCircuit(IUItem.advancedCircuit, 4), 'D',
                 ItemStackHelper.fromData(IUItem.adv_Vent), 'E', IUItem.quantumtool
         );
 
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.radiationModule, 1, 14),
-                "BCB", "DED", "BAB", 'A', ItemStackHelper.fromData(IUItem.radiationModule, 1, 13), 'B', "c:doubleplate/Cadmium", 'C',
+                "BCB", "DED", "BAB", 'A', ItemStackHelper.fromData(IUItem.radiationModule, 1, 13), 'B', "c:doubleplate/Cadmium",
+                'C',
                 BlockEntityGenerationMicrochip.getLevelCircuit(IUItem.circuitNano, 6), 'D',
                 ItemStackHelper.fromData(IUItem.imp_Vent), 'E', IUItem.advQuantumtool
         );
 
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.radiationModule, 1, 15),
-                "BCB", "DED", "BAB", 'A', ItemStackHelper.fromData(IUItem.radiationModule, 1, 14), 'B', "c:doubleplate/Duralumin", 'C',
+                "BCB", "DED", "BAB", 'A', ItemStackHelper.fromData(IUItem.radiationModule, 1, 14), 'B', "c:doubleplate/Duralumin",
+                'C',
                 BlockEntityGenerationMicrochip.getLevelCircuit(IUItem.cirsuitQuantum, 7), 'D',
                 ItemStackHelper.fromData(IUItem.per_Vent), 'E', IUItem.spectral_box
         );
@@ -4385,19 +4526,22 @@ public class BaseRecipes {
                 IUItem.nanoBox
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.radiationModule, 1, 17),
-                "BCB", "DED", "BAB", 'A', ItemStackHelper.fromData(IUItem.radiationModule, 1, 16), 'B', "c:plates/Cadmium", 'C',
+                "BCB", "DED", "BAB", 'A', ItemStackHelper.fromData(IUItem.radiationModule, 1, 16), 'B', "c:plates/Cadmium",
+                'C',
                 BlockEntityGenerationMicrochip.getLevelCircuit(IUItem.advancedCircuit, 4), 'D',
                 ItemStackHelper.fromData(IUItem.adv_componentVent), 'E', IUItem.quantumtool
         );
 
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.radiationModule, 1, 18),
-                "BCB", "DED", "BAB", 'A', ItemStackHelper.fromData(IUItem.radiationModule, 1, 17), 'B', "c:doubleplate/Cadmium", 'C',
+                "BCB", "DED", "BAB", 'A', ItemStackHelper.fromData(IUItem.radiationModule, 1, 17), 'B', "c:doubleplate/Cadmium",
+                'C',
                 BlockEntityGenerationMicrochip.getLevelCircuit(IUItem.circuitNano, 6), 'D',
                 ItemStackHelper.fromData(IUItem.imp_componentVent), 'E', IUItem.advQuantumtool
         );
 
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.radiationModule, 1, 19),
-                "BCB", "DED", "BAB", 'A', ItemStackHelper.fromData(IUItem.radiationModule, 1, 18), 'B', "c:doubleplate/Duralumin", 'C',
+                "BCB", "DED", "BAB", 'A', ItemStackHelper.fromData(IUItem.radiationModule, 1, 18), 'B', "c:doubleplate/Duralumin",
+                'C',
                 BlockEntityGenerationMicrochip.getLevelCircuit(IUItem.cirsuitQuantum, 7), 'D',
                 ItemStackHelper.fromData(IUItem.per_componentVent), 'E', IUItem.spectral_box
         );
@@ -4418,19 +4562,22 @@ public class BaseRecipes {
                 IUItem.nanoBox
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.radiationModule, 1, 21),
-                "BCB", "DED", "BAB", 'A', ItemStackHelper.fromData(IUItem.radiationModule, 1, 20), 'B', "c:plates/Cadmium", 'C',
+                "BCB", "DED", "BAB", 'A', ItemStackHelper.fromData(IUItem.radiationModule, 1, 20), 'B', "c:plates/Cadmium",
+                'C',
                 BlockEntityGenerationMicrochip.getLevelCircuit(IUItem.advancedCircuit, 4), 'D',
                 ItemStackHelper.fromData(IUItem.adv_heat_exchange), 'E', IUItem.quantumtool
         );
 
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.radiationModule, 1, 22),
-                "BCB", "DED", "BAB", 'A', ItemStackHelper.fromData(IUItem.radiationModule, 1, 21), 'B', "c:doubleplate/Cadmium", 'C',
+                "BCB", "DED", "BAB", 'A', ItemStackHelper.fromData(IUItem.radiationModule, 1, 21), 'B', "c:doubleplate/Cadmium",
+                'C',
                 BlockEntityGenerationMicrochip.getLevelCircuit(IUItem.circuitNano, 6), 'D',
                 ItemStackHelper.fromData(IUItem.imp_heat_exchange), 'E', IUItem.advQuantumtool
         );
 
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.radiationModule, 1, 23),
-                "BCB", "DED", "BAB", 'A', ItemStackHelper.fromData(IUItem.radiationModule, 1, 22), 'B', "c:doubleplate/Duralumin", 'C',
+                "BCB", "DED", "BAB", 'A', ItemStackHelper.fromData(IUItem.radiationModule, 1, 22), 'B', "c:doubleplate/Duralumin",
+                'C',
                 BlockEntityGenerationMicrochip.getLevelCircuit(IUItem.cirsuitQuantum, 7), 'D',
                 ItemStackHelper.fromData(IUItem.per_heat_exchange), 'E', IUItem.spectral_box
         );
@@ -4451,27 +4598,32 @@ public class BaseRecipes {
                 IUItem.nanoBox
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.radiationModule, 1, 25),
-                "BCB", "DED", "BAB", 'A', ItemStackHelper.fromData(IUItem.radiationModule, 1, 24), 'B', "c:plates/Cadmium", 'C',
+                "BCB", "DED", "BAB", 'A', ItemStackHelper.fromData(IUItem.radiationModule, 1, 24), 'B', "c:plates/Cadmium",
+                'C',
                 BlockEntityGenerationMicrochip.getLevelCircuit(IUItem.advancedCircuit, 3), 'D',
                 ItemStackHelper.fromData(IUItem.adv_capacitor), 'E', IUItem.quantumtool
         );
 
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.radiationModule, 1, 26),
-                "BCB", "DED", "BAB", 'A', ItemStackHelper.fromData(IUItem.radiationModule, 1, 25), 'B', "c:doubleplate/Cadmium", 'C',
+                "BCB", "DED", "BAB", 'A', ItemStackHelper.fromData(IUItem.radiationModule, 1, 25), 'B', "c:doubleplate/Cadmium",
+                'C',
                 BlockEntityGenerationMicrochip.getLevelCircuit(IUItem.circuitNano, 6), 'D',
                 ItemStackHelper.fromData(IUItem.imp_capacitor), 'E', IUItem.advQuantumtool
         );
 
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.radiationModule, 1, 27),
-                "BCB", "DED", "BAB", 'A', ItemStackHelper.fromData(IUItem.radiationModule, 1, 26), 'B', "c:doubleplate/Duralumin", 'C',
+                "BCB", "DED", "BAB", 'A', ItemStackHelper.fromData(IUItem.radiationModule, 1, 26), 'B', "c:doubleplate/Duralumin",
+                'C',
                 BlockEntityGenerationMicrochip.getLevelCircuit(IUItem.cirsuitQuantum, 8), 'D',
                 ItemStackHelper.fromData(IUItem.per_capacitor), 'E', IUItem.spectral_box
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 323),
-                "BCB", "BAB", "DDD", 'A', DEFAULT_SENSOR, 'B', "c:plates/Steel", 'D', "c:ingots/Mikhail", 'C', "c:gears/Osmium"
+                "BCB", "BAB", "DDD", 'A', DEFAULT_SENSOR, 'B', "c:plates/Steel", 'D', "c:ingots/Mikhail", 'C',
+                "c:gears/Osmium"
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 325),
-                " C ", "BAB", "DCD", 'A', DEFAULT_SENSOR, 'B', ItemStackHelper.fromData(IUItem.nuclear_res), 'D', "c:plates/Carbon", 'C',
+                " C ", "BAB", "DCD", 'A', DEFAULT_SENSOR, 'B', ItemStackHelper.fromData(IUItem.nuclear_res),
+                'D', "c:plates/Carbon", 'C',
                 "c:plates/Lapis"
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 328),
@@ -4479,18 +4631,21 @@ public class BaseRecipes {
                 "c:plates/Osmium", 'E', IUItem.nanoBox
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 440),
-                "   ", "BAB", "DCD", 'A', DEFAULT_SENSOR, 'B', ItemStackHelper.fromData(IUItem.crafting_elements, 1, 386), 'D',
+                "   ", "BAB", "DCD", 'A', DEFAULT_SENSOR, 'B', ItemStackHelper.fromData(IUItem.crafting_elements,
+                1, 386), 'D',
                 ItemStackHelper.fromData(IUItem.crafting_elements, 1, 320), 'C',
                 "c:plates/Tantalum"
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 441),
-                "CDC", "BAB", "BDB", 'A', DEFAULT_SENSOR, 'B', ItemStackHelper.fromData(IUItem.itemiu, 1, 2), 'D',
+                "CDC", "BAB", "BDB", 'A', DEFAULT_SENSOR, 'B', ItemStackHelper.fromData(IUItem.itemiu, 1, 2),
+                'D',
                 "c:platedense/Lead", 'C',
                 "c:plates/Spinel"
         );
 
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 442),
-                "CDC", "BAB", "BDB", 'A', DEFAULT_SENSOR, 'B', ItemStackHelper.fromData(IUItem.sunnariumpanel, 1, 0), 'D',
+                "CDC", "BAB", "BDB", 'A', DEFAULT_SENSOR, 'B', ItemStackHelper.fromData(IUItem.sunnariumpanel,
+                1, 0), 'D',
                 ItemStackHelper.fromData(IUItem.sunnarium, 1, 3), 'C',
                 ItemStackHelper.fromData(IUItem.crafting_elements, 1, 319)
         );
@@ -4501,7 +4656,8 @@ public class BaseRecipes {
         );
 
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.basemachine2, 1, 1),
-                " ", "CAD", " B ", 'A', "c:machineBlock", 'B', IUItem.elemotor, 'D', ItemStackHelper.fromData(IUItem.crafting_elements, 1, 36),
+                " ", "CAD", " B ", 'A', "c:machineBlock", 'B', IUItem.elemotor, 'D', ItemStackHelper.fromData(IUItem.crafting_elements,
+                1, 36),
                 'C', ItemStackHelper.fromData(IUItem.module7, 1, 9)
         );
 
@@ -4697,7 +4853,6 @@ public class BaseRecipes {
                 'E',
                 ItemStackHelper.fromData(IUItem.crafting_elements, 1, 441)
         );
-
 
         Recipes.recipe.addRecipe(
                 ItemStackHelper.fromData(IUItem.basemachine2, 1, 113),
@@ -5084,24 +5239,7 @@ public class BaseRecipes {
                 'G',
                 ItemStackHelper.fromData(IUItem.crafting_elements, 1, 159)
         );
-        Recipes.recipe.addRecipe(
-                ItemStackHelper.fromData(IUItem.basemachine2, 1, 156),
-                "CAC",
-                "CBC",
-                " D ",
-                'A',
-                ItemStackHelper.fromData(IUItem.crafting_elements, 1, 267),
-                'B',
-                ItemStackHelper.fromData(IUItem.blockResource, 1, 8),
-                'C',
-                ItemStackHelper.fromData(IUItem.crafting_elements, 1, 43),
-                'D',
-                ItemStackHelper.fromData(IUItem.crafting_elements, 1, 276),
-                'E',
-                ItemStackHelper.fromData(IUItem.crafting_elements, 1, 72),
-                'G',
-                ItemStackHelper.fromData(IUItem.crafting_elements, 1, 159)
-        );
+
         Recipes.recipe.addRecipe(
                 ItemStackHelper.fromData(IUItem.basemachine2, 1, 157),
                 "EAC",
@@ -5706,20 +5844,24 @@ public class BaseRecipes {
                 ItemStackHelper.fromData(IUItem.alloysplate, 1, 30)
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.basemachine2, 1, 102),
-                "   ", "BAC", " D ", 'A', "c:machineBlockAdvanced", 'B', ItemStackHelper.fromData(IUItem.crafting_elements, 1, 439), 'C',
+                "   ", "BAC", " D ", 'A', "c:machineBlockAdvanced", 'B', ItemStackHelper.fromData(IUItem.crafting_elements,
+                1, 439), 'C',
                 ItemStackHelper.fromData(IUItem.crafting_elements, 1, 36), 'D', IUItem.elemotor
 
         );
 
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.basemachine2, 1, 104),
-                "FEF", "BAC", " D ", 'A', "c:machineBlockAdvanced", 'B', ItemStackHelper.fromData(IUItem.crafting_elements, 1, 47), 'C',
-                ItemStackHelper.fromData(IUItem.crafting_elements, 1, 35), 'D', IUItem.elemotor, 'E', Items.ENCHANTED_BOOK, 'F',
+                "FEF", "BAC", " D ", 'A', "c:machineBlockAdvanced", 'B', ItemStackHelper.fromData(IUItem.crafting_elements,
+                1, 47), 'C',
+                ItemStackHelper.fromData(IUItem.crafting_elements, 1, 35), 'D', IUItem.elemotor, 'E', Items.ENCHANTED_BOOK,
+                'F',
                 "c:doubleplate/Cadmium"
 
         );
 
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.basemachine2, 1, 105),
-                " E ", "BAC", " D ", 'A', "c:machineBlock", 'B', ItemStackHelper.fromData(IUItem.crafting_elements, 1, 44), 'C',
+                " E ", "BAC", " D ", 'A', "c:machineBlock", 'B', ItemStackHelper.fromData(IUItem.crafting_elements,
+                1, 44), 'C',
                 ItemStackHelper.fromData(IUItem.crafting_elements, 1, 43), 'D', IUItem.elemotor, 'E', IUItem.coolant
 
         );
@@ -5783,19 +5925,22 @@ public class BaseRecipes {
                 "c:plates/Carbon"
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.earthQuarry, 1, 3),
-                " E ", "DAD", "CBC", 'B', ItemStackHelper.fromData(IUItem.oilquarry), 'A', ItemStackHelper.fromData(IUItem.earthQuarry, 1, 2)
+                " E ", "DAD", "CBC", 'B', ItemStackHelper.fromData(IUItem.oilquarry), 'A', ItemStackHelper.fromData(IUItem
+                .earthQuarry, 1, 2)
                 , 'C'
                 , "c:plates/Titanium", 'D', "c:plates/Steel", 'E', "c:plates/Iridium"
         );
 
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.earthQuarry, 1, 4),
-                "   ", "DAD", "CBC", 'B', new ItemStack(Blocks.CHEST), 'A', ItemStackHelper.fromData(IUItem.earthQuarry, 1, 2)
+                "   ", "DAD", "CBC", 'B', new ItemStack(Blocks.CHEST), 'A', ItemStackHelper.fromData(IUItem.earthQuarry,
+                1, 2)
                 , 'C'
                 , "c:plates/Gold", 'D', "c:plates/Tin"
         );
 
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.earthQuarry, 1, 5),
-                "BDB", "DAD", "BDB", 'B', ItemStackHelper.fromData(IUItem.item_pipes, 1, 1), 'D', ItemStackHelper.fromData(IUItem.item_pipes), 'A',
+                "BDB", "DAD", "BDB", 'B', ItemStackHelper.fromData(IUItem.item_pipes, 1, 1), 'D', ItemStackHelper.fromData(IUItem
+                .item_pipes), 'A',
                 ItemStackHelper.fromData(IUItem.earthQuarry, 1, 2)
         );
 
@@ -5803,12 +5948,12 @@ public class BaseRecipes {
                 "AAA", "ABA", "   ", 'A', "c:ingots/Titanium", 'B', Blocks.ANVIL
         );
 
-
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 4, 364),
                 "AB ", "BA ", "   ", 'A', "c:plates/Lead", 'B', "c:plates/Titanium"
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 4, 363),
-                "AB ", "BA ", "CC ", 'A', "c:plates/Lead", 'B', "c:plates/Tungsten", 'C', ItemStackHelper.fromData(IUItem.crafting_elements, 1, 479)
+                "AB ", "BA ", "CC ", 'A', "c:plates/Lead", 'B', "c:plates/Tungsten", 'C', ItemStackHelper.fromData(IUItem
+                .crafting_elements, 1, 479)
         );
 
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 4, 365),
@@ -5928,7 +6073,6 @@ public class BaseRecipes {
                 ItemStackHelper.fromData(IUItem.crafting_elements, 1, 453)
         );
 
-
         Recipes.recipe.addRecipe(
                 ItemStackHelper.fromData(IUItem.crafting_elements, 2, 418),
                 "AA ",
@@ -5954,7 +6098,8 @@ public class BaseRecipes {
                 ItemStackHelper.fromData(IUItem.crafting_elements, 1, 453)
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 2, 393),
-                "AA ", "BC ", "   ", 'A', ItemStackHelper.fromData(IUItem.crafting_elements, 1, 376), 'B', "c:plates/Magnesium", 'C',
+                "AA ", "BC ", "   ", 'A', ItemStackHelper.fromData(IUItem.crafting_elements, 1, 376), 'B',
+                "c:plates/Magnesium", 'C',
                 ItemStackHelper.fromData(IUItem.crafting_elements, 1, 453)
         );
 
@@ -6002,7 +6147,6 @@ public class BaseRecipes {
                 'D',
                 ItemStackHelper.fromData(IUItem.crafting_elements, 1, 365)
         );
-
 
         Recipes.recipe.addRecipe(
                 ItemStackHelper.fromData(IUItem.crafting_elements, 1, 342),
@@ -6071,7 +6215,6 @@ public class BaseRecipes {
                 ItemStackHelper.fromData(IUItem.crafting_elements, 1, 446)
         );
 
-
         Recipes.recipe.addRecipe(
                 ItemStackHelper.fromData(IUItem.crafting_elements, 1, 321),
                 "B B",
@@ -6084,7 +6227,6 @@ public class BaseRecipes {
                 'D',
                 "c:plates/Cadmium"
         );
-
 
         Recipes.recipe.addRecipe(
                 ItemStackHelper.fromData(IUItem.crafting_elements, 1, 327),
@@ -6101,7 +6243,6 @@ public class BaseRecipes {
                 "c:plates/Electrum"
         );
 
-
         Recipes.recipe.addRecipe(
                 ItemStackHelper.fromData(IUItem.crafting_elements, 1, 326),
                 "BCB",
@@ -6117,41 +6258,51 @@ public class BaseRecipes {
                 "c:plates/Manganese"
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 356),
-                " B ", " A ", " B ", 'A', ItemStackHelper.fromData(IUItem.crafting_elements, 1, 294), 'B', "c:plates/Iron"
+                " B ", " A ", " B ", 'A', ItemStackHelper.fromData(IUItem.crafting_elements, 1, 294), 'B',
+                "c:plates/Iron"
         );
 
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 424),
-                "AAA", "ABA", "   ", 'A', ItemStackHelper.fromData(IUItem.crafting_elements, 1, 356), 'B', "c:plates/Electrum"
+                "AAA", "ABA", "   ", 'A', ItemStackHelper.fromData(IUItem.crafting_elements, 1, 356), 'B',
+                "c:plates/Electrum"
         );
 
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 371),
-                "AAA", "ABA", "   ", 'A', ItemStackHelper.fromData(IUItem.crafting_elements, 1, 424), 'B', "c:plates/Platinum"
+                "AAA", "ABA", "   ", 'A', ItemStackHelper.fromData(IUItem.crafting_elements, 1, 424), 'B',
+                "c:plates/Platinum"
         );
 
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 397),
-                "AAA", "ABA", "   ", 'A', ItemStackHelper.fromData(IUItem.crafting_elements, 1, 371), 'B', "c:plates/Spinel"
+                "AAA", "ABA", "   ", 'A', ItemStackHelper.fromData(IUItem.crafting_elements, 1, 371), 'B',
+                "c:plates/Spinel"
         );
 
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 387),
-                " A ", "ABA", " A ", 'A', ItemStackHelper.fromData(IUItem.crafting_elements, 1, 356), 'B', "c:doubleplate/Germanium"
+                " A ", "ABA", " A ", 'A', ItemStackHelper.fromData(IUItem.crafting_elements, 1, 356), 'B',
+                "c:doubleplate/Germanium"
         );
 
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 425),
-                " A ", "ABA", " A ", 'A', ItemStackHelper.fromData(IUItem.crafting_elements, 1, 387), 'B', "c:doubleplate/Alumel"
+                " A ", "ABA", " A ", 'A', ItemStackHelper.fromData(IUItem.crafting_elements, 1, 387), 'B',
+                "c:doubleplate/Alumel"
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 372),
-                " A ", "ABA", " A ", 'A', ItemStackHelper.fromData(IUItem.crafting_elements, 1, 425), 'B', "c:doubleplate/Vitalium"
+                " A ", "ABA", " A ", 'A', ItemStackHelper.fromData(IUItem.crafting_elements, 1, 425), 'B',
+                "c:doubleplate/Vitalium"
         );
 
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 398),
-                " A ", "ABA", " A ", 'A', ItemStackHelper.fromData(IUItem.crafting_elements, 1, 372), 'B', "c:doubleplate/Ferromanganese"
+                " A ", "ABA", " A ", 'A', ItemStackHelper.fromData(IUItem.crafting_elements, 1, 372), 'B',
+                "c:doubleplate/Ferromanganese"
         );
 
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 362),
-                "CDC", "BAB", "CDC", 'A', ItemStackHelper.fromData(IUItem.itemiu, 1, 3), 'B', ItemStackHelper.fromData(IUItem.neutroniumingot), 'C',
+                "CDC", "BAB", "CDC", 'A', ItemStackHelper.fromData(IUItem.itemiu, 1, 3), 'B', ItemStackHelper.fromData(IUItem
+                .neutroniumingot), 'C',
                 "c:plates/Germanium", 'D', "c:plates/Osmium"
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 101), "CCC", "BAB", "DED",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 101), "CCC", "BAB",
+                "DED",
 
                 ('A'), DEFAULT_SENSOR,
 
@@ -6212,7 +6363,8 @@ public class BaseRecipes {
                 ('E'),
                 IUItem.doublecompressIridiumplate
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 112), "BBB", "CAC", "   ",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 112), "BBB", "CAC",
+                "   ",
 
                 ('A'), DEFAULT_SENSOR,
 
@@ -6220,7 +6372,8 @@ public class BaseRecipes {
 
                 ('C'), "c:gears/Zinc"
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 124), "CBC", "BAB", " B ",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 124), "CBC", "BAB",
+                " B ",
 
                 ('A'), DEFAULT_SENSOR,
 
@@ -6228,20 +6381,24 @@ public class BaseRecipes {
 
                 ('C'), "c:doubleplate/Invar"
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 135), "CBC", "BAB", " B ",
-                ('A'), ADV_SENSOR, ('B'), "c:doubleplate/Vitalium",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 135), "CBC", "BAB",
+                " B ",
+                ('A'), ADV_SENSOR,('B'), "c:doubleplate/Vitalium",
                 ('C'), "c:doubleplate/Invar"
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 146), "CBC", "BAB", " B ",
-                ('A'), IMP_SENSOR, ('B'), "c:doubleplate/Vitalium",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 146), "CBC", "BAB",
+                " B ",
+                ('A'), IMP_SENSOR,('B'), "c:doubleplate/Vitalium",
                 ('C'), "c:doubleplate/Invar"
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 157), "CBC", "BAB", " B ",
-                ('A'), PER_SENSOR, ('B'), "c:doubleplate/Vitalium",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 157), "CBC", "BAB",
+                " B ",
+                ('A'), PER_SENSOR,('B'), "c:doubleplate/Vitalium",
                 ('C'), "c:doubleplate/Invar"
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 632), "CBC", "BAB", " B ",
-                ('A'), PHOTON_SENSOR, ('B'), "c:doubleplate/Vitalium",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 632), "CBC", "BAB",
+                " B ",
+                ('A'), PHOTON_SENSOR,('B'), "c:doubleplate/Vitalium",
                 ('C'), "c:doubleplate/Invar"
         );
 
@@ -6249,10 +6406,10 @@ public class BaseRecipes {
 
                 ('A'), Items.STICK
 
-
         );
 
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 128), "DCD", "BAB", " E ",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 128), "DCD", "BAB",
+                " E ",
 
                 ('A'), DEFAULT_SENSOR,
 
@@ -6265,27 +6422,32 @@ public class BaseRecipes {
 
                 ('E'), "c:plates/Iron"
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 129), "DCD", "BAB", " E ",
-                ('A'), ADV_SENSOR, ('C'), Blocks.CRAFTING_TABLE,
-                ('B'), "c:plates/Platinum", ('D'),
-                "c:plates/Tin", ('E'), "c:plates/Iron"
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 129), "DCD", "BAB",
+                " E ",
+                ('A'), ADV_SENSOR,('C'), Blocks.CRAFTING_TABLE,
+                ('B'), "c:plates/Platinum",('D'),
+                "c:plates/Tin",('E'), "c:plates/Iron"
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 130), "DCD", "BAB", " E ",
-                ('A'), IMP_SENSOR, ('C'), Blocks.CRAFTING_TABLE,
-                ('B'), "c:plates/Platinum", ('D'),
-                "c:plates/Tin", ('E'), "c:plates/Iron"
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 130), "DCD", "BAB",
+                " E ",
+                ('A'), IMP_SENSOR,('C'), Blocks.CRAFTING_TABLE,
+                ('B'), "c:plates/Platinum",('D'),
+                "c:plates/Tin",('E'), "c:plates/Iron"
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 131), "DCD", "BAB", " E ",
-                ('A'), PER_SENSOR, ('C'), Blocks.CRAFTING_TABLE,
-                ('B'), "c:plates/Platinum", ('D'),
-                "c:plates/Tin", ('E'), "c:plates/Iron"
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 131), "DCD", "BAB",
+                " E ",
+                ('A'), PER_SENSOR,('C'), Blocks.CRAFTING_TABLE,
+                ('B'), "c:plates/Platinum",('D'),
+                "c:plates/Tin",('E'), "c:plates/Iron"
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 605), "DCD", "BAB", " E ",
-                ('A'), PHOTON_SENSOR, ('C'), Blocks.CRAFTING_TABLE,
-                ('B'), "c:plates/Platinum", ('D'),
-                "c:plates/Tin", ('E'), "c:plates/Iron"
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 605), "DCD", "BAB",
+                " E ",
+                ('A'), PHOTON_SENSOR,('C'), Blocks.CRAFTING_TABLE,
+                ('B'), "c:plates/Platinum",('D'),
+                "c:plates/Tin",('E'), "c:plates/Iron"
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 154), "CCC", "BAB", "   ",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 154), "CCC", "BAB",
+                "   ",
 
                 ('A'), DEFAULT_SENSOR,
 
@@ -6293,7 +6455,8 @@ public class BaseRecipes {
 
                 ('B'), "c:plates/Iron"
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 155), "CCC", "BAB", "   ",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 155), "CCC", "BAB",
+                "   ",
 
                 ('A'), DEFAULT_SENSOR,
 
@@ -6301,12 +6464,14 @@ public class BaseRecipes {
                 ModUtils.getCellFromFluid(FluidName.fluidcoolant.getInstance().get()),
                 ('B'), "c:plates/Nickel"
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 156), " C ", "BAB", " D ",
-                ('A'), DEFAULT_SENSOR, ('B'), "c:plates/Germanium",
-                ('C'), ItemStackHelper.fromData(IUItem.crafting_elements, 1, 60), ('D'),
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 156), " C ", "BAB",
+                " D ",
+                ('A'), DEFAULT_SENSOR,('B'), "c:plates/Germanium",
+                ('C'), ItemStackHelper.fromData(IUItem.crafting_elements, 1, 60),('D'),
                 ItemStackHelper.fromData(IUItem.crafting_elements, 1, 11)
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 158), "CDE", "BAB", "FFF",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 158), "CDE", "BAB",
+                "FFF",
 
                 ('A'), DEFAULT_SENSOR,
 
@@ -6321,29 +6486,34 @@ public class BaseRecipes {
 
                 ('F'), "c:gears/Magnesium"
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 170), "DCD", "BAB", " C ",
-                ('A'), DEFAULT_SENSOR, ('B'), Blocks.DAYLIGHT_DETECTOR,
-                ('C'), IUItem.advancedMachine, ('D'),
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 170), "DCD", "BAB",
+                " C ",
+                ('A'), DEFAULT_SENSOR,('B'), Blocks.DAYLIGHT_DETECTOR,
+                ('C'), IUItem.advancedMachine,('D'),
                 IUItem.reinforcedGlass
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 171), "DCD", "BAB", " C ",
-                ('A'), ADV_SENSOR, ('B'), ItemStackHelper.fromData(IUItem.core, 1, 3),
-                ('C'), IUItem.advancedMachine, ('D'),
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 171), "DCD", "BAB",
+                " C ",
+                ('A'), ADV_SENSOR,('B'), ItemStackHelper.fromData(IUItem.core, 1, 3),
+                ('C'), IUItem.advancedMachine,('D'),
                 IUItem.reinforcedGlass
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 172), "DCD", "BAB", " C ",
-                ('A'), IMP_SENSOR, ('B'), ItemStackHelper.fromData(IUItem.core, 1, 4),
-                ('C'), IUItem.advancedMachine, ('D'),
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 172), "DCD", "BAB",
+                " C ",
+                ('A'), IMP_SENSOR,('B'), ItemStackHelper.fromData(IUItem.core, 1, 4),
+                ('C'), IUItem.advancedMachine,('D'),
                 IUItem.reinforcedGlass
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 173), "DCD", "BAB", " C ",
-                ('A'), PER_SENSOR, ('B'), ItemStackHelper.fromData(IUItem.core, 1, 5),
-                ('C'), IUItem.advancedMachine, ('D'),
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 173), "DCD", "BAB",
+                " C ",
+                ('A'), PER_SENSOR,('B'), ItemStackHelper.fromData(IUItem.core, 1, 5),
+                ('C'), IUItem.advancedMachine,('D'),
                 IUItem.reinforcedGlass
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 635), "DCD", "BAB", " C ",
-                ('A'), PHOTON_SENSOR, ('B'), ItemStackHelper.fromData(IUItem.core, 1, 5),
-                ('C'), IUItem.advancedMachine, ('D'),
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 635), "DCD", "BAB",
+                " C ",
+                ('A'), PHOTON_SENSOR,('B'), ItemStackHelper.fromData(IUItem.core, 1, 5),
+                ('C'), IUItem.advancedMachine,('D'),
                 IUItem.reinforcedGlass
         );
         Recipes.recipe.addRecipe(
@@ -6375,7 +6545,8 @@ public class BaseRecipes {
 
                 ('E'), "c:plates/Bronze"
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 176), "CCC", "BAB", "EDE",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 176), "CCC", "BAB",
+                "EDE",
 
                 ('A'), ADV_SENSOR,
 
@@ -6388,7 +6559,8 @@ public class BaseRecipes {
 
                 ('E'), "c:plates/Bronze"
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 174), "CCC", "BAB", "EDE",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 174), "CCC", "BAB",
+                "EDE",
 
                 ('A'), IMP_SENSOR,
 
@@ -6401,7 +6573,8 @@ public class BaseRecipes {
 
                 ('E'), "c:plates/Bronze"
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 175), "CCC", "BAB", "EDE",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 175), "CCC", "BAB",
+                "EDE",
 
                 ('A'), PER_SENSOR,
 
@@ -6414,7 +6587,8 @@ public class BaseRecipes {
 
                 ('E'), "c:plates/Bronze"
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 627), "CCC", "BAB", "EDE",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 627), "CCC", "BAB",
+                "EDE",
 
                 ('A'), PHOTON_SENSOR,
 
@@ -6427,7 +6601,8 @@ public class BaseRecipes {
 
                 ('E'), "c:plates/Bronze"
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 217), " C ", "BAB", "DDD",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 217), " C ", "BAB",
+                "DDD",
 
                 ('A'), DEFAULT_SENSOR,
 
@@ -6438,79 +6613,94 @@ public class BaseRecipes {
                 ('D'),
                 "c:gears/Muntsa"
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 219), " C ", "BAB", "DDD",
-                ('A'), DEFAULT_SENSOR, ('B'), "c:plates/Iron", ('D'), Items.REDSTONE,
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 219), " C ", "BAB",
+                "DDD",
+                ('A'), DEFAULT_SENSOR,('B'), "c:plates/Iron",('D'), Items.REDSTONE,
                 ('C'),
                 Blocks.FURNACE
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 225), " C ", "BAB", "DDD",
-                ('A'), ADV_SENSOR, ('B'), "c:plates/Iron", ('D'), Items.REDSTONE,
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 225), " C ", "BAB",
+                "DDD",
+                ('A'), ADV_SENSOR,('B'), "c:plates/Iron",('D'), Items.REDSTONE,
                 ('C'),
                 Blocks.FURNACE
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 221), " C ", "BAB", "DDD",
-                ('A'), IMP_SENSOR, ('B'), "c:plates/Iron", ('D'), Items.REDSTONE,
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 221), " C ", "BAB",
+                "DDD",
+                ('A'), IMP_SENSOR,('B'), "c:plates/Iron",('D'), Items.REDSTONE,
                 ('C'),
                 Blocks.FURNACE
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 223), " C ", "BAB", "DDD",
-                ('A'), PER_SENSOR, ('B'), "c:plates/Iron", ('D'), Items.REDSTONE,
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 223), " C ", "BAB",
+                "DDD",
+                ('A'), PER_SENSOR,('B'), "c:plates/Iron",('D'), Items.REDSTONE,
                 ('C'),
                 Blocks.FURNACE
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 617), " C ", "BAB", "DDD",
-                ('A'), PHOTON_SENSOR, ('B'), "c:plates/Iron", ('D'), Items.REDSTONE,
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 617), " C ", "BAB",
+                "DDD",
+                ('A'), PHOTON_SENSOR,('B'), "c:plates/Iron",('D'), Items.REDSTONE,
                 ('C'),
                 Blocks.FURNACE
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 218), "CCC", "BAB", "DDD",
-                ('A'), DEFAULT_SENSOR, ('B'), "c:plates/Iron", ('C'), "c:plates/Tin",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 218), "CCC", "BAB",
+                "DDD",
+                ('A'), DEFAULT_SENSOR,('B'), "c:plates/Iron",('C'), "c:plates/Tin",
                 ('D'),
                 "c:plates/Copper"
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 224), "CCC", "BAB", "DDD",
-                ('A'), ADV_SENSOR, ('B'), "c:plates/Iron", ('C'), "c:plates/Tin",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 224), "CCC", "BAB",
+                "DDD",
+                ('A'), ADV_SENSOR,('B'), "c:plates/Iron",('C'), "c:plates/Tin",
                 ('D'),
                 "c:plates/Copper"
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 220), "CCC", "BAB", "DDD",
-                ('A'), IMP_SENSOR, ('B'), "c:plates/Iron", ('C'), "c:plates/Tin",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 220), "CCC", "BAB",
+                "DDD",
+                ('A'), IMP_SENSOR,('B'), "c:plates/Iron",('C'), "c:plates/Tin",
                 ('D'),
                 "c:plates/Copper"
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 222), "CCC", "BAB", "DDD",
-                ('A'), PER_SENSOR, ('B'), "c:plates/Iron", ('C'), "c:plates/Tin",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 222), "CCC", "BAB",
+                "DDD",
+                ('A'), PER_SENSOR,('B'), "c:plates/Iron",('C'), "c:plates/Tin",
                 ('D'),
                 "c:plates/Copper"
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 606), "CCC", "BAB", "DDD",
-                ('A'), PHOTON_SENSOR, ('B'), "c:plates/Iron", ('C'), "c:plates/Tin",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 606), "CCC", "BAB",
+                "DDD",
+                ('A'), PHOTON_SENSOR,('B'), "c:plates/Iron",('C'), "c:plates/Tin",
                 ('D'),
                 "c:plates/Copper"
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 205), "CCC", "BAB", "DED",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 205), "CCC", "BAB",
+                "DED",
                 ('A'), DEFAULT_SENSOR,
-                ('B'), "c:gears/Cobalt", ('C'), IUItem.advancedAlloy, ('D'),
+                ('B'), "c:gears/Cobalt",('C'), IUItem.advancedAlloy,('D'),
                 "c:plates/Titanium", 'E', IUItem.plastic_plate
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 204), "CCC", "BAB", "DED",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 204), "CCC", "BAB",
+                "DED",
                 ('A'), ADV_SENSOR,
-                ('B'), "c:gears/Cobalt", ('C'), IUItem.advancedAlloy, ('D'),
+                ('B'), "c:gears/Cobalt",('C'), IUItem.advancedAlloy,('D'),
                 "c:plates/Titanium", 'E', IUItem.plastic_plate
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 202), "CCC", "BAB", "DED",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 202), "CCC", "BAB",
+                "DED",
                 ('A'), IMP_SENSOR,
-                ('B'), "c:gears/Cobalt", ('C'), IUItem.advancedAlloy, ('D'),
+                ('B'), "c:gears/Cobalt",('C'), IUItem.advancedAlloy,('D'),
                 "c:plates/Titanium", 'E', IUItem.plastic_plate
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 203), "CCC", "BAB", "DED",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 203), "CCC", "BAB",
+                "DED",
                 ('A'), PER_SENSOR,
-                ('B'), "c:gears/Cobalt", ('C'), IUItem.advancedAlloy, ('D'),
+                ('B'), "c:gears/Cobalt",('C'), IUItem.advancedAlloy,('D'),
                 "c:plates/Titanium", 'E', IUItem.plastic_plate
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 633), "CCC", "BAB", "DED",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 633), "CCC", "BAB",
+                "DED",
                 ('A'), PHOTON_SENSOR,
-                ('B'), "c:gears/Cobalt", ('C'), IUItem.advancedAlloy, ('D'),
+                ('B'), "c:gears/Cobalt",('C'), IUItem.advancedAlloy,('D'),
                 "c:plates/Titanium", 'E', IUItem.plastic_plate
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 38), "CCC", "BAB", "DDD",
@@ -6525,16 +6715,17 @@ public class BaseRecipes {
                 "c:gears/Alcled"
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 14), "CCC", "BAB", "DDD",
-                ('A'), ADV_SENSOR, ('B'), "c:doubleplate/Germanium",
-                ('C'), "c:gears/Vitalium", ('D'),
+                ('A'), ADV_SENSOR,('B'), "c:doubleplate/Germanium",
+                ('C'), "c:gears/Vitalium",('D'),
                 "c:gears/Alcled"
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 89), "CCC", "BAB", "DDD",
-                ('A'), IMP_SENSOR, ('B'), "c:doubleplate/Germanium",
-                ('C'), "c:gears/Vitalium", ('D'),
+                ('A'), IMP_SENSOR,('B'), "c:doubleplate/Germanium",
+                ('C'), "c:gears/Vitalium",('D'),
                 "c:gears/Alcled"
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 114), "CCC", "BAB", "DDD",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 114), "CCC", "BAB",
+                "DDD",
 
                 ('A'), PER_SENSOR,
 
@@ -6611,7 +6802,7 @@ public class BaseRecipes {
                 ('A'), ItemStackHelper.fromData(IUItem.universal_cable, 1, 6)
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.universal_cable, 1, 8), "BBB", "AAA", "BBB",
-                ('A'), ItemStackHelper.fromData(IUItem.photoniy_ingot), ('B'), ItemStackHelper.fromData(
+                ('A'), ItemStackHelper.fromData(IUItem.photoniy_ingot),('B'), ItemStackHelper.fromData(
                         IUItem.universal_cable,
                         1,
                         7
@@ -6644,7 +6835,7 @@ public class BaseRecipes {
                 ('A'), ItemStackHelper.fromData(IUItem.cokeoven, 1, 5),
                 'C', "c:gears/Electrum"
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.recipe_schedule, 2), "AB ", "BAB", "BBA",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.recipe_schedule, 2, 0), "AB ", "BAB", "BBA",
 
                 ('B'), "c:plates/AluminiumSilicon",
                 ('A'), "c:plates/Invar"
@@ -6730,29 +6921,35 @@ public class BaseRecipes {
                 'E', ItemStackHelper.fromData(IUItem.module7, 1, 9)
         );
 
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 569), "AAA", "BDB",
+                "AAA",
 
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 569), "AAA", "BDB", "AAA",
-
-                'B', ItemStackHelper.fromData(IUItem.crafting_elements, 1, 568), 'A', "c:plates/Iron", 'C', "c:plates/Zinc", 'D',
+                'B', ItemStackHelper.fromData(IUItem.crafting_elements, 1, 568), 'A', "c:plates/Iron", 'C',
+                "c:plates/Zinc", 'D',
                 ItemStackHelper.fromData(IUItem.crafting_elements, 1, 581)
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 600), "AAA", "BDB", "AAA",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 600), "AAA", "BDB",
+                "AAA",
 
-                'B', ItemStackHelper.fromData(IUItem.crafting_elements, 1, 567), 'A', "c:plates/Electrum", 'C', "c:plates/Zinc", 'D',
+                'B', ItemStackHelper.fromData(IUItem.crafting_elements, 1, 567), 'A', "c:plates/Electrum",
+                'C', "c:plates/Zinc", 'D',
                 ItemStackHelper.fromData(IUItem.crafting_elements, 1, 579)
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 591), "AAA", "BDB", "AAA",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 591), "AAA", "BDB",
+                "AAA",
 
-                'B', ItemStackHelper.fromData(IUItem.crafting_elements, 1, 565), 'A', "c:plates/Platinum", 'C', "c:plates/Zinc", 'D',
+                'B', ItemStackHelper.fromData(IUItem.crafting_elements, 1, 565), 'A', "c:plates/Platinum",
+                'C', "c:plates/Zinc", 'D',
                 ItemStackHelper.fromData(IUItem.crafting_elements, 1, 563)
         );
 
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 561), "AAA", "BDB", "AAA",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 561), "AAA", "BDB",
+                "AAA",
 
-                'B', ItemStackHelper.fromData(IUItem.crafting_elements, 1, 565), 'A', "c:plates/HafniumBoride", 'C', "c:plates/Zinc", 'D',
+                'B', ItemStackHelper.fromData(IUItem.crafting_elements, 1, 565), 'A', "c:plates/HafniumBoride",
+                'C', "c:plates/Zinc", 'D',
                 ItemStackHelper.fromData(IUItem.crafting_elements, 1, 585)
         );
-
 
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 570), "A ", "BAB", "BBB",
 
@@ -6771,163 +6968,211 @@ public class BaseRecipes {
                 'B', "c:gems/Diamond", 'A', "c:plates/Nichrome"
         );
 
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 576), "ACA", "BCB", "ACA",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 576), "ACA", "BCB",
+                "ACA",
 
                 'B', "c:plates/Carbon", 'A', "c:plates/Bronze", 'C', "c:dusts/Redstone"
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 566), "ACA", "BCB", "ACA",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 566), "ACA", "BCB",
+                "ACA",
 
                 'B', "c:plates/Osmium", 'A', "c:plates/HafniumCarbide", 'C', "c:dusts/Redstone"
         );
 
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 584), "ACA", "BCB", "ACA",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 584), "ACA", "BCB",
+                "ACA",
 
                 'B', "c:plates/Niobium", 'A', "c:plates/MolybdenumSteel", 'C', "c:dusts/Redstone"
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 564), "ACA", "BCB", "ACA",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 564), "ACA", "BCB",
+                "ACA",
 
                 'B', "c:plates/BerylliumBronze", 'A', "c:plates/Woods", 'C', "c:dusts/Redstone"
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 572), "AAA", "ABA", "AAA",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 572), "AAA", "ABA",
+                "AAA",
 
                 'B', "c:plates/Tin", 'A', "c:plates/Iron"
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 577), "CAC", "ABA", "CAC",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 577), "CAC", "ABA",
+                "CAC",
 
-                'B', ItemStackHelper.fromData(IUItem.crafting_elements, 1, 572), 'A', "c:plates/Cobalt", 'C', "c:plates/Chromium"
+                'B', ItemStackHelper.fromData(IUItem.crafting_elements, 1, 572), 'A', "c:plates/Cobalt", 'C',
+                "c:plates/Chromium"
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 575), "AAA", "ABA", "AAA",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 575), "AAA", "ABA",
+                "AAA",
 
-                'B', ItemStackHelper.fromData(IUItem.crafting_elements, 1, 577), 'A', "c:plates/YttriumAluminiumGarnet", 'C', "c:plates/Chromium"
+                'B', ItemStackHelper.fromData(IUItem.crafting_elements, 1, 577), 'A', "c:plates/YttriumAluminiumGarnet",
+                'C', "c:plates/Chromium"
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 587), "AAA", "ABA", "AAA",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 587), "AAA", "ABA",
+                "AAA",
 
-                'B', ItemStackHelper.fromData(IUItem.crafting_elements, 1, 575), 'A', "c:plates/Inconel", 'C', "c:plates/Chromium"
+                'B', ItemStackHelper.fromData(IUItem.crafting_elements, 1, 575), 'A', "c:plates/Inconel", 'C',
+                "c:plates/Chromium"
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 580), "ABC", "BBC", "ABC",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 580), "ABC", "BBC",
+                "ABC",
 
-                'B', "c:plates/Copper", 'A', "c:ingots/Chromium", 'C', ItemStackHelper.fromData(IUItem.cable, 1, 11)
+                'B', "c:plates/Copper", 'A', "c:ingots/Chromium", 'C', ItemStackHelper.fromData(IUItem.cable,
+                1, 11)
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 560), "ABC", "BBC", "ABC",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 560), "ABC", "BBC",
+                "ABC",
 
-                'B', "c:plates/Aluminumbronze", 'A', "c:ingots/Chromium", 'C', ItemStackHelper.fromData(IUItem.cable, 1, 11)
+                'B', "c:plates/Aluminumbronze", 'A', "c:ingots/Chromium", 'C', ItemStackHelper.fromData(IUItem.cable,
+                1, 11)
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 589), "ABC", "BBC", "ABC",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 589), "ABC", "BBC",
+                "ABC",
 
-                'B', "c:plates/Permalloy", 'A', "c:ingots/Chromium", 'C', ItemStackHelper.fromData(IUItem.cable, 1, 11)
+                'B', "c:plates/Permalloy", 'A', "c:ingots/Chromium", 'C', ItemStackHelper.fromData(IUItem.cable,
+                1, 11)
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 596), "ABC", "BBC", "ABC",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 596), "ABC", "BBC",
+                "ABC",
 
-                'B', "c:plates/Stellite", 'A', "c:ingots/Chromium", 'C', ItemStackHelper.fromData(IUItem.cable, 1, 11)
+                'B', "c:plates/Stellite", 'A', "c:ingots/Chromium", 'C', ItemStackHelper.fromData(IUItem.cable,
+                1, 11)
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 571), " BB", " BB", "A  ",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 571), " BB", " BB",
+                "A  ",
 
                 'B', "c:plates/Iron", 'A', "c:ingots/Iron"
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 562), " BB", " BB", "A  ",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 562), " BB", " BB",
+                "A  ",
 
                 'B', "c:plates/Bronze", 'A', "c:ingots/Iron"
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 595), " BB", " BB", "A  ",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 595), " BB", " BB",
+                "A  ",
 
                 'B', "c:plates/Steel", 'A', "c:ingots/Iron"
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 586), " BB", " BB", "A  ",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 586), " BB", " BB",
+                "A  ",
 
                 'B', "c:plates/StainlessSteel", 'A', "c:ingots/Iron"
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 508), " B ", "BBB", "BBB",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 508), " B ", "BBB",
+                "BBB",
 
                 'B', "c:plates/Iron"
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 517), " B ", "BBB", "ACA",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 517), " B ", "BBB",
+                "ACA",
 
-                'B', "c:plates/Carbon", 'C', ItemStackHelper.fromData(IUItem.crafting_elements, 1, 508), 'A', IUItem.nanoBox
+                'B', "c:plates/Carbon", 'C', ItemStackHelper.fromData(IUItem.crafting_elements, 1, 508), 'A',
+                IUItem.nanoBox
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 509), " B ", "BBB", "ACA",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 509), " B ", "BBB",
+                "ACA",
 
-                'B', ItemStackHelper.fromData(IUItem.crafting_elements, 1, 285), 'C', ItemStackHelper.fromData(IUItem.crafting_elements, 1, 517), 'A',
+                'B', ItemStackHelper.fromData(IUItem.crafting_elements, 1, 285), 'C', ItemStackHelper.fromData(IUItem.crafting_elements,
+                1, 517), 'A',
                 IUItem.quantumtool
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 525), " B ", "BBB", "ACA",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 525), " B ", "BBB",
+                "ACA",
 
-                'B', "c:plates/SuperalloyHaynes", 'C', ItemStackHelper.fromData(IUItem.crafting_elements, 1, 509), 'A', IUItem.spectral_box
+                'B', "c:plates/SuperalloyHaynes", 'C', ItemStackHelper.fromData(IUItem.crafting_elements, 1,
+                509), 'A', IUItem.spectral_box
         );
 
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 518), " AA", " AB", "ABB",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 518), " AA", " AB",
+                "ABB",
 
                 'B', "c:plates/Carbon", 'A', "c:plates/Redbrass"
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 510), " AA", " AB", "ABB",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 510), " AA", " AB",
+                "ABB",
 
                 'B', "c:plates/StainlessSteel", 'A', "c:plates/NiobiumTitanium"
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 526), " AA", " AB", "ABB",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 526), " AA", " AB",
+                "ABB",
 
                 'B', "c:plates/AluminiumLithium", 'A', "c:plates/Alcled"
         );
 
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 521), "A  ", "BA ", "BBA",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 521), "A  ", "BA ",
+                "BBA",
 
                 'B', "c:plates/Carbon", 'A', "c:plates/Redbrass"
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 513), "A  ", "BA ", "BBA",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 513), "A  ", "BA ",
+                "BBA",
 
                 'B', "c:plates/StainlessSteel", 'A', "c:plates/NiobiumTitanium"
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 529), "A  ", "BA ", "BBA",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 529), "A  ", "BA ",
+                "BBA",
 
                 'B', "c:plates/AluminiumLithium", 'A', "c:plates/Alcled"
         );
 
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 522), "BA ", " BA", "   ",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 522), "BA ", " BA",
+                "   ",
 
                 'B', "c:plates/Carbon", 'A', "c:plates/Redbrass"
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 514), "BA ", " BA", "   ",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 514), "BA ", " BA",
+                "   ",
 
                 'B', "c:plates/StainlessSteel", 'A', "c:plates/NiobiumTitanium"
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 530), "BA ", " BA", "   ",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 530), "BA ", " BA",
+                "   ",
 
                 'B', "c:plates/AluminiumLithium", 'A', "c:plates/Alcled"
         );
 
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 519), "AAB", "AB ", "   ",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 519), "AAB", "AB ",
+                "   ",
 
                 'B', "c:plates/Carbon", 'A', "c:plates/Redbrass"
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 511), "AAB", "AB ", "   ",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 511), "AAB", "AB ",
+                "   ",
 
                 'B', "c:plates/StainlessSteel", 'A', "c:plates/NiobiumTitanium"
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 527), "AAB", "AB ", "   ",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 527), "AAB", "AB ",
+                "   ",
 
                 'B', "c:plates/AluminiumLithium", 'A', "c:plates/Alcled"
         );
 
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 520), "AAB", "ABB", "AB ",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 520), "AAB", "ABB",
+                "AB ",
 
                 'B', "c:plates/Carbon", 'A', "c:plates/Redbrass"
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 512), "AAB", "ABB", "AB ",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 512), "AAB", "ABB",
+                "AB ",
 
                 'B', "c:plates/StainlessSteel", 'A', "c:plates/NiobiumTitanium"
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 528), "AAB", "ABB", "AB ",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 528), "AAB", "ABB",
+                "AB ",
 
                 'B', "c:plates/AluminiumLithium", 'A', "c:plates/Alcled"
         );
 
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 523), "BA ", "BBA", " BA",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 523), "BA ", "BBA",
+                " BA",
 
                 'B', "c:plates/Carbon", 'A', "c:plates/Redbrass"
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 515), "BA ", "BBA", " BA",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 515), "BA ", "BBA",
+                " BA",
 
                 'B', "c:plates/StainlessSteel", 'A', "c:plates/NiobiumTitanium"
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 531), "BA ", "BBA", " BA",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 531), "BA ", "BBA",
+                " BA",
 
                 'B', "c:plates/AluminiumLithium", 'A', "c:plates/Alcled"
         );
@@ -6978,13 +7223,16 @@ public class BaseRecipes {
                 BlockEntityGenerationMicrochip.getLevelCircuit(IUItem.circuitSpectral, 9)
         );
 
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 460), "AA ", "AA ", "   ",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 460), "AA ", "AA ",
+                "   ",
                 'A', ItemStackHelper.fromData(IUItem.crafting_elements, 1, 463)
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 454), "AA ", "AA ", "   ",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 454), "AA ", "AA ",
+                "   ",
                 'A', ItemStackHelper.fromData(IUItem.crafting_elements, 1, 461)
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 456), "AA ", "AA ", "   ",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 456), "AA ", "AA ",
+                "   ",
                 'A', ItemStackHelper.fromData(IUItem.crafting_elements, 1, 462)
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.nuclear_res, 1, 10), "AAA", "AAA", "AAA",
@@ -6993,12 +7241,7 @@ public class BaseRecipes {
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.nuclear_res, 1, 17), " B ", "BAB", " B ",
                 'A', ItemStackHelper.fromData(IUItem.nuclear_res, 1, 10), 'B', IUItem.stoneDust
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.nuclear_res, 1, 10), "AAA", "AAA", "AAA",
-                'A', ItemStackHelper.fromData(IUItem.nuclear_res, 1, 13)
-        );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.nuclear_res, 1, 17), " B ", "BAB", " B ",
-                'A', ItemStackHelper.fromData(IUItem.nuclear_res, 1, 10), 'B', IUItem.stoneDust
-        );
+
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.nuclear_res, 1, 11), "AAA", "AAA", "AAA",
                 'A', ItemStackHelper.fromData(IUItem.nuclear_res, 1, 14)
         );
@@ -7021,35 +7264,46 @@ public class BaseRecipes {
                 'B', ItemStackHelper.fromData(IUItem.basecircuit, 1, 18), 'A', "c:rods/Arsenic"
         );
 
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 489), "DCC", "CBB", "AA ",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 489), "DCC", "CBB",
+                "AA ",
                 'B', "c:plates/Zirconium", 'A', "c:plates/Cadmium", 'C', "c:plates/Ferromanganese", 'D', "c:plates/Niobium"
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 491), " C ", "BAB", " C ",
-                'A', ItemStackHelper.fromData(IUItem.crafting_elements, 1, 488), 'B', "c:plates/Gadolinium", 'C', "c:plates/Barium"
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 491), " C ", "BAB",
+                " C ",
+                'A', ItemStackHelper.fromData(IUItem.crafting_elements, 1, 488), 'B', "c:plates/Gadolinium",
+                'C', "c:plates/Barium"
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 486), " C ", "BAB", " C ",
-                'A', ItemStackHelper.fromData(IUItem.crafting_elements, 1, 491), 'B', "c:plates/Redbrass", 'C', "c:plates/Duralumin"
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 486), " C ", "BAB",
+                " C ",
+                'A', ItemStackHelper.fromData(IUItem.crafting_elements, 1, 491), 'B', "c:plates/Redbrass",
+                'C', "c:plates/Duralumin"
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.ObsidianForgeHammer), "ABA", "ACA", " C ",
                 'A', "c:plates/Obsidian", 'B', "c:plates/Steel", 'C', Items.STICK
         );
 
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 485), " C ", "BAB", " C ",
-                'A', ItemStackHelper.fromData(IUItem.crafting_elements, 1, 486), 'B', "c:plates/TantalumTungstenHafnium", 'C',
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 485), " C ", "BAB",
+                " C ",
+                'A', ItemStackHelper.fromData(IUItem.crafting_elements, 1, 486), 'B', "c:plates/TantalumTungstenHafnium",
+                'C',
                 "c:plates/Osmiridium"
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 490), " C ", "BAB", " C ",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 490), " C ", "BAB",
+                " C ",
                 'A', ItemStackHelper.fromData(IUItem.crafting_elements, 1, 485), 'B', "c:plates/Zeliber", 'C',
                 "c:plates/Nitenol"
         );
 
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 588), "CCB", "CAA", "CCB",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 588), "CCB", "CAA",
+                "CCB",
                 'A', "c:plates/Thallium", 'B', "c:plates/Strontium", 'C',
                 "c:plates/Niobium"
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 598), " CB", "CDA", " CB",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 598), " CB", "CDA",
+                " CB",
                 'A', "c:plates/Nitenol", 'B', ItemStackHelper.fromData(IUItem.crafting_elements, 1, 581), 'C',
-                ItemStackHelper.fromData(IUItem.crafting_elements, 1, 568), 'D', ItemStackHelper.fromData(IUItem.crafting_elements, 1, 588)
+                ItemStackHelper.fromData(IUItem.crafting_elements, 1, 568), 'D', ItemStackHelper.fromData(IUItem.crafting_elements,
+                1, 588)
         );
         Recipes.recipe.addRecipe(
                 ItemStackHelper.fromData(IUItem.crafting_elements, 1, 592),
@@ -7067,18 +7321,23 @@ public class BaseRecipes {
                 'D',
                 ItemStackHelper.fromData(IUItem.crafting_elements, 1, 598)
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 594), "ECB", "CDA", "ECB",
-                'A', "c:plates/Inconel", 'B', ItemStackHelper.fromData(IUItem.crafting_elements, 1, 585), 'E', "c:plates/StainlessSteel",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 594), "ECB", "CDA",
+                "ECB",
+                'A', "c:plates/Inconel", 'B', ItemStackHelper.fromData(IUItem.crafting_elements, 1, 585), 'E',
+                "c:plates/StainlessSteel",
                 'C',
-                ItemStackHelper.fromData(IUItem.crafting_elements, 1, 565), 'D', ItemStackHelper.fromData(IUItem.crafting_elements, 1, 592)
+                ItemStackHelper.fromData(IUItem.crafting_elements, 1, 565), 'D', ItemStackHelper.fromData(IUItem.crafting_elements,
+                1, 592)
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.blockMacerator), "C C", "BAB", "BCB",
-                'A', ItemStackHelper.fromData(IUItem.crafting_elements, 1, 41), 'B', "c:plates/Ferromanganese", 'E', "c:plates/StainlessSteel",
+                'A', ItemStackHelper.fromData(IUItem.crafting_elements, 1, 41), 'B', "c:plates/Ferromanganese",
+                'E', "c:plates/StainlessSteel",
                 'C',
                 "c:plates/Invar", 'D', ItemStackHelper.fromData(IUItem.crafting_elements, 1, 592)
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.blockCompressor), "C C", "BAB", "BCB",
-                'A', ItemStackHelper.fromData(IUItem.crafting_elements, 1, 76), 'B', "c:plates/Ferromanganese", 'E', "c:plates/StainlessSteel",
+                'A', ItemStackHelper.fromData(IUItem.crafting_elements, 1, 76), 'B', "c:plates/Ferromanganese",
+                'E', "c:plates/StainlessSteel",
                 'C',
                 "planks", 'D', ItemStackHelper.fromData(IUItem.crafting_elements, 1, 76)
         );
@@ -7099,29 +7358,36 @@ public class BaseRecipes {
                 "c:plates/Invar", 'D', ItemStackHelper.fromData(IUItem.crafting_elements, 1, 601)
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.primalFluidHeater), "BCB", "BCB", "AAA",
-                'A', "c:plates/Aluminumbronze", 'C', ItemStackHelper.fromData(IUItem.crafting_elements, 1, 601), 'B', "c:plates/Bronze"
+                'A', "c:plates/Aluminumbronze", 'C', ItemStackHelper.fromData(IUItem.crafting_elements, 1,
+                601), 'B', "c:plates/Bronze"
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.primalSiliconCrystal), "AAA", "ABA", "AAA",
                 'A', "c:plates/Iron", 'B', Blocks.GLASS
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.primalPolisher), " B ", "ADA", "ACA",
-                'A', "c:plates/Titanium", 'B', Blocks.GLASS, 'D', "c:plates/Iron", 'C', ItemStackHelper.fromData(IUItem.crafting_elements, 1, 354)
+                'A', "c:plates/Titanium", 'B', Blocks.GLASS, 'D', "c:plates/Iron", 'C', ItemStackHelper.fromData(IUItem
+                .crafting_elements, 1, 354)
         );
 
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.programming_table), " B ", "ADA", "ACA",
-                'A', "c:plates/Titanium", 'B', Blocks.GLASS, 'D', "c:plates/Carbon", 'C', ItemStackHelper.fromData(IUItem.crafting_elements, 1, 354)
+                'A', "c:plates/Titanium", 'B', Blocks.GLASS, 'D', "c:plates/Carbon", 'C', ItemStackHelper.fromData(IUItem
+                .crafting_elements, 1, 354)
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.solderingMechanism), " B ", "ADA", "ACA",
-                'A', "c:plates/Titanium", 'B', Blocks.GLASS, 'D', "c:plates/Iron", 'C', ItemStackHelper.fromData(IUItem.solderingIron)
+                'A', "c:plates/Titanium", 'B', Blocks.GLASS, 'D', "c:plates/Iron", 'C', ItemStackHelper.fromData(IUItem
+                .solderingIron)
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.electronics_assembler), " B ", "ADA", "ACA",
-                'A', "c:plates/Titanium", 'B', Blocks.GLASS, 'D', "c:plates/Iron", 'C', ItemStackHelper.fromData(IUItem.basecircuit, 1, 17)
+                'A', "c:plates/Titanium", 'B', Blocks.GLASS, 'D', "c:plates/Iron", 'C', ItemStackHelper.fromData(IUItem
+                .basecircuit, 1, 17)
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.primal_pump), "   ", "DAD", "DCD",
-                'A', Blocks.GLASS, 'D', "c:plates/Iron", 'C', ItemStackHelper.fromData(IUItem.basemachine2, 1, 185)
+                'A', Blocks.GLASS, 'D', "c:plates/Iron", 'C', ItemStackHelper.fromData(IUItem.basemachine2,
+                1, 185)
         );
 
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 3, 478), "   ", "DAD", "D D",
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 3, 478), "   ", "DAD",
+                "D D",
                 'A', "c:dyes/Yellow", 'D', IUItem.rubber
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.radioprotector), "BBB", " A ", "A  ",
@@ -7136,10 +7402,12 @@ public class BaseRecipes {
         );
 
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.adv_cathode), " A ", "ABA", "CCC",
-                'A', "c:plates/TantalumTungstenHafnium", 'B', IUItem.cathode, 'C', ItemStackHelper.fromData(IUItem.iudust, 1, 63)
+                'A', "c:plates/TantalumTungstenHafnium", 'B', IUItem.cathode, 'C', ItemStackHelper.fromData(IUItem.iudust,
+                1, 63)
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.adv_anode), " A ", "ABA", "CCC",
-                'A', "c:plates/Osmiridium", 'B', IUItem.anode, 'C', ItemStackHelper.fromData(IUItem.iudust, 1, 63)
+                'A', "c:plates/Osmiridium", 'B', IUItem.anode, 'C', ItemStackHelper.fromData(IUItem.iudust,
+                1, 63)
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.ironMesh), " BB", " AA", " BB",
                 'A', Items.STRING, 'B', "c:plates/Iron"
@@ -7171,162 +7439,212 @@ public class BaseRecipes {
                 "c:plates/NiobiumTitanium"
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.reactorData), "DCD", "BAB", "  ",
-                'A', BlockEntityGenerationMicrochip.getLevelCircuit(IUItem.circuitNano, 4), 'B', "c:plates/Nimonic", 'C', "c:plates/Woods",
+                'A', BlockEntityGenerationMicrochip.getLevelCircuit(IUItem.circuitNano, 5), 'B', "c:plates/Nimonic",
+                'C', "c:plates/Woods",
                 'D', "c:plates/Zeliber"
         );
 
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 32), "CBC", "BAB", "EDE", 'A', DEFAULT_SENSOR,
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 32), "CBC", "BAB", "EDE",
+                'A', DEFAULT_SENSOR,
                 'B', "c:gears/Invar", 'C', "c:gems/Sapphire", 'D', "c:gears/Ferromanganese", 'E', "c:plates/Ferromanganese"
 
         );
 
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 123), "CBC", "BAB", "EDE", 'A', DEFAULT_SENSOR,
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 123), "CBC", "BAB",
+                "EDE", 'A', DEFAULT_SENSOR,
                 'B', "c:gears/Electrum", 'C', "c:gems/Topaz", 'D', "c:gears/Aluminumbronze", 'E', "c:plates/Aluminumbronze"
 
         );
 
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.basemachine2, 1, 163), " A ", " B ", " C ", 'A',
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.basemachine2, 1, 163), " A ", " B ", " C ",
+                'A',
                 ItemStackHelper.fromData(IUItem.crafting_elements, 1, 32),
                 'B', IUItem.primalFluidHeater, 'C', ItemStackHelper.fromData(IUItem.blockResource, 1, 12)
 
         );
 
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.basemachine2, 1, 164), "   ", "DBC", "   ", 'A',
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.basemachine2, 1, 164), "   ", "DBC", "   ",
+                'A',
                 ItemStackHelper.fromData(IUItem.crafting_elements, 1, 32),
-                'B', ItemStackHelper.fromData(IUItem.basemachine2, 1, 163), 'C', ItemStackHelper.fromData(IUItem.crafting_elements, 1, 63)
+                'B', ItemStackHelper.fromData(IUItem.basemachine2, 1, 163), 'C', ItemStackHelper.fromData(IUItem.crafting_elements,
+                1, 63)
                 , 'D', ItemStackHelper.fromData(IUItem.crafting_elements, 1, 123)
 
         );
 
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.basemachine2, 1, 166), "DAE", " B ", " C ", 'A',
-                ItemStackHelper.fromData(IUItem.crafting_elements, 1, 32), 'D', ItemStackHelper.fromData(IUItem.crafting_elements, 1, 123), 'E',
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.basemachine2, 1, 166), "DAE", " B ", " C ",
+                'A',
+                ItemStackHelper.fromData(IUItem.crafting_elements, 1, 32), 'D', ItemStackHelper.fromData(IUItem.crafting_elements,
+                1, 123), 'E',
                 ItemStackHelper.fromData(IUItem.crafting_elements, 1, 69),
                 'B', IUItem.blockMacerator, 'C', ItemStackHelper.fromData(IUItem.blockResource, 1, 12)
 
         );
 
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.basemachine2, 1, 167), "DAE", " B ", " C ", 'A',
-                ItemStackHelper.fromData(IUItem.crafting_elements, 1, 32), 'D', ItemStackHelper.fromData(IUItem.crafting_elements, 1, 123), 'E',
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.basemachine2, 1, 167), "DAE", " B ", " C ",
+                'A',
+                ItemStackHelper.fromData(IUItem.crafting_elements, 1, 32), 'D', ItemStackHelper.fromData(IUItem.crafting_elements,
+                1, 123), 'E',
                 ItemStackHelper.fromData(IUItem.crafting_elements, 1, 63),
                 'B', IUItem.blockCompressor, 'C', ItemStackHelper.fromData(IUItem.blockResource, 1, 12)
 
         );
 
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.basemachine2, 1, 168), "DAE", " B ", " C ", 'A',
-                ItemStackHelper.fromData(IUItem.crafting_elements, 1, 32), 'D', ItemStackHelper.fromData(IUItem.crafting_elements, 1, 123), 'E',
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.basemachine2, 1, 168), "DAE", " B ", " C ",
+                'A',
+                ItemStackHelper.fromData(IUItem.crafting_elements, 1, 32), 'D', ItemStackHelper.fromData(IUItem.crafting_elements,
+                1, 123), 'E',
                 ItemStackHelper.fromData(IUItem.crafting_elements, 1, 159),
                 'B', IUItem.squeezer, 'C', ItemStackHelper.fromData(IUItem.blockResource, 1, 12)
 
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.basemachine2, 1, 189), "ABC", "DE ", " G ", 'A',
-                ItemStackHelper.fromData(IUItem.crafting_elements, 1, 230), 'B', ItemStackHelper.fromData(IUItem.crafting_elements, 1, 61), 'C',
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.basemachine2, 1, 189), "ABC", "DE ", " G ",
+                'A',
+                ItemStackHelper.fromData(IUItem.crafting_elements, 1, 230), 'B', ItemStackHelper.fromData(IUItem.crafting_elements,
+                1, 61), 'C',
                 ItemStackHelper.fromData(IUItem.crafting_elements, 1, 231),
-                'D', ItemStackHelper.fromData(IUItem.crafting_elements, 1, 47), 'E', ItemStackHelper.fromData(IUItem.blockResource, 1, 8), 'G',
+                'D', ItemStackHelper.fromData(IUItem.crafting_elements, 1, 47), 'E', ItemStackHelper.fromData(IUItem.blockResource,
+                1, 8), 'G',
                 ItemStackHelper.fromData(IUItem.crafting_elements, 1, 276)
 
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.basemachine2, 1, 169), "DAE", " B ", " C ", 'A',
-                ItemStackHelper.fromData(IUItem.crafting_elements, 1, 32), 'D', ItemStackHelper.fromData(IUItem.crafting_elements, 1, 123), 'E',
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.basemachine2, 1, 169), "DAE", " B ", " C ",
+                'A',
+                ItemStackHelper.fromData(IUItem.crafting_elements, 1, 32), 'D', ItemStackHelper.fromData(IUItem.crafting_elements,
+                1, 123), 'E',
                 ItemStackHelper.fromData(IUItem.crafting_elements, 1, 163),
                 'B', IUItem.anvil, 'C', ItemStackHelper.fromData(IUItem.blockResource, 1, 12)
 
         );
 
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.basemachine2, 1, 170), "DAE", " B ", " C ", 'A',
-                ItemStackHelper.fromData(IUItem.crafting_elements, 1, 32), 'D', ItemStackHelper.fromData(IUItem.crafting_elements, 1, 123), 'E',
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.basemachine2, 1, 170), "DAE", " B ", " C ",
+                'A',
+                ItemStackHelper.fromData(IUItem.crafting_elements, 1, 32), 'D', ItemStackHelper.fromData(IUItem.crafting_elements,
+                1, 123), 'E',
                 ItemStackHelper.fromData(IUItem.crafting_elements, 1, 132),
-                'B', ItemStackHelper.fromData(IUItem.basemachine2, 1, 124), 'C', ItemStackHelper.fromData(IUItem.blockResource, 1, 12)
+                'B', ItemStackHelper.fromData(IUItem.basemachine2, 1, 124), 'C', ItemStackHelper.fromData(IUItem.blockResource,
+                1, 12)
 
         );
 
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.basemachine2, 1, 188), "D A", " B ", " C ", 'A',
-                ItemStackHelper.fromData(IUItem.crafting_elements, 1, 32), 'D', ItemStackHelper.fromData(IUItem.crafting_elements, 1, 123), 'E',
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.basemachine2, 1, 188), "D A", " B ", " C ",
+                'A',
+                ItemStackHelper.fromData(IUItem.crafting_elements, 1, 32), 'D', ItemStackHelper.fromData(IUItem.crafting_elements,
+                1, 123), 'E',
                 ItemStackHelper.fromData(IUItem.crafting_elements, 1, 132),
                 'B', IUItem.primalPolisher, 'C', ItemStackHelper.fromData(IUItem.blockResource, 1, 12)
 
         );
 
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.basemachine2, 1, 181), "DEA", " B ", " C ", 'A',
-                ItemStackHelper.fromData(IUItem.crafting_elements, 1, 32), 'D', ItemStackHelper.fromData(IUItem.crafting_elements, 1, 123), 'E',
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.basemachine2, 1, 181), "DEA", " B ", " C ",
+                'A',
+                ItemStackHelper.fromData(IUItem.crafting_elements, 1, 32), 'D', ItemStackHelper.fromData(IUItem.crafting_elements,
+                1, 123), 'E',
                 ItemStackHelper.fromData(IUItem.advBattery),
-                'B', getBlockStack(BlockBaseMachine3Entity.oak_tank), 'C', ItemStackHelper.fromData(IUItem.blockResource, 1, 12)
+                'B', getBlockStack(BlockBaseMachine3Entity.oak_tank), 'C', ItemStackHelper.fromData(IUItem.blockResource,
+                1, 12)
 
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.basemachine2, 1, 180), "DEA", "BBB", "FCF", 'A',
-                ItemStackHelper.fromData(IUItem.crafting_elements, 1, 32), 'D', ItemStackHelper.fromData(IUItem.crafting_elements, 1, 123), 'E',
-                ItemStackHelper.fromData(IUItem.advBattery), 'F', ItemStackHelper.fromData(IUItem.alloysplate, 1, 31),
-                'B', getBlockStack(BlockBaseMachine3Entity.oak_tank), 'C', ItemStackHelper.fromData(IUItem.blockResource, 1, 12)
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.basemachine2, 1, 180), "DEA", "BBB", "FCF",
+                'A',
+                ItemStackHelper.fromData(IUItem.crafting_elements, 1, 32), 'D', ItemStackHelper.fromData(IUItem.crafting_elements,
+                1, 123), 'E',
+                ItemStackHelper.fromData(IUItem.advBattery), 'F', ItemStackHelper.fromData(IUItem.alloysplate,
+                1, 31),
+                'B', getBlockStack(BlockBaseMachine3Entity.oak_tank), 'C', ItemStackHelper.fromData(IUItem.blockResource,
+                1, 12)
 
         );
 
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.basemachine2, 1, 187), "DAE", " B ", " C ", 'A',
-                ItemStackHelper.fromData(IUItem.crafting_elements, 1, 32), 'D', ItemStackHelper.fromData(IUItem.crafting_elements, 1, 123), 'E',
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.basemachine2, 1, 187), "DAE", " B ", " C ",
+                'A',
+                ItemStackHelper.fromData(IUItem.crafting_elements, 1, 32), 'D', ItemStackHelper.fromData(IUItem.crafting_elements,
+                1, 123), 'E',
                 ItemStackHelper.fromData(IUItem.crafting_elements, 1, 241),
                 'B', IUItem.primal_pump, 'C', ItemStackHelper.fromData(IUItem.blockResource, 1, 12)
 
         );
 
-
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 267), "ECE", "ABA", "ECE", 'B',
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 267), "ECE", "ABA",
+                "ECE", 'B',
                 DEFAULT_SENSOR, 'A', "c:doubleplate/Yttrium", 'C', "c:doubleplate/Strontium", 'E', "c:plates/Niobium"
 
         );
 
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.basemachine2, 1, 182), "DAE", "BBB", " C ", 'A',
-                ItemStackHelper.fromData(IUItem.crafting_elements, 1, 32), 'D', ItemStackHelper.fromData(IUItem.crafting_elements, 1, 123), 'E',
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.basemachine2, 1, 182), "DAE", "BBB", " C ",
+                'A',
+                ItemStackHelper.fromData(IUItem.crafting_elements, 1, 32), 'D', ItemStackHelper.fromData(IUItem.crafting_elements,
+                1, 123), 'E',
                 ItemStackHelper.fromData(IUItem.crafting_elements, 1, 267),
-                'B', ItemStackHelper.fromData(IUItem.crafting_elements, 1, 601), 'C', ItemStackHelper.fromData(IUItem.blockResource, 1, 12)
+                'B', ItemStackHelper.fromData(IUItem.crafting_elements, 1, 601), 'C', ItemStackHelper.fromData(IUItem.blockResource,
+                1, 12)
 
         );
 
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.basemachine2, 1, 165), "D A", " B ", " C ", 'A',
-                ItemStackHelper.fromData(IUItem.crafting_elements, 1, 32), 'D', ItemStackHelper.fromData(IUItem.crafting_elements, 1, 123), 'E',
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.basemachine2, 1, 165), "D A", " B ", " C ",
+                'A',
+                ItemStackHelper.fromData(IUItem.crafting_elements, 1, 32), 'D', ItemStackHelper.fromData(IUItem.crafting_elements,
+                1, 123), 'E',
                 ItemStackHelper.fromData(IUItem.crafting_elements, 1, 132),
                 'B', IUItem.dryer, 'C', ItemStackHelper.fromData(IUItem.blockResource, 1, 12)
 
         );
 
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.basemachine2, 1, 172), "D A", " B ", " C ", 'A',
-                ItemStackHelper.fromData(IUItem.crafting_elements, 1, 32), 'D', ItemStackHelper.fromData(IUItem.crafting_elements, 1, 123), 'E',
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.basemachine2, 1, 172), "D A", " B ", " C ",
+                'A',
+                ItemStackHelper.fromData(IUItem.crafting_elements, 1, 32), 'D', ItemStackHelper.fromData(IUItem.crafting_elements,
+                1, 123), 'E',
                 ItemStackHelper.fromData(IUItem.crafting_elements, 1, 132),
                 'B', IUItem.squeezer, 'C', ItemStackHelper.fromData(IUItem.blockResource, 1, 12)
 
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.basemachine2, 1, 171), "AAA", "ABA", " C ", 'A',
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.basemachine2, 1, 171), "AAA", "ABA", " C ",
+                'A',
                 "c:plates/Steel", 'C', getBlockStack(BlockBaseMachine3Entity.steel_tank),
                 'B', ItemStackHelper.fromData(IUItem.basemachine2, 1, 163)
 
         );
 
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.basemachine2, 1, 178), "AAA", "ABA", "CCC", 'A',
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.basemachine2, 1, 178), "AAA", "ABA", "CCC",
+                'A',
                 ItemStackHelper.fromData(IUItem.crafting_elements, 1, 501), 'C', IUItem.cultivated_peat_balls,
                 'B', ItemStackHelper.fromData(IUItem.basemachine2, 1, 171)
 
         );
 
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.basemachine2, 1, 179), "DAE", "FBF", "HCH", 'A',
-                ItemStackHelper.fromData(IUItem.crafting_elements, 1, 32), 'D', ItemStackHelper.fromData(IUItem.crafting_elements, 1, 123), 'E',
-                ItemStackHelper.fromData(IUItem.crafting_elements, 1, 219), 'F', "c:plates/Titanium", 'H', "c:plates/Bismuth",
-                'B', ItemStackHelper.fromData(IUItem.crafting_elements, 1, 51), 'C', ItemStackHelper.fromData(IUItem.blockResource, 1, 12)
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.basemachine2, 1, 179), "DAE", "FBF", "HCH",
+                'A',
+                ItemStackHelper.fromData(IUItem.crafting_elements, 1, 32), 'D', ItemStackHelper.fromData(IUItem.crafting_elements,
+                1, 123), 'E',
+                ItemStackHelper.fromData(IUItem.crafting_elements, 1, 219), 'F', "c:plates/Titanium", 'H',
+                "c:plates/Bismuth",
+                'B', ItemStackHelper.fromData(IUItem.crafting_elements, 1, 51), 'C', ItemStackHelper.fromData(IUItem.blockResource,
+                1, 12)
 
         );
 
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.proton_energy_coupler), "ABA", "BCB", "ABA", 'A',
-                ItemStackHelper.fromData(IUItem.per_heat_exchange), 'B', ItemStackHelper.fromData(IUItem.per_Vent), 'C',
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.proton_energy_coupler), "ABA", "BCB", "ABA",
+                'A',
+                ItemStackHelper.fromData(IUItem.per_heat_exchange), 'B', ItemStackHelper.fromData(IUItem.per_Vent),
+                'C',
                 ItemStackHelper.fromData(IUItem.proton)
         );
 
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.adv_proton_energy_coupler), "ABA", "BCB", "ABA", 'A',
-                ItemStackHelper.fromData(IUItem.proton), 'B', ItemStackHelper.fromData(IUItem.radiationresources, 1, 2), 'C',
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.adv_proton_energy_coupler), "ABA", "BCB",
+                "ABA", 'A',
+                ItemStackHelper.fromData(IUItem.proton), 'B', ItemStackHelper.fromData(IUItem.radiationresources,
+                1, 2), 'C',
                 ItemStackHelper.fromData(IUItem.proton_energy_coupler)
         );
 
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.imp_proton_energy_coupler), "ABA", "BCB", "ABA", 'A',
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.imp_proton_energy_coupler), "ABA", "BCB",
+                "ABA", 'A',
                 ItemStackHelper.fromData(IUItem.advQuantumtool), 'B', "c:doubleplate/Nimonic", 'C',
                 ItemStackHelper.fromData(IUItem.adv_proton_energy_coupler)
         );
 
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.per_proton_energy_coupler), "ABA", "BCB", "ABA", 'A',
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.per_proton_energy_coupler), "ABA", "BCB",
+                "ABA", 'A',
                 ItemStackHelper.fromData(IUItem.adv_spectral_box), 'B', "c:doubleplate/SuperalloyHaynes", 'C',
                 ItemStackHelper.fromData(IUItem.imp_proton_energy_coupler)
         );
@@ -7335,15 +7653,19 @@ public class BaseRecipes {
                 ItemStackHelper.fromData(IUItem.proton_energy_coupler), 'B', IUItem.iridiumPlate, 'C',
                 ItemStackHelper.fromData(IUItem.neutroniumingot)
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.adv_neutron_protector), "ABA", "BCB", "ABA", 'A',
-                ItemStackHelper.fromData(IUItem.neutroniumingot), 'B', ItemStackHelper.fromData(IUItem.radiationresources, 1, 3), 'C',
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.adv_neutron_protector), "ABA", "BCB", "ABA",
+                'A',
+                ItemStackHelper.fromData(IUItem.neutroniumingot), 'B', ItemStackHelper.fromData(IUItem.radiationresources,
+                1, 3), 'C',
                 ItemStackHelper.fromData(IUItem.neutron_protector)
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.imp_neutron_protector), "ABA", "BCB", "ABA", 'A',
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.imp_neutron_protector), "ABA", "BCB", "ABA",
+                'A',
                 ItemStackHelper.fromData(IUItem.advQuantumtool), 'B', "c:doubleplate/Nimonic", 'C',
                 ItemStackHelper.fromData(IUItem.adv_neutron_protector)
         );
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.per_neutron_protector), "ABA", "BCB", "ABA", 'A',
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.per_neutron_protector), "ABA", "BCB", "ABA",
+                'A',
                 ItemStackHelper.fromData(IUItem.adv_spectral_box), 'B', "c:doubleplate/SuperalloyRene", 'C',
                 ItemStackHelper.fromData(IUItem.imp_neutron_protector)
         );
@@ -7353,7 +7675,8 @@ public class BaseRecipes {
                 ItemStackHelper.fromData(IUItem.crafting_elements, 1, 479)
         );
 
-        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 143), "CBC", "BAB", "CBC", 'A',
+        Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 143), "CBC", "BAB",
+                "CBC", 'A',
                 ItemStackHelper.fromData(IUItem.module_schedule), 'B', "c:plates/AluminiumLithium", 'C', "c:plates/TantalumTungstenHafnium"
         );
         Recipes.recipe.addRecipe(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 656),

@@ -22,7 +22,6 @@ import java.util.Locale;
 import java.util.concurrent.CompletableFuture;
 
 public class BlockTagsProvider extends net.neoforged.neoforge.common.data.BlockTagsProvider {
-
     public static final List<IBlockTag> list = new ArrayList<>();
 
     private final String key;
@@ -83,7 +82,6 @@ public class BlockTagsProvider extends net.neoforged.neoforge.common.data.BlockT
     @Override
     protected void addTags(HolderLookup.Provider provider) {
         addRegisteredBlockTags();
-
 
         addBlockTagsFromItemTags();
 
@@ -162,7 +160,7 @@ public class BlockTagsProvider extends net.neoforged.neoforge.common.data.BlockT
         this.tag(BlockTags.LOGS).add(IUItem.rubWood.getBlock().get());
         this.tag(BlockTags.LOGS).add(IUItem.tropicalRubWood.getBlock().get());
 
-        TagKey<Block> logRubber = blockTag("forge:logs/rubber");
+        TagKey<Block> logRubber = blockTag("c:logs/rubber");
 
         this.tag(logRubber).add(IUItem.swampRubWood.getBlock().get());
         this.tag(logRubber).add(IUItem.rubWood.getBlock().get());

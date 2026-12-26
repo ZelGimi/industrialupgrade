@@ -26,7 +26,6 @@ import net.minecraft.resources.ResourceLocation;
 import javax.annotation.Nonnull;
 
 public class GenBioCategory extends ScreenMain implements IRecipeCategory<GenBioHandler> {
-
     private final IDrawableStatic bg;
     private final JeiInform jeiInform;
 
@@ -37,8 +36,9 @@ public class GenBioCategory extends ScreenMain implements IRecipeCategory<GenBio
                 ((BlockEntityGearMachine) BlockMoreMachine3Entity.gearing.getDummyTe()), 1, true
         ));
         this.jeiInform = jeiInform;
-        this.title = net.minecraft.network.chat.Component.literal(getTitles());
-        bg = guiHelper.createDrawable(ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/NeutronGeneratorGUI".toLowerCase() +
+        this.title = JEICompat.getBlockStack(BlockBaseMachine3Entity.gen_bio).getHoverName().copy();
+        bg = guiHelper.createDrawable(ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/NeutronGeneratorGUI".toLowerCase()
+                +
                         ".png"), 5, 5, 140,
                 75
         );
@@ -49,13 +49,11 @@ public class GenBioCategory extends ScreenMain implements IRecipeCategory<GenBio
         return jeiInform.recipeType;
     }
 
-
     @Nonnull
     @Override
     public String getTitles() {
-        return com.denfop.utils.ModUtils.cleanComponentString(JEICompat.getBlockStack(BlockBaseMachine3Entity.gen_bio).getDisplayName().getString());
+        return JEICompat.getBlockStack(BlockBaseMachine3Entity.gen_bio).getHoverName().getString();
     }
-
 
     @Nonnull
     @Override
@@ -63,9 +61,9 @@ public class GenBioCategory extends ScreenMain implements IRecipeCategory<GenBio
         return bg;
     }
 
-
     @Override
-    public void draw(GenBioHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX, double mouseY) {
+    public void draw(GenBioHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX,
+            double mouseY) {
         drawSplitString(stack,
                 Localization.translate("iu.windgenerator1"),
                 10,
@@ -84,13 +82,11 @@ public class GenBioCategory extends ScreenMain implements IRecipeCategory<GenBio
 
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, GenBioHandler recipe, IFocusGroup focuses) {
-        builder.addSlot(RecipeIngredientRole.INPUT, 96, 22).setFluidRenderer(10000, true, 12, 47).addFluidStack(recipe.getOutput().getFluid(), recipe.getOutput().getAmount());
+        builder.addSlot(RecipeIngredientRole.INPUT, 96, 22).setFluidRenderer(10000, true, 12, 47).addFluidStack(recipe.getOutput()
+                .getFluid(), recipe.getOutput().getAmount());
     }
-
 
     protected ResourceLocation getTexture() {
         return ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/NeutronGeneratorGUI.png".toLowerCase());
     }
-
-
 }

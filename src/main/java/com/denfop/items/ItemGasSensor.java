@@ -38,8 +38,6 @@ public class ItemGasSensor extends Item implements IItemTab {
         super.appendHoverText(p_41421_, p_339594_, p_41423_, p_41424_);
 
         p_41423_.add(Component.literal(Localization.translate("iu.gas_sensor.info")));
-        p_41423_.add(Component.literal(Localization.translate("iu.gas_sensor.info1")));
-        p_41423_.add(Component.literal(Localization.translate("iu.gas_sensor.info2")));
     }
 
     protected String getOrCreateDescriptionId() {
@@ -69,10 +67,9 @@ public class ItemGasSensor extends Item implements IItemTab {
         }
 
         if (level.isClientSide) {
-            DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> GasSensorClientHooks.open(stack));
+            DistExecutor.unsafeRunWhenOn(Dist.CLIENT,() -> () -> GasSensorClientHooks.open(stack));
         }
 
         return new InteractionResultHolder<>(InteractionResult.SUCCESS, stack);
     }
-
 }

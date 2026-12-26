@@ -1,6 +1,5 @@
 package com.denfop.integration.jei.chemicalplant;
 
-
 import com.denfop.blocks.FluidName;
 import net.neoforged.neoforge.fluids.FluidStack;
 
@@ -8,7 +7,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class ChemicalPlantHandler {
-
     private static final List<ChemicalPlantHandler> recipes = new ArrayList<>();
     private final FluidStack input;
     private final FluidStack output;
@@ -40,7 +38,6 @@ public class ChemicalPlantHandler {
         return recipe;
     }
 
-
     public static void initRecipes() {
         addRecipe(
                 new FluidStack(FluidName.fluidhelium.getInstance().get(), 2),
@@ -55,6 +52,4 @@ public class ChemicalPlantHandler {
     public FluidStack getOutput() {
         return output;
     }
-
-
 }

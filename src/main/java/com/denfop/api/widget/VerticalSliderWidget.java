@@ -15,7 +15,6 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
 public class VerticalSliderWidget extends AbstractWidget {
-
     private static final ResourceLocation TEXTURES = ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/slider.png");
     private final String name;
     private final int def;
@@ -29,14 +28,15 @@ public class VerticalSliderWidget extends AbstractWidget {
     private float sliderPosition = 1.0F;
     private boolean isMouseDown;
 
-    public VerticalSliderWidget(ButtonListSliderWidget.GuiResponder p_i45541_1_, int p_i45541_2_, int x, int y, String name, int min, int max, int def, FormatHelper p_i45541_9_, int height) {
+    public VerticalSliderWidget(ButtonListSliderWidget.GuiResponder p_i45541_1_, int p_i45541_2_, int x, int y,
+            String name, int min, int max, int def, FormatHelper p_i45541_9_, int height) {
         super(x, y, 1, height, Component.literal(""));
         this.name = name;
         this.min = min;
         this.id = p_i45541_2_;
         this.max = max;
         this.def = def;
-        this.sliderPosition = (float) (def - min) / (max - min);
+        this.sliderPosition = (float)(def - min) / (max - min);
         updateRenderSize();
         this.formatHelper = p_i45541_9_;
         this.responder = p_i45541_1_;
@@ -50,7 +50,8 @@ public class VerticalSliderWidget extends AbstractWidget {
     }
 
     private void updateRenderSize() {
-        this.sizeRender = Math.max(1, (int) Math.floor(this.height * ((this.max - this.min) / ((double) this.max + 1))));
+        this.sizeRender = Math.max(1,(int) Math.floor(this.height * ((this.max - this.min) / ((double) this.max
+                + 1))));
     }
 
     public float getSliderValue() {
@@ -59,8 +60,10 @@ public class VerticalSliderWidget extends AbstractWidget {
 
     public void setSliderValue(float value) {
         this.sliderPosition = (value - this.min) / (this.max - this.min);
-        if (this.sliderPosition < 0.0F) this.sliderPosition = 0.0F;
-        if (this.sliderPosition > 1.0F) this.sliderPosition = 1.0F;
+        if (this.sliderPosition < 0.0F)
+            this.sliderPosition = 0.0F;
+        if (this.sliderPosition > 1.0F)
+            this.sliderPosition = 1.0F;
     }
 
     @Override
@@ -94,12 +97,10 @@ public class VerticalSliderWidget extends AbstractWidget {
             );
         }
 
-
         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
 
-
         stack.blit(TEXTURES, this.getX() - 2,
-                this.getY() + (int) (this.sliderPosition * (float) (this.height - 3)) - 2, 3, 7
+                this.getY() + (int)(this.sliderPosition * (float)(this.height - 3)) - 2, 3, 7
                 , 5, 3
         );
         int j = 14737632;
@@ -111,9 +112,10 @@ public class VerticalSliderWidget extends AbstractWidget {
         } else if (this.isHovered) {
             j = 16777120;
         }
-        stack.drawCenteredString(Minecraft.getInstance().font, this.getDisplayString(), this.getX() + (this.width - 8) / 2 + 4 + Minecraft.getInstance().font.width(this.displayString1) - 5, this.getY() + this.height / 2 - 7, j);
+        stack.drawCenteredString(Minecraft.getInstance().font, this.getDisplayString(), this.getX() + (this.width
+                - 8) / 2 + 4 + Minecraft.getInstance().font.width(this.displayString1) - 5, this.getY() + this.height / 2
+                - 7, j);
     }
-
 
     @Override
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
@@ -146,12 +148,13 @@ public class VerticalSliderWidget extends AbstractWidget {
     }
 
     private void updateSliderPosition(double mouseY) {
-        this.sliderPosition = (float) (mouseY - (this.getY() + 4)) / (float) (this.height - 8);
-        if (this.sliderPosition < 0.0F) this.sliderPosition = 0.0F;
-        if (this.sliderPosition > 1.0F) this.sliderPosition = 1.0F;
-        this.responder.setEntryValue(this.id, (float) Math.round(this.getSliderValue()));
+        this.sliderPosition = (float)(mouseY - (this.getY() + 4)) / (float)(this.height - 8);
+        if (this.sliderPosition < 0.0F)
+            this.sliderPosition = 0.0F;
+        if (this.sliderPosition > 1.0F)
+            this.sliderPosition = 1.0F;
+        this.responder.setEntryValue(this.id,(float) Math.round(this.getSliderValue()));
     }
-
 
     public void setMin(final int min) {
         this.min = min;
@@ -165,12 +168,9 @@ public class VerticalSliderWidget extends AbstractWidget {
 
     public boolean handleMouseWheel(ScrollDirection direction, int mouseX, int mouseY) {
         if (this.visible && isMouseOver(mouseX, mouseY)) {
-
             float step = 1.0F / (this.max - this.min);
 
-
             this.sliderPosition += direction == ScrollDirection.down ? step : -step;
-
 
             if (this.sliderPosition < 0.0F) {
                 this.sliderPosition = 0.0F;
@@ -179,9 +179,8 @@ public class VerticalSliderWidget extends AbstractWidget {
                 this.sliderPosition = 1.0F;
             }
 
-
             this.displayString1 = this.getDisplayString();
-            this.responder.setEntryValue(this.id, (float) Math.round(this.getSliderValue()));
+            this.responder.setEntryValue(this.id,(float) Math.round(this.getSliderValue()));
 
             return true;
         }
@@ -194,21 +193,17 @@ public class VerticalSliderWidget extends AbstractWidget {
             if (max == 0) {
                 this.sizeRender = this.height;
             } else {
-                this.sizeRender = (int) ((this.height - 8) / ((this.max - this.min) * 1D));
-
-
+                this.sizeRender = (int)((this.height - 8) / ((this.max - this.min) * 1D));
             }
             if (this.sizeRender < 1) {
                 this.sizeRender = 1;
             }
-            this.sliderPosition = (float) (def * ((this.height - 8) / ((this.max - this.min) * 1D)));
+            this.sliderPosition = (float)(def * ((this.height - 8) / ((this.max - this.min) * 1D)));
         }
     }
 
     @OnlyIn(Dist.CLIENT)
     public interface FormatHelper {
-
         String getText(int var1, String var2, float var3);
-
     }
 }

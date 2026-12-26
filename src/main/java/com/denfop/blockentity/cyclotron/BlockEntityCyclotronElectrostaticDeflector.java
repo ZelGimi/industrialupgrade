@@ -18,8 +18,6 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
 public class BlockEntityCyclotronElectrostaticDeflector extends BlockEntityMultiBlockElement implements IElectrostaticDeflector {
-
-
     private final InventoryOutput outputSlot;
 
     public BlockEntityCyclotronElectrostaticDeflector(BlockPos pos, BlockState state) {
@@ -39,7 +37,8 @@ public class BlockEntityCyclotronElectrostaticDeflector extends BlockEntityMulti
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenCyclotronElectrostaticDeflector((ContainerMenuCyclotronElectrostaticDeflector) menu);
     }
 
@@ -53,10 +52,8 @@ public class BlockEntityCyclotronElectrostaticDeflector extends BlockEntityMulti
         return IUItem.cyclotron.getBlock(getTeBlock());
     }
 
-
     @Override
     public InventoryOutput getOutputSlot() {
         return outputSlot;
     }
-
 }

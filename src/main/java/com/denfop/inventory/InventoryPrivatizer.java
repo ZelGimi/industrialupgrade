@@ -1,6 +1,5 @@
 package com.denfop.inventory;
 
-
 import com.denfop.api.widget.EnumTypeSlot;
 import com.denfop.api.widget.ITypeSlot;
 import com.denfop.blockentity.base.BlockEntityInventory;
@@ -11,7 +10,6 @@ import com.denfop.items.modules.ItemEntityModule;
 import net.minecraft.world.item.ItemStack;
 
 public class InventoryPrivatizer extends Inventory implements ITypeSlot {
-
     private final int type;
     private final BlockEntityPrivatizer tile;
     private int stackSizeLimit;
@@ -50,16 +48,17 @@ public class InventoryPrivatizer extends Inventory implements ITypeSlot {
                         this.tile.listItems.add(name);
                     }
                 }
-
             }
         }
     }
 
     public boolean canPlaceItem(final int index, ItemStack itemStack) {
         if (type == 0) {
-            return itemStack.getItem() instanceof ItemEntityModule && ((ItemEntityModule<?>) itemStack.getItem()).getElement().getId() == 0;
+            return itemStack.getItem() instanceof ItemEntityModule && ((ItemEntityModule<?>) itemStack.getItem()).getElement()
+                    .getId() == 0;
         } else {
-            return itemStack.getItem() instanceof ItemAdditionModule && ((ItemAdditionModule<?>) itemStack.getItem()).getElement().getId() == 0;
+            return itemStack.getItem() instanceof ItemAdditionModule && ((ItemAdditionModule<?>) itemStack.getItem()).getElement()
+                    .getId() == 0;
         }
     }
 
@@ -70,5 +69,4 @@ public class InventoryPrivatizer extends Inventory implements ITypeSlot {
     public void setStackSizeLimit(int stackSizeLimit) {
         this.stackSizeLimit = stackSizeLimit;
     }
-
 }

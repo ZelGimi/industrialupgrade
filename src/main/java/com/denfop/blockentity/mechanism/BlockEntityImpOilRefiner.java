@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.Recipes;
@@ -57,8 +56,8 @@ import org.apache.commons.lang3.mutable.MutableObject;
 import java.io.IOException;
 import java.util.*;
 
-public class BlockEntityImpOilRefiner extends BlockEntityElectricMachine implements IManufacturerBlock, IUpgradableBlock, IHasRecipe {
-
+public class BlockEntityImpOilRefiner extends BlockEntityElectricMachine implements IManufacturerBlock, IUpgradableBlock,
+        IHasRecipe {
     public final Fluids.InternalFluidTank fluidTank2;
     public final Fluids.InternalFluidTank fluidTank1;
     public final Fluids.InternalFluidTank fluidTank3;
@@ -74,13 +73,13 @@ public class BlockEntityImpOilRefiner extends BlockEntityElectricMachine impleme
     private int levelBlock;
 
     public BlockEntityImpOilRefiner(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismDouble("advanced_oil_refinery_energy_storage", 24000.0D), 14, 2, BlockBaseMachine3Entity.imp_refiner, pos, state);
+        super(ModConfig.mechanismDouble("advanced_oil_refinery_energy_storage", 24000.0D), 14, 2, BlockBaseMachine3Entity
+                .imp_refiner, pos, state);
         this.fluids = this.addComponent(new Fluids(this));
         this.fluidTank1 = fluids.addTank("fluidTank1", 12 * 1000, Inventory.TypeItemSlot.INPUT);
         this.needUpdate = false;
 
         this.fluidTank2 = fluids.addTank("fluidTank2", 12 * 1000, Inventory.TypeItemSlot.OUTPUT);
-
 
         this.fluidTank3 = fluids.addTank("fluidTank3", 12 * 1000, Inventory.TypeItemSlot.OUTPUT);
         this.fluid_handler = new FluidHandlerRecipe("imp_oil_refiner", fluids);
@@ -92,8 +91,10 @@ public class BlockEntityImpOilRefiner extends BlockEntityElectricMachine impleme
         this.fluidSlot3 = new InventoryFluidByList(this, 1, this.fluid_handler.getOutputFluids(1));
         this.fluidSlot2.setTypeFluidSlot(InventoryFluid.TypeFluidSlot.OUTPUT);
         this.fluidSlot3.setTypeFluidSlot(InventoryFluid.TypeFluidSlot.OUTPUT);
-        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("advanced_oil_refiner_soil_pollution_amount", 0.05D)));
-        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("advanced_oil_refiner_air_pollution_amount", 0.2D)));
+        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("advanced_oil_refiner_soil_pollution_amount",
+                0.05D)));
+        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("advanced_oil_refiner_air_pollution_amount",
+                0.2D)));
         this.upgradeSlot = new InventoryUpgrade(this, 4);
         Recipes.recipes.getRecipeFluid().addInitRecipes(this);
     }
@@ -133,7 +134,8 @@ public class BlockEntityImpOilRefiner extends BlockEntityElectricMachine impleme
     @Override
     public void readFromNBT(CompoundTag nbttagcompound) {
         super.readFromNBT(nbttagcompound);
-        levelBlock = Math.max(0, Math.min(10, nbttagcompound.contains("levelMech") ? nbttagcompound.getInt("levelMech") : nbttagcompound.getInt("level")));
+        levelBlock = Math.max(0, Math.min(10, nbttagcompound.contains("levelMech") ? nbttagcompound.getInt("levelMech")
+                : nbttagcompound.getInt("level")));
     }
 
     @Override
@@ -143,7 +145,8 @@ public class BlockEntityImpOilRefiner extends BlockEntityElectricMachine impleme
             try {
                 FluidTank fluidTank1 = (FluidTank) DecoderHandler.decode(is);
                 if (fluidTank1 != null) {
-                    this.fluidTank1.readFromNBT(is.registryAccess(), fluidTank1.writeToNBT(is.registryAccess(), new CompoundTag()));
+                    this.fluidTank1.readFromNBT(is.registryAccess(), fluidTank1.writeToNBT(is.registryAccess(),
+                            new CompoundTag()));
                 }
             } catch (IOException e) {
                 throw new RuntimeException(e);
@@ -153,7 +156,8 @@ public class BlockEntityImpOilRefiner extends BlockEntityElectricMachine impleme
             try {
                 FluidTank fluidTank1 = (FluidTank) DecoderHandler.decode(is);
                 if (fluidTank1 != null) {
-                    this.fluidTank2.readFromNBT(is.registryAccess(), fluidTank1.writeToNBT(is.registryAccess(), new CompoundTag()));
+                    this.fluidTank2.readFromNBT(is.registryAccess(), fluidTank1.writeToNBT(is.registryAccess(),
+                            new CompoundTag()));
                 }
             } catch (IOException e) {
                 throw new RuntimeException(e);
@@ -163,7 +167,8 @@ public class BlockEntityImpOilRefiner extends BlockEntityElectricMachine impleme
             try {
                 FluidTank fluidTank1 = (FluidTank) DecoderHandler.decode(is);
                 if (fluidTank1 != null) {
-                    this.fluidTank3.readFromNBT(is.registryAccess(), fluidTank1.writeToNBT(is.registryAccess(), new CompoundTag()));
+                    this.fluidTank3.readFromNBT(is.registryAccess(), fluidTank1.writeToNBT(is.registryAccess(),
+                            new CompoundTag()));
                 }
             } catch (IOException e) {
                 throw new RuntimeException(e);
@@ -173,7 +178,6 @@ public class BlockEntityImpOilRefiner extends BlockEntityElectricMachine impleme
 
     public List<AABB> getAabbs(boolean forCollision) {
         return Collections.singletonList(new AABB(0.0D, 0.0D, 0.0D, 1.0D, 2D, 1.0D));
-
     }
 
     @Override
@@ -215,8 +219,6 @@ public class BlockEntityImpOilRefiner extends BlockEntityElectricMachine impleme
                         FluidName.fluidpolyeth.getInstance().get(),
                         2
                 ), new FluidStack(FluidName.fluidpolyprop.getInstance().get(), 2))));
-
-
     }
 
     public void onLoaded() {
@@ -226,7 +228,6 @@ public class BlockEntityImpOilRefiner extends BlockEntityElectricMachine impleme
             this.fluid_handler.load();
         }
     }
-
 
     @Override
     @OnlyIn(Dist.CLIENT)
@@ -292,11 +293,9 @@ public class BlockEntityImpOilRefiner extends BlockEntityElectricMachine impleme
         this.setChanged();
     }
 
-
     @Override
     public ContainerMenuImpOilRefiner getGuiContainer(Player entityPlayer) {
         return new ContainerMenuImpOilRefiner(entityPlayer, this);
-
     }
 
     public FluidTank getFluidTank(int i) {
@@ -312,7 +311,8 @@ public class BlockEntityImpOilRefiner extends BlockEntityElectricMachine impleme
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenImpOilRefiner((ContainerMenuImpOilRefiner) menu);
     }
 
@@ -363,7 +363,8 @@ public class BlockEntityImpOilRefiner extends BlockEntityElectricMachine impleme
                 this.fluid_handler.setOutput(null);
             }
         }
-        if (this.fluid_handler.output() != null && this.fluid_handler.canOperate() && this.fluid_handler.canFillFluid() && this.energy.canUseEnergy(
+        if (this.fluid_handler.output() != null && this.fluid_handler.canOperate() && this.fluid_handler.canFillFluid()
+                && this.energy.canUseEnergy(
                 25)) {
             final BaseFluidMachineRecipe output = this.fluid_handler.output();
             final FluidStack inputFluidStack = output.input.getInputs().get(0);
@@ -384,7 +385,6 @@ public class BlockEntityImpOilRefiner extends BlockEntityElectricMachine impleme
                 );
                 this.fluidTank2.fill(fluidStack, IFluidHandler.FluidAction.EXECUTE);
                 drain = true;
-
             }
             if (this.getFluidTank(2).getCapacity() - this.getFluidTank(2).getFluidAmount() >= outputFluidStack1.getAmount()) {
                 FluidStack fluidStack = new FluidStack(
@@ -424,7 +424,6 @@ public class BlockEntityImpOilRefiner extends BlockEntityElectricMachine impleme
         if (this.upgradeSlot.tickNoMark()) {
             setOverclockRates();
         }
-
     }
 
     public void setOverclockRates() {
@@ -447,16 +446,15 @@ public class BlockEntityImpOilRefiner extends BlockEntityElectricMachine impleme
             tooltip.add(Localization.translate("press.lshift"));
         }
         if (Keyboard.isKeyDown(Keyboard.KEY_LSHIFT)) {
-            tooltip.add(Localization.translate("iu.machines_work_energy") + 25 + Localization.translate("iu" +
+            tooltip.add(Localization.translate("iu.machines_work_energy") + 25 + Localization.translate("iu"
+                    +
                     ".machines_work_energy_type_eu"));
         }
         super.addInformation(stack, tooltip);
-
     }
 
     @Override
     public SoundEvent getSound() {
         return EnumSound.oilrefiner.getSoundEvent();
     }
-
 }

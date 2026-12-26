@@ -4,7 +4,6 @@ import com.denfop.blockentity.crop.BlockEntityMultiCrop;
 import net.minecraft.world.entity.player.Player;
 
 public class ContainerMenuMultiCrop extends ContainerMenuFullInv<BlockEntityMultiCrop> {
-
     public ContainerMenuMultiCrop(BlockEntityMultiCrop tileEntityMultiCrop, Player var1) {
         super(var1, tileEntityMultiCrop, 178 + 40, 166 + 40);
         int totalSlots = tileEntityMultiCrop.place.length;
@@ -12,7 +11,6 @@ public class ContainerMenuMultiCrop extends ContainerMenuFullInv<BlockEntityMult
         int slotSpacing = 40;
 
         for (int i = 0; i < totalSlots; i++) {
-
             int xDisplayPosition1 = centerX - ((totalSlots - 1) * slotSpacing) / 2 + i * slotSpacing;
 
             addSlotToContainer(new SlotInvSlot(tileEntityMultiCrop.upBlockSlot, i, xDisplayPosition1, 16));
@@ -29,5 +27,4 @@ public class ContainerMenuMultiCrop extends ContainerMenuFullInv<BlockEntityMult
                 xStart + 4 * 18, 16 + 20 + 40 + 25
         ));
     }
-
 }

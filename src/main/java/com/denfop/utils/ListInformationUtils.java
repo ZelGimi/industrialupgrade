@@ -12,18 +12,18 @@ import net.minecraft.world.item.ItemStack;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
 public class ListInformationUtils {
-
     public static final List<String> panelinform = new ArrayList<>();
     public static final List<String> storageinform = new ArrayList<>();
     public static final List<String> fisherinform = new ArrayList<>();
     public static final List<String> analyzeinform = new ArrayList<>();
     public static final List<String> quarryinform = new ArrayList<>();
     public static final List<String> mechanism_info = new ArrayList<>();
-    public static final Map<MultiBlockEntity, Component> mechanism_info1 = new HashMap<>();
+    public static final Map<MultiBlockEntity, Component> mechanism_info1 = new LinkedHashMap<>();
     public static final List<String> mechanism_info2 = new ArrayList<>();
     public static final List<String> limiter_info = new ArrayList<>();
     public static final List<String> cooling = new ArrayList<>();
@@ -45,6 +45,7 @@ public class ListInformationUtils {
     public static int index2 = 0;
 
     public static void init() {
+        initProductivityMachines();
         if (!mechanism_info.isEmpty())
             return;
         for (int i = 0; i < BlockMoreMachineEntity.values().length; i++) {
@@ -59,7 +60,6 @@ public class ListInformationUtils {
         for (int i = 0; i < BlockMoreMachine3Entity.values().length; i++) {
             mechanism_info.add(Localization.translate(new ItemStack(IUItem.machines_base3.getItem(i)).getDescriptionId()));
         }
-        //     mechanism_info1.add(Localization.translate(new ItemStack(IUItem.basemachine2, 1, 11).getUnlocalizedName()));
 
         mechanism_info2.add(Localization.translate(new ItemStack(IUItem.machines.getItem(4), 1).getDescriptionId()));
         mechanism_info2.add(Localization.translate(new ItemStack(IUItem.basemachine.getItem(3), 1).getDescriptionId()));
@@ -109,7 +109,6 @@ public class ListInformationUtils {
         analyzeinform.add(Localization.translate("iu.analyzerinformation5"));
         analyzeinform.add(Localization.translate("iu.analyzerinformation6"));
         analyzeinform.add(Localization.translate("iu.analyzerinformation7"));
-
 
         heating.add(Localization.translate("iu.heat_storage.info"));
         heating.add(Localization.translate("iu.heat_storage.info1"));
@@ -175,10 +174,10 @@ public class ListInformationUtils {
             quarryvein.add(Localization.translate("iu.quarryvein_info" + i));
         }
         for (int i = 0; i < 6; i++) {
-            solar.add(com.denfop.utils.ModUtils.cleanComponentString(new ItemStack(IUItem.basemodules.getItemFromMeta(i), 1).getDisplayName().getString()));
+            solar.add(new ItemStack(IUItem.basemodules.getItemFromMeta(i), 1).getHoverName().getString());
         }
         for (int i = 15; i < 18; i++) {
-            solar.add(com.denfop.utils.ModUtils.cleanComponentString(new ItemStack(IUItem.basemodules.getItemFromMeta(i), 1).getDisplayName().getString()));
+            solar.add(new ItemStack(IUItem.basemodules.getItemFromMeta(i), 1).getHoverName().getString());
         }
 
         for (EnumMultiMachine machines : EnumMultiMachine.values()) {
@@ -186,38 +185,95 @@ public class ListInformationUtils {
                 case 1:
                 case 2:
                     if (integerListMap.containsKey(0)) {
-                        integerListMap.get(0).add(com.denfop.utils.ModUtils.cleanComponentString(new ItemStack(machines.block.getItem(machines.meta), 1).getDisplayName().getString()));
+                        integerListMap.get(0).add(new ItemStack(machines.block.getItem(machines.meta), 1).getHoverName()
+                                .getString());
                     } else {
                         List<String> stringList = new ArrayList<>();
-                        stringList.add(com.denfop.utils.ModUtils.cleanComponentString(new ItemStack(machines.block.getItem(machines.meta)).getDisplayName().getString()));
+                        stringList.add(new ItemStack(machines.block.getItem(machines.meta)).getHoverName().getString());
                         integerListMap.put(0, stringList);
                     }
                     break;
                 case 3:
                     if (integerListMap.containsKey(1)) {
-                        integerListMap.get(1).add(com.denfop.utils.ModUtils.cleanComponentString(new ItemStack(machines.block.getItem(machines.meta)).getDisplayName().getString()));
+                        integerListMap.get(1).add(new ItemStack(machines.block.getItem(machines.meta)).getHoverName().getString());
                     } else {
                         List<String> stringList = new ArrayList<>();
-                        stringList.add(com.denfop.utils.ModUtils.cleanComponentString(new ItemStack(machines.block.getItem(machines.meta)).getDisplayName().getString()));
+                        stringList.add(new ItemStack(machines.block.getItem(machines.meta)).getHoverName().getString());
                         integerListMap.put(1, stringList);
                     }
                     break;
                 case 4:
                     if (integerListMap.containsKey(2)) {
-                        integerListMap.get(2).add(com.denfop.utils.ModUtils.cleanComponentString(new ItemStack(machines.block.getItem(machines.meta)).getDisplayName().getString()));
+                        integerListMap.get(2).add(new ItemStack(machines.block.getItem(machines.meta)).getHoverName().getString());
                     } else {
                         List<String> stringList = new ArrayList<>();
-                        stringList.add(com.denfop.utils.ModUtils.cleanComponentString(new ItemStack(machines.block.getItem(machines.meta)).getDisplayName().getString()));
+                        stringList.add(new ItemStack(machines.block.getItem(machines.meta)).getHoverName().getString());
                         integerListMap.put(2, stringList);
                     }
                     break;
             }
-
         }
-
 
         integerListMap.get(1).addAll(integerListMap.get(0));
         integerListMap.get(2).addAll(integerListMap.get(1));
     }
 
+    public static void initProductivityMachines() {
+        if (!mechanism_info1.isEmpty())
+            return;
+        mechanism_info1.put(com.denfop.blocks.mechanism.BlockAdvRefinerEntity.adv_refiner,
+                Component.translatable(new ItemStack(IUItem.oiladvrefiner.getBlock()).getDescriptionId()));
+        mechanism_info1.put(com.denfop.blocks.mechanism.BlockBaseMachine2Entity.electrolyzer_iu,
+                Component.translatable(new ItemStack(IUItem.basemachine1.getBlock(com.denfop.blocks.mechanism.BlockBaseMachine2Entity
+                .electrolyzer_iu.getId())).getDescriptionId()));
+        mechanism_info1.put(com.denfop.blocks.mechanism.BlockBaseMachine2Entity.fisher,
+                Component.translatable(new ItemStack(IUItem.basemachine1.getBlock(com.denfop.blocks.mechanism.BlockBaseMachine2Entity
+                .fisher.getId())).getDescriptionId()));
+        mechanism_info1.put(com.denfop.blocks.mechanism.BlockBaseMachine3Entity.aircollector,
+                Component.translatable(new ItemStack(IUItem.basemachine2.getBlock(com.denfop.blocks.mechanism.BlockBaseMachine3Entity
+                .aircollector)).getDescriptionId()));
+        mechanism_info1.put(com.denfop.blocks.mechanism.BlockBaseMachine3Entity.alkalineearthquarry,
+                Component.translatable(new ItemStack(IUItem.basemachine2.getBlock(com.denfop.blocks.mechanism.BlockBaseMachine3Entity
+                .alkalineearthquarry)).getDescriptionId()));
+        mechanism_info1.put(com.denfop.blocks.mechanism.BlockBaseMachine3Entity.ampere_generator,
+                Component.translatable(new ItemStack(IUItem.basemachine2.getBlock(com.denfop.blocks.mechanism.BlockBaseMachine3Entity
+                .ampere_generator)).getDescriptionId()));
+        mechanism_info1.put(com.denfop.blocks.mechanism.BlockBaseMachine3Entity.gas_pump,
+                Component.translatable(new ItemStack(IUItem.basemachine2.getBlock(com.denfop.blocks.mechanism.BlockBaseMachine3Entity
+                .gas_pump)).getDescriptionId()));
+        mechanism_info1.put(com.denfop.blocks.mechanism.BlockBaseMachine3Entity.graphite_handler,
+                Component.translatable(new ItemStack(IUItem.basemachine2.getBlock(com.denfop.blocks.mechanism.BlockBaseMachine3Entity
+                .graphite_handler)).getDescriptionId()));
+        mechanism_info1.put(com.denfop.blocks.mechanism.BlockBaseMachine3Entity.imp_refiner,
+                Component.translatable(new ItemStack(IUItem.basemachine2.getBlock(com.denfop.blocks.mechanism.BlockBaseMachine3Entity
+                .imp_refiner)).getDescriptionId()));
+        mechanism_info1.put(com.denfop.blocks.mechanism.BlockBaseMachine3Entity.moon_spotter,
+                Component.translatable(new ItemStack(IUItem.basemachine2.getBlock(com.denfop.blocks.mechanism.BlockBaseMachine3Entity
+                .moon_spotter)).getDescriptionId()));
+        mechanism_info1.put(com.denfop.blocks.mechanism.BlockBaseMachine3Entity.night_transformer,
+                Component.translatable(new ItemStack(IUItem.basemachine2.getBlock(com.denfop.blocks.mechanism.BlockBaseMachine3Entity
+                .night_transformer)).getDescriptionId()));
+        mechanism_info1.put(com.denfop.blocks.mechanism.BlockBaseMachine3Entity.programming_table,
+                Component.translatable(new ItemStack(IUItem.basemachine2.getBlock(com.denfop.blocks.mechanism.BlockBaseMachine3Entity
+                .programming_table)).getDescriptionId()));
+        mechanism_info1.put(com.denfop.blocks.mechanism.BlockBaseMachine3Entity.purifier_soil,
+                Component.translatable(new ItemStack(IUItem.basemachine2.getBlock(com.denfop.blocks.mechanism.BlockBaseMachine3Entity
+                .purifier_soil)).getDescriptionId()));
+        mechanism_info1.put(com.denfop.blocks.mechanism.BlockBaseMachine3Entity.silicon_crystal_handler,
+                Component.translatable(new ItemStack(IUItem.basemachine2.getBlock(com.denfop.blocks.mechanism.BlockBaseMachine3Entity
+                .silicon_crystal_handler)).getDescriptionId()));
+        mechanism_info1.put(com.denfop.blocks.mechanism.BlockBaseMachine3Entity.wireless_gas_pump,
+                Component.translatable(new ItemStack(IUItem.basemachine2.getBlock(com.denfop.blocks.mechanism.BlockBaseMachine3Entity
+                .wireless_gas_pump)).getDescriptionId()));
+        mechanism_info1.put(com.denfop.blocks.mechanism.BlockBaseMachine3Entity.wireless_mineral_quarry,
+                Component.translatable(new ItemStack(IUItem.basemachine2.getBlock(com.denfop.blocks.mechanism.BlockBaseMachine3Entity
+                .wireless_mineral_quarry)).getDescriptionId()));
+        mechanism_info1.put(com.denfop.blocks.mechanism.BlockBaseMachine3Entity.wireless_oil_pump,
+                Component.translatable(new ItemStack(IUItem.basemachine2.getBlock(com.denfop.blocks.mechanism.BlockBaseMachine3Entity
+                .wireless_oil_pump)).getDescriptionId()));
+        mechanism_info1.put(com.denfop.blocks.mechanism.BlockPetrolQuarryEntity.petrol_quarry,
+                Component.translatable(new ItemStack(IUItem.oilgetter.getBlock()).getDescriptionId()));
+        mechanism_info1.put(com.denfop.blocks.mechanism.BlockRefinerEntity.refiner,
+                Component.translatable(new ItemStack(IUItem.oilrefiner.getBlock()).getDescriptionId()));
+    }
 }

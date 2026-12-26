@@ -26,7 +26,6 @@ import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 
 public class BlockEntityCyclotronCryogen extends BlockEntityMultiBlockElement implements ICryogen {
-
     private final Fluids fluids;
     private final Fluids.InternalFluidTank fluidTank;
 
@@ -49,8 +48,8 @@ public class BlockEntityCyclotronCryogen extends BlockEntityMultiBlockElement im
 
     @Override
     public boolean onActivated(Player player, InteractionHand hand, Direction side, Vec3 vec3) {
-        if (!this.getWorld().isClientSide && FluidHandlerFix.getFluidHandler(player.getItemInHand(hand)) != null && this.getMain() != null) {
-
+        if (!this.getWorld().isClientSide && FluidHandlerFix.getFluidHandler(player.getItemInHand(hand)) != null
+                && this.getMain() != null) {
             return ModUtils.interactWithFluidHandler(player, hand,
                     fluids.getCapability(Capabilities.FluidHandler.BLOCK, side)
             );
@@ -61,7 +60,8 @@ public class BlockEntityCyclotronCryogen extends BlockEntityMultiBlockElement im
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenCyclotronCryogen((ContainerMenuCyclotronCryogen) menu);
     }
 
@@ -79,5 +79,4 @@ public class BlockEntityCyclotronCryogen extends BlockEntityMultiBlockElement im
     public FluidTank getCryogenTank() {
         return fluidTank;
     }
-
 }

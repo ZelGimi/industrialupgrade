@@ -12,9 +12,7 @@ import net.neoforged.neoforge.event.level.LevelEvent;
 import java.util.*;
 
 public class RotorUpgradeSystem implements IRotorUpgradeSystem {
-
     public static IRotorUpgradeSystem instance;
-
 
     int max;
 
@@ -26,7 +24,6 @@ public class RotorUpgradeSystem implements IRotorUpgradeSystem {
 
     @SubscribeEvent
     public void loadItem(EventRotorItemLoad event) {
-
         updateListFromNBT(event.item, event.stack);
     }
 
@@ -44,7 +41,6 @@ public class RotorUpgradeSystem implements IRotorUpgradeSystem {
     }
 
     public List<RotorUpgradeItemInform> getInformation(ItemStack item) {
-
         return item.getOrDefault(DataComponentsInit.WATER_UPGRADE, Collections.emptyList());
     }
 
@@ -106,7 +102,6 @@ public class RotorUpgradeSystem implements IRotorUpgradeSystem {
     @SubscribeEvent
     public void onWorldUnload(LevelEvent.Unload event) {
         this.max = 0;
-
     }
 
     public void write(IRotorUpgradeItem item, List<EnumInfoRotorUpgradeModules> lst, ItemStack stack) {
@@ -121,8 +116,8 @@ public class RotorUpgradeSystem implements IRotorUpgradeSystem {
         List<ItemStack> list = new ArrayList<>();
         for (RotorUpgradeItemInform rotorUpgradeItemInform : listUpgrade) {
             for (int i = 0; i < rotorUpgradeItemInform.number; i++)
-                list.add(new ItemStack(IUItem.water_rotors_upgrade.getStack(rotorUpgradeItemInform.upgrade.ordinal()), 1));
-
+                list.add(new ItemStack(IUItem.water_rotors_upgrade.getStack(rotorUpgradeItemInform.upgrade.ordinal()),
+                        1));
         }
         if (list.size() < 4) {
             for (int i = list.size() - 1; i < list.size(); i++) {
@@ -141,7 +136,8 @@ public class RotorUpgradeSystem implements IRotorUpgradeSystem {
         int j = 0;
         for (RotorUpgradeItemInform rotorUpgradeItemInform : listUpgrade) {
             for (int i = 0; i < rotorUpgradeItemInform.number; i++) {
-                map.put(j, new ItemStack(IUItem.water_rotors_upgrade.getStack(rotorUpgradeItemInform.upgrade.ordinal()), 1));
+                map.put(j, new ItemStack(IUItem.water_rotors_upgrade.getStack(rotorUpgradeItemInform.upgrade.ordinal()),
+                        1));
                 j++;
             }
         }
@@ -156,7 +152,8 @@ public class RotorUpgradeSystem implements IRotorUpgradeSystem {
 
     @Override
     public void addUpdate(ItemStack itemStack, Level world, EnumInfoRotorUpgradeModules fromID) {
-        List<RotorUpgradeItemInform> rotorUpgradeItemInforms = itemStack.getOrDefault(DataComponentsInit.WATER_UPGRADE, new ArrayList<>());
+        List<RotorUpgradeItemInform> rotorUpgradeItemInforms = itemStack.getOrDefault(DataComponentsInit.WATER_UPGRADE,
+                new ArrayList<>());
         boolean find = false;
         for (RotorUpgradeItemInform rotorUpgradeItemInform : rotorUpgradeItemInforms) {
             if (rotorUpgradeItemInform.upgrade == fromID) {
@@ -167,7 +164,6 @@ public class RotorUpgradeSystem implements IRotorUpgradeSystem {
         }
         if (!find) {
             rotorUpgradeItemInforms.add(new RotorUpgradeItemInform(fromID, 1));
-
         }
         itemStack.set(DataComponentsInit.WATER_UPGRADE, rotorUpgradeItemInforms);
     }
@@ -182,5 +178,4 @@ public class RotorUpgradeSystem implements IRotorUpgradeSystem {
         }
         return true;
     }
-
 }

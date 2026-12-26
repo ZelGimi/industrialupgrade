@@ -16,11 +16,9 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class PacketUpdateStorageForCraft implements IPacket {
-
     private CustomPacketBuffer buffer;
 
     public PacketUpdateStorageForCraft() {
-
     }
 
     public PacketUpdateStorageForCraft(Map<String, Map<SameStack, Integer>> stacksMapCount, BlockPos pos, Level level) {
@@ -69,7 +67,8 @@ public class PacketUpdateStorageForCraft implements IPacket {
                     ItemStack stack = (ss != null && ss.getStack() != null) ? ss.getStack().copy() : ItemStack.EMPTY;
                     EncoderHandler.encode(buf, stack);
                 } else {
-                    FluidStack stack = (ss != null && ss.getFluidStack() != null) ? ss.getFluidStack().copy() : FluidStack.EMPTY;
+                    FluidStack stack = (ss != null && ss.getFluidStack() != null) ? ss.getFluidStack().copy()
+                            : FluidStack.EMPTY;
                     EncoderHandler.encode(buf, stack);
                 }
 
@@ -135,11 +134,9 @@ public class PacketUpdateStorageForCraft implements IPacket {
                     Map<String, Map<SameStack, Integer>> stacksMapCount = readStacksMapCount(customPacketBuffer);
                     controller.setStackForCraft(stacksMapCount);
                 }
-
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     @Override

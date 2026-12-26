@@ -1,6 +1,5 @@
 package com.denfop.componets;
 
-
 import com.denfop.api.otherenergies.common.EnergyEvent;
 import com.denfop.api.otherenergies.common.EnergyType;
 import com.denfop.api.otherenergies.common.EnumTypeEvent;
@@ -28,8 +27,6 @@ import java.util.List;
 import java.util.Set;
 
 public class ComponentBaseEnergy extends AbstractComponent {
-
-
     public final BufferEnergy buffer;
     private final EnergyType type;
     private final double defaultCapacity;
@@ -88,30 +85,32 @@ public class ComponentBaseEnergy extends AbstractComponent {
         return asBasicSink(type, parent, capacity, 1);
     }
 
-    public static ComponentBaseEnergy asBasicSink(EnergyType type, BlockEntityInventory parent, double capacity, int tier) {
-        return new ComponentBaseEnergy(type, parent, capacity, ModUtils.allFacings, Collections.emptySet(), tier);
+    public static ComponentBaseEnergy asBasicSink(EnergyType type, BlockEntityInventory parent, double capacity,
+            int tier) {
+        return new ComponentBaseEnergy(type, parent, capacity, ModUtils.allFacings, Collections.emptySet(),
+                tier);
     }
 
     public static ComponentBaseEnergy asBasicSource(EnergyType type, BlockEntityInventory parent, double capacity) {
         return asBasicSource(type, parent, capacity, 1);
     }
 
-    public static ComponentBaseEnergy asBasicSource(EnergyType type, BlockEntityInventory parent, double capacity, int tier) {
-        return new ComponentBaseEnergy(type, parent, capacity, Collections.emptySet(), ModUtils.allFacings, tier);
+    public static ComponentBaseEnergy asBasicSource(EnergyType type, BlockEntityInventory parent, double capacity,
+            int tier) {
+        return new ComponentBaseEnergy(type, parent, capacity, Collections.emptySet(), ModUtils.allFacings,
+                tier);
     }
 
     public void setReceivingEnabled(boolean enabled) {
         if (this.delegate != null) {
             this.delegate.receivingDisabled = !enabled;
         }
-
     }
 
     public void setSendingEnabled(boolean enabled) {
         if (this.delegate != null) {
             this.delegate.sendingSidabled = !enabled;
         }
-
     }
 
     public EnergyType getType() {
@@ -148,10 +147,7 @@ public class ComponentBaseEnergy extends AbstractComponent {
         }
         if (!this.parent.getLevel().isClientSide) {
             if (this.sinkDirections.isEmpty() && this.sourceDirections.isEmpty()) {
-
             } else {
-
-
                 this.createDelegate();
                 NeoForge.EVENT_BUS.post(new EnergyEvent(this.parent.getLevel(), EnumTypeEvent.LOAD, this.type,
                         this.delegate
@@ -160,13 +156,11 @@ public class ComponentBaseEnergy extends AbstractComponent {
 
             this.loaded = true;
         }
-
     }
 
     public void createDelegate() {
         if (this.delegate != null) {
         } else {
-
             if (this.sinkDirections.isEmpty()) {
                 this.delegate = new EnergyNetDelegateSource(this);
             } else if (this.sourceDirections.isEmpty()) {
@@ -174,14 +168,11 @@ public class ComponentBaseEnergy extends AbstractComponent {
             } else {
                 this.delegate = new EnergyNetDelegateDual(this);
             }
-
         }
     }
 
     public void onUnloaded() {
         if (this.delegate != null) {
-
-
             NeoForge.EVENT_BUS.post(new EnergyEvent(this.parent.getLevel(), EnumTypeEvent.UNLOAD, this.type,
                     this.delegate
             ));
@@ -243,7 +234,8 @@ public class ComponentBaseEnergy extends AbstractComponent {
 
     public void blockBreak() {
         if (this.getType() == EnergyType.RADIATION) {
-            new PacketUpdateRadiationValue(new ChunkPos(this.parent.getBlockPos()), (int) this.buffer.storage, (ServerLevel) parent.getWorld());
+            new PacketUpdateRadiationValue(new ChunkPos(this.parent.getBlockPos()),(int) this.buffer.storage,
+                    (ServerLevel) parent.getWorld());
         } else if (this.getType() == EnergyType.EXPERIENCE && this.buffer.storage > 0) {
             if (this.parent.getLevel() instanceof ServerLevel serverLevel) {
                 double f = 0.7;
@@ -264,7 +256,6 @@ public class ComponentBaseEnergy extends AbstractComponent {
             }
         }
     }
-
 
     public boolean canUseEnergy(double amount) {
         return this.buffer.storage >= amount;
@@ -303,13 +294,11 @@ public class ComponentBaseEnergy extends AbstractComponent {
         this.buffer.sourceTier = tier;
     }
 
-
     public void setDirections(Set<Direction> sinkDirections, Set<Direction> sourceDirections) {
-
         this.sinkDirections = sinkDirections;
         this.sourceDirections = sourceDirections;
         if (this.delegate != null) {
-            assert !this.parent.getLevel().isClientSide;
+            assert!this.parent.getLevel().isClientSide;
             NeoForge.EVENT_BUS.post(new EnergyEvent(this.parent.getLevel(), EnumTypeEvent.UNLOAD, this.type,
                     this.delegate
             ));
@@ -322,7 +311,6 @@ public class ComponentBaseEnergy extends AbstractComponent {
         }
 
         if (this.delegate != null) {
-
             this.delegate.sourceDirections = sourceDirections;
             this.delegate.sinkDirections = sinkDirections;
             delegate.energyConductorMap.clear();
@@ -331,19 +319,13 @@ public class ComponentBaseEnergy extends AbstractComponent {
                     this.delegate
             ));
         }
-
-
     }
-
 
     public ITile getDelegate() {
         return this.delegate;
     }
 
-
     public double getFreeEnergy() {
         return this.buffer.capacity - this.buffer.storage;
     }
-
-
 }

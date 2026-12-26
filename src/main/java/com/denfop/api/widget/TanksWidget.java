@@ -15,8 +15,6 @@ import java.util.List;
 import static com.denfop.api.widget.TankWidget.getSafeFluidSprite;
 
 public class TanksWidget extends ScreenWidget {
-
-
     public static final int v = 100;
     private final List<Fluids.InternalFluidTank> tank;
 
@@ -39,7 +37,6 @@ public class TanksWidget extends ScreenWidget {
     public static TanksWidget createNormal(ScreenIndustrialUpgrade<?> gui, int x, int y, List<Fluids.InternalFluidTank> tank) {
         return new TanksWidget(gui, x, y, 20, 55, tank);
     }
-
 
     public void drawBackground(GuiGraphics poseStack, int mouseX, int mouseY) {
         bindCommonTexture();
@@ -84,7 +81,7 @@ public class TanksWidget extends ScreenWidget {
             bindBlockTexture();
             this.gui.drawSprite(poseStack,
                     mouseX + fluidX,
-                    mouseY + (double) (fluidY + fluidHeight) - renderHeight,
+                    mouseY + (double)(fluidY + fluidHeight) - renderHeight,
                     fluidWidth,
                     renderHeight,
                     sprite,
@@ -107,7 +104,6 @@ public class TanksWidget extends ScreenWidget {
                     this.height
             );
         }
-
     }
 
     protected List<String> getToolTip() {
@@ -123,7 +119,8 @@ public class TanksWidget extends ScreenWidget {
         if (fs != null && amount > 0) {
             Fluid fluid = fs.getFluid();
             if (fluid != null) {
-                ret.add(Localization.translate(fs.getFluid().getFluidType().getDescriptionId()) + ": " + amount + " " + Localization.translate("iu.generic.text.mb"));
+                ret.add(Localization.translate(fs.getFluid().getFluidType().getDescriptionId()) + ": " + amount
+                        + " " + Localization.translate("iu.generic.text.mb"));
             } else {
                 ret.add(Localization.translate("iu.tooltip.fluid.invalid"));
             }
@@ -133,5 +130,4 @@ public class TanksWidget extends ScreenWidget {
 
         return ret;
     }
-
 }

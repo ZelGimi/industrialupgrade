@@ -10,7 +10,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntitySimpleCasing extends BlockEntityMultiBlockElement implements ICasing {
-
     public BlockEntitySimpleCasing(BlockPos pos, BlockState state) {
         super(BlockHeatReactorEntity.heat_casing, pos, state);
     }
@@ -25,10 +24,8 @@ public class BlockEntitySimpleCasing extends BlockEntityMultiBlockElement implem
         return IUItem.heat_reactor.getBlock(getTeBlock());
     }
 
-
     @Override
     public int getBlockLevel() {
         return 0;
     }
-
 }

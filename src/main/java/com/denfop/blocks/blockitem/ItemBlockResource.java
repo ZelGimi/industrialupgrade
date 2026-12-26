@@ -17,7 +17,6 @@ public class ItemBlockResource extends ItemBlockCore<BlockResource.Type> impleme
         return this;
     }
 
-
     @Override
     public String[] getTags() {
         if (getElement().getId() == 2)

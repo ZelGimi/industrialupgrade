@@ -31,7 +31,8 @@ public class ConfiguredFeaturesGen {
     public static final ResourceKey<ConfiguredFeature<?, ?>> GLOBAL_ORE = registerKey("global_ores");
 
     private static ResourceKey<ConfiguredFeature<?, ?>> registerKey(String name) {
-        return ResourceKey.create(Registries.CONFIGURED_FEATURE, ResourceLocation.tryBuild(Constants.MOD_ID, name));
+        return ResourceKey.create(Registries.CONFIGURED_FEATURE, ResourceLocation.tryBuild(Constants.MOD_ID,
+                name));
     }
 
     public static void bootstrap(BootstrapContext<ConfiguredFeature<?, ?>> context) {
@@ -44,7 +45,8 @@ public class ConfiguredFeaturesGen {
         context.register(OIL, new ConfiguredFeature<>(WorldBaseGen.OIL_GENERATOR.get(), new NoneFeatureConfiguration()));
 
         context.register(CALCIUM, new ConfiguredFeature<>(Feature.DISK,
-                new DiskConfiguration(RuleBasedBlockStateProvider.simple(IUItem.ore2.getStateFromMeta(7).getBlock()), BlockPredicate.matchesBlocks(List.of(Blocks.DIRT, Blocks.CLAY)), UniformInt.of(3, 4), 1)));
+                new DiskConfiguration(RuleBasedBlockStateProvider.simple(IUItem.ore2.getStateFromMeta(7).getBlock()),
+                BlockPredicate.matchesBlocks(List.of(Blocks.DIRT, Blocks.CLAY)), UniformInt.of(3, 4), 1)));
 
         context.register(SALTPETER, new ConfiguredFeature<>(Feature.DISK,
                 new DiskConfiguration(

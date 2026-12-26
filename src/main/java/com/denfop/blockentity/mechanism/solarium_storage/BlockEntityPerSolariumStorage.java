@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism.solarium_storage;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.blockentity.MultiBlockEntity;
@@ -11,9 +10,9 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityPerSolariumStorage extends BlockEntitySolariumStorage {
-
     public BlockEntityPerSolariumStorage(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismDouble("perfect_energy_storage", 6400000.0D), EnumTypeStyle.PERFECT, BlockBaseMachine3Entity.per_solarium_storage, pos, state);
+        super(ModConfig.mechanismDouble("perfect_energy_storage", 6400000.0D), EnumTypeStyle.PERFECT, BlockBaseMachine3Entity
+                .per_solarium_storage, pos, state);
     }
 
     public MultiBlockEntity getTeBlock() {
@@ -23,5 +22,4 @@ public class BlockEntityPerSolariumStorage extends BlockEntitySolariumStorage {
     public BlockTileEntity getBlock() {
         return IUItem.basemachine2.getBlock(getTeBlock());
     }
-
 }

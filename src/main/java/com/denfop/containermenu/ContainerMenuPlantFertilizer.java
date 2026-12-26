@@ -4,7 +4,6 @@ import com.denfop.blockentity.mechanism.BlockEntityPlantFertilizer;
 import net.minecraft.world.entity.player.Player;
 
 public class ContainerMenuPlantFertilizer extends ContainerMenuFullInv<BlockEntityPlantFertilizer> {
-
     public ContainerMenuPlantFertilizer(BlockEntityPlantFertilizer tileEntityChickenFarm, Player var1) {
         super(tileEntityChickenFarm, var1);
         this.addSlotToContainer(new SlotInvSlot(tileEntityChickenFarm.slot, 0, 80, 18));
@@ -12,5 +11,4 @@ public class ContainerMenuPlantFertilizer extends ContainerMenuFullInv<BlockEnti
             this.addSlotToContainer(new SlotInvSlot(tileEntityChickenFarm.upgradeSlot, i, 10 + i * 18, 65));
         }
     }
-
 }

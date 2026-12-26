@@ -1,6 +1,6 @@
 package com.denfop.blockentity.base;
 
-
+import com.denfop.render.animation.ElementalVisual;
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.Recipes;
@@ -37,8 +37,18 @@ import java.util.Set;
 
 public class BlockEntityBaseWorldCollector extends BlockEntityElectricMachine implements IUpdateTick, IUpgradableBlock,
         IHasRecipe {
-
     public final EnumTypeCollector enumTypeCollector;
+    public final ElementalVisual elementalVisual = new ElementalVisual();
+
+    @Override
+    public void updateField(String name, CustomPacketBuffer buffer) {
+        if (ElementalVisual.FIELD.equals(name)) {
+            elementalVisual.receive(this, buffer);
+            return;
+        }
+        super.updateField(name, buffer);
+    }
+
     public final InventoryRecipes inputSlot;
     public final InventoryUpgrade upgradeSlot;
     public final InventoryWorldCollector MatterSlot;
@@ -55,15 +65,17 @@ public class BlockEntityBaseWorldCollector extends BlockEntityElectricMachine im
     private boolean canWork = false;
     private int progress;
 
-
-    public BlockEntityBaseWorldCollector(EnumTypeCollector enumTypeCollector1, MultiBlockEntity block, BlockPos pos, BlockState state) {
+    public BlockEntityBaseWorldCollector(EnumTypeCollector enumTypeCollector1, MultiBlockEntity block, BlockPos pos,
+            BlockState state) {
         super(ModConfig.mechanismDouble("base_world_collector_energy_storage", 0.0D), 1, 1, block, pos, state);
         enumTypeCollector = enumTypeCollector1;
         this.MatterSlot = new InventoryWorldCollector(this);
-        this.inputSlot = new InventoryRecipes(this, enumTypeCollector1.name().toLowerCase() + "collector", this);
+        this.inputSlot = new InventoryRecipes(this, enumTypeCollector1.name().toLowerCase() + "collector",
+                this);
         this.machineRecipe = null;
         this.upgradeSlot = new InventoryUpgrade(this, 4);
-        this.defaultEnergyConsume = this.energyConsume = ModConfig.mechanismInt("base_world_collector_energy_use", 40);
+        this.defaultEnergyConsume = this.energyConsume = ModConfig.mechanismInt("base_world_collector_energy_use",
+                40);
         this.defaultOperationLength = this.operationLength = 800;
         this.operationsPerTick = 1;
         this.matter_energy = 0;
@@ -73,10 +85,10 @@ public class BlockEntityBaseWorldCollector extends BlockEntityElectricMachine im
 
     @Override
     public void addInformation(final ItemStack stack, final List<String> tooltip) {
-        tooltip.add(Localization.translate("iu.need_info") + com.denfop.utils.ModUtils.cleanComponentString(new ItemStack(
+        tooltip.add(Localization.translate("iu.need_info") + new ItemStack(
                 IUItem.matter.getStack(enumTypeCollector.getMeta()),
                 1
-        ).getDisplayName().getString()));
+        ).getHoverName().getString());
         super.addInformation(stack, tooltip);
     }
 
@@ -90,7 +102,6 @@ public class BlockEntityBaseWorldCollector extends BlockEntityElectricMachine im
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     @Override
@@ -159,12 +170,10 @@ public class BlockEntityBaseWorldCollector extends BlockEntityElectricMachine im
             }
             this.MatterSlot.getmatter();
         }
-
     }
 
     public void operate(MachineRecipe output) {
         for (int i = 0; i < this.operationsPerTick; i++) {
-
             operateOnce(output.getRecipe().output.items);
             if (this.matter_energy < this.need_matter) {
                 break;
@@ -187,29 +196,20 @@ public class BlockEntityBaseWorldCollector extends BlockEntityElectricMachine im
                     break;
                 }
             }
-
-
         }
-
-
     }
 
     public void operateOnce(List<ItemStack> processResult) {
-
         this.matter_energy -= this.need_matter;
         this.inputSlot.consume();
         this.outputSlot.add(processResult);
         this.getrequiredmatter(this.machineRecipe.getRecipe().getOutput());
-
-
     }
 
     public void setOverclockRates() {
         this.operationsPerTick = this.upgradeSlot.getOperationsPerTick(this.defaultOperationLength);
         this.operationLength = this.upgradeSlot.getOperationLength(this.defaultOperationLength);
         this.energyConsume = this.upgradeSlot.getEnergyDemand(this.defaultEnergyConsume);
-
-
     }
 
     public boolean useEnergy(double amount, boolean consume) {
@@ -250,23 +250,24 @@ public class BlockEntityBaseWorldCollector extends BlockEntityElectricMachine im
     }
 
     public void updateEntityServer() {
-
         super.updateEntityServer();
 
-
         MachineRecipe output = this.machineRecipe;
+        boolean visualDone = false;
+        boolean visualWorked = false;
         if (this.level.getGameTime() % 20 == 0 && output != null && this.matter_energy + 200 < this.max_matter_energy) {
             this.MatterSlot.getmatter();
         }
-        if (output != null && this.outputSlot.canAdd(this.machineRecipe.getRecipe().output.items) && !this.inputSlot.isEmpty() && this.canWork && this.need_matter <= this.matter_energy) {
+        if (output != null && this.outputSlot.canAdd(this.machineRecipe.getRecipe().output.items) && !this.inputSlot.isEmpty()
+                && this.canWork && this.need_matter <= this.matter_energy) {
             if (!this.getActive()) {
                 setActive(true);
             }
 
             this.progress++;
+            visualWorked = true;
 
             double p = (this.progress * 1D / operationLength);
-
 
             if (p <= 1) {
                 this.guiProgress = p;
@@ -275,11 +276,9 @@ public class BlockEntityBaseWorldCollector extends BlockEntityElectricMachine im
                 this.guiProgress = 1;
             }
             if (progress >= operationLength) {
-
                 operate(output);
+                visualDone = true;
                 this.progress = 0;
-
-
             }
         } else {
             if (progress != 0) {
@@ -294,6 +293,13 @@ public class BlockEntityBaseWorldCollector extends BlockEntityElectricMachine im
             setOverclockRates();
         }
 
+        if (this.enumTypeCollector != EnumTypeCollector.DEFAULT) {
+            ItemStack visualOutput = visualWorked && output != null && !output.getRecipe().output.items.isEmpty()
+                    ? output.getRecipe().output.items.get(0) : ItemStack.EMPTY;
+            this.elementalVisual.publish(this, visualWorked, visualDone,
+                    visualDone ? 1 : (operationLength <= 0 ? 0 : progress / (double) operationLength),
+                    operationLength <= 0 ? 1 : 1.0 / operationLength, visualOutput);
+        }
     }
 
     @Override
@@ -303,13 +309,13 @@ public class BlockEntityBaseWorldCollector extends BlockEntityElectricMachine im
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenWolrdCollector((ContainerMenuWorldCollector) menu);
     }
 
     @Override
     public void onUpdate() {
-
         if (this.machineRecipe == null) {
             getrequiredmatter(null);
         } else {
@@ -349,12 +355,10 @@ public class BlockEntityBaseWorldCollector extends BlockEntityElectricMachine im
 
     @Override
     public void init() {
-
     }
 
     @Override
     public SoundEvent getSound() {
         return null;
     }
-
 }

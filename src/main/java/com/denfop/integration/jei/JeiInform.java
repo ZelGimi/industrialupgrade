@@ -36,14 +36,11 @@ public class JeiInform<C extends ScreenMain & IRecipeCategory<H>, H> {
                 List<H> recipes = (List<H>) method.invoke(null);
                 registration.addRecipes(recipeType, recipes);
             } catch (Exception e) {
-                System.out.println(e.getMessage());
+                System.out.println(recipeType);
             }
-
-
         } catch (Exception e) {
             e.printStackTrace();
         }
-
     }
 
     public JeiInform<C, H> addObject(Object o) {

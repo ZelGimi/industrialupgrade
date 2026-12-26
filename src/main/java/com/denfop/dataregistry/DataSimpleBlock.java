@@ -22,10 +22,7 @@ public class DataSimpleBlock<E extends Block, F extends BlockItem> {
     private final DeferredHolder<Block, E> block;
     private DeferredHolder<Item, F> itemBlock;
 
-
     public DataSimpleBlock(Class<E> blockClass, Class<F> itemClass, String mainPath, String name) {
-
-
         try {
             Constructor<E> constructor = (Constructor<E>) blockClass.getConstructors()[0];
             Supplier<? extends E> supplier = () -> {
@@ -46,11 +43,9 @@ public class DataSimpleBlock<E extends Block, F extends BlockItem> {
             }
             this.block = ret;
             registerBlockItem(ret, itemClass, mainPath, name);
-
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
-
     }
 
     private void registerBlockItem(DeferredHolder<Block, E> block, Class<F> itemClass, String mainPath, String name) {
@@ -76,7 +71,6 @@ public class DataSimpleBlock<E extends Block, F extends BlockItem> {
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
-
     }
 
     public DeferredHolder<Block, E> getBlock() {
@@ -95,7 +89,6 @@ public class DataSimpleBlock<E extends Block, F extends BlockItem> {
         return block.get().defaultBlockState();
     }
 
-
     public F getItem() {
         return itemBlock.get();
     }
@@ -103,6 +96,4 @@ public class DataSimpleBlock<E extends Block, F extends BlockItem> {
     public ItemStack getItemStack() {
         return new ItemStack(itemBlock.get());
     }
-
-
 }

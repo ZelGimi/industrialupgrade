@@ -9,9 +9,7 @@ import net.minecraft.world.item.ItemStack;
 import static com.denfop.register.InitMultiBlockSystem.perGasReactorMultiBlock;
 
 public class MultiBlockPerGasReactor {
-
     public static void init() {
-
         perGasReactorMultiBlock.add(perGasReactorMultiBlock.getPos().offset(0, 0, 0), IGasReactor.class,
                 new ItemStack(IUItem.gas_reactor.getItem(27)),
                 Direction.NORTH
@@ -59,7 +57,6 @@ public class MultiBlockPerGasReactor {
                 Direction.EAST
         );
 
-
         perGasReactorMultiBlock.add(perGasReactorMultiBlock.getPos().offset(4, 0, 3), ICoolant.class,
                 new ItemStack(IUItem.gas_reactor.getItem(7)),
                 Direction.SOUTH
@@ -77,7 +74,6 @@ public class MultiBlockPerGasReactor {
                 Direction.SOUTH
         );
 
-
         perGasReactorMultiBlock.add(perGasReactorMultiBlock.getPos().offset(1, 1, 2), ICompressor.class,
                 new ItemStack(IUItem.gas_reactor.getItem(19)),
                 Direction.WEST
@@ -90,7 +86,6 @@ public class MultiBlockPerGasReactor {
                 new ItemStack(IUItem.gas_reactor.getItem(23)),
                 Direction.SOUTH
         );
-
 
         perGasReactorMultiBlock.add(perGasReactorMultiBlock.getPos().offset(1, 1, 6), ICell.class,
                 new ItemStack(IUItem.gas_reactor.getItem(3)),
@@ -227,5 +222,4 @@ public class MultiBlockPerGasReactor {
             }
         }
     }
-
 }

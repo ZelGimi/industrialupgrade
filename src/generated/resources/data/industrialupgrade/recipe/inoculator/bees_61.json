@@ -1,0 +1,32 @@
+{
+  "type": "industrialupgrade:inoculator",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "components": {
+        "industrialupgrade:bee": 2
+      },
+      "id": "industrialupgrade:jar_bee/bees",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:bee_genome/bee_genome_weather_ii",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "components": {
+        "industrialupgrade:bee": 2
+      },
+      "id": "industrialupgrade:jar_bee/bees",
+      "toFluidRecipe": false
+    }
+  ]
+}

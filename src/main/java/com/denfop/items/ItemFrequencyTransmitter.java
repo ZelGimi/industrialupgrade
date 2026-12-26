@@ -41,15 +41,12 @@ public class ItemFrequencyTransmitter extends Item implements IItemTab {
         ItemStack stack = player.getItemInHand(hand);
 
         if (!level.isClientSide && player.isShiftKeyDown()) {
-
             boolean hadJustSet = stack.has(DataComponentsInit.TELEPORT);
 
             if (hadJustSet) {
                 stack.remove(DataComponentsInit.TELEPORT);
                 player.displayClientMessage(Component.translatable("Frequency Transmitter unlinked"), true);
             }
-
-
         }
 
         return new InteractionResultHolder<>(InteractionResult.SUCCESS, stack);
@@ -72,15 +69,14 @@ public class ItemFrequencyTransmitter extends Item implements IItemTab {
             return InteractionResult.PASS;
         }
 
-
         boolean targetSet = stack.has(DataComponentsInit.TELEPORT);
         BlockPos target = stack.getOrDefault(DataComponentsInit.TELEPORT, BlockPos.ZERO);
-
 
         if (!targetSet) {
             target = teleporter.getPos();
             stack.set(DataComponentsInit.TELEPORT, target);
-            player.displayClientMessage(Component.translatable("Frequency Transmitter linked to Teleporter."), true);
+            player.displayClientMessage(Component.translatable("Frequency Transmitter linked to Teleporter."),
+                    true);
         } else if (teleporter.getPos().equals(target)) {
             player.displayClientMessage(Component.translatable("Can't link Teleporter to itself."), true);
         } else if (teleporter.hasTarget() && teleporter.getTarget().equals(target)) {
@@ -102,7 +98,6 @@ public class ItemFrequencyTransmitter extends Item implements IItemTab {
     @Override
     @OnlyIn(Dist.CLIENT)
     public void appendHoverText(ItemStack stack, TooltipContext level, List<Component> tooltip, TooltipFlag flag) {
-
         if (stack.has(DataComponentsInit.TELEPORT)) {
             BlockPos pos = stack.get(DataComponentsInit.TELEPORT);
             tooltip.add(Component.translatable(

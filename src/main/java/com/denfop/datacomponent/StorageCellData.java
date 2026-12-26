@@ -19,7 +19,6 @@ import java.util.List;
 import java.util.Objects;
 
 public record StorageCellData(int storage, List<FluidStack> fluids, List<Integer> stacksForCraft) {
-
     public static final StorageCellData EMPTY = new StorageCellData(0, List.of(), List.of());
 
     public static final Codec<FluidStack> CUSTOM_FLUID_CODEC = Codec.either(
@@ -29,9 +28,9 @@ public record StorageCellData(int storage, List<FluidStack> fluids, List<Integer
             either -> {
                 if (either.left().isPresent() && "empty".equals(either.left().get())) {
                     return FluidStack.EMPTY;
-                }
+        }
                 return either.right().orElse(FluidStack.EMPTY);
-            },
+    },
             stack -> stack == null || stack.isEmpty() ? Either.left("empty") : Either.right(stack)
     );
 
@@ -39,18 +38,18 @@ public record StorageCellData(int storage, List<FluidStack> fluids, List<Integer
             (buf, stack) -> {
                 if (stack == null || stack.isEmpty()) {
                     buf.writeBoolean(true);
-                } else {
+        } else {
                     buf.writeBoolean(false);
                     FluidStack.STREAM_CODEC.encode(buf, stack);
-                }
-            },
+        }
+    },
             buf -> {
                 boolean empty = buf.readBoolean();
                 if (empty) {
                     return FluidStack.EMPTY;
-                }
+        }
                 return FluidStack.STREAM_CODEC.decode(buf);
-            }
+    }
     );
     public static final Codec<StorageCellData> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             Codec.INT.fieldOf("storage").forGetter(StorageCellData::storage),
@@ -59,27 +58,27 @@ public record StorageCellData(int storage, List<FluidStack> fluids, List<Integer
     ).apply(instance, StorageCellData::new));
     public static final StreamCodec<RegistryFriendlyByteBuf, StorageCellData> STREAM_CODEC = StreamCodec.of(
             (buf, value) -> {
-                CustomPacketBuffer packetBuffer = new CustomPacketBuffer((ByteBuf) buf, IUCore.registry);
+                CustomPacketBuffer packetBuffer = new CustomPacketBuffer(buf, buf.registryAccess());
                 try {
                     packetBuffer.writeInt(value.storage());
                     EncoderHandler.encode(packetBuffer, value.fluids());
                     EncoderHandler.encode(packetBuffer, value.stacksForCraft());
-                } catch (IOException e) {
+        } catch (IOException e) {
                     throw new RuntimeException(e);
-                }
-            },
+        }
+    },
             buf -> {
-                CustomPacketBuffer packetBuffer = new CustomPacketBuffer((ByteBuf) buf, IUCore.registry);
+                CustomPacketBuffer packetBuffer = new CustomPacketBuffer((ByteBuf) buf, buf.registryAccess());
                 try {
                     return new StorageCellData(
                             packetBuffer.readInt(),
                             (List<FluidStack>) DecoderHandler.decode(packetBuffer),
                             (List<Integer>) DecoderHandler.decode(packetBuffer)
                     );
-                } catch (IOException e) {
+        } catch (IOException e) {
                     throw new RuntimeException(e);
-                }
-            }
+        }
+    }
     );
 
     public static StorageCellData createEmpty(int size) {

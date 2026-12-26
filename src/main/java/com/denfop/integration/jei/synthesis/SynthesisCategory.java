@@ -26,7 +26,6 @@ import net.minecraft.resources.ResourceLocation;
 import javax.annotation.Nonnull;
 
 public class SynthesisCategory extends ScreenMain implements IRecipeCategory<SynthesisHandler> {
-
     private final IDrawableStatic bg;
     JeiInform jeiInform;
     private int progress = 0;
@@ -35,10 +34,12 @@ public class SynthesisCategory extends ScreenMain implements IRecipeCategory<Syn
     public SynthesisCategory(
             IGuiHelper guiHelper, JeiInform jeiInform
     ) {
-        super(((BlockEntityStampMechanism) BlockBaseMachine3Entity.stamp_mechanism.getDummyTe()).getGuiContainer(Minecraft.getInstance().player));
+        super(((BlockEntityStampMechanism) BlockBaseMachine3Entity.stamp_mechanism.getDummyTe()).getGuiContainer(Minecraft
+                .getInstance().player));
         this.jeiInform = jeiInform;
         this.title = net.minecraft.network.chat.Component.literal(getTitles());
-        bg = guiHelper.createDrawable(ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guisynthesis" +
+        bg = guiHelper.createDrawable(ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guisynthesis"
+                +
                         ".png"), 3, 3, 148,
                 80
         );
@@ -62,7 +63,8 @@ public class SynthesisCategory extends ScreenMain implements IRecipeCategory<Syn
     }
 
     @Override
-    public void draw(SynthesisHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX, double mouseY) {
+    public void draw(SynthesisHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX,
+            double mouseY) {
         progress++;
         energy++;
         int energylevel = (int) Math.min(14.0F * energy / 100, 14);
@@ -77,7 +79,6 @@ public class SynthesisCategory extends ScreenMain implements IRecipeCategory<Syn
         drawTexturedModalRect(stack, +129, 32 + 14 - energylevel, 176, 14 - energylevel,
                 14, energylevel
         );
-
 
         drawTexturedModalRect(stack, +39, +32, 177, 33, xScale + 1, 14);
 
@@ -97,13 +98,9 @@ public class SynthesisCategory extends ScreenMain implements IRecipeCategory<Syn
         JeiIngredientHelper.addInputSlot(builder, RecipeIngredientRole.INPUT, 56, 31, recipe, 1, recipe.getInput1());
 
         builder.addSlot(RecipeIngredientRole.OUTPUT, 108, 31).addItemStack(recipe.getOutput());
-
     }
-
 
     protected ResourceLocation getTexture() {
         return ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guisynthesis.png");
     }
-
-
 }

@@ -1,0 +1,28 @@
+{
+  "type": "small",
+  "colors": [],
+  "deposit_meta": 12,
+  "enabled": true,
+  "heavy_ore": {
+    "id": "industrialupgrade:heavyore/ilmenite",
+    "meta": 12
+  },
+  "inputs": [
+    {
+      "chance": 47,
+      "id": "industrialupgrade:baseore/titanium",
+      "meta": 8
+    },
+    {
+      "chance": 33,
+      "id": "minecraft:iron_ore",
+      "meta": 0
+    },
+    {
+      "chance": 33,
+      "id": "industrialupgrade:baseore/vanadium",
+      "meta": 2
+    }
+  ],
+  "meta": 12
+}

@@ -14,7 +14,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import java.util.List;
 
 public class BlockEntitySteamHeaterBoiler extends BlockEntityMultiBlockElement implements IHeater {
-
     private final HeatComponent heat;
 
     public BlockEntitySteamHeaterBoiler(BlockPos pos, BlockState state) {
@@ -50,5 +49,4 @@ public class BlockEntitySteamHeaterBoiler extends BlockEntityMultiBlockElement i
     public BlockTileEntity getBlock() {
         return IUItem.steam_boiler.getBlock(getTeBlock());
     }
-
 }

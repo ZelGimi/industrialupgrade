@@ -28,7 +28,6 @@ import net.minecraft.world.level.block.Blocks;
 import javax.annotation.Nonnull;
 
 public class GenStoneCategory extends ScreenMain implements IRecipeCategory<GenStoneHandler> {
-
     private final IDrawableStatic bg;
     private final JeiInform jeiInform;
 
@@ -37,10 +36,12 @@ public class GenStoneCategory extends ScreenMain implements IRecipeCategory<GenS
     public GenStoneCategory(
             IGuiHelper guiHelper, JeiInform jeiInform
     ) {
-        super(((BlockEntityNuclearWasteRecycler) BlockBaseMachine3Entity.nuclear_waste_recycler.getDummyTe()).getGuiContainer(Minecraft.getInstance().player));
+        super(((BlockEntityNuclearWasteRecycler) BlockBaseMachine3Entity.nuclear_waste_recycler.getDummyTe()).getGuiContainer(Minecraft
+                .getInstance().player));
         this.jeiInform = jeiInform;
         this.title = net.minecraft.network.chat.Component.literal(getTitles());
-        bg = guiHelper.createDrawable(ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/GuiGenStone".toLowerCase() +
+        bg = guiHelper.createDrawable(ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/GuiGenStone".toLowerCase()
+                +
                         ".png"), 3, 3, 140,
                 75
         );
@@ -57,7 +58,6 @@ public class GenStoneCategory extends ScreenMain implements IRecipeCategory<GenS
         return Localization.translate(ItemStackHelper.fromData(IUItem.machines, 1, 7).getDescriptionId());
     }
 
-
     @Nonnull
     @Override
     public IDrawable getBackground() {
@@ -65,17 +65,18 @@ public class GenStoneCategory extends ScreenMain implements IRecipeCategory<GenS
     }
 
     @Override
-    public void draw(GenStoneHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX, double mouseY) {
+    public void draw(GenStoneHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX,
+            double mouseY) {
         energy++;
         int energylevel = (int) Math.min(14.0F * energy / 100, 14);
-
 
         bindTexture(getTexture());
         drawTexturedModalRect(stack,
                 54 - 48, 33 + 14 - energylevel, 176,
                 14 - energylevel, 14, energylevel
         );
-        new ItemStackWidget(this, 61, 25, () -> new ItemStack(Blocks.COBBLESTONE)).drawBackground(stack, 0, 0);
+        new ItemStackWidget(this, 61, 25,() -> new ItemStack(Blocks.COBBLESTONE)).drawBackground(stack, 0,
+                0);
     }
 
     @Override
@@ -87,10 +88,7 @@ public class GenStoneCategory extends ScreenMain implements IRecipeCategory<GenS
         builder.addSlot(RecipeIngredientRole.OUTPUT, 87, 6).addItemStack(recipes.getOutput());
     }
 
-
     protected ResourceLocation getTexture() {
         return ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/GuiGenStone.png".toLowerCase());
     }
-
-
 }

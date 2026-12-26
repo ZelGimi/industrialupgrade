@@ -1,11 +1,9 @@
 package com.denfop.containermenu;
 
-
 import com.denfop.blockentity.mechanism.generator.things.fluid.BlockEntityWaterGenerator;
 import net.minecraft.world.entity.player.Player;
 
 public class ContainerMenuWaterGenerator extends ContainerMenuFullInv<BlockEntityWaterGenerator> {
-
     public ContainerMenuWaterGenerator(Player entityPlayer, BlockEntityWaterGenerator tileEntity1) {
         super(entityPlayer, tileEntity1, 166);
 
@@ -15,6 +13,4 @@ public class ContainerMenuWaterGenerator extends ContainerMenuFullInv<BlockEntit
             addSlotToContainer(new SlotInvSlot(tileEntity1.upgradeSlot, i, 152, 8 + i * 18));
         }
     }
-
-
 }

@@ -10,7 +10,6 @@ import net.minecraft.network.codec.StreamCodec;
 import java.util.Objects;
 
 public class Bee {
-
     public static final Codec<Bee> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             Codec.LONG.fieldOf("id").forGetter(com.denfop.blockentity.bee.Bee::getId),
             Codec.INT.fieldOf("maxLife").forGetter(com.denfop.blockentity.bee.Bee::getMaxLife),
@@ -19,7 +18,8 @@ public class Bee {
             Codec.DOUBLE.fieldOf("food").forGetter(com.denfop.blockentity.bee.Bee::getFood),
             Codec.BOOL.fieldOf("ill").forGetter(com.denfop.blockentity.bee.Bee::isIll),
             Codec.INT.fieldOf("tick").forGetter(com.denfop.blockentity.bee.Bee::getTick),
-            Codec.STRING.xmap(EnumTypeBee::valueOf, Enum::name).fieldOf("typeBee").forGetter(com.denfop.blockentity.bee.Bee::getTypeBee),
+            Codec.STRING.xmap(EnumTypeBee::valueOf, Enum::name).fieldOf("typeBee").forGetter(com.denfop.blockentity.bee
+            .Bee::getTypeBee),
             Codec.STRING.xmap(EnumTypeLife::valueOf, Enum::name).fieldOf("type").forGetter(com.denfop.blockentity.bee.Bee::getType),
             Codec.BOOL.fieldOf("isDead").forGetter(com.denfop.blockentity.bee.Bee::isDead),
             Codec.BOOL.fieldOf("wasBirth").forGetter(com.denfop.blockentity.bee.Bee::isWasBirth)
@@ -37,7 +37,7 @@ public class Bee {
                 buf.writeUtf(value.getType().name());
                 buf.writeBoolean(value.isDead());
                 buf.writeBoolean(value.isWasBirth());
-            },
+    },
             buf -> new Bee(
                     buf.readLong(),
                     buf.readInt(),
@@ -77,7 +77,8 @@ public class Bee {
         this.food = food;
     }
 
-    public Bee(long id, int maxLife, int birthTick, double jelly, double food, boolean isIll, int tick, EnumTypeBee enumTypeBee, EnumTypeLife enumTypeLife, boolean isDead, boolean isWasBirth) {
+    public Bee(long id, int maxLife, int birthTick, double jelly, double food, boolean isIll, int tick, EnumTypeBee enumTypeBee,
+            EnumTypeLife enumTypeLife, boolean isDead, boolean isWasBirth) {
         this.maxLife = maxLife;
         this.typeBee = enumTypeBee;
         this.type = enumTypeLife;
@@ -134,14 +135,14 @@ public class Bee {
 
     public CompoundTag writeToNBT() {
         final CompoundTag tagCompound = new CompoundTag();
-        tagCompound.putShort("maxLife", (short) this.maxLife);
-        tagCompound.putByte("type", (byte) this.type.ordinal());
-        tagCompound.putByte("typeBee", (byte) this.typeBee.ordinal());
+        tagCompound.putShort("maxLife",(short) this.maxLife);
+        tagCompound.putByte("type",(byte) this.type.ordinal());
+        tagCompound.putByte("typeBee",(byte) this.typeBee.ordinal());
         tagCompound.putBoolean("ill", ill);
-        tagCompound.putShort("birthTick", (short) birthTick);
-        tagCompound.putShort("tick", (short) tick);
-        tagCompound.putShort("jelly", (short) (this.jelly * 100));
-        tagCompound.putShort("food", (short) (this.food * 100));
+        tagCompound.putShort("birthTick",(short) birthTick);
+        tagCompound.putShort("tick",(short) tick);
+        tagCompound.putShort("jelly",(short)(this.jelly * 100));
+        tagCompound.putShort("food",(short)(this.food * 100));
 
         return tagCompound;
     }
@@ -229,6 +230,5 @@ public class Bee {
 
     public void setTypeBee(final EnumTypeBee typeBee) {
         this.typeBee = typeBee;
-
     }
 }

@@ -60,7 +60,6 @@ public class ItemEntityModule<T extends Enum<T> & ISubEnum> extends ItemMain<T> 
         }
     }
 
-
     @Override
     public InteractionResult interactLivingEntity(
             ItemStack stack,
@@ -68,21 +67,18 @@ public class ItemEntityModule<T extends Enum<T> & ISubEnum> extends ItemMain<T> 
             LivingEntity entity,
             InteractionHand hand
     ) {
-
-
         if (this.getElement().getId() == 1) {
-            if (entity instanceof Player) return InteractionResult.FAIL;
-
+            if (entity instanceof Player)
+                return InteractionResult.FAIL;
 
             CapturedMobUtils captured = CapturedMobUtils.create(entity);
-            if (captured == CapturedMobUtils.EMPTY) return InteractionResult.FAIL;
+            if (captured == CapturedMobUtils.EMPTY)
+                return InteractionResult.FAIL;
             ItemStack resultStack = ModUtils.setSize(stack, 1);
             entity.discard();
             stack.shrink(1);
             resultStack.set(DataComponentsInit.MOB, captured);
             if (!player.level().isClientSide()) {
-
-
                 double dx = (player.level().random.nextDouble() * 0.7D) + 0.15D;
                 double dy = (player.level().random.nextDouble() * 0.7D) + 0.15D;
                 double dz = (player.level().random.nextDouble() * 0.7D) + 0.15D;
@@ -102,7 +98,7 @@ public class ItemEntityModule<T extends Enum<T> & ISubEnum> extends ItemMain<T> 
             if (entity instanceof Player) {
                 ItemStack stackCopy = stack.copy();
                 CompoundTag tag = new CompoundTag();
-                tag.putString("name", com.denfop.utils.ModUtils.cleanComponentString(entity.getDisplayName().getString()));
+                tag.putString("name", entity.getDisplayName().getString());
                 if (!player.level().isClientSide()) {
                     stack.shrink(1);
 
@@ -127,7 +123,6 @@ public class ItemEntityModule<T extends Enum<T> & ISubEnum> extends ItemMain<T> 
 
         return InteractionResult.PASS;
     }
-
 
     public enum Types implements ISubEnum {
         module_player(0),

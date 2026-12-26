@@ -11,7 +11,6 @@ import net.minecraft.world.level.ChunkPos;
 import java.util.*;
 
 public class PacketPollution implements IPacket {
-
     private CustomPacketBuffer buffer;
 
     public PacketPollution() {
@@ -33,7 +32,7 @@ public class PacketPollution implements IPacket {
 
         buffer.flip();
         this.buffer = buffer;
-        IUCore.network.getServer().sendPacket(this, buffer, (ServerPlayer) player);
+        IUCore.network.getServer().sendPacket(this, buffer,(ServerPlayer) player);
     }
 
     private static void collectChanges(

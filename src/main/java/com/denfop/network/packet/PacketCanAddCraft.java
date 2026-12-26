@@ -1,7 +1,7 @@
 package com.denfop.network.packet;
 
-
 import com.denfop.IUCore;
+import com.denfop.blockentity.storage.BlockEntityCraftMonitor;
 import com.denfop.blockentity.storage.BlockEntityFluidMonitor;
 import com.denfop.blockentity.storage.BlockEntityMonitor;
 import com.denfop.blockentity.storage.BlockEntityPatternMonitor;
@@ -14,13 +14,10 @@ import java.io.IOException;
 import java.util.UUID;
 
 public class PacketCanAddCraft implements IPacket {
-
     private CustomPacketBuffer buffer;
 
     public PacketCanAddCraft() {
-
     }
-
 
     public PacketCanAddCraft(Player player, BlockPos pos) {
         CustomPacketBuffer customPacketBuffer = new CustomPacketBuffer(player.registryAccess());
@@ -64,6 +61,10 @@ public class PacketCanAddCraft implements IPacket {
                 boolean canAdd = controller.network.hasAvailableProcessors();
                 new PacketCanAddCraftClient(entityPlayer, canAdd);
             }
+            if (entityPlayer.level().getBlockEntity(pos) instanceof BlockEntityCraftMonitor controller && controller.network != null) {
+                boolean canAdd = controller.network.hasAvailableProcessors();
+                new PacketCanAddCraftClient(entityPlayer, canAdd);
+            }
             if (entityPlayer.level().getBlockEntity(pos) instanceof BlockEntityFluidMonitor controller && controller.network != null) {
                 boolean canAdd = controller.network.hasAvailableProcessors();
                 new PacketCanAddCraftClient(entityPlayer, canAdd);
@@ -71,13 +72,10 @@ public class PacketCanAddCraft implements IPacket {
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
-
 
     @Override
     public EnumTypePacket getPacketType() {
         return EnumTypePacket.CLIENT;
     }
 }
-

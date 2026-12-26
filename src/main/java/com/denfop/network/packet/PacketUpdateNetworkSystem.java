@@ -1,6 +1,5 @@
 package com.denfop.network.packet;
 
-
 import com.denfop.IUCore;
 import com.denfop.api.storage.ElectricStorage;
 import com.denfop.blockentity.storage.BlockEntityController;
@@ -15,16 +14,14 @@ import java.io.IOException;
 import java.util.List;
 
 public class PacketUpdateNetworkSystem implements IPacket {
-
     private CustomPacketBuffer buffer;
 
     public PacketUpdateNetworkSystem() {
-
     }
 
-
     public PacketUpdateNetworkSystem(Level level, List<BlockPos> poses, BlockPos pos, boolean remove) {
-        if (level == null || poses == null || pos == null || level.isClientSide() || WorldData.isStoppingOrUnloading(level) || level.getServer() == null || !level.getServer().isRunning()) {
+        if (level == null || poses == null || pos == null || level.isClientSide() || WorldData.isStoppingOrUnloading(level)
+                || level.getServer() == null || !level.getServer().isRunning()) {
             return;
         }
         CustomPacketBuffer customPacketBuffer = new CustomPacketBuffer(level.registryAccess());
@@ -78,18 +75,13 @@ public class PacketUpdateNetworkSystem implements IPacket {
                     }
                 }
             }
-
-
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
-
 
     @Override
     public EnumTypePacket getPacketType() {
         return EnumTypePacket.SERVER;
     }
 }
-

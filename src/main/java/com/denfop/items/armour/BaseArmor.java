@@ -1,5 +1,9 @@
 package com.denfop.items.armour;
 
+import java.util.List;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.TooltipFlag;
+import com.denfop.items.RepairMaterial;
 import com.denfop.Constants;
 import com.denfop.IUCore;
 import com.denfop.tabs.IItemTab;
@@ -25,7 +29,6 @@ public class BaseArmor extends ArmorItem implements IItemTab {
         super(p_40386_, slot, new Properties().durability(durability));
         this.render = slot.getSlot().getIndex();
         this.armor_type = name_type;
-
     }
 
     protected String getOrCreateDescriptionId() {
@@ -47,14 +50,15 @@ public class BaseArmor extends ArmorItem implements IItemTab {
     }
 
     @Override
-    public @Nullable ResourceLocation getArmorTexture(ItemStack stack, Entity entity, EquipmentSlot slot, ArmorMaterial.Layer layer, boolean innerModel) {
+    public @Nullable
+    ResourceLocation getArmorTexture(ItemStack stack, Entity entity, EquipmentSlot slot, ArmorMaterial.Layer layer,
+            boolean innerModel) {
         if (this.render != 1) {
             return ResourceLocation.parse(Constants.TEXTURES + ":" + "textures/armor/" + armor_type + "_layer_1.png");
         } else {
             return ResourceLocation.parse(Constants.TEXTURES + ":" + "textures/armor/" + armor_type + "_layer_2.png");
         }
     }
-
 
     @Override
     public void fillItemCategory(CreativeModeTab p_41391_, NonNullList<ItemStack> p_41392_) {
@@ -66,5 +70,19 @@ public class BaseArmor extends ArmorItem implements IItemTab {
     @Override
     public CreativeModeTab getItemCategory() {
         return IUCore.EnergyTab;
+    }
+
+    @Override
+    public boolean isValidRepairItem(ItemStack stack, ItemStack ingredient) {
+        RepairMaterial material = RepairMaterial.forArmor(this.armor_type);
+        return material != null ? material.matches(ingredient) : super.isValidRepairItem(stack, ingredient);
+    }
+
+    @Override
+    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
+        super.appendHoverText(stack, context, tooltip, flag);
+        RepairMaterial material = RepairMaterial.forArmor(this.armor_type);
+        if (material != null)
+            material.appendTooltip(tooltip);
     }
 }

@@ -4,7 +4,6 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
 
 public class MerchantOffer {
-
     private final ItemStack baseCostA;
 
     private final ItemStack costB;
@@ -22,15 +21,18 @@ public class MerchantOffer {
         this(pBaseCostA, ItemStack.EMPTY, pResult, pMaxUses, pXp, pPriceMultiplier);
     }
 
-    public MerchantOffer(ItemStack pBaseCostA, ItemStack pCostB, ItemStack pResult, int pMaxUses, int pXp, float pPriceMultiplier) {
+    public MerchantOffer(ItemStack pBaseCostA, ItemStack pCostB, ItemStack pResult, int pMaxUses, int pXp,
+            float pPriceMultiplier) {
         this(pBaseCostA, pCostB, pResult, 0, pMaxUses, pXp, pPriceMultiplier);
     }
 
-    public MerchantOffer(ItemStack pBaseCostA, ItemStack pCostB, ItemStack pResult, int pUses, int pMaxUses, int pXp, float pPriceMultiplier) {
+    public MerchantOffer(ItemStack pBaseCostA, ItemStack pCostB, ItemStack pResult, int pUses, int pMaxUses,
+            int pXp, float pPriceMultiplier) {
         this(pBaseCostA, pCostB, pResult, pUses, pMaxUses, pXp, pPriceMultiplier, 0);
     }
 
-    public MerchantOffer(ItemStack pBaseCostA, ItemStack pCostB, ItemStack pResult, int pUses, int pMaxUses, int pXp, float pPriceMultiplier, int pDemand) {
+    public MerchantOffer(ItemStack pBaseCostA, ItemStack pCostB, ItemStack pResult, int pUses, int pMaxUses,
+            int pXp, float pPriceMultiplier, int pDemand) {
         this.baseCostA = pBaseCostA;
         this.costB = pCostB;
         this.result = pResult;
@@ -50,7 +52,7 @@ public class MerchantOffer {
             return ItemStack.EMPTY;
         } else {
             int i = this.baseCostA.getCount();
-            int j = Math.max(0, Mth.floor((float) (i * this.demand) * this.priceMultiplier));
+            int j = Math.max(0, Mth.floor((float)(i * this.demand) * this.priceMultiplier));
             return this.baseCostA.copyWithCount(Mth.clamp(i + j + this.specialPriceDiff, 1, this.baseCostA.getMaxStackSize()));
         }
     }
@@ -62,7 +64,6 @@ public class MerchantOffer {
     public ItemStack getResult() {
         return this.result;
     }
-
 
     public void updateDemand() {
         this.demand = this.demand + this.uses - (this.maxUses - this.uses);

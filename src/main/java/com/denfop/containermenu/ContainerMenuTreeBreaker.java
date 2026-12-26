@@ -4,7 +4,6 @@ import com.denfop.blockentity.mechanism.BlockEntityTreeBreaker;
 import net.minecraft.world.entity.player.Player;
 
 public class ContainerMenuTreeBreaker extends ContainerMenuFullInv<BlockEntityTreeBreaker> {
-
     public ContainerMenuTreeBreaker(BlockEntityTreeBreaker tileEntityChickenFarm, Player var1) {
         super(tileEntityChickenFarm, var1);
         for (int i = 0; i < 18; i++) {
@@ -14,5 +13,4 @@ public class ContainerMenuTreeBreaker extends ContainerMenuFullInv<BlockEntityTr
             this.addSlotToContainer(new SlotInvSlot(tileEntityChickenFarm.upgradeSlot, i, 10 + i * 18, 65));
         }
     }
-
 }

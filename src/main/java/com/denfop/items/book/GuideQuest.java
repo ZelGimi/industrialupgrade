@@ -29,7 +29,6 @@ import java.util.Objects;
 import static com.denfop.items.book.ScreenBook.background1;
 
 public class GuideQuest {
-
     private final Quest quest;
     private final int x;
     private final int y;
@@ -76,8 +75,6 @@ public class GuideQuest {
 
             for (ItemStack existing : stacks) {
                 if (ItemStack.isSameItem(existing, stack)) {
-
-
                     existing.grow(stack.getCount());
                     merged = true;
                     break;
@@ -91,75 +88,38 @@ public class GuideQuest {
     }
 
     public boolean isUnlocked() {
-        return isUnlocked;
+        return player != null && com.denfop.api.guidebook.QuestProgress.technology(quest)
+                ? !com.denfop.api.guidebook.QuestProgress.dependenciesMet(quest, com.denfop.api.guidebook.QuestProgress
+                .clientData(player.getUUID())) : isUnlocked;
     }
 
     public boolean hasAllItems(Player player, List<ItemStack> requiredItems) {
-        for (FluidStack fluidStack : getQuest().fluidStacks) {
-            int amount = fluidStack.getAmount();
-            for (int i = 0; i < player.getInventory().items.size(); i++) {
-                ItemStack inInventory = player.getInventory().items.get(i);
-                if (FluidUtil.getFluidHandler(inInventory).orElse(null) != null) {
-                    final IFluidHandlerItem handler = FluidUtil.getFluidHandler(inInventory).orElse(null);
-                    if (!handler.getFluidInTank(0).isEmpty() && FluidStack
-                            .isSameFluid(handler.getFluidInTank(0), fluidStack)) {
-                        if (handler.getFluidInTank(0).getAmount() < fluidStack.getAmount()) {
-                            amount -= handler.getFluidInTank(0).getAmount();
-                        } else {
-                            amount = 0;
-                            break;
-                        }
-                    }
-                }
-            }
-            if (amount != 0) {
-                return false;
-            }
-        }
-        for (ItemStack required : requiredItems) {
-            int neededCount = required.getCount();
-            int foundCount = 0;
-
-            for (int i = 0; i < player.getInventory().items.size(); i++) {
-                ItemStack inInventory = player.getInventory().items.get(i);
-
-
-                if (!ItemStack.isSameItem(inInventory, required)) {
-                    continue;
-                }
-                foundCount += inInventory.getCount();
-                if (foundCount >= neededCount) {
-                    break;
-                }
-            }
-
-            if (foundCount < neededCount) {
-                return false;
-            }
-        }
-
-        return true;
+        return player != null && com.denfop.api.guidebook.QuestProgress.matches(player, quest);
     }
 
     public void drawForegroundLayer(ScreenBook guiIU, GuiGraphics poseStack, int x, int y) {
         int startX = x;
         int startY = y;
-        if (startX >= this.x + offsetX1 + 191 && startX <= this.x + offsetX1 + 191 + 13 && startY >= this.y + offsetY1 + 4 && startY <= this.y + offsetY1 + 15) {
+        if (startX >= this.x + offsetX1 + 191 && startX <= this.x + offsetX1 + 191 + 13 && startY >= this.y
+                + offsetY1 + 4 && startY <= this.y + offsetY1 + 15) {
             hover = true;
         } else {
             hover = false;
         }
-        if (startX >= this.x + offsetX1 + 15 && startX <= this.x + offsetX1 + 34 && startY >= this.y + offsetY1 + 37 && startY <= this.y + offsetY1 + 55) {
+        if (startX >= this.x + offsetX1 + 15 && startX <= this.x + offsetX1 + 34 && startY >= this.y + offsetY1
+                + 37 && startY <= this.y + offsetY1 + 55) {
             hoverButton = true;
         } else {
             hoverButton = false;
         }
-        if (startX >= this.x + offsetX1 + 50 && startX <= this.x + offsetX1 + 50 + 206 - 68 && startY >= this.y + offsetY1 + 42 && startY <= this.y + offsetY1 + 42 + 196 - 182) {
+        if (startX >= this.x + offsetX1 + 50 && startX <= this.x + offsetX1 + 50 + 206 - 68 && startY >= this.y
+                + offsetY1 + 42 && startY <= this.y + offsetY1 + 42 + 196 - 182) {
             hoverSkip = true;
         } else {
             hoverSkip = false;
         }
-        if (startX >= this.x + offsetX1 + 195 && startX <= this.x + offsetX1 + 195 + 11 && startY >= this.y + offsetY1 + 17 && startY <= this.y + offsetY1 + 17 + 11) {
+        if (startX >= this.x + offsetX1 + 195 && startX <= this.x + offsetX1 + 195 + 11 && startY >= this.y
+                + offsetY1 + 17 && startY <= this.y + offsetY1 + 17 + 11) {
             hoverBookMark = true;
         } else {
             hoverBookMark = false;
@@ -192,16 +152,30 @@ public class GuideQuest {
                         x,
                         y
                 );
-
             }
         }
         poseStack.pose().popPose();
     }
 
+    public boolean openQuestJei(int x, int y, boolean process) {
+        if (!com.denfop.api.guidebook.QuestProgress.technology(quest))
+            return false;
+        int left = this.x + offsetX1 + 6, top = this.y + offsetY1 + 64;
+        if (x < left || x >= left + 198 || y < top || y >= top + 18)
+            return false;
+        int index = (itemPage - 1) * 11 + (x - left) / 18;
+        if (index < quest.itemStacks.size())
+            return com.denfop.api.widget.QuestJeiBridge.openItem(quest.itemStacks.get(index), process);
+        index -= quest.itemStacks.size();
+        return index < quest.fluidStacks.size() && com.denfop.api.widget.QuestJeiBridge.openFluid(quest.fluidStacks.get(index),
+                process);
+    }
+
     public boolean isRemove(int x, int y) {
         int startX = x;
         int startY = y;
-        return startX >= this.x + offsetX1 + 191 && startX <= this.x + offsetX1 + 191 + 13 && startY >= this.y + offsetY1 + 4 && startY <= this.y + offsetY1 + 15;
+        return startX >= this.x + offsetX1 + 191 && startX <= this.x + offsetX1 + 191 + 13 && startY >= this.y
+                + offsetY1 + 4 && startY <= this.y + offsetY1 + 15;
     }
 
     public int getLastMouseX1() {
@@ -247,30 +221,33 @@ public class GuideQuest {
         guiIU.bindTexture(background1);
         guiIU.drawTexturedModalRect(poseStack, mouseX + x + offsetX1, mouseY + y + offsetY1, 0, 0, width, height);
         if (hover) {
-            guiIU.drawTexturedModalRect(poseStack, mouseX + x + offsetX1 + 191, mouseY + y + offsetY1 + 4, 243, 12, 13, 12);
+            guiIU.drawTexturedModalRect(poseStack, mouseX + x + offsetX1 + 191, mouseY + y + offsetY1 + 4,
+                    243, 12, 13, 12);
         } else {
-            guiIU.drawTexturedModalRect(poseStack, mouseX + x + offsetX1 + 191, mouseY + y + offsetY1 + 4, 243, 0, 13, 12);
-
+            guiIU.drawTexturedModalRect(poseStack, mouseX + x + offsetX1 + 191, mouseY + y + offsetY1 + 4,
+                    243, 0, 13, 12);
         }
         if (isComplete) {
-            guiIU.drawTexturedModalRect(poseStack, mouseX + x + offsetX1 + 15, mouseY + y + offsetY1 + 37, 236, 85, 20, 19);
+            guiIU.drawTexturedModalRect(poseStack, mouseX + x + offsetX1 + 15, mouseY + y + offsetY1 + 37,
+                    236, 85, 20, 19);
         } else {
             if (hasAllItems(player, stacks) && !this.isUnlocked()) {
                 if (!hoverButton) {
-                    guiIU.drawTexturedModalRect(poseStack, mouseX + x + offsetX1 + 15, mouseY + y + offsetY1 + 37, 236, 25, 20, 19);
+                    guiIU.drawTexturedModalRect(poseStack, mouseX + x + offsetX1 + 15, mouseY + y + offsetY1
+                            + 37, 236, 25, 20, 19);
                 } else {
-                    guiIU.drawTexturedModalRect(poseStack, mouseX + x + offsetX1 + 15, mouseY + y + offsetY1 + 37, 236, 45, 20, 19);
+                    guiIU.drawTexturedModalRect(poseStack, mouseX + x + offsetX1 + 15, mouseY + y + offsetY1
+                            + 37, 236, 45, 20, 19);
                 }
             } else {
-                guiIU.drawTexturedModalRect(poseStack, mouseX + x + offsetX1 + 15, mouseY + y + offsetY1 + 37, 236, 65, 20, 19);
-
+                guiIU.drawTexturedModalRect(poseStack, mouseX + x + offsetX1 + 15, mouseY + y + offsetY1 + 37,
+                        236, 65, 20, 19);
             }
         }
 
         String name = quest.getLocalizedName();
         int textWidth = guiIU.getStringWidth(name);
         float scale = 1.0f;
-
 
         if (textWidth > 120) {
             scale = 120f / textWidth;
@@ -280,11 +257,9 @@ public class GuideQuest {
         pose.pushPose();
         pose.scale(scale, scale, 1.0f);
 
-
         int centerX = mouseX + x + offsetX1 + 5 + width / 2;
-        int textX = (int) ((centerX / scale) - (textWidth / 2.0f));
-        int textY = (int) ((mouseY + y + offsetY1 + 5) / scale);
-
+        int textX = (int)((centerX / scale) - (textWidth / 2.0f));
+        int textY = (int)((mouseY + y + offsetY1 + 5) / scale);
 
         poseStack.drawString(Minecraft.getInstance().font, ChatFormatting.WHITE + name, textX, textY, 0, false);
         pose.scale(1 / scale, 1 / scale, 1);
@@ -295,7 +270,8 @@ public class GuideQuest {
                 mouseY + y + offsetY1 + 25, 0
         );
 
-        new ItemWidget(guiIU, x + offsetX1 + 17, y + offsetY1 + 16, () -> quest.icon).drawBackground(poseStack, mouseX, mouseY);
+        new ItemWidget(guiIU, x + offsetX1 + 17, y + offsetY1 + 16,() -> quest.icon).drawBackground(poseStack,
+                mouseX, mouseY);
         List<String> lines = guiIU.splitTextToLines(quest.getLocalizedDescription(), width - 15, 1
         );
         maxPage = Math.max(1, lines.size() - 6);
@@ -347,15 +323,17 @@ public class GuideQuest {
                 ).drawBackground(poseStack, mouseX, mouseY);
             } else {
                 final int finalI = i - quest.itemStacks.size();
-                new FluidDefaultWidget(guiIU, x + offsetX1 + 6 + j * 18, y + offsetY1 + 64, quest.fluidStacks.get(finalI)).drawBackground(
+                new FluidDefaultWidget(guiIU, x + offsetX1 + 6 + j * 18, y + offsetY1 + 64, quest.fluidStacks.get(finalI))
+                        .drawBackground(
                         poseStack, mouseX,
                         mouseY
                 );
-
             }
         }
         guiIU.bindTexture(background1);
-        if (!isUnlocked && (!getQuest().itemStacks.isEmpty() || !getQuest().fluidStacks.isEmpty())) {
+        if (!isComplete && !isUnlocked() && player != null
+                && com.denfop.api.guidebook.QuestProgress.clientPending(player, quest)
+                && !com.denfop.api.guidebook.QuestProgress.informational(quest)) {
             guiIU.drawTexturedModalRect(poseStack,
                     mouseX + x + offsetX1 + 50,
                     mouseY + y + offsetY1 + 42,
@@ -376,7 +354,7 @@ public class GuideQuest {
             }
             guiIU.drawString(poseStack, ChatFormatting.GREEN +
                             Localization.translate("iu.quest.task.skip"),
-                    mouseX + x + offsetX1 + 5 + width / 2 - guiIU.getStringWidth("iu.quest.task." + quest.typeQuest.name().toLowerCase()) / 2,
+                    mouseX + x + offsetX1 + 50 + (206 - 68) / 2 - guiIU.getStringWidth(Localization.translate("iu.quest.task.skip")) / 2,
                     mouseY + y + offsetY1 + 45, 0
             );
         }
@@ -388,7 +366,6 @@ public class GuideQuest {
                 11,
                 11
         );
-
 
         if (((ScreenBook<?>) guiIU).hasBookMark(tab, id)) {
             guiIU.drawTexturedModalRect(poseStack,
@@ -452,7 +429,6 @@ public class GuideQuest {
         } else {
             page--;
             page = Math.max(1, page);
-
         }
     }
 
@@ -463,7 +439,6 @@ public class GuideQuest {
         } else {
             itemPage--;
             itemPage = Math.max(1, itemPage);
-
         }
     }
 
@@ -508,7 +483,6 @@ public class GuideQuest {
         } else {
             page--;
             page = Math.max(1, page);
-
         }
         return page != this.page;
     }
@@ -521,33 +495,29 @@ public class GuideQuest {
         } else {
             itemPage--;
             itemPage = Math.max(1, itemPage);
-
         }
         return itemPage != this.itemPage;
     }
 
     public boolean isComplete(Player player, int tab) {
-        if (hasAllItems(player, stacks) && hoverButton && !isUnlocked) {
-            return GuideBookCore.uuidGuideMap.get(player.getUUID()).get(GuideBookCore.instance.getGuideTabs().get(tab).unLocalized).contains(quest.unLocalizedName);
-        }
-        return false;
+        return hoverButton && !isUnlocked() && com.denfop.api.guidebook.QuestProgress.clientPending(player,
+                quest) && hasAllItems(player, stacks);
     }
 
     public void complete(Player player, int tab) {
-        Minecraft.getInstance().getToasts().addToast(new GuideToast(this.quest));
-        new PacketUpdateCompleteQuest(player, GuideBookCore.instance.getGuideTabs().get(tab).unLocalized, quest.unLocalizedName);
+        new PacketUpdateCompleteQuest(player, GuideBookCore.instance.getGuideTabs().get(this.tab).unLocalized,
+                quest.unLocalizedName);
     }
 
     public boolean isSkip(Player player, int tab) {
-        if (hoverSkip && !isUnlocked && (!getQuest().itemStacks.isEmpty() || !getQuest().fluidStacks.isEmpty())) {
-            return GuideBookCore.uuidGuideMap.get(player.getUUID()).get(GuideBookCore.instance.getGuideTabs().get(tab).unLocalized).contains(quest.unLocalizedName);
-        }
-        return false;
+        return hoverSkip && player != null && !isUnlocked()
+                && com.denfop.api.guidebook.QuestProgress.clientPending(player, quest)
+                && !com.denfop.api.guidebook.QuestProgress.informational(quest);
     }
 
     public void skip(Player player, int tab) {
-        Minecraft.getInstance().getToasts().addToast(new GuideToast(this.quest));
-        new PacketUpdateSkipQuest(player, GuideBookCore.instance.getGuideTabs().get(tab).unLocalized, quest.unLocalizedName);
+        new PacketUpdateSkipQuest(player, GuideBookCore.instance.getGuideTabs().get(this.tab).unLocalized,
+                quest.unLocalizedName);
     }
 
     public boolean isBookMark(Player player, int tab) {

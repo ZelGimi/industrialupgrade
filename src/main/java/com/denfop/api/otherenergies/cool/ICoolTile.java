@@ -9,11 +9,9 @@ import java.util.List;
 import java.util.Map;
 
 public interface ICoolTile {
-
     BlockPos getPos();
 
     BlockEntity getTile();
-
 
     long getIdNetwork();
 

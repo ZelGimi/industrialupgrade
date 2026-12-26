@@ -1,6 +1,5 @@
 package com.denfop.api.windsystem;
 
-
 import net.minecraft.world.phys.Vec3;
 
 import java.util.Collections;
@@ -16,7 +15,6 @@ public enum EnumWindSide {
     SW(EnumHorizonSide.SW),
     SE(EnumHorizonSide.ES);
     private final List<EnumHorizonSide> list;
-
 
     EnumWindSide(EnumHorizonSide list) {
         this.list = Collections.singletonList(list);

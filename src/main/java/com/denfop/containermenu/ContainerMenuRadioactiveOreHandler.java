@@ -4,7 +4,6 @@ import com.denfop.blockentity.mechanism.BlockEntityRadioactiveOreHandler;
 import net.minecraft.world.entity.player.Player;
 
 public class ContainerMenuRadioactiveOreHandler extends ContainerMenuFullInv<BlockEntityRadioactiveOreHandler> {
-
     public ContainerMenuRadioactiveOreHandler(final Player player, final BlockEntityRadioactiveOreHandler base) {
         super(player, base);
         this.addSlotToContainer(new SlotInvSlot(base.inputSlotA, 0, 50, 35));
@@ -13,7 +12,5 @@ public class ContainerMenuRadioactiveOreHandler extends ContainerMenuFullInv<Blo
         for (int i = 0; i < 4; i++) {
             addSlotToContainer(new SlotInvSlot(base.upgradeSlot, i, 152, 8 + i * 18));
         }
-
     }
-
 }

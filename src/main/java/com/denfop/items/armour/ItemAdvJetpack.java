@@ -40,7 +40,6 @@ import javax.annotation.Nonnull;
 import java.util.List;
 
 public class ItemAdvJetpack extends ItemArmorEnergy implements EnergyItem, ISpecialArmor, IProperties, UpgradeItem {
-
     private final String armorName;
     private final double maxStorage;
     private final double transferLimit;
@@ -100,23 +99,28 @@ public class ItemAdvJetpack extends ItemArmorEnergy implements EnergyItem, ISpec
         return nbt.getString("mode").equals(property) ? 1.0F : 0.0F;
     }
 
-
     @Override
     public void inventoryTick(ItemStack itemStack, Level world, Entity p_41406_, int p_41407_, boolean p_41408_) {
-
         if (!UpgradeSystem.system.hasInMap(itemStack)) {
             NeoForge.EVENT_BUS.post(new EventItemLoad(world, this, itemStack));
         }
         if (p_41407_ >= Inventory.INVENTORY_SIZE && p_41407_ < Inventory.INVENTORY_SIZE + 4 && p_41406_ instanceof Player player)
-            this.onArmorTick(itemStack, world, (Player) p_41406_);
+            this.onArmorTick(itemStack, world,(Player) p_41406_);
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, Item.TooltipContext tooltipContext, List<Component> tooltip, TooltipFlag flag) {
+    public void appendHoverText(ItemStack stack, Item.TooltipContext tooltipContext, List<Component> tooltip,
+            TooltipFlag flag) {
         super.appendHoverText(stack, tooltipContext, tooltip, flag);
+        tooltip.add(Component.translatable("iu.jetpack.thrust"));
+        tooltip.add(Component.translatable("iu.jetpack.hover", KeyboardClient.verticalmode.getKey().getDisplayName()));
+        tooltip.add(Component.translatable(ModUtils.nbt(stack).getBoolean("hoverMode")
+                ? "iu.jetpack.hover.on" : "iu.jetpack.hover.off"));
+        tooltip.add(Component.translatable("iu.jetpack.energy"));
 
         if (UpgradeSystem.system.hasModules(EnumInfoUpgradeModules.FLY, stack)) {
-            tooltip.add(Component.literal(Localization.translate("iu.fly") + " " + ModUtils.Boolean(stack.getOrDefault(DataComponentsInit.JETPACK, false))));
+            tooltip.add(Component.literal(Localization.translate("iu.fly") + " " + ModUtils.Boolean(stack.getOrDefault(DataComponentsInit
+                    .JETPACK, false))));
             tooltip.add(Component.literal(Localization.translate("iu.fly_need")));
 
             if (!KeyboardIU.isKeyDown(InputConstants.KEY_LSHIFT)) {
@@ -124,7 +128,8 @@ public class ItemAdvJetpack extends ItemArmorEnergy implements EnergyItem, ISpec
             }
 
             if (KeyboardIU.isKeyDown(InputConstants.KEY_LSHIFT)) {
-                tooltip.add(Component.literal(Localization.translate("iu.changemode_fly") + com.denfop.utils.ModUtils.cleanComponentString(KeyboardClient.flymode.getKey().getDisplayName().getString())));
+                tooltip.add(Component.literal(Localization.translate("iu.changemode_fly") + KeyboardClient.flymode.getKey()
+                        .getDisplayName().getString()));
             }
         }
     }
@@ -144,7 +149,8 @@ public class ItemAdvJetpack extends ItemArmorEnergy implements EnergyItem, ISpec
     }
 
     @Override
-    public @Nullable ResourceLocation getArmorTexture(
+    public @Nullable
+    ResourceLocation getArmorTexture(
             ItemStack stack,
             Entity entity,
             EquipmentSlot slot,
@@ -155,10 +161,12 @@ public class ItemAdvJetpack extends ItemArmorEnergy implements EnergyItem, ISpec
         CompoundTag nbtData = ModUtils.nbt(stack);
 
         if (!nbtData.getString("mode").isEmpty()) {
-            return ResourceLocation.parse(Constants.TEXTURES + ":textures/armor/" + this.armorName + "_" + nbtData.getString("mode") + "_" + suffix + ".png");
+            return ResourceLocation.parse(Constants.TEXTURES + ":textures/armor/" + this.armorName + "_" + nbtData.getString("mode")
+                    + "_" + suffix + ".png");
         }
 
-        return ResourceLocation.parse(Constants.TEXTURES + ":textures/armor/" + this.armorName + "_" + suffix + ".png");
+        return ResourceLocation.parse(Constants.TEXTURES + ":textures/armor/" + this.armorName + "_" + suffix
+                + ".png");
     }
 
     public double getCharge(ItemStack itemStack) {
@@ -179,7 +187,7 @@ public class ItemAdvJetpack extends ItemArmorEnergy implements EnergyItem, ISpec
             float dropPercentage = 0.05F;
 
             if (this.getCharge(jetpack) / this.getMaxEnergy(jetpack) <= (double) dropPercentage) {
-                power = (float) ((double) power * (this.getCharge(jetpack) / (this.getMaxEnergy(jetpack) * (double) dropPercentage)));
+                power = (float)((double) power * (this.getCharge(jetpack) / (this.getMaxEnergy(jetpack) * (double) dropPercentage)));
             }
 
             if (IUCore.keyboard.isForwardKeyDown(player)) {
@@ -199,20 +207,20 @@ public class ItemAdvJetpack extends ItemArmorEnergy implements EnergyItem, ISpec
             }
 
             int worldHeight = player.level().getHeight();
-            int maxFlightHeight = electric ? (int) ((float) worldHeight / 1.28F) : worldHeight;
+            int maxFlightHeight = electric ? (int)((float) worldHeight / 1.28F) : worldHeight;
             double y = player.getY();
-            if (y > (double) (maxFlightHeight - 25)) {
+            if (y > (double)(maxFlightHeight - 25)) {
                 if (y > (double) maxFlightHeight) {
                     y = maxFlightHeight;
                 }
 
-                power = (float) ((double) power * (((double) maxFlightHeight - y) / 25.0D));
+                power = (float)((double) power * (((double) maxFlightHeight - y) / 25.0D));
             }
 
             Vec3 affectedMotion = player.getDeltaMovement();
 
             double prevmotion = affectedMotion.y;
-            double moveY = Math.min(affectedMotion.y + (double) (power * 0.2F), 0.6000000238418579D);
+            double moveY = Math.min(affectedMotion.y + (double)(power * 0.2F), 0.6000000238418579D);
             player.setDeltaMovement(affectedMotion.x, moveY, affectedMotion.z);
 
             if (hoverMode) {
@@ -315,7 +323,6 @@ public class ItemAdvJetpack extends ItemArmorEnergy implements EnergyItem, ISpec
     public double getTransferEnergy(ItemStack itemStack) {
         return this.transferLimit;
     }
-
 
     public void onArmorTick(@Nonnull ItemStack itemStack, @Nonnull Level world, Player player) {
         if (!player.getInventory().armor.get(2).is(itemStack.getItem())) {

@@ -18,7 +18,6 @@ import net.minecraft.world.item.ItemStack;
 import java.util.Objects;
 
 public class ContainerMenuEFReader extends ContainerMenuHandHeldInventory<EFReaderInventory> {
-
     private final EnergyTile tile;
     private final int current;
 
@@ -65,7 +64,8 @@ public class ContainerMenuEFReader extends ContainerMenuHandHeldInventory<EFRead
                 }
                 assert this.getSlotFromInventory(player.getInventory(), button) != null;
 
-                boolean swapOut = this.base.isThisContainer(this.getSlotFromInventory(player.getInventory(), button).getItem());
+                boolean swapOut = this.base.isThisContainer(this.getSlotFromInventory(player.getInventory(),
+                        button).getItem());
                 boolean swapTo = this.base.isThisContainer(this.slots.get(slot).getItem());
                 if (swapOut || swapTo) {
                     for (int i = 0; i < 9; ++i) {
@@ -98,7 +98,6 @@ public class ContainerMenuEFReader extends ContainerMenuHandHeldInventory<EFRead
         this.setCarried(stack);
     }
 
-
     public ItemStack slotClick1(int slotId, int dragType, ClickType clickType, Player player) {
         super.clicked(
                 slotId,
@@ -109,17 +108,14 @@ public class ContainerMenuEFReader extends ContainerMenuHandHeldInventory<EFRead
         return getCarried();
     }
 
-
     @Override
     public void broadcastChanges() {
         super.broadcastChanges();
         NodeStats nodeStats = EnergyNetGlobal.instance.getNodeStats(this.tile, this.player.level());
 
         if (player instanceof ServerPlayer) {
-            new PacketItemStackUpdate("energySink", nodeStats.getEnergyIn(), (ServerPlayer) player);
-            new PacketItemStackUpdate("energySource", nodeStats.getEnergyOut(), (ServerPlayer) player);
+            new PacketItemStackUpdate("energySink", nodeStats.getEnergyIn(),(ServerPlayer) player);
+            new PacketItemStackUpdate("energySource", nodeStats.getEnergyOut(),(ServerPlayer) player);
         }
-
     }
-
 }

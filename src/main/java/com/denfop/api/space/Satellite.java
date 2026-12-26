@@ -1,6 +1,5 @@
 package com.denfop.api.space;
 
-
 import net.minecraft.resources.ResourceLocation;
 
 import java.util.ArrayList;
@@ -8,7 +7,6 @@ import java.util.List;
 import java.util.Objects;
 
 public class Satellite implements ISatellite {
-
     private final String name;
     private final ISystem system;
     private final ResourceLocation textureLocation;
@@ -27,8 +25,10 @@ public class Satellite implements ISatellite {
     List<IBaseResource> baseResourceList;
 
     public Satellite(
-            String name, ISystem system, ResourceLocation textureLocation, EnumLevels levels, IPlanet planet, int temperature
-            , boolean pressure, double distance, EnumType type, boolean oxygen, boolean colonies, int angle, double time,
+            String name, ISystem system, ResourceLocation textureLocation, EnumLevels levels, IPlanet planet,
+            int temperature
+            , boolean pressure, double distance, EnumType type, boolean oxygen, boolean colonies, int angle,
+            double time,
             double size, double rotation
     ) {
         this.name = name;
@@ -161,5 +161,4 @@ public class Satellite implements ISatellite {
     public boolean canHaveColonies() {
         return this.colonies;
     }
-
 }

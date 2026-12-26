@@ -9,11 +9,10 @@ import java.util.function.Function;
 import java.util.stream.Collectors;
 
 public final class StringRepresentableCodec {
-
     private StringRepresentableCodec() {
     }
 
-    public static <E extends Enum<E> & StringRepresentable> Codec<E> of(final E[] values) {
+    public static<E extends Enum<E> & StringRepresentable> Codec<E> of(final E[] values) {
         final Map<String, E> lookup = Arrays.stream(values)
                 .collect(Collectors.toMap(StringRepresentable::getSerializedName, Function.identity()));
 
@@ -22,9 +21,9 @@ public final class StringRepresentableCodec {
                     final E value = lookup.get(key);
                     if (value == null) {
                         throw new IllegalArgumentException("Unknown enum key: " + key);
-                    }
+            }
                     return value;
-                },
+        },
                 StringRepresentable::getSerializedName
         );
     }

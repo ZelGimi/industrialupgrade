@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.blockentity.MultiBlockEntity;
@@ -30,15 +29,13 @@ import java.util.List;
 
 public class BlockEntityModuleMachine extends BlockEntityElectricMachine
         implements IUpdatableTileEvent {
-
-
     public final InventoryModule inputslot;
     public final InventoryModule inputslotA;
     public List<TagKey<Item>> listItems = new ArrayList<>();
 
     public BlockEntityModuleMachine(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismDouble("module_handler_energy_storage", 0.0D), 10, 0, BlockBaseMachineEntity.modulator, pos, state);
-
+        super(ModConfig.mechanismDouble("module_handler_energy_storage", 0.0D), 10, 0, BlockBaseMachineEntity.modulator,
+                pos, state);
 
         this.inputslot = new InventoryModule(this, 0, 27);
         inputslot.setStackSizeLimit(1);
@@ -59,9 +56,9 @@ public class BlockEntityModuleMachine extends BlockEntityElectricMachine
         this.inputslot.update();
     }
 
-
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player entityPlayer, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player entityPlayer,
+            ContainerMenuBase<? extends CustomWorldContainer> menu) {
         return new ScreenModuleMachine((ContainerMenuModuleMachine) menu);
     }
 
@@ -69,28 +66,23 @@ public class BlockEntityModuleMachine extends BlockEntityElectricMachine
         return new ContainerMenuModuleMachine(entityPlayer, this);
     }
 
-
     @Override
     public SoundEvent getSound() {
         return EnumSound.pen.getSoundEvent();
     }
 
-
     @Override
     public void updateTileServer(Player player, double event) {
         if (!this.inputslotA.isEmpty()) {
+            this.inputslot.update();
             initiate(2);
             initiate(0);
             List<String> listString = new ArrayList<>();
             for (TagKey<Item> tagKey : this.listItems) {
                 listString.add(tagKey.location().toString());
-
             }
 
             this.inputslotA.get(0).set(DataComponentsInit.LIST_STRING, listString);
         }
-
-
     }
-
 }

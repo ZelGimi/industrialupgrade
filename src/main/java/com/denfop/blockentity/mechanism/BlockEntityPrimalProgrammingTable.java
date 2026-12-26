@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.Recipes;
@@ -39,8 +38,6 @@ import java.util.UUID;
 
 public class BlockEntityPrimalProgrammingTable extends BlockEntityElectricMachine implements IUpdateTick, IHasRecipe,
         IUpdatableTileEvent {
-
-
     private static final int RED = 0;
     private static final int GRAY = 1;
     private static final int GREEN = 2;
@@ -60,12 +57,12 @@ public class BlockEntityPrimalProgrammingTable extends BlockEntityElectricMachin
     private int YELLOW_PERCENT = 100 - RED_PERCENT - GREEN_PERCENT;
 
     public BlockEntityPrimalProgrammingTable(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismDouble("primal_programming_table_energy_storage", 0.0D), 0, 1, BlockPrimalProgrammingTableEntity.primal_programming_table, pos, state);
+        super(ModConfig.mechanismDouble("primal_programming_table_energy_storage", 0.0D), 0, 1, BlockPrimalProgrammingTableEntity
+                .primal_programming_table, pos, state);
         this.output = null;
         this.componentProgress = this.addComponent(new ComponentProgress(this, 1,
                 (short) 300
         ));
-
 
         this.inputSlotA = new InventoryRecipes(this, "programming", this);
         Recipes.recipes.addInitRecipes(this);
@@ -75,7 +72,6 @@ public class BlockEntityPrimalProgrammingTable extends BlockEntityElectricMachin
         double ret = Math.round((base + extra) * multiplier);
         return (ret > 2.147483647E9D) ? Integer.MAX_VALUE : (int) ret;
     }
-
 
     private int[] generateColorStrip() {
         int[] data = new int[SIZE];
@@ -122,7 +118,6 @@ public class BlockEntityPrimalProgrammingTable extends BlockEntityElectricMachin
                 islandLength = totalColorCount;
             }
 
-
             boolean placed = false;
             int attempts = 0;
             while (!placed && attempts < MAX_ATTEMPTS) {
@@ -151,7 +146,6 @@ public class BlockEntityPrimalProgrammingTable extends BlockEntityElectricMachin
             }
         }
 
-
         if (startIndex > 0 && data[startIndex - 1] == color) {
             return false;
         }
@@ -167,7 +161,6 @@ public class BlockEntityPrimalProgrammingTable extends BlockEntityElectricMachin
         data[yellowStart] = YELLOW;
         data[yellowStart + 1] = YELLOW;
 
-
         if (yellowStart > 0) {
             data[yellowStart - 1] = GRAY;
         }
@@ -178,25 +171,26 @@ public class BlockEntityPrimalProgrammingTable extends BlockEntityElectricMachin
 
     public void updateTileServer(Player var1, double var2) {
         if (start && var2 == 0) {
-            this.componentProgress.addProgress(0, (short) ((short) 60 * (1 + data1.getOrDefault(var1.getUUID(), 0.0) / 66D)));
+            this.componentProgress.addProgress(0,(short)((short) 60 * (1 + data1.getOrDefault(var1.getUUID(),
+                    0.0) / 66D)));
             if (componentProgress.getProgress(0) >= 300) {
                 componentProgress.setProgress((short) 300);
                 if (!this.getWorld().isClientSide)
                     PrimitiveHandler.addExperience(EnumPrimitive.PCB, 0.75, var1.getUUID());
             }
-            GREEN_PERCENT = (int) (80 * (1 - 0.75 * componentProgress.getBar()));
-            RED_PERCENT = (int) (35 * (1 + 0.5 * componentProgress.getBar()));
+            GREEN_PERCENT = (int)(80 * (1 - 0.75 * componentProgress.getBar()));
+            RED_PERCENT = (int)(35 * (1 + 0.5 * componentProgress.getBar()));
             this.data = generateColorStrip();
         } else if (start && var2 == 1) {
-            this.componentProgress.addProgress(0, (short) -20);
+            this.componentProgress.addProgress(0,(short) -20);
             if (componentProgress.getProgress(0) < 0) {
                 componentProgress.setProgress((short) 0);
             }
-            GREEN_PERCENT = (int) (80 * (1 - 0.75 * componentProgress.getBar()));
-            RED_PERCENT = (int) (35 * (1 + 0.5 * componentProgress.getBar()));
+            GREEN_PERCENT = (int)(80 * (1 - 0.75 * componentProgress.getBar()));
+            RED_PERCENT = (int)(35 * (1 + 0.5 * componentProgress.getBar()));
             this.data = generateColorStrip();
         } else if (start && var2 == 2) {
-            this.componentProgress.setProgress(0, (short) 300);
+            this.componentProgress.setProgress(0,(short) 300);
             if (!this.getWorld().isClientSide)
                 PrimitiveHandler.addExperience(EnumPrimitive.PCB, 0.5, var1.getUUID());
         }
@@ -225,7 +219,6 @@ public class BlockEntityPrimalProgrammingTable extends BlockEntityElectricMachin
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     @Override
@@ -243,14 +236,11 @@ public class BlockEntityPrimalProgrammingTable extends BlockEntityElectricMachin
 
     @Override
     public void addInformation(final ItemStack stack, final List<String> tooltip) {
-
         super.addInformation(stack, tooltip);
     }
 
-
     public MachineRecipe getOutput() {
         this.output = this.inputSlotA.process();
-
 
         return this.output;
     }
@@ -276,7 +266,7 @@ public class BlockEntityPrimalProgrammingTable extends BlockEntityElectricMachin
         }
         if (start && componentProgress.getBar() >= 1) {
             this.inputSlotA.consume();
-            this.componentProgress.setProgress(0, (short) 0);
+            this.componentProgress.setProgress(0,(short) 0);
             this.outputSlot.add(this.output.getRecipe().getOutput().items);
             this.getOutput();
         }
@@ -287,7 +277,6 @@ public class BlockEntityPrimalProgrammingTable extends BlockEntityElectricMachin
                 entityPlayer, this);
     }
 
-
     public MultiBlockEntity getTeBlock() {
         return BlockPrimalProgrammingTableEntity.primal_programming_table;
     }
@@ -297,13 +286,10 @@ public class BlockEntityPrimalProgrammingTable extends BlockEntityElectricMachin
     }
 
     public void init() {
-
     }
-
 
     @Override
     public void onUpdate() {
-
     }
 
     @Override
@@ -316,11 +302,9 @@ public class BlockEntityPrimalProgrammingTable extends BlockEntityElectricMachin
         this.output = output;
     }
 
-
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player entityPlayer, ContainerMenuBase<? extends CustomWorldContainer> isAdmin) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player entityPlayer,
+            ContainerMenuBase<? extends CustomWorldContainer> isAdmin) {
         return new ScreenPrimalProgrammingTable((ContainerMenuPrimalProgrammingTable) isAdmin);
     }
-
-
 }

@@ -59,7 +59,8 @@ public enum EnumTypeInstruments {
             Blocks.POWERED_RAIL.defaultBlockState(),
             Blocks.ACTIVATOR_RAIL.defaultBlockState()
     ), ImmutableSet.of("pickaxe"),
-            Collections.singletonList(BlockTags.MINEABLE_WITH_PICKAXE), Arrays.asList(EnumOperations.DEFAULT, EnumOperations.BIGHOLES,
+            Collections.singletonList(BlockTags.MINEABLE_WITH_PICKAXE), Arrays.asList(EnumOperations.DEFAULT,
+            EnumOperations.BIGHOLES,
             EnumOperations.ORE, EnumOperations.TUNNEL
     )
     ),
@@ -429,7 +430,6 @@ public enum EnumTypeInstruments {
     public Set<BlockState> getMineableBlocks() {
         return mineableBlocks;
     }
-
 
     public Set<String> getToolType() {
         return toolType;

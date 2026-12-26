@@ -10,7 +10,6 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
 
 public class ScreenRodFactory<T extends ContainerMenuRodFactory> extends ScreenMain<ContainerMenuRodFactory> {
-
     public ScreenRodFactory(ContainerMenuRodFactory guiContainer) {
         super(guiContainer);
         this.addComponent(new ScreenWidget(this, 130, 55, EnumTypeComponent.ENERGY,
@@ -23,21 +22,17 @@ public class ScreenRodFactory<T extends ContainerMenuRodFactory> extends ScreenM
                 new WidgetDefault<>(new ComponentButton(this.container.base, 0, "-1") {
                     @Override
                     public void ClickEvent() {
-
                         super.ClickEvent();
-
-                    }
-                })
+            }
+        })
         ));
         this.addComponent(new ScreenWidget(this, 81 + EnumTypeComponent.RIGHT.getWeight() + 10, 60, EnumTypeComponent.RIGHT,
                 new WidgetDefault<>(new ComponentButton(this.container.base, 1, "+1") {
                     @Override
                     public void ClickEvent() {
-
                         super.ClickEvent();
-
-                    }
-                })
+            }
+        })
         ));
     }
 
@@ -47,10 +42,8 @@ public class ScreenRodFactory<T extends ContainerMenuRodFactory> extends ScreenM
         draw(poseStack, String.valueOf(this.container.base.type), 92, 65, 4210752);
     }
 
-
     @Override
     protected ResourceLocation getTexture() {
         return ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guimachine.png");
     }
-
 }

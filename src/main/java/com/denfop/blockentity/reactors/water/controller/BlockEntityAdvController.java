@@ -9,9 +9,9 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityAdvController extends BlockEntityMainController {
-
     public BlockEntityAdvController(BlockPos pos, BlockState state) {
-        super(InitMultiBlockSystem.AdvWaterReactorMultiBlock, EnumFluidReactors.A, BlockWaterReactorsEntity.water_adv_controller, pos, state);
+        super(InitMultiBlockSystem.AdvWaterReactorMultiBlock, EnumFluidReactors.A, BlockWaterReactorsEntity.water_adv_controller,
+                pos, state);
     }
 
     @Override
@@ -23,5 +23,4 @@ public class BlockEntityAdvController extends BlockEntityMainController {
     public BlockTileEntity getBlock() {
         return IUItem.water_reactors_component.getBlock(getTeBlock());
     }
-
 }

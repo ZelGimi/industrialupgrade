@@ -1,0 +1,15 @@
+{
+  "type": "industrialupgrade:body_resource",
+  "body": "haumea",
+  "chance": 50,
+  "inputs": [
+    {
+      "type": "fluid",
+      "amount": 1000,
+      "id": "industrialupgrade:iufluiddecane"
+    }
+  ],
+  "maxChance": 100,
+  "percent": 70,
+  "roverType": "satellite"
+}

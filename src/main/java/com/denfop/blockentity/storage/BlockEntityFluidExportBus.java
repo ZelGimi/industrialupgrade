@@ -9,8 +9,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityFluidExportBus extends BlockEntityBus implements Export {
-
-
     public BlockEntityFluidExportBus(BlockPos pos, BlockState state) {
         super(BlockStorageSystemEntity.fluid_exportbus, true, false, pos, state);
     }
@@ -22,5 +20,4 @@ public class BlockEntityFluidExportBus extends BlockEntityBus implements Export 
     public BlockTileEntity getBlock() {
         return IUItem.storageSystem.getBlock(getTeBlock());
     }
-
 }

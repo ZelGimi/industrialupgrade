@@ -14,9 +14,7 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
 
-
 public class ScreenAdditionGenStone<T extends ContainerMenuAdditionGenStone> extends ScreenMain<ContainerMenuAdditionGenStone> {
-
     public final ContainerMenuAdditionGenStone container;
 
     public ScreenAdditionGenStone(ContainerMenuAdditionGenStone container1) {
@@ -49,11 +47,11 @@ public class ScreenAdditionGenStone<T extends ContainerMenuAdditionGenStone> ext
         new TooltipWidget(this, 63, 64, 18, 18)
                 .withTooltip(Localization.translate("message.text.mode") + ": " +
                         (this.container.base.getMode() == BlockEntityBaseAdditionGenStone.Mode.DIORITE ?
-                                com.denfop.utils.ModUtils.cleanComponentString(this.container.base.diorite.getDisplayName().getString()) :
+                                this.container.base.diorite.getHoverName().getString() :
                                 this.container.base.getMode() == BlockEntityBaseAdditionGenStone.Mode.ANDESITE
                                         ?
-                                        com.denfop.utils.ModUtils.cleanComponentString(this.container.base.andesite.getDisplayName().getString())
-                                        : com.denfop.utils.ModUtils.cleanComponentString(this.container.base.granite.getDisplayName().getString())
+                                        this.container.base.andesite.getHoverName().getString()
+                                        : this.container.base.granite.getHoverName().getString()
                         ))
                 .drawForeground(poseStack, mouseX
                         , mouseY);
@@ -71,7 +69,6 @@ public class ScreenAdditionGenStone<T extends ContainerMenuAdditionGenStone> ext
         int xoffset = guiLeft;
         int yoffset = guiTop;
         bindTexture(getTexture());
-
 
         if (this.container.base.output == null) {
             this.drawItemStack(poseStack, container.base.granite, 64,
@@ -97,7 +94,6 @@ public class ScreenAdditionGenStone<T extends ContainerMenuAdditionGenStone> ext
             }
         }
 
-
         switch (this.container.base.getMode()) {
             case GRANITE:
                 this.drawItemStack(poseStack, container.base.granite, 63,
@@ -115,12 +111,9 @@ public class ScreenAdditionGenStone<T extends ContainerMenuAdditionGenStone> ext
                 );
                 break;
         }
-
     }
-
 
     public ResourceLocation getTexture() {
         return ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/GuiGenStone.png".toLowerCase());
     }
-
 }

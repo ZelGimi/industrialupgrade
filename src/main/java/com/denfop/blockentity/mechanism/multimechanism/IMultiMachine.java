@@ -5,7 +5,6 @@ import com.denfop.componets.HeatComponent;
 import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 
 public interface IMultiMachine {
-
     FluidTank getTank();
 
     int getSize(int size);

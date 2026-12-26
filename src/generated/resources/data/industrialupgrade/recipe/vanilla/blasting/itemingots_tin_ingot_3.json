@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 100,
+  "experience": 5.0,
+  "ingredient": {
+    "item": "industrialupgrade:asteroidore2/asteroid_tin_ore"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialupgrade:itemingots/tin_ingot"
+  }
+}

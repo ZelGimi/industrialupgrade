@@ -17,9 +17,7 @@ import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 import static com.denfop.api.widget.ScreenWidget.bindBlockTexture;
 import static com.denfop.api.widget.TankWidget.getSafeFluidSprite;
 
-
 public class WidgetDefault<T> {
-
     private final T component;
 
     public WidgetDefault(T component) {
@@ -65,7 +63,6 @@ public class WidgetDefault<T> {
                             screenWidget.getType().getHeight()
                     );
                 }
-
             } else if (this.component instanceof ComponentSteamEnergy) {
                 ComponentSteamEnergy component = (ComponentSteamEnergy) this.component;
 
@@ -239,12 +236,9 @@ public class WidgetDefault<T> {
         String text = "";
 
         if (this.component instanceof ComponentButton) {
-
             ComponentButton component = (ComponentButton) this.component;
             text = component.getText();
-
         } else if (this.component instanceof Energy) {
-
             Energy component = (Energy) this.component;
             text =
                     ModUtils.getString(Math.min(
@@ -252,38 +246,29 @@ public class WidgetDefault<T> {
                             component.getCapacity()
                     )) + "/" + ModUtils.getString(component.getCapacity()) + " " +
                             "EF";
-
         } else if (this.component instanceof PressureComponent) {
-
             PressureComponent component = (PressureComponent) this.component;
             text = "Pressure: " +
                     ModUtils.getString(Math.min(
                             component.getEnergy(),
                             component.getCapacity()
                     )) + "/" + ModUtils.getString(component.getCapacity());
-
         } else if (this.component instanceof ComponentTimer) {
-
             text =
                     ((ComponentTimer) this.component).getTime();
-
         } else if (this.component instanceof ComponentProgress) {
-
             text =
                     ModUtils.getString(Math.min(
                             100,
                             ((ComponentProgress) this.component).getBar() * 100
                     )) + "%";
-
         } else if (this.component instanceof ComponentBaseEnergy) {
-
             ComponentBaseEnergy component = (ComponentBaseEnergy) this.component;
             text =
                     ModUtils.getString(Math.min(
                             component.getEnergy(),
                             component.getCapacity()
                     )) + "/" + ModUtils.getString(component.getCapacity()) + component.getType().getPrefix();
-
         } else if (this.component instanceof ComponentProcessRender) {
             ComponentProcessRender component = (ComponentProcessRender) this.component;
             text = ModUtils.getString(component.getProcess().getProgress(screenWidget.getIndex()) * 100) + "%";
@@ -305,12 +290,10 @@ public class WidgetDefault<T> {
                 if (component
                         .getEnergy() == 100) {
                     text += "\n" + Localization.translate("iu.need_colling2");
-
                 } else if (component
                         .getEnergy() >= 50 && component
                         .getEnergy() < 100) {
                     text += "\n" + Localization.translate("iu.need_colling1");
-
                 } else if (component
                         .getEnergy() < 50 && component
                         .getEnergy() > 10) {
@@ -326,7 +309,6 @@ public class WidgetDefault<T> {
                 component.createDelegate();
             }
 
-
             text =
                     ModUtils.getString(component
                             .getEnergy()) + "°C" + "/" + ModUtils.getString(component.getCapacity()) + "°C";
@@ -335,7 +317,6 @@ public class WidgetDefault<T> {
                     text += "\n" + Localization.translate("iu.need_heat");
                 }
             }
-
         } else if (this.component instanceof FluidTank) {
             FluidTank component = (FluidTank) this.component;
             String text1;
@@ -345,11 +326,8 @@ public class WidgetDefault<T> {
             text = "Fluid " + text1 + ": " +
                     ModUtils.getString(component
                             .getFluidAmount()) + "/" + ModUtils.getString(component.getCapacity());
-
         }
-
 
         return text;
     }
-
 }

@@ -18,7 +18,6 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
 public class BlockEntityBasePump extends BlockEntityMultiBlockElement implements IPump {
-
     private final int levelBlock;
     private final Inventory slot;
     private int power;
@@ -91,8 +90,8 @@ public class BlockEntityBasePump extends BlockEntityMultiBlockElement implements
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
-
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenHeatPump((ContainerMenuHeatPump) menu);
     }
 
@@ -127,7 +126,6 @@ public class BlockEntityBasePump extends BlockEntityMultiBlockElement implements
         }
     }
 
-
     @Override
     public boolean hasOwnInventory() {
         return true;
@@ -157,5 +155,4 @@ public class BlockEntityBasePump extends BlockEntityMultiBlockElement implements
     public Inventory getSlot() {
         return slot;
     }
-
 }

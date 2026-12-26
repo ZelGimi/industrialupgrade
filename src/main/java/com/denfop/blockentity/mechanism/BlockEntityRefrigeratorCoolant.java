@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.blockentity.MultiBlockEntity;
@@ -35,8 +34,8 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import java.util.EnumSet;
 import java.util.Set;
 
-public class BlockEntityRefrigeratorCoolant extends BlockEntityElectricMachine implements IUpgradableBlock, IUpdatableTileEvent {
-
+public class BlockEntityRefrigeratorCoolant extends BlockEntityElectricMachine implements IUpgradableBlock,
+        IUpdatableTileEvent {
     public final InventoryUpgrade upgradeSlot;
     public final Fluids fluids;
     public final Fluids.InternalFluidTank tank;
@@ -44,7 +43,8 @@ public class BlockEntityRefrigeratorCoolant extends BlockEntityElectricMachine i
     public final InventoryTank fluidSlot;
 
     public BlockEntityRefrigeratorCoolant(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismDouble("cooling_rod_refrigerator_energy_storage", 400.0D), 14, 1, BlockBaseMachine3Entity.refrigerator_coolant, pos, state);
+        super(ModConfig.mechanismDouble("cooling_rod_refrigerator_energy_storage", 400.0D), 14, 1, BlockBaseMachine3Entity
+                .refrigerator_coolant, pos, state);
         this.upgradeSlot = new InventoryUpgrade(this, 4);
         this.fluids = this.addComponent(new Fluids(this));
         this.tank = fluids.addTankInsert("input", 10000, Fluids.fluidPredicate(
@@ -52,8 +52,10 @@ public class BlockEntityRefrigeratorCoolant extends BlockEntityElectricMachine i
                 FluidName.fluidhydrogen.getInstance().get(),
                 FluidName.fluidnitrogen.getInstance().get()
         ));
-        this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("cooling_rod_refrigerator_soil_pollution_amount", 0.1D)));
-        this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("cooling_rod_refrigerator_air_pollution_amount", 0.1D)));
+        this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("cooling_rod_refrigerator_soil_pollution_amount",
+                0.1D)));
+        this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("cooling_rod_refrigerator_air_pollution_amount",
+                0.1D)));
         this.slot = new Inventory(this, Inventory.TypeItemSlot.INPUT, 1) {
             @Override
             public boolean canPlaceItem(final int index, final ItemStack stack) {
@@ -82,7 +84,8 @@ public class BlockEntityRefrigeratorCoolant extends BlockEntityElectricMachine i
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenRefrigerator((ContainerMenuRefrigerator) menu);
     }
 
@@ -99,11 +102,11 @@ public class BlockEntityRefrigeratorCoolant extends BlockEntityElectricMachine i
             }
         }
 
-
         if (this.energy.getEnergy() >= 50 && !this.slot.isEmpty() && this.tank.getFluidAmount() > 1) {
             ItemReactorCoolant coolant = (ItemReactorCoolant) this.slot.get(0).getItem();
             int need = coolant.needFill(this.slot.get(0));
-            if (coolant == IUItem.coolant.getItem() && this.tank.getFluid().getFluid() == FluidName.fluidhydrogen.getInstance().get() && need > 0) {
+            if (coolant == IUItem.coolant.getItem() && this.tank.getFluid().getFluid() == FluidName.fluidhydrogen.getInstance()
+                    .get() && need > 0) {
                 coolant.fill(this.slot.get(0));
                 this.tank.drain(1, IFluidHandler.FluidAction.EXECUTE);
                 this.setActive(true);
@@ -142,8 +145,5 @@ public class BlockEntityRefrigeratorCoolant extends BlockEntityElectricMachine i
 
     public void onLoaded() {
         super.onLoaded();
-
-
     }
-
 }

@@ -27,8 +27,6 @@ import net.minecraft.world.phys.BlockHitResult;
 import javax.annotation.Nonnull;
 
 public class ItemBook extends Item implements IItemStackInventory, IItemTab, IUpdatableItemStackEvent {
-
-
     private final String internalName;
     private String nameItem;
 
@@ -59,7 +57,6 @@ public class ItemBook extends Item implements IItemStackInventory, IItemTab, IUp
     public String getUnlocalizedName() {
         return "item." + this.internalName + ".name";
     }
-
 
     public void save(ItemStack stack, Player player) {
         ContainerItem containerItem = ContainerItem.getContainer(stack);
@@ -94,8 +91,6 @@ public class ItemBook extends Item implements IItemStackInventory, IItemTab, IUp
                 }
             }
         }
-
-
     }
 
     @Override
@@ -127,9 +122,7 @@ public class ItemBook extends Item implements IItemStackInventory, IItemTab, IUp
         }
 
         return InteractionResultHolder.success(player.getItemInHand(hand));
-
     }
-
 
     @Override
     public CustomWorldContainer getInventory(Player player, ItemStack stack) {
@@ -143,7 +136,6 @@ public class ItemBook extends Item implements IItemStackInventory, IItemTab, IUp
 
     @Override
     public void updateField(String name, CustomPacketBuffer buffer, ItemStack stack) {
-
     }
 
     @Override

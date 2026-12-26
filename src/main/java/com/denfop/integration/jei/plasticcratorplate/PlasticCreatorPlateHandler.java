@@ -1,6 +1,5 @@
 package com.denfop.integration.jei.plasticcratorplate;
 
-
 import com.denfop.integration.jei.IJeiVariantRecipe;
 import com.denfop.integration.jei.JeiIngredientHelper;
 import com.denfop.api.Recipes;
@@ -12,9 +11,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class PlasticCreatorPlateHandler implements IJeiVariantRecipe {
-
     private static final List<PlasticCreatorPlateHandler> recipes = new ArrayList<>();
-    
+
     private List<List<ItemStack>> inputVariants = new ArrayList<>();
 private final FluidStack input2;
     private final ItemStack input, output;
@@ -63,12 +61,11 @@ private final FluidStack input2;
 
     public static void initRecipes() {
         for (BaseMachineRecipe container : Recipes.recipes.getRecipeList("plasticplate")) {
-
-            JeiIngredientHelper.attachInputVariants(addRecipe(container.input.getInputs().get(0).getInputs().get(0), container.input.getFluid(),
+            JeiIngredientHelper.attachInputVariants(addRecipe(container.input.getInputs().get(0).getInputs().get(0),
+                    container.input.getFluid(),
 
                     container.getOutput().items.get(0), container
             ), container);
-
         }
     }
 
@@ -76,23 +73,21 @@ private final FluidStack input2;
         return container;
     }
 
-    public ItemStack getInput() { // Получатель входного предмета рецепта.
+    public ItemStack getInput() {
         return input;
     }
 
-    public FluidStack getInput2() { // Получатель входного предмета рецепта.
+    public FluidStack getInput2() {
         return input2;
     }
 
-    public ItemStack getOutput() { // Получатель выходного предмета рецепта.
+    public ItemStack getOutput() {
         return output.copy();
     }
 
     public boolean matchesInput(ItemStack is) {
         return true;
     }
-
-
 
     @Override
     public void setInputVariants(final List<List<ItemStack>> inputVariants) {

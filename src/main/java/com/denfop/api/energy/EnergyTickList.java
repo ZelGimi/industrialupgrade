@@ -5,7 +5,6 @@ import com.denfop.api.energy.interfaces.EnergySource;
 import java.util.ArrayList;
 
 public class EnergyTickList<T extends EnergyTick> extends ArrayList<T> {
-
     @Override
     public boolean contains(final Object o) {
         if (o instanceof EnergySource) {

@@ -1,11 +1,9 @@
 package com.denfop.containermenu;
 
-
 import com.denfop.blockentity.mechanism.generator.things.fluid.BlockEntityHeliumGenerator;
 import net.minecraft.world.entity.player.Player;
 
 public class ContainerMenuHeliumGenerator extends ContainerMenuFullInv<BlockEntityHeliumGenerator> {
-
     public ContainerMenuHeliumGenerator(Player entityPlayer, BlockEntityHeliumGenerator tileEntity1) {
         super(entityPlayer, tileEntity1, 166);
 
@@ -15,6 +13,4 @@ public class ContainerMenuHeliumGenerator extends ContainerMenuFullInv<BlockEnti
             addSlotToContainer(new SlotInvSlot(tileEntity1.upgradeSlot, i, 152, 8 + i * 18));
         }
     }
-
-
 }

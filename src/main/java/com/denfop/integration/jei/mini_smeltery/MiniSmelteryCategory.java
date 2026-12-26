@@ -37,7 +37,6 @@ import java.util.Collections;
 import java.util.List;
 
 public class MiniSmelteryCategory extends ScreenMain implements IRecipeCategory<MiniSmelteryHandler> {
-
     private final IDrawableStatic bg;
     private final ContainerMenuDryer container1;
     private final ScreenWidget progress_bar;
@@ -48,8 +47,10 @@ public class MiniSmelteryCategory extends ScreenMain implements IRecipeCategory<
     public MiniSmelteryCategory(
             IGuiHelper guiHelper, JeiInform jeiInform
     ) {
-        super(((BlockEntityElectricDryer) BlockBaseMachine3Entity.electric_dryer.getDummyTe()).getGuiContainer(Minecraft.getInstance().player));
-        bg = guiHelper.createDrawable(ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guimachine" +
+        super(((BlockEntityElectricDryer) BlockBaseMachine3Entity.electric_dryer.getDummyTe()).getGuiContainer(Minecraft
+                .getInstance().player));
+        bg = guiHelper.createDrawable(ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guimachine"
+                +
                         ".png"), 3, 3, 140,
                 77
         );
@@ -61,15 +62,13 @@ public class MiniSmelteryCategory extends ScreenMain implements IRecipeCategory<
         this.componentList.clear();
         this.container1 = (ContainerMenuDryer) this.getContainer();
         progress_bar = new ScreenWidget(this, 70, 35, EnumTypeComponent.PROCESS,
-                new WidgetDefault<>(new ComponentProgress(this.container1.base, 1, (short) 100))
+                new WidgetDefault<>(new ComponentProgress(this.container1.base, 1,(short) 100))
         );
         this.componentList.add(slots);
         this.componentList.add(progress_bar);
         this.addWidget(TankWidget.createNormal(this, 43, 21,
                 ((BlockEntityElectricDryer) BlockBaseMachine3Entity.electric_dryer.getDummyTe()).fluidTank1
         ));
-
-
     }
 
     @Override
@@ -77,13 +76,11 @@ public class MiniSmelteryCategory extends ScreenMain implements IRecipeCategory<
         return jeiInform.recipeType;
     }
 
-
     @Nonnull
     @Override
     public String getTitles() {
         return Localization.translate(JEICompat.getBlockStack(BlockMiniSmelteryEntity.mini_smeltery).getDescriptionId());
     }
-
 
     @Nonnull
     @Override
@@ -92,7 +89,8 @@ public class MiniSmelteryCategory extends ScreenMain implements IRecipeCategory<
     }
 
     @Override
-    public void draw(MiniSmelteryHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX, double mouseY) {
+    public void draw(MiniSmelteryHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX,
+            double mouseY) {
         progress++;
         if (this.energy < 100) {
             energy++;
@@ -116,16 +114,14 @@ public class MiniSmelteryCategory extends ScreenMain implements IRecipeCategory<
         final List<SlotInvSlot> slots1 = container1.findClassSlots(InventoryOutput.class);
         final List<FluidStack> inputs = Collections.singletonList(recipe.getInput());
 
-        builder.addSlot(RecipeIngredientRole.OUTPUT, slots1.get(0).getJeiX() + 65, slots1.get(0).getJeiY() - 65).addItemStack(recipe.getOutput());
+        builder.addSlot(RecipeIngredientRole.OUTPUT, slots1.get(0).getJeiX() + 65, slots1.get(0).getJeiY()
+                - 65).addItemStack(recipe.getOutput());
 
-        builder.addSlot(RecipeIngredientRole.INPUT, 47, 25).setFluidRenderer(1000, true, 12, 47).addFluidStack(recipe.getInput().getFluid(), recipe.getInput().getAmount());
-
+        builder.addSlot(RecipeIngredientRole.INPUT, 47, 25).setFluidRenderer(1000, true, 12, 47).addFluidStack(recipe.getInput()
+                .getFluid(), recipe.getInput().getAmount());
     }
-
 
     protected ResourceLocation getTexture() {
         return ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guimachine.png");
     }
-
-
 }

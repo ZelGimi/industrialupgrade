@@ -9,9 +9,7 @@ import net.minecraft.world.item.ItemStack;
 import static com.denfop.register.InitMultiBlockSystem.perGraphiteReactorMultiBlock;
 
 public class MultiBlockPerGraphiteReactor {
-
     public static void init() {
-
         perGraphiteReactorMultiBlock.add(perGraphiteReactorMultiBlock.getPos(), IGraphiteReactor.class,
                 new ItemStack(IUItem.graphite_reactor.getItem(3)),
                 Direction.NORTH
@@ -319,7 +317,6 @@ public class MultiBlockPerGraphiteReactor {
                 Direction.SOUTH
         );
 
-
         perGraphiteReactorMultiBlock.add(perGraphiteReactorMultiBlock.getPos().offset(1, 0, 6), ICapacitor.class,
                 new ItemStack(IUItem.graphite_reactor.getItem(31)),
                 Direction.SOUTH
@@ -402,5 +399,4 @@ public class MultiBlockPerGraphiteReactor {
             }
         }
     }
-
 }

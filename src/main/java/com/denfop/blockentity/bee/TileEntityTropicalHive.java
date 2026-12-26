@@ -9,7 +9,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class TileEntityTropicalHive extends TileEntityHive {
-
     public TileEntityTropicalHive(BlockPos pos, BlockState state) {
         super(BeeInit.TROPICAL_BEE, BlockHiveEntity.tropical_hive, pos, state);
     }
@@ -23,5 +22,4 @@ public class TileEntityTropicalHive extends TileEntityHive {
     public MultiBlockEntity getTeBlock() {
         return BlockHiveEntity.tropical_hive;
     }
-
 }

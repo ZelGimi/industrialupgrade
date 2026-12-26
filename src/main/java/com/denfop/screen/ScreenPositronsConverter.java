@@ -8,7 +8,6 @@ import com.denfop.containermenu.ContainerMenuPositronsConverter;
 import net.minecraft.resources.ResourceLocation;
 
 public class ScreenPositronsConverter<T extends ContainerMenuPositronsConverter> extends ScreenMain<ContainerMenuPositronsConverter> {
-
     public ScreenPositronsConverter(ContainerMenuPositronsConverter guiContainer) {
         super(guiContainer);
         this.addComponent(new ScreenWidget(this, 27, 48, EnumTypeComponent.QUANTUM_ENERGY_WEIGHT,
@@ -29,6 +28,4 @@ public class ScreenPositronsConverter<T extends ContainerMenuPositronsConverter>
     protected ResourceLocation getTexture() {
         return ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guimachine.png");
     }
-
-
 }

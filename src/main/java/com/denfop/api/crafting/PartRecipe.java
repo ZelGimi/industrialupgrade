@@ -7,7 +7,6 @@ import com.denfop.recipe.IInputItemStack;
 import java.io.IOException;
 
 public class PartRecipe {
-
     private final String index;
     private final IInputItemStack input;
 

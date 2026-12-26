@@ -10,9 +10,7 @@ import com.denfop.utils.Localization;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
 
-
 public class ScreenRNACollector<T extends ContainerMenuRNACollector> extends ScreenMain<ContainerMenuRNACollector> {
-
     public final ContainerMenuRNACollector container;
 
     public ScreenRNACollector(ContainerMenuRNACollector container1) {
@@ -40,11 +38,10 @@ public class ScreenRNACollector<T extends ContainerMenuRNACollector> extends Scr
                     @Override
                     public double getBar() {
                         return container.base.getProgress();
-                    }
-                })
+            }
+        })
         ));
     }
-
 
     protected void drawBackgroundAndTitle(GuiGraphics poseStack, float partialTicks, int mouseX, int mouseY) {
         this.bindTexture();
@@ -59,19 +56,14 @@ public class ScreenRNACollector<T extends ContainerMenuRNACollector> extends Scr
         }
         bindTexture(getTexture());
 
-
         int xoffset = guiLeft;
         int yoffset = guiTop;
 
-
         String name = Localization.translate(this.container.base.getName());
         this.drawXCenteredString(poseStack, this.imageWidth / 2 + 15, 5, name, 4210752, false);
-
     }
-
 
     public ResourceLocation getTexture() {
         return ResourceLocation.tryBuild(Constants.TEXTURES, "textures/gui/guimachine.png");
     }
-
 }

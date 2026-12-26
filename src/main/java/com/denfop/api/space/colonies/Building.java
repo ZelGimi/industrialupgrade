@@ -7,8 +7,6 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 
 public abstract class Building implements IColonyBuilding {
-
-
     private final IColony colonie;
 
     public Building(IColony colonie) {
@@ -36,6 +34,4 @@ public abstract class Building implements IColonyBuilding {
     public IColony getColony() {
         return this.colonie;
     }
-
-
 }

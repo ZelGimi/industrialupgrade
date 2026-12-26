@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:satellite_add",
+  "angle": 1,
+  "colonies": true,
+  "distance": 0.625,
+  "level": "third",
+  "name": "titan",
+  "oxygen": false,
+  "planet": "saturn",
+  "pressure": false,
+  "rotation": 2.8,
+  "size": 0.0375,
+  "system": "solarsystem",
+  "temperature": -140,
+  "texture": "industrialupgrade:textures/planet/titan.png",
+  "time": 2.0,
+  "type_body": "neutral"
+}

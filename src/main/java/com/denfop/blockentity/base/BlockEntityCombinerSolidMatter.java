@@ -70,11 +70,11 @@ public class BlockEntityCombinerSolidMatter extends BlockEntityInventory impleme
                 tooltip.add(Localization.translate("iu.item.tooltip.PowerTier", energy.getSinkTier()));
             }
         }
-
     }
 
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player entityPlayer, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player entityPlayer,
+            ContainerMenuBase<? extends CustomWorldContainer> menu) {
         return new ScreenCombinerSolidMatter((ContainerMenuCombinerSolidMatter) menu);
     }
 
@@ -85,7 +85,6 @@ public class BlockEntityCombinerSolidMatter extends BlockEntityInventory impleme
     public void onLoaded() {
         super.onLoaded();
         this.inputSlot.update();
-
     }
 
     @Override

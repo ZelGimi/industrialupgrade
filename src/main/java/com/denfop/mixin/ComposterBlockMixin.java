@@ -22,7 +22,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(ComposterBlock.class)
 public abstract class ComposterBlockMixin {
-
     private static boolean shouldProducePeat(Level level, BlockPos pos) {
         boolean swampBiome =
                 level.getBiome(pos).is(Biomes.SWAMP) ||
@@ -34,8 +33,6 @@ public abstract class ComposterBlockMixin {
     }
 
     private static boolean isNearWater(Level level, BlockPos pos) {
-
-
         for (Direction direction : Direction.Plane.HORIZONTAL) {
             if (level.getFluidState(pos.relative(direction)).is(FluidTags.WATER)) {
                 return true;

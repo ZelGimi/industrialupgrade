@@ -1,6 +1,5 @@
 package com.denfop.integration.jei.waterrotorsupgrade;
 
-
 import com.denfop.integration.jei.IJeiVariantRecipe;
 import com.denfop.integration.jei.JeiIngredientHelper;
 import com.denfop.api.Recipes;
@@ -11,9 +10,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class WaterRotorUpgradeHandler implements IJeiVariantRecipe {
-
     private static final List<WaterRotorUpgradeHandler> recipes = new ArrayList<>();
-    
+
     private List<List<ItemStack>> inputVariants = new ArrayList<>();
 private final ItemStack[] input;
 
@@ -37,25 +35,18 @@ private final ItemStack[] input;
         return recipe;
     }
 
-
     public static void initRecipes() {
         for (BaseMachineRecipe container : Recipes.recipes.getRecipeList("water_rotor_upgrade")) {
             JeiIngredientHelper.attachInputVariants(addRecipe(
                     container.input.getInputs().get(0).getInputs().get(0),
                     container.input.getInputs().get(1).getInputs().get(0)
             ), container);
-
-
         }
     }
 
-
-    public ItemStack[] getInputs() { // Получатель входного предмета рецепта.
+    public ItemStack[] getInputs() {
         return input;
     }
-
-
-
 
     @Override
     public void setInputVariants(final List<List<ItemStack>> inputVariants) {

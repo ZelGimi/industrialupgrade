@@ -39,7 +39,6 @@ public class ItemDust<T extends Enum<T> & ISubEnum> extends ItemMain<T> implemen
             case 13:
                 name = "electrum";
                 break;
-
         }
         return new String[]{"c:dusts/" + name, "c:dusts"};
     }

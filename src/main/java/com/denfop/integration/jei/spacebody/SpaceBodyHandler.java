@@ -1,6 +1,5 @@
 package com.denfop.integration.jei.spacebody;
 
-
 import com.denfop.api.space.IBaseResource;
 import com.denfop.api.space.IBody;
 import com.denfop.api.space.SpaceNet;
@@ -12,7 +11,6 @@ import java.util.LinkedList;
 import java.util.List;
 
 public class SpaceBodyHandler {
-
     private static final List<SpaceBodyHandler> recipes = new ArrayList<>();
     final IBody body;
     private final List<ItemStack> input;
@@ -46,7 +44,6 @@ public class SpaceBodyHandler {
         recipes.add(recipe);
         return recipe;
     }
-
 
     public static void initRecipes() {
         for (IBody body :
@@ -85,20 +82,14 @@ public class SpaceBodyHandler {
                     stacks,
                     fluidStacks
             );
-
-
         }
     }
-
 
     public List<ItemStack> getInput() {
         return input;
     }
 
-
     public List<FluidStack> getOutput() {
         return output;
     }
-
-
 }

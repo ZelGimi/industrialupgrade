@@ -1,7 +1,6 @@
 package com.denfop.api.otherenergies.common;
 
 public interface IDual extends ISink, ISource {
-
     double getPerEnergy1();
 
     double getPastEnergy1();
@@ -13,5 +12,4 @@ public interface IDual extends ISink, ISource {
     void addTick1(double tick);
 
     double getTick1();
-
 }

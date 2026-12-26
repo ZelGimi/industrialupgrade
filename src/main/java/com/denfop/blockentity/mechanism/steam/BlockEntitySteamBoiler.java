@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism.steam;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.blockentity.MultiBlockEntity;
@@ -43,8 +42,6 @@ import java.io.IOException;
 import java.util.List;
 
 public class BlockEntitySteamBoiler extends BlockEntityElectricMachine implements IUpdatableTileEvent {
-
-
     public final Fluids.InternalFluidTank fluidTank1;
     private final ComponentSteamEnergy steam;
     public FluidTank fluidTank;
@@ -52,19 +49,18 @@ public class BlockEntitySteamBoiler extends BlockEntityElectricMachine implement
     public boolean work = true;
 
     public BlockEntitySteamBoiler(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismDouble("steam_boiler_energy_storage", 0.0D), 0, 1, BlockBaseMachine3Entity.steamboiler, pos, state);
-
+        super(ModConfig.mechanismDouble("steam_boiler_energy_storage", 0.0D), 0, 1, BlockBaseMachine3Entity.steamboiler,
+                pos, state);
 
         this.fluids = this.addComponent(new Fluids(this));
         this.fluidTank = this.fluids.addTank("fluidTank", 4000, Inventory.TypeItemSlot.INPUT, Fluids.fluidPredicate(
                 net.minecraft.world.level.material.Fluids.WATER
         ));
-        this.fluidTank1 = this.fluids.addTank("fluidTank1", 4000, Inventory.TypeItemSlot.NONE, Fluids.fluidPredicate(
+        this.fluidTank1 = this.fluids.addTank("fluidTank1", 4000, Inventory.TypeItemSlot.OUTPUT, Fluids.fluidPredicate(
                 FluidName.fluidsteam.getInstance().get()
         ));
         this.steam = this.addComponent(ComponentSteamEnergy.asBasicSource(this, 4000));
         this.steam.setFluidTank(fluidTank1);
-
     }
 
     @Override
@@ -75,7 +71,6 @@ public class BlockEntitySteamBoiler extends BlockEntityElectricMachine implement
     @Override
     public boolean onActivated(Player player, InteractionHand hand, Direction side, Vec3 vec3) {
         if (!this.getWorld().isClientSide && FluidHandlerFix.hasFluidHandler(player.getItemInHand(hand))) {
-
             return ModUtils.interactWithFluidHandler(player, hand,
                     fluids.getCapability(Capabilities.FluidHandler.BLOCK, side)
             );
@@ -83,7 +78,6 @@ public class BlockEntitySteamBoiler extends BlockEntityElectricMachine implement
             return super.onActivated(player, hand, side, vec3);
         }
     }
-
 
     @Override
     public void onNeighborChange(final BlockState neighbor, final BlockPos neighborPos) {
@@ -103,17 +97,17 @@ public class BlockEntitySteamBoiler extends BlockEntityElectricMachine implement
         try {
             FluidTank fluidTank1 = (FluidTank) DecoderHandler.decode(customPacketBuffer);
             if (fluidTank1 != null) {
-                this.fluidTank.readFromNBT(customPacketBuffer.registryAccess(), fluidTank1.writeToNBT(customPacketBuffer.registryAccess(), new CompoundTag()));
+                this.fluidTank.readFromNBT(customPacketBuffer.registryAccess(), fluidTank1.writeToNBT(customPacketBuffer
+                        .registryAccess(), new CompoundTag()));
             }
             FluidTank fluidTank2 = (FluidTank) DecoderHandler.decode(customPacketBuffer);
             if (fluidTank2 != null) {
-                this.fluidTank1.readFromNBT(customPacketBuffer.registryAccess(), fluidTank2.writeToNBT(customPacketBuffer.registryAccess(), new CompoundTag()));
+                this.fluidTank1.readFromNBT(customPacketBuffer.registryAccess(), fluidTank2.writeToNBT(customPacketBuffer
+                        .registryAccess(), new CompoundTag()));
             }
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
-
     }
 
     @Override
@@ -133,7 +127,6 @@ public class BlockEntitySteamBoiler extends BlockEntityElectricMachine implement
             EncoderHandler.encode(packet, fluidTank);
             EncoderHandler.encode(packet, fluidTank1);
             ;
-
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -144,22 +137,18 @@ public class BlockEntitySteamBoiler extends BlockEntityElectricMachine implement
     public void onLoaded() {
         super.onLoaded();
         if (!this.getWorld().isClientSide) {
-
             FluidState blockState = level.getFluidState(this.pos.below());
             if (blockState.getType() != net.minecraft.world.level.material.Fluids.EMPTY) {
                 this.work = blockState.getType().isSame(Fluids.LAVA);
             } else {
                 work = false;
             }
-
         }
     }
 
     @Override
     public void updateTileServer(final Player entityPlayer, final double i) {
-
     }
-
 
     public void readFromNBT(CompoundTag nbttagcompound) {
         super.readFromNBT(nbttagcompound);
@@ -168,16 +157,15 @@ public class BlockEntitySteamBoiler extends BlockEntityElectricMachine implement
     public CompoundTag writeToNBT(CompoundTag nbttagcompound) {
         super.writeToNBT(nbttagcompound);
         return nbttagcompound;
-
     }
-
 
     public void updateEntityServer() {
         super.updateEntityServer();
         if (this.work) {
             for (int i = 0; i < ComponentSteamEnergy.speedGeneration; i++)
                 if (this.getWorld().getGameTime() % 1 == 0) {
-                    if (!this.fluidTank.getFluid().isEmpty() && this.fluidTank.getFluid().getAmount() >= 1 && this.steam.getEnergy() + 1 <= this.steam.getCapacity()) {
+                    if (!this.fluidTank.getFluid().isEmpty() && this.fluidTank.getFluid().getAmount() >= 1
+                            && this.steam.getEnergy() + 1 <= this.steam.getCapacity()) {
                         this.steam.addEnergy(1);
                         this.fluidTank.drain(1, IFluidHandler.FluidAction.EXECUTE);
                         this.setActive(true);
@@ -190,11 +178,9 @@ public class BlockEntitySteamBoiler extends BlockEntityElectricMachine implement
         }
     }
 
-
     public FluidTank getFluidTank() {
         return this.fluidTank;
     }
-
 
     @Override
     public ContainerMenuSteamBoiler getGuiContainer(final Player entityPlayer) {
@@ -203,14 +189,13 @@ public class BlockEntitySteamBoiler extends BlockEntityElectricMachine implement
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenSteamBoiler((ContainerMenuSteamBoiler) menu);
     }
-
 
     @Override
     public SoundEvent getSound() {
         return null;
     }
-
 }

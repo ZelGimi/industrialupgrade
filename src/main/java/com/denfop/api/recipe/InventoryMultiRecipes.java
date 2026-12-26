@@ -1,6 +1,5 @@
 package com.denfop.api.recipe;
 
-
 import com.denfop.IUItem;
 import com.denfop.api.Recipes;
 import com.denfop.api.upgrades.IUpgradeItem;
@@ -15,13 +14,13 @@ import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 import java.util.*;
 
 public class InventoryMultiRecipes extends Inventory {
-
     private final IMultiUpdateTick tile;
     private final ProcessMultiComponent processMultiComponent;
-    private final RecipeArrayList<IRecipeInputStack> default_accepts;
+    private RecipeArrayList<IRecipeInputStack> default_accepts;
     public MachineRecipe recycler_output;
     MachineRecipe[] prev = new MachineRecipe[8];
     private RecipeArrayList<IRecipeInputStack> accepts;
+    private ItemStack recipeSchedule = ItemStack.EMPTY;
     private List<BaseMachineRecipe> recipe_list;
     private IBaseRecipe recipe;
     private FluidTank tank;
@@ -49,7 +48,6 @@ public class InventoryMultiRecipes extends Inventory {
             ProcessMultiComponent processMultiComponent
     ) {
         this(base, Recipes.recipes.getRecipe(baseRecipe), tile, size, processMultiComponent);
-
     }
 
     public InventoryMultiRecipes(
@@ -70,6 +68,7 @@ public class InventoryMultiRecipes extends Inventory {
 
     @Override
     public List<IInputItemStack> getStacks(int index) {
+        refreshRecipesIfNeeded();
         List<IInputItemStack> uniqueStacks = new ArrayList<>();
         Set<IInputItemStack> seenStacks = new HashSet<>();
 
@@ -86,11 +85,17 @@ public class InventoryMultiRecipes extends Inventory {
     }
 
     public void changeAccepts(ItemStack stack) {
-        if (stack.isEmpty()) {
-            this.accepts = this.default_accepts;
+        refreshRecipesIfNeeded();
+        this.recipeSchedule = stack == null || stack.isEmpty() ? ItemStack.EMPTY : stack.copy();
+        updateAccepts();
+    }
+
+    private void updateAccepts() {
+        this.default_accepts = Recipes.recipes.getMap_recipe_managers_itemStack(this.recipe.getName());
+        if (this.recipeSchedule.getItem() instanceof ItemRecipeSchedule schedule) {
+            this.accepts = schedule.getInputs(this.recipe, this.recipeSchedule);
         } else {
-            ItemRecipeSchedule itemRecipeSchedule = (ItemRecipeSchedule) stack.getItem();
-            this.accepts = itemRecipeSchedule.getInputs(base.getWorld().registryAccess(), this.recipe, stack);
+            this.accepts = this.default_accepts;
         }
     }
 
@@ -98,8 +103,22 @@ public class InventoryMultiRecipes extends Inventory {
         return recipe;
     }
 
+    public boolean refreshRecipesIfNeeded() {
+        if (this.recipe_list == Recipes.recipes.getRecipeList(this.recipe.getName()))
+            return false;
+        this.load();
+        return true;
+    }
+
+    public List<BaseMachineRecipe> getRecipe_list() {
+        refreshRecipesIfNeeded();
+        return this.recipe_list;
+    }
+
     public void load() {
         this.recipe_list = Recipes.recipes.getRecipeList(this.recipe.getName());
+        updateAccepts();
+        java.util.Arrays.fill(this.prev, null);
         if (this.recipe.getName().equals("recycler")) {
             this.recycler_output = new MachineRecipe(new BaseMachineRecipe(null, new RecipeOutput(
                     null,
@@ -110,6 +129,7 @@ public class InventoryMultiRecipes extends Inventory {
 
     @Override
     public ItemStack set(final int index, final ItemStack content) {
+        refreshRecipesIfNeeded();
         super.set(index, content);
         if (!recipe.getName().equals("recycler")) {
             final ItemStack input = this.get(index);
@@ -131,7 +151,6 @@ public class InventoryMultiRecipes extends Inventory {
             }
         } else {
             processMultiComponent.getOutput(index);
-
         }
         this.tile.onUpdate();
         return content;
@@ -147,13 +166,14 @@ public class InventoryMultiRecipes extends Inventory {
         if (this.tank == null) {
             return Recipes.recipes.getRecipeConsume(this.recipe, recipe, this.recipe.consume(), list);
         } else {
-            return Recipes.recipes.getRecipeOutputFluid(this.recipe.getName(), this.recipe.consume(), list, this.tank);
+            return Recipes.recipes.getRecipeOutputFluid(this.recipe.getName(), this.recipe.consume(), list,
+                    this.tank);
         }
-
     }
 
     @Override
     public boolean canPlaceItem(final int index, final ItemStack itemStack) {
+        refreshRecipesIfNeeded();
         if (recipe.getName().equals("recycler") && !itemStack.isEmpty()) {
             return true;
         }
@@ -163,11 +183,7 @@ public class InventoryMultiRecipes extends Inventory {
                 .getName()
                 .equals("upgradeblock") || recipe
                 .getName()
-                .equals("recycler") || (!recipe
-                .getName()
-                .equals("furnace") ? accepts.contains(
-                itemStack) : accepts.contains(
-                new RecipeInputStack(itemStack))));
+                .equals("recycler") || accepts.contains(itemStack));
     }
 
     public void consume(int number, int amount) {
@@ -175,8 +191,6 @@ public class InventoryMultiRecipes extends Inventory {
     }
 
     public void consume(int number, int amount, boolean simulate, boolean consumeContainers) {
-
-
         ItemStack stack = this.get(number);
         if (!stack.isEmpty() && stack.getCount() >= 1 && this.canPlaceItem(
                 number, stack
@@ -195,11 +209,7 @@ public class InventoryMultiRecipes extends Inventory {
                     stack.setCount(stack.getCount() - currentAmount);
                 }
             }
-
-
         }
-
-
     }
 
     @Override
@@ -223,7 +233,6 @@ public class InventoryMultiRecipes extends Inventory {
     }
 
     public MachineRecipe process(int slotid) {
-
         if (this.get(slotid).isEmpty()) {
             return null;
         }
@@ -232,7 +241,6 @@ public class InventoryMultiRecipes extends Inventory {
     }
 
     public MachineRecipe fastprocess(int slotid) {
-
         if (this.get(slotid).isEmpty()) {
             return null;
         }
@@ -240,12 +248,10 @@ public class InventoryMultiRecipes extends Inventory {
         MachineRecipe output;
         output = getOutputFor(slotid);
 
-
         return output;
     }
 
     public MachineRecipe consume(int slotid) {
-
         if (this.get(slotid).isEmpty()) {
             if (fastprocess(slotid) == null) {
                 return null;
@@ -263,7 +269,8 @@ public class InventoryMultiRecipes extends Inventory {
                         list
                 );
             } else {
-                return Recipes.recipes.getRecipeOutputMachineFluid(this.recipe.getName(), this.recipe.consume(), list, this.tank);
+                return Recipes.recipes.getRecipeOutputMachineFluid(this.recipe.getName(), this.recipe.consume(),
+                        list, this.tank);
             }
         } else {
             this.get(slotid).shrink(1);
@@ -272,6 +279,7 @@ public class InventoryMultiRecipes extends Inventory {
     }
 
     private MachineRecipe getOutputFor(int slotid) {
+        refreshRecipesIfNeeded();
         List<ItemStack> list = new ArrayList<>();
         list.add(this.get(slotid));
         if (this.tank == null) {
@@ -279,19 +287,15 @@ public class InventoryMultiRecipes extends Inventory {
         } else {
             return Recipes.recipes.getRecipeOutputMachineFluid(this.recipe.getName(), false, list, this.tank);
         }
-
     }
 
     public void setNameRecipe(String nameRecipe) {
         this.recipe = Recipes.recipes.getRecipe(nameRecipe);
-        this.recipe_list = Recipes.recipes.getRecipeList(this.recipe.getName());
-        this.accepts = Recipes.recipes.getMap_recipe_managers_itemStack(this.recipe.getName());
-
+        this.recipeSchedule = ItemStack.EMPTY;
+        this.load();
     }
-
 
     public void consume(int slotid, int size, Integer integer) {
         this.get(slotid).shrink(size * integer);
     }
-
 }

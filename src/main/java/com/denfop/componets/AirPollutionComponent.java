@@ -28,7 +28,6 @@ import java.io.IOException;
 import java.util.List;
 
 public class AirPollutionComponent extends AbstractComponent {
-
     private final PollutionMechanism pollution;
     private double default_pollution;
     private double percent = 1;
@@ -40,7 +39,8 @@ public class AirPollutionComponent extends AbstractComponent {
     }
 
     public static void spawnAirPollutionDirected(Level level, BlockPos pos, RandomSource random) {
-        if (!(level instanceof ServerLevel server)) return;
+        if (!(level instanceof ServerLevel server))
+            return;
 
         Vec3 direction = WindSystem.windSystem.getWindSide().getDirectionVector();
         double dx = direction.x;
@@ -226,7 +226,7 @@ public class AirPollutionComponent extends AbstractComponent {
     @Override
     public void addInformation(final ItemStack stack, final List<String> tooltip) {
         super.addInformation(stack, tooltip);
-        if (this.parent != null ) {
+        if (this.parent != null) {
             tooltip.add(Localization.translate("iu.pollution.air.info") + " " + String.format(
                     "%.2f",
                     default_pollution

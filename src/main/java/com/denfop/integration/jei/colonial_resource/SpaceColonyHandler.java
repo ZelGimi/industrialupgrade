@@ -1,6 +1,5 @@
 package com.denfop.integration.jei.colonial_resource;
 
-
 import com.denfop.api.space.IBody;
 import com.denfop.api.space.SpaceNet;
 import com.denfop.api.space.colonies.DataItem;
@@ -12,7 +11,6 @@ import java.util.LinkedList;
 import java.util.List;
 
 public class SpaceColonyHandler {
-
     private static final List<SpaceColonyHandler> recipes = new ArrayList<>();
     final IBody body;
     private final List<ItemStack> input;
@@ -47,7 +45,6 @@ public class SpaceColonyHandler {
         return recipe;
     }
 
-
     public static void initRecipes() {
         for (IBody body :
                 SpaceNet.instance.getBodyList()) {
@@ -74,20 +71,14 @@ public class SpaceColonyHandler {
                     stacks,
                     fluidStacks
             );
-
-
         }
     }
-
 
     public List<ItemStack> getInput() {
         return input;
     }
 
-
     public List<FluidStack> getOutput() {
         return output;
     }
-
-
 }

@@ -12,8 +12,6 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityBioOreWashing extends BlockEntityBioMultiMachine {
-
-
     public BlockEntityBioOreWashing(BlockPos pos, BlockState state) {
         super(
                 EnumMultiMachine.OreWashing.usagePerTick,
@@ -35,11 +33,8 @@ public class BlockEntityBioOreWashing extends BlockEntityBioMultiMachine {
         return EnumMultiMachine.OreWashing;
     }
 
-
     @Override
     public SoundEvent getSound() {
         return EnumSound.steam.getSoundEvent();
     }
-
-
 }

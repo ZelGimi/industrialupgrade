@@ -6,7 +6,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class ComponentRenderInventory {
-
     private final EnumTypeComponentSlot typeComponentSlot;
     private final List<Inventory> slotList;
     private final List<Inventory> blackSlotList;
@@ -44,7 +43,6 @@ public class ComponentRenderInventory {
     public List<Inventory> getBlackSlotList() {
         return blackSlotList;
     }
-
 
     public boolean contains(Inventory inventory) {
         for (Inventory slot : getSlotList()) {

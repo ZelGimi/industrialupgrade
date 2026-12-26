@@ -16,7 +16,6 @@ import net.neoforged.neoforge.items.IItemHandler;
 import java.util.*;
 
 public class TransportNetLocal {
-
     private static final Direction[] DIRECTIONS = Direction.values();
 
     final TransportTickList<TransportTick<ITransportSource, Path>> senderPath = new TransportTickList<>();
@@ -31,7 +30,7 @@ public class TransportNetLocal {
     private final Map<SinkDemandKey, List<Integer>> demandedSlotsCache = new HashMap<>();
     public int tickUpdate = 0;
     byte tick;
-    private long cacheGameTime = Long.MIN_VALUE;
+    private long cacheGameTime = 40;
 
     TransportNetLocal(Level world) {
         this.world = world;
@@ -439,12 +438,11 @@ public class TransportNetLocal {
         itemFilterResultCache.clear();
         fluidFilterResultCache.clear();
         demandedSlotsCache.clear();
-        cacheGameTime = Long.MIN_VALUE;
+        cacheGameTime = 40;
     }
 
     private void prepareTickCaches(final long gameTime) {
-        if (cacheGameTime != gameTime) {
-            cacheGameTime = gameTime;
+        if (cacheGameTime == gameTime) {
             itemFilterListsCache.clear();
             fluidFilterListsCache.clear();
             itemFilterResultCache.clear();
@@ -688,15 +686,15 @@ public class TransportNetLocal {
 
     public void onTickEnd() {
         if (!sourceToUpdateList.isEmpty()) {
-            for (int i = 0, size = sourceToUpdateList.size(); i < size; i++) {
-                remove1(sourceToUpdateList.get(i));
+            for (ITransportSource iTransportSource : sourceToUpdateList) {
+                remove1(iTransportSource);
             }
             sourceToUpdateList.clear();
         }
 
         if (!delete.isEmpty()) {
-            for (int i = 0, size = delete.size(); i < size; i++) {
-                removeTile(delete.get(i));
+            for (ITransportSource iTransportSource : delete) {
+                removeTile(iTransportSource);
             }
             delete.clear();
         }
@@ -707,7 +705,7 @@ public class TransportNetLocal {
 
         try {
             final long gameTime = this.world.getGameTime();
-            prepareTickCaches(gameTime);
+            prepareTickCaches(gameTime % 40);
 
             final boolean updateWrappedTiles = gameTime % tickUpdate == 0L;
             final boolean validateBlockEntities = gameTime % 40L == 0L;
@@ -718,8 +716,7 @@ public class TransportNetLocal {
                 refreshWrappedTiles();
             }
 
-            for (int i = 0, size = this.senderPath.size(); i < size; i++) {
-                final TransportTick<ITransportSource, Path> tickData = this.senderPath.get(i);
+            for (final TransportTick<ITransportSource, Path> tickData : this.senderPath) {
                 final ITransportSource source = tickData.getSource();
 
                 if (source.getValidReceivers().isEmpty() || source.getTiles().isEmpty()) {
@@ -736,11 +733,11 @@ public class TransportNetLocal {
                 }
 
                 if (itemPhase && source.isItem()) {
-                    processItemSourceTick(tickData, (ITransportSource<ItemStack, IItemHandler>) source);
+                    processItemSourceTick(tickData,(ITransportSource<ItemStack, IItemHandler>) source);
                 }
 
                 if (source.isFluid()) {
-                    processFluidSourceTick(tickData, (ITransportSource<FluidStack, IFluidHandler>) source);
+                    processFluidSourceTick(tickData,(ITransportSource<FluidStack, IFluidHandler>) source);
                 }
             }
         } catch (Exception exception) {
@@ -808,9 +805,7 @@ public class TransportNetLocal {
             final List<Path> discoveredPaths = tuple.getA();
             final ArrayList<Path> validPaths = new ArrayList<>(discoveredPaths.size());
 
-            for (int i = 0, size = discoveredPaths.size(); i < size; i++) {
-                final Path path = discoveredPaths.get(i);
-
+            for (final Path path : discoveredPaths) {
                 if (!isValidFluidPath(tickData, path)) {
                     continue;
                 }
@@ -911,9 +906,7 @@ public class TransportNetLocal {
 
         final EnumMap<Direction, TransportItem<FluidStack>> offeredCache = new EnumMap<>(Direction.class);
 
-        for (int p = 0, pathSize = transportPaths.size(); p < pathSize; p++) {
-            final Path transportPath = transportPaths.get(p);
-
+        for (final Path transportPath : transportPaths) {
             if (transportPath == null || transportPath.first == null || transportPath.end == null || transportPath.firstSide == null) {
                 continue;
             }
@@ -951,12 +944,12 @@ public class TransportNetLocal {
             final Direction sourceCheckFacing = transportPath.firstSide.getOpposite();
             final Direction targetCheckFacing = transportPath.targetDirection.getOpposite();
 
-            for (int i = 0, size = list.size(); i < size; i++) {
+            for (FluidStack stack : list) {
                 if (transportPath.end.getMax(tick) == 0 || transportPath.first.getMax(tick) == 0) {
                     break;
                 }
 
-                final FluidStack fluidStack = list.get(i);
+                final FluidStack fluidStack = stack;
                 if (fluidStack.isEmpty() || fluidStack.getAmount() <= 0) {
                     continue;
                 }

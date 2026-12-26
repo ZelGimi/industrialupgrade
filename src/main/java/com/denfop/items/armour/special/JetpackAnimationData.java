@@ -1,7 +1,6 @@
 package com.denfop.items.armour.special;
 
 final class JetpackAnimationData {
-
     JetpackVisualState state = JetpackVisualState.IDLE;
 
     boolean lastActive;

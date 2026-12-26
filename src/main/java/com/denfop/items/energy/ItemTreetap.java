@@ -42,7 +42,8 @@ public class ItemTreetap extends Item implements IItemTab {
             BlockState state,
             List<ItemStack> stacks
     ) {
-        if (state.getBlock() != IUItem.rubWood.getBlock().get()) return false;
+        if (state.getBlock() != IUItem.rubWood.getBlock().get())
+            return false;
 
         BlockRubWood.RubberWoodState rwState = state.getValue(BlockRubWood.stateProperty);
         if (!rwState.isPlain() && rwState.facing == side) {
@@ -59,7 +60,8 @@ public class ItemTreetap extends Item implements IItemTab {
                 return true;
             } else {
                 if (!world.isClientSide && world.random.nextInt(5) == 0) {
-                    world.setBlock(pos, state.setValue(BlockRubWood.stateProperty, BlockRubWood.RubberWoodState.plain_y), 3);
+                    world.setBlock(pos, state.setValue(BlockRubWood.stateProperty, BlockRubWood.RubberWoodState.plain_y),
+                            3);
                 }
 
                 if (world.random.nextInt(5) == 0) {
@@ -82,13 +84,15 @@ public class ItemTreetap extends Item implements IItemTab {
             BlockState state,
             List<ItemStack> stacks
     ) {
-        if (state.getBlock() != IUItem.tropicalRubWood.getBlock().get()) return false;
+        if (state.getBlock() != IUItem.tropicalRubWood.getBlock().get())
+            return false;
 
         BlockTropicalRubWood.RubberWoodState rwState = state.getValue(BlockTropicalRubWood.stateProperty);
         if (!rwState.isPlain() && rwState.facing == side) {
             if (rwState.wet) {
                 if (!world.isClientSide) {
-                    world.setBlock(pos, state.setValue(BlockTropicalRubWood.stateProperty, rwState.getDry()), 3);
+                    world.setBlock(pos, state.setValue(BlockTropicalRubWood.stateProperty, rwState.getDry()),
+                            3);
                     if (stacks == null) {
                         ejectResin(world, pos, side, world.random.nextInt(3) + 1);
                     }
@@ -99,7 +103,8 @@ public class ItemTreetap extends Item implements IItemTab {
                 return true;
             } else {
                 if (!world.isClientSide && world.random.nextInt(5) == 0) {
-                    world.setBlock(pos, state.setValue(BlockTropicalRubWood.stateProperty, BlockTropicalRubWood.RubberWoodState.plain_y), 3);
+                    world.setBlock(pos, state.setValue(BlockTropicalRubWood.stateProperty, BlockTropicalRubWood.RubberWoodState
+                            .plain_y), 3);
                 }
 
                 if (world.random.nextInt(5) == 0) {
@@ -122,13 +127,15 @@ public class ItemTreetap extends Item implements IItemTab {
             BlockState state,
             List<ItemStack> stacks
     ) {
-        if (state.getBlock() != IUItem.swampRubWood.getBlock().get()) return false;
+        if (state.getBlock() != IUItem.swampRubWood.getBlock().get())
+            return false;
 
         BlockSwampRubWood.RubberWoodState rwState = state.getValue(BlockSwampRubWood.stateProperty);
         if (!rwState.isPlain() && rwState.facing == side) {
             if (rwState.wet) {
                 if (!world.isClientSide) {
-                    world.setBlock(pos, state.setValue(BlockSwampRubWood.stateProperty, rwState.getDry()), 3);
+                    world.setBlock(pos, state.setValue(BlockSwampRubWood.stateProperty, rwState.getDry()),
+                            3);
                     if (stacks == null) {
                         ejectResin(world, pos, side, world.random.nextInt(3) + 1);
                     }
@@ -139,7 +146,8 @@ public class ItemTreetap extends Item implements IItemTab {
                 return true;
             } else {
                 if (!world.isClientSide && world.random.nextInt(5) == 0) {
-                    world.setBlock(pos, state.setValue(BlockSwampRubWood.stateProperty, BlockSwampRubWood.RubberWoodState.plain_y), 3);
+                    world.setBlock(pos, state.setValue(BlockSwampRubWood.stateProperty, BlockSwampRubWood.RubberWoodState
+                            .plain_y), 3);
                 }
 
                 if (world.random.nextInt(5) == 0) {
@@ -232,7 +240,6 @@ public class ItemTreetap extends Item implements IItemTab {
         }
         return InteractionResult.PASS;
     }
-
 
     @Override
     public CreativeModeTab getItemCategory() {

@@ -5,7 +5,6 @@ import net.minecraft.world.item.ItemStack;
 import java.util.Objects;
 
 public class CableItem {
-
     private final double provider;
     private final ItemStack stack;
     private int count;
@@ -58,5 +57,4 @@ public class CableItem {
     public int hashCode() {
         return Objects.hash(provider, stack, count);
     }
-
 }

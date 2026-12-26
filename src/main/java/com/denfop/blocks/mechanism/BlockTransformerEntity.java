@@ -23,8 +23,6 @@ import java.util.Set;
 ;
 
 public enum BlockTransformerEntity implements MultiBlockEntity, MultiBlockItem {
-
-
     umv(BlockEntityUMVTransformer.class, 0),
     uhv(BlockEntityUHVTransformer.class, 1),
     uev(BlockEntityUEVTransformer.class, 2),
@@ -39,7 +37,6 @@ public enum BlockTransformerEntity implements MultiBlockEntity, MultiBlockItem {
 
     ;
 
-
     private final Class<? extends BlockEntityBase> teClass;
     private final int itemMeta;
     int idBlock;
@@ -52,8 +49,6 @@ public enum BlockTransformerEntity implements MultiBlockEntity, MultiBlockItem {
     BlockTransformerEntity(final Class<? extends BlockEntityBase> teClass, final int itemMeta) {
         this.teClass = teClass;
         this.itemMeta = itemMeta;
-
-
     }
 
     ;
@@ -68,14 +63,12 @@ public enum BlockTransformerEntity implements MultiBlockEntity, MultiBlockItem {
 
     public void buildDummies() {
         final ModContainer mc = IUCore.instance.modContainer;
-        if (mc == null || !Constants.MOD_ID.equals(mc.getModId())) {
-            throw new IllegalAccessError("Don't mess with this please.");
-        }
+
         if (this.teClass != null) {
             try {
-                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO, defaultState);
+                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO,
+                        defaultState);
             } catch (Exception e) {
-
             }
         }
     }
@@ -95,12 +88,10 @@ public enum BlockTransformerEntity implements MultiBlockEntity, MultiBlockItem {
         this.blockType = blockEntityType;
     }
 
-
     @Override
     public String getName() {
         return this.name();
     }
-
 
     @Override
     public String getMainPath() {
@@ -111,7 +102,6 @@ public enum BlockTransformerEntity implements MultiBlockEntity, MultiBlockItem {
     public int getId() {
         return this.itemMeta;
     }
-
 
     @Override
     public boolean hasItem() {
@@ -125,7 +115,6 @@ public enum BlockTransformerEntity implements MultiBlockEntity, MultiBlockItem {
 
     @Override
     public boolean hasActive() {
-        // TODO Auto-generated method stub
         return true;
     }
 
@@ -166,5 +155,4 @@ public enum BlockTransformerEntity implements MultiBlockEntity, MultiBlockItem {
     public boolean hasUniqueRender(final ItemStack itemStack) {
         return false;
     }
-
 }

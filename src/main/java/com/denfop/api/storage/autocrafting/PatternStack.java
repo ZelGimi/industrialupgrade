@@ -15,8 +15,7 @@ import java.util.List;
 import java.util.Objects;
 
 public record PatternStack(List<SameStack> inputs, List<SameStack> output, TypeRecipe typeRecipe,
-                           ResourceLocation location) {
-
+        ResourceLocation location) {
     public static boolean hasPatternComponent(ItemStack stack) {
         return stack.has(DataComponentsInit.PATTERN_DATA);
     }
@@ -128,14 +127,34 @@ public record PatternStack(List<SameStack> inputs, List<SameStack> output, TypeR
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
+        if (this == o)
+            return true;
+        if (o == null || getClass() != o.getClass())
+            return false;
         PatternStack that = (PatternStack) o;
-        return Objects.equals(output, that.output) && typeRecipe == that.typeRecipe;
+        return typeRecipe == that.typeRecipe && Objects.equals(location, that.location)
+                && sameRecipeStacks(inputs, that.inputs) && sameRecipeStacks(output, that.output);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(output, typeRecipe);
+        return Objects.hash(recipeStacksHash(inputs), recipeStacksHash(output), typeRecipe, location);
+    }
+
+    private static boolean sameRecipeStacks(List<SameStack> first, List<SameStack> second) {
+        if (first.size() != second.size())
+            return false;
+        for (int i = 0; i < first.size(); i++) {
+            if (!first.get(i).equals(second.get(i)) || first.get(i).getAmount() != second.get(i).getAmount())
+                return false;
+        }
+        return true;
+    }
+
+    private static int recipeStacksHash(List<SameStack> stacks) {
+        int hash = 1;
+        for (SameStack stack : stacks)
+            hash = 31 * hash + Objects.hash(stack, stack.getAmount());
+        return hash;
     }
 }

@@ -10,8 +10,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityPerWaterGenerator extends BlockEntityBaseWaterGenerator {
-
-
     public BlockEntityPerWaterGenerator(BlockPos pos, BlockState state) {
         super(EnumLevelGenerators.FOUR, BlockBaseMachine3Entity.per_water_generator, pos, state);
     }
@@ -28,5 +26,4 @@ public class BlockEntityPerWaterGenerator extends BlockEntityBaseWaterGenerator 
     public BlockTileEntity getBlock() {
         return IUItem.basemachine2.getBlock(getTeBlock());
     }
-
 }

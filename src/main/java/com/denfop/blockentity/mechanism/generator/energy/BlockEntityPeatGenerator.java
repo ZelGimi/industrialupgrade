@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism.generator.energy;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.blockentity.MultiBlockEntity;
@@ -37,15 +36,13 @@ import java.io.IOException;
 import java.util.List;
 
 public class BlockEntityPeatGenerator extends BlockEntityElectricMachine implements IType {
-
-
     public final Inventory slot;
-
 
     public int fuel = 0;
 
     public BlockEntityPeatGenerator(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismDouble("peat_generator_energy_storage", 0.0D), 1, 0, BlockBaseMachine3Entity.peat_generator, pos, state);
+        super(ModConfig.mechanismDouble("peat_generator_energy_storage", 0.0D), 1, 0, BlockBaseMachine3Entity.peat_generator,
+                pos, state);
         energy = this.addComponent(Energy.asBasicSource(this, 150000, 1));
         this.slot = new Inventory(this, Inventory.TypeItemSlot.INPUT, 1) {
             @Override
@@ -53,18 +50,17 @@ public class BlockEntityPeatGenerator extends BlockEntityElectricMachine impleme
                 return stack.getItem() == IUItem.cultivated_peat_balls.getItem();
             }
         };
-        this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("peat_generator_soil_pollution_amount", 0.2D)));
-        this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("peat_generator_air_pollution_amount", 0.2D)));
-
+        this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("peat_generator_soil_pollution_amount",
+                0.2D)));
+        this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("peat_generator_air_pollution_amount",
+                0.2D)));
     }
-
 
     public void updateEntityClient() {
         super.updateEntityClient();
         if (this.getActive()) {
             ModUtils.showFlames(this.getWorld(), this.pos, this.getFacing());
         }
-
     }
 
     @Override
@@ -75,7 +71,6 @@ public class BlockEntityPeatGenerator extends BlockEntityElectricMachine impleme
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     public MultiBlockEntity getTeBlock() {
@@ -109,8 +104,6 @@ public class BlockEntityPeatGenerator extends BlockEntityElectricMachine impleme
                 tooltip.add(Localization.translate("iu.item.tooltip.PowerTier", energy.getSinkTier()));
             }
         }
-
-
     }
 
     @Override
@@ -139,16 +132,12 @@ public class BlockEntityPeatGenerator extends BlockEntityElectricMachine impleme
             this.energy.addEnergy(25);
             fuel = Math.max(0, this.fuel - 1);
         }
-
-
     }
 
     public int gaugeFuelScaled(int i) {
         if (this.fuel <= 0) {
             return 0;
         } else {
-
-
             return (int) Math.min(this.fuel * i / 400D, i);
         }
     }
@@ -159,7 +148,7 @@ public class BlockEntityPeatGenerator extends BlockEntityElectricMachine impleme
     }
 
     public int gaugeStorageScaled(int i) {
-        return (int) (this.energy.getEnergy() * (double) i / this.energy.getCapacity());
+        return (int)(this.energy.getEnergy() * (double) i / this.energy.getCapacity());
     }
 
     public CompoundTag writeToNBT(CompoundTag nbt) {
@@ -174,10 +163,10 @@ public class BlockEntityPeatGenerator extends BlockEntityElectricMachine impleme
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenPeatGenerator((ContainerMenuPeatGenerator) menu);
     }
-
 
     @Override
     public EnumTypeStyle getStyle() {
@@ -188,5 +177,4 @@ public class BlockEntityPeatGenerator extends BlockEntityElectricMachine impleme
     public SoundEvent getSound() {
         return null;
     }
-
 }

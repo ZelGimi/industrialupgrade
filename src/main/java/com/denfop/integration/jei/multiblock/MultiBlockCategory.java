@@ -35,7 +35,6 @@ import java.util.List;
 import java.util.Locale;
 
 public class MultiBlockCategory extends ScreenMain implements IRecipeCategory<MultiBlockHandler>, IInteractiveJeiCategory<MultiBlockHandler> {
-
     private static final int WIDTH = 176;
     private static final int HEIGHT = 206;
 
@@ -136,8 +135,6 @@ public class MultiBlockCategory extends ScreenMain implements IRecipeCategory<Mu
             if (stack.isEmpty()) {
                 continue;
             }
-
-            stack.setCount(Mth.clamp(stack.getCount(), 1, 64));
 
             final int slotX = SLOT_START_X + (i % SLOT_COLUMNS) * SLOT_SIZE;
             final int slotY = SLOT_START_Y + (i / SLOT_COLUMNS) * SLOT_SIZE;
@@ -322,9 +319,8 @@ public class MultiBlockCategory extends ScreenMain implements IRecipeCategory<Mu
     ) {
         final Font font = minecraft.font;
 
-        final String titleText = fitText(font, com.denfop.utils.ModUtils.cleanComponentString(recipe.getDisplayName().getString()), WIDTH - 16);
-        final int titleX = Math.max(6, (WIDTH - font.width(titleText)) / 2);
-
+        final String titleText = fitText(font, recipe.getDisplayName().getString(), WIDTH - 16);
+        final int titleX = Math.max(6,(WIDTH - font.width(titleText)) / 2);
     }
 
     private void drawButtons(
@@ -448,7 +444,8 @@ public class MultiBlockCategory extends ScreenMain implements IRecipeCategory<Mu
     ) {
         final Font font = minecraft.font;
 
-        final String blocksText = fitText(font, trf("multiblock.jei.stats.blocks", recipe.getBlockCount()), 78);
+        final String blocksText = fitText(font, trf("multiblock.jei.stats.blocks", recipe.getBlockCount()),
+                78);
         final String typesText = fitText(font, trf("multiblock.jei.stats.types", recipe.getTypeCount()), 78);
 
         guiGraphics.drawString(font, blocksText, 10, STATS_Y, 0xC8C8C8, false);

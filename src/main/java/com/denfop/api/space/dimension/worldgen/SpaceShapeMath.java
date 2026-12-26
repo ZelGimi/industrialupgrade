@@ -19,7 +19,7 @@ public final class SpaceShapeMath {
 
     public static double unit(long seed) {
         long value = mixSeed(seed, 0x632BE5ABL);
-        return ((value >>> 11) & ((1L << 53) - 1)) / (double) (1L << 53);
+        return ((value >>> 11) & ((1L << 53) - 1)) / (double)(1L << 53);
     }
 
     public static double signedUnit(long seed) {

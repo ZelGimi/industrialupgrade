@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.blockentity.MultiBlockEntity;
@@ -40,7 +39,6 @@ import java.util.Set;
 import static com.denfop.utils.ModUtils.getVecFromVec3i;
 
 public class BlockEntitySaplingGardener extends BlockEntityInventory implements IUpgradableBlock {
-
     private static final int RADIUS = 4;
     public final Inventory slot;
     public final Energy energy;
@@ -59,15 +57,18 @@ public class BlockEntitySaplingGardener extends BlockEntityInventory implements 
         this.slot = new Inventory(this, Inventory.TypeItemSlot.INPUT, 1) {
             @Override
             public boolean canPlaceItem(final int index, final ItemStack stack) {
-                return stack.getItem() instanceof BlockItem && ((BlockItem) stack.getItem()).getBlock() instanceof net.minecraft.world.level.block.SaplingBlock;
+                return stack.getItem() instanceof BlockItem && ((BlockItem) stack.getItem()).getBlock() instanceof net.minecraft
+                        .world.level.block.SaplingBlock;
             }
         };
         this.energy = this.addComponent(Energy.asBasicSink(this, 1024, 4));
         this.upgradeSlot = new InventoryUpgrade(this, 4);
         this.componentUpgrade = this.addComponent(new ComponentUpgradeSlots(this, upgradeSlot));
 
-        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("sapling_gardener_soil_pollution_amount", 0.1D)));
-        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("sapling_gardener_air_pollution_amount", 0.1D)));
+        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("sapling_gardener_soil_pollution_amount",
+                0.1D)));
+        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("sapling_gardener_air_pollution_amount",
+                0.1D)));
         visible = this.addComponent(new ComponentVisibleArea(this));
     }
 
@@ -100,8 +101,8 @@ public class BlockEntitySaplingGardener extends BlockEntityInventory implements 
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
-
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenSaplingGardener((ContainerMenuSaplingGardener) menu);
     }
 
@@ -168,6 +169,4 @@ public class BlockEntitySaplingGardener extends BlockEntityInventory implements 
             }
         }
     }
-
-
 }

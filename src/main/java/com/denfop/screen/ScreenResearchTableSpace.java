@@ -2,6 +2,7 @@ package com.denfop.screen;
 
 import com.denfop.Constants;
 import com.denfop.api.space.*;
+import com.denfop.api.space.colonies.ColonyNet;
 import com.denfop.api.space.fakebody.Data;
 import com.denfop.api.space.rovers.enums.EnumRoversLevel;
 import com.denfop.api.widget.*;
@@ -33,7 +34,6 @@ import static com.denfop.api.space.BaseSpaceSystem.rocketFuelCoef;
 import static com.mojang.blaze3d.systems.RenderSystem.disableScissor;
 
 public class ScreenResearchTableSpace<T extends ContainerMenuResearchTableSpace> extends ScreenMain<ContainerMenuResearchTableSpace> {
-
     public final List<float[]> cachedStars = new ArrayList<>();
     private final float ANIMATION_DURATION = 900f;
     public int mode = 0;
@@ -90,7 +90,6 @@ public class ScreenResearchTableSpace<T extends ContainerMenuResearchTableSpace>
         imageHeight = 255;
         imageWidth = 255;
         this.componentList.clear();
-
     }
 
     public static void enableScissor(int p_239261_, int p_239262_, int p_239263_, int p_239264_) {
@@ -99,9 +98,9 @@ public class ScreenResearchTableSpace<T extends ContainerMenuResearchTableSpace>
         double d0 = window.getGuiScale();
         double d1 = (double) p_239261_ * d0;
         double d2 = (double) i - (double) p_239264_ * d0;
-        double d3 = (double) (p_239263_ - p_239261_) * d0;
-        double d4 = (double) (p_239264_ - p_239262_) * d0;
-        RenderSystem.enableScissor((int) d1, (int) d2, Math.max(0, (int) d3), Math.max(0, (int) d4));
+        double d3 = (double)(p_239263_ - p_239261_) * d0;
+        double d4 = (double)(p_239264_ - p_239262_) * d0;
+        RenderSystem.enableScissor((int) d1,(int) d2, Math.max(0,(int) d3), Math.max(0,(int) d4));
     }
 
     @Override
@@ -111,12 +110,10 @@ public class ScreenResearchTableSpace<T extends ContainerMenuResearchTableSpace>
         this.leftPos = (this.width - this.imageWidth) / 2;
         this.topPos = (this.height - this.imageHeight) / 2;
         super.render(p_97795_, p_97796_, p_97797_, p_97798_);
-
     }
 
     @Override
     protected void drawBackgroundAndTitle(GuiGraphics poseStack, float partialTicks, int mouseX, int mouseY) {
-
     }
 
     private void renderRings(GuiGraphics poseStack, IPlanet planet) {
@@ -128,8 +125,8 @@ public class ScreenResearchTableSpace<T extends ContainerMenuResearchTableSpace>
         pose.pushPose();
         double time = container.base.getWorld().getGameTime();
         double angle = 2 * Math.PI * (time * planet.getOrbitPeriod()) / 400D;
-        float planetX = (float) (planet.getDistance() * Math.cos(angle));
-        float planetY = (float) (planet.getDistance() * Math.sin(angle));
+        float planetX = (float)(planet.getDistance() * Math.cos(angle));
+        float planetY = (float)(planet.getDistance() * Math.sin(angle));
         final double size = planet.getSize() * 2;
         pose.translate(3 - 1.2, -0.2125, 0);
         pose.translate(planetX, planetY, 0);
@@ -137,7 +134,7 @@ public class ScreenResearchTableSpace<T extends ContainerMenuResearchTableSpace>
         if (!isSaturn) {
             pose.mulPose(Axis.ZP.rotationDegrees(270));
         }
-        pose.scale((float) ((0.5 / 128D) * size), (float) ((0.5 / 128D) * size / 32), 1);
+        pose.scale((float)((0.5 / 128D) * size),(float)((0.5 / 128D) * size / 32), 1);
 
         RenderSystem.setShaderColor(0, 0, 1, 1);
         bindTexture(ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/common2.png"));
@@ -162,14 +159,12 @@ public class ScreenResearchTableSpace<T extends ContainerMenuResearchTableSpace>
         BufferBuilder buffer;
 
         for (float[] star : cachedStars) {
-
             buffer = tessellator.begin(VertexFormat.Mode.DEBUG_LINE_STRIP, DefaultVertexFormat.POSITION);
 
             buffer.addVertex(matrix, star[0], star[1], 0);
             buffer.addVertex(matrix, star[0] * 1.001f, star[1] * 1.001f, 0);
             BufferUploader.drawWithShader(buffer.buildOrThrow());
         }
-
 
         RenderSystem.disableBlend();
     }
@@ -186,13 +181,12 @@ public class ScreenResearchTableSpace<T extends ContainerMenuResearchTableSpace>
     }
 
     private void drawLine(PoseStack poseStack, BufferBuilder buffer, double x1, double y1, double x2, double y2) {
-        buffer.addVertex(poseStack.last().pose(), (float) x1, (float) y1, 0).setColor(0, 255, 1, 255);
-        buffer.addVertex(poseStack.last().pose(), (float) x2, (float) y2, 0).setColor(0, 255, 1, 255);
+        buffer.addVertex(poseStack.last().pose(),(float) x1,(float) y1, 0).setColor(0, 255, 1, 255);
+        buffer.addVertex(poseStack.last().pose(),(float) x2,(float) y2, 0).setColor(0, 255, 1, 255);
     }
 
     protected void drawBackground(GuiGraphics poseStack) {
         componentList.forEach(guiComponent -> guiComponent.drawBackground(poseStack, guiLeft(), guiTop()));
-
     }
 
     @Override
@@ -216,7 +210,8 @@ public class ScreenResearchTableSpace<T extends ContainerMenuResearchTableSpace>
         return false;
     }
 
-    public void drawRect(GuiGraphics poseStack, ResourceLocation texture, float x, float y, float z, float scaleX, float scaleY, int u, int v, int w, int h) {
+    public void drawRect(GuiGraphics poseStack, ResourceLocation texture, float x, float y, float z, float scaleX,
+            float scaleY, int u, int v, int w, int h) {
         PoseStack pose = poseStack.pose();
         pose.pushPose();
         RenderSystem.enableBlend();
@@ -228,7 +223,8 @@ public class ScreenResearchTableSpace<T extends ContainerMenuResearchTableSpace>
         pose.popPose();
     }
 
-    public void drawCenteredText(GuiGraphics poseStack, String text, float x, float y, float z, float scale, int color) {
+    public void drawCenteredText(GuiGraphics poseStack, String text, float x, float y, float z, float scale,
+            int color) {
         PoseStack pose = poseStack.pose();
         pose.pushPose();
         pose.translate(x - (getStringWidth(text) / 2f) * scale, y, z);
@@ -237,13 +233,15 @@ public class ScreenResearchTableSpace<T extends ContainerMenuResearchTableSpace>
         pose.popPose();
     }
 
-    public void drawAvailability(GuiGraphics poseStack, boolean available, String label, float x, float y, float z) {
+    public void drawAvailability(GuiGraphics poseStack, boolean available, String label, float x, float y,
+            float z) {
         drawRect(poseStack,
                 ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/gui_space_other.png"),
                 x, y, z, 0.7f, 0.7f,
                 0, available ? 125 : 145, 103, 20
         );
-        drawCenteredText(poseStack, available ? Localization.translate("iu.space.planet.available") + " " + label : Localization.translate("iu.space.planet.unavailable") + " " + label,
+        drawCenteredText(poseStack, available ? Localization.translate("iu.space.planet.available") + " " + label
+                : Localization.translate("iu.space.planet.unavailable") + " " + label,
                 x + (102 / 2f) * 0.7f, y + 5, z + 5, 0.6f,
                 ModUtils.convertRGBAcolorToInt(255, 255, 255)
         );
@@ -268,16 +266,19 @@ public class ScreenResearchTableSpace<T extends ContainerMenuResearchTableSpace>
     }
 
     @Override
-    protected void drawGuiContainerBackgroundLayer(GuiGraphics poseStack, final float partialTicks, final int mouseX, final int mouseY) {
+    protected void drawGuiContainerBackgroundLayer(GuiGraphics poseStack, final float partialTicks, final int mouseX,
+            final int mouseY) {
         super.drawGuiContainerBackgroundLayer(poseStack, partialTicks, mouseX, mouseY);
         PoseStack pose = poseStack.pose();
         this.addPoint = 0;
         valueBody = 0;
         for (int i = 0; i < 9; i++)
-            drawRect(poseStack, ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/gui_space_other.png"), guiLeft + 6 + 18 + i * 18, guiTop + 231, 0, 1f, 1f, 222, 1, 20, 20);
+            drawRect(poseStack, ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/gui_space_other.png"),
+                    guiLeft + 6 + 18 + i * 18, guiTop + 231, 0, 1f, 1f, 222, 1, 20, 20);
         for (int i = 10; i < 11; i++) {
             RenderSystem.enableBlend();
-            drawRect(poseStack, ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/gui_space_other.png"), guiLeft + 6 + 18 + i * 18, guiTop + 231, 0, 1f, 1f, 201, 1, 20, 20);
+            drawRect(poseStack, ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/gui_space_other.png"),
+                    guiLeft + 6 + 18 + i * 18, guiTop + 231, 0, 1f, 1f, 201, 1, 20, 20);
             RenderSystem.disableBlend();
         }
         if (mode == 0) {
@@ -287,86 +288,122 @@ public class ScreenResearchTableSpace<T extends ContainerMenuResearchTableSpace>
         } else if (mode == 2) {
             boolean isScissor = !defaultResearchGuis.isEmpty();
             if (!isScissor) {
-
-                drawRect(poseStack, ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/gui_space_other.png"), guiLeft + 9, guiTop + 28, 20, 0.5f, 0.5f, !hoverBack ? 139 : 170, 1, 30, 30);
+                drawRect(poseStack, ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/gui_space_other.png"),
+                        guiLeft + 9, guiTop + 28, 20, 0.5f, 0.5f, !hoverBack ? 139 : 170, 1, 30, 30);
                 RenderSystem.enableBlend();
-                new SpaceMainBlueInterfaceWidget(this, 25, 25, 200, 200).drawBackground(poseStack, guiLeft, guiTop);
+                new SpaceMainBlueInterfaceWidget(this, 25, 25, 200, 200).drawBackground(poseStack, guiLeft,
+                        guiTop);
                 RenderSystem.disableBlend();
-                drawRect(poseStack, focusedPlanet.getLocation(), guiLeft + 47, guiTop + 35, 20, 1 / (256 / 32f), 1 / (256 / 32f), 0, 0, 256, 256);
+                drawRect(poseStack, focusedPlanet.getLocation(), guiLeft + 47, guiTop + 35, 20, 1 / (256 / 32f),
+                        1 / (256 / 32f), 0, 0, 256, 256);
                 RenderSystem.enableBlend();
-                new SpaceMainGreenInterfaceWidget(this, 45, 33, 37, 36).drawBackground(poseStack, guiLeft, guiTop);
+                new SpaceMainGreenInterfaceWidget(this, 45, 33, 37, 36).drawBackground(poseStack, guiLeft,
+                        guiTop);
                 RenderSystem.disableBlend();
-                drawRect(poseStack, ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/gui_space_other.png"), guiLeft + 30, guiTop + 70, 0, 0.63f, 0.63f, 0, 105, 103, 20);
+                drawRect(poseStack, ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/gui_space_other.png"),
+                        guiLeft + 30, guiTop + 70, 0, 0.63f, 0.63f, 0, 105, 103, 20);
 
-                drawCenteredText(poseStack, Localization.translate("iu.body." + focusedPlanet.getName()), guiLeft + 30 + (102 / 2f) * 0.63f, guiTop + 70 + 3, 20, 0.63f, ModUtils.convertRGBAcolorToInt(255, 255, 255));
+                drawCenteredText(poseStack, Localization.translate("iu.body." + focusedPlanet.getName()), guiLeft
+                        + 30 + (102 / 2f) * 0.63f, guiTop + 70 + 3, 20, 0.63f, ModUtils.convertRGBAcolorToInt(255,
+                        255, 255));
 
-                drawRect(poseStack, ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/gui_space_other.png"), guiLeft + 30, guiTop + 70 + 17, 20, 0.5f, 0.5f, 0, 182, 127, 49);
+                drawRect(poseStack, ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/gui_space_other.png"),
+                        guiLeft + 30, guiTop + 70 + 17, 20, 0.5f, 0.5f, 0, 182, 127, 49);
 
-                Data data = this.container.base.dataMap.get(focusedPlanet);
-                int percent = (int) (data.getPercent() * 122 / 100D);
+                double data = this.container.base.getResearchPercent(focusedPlanet);
+                int percent = (int)(data * 122 / 100D);
 
-                drawRect(poseStack, ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/gui_space_other.png"), guiLeft + 33, guiTop + 70 + 17, 20, 0.5f, 0.5f, 5, 165, percent, 17);
+                drawRect(poseStack, ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/gui_space_other.png"),
+                        guiLeft + 33, guiTop + 70 + 17, 20, 0.5f, 0.5f, 5, 165, percent, 17);
 
-                if (data.getPercent() >= 0)
-                    drawRect(poseStack, ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/gui_space_other.png"), guiLeft + 30, guiTop + 70 + 26 - 0.5f, 20, 0.5f, 0.5f, 142, 63, 26, 46);
-                if (data.getPercent() >= 20)
-                    drawRect(poseStack, ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/gui_space_other.png"), guiLeft + 45, guiTop + 70 + 25.5f, 20, 0.5f, 0.5f, 169, 63, 21, 46);
-                if (data.getPercent() >= 50)
-                    drawRect(poseStack, ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/gui_space_other.png"), guiLeft + 57.5f, guiTop + 70 + 26, 20, 0.5f, 0.5f, 190, 64, 26, 42);
-                if (data.getPercent() >= 80)
-                    drawRect(poseStack, ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/gui_space_other.png"), guiLeft + 71.5f, guiTop + 70 + 25.5f, 20, 0.5f, 0.5f, 216, 63, 20, 42);
-                if (data.getPercent() >= 100)
-                    drawRect(poseStack, ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/gui_space_other.png"), guiLeft + 83, guiTop + 70 + 25.5f, 20, 0.5f, 0.5f, 236, 63, 20, 42);
+                if (data >= 0)
+                    drawRect(poseStack, ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/gui_space_other.png"),
+                            guiLeft + 30, guiTop + 70 + 26 - 0.5f, 20, 0.5f, 0.5f, 142, 63, 26, 46);
+                if (data >= 20)
+                    drawRect(poseStack, ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/gui_space_other.png"),
+                            guiLeft + 45, guiTop + 70 + 25.5f, 20, 0.5f, 0.5f, 169, 63, 21, 46);
+                if (data >= 50)
+                    drawRect(poseStack, ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/gui_space_other.png"),
+                            guiLeft + 57.5f, guiTop + 70 + 26, 20, 0.5f, 0.5f, 190, 64, 26, 42);
+                if (data >= 80)
+                    drawRect(poseStack, ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/gui_space_other.png"),
+                            guiLeft + 71.5f, guiTop + 70 + 25.5f, 20, 0.5f, 0.5f, 216, 63, 20, 42);
+                if (data >= 100)
+                    drawRect(poseStack, ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/gui_space_other.png"),
+                            guiLeft + 83, guiTop + 70 + 25.5f, 20, 0.5f, 0.5f, 236, 63, 20, 42);
 
-                drawRect(poseStack, ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/gui_space_other.png"), guiLeft + 30, guiTop + 115, 0, 0.63f, 0.63f, 0, 105, 103, 20);
-                drawRect(poseStack, ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/gui_space_other.png"), guiLeft + 30, guiTop + 135, 0, 0.63f, 0.63f, 0, 105, 103, 20);
-                drawRect(poseStack, ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/gui_space_other.png"), guiLeft + 30, guiTop + 155, 0, 0.63f, 0.63f, 0, data.getPercent() >= 100 ? 105 : 145, 103, 20);
+                drawRect(poseStack, ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/gui_space_other.png"),
+                        guiLeft + 30, guiTop + 115, 0, 0.63f, 0.63f, 0, 105, 103, 20);
+                drawRect(poseStack, ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/gui_space_other.png"),
+                        guiLeft + 30, guiTop + 135, 0, 0.63f, 0.63f, 0, 105, 103, 20);
+                drawRect(poseStack, ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/gui_space_other.png"),
+                        guiLeft + 30, guiTop + 155, 0, 0.63f, 0.63f, 0, data >= 100 && ColonyNet.supportsColony(focusedPlanet)
+                        ? 105 : 145, 103, 20);
 
-                drawCenteredText(poseStack, Localization.translate("iu.space.planet.resource"), guiLeft + 30 + (102 / 2f) * 0.63f, guiTop + 115 + 3, 20, 0.63f, ModUtils.convertRGBAcolorToInt(255, 255, 255));
-                drawCenteredText(poseStack, Localization.translate("iu.space.planet.expedition"), guiLeft + 30 + (102 / 2f) * 0.63f, guiTop + 135 + 3, 20, 0.63f, ModUtils.convertRGBAcolorToInt(255, 255, 255));
-                drawCenteredText(poseStack, Localization.translate("iu.space.planet.colony"), guiLeft + 30 + (102 / 2f) * 0.63f, guiTop + 155 + 3, 20, 0.63f, ModUtils.convertRGBAcolorToInt(255, 255, 255));
+                drawCenteredText(poseStack, Localization.translate("iu.space.planet.resource"), guiLeft + 30
+                        + (102 / 2f) * 0.63f, guiTop + 115 + 3, 20, 0.63f, ModUtils.convertRGBAcolorToInt(255,
+                        255, 255));
+                drawCenteredText(poseStack, Localization.translate("iu.space.planet.expedition"), guiLeft + 30
+                        + (102 / 2f) * 0.63f, guiTop + 135 + 3, 20, 0.63f, ModUtils.convertRGBAcolorToInt(255,
+                        255, 255));
+                drawCenteredText(poseStack, Localization.translate("iu.space.planet.colony"), guiLeft + 30
+                        + (102 / 2f) * 0.63f, guiTop + 155 + 3, 20, 0.63f, ModUtils.convertRGBAcolorToInt(255,
+                        255, 255));
                 RenderSystem.enableBlend();
 
-                new SpaceMainBlueInterfaceWidget(this, 30, 170, 66, 40).drawBackground(poseStack, guiLeft, guiTop);
+                new SpaceMainBlueInterfaceWidget(this, 30, 170, 66, 40).drawBackground(poseStack, guiLeft,
+                        guiTop);
                 RenderSystem.disableBlend();
 
                 bindTexture(ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/gui_space_icons.png"));
-                drawRect(poseStack, ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/gui_space_icons.png"), guiLeft + 35, guiTop + 175, 0, 0.63f, 0.63f, 0, 0, 21, 21);
+                drawRect(poseStack, ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/gui_space_icons.png"),
+                        guiLeft + 35, guiTop + 175, 0, 0.63f, 0.63f, 0, 0, 21, 21);
 
                 Result result = minimumLimit;
                 drawLevelIcon(poseStack, result.allocations.fuelLevel, guiLeft + 43, guiTop + 182, 0, 0.63f);
-                drawRect(poseStack, ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/gui_space_icons.png"), guiLeft + 58, guiTop + 175, 0, 0.63f, 0.63f, 168, 21, 24, 23);
+                drawRect(poseStack, ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/gui_space_icons.png"),
+                        guiLeft + 58, guiTop + 175, 0, 0.63f, 0.63f, 168, 21, 24, 23);
                 drawLevelIcon(poseStack, result.allocations.rocketLevel, guiLeft + 66, guiTop + 182, 0, 0.63f);
-                drawRect(poseStack, ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/gui_space_icons.png"), guiLeft + 80, guiTop + 175, 0, 0.63f, 0.63f, 22, 23, 13, 20);
+                drawRect(poseStack, ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/gui_space_icons.png"),
+                        guiLeft + 80, guiTop + 175, 0, 0.63f, 0.63f, 22, 23, 13, 20);
 
-                drawRect(poseStack, ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/gui_space_icons.png"), guiLeft + 78, guiTop + 192, 0, 0.63f, 0.63f, 192, 22, 21, 21);
-
+                drawRect(poseStack, ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/gui_space_icons.png"),
+                        guiLeft + 78, guiTop + 192, 0, 0.63f, 0.63f, 192, 22, 21, 21);
 
                 int temperature = focusedPlanet.getTemperature();
                 if (temperature > 150) {
                     int count = (int) Math.ceil((temperature - 150) / 350D);
-                    drawRect(poseStack, ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/gui_space_icons.png"), guiLeft + 35, guiTop + 192, 0, 0.63f, 0.63f, 44, 0, 21, 21);
+                    drawRect(poseStack, ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/gui_space_icons.png"),
+                            guiLeft + 35, guiTop + 192, 0, 0.63f, 0.63f, 44, 0, 21, 21);
                     drawLevelIcon(poseStack, count, guiLeft + 45, guiTop + 200, 0, 0.63f);
                 } else if (temperature < -125) {
                     int count = (int) Math.ceil((Math.abs(temperature) - 125) / 37D);
-                    drawRect(poseStack, ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/gui_space_icons.png"), guiLeft + 35, guiTop + 192, 0, 0.63f, 0.63f, 22, 0, 21, 21);
+                    drawRect(poseStack, ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/gui_space_icons.png"),
+                            guiLeft + 35, guiTop + 192, 0, 0.63f, 0.63f, 22, 0, 21, 21);
                     drawLevelIcon(poseStack, count, guiLeft + 45, guiTop + 200, 0, 0.63f);
                 }
 
-                if ((focusedPlanet instanceof IPlanet p && p.getPressure()) || (focusedPlanet instanceof ISatellite s && s.getPressure())) {
-                    drawRect(poseStack, ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/gui_space_icons.png"), guiLeft + 58, guiTop + 192, 0, 0.63f, 0.63f, 66, 0, 21, 21);
+                if ((focusedPlanet instanceof IPlanet p && p.getPressure()) || (focusedPlanet instanceof ISatellite s
+                        && s.getPressure())) {
+                    drawRect(poseStack, ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/gui_space_icons.png"),
+                            guiLeft + 58, guiTop + 192, 0, 0.63f, 0.63f, 66, 0, 21, 21);
                 }
                 RenderSystem.enableBlend();
-                new SpaceMainBlueInterfaceWidget(this, 110, 33, 100, 100).drawBackground(poseStack, guiLeft, guiTop);
+                new SpaceMainBlueInterfaceWidget(this, 110, 33, 100, 100).drawBackground(poseStack, guiLeft,
+                        guiTop);
                 RenderSystem.disableBlend();
 
-                String text = getInformationFromBody(focusedPlanet, data.getPercent());
+                String text = getInformationFromBody(focusedPlanet, data);
                 drawTextInCanvas(poseStack, text, 115, 40, 100, 100, 0.5f);
 
-                drawAvailability(poseStack, true, Localization.translate("iu.rover").toLowerCase(), guiLeft + 123, guiTop + 142, 0);
-                drawAvailability(poseStack, data.getPercent() >= 20, Localization.translate("iu.probe").toLowerCase(), guiLeft + 123, guiTop + 162, 0);
-                drawAvailability(poseStack, data.getPercent() >= 50, Localization.translate("iu.satellite").toLowerCase(), guiLeft + 123, guiTop + 182, 0);
-                drawAvailability(poseStack, data.getPercent() >= 80, Localization.translate("iu.rocket").toLowerCase(), guiLeft + 123, guiTop + 202, 0);
+                drawAvailability(poseStack, true, Localization.translate("iu.rover").toLowerCase(), guiLeft
+                        + 123, guiTop + 142, 0);
+                drawAvailability(poseStack, data >= 20, Localization.translate("iu.probe").toLowerCase(), guiLeft
+                        + 123, guiTop + 162, 0);
+                drawAvailability(poseStack, data >= 50, Localization.translate("iu.satellite").toLowerCase(),
+                        guiLeft + 123, guiTop + 182, 0);
+                drawAvailability(poseStack, data >= 80, Localization.translate("iu.rocket").toLowerCase(),
+                        guiLeft + 123, guiTop + 202, 0);
             }
             pose.pushPose();
             RenderSystem.defaultBlendFunc();
@@ -376,14 +413,12 @@ public class ScreenResearchTableSpace<T extends ContainerMenuResearchTableSpace>
                 defaultResearchTable.drawGuiContainerBackgroundLayer(poseStack, partialTicks, guiLeft, guiTop);
             }
             pose.popPose();
-
         }
-
-
     }
 
-    public void drawTextInCanvas(GuiGraphics graphics, String text, int canvasX, int canvasY, int canvasWidth, int canvasHeight, float scale) {
-        int maxWidth = (int) (canvasWidth / scale);
+    public void drawTextInCanvas(GuiGraphics graphics, String text, int canvasX, int canvasY, int canvasWidth,
+            int canvasHeight, float scale) {
+        int maxWidth = (int)(canvasWidth / scale);
         int x = canvasX;
         int y = canvasY;
         PoseStack poseStack = graphics.pose();
@@ -431,8 +466,8 @@ public class ScreenResearchTableSpace<T extends ContainerMenuResearchTableSpace>
             if (focusedPlanet instanceof IPlanet) {
                 double time = container.base.getWorld().getGameTime();
                 double angle = 2 * Math.PI * (time * focusedPlanet.getOrbitPeriod()) / 400D;
-                planetX = (float) (focusedPlanet.getDistance() * Math.cos(angle)) * scale * 16;
-                planetY = (float) (focusedPlanet.getDistance() * Math.sin(angle)) * scale * 16;
+                planetX = (float)(focusedPlanet.getDistance() * Math.cos(angle)) * scale * 16;
+                planetY = (float)(focusedPlanet.getDistance() * Math.sin(angle)) * scale * 16;
             } else if (focusedPlanet instanceof ISatellite) {
                 ISatellite satellite1 = (ISatellite) focusedPlanet;
 
@@ -440,19 +475,18 @@ public class ScreenResearchTableSpace<T extends ContainerMenuResearchTableSpace>
                 double angle = 2 * Math.PI * (time * satellite1.getPlanet().getOrbitPeriod()) / 400D;
                 double angle1 = 2 * Math.PI * (time * satellite1.getOrbitPeriod()) / 400D;
                 planetX =
-                        (float) ((float) (satellite1
-                                .getPlanet()
-                                .getDistance() * Math.cos(angle)) + (satellite1.getDistance() * 0.8 * Math.cos(angle1))) * scale * 16;
+                        (float)((float)(satellite1
+                        .getPlanet()
+                        .getDistance() * Math.cos(angle)) + (satellite1.getDistance() * 0.8 * Math.cos(angle1))) * scale * 16;
                 planetY =
-                        (float) ((float) (satellite1
-                                .getPlanet()
-                                .getDistance() * Math.sin(angle)) + (satellite1.getDistance() * 0.8 * Math.sin(angle1))) * scale * 16;
+                        (float)((float)(satellite1
+                        .getPlanet()
+                        .getDistance() * Math.sin(angle)) + (satellite1.getDistance() * 0.8 * Math.sin(angle1))) * scale * 16;
             } else if (focusedPlanet instanceof IAsteroid) {
-
                 double time = container.base.getWorld().getGameTime();
                 double angle = 2 * Math.PI * (time * focusedPlanet.getOrbitPeriod()) / 400D;
-                planetX = (float) (focusedPlanet.getDistance() * Math.cos(angle)) * scale * 16;
-                planetY = (float) (focusedPlanet.getDistance() * Math.sin(angle)) * scale * 16;
+                planetX = (float)(focusedPlanet.getDistance() * Math.cos(angle)) * scale * 16;
+                planetY = (float)(focusedPlanet.getDistance() * Math.sin(angle)) * scale * 16;
             }
             double centerX = this.guiLeft + 7 + 162 / 2D;
             double centerY = this.guiTop + 80 + 82 / 2D;
@@ -464,22 +498,22 @@ public class ScreenResearchTableSpace<T extends ContainerMenuResearchTableSpace>
 
             pose.pushPose();
             pose.translate(centerX - planetX + offsetX, centerY - planetY + offsetY - 3.5 * scale, 0);
-            int squareSize = (int) (planetSize * 1.2);
+            int squareSize = (int)(planetSize * 1.2);
             pose.translate(planetX, planetY, 0);
-            pose.scale((float) scale, (float) scale, (float) scale);
+            pose.scale((float) scale,(float) scale,(float) scale);
 
             Tesselator tessellator = Tesselator.getInstance();
             BufferBuilder buffer;
 
             buffer = tessellator.begin(VertexFormat.Mode.DEBUG_LINES, DefaultVertexFormat.POSITION_COLOR);
-            drawLine(pose, buffer, (-squareSize / 2), -squareSize / 2, -squareSize / 4D, -squareSize / 2);
-            drawLine(pose, buffer, (squareSize / 2), -squareSize / 2, squareSize / 4D, -squareSize / 2);
+            drawLine(pose, buffer,(-squareSize / 2), -squareSize / 2, -squareSize / 4D, -squareSize / 2);
+            drawLine(pose, buffer,(squareSize / 2), -squareSize / 2, squareSize / 4D, -squareSize / 2);
 
             drawLine(pose, buffer, squareSize / 2, -squareSize / 2, squareSize / 2, -squareSize / 4);
             drawLine(pose, buffer, squareSize / 2, squareSize / 2, squareSize / 2, squareSize / 4);
 
-            drawLine(pose, buffer, (-squareSize / 2), squareSize / 2, -squareSize / 4D, squareSize / 2);
-            drawLine(pose, buffer, (squareSize / 2), squareSize / 2, squareSize / 4D, squareSize / 2);
+            drawLine(pose, buffer,(-squareSize / 2), squareSize / 2, -squareSize / 4D, squareSize / 2);
+            drawLine(pose, buffer,(squareSize / 2), squareSize / 2, squareSize / 4D, squareSize / 2);
 
             drawLine(pose, buffer, -squareSize / 2, -squareSize / 2, -squareSize / 2, -squareSize / 4);
             drawLine(pose, buffer, -squareSize / 2, squareSize / 2, -squareSize / 2, squareSize / 4);
@@ -492,7 +526,6 @@ public class ScreenResearchTableSpace<T extends ContainerMenuResearchTableSpace>
             );
             RenderSystem.setShaderColor(1, 1, 1, 1);
             RenderSystem.lineWidth(2);
-
         } else {
             pose.translate(this.guiLeft + 7 + 162 / 2D + offsetX - planetX,
                     this.guiTop + 80 + 82 / 2D + offsetY - planetY, 0
@@ -504,7 +537,7 @@ public class ScreenResearchTableSpace<T extends ContainerMenuResearchTableSpace>
         final double size = star.getSize();
         pose.pushPose();
         pose.translate(3 - 1.2, -0.2125, 0);
-        pose.scale((float) ((0.25 / 128D) * size), (float) ((0.25 / 128D) * size), 1);
+        pose.scale((float)((0.25 / 128D) * size),(float)((0.25 / 128D) * size), 1);
         drawTexturedModalRect(poseStack, -128, -128, 0, 0, 256, 256);
         pose.popPose();
         pose.pushPose();
@@ -525,7 +558,8 @@ public class ScreenResearchTableSpace<T extends ContainerMenuResearchTableSpace>
                 .forEach(asteroid -> this.renderAsteroid(poseStack, asteroid, iAsteroid)));
         pose.popPose();
         disableScissor();
-        new SpaceMainInterfaceWidget(this, 30 - 2, 30 - 2, 175 + 4, 175 + 4).drawBackground(poseStack, this.guiLeft, guiTop);
+        new SpaceMainInterfaceWidget(this, 30 - 2, 30 - 2, 175 + 4, 175 + 4).drawBackground(poseStack, this.guiLeft,
+                guiTop);
         List<IBody> list = new ArrayList<>(star.getPlanetList());
         list.addAll(star.getAsteroidList());
         list = list.stream()
@@ -556,7 +590,6 @@ public class ScreenResearchTableSpace<T extends ContainerMenuResearchTableSpace>
         } else {
             scaleBackStar = 1.0f;
         }
-
 
         if (hoverDown) {
             if (growingNext) {
@@ -601,7 +634,8 @@ public class ScreenResearchTableSpace<T extends ContainerMenuResearchTableSpace>
             RenderSystem.enableBlend();
             pose.translate(guiLeft + 255 / 4 + 10, guiTop + 3, 20);
             pose.scale(0.75f, 0.75f, 1);
-            if (this.container.base.level != null && this.container.base.level != EnumLevels.NONE && this.container.base.level.ordinal() >= level1.ordinal())
+            if (this.container.base.level != null && this.container.base.level != EnumLevels.NONE && this.container.base
+                    .level.ordinal() >= level1.ordinal())
                 drawTexturedModalRect(poseStack, 0, 0, 0, 37, 103, 70 - 36);
             else
                 drawTexturedModalRect(poseStack, 0, 0, 0, 71, 103, 70 - 36);
@@ -609,16 +643,17 @@ public class ScreenResearchTableSpace<T extends ContainerMenuResearchTableSpace>
             pose.popPose();
             pose.pushPose();
             String name = Localization.translate("iu.body." + focusedPlanet.getName());
-            pose.translate(this.guiLeft + 255 / 4 + 10 + (103 / 2) * 0.75 - (getStringWidth(name) / 2) * 0.75, guiTop + 7, 20);
+            pose.translate(this.guiLeft + 255 / 4 + 10 + (103 / 2) * 0.75 - (getStringWidth(name) / 2) * 0.75,
+                    guiTop + 7, 20);
             pose.scale(0.75f, 0.75f, 1);
             poseStack.drawString(font, name, 0, 0, ModUtils.convertRGBAcolorToInt(255, 255, 255), false);
             pose.popPose();
             pose.pushPose();
 
-
             name = level1.name();
 
-            pose.translate(this.guiLeft + 255 / 4 + 10 + (103 / 2) * 0.75 - (getStringWidth(name) / 2) * 0.75, guiTop + 19, 20);
+            pose.translate(this.guiLeft + 255 / 4 + 10 + (103 / 2) * 0.75 - (getStringWidth(name) / 2) * 0.75,
+                    guiTop + 19, 20);
             pose.scale(0.75f, 0.75f, 1);
             poseStack.drawString(font, name, 0, 0, ModUtils.convertRGBAcolorToInt(255, 255, 255), false);
             pose.popPose();
@@ -654,7 +689,8 @@ public class ScreenResearchTableSpace<T extends ContainerMenuResearchTableSpace>
                 level = ((IAsteroid) body).getLevels();
             }
             if (focusedPlanet != body) {
-                if (container.base.level != null && container.base.level.ordinal() >= level.ordinal() && level != EnumLevels.NONE && container.base.level != EnumLevels.NONE)
+                if (container.base.level != null && container.base.level.ordinal() >= level.ordinal() && level != EnumLevels
+                        .NONE && container.base.level != EnumLevels.NONE)
                     drawTexturedModalRect(poseStack, 0, 0, 152, 160, 103, 19);
                 else
                     drawTexturedModalRect(poseStack, 0, 0, 152, 180, 103, 19);
@@ -692,14 +728,15 @@ public class ScreenResearchTableSpace<T extends ContainerMenuResearchTableSpace>
                     RenderSystem.setShaderColor(1, 1, 1, 1);
                     RenderSystem.enableBlend();
                     pose.pushPose();
-                    pose.translate(guiLeft + 207 + dop * 2, guiTop + 28 + 12 + j * 19 * 0.65 + addedPoint + ii * 19 * 0.65, 20);
+                    pose.translate(guiLeft + 207 + dop * 2, guiTop + 28 + 12 + j * 19 * 0.65 + addedPoint + ii * 19 * 0.65,
+                            20);
                     pose.scale(0.65f, 0.65f, 1);
                     level = EnumLevels.NONE;
                     level = satellite1.getLevels();
 
-
                     if (focusedPlanet != satellite1) {
-                        if (container.base.level != null && container.base.level.ordinal() >= level.ordinal() && level != EnumLevels.NONE && container.base.level != EnumLevels.NONE)
+                        if (container.base.level != null && container.base.level.ordinal() >= level.ordinal()
+                                && level != EnumLevels.NONE && container.base.level != EnumLevels.NONE)
                             drawTexturedModalRect(poseStack, 0, 0, 152, 161, 103, 19);
                         else
                             drawTexturedModalRect(poseStack, 0, 0, 152, 180, 103, 19);
@@ -714,9 +751,9 @@ public class ScreenResearchTableSpace<T extends ContainerMenuResearchTableSpace>
                     drawTexturedModalRect(poseStack, 0, 0, 0, 0, 256, 256);
                     pose.popPose();
 
-
                     pose.pushPose();
-                    pose.translate(guiLeft + 207 + 7 + dop * 2 + 8, guiTop + 28 + 16 + j * 19 * 0.65 + addedPoint + ii * 19 * 0.65, 20);
+                    pose.translate(guiLeft + 207 + 7 + dop * 2 + 8, guiTop + 28 + 16 + j * 19 * 0.65 + addedPoint
+                            + ii * 19 * 0.65, 20);
                     pose.scale(0.65f, 0.65f, 1);
                     name = Localization.translate("iu.body." + satellite1.getName());
                     poseStack.drawString(font, name, 0, 0, ModUtils.convertRGBAcolorToInt(255, 255, 255), false);
@@ -724,7 +761,6 @@ public class ScreenResearchTableSpace<T extends ContainerMenuResearchTableSpace>
                 }
                 addedPoint += size1 * 19 * 0.65;
             }
-
         }
         this.addPoint = addedPoint;
         bindTexture(back1);
@@ -737,7 +773,6 @@ public class ScreenResearchTableSpace<T extends ContainerMenuResearchTableSpace>
             else
                 drawTexturedModalRect(poseStack, 0, 0, 107, 18, 32, 18);
             pose.popPose();
-
         }
         if (focusedPlanet != null) {
             EnumLevels level = EnumLevels.NONE;
@@ -751,17 +786,20 @@ public class ScreenResearchTableSpace<T extends ContainerMenuResearchTableSpace>
             if (focusedPlanet instanceof IAsteroid) {
                 level = ((IAsteroid) focusedPlanet).getLevels();
             }
-            if (container.base.level != null && container.base.level.ordinal() >= level.ordinal() && level != EnumLevels.NONE && container.base.level != EnumLevels.NONE) {
+            if (container.base.level != null && container.base.level.ordinal() >= level.ordinal() && level != EnumLevels
+                    .NONE && container.base.level != EnumLevels.NONE) {
                 RenderSystem.enableBlend();
                 bindTexture(back1);
-                drawTexturedModalRect(poseStack, guiLeft + 30 + 175 / 2 - 102 / 2, guiTop + 210, 0, 105, 102, 20);
+                drawTexturedModalRect(poseStack, guiLeft + 30 + 175 / 2 - 102 / 2, guiTop + 210, 0, 105, 102,
+                        20);
                 RenderSystem.disableBlend();
             }
         }
     }
 
     private void startAnimation(boolean forward) {
-        if (animating) return;
+        if (animating)
+            return;
         this.animating = true;
         this.animatingForward = forward;
         this.animationStartTime = System.currentTimeMillis();
@@ -771,7 +809,8 @@ public class ScreenResearchTableSpace<T extends ContainerMenuResearchTableSpace>
     private void renderMainMenu(GuiGraphics poseStack, PoseStack pose, float partialTicks, int mouseX, int mouseY) {
         List<ISystem> systems1 = SpaceNet.instance.getSystem();
         this.systems = systems1.stream().filter(iSystem -> !iSystem.getStarList().isEmpty()).collect(Collectors.toList());
-        new SpaceMainInterfaceWidget(this, imageWidth / 2 - 80 + 30, 30 + 30, 90, 90).drawBackground(poseStack, this.guiLeft, guiTop);
+        new SpaceMainInterfaceWidget(this, imageWidth / 2 - 80 + 30, 30 + 30, 90, 90).drawBackground(poseStack,
+                this.guiLeft, guiTop);
         ScreenIndustrialUpgrade.bindTexture(ResourceLocation.tryBuild("industrialupgrade", "textures/gui/gui_space_main.png"));
         RenderSystem.setShaderColor(1, 1, 1, 1);
         pose.pushPose();
@@ -789,7 +828,6 @@ public class ScreenResearchTableSpace<T extends ContainerMenuResearchTableSpace>
         drawTexturedModalRect(poseStack, width1 - 7, height1 + 2, 250, 250, 6, 5);
 
         pose.popPose();
-
 
         ScreenIndustrialUpgrade.bindTexture(ResourceLocation.tryBuild("industrialupgrade", "textures/gui/gui_space_main.png"));
         RenderSystem.setShaderColor(1, 1, 1, 1);
@@ -818,9 +856,9 @@ public class ScreenResearchTableSpace<T extends ContainerMenuResearchTableSpace>
         }
 
         float offset = 50f * (1.0f - animationProgress);
-        if (!animatingForward) offset *= -1;
+        if (!animatingForward)
+            offset *= -1;
 
-        // Индексы
         int nextIndex = (systemId + 1) % systems.size();
         int prevIndex = (systemId - 1);
         if (prevIndex < 0)
@@ -829,25 +867,25 @@ public class ScreenResearchTableSpace<T extends ContainerMenuResearchTableSpace>
         IStar nextStar = systems.get(nextIndex).getStarList().get(0);
         IStar prevStar = systems.get(prevIndex).getStarList().get(0);
 
-
         enableScissor(guiLeft + imageWidth / 2 - 80 + 4 + 30, guiTop + 30 + 4 + 30,
                 guiLeft + imageWidth / 2 - 80 + 90 - 4 + 30, guiTop + 30 + 90 - 4 + 30);
         centerX = guiLeft + this.imageWidth / 2 - 80 + 94 + 30;
         centerY = guiTop + 30 + 30;
-        renderPlanet1(poseStack.pose(), 52f, centerStar.getLocation(), (float) this.guiLeft + imageWidth / 2 - 35 + offset + 30, (float) this.guiTop + 75 + 30, 0,
+        renderPlanet1(poseStack.pose(), 52f, centerStar.getLocation(),(float) this.guiLeft + imageWidth / 2
+                - 35 + offset + 30,(float) this.guiTop + 75 + 30, 0,
                 (float) centerStar.getRotation(this.container.base.getWorld().getGameTime()),
                 centerStar.getRotationAngle(), 0
         );
 
         disableScissor();
 
-
         pose.pushPose();
         pose.translate(0, 0, 40);
 
         enableScissor(guiLeft + imageWidth / 2 - 80 + 94 + 1 + 30, guiTop + 10 + 4 + 30,
                 guiLeft + imageWidth / 2 - 80 + 94 + 60 + 1 + 30, guiTop + 30 + 70 + 30);
-        renderPlanet1(poseStack.pose(), 34f, nextStar.getLocation(), (float) centerX + 30 + offset, (float) centerY + 32, 0,
+        renderPlanet1(poseStack.pose(), 34f, nextStar.getLocation(),(float) centerX + 30 + offset,(float) centerY
+                + 32, 0,
                 (float) -45,
                 -10, -10
         );
@@ -859,10 +897,11 @@ public class ScreenResearchTableSpace<T extends ContainerMenuResearchTableSpace>
         pose.translate(0, 0, 40);
         centerX = guiLeft + this.imageWidth / 2 - 80 - 94 + 27 + 30;
         centerY = guiTop + 30 - 25 + 30;
-        enableScissor((int) (centerX + 1), guiTop + 10 + 4 + 30,
-                (int) (centerX + 60), guiTop + 30 + 70 + 30);
+        enableScissor((int)(centerX + 1), guiTop + 10 + 4 + 30,
+                (int)(centerX + 60), guiTop + 30 + 70 + 30);
 
-        renderPlanet1(poseStack.pose(), 34f, prevStar.getLocation(), (float) centerX + 30 + offset, (float) centerY + 32 + 25, 0,
+        renderPlanet1(poseStack.pose(), 34f, prevStar.getLocation(),(float) centerX + 30 + offset,(float) centerY
+                + 32 + 25, 0,
                 (float) -45,
                 10, -10
         );
@@ -892,7 +931,6 @@ public class ScreenResearchTableSpace<T extends ContainerMenuResearchTableSpace>
             scaleBackStar = 1.0f;
         }
 
-
         if (hoverNextStar) {
             if (growingNext) {
                 scaleNextStar += scaleSpeed;
@@ -911,36 +949,36 @@ public class ScreenResearchTableSpace<T extends ContainerMenuResearchTableSpace>
             scaleNextStar = 1.0f;
         }
 
-
         if (hoverBackStar) {
             float x = this.guiLeft + imageWidth / 2 - 110 + 30;
             float y = this.guiTop + 75 - 20 + 75 + 30;
             drawScaledTexture(poseStack, x, y, 37, 0, 17, 32, scaleBackStar);
         } else {
-            drawTexturedModalRect(poseStack, this.guiLeft + imageWidth / 2 - 110 + 30, (int) this.guiTop + 75 - 20 + 75 + 30, 0, 0, 17, 32);
+            drawTexturedModalRect(poseStack, this.guiLeft + imageWidth / 2 - 110 + 30,(int) this.guiTop + 75
+                    - 20 + 75 + 30, 0, 0, 17, 32);
         }
         if (hoverNextStar) {
             float x = this.guiLeft + imageWidth / 2 + 20 + 30;
             float y = this.guiTop + 75 - 20 + 75 + 30;
             drawScaledTexture(poseStack, x, y, 56, 0, 17, 32, scaleNextStar);
         } else {
-            drawTexturedModalRect(poseStack, this.guiLeft + imageWidth / 2 + 20 + 30, (int) this.guiTop + 75 - 20 + 75 + 30, 19, 0, 17, 32);
-
+            drawTexturedModalRect(poseStack, this.guiLeft + imageWidth / 2 + 20 + 30,(int) this.guiTop + 75
+                    - 20 + 75 + 30, 19, 0, 17, 32);
         }
     }
 
     private void renderAsteroid(GuiGraphics poseStack, MiniAsteroid miniAsteroid, IAsteroid asteroid) {
         double time = container.base.getWorld().getGameTime();
         double angle = 2 * Math.PI * (time * miniAsteroid.getRotationSpeed()) / 800D;
-        float planetX = (float) (miniAsteroid.getX() * Math.cos(angle));
-        float planetY = (float) (miniAsteroid.getX() * Math.sin(angle));
+        float planetX = (float)(miniAsteroid.getX() * Math.cos(angle));
+        float planetY = (float)(miniAsteroid.getX() * Math.sin(angle));
         final double size = miniAsteroid.getSize() * 2;
         bindTexture(asteroid.getLocation());
         PoseStack pose = poseStack.pose();
         pose.pushPose();
         pose.translate(3 - 1.2, -0.2125, 0);
         pose.translate(planetX, planetY, 0);
-        pose.scale((float) ((0.25 / 128D) * size), (float) ((0.25 / 128D) * size), 1);
+        pose.scale((float)((0.25 / 128D) * size),(float)((0.25 / 128D) * size), 1);
         drawTexturedModalRect(poseStack, -128, -128, 0, 0, 256, 256);
         pose.popPose();
     }
@@ -956,23 +994,19 @@ public class ScreenResearchTableSpace<T extends ContainerMenuResearchTableSpace>
         BufferBuilder buffer;
 
         buffer = tessellator.begin(VertexFormat.Mode.DEBUG_LINE_STRIP, DefaultVertexFormat.POSITION_COLOR);
-        int segments = (int) (32 * Math.max(1, radius / 2));
+        int segments = (int)(32 * Math.max(1, radius / 2));
         for (int i = 0; i <= segments; i++) {
-            float angle = (float) (2 * Math.PI * i / segments);
-            float x = (float) (radius * Math.cos(angle));
-            float y = (float) (radius * Math.sin(angle));
+            float angle = (float)(2 * Math.PI * i / segments);
+            float x = (float)(radius * Math.cos(angle));
+            float y = (float)(radius * Math.sin(angle));
             if (hasPressure) {
                 buffer.addVertex(matrix, x, y, 0.0F).setColor(255, 0, 0, 255);
-
             } else if (hasOxygen) {
                 buffer.addVertex(matrix, x, y, 0.0F).setColor(0, 255, 0, 255);
-
             } else {
                 buffer.addVertex(matrix, x, y, 0.0F).setColor(0, 0, 255, 255);
-
             }
         }
-
 
         BufferUploader.drawWithShader(buffer.buildOrThrow());
         RenderSystem.disableBlend();
@@ -1004,11 +1038,12 @@ public class ScreenResearchTableSpace<T extends ContainerMenuResearchTableSpace>
 
     @Override
     public boolean mouseScrolled(double d, double d2, double d4, double d3) {
-        int mouseX = (int) (d - this.guiLeft);
-        int mouseY = (int) (d2 - this.guiTop);
+        int mouseX = (int)(d - this.guiLeft);
+        int mouseY = (int)(d2 - this.guiTop);
         if (mode == 1 && mouseX >= 30 && mouseY >= 30 && mouseX <= 30 + 175 && mouseY <= 30 + 175) {
-            ScrollDirection scrollDirection = d3 != 0.0 ? (d3 < 0.0 ? ScrollDirection.down : ScrollDirection.up) : ScrollDirection.stopped;
-            int dWheel = (int) (d3 * 10);
+            ScrollDirection scrollDirection = d3 != 0.0 ? (d3 < 0.0 ? ScrollDirection.down : ScrollDirection.up)
+                    : ScrollDirection.stopped;
+            int dWheel = (int)(d3 * 10);
             if (dWheel != 0) {
                 scale += dWheel > 0 ? 0.1F : -0.1F;
                 scale = Mth.clamp(scale, 0.2F, 10.0F);
@@ -1017,21 +1052,21 @@ public class ScreenResearchTableSpace<T extends ContainerMenuResearchTableSpace>
                 if (!isDragging) {
                     isDragging = true;
                 } else {
-                    int dx = (int) (d - lastMouseX);
-                    int dy = (int) (d2 - lastMouseY);
+                    int dx = (int)(d - lastMouseX);
+                    int dy = (int)(d2 - lastMouseY);
                     offsetX += dx / 8;
                     offsetY -= dy / 8;
-
                 }
                 lastMouseX = (int) d;
                 lastMouseY = (int) d2;
-
             } else {
                 isDragging = false;
             }
             return true;
-        } else if (mode == 1 && mouseX >= 207 && mouseX <= 207 + 60 && mouseY >= 28 + 12 && mouseY <= 28 + 12 + 9 * 19 * 0.65) {
-            ScrollDirection scrollDirection = d3 != 0.0 ? (d3 < 0.0 ? ScrollDirection.down : ScrollDirection.up) : ScrollDirection.stopped;
+        } else if (mode == 1 && mouseX >= 207 && mouseX <= 207 + 60 && mouseY >= 28 + 12 && mouseY <= 28 + 12
+                + 9 * 19 * 0.65) {
+            ScrollDirection scrollDirection = d3 != 0.0 ? (d3 < 0.0 ? ScrollDirection.down : ScrollDirection.up)
+                    : ScrollDirection.stopped;
             if (scrollDirection != ScrollDirection.stopped) {
                 int prevValue = valuePage;
                 valuePage += scrollDirection == ScrollDirection.down ? 1 : -1;
@@ -1046,7 +1081,8 @@ public class ScreenResearchTableSpace<T extends ContainerMenuResearchTableSpace>
             }
         } else if (mode == 2) {
             for (int ii = 0; ii < defaultResearchGuis.size(); ii++) {
-                ScrollDirection scrollDirection = d3 != 0.0 ? (d3 < 0.0 ? ScrollDirection.down : ScrollDirection.up) : ScrollDirection.stopped;
+                ScrollDirection scrollDirection = d3 != 0.0 ? (d3 < 0.0 ? ScrollDirection.down : ScrollDirection.up)
+                        : ScrollDirection.stopped;
                 ScreenDefaultResearchTable defaultResearchTable = defaultResearchGuis.get(ii);
                 if (defaultResearchTable.mouseScrolled(mouseX, mouseY, scrollDirection))
                     return true;
@@ -1058,15 +1094,15 @@ public class ScreenResearchTableSpace<T extends ContainerMenuResearchTableSpace>
     private void renderPlanet(GuiGraphics poseStack, IBody planet) {
         double time = container.base.getWorld().getGameTime();
         double angle = 2 * Math.PI * (time * planet.getOrbitPeriod()) / 400D;
-        float planetX = (float) (planet.getDistance() * Math.cos(angle));
-        float planetY = (float) (planet.getDistance() * Math.sin(angle));
+        float planetX = (float)(planet.getDistance() * Math.cos(angle));
+        float planetY = (float)(planet.getDistance() * Math.sin(angle));
         final double size = planet.getSize() * 2;
         bindTexture(planet.getLocation());
         PoseStack pose = poseStack.pose();
         pose.pushPose();
         pose.translate(3 - 1.2, -0.2125, 0);
         pose.translate(planetX, planetY, 0);
-        pose.scale((float) ((0.25 / 128D) * size), (float) ((0.25 / 128D) * size), 1);
+        pose.scale((float)((0.25 / 128D) * size),(float)((0.25 / 128D) * size), 1);
         drawTexturedModalRect(poseStack, -128, -128, 0, 0, 256, 256);
         pose.popPose();
     }
@@ -1076,17 +1112,17 @@ public class ScreenResearchTableSpace<T extends ContainerMenuResearchTableSpace>
         double angle = 2 * Math.PI * (time * planet.getOrbitPeriod()) / 400D;
         double angle1 = 2 * Math.PI * (time * satellite.getOrbitPeriod()) / 400D;
         float planetX =
-                (float) ((float) (planet.getDistance() * Math.cos(angle)) + (satellite.getDistance() * 0.8 * Math.cos(angle1)));
+                (float)((float)(planet.getDistance() * Math.cos(angle)) + (satellite.getDistance() * 0.8 * Math.cos(angle1)));
         float planetY =
-                (float) ((float) (planet.getDistance() * Math.sin(angle)) + (satellite.getDistance() * 0.8 * Math.sin(angle1)));
+                (float)((float)(planet.getDistance() * Math.sin(angle)) + (satellite.getDistance() * 0.8 * Math.sin(angle1)));
         final double size = satellite.getSize() * 2;
         bindTexture(satellite.getLocation());
         PoseStack pose = poseStack.pose();
         pose.pushPose();
         pose.translate(3 - 1.2, -0.2125, 0);
-        pose.translate(planetX, planetY, 0); // Без лишнего смещения на size1
-        pose.scale((float) ((0.25 / 128D) * size), (float) ((0.25 / 128D) * size), 1);
-        drawTexturedModalRect(poseStack, -128, -128, 0, 0, 256, 256); // Центр текстуры в точке (0,0)
+        pose.translate(planetX, planetY, 0);
+        pose.scale((float)((0.25 / 128D) * size),(float)((0.25 / 128D) * size), 1);
+        drawTexturedModalRect(poseStack, -128, -128, 0, 0, 256, 256);
         pose.popPose();
     }
 
@@ -1119,7 +1155,6 @@ public class ScreenResearchTableSpace<T extends ContainerMenuResearchTableSpace>
                     }
                 }
                 if (hoverBackStar) {
-
                     isClickedButton = true;
                     startAnimation(false);
                     systemId--;
@@ -1128,9 +1163,7 @@ public class ScreenResearchTableSpace<T extends ContainerMenuResearchTableSpace>
                     }
                 }
             }
-
         } else if (mode == 1) {
-
             if (hoverBack) {
                 this.mode = 0;
                 this.star = null;
@@ -1152,14 +1185,16 @@ public class ScreenResearchTableSpace<T extends ContainerMenuResearchTableSpace>
                 if (focusedPlanet instanceof IAsteroid) {
                     level1 = ((IAsteroid) focusedPlanet).getLevels();
                 }
-                if (!(this.container.base.level != null && this.container.base.level != EnumLevels.NONE && this.container.base.level.ordinal() >= level1.ordinal()))
+                if (!(this.container.base.level != null && this.container.base.level != EnumLevels.NONE && this.container
+                        .base.level.ordinal() >= level1.ordinal()))
                     return;
 
                 mode = 2;
                 int seconds = 0;
                 EnumLevels levels = EnumLevels.FIRST;
                 if (focusedPlanet instanceof IPlanet) {
-                    seconds = (int) ((Math.abs(focusedPlanet.getDistance() - SpaceInit.earth.getDistance()) / (SpaceInit.mars.getDistance() - SpaceInit.earth.getDistance())) * (12 * 60 * 0.5));
+                    seconds = (int)((Math.abs(focusedPlanet.getDistance() - SpaceInit.earth.getDistance()) / (SpaceInit
+                            .mars.getDistance() - SpaceInit.earth.getDistance())) * (12 * 60 * 0.5));
                     levels = ((IPlanet) focusedPlanet).getLevels();
                     seconds += focusedPlanet.getSystem().getDistanceFromSolar() * 60 * 60;
                 }
@@ -1168,17 +1203,20 @@ public class ScreenResearchTableSpace<T extends ContainerMenuResearchTableSpace>
                     levels = planet.getLevels();
                     double distancePlanetToPlanet = (planet
                             .getPlanet()
-                            .getDistance() - SpaceInit.earth.getDistance()) / (SpaceInit.mars.getDistance() - SpaceInit.earth.getDistance());
-                    double distanceSatellite = Math.abs(SpaceInit.moon.getDistanceFromPlanet() - planet.getDistanceFromPlanet()) / SpaceInit.moon.getDistanceFromPlanet();
+                            .getDistance() - SpaceInit.earth.getDistance()) / (SpaceInit.mars.getDistance()
+                            - SpaceInit.earth.getDistance());
+                    double distanceSatellite = Math.abs(SpaceInit.moon.getDistanceFromPlanet() - planet.getDistanceFromPlanet()) / SpaceInit
+                            .moon.getDistanceFromPlanet();
                     if (planet.getPlanet() == SpaceInit.earth) {
                         distanceSatellite = 1;
                     }
-                    seconds = (int) (Math.abs(distanceSatellite * 2.5 * 60 * 0.5 + distancePlanetToPlanet * (12 * 60 * 0.5)));
+                    seconds = (int)(Math.abs(distanceSatellite * 2.5 * 60 * 0.5 + distancePlanetToPlanet * (12 * 60 * 0.5)));
                     seconds += focusedPlanet.getSystem().getDistanceFromSolar() * 60 * 60;
                 }
                 if (focusedPlanet instanceof IAsteroid) {
                     IAsteroid planet = (IAsteroid) focusedPlanet;
-                    seconds = (int) ((Math.abs(((planet.getMaxDistance() - planet.getMinDistance()) / 2 + planet.getMinDistance()) - SpaceInit.earth.getDistance()) / (SpaceInit.mars.getDistance() - SpaceInit.earth.getDistance())) * (12 * 60 * 0.5));
+                    seconds = (int)((Math.abs(((planet.getMaxDistance() - planet.getMinDistance()) / 2 + planet.getMinDistance())
+                            - SpaceInit.earth.getDistance()) / (SpaceInit.mars.getDistance() - SpaceInit.earth.getDistance())) * (12 * 60 * 0.5));
                     seconds += focusedPlanet.getSystem().getDistanceFromSolar() * 60 * 60;
                     levels = planet.getLevels();
                 }
@@ -1206,7 +1244,6 @@ public class ScreenResearchTableSpace<T extends ContainerMenuResearchTableSpace>
                 }
             }
 
-
             int tempMaxValuePage = Math.min(9, maxValuePage - valuePage);
             for (int ii = valuePage; ii < tempMaxValuePage + valuePage; ii++) {
                 IBody body = list.get(ii);
@@ -1219,14 +1256,14 @@ public class ScreenResearchTableSpace<T extends ContainerMenuResearchTableSpace>
                 int temp = this.addPoint;
                 if (ii <= valueBody)
                     temp = 0;
-                if (x > 207 + dop && x <= 103 * 0.65 + 207 + dop && y > 28 + (jj + 1) * 19 * 0.65 + temp && y < temp + 28 + (jj + 1) * 19 * 0.65 + 19 * 0.65) {
+                if (x > 207 + dop && x <= 103 * 0.65 + 207 + dop && y > 28 + (jj + 1) * 19 * 0.65 + temp && y < temp
+                        + 28 + (jj + 1) * 19 * 0.65 + 19 * 0.65) {
                     if (focusedPlanet != body)
                         this.focusedPlanet = body;
                     else
                         this.focusedPlanet = null;
                     isClickedButton = true;
                     break;
-
                 }
                 if (dop != 0) {
                     List<ISatellite> satelliteList = new ArrayList<>();
@@ -1235,19 +1272,19 @@ public class ScreenResearchTableSpace<T extends ContainerMenuResearchTableSpace>
                     if (focusedPlanet instanceof ISatellite)
                         satelliteList = ((ISatellite) focusedPlanet).getPlanet().getSatelliteList();
                     for (int iii = 0; iii < satelliteList.size(); iii++) {
-                        if (x > 207 + dop * 2 && x <= 103 * 0.65 + 207 + dop * 2 && y > 28 + 12 + jj * 19 * 0.65 + temp + (iii + 1) * 19 * 0.65 && y < 28 + 12 + jj * 19 * 0.65 + temp + (iii + 2) * 19 * 0.65) {
+                        if (x > 207 + dop * 2 && x <= 103 * 0.65 + 207 + dop * 2 && y > 28 + 12 + jj * 19 * 0.65
+                                + temp + (iii + 1) * 19 * 0.65 && y < 28 + 12 + jj * 19 * 0.65 + temp + (iii
+                                + 2) * 19 * 0.65) {
                             if (focusedPlanet != satelliteList.get(iii))
                                 this.focusedPlanet = satelliteList.get(iii);
                             else
                                 this.focusedPlanet = null;
                             isClickedButton = true;
                             break;
-
                         }
                     }
                 }
                 jj++;
-
             }
 
             if (x >= 30 && x <= 30 + 175 && y >= 30 && y <= 30 + 175) {
@@ -1255,15 +1292,15 @@ public class ScreenResearchTableSpace<T extends ContainerMenuResearchTableSpace>
                     if (focusedPlanet instanceof IPlanet) {
                         double time = container.base.getWorld().getGameTime();
                         double angle = 2 * Math.PI * (time * focusedPlanet.getOrbitPeriod()) / 400D;
-                        dopX = (int) ((focusedPlanet.getDistance() * Math.cos(angle)) * scale * 16);
-                        dopY = (int) ((focusedPlanet.getDistance() * Math.sin(angle)) * scale * 16);
+                        dopX = (int)((focusedPlanet.getDistance() * Math.cos(angle)) * scale * 16);
+                        dopY = (int)((focusedPlanet.getDistance() * Math.sin(angle)) * scale * 16);
                         focusedPlanet = null;
                         isClickedButton = true;
                     } else if (focusedPlanet instanceof IAsteroid) {
                         double time = container.base.getWorld().getGameTime();
                         double angle = 2 * Math.PI * (time * focusedPlanet.getOrbitPeriod()) / 400D;
-                        dopX = (int) ((focusedPlanet.getDistance() * Math.cos(angle)) * scale * 16);
-                        dopY = (int) ((focusedPlanet.getDistance() * Math.sin(angle)) * scale * 16);
+                        dopX = (int)((focusedPlanet.getDistance() * Math.cos(angle)) * scale * 16);
+                        dopY = (int)((focusedPlanet.getDistance() * Math.sin(angle)) * scale * 16);
                         focusedPlanet = null;
                         isClickedButton = true;
                     } else {
@@ -1272,37 +1309,37 @@ public class ScreenResearchTableSpace<T extends ContainerMenuResearchTableSpace>
                         double angle = 2 * Math.PI * (time * satellite1.getPlanet().getOrbitPeriod()) / 400D;
                         double angle1 = 2 * Math.PI * (time * satellite1.getOrbitPeriod()) / 400D;
                         dopX =
-                                (int) ((float) ((float) (satellite1
-                                        .getPlanet()
-                                        .getDistance() * Math.cos(angle)) + (satellite1.getDistance() * 0.8 * Math.cos(
-                                        angle1))) * scale * 16);
+                                (int)((float)((float)(satellite1
+                                .getPlanet()
+                                .getDistance() * Math.cos(angle)) + (satellite1.getDistance() * 0.8 * Math.cos(
+                                angle1))) * scale * 16);
                         dopY =
-                                (int) (((float) (satellite1
-                                        .getPlanet()
-                                        .getDistance() * Math.sin(angle)) + (satellite1.getDistance() * 0.8 * Math.sin(
-                                        angle1))) * scale * 16);
+                                (int)(((float)(satellite1
+                                .getPlanet()
+                                .getDistance() * Math.sin(angle)) + (satellite1.getDistance() * 0.8 * Math.sin(
+                                angle1))) * scale * 16);
 
                         focusedPlanet = null;
                         isClickedButton = true;
                     }
                 }
                 for (IPlanet planet : star.getPlanetList()) {
-
-
                     double time = container.base.getWorld().getGameTime();
                     double angle = 2 * Math.PI * (time * planet.getOrbitPeriod()) / 400D;
-                    float planetX = (float) (planet.getDistance() * Math.cos(angle)) * scale * 16;
-                    float planetY = (float) (planet.getDistance() * Math.sin(angle)) * scale * 16;
+                    float planetX = (float)(planet.getDistance() * Math.cos(angle)) * scale * 16;
+                    float planetY = (float)(planet.getDistance() * Math.sin(angle)) * scale * 16;
                     double size = planet.getSize() * 2 * scale * 16;
 
-                    if (x >= planetX - size / 4 + 7 + 162 / 2D + offsetX - dopX + 29 * scale && x <= planetX + size / 4 + 7 + 162 / 2D + offsetX - dopX + 29 * scale &&
-                            y >= planetY - size / 4 + 80 + 82 / 2D + offsetY - dopY - 4 * scale && y <= planetY + size / 4 + 80 + 82 / 2D + offsetY - dopY - 4 * scale) {
+                    if (x >= planetX - size / 4 + 7 + 162 / 2D + offsetX - dopX + 29 * scale && x <= planetX
+                            + size / 4 + 7 + 162 / 2D + offsetX - dopX + 29 * scale &&
+                            y >= planetY - size / 4 + 80 + 82 / 2D + offsetY - dopY - 4 * scale && y <= planetY
+                            + size / 4 + 80 + 82 / 2D + offsetY - dopY - 4 * scale) {
                         focusedPlanet = planet;
                         isClickedButton = true;
                         textIndex = 0;
                         break;
                     }
-                    if (planet.getLevels() == EnumLevels.NONE || container.base.dataMap.get(planet).getPercent() >= 2) {
+                    if (planet.getLevels() == EnumLevels.NONE || container.base.getResearchPercent(planet) >= 2) {
                         for (ISatellite satellite1 : planet.getSatelliteList()) {
                             if (satellite1.getLevels() != EnumLevels.NONE && satellite1
                                     .getLevels()
@@ -1313,14 +1350,18 @@ public class ScreenResearchTableSpace<T extends ContainerMenuResearchTableSpace>
                             angle = 2 * Math.PI * (time * planet.getOrbitPeriod()) / 400D;
                             final double angle1 = 2 * Math.PI * (time * satellite1.getOrbitPeriod()) / 400D;
                             planetX =
-                                    (float) ((float) (planet.getDistance() * Math.cos(angle)) + (satellite1.getDistance() * 0.8 * Math.cos(
-                                            angle1))) * scale * 16;
+                                    (float)((float)(planet.getDistance() * Math.cos(angle)) + (satellite1.getDistance() * 0.8 * Math
+                                    .cos(
+                                    angle1))) * scale * 16;
                             planetY =
-                                    (float) ((float) (planet.getDistance() * Math.sin(angle)) + (satellite1.getDistance() * 0.8 * Math.sin(
-                                            angle1))) * scale * 16;
+                                    (float)((float)(planet.getDistance() * Math.sin(angle)) + (satellite1.getDistance() * 0.8 * Math
+                                    .sin(
+                                    angle1))) * scale * 16;
                             size = satellite1.getSize() * 2 * scale * 16;
-                            if (x >= planetX - size / 4 + 7 + 162 / 2D + offsetX - dopX + 29 * scale && x <= planetX + size / 4 + 7 + 162 / 2D + offsetX - dopX + 29 * scale &&
-                                    y >= planetY - size / 4 + 80 + 82 / 2D + offsetY - dopY - 4 * scale && y <= planetY + size / 4 + 80 + 82 / 2D + offsetY - dopY - 4 * scale) {
+                            if (x >= planetX - size / 4 + 7 + 162 / 2D + offsetX - dopX + 29 * scale && x <= planetX
+                                    + size / 4 + 7 + 162 / 2D + offsetX - dopX + 29 * scale &&
+                                    y >= planetY - size / 4 + 80 + 82 / 2D + offsetY - dopY - 4 * scale && y <= planetY
+                                    + size / 4 + 80 + 82 / 2D + offsetY - dopY - 4 * scale) {
                                 focusedPlanet = satellite1;
                                 textIndex = 0;
                                 isClickedButton = true;
@@ -1333,6 +1374,10 @@ public class ScreenResearchTableSpace<T extends ContainerMenuResearchTableSpace>
         } else if (mode == 2) {
             for (int ii = 0; ii < defaultResearchGuis.size(); ii++) {
                 ScreenDefaultResearchTable defaultResearchTable = defaultResearchGuis.get(ii);
+                if (defaultResearchTable instanceof ScreenColony && k != 0 && defaultResearchTable.is(x, y))
+                    return;
+                if (defaultResearchTable instanceof ScreenColony && k != 0)
+                    continue;
                 if (defaultResearchTable.mouseClicked(x, y))
                     return;
             }
@@ -1353,7 +1398,7 @@ public class ScreenResearchTableSpace<T extends ContainerMenuResearchTableSpace>
                     defaultResearchGuis.add(new ScreenResourceBody(this));
                 }
             }
-            if (hoverColonies && defaultResearchGuis.isEmpty() && ((focusedPlanet instanceof IPlanet && ((IPlanet) focusedPlanet).canHaveColonies()) || (focusedPlanet instanceof ISatellite && ((ISatellite) focusedPlanet).canHaveColonies()) || !(focusedPlanet instanceof IAsteroid))) {
+            if (hoverColonies && defaultResearchGuis.isEmpty() && ColonyNet.supportsColony(focusedPlanet)) {
                 boolean find = false;
                 for (ScreenDefaultResearchTable defaultResearchTable : defaultResearchGuis) {
                     if (defaultResearchTable instanceof ScreenColony) {
@@ -1394,13 +1439,13 @@ public class ScreenResearchTableSpace<T extends ContainerMenuResearchTableSpace>
     }
 
     private void renderPlanet1(PoseStack poseStack,
-                               float radius,
-                               ResourceLocation texture,
-                               float x,
-                               float y,
-                               float z,
-                               float rotation,
-                               float rotationAngle, float rotationAngleX) {
+            float radius,
+            ResourceLocation texture,
+            float x,
+            float y,
+            float z,
+            float rotation,
+            float rotationAngle, float rotationAngleX) {
         Minecraft mc = Minecraft.getInstance();
 
         poseStack.pushPose();
@@ -1434,37 +1479,31 @@ public class ScreenResearchTableSpace<T extends ContainerMenuResearchTableSpace>
 
         Matrix4f matrix = poseStack.last().pose();
 
-        // Front
         buffer.addVertex(matrix, -halfSize, -halfSize, -halfSize).setUv(0.0F, 0.0F);
         buffer.addVertex(matrix, halfSize, -halfSize, -halfSize).setUv(1.0F, 0.0F);
         buffer.addVertex(matrix, halfSize, halfSize, -halfSize).setUv(1.0F, 1.0F);
         buffer.addVertex(matrix, -halfSize, halfSize, -halfSize).setUv(0.0F, 1.0F);
 
-        // Back
         buffer.addVertex(matrix, -halfSize, -halfSize, halfSize).setUv(0.0F, 0.0F);
         buffer.addVertex(matrix, halfSize, -halfSize, halfSize).setUv(1.0F, 0.0F);
         buffer.addVertex(matrix, halfSize, halfSize, halfSize).setUv(1.0F, 1.0F);
         buffer.addVertex(matrix, -halfSize, halfSize, halfSize).setUv(0.0F, 1.0F);
 
-        // Left
         buffer.addVertex(matrix, -halfSize, -halfSize, halfSize).setUv(0.0F, 0.0F);
         buffer.addVertex(matrix, -halfSize, -halfSize, -halfSize).setUv(1.0F, 0.0F);
         buffer.addVertex(matrix, -halfSize, halfSize, -halfSize).setUv(1.0F, 1.0F);
         buffer.addVertex(matrix, -halfSize, halfSize, halfSize).setUv(0.0F, 1.0F);
 
-        // Right
         buffer.addVertex(matrix, halfSize, -halfSize, halfSize).setUv(0.0F, 0.0F);
         buffer.addVertex(matrix, halfSize, -halfSize, -halfSize).setUv(1.0F, 0.0F);
         buffer.addVertex(matrix, halfSize, halfSize, -halfSize).setUv(1.0F, 1.0F);
         buffer.addVertex(matrix, halfSize, halfSize, halfSize).setUv(0.0F, 1.0F);
 
-        // Top
         buffer.addVertex(matrix, -halfSize, halfSize, -halfSize).setUv(0.0F, 0.0F);
         buffer.addVertex(matrix, halfSize, halfSize, -halfSize).setUv(1.0F, 0.0F);
         buffer.addVertex(matrix, halfSize, halfSize, halfSize).setUv(1.0F, 1.0F);
         buffer.addVertex(matrix, -halfSize, halfSize, halfSize).setUv(0.0F, 1.0F);
 
-        // Bottom
         buffer.addVertex(matrix, -halfSize, -halfSize, -halfSize).setUv(0.0F, 0.0F);
         buffer.addVertex(matrix, halfSize, -halfSize, -halfSize).setUv(1.0F, 0.0F);
         buffer.addVertex(matrix, halfSize, -halfSize, halfSize).setUv(1.0F, 1.0F);
@@ -1477,7 +1516,6 @@ public class ScreenResearchTableSpace<T extends ContainerMenuResearchTableSpace>
     }
 
     private void handleUpgradeTooltip(int mouseX, int mouseY) {
-
     }
 
     @Override
@@ -1500,13 +1538,15 @@ public class ScreenResearchTableSpace<T extends ContainerMenuResearchTableSpace>
                 }
 
             if (tempMaxValuePage > 0 && (maxValuePage - valuePage) > 9)
-                if (par1 >= 230 && par1 <= 230 + 16 && par2 >= (tempMaxValuePage - 1) * 19 + this.addPoint && par2 < (tempMaxValuePage - 1) * 19 + 19 * 0.65 + this.addPoint) {
+                if (par1 >= 230 && par1 <= 230 + 16 && par2 >= (tempMaxValuePage - 1) * 19 + this.addPoint
+                        && par2 < (tempMaxValuePage - 1) * 19 + 19 * 0.65 + this.addPoint) {
                     hoverDown = true;
                 }
             if (par1 >= 9 && par1 <= 9 + 15 && par2 >= 28 && par2 <= 30 + 15) {
                 hoverBack = true;
             }
-            if (focusedPlanet != null && par1 >= 30 + 175 / 2 - 102 / 2 && par1 <= 30 + 175 / 2 - 102 / 2 + 102 && par2 >= 210 && par2 <= 210 + 22) {
+            if (focusedPlanet != null && par1 >= 30 + 175 / 2 - 102 / 2 && par1 <= 30 + 175 / 2 - 102 / 2 + 102
+                    && par2 >= 210 && par2 <= 210 + 22) {
                 hoverOpen = true;
             }
             if (focusedPlanet != null) {
@@ -1521,9 +1561,10 @@ public class ScreenResearchTableSpace<T extends ContainerMenuResearchTableSpace>
                 if (focusedPlanet instanceof IAsteroid) {
                     level = ((IAsteroid) focusedPlanet).getLevels();
                 }
-                if (container.base.level != null && container.base.level.ordinal() >= level.ordinal() && level != EnumLevels.NONE && container.base.level != EnumLevels.NONE) {
-
-                    drawCenteredText(poseStack, Localization.translate("iu.space.open"), 30 + 175 / 2, 210 + 5, 0, 1, 0xFFFFFFFF);
+                if (container.base.level != null && container.base.level.ordinal() >= level.ordinal() && level != EnumLevels
+                        .NONE && container.base.level != EnumLevels.NONE) {
+                    drawCenteredText(poseStack, Localization.translate("iu.space.open"), 30 + 175 / 2, 210
+                            + 5, 0, 1, 0xFFFFFFFF);
                 }
             }
         } else if (mode == 2) {
@@ -1539,8 +1580,9 @@ public class ScreenResearchTableSpace<T extends ContainerMenuResearchTableSpace>
                 if (par1 >= 30 && par1 <= 30 + 103 * 0.63f && par2 >= 115 && par2 <= 115 + 20 * 0.63f) {
                     hoverResource = true;
                 }
-                Data data = this.container.base.dataMap.get(focusedPlanet);
-                if (data.getPercent() >= 100 && par1 >= 30 && par1 <= 30 + 103 * 0.63f && par2 >= 155 && par2 <= 155 + 20 * 0.63f) {
+                double data = this.container.base.getResearchPercent(focusedPlanet);
+                if (data >= 100 && ColonyNet.supportsColony(focusedPlanet) && par1 >= 30 && par1 <= 30 + 103 * 0.63f
+                        && par2 >= 155 && par2 <= 155 + 20 * 0.63f) {
                     hoverColonies = true;
                 }
                 if (par1 >= 30 && par1 <= 30 + 103 * 0.63f && par2 >= 135 && par2 <= 135 + 20 * 0.63f) {
@@ -1553,29 +1595,34 @@ public class ScreenResearchTableSpace<T extends ContainerMenuResearchTableSpace>
             }
             if (defaultResearchGuis.isEmpty()) {
                 Result result = minimumLimit;
-                new TooltipWidget(this, 34, 173, 16, 16).withTooltip(Localization.translate("iu.space.fuel_level") + " " + result.allocations.fuelLevel).drawForeground(poseStack, par1, par2);
+                new TooltipWidget(this, 34, 173, 16, 16).withTooltip(Localization.translate("iu.space.fuel_level")
+                        + " " + result.allocations.fuelLevel).drawForeground(poseStack, par1, par2);
 
-                new TooltipWidget(this, 34 + 20, 175, 16, 16).withTooltip(Localization.translate("iu.space.rocket_level") + " " + result.allocations.rocketLevel).drawForeground(poseStack, par1, par2);
-                new TooltipWidget(this, 34 + 40, 175, 16, 16).withTooltip(Localization.translate("iu.space.fuel_used") + " " + result.allocations.fuelUsed + " mb").drawForeground(poseStack, par1, par2);
-                new TooltipWidget(this, 34 + 40, 175 + 16, 16, 16).withTooltip(Localization.translate("iu.space.time_remaining") + " " + (new Timer(result.allocations.remaining).getDisplay())).drawForeground(poseStack, par1, par2);
-
+                new TooltipWidget(this, 34 + 20, 175, 16, 16).withTooltip(Localization.translate("iu.space.rocket_level")
+                        + " " + result.allocations.rocketLevel).drawForeground(poseStack, par1, par2);
+                new TooltipWidget(this, 34 + 40, 175, 16, 16).withTooltip(Localization.translate("iu.space.fuel_used")
+                        + " " + result.allocations.fuelUsed + " mb").drawForeground(poseStack, par1, par2);
+                new TooltipWidget(this, 34 + 40, 175 + 16, 16, 16).withTooltip(Localization.translate("iu.space.time_remaining")
+                        + " " + (new Timer(result.allocations.remaining).getDisplay())).drawForeground(poseStack,
+                        par1, par2);
 
                 int temperature = focusedPlanet.getTemperature();
                 if (temperature > 150) {
                     int count = (int) Math.ceil((temperature - 150) / 350D);
-                    new TooltipWidget(this, 34, 175 + 16, 16, 16).withTooltip(Localization.translate("iu.space.heat_module") + " " + (count)).drawForeground(poseStack, par1, par2);
-
+                    new TooltipWidget(this, 34, 175 + 16, 16, 16).withTooltip(Localization.translate("iu.space.heat_module")
+                            + " " + (count)).drawForeground(poseStack, par1, par2);
                 } else if (temperature < -125) {
                     int count = (int) Math.ceil((Math.abs(temperature) - 125) / 37D);
-                    new TooltipWidget(this, 34, 175 + 16, 16, 16).withTooltip(Localization.translate("iu.space.cold_module") + " " + (count)).drawForeground(poseStack, par1, par2);
+                    new TooltipWidget(this, 34, 175 + 16, 16, 16).withTooltip(Localization.translate("iu.space.cold_module")
+                            + " " + (count)).drawForeground(poseStack, par1, par2);
                 }
 
-                if ((focusedPlanet instanceof IPlanet p && p.getPressure()) || (focusedPlanet instanceof ISatellite s && s.getPressure())) {
-                    new TooltipWidget(this, 34 + 20, 175 + 16, 16, 16).withTooltip(Localization.translate("iu.space.pressure_module") + " ").drawForeground(poseStack, par1, par2);
-
+                if ((focusedPlanet instanceof IPlanet p && p.getPressure()) || (focusedPlanet instanceof ISatellite s
+                        && s.getPressure())) {
+                    new TooltipWidget(this, 34 + 20, 175 + 16, 16, 16).withTooltip(Localization.translate("iu.space.pressure_module")
+                            + " ").drawForeground(poseStack, par1, par2);
                 }
             }
-
         }
     }
 
@@ -1591,7 +1638,8 @@ public class ScreenResearchTableSpace<T extends ContainerMenuResearchTableSpace>
             starName = Localization.translate("iu.body." + starName);
 
             String result = Localization.translate("iu.space_solar_system") +
-                    " " + systemName + "\n" + Localization.translate("iu.space_solar") + " " + starName + "\n" + Localization.translate(
+                    " " + systemName + "\n" + Localization.translate("iu.space_solar") + " " + starName + "\n"
+                    + Localization.translate(
                     "iu.space_solar_planets") + " " + star
                     .getPlanetList()
                     .size() + "\n" + Localization.translate("iu.space_solar_asteroid") + " " + (star
@@ -1603,7 +1651,8 @@ public class ScreenResearchTableSpace<T extends ContainerMenuResearchTableSpace>
         }
         hoverNextStar = false;
         hoverBackStar = false;
-        if (par1 >= imageWidth / 2 - 110 + 30 && par1 <= imageWidth / 2 - 110 + 32 + 30 && par2 >= 75 - 20 + 75 + 30 && par2 <= 75 - 20 + 32 + 75 + 30) {
+        if (par1 >= imageWidth / 2 - 110 + 30 && par1 <= imageWidth / 2 - 110 + 32 + 30 && par2 >= 75 - 20
+                + 75 + 30 && par2 <= 75 - 20 + 32 + 75 + 30) {
             int tempid = systemId - 1;
             if (tempid < 0)
                 tempid = systems.size() - 1;
@@ -1617,7 +1666,8 @@ public class ScreenResearchTableSpace<T extends ContainerMenuResearchTableSpace>
             starName = Localization.translate("iu.body." + starName);
 
             String result = Localization.translate("iu.space_solar_system") +
-                    " " + systemName + "\n" + Localization.translate("iu.space_solar") + " " + starName + "\n" + Localization.translate(
+                    " " + systemName + "\n" + Localization.translate("iu.space_solar") + " " + starName + "\n"
+                    + Localization.translate(
                     "iu.space_solar_planets") + " " + star
                     .getPlanetList()
                     .size() + "\n" + Localization.translate("iu.space_solar_asteroid") + " " + (star
@@ -1628,7 +1678,8 @@ public class ScreenResearchTableSpace<T extends ContainerMenuResearchTableSpace>
             ).drawForeground(poseStack, par1, par2);
             hoverBackStar = true;
         }
-        if (par1 >= imageWidth / 2 + 20 + 30 && par1 <= imageWidth / 2 + 20 + 32 + 30 && par2 >= 75 + 30 - 20 + 75 && par2 <= 75 + 30 - 20 + 32 + 75) {
+        if (par1 >= imageWidth / 2 + 20 + 30 && par1 <= imageWidth / 2 + 20 + 32 + 30 && par2 >= 75 + 30 - 20
+                + 75 && par2 <= 75 + 30 - 20 + 32 + 75) {
             IStar star = systems.get((systemId + 1) % systems.size()).getStarList().get(0);
             String systemName = systems.get((systemId + 1) % systems.size()).getName();
             String starName = star.getName();
@@ -1639,7 +1690,8 @@ public class ScreenResearchTableSpace<T extends ContainerMenuResearchTableSpace>
             starName = Localization.translate("iu.body." + starName);
 
             String result = Localization.translate("iu.space_solar_system") +
-                    " " + systemName + "\n" + Localization.translate("iu.space_solar") + " " + starName + "\n" + Localization.translate(
+                    " " + systemName + "\n" + Localization.translate("iu.space_solar") + " " + starName + "\n"
+                    + Localization.translate(
                     "iu.space_solar_planets") + " " + star
                     .getPlanetList()
                     .size() + "\n" + Localization.translate("iu.space_solar_asteroid") + " " + (star
@@ -1657,44 +1709,62 @@ public class ScreenResearchTableSpace<T extends ContainerMenuResearchTableSpace>
             IPlanet focusedPlanet = (IPlanet) body;
 
             return
-                    Localization.translate("iu.space_size") + " " + (ModUtils.getString(focusedPlanet.getSize() * 12756D / SpaceInit.earth.getSize())) + "\n" +
-                            Localization.translate("iu.space_has_pressure") + " " + ((!focusedPlanet.getPressure() ? Localization.translate("iu.space_no") : Localization.translate("iu" +
-                            ".space_yes"))) + "\n" +
-                            Localization.translate("iu.space_distance") + " " + (ModUtils.getString(focusedPlanet.getDistance() * 149200000D / SpaceInit.earth.getDistance())) + "\n" +
-                            Localization.translate("iu.space_orbit_time") + " " + (ModUtils.getString(focusedPlanet.getOrbitPeriod() * 365 / SpaceInit.earth.getOrbitPeriod())) + "\n" +
-                            Localization.translate("iu.space_temperature") + " " + (focusedPlanet.getTemperature() + "C°") + "\n" +
-                            Localization.translate("iu.space_has_oxygen") + " " + ((!focusedPlanet.hasOxygen() ? Localization.translate("iu.space_no") : Localization.translate("iu" +
-                            ".space_yes"))) + "\n" +
-                            Localization.translate("iu.space_colonies") + " " + ((!focusedPlanet.canHaveColonies() ? Localization.translate("iu.space_no") : Localization.translate("iu" +
-                            ".space_yes"))) + "\n" +
-                            Localization.translate("iu.space_research") + " " + ModUtils.getString(data) + "%";
+            Localization.translate("iu.space_size") + " " + (ModUtils.getString(focusedPlanet.getSize() * 12756D / SpaceInit
+                    .earth.getSize())) + "\n" +
+                    Localization.translate("iu.space_has_pressure") + " " + ((!focusedPlanet.getPressure()
+                    ? Localization.translate("iu.space_no") : Localization.translate("iu" +
+                    ".space_yes"))) + "\n" +
+                    Localization.translate("iu.space_distance") + " " + (ModUtils.getString(focusedPlanet.getDistance() * 149200000D / SpaceInit
+                    .earth.getDistance())) + "\n" +
+                    Localization.translate("iu.space_orbit_time") + " " + (ModUtils.getString(focusedPlanet.getOrbitPeriod() * 365 / SpaceInit
+                    .earth.getOrbitPeriod())) + "\n" +
+                    Localization.translate("iu.space_temperature") + " " + (focusedPlanet.getTemperature()
+                    + "C°") + "\n" +
+                    Localization.translate("iu.space_has_oxygen") + " " + ((!focusedPlanet.hasOxygen() ? Localization.translate("iu.space_no")
+                    : Localization.translate("iu" +
+                    ".space_yes"))) + "\n" +
+                    Localization.translate("iu.space_colonies") + " " + ((!focusedPlanet.canHaveColonies()
+                    ? Localization.translate("iu.space_no") : Localization.translate("iu" +
+                    ".space_yes"))) + "\n" +
+                    Localization.translate("iu.space_research") + " " + ModUtils.getString(data) + "%";
         } else if (body instanceof ISatellite) {
             ISatellite focusedPlanet = (ISatellite) body;
 
-
             return
-                    Localization.translate("iu.space_size") + " " + (ModUtils.getString(focusedPlanet.getSize() * 3474D / SpaceInit.moon.getSize())) + "\n" +
-                            Localization.translate("iu.space_has_pressure") + " " + ((!focusedPlanet.getPressure() ? Localization.translate("iu.space_no") : Localization.translate("iu" +
-                            ".space_yes"))) + "\n" +
-                            Localization.translate("iu.space_distance_from_planet") + " " + (ModUtils.getString(focusedPlanet.getDistance() * 384400 / SpaceInit.moon.getDistance())) + "\n" +
-                            Localization.translate("iu.space_orbit_time") + " " + (ModUtils.getString(focusedPlanet.getOrbitPeriod() * 27 / SpaceInit.moon.getOrbitPeriod())) + "\n" +
-                            Localization.translate("iu.space_temperature") + " " + (focusedPlanet.getTemperature() + "C°") + "\n" +
-                            Localization.translate("iu.space_has_oxygen") + " " + ((!focusedPlanet.hasOxygen() ? Localization.translate("iu.space_no") : Localization.translate("iu" +
-                            ".space_yes"))) + "\n" +
-                            Localization.translate("iu.space_colonies") + " " + ((!focusedPlanet.canHaveColonies() ? Localization.translate("iu.space_no") : Localization.translate("iu" +
-                            ".space_yes"))) + "\n" +
-                            Localization.translate("iu.space_research") + " " + ModUtils.getString(data) + "%";
-        } else if (body instanceof IAsteroid) {
-            IAsteroid focusedPlanet = (IAsteroid) body;
-            return Localization.translate("iu.space_size") + " " + (ModUtils.getString(focusedPlanet.getSize() * 3474D / SpaceInit.moon.getSize())) + "\n" +
-                    Localization.translate("iu.space_minimum_distance") + " " + (ModUtils.getString(focusedPlanet.getMinDistance() * 149200000D / SpaceInit.earth.getDistance())) + "\n" +
-                    Localization.translate("iu.space_maximum_distance") + " " + (ModUtils.getString(focusedPlanet.getMinDistance() * 149200000D / SpaceInit.earth.getDistance())) + "\n" +
-                    Localization.translate("iu.space_temperature") + " " + (focusedPlanet.getTemperature() + "C°") + "\n" +
-                    Localization.translate("iu.space_has_oxygen") + " " + ((Localization.translate("iu.space_no"))) + "\n" +
-                    Localization.translate("iu.space_colonies") + " " + ((!focusedPlanet.canHaveColonies() ? Localization.translate("iu.space_no") : Localization.translate("iu" +
+            Localization.translate("iu.space_size") + " " + (ModUtils.getString(focusedPlanet.getSize() * 3474D / SpaceInit
+                    .moon.getSize())) + "\n" +
+                    Localization.translate("iu.space_has_pressure") + " " + ((!focusedPlanet.getPressure()
+                    ? Localization.translate("iu.space_no") : Localization.translate("iu" +
+                    ".space_yes"))) + "\n" +
+                    Localization.translate("iu.space_distance_from_planet") + " " + (ModUtils.getString(focusedPlanet.getDistance() * 384400 / SpaceInit
+                    .moon.getDistance())) + "\n" +
+                    Localization.translate("iu.space_orbit_time") + " " + (ModUtils.getString(focusedPlanet.getOrbitPeriod() * 27 / SpaceInit
+                    .moon.getOrbitPeriod())) + "\n" +
+                    Localization.translate("iu.space_temperature") + " " + (focusedPlanet.getTemperature()
+                    + "C°") + "\n" +
+                    Localization.translate("iu.space_has_oxygen") + " " + ((!focusedPlanet.hasOxygen() ? Localization.translate("iu.space_no")
+                    : Localization.translate("iu" +
+                    ".space_yes"))) + "\n" +
+                    Localization.translate("iu.space_colonies") + " " + ((!focusedPlanet.canHaveColonies()
+                    ? Localization.translate("iu.space_no") : Localization.translate("iu" +
                     ".space_yes"))) + "\n" +
                     Localization.translate("iu.space_research") + " " + ModUtils.getString(data) + "%";
-
+        } else if (body instanceof IAsteroid) {
+            IAsteroid focusedPlanet = (IAsteroid) body;
+            return Localization.translate("iu.space_size") + " " + (ModUtils.getString(focusedPlanet.getSize() * 3474D / SpaceInit
+                    .moon.getSize())) + "\n" +
+                    Localization.translate("iu.space_minimum_distance") + " " + (ModUtils.getString(focusedPlanet.getMinDistance() * 149200000D / SpaceInit
+                    .earth.getDistance())) + "\n" +
+                    Localization.translate("iu.space_maximum_distance") + " " + (ModUtils.getString(focusedPlanet.getMinDistance() * 149200000D / SpaceInit
+                    .earth.getDistance())) + "\n" +
+                    Localization.translate("iu.space_temperature") + " " + (focusedPlanet.getTemperature()
+                    + "C°") + "\n" +
+                    Localization.translate("iu.space_has_oxygen") + " " + ((Localization.translate("iu.space_no")))
+                    + "\n" +
+                    Localization.translate("iu.space_colonies") + " " + ((!focusedPlanet.canHaveColonies()
+                    ? Localization.translate("iu.space_no") : Localization.translate("iu" +
+                    ".space_yes"))) + "\n" +
+                    Localization.translate("iu.space_research") + " " + ModUtils.getString(data) + "%";
         }
         return "";
     }
@@ -1705,10 +1775,9 @@ public class ScreenResearchTableSpace<T extends ContainerMenuResearchTableSpace>
     }
 
     private Result computeUncoveredSeconds(List<FuelAllocation> allocations,
-                                           Map<Integer, Double> fuelEfficiency,
-                                           int fuelPerSecond,
-                                           int totalSeconds) {
-
+            Map<Integer, Double> fuelEfficiency,
+            int fuelPerSecond,
+            int totalSeconds) {
         for (FuelAllocation fa : allocations) {
             double seconds = 0;
             double fuelCoef = fuelEfficiency.get(fa.fuelLevel);
@@ -1731,7 +1800,6 @@ public class ScreenResearchTableSpace<T extends ContainerMenuResearchTableSpace>
     ) {
         List<FuelAllocation> result = new ArrayList<>();
 
-
         List<Integer> rocketLevels = new ArrayList<>(tankCapacities.keySet());
         rocketLevels.sort(Comparator.reverseOrder());
 
@@ -1739,12 +1807,12 @@ public class ScreenResearchTableSpace<T extends ContainerMenuResearchTableSpace>
         sortedFuel.sort((a, b) -> Double.compare(b.getValue(), a.getValue()));
 
         for (int rocketLevel = 1; rocketLevel < 7; rocketLevel++) {
-
             int capacity = tankCapacities.getOrDefault(rocketLevel, 0);
             int upgrades = rocketUpgrades.getOrDefault(rocketLevel, 0);
             double rocketMultiplier = 1.0 + upgrades * 0.125;
 
-            EnumRoversLevel canLevel = EnumRoversLevel.values()[Math.min(rocketLevel - 1, EnumRoversLevel.values().length - 1)];
+            EnumRoversLevel canLevel = EnumRoversLevel.values()[Math.min(rocketLevel - 1, EnumRoversLevel.values().length
+                    - 1)];
             for (Map.Entry<Integer, Double> entry : sortedFuel) {
                 double remaining = totalSeconds;
                 int fuelLevel = entry.getKey();
@@ -1753,13 +1821,16 @@ public class ScreenResearchTableSpace<T extends ContainerMenuResearchTableSpace>
                     continue;
                 double fuelMultiplier = entry.getValue();
 
-                if (fuelLevel > rocketLevel) continue;
+                if (fuelLevel > rocketLevel)
+                    continue;
 
                 double totalMultiplier = fuelMultiplier * rocketMultiplier;
                 double maxSeconds = (capacity / (double) fuelPerSecond) * totalMultiplier;
 
-                if (maxSeconds <= 0) continue;
-                if (remaining > maxSeconds) continue;
+                if (maxSeconds <= 0)
+                    continue;
+                if (remaining > maxSeconds)
+                    continue;
                 double secondsToCover = remaining;
                 int fuelNeeded = (int) Math.ceil((secondsToCover / totalMultiplier) * fuelPerSecond);
                 fuelNeeded = Math.min(fuelNeeded, capacity);
@@ -1769,10 +1840,7 @@ public class ScreenResearchTableSpace<T extends ContainerMenuResearchTableSpace>
                     if (remaining <= 0)
                         break;
                 }
-
             }
-
-
         }
 
         return result;
@@ -1782,7 +1850,6 @@ public class ScreenResearchTableSpace<T extends ContainerMenuResearchTableSpace>
             int totalSeconds,
             int planetLevel
     ) {
-
         Map<Integer, Integer> usableTanks = new HashMap<>();
         for (var entry : rocketFuel.entrySet()) {
             int rocketLevel = entry.getKey();
@@ -1823,8 +1890,6 @@ class Result {
         this.allocations = allocations;
         this.totalUpgrades = totalUpgrades;
     }
-
-
 }
 
 class FuelAllocation {

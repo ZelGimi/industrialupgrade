@@ -29,7 +29,8 @@ public class BlockEntityCreativeTank extends BlockEntityLiquedTank {
     public void updateEntityServer() {
         super.updateEntityServer();
         if (!this.fluidTank.getFluid().isEmpty()) {
-            this.fluidTank.fill(new FluidStack(this.fluidTank.getFluid().getFluid(), 2560 * 800 * 1000), IFluidHandler.FluidAction.EXECUTE);
+            this.fluidTank.fill(new FluidStack(this.fluidTank.getFluid().getFluid(), 2560 * 800 * 1000), IFluidHandler.FluidAction
+                    .EXECUTE);
         }
     }
 }

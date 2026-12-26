@@ -25,7 +25,6 @@ public class ItemSunnarium<T extends Enum<T> & ISubEnum> extends ItemMain<T> {
         sunnarium2(3),
         sunnariumpart(4);
 
-
         private final String name;
         private final int ID;
 
@@ -52,5 +51,4 @@ public class ItemSunnarium<T extends Enum<T> & ISubEnum> extends ItemMain<T> {
             return this.ID;
         }
     }
-
 }

@@ -15,11 +15,9 @@ import java.util.Map;
 import java.util.Optional;
 
 public class PacketUpdateBookMarks implements IPacket {
-
     private CustomPacketBuffer buffer;
 
     public PacketUpdateBookMarks() {
-
     }
 
     public PacketUpdateBookMarks(DataComponentPatch event, Player player) {
@@ -51,8 +49,8 @@ public class PacketUpdateBookMarks implements IPacket {
     }
 
     @SuppressWarnings("unchecked")
-    private <T> void setData(ItemStack stack, DataComponentType<T> key, Optional<?> value) {
-        stack.set(key, (T) value.get());
+    private<T> void setData(ItemStack stack, DataComponentType<T> key, Optional<?> value) {
+        stack.set(key,(T) value.get());
     }
 
     @Override
@@ -61,23 +59,28 @@ public class PacketUpdateBookMarks implements IPacket {
             return;
         }
         ItemStack stack = entityPlayer.getItemInHand(InteractionHand.MAIN_HAND);
+        if (entityPlayer.containerMenu instanceof com.denfop.items.book.ContainerMenuBook bookMenu) {
+            if (!bookMenu.stillValid(entityPlayer))
+                return;
+            stack = bookMenu.base.getContainerStack();
+            if (!(stack.getItem() instanceof com.denfop.items.book.ItemBook))
+                return;
+        }
+        else
+            return;
         try {
             DataComponentPatch tag = (DataComponentPatch) DecoderHandler.decode(customPacketBuffer);
             for (Map.Entry<DataComponentType<?>, Optional<?>> entry : tag.entrySet()) {
                 if (entry.getKey() == DataComponentsInit.BOOKMARK)
                     setData(stack, entry.getKey(), entry.getValue());
             }
-
-
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     @Override
     public EnumTypePacket getPacketType() {
         return EnumTypePacket.CLIENT;
     }
-
 }

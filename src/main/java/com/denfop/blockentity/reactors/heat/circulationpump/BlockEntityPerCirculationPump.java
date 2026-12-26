@@ -8,7 +8,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityPerCirculationPump extends BlockEntityBaseCirculationPump {
-
     public BlockEntityPerCirculationPump(BlockPos pos, BlockState state) {
         super(3, BlockHeatReactorEntity.heat_per_circulationpump, pos, state);
     }
@@ -22,5 +21,4 @@ public class BlockEntityPerCirculationPump extends BlockEntityBaseCirculationPum
     public BlockTileEntity getBlock() {
         return IUItem.heat_reactor.getBlock(getTeBlock());
     }
-
 }

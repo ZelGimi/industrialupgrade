@@ -1,6 +1,5 @@
 package com.denfop.api.water.upgrade;
 
-
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
@@ -8,21 +7,15 @@ import java.util.List;
 import java.util.Map;
 
 public interface IRotorUpgradeSystem {
-
-
     RotorUpgradeItemInform getModules(final EnumInfoRotorUpgradeModules module, List<RotorUpgradeItemInform> list);
-
 
     int getRemaining(ItemStack item);
 
-
     boolean hasInMap(ItemStack stack);
-
 
     RotorUpgradeItemInform getModules(final EnumInfoRotorUpgradeModules module, final ItemStack item);
 
     List<RotorUpgradeItemInform> getInformation(ItemStack item);
-
 
     boolean hasModules(final EnumInfoRotorUpgradeModules module, final ItemStack item);
 
@@ -30,11 +23,9 @@ public interface IRotorUpgradeSystem {
 
     void updateListFromNBT(IRotorUpgradeItem item, ItemStack stack);
 
-
     void setInformation(final IRotorUpgradeItem item, List<EnumInfoRotorUpgradeModules> lst, ItemStack stack);
 
     void write(IRotorUpgradeItem item, List<EnumInfoRotorUpgradeModules> lst, ItemStack stack);
-
 
     void removeUpdate(ItemStack stack, Level world, int index);
 

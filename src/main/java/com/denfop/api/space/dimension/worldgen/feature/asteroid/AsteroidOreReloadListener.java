@@ -16,7 +16,6 @@ import java.util.Map;
 
 @EventBusSubscriber(modid = IUCore.MODID, bus = EventBusSubscriber.Bus.GAME)
 public final class AsteroidOreReloadListener {
-
     private static final Gson GSON = new GsonBuilder().setLenient().create();
 
     private AsteroidOreReloadListener() {
@@ -28,13 +27,13 @@ public final class AsteroidOreReloadListener {
     }
 
     private static final class Loader extends SimpleJsonResourceReloadListener {
-
         private Loader() {
             super(GSON, "iu_space/asteroid_ores");
         }
 
         @Override
-        protected void apply(final Map<ResourceLocation, JsonElement> jsonMap, final ResourceManager manager, final ProfilerFiller profiler) {
+        protected void apply(final Map<ResourceLocation, JsonElement> jsonMap, final ResourceManager manager,
+                final ProfilerFiller profiler) {
             AsteroidOreRegistry.applyReload(jsonMap);
         }
     }

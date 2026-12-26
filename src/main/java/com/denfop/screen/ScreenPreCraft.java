@@ -24,8 +24,6 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import java.util.List;
 
 public class ScreenPreCraft<T extends ContainerPreCraft> extends ScreenMain<ContainerPreCraft> {
-
-
     public EditBox[] countField = new EditBox[10];
 
     public ScreenPreCraft(ContainerPreCraft guiContainer) {
@@ -46,11 +44,13 @@ public class ScreenPreCraft<T extends ContainerPreCraft> extends ScreenMain<Cont
         for (int i = 0; i < 10; i++) {
             int x = 8 + (i / 5) * 116;
             int y = 12 + (i % 5) * 18;
-            this.countField[i] = new EditBox(this.font, this.leftPos + 29 + (i / 5) * 114, this.topPos + 16 + (i % 5) * 18, 85 - 29, 10, Component.literal("")) {
+            this.countField[i] = new EditBox(this.font, this.leftPos + 29 + (i / 5) * 114, this.topPos + 16
+                    + (i % 5) * 18, 85 - 29, 10, Component.literal("")) {
             };
             this.countField[i].setMaxLength(9);
             this.countField[i].setValue("1");
-            if (this.container.base.inputItems.sameStackList.get(i) != null && !this.container.base.inputItems.sameStackList.get(i).isEmpty()) {
+            if (this.container.base.inputItems.sameStackList.get(i) != null && !this.container.base.inputItems.sameStackList
+                    .get(i).isEmpty()) {
                 this.countField[i].setValue(String.valueOf(this.container.base.inputItems.integerList.get(i)));
             }
             this.countField[i].setCanLoseFocus(true);
@@ -92,17 +92,20 @@ public class ScreenPreCraft<T extends ContainerPreCraft> extends ScreenMain<Cont
             int x1 = 8 + (i / 5) * 116;
             int y1 = 12 + (i % 5) * 18;
             if (x >= x1 && x <= x1 + 18 && y >= y1 && y <= y1 + 18 && mouseKey.getValue() == 2) {
-                changeMode(container.base.inputItems.sameStackList, container.base.inputItems.booleanList, i, true);
+                changeMode(container.base.inputItems.sameStackList, container.base.inputItems.booleanList,
+                        i, true);
                 return;
             }
         }
     }
 
     private void changeMode(List<SameStack> stacks, List<Boolean> flags, int globalIndex, boolean input) {
-        if (globalIndex < 0 || globalIndex >= stacks.size()) return;
+        if (globalIndex < 0 || globalIndex >= stacks.size())
+            return;
 
         SameStack ss = stacks.get(globalIndex);
-        if (!ss.isItem() && !ss.isFluid()) return;
+        if (!ss.isItem() && !ss.isFluid())
+            return;
 
         boolean ignoreFluidFlag = flags.get(globalIndex);
         if (ignoreFluidFlag) {
@@ -119,20 +122,21 @@ public class ScreenPreCraft<T extends ContainerPreCraft> extends ScreenMain<Cont
                 }
             }
         }
-
     }
 
     @Override
     public boolean charTyped(char codePoint, int modifiers) {
         for (int i = 0; i < 10; i++) {
-            if (this.container.base.inputItems.sameStackList.get(i) != null && !this.container.base.inputItems.sameStackList.get(i).isEmpty() && this.countField[i].charTyped(codePoint, modifiers)) {
+            if (this.container.base.inputItems.sameStackList.get(i) != null && !this.container.base.inputItems.sameStackList
+                    .get(i).isEmpty() && this.countField[i].charTyped(codePoint, modifiers)) {
                 this.countField[i].setValue(countField[i].getValue().replaceAll("\\D+", ""));
                 if (this.countField[i].getValue().isEmpty() || this.countField[i].getValue().startsWith("0")) {
                     continue;
                 }
 
                 this.container.base.inputItems.sameStackList.get(i).setAmount(Integer.parseInt(this.countField[i].getValue()));
-                new PacketUpdatePreCraft(this.container.player, this.container.base.pos, i, this.container.base.inputItems.sameStackList.get(i));
+                new PacketUpdatePreCraft(this.container.player, this.container.base.pos, i, this.container.base.inputItems
+                        .sameStackList.get(i));
 
                 return true;
             }
@@ -146,21 +150,21 @@ public class ScreenPreCraft<T extends ContainerPreCraft> extends ScreenMain<Cont
             return true;
         }
         for (int i = 0; i < 10; i++) {
-
-            if (this.container.base.inputItems.sameStackList.get(i) != null && !this.container.base.inputItems.sameStackList.get(i).isEmpty() && this.countField[i].keyPressed(keyCode, scanCode, modifiers)) {
+            if (this.container.base.inputItems.sameStackList.get(i) != null && !this.container.base.inputItems.sameStackList
+                    .get(i).isEmpty() && this.countField[i].keyPressed(keyCode, scanCode, modifiers)) {
                 this.countField[i].setValue(this.countField[i].getValue().replaceAll("\\D+", ""));
                 if (this.countField[i].getValue().isEmpty() || this.countField[i].getValue().startsWith("0")) {
                     continue;
                 }
                 this.container.base.inputItems.sameStackList.get(i).setAmount(Integer.parseInt(this.countField[i].getValue()));
-                new PacketUpdatePreCraft(this.container.player, this.container.base.pos, i, this.container.base.inputItems.sameStackList.get(i));
+                new PacketUpdatePreCraft(this.container.player, this.container.base.pos, i, this.container.base.inputItems
+                        .sameStackList.get(i));
 
                 return true;
             }
         }
 
         return super.keyPressed(keyCode, scanCode, modifiers);
-
     }
 
     @Override
@@ -173,7 +177,6 @@ public class ScreenPreCraft<T extends ContainerPreCraft> extends ScreenMain<Cont
     @Override
     protected void drawForegroundLayer(GuiGraphics poseStack, final int par1, final int par2) {
         super.drawForegroundLayer(poseStack, par1, par2);
-
     }
 
     protected void drawGuiContainerBackgroundLayer(GuiGraphics poseStack, float f, int x, int y) {
@@ -185,32 +188,28 @@ public class ScreenPreCraft<T extends ContainerPreCraft> extends ScreenMain<Cont
             if (!stack.isEmpty()) {
                 if (this.container.base.inputItems.booleanList.get(i)) {
                     if (stack.getItem() != IUItem.reinforcedFluidCell.getItem()) {
-                        FluidStack fluidStack = FluidHandlerFix.getFluidHandler(stack).drain(Integer.MAX_VALUE, IFluidHandler.FluidAction.SIMULATE);
+                        FluidStack fluidStack = FluidHandlerFix.getFluidHandler(stack).drain(Integer.MAX_VALUE,
+                                IFluidHandler.FluidAction.SIMULATE);
                         stack = IUItem.reinforcedFluidCell.getItemStack();
                         fluidStack.setAmount(1);
                         FluidHandlerFix.getFluidHandler(stack).fill(fluidStack, IFluidHandler.FluidAction.EXECUTE);
                         stack.set(DataComponentsInit.TYPE_RECIPE, true);
                         this.container.base.setItem(i, stack);
-
                     }
                     FluidStack fluidStack = FluidHandlerFix.getFluidHandler(stack).getFluidInTank(0);
                     if (!fluidStack.isEmpty()) {
                         new FluidDefaultWidget(this, x1 - 1,
                                 y1 - 1, fluidStack).drawBackground(poseStack, guiLeft, guiTop);
-
                     }
                 } else {
                     this.drawItem(poseStack, x1, y1, stack);
                 }
             }
         }
-
     }
 
     @Override
     protected ResourceLocation getTexture() {
         return ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guiprecraft.png");
-
     }
-
 }

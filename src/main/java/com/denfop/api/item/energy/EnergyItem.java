@@ -5,8 +5,6 @@ import com.denfop.utils.ModUtils;
 import net.minecraft.world.item.ItemStack;
 
 public interface EnergyItem {
-
-
     boolean canProvideEnergy(ItemStack var1);
 
     double getMaxEnergy(ItemStack var1);
@@ -23,10 +21,8 @@ public interface EnergyItem {
         return ModUtils.convertRGBcolorToInt(33, 91, 199);
     }
 
-
     default int getBarWidth(ItemStack stack) {
-
-        return 13 - (int) (13.0F * Math.min(
+        return 13 - (int)(13.0F * Math.min(
                 Math.max(
                         1 - ElectricItem.manager.getCharge(stack) / ElectricItem.manager.getMaxCharge(stack),
                         0.0
@@ -34,5 +30,4 @@ public interface EnergyItem {
                 1.0
         ));
     }
-
 }

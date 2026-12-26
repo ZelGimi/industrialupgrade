@@ -15,9 +15,7 @@ import net.neoforged.neoforge.fluids.FluidStack;
 import static com.denfop.api.widget.ScreenWidget.bindBlockTexture;
 import static com.denfop.api.widget.TankWidget.getSafeFluidSprite;
 
-
 public class ScreenRocketLaunchPad<T extends ContainerMenuRocketLaunchPad> extends ScreenMain<ContainerMenuRocketLaunchPad> {
-
     public ScreenRocketLaunchPad(ContainerMenuRocketLaunchPad guiContainer) {
         super(guiContainer);
         imageHeight = 220;
@@ -46,7 +44,7 @@ public class ScreenRocketLaunchPad<T extends ContainerMenuRocketLaunchPad> exten
                     bindBlockTexture();
                     this.gui.drawSprite(poseStack, mouseX +
                                     fluidX,
-                            mouseY + (double) (fluidY + fluidHeight) - renderHeight,
+                            mouseY + (double)(fluidY + fluidHeight) - renderHeight,
                             fluidWidth,
                             renderHeight,
                             sprite,
@@ -55,7 +53,6 @@ public class ScreenRocketLaunchPad<T extends ContainerMenuRocketLaunchPad> exten
                             false,
                             true
                     );
-
                 }
             }
         });
@@ -75,7 +72,8 @@ public class ScreenRocketLaunchPad<T extends ContainerMenuRocketLaunchPad> exten
             FluidStack fs = container.base.tanks[i].getFluid();
             new TooltipWidget(this, 8 + i * 18, 60, 18, 18).withTooltip(fs
                     .getFluid()
-                    .getFluidType().getDescription().getString() + ": " + fs.getAmount() + " " + Localization.translate("iu.generic.text.mb")).drawForeground(
+                    .getFluidType().getDescription().getString() + ": " + fs.getAmount() + " " + Localization.translate("iu.generic.text.mb"))
+                    .drawForeground(
                     poseStack, par1,
                     par2
             );
@@ -83,7 +81,8 @@ public class ScreenRocketLaunchPad<T extends ContainerMenuRocketLaunchPad> exten
     }
 
     @Override
-    protected void drawGuiContainerBackgroundLayer(GuiGraphics poseStack, final float partialTicks, final int mouseX, final int mouseY) {
+    protected void drawGuiContainerBackgroundLayer(GuiGraphics poseStack, final float partialTicks, final int mouseX,
+            final int mouseY) {
         super.drawGuiContainerBackgroundLayer(poseStack, partialTicks, mouseX, mouseY);
         for (int i = 0; i < 9; i++) {
             if (container.base.tanks[i].getFluidAmount() <= 0) {
@@ -110,14 +109,11 @@ public class ScreenRocketLaunchPad<T extends ContainerMenuRocketLaunchPad> exten
                     false,
                     false
             );
-
         }
     }
-
 
     @Override
     protected ResourceLocation getTexture() {
         return ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/gui_rocket_pad.png");
     }
-
 }

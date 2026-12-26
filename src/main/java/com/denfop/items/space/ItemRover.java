@@ -31,7 +31,6 @@ import java.util.List;
 import java.util.Map;
 
 public class ItemRover extends ItemFluidContainer implements IRoversItem, EnergyItem, IItemTab {
-
     private final EnumRoversLevel enumRoversLevel;
     private final EnumTypeRovers typeRovers;
     private final String name;
@@ -56,7 +55,6 @@ public class ItemRover extends ItemFluidContainer implements IRoversItem, Energy
         this.enumRoversLevel = enumRoversLevel;
         this.typeRovers = typeRovers;
         BaseSpaceUpgradeSystem.list.add(() -> SpaceUpgradeSystem.system.addRecipe(this, EnumTypeUpgrade.values()));
-
     }
 
     @Override
@@ -111,7 +109,6 @@ public class ItemRover extends ItemFluidContainer implements IRoversItem, Energy
         return maxEnergy;
     }
 
-
     @Override
     public short getTierItem(final ItemStack var1) {
         return (short) tier;
@@ -145,7 +142,6 @@ public class ItemRover extends ItemFluidContainer implements IRoversItem, Energy
 
     @Override
     public void inventoryTick(ItemStack itemStack, Level world, Entity entity, int slot, boolean selected) {
-
         if (!SpaceUpgradeSystem.system.hasInMap(itemStack)) {
             NeoForge.EVENT_BUS.post(new EventItemLoad(world, this, itemStack));
         }
@@ -165,5 +161,4 @@ public class ItemRover extends ItemFluidContainer implements IRoversItem, Energy
     public List<EnumTypeUpgrade> getUpgradeModules() {
         return upgrades;
     }
-
 }

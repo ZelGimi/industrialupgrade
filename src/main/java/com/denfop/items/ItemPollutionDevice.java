@@ -43,7 +43,7 @@ public class ItemPollutionDevice extends Item implements IItemTab {
     public InteractionResultHolder<ItemStack> use(Level world, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
         if (world.isClientSide) {
-            DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> PollutionAnalyzerClientHooks.open(stack.copy()));
+            DistExecutor.unsafeRunWhenOn(Dist.CLIENT,() -> () -> PollutionAnalyzerClientHooks.open(stack.copy()));
         }
 
         return InteractionResultHolder.sidedSuccess(stack, world.isClientSide);
@@ -78,5 +78,4 @@ public class ItemPollutionDevice extends Item implements IItemTab {
 
         return this.nameItem;
     }
-
 }

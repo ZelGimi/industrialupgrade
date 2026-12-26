@@ -9,7 +9,6 @@ import java.util.Collections;
 import java.util.List;
 
 public class SolarEnergySystem {
-
     public static SolarEnergySystem system;
     public static int[][] indexes = new int[][]{{1, 3}, {2, 4}, {5}, {4, 6}, {5, 7}, {8}, {7}, {8}, {}};
 
@@ -158,7 +157,5 @@ public class SolarEnergySystem {
 
                 break;
         }
-
     }
-
 }

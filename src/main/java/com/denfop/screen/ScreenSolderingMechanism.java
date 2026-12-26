@@ -17,7 +17,6 @@ import java.util.List;
 
 @OnlyIn(Dist.CLIENT)
 public class ScreenSolderingMechanism<T extends ContainerMenuSolderingMechanism> extends ScreenMain<ContainerMenuSolderingMechanism> {
-
     public final ContainerMenuSolderingMechanism container;
     int pointer = 93;
     int prevPointer;
@@ -32,11 +31,10 @@ public class ScreenSolderingMechanism<T extends ContainerMenuSolderingMechanism>
         super(container1);
         this.container = container1;
         this.componentList.clear();
-
     }
 
     private void handleUpgradeTooltip(int mouseX, int mouseY) {
-        if (mouseX >= 3 && mouseX <= 13 && mouseY >= 3 && mouseY <= 13) {
+        if (mouseX >= 3 && mouseX < 13 && mouseY >= 3 && mouseY < 13) {
             List<String> text = new ArrayList<>();
             text.add(Localization.translate("soldering.info"));
             List<String> compatibleUpgrades = new ArrayList<>();
@@ -60,7 +58,6 @@ public class ScreenSolderingMechanism<T extends ContainerMenuSolderingMechanism>
         handleUpgradeTooltip(par1, par2);
     }
 
-
     protected void drawBackgroundAndTitle(GuiGraphics poseStack, float partialTicks, int mouseX, int mouseY) {
         this.bindTexture();
         this.drawTexturedModalRect(poseStack, this.guiLeft, this.guiTop, 0, 0, this.imageWidth, this.imageHeight);
@@ -75,7 +72,6 @@ public class ScreenSolderingMechanism<T extends ContainerMenuSolderingMechanism>
                 if (pointer < 10) {
                     pointer = 165;
                 }
-
             }
             if (right) {
                 pointer++;
@@ -83,8 +79,6 @@ public class ScreenSolderingMechanism<T extends ContainerMenuSolderingMechanism>
                     pointer = 10;
                 }
             }
-
-
         }
         int k;
         if (tick % 10 == 0) {
@@ -123,10 +117,9 @@ public class ScreenSolderingMechanism<T extends ContainerMenuSolderingMechanism>
         int xoffset = (this.width - this.imageWidth) / 2;
         int yoffset = (this.height - this.imageHeight) / 2;
         bindTexture(getTexture());
-        int progress = (int) (34.0F * this.container.base.componentProgress.getBar());
+        int progress = (int)(34.0F * this.container.base.componentProgress.getBar());
         this.drawTexturedModalRect(poseStack, this.guiLeft + 85, this.guiTop + 24, 177, 1, progress, 20);
         this.drawTexturedModalRect(poseStack, this.guiLeft + 93, this.guiTop + 45, 56, 16, 18, 18);
-
 
         if (container.base.start) {
             int k = 0;
@@ -162,17 +155,17 @@ public class ScreenSolderingMechanism<T extends ContainerMenuSolderingMechanism>
                 } else {
                     pos = k + prevPointer1;
                 }
-                this.drawTexturedModalRect(poseStack, this.guiLeft + 10 + pos, this.guiTop + 66, 1 + k, y1, 1, 4);
+                this.drawTexturedModalRect(poseStack, this.guiLeft + 10 + pos, this.guiTop + 66, 1 + k, y1,
+                        1, 4);
                 data[Math.abs(pos)] = i;
                 k++;
             }
 
-            this.drawTexturedModalRect(poseStack, this.guiLeft + pointer - 1, this.guiTop + 68, 177, 25, 4, 4);
-
+            this.drawTexturedModalRect(poseStack, this.guiLeft + pointer - 1, this.guiTop + 68, 177, 25, 4,
+                    4);
         }
         bindTexture(ResourceLocation.tryBuild("industrialupgrade", "textures/gui/infobutton.png"));
         this.drawTexturedRect(poseStack, 3.0D, 3.0D, 10.0D, 10.0D, 0.0D, 0.0D);
-
     }
 
     public String getName() {
@@ -182,5 +175,4 @@ public class ScreenSolderingMechanism<T extends ContainerMenuSolderingMechanism>
     public ResourceLocation getTexture() {
         return ResourceLocation.tryBuild(Constants.TEXTURES, "textures/gui/guisolderingmechanism.png");
     }
-
 }

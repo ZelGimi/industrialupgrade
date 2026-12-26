@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism.generator.things.fluid;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.blockentity.MultiBlockEntity;
@@ -40,7 +39,6 @@ import java.util.EnumSet;
 import java.util.Set;
 
 public class BlockEntityHeliumGenerator extends BlockEntityElectricMachine implements IUpgradableBlock {
-
     public final InventoryUpgrade upgradeSlot;
     public final InventoryOutput outputSlot;
     public final InventoryFluid containerslot;
@@ -52,7 +50,8 @@ public class BlockEntityHeliumGenerator extends BlockEntityElectricMachine imple
     private double lastEnergy;
 
     public BlockEntityHeliumGenerator(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismDouble("helium_generator_energy_storage", 50000.0D), 1, 1, BlockBaseMachine2Entity.helium_generator, pos, state);
+        super(ModConfig.mechanismDouble("helium_generator_energy_storage", 50000.0D), 1, 1, BlockBaseMachine2Entity.helium_generator,
+                pos, state);
 
         this.energycost = 1000;
         this.outputSlot = new InventoryOutput(this, 1);
@@ -69,8 +68,10 @@ public class BlockEntityHeliumGenerator extends BlockEntityElectricMachine imple
                 Fluids.fluidPredicate(FluidName.fluidhelium.getInstance().get())
         );
         this.upgradeSlot = new InventoryUpgrade(this, 4);
-        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("helium_generator_soil_pollution_amount", 0.15D)));
-        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("helium_generator_air_pollution_amount", 0.1D)));
+        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("helium_generator_soil_pollution_amount",
+                0.15D)));
+        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("helium_generator_air_pollution_amount",
+                0.1D)));
     }
 
     private static int applyModifier(int extra) {
@@ -107,9 +108,7 @@ public class BlockEntityHeliumGenerator extends BlockEntityElectricMachine imple
         if (!this.getWorld().isClientSide) {
             this.setUpgradestat();
         }
-
     }
-
 
     public void updateEntityServer() {
         super.updateEntityServer();
@@ -118,7 +117,6 @@ public class BlockEntityHeliumGenerator extends BlockEntityElectricMachine imple
         }
         boolean needsInvUpdate = false;
         if (!(this.energy.getEnergy() <= 0.0D)) {
-
             if (!this.getActive()) {
                 this.setActive(true);
             }
@@ -145,20 +143,21 @@ public class BlockEntityHeliumGenerator extends BlockEntityElectricMachine imple
     }
 
     public boolean attemptGeneration() {
-        int k = (int) (this.energy.getEnergy() / this.energycost);
+        int k = (int)(this.energy.getEnergy() / this.energycost);
         int m;
 
         if (this.fluidTank.getFluidAmount() + 1 > this.fluidTank.getCapacity()) {
             return false;
         }
         m = this.fluidTank.getCapacity() - this.fluidTank.getFluidAmount();
-        this.fluidTank.fill(new FluidStack(FluidName.fluidhelium.getInstance().get(), Math.min(m, k)), IFluidHandler.FluidAction.EXECUTE);
+        this.fluidTank.fill(new FluidStack(FluidName.fluidhelium.getInstance().get(), Math.min(m, k)), IFluidHandler.FluidAction
+                .EXECUTE);
         this.energy.useEnergy(this.energycost * Math.min(m, k));
         return true;
     }
 
     public String getProgressAsString() {
-        int p = Math.min((int) (this.energy.getEnergy() * 100.0D / this.energycost), 100);
+        int p = Math.min((int)(this.energy.getEnergy() * 100.0D / this.energycost), 100);
         return "" + p + "%";
     }
 
@@ -167,10 +166,10 @@ public class BlockEntityHeliumGenerator extends BlockEntityElectricMachine imple
     }
 
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player entityPlayer, ContainerMenuBase<? extends CustomWorldContainer> isAdmin) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player entityPlayer,
+            ContainerMenuBase<? extends CustomWorldContainer> isAdmin) {
         return new ScreenHeliumGenerator((ContainerMenuHeliumGenerator) isAdmin);
     }
-
 
     public void setUpgradestat() {
         this.energy.setSinkTier(applyModifier(this.upgradeSlot.extraTier));
@@ -183,6 +182,4 @@ public class BlockEntityHeliumGenerator extends BlockEntityElectricMachine imple
                 UpgradableProperty.FluidExtract
         );
     }
-
-
 }

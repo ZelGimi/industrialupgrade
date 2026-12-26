@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism.generator.energy.fluid;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.blockentity.MultiBlockEntity;
@@ -47,7 +46,6 @@ import java.io.IOException;
 
 public class BlockEntityBioFuelGenerator extends BlockEntityLiquidTankInventory implements
         AudioFixer, IUpdatableTileEvent {
-
     public final InventoryCharge chargeSlot = new InventoryCharge(this, 1);
     public final InventoryFluid fluidSlot;
     public final InventoryOutput outputSlot;
@@ -62,14 +60,18 @@ public class BlockEntityBioFuelGenerator extends BlockEntityLiquidTankInventory 
     private boolean sound = true;
 
     public BlockEntityBioFuelGenerator(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismInt("biogenerator_tank_capacity", 12), BlockBaseMachine3Entity.gen_bio, pos, state);
+        super(ModConfig.mechanismInt("biogenerator_tank_capacity", 12), BlockBaseMachine3Entity.gen_bio, pos,
+                state);
         this.coef = 1;
         this.fluidSlot = new InventoryFluidByList(this, 1, FluidName.fluidbiomass.getInstance().get());
         this.outputSlot = new InventoryOutput(this, 1);
-        this.energy = this.addComponent(Energy.asBasicSource(this, (double) 25000 * coef, 1));
-        ((Fluids.InternalFluidTank) this.getFluidTank()).setAcceptedFluids(Fluids.fluidPredicate(FluidName.fluidbiomass.getInstance().get()));
-        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("bio_fuel_generator_soil_pollution_amount", 0.1D)));
-        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("bio_fuel_generator_air_pollution_amount", 0.3D)));
+        this.energy = this.addComponent(Energy.asBasicSource(this,(double) 25000 * coef, 1));
+        ((Fluids.InternalFluidTank) this.getFluidTank()).setAcceptedFluids(Fluids.fluidPredicate(FluidName.fluidbiomass
+                .getInstance().get()));
+        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("bio_fuel_generator_soil_pollution_amount",
+                0.1D)));
+        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("bio_fuel_generator_air_pollution_amount",
+                0.3D)));
     }
 
     @Override
@@ -81,7 +83,6 @@ public class BlockEntityBioFuelGenerator extends BlockEntityLiquidTankInventory 
             if (this.getTypeAudio() == EnumTypeAudio.ON) {
                 setType(EnumTypeAudio.OFF);
                 initiate(2);
-
             }
         }
     }
@@ -94,7 +95,6 @@ public class BlockEntityBioFuelGenerator extends BlockEntityLiquidTankInventory 
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     @Override
@@ -112,7 +112,6 @@ public class BlockEntityBioFuelGenerator extends BlockEntityLiquidTankInventory 
     public void readFromNBT(final CompoundTag nbttagcompound) {
         super.readFromNBT(nbttagcompound);
         this.sound = nbttagcompound.getBoolean("sound");
-
     }
 
     public MultiBlockEntity getTeBlock() {
@@ -158,7 +157,8 @@ public class BlockEntityBioFuelGenerator extends BlockEntityLiquidTankInventory 
             this.getWorld().playSound(null, this.pos, getSound(), SoundSource.BLOCKS, 1F, 1);
         } else if (soundEvent == 1) {
             new PacketStopSound(getWorld(), this.pos);
-            this.getWorld().playSound(null, this.pos, EnumSound.InterruptOne.getSoundEvent(), SoundSource.BLOCKS, 1F, 1);
+            this.getWorld().playSound(null, this.pos, EnumSound.InterruptOne.getSoundEvent(), SoundSource.BLOCKS,
+                    1F, 1);
         } else {
             new PacketStopSound(getWorld(), this.pos);
         }
@@ -168,7 +168,6 @@ public class BlockEntityBioFuelGenerator extends BlockEntityLiquidTankInventory 
     public SoundEvent getSound() {
         return EnumSound.hydrogen_generator.getSoundEvent();
     }
-
 
     public void updateEntityServer() {
         super.updateEntityServer();
@@ -189,10 +188,10 @@ public class BlockEntityBioFuelGenerator extends BlockEntityLiquidTankInventory 
         boolean newActive = this.gainEnergy();
 
         if (this.energy.getEnergy() >= 1.0D && !this.chargeSlot.get(0).isEmpty()) {
-            double used = ElectricItem.manager.charge(this.chargeSlot.get(0), this.energy.getEnergy(), 1, false, false);
+            double used = ElectricItem.manager.charge(this.chargeSlot.get(0), this.energy.getEnergy(), 1, false,
+                    false);
             this.energy.useEnergy(used);
         }
-
 
         if (this.getActive() != newActive) {
             this.setActive(newActive);
@@ -201,7 +200,6 @@ public class BlockEntityBioFuelGenerator extends BlockEntityLiquidTankInventory 
             initiate(2);
         }
     }
-
 
     public float getWrenchDropRate() {
         return 0.9F;
@@ -216,7 +214,6 @@ public class BlockEntityBioFuelGenerator extends BlockEntityLiquidTankInventory 
             }
             return true;
         } else {
-
             initiate(2);
             return false;
         }
@@ -226,21 +223,18 @@ public class BlockEntityBioFuelGenerator extends BlockEntityLiquidTankInventory 
         return this.getTankAmount() > 0 && this.energy.getEnergy() + (double) this.production <= this.energy.getCapacity();
     }
 
-
     public ContainerMenuBiomassGenerator getGuiContainer(Player entityPlayer) {
         return new ContainerMenuBiomassGenerator(entityPlayer, this);
     }
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenBiomassGenerator((ContainerMenuBiomassGenerator) menu);
     }
 
-
     @Override
     public void onNetworkEvent(final int var1) {
-
     }
-
 }

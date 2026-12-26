@@ -1,0 +1,31 @@
+{
+  "biome_groups": [
+    "biome",
+    "biome_iii"
+  ],
+  "biomes": [],
+  "birth_ticks": 450,
+  "chance": 20,
+  "flower": "industrialupgrade:dandelion",
+  "incompatible": [
+    "industrialupgrade:tropical",
+    "industrialupgrade:forest"
+  ],
+  "item_texture": "industrialupgrade:item/plains_bee",
+  "lifecycle_ticks": 10937,
+  "max_swarm": 100,
+  "mortality_rate": 0.025,
+  "name": "plains",
+  "night": false,
+  "offspring": 3,
+  "sun": true,
+  "territory": [
+    -8,
+    -3,
+    -8,
+    8,
+    3,
+    8
+  ],
+  "weather_resistance": 0
+}

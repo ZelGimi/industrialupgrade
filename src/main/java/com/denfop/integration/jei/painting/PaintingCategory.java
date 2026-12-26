@@ -29,7 +29,6 @@ import net.minecraft.world.item.ItemStack;
 import javax.annotation.Nonnull;
 
 public class PaintingCategory extends ScreenMain implements IRecipeCategory<PaintingHandler> {
-
     private final IDrawableStatic bg;
     private final JeiInform jeiInform;
     private int progress = 0;
@@ -43,19 +42,18 @@ public class PaintingCategory extends ScreenMain implements IRecipeCategory<Pain
         ));
         this.jeiInform = jeiInform;
         this.title = net.minecraft.network.chat.Component.literal(getTitles());
-        bg = guiHelper.createDrawable(ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/GUIPainter".toLowerCase() +
+        bg = guiHelper.createDrawable(ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/GUIPainter".toLowerCase()
+                +
                         ".png"), 3, 3, 140,
                 75
         );
     }
-
 
     @Nonnull
     @Override
     public String getTitles() {
         return Localization.translate(ItemStackHelper.fromData(IUItem.basemachine1, 1, 3).getDescriptionId());
     }
-
 
     @Nonnull
     @Override
@@ -64,11 +62,11 @@ public class PaintingCategory extends ScreenMain implements IRecipeCategory<Pain
     }
 
     @Override
-    public void draw(PaintingHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX, double mouseY) {
+    public void draw(PaintingHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX,
+            double mouseY) {
         progress++;
 
-
-        int xScale = (int) (9 * progress / 100D);
+        int xScale = (int)(9 * progress / 100D);
         if (xScale >= 9) {
             progress = 0;
         }
@@ -76,7 +74,6 @@ public class PaintingCategory extends ScreenMain implements IRecipeCategory<Pain
         stack1.set(DataComponentsInit.SKIN, recipe.metadata.getString("mode"));
         draw(stack, ModUtils.mode(stack1), 64, 59, 4210752);
         bindTexture(getTexture());
-
 
         drawTexturedModalRect(stack, 76, 35, 179, 34, xScale, 13);
     }
@@ -101,6 +98,4 @@ public class PaintingCategory extends ScreenMain implements IRecipeCategory<Pain
     protected ResourceLocation getTexture() {
         return ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/GUIPainter.png".toLowerCase());
     }
-
-
 }

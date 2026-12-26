@@ -1,6 +1,5 @@
 package com.denfop.blockentity.base;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.Recipes;
@@ -41,6 +40,16 @@ import java.util.Set;
 
 public class BlockEntityConverterSolidMatter extends BlockEntityElectricMachine
         implements IUpgradableBlock, IUpdateTick, IHasRecipe {
+    public final com.denfop.render.animation.EnergyMatterVisual energyMatterVisual = new com.denfop.render.animation.EnergyMatterVisual();
+
+    @Override
+    public void updateField(String name, com.denfop.network.packet.CustomPacketBuffer buffer) {
+        if (com.denfop.render.animation.EnergyMatterVisual.FIELD.equals(name)) {
+            energyMatterVisual.receive(this, buffer);
+            return;
+        }
+        super.updateField(name, buffer);
+    }
 
     public final InventoryConverterSolidMatter MatterSlot;
     public final InventoryRecipes inputSlot;
@@ -59,14 +68,16 @@ public class BlockEntityConverterSolidMatter extends BlockEntityElectricMachine
     public double[] outputmatter = new double[9];
 
     public BlockEntityConverterSolidMatter(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismDouble("solid_matter_transformer_energy_storage", 50000.0D), 14, 1, BlockConverterMatterEntity.converter_matter, pos, state);
+        super(ModConfig.mechanismDouble("solid_matter_transformer_energy_storage", 50000.0D), 14, 1, BlockConverterMatterEntity
+                .converter_matter, pos, state);
         this.MatterSlot = new InventoryConverterSolidMatter(this);
         this.upgradeSlot = new InventoryUpgrade(this, 3);
         this.inputSlot = new InventoryRecipes(this, "converter", this);
         this.progress = 0;
         this.defaultOperationLength = this.operationLength = 100;
         this.defaultEnergyStorage = 50000;
-        this.defaultEnergyConsume = this.energyConsume = ModConfig.mechanismInt("converter_solid_matter_energy_use", 2);
+        this.defaultEnergyConsume = this.energyConsume = ModConfig.mechanismInt("converter_solid_matter_energy_use",
+                2);
         Recipes.recipes.addInitRecipes(this);
     }
 
@@ -88,7 +99,7 @@ public class BlockEntityConverterSolidMatter extends BlockEntityElectricMachine
                 Precision.round(earthmatter, 2),
                 Precision.round(endmatter, 2), Precision.round(aermatter, 2)};
         for (int i = 0; i < quantitysolid.length; i++) {
-            ModUtils.SetDoubleWithoutItem(nbt, ("quantitysolid_" + i), quantitysolid[i]);
+            ModUtils.SetDoubleWithoutItem(nbt,("quantitysolid_" + i), quantitysolid[i]);
         }
         final IInputHandler input = com.denfop.api.Recipes.inputFactory;
         if (stack.isEmpty()) {
@@ -98,7 +109,6 @@ public class BlockEntityConverterSolidMatter extends BlockEntityElectricMachine
                 nbt,
                 stack
         )));
-
     }
 
     @Override
@@ -111,7 +121,6 @@ public class BlockEntityConverterSolidMatter extends BlockEntityElectricMachine
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     @Override
@@ -135,9 +144,7 @@ public class BlockEntityConverterSolidMatter extends BlockEntityElectricMachine
         return IUItem.convertersolidmatter.getBlock();
     }
 
-
     public void init() {
-
         addrecipe(new ItemStack(Blocks.STONE), 0.2, 0, 0, 0, 0, 0.15, 0, 0);
         addrecipe(new ItemStack(Blocks.COBBLESTONE), 0.1, 0, 0, 0, 0, 0.05, 0, 0);
         addrecipe(new ItemStack(Blocks.NETHERRACK), 0.1, 0, 0, 0.05, 0, 0, 0, 0);
@@ -207,12 +214,10 @@ public class BlockEntityConverterSolidMatter extends BlockEntityElectricMachine
         addrecipe(new ItemStack(Blocks.WHITE_WOOL), 600, 0, 0, 0, 0, 0, 0, 800);
         addrecipe(new ItemStack(Items.NETHER_WART), 1000, 0, 0, 2500, 2000, 0, 0, 0);
 
-
         addrecipe(new ItemStack(Blocks.GLOWSTONE), 30, 20, 0, 300, 20, 0, 0, 0);
         addrecipe(new ItemStack(Blocks.GLASS), 2, 0, 0.5, 0, 0, 0, 0, 0);
         addrecipe(new ItemStack(Blocks.END_STONE), 0.5, 0, 0, 0, 0, 0, 0.25, 0);
         addrecipe(new ItemStack(Items.GLOWSTONE_DUST), 7.5, 5, 0, 75, 5, 0, 0, 0);
-
 
         addrecipe(IUItem.copperBlock, 8, 0, 0, 0, 0, 4, 0, 0);
         addrecipe(IUItem.tinBlock, 10, 0, 0, 0, 0, 4, 0, 0);
@@ -220,7 +225,6 @@ public class BlockEntityConverterSolidMatter extends BlockEntityElectricMachine
         addrecipe(IUItem.advironblock, 20, 0, 0, 0, 0, 8, 0, 0);
         addrecipe(IUItem.uraniumBlock, 15, 0, 0, 0, 0, 8, 0, 0);
         addrecipe(IUItem.leadBlock, 80, 0, 0, 0, 0, 40, 0, 0);
-
 
         addrecipe(IUItem.copperIngot, 8 / 9D, 0, 0, 0, 0, 4 / 9D, 0, 0);
         addrecipe(IUItem.tinIngot, 10 / 9D, 0, 0, 0, 0, 4 / 9D, 0, 0);
@@ -241,14 +245,12 @@ public class BlockEntityConverterSolidMatter extends BlockEntityElectricMachine
         addrecipe(IUItem.casingadviron, 20 / 18D, 0, 0, 0, 0, 8 / 18D, 0, 0);
         addrecipe(IUItem.casinglead, 80 / 18D, 0, 0, 0, 0, 40 / 18D, 0, 0);
 
-
         addrecipe(IUItem.copperCableItem, 8 / 18D, 0, 0, 0, 0, 4 / 18D, 0, 0);
         addrecipe(IUItem.tinCableItem, 10 / 27D, 0, 0, 0, 0, 4 / 27D, 0, 0);
         addrecipe(IUItem.goldCableItem, 5, 0, 0, 0, 0, 0, 0, 0);
         addrecipe(IUItem.ironCableItem, 2.67 / 4D, 0, 0, 0, 0, 0, 0, 0);
         addrecipe(IUItem.plategold, 20, 0, 0, 0, 0, 0, 0, 0);
         addrecipe(IUItem.plateiron, 2.67, 0, 0, 0, 0, 0, 0, 0);
-
 
         addrecipe(IUItem.rubber, 150, 0, 40, 0, 0, 0, 0, 50);
 
@@ -300,21 +302,19 @@ public class BlockEntityConverterSolidMatter extends BlockEntityElectricMachine
         this.energy.setCapacity(this.upgradeSlot.getEnergyStorage(
                 this.defaultEnergyStorage
         ));
-
     }
-
 
     public double getProgress() {
         return this.guiProgress;
     }
 
     public void updateEntityServer() {
-
         super.updateEntityServer();
 
-
         MachineRecipe output = this.output;
-        if (output != null && this.outputSlot.canAdd(this.output.getRecipe().output.items) && !this.inputSlot.isEmpty() && this.required) {
+        boolean visualWorked = false, visualCompleted = false;
+        if (output != null && this.outputSlot.canAdd(this.output.getRecipe().output.items) && !this.inputSlot.isEmpty()
+                && this.required) {
             if (!this.getActive()) {
                 setActive(true);
             }
@@ -324,10 +324,10 @@ public class BlockEntityConverterSolidMatter extends BlockEntityElectricMachine
             if (this.useEnergy(this.energyConsume, false) && this.required) {
                 this.progress++;
                 this.useEnergy(this.energyConsume, true);
+                visualWorked = true;
             }
 
             double p = (this.progress / operationLength);
-
 
             if (p <= 1) {
                 this.guiProgress = p;
@@ -336,26 +336,25 @@ public class BlockEntityConverterSolidMatter extends BlockEntityElectricMachine
                 this.guiProgress = 1;
             }
             if (progress >= operationLength && this.required) {
-
                 operate(output);
+                visualCompleted = true;
                 this.progress = 0;
-
-
             }
         } else {
-
             if (this.getActive()) {
                 setActive(false);
             }
         }
+
+        energyMatterVisual.publish(this, visualCompleted ? 1.0 : (output == null || operationLength <= 0 ? 0
+                : progress / operationLength),
+                visualWorked, visualCompleted, output, com.denfop.render.animation.EnergyMatterVisual.mask(outputmatter));
         if (this.upgradeSlot.tickNoMark()) {
             setOverclockRates();
         }
-
     }
 
     private void useMatter() {
-
         for (int i = 0; i < this.quantitysolid.length; i++) {
             this.quantitysolid[i] -= outputmatter[i];
         }
@@ -367,7 +366,6 @@ public class BlockEntityConverterSolidMatter extends BlockEntityElectricMachine
             return;
         }
 
-
         for (int i = 0; i < this.quantitysolid.length; i++) {
             if (!(this.quantitysolid[i] >= outputmatter[i])) {
                 this.required = false;
@@ -375,9 +373,7 @@ public class BlockEntityConverterSolidMatter extends BlockEntityElectricMachine
             }
         }
         this.required = true;
-
     }
-
 
     public void operate(MachineRecipe output) {
         List<ItemStack> processResult = output.getRecipe().output.items;
@@ -385,12 +381,9 @@ public class BlockEntityConverterSolidMatter extends BlockEntityElectricMachine
     }
 
     public void operateOnce(List<ItemStack> processResult) {
-
         useMatter();
         this.outputSlot.add(processResult);
         this.getrequiredmatter(this.output.getRecipe().getOutput());
-
-
     }
 
     @Override
@@ -400,7 +393,6 @@ public class BlockEntityConverterSolidMatter extends BlockEntityElectricMachine
         inputSlot.load();
         this.getOutput();
         if (this.output != null) {
-
             for (int i = 0; i < this.quantitysolid.length; i++) {
                 outputmatter[i] = this.output.getRecipe().output.metadata.getDouble(("quantitysolid_" + i));
             }
@@ -410,7 +402,6 @@ public class BlockEntityConverterSolidMatter extends BlockEntityElectricMachine
             this.getrequiredmatter(null);
         }
         this.MatterSlot.getmatter();
-
     }
 
     public MachineRecipe getOutput() {
@@ -418,7 +409,6 @@ public class BlockEntityConverterSolidMatter extends BlockEntityElectricMachine
 
         return this.output;
     }
-
 
     public void readFromNBT(CompoundTag nbttagcompound) {
         super.readFromNBT(nbttagcompound);
@@ -428,7 +418,6 @@ public class BlockEntityConverterSolidMatter extends BlockEntityElectricMachine
         }
     }
 
-
     public CompoundTag writeToNBT(CompoundTag nbttagcompound) {
         super.writeToNBT(nbttagcompound);
         nbttagcompound.putDouble("progress", this.progress);
@@ -437,7 +426,6 @@ public class BlockEntityConverterSolidMatter extends BlockEntityElectricMachine
         }
 
         return nbttagcompound;
-
     }
 
     public boolean useEnergy(double amount, boolean consume) {
@@ -450,7 +438,6 @@ public class BlockEntityConverterSolidMatter extends BlockEntityElectricMachine
         return false;
     }
 
-
     @OnlyIn(Dist.CLIENT)
     public ScreenIndustrialUpgrade<ContainerMenuBase<?>> getGui(Player entityPlayer, ContainerMenuBase<?> isAdmin) {
         return new ScreenConverterSolidMatter((ContainerMenuConverterSolidMatter) isAdmin);
@@ -460,11 +447,9 @@ public class BlockEntityConverterSolidMatter extends BlockEntityElectricMachine
         return new ContainerMenuConverterSolidMatter(entityPlayer, this);
     }
 
-
     public float getWrenchDropRate() {
         return 0.85F;
     }
-
 
     @Override
     public Set<UpgradableProperty> getUpgradableProperties() {
@@ -506,5 +491,4 @@ public class BlockEntityConverterSolidMatter extends BlockEntityElectricMachine
     public SoundEvent getSound() {
         return null;
     }
-
 }

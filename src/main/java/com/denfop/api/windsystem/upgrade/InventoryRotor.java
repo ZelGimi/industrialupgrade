@@ -9,7 +9,6 @@ import com.denfop.network.IUpdatableTileEvent;
 import net.minecraft.world.item.ItemStack;
 
 public class InventoryRotor extends Inventory implements ITypeSlot {
-
     private final InventoryUpgrade slotUpgrade;
 
     public InventoryRotor(InventoryUpgrade slotUpgrade) {
@@ -48,5 +47,4 @@ public class InventoryRotor extends Inventory implements ITypeSlot {
         }
         return content;
     }
-
 }

@@ -6,6 +6,4 @@ public enum Mode {
     stepup;
 
     static final Mode[] VALUES = values();
-
-
 }

@@ -8,7 +8,6 @@ import com.denfop.containermenu.ContainerMenuWireInsulator;
 import net.minecraft.resources.ResourceLocation;
 
 public class ScreenWireInsulator<T extends ContainerMenuWireInsulator> extends ScreenMain<ContainerMenuWireInsulator> {
-
     public ScreenWireInsulator(ContainerMenuWireInsulator guiContainer) {
         super(guiContainer);
         this.addComponent(new ScreenWidget(this, 130, 55, EnumTypeComponent.ENERGY,
@@ -19,10 +18,8 @@ public class ScreenWireInsulator<T extends ContainerMenuWireInsulator> extends S
         ));
     }
 
-
     @Override
     protected ResourceLocation getTexture() {
         return ResourceLocation.tryBuild(Constants.MOD_ID, "textures/gui/guimachine.png");
     }
-
 }

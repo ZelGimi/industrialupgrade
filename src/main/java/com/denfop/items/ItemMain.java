@@ -18,7 +18,6 @@ import javax.annotation.Nullable;
 import java.util.List;
 
 public abstract class ItemMain<T extends Enum<T> & ISubEnum> extends Item implements IItemTab {
-
     private final T element;
     protected String nameItem;
 
@@ -65,6 +64,4 @@ public abstract class ItemMain<T extends Enum<T> & ISubEnum> extends Item implem
 
         return this.nameItem;
     }
-
-
 }

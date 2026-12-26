@@ -25,7 +25,8 @@ public class ItemModuleType<T extends Enum<T> & ISubEnum> extends ItemMain<T> {
     }
 
     @Override
-    public void appendHoverText(ItemStack itemStack, @Nullable TooltipContext p_41422_, List<Component> info, TooltipFlag p_41424_) {
+    public void appendHoverText(ItemStack itemStack, @Nullable TooltipContext p_41422_, List<Component> info,
+            TooltipFlag p_41424_) {
         super.appendHoverText(itemStack, p_41422_, info, p_41424_);
         int meta = this.getElement().getId();
         switch (meta) {
@@ -63,7 +64,8 @@ public class ItemModuleType<T extends Enum<T> & ISubEnum> extends ItemMain<T> {
         module54(3),
         module55(4),
         module56(5),
-        module57(6);;
+        module57(6);
+        ;
 
         private final String name;
         private final int ID;

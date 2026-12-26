@@ -49,7 +49,6 @@ public class DataMultiBlock<T extends Enum<T> & ISubEnum, E extends Block, F ext
                 registerBlockItem(collections, ret, itemClass);
             else
                 registerBlockItem(collections[0], ret, itemClass);
-
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
@@ -69,7 +68,8 @@ public class DataMultiBlock<T extends Enum<T> & ISubEnum, E extends Block, F ext
                     }
                 };
 
-                final ResourceLocation key = ResourceLocation.tryBuild(IUCore.MODID, type.getMainPath() + "/" + type.getSerializedName());
+                final ResourceLocation key = ResourceLocation.tryBuild(IUCore.MODID, type.getMainPath() + "/"
+                        + type.getSerializedName());
                 if (indexMax < type.getId())
                     indexMax = type.getId();
                 if (!type.register())

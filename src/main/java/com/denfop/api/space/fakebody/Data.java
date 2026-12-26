@@ -8,31 +8,26 @@ import java.util.Objects;
 import java.util.UUID;
 
 public class Data implements IData {
-
-    private final UUID player;
-    private final IBody body;
+    private final String body;
     private double percent;
 
-    public Data(UUID player, IBody body) {
-        this.player = player;
+    public Data(String body) {
         this.body = body;
     }
 
     public Data(CompoundTag nbtTagCompound) {
-        this.player = nbtTagCompound.getUUID("uuid");
-        this.body = SpaceNet.instance.getBodyFromName(nbtTagCompound.getString("nameBody"));
+        this.body = nbtTagCompound.getString("nameBody");
         this.percent = nbtTagCompound.getDouble("percent");
     }
 
-    public IBody getBody() {
+    public String getBody() {
         return body;
     }
 
     public CompoundTag writeNBT() {
         CompoundTag nbtTagCompound = new CompoundTag();
         nbtTagCompound.putDouble("percent", percent);
-        nbtTagCompound.putUUID("uuid", player);
-        nbtTagCompound.putString("nameBody", body.getName());
+        nbtTagCompound.putString("nameBody", body);
         return nbtTagCompound;
     }
 
@@ -45,9 +40,8 @@ public class Data implements IData {
             return false;
         }
         Data data = (Data) o;
-        return Objects.equals(player, data.player) && Objects.equals(body, data.body);
+        return Objects.equals(body, data.body);
     }
-
 
     @Override
     public double getPercent() {
@@ -74,6 +68,4 @@ public class Data implements IData {
         if (percent > 100)
             percent = 100;
     }
-
-
 }

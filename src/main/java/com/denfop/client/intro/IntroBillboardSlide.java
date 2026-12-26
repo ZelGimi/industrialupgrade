@@ -1,7 +1,6 @@
 package com.denfop.client.intro;
 
 public class IntroBillboardSlide {
-
     private final String title;
     private final String imageSource;
 

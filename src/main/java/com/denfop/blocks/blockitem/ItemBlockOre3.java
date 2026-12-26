@@ -17,10 +17,8 @@ public class ItemBlockOre3 extends ItemBlockCore<BlockOres3.Type> implements IIt
         return this;
     }
 
-
     @Override
     public String[] getTags() {
         return new String[]{"c:ores/" + getElement().getName(), "c:ores"};
     }
-
 }

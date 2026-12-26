@@ -9,7 +9,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import java.util.*;
 
 public final class AbilityTreeSearch {
-
     private AbilityTreeSearch() {
     }
 

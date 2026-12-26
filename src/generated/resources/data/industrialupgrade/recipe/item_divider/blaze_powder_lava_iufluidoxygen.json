@@ -1,0 +1,38 @@
+{
+  "type": "industrialupgrade:item_divider",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "minecraft:magma_cream",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "minecraft:magma_cream",
+      "toFluidRecipe": true
+    }
+  ],
+  "isFluidRecipe": true,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "minecraft:blaze_powder",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "fluid",
+      "amount": 60,
+      "id": "minecraft:lava",
+      "toFluidRecipe": true
+    },
+    {
+      "type": "fluid",
+      "amount": 15,
+      "id": "industrialupgrade:iufluidoxygen",
+      "toFluidRecipe": true
+    }
+  ]
+}
