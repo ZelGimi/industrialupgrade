@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.Recipes;
@@ -39,7 +38,6 @@ import java.util.Set;
 
 public class BlockEntityRodFactory extends BlockEntityElectricMachine implements IUpgradableBlock, IUpdateTick,
         IHasRecipe, IUpdatableTileEvent {
-
     public final InventoryUpgrade upgradeSlot;
     public final ComponentUpgradeSlots componentUpgrade;
     public final ComponentProgress componentProgress;
@@ -51,15 +49,18 @@ public class BlockEntityRodFactory extends BlockEntityElectricMachine implements
     public MachineRecipe output;
 
     public BlockEntityRodFactory(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismDouble("reactor_rod_manufacturer_energy_storage", 2000.0D), 1, 1, BlockBaseMachine3Entity.reactor_rod_factory, pos, state);
+        super(ModConfig.mechanismDouble("reactor_rod_manufacturer_energy_storage", 2000.0D), 1, 1, BlockBaseMachine3Entity
+                .reactor_rod_factory, pos, state);
         Recipes.recipes.addInitRecipes(this);
         this.upgradeSlot = new InventoryUpgrade(this, 4);
         this.componentUpgrade = this.addComponent(new ComponentUpgradeSlots(this, upgradeSlot));
         this.componentProgress = this.addComponent(new ComponentProgress(this, 1,
                 (short) 400
         ));
-        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("rod_factory_soil_pollution_amount", 0.1D)));
-        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("rod_factory_air_pollution_amount", 0.1D)));
+        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("rod_factory_soil_pollution_amount",
+                0.1D)));
+        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("rod_factory_air_pollution_amount",
+                0.1D)));
         this.inputSlotA = new InventoryRecipes(this, "battery_factory", this);
         this.componentProcess = this.addComponent(new ComponentProcess(this, 400, 1));
         this.componentProcess.setHasAudio(false);
@@ -73,12 +74,12 @@ public class BlockEntityRodFactory extends BlockEntityElectricMachine implements
             tooltip.add(Localization.translate("press.lshift"));
         }
         if (Keyboard.isKeyDown(Keyboard.KEY_LSHIFT)) {
-            tooltip.add(Localization.translate("iu.machines_work_energy") + this.componentProcess.getEnergyConsume() + Localization.translate(
+            tooltip.add(Localization.translate("iu.machines_work_energy") + this.componentProcess.getEnergyConsume()
+                    + Localization.translate(
                     "iu.machines_work_energy_type_eu"));
             tooltip.add(Localization.translate("iu.machines_work_length") + this.componentProcess.getDefaultOperationLength());
         }
         super.addInformation(stack, tooltip);
-
     }
 
     @Override
@@ -120,7 +121,6 @@ public class BlockEntityRodFactory extends BlockEntityElectricMachine implements
         addDualRecipe(IUItem.reactornobeliumSimple.getItemStack(), 1, IUItem.reactornobeliumDual.getItemStack());
         addDualRecipe(IUItem.reactorfermiumSimple.getItemStack(), 1, IUItem.reactorfermiumDual.getItemStack());
 
-
         addDualRecipe(IUItem.reactorprotonSimple.getItemStack(), 0, IUItem.reactorprotonDual.getItemStack());
         addDualRecipe(IUItem.reactorcaliforniaSimple.getItemStack(), 0, IUItem.reactorcaliforniaDual.getItemStack());
         addDualRecipe(IUItem.reactorcuriumSimple.getItemStack(), 0, IUItem.reactorcuriumDual.getItemStack());
@@ -138,7 +138,6 @@ public class BlockEntityRodFactory extends BlockEntityElectricMachine implements
         addQuadRecipe(IUItem.reactorlawrenciumSimple.getItemStack(), 1, IUItem.reactorlawrenciumQuad.getItemStack());
         addQuadRecipe(IUItem.reactornobeliumDual.getItemStack(), 1, IUItem.reactornobeliumQuad.getItemStack());
         addQuadRecipe(IUItem.reactorfermiumDual.getItemStack(), 1, IUItem.reactorfermiumQuad.getItemStack());
-
 
         addQuadRecipe(IUItem.reactorprotonSimple.getItemStack(), 0, IUItem.reactorprotonQuad.getItemStack());
         addQuadRecipe(IUItem.reactorcaliforniaSimple.getItemStack(), 0, IUItem.reactorcaliforniaQuad.getItemStack());
@@ -225,7 +224,6 @@ public class BlockEntityRodFactory extends BlockEntityElectricMachine implements
 
     @Override
     public void onUpdate() {
-
     }
 
     @Override
@@ -236,7 +234,6 @@ public class BlockEntityRodFactory extends BlockEntityElectricMachine implements
     public void onLoaded() {
         super.onLoaded();
         if (!level.isClientSide) {
-
             switch (type) {
                 case 1:
                     this.inputSlotA.setRecipe("reactor_dual_rod");
@@ -250,11 +247,7 @@ public class BlockEntityRodFactory extends BlockEntityElectricMachine implements
             }
             inputSlotA.load();
             this.getOutput();
-
-
         }
-
-
     }
 
     @Override
@@ -352,7 +345,8 @@ public class BlockEntityRodFactory extends BlockEntityElectricMachine implements
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenRodFactory((ContainerMenuRodFactory) menu);
     }
 
@@ -360,5 +354,4 @@ public class BlockEntityRodFactory extends BlockEntityElectricMachine implements
     public ContainerMenuRodFactory getGuiContainer(final Player var1) {
         return new ContainerMenuRodFactory(this, var1);
     }
-
 }

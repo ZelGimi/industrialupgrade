@@ -1,0 +1,50 @@
+{
+  "type": "industrialupgrade:microchip",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:crafting_elements/crafting_491_element",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:crafting_elements/crafting_535_element",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:crafting_elements/crafting_557_element",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:crafting_elements/crafting_545_element",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:circuit/advanced_part3",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:crafting_elements/crafting_273_element",
+      "nbt": {
+        "level": 4
+      },
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "temperature": 2000
+  }
+}

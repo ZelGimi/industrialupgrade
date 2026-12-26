@@ -26,13 +26,10 @@ public enum UniversalType implements SubEnum, ICableItem {
     private static final Map<String, UniversalType> nameMap = new HashMap<>();
 
     static {
-
         for (UniversalType type : values) {
             nameMap.put(type.getName(), type);
         }
-
     }
-
 
     public final float thickness;
     public final double loss;
@@ -40,7 +37,6 @@ public enum UniversalType implements SubEnum, ICableItem {
     private final ResourceLocation texture;
 
     UniversalType(float thickness, double loss, double capacity) {
-
         this.thickness = thickness;
         this.loss = loss;
         this.capacity = capacity;
@@ -58,7 +54,6 @@ public enum UniversalType implements SubEnum, ICableItem {
     public String getName() {
         return this.name() + "_cable";
     }
-
 
     public int getId() {
         return this.ordinal();

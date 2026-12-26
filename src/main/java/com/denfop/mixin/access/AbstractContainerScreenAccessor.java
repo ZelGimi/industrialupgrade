@@ -20,7 +20,6 @@ public interface AbstractContainerScreenAccessor {
     @Accessor("quickCraftingRemainder")
     void setQuickCraftingRemainder(int value);
 
-
     @Accessor
     boolean getIsSplittingStack();
 

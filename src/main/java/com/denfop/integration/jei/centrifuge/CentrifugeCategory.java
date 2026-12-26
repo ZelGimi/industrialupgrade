@@ -39,7 +39,6 @@ import java.util.Collections;
 import java.util.List;
 
 public class CentrifugeCategory extends ScreenMain implements IRecipeCategory<CentrifugeHandler> {
-
     private final IDrawableStatic bg;
     private final ContainerMenuMultiMachine container1;
     private final ScreenWidget progress_bar;
@@ -78,19 +77,16 @@ public class CentrifugeCategory extends ScreenMain implements IRecipeCategory<Ce
                     this.progress_bar.setX(xX);
                     this.progress_bar.setY(yY + 19);
                 }
-
             }
         }
         this.componentList.add(progress_bar);
     }
-
 
     @Nonnull
     @Override
     public String getTitles() {
         return Localization.translate(ItemStackHelper.fromData(IUItem.machines_base3, 1, 12).getDescriptionId());
     }
-
 
     @Override
     public RecipeType<CentrifugeHandler> getRecipeType() {
@@ -105,7 +101,8 @@ public class CentrifugeCategory extends ScreenMain implements IRecipeCategory<Ce
     }
 
     @Override
-    public void draw(CentrifugeHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX, double mouseY) {
+    public void draw(CentrifugeHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX,
+            double mouseY) {
         progress++;
         if (this.energy < 100) {
             energy++;
@@ -127,21 +124,19 @@ public class CentrifugeCategory extends ScreenMain implements IRecipeCategory<Ce
         final List<ItemStack> inputs = Collections.singletonList(recipes.getInput());
         int i = 0;
         for (; i < inputs.size(); i++) {
-            JeiIngredientHelper.addInputSlot(builder, RecipeIngredientRole.INPUT, slots1.get(i).getJeiX(), slots1.get(i).getJeiY(), recipes, i, inputs.get(i));
+            JeiIngredientHelper.addInputSlot(builder, RecipeIngredientRole.INPUT, slots1.get(i).getJeiX(),
+                    slots1.get(i).getJeiY(), recipes, i, inputs.get(i));
         }
 
         final List<SlotInvSlot> outputSlots = container1.findClassSlots(InventoryOutput.class);
         final List<ItemStack> outputs = recipes.getOutput();
         for (i = 0; i < outputs.size(); i++) {
-            builder.addSlot(RecipeIngredientRole.OUTPUT, outputSlots.get(i).getJeiX(), outputSlots.get(i).getJeiY()).addItemStack(outputs.get(i));
+            builder.addSlot(RecipeIngredientRole.OUTPUT, outputSlots.get(i).getJeiX(), outputSlots.get(i).getJeiY()).addItemStack(outputs
+                    .get(i));
         }
-
     }
-
 
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/GUIMachine.png".toLowerCase());
     }
-
-
 }

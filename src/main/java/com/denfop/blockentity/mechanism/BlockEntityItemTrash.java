@@ -11,7 +11,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityItemTrash extends BlockEntityInventory {
-
     private final Inventory invSlot;
 
     public BlockEntityItemTrash(BlockPos pos, BlockState state) {
@@ -29,7 +28,6 @@ public class BlockEntityItemTrash extends BlockEntityInventory {
         };
     }
 
-
     @Override
     public BlockTileEntity getBlock() {
         return IUItem.basemachine2.getBlock(getTeBlock());
@@ -39,5 +37,4 @@ public class BlockEntityItemTrash extends BlockEntityInventory {
     public MultiBlockEntity getTeBlock() {
         return BlockBaseMachine3Entity.item_trash;
     }
-
 }

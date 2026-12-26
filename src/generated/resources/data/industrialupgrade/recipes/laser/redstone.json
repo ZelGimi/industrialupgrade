@@ -1,0 +1,20 @@
+{
+  "type": "industrialupgrade:laser",
+  "inputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "forge:ores/redstone",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 5,
+      "id": "minecraft:redstone",
+      "toFluidRecipe": false
+    }
+  ]
+}

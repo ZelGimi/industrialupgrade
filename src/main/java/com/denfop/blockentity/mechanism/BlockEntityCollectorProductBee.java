@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.bee.BeeNetwork;
@@ -44,8 +43,6 @@ import java.util.List;
 import java.util.Set;
 
 public class BlockEntityCollectorProductBee extends BlockEntityInventory implements IUpgradableBlock {
-
-
     private static final int RADIUS = 8;
     public final Energy energy;
     public final InventoryFluidByList fluidSlot;
@@ -70,7 +67,8 @@ public class BlockEntityCollectorProductBee extends BlockEntityInventory impleme
         this.energy = this.addComponent(Energy.asBasicSink(this, 10000, 1));
         this.fluids = this.addComponent(new Fluids(this));
         this.tank = this.fluids.addTankExtract("tank", 10000, Fluids.fluidPredicate(FluidName.fluidhoney.getInstance().get()));
-        this.tank1 = this.fluids.addTankExtract("tank1", 10000, Fluids.fluidPredicate(FluidName.fluidroyaljelly.getInstance().get()));
+        this.tank1 = this.fluids.addTankExtract("tank1", 10000, Fluids.fluidPredicate(FluidName.fluidroyaljelly.getInstance()
+                .get()));
         this.fluidSlot = new InventoryFluidByList(this, 1, FluidName.fluidhoney.getInstance().get());
         this.fluidSlot.setTypeFluidSlot(InventoryFluid.TypeFluidSlot.OUTPUT);
         this.fluidSlot1 = new InventoryFluidByList(this, 1, FluidName.fluidroyaljelly.getInstance().get());
@@ -79,10 +77,11 @@ public class BlockEntityCollectorProductBee extends BlockEntityInventory impleme
         this.outputSlot1 = new InventoryOutput(this, 16);
         this.upgradeSlot = new InventoryUpgrade(this, 4);
         this.componentUpgrade = this.addComponent(new ComponentUpgradeSlots(this, upgradeSlot));
-        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("bee_product_collector_soil_pollution_amount", 0.1D)));
-        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("bee_product_collector_air_pollution_amount", 0.1D)));
+        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("bee_product_collector_soil_pollution_amount",
+                0.1D)));
+        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("bee_product_collector_air_pollution_amount",
+                0.1D)));
         visible = this.addComponent(new ComponentVisibleArea(this));
-
     }
 
     public Set<UpgradableProperty> getUpgradableProperties() {
@@ -154,8 +153,8 @@ public class BlockEntityCollectorProductBee extends BlockEntityInventory impleme
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
-
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenCollectorProductBee((ContainerMenuCollectorProductBee) menu);
     }
 
@@ -183,15 +182,19 @@ public class BlockEntityCollectorProductBee extends BlockEntityInventory impleme
                 for (BlockEntityApiary bee : bees) {
                     if (this.energy.getEnergy() >= 20) {
                         if (this.contains(bee.getPos())) {
-                            if (bee.food > 750 && bee.getTickDrainFood() == 20 && tank.getFluidAmount() + 1000 <= tank.getCapacity() && this.energy.getEnergy() >= 20) {
+                            if (bee.food > 750 && bee.getTickDrainFood() == 20 && tank.getFluidAmount() + 1000 <= tank.getCapacity()
+                                    && this.energy.getEnergy() >= 20) {
                                 bee.food -= 750;
-                                tank.fill(new FluidStack(FluidName.fluidhoney.getInstance().get(), 1000), IFluidHandler.FluidAction.EXECUTE);
+                                tank.fill(new FluidStack(FluidName.fluidhoney.getInstance().get(), 1000), IFluidHandler
+                                        .FluidAction.EXECUTE);
                                 this.energy.useEnergy(20);
                                 bee.setTickDrainFood((byte) 0);
                             }
-                            if (bee.royalJelly > 50 && bee.getTickDrainJelly() == 20 && tank1.getFluidAmount() + 1000 <= tank1.getCapacity() && this.energy.getEnergy() >= 20) {
+                            if (bee.royalJelly > 50 && bee.getTickDrainJelly() == 20 && tank1.getFluidAmount()
+                                    + 1000 <= tank1.getCapacity() && this.energy.getEnergy() >= 20) {
                                 bee.royalJelly -= 50;
-                                tank1.fill(new FluidStack(FluidName.fluidroyaljelly.getInstance().get(), 1000), IFluidHandler.FluidAction.EXECUTE);
+                                tank1.fill(new FluidStack(FluidName.fluidroyaljelly.getInstance().get(), 1000),
+                                        IFluidHandler.FluidAction.EXECUTE);
                                 this.energy.useEnergy(20);
                                 bee.setTickDrainJelly((byte) 0);
                             }
@@ -235,6 +238,4 @@ public class BlockEntityCollectorProductBee extends BlockEntityInventory impleme
             this.upgradeSlot.tickNoMark();
         }
     }
-
-
 }

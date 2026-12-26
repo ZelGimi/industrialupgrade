@@ -4,7 +4,6 @@ import com.denfop.Constants;
 import net.minecraft.resources.ResourceLocation;
 
 public final class IULootTables {
-
     public static final ResourceLocation VOLCANO =
             ResourceLocation.tryBuild(Constants.MOD_ID, "chests/volcano");
     public static final ResourceLocation INJECT_ABANDONED_MINESHAFT =

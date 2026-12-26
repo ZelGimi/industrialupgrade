@@ -3,7 +3,6 @@ package com.denfop.api.otherenergies.cool;
 import net.minecraft.core.Direction;
 
 public class InfoCable {
-
     private final ICoolConductor conductor;
     private final Direction facing;
     private final InfoCable cable;
@@ -25,5 +24,4 @@ public class InfoCable {
     public InfoCable getPrev() {
         return cable;
     }
-
 }

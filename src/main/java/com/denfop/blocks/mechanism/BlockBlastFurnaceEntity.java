@@ -21,7 +21,6 @@ import javax.annotation.Nonnull;
 import java.util.Set;
 
 public enum BlockBlastFurnaceEntity implements MultiBlockEntity {
-
     blast_furnace_main(BlockEntityBlastFurnaceMain.class, 0),
     blast_furnace_input(BlockEntityBlastInputItem.class, 1),
     blast_furnace_heat(BlockEntityHeatBlock.class, 2),
@@ -29,7 +28,6 @@ public enum BlockBlastFurnaceEntity implements MultiBlockEntity {
     blast_furnace_input_fluid(BlockEntityFluidInput.class, 4),
     blast_furnace_part(BlockEntityOtherPart.class, 5),
     ;
-
 
     private final Class<? extends BlockEntityBase> teClass;
     private final int itemMeta;
@@ -43,7 +41,6 @@ public enum BlockBlastFurnaceEntity implements MultiBlockEntity {
 
     BlockBlastFurnaceEntity(final Class<? extends BlockEntityBase> teClass, final int itemMeta) {
         this(teClass, itemMeta, Rarity.UNCOMMON);
-
     }
 
     ;
@@ -52,8 +49,6 @@ public enum BlockBlastFurnaceEntity implements MultiBlockEntity {
         this.teClass = teClass;
         this.itemMeta = itemMeta;
         this.rarity = rarity;
-
-
     }
 
     public int getIDBlock() {
@@ -76,9 +71,9 @@ public enum BlockBlastFurnaceEntity implements MultiBlockEntity {
         }
         if (this.getTeClass() != null) {
             try {
-                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO, defaultState);
+                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO,
+                        defaultState);
             } catch (Exception e) {
-
             }
         }
     }
@@ -103,7 +98,6 @@ public enum BlockBlastFurnaceEntity implements MultiBlockEntity {
         return "blastfurnace";
     }
 
-
     @Override
     public String getName() {
         return this.name();
@@ -113,7 +107,6 @@ public enum BlockBlastFurnaceEntity implements MultiBlockEntity {
     public int getId() {
         return this.itemMeta;
     }
-
 
     @Override
     public boolean hasItem() {
@@ -127,7 +120,6 @@ public enum BlockBlastFurnaceEntity implements MultiBlockEntity {
 
     @Override
     public boolean hasActive() {
-        // TODO Auto-generated method stub
         return true;
     }
 

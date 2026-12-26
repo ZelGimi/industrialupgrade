@@ -17,8 +17,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
-public class BlockEntityBaseSteamTurbinePressure extends BlockEntityMultiBlockElement implements IPressure, IUpdatableTileEvent {
-
+public class BlockEntityBaseSteamTurbinePressure extends BlockEntityMultiBlockElement implements IPressure,
+        IUpdatableTileEvent {
     private final int blockLevel;
     private int pressure;
 
@@ -26,7 +26,6 @@ public class BlockEntityBaseSteamTurbinePressure extends BlockEntityMultiBlockEl
         super(tileBlock, pos, state);
         this.blockLevel = blockLevel;
         this.pressure = 1;
-
     }
 
     @Override
@@ -72,10 +71,10 @@ public class BlockEntityBaseSteamTurbinePressure extends BlockEntityMultiBlockEl
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenSteamTurbinePressure((ContainerMenuSteamTurbinePressure) menu);
     }
-
 
     @Override
     public int getPressure() {
@@ -90,6 +89,4 @@ public class BlockEntityBaseSteamTurbinePressure extends BlockEntityMultiBlockEl
             this.pressure = Math.max(1, pressure - 1);
         }
     }
-
-
 }

@@ -31,14 +31,13 @@ import java.util.List;
 import java.util.Locale;
 
 public class BlockThoriumOre<T extends Enum<T> & SubEnum> extends BlockCore<T> implements IBlockTag {
-
     public static final BooleanProperty BOOL_PROPERTY = BooleanProperty.create("hasdamage");
 
     public BlockThoriumOre(T[] elements, T element, DataBlock<T, ? extends BlockCore<T>, ? extends ItemBlockCore<T>> dataBlock) {
-        super(Properties.of().mapColor(MapColor.STONE).destroyTime(1f).randomTicks().explosionResistance(5F).sound(SoundType.STONE).requiresCorrectToolForDrops(), elements, element, dataBlock);
+        super(Properties.of().mapColor(MapColor.STONE).destroyTime(1f).randomTicks().explosionResistance(5F).sound(SoundType
+                .STONE).requiresCorrectToolForDrops(), elements, element, dataBlock);
         BlockTagsProvider.list.add(this);
         this.registerDefaultState(this.stateDefinition.any().setValue(BOOL_PROPERTY, false));
-
     }
 
     @Override
@@ -52,23 +51,20 @@ public class BlockThoriumOre<T extends Enum<T> & SubEnum> extends BlockCore<T> i
     }
 
     @Override
-    public <T extends Enum<T> & SubEnum> BlockState getStateForPlacement(T element, BlockPlaceContext context) {
+    public<T extends Enum<T> & SubEnum> BlockState getStateForPlacement(T element, BlockPlaceContext context) {
         return this.stateDefinition.any().setValue(BOOL_PROPERTY, false);
     }
 
     @Override
     public void randomTick(BlockState state, ServerLevel world, BlockPos pos, RandomSource random) {
-        // Ensure this code runs only on the server side
         if (world.isClientSide) {
             return;
         }
 
-        // Check the boolean property
         boolean damage = state.getValue(BOOL_PROPERTY);
         if (!damage) {
             return;
         }
-
 
         ChunkPos chunkPos = new ChunkPos(pos);
         PacketUpdateRadiationValue packet = new PacketUpdateRadiationValue(chunkPos, 1);
@@ -76,7 +72,6 @@ public class BlockThoriumOre<T extends Enum<T> & SubEnum> extends BlockCore<T> i
                 pos.getX() - 2, pos.getY() - 2, pos.getZ() - 2,
                 pos.getX() + 3, pos.getY() + 3, pos.getZ() + 3
         );
-
 
         List<Player> players = world.getEntitiesOfClass(Player.class, axisAlignedBB);
         for (Player player : players) {
@@ -89,7 +84,8 @@ public class BlockThoriumOre<T extends Enum<T> & SubEnum> extends BlockCore<T> i
     }
 
     @Override
-    public <T extends Enum<T> & SubEnum> void fillItemCategory(CreativeModeTab p40569, NonNullList<ItemStack> p40570, T element) {
+    public<T extends Enum<T> & SubEnum> void fillItemCategory(CreativeModeTab p40569, NonNullList<ItemStack> p40570,
+            T element) {
         p40570.add(new ItemStack(this.stateDefinition.any().getBlock()));
     }
 
@@ -147,7 +143,5 @@ public class BlockThoriumOre<T extends Enum<T> & SubEnum> extends BlockCore<T> i
         public int getLight() {
             return 0;
         }
-
-
     }
 }

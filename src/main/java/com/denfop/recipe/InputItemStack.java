@@ -1,6 +1,5 @@
 package com.denfop.recipe;
 
-
 import com.denfop.api.item.energy.EnergyItem;
 import com.denfop.utils.ModUtils;
 import net.minecraft.nbt.CompoundTag;
@@ -61,6 +60,18 @@ public class InputItemStack implements IInputItemStack {
         return subject.getItem() == this.input.getItem() && ModUtils.checkItemEquality(this.input, subject);
     }
 
+    @Override
+    public boolean matches(IInputItemStack subject) {
+        if (subject instanceof InputItemStack inputItemStack)
+            return ModUtils.checkItemEquality(inputItemStack.input, this.input);
+        if (subject instanceof InputOreDict inputOreDict)
+            if (!inputOreDict.getInputs().isEmpty()) {
+                return this.matches(inputOreDict.getInputs().get(0));
+            } else
+                return this.input.is(inputOreDict.getTag());
+        return false;
+    }
+
     public int getAmount() {
         return this.amount;
     }
@@ -68,7 +79,16 @@ public class InputItemStack implements IInputItemStack {
     public List<ItemStack> getInputs() {
         return Collections.singletonList(ModUtils.setSize(this.input, this.getAmount()));
     }
+    boolean isToFluid = false;
 
+    public boolean isToFluid() {
+        return isToFluid;
+    }
+
+    public IInputItemStack setToFluid(boolean toFluid) {
+        isToFluid = toFluid;
+        return this;
+    }
     @Override
     public boolean hasTag() {
         return false;
@@ -79,11 +99,10 @@ public class InputItemStack implements IInputItemStack {
         return null;
     }
 
-
     @Override
     public CompoundTag writeNBT() {
         CompoundTag compoundTag = new CompoundTag();
-        compoundTag.putByte("id", (byte) 0);
+        compoundTag.putByte("id",(byte) 0);
         compoundTag.putBoolean("exist", input != null && !input.isEmpty());
         if (input != null && !input.isEmpty()) {
             compoundTag.putInt("amount", amount);
@@ -103,5 +122,4 @@ public class InputItemStack implements IInputItemStack {
                 this.input
         ) && other.amount == this.amount;
     }
-
 }

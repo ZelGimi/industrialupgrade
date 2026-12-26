@@ -1,0 +1,38 @@
+{
+  "type": "industrialupgrade:insulator",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "minecraft:mud",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "fluid",
+      "amount": 150,
+      "id": "industrialupgrade:iufluidbacteria",
+      "toFluidRecipe": true
+    },
+    {
+      "type": "fluid",
+      "amount": 150,
+      "id": "industrialupgrade:iufluidbiomass",
+      "toFluidRecipe": true
+    }
+  ],
+  "isFluidRecipe": true,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:nitrate_mud/nitrate_mud",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:nitrate_mud/nitrate_mud",
+      "toFluidRecipe": true
+    }
+  ]
+}

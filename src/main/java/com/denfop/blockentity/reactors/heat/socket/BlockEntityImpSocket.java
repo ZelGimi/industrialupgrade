@@ -1,6 +1,5 @@
 package com.denfop.blockentity.reactors.heat.socket;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.blockentity.MultiBlockEntity;
@@ -10,9 +9,9 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityImpSocket extends BlockEntityMainSocket {
-
     public BlockEntityImpSocket(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismInt("advanced_high_temperature_reactor_socket_capacity", 40000), BlockHeatReactorEntity.heat_imp_socket, pos, state);
+        super(Math.max(750000, ModConfig.mechanismInt("advanced_high_temperature_reactor_socket_capacity",
+                750000)), BlockHeatReactorEntity.heat_imp_socket, pos, state);
     }
 
     @Override
@@ -29,5 +28,4 @@ public class BlockEntityImpSocket extends BlockEntityMainSocket {
     public BlockTileEntity getBlock() {
         return IUItem.heat_reactor.getBlock(getTeBlock());
     }
-
 }

@@ -90,7 +90,8 @@ public class ItemFrequencyTransmitter extends Item implements IItemTab {
         if (!targetSet) {
             targetSet = true;
             target = teleporter.getPos();
-            player.displayClientMessage(Component.translatable("Frequency Transmitter linked to Teleporter."), true);
+            player.displayClientMessage(Component.translatable("Frequency Transmitter linked to Teleporter."),
+                    true);
         } else if (teleporter.getPos().equals(target)) {
             player.displayClientMessage(Component.translatable("Can't link Teleporter to itself."), true);
         } else if (teleporter.hasTarget() && teleporter.getTarget().equals(target)) {

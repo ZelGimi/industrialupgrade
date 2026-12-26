@@ -25,9 +25,9 @@ import java.util.List;
 import java.util.Locale;
 
 public class BlockAsteroidOre<T extends Enum<T> & SubEnum> extends BlockCore<T> implements IBlockTag {
-
     public BlockAsteroidOre(T[] elements, T element, DataBlock<T, ? extends BlockCore<T>, ? extends ItemBlockCore<T>> dataBlock) {
-        super(Properties.of().mapColor(MapColor.STONE).destroyTime(1f).explosionResistance(5F).sound(SoundType.STONE).requiresCorrectToolForDrops(), elements, element, dataBlock);
+        super(Properties.of().mapColor(MapColor.STONE).destroyTime(1f).explosionResistance(5F).sound(SoundType.STONE).requiresCorrectToolForDrops(),
+                elements, element, dataBlock);
         BlockTagsProvider.list.add(this);
     }
 
@@ -37,32 +37,40 @@ public class BlockAsteroidOre<T extends Enum<T> & SubEnum> extends BlockCore<T> 
     }
 
     @Override
-    public List<ItemStack> getDrops(@Nonnull final Level world, @Nonnull final BlockPos pos, @Nonnull final BlockState state, final int fortune) {
+    public List<ItemStack> getDrops(@Nonnull final Level world, @Nonnull final BlockPos pos, @Nonnull final BlockState state,
+            final int fortune) {
         Type type = (Type) this.getElement();
         int count = 1 + getDrop(fortune);
 
         switch (type.getDropType()) {
             case RAW:
-                if (type.getDropMeta() == 16){
+                if (type.getDropMeta() == 16) {
                     return Collections.singletonList(new ItemStack(Items.RAW_COPPER, count));
                 }
-                return Collections.singletonList(new ItemStack(IUItem.rawMetals.getStack(type.getDropMeta()), count));
+                return Collections.singletonList(new ItemStack(IUItem.rawMetals.getStack(type.getDropMeta()),
+                        count));
             case RAW_IRON:
                 return Collections.singletonList(new ItemStack(Items.RAW_IRON, count));
             case RAW_GOLD:
                 return Collections.singletonList(new ItemStack(Items.RAW_GOLD, count));
             case DIAMOND:
-                return Collections.singletonList(new ItemStack(Items.DIAMOND, WorldBaseGen.random.nextInt(fortune + 1) + 1));
+                return Collections.singletonList(new ItemStack(Items.DIAMOND, WorldBaseGen.random.nextInt(fortune
+                        + 1) + 1));
             case EMERALD:
-                return Collections.singletonList(new ItemStack(Items.EMERALD, WorldBaseGen.random.nextInt(fortune + 1) + 1));
+                return Collections.singletonList(new ItemStack(Items.EMERALD, WorldBaseGen.random.nextInt(fortune
+                        + 1) + 1));
             case LAPIS:
-                return Collections.singletonList(new ItemStack(Items.LAPIS_LAZULI, WorldBaseGen.random.nextInt(fortune + 2) + 1));
+                return Collections.singletonList(new ItemStack(Items.LAPIS_LAZULI, WorldBaseGen.random.nextInt(fortune
+                        + 2) + 1));
             case REDSTONE:
-                return Collections.singletonList(new ItemStack(Items.REDSTONE, 4 + WorldBaseGen.random.nextInt(2) + WorldBaseGen.random.nextInt(fortune + 1)));
+                return Collections.singletonList(new ItemStack(Items.REDSTONE, 4 + WorldBaseGen.random.nextInt(2)
+                        + WorldBaseGen.random.nextInt(fortune + 1)));
             case QUARTZ:
-                return Collections.singletonList(new ItemStack(Items.QUARTZ, WorldBaseGen.random.nextInt(fortune + 2) + 1));
+                return Collections.singletonList(new ItemStack(Items.QUARTZ, WorldBaseGen.random.nextInt(fortune
+                        + 2) + 1));
             case APATITE:
-                return Collections.singletonList(new ItemStack(IUItem.apatite.getItem(WorldBaseGen.random.nextDouble() < 0.5 ? 1 : 0), 1));
+                return Collections.singletonList(new ItemStack(IUItem.apatite.getItem(WorldBaseGen.random.nextDouble() < 0.5
+                        ? 1 : 0), 1));
             case SULFUR:
                 ItemStack sulfur = IUItem.smallSulfurDust.copy();
                 sulfur.setCount(4 + WorldBaseGen.random.nextInt(fortune + 1));
@@ -91,12 +99,13 @@ public class BlockAsteroidOre<T extends Enum<T> & SubEnum> extends BlockCore<T> 
     }
 
     @Override
-    public <T extends Enum<T> & SubEnum> BlockState getStateForPlacement(T element, BlockPlaceContext context) {
+    public<T extends Enum<T> & SubEnum> BlockState getStateForPlacement(T element, BlockPlaceContext context) {
         return this.stateDefinition.any();
     }
 
     @Override
-    public <T extends Enum<T> & SubEnum> void fillItemCategory(CreativeModeTab p40569, NonNullList<ItemStack> p40570, T element) {
+    public<T extends Enum<T> & SubEnum> void fillItemCategory(CreativeModeTab p40569, NonNullList<ItemStack> p40570,
+            T element) {
         p40570.add(new ItemStack(this.stateDefinition.any().getBlock()));
     }
 

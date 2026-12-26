@@ -1,0 +1,34 @@
+{
+  "type": "small",
+  "colors": [],
+  "deposit_meta": 10,
+  "enabled": true,
+  "heavy_ore": {
+    "id": "industrialupgrade:heavyore/euxenite",
+    "meta": 10
+  },
+  "inputs": [
+    {
+      "chance": 50,
+      "id": "industrialupgrade:baseore/titanium",
+      "meta": 8
+    },
+    {
+      "chance": 25,
+      "id": "industrialupgrade:classicore/uranium",
+      "meta": 3,
+      "properties": {
+        "hasdamage": "true"
+      }
+    },
+    {
+      "chance": 25,
+      "id": "industrialupgrade:thorium_ore/thorium_ore",
+      "meta": 0,
+      "properties": {
+        "hasdamage": "true"
+      }
+    }
+  ],
+  "meta": 10
+}

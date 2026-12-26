@@ -19,7 +19,6 @@ import java.util.List;
 
 @OnlyIn(Dist.CLIENT)
 public class ScreenSolarGeneratorEnergy<T extends ContainerMenuSolarGeneratorEnergy> extends ScreenMain<ContainerMenuSolarGeneratorEnergy> {
-
     private static final ResourceLocation background = new ResourceLocation(
             Constants.MOD_ID,
             "textures/gui/SunnariumGenerator.png".toLowerCase()
@@ -31,21 +30,18 @@ public class ScreenSolarGeneratorEnergy<T extends ContainerMenuSolarGeneratorEne
         super(container1, container1.base.getStyle());
         componentList.clear();
 
-
         this.container = container1;
         this.name = Localization.translate(container1.base.getName());
-
-
     }
 
     @Override
-    protected void drawBackgroundAndTitle(GuiGraphics poseStack, final float partialTicks, final int mouseX, final int mouseY) {
+    protected void drawBackgroundAndTitle(GuiGraphics poseStack, final float partialTicks, final int mouseX,
+            final int mouseY) {
         this.bindTexture();
         this.drawTexturedModalRect(poseStack, this.guiLeft(), this.guiTop(), 0, 0, this.imageWidth, this.imageHeight);
         String name = Localization.translate(this.container.base.getName());
         int textWidth = this.getStringWidth(name);
         float scale = 1.0f;
-
 
         if (textWidth > 120) {
             scale = 120f / textWidth;
@@ -55,14 +51,11 @@ public class ScreenSolarGeneratorEnergy<T extends ContainerMenuSolarGeneratorEne
         pose.pushPose();
         pose.scale(scale, scale, 1.0f);
 
-
         int centerX = this.guiLeft() + this.imageWidth / 2;
-        int textX = (int) ((centerX / scale) - (textWidth / 2.0f));
-        int textY = (int) ((this.guiTop() + 6) / scale);
-
+        int textX = (int)((centerX / scale) - (textWidth / 2.0f));
+        int textY = (int)((this.guiTop() + 6) / scale);
 
         draw(poseStack, name, textX, textY, 4210752);
-
 
         pose.popPose();
     }
@@ -81,19 +74,7 @@ public class ScreenSolarGeneratorEnergy<T extends ContainerMenuSolarGeneratorEne
     }
 
     public void handleUpgradeTooltip(int mouseX, int mouseY) {
-        if (mouseX >= 3 && mouseX <= 15 && mouseY >= 3 && mouseY <= 15) {
-            List<String> text = new ArrayList<>();
-            text.add(Localization.translate("iu.solar_generator_info"));
-            List<String> compatibleUpgrades = ListInformationUtils.solar;
-            Iterator<String> var5 = compatibleUpgrades.iterator();
-            String itemstack;
-            while (var5.hasNext()) {
-                itemstack = var5.next();
-                text.add(itemstack);
-            }
-
-            this.drawTooltip(mouseX, mouseY, text);
-        }
+        queueSolarUpgradeTooltip(mouseX, mouseY);
     }
 
     protected void drawGuiContainerBackgroundLayer(GuiGraphics poseStack, float f, int x, int y) {
@@ -108,10 +89,9 @@ public class ScreenSolarGeneratorEnergy<T extends ContainerMenuSolarGeneratorEne
         bindTexture(background);
 
         if (this.container.base.sunenergy.getEnergy() > 0.0D) {
-            int i1 = (int) (52.0D * this.container.base.sunenergy.getFillRatio());
+            int i1 = (int)(52.0D * this.container.base.sunenergy.getFillRatio());
             drawTexturedModalRect(poseStack, j + 66, k + 33, 179, 3, i1 + 1, 10);
         }
-
 
         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
         bindTexture(new ResourceLocation(Constants.MOD_ID, "textures/gui/infobutton.png"));
@@ -122,5 +102,4 @@ public class ScreenSolarGeneratorEnergy<T extends ContainerMenuSolarGeneratorEne
     protected ResourceLocation getTexture() {
         return background;
     }
-
 }

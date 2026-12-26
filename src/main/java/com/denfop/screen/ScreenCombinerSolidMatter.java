@@ -8,9 +8,7 @@ import com.denfop.containermenu.ContainerMenuCombinerSolidMatter;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
 
-
 public class ScreenCombinerSolidMatter<T extends ContainerMenuCombinerSolidMatter> extends ScreenMain<ContainerMenuCombinerSolidMatter> {
-
     public final T container;
 
     public ScreenCombinerSolidMatter(T container1) {
@@ -21,7 +19,6 @@ public class ScreenCombinerSolidMatter<T extends ContainerMenuCombinerSolidMatte
         ));
     }
 
-
     protected void renderBg(GuiGraphics poseStack, float f, int x, int y) {
         super.renderBg(poseStack, f, x, y);
         if (this.container.base != null) {
@@ -29,18 +26,13 @@ public class ScreenCombinerSolidMatter<T extends ContainerMenuCombinerSolidMatte
             this.drawTexturedRect(poseStack, 3.0D, 3.0D, 10.0D, 10.0D, 0.0D, 0.0D);
         }
         bindTexture();
-
-
     }
 
     protected void drawForegroundLayer(GuiGraphics poseStack, int par1, int par2) {
         super.drawForegroundLayer(poseStack, par1, par2);
-
     }
-
 
     public ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine.png");
     }
-
 }

@@ -19,7 +19,6 @@ import java.util.List;
 import java.util.function.Predicate;
 
 public class SpaceAdvancedCaveFeature extends Feature<SpaceCaveFeatureConfig> {
-
     private static final BlockState AIR = Blocks.AIR.defaultBlockState();
 
     public SpaceAdvancedCaveFeature(final Codec<SpaceCaveFeatureConfig> codec) {
@@ -101,7 +100,8 @@ public class SpaceAdvancedCaveFeature extends Feature<SpaceCaveFeatureConfig> {
         final int length = boundedLength(cfg, 24, 40);
 
         for (int i = 0; i < systems; i++) {
-            final BlockPos startPos = randomOffset(area, origin, random, 7, boundedVertical(cfg), maxRadius, maxRadius, maxRadius);
+            final BlockPos startPos = randomOffset(area, origin, random, 7, boundedVertical(cfg), maxRadius,
+                    maxRadius, maxRadius);
             final Vec3 start = vec(startPos);
 
             final float yaw = random.nextFloat() * ((float) Math.PI * 2.0F);
@@ -114,7 +114,7 @@ public class SpaceAdvancedCaveFeature extends Feature<SpaceCaveFeatureConfig> {
                     yaw,
                     pitch,
                     length,
-                    Math.max(2.25D, (minRadius + maxRadius) * 0.52D),
+                    Math.max(2.25D,(minRadius + maxRadius) * 0.52D),
                     0.08F,
                     0.05F,
                     boundedVertical(cfg),
@@ -200,7 +200,8 @@ public class SpaceAdvancedCaveFeature extends Feature<SpaceCaveFeatureConfig> {
             }
         }
 
-        final Vec3 center = vec(area.sampleAround(random, origin, 4, boundedVertical(cfg), roomRadius, roomRadius, roomRadius));
+        final Vec3 center = vec(area.sampleAround(random, origin, 4, boundedVertical(cfg), roomRadius, roomRadius,
+                roomRadius));
         final double xOffset = (width - 1) * spacing * 0.5D;
         final double yOffset = (height - 1) * spacing * 0.45D;
         final double zOffset = (depth - 1) * spacing * 0.5D;
@@ -266,9 +267,11 @@ public class SpaceAdvancedCaveFeature extends Feature<SpaceCaveFeatureConfig> {
             final int depth = boundedLength(cfg, 12, 26);
 
             for (int step = 0; step < depth; step++) {
-                final BlockPos center = area.clampCenter(new BlockPos(shaftOrigin.getX(), topY - step, shaftOrigin.getZ()), radius, 1, radius);
+                final BlockPos center = area.clampCenter(new BlockPos(shaftOrigin.getX(), topY - step, shaftOrigin.getZ()),
+                        radius, 1, radius);
                 final BlockState fill = (cfg.flooded() && step > depth - 4) ? safeFluid(cfg) : AIR;
-                carveSphere(level, area, center.getX(), center.getY(), center.getZ(), radius, 1, radius, fill, replaceable);
+                carveSphere(level, area, center.getX(), center.getY(), center.getZ(), radius, 1, radius, fill,
+                        replaceable);
 
                 if (step % 8 == 0 && step > 4) {
                     final float yaw = random.nextFloat() * ((float) Math.PI * 2.0F);
@@ -282,7 +285,8 @@ public class SpaceAdvancedCaveFeature extends Feature<SpaceCaveFeatureConfig> {
                             Math.max(1, radius - 1),
                             Math.max(1, radius - 1)
                     );
-                    carveLine(level, area, vec(center), branchEnd, Math.max(1, radius - 1), Math.max(1, radius - 1), Math.max(1, radius - 1), AIR, replaceable);
+                    carveLine(level, area, vec(center), branchEnd, Math.max(1, radius - 1), Math.max(1, radius
+                            - 1), Math.max(1, radius - 1), AIR, replaceable);
                 }
             }
         }
@@ -301,11 +305,14 @@ public class SpaceAdvancedCaveFeature extends Feature<SpaceCaveFeatureConfig> {
         Vec3 previous = null;
 
         for (int i = 0; i < domes; i++) {
-            final int rx = Mth.nextInt(random, Math.max(3, boundedMinRadius(cfg) + 1), Math.max(4, boundedMaxRadius(cfg) + 1));
+            final int rx = Mth.nextInt(random, Math.max(3, boundedMinRadius(cfg) + 1), Math.max(4, boundedMaxRadius(cfg)
+                    + 1));
             final int ry = Math.max(rx + 2, boundedMaxRadius(cfg) + 2);
-            final int rz = Mth.nextInt(random, Math.max(3, boundedMinRadius(cfg) + 1), Math.max(4, boundedMaxRadius(cfg) + 1));
+            final int rz = Mth.nextInt(random, Math.max(3, boundedMinRadius(cfg) + 1), Math.max(4, boundedMaxRadius(cfg)
+                    + 1));
 
-            final BlockPos centerPos = randomOffset(area, origin, random, 6, boundedVertical(cfg), rx, ry, rz);
+            final BlockPos centerPos = randomOffset(area, origin, random, 6, boundedVertical(cfg), rx, ry,
+                    rz);
             final Vec3 center = vec(centerPos);
 
             carveEllipsoid(level, area, center, rx, ry, rz, AIR, replaceable);
@@ -322,7 +329,8 @@ public class SpaceAdvancedCaveFeature extends Feature<SpaceCaveFeatureConfig> {
                     replaceable
             );
 
-            carvePocketCluster(level, area, center.add(0.0D, -ry * 0.15D, 0.0D), random, Math.max(2, boundedMinRadius(cfg) + 1), replaceable);
+            carvePocketCluster(level, area, center.add(0.0D, -ry * 0.15D, 0.0D), random, Math.max(2, boundedMinRadius(cfg)
+                    + 1), replaceable);
 
             if (previous != null) {
                 carveLine(
@@ -367,29 +375,35 @@ public class SpaceAdvancedCaveFeature extends Feature<SpaceCaveFeatureConfig> {
             final int depth = boundedLength(cfg, 14, 24);
 
             for (int y = 0; y < depth; y++) {
-                final BlockPos slice = area.clampCenter(new BlockPos(center.getX(), topY - y, center.getZ()), radius, 1, radius);
-                carveSphere(level, area, slice.getX(), slice.getY(), slice.getZ(), radius, 1, radius, AIR, replaceable);
+                final BlockPos slice = area.clampCenter(new BlockPos(center.getX(), topY - y, center.getZ()),
+                        radius, 1, radius);
+                carveSphere(level, area, slice.getX(), slice.getY(), slice.getZ(), radius, 1, radius, AIR,
+                        replaceable);
 
                 if (y % 10 == 0) {
                     paintShell(level, area, vec(slice), radius + 1, 2, radius + 1, cfg.secondary(), replaceable);
                 }
             }
 
-            final BlockPos bottom = area.clampCenter(new BlockPos(center.getX(), topY - depth, center.getZ()), radius + 2, Math.max(3, radius), radius + 2);
+            final BlockPos bottom = area.clampCenter(new BlockPos(center.getX(), topY - depth, center.getZ()),
+                    radius + 2, Math.max(3, radius), radius + 2);
             carveEllipsoid(level, area, vec(bottom), radius + 2, Math.max(3, radius), radius + 2, AIR, replaceable);
 
             if (cfg.flooded()) {
-                carveEllipsoid(level, area, vec(bottom).add(0.0D, -1.0D, 0.0D), Math.max(1, radius - 1), 1, Math.max(1, radius - 1), safeFluid(cfg), replaceable);
+                carveEllipsoid(level, area, vec(bottom).add(0.0D, -1.0D, 0.0D), Math.max(1, radius - 1), 1,
+                        Math.max(1, radius - 1), safeFluid(cfg), replaceable);
             }
 
             final float yaw = random.nextFloat() * ((float) Math.PI * 2.0F);
             final Vec3 branch = area.clampCenter(
-                    vec(bottom).add(Math.cos(yaw) * (5.0D + random.nextInt(5)), 0.0D, Math.sin(yaw) * (5.0D + random.nextInt(5))),
+                    vec(bottom).add(Math.cos(yaw) * (5.0D + random.nextInt(5)), 0.0D, Math.sin(yaw) * (5.0D
+                    + random.nextInt(5))),
                     Math.max(1, radius - 1),
                     Math.max(1, radius - 1),
                     Math.max(1, radius - 1)
             );
-            carveLine(level, area, vec(bottom), branch, Math.max(1, radius - 1), Math.max(1, radius - 1), Math.max(1, radius - 1), AIR, replaceable);
+            carveLine(level, area, vec(bottom), branch, Math.max(1, radius - 1), Math.max(1, radius - 1), Math.max(1,
+                    radius - 1), AIR, replaceable);
         }
         return true;
     }
@@ -405,7 +419,8 @@ public class SpaceAdvancedCaveFeature extends Feature<SpaceCaveFeatureConfig> {
         final int tiers = Mth.nextInt(random, 4, 5);
         final int verticalStep = Mth.nextInt(random, 7, 11);
         Vec3 previous = null;
-        final Vec3 central = vec(area.sampleAround(random, origin, 4, boundedVertical(cfg), boundedMaxRadius(cfg), boundedMaxRadius(cfg), boundedMaxRadius(cfg)));
+        final Vec3 central = vec(area.sampleAround(random, origin, 4, boundedVertical(cfg), boundedMaxRadius(cfg),
+                boundedMaxRadius(cfg), boundedMaxRadius(cfg)));
 
         for (int i = 0; i < tiers; i++) {
             final int rx = Mth.nextInt(random, Math.max(2, boundedMinRadius(cfg) + 1), Math.max(3, boundedMaxRadius(cfg)));
@@ -423,7 +438,8 @@ public class SpaceAdvancedCaveFeature extends Feature<SpaceCaveFeatureConfig> {
             paintShell(level, area, chamberCenter, rx + 1, ry + 1, rz + 1, cfg.secondary(), replaceable);
 
             if (random.nextFloat() < 0.45F) {
-                carvePocketCluster(level, area, chamberCenter, random, Math.max(2, boundedMinRadius(cfg)), replaceable);
+                carvePocketCluster(level, area, chamberCenter, random, Math.max(2, boundedMinRadius(cfg)),
+                        replaceable);
             }
 
             if (previous != null) {
@@ -457,14 +473,16 @@ public class SpaceAdvancedCaveFeature extends Feature<SpaceCaveFeatureConfig> {
         final int maxRadius = boundedMaxRadius(cfg);
         final int minRadius = boundedMinRadius(cfg);
 
-        final Vec3 start = vec(area.clampCenter(origin.offset(-6, random.nextInt(7) - 3, -6), maxRadius, maxRadius, maxRadius));
-        final Vec3 end = vec(area.clampCenter(origin.offset(6, random.nextInt(7) - 3, 6), maxRadius, maxRadius, maxRadius));
+        final Vec3 start = vec(area.clampCenter(origin.offset(-6, random.nextInt(7) - 3, -6), maxRadius, maxRadius,
+                maxRadius));
+        final Vec3 end = vec(area.clampCenter(origin.offset(6, random.nextInt(7) - 3, 6), maxRadius, maxRadius,
+                maxRadius));
 
         carveLine(level, area, start, end, maxRadius, Math.max(2, maxRadius - 1), maxRadius, AIR, replaceable);
 
         final int branches = Mth.nextInt(random, 4, 7);
         for (int i = 0; i < branches; i++) {
-            final double t = (i + 1) / (double) (branches + 1);
+            final double t = (i + 1) / (double)(branches + 1);
             final Vec3 branchStart = start.lerp(end, t);
             final float yaw = random.nextFloat() * ((float) Math.PI * 2.0F);
 
@@ -479,7 +497,8 @@ public class SpaceAdvancedCaveFeature extends Feature<SpaceCaveFeatureConfig> {
                     minRadius
             );
 
-            carveLine(level, area, branchStart, branchEnd, minRadius, Math.max(1, minRadius), minRadius, AIR, replaceable);
+            carveLine(level, area, branchStart, branchEnd, minRadius, Math.max(1, minRadius), minRadius, AIR,
+                    replaceable);
         }
         return true;
     }
@@ -492,7 +511,8 @@ public class SpaceAdvancedCaveFeature extends Feature<SpaceCaveFeatureConfig> {
             final Predicate<BlockState> replaceable,
             final LocalArea area
     ) {
-        final Vec3 center = vec(area.sampleAround(random, origin, 3, boundedVertical(cfg), boundedMaxRadius(cfg), boundedMaxRadius(cfg), boundedMaxRadius(cfg)));
+        final Vec3 center = vec(area.sampleAround(random, origin, 3, boundedVertical(cfg), boundedMaxRadius(cfg),
+                boundedMaxRadius(cfg), boundedMaxRadius(cfg)));
         final double turns = 1.5D + random.nextDouble() * 0.9D;
         final double radius = Math.max(4.5D, boundedMaxRadius(cfg) + 1.5D);
         final double rise = Math.max(10.0D, boundedVertical(cfg) * 1.05D);
@@ -571,13 +591,15 @@ public class SpaceAdvancedCaveFeature extends Feature<SpaceCaveFeatureConfig> {
 
         final int ribs = Mth.nextInt(random, 3, 5);
         for (int i = 0; i < ribs; i++) {
-            final double t = ribs == 1 ? 0.5D : i / (double) (ribs - 1);
+            final double t = ribs == 1 ? 0.5D : i / (double)(ribs - 1);
             final Vec3 center = start.lerp(end, t);
             placeArchRib(level, area, BlockPos.containing(center), maxRadius + 1, maxRadius + 2, cfg.secondary());
 
             if (random.nextBoolean()) {
-                final Vec3 pocket = area.clampCenter(center.add(0.0D, 0.0D, random.nextBoolean() ? 5.0D : -5.0D), maxRadius, maxRadius, maxRadius);
-                carveEllipsoid(level, area, pocket, maxRadius, Math.max(3, maxRadius - 1), maxRadius, AIR, replaceable);
+                final Vec3 pocket = area.clampCenter(center.add(0.0D, 0.0D, random.nextBoolean() ? 5.0D : -5.0D),
+                        maxRadius, maxRadius, maxRadius);
+                carveEllipsoid(level, area, pocket, maxRadius, Math.max(3, maxRadius - 1), maxRadius, AIR,
+                        replaceable);
                 carveLine(level, area, center, pocket, minRadius, Math.max(1, minRadius), minRadius, AIR, replaceable);
             }
         }
@@ -601,7 +623,8 @@ public class SpaceAdvancedCaveFeature extends Feature<SpaceCaveFeatureConfig> {
             final int ry = Math.max(3, rx - 1);
             final int rz = Mth.nextInt(random, Math.max(2, boundedMinRadius(cfg) + 1), Math.max(3, boundedMaxRadius(cfg)));
 
-            final BlockPos centerPos = randomOffset(area, origin, random, 6, boundedVertical(cfg), rx, ry, rz);
+            final BlockPos centerPos = randomOffset(area, origin, random, 6, boundedVertical(cfg), rx, ry,
+                    rz);
             final Vec3 center = vec(centerPos);
             centers.add(center);
 
@@ -611,7 +634,8 @@ public class SpaceAdvancedCaveFeature extends Feature<SpaceCaveFeatureConfig> {
         centers.sort((a, b) -> Double.compare(a.distanceToSqr(originVec), b.distanceToSqr(originVec)));
 
         for (int i = 1; i < centers.size(); i++) {
-            carveLine(level, area, centers.get(i - 1), centers.get(i), Math.max(1, boundedMinRadius(cfg)), Math.max(1, boundedMinRadius(cfg)), Math.max(1, boundedMinRadius(cfg)), AIR, replaceable);
+            carveLine(level, area, centers.get(i - 1), centers.get(i), Math.max(1, boundedMinRadius(cfg)),
+                    Math.max(1, boundedMinRadius(cfg)), Math.max(1, boundedMinRadius(cfg)), AIR, replaceable);
         }
         return true;
     }
@@ -627,8 +651,10 @@ public class SpaceAdvancedCaveFeature extends Feature<SpaceCaveFeatureConfig> {
         final double yaw = random.nextDouble() * Math.PI * 2.0D;
         final Vec3 direction = new Vec3(Math.cos(yaw), 0.0D, Math.sin(yaw));
 
-        final Vec3 start = area.clampCenter(vec(origin).add(direction.scale(-6.0D)), boundedMaxRadius(cfg), boundedMaxRadius(cfg) + 2, boundedMinRadius(cfg));
-        final Vec3 end = area.clampCenter(vec(origin).add(direction.scale(6.0D)), boundedMaxRadius(cfg), boundedMaxRadius(cfg) + 2, boundedMinRadius(cfg));
+        final Vec3 start = area.clampCenter(vec(origin).add(direction.scale(-6.0D)), boundedMaxRadius(cfg),
+                boundedMaxRadius(cfg) + 2, boundedMinRadius(cfg));
+        final Vec3 end = area.clampCenter(vec(origin).add(direction.scale(6.0D)), boundedMaxRadius(cfg), boundedMaxRadius(cfg)
+                + 2, boundedMinRadius(cfg));
 
         final int width = Math.max(boundedMaxRadius(cfg), 4);
         final int height = Math.max(boundedMaxRadius(cfg) + 2, 6);
@@ -664,8 +690,10 @@ public class SpaceAdvancedCaveFeature extends Feature<SpaceCaveFeatureConfig> {
         final int pockets = Mth.nextInt(random, 8, 14);
 
         for (int i = 0; i < pockets; i++) {
-            final int radius = Mth.nextInt(random, boundedMinRadius(cfg), Math.max(boundedMinRadius(cfg), boundedMaxRadius(cfg) - 1));
-            final BlockPos center = randomOffset(area, origin, random, 6, boundedVertical(cfg), radius, Math.max(2, radius - 1), radius);
+            final int radius = Mth.nextInt(random, boundedMinRadius(cfg), Math.max(boundedMinRadius(cfg), boundedMaxRadius(cfg)
+                    - 1));
+            final BlockPos center = randomOffset(area, origin, random, 6, boundedVertical(cfg), radius, Math.max(2,
+                    radius - 1), radius);
             final Vec3 centerVec = vec(center);
 
             carveEllipsoid(level, area, centerVec, radius, Math.max(2, radius - 1), radius, AIR, replaceable);
@@ -695,9 +723,11 @@ public class SpaceAdvancedCaveFeature extends Feature<SpaceCaveFeatureConfig> {
 
         for (int i = 0; i < crevices; i++) {
             final double yaw = random.nextDouble() * Math.PI * 2.0D;
-            final Vec3 start = vec(randomOffset(area, origin, random, 5, boundedVertical(cfg), 1, boundedMaxRadius(cfg) + 6, 1));
+            final Vec3 start = vec(randomOffset(area, origin, random, 5, boundedVertical(cfg), 1, boundedMaxRadius(cfg)
+                    + 6, 1));
             final Vec3 end = area.clampCenter(
-                    start.add(Math.cos(yaw) * 8.0D, random.nextInt(boundedVertical(cfg)) - boundedVertical(cfg) * 0.5D, Math.sin(yaw) * 8.0D),
+                    start.add(Math.cos(yaw) * 8.0D, random.nextInt(boundedVertical(cfg)) - boundedVertical(cfg) * 0.5D,
+                    Math.sin(yaw) * 8.0D),
                     1,
                     boundedMaxRadius(cfg) + 6,
                     1
@@ -725,23 +755,30 @@ public class SpaceAdvancedCaveFeature extends Feature<SpaceCaveFeatureConfig> {
             final LocalArea area
     ) {
         final int radius = Math.max(boundedMaxRadius(cfg) + 1, 5);
-        final BlockPos center = randomOffset(area, origin, random, 4, boundedVertical(cfg), radius, radius, radius);
+        final BlockPos center = randomOffset(area, origin, random, 4, boundedVertical(cfg), radius, radius,
+                radius);
         final int tiers = 4;
 
         for (int tier = 0; tier < tiers; tier++) {
             final int tierRadius = Math.max(2, radius - tier);
-            final BlockPos tierCenter = area.clampCenter(center.offset(0, tier * 2 - 2, 0), tierRadius, 1, tierRadius);
+            final BlockPos tierCenter = area.clampCenter(center.offset(0, tier * 2 - 2, 0), tierRadius, 1,
+                    tierRadius);
 
             for (int dz = -tierRadius; dz <= 0; dz++) {
-                carveSphere(level, area, tierCenter.getX(), tierCenter.getY(), tierCenter.getZ() + dz, tierRadius, 1, Math.max(2, tierRadius - 1), AIR, replaceable);
+                carveSphere(level, area, tierCenter.getX(), tierCenter.getY(), tierCenter.getZ() + dz, tierRadius,
+                        1, Math.max(2, tierRadius - 1), AIR, replaceable);
             }
         }
 
-        final BlockPos backWall = area.clampCenter(center.offset(0, 3, Math.max(2, radius / 2)), radius - 1, Math.max(4, boundedMaxRadius(cfg)), Math.max(2, radius / 2));
-        carveSphere(level, area, backWall.getX(), backWall.getY(), backWall.getZ(), radius - 1, Math.max(4, boundedMaxRadius(cfg)), Math.max(2, radius / 2), AIR, replaceable);
+        final BlockPos backWall = area.clampCenter(center.offset(0, 3, Math.max(2, radius / 2)), radius - 1,
+                Math.max(4, boundedMaxRadius(cfg)), Math.max(2, radius / 2));
+        carveSphere(level, area, backWall.getX(), backWall.getY(), backWall.getZ(), radius - 1, Math.max(4,
+                boundedMaxRadius(cfg)), Math.max(2, radius / 2), AIR, replaceable);
 
-        final BlockPos stage = area.clampCenter(center.offset(0, -2, -Math.max(2, radius / 3)), Math.max(2, boundedMaxRadius(cfg) - 1), 1, Math.max(2, boundedMaxRadius(cfg)));
-        carveSphere(level, area, stage.getX(), stage.getY(), stage.getZ(), Math.max(2, boundedMaxRadius(cfg) - 1), 1, Math.max(2, boundedMaxRadius(cfg)), AIR, replaceable);
+        final BlockPos stage = area.clampCenter(center.offset(0, -2, -Math.max(2, radius / 3)), Math.max(2,
+                boundedMaxRadius(cfg) - 1), 1, Math.max(2, boundedMaxRadius(cfg)));
+        carveSphere(level, area, stage.getX(), stage.getY(), stage.getZ(), Math.max(2, boundedMaxRadius(cfg)
+                - 1), 1, Math.max(2, boundedMaxRadius(cfg)), AIR, replaceable);
 
         return true;
     }
@@ -761,20 +798,27 @@ public class SpaceAdvancedCaveFeature extends Feature<SpaceCaveFeatureConfig> {
         final Vec3 end = vec(area.clampCenter(origin.offset(5, 0, 0), naveWidth, naveHeight, naveWidth));
 
         carveLine(level, area, start, end, naveWidth, naveHeight, naveWidth, AIR, replaceable);
-        carveEllipsoid(level, area, area.clampCenter(end.add(3.0D, 0.0D, 0.0D), naveWidth, naveHeight + 1, naveWidth), naveWidth, naveHeight + 1, naveWidth, AIR, replaceable);
+        carveEllipsoid(level, area, area.clampCenter(end.add(3.0D, 0.0D, 0.0D), naveWidth, naveHeight + 1,
+                naveWidth), naveWidth, naveHeight + 1, naveWidth, AIR, replaceable);
 
         for (int i = -1; i <= 1; i++) {
-            final Vec3 aisleNorth = area.clampCenter(vec(origin.offset(i * 4, 0, 4)), Math.max(2, boundedMaxRadius(cfg) - 1), Math.max(4, boundedMaxRadius(cfg) + 1), Math.max(2, boundedMaxRadius(cfg) - 1));
-            final Vec3 aisleSouth = area.clampCenter(vec(origin.offset(i * 4, 0, -4)), Math.max(2, boundedMaxRadius(cfg) - 1), Math.max(4, boundedMaxRadius(cfg) + 1), Math.max(2, boundedMaxRadius(cfg) - 1));
+            final Vec3 aisleNorth = area.clampCenter(vec(origin.offset(i * 4, 0, 4)), Math.max(2, boundedMaxRadius(cfg)
+                    - 1), Math.max(4, boundedMaxRadius(cfg) + 1), Math.max(2, boundedMaxRadius(cfg) - 1));
+            final Vec3 aisleSouth = area.clampCenter(vec(origin.offset(i * 4, 0, -4)), Math.max(2, boundedMaxRadius(cfg)
+                    - 1), Math.max(4, boundedMaxRadius(cfg) + 1), Math.max(2, boundedMaxRadius(cfg) - 1));
 
-            carveEllipsoid(level, area, aisleNorth, Math.max(2, boundedMaxRadius(cfg) - 1), Math.max(4, boundedMaxRadius(cfg) + 1), Math.max(2, boundedMaxRadius(cfg) - 1), AIR, replaceable);
-            carveEllipsoid(level, area, aisleSouth, Math.max(2, boundedMaxRadius(cfg) - 1), Math.max(4, boundedMaxRadius(cfg) + 1), Math.max(2, boundedMaxRadius(cfg) - 1), AIR, replaceable);
+            carveEllipsoid(level, area, aisleNorth, Math.max(2, boundedMaxRadius(cfg) - 1), Math.max(4, boundedMaxRadius(cfg)
+                    + 1), Math.max(2, boundedMaxRadius(cfg) - 1), AIR, replaceable);
+            carveEllipsoid(level, area, aisleSouth, Math.max(2, boundedMaxRadius(cfg) - 1), Math.max(4, boundedMaxRadius(cfg)
+                    + 1), Math.max(2, boundedMaxRadius(cfg) - 1), AIR, replaceable);
         }
 
         for (int i = -1; i <= 1; i++) {
             placeColumn(level, area, origin.offset(i * 4, -boundedMaxRadius(cfg), 0), 1, naveHeight, cfg.secondary());
-            placeColumn(level, area, origin.offset(i * 4, -boundedMaxRadius(cfg), 4), 1, Math.max(4, naveHeight - 1), cfg.secondary());
-            placeColumn(level, area, origin.offset(i * 4, -boundedMaxRadius(cfg), -4), 1, Math.max(4, naveHeight - 1), cfg.secondary());
+            placeColumn(level, area, origin.offset(i * 4, -boundedMaxRadius(cfg), 4), 1, Math.max(4, naveHeight
+                    - 1), cfg.secondary());
+            placeColumn(level, area, origin.offset(i * 4, -boundedMaxRadius(cfg), -4), 1, Math.max(4, naveHeight
+                    - 1), cfg.secondary());
         }
         return true;
     }
@@ -798,14 +842,20 @@ public class SpaceAdvancedCaveFeature extends Feature<SpaceCaveFeatureConfig> {
             final double t = (i + 1) / 5.0D;
             final Vec3 center = start.lerp(end, t);
 
-            final Vec3 north = area.clampCenter(center.add(0.0D, random.nextInt(5) - 2, 5.0D), boundedMaxRadius(cfg), Math.max(3, boundedMaxRadius(cfg) - 1), boundedMaxRadius(cfg));
-            final Vec3 south = area.clampCenter(center.add(0.0D, random.nextInt(5) - 2, -5.0D), boundedMaxRadius(cfg), Math.max(3, boundedMaxRadius(cfg) - 1), boundedMaxRadius(cfg));
+            final Vec3 north = area.clampCenter(center.add(0.0D, random.nextInt(5) - 2, 5.0D), boundedMaxRadius(cfg),
+                    Math.max(3, boundedMaxRadius(cfg) - 1), boundedMaxRadius(cfg));
+            final Vec3 south = area.clampCenter(center.add(0.0D, random.nextInt(5) - 2, -5.0D), boundedMaxRadius(cfg),
+                    Math.max(3, boundedMaxRadius(cfg) - 1), boundedMaxRadius(cfg));
 
-            carveLine(level, area, center, north, Math.max(1, boundedMinRadius(cfg)), Math.max(1, boundedMinRadius(cfg)), Math.max(1, boundedMinRadius(cfg)), AIR, replaceable);
-            carveLine(level, area, center, south, Math.max(1, boundedMinRadius(cfg)), Math.max(1, boundedMinRadius(cfg)), Math.max(1, boundedMinRadius(cfg)), AIR, replaceable);
+            carveLine(level, area, center, north, Math.max(1, boundedMinRadius(cfg)), Math.max(1, boundedMinRadius(cfg)),
+                    Math.max(1, boundedMinRadius(cfg)), AIR, replaceable);
+            carveLine(level, area, center, south, Math.max(1, boundedMinRadius(cfg)), Math.max(1, boundedMinRadius(cfg)),
+                    Math.max(1, boundedMinRadius(cfg)), AIR, replaceable);
 
-            carveEllipsoid(level, area, north, boundedMaxRadius(cfg), Math.max(3, boundedMaxRadius(cfg) - 1), boundedMaxRadius(cfg), AIR, replaceable);
-            carveEllipsoid(level, area, south, boundedMaxRadius(cfg), Math.max(3, boundedMaxRadius(cfg) - 1), boundedMaxRadius(cfg), AIR, replaceable);
+            carveEllipsoid(level, area, north, boundedMaxRadius(cfg), Math.max(3, boundedMaxRadius(cfg) - 1),
+                    boundedMaxRadius(cfg), AIR, replaceable);
+            carveEllipsoid(level, area, south, boundedMaxRadius(cfg), Math.max(3, boundedMaxRadius(cfg) - 1),
+                    boundedMaxRadius(cfg), AIR, replaceable);
         }
         return true;
     }
@@ -818,7 +868,8 @@ public class SpaceAdvancedCaveFeature extends Feature<SpaceCaveFeatureConfig> {
             final Predicate<BlockState> replaceable,
             final LocalArea area
     ) {
-        final Vec3 start = vec(randomOffset(area, origin, random, 5, boundedVertical(cfg), boundedMaxRadius(cfg), boundedMaxRadius(cfg), boundedMaxRadius(cfg)));
+        final Vec3 start = vec(randomOffset(area, origin, random, 5, boundedVertical(cfg), boundedMaxRadius(cfg),
+                boundedMaxRadius(cfg), boundedMaxRadius(cfg)));
 
         carveGuidedTunnel(
                 level,
@@ -827,7 +878,7 @@ public class SpaceAdvancedCaveFeature extends Feature<SpaceCaveFeatureConfig> {
                 random.nextFloat() * ((float) Math.PI * 2.0F),
                 (random.nextFloat() - 0.5F) * 0.18F,
                 boundedLength(cfg, 16, 26),
-                Math.max(2.0D, (boundedMinRadius(cfg) + boundedMaxRadius(cfg)) * 0.5D),
+                Math.max(2.0D,(boundedMinRadius(cfg) + boundedMaxRadius(cfg)) * 0.5D),
                 0.16F,
                 0.10F,
                 boundedVertical(cfg),
@@ -927,19 +978,24 @@ public class SpaceAdvancedCaveFeature extends Feature<SpaceCaveFeatureConfig> {
 
         for (int i = 0; i < depth; i++) {
             final double progress = i / (double) Math.max(1, depth - 1);
-            final int localRadius = Math.max(2, Mth.floor(Mth.lerp(progress, radius, Math.max(2, boundedMinRadius(cfg) + 1))));
-            final BlockPos slice = area.clampCenter(new BlockPos(center.getX(), topY - i, center.getZ()), localRadius, 1, localRadius);
+            final int localRadius = Math.max(2, Mth.floor(Mth.lerp(progress, radius, Math.max(2, boundedMinRadius(cfg)
+                    + 1))));
+            final BlockPos slice = area.clampCenter(new BlockPos(center.getX(), topY - i, center.getZ()), localRadius,
+                    1, localRadius);
 
-            carveSphere(level, area, slice.getX(), slice.getY(), slice.getZ(), localRadius, 1, localRadius, AIR, replaceable);
+            carveSphere(level, area, slice.getX(), slice.getY(), slice.getZ(), localRadius, 1, localRadius,
+                    AIR, replaceable);
 
             if (i % 7 == 0 && i > 3) {
                 final Vec3 side = area.clampCenter(
-                        vec(slice).add(random.nextBoolean() ? 3.0D : -3.0D, 0.0D, random.nextBoolean() ? 3.0D : -3.0D),
+                        vec(slice).add(random.nextBoolean() ? 3.0D : -3.0D, 0.0D, random.nextBoolean() ? 3.0D
+                        : -3.0D),
                         Math.max(2, localRadius - 1),
                         Math.max(2, localRadius - 1),
                         Math.max(2, localRadius - 1)
                 );
-                carveEllipsoid(level, area, side, Math.max(2, localRadius - 1), Math.max(2, localRadius - 1), Math.max(2, localRadius - 1), AIR, replaceable);
+                carveEllipsoid(level, area, side, Math.max(2, localRadius - 1), Math.max(2, localRadius - 1),
+                        Math.max(2, localRadius - 1), AIR, replaceable);
             }
         }
 
@@ -952,7 +1008,8 @@ public class SpaceAdvancedCaveFeature extends Feature<SpaceCaveFeatureConfig> {
 
         carveEllipsoid(level, area, vec(bottom), radius, Math.max(4, boundedMaxRadius(cfg)), radius, AIR, replaceable);
         carvePocketCluster(level, area, vec(bottom), random, Math.max(2, boundedMaxRadius(cfg) - 1), replaceable);
-        SpaceCarvingSupport.scatterDebris(level, bottom.below(2), Math.min(radius, 5), 10, cfg.tertiary(), random.nextLong());
+        SpaceCarvingSupport.scatterDebris(level, bottom.below(2), Math.min(radius, 5), 10, cfg.tertiary(),
+                random.nextLong());
 
         return true;
     }
@@ -980,8 +1037,10 @@ public class SpaceAdvancedCaveFeature extends Feature<SpaceCaveFeatureConfig> {
             collectors.add(shaft);
 
             for (int y = 0; y < depth; y++) {
-                final BlockPos slice = area.clampCenter(new BlockPos(shaft.getX(), topY - y, shaft.getZ()), radius, 1, radius);
-                carveSphere(level, area, slice.getX(), slice.getY(), slice.getZ(), radius, 1, radius, AIR, replaceable);
+                final BlockPos slice = area.clampCenter(new BlockPos(shaft.getX(), topY - y, shaft.getZ()),
+                        radius, 1, radius);
+                carveSphere(level, area, slice.getX(), slice.getY(), slice.getZ(), radius, 1, radius, AIR,
+                        replaceable);
 
                 if (y % 9 == 0 && y > 0) {
                     carveEllipsoid(
@@ -1112,7 +1171,7 @@ public class SpaceAdvancedCaveFeature extends Feature<SpaceCaveFeatureConfig> {
             pitch += (random.nextFloat() - 0.5F) * pitchChange;
 
             if (area.nearHorizontalEdge(current, rx, rz)) {
-                yaw += (float) ((random.nextBoolean() ? 1 : -1) * 0.45F);
+                yaw += (float)((random.nextBoolean() ? 1 : -1) * 0.45F);
             }
 
             pitch = Mth.clamp(pitch, -0.55F, 0.55F);
@@ -1181,7 +1240,8 @@ public class SpaceAdvancedCaveFeature extends Feature<SpaceCaveFeatureConfig> {
         final int cry = area.capVerticalRadius(ry);
         final int crz = area.capHorizontalRadius(rz);
         final Vec3 clamped = area.clampCenter(center, crx, cry, crz);
-        carveSphere(level, area, Mth.floor(clamped.x), Mth.floor(clamped.y), Mth.floor(clamped.z), crx, cry, crz, fill, replaceable);
+        carveSphere(level, area, Mth.floor(clamped.x), Mth.floor(clamped.y), Mth.floor(clamped.z), crx, cry,
+                crz, fill, replaceable);
     }
 
     private void carveSphere(
@@ -1569,6 +1629,4 @@ public class SpaceAdvancedCaveFeature extends Feature<SpaceCaveFeatureConfig> {
             return new Vec3(nx, ny, nz);
         }
     }
-
-
 }

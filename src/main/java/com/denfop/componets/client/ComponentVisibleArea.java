@@ -54,7 +54,6 @@ public class ComponentVisibleArea extends AbstractComponent {
         visible = nbt.getBoolean("visible");
     }
 
-
     @Override
     public void onNetworkUpdate(final CustomPacketBuffer is) throws IOException {
         super.onNetworkUpdate(is);
@@ -135,36 +134,30 @@ public class ComponentVisibleArea extends AbstractComponent {
             buffer.vertex(matrix, x2, y1, z2).color(red, green, blue, alpha).endVertex();
             buffer.vertex(matrix, x1, y1, z2).color(red, green, blue, alpha).endVertex();
 
-
             buffer.vertex(matrix, x1, y2, z1).color(red, green, blue, alpha).endVertex();
             buffer.vertex(matrix, x1, y2, z2).color(red, green, blue, alpha).endVertex();
             buffer.vertex(matrix, x2, y2, z2).color(red, green, blue, alpha).endVertex();
             buffer.vertex(matrix, x2, y2, z1).color(red, green, blue, alpha).endVertex();
-
 
             buffer.vertex(matrix, x1, y1, z2).color(red, green, blue, alpha).endVertex();
             buffer.vertex(matrix, x2, y1, z2).color(red, green, blue, alpha).endVertex();
             buffer.vertex(matrix, x2, y2, z2).color(red, green, blue, alpha).endVertex();
             buffer.vertex(matrix, x1, y2, z2).color(red, green, blue, alpha).endVertex();
 
-
             buffer.vertex(matrix, x1, y1, z1).color(red, green, blue, alpha).endVertex();
             buffer.vertex(matrix, x1, y2, z1).color(red, green, blue, alpha).endVertex();
             buffer.vertex(matrix, x2, y2, z1).color(red, green, blue, alpha).endVertex();
             buffer.vertex(matrix, x2, y1, z1).color(red, green, blue, alpha).endVertex();
-
 
             buffer.vertex(matrix, x1, y1, z1).color(red, green, blue, alpha).endVertex();
             buffer.vertex(matrix, x1, y1, z2).color(red, green, blue, alpha).endVertex();
             buffer.vertex(matrix, x1, y2, z2).color(red, green, blue, alpha).endVertex();
             buffer.vertex(matrix, x1, y2, z1).color(red, green, blue, alpha).endVertex();
 
-
             buffer.vertex(matrix, x2, y1, z1).color(red, green, blue, alpha).endVertex();
             buffer.vertex(matrix, x2, y2, z1).color(red, green, blue, alpha).endVertex();
             buffer.vertex(matrix, x2, y2, z2).color(red, green, blue, alpha).endVertex();
             buffer.vertex(matrix, x2, y1, z2).color(red, green, blue, alpha).endVertex();
-
 
             poseStack.popPose();
             poseStack.pushPose();
@@ -177,43 +170,64 @@ public class ComponentVisibleArea extends AbstractComponent {
                     .bufferSource()
                     .getBuffer(net.minecraft.client.renderer.RenderType.lines());
 
-
             red = 0f;
             green = 124 / 255f;
             blue = 255f / 255f;
             alpha = 1f;
             Matrix4f matrix4f = poseStack.last().pose();
-            p_109623_.vertex(matrix4f, f, f1, f2).color(red, green, blue, alpha).normal(matrix3f, 1.0F, 0.0F, 0.0F).endVertex();
-            p_109623_.vertex(matrix4f, f3, f1, f2).color(red, green, blue, alpha).normal(matrix3f, 1.0F, 0.0F, 0.0F).endVertex();
-            p_109623_.vertex(matrix4f, f, f1, f2).color(red, green, blue, alpha).normal(matrix3f, 0.0F, 1.0F, 0.0F).endVertex();
-            p_109623_.vertex(matrix4f, f, f4, f2).color(red, green, blue, alpha).normal(matrix3f, 0.0F, 1.0F, 0.0F).endVertex();
-            p_109623_.vertex(matrix4f, f, f1, f2).color(red, green, blue, alpha).normal(matrix3f, 0.0F, 0.0F, 1.0F).endVertex();
-            p_109623_.vertex(matrix4f, f, f1, f5).color(red, green, blue, alpha).normal(matrix3f, 0.0F, 0.0F, 1.0F).endVertex();
-            p_109623_.vertex(matrix4f, f3, f1, f2).color(red, green, blue, alpha).normal(matrix3f, 0.0F, 1.0F, 0.0F).endVertex();
-            p_109623_.vertex(matrix4f, f3, f4, f2).color(red, green, blue, alpha).normal(matrix3f, 0.0F, 1.0F, 0.0F).endVertex();
-            p_109623_.vertex(matrix4f, f3, f4, f2).color(red, green, blue, alpha).normal(matrix3f, -1.0F, 0.0F, 0.0F).endVertex();
-            p_109623_.vertex(matrix4f, f, f4, f2).color(red, green, blue, alpha).normal(matrix3f, -1.0F, 0.0F, 0.0F).endVertex();
-            p_109623_.vertex(matrix4f, f, f4, f2).color(red, green, blue, alpha).normal(matrix3f, 0.0F, 0.0F, 1.0F).endVertex();
-            p_109623_.vertex(matrix4f, f, f4, f5).color(red, green, blue, alpha).normal(matrix3f, 0.0F, 0.0F, 1.0F).endVertex();
-            p_109623_.vertex(matrix4f, f, f4, f5).color(red, green, blue, alpha).normal(matrix3f, 0.0F, -1.0F, 0.0F).endVertex();
-            p_109623_.vertex(matrix4f, f, f1, f5).color(red, green, blue, alpha).normal(matrix3f, 0.0F, -1.0F, 0.0F).endVertex();
-            p_109623_.vertex(matrix4f, f, f1, f5).color(red, green, blue, alpha).normal(matrix3f, 1.0F, 0.0F, 0.0F).endVertex();
-            p_109623_.vertex(matrix4f, f3, f1, f5).color(red, green, blue, alpha).normal(matrix3f, 1.0F, 0.0F, 0.0F).endVertex();
-            p_109623_.vertex(matrix4f, f3, f1, f5).color(red, green, blue, alpha).normal(matrix3f, 0.0F, 0.0F, -1.0F).endVertex();
-            p_109623_.vertex(matrix4f, f3, f1, f2).color(red, green, blue, alpha).normal(matrix3f, 0.0F, 0.0F, -1.0F).endVertex();
-            p_109623_.vertex(matrix4f, f, f4, f5).color(red, green, blue, alpha).normal(matrix3f, 1.0F, 0.0F, 0.0F).endVertex();
-            p_109623_.vertex(matrix4f, f3, f4, f5).color(red, green, blue, alpha).normal(matrix3f, 1.0F, 0.0F, 0.0F).endVertex();
-            p_109623_.vertex(matrix4f, f3, f1, f5).color(red, green, blue, alpha).normal(matrix3f, 0.0F, 1.0F, 0.0F).endVertex();
-            p_109623_.vertex(matrix4f, f3, f4, f5).color(red, green, blue, alpha).normal(matrix3f, 0.0F, 1.0F, 0.0F).endVertex();
-            p_109623_.vertex(matrix4f, f3, f4, f2).color(red, green, blue, alpha).normal(matrix3f, 0.0F, 0.0F, 1.0F).endVertex();
-            p_109623_.vertex(matrix4f, f3, f4, f5).color(red, green, blue, alpha).normal(matrix3f, 0.0F, 0.0F, 1.0F).endVertex();
-
+            p_109623_.vertex(matrix4f, f, f1, f2).color(red, green, blue, alpha).normal(matrix3f, 1.0F, 0.0F,
+                    0.0F).endVertex();
+            p_109623_.vertex(matrix4f, f3, f1, f2).color(red, green, blue, alpha).normal(matrix3f, 1.0F, 0.0F,
+                    0.0F).endVertex();
+            p_109623_.vertex(matrix4f, f, f1, f2).color(red, green, blue, alpha).normal(matrix3f, 0.0F, 1.0F,
+                    0.0F).endVertex();
+            p_109623_.vertex(matrix4f, f, f4, f2).color(red, green, blue, alpha).normal(matrix3f, 0.0F, 1.0F,
+                    0.0F).endVertex();
+            p_109623_.vertex(matrix4f, f, f1, f2).color(red, green, blue, alpha).normal(matrix3f, 0.0F, 0.0F,
+                    1.0F).endVertex();
+            p_109623_.vertex(matrix4f, f, f1, f5).color(red, green, blue, alpha).normal(matrix3f, 0.0F, 0.0F,
+                    1.0F).endVertex();
+            p_109623_.vertex(matrix4f, f3, f1, f2).color(red, green, blue, alpha).normal(matrix3f, 0.0F, 1.0F,
+                    0.0F).endVertex();
+            p_109623_.vertex(matrix4f, f3, f4, f2).color(red, green, blue, alpha).normal(matrix3f, 0.0F, 1.0F,
+                    0.0F).endVertex();
+            p_109623_.vertex(matrix4f, f3, f4, f2).color(red, green, blue, alpha).normal(matrix3f, -1.0F, 0.0F,
+                    0.0F).endVertex();
+            p_109623_.vertex(matrix4f, f, f4, f2).color(red, green, blue, alpha).normal(matrix3f, -1.0F, 0.0F,
+                    0.0F).endVertex();
+            p_109623_.vertex(matrix4f, f, f4, f2).color(red, green, blue, alpha).normal(matrix3f, 0.0F, 0.0F,
+                    1.0F).endVertex();
+            p_109623_.vertex(matrix4f, f, f4, f5).color(red, green, blue, alpha).normal(matrix3f, 0.0F, 0.0F,
+                    1.0F).endVertex();
+            p_109623_.vertex(matrix4f, f, f4, f5).color(red, green, blue, alpha).normal(matrix3f, 0.0F, -1.0F,
+                    0.0F).endVertex();
+            p_109623_.vertex(matrix4f, f, f1, f5).color(red, green, blue, alpha).normal(matrix3f, 0.0F, -1.0F,
+                    0.0F).endVertex();
+            p_109623_.vertex(matrix4f, f, f1, f5).color(red, green, blue, alpha).normal(matrix3f, 1.0F, 0.0F,
+                    0.0F).endVertex();
+            p_109623_.vertex(matrix4f, f3, f1, f5).color(red, green, blue, alpha).normal(matrix3f, 1.0F, 0.0F,
+                    0.0F).endVertex();
+            p_109623_.vertex(matrix4f, f3, f1, f5).color(red, green, blue, alpha).normal(matrix3f, 0.0F, 0.0F,
+                    -1.0F).endVertex();
+            p_109623_.vertex(matrix4f, f3, f1, f2).color(red, green, blue, alpha).normal(matrix3f, 0.0F, 0.0F,
+                    -1.0F).endVertex();
+            p_109623_.vertex(matrix4f, f, f4, f5).color(red, green, blue, alpha).normal(matrix3f, 1.0F, 0.0F,
+                    0.0F).endVertex();
+            p_109623_.vertex(matrix4f, f3, f4, f5).color(red, green, blue, alpha).normal(matrix3f, 1.0F, 0.0F,
+                    0.0F).endVertex();
+            p_109623_.vertex(matrix4f, f3, f1, f5).color(red, green, blue, alpha).normal(matrix3f, 0.0F, 1.0F,
+                    0.0F).endVertex();
+            p_109623_.vertex(matrix4f, f3, f4, f5).color(red, green, blue, alpha).normal(matrix3f, 0.0F, 1.0F,
+                    0.0F).endVertex();
+            p_109623_.vertex(matrix4f, f3, f4, f2).color(red, green, blue, alpha).normal(matrix3f, 0.0F, 0.0F,
+                    1.0F).endVertex();
+            p_109623_.vertex(matrix4f, f3, f4, f5).color(red, green, blue, alpha).normal(matrix3f, 0.0F, 0.0F,
+                    1.0F).endVertex();
 
             poseStack.popPose();
             return null;
         };
         return function;
-
     }
 
     @Override

@@ -1,0 +1,23 @@
+{
+  "type": "industrialupgrade:replicator",
+  "inputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "forge:ingots/magnesium",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "forge:ingots/magnesium",
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "matter": 0.025
+  }
+}

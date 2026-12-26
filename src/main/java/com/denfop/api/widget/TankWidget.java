@@ -33,8 +33,6 @@ import net.minecraftforge.fluids.capability.IFluidHandlerItem;
 import java.util.List;
 
 public class TankWidget extends ScreenWidget {
-
-
     public static final int v = 100;
     protected final IFluidTank tank;
 
@@ -50,7 +48,6 @@ public class TankWidget extends ScreenWidget {
     public static TankWidget createNormal(ScreenIndustrialUpgrade<?> gui, int x, int y, IFluidTank tank) {
         return new TankWidget(gui, x, y, 20, 55, tank);
     }
-
 
     public static TextureAtlasSprite getSafeFluidSprite(FluidStack stack) {
         FluidStack copy = stack.copy();
@@ -69,21 +66,30 @@ public class TankWidget extends ScreenWidget {
 
     @Override
     public boolean onMouseClick(int mouseX, int mouseY, MouseButton button) {
-        if (this.visible() && this.contains(mouseX, mouseY) && !this.tank.getFluid().isEmpty() && this.tank instanceof Fluids.InternalFluidTank fluidTank && Minecraft.getInstance().player.containerMenu.getCarried().getItem() instanceof ItemPipette pipette) {
+        if (this.visible() && this.contains(mouseX, mouseY) && !this.tank.getFluid().isEmpty() && this.tank instanceof Fluids
+                .InternalFluidTank fluidTank && Minecraft.getInstance().player.containerMenu.getCarried().getItem() instanceof ItemPipette pipette) {
             IFluidHandlerItem handler = FluidHandlerFix.getFluidHandler(Minecraft.getInstance().player.containerMenu.getCarried());
             BlockEntityBase block = (BlockEntityBase) this.gui.container.base;
             ComponentSteamEnergy steamEnergy = block.getComp(ComponentSteamEnergy.class);
             ComponentBioFuelEnergy bioEnergy = block.getComp(ComponentBioFuelEnergy.class);
-            if (steamEnergy != null && !steamEnergy.getFluidTank().getFluid().isEmpty() && steamEnergy.getFluidTank().getFluid().getAmount() == this.tank.getFluid().getAmount() && steamEnergy.getFluidTank().getFluid().isFluidEqual(this.tank.getFluid()))
+            if (steamEnergy != null && !steamEnergy.getFluidTank().getFluid().isEmpty() && steamEnergy.getFluidTank().getFluid()
+                    .getAmount() == this.tank.getFluid().getAmount() && steamEnergy.getFluidTank().getFluid().isFluidEqual(this
+                    .tank.getFluid()))
                 return false;
-            if (bioEnergy != null && !bioEnergy.getFluidTank().getFluid().isEmpty() && bioEnergy.getFluidTank().getFluid().getAmount() == this.tank.getFluid().getAmount() && bioEnergy.getFluidTank().getFluid().isFluidEqual(this.tank.getFluid()))
+            if (bioEnergy != null && !bioEnergy.getFluidTank().getFluid().isEmpty() && bioEnergy.getFluidTank().getFluid()
+                    .getAmount() == this.tank.getFluid().getAmount() && bioEnergy.getFluidTank().getFluid().isFluidEqual(this
+                    .tank.getFluid()))
                 return false;
-            if (this.gui instanceof ScreenBlastFurnace<?> || this.gui instanceof ScreenCokeOven<?> || gui instanceof ScreenAdvCokeOven<?>)
+            if (this.gui instanceof ScreenBlastFurnace<?> || this.gui instanceof ScreenCokeOven<?> || gui instanceof ScreenAdvCokeOven<
+                    ?>)
                 return false;
             if (handler.getFluidInTank(0).isEmpty() || (handler.getFluidInTank(0).isFluidEqual(fluidTank.getFluid()))) {
-                this.getGui().getMinecraft().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+                this.getGui().getMinecraft().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK,
+                        1.0F));
 
-                new PacketDrainFluidPipette((BlockEntity) gui.container.base, fluidTank.getIdentifier(), Math.min(fluidTank.drain(Integer.MAX_VALUE, IFluidHandler.FluidAction.SIMULATE).getAmount(), handler.getTankCapacity(0) - handler.getFluidInTank(0).getAmount()));
+                new PacketDrainFluidPipette((BlockEntity) gui.container.base, fluidTank.getIdentifier(), Math.min(fluidTank
+                        .drain(Integer.MAX_VALUE, IFluidHandler.FluidAction.SIMULATE).getAmount(), handler.getTankCapacity(0)
+                        - handler.getFluidInTank(0).getAmount()));
             }
         }
         return super.onMouseClick(mouseX, mouseY, button);
@@ -124,7 +130,7 @@ public class TankWidget extends ScreenWidget {
             bindBlockTexture();
             this.gui.drawSprite(poseStack,
                     mouseX + fluidX,
-                    mouseY + (double) (fluidY + fluidHeight) - renderHeight,
+                    mouseY + (double)(fluidY + fluidHeight) - renderHeight,
                     fluidWidth,
                     renderHeight,
                     sprite,
@@ -147,13 +153,15 @@ public class TankWidget extends ScreenWidget {
                     this.height
             );
         }
-
     }
 
     protected List<String> getToolTip() {
         List<String> ret = super.getToolTip();
         FluidStack fs = this.tank.getFluid();
-        if (KeyboardIU.isKeyDown(InputConstants.KEY_LSHIFT)) {
+        boolean canViewFluids = this.tank instanceof Fluids.InternalFluidTank availableTank
+                && !availableTank.getFluidList().isEmpty();
+        boolean showFluids = canViewFluids && KeyboardIU.isKeyDown(InputConstants.KEY_LSHIFT);
+        if (showFluids) {
             if (this.tank instanceof Fluids.InternalFluidTank) {
                 Fluids.InternalFluidTank tank1 = (Fluids.InternalFluidTank) this.tank;
                 ret.add(Localization.translate("iu.tank.fluids"));
@@ -162,7 +170,8 @@ public class TankWidget extends ScreenWidget {
         } else if (!fs.isEmpty() && fs.getAmount() > 0) {
             Fluid fluid = fs.getFluid();
             if (fluid != null) {
-                ret.add(Localization.translate(fs.getFluid().getFluidType().getDescriptionId()) + ": " + fs.getAmount() + " " + Localization.translate("iu.generic.text.mb"));
+                ret.add(Localization.translate(fs.getFluid().getFluidType().getDescriptionId()) + ": " + fs.getAmount()
+                        + " " + Localization.translate("iu.generic.text.mb"));
             } else {
                 ret.add(Localization.translate("iu.tooltip.fluid.invalid"));
             }
@@ -170,6 +179,9 @@ public class TankWidget extends ScreenWidget {
             ret.add(Localization.translate("iu.generic.text.empty"));
         }
 
+        if (canViewFluids && !showFluids) {
+            ret.add(Localization.translate("iu.tank.fluids.shift"));
+        }
         return ret;
     }
 
@@ -189,5 +201,4 @@ public class TankWidget extends ScreenWidget {
             this.mirrorGauge = mirrorGauge;
         }
     }
-
 }

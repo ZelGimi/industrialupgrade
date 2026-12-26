@@ -5,7 +5,6 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 
 public interface VolcanoArmor {
-
     static boolean hasCompleteHazmat(LivingEntity living) {
         for (EquipmentSlot slot : EquipmentSlot.values()) {
             if (slot.getType() == EquipmentSlot.Type.ARMOR) {
@@ -27,12 +26,9 @@ public interface VolcanoArmor {
         return true;
     }
 
-
     boolean addsProtection(LivingEntity entity, EquipmentSlot slot, ItemStack stack);
-
 
     default boolean fullyProtects(LivingEntity entity, EquipmentSlot slot, ItemStack stack) {
         return false;
     }
 }
-

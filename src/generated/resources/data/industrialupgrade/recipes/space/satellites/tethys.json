@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:satellite_add",
+  "angle": 1,
+  "colonies": true,
+  "distance": 0.665,
+  "level": "third",
+  "name": "tethys",
+  "oxygen": false,
+  "planet": "saturn",
+  "pressure": false,
+  "rotation": 3.0,
+  "size": 0.03,
+  "system": "solarsystem",
+  "temperature": -187,
+  "texture": "industrialupgrade:textures/planet/tethys.png",
+  "time": 2.15,
+  "type_body": "neutral"
+}

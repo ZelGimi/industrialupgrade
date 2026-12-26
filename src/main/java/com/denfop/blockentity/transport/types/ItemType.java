@@ -45,13 +45,10 @@ public enum ItemType implements SubEnum, ICableItem {
     private static final Map<String, ItemType> nameMap = new HashMap<>();
 
     static {
-
         for (ItemType type : values) {
             nameMap.put(type.getName(), type);
         }
-
     }
-
 
     public final float thickness;
     public final boolean isOutput;
@@ -61,7 +58,6 @@ public enum ItemType implements SubEnum, ICableItem {
     private final int max;
 
     ItemType(float thickness, boolean isOutput, boolean isInput, boolean isItem, int max) {
-
         this.thickness = thickness;
         this.isOutput = isOutput;
         this.isItem = isItem;

@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.Recipes;
@@ -43,7 +42,6 @@ import java.util.Set;
 
 public class BlockEntitySolidMixer extends BlockEntityElectricMachine implements
         IUpgradableBlock, IUpdateTick, IUpdatableTileEvent, IHasRecipe {
-
     public final InventoryUpgrade upgradeSlot;
     public final InventoryRecipes inputSlotA;
     public final double defaultEnergyConsume;
@@ -58,7 +56,8 @@ public class BlockEntitySolidMixer extends BlockEntityElectricMachine implements
     protected short progress;
 
     public BlockEntitySolidMixer(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismDouble("solid_mixer_energy_storage", 200.0D), 1, 2, BlockBaseMachine3Entity.solid_mixer, pos, state);
+        super(ModConfig.mechanismDouble("solid_mixer_energy_storage", 200.0D), 1, 2, BlockBaseMachine3Entity.solid_mixer,
+                pos, state);
         Recipes.recipes.addInitRecipes(this);
 
         this.progress = 0;
@@ -68,9 +67,10 @@ public class BlockEntitySolidMixer extends BlockEntityElectricMachine implements
         this.defaultEnergyStorage = 100;
         this.inputSlotA = new InventoryRecipes(this, "solid_mixer", this);
         this.upgradeSlot = new InventoryUpgrade(this, 4);
-        this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("solid_mixer_soil_pollution_amount", 0.1D)));
-        this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("solid_mixer_air_pollution_amount", 0.1D)));
-
+        this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("solid_mixer_soil_pollution_amount",
+                0.1D)));
+        this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("solid_mixer_air_pollution_amount",
+                0.1D)));
     }
 
     public static void addRecipe(ItemStack container, ItemStack container1, ItemStack output, ItemStack output1) {
@@ -82,15 +82,12 @@ public class BlockEntitySolidMixer extends BlockEntityElectricMachine implements
                         new RecipeOutput(null, output, output1)
                 )
         );
-
-
     }
 
     @Override
     public SoundEvent getSound() {
         return EnumSound.solid_mixer.getSoundEvent();
     }
-
 
     public void addInformation(ItemStack stack, List<String> tooltip) {
         if (!Keyboard.isKeyDown(Keyboard.KEY_LSHIFT)) {
@@ -102,18 +99,16 @@ public class BlockEntitySolidMixer extends BlockEntityElectricMachine implements
             tooltip.add(Localization.translate("iu.machines_work_length") + defaultOperationLength);
         }
         super.addInformation(stack, tooltip);
-
     }
 
     public ContainerMenuSolidMixer getGuiContainer(final Player var1) {
         return new ContainerMenuSolidMixer(var1, this);
-
     }
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
-
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenSolidMixer((ContainerMenuSolidMixer) menu);
     }
 
@@ -139,7 +134,6 @@ public class BlockEntitySolidMixer extends BlockEntityElectricMachine implements
 
     @Override
     public void onUpdate() {
-
     }
 
     public void onLoaded() {
@@ -148,14 +142,11 @@ public class BlockEntitySolidMixer extends BlockEntityElectricMachine implements
             inputSlotA.load();
             this.getOutput();
         }
-
-
     }
 
     public void readFromNBT(CompoundTag nbttagcompound) {
         super.readFromNBT(nbttagcompound);
         this.progress = nbttagcompound.getShort("progress");
-
     }
 
     public CompoundTag writeToNBT(CompoundTag nbttagcompound) {
@@ -172,7 +163,6 @@ public class BlockEntitySolidMixer extends BlockEntityElectricMachine implements
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     @Override
@@ -203,7 +193,8 @@ public class BlockEntitySolidMixer extends BlockEntityElectricMachine implements
 
     public void updateEntityServer() {
         super.updateEntityServer();
-        if (this.output != null && !this.inputSlotA.isEmpty() && this.inputSlotA.continue_process(this.output) && this.outputSlot.canAdd(
+        if (this.output != null && !this.inputSlotA.isEmpty() && this.inputSlotA.continue_process(this.output)
+                && this.outputSlot.canAdd(
                 this.output.getRecipe().getOutput().items) && this.energy.canUseEnergy(energyConsume)) {
             if (!this.getActive()) {
                 setActive(true);
@@ -211,7 +202,7 @@ public class BlockEntitySolidMixer extends BlockEntityElectricMachine implements
             if (this.progress == 0) {
                 initiate(0);
             }
-            this.progress = (short) (this.progress + 1);
+            this.progress = (short)(this.progress + 1);
             this.energy.useEnergy(energyConsume);
             double k = this.progress;
 
@@ -237,7 +228,6 @@ public class BlockEntitySolidMixer extends BlockEntityElectricMachine implements
         if (this.upgradeSlot.tickNoMark()) {
             setOverclockRates();
         }
-
     }
 
     public void setOverclockRates() {
@@ -252,7 +242,6 @@ public class BlockEntitySolidMixer extends BlockEntityElectricMachine implements
         if (this.operationLength < 1) {
             this.operationLength = 1;
         }
-
     }
 
     public void operate() {
@@ -282,9 +271,7 @@ public class BlockEntitySolidMixer extends BlockEntityElectricMachine implements
         );
     }
 
-
     public double getProgress() {
         return this.guiProgress;
     }
-
 }

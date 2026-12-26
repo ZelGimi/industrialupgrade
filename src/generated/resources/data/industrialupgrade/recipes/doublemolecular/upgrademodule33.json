@@ -1,0 +1,37 @@
+{
+  "type": "industrialupgrade:doublemolecular",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:module_schedule",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "minecraft:enchanted_book",
+      "nbt": {
+        "StoredEnchantments": [
+          {
+            "id": "minecraft:projectile_protection",
+            "lvl": 1
+          }
+        ]
+      },
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:upgrademodules/upgrademodule33",
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "energy": 1500000.0
+  }
+}

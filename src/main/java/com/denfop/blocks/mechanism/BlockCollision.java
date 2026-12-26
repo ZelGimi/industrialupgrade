@@ -19,9 +19,7 @@ import javax.annotation.Nonnull;
 import java.util.Set;
 
 public enum BlockCollision implements MultiBlockEntity {
-//    collision(BlockEntityCollisionProxy.class, 0);
     ;
-
 
     private final Class<? extends BlockEntityBase> teClass;
     private final int itemMeta;
@@ -33,7 +31,6 @@ public enum BlockCollision implements MultiBlockEntity {
 
     BlockCollision(final Class<? extends BlockEntityBase> teClass, final int itemMeta) {
         this(teClass, itemMeta, Rarity.UNCOMMON);
-
     }
 
     ;
@@ -42,8 +39,6 @@ public enum BlockCollision implements MultiBlockEntity {
         this.teClass = teClass;
         this.itemMeta = itemMeta;
         this.rarity = rarity;
-
-
     }
 
     ;
@@ -64,9 +59,9 @@ public enum BlockCollision implements MultiBlockEntity {
         for (final BlockBarrelEntity block : BlockBarrelEntity.values()) {
             if (block.getTeClass() != null) {
                 try {
-                    this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO, defaultState);
+                    this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO,
+                            defaultState);
                 } catch (Exception e) {
-
                 }
             }
         }
@@ -92,7 +87,6 @@ public enum BlockCollision implements MultiBlockEntity {
         return "collision";
     }
 
-
     @Override
     public String getName() {
         return this.name();
@@ -102,7 +96,6 @@ public enum BlockCollision implements MultiBlockEntity {
     public int getId() {
         return this.itemMeta;
     }
-
 
     @Override
     public boolean hasItem() {
@@ -116,7 +109,6 @@ public enum BlockCollision implements MultiBlockEntity {
 
     @Override
     public boolean hasActive() {
-        // TODO Auto-generated method stub
         return false;
     }
 
@@ -152,6 +144,4 @@ public enum BlockCollision implements MultiBlockEntity {
     public BlockEntityBase getDummyTe() {
         return this.dummyTe;
     }
-
-
 }

@@ -11,8 +11,6 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import java.util.*;
 
 public class CoolNetLocal {
-
-
     final CoolTickList<CoolTick<ICoolSource, Path>> senderPath = new CoolTickList<>();
     private final Map<BlockPos, ICoolTile> chunkCoordinatesICoolTileMap;
     List<ICoolSource> sourceToUpdateList = new ArrayList<>();
@@ -21,17 +19,11 @@ public class CoolNetLocal {
         this.chunkCoordinatesICoolTileMap = new HashMap<>();
     }
 
-
     public void addTile(ICoolTile tile1) {
-
-
         this.addTileEntity(tile1.getPos(), tile1);
-
-
     }
 
     public void addTile(ICoolTile tile, BlockEntity tileentity) {
-
         final BlockPos coords = tileentity.getBlockPos();
         if (this.chunkCoordinatesICoolTileMap.containsKey(coords)) {
             return;
@@ -43,10 +35,7 @@ public class CoolNetLocal {
         }
         if (tile instanceof ICoolSource) {
             senderPath.add(new CoolTick<>((ICoolSource) tile, null));
-
         }
-
-
     }
 
     private void updateAdd(BlockPos pos, ICoolTile tile) {
@@ -78,7 +67,6 @@ public class CoolNetLocal {
                     }
                 }
             }
-
         }
     }
 
@@ -100,14 +88,12 @@ public class CoolNetLocal {
 
                     if (validReceiver.tileEntity instanceof ICoolConductor) {
                         tileEntitiesToCheck.push(validReceiver.tileEntity);
-
                     }
                 }
             }
         }
         this.sourceToUpdateList = new ArrayList<>(sourceToUpdateList);
     }
-
 
     public void addTileEntity(final BlockPos coords, final ICoolTile tile) {
         if (this.chunkCoordinatesICoolTileMap.containsKey(coords)) {
@@ -120,16 +106,12 @@ public class CoolNetLocal {
         }
         if (tile instanceof ICoolSource) {
             senderPath.add(new CoolTick<>((ICoolSource) tile, null));
-
         }
     }
 
     public void removeTile(ICoolTile tile1) {
-
         this.removeTileEntity(tile1);
-
     }
-
 
     private void updateRemove(BlockPos pos, ICoolTile tile) {
         for (final Direction dir : Direction.values()) {
@@ -139,7 +121,6 @@ public class CoolNetLocal {
             if (tile1 != null) {
                 tile1.RemoveCoolTile(tile, dir.getOpposite());
             }
-
         }
     }
 
@@ -157,7 +138,6 @@ public class CoolNetLocal {
         }
         this.updateRemove(coord, tile);
     }
-
 
     public double emitCoolFrom(final ICoolSource CoolSource, double amount, final CoolTick<ICoolSource, Path> tick) {
         List<Path> CoolPaths = tick.getList();
@@ -178,12 +158,10 @@ public class CoolNetLocal {
                 }
                 double adding;
 
-
                 adding = Math.min(amount, demandedCool);
                 if (adding <= 0.0D) {
                     continue;
                 }
-
 
                 CoolSink.receivedCold(adding);
                 transmit = true;
@@ -197,8 +175,6 @@ public class CoolNetLocal {
                         }
                     }
                 }
-
-
             }
         }
         if (!transmit && CoolSource.isAllowed()) {
@@ -232,7 +208,6 @@ public class CoolNetLocal {
             }
             double adding;
 
-
             adding = Math.min(amount, demandedCool);
             if (adding <= 0.0D) {
                 continue;
@@ -245,10 +220,7 @@ public class CoolNetLocal {
                     }
                 }
             }
-
-
         }
-
 
         return amount;
     }
@@ -258,7 +230,6 @@ public class CoolNetLocal {
             return (BlockEntity) tile;
         }
         return tile.getTile();
-
     }
 
     public Tuple<List<Path>, LinkedList<ICoolConductor>> discover(
@@ -290,7 +261,6 @@ public class CoolNetLocal {
                         conductor.setCoolCable(new InfoCable(conductor, validReceiver.direction, cable));
 
                         tileEntitiesToCheck.push(validReceiver.tileEntity);
-
                     }
                 }
             }
@@ -308,7 +278,6 @@ public class CoolNetLocal {
             InfoCable cable = ((ICoolConductor) tileEntity).getCoolCable();
 
             while (cable != null) {
-
                 final ICoolConductor energyConductor = cable.getConductor();
                 energyPath.conductors.add(energyConductor.getCoolConductor());
                 if (energyConductor.getHashCodeSource() != id1) {
@@ -323,26 +292,19 @@ public class CoolNetLocal {
                     break;
                 }
             }
-
         }
         return new Tuple<>(energyPaths, set);
     }
 
     public List<InfoTile<ICoolTile>> getValidReceivers(final ICoolTile emitter) {
-
         final BlockPos tile1;
         tile1 = emitter.getPos();
         if (tile1 != null) {
-
             return emitter.getCoolValidReceivers();
-
-
         }
-
 
         return Collections.emptyList();
     }
-
 
     public void onTickEnd() {
         if (!sourceToUpdateList.isEmpty()) {
@@ -372,24 +334,17 @@ public class CoolNetLocal {
                             }
                         }
                     }
-
                 }
             }
         } catch (Exception ignored) {
         }
-
-
     }
 
-
     public ICoolTile getTileEntity(BlockPos pos) {
-
         return this.chunkCoordinatesICoolTileMap.get(pos);
     }
 
-
     public void remove1(final ICoolSource par1) {
-
         for (CoolTick<ICoolSource, Path> ticks : this.senderPath) {
             if (ticks.getSource() == par1) {
                 if (ticks.getList() != null) {
@@ -413,7 +368,6 @@ public class CoolNetLocal {
             }
     }
 
-
     public void removeAll(final List<CoolTick<ICoolSource, Path>> par1) {
         if (par1 == null) {
             return;
@@ -428,7 +382,6 @@ public class CoolNetLocal {
             IEnergySource.setList(null);
         }
     }
-
 
     public List<CoolTick<ICoolSource, Path>> getSources(final ICoolAcceptor par1) {
         if (par1 instanceof ICoolSink) {
@@ -453,11 +406,8 @@ public class CoolNetLocal {
         }
     }
 
-
     public void onUnload() {
         this.senderPath.clear();
         this.chunkCoordinatesICoolTileMap.clear();
     }
-
-
 }

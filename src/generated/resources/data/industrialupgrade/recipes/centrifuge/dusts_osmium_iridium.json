@@ -1,0 +1,29 @@
+{
+  "type": "industrialupgrade:centrifuge",
+  "inputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "forge:purifiedcrushed/osmium",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "forge:dusts/osmium",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:smalldust/iridium",
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "minHeat": 2000
+  }
+}

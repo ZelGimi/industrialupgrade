@@ -5,9 +5,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 
-
 public class InventoryRedstoneGenerator extends Inventory {
-
     private final BlockEntityBaseRedstoneGenerator tile;
 
     public InventoryRedstoneGenerator(BlockEntityBaseRedstoneGenerator baseRedstoneGenerator) {
@@ -19,6 +17,4 @@ public class InventoryRedstoneGenerator extends Inventory {
     public boolean canPlaceItem(final int index, final ItemStack stack) {
         return stack.getItem() == Items.REDSTONE || stack.getItem() == Blocks.REDSTONE_BLOCK.asItem();
     }
-
-
 }

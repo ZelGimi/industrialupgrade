@@ -12,7 +12,6 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
 
 public class ScreenLevelFuel<T extends ContainerMenuLevelFuel> extends ScreenMain<ContainerMenuLevelFuel> {
-
     public ScreenLevelFuel(ContainerMenuLevelFuel guiContainer) {
         super(guiContainer);
         this.imageWidth = 255;
@@ -31,11 +30,13 @@ public class ScreenLevelFuel<T extends ContainerMenuLevelFuel> extends ScreenMai
     protected void drawForegroundLayer(GuiGraphics poseStack, final int par1, final int par2) {
         super.drawForegroundLayer(poseStack, par1, par2);
         draw(poseStack, Localization.translate("effect.industrialupgrade.radiation") + ": " + ModUtils.getString(
-                this.container.base.getReactor().getRadGeneration()) + "☢", 100, 7, ModUtils.convertRGBcolorToInt(19, 40, 73));
+                this.container.base.getReactor().getRadGeneration()) + "☢", 100, 7, ModUtils.convertRGBcolorToInt(19,
+                40, 73));
         draw(poseStack, Localization.translate("gui.iu.tier") + ": " + ModUtils.getString(
                 this.container.base.getLevelReactor()), 100, 19, ModUtils.convertRGBcolorToInt(19, 40, 73));
         draw(poseStack, this.container.base.getLevelReactor() < this.container.base.getMaxLevelReactor() ?
-                        Localization.translate("reactor.canupgrade") : Localization.translate("reactor.notcanupgrade"), 100, 31,
+                        Localization.translate("reactor.canupgrade") : Localization.translate("reactor.notcanupgrade"),
+                100, 31,
                 ModUtils.convertRGBcolorToInt(19, 40, 73)
         );
         draw(poseStack, Localization.translate("iu.minipanel.output") + ModUtils.getString(
@@ -44,12 +45,11 @@ public class ScreenLevelFuel<T extends ContainerMenuLevelFuel> extends ScreenMai
         );
         draw(poseStack, Localization.translate("gui.SuperSolarPanel.generating") + ": " + ModUtils.getString(
                 this.container.base.output) + " EF/t", 100, 56, ModUtils.convertRGBcolorToInt(19, 40, 73));
-
     }
 
-
     @Override
-    protected void drawBackgroundAndTitle(GuiGraphics poseStack, final float partialTicks, final int mouseX, final int mouseY) {
+    protected void drawBackgroundAndTitle(GuiGraphics poseStack, final float partialTicks, final int mouseX,
+            final int mouseY) {
         this.bindTexture();
         this.drawTexturedModalRect(poseStack, this.guiLeft, this.guiTop, 0, 0, this.imageWidth, this.imageHeight);
     }
@@ -58,5 +58,4 @@ public class ScreenLevelFuel<T extends ContainerMenuLevelFuel> extends ScreenMai
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guifluidreactor5.png");
     }
-
 }

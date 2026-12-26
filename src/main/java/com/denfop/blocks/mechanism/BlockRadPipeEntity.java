@@ -22,9 +22,7 @@ import javax.annotation.Nonnull;
 import java.util.Set;
 
 public enum BlockRadPipeEntity implements MultiBlockEntity, MultiBlockItem {
-
     radiation(BlockEntityRadiationPipe.class, 0);
-
 
     private final Class<? extends BlockEntityBase> teClass;
     private final int itemMeta;
@@ -38,8 +36,6 @@ public enum BlockRadPipeEntity implements MultiBlockEntity, MultiBlockItem {
     BlockRadPipeEntity(final Class<? extends BlockEntityBase> teClass, final int itemMeta) {
         this.teClass = teClass;
         this.itemMeta = itemMeta;
-
-
     }
 
     ;
@@ -59,9 +55,9 @@ public enum BlockRadPipeEntity implements MultiBlockEntity, MultiBlockItem {
         }
         if (this.teClass != null) {
             try {
-                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO, defaultState);
+                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO,
+                        defaultState);
             } catch (Exception e) {
-
             }
         }
     }
@@ -70,7 +66,6 @@ public enum BlockRadPipeEntity implements MultiBlockEntity, MultiBlockItem {
     public boolean hasUniqueName() {
         return true;
     }
-
 
     @Override
     public String getUniqueName() {
@@ -92,7 +87,6 @@ public enum BlockRadPipeEntity implements MultiBlockEntity, MultiBlockItem {
         this.blockType = blockEntityType;
     }
 
-
     @Override
     public MapColor getMaterial() {
         return CABLE;
@@ -103,7 +97,6 @@ public enum BlockRadPipeEntity implements MultiBlockEntity, MultiBlockItem {
         return this.name();
     }
 
-
     @Override
     public String getMainPath() {
         return "wiring";
@@ -113,7 +106,6 @@ public enum BlockRadPipeEntity implements MultiBlockEntity, MultiBlockItem {
     public int getId() {
         return this.itemMeta;
     }
-
 
     @Override
     public boolean hasItem() {
@@ -163,11 +155,8 @@ public enum BlockRadPipeEntity implements MultiBlockEntity, MultiBlockItem {
         return this.dummyTe;
     }
 
-
     @Override
     public boolean hasUniqueRender(ItemStack var1) {
         return true;
     }
-
-
 }

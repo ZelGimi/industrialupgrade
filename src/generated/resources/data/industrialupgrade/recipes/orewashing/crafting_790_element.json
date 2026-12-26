@@ -1,0 +1,23 @@
+{
+  "type": "industrialupgrade:orewashing",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:raw_saltpeter/raw_saltpeter",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:crafting_elements/crafting_790_element",
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "amount": 1000
+  }
+}

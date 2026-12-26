@@ -1,7 +1,5 @@
 package com.denfop.blockentity.mechanism.dual;
 
-
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.Recipes;
@@ -39,12 +37,12 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
 public class BlockEntityEnrichment extends BlockEntityDoubleElectricMachine implements IHasRecipe {
-
     public final ComponentBaseEnergy rad_energy;
     public final Inventory input_slot;
 
     public BlockEntityEnrichment(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismInt("enrichment_energy_per_tick", 1), ModConfig.mechanismInt("enrichment_operation_length", 300), 1, EnumDoubleElectricMachine.ENRICH, BlockBaseMachine1Entity.enrichment, pos, state);
+        super(ModConfig.mechanismInt("enrichment_energy_per_tick", 1), ModConfig.mechanismInt("enrichment_operation_length",
+                300), 1, EnumDoubleElectricMachine.ENRICH, BlockBaseMachine1Entity.enrichment, pos, state);
         Recipes.recipes.addInitRecipes(this);
         this.rad_energy = this.addComponent(ComponentBaseEnergy.asBasicSink(EnergyType.RADIATION, this, 10000));
         this.input_slot = new Inventory(this, Inventory.TypeItemSlot.INPUT, 1) {
@@ -143,7 +141,8 @@ public class BlockEntityEnrichment extends BlockEntityDoubleElectricMachine impl
                 "forge:ingots/Uranium",
                 new ItemStack(IUItem.itemiu.getItemFromMeta(0), 1), 10
         );
-        addenrichment(new ItemStack(IUItem.itemiu.getItemFromMeta(0), 1), IUItem.reinforcedGlass, new ItemStack(IUItem.itemiu.getItemFromMeta(1), 2), 10);
+        addenrichment(new ItemStack(IUItem.itemiu.getItemFromMeta(0), 1), IUItem.reinforcedGlass, new ItemStack(IUItem.itemiu
+                .getItemFromMeta(1), 2), 10);
 
         addenrichment(
                 new ItemStack(IUItem.sunnarium.getItemFromMeta(3), 1),
@@ -186,9 +185,8 @@ public class BlockEntityEnrichment extends BlockEntityDoubleElectricMachine impl
     }
 
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player entityPlayer, ContainerMenuBase<? extends CustomWorldContainer> isAdmin) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player entityPlayer,
+            ContainerMenuBase<? extends CustomWorldContainer> isAdmin) {
         return new ScreenEnriched((ContainerMenuDoubleElectricMachine) isAdmin);
     }
-
-
 }

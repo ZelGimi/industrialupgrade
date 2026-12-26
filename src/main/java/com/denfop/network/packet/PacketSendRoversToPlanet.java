@@ -19,17 +19,15 @@ import java.io.IOException;
 import java.util.UUID;
 
 public class PacketSendRoversToPlanet implements IPacket {
-
     public PacketSendRoversToPlanet() {
-
     }
 
     public PacketSendRoversToPlanet(IResearchTable base, Player player, IBody iBody) {
         CustomPacketBuffer customPacketBuffer = new CustomPacketBuffer();
         customPacketBuffer.writeByte(getId());
         try {
-            EncoderHandler.encode(customPacketBuffer, ((BlockEntityBase) base).getWorld());
-            EncoderHandler.encode(customPacketBuffer, ((BlockEntityBase) base).getPos());
+            EncoderHandler.encode(customPacketBuffer,((BlockEntityBase) base).getWorld());
+            EncoderHandler.encode(customPacketBuffer,((BlockEntityBase) base).getPos());
             EncoderHandler.encode(customPacketBuffer, player.getUUID());
             customPacketBuffer.writeBoolean(iBody != null);
             if (iBody != null) {
@@ -61,9 +59,11 @@ public class PacketSendRoversToPlanet implements IPacket {
                     if (tile instanceof IResearchTable) {
                         IResearchTable tileEntityResearchTableSpace = (IResearchTable) tile;
                         if (tileEntityResearchTableSpace.getPlayer().equals(uuid)) {
-                            IRocketLaunchPad rocketLaunchPad = SpaceNet.instance.getFakeSpaceSystem().getRocketPadMap().get(uuid);
+                            IRocketLaunchPad rocketLaunchPad = SpaceNet.instance.getFakeSpaceSystem().getRocketPadMap()
+                                    .get(uuid);
                             if (rocketLaunchPad != null) {
-                                BlockEntityRocketLaunchPad entityRocketLaunchPad = (BlockEntityRocketLaunchPad) world.getBlockEntity(rocketLaunchPad.getPos());
+                                BlockEntityRocketLaunchPad entityRocketLaunchPad = (BlockEntityRocketLaunchPad) world.getBlockEntity(rocketLaunchPad
+                                        .getPos());
                                 if (entityRocketLaunchPad != null)
                                     SpaceNet.instance.getResearchSystem().sendingOperation(new Rovers(
                                             entityRocketLaunchPad.getRover(),
@@ -83,5 +83,4 @@ public class PacketSendRoversToPlanet implements IPacket {
     public EnumTypePacket getPacketType() {
         return EnumTypePacket.CLIENT;
     }
-
 }

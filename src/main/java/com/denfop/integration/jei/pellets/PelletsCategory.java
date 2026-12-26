@@ -1,6 +1,8 @@
 package com.denfop.integration.jei.pellets;
 
 import com.denfop.Constants;
+import com.denfop.blockentity.mechanism.BlockEntityPalletGenerator;
+import net.minecraft.client.gui.Font;
 import com.denfop.blockentity.mechanism.multimechanism.simple.BlockEntityOreWashing;
 import com.denfop.blocks.mechanism.BlockBaseMachine3Entity;
 import com.denfop.blocks.mechanism.BlockMoreMachine3Entity;
@@ -26,8 +28,7 @@ import net.minecraft.resources.ResourceLocation;
 import javax.annotation.Nonnull;
 
 public class PelletsCategory extends ScreenMain implements IRecipeCategory<PelletsHandler> {
-
-    private final IDrawableStatic bg;
+    private final IDrawable bg;
     private final JeiInform jeiInform;
 
     public PelletsCategory(
@@ -38,20 +39,14 @@ public class PelletsCategory extends ScreenMain implements IRecipeCategory<Pelle
         ));
         this.jeiInform = jeiInform;
         this.title = net.minecraft.network.chat.Component.literal(getTitles());
-        bg = guiHelper.createDrawable(new ResourceLocation(Constants.MOD_ID, "textures/gui/guipallet" +
-                        ".png"), 5, 3, 165,
-                77
-        );
-
+        bg = guiHelper.createBlankDrawable(176, 84);
     }
-
 
     @Nonnull
     @Override
     public String getTitles() {
         return Localization.translate(JEICompat.getBlockStack(BlockBaseMachine3Entity.pallet_generator).getDescriptionId());
     }
-
 
     @Nonnull
     @Override
@@ -60,29 +55,41 @@ public class PelletsCategory extends ScreenMain implements IRecipeCategory<Pelle
     }
 
     @Override
-    public void draw(PelletsHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX, double mouseY) {
-        bindTexture(getTexture());
-        for (int x = 30; x <= 86 - 18; x += 18) {
-            for (int y = 18; y <= 36; y += 18) {
-                this.drawTexturedModalRect(stack, 0 + x, 0 + y, 179, 30, 18, 18);
-            }
+    public void draw(PelletsHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX,
+            double mouseY) {
+        stack.fill(0, 0, 176, 84, 0xFF676767);
+        stack.fill(1, 1, 175, 83, 0xFFE7E7E7);
+        stack.fill(5, 5, 64, 61, 0xFFB6B6B6);
+        stack.fill(68, 5, 171, 61, 0xFFF5F5F5);
+        for (int i = 0; i < 6; i++) {
+            int x = 8 + (i % 3) * 18;
+            int y = 18 + (i / 3) * 18;
+            stack.fill(x - 1, y - 1, x + 17, y + 17, 0xFF777777);
+            stack.fill(x, y, x + 16, y + 16, 0xFFAAAAAA);
         }
-        final double num = 20000 / Math.ceil(recipe.getInput());
+        fit(stack, Localization.translate("iu.pellets.jei.count", recipe.getCol()), 8, 7, 53, 0x404040);
+        fit(stack, Localization.translate("iu.pellets.jei.radiation"), 72, 8, 95, 0x404040);
+        fit(stack, BlockEntityPalletGenerator.formatRadiation(recipe.getRadiationPerCycle()) + " ☢", 72, 19,
+                95, 0x936200);
+        fit(stack, Localization.translate("iu.pellets.jei.energy"), 72, 33, 95, 0x404040);
+        fit(stack, "50 EF", 72, 44, 95, 0x166C36);
+        fit(stack, Localization.translate("iu.pellets.jei.max", 500), 8, 68, 160, 0x404040);
+    }
 
-        drawSplitString(stack,
-                String.format("%.2f☢ -> 50 EF", num),
-                90,
-                30,
-                200 - 10,
-                ModUtils.convertRGBcolorToInt(255, 255, 255)
-        );
+    private void fit(GuiGraphics stack, String text, int x, int y, int maxWidth, int color) {
+        Font font = Minecraft.getInstance().font;
+        float scale = Math.min(1.0F, maxWidth / (float) Math.max(1, font.width(text)));
+        stack.pose().pushPose();
+        stack.pose().translate(x, y, 0);
+        stack.pose().scale(scale, scale, 1.0F);
+        stack.drawString(font, text, 0, 0, color, false);
+        stack.pose().popPose();
     }
 
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, PelletsHandler recipe, IFocusGroup focuses) {
         for (int i = 0; i < recipe.getCol(); i++) {
-            builder.addSlot(RecipeIngredientRole.INPUT, 31 + (i % 3) * 18, 19 + (i / 3) * 18).addItemStack(recipe.getInput2());
-
+            builder.addSlot(RecipeIngredientRole.INPUT, 8 + (i % 3) * 18, 18 + (i / 3) * 18).addItemStack(recipe.getInput2());
         }
     }
 
@@ -94,6 +101,4 @@ public class PelletsCategory extends ScreenMain implements IRecipeCategory<Pelle
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guipallet.png");
     }
-
-
 }

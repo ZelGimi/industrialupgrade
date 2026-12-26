@@ -34,7 +34,6 @@ public class EnergyNetDelegate implements ICoolTile {
         sinkDirections = block.sinkDirections;
         sourceDirections = block.sourceDirections;
         this.buffer = block.buffer;
-
     }
 
     public double getSourceEnergy() {
@@ -102,7 +101,6 @@ public class EnergyNetDelegate implements ICoolTile {
         return energyConductorMap;
     }
 
-
     public void setSinkDirections(Set<Direction> sinkDirections) {
         this.sinkDirections = sinkDirections;
     }
@@ -110,7 +108,6 @@ public class EnergyNetDelegate implements ICoolTile {
     public void setSourceDirections(Set<Direction> sourceDirections) {
         this.sourceDirections = sourceDirections;
     }
-
 
     @Override
     public int getHashCodeSource() {
@@ -125,6 +122,4 @@ public class EnergyNetDelegate implements ICoolTile {
     public List<InfoTile<ICoolTile>> getCoolValidReceivers() {
         return validReceivers;
     }
-
-
 }

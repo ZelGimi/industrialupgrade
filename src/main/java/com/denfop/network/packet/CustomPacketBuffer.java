@@ -8,7 +8,6 @@ import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
 
 public class CustomPacketBuffer extends FriendlyByteBuf {
-
     private static final Charset utf8 = StandardCharsets.UTF_8;
 
     public CustomPacketBuffer(final ByteBuf wrapped) {
@@ -27,7 +26,6 @@ public class CustomPacketBuffer extends FriendlyByteBuf {
     public CustomPacketBuffer() {
         super(Unpooled.buffer());
     }
-
 
     public CustomPacketBuffer writeString(String s) {
         byte[] bytes = s.getBytes(utf8);
@@ -52,10 +50,7 @@ public class CustomPacketBuffer extends FriendlyByteBuf {
         if (len <= 0) {
             return Unpooled.EMPTY_BUFFER;
         } else {
-
-
             return Unpooled.wrappedBuffer(this.array(), this.readerIndex(), len);
         }
     }
-
 }

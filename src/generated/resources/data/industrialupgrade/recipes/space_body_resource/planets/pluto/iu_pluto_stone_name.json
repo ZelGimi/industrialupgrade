@@ -1,0 +1,15 @@
+{
+  "type": "industrialupgrade:body_resource",
+  "body": "pluto",
+  "chance": 20,
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:spacestone1/pluto_stone"
+    }
+  ],
+  "maxChance": 100,
+  "percent": 55,
+  "roverType": "satellite"
+}

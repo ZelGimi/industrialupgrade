@@ -1,7 +1,6 @@
 package com.denfop.client.intro;
 
 public class IntroFaqEntry {
-
     public final String main;
     public final String question;
     public final String answer;
@@ -23,6 +22,4 @@ public class IntroFaqEntry {
     public String answer() {
         return answer;
     }
-
-
 }

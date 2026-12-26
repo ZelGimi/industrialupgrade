@@ -1,7 +1,6 @@
 package com.denfop.api.bee.genetics;
 
 public enum EnumGenetic {
-
     FOOD,
     JELLY,
     PRODUCT,

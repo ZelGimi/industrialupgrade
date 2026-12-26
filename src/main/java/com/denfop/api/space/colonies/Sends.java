@@ -14,7 +14,6 @@ import java.util.List;
 import java.util.UUID;
 
 public class Sends {
-
     private final UUID uuid;
     private final Timer timerToPlanet;
     private final IBody body;
@@ -26,20 +25,25 @@ public class Sends {
         int seconds = 0;
         this.body = body;
         if (body instanceof IPlanet) {
-            seconds = (int) ((Math.abs(body.getDistance() - SpaceInit.earth.getDistance()) / (SpaceInit.mars.getDistance() - SpaceInit.earth.getDistance())) * (16.66 * 60 * 0.8));
+            seconds = (int)((Math.abs(body.getDistance() - SpaceInit.earth.getDistance()) / (SpaceInit.mars.getDistance()
+                    - SpaceInit.earth.getDistance())) * (16.66 * 60 * 0.8));
         } else if (body instanceof ISatellite) {
             double distancePlanetToPlanet =
                     (((ISatellite) body)
                             .getPlanet()
-                            .getDistance() - SpaceInit.earth.getDistance()) / (SpaceInit.mars.getDistance() - SpaceInit.earth.getDistance());
-            double distanceSatellite = Math.abs(SpaceInit.moon.getDistanceFromPlanet() - ((ISatellite) body).getDistanceFromPlanet()) / SpaceInit.moon.getDistanceFromPlanet();
+                            .getDistance() - SpaceInit.earth.getDistance()) / (SpaceInit.mars.getDistance()
+                    - SpaceInit.earth.getDistance());
+            double distanceSatellite = Math.abs(SpaceInit.moon.getDistanceFromPlanet() - ((ISatellite) body).getDistanceFromPlanet()) / SpaceInit
+                    .moon.getDistanceFromPlanet();
             if (((ISatellite) body).getPlanet() == SpaceInit.earth) {
                 distanceSatellite = 1;
             }
-            seconds = (int) (Math.abs(distanceSatellite * 5 * 60 * 0.8 + distancePlanetToPlanet * (16.66 * 60 * 0.8)));
+            seconds = (int)(Math.abs(distanceSatellite * 5 * 60 * 0.8 + distancePlanetToPlanet * (16.66 * 60 * 0.8)));
         } else {
             seconds =
-                    (int) ((Math.abs(((((IAsteroid) body).getMaxDistance() - ((IAsteroid) body).getMinDistance()) / 2 + ((IAsteroid) body).getMinDistance()) - SpaceInit.earth.getDistance()) / (SpaceInit.mars.getDistance() - SpaceInit.earth.getDistance())) * (16.66 * 60 * 0.8));
+                    (int)((Math.abs(((((IAsteroid) body).getMaxDistance() - ((IAsteroid) body).getMinDistance()) / 2
+                    + ((IAsteroid) body).getMinDistance()) - SpaceInit.earth.getDistance()) / (SpaceInit.mars.getDistance()
+                    - SpaceInit.earth.getDistance())) * (16.66 * 60 * 0.8));
         }
         int dop = colony.getLevel() / 10;
         this.timerToPlanet = new Timer(seconds / (4 + dop));
@@ -59,7 +63,6 @@ public class Sends {
         for (int i = 0; i < nbtTagList1.size(); i++) {
             this.fluidStacks.add(FluidStack.loadFluidStackFromNBT(nbtTagList1.getCompound(i)));
         }
-
     }
 
     public IBody getBody() {
@@ -106,7 +109,6 @@ public class Sends {
                 for (FluidStack fluidStack : fluidStacks) {
                     spacePad.addFluidStack(fluidStack);
                 }
-
             } else {
                 this.timerToPlanet.setCanWork(true);
             }
@@ -124,5 +126,4 @@ public class Sends {
     public void addStack(ItemStack itemStack) {
         stacks.add(itemStack);
     }
-
 }

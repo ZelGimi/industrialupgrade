@@ -11,6 +11,7 @@ import com.denfop.blockentity.reactors.graphite.controller.BlockEntityMainContro
 import com.denfop.containermenu.ContainerMenuBase;
 import com.denfop.containermenu.ContainerMenuExchanger;
 import com.denfop.inventory.Inventory;
+import com.denfop.items.reactors.ItemDamage;
 import com.denfop.network.IUpdatableTileEvent;
 import com.denfop.network.packet.CustomPacketBuffer;
 import com.denfop.screen.ScreenExchanger;
@@ -24,12 +25,10 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
 public class BlockEntityExchanger extends BlockEntityMultiBlockElement implements IExchanger, IUpdatableTileEvent {
-
     public final int levelBlock;
     private final Inventory slot;
     public double percent = 1;
     private int x = 0;
-    private IExchangerItem item;
 
     public BlockEntityExchanger(int levelBlock, MultiBlockEntity block, BlockPos pos, BlockState state) {
         super(block, pos, state);
@@ -42,18 +41,24 @@ public class BlockEntityExchanger extends BlockEntityMultiBlockElement implement
 
             @Override
             public boolean canPlaceItem(final int index, final ItemStack stack) {
-                return stack.getItem() instanceof IExchangerItem && ((IExchangerItem) stack.getItem()).getLevelExchanger() <= ((BlockEntityExchanger) this.base).getBlockLevel();
+                return stack.getItem() instanceof IExchangerItem && ((IExchangerItem) stack.getItem()).getLevelExchanger() <= ((BlockEntityExchanger) this
+                        .base).getBlockLevel();
             }
 
             @Override
             public ItemStack set(final int index, final ItemStack content) {
                 super.set(index, content);
                 if (!level.isClientSide) {
+                    double oldPercent = BlockEntityExchanger.this.percent;
                     if (content.isEmpty()) {
-                        ((BlockEntityExchanger) this.base).percent = 1;
+                        BlockEntityExchanger.this.percent = 1;
                     } else {
-                        ((BlockEntityExchanger) this.base).percent = 1 - ((IExchangerItem) content.getItem()).getPercent();
-                        item = (IExchangerItem) content.getItem();
+                        BlockEntityExchanger.this.percent = 1 - ((IExchangerItem) content.getItem()).getPercent();
+                    }
+                    BlockEntityExchanger.this.setChanged();
+                    if (Double.compare(oldPercent, BlockEntityExchanger.this.percent) != 0
+                            && BlockEntityExchanger.this.getMain() instanceof IGraphiteReactor reactor) {
+                        reactor.updateDataReactor();
                     }
                 }
                 return content;
@@ -68,10 +73,14 @@ public class BlockEntityExchanger extends BlockEntityMultiBlockElement implement
         if (this.getMain() != null) {
             BlockEntityMainController controller = (BlockEntityMainController) this.getMain();
             if (controller.work && !this.slot.isEmpty() && level.getGameTime() % 20 == 0) {
-                if (item == null) {
-                    this.item = (IExchangerItem) this.slot.get(0).getItem();
+                ItemStack stack = this.slot.get(0);
+                if (stack.getItem() instanceof IExchangerItem item && stack.getItem() instanceof ItemDamage damageItem) {
+                    if (damageItem.getCustomDamage(stack) < damageItem.getMaxCustomDamage(stack)) {
+                        item.damageItem(stack, 1);
+                    }
+                    this.slot.set(0, damageItem.getCustomDamage(stack) >= damageItem.getMaxCustomDamage(stack)
+                            ? ItemStack.EMPTY : stack);
                 }
-                this.item.damageItem(this.slot.get(0), 1);
             }
         }
     }
@@ -80,6 +89,11 @@ public class BlockEntityExchanger extends BlockEntityMultiBlockElement implement
     public void onLoaded() {
         super.onLoaded();
         if (!this.getWorld().isClientSide) {
+            ItemStack stack = this.slot.get(0);
+            if (!stack.isEmpty() && stack.getItem() instanceof ItemDamage damageItem
+                    && damageItem.getCustomDamage(stack) >= damageItem.getMaxCustomDamage(stack)) {
+                this.slot.set(0, ItemStack.EMPTY);
+            }
             if (this.getSlot().get(0).isEmpty()) {
                 this.percent = 1;
             } else {
@@ -126,7 +140,6 @@ public class BlockEntityExchanger extends BlockEntityMultiBlockElement implement
         return levelBlock;
     }
 
-
     public Inventory getSlot() {
         return slot;
     }
@@ -137,7 +150,6 @@ public class BlockEntityExchanger extends BlockEntityMultiBlockElement implement
             return 1;
         }
         return this.percent;
-
     }
 
     @Override
@@ -147,8 +159,8 @@ public class BlockEntityExchanger extends BlockEntityMultiBlockElement implement
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
-
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenExchanger((ContainerMenuExchanger) menu);
     }
 
@@ -170,5 +182,4 @@ public class BlockEntityExchanger extends BlockEntityMultiBlockElement implement
     public int getX() {
         return x;
     }
-
 }

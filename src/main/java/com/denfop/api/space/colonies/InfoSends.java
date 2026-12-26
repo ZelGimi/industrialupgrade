@@ -34,5 +34,4 @@ public class InfoSends {
     public List<Timer> getTimers() {
         return timers;
     }
-
 }

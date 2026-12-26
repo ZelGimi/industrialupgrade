@@ -25,6 +25,7 @@ import com.denfop.screen.ScreenWirelessGasPump;
 import com.denfop.utils.Keyboard;
 import com.denfop.utils.Localization;
 import com.denfop.utils.ModUtils;
+import com.denfop.utils.WirelessSignalEffect;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
@@ -44,7 +45,6 @@ import java.util.LinkedList;
 import java.util.List;
 
 public class BlockEntityWirelessGasPump extends BlockEntityInventory implements IManufacturerBlock {
-
     public final Fluids fluids;
     public final Fluids.InternalFluidTank fluidTank;
     public final Energy energy;
@@ -87,8 +87,8 @@ public class BlockEntityWirelessGasPump extends BlockEntityInventory implements 
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
-
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenWirelessGasPump((ContainerMenuWirelessGasPump) menu);
     }
 
@@ -105,7 +105,8 @@ public class BlockEntityWirelessGasPump extends BlockEntityInventory implements 
     @Override
     public void readFromNBT(final CompoundTag nbtTagCompound) {
         super.readFromNBT(nbtTagCompound);
-        this.levelBlock = Math.max(0, Math.min(10, nbtTagCompound.contains("level") ? nbtTagCompound.getInt("level") : nbtTagCompound.getInt("levelMech")));
+        this.levelBlock = Math.max(0, Math.min(10, nbtTagCompound.contains("level") ? nbtTagCompound.getInt("level")
+                : nbtTagCompound.getInt("levelMech")));
     }
 
     @Override
@@ -132,10 +133,10 @@ public class BlockEntityWirelessGasPump extends BlockEntityInventory implements 
         }
     }
 
-
     @Override
     public void updateEntityServer() {
         super.updateEntityServer();
+        final int wirelessFluidBefore = this.fluidTank.getFluidAmount();
         boolean active = false;
         for (VeinBase vein : this.veinList) {
             if (this.energy.getEnergy() >= 10 && vein.isFind()) {
@@ -143,16 +144,19 @@ public class BlockEntityWirelessGasPump extends BlockEntityInventory implements 
                     int size = Math.min(this.levelBlock * 15 + 5, vein.getCol());
                     size = Math.min(size, this.fluidTank.getCapacity() - this.fluidTank.getFluidAmount());
                     if (this.fluidTank.getFluidAmount() + size <= this.fluidTank.getCapacity()) {
-                        this.fluidTank.fill(new FluidStack(FluidName.fluidgas.getInstance().get(), size), IFluidHandler.FluidAction.EXECUTE);
+                        this.fluidTank.fill(new FluidStack(FluidName.fluidgas.getInstance().get(), size), IFluidHandler
+                                .FluidAction.EXECUTE);
                         vein.removeCol(size);
                         active = true;
                         this.energy.useEnergy(10);
                     }
                 }
-
             }
         }
         this.setActive(active);
+        if (this.fluidTank.getFluidAmount() > wirelessFluidBefore) {
+            WirelessSignalEffect.emit(this);
+        }
     }
 
     public List<ItemStack> getWrenchDrops(Player player, int fortune) {
@@ -164,22 +168,22 @@ public class BlockEntityWirelessGasPump extends BlockEntityInventory implements 
         return ret;
     }
 
-
     @Override
     public void addInformation(final ItemStack stack, final List<String> tooltip) {
         if (!Keyboard.isKeyDown(Keyboard.KEY_LSHIFT)) {
             tooltip.add(Localization.translate("press.lshift"));
         }
         if (Keyboard.isKeyDown(Keyboard.KEY_LSHIFT)) {
-            tooltip.add(Localization.translate("iu.machines_work_energy") + 10 + Localization.translate("iu" +
+            tooltip.add(Localization.translate("iu.machines_work_energy") + 10 + Localization.translate("iu"
+                    +
                     ".machines_work_energy_type_eu"));
         }
         if (stack.hasTag() && stack.getTag().contains("fluid")) {
             FluidStack fluidStack = FluidStack.loadFluidStackFromNBT((CompoundTag) stack.getTag().get("fluid"));
 
-            tooltip.add(Localization.translate("iu.fluid.info") + fluidStack.getFluid().getFluidType().getDescription().getString());
+            tooltip.add(Localization.translate("iu.fluid.info") + fluidStack.getFluid().getFluidType().getDescription()
+                    .getString());
             tooltip.add(Localization.translate("iu.fluid.info1") + fluidStack.getAmount() / 1000 + " B");
-
         }
         super.addInformation(stack, tooltip);
     }
@@ -253,5 +257,4 @@ public class BlockEntityWirelessGasPump extends BlockEntityInventory implements 
         this.levelBlock = Math.max(0, this.levelBlock - level);
         this.setChanged();
     }
-
 }

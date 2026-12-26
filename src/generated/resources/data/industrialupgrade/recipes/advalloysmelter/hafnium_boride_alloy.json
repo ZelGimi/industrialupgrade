@@ -1,0 +1,35 @@
+{
+  "type": "industrialupgrade:advalloysmelter",
+  "inputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "forge:ingots/hafnium",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "forge:gems/bor",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "forge:ingots/tantalum",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:alloyingot/hafnium_boride_alloy",
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "temperature": 5000
+  }
+}

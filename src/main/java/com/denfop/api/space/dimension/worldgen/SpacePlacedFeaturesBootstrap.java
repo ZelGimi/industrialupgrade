@@ -16,7 +16,6 @@ import java.util.List;
 import java.util.Locale;
 
 public final class SpacePlacedFeaturesBootstrap {
-
     private SpacePlacedFeaturesBootstrap() {
     }
 
@@ -67,7 +66,6 @@ public final class SpacePlacedFeaturesBootstrap {
                                 )
                         )
                 );
-
             }
 
             if (profile.generateCavities()) {
@@ -201,37 +199,54 @@ public final class SpacePlacedFeaturesBootstrap {
             final int liquidCount = (volcanic || icy) ? 1 : stableCount(bodyName, 8, 0, 1);
 
             final int pillarCount = stableCount(bodyName, 9, 1, 3);
-            final int archCount = atmosphereSoft ? stableCount(bodyName, 10, 1, 2) : stableCount(bodyName, 10, 0, 1);
+            final int archCount = atmosphereSoft ? stableCount(bodyName, 10, 1, 2) : stableCount(bodyName,
+                    10, 0, 1);
             final int plateauCount = atmosphereSoft ? stableCount(bodyName, 11, 1, 2) : 0;
-            final int spireCount = (volcanic || cratered) ? stableCount(bodyName, 12, 1, 3) : stableCount(bodyName, 12, 0, 2);
-            final int debrisCount = (cratered || dusty) ? stableCount(bodyName, 13, 2, 5) : stableCount(bodyName, 13, 1, 3);
+            final int spireCount = (volcanic || cratered) ? stableCount(bodyName, 12, 1, 3) : stableCount(bodyName,
+                    12, 0, 2);
+            final int debrisCount = (cratered || dusty) ? stableCount(bodyName, 13, 2, 5) : stableCount(bodyName,
+                    13, 1, 3);
             final int volcanicFieldCount = volcanic ? stableCount(bodyName, 14, 1, 3) : 0;
             final int craterCount = cratered ? stableCount(bodyName, 15, 2, 5) : 0;
-            final int riftCount = (volcanic || dusty) ? stableCount(bodyName, 16, 1, 3) : stableCount(bodyName, 16, 0, 1);
+            final int riftCount = (volcanic || dusty) ? stableCount(bodyName, 16, 1, 3) : stableCount(bodyName,
+                    16, 0, 1);
             final int crystalCount = icy
                     ? stableCount(bodyName, 17, 2, 5)
                     : (mode == SpaceGenerationMode.CRYO_CHEMICAL ? stableCount(bodyName, 17, 1, 3) : 0);
 
             final int tunnelCavesCount = stableCount(bodyName, 18, 1, 3);
-            final int labyrinthCount = atmosphereSoft ? stableCount(bodyName, 19, 1, 2) : stableCount(bodyName, 19, 0, 1);
-            final int shaftCavesCount = (cratered || volcanic) ? stableCount(bodyName, 20, 1, 3) : stableCount(bodyName, 20, 0, 2);
-            final int domeCount = atmosphereSoft ? stableCount(bodyName, 21, 1, 3) : stableCount(bodyName, 21, 1, 2);
-            final int wellCount = (cratered || icy) ? stableCount(bodyName, 22, 1, 2) : stableCount(bodyName, 22, 0, 1);
+            final int labyrinthCount = atmosphereSoft ? stableCount(bodyName, 19, 1, 2) : stableCount(bodyName,
+                    19, 0, 1);
+            final int shaftCavesCount = (cratered || volcanic) ? stableCount(bodyName, 20, 1, 3) : stableCount(bodyName,
+                    20, 0, 2);
+            final int domeCount = atmosphereSoft ? stableCount(bodyName, 21, 1, 3) : stableCount(bodyName,
+                    21, 1, 2);
+            final int wellCount = (cratered || icy) ? stableCount(bodyName, 22, 1, 2) : stableCount(bodyName,
+                    22, 0, 1);
             final int multiTierCount = stableCount(bodyName, 23, 1, 2);
             final int branchedCount = stableCount(bodyName, 24, 1, 3);
-            final int spiralCount = (volcanic || cratered) ? stableCount(bodyName, 25, 1, 2) : stableCount(bodyName, 25, 0, 1);
-            final int archCavesCount = atmosphereSoft ? stableCount(bodyName, 26, 1, 2) : stableCount(bodyName, 26, 0, 1);
+            final int spiralCount = (volcanic || cratered) ? stableCount(bodyName, 25, 1, 2) : stableCount(bodyName,
+                    25, 0, 1);
+            final int archCavesCount = atmosphereSoft ? stableCount(bodyName, 26, 1, 2) : stableCount(bodyName,
+                    26, 0, 1);
             final int chamberCavesCount = stableCount(bodyName, 27, 1, 3);
-            final int canyonCount = (volcanic || dusty) ? stableCount(bodyName, 28, 1, 2) : stableCount(bodyName, 28, 0, 1);
+            final int canyonCount = (volcanic || dusty) ? stableCount(bodyName, 28, 1, 2) : stableCount(bodyName,
+                    28, 0, 1);
             final int pocketCount = stableCount(bodyName, 29, 1, 3);
-            final int creviceCount = (volcanic || cratered) ? stableCount(bodyName, 30, 1, 3) : stableCount(bodyName, 30, 1, 2);
-            final int amphitheaterCount = atmosphereSoft ? stableCount(bodyName, 31, 1, 2) : stableCount(bodyName, 31, 0, 1);
-            final int cathedralCount = (icy || atmosphereSoft) ? stableCount(bodyName, 32, 1, 2) : stableCount(bodyName, 32, 0, 1);
+            final int creviceCount = (volcanic || cratered) ? stableCount(bodyName, 30, 1, 3) : stableCount(bodyName,
+                    30, 1, 2);
+            final int amphitheaterCount = atmosphereSoft ? stableCount(bodyName, 31, 1, 2) : stableCount(bodyName,
+                    31, 0, 1);
+            final int cathedralCount = (icy || atmosphereSoft) ? stableCount(bodyName, 32, 1, 2) : stableCount(bodyName,
+                    32, 0, 1);
             final int galleryCount = stableCount(bodyName, 33, 1, 3);
             final int windingCount = stableCount(bodyName, 34, 1, 3);
-            final int cascadeCount = (volcanic || icy) ? stableCount(bodyName, 35, 1, 2) : stableCount(bodyName, 35, 0, 1);
-            final int collapseCount = (cratered || dusty) ? stableCount(bodyName, 36, 1, 2) : stableCount(bodyName, 36, 0, 1);
-            final int collectorCount = (volcanic || cratered) ? stableCount(bodyName, 37, 1, 2) : stableCount(bodyName, 37, 0, 1);
+            final int cascadeCount = (volcanic || icy) ? stableCount(bodyName, 35, 1, 2) : stableCount(bodyName,
+                    35, 0, 1);
+            final int collapseCount = (cratered || dusty) ? stableCount(bodyName, 36, 1, 2) : stableCount(bodyName,
+                    36, 0, 1);
+            final int collectorCount = (volcanic || cratered) ? stableCount(bodyName, 37, 1, 2) : stableCount(bodyName,
+                    37, 0, 1);
 
             registerUnderground(context, configured, bodyName, "stone_tunnels", tunnelCount, -48, 96);
             registerUnderground(context, configured, bodyName, "hall_system", hallCount, -56, 72);
@@ -253,19 +268,20 @@ public final class SpacePlacedFeaturesBootstrap {
             registerUnderground(context, configured, bodyName, "canyon_caves", canyonCount, -64, 72);
             registerUnderground(context, configured, bodyName, "pocket_caves", pocketCount, -62, 48);
             registerUnderground(context, configured, bodyName, "crevice_caves", creviceCount, -48, 96);
-            registerUnderground(context, configured, bodyName, "amphitheater_caves", amphitheaterCount, -32, 72);
+            registerUnderground(context, configured, bodyName, "amphitheater_caves", amphitheaterCount, -32,
+                    72);
             registerUnderground(context, configured, bodyName, "cathedral_caves", cathedralCount, -56, 36);
             registerUnderground(context, configured, bodyName, "gallery_caves", galleryCount, -50, 60);
             registerUnderground(context, configured, bodyName, "winding_caves", windingCount, -60, 72);
             registerUnderground(context, configured, bodyName, "cascade_caves", cascadeCount, -64, 28);
             registerUnderground(context, configured, bodyName, "collapse_caves", collapseCount, -8, 110);
-            registerUnderground(context, configured, bodyName, "vertical_collectors", collectorCount, -40, 96);
+            registerUnderground(context, configured, bodyName, "vertical_collectors", collectorCount, -40,
+                    96);
 
             if (volcanic) {
                 registerUnderground(context, configured, bodyName, "volcanic_chamber", chamberCount, -48, 36);
                 registerSurface(context, configured, bodyName, "volcanic_fields", volcanicFieldCount);
                 registerRegionalSurface(context, configured, bodyName, "lava_hydrology");
-
             }
 
             if (icy) {
@@ -274,12 +290,13 @@ public final class SpacePlacedFeaturesBootstrap {
             }
 
             if (volcanic || dusty) {
-                registerUnderground(context, configured, bodyName, "thermal_chamber", Math.max(1, chamberCount - 1), -48, 32);
-
+                registerUnderground(context, configured, bodyName, "thermal_chamber", Math.max(1, chamberCount
+                        - 1), -48, 32);
             }
 
             if (cratered) {
-                registerUnderground(context, configured, bodyName, "crater_chamber", craterLinkedCount, -32, 40);
+                registerUnderground(context, configured, bodyName, "crater_chamber", craterLinkedCount, -32,
+                        40);
                 registerSurface(context, configured, bodyName, "craters", craterCount);
             }
 
@@ -299,7 +316,6 @@ public final class SpacePlacedFeaturesBootstrap {
             if (mode == SpaceGenerationMode.CRYO_CHEMICAL) {
                 registerTopLayer(context, configured, bodyName, "cryo_surface_cover");
             }
-
         }
     }
 
@@ -342,7 +358,8 @@ public final class SpacePlacedFeaturesBootstrap {
             context.register(
                     SpaceDimensionKeys.orePlacedKey(body.body().name(), oreIndex),
                     new PlacedFeature(
-                            configuredFeatures.getOrThrow(SpaceDimensionKeys.oreConfiguredKey(body.body().name(), oreIndex)),
+                            configuredFeatures.getOrThrow(SpaceDimensionKeys.oreConfiguredKey(body.body().name(),
+                    oreIndex)),
                             List.copyOf(modifiers)
                     )
             );
@@ -378,7 +395,8 @@ public final class SpacePlacedFeaturesBootstrap {
             context.register(
                     SpaceDimensionKeys.fluidPlacedKey(body.body().name(), fluidIndex),
                     new PlacedFeature(
-                            configuredFeatures.getOrThrow(SpaceDimensionKeys.fluidConfiguredKey(body.body().name(), fluidIndex)),
+                            configuredFeatures.getOrThrow(SpaceDimensionKeys.fluidConfiguredKey(body.body().name(),
+                    fluidIndex)),
                             List.copyOf(modifiers)
                     )
             );
@@ -471,7 +489,7 @@ public final class SpacePlacedFeaturesBootstrap {
 
     private static int stableCount(final String bodyName, final int salt, final int min, final int max) {
         final int hash = Math.abs((bodyName + "#" + salt).hashCode());
-        return min + Math.floorMod(hash, (max - min) + 1);
+        return min + Math.floorMod(hash,(max - min) + 1);
     }
 
     private static boolean isVolcanic(final SpaceGenerationMode mode, final SpaceDimensionProfile profile) {

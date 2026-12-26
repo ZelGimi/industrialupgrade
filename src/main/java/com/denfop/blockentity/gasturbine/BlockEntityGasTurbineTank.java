@@ -23,8 +23,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class BlockEntityGasTurbineTank extends BlockEntityMultiBlockElement implements ITank {
-
-
     private final Fluids.InternalFluidTank tank;
     private final Fluids fluids;
 
@@ -54,8 +52,8 @@ public class BlockEntityGasTurbineTank extends BlockEntityMultiBlockElement impl
 
     @Override
     public boolean onActivated(Player player, InteractionHand hand, Direction side, Vec3 vec3) {
-        if (!this.getWorld().isClientSide && FluidHandlerFix.getFluidHandler(player.getItemInHand(hand)) != null && this.getMain() != null) {
-
+        if (!this.getWorld().isClientSide && FluidHandlerFix.getFluidHandler(player.getItemInHand(hand)) != null
+                && this.getMain() != null) {
             return ModUtils.interactWithFluidHandler(player, hand,
                     fluids.getCapability(ForgeCapabilities.FLUID_HANDLER, side)
             );
@@ -64,10 +62,8 @@ public class BlockEntityGasTurbineTank extends BlockEntityMultiBlockElement impl
         }
     }
 
-
     @Override
     public FluidTank getTank() {
         return tank;
     }
-
 }

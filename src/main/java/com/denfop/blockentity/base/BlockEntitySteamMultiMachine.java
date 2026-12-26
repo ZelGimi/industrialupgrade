@@ -44,8 +44,6 @@ import java.util.List;
 
 public abstract class BlockEntitySteamMultiMachine extends BlockEntityInventory implements
         AudioFixer, IUpdatableTileEvent, IHasRecipe, ISteamMechanism {
-
-
     public final int type;
     public final SteamProcessMultiComponent multi_process;
     public final int sizeWorkingSlot;
@@ -57,7 +55,8 @@ public abstract class BlockEntitySteamMultiMachine extends BlockEntityInventory 
     private boolean sound;
     private Fluids fluid = null;
 
-    public BlockEntitySteamMultiMachine(int energyconsume, int OperationsPerTick, int type, MultiBlockEntity block, BlockPos pos, BlockState state) {
+    public BlockEntitySteamMultiMachine(int energyconsume, int OperationsPerTick, int type, MultiBlockEntity block,
+            BlockPos pos, BlockState state) {
         this(1, energyconsume, OperationsPerTick, type, block, pos, state);
     }
 
@@ -72,13 +71,12 @@ public abstract class BlockEntitySteamMultiMachine extends BlockEntityInventory 
         this.steam = this.addComponent(ComponentSteamEnergy.asBasicSink(this, 1000));
         this.pressure = this.addComponent(PressureComponent.asBasicSink(this, 1));
         fluid = this.addComponent(new Fluids(this));
-        this.fluidTank = fluid.addTank("tank", OperationsPerTick * energyconsume, Inventory.TypeItemSlot.NONE);
+        this.fluidTank = fluid.addTank("tank", OperationsPerTick * energyconsume, Inventory.TypeItemSlot.INPUT);
         steam.setFluidTank(fluidTank);
         this.type = type;
         this.sound = true;
         this.multi_process = this.addComponent(new SteamProcessMultiComponent(this, getMachine()));
     }
-
 
     @Override
     public void readContainerPacket(final CustomPacketBuffer customPacketBuffer) {
@@ -88,7 +86,6 @@ public abstract class BlockEntitySteamMultiMachine extends BlockEntityInventory 
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     @Override
@@ -103,7 +100,6 @@ public abstract class BlockEntitySteamMultiMachine extends BlockEntityInventory 
     }
 
     public void init() {
-
     }
 
     @Override
@@ -120,7 +116,6 @@ public abstract class BlockEntitySteamMultiMachine extends BlockEntityInventory 
         }
         super.addInformation(stack, tooltip);
     }
-
 
     public EnumTypeAudio getTypeAudio() {
         return typeAudio;
@@ -163,18 +158,12 @@ public abstract class BlockEntitySteamMultiMachine extends BlockEntityInventory 
         }
     }
 
-
     public void onUpdate() {
-
     }
-
 
     public List<ItemStack> getDrop() {
-
         return getAuxDrops(0);
-
     }
-
 
     public ItemStack adjustDrop(ItemStack drop, boolean wrench) {
         if (!wrench) {
@@ -196,15 +185,11 @@ public abstract class BlockEntitySteamMultiMachine extends BlockEntityInventory 
     }
 
     public List<ItemStack> getWrenchDrops(Player player, int fortune) {
-
-
         return super.getWrenchDrops(player, fortune);
     }
 
-
     @Override
     public boolean onActivated(Player player, InteractionHand hand, Direction side, Vec3 vec3) {
-
         if (!this.getWorld().isClientSide && FluidHandlerFix.hasFluidHandler(player.getItemInHand(hand)) && fluid != null) {
             for (AbstractComponent component : componentList) {
                 if (component.onBlockActivated(player, hand))
@@ -218,13 +203,11 @@ public abstract class BlockEntitySteamMultiMachine extends BlockEntityInventory 
         }
     }
 
-
     public abstract EnumMultiMachine getMachine();
 
     public void readFromNBT(CompoundTag nbttagcompound) {
         super.readFromNBT(nbttagcompound);
         this.sound = nbttagcompound.getBoolean("sound");
-
     }
 
     public CompoundTag writeToNBT(CompoundTag nbttagcompound) {
@@ -236,9 +219,7 @@ public abstract class BlockEntitySteamMultiMachine extends BlockEntityInventory 
 
     public void updateTileServer(Player player, double event) {
         if (event == 0) {
-
         } else {
-
             sound = !sound;
             new PacketUpdateFieldTile(this, "sound", this.sound);
 
@@ -246,8 +227,6 @@ public abstract class BlockEntitySteamMultiMachine extends BlockEntityInventory 
                 if (this.getTypeAudio() == EnumTypeAudio.ON) {
                     setType(EnumTypeAudio.OFF);
                     new PacketStopSound(getWorld(), this.pos);
-
-
                 }
             }
         }
@@ -257,13 +236,10 @@ public abstract class BlockEntitySteamMultiMachine extends BlockEntityInventory 
         super.onLoaded();
         if (!this.getWorld().isClientSide) {
             new PacketUpdateFieldTile(this, "sound", this.sound);
-
         }
-
     }
 
     public void updateField(String name, CustomPacketBuffer is) {
-
         if (name.equals("sound")) {
             try {
                 this.sound = (boolean) DecoderHandler.decode(is);
@@ -278,18 +254,13 @@ public abstract class BlockEntitySteamMultiMachine extends BlockEntityInventory 
         return this.getMachine().type;
     }
 
-
     public void onUnloaded() {
         super.onUnloaded();
-
-
     }
-
 
     public void updateEntityServer() {
         super.updateEntityServer();
     }
-
 
     public ContainerMenuSteamMultiMachine getGuiContainer(Player player) {
         return new ContainerMenuSteamMultiMachine(player, this, this.sizeWorkingSlot);
@@ -297,16 +268,12 @@ public abstract class BlockEntitySteamMultiMachine extends BlockEntityInventory 
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
-
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenSteamMultiMachine((ContainerMenuSteamMultiMachine) menu);
-
-
     }
-
 
     public int getMode() {
         return 0;
     }
-
 }

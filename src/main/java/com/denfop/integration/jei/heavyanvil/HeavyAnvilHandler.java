@@ -1,6 +1,5 @@
 package com.denfop.integration.jei.heavyanvil;
 
-
 import com.denfop.integration.jei.JeiIngredientHelper;
 import com.denfop.integration.jei.IJeiVariantRecipe;
 import com.denfop.api.Recipes;
@@ -11,14 +10,12 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class HeavyAnvilHandler implements IJeiVariantRecipe {
-
     private static final List<HeavyAnvilHandler> recipes = new ArrayList<>();
-    
+
     private List<List<ItemStack>> inputVariants = new ArrayList<>();
 private final ItemStack input;
     private final ItemStack output;
     private final BaseMachineRecipe container;
-
 
     public HeavyAnvilHandler(ItemStack input, ItemStack output, BaseMachineRecipe container) {
         this.input = input;
@@ -50,8 +47,6 @@ private final ItemStack input;
                     container.input.getInputs().get(0).getInputs().get(0),
                     container.getOutput().items.get(0), container
             ), container);
-
-
         }
     }
 
@@ -66,9 +61,6 @@ private final ItemStack input;
     public ItemStack getOutput() {
         return output;
     }
-
-
-
 
     @Override
     public void setInputVariants(final List<List<ItemStack>> inputVariants) {

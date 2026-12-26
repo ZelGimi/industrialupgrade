@@ -23,13 +23,11 @@ import javax.annotation.Nonnull;
 import java.util.Set;
 
 public enum BlockTankEntity implements MultiBlockEntity {
-
     tank_iu(BlockEntityTank.class, 0),
     adv_tank(BlockEntityAdvTank.class, 1),
     imp_tank(BlockEntityImpTank.class, 2),
     per_tank(BlockEntityPerTank.class, 3),
     ;
-
 
     private final Class<? extends BlockEntityBase> teClass;
     private final int itemMeta;
@@ -41,7 +39,6 @@ public enum BlockTankEntity implements MultiBlockEntity {
 
     BlockTankEntity(final Class<? extends BlockEntityBase> teClass, final int itemMeta) {
         this(teClass, itemMeta, Rarity.UNCOMMON);
-
     }
 
     ;
@@ -50,8 +47,6 @@ public enum BlockTankEntity implements MultiBlockEntity {
         this.teClass = teClass;
         this.itemMeta = itemMeta;
         this.rarity = rarity;
-
-
     }
 
     ;
@@ -71,9 +66,9 @@ public enum BlockTankEntity implements MultiBlockEntity {
         }
         if (this.getTeClass() != null) {
             try {
-                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO, defaultState);
+                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO,
+                        defaultState);
             } catch (Exception e) {
-
             }
         }
     }
@@ -108,7 +103,6 @@ public enum BlockTankEntity implements MultiBlockEntity {
         return this.itemMeta;
     }
 
-
     @Override
     public boolean hasItem() {
         return true;
@@ -121,7 +115,6 @@ public enum BlockTankEntity implements MultiBlockEntity {
 
     @Override
     public boolean hasActive() {
-        // TODO Auto-generated method stub
         return true;
     }
 
@@ -157,8 +150,4 @@ public enum BlockTankEntity implements MultiBlockEntity {
     public BlockEntityBase getDummyTe() {
         return this.dummyTe;
     }
-
-
 }
-
-

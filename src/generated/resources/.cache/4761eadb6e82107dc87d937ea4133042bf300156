@@ -1,4 +1,4 @@
-// 1.20.1	2026-05-30T20:28:03.4891391	Tags for minecraft:block mod id industrialupgrade
+// 1.20.1	2026-12-24T22:48:01.3103078	Tags for minecraft:block mod id industrialupgrade
 a93bea601367478d3c3facfdba1b082f6bdc1530 data/forge/tags/blocks/logs/rubber.json
 73b45880f59041929e6381c695e8cb8c42ed9e98 data/forge/tags/blocks/ores.json
 4910980f39faa457b0c95b03c9e133a2ab04dc63 data/forge/tags/blocks/ores/adamantium.json
@@ -224,12 +224,12 @@ a217ba0c4807904fbaf2651f2a12e2c96665a43c data/forge/tags/blocks/storage_blocks/y
 8a5d827778468c90b4c1cd67550c9f67f8beb10b data/forge/tags/blocks/storage_blocks/zinc.json
 a7cbfab915e48f65130bf215173072fbcad0071d data/forge/tags/blocks/storage_blocks/zirconium.json
 7a21bb057b51b20efaa128c504e683bd5153043c data/industrialupgrade/tags/blocks/logs.json
-374f1f7aa0a994ff94f20c89dedb663581fc0293 data/industrialupgrade/tags/blocks/wrench.json
+302d93c4ceb04fe2968b7708032d6bf4f021994c data/industrialupgrade/tags/blocks/wrench.json
 b229d6a576e35b6d4980624c31fefcae59c1a8fc data/minecraft/tags/blocks/leaves.json
 a93bea601367478d3c3facfdba1b082f6bdc1530 data/minecraft/tags/blocks/logs.json
 f8e09c9dd50a4e5e0ae827af57d106ef4779e04b data/minecraft/tags/blocks/mineable/axe.json
-420f5c54024a8acdab124846274fc6952bb166ef data/minecraft/tags/blocks/mineable/pickaxe.json
+8f93e148b47c787616b31549d4ddde1189c52285 data/minecraft/tags/blocks/mineable/pickaxe.json
 4a18d4702f0a87ed8c8632d6d40d0be5f1948d06 data/minecraft/tags/blocks/mineable/shovel.json
 7579bb5900b167ba76e715b87cd9a636d92db08a data/minecraft/tags/blocks/needs_iron_tool.json
-ad15bb8c3361aec690563df7f964bc085c405356 data/minecraft/tags/blocks/needs_stone_tool.json
+b5e0309d38ceb7e18e5817268a573abbbe484802 data/minecraft/tags/blocks/needs_stone_tool.json
 a6d83cd31fcb47cc3ea38155fa4a855a7c23b27c data/minecraft/tags/blocks/saplings.json

@@ -23,7 +23,6 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
 
 public class BlockEntityMainTank extends BlockEntityMultiBlockElement implements ICell {
-
     public final Fluids fluids;
     public final Fluids.InternalFluidTank tank;
 
@@ -47,8 +46,8 @@ public class BlockEntityMainTank extends BlockEntityMultiBlockElement implements
 
     @Override
     public boolean onActivated(Player player, InteractionHand hand, Direction side, Vec3 vec3) {
-        if (!this.getWorld().isClientSide && FluidHandlerFix.getFluidHandler(player.getItemInHand(hand)) != null && this.getMain() != null) {
-
+        if (!this.getWorld().isClientSide && FluidHandlerFix.getFluidHandler(player.getItemInHand(hand)) != null
+                && this.getMain() != null) {
             return ModUtils.interactWithFluidHandler(player, hand,
                     fluids.getCapability(ForgeCapabilities.FLUID_HANDLER, side)
             );
@@ -57,11 +56,10 @@ public class BlockEntityMainTank extends BlockEntityMultiBlockElement implements
         }
     }
 
-
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
-
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenGasMainTank((ContainerMenuGasTank) menu);
     }
 
@@ -82,5 +80,4 @@ public class BlockEntityMainTank extends BlockEntityMultiBlockElement implements
     public void setFluid(final Fluid fluid) {
         tank.setAcceptedFluids(Fluids.fluidPredicate(fluid));
     }
-
 }

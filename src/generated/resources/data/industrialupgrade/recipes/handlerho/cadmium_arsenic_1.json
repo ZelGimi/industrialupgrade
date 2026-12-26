@@ -1,0 +1,31 @@
+{
+  "type": "industrialupgrade:handlerho",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:basaltheavyore1/theophrastite",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:baseore1/cadmium",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:baseore2/arsenic",
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "input0": 70,
+    "input1": 30,
+    "temperature": 4000
+  }
+}

@@ -8,7 +8,6 @@ import com.denfop.containermenu.ContainerMenuSaplingGardener;
 import net.minecraft.resources.ResourceLocation;
 
 public class ScreenSaplingGardener<T extends ContainerMenuSaplingGardener> extends ScreenMain<ContainerMenuSaplingGardener> {
-
     public ScreenSaplingGardener(ContainerMenuSaplingGardener guiContainer) {
         super(guiContainer);
         this.addComponent(new ScreenWidget(this, 98, 45, EnumTypeComponent.ENERGY_WEIGHT,
@@ -16,10 +15,8 @@ public class ScreenSaplingGardener<T extends ContainerMenuSaplingGardener> exten
         ));
     }
 
-
     @Override
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine.png");
     }
-
 }

@@ -10,12 +10,10 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityPhotonicGearMachine extends BlockEntityMultiMachine {
-
     public BlockEntityPhotonicGearMachine(BlockPos pos, BlockState state) {
         super(
                 EnumMultiMachine.Pho_Gearing, BlocksPhotonicMachine.photonic_gearing, pos, state
         );
-
     }
 
     @Override
@@ -36,6 +34,4 @@ public class BlockEntityPhotonicGearMachine extends BlockEntityMultiMachine {
     public EnumMultiMachine getMachine() {
         return EnumMultiMachine.Pho_Gearing;
     }
-
-
 }

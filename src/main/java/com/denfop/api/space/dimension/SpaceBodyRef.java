@@ -23,7 +23,6 @@ public record SpaceBodyRef(
         EnumType type,
         EnumRing ring
 ) {
-
     public boolean isSatellite() {
         return this.kind == Kind.SATELLITE;
     }

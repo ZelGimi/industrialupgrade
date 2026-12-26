@@ -7,7 +7,6 @@ import java.util.List;
 import java.util.Objects;
 
 public class SystemTick<T, E> {
-
     private final T source;
     LinkedList<IConductor> conductors = new LinkedList<>();
     private List<E> energyPaths;
@@ -15,7 +14,6 @@ public class SystemTick<T, E> {
     public SystemTick(T source, List<E> list) {
         this.source = source;
         this.energyPaths = list;
-
     }
 
     public LinkedList<IConductor> getConductors() {
@@ -30,7 +28,6 @@ public class SystemTick<T, E> {
         return source;
     }
 
-
     @Override
     public boolean equals(final Object o) {
         if (this == o) {
@@ -42,7 +39,6 @@ public class SystemTick<T, E> {
         SystemTick that = (SystemTick) o;
         return source == that.source;
     }
-
 
     @Override
     public int hashCode() {
@@ -56,6 +52,4 @@ public class SystemTick<T, E> {
     public void setList(final List<E> energyPaths) {
         this.energyPaths = energyPaths;
     }
-
-
 }

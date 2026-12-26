@@ -3,7 +3,6 @@ package com.denfop.blockentity.adv_cokeoven;
 import com.denfop.api.multiblock.IMainMultiBlock;
 
 public interface IMain extends IMainMultiBlock {
-
     IInputFluid getInputFluid();
 
     void setInputFluid(IInputFluid blastInputFluid);
@@ -12,11 +11,9 @@ public interface IMain extends IMainMultiBlock {
 
     void setOutputFluid(IOutputFluid blastInputFluid);
 
-
     double getProgress();
 
     IHeat getHeat();
 
     void setHeat(IHeat blastHeat);
-
 }

@@ -1,0 +1,9 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:directory",
+      "source": "blocks/crop",
+      "prefix": "blocks/crop/"
+    }
+  ]
+}

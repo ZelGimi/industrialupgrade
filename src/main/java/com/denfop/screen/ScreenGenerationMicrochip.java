@@ -13,7 +13,6 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
 public class ScreenGenerationMicrochip<T extends ContainerMenuBaseGenerationChipMachine> extends ScreenMain<ContainerMenuBaseGenerationChipMachine> {
-
     public final ContainerMenuBaseGenerationChipMachine container;
 
     public ScreenGenerationMicrochip(
@@ -25,7 +24,8 @@ public class ScreenGenerationMicrochip<T extends ContainerMenuBaseGenerationChip
         this.addComponent(new ScreenWidget(this, 127, 52, EnumTypeComponent.SOUND_BUTTON,
                 new WidgetDefault<>(new ComponentSoundButton(this.container.base, 10, this.container.base))
         ));
-        this.addComponent(new ScreenWidget(this, 7, 62, EnumTypeComponent.ENERGY, new WidgetDefault<>(this.container.base.energy)));
+        this.addComponent(new ScreenWidget(this, 7, 62, EnumTypeComponent.ENERGY, new WidgetDefault<>(this.container.base
+                .energy)));
         this.addComponent(new ScreenWidget(this, 68, 60, EnumTypeComponent.HEAT,
                 new WidgetDefault<>(container1.base.heat)
         ));
@@ -34,9 +34,7 @@ public class ScreenGenerationMicrochip<T extends ContainerMenuBaseGenerationChip
     @Override
     protected void drawForegroundLayer(GuiGraphics poseStack, int par1, int par2) {
         super.drawForegroundLayer(poseStack, par1, par2);
-
     }
-
 
     protected void drawBackgroundAndTitle(GuiGraphics poseStack, float partialTicks, int mouseX, int mouseY) {
         this.bindTexture();
@@ -49,9 +47,9 @@ public class ScreenGenerationMicrochip<T extends ContainerMenuBaseGenerationChip
         int xoffset = (this.width - this.imageWidth) / 2;
         int yoffset = (this.height - this.imageHeight) / 2;
         this.bindTexture();
-        int progress = (int) (15.0F * this.container.base.componentProgress.getBar());
-        int progress1 = (int) (10.0F * this.container.base.componentProgress.getBar());
-        int progress2 = (int) (20F * this.container.base.componentProgress.getBar());
+        int progress = (int)(15.0F * this.container.base.componentProgress.getBar());
+        int progress1 = (int)(10.0F * this.container.base.componentProgress.getBar());
+        int progress2 = (int)(20F * this.container.base.componentProgress.getBar());
 
         if (progress > 0) {
             drawTexturedModalRect(poseStack, xoffset + 28, yoffset + 12, 176, 34, progress + 1, 32);
@@ -62,8 +60,6 @@ public class ScreenGenerationMicrochip<T extends ContainerMenuBaseGenerationChip
         if (progress2 > 0) {
             drawTexturedModalRect(poseStack, xoffset + 89, yoffset + 22, 176, 86, progress2 + 1, 8);
         }
-
-
     }
 
     public String getName() {
@@ -73,5 +69,4 @@ public class ScreenGenerationMicrochip<T extends ContainerMenuBaseGenerationChip
     public ResourceLocation getTexture() {
         return new ResourceLocation(Constants.TEXTURES, "textures/gui/GUICirsuit.png".toLowerCase());
     }
-
 }

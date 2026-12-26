@@ -7,15 +7,14 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
 
 public class HsvColorPaletteWidget extends AbstractWidget {
-
     private final Listener listener;
     private float hue;
     private float saturation;
     private float value;
     private boolean dragging;
     public HsvColorPaletteWidget(int x, int y, int width, int height,
-                                 float hue, float saturation, float value,
-                                 Listener listener) {
+            float hue, float saturation, float value,
+            Listener listener) {
         super(x, y, width, height, Component.empty());
         this.hue = hue;
         this.saturation = saturation;
@@ -34,7 +33,8 @@ public class HsvColorPaletteWidget extends AbstractWidget {
 
     @Override
     protected void renderWidget(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-        ColorPickerRenderUtil.drawInsetPanel(graphics, this.getX(), this.getY(), this.width, this.height, 0xFF11161D, 0xFF2D3542);
+        ColorPickerRenderUtil.drawInsetPanel(graphics, this.getX(), this.getY(), this.width, this.height, 0xFF11161D,
+                0xFF2D3542);
 
         int innerX = this.getX() + 1;
         int innerY = this.getY() + 1;
@@ -97,8 +97,8 @@ public class HsvColorPaletteWidget extends AbstractWidget {
     }
 
     private void updateFromMouse(double mouseX, double mouseY) {
-        float localX = (float) ((mouseX - (this.getX() + 1)) / (double) (this.width - 2));
-        float localY = (float) ((mouseY - (this.getY() + 1)) / (double) (this.height - 2));
+        float localX = (float)((mouseX - (this.getX() + 1)) / (double)(this.width - 2));
+        float localY = (float)((mouseY - (this.getY() + 1)) / (double)(this.height - 2));
 
         this.saturation = Mth.clamp(localX, 0.0F, 1.0F);
         this.value = 1.0F - Mth.clamp(localY, 0.0F, 1.0F);

@@ -35,7 +35,6 @@ import java.util.List;
 import java.util.Map;
 
 public class ReactorSchemesFluidSimpleCategory extends ScreenMain implements IRecipeCategory<ReactorSchemesFluidSimpleHandler> {
-
     private final IGuiHelper guiHelper;
     private final ContainerMenuMultiMachine container1;
     JeiInform jeiInform;
@@ -54,7 +53,8 @@ public class ReactorSchemesFluidSimpleCategory extends ScreenMain implements IRe
         this.jeiInform = jeiInform;
         this.title = net.minecraft.network.chat.Component.literal(getTitles());
         this.guiHelper = guiHelper;
-        bg = guiHelper.createDrawable(new ResourceLocation(Constants.MOD_ID, "textures/gui/guifluidreactor" +
+        bg = guiHelper.createDrawable(new ResourceLocation(Constants.MOD_ID, "textures/gui/guifluidreactor"
+                +
                         ".png"), 37, 14, 143 - 37,
                 122
         );
@@ -66,7 +66,8 @@ public class ReactorSchemesFluidSimpleCategory extends ScreenMain implements IRe
         this.componentList.clear();
     }
 
-    public static ItemStack[] convertPatternToLayout(List<String> pattern, List<Tuple<Character, Item>> keys, int width, int height) {
+    public static ItemStack[] convertPatternToLayout(List<String> pattern, List<Tuple<Character, Item>> keys,
+            int width, int height) {
         ItemStack[] layout = new ItemStack[width * height];
 
         Map<Character, ItemStack> keyMap = new HashMap<>();
@@ -86,7 +87,6 @@ public class ReactorSchemesFluidSimpleCategory extends ScreenMain implements IRe
                 }
             }
         }
-
 
         for (int y = pattern.size(); y < height; y++) {
             for (int x = 0; x < width; x++) {
@@ -115,26 +115,25 @@ public class ReactorSchemesFluidSimpleCategory extends ScreenMain implements IRe
     }
 
     @Override
-    public void draw(ReactorSchemesFluidSimpleHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX, double mouseY) {
+    public void draw(ReactorSchemesFluidSimpleHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack,
+            double mouseX, double mouseY) {
         String nameReactor1 = Localization.translate("multiblock." + recipe.getReactors().getNameReactor().toLowerCase());
         draw(stack, nameReactor1, -5, -20, ModUtils.convertRGBAcolorToInt(0, 0, 0));
     }
 
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, ReactorSchemesFluidSimpleHandler recipe, IFocusGroup focuses) {
-
-        final List<ItemStack> inputs = Arrays.asList(convertPatternToLayout(recipe.getPattern(), recipe.getInput(), recipe.getReactors().getWidth(), recipe.getReactors().getHeight()));
+        final List<ItemStack> inputs = Arrays.asList(convertPatternToLayout(recipe.getPattern(), recipe.getInput(),
+                recipe.getReactors().getWidth(), recipe.getReactors().getHeight()));
         int i = 0;
         for (; i < inputs.size(); i++) {
             if (!inputs.get(i).isEmpty())
-                builder.addSlot(RecipeIngredientRole.INPUT, 60 - 37 + (i % recipe.getReactors().getWidth()) * 18, 47 - 14 + (i / recipe.getReactors().getHeight()) * 18).addItemStack(inputs.get(i));
-
+                builder.addSlot(RecipeIngredientRole.INPUT, 60 - 37 + (i % recipe.getReactors().getWidth()) * 18,
+                        47 - 14 + (i / recipe.getReactors().getHeight()) * 18).addItemStack(inputs.get(i));
         }
     }
 
     protected ResourceLocation getTexture() {
         return background;
     }
-
-
 }

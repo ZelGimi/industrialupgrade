@@ -1,0 +1,23 @@
+{
+  "type": "industrialupgrade:replicator",
+  "inputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "forge:ingots/strontium",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "forge:ingots/strontium",
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "matter": 0.025
+  }
+}

@@ -26,7 +26,6 @@ import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.fluids.capability.templates.FluidTank;
 
 public class BlockEntitySmelteryFuelTank extends BlockEntityMultiBlockElement implements IFuelTank {
-
     private final Fluids fluids;
     private final Fluids.InternalFluidTank fluidTank;
     private double speed;
@@ -35,13 +34,13 @@ public class BlockEntitySmelteryFuelTank extends BlockEntityMultiBlockElement im
         super(BlockSmelteryEntity.smeltery_fuel_tank, pos, state);
         this.fluids = this.addComponent(new Fluids(this));
         this.fluidTank = this.fluids.addTank("fluids", 10000);
-        this.fluidTank.setAcceptedFluids(Fluids.fluidPredicate(net.minecraft.world.level.material.Fluids.LAVA, FluidName.fluidpahoehoe_lava.getInstance().get()));
+        this.fluidTank.setAcceptedFluids(Fluids.fluidPredicate(net.minecraft.world.level.material.Fluids.LAVA,
+                FluidName.fluidpahoehoe_lava.getInstance().get()));
     }
 
     @Override
     public boolean onActivated(Player player, InteractionHand hand, Direction side, Vec3 vec3) {
         if (!this.getWorld().isClientSide && FluidHandlerFix.getFluidHandler(player.getItemInHand(hand)) != null) {
-
             return ModUtils.interactWithFluidHandler(player, hand,
                     fluids.getCapability(ForgeCapabilities.FLUID_HANDLER, side)
             );
@@ -49,7 +48,6 @@ public class BlockEntitySmelteryFuelTank extends BlockEntityMultiBlockElement im
             return super.onActivated(player, hand, side, vec3);
         }
     }
-
 
     @Override
     public void updateEntityServer() {
@@ -76,7 +74,8 @@ public class BlockEntitySmelteryFuelTank extends BlockEntityMultiBlockElement im
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenSmelteryFuelTank((ContainerMenuSmelteryFuelTank) menu);
     }
 
@@ -99,5 +98,4 @@ public class BlockEntitySmelteryFuelTank extends BlockEntityMultiBlockElement im
     public double getSpeed() {
         return this.speed;
     }
-
 }

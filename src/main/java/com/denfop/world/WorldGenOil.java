@@ -17,8 +17,6 @@ import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConf
 import net.minecraftforge.common.Tags;
 
 public class WorldGenOil extends Feature<NoneFeatureConfiguration> {
-
-
     final FluidName[] fluids = new FluidName[]{FluidName.fluidpetroleum, FluidName.fluidsweet_medium_oil,
             FluidName.fluidsweet_heavy_oil, FluidName.fluidsour_light_oil, FluidName.fluidsour_medium_oil,
             FluidName.fluidsour_heavy_oil};
@@ -28,7 +26,6 @@ public class WorldGenOil extends Feature<NoneFeatureConfiguration> {
     public WorldGenOil(Codec<NoneFeatureConfiguration> codec) {
         super(codec);
     }
-
 
     @Override
     public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
@@ -103,7 +100,6 @@ public class WorldGenOil extends Feature<NoneFeatureConfiguration> {
                     if (n != 0) {
                         final BlockState block_state1 = world.getBlockState(new BlockPos(x + j, y + m, z + k));
 
-
                         if (m >= 4 && block_state1.liquid()) {
                             return false;
                         }
@@ -120,10 +116,9 @@ public class WorldGenOil extends Feature<NoneFeatureConfiguration> {
                 for (m = 0; m < 8; m++) {
                     boolean need = arrayOfBoolean[(j * 16 + k) * 8 + m];
                     if (need) {
-
-                        world.setBlock(new BlockPos(x + j, y + m, z + k), m >= 4 ? Blocks.AIR.defaultBlockState() :
+                        world.setBlock(new BlockPos(x + j, y + m, z + k), m >= 4 ? Blocks.AIR.defaultBlockState()
+                                :
                                 this.spreadBlock, 2);
-
                     }
                     if (m >= 4) {
                         BlockState block_states = null;
@@ -134,7 +129,8 @@ public class WorldGenOil extends Feature<NoneFeatureConfiguration> {
                                 && (block_states.getBlock() == Blocks.DIRT || block_states
                                 .getBlock() == Blocks.WATER)
                                 && world.getBrightness(LightLayer.SKY, new BlockPos(x + k, y + m - 1, z + k)) > 0) {
-                            world.setBlock(new BlockPos(x + j, y + m - 1, z + k), Blocks.GRASS.defaultBlockState(), 2);
+                            world.setBlock(new BlockPos(x + j, y + m - 1, z + k), Blocks.GRASS.defaultBlockState(),
+                                    2);
                         }
                     }
                 }

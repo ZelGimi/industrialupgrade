@@ -1,13 +1,10 @@
 package com.denfop.api.otherenergies.transport;
 
-
 import net.minecraft.core.Direction;
 import net.minecraftforge.fluids.capability.IFluidHandler;
 import net.minecraftforge.items.IItemHandler;
 
 public class Path {
-
-
     final ITransportSink target;
 
     final Direction targetDirection;
@@ -29,9 +26,7 @@ public class Path {
         return (handler instanceof IItemHandler) ? (IItemHandler) handler : null;
     }
 
-
     public IFluidHandler getFluidHandler() {
         return (handler instanceof IFluidHandler) ? (IFluidHandler) handler : null;
     }
-
 }

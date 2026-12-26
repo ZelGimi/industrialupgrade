@@ -18,7 +18,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class BlockEntityOutputFluid extends BlockEntityMultiBlockElement implements IOutput {
-
     public List<Fluids> internalFluidTankList = new ArrayList<>();
 
     public BlockEntityOutputFluid(MultiBlockEntity block, BlockPos pos, BlockState state) {
@@ -36,11 +35,10 @@ public class BlockEntityOutputFluid extends BlockEntityMultiBlockElement impleme
     }
 
     @Override
-    public @NotNull <T> LazyOptional<T> getCapability(@NotNull Capability<T> cap, @Nullable Direction facing) {
+    public @NotNull
+    <T> LazyOptional<T> getCapability(@NotNull Capability<T> cap, @Nullable Direction facing) {
         if (cap == ForgeCapabilities.FLUID_HANDLER)
             return LazyOptional.of(() -> (T) new FluidHandlerReactor(this.internalFluidTankList)).cast();
         return super.getCapability(cap, facing);
     }
-
-
 }

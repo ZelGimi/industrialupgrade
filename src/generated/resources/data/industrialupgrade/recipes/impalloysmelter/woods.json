@@ -1,0 +1,41 @@
+{
+  "type": "industrialupgrade:impalloysmelter",
+  "inputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "forge:ingots/tin",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "forge:ingots/lead",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "forge:ingots/bismuth",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "forge:ingots/cadmium",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:alloyingot/woods",
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "temperature": 5000
+  }
+}

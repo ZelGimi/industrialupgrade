@@ -1,0 +1,29 @@
+{
+  "type": "industrialupgrade:welding",
+  "inputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "forge:rods/iridium",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "forge:plates/iridium",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:crafting_elements/crafting_343_element",
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "temperature": 4000
+  }
+}

@@ -36,7 +36,8 @@ public class RecipesPowerUtils {
 
                 Character.valueOf('A'), IUItem.advancedAlloy,
 
-                Character.valueOf('B'), BlockEntityGenerationMicrochip.getLevelCircuit(IUItem.electronicCircuit, 2),
+                Character.valueOf('B'), BlockEntityGenerationMicrochip.getLevelCircuit(IUItem.electronicCircuit,
+                    2),
 
                 Character.valueOf('C'), ItemStackHelper.fromData(PowerUtils.module_ic),
 
@@ -50,7 +51,8 @@ public class RecipesPowerUtils {
 
                 Character.valueOf('A'), IUItem.advancedAlloy,
 
-                Character.valueOf('B'), BlockEntityGenerationMicrochip.getLevelCircuit(IUItem.advancedCircuit, 3),
+                Character.valueOf('B'), BlockEntityGenerationMicrochip.getLevelCircuit(IUItem.advancedCircuit,
+                    3),
 
                 Character.valueOf('C'), ItemStackHelper.fromData(PowerUtils.module_ic),
 
@@ -69,7 +71,5 @@ public class RecipesPowerUtils {
 
                 Character.valueOf('D'),
                 ItemStackHelper.fromData(IUItem.core, 1, 3)});
-
     }
-
 }

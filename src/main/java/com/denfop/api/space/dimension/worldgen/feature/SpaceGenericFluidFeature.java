@@ -23,7 +23,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class SpaceGenericFluidFeature extends Feature<SpaceFluidFeatureConfig> {
-
     public SpaceGenericFluidFeature(final Codec<SpaceFluidFeatureConfig> codec) {
         super(codec);
     }
@@ -128,8 +127,8 @@ public class SpaceGenericFluidFeature extends Feature<SpaceFluidFeatureConfig> {
                 for (int z = -radius; z <= radius; z++) {
                     final double noise = 1.0D + random.nextDouble() * 0.20D;
                     final double eq =
-                            (x * x + z * z) / (double) (radius * radius)
-                                    + (y * y) / Math.max(1.0D, (double) (vertical * vertical));
+                            (x * x + z * z) / (double)(radius * radius)
+                                    + (y * y) / Math.max(1.0D,(double)(vertical * vertical));
 
                     if (eq > noise) {
                         continue;
@@ -275,7 +274,8 @@ public class SpaceGenericFluidFeature extends Feature<SpaceFluidFeatureConfig> {
         final int radius = random.nextIntBetweenInclusive(scaledRadiusMin(config), scaledRadiusMax(config));
         int placed = placeSimpleEllipsoid(level, origin, radius, 1, fluid, config, true, changed);
 
-        final BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos(origin.getX(), origin.getY(), origin.getZ());
+        final BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos(origin.getX(), origin.getY(),
+                origin.getZ());
         final int height = random.nextIntBetweenInclusive(2, 5);
 
         for (int i = 0; i < height; i++) {
@@ -330,8 +330,8 @@ public class SpaceGenericFluidFeature extends Feature<SpaceFluidFeatureConfig> {
             for (int y = -radius; y <= radius; y++) {
                 for (int z = -radius; z <= radius; z++) {
                     final double eq =
-                            (x * x + z * z) / (double) (radius * radius)
-                                    + (y * y) / Math.max(1.0D, (double) (radius * radius));
+                            (x * x + z * z) / (double)(radius * radius)
+                                    + (y * y) / Math.max(1.0D,(double)(radius * radius));
 
                     if (eq > 1.0D) {
                         continue;
@@ -362,7 +362,7 @@ public class SpaceGenericFluidFeature extends Feature<SpaceFluidFeatureConfig> {
             final SpaceFluidFeatureConfig config,
             final List<BlockPos> changed
     ) {
-        final int steps = Math.max(1, (int) Math.sqrt(from.distSqr(to)));
+        final int steps = Math.max(1,(int) Math.sqrt(from.distSqr(to)));
         int placed = 0;
 
         for (int i = 0; i <= steps; i++) {
@@ -396,8 +396,8 @@ public class SpaceGenericFluidFeature extends Feature<SpaceFluidFeatureConfig> {
             for (int y = -verticalRadius; y <= verticalRadius; y++) {
                 for (int z = -horizontalRadius; z <= horizontalRadius; z++) {
                     final double eq =
-                            (x * x + z * z) / (double) (horizontalRadius * horizontalRadius)
-                                    + (y * y) / Math.max(1.0D, (double) (verticalRadius * verticalRadius));
+                            (x * x + z * z) / (double)(horizontalRadius * horizontalRadius)
+                                    + (y * y) / Math.max(1.0D,(double)(verticalRadius * verticalRadius));
 
                     if (eq > 1.0D) {
                         continue;

@@ -7,7 +7,6 @@ import net.minecraft.world.item.ItemStack;
 import java.util.List;
 
 public final class AbilityBlockBreaker {
-
     private AbilityBlockBreaker() {
     }
 
@@ -30,7 +29,6 @@ public final class AbilityBlockBreaker {
             if (player.level().getBlockState(pos).isAir()) {
                 continue;
             }
-
 
             if (player.gameMode.destroyBlock(pos)) {
                 broken++;

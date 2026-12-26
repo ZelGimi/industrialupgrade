@@ -14,19 +14,14 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import java.io.IOException;
 
 public class PacketUpdateTile implements IPacket {
-
     public PacketUpdateTile() {
-
     }
 
     public PacketUpdateTile(BlockEntityBase te) {
-
         IUCore.network.getServer().addTileToUpdate(te);
-
     }
 
     public PacketUpdateTile(CustomPacketBuffer data, ServerPlayer player) {
-
         IUCore.network.getServer().sendPacket(data, player);
     }
 
@@ -34,24 +29,19 @@ public class PacketUpdateTile implements IPacket {
         if (world.isLoaded(pos)) {
             BlockEntity te = world.getBlockEntity(pos);
             if (teClass != null && (te == null || te.getClass() != teClass || te.isRemoved() || te.getLevel() != world)) {
-
                 System.out.println(2);
             } else {
                 if (te == null) {
                     return;
                 }
 
-
                 if (te.isRemoved() || te.getLevel() != world) {
                     return;
                 }
-
-
             }
             final CustomPacketBuffer buf = new CustomPacketBuffer();
             buf.writeBytes(is);
             ((BlockEntityBase) te).readPacket(buf);
-
         }
     }
 
@@ -69,7 +59,8 @@ public class PacketUpdateTile implements IPacket {
             throw new RuntimeException(e);
         }
         int firstPart = is.readShort();
-        Class<? extends BlockEntityBase> teClass = ((MultiBlockEntity) TileBlockCreator.instance.get(firstPart).teInfo.getListBlock().get(0)).getTeClass();
+        Class<? extends BlockEntityBase> teClass = ((MultiBlockEntity) TileBlockCreator.instance.get(firstPart).teInfo.getListBlock()
+                .get(0)).getTeClass();
         byte[] bytes = new byte[is.writerIndex() - is.readerIndex()];
         is.readBytes(bytes);
         if (!(is.readerIndex() < is.writerIndex())) {
@@ -81,5 +72,4 @@ public class PacketUpdateTile implements IPacket {
     public EnumTypePacket getPacketType() {
         return EnumTypePacket.SERVER;
     }
-
 }

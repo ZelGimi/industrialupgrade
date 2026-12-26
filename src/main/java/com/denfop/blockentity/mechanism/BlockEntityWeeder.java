@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.blockentity.MultiBlockEntity;
@@ -44,7 +43,6 @@ import java.util.List;
 import java.util.Set;
 
 public class BlockEntityWeeder extends BlockEntityInventory implements IUpgradableBlock {
-
     private static final int RADIUS = 8;
     public final Inventory slot;
     public final Energy energy;
@@ -70,8 +68,10 @@ public class BlockEntityWeeder extends BlockEntityInventory implements IUpgradab
         this.energy = this.addComponent(Energy.asBasicSink(this, 1024, 4));
         this.upgradeSlot = new InventoryUpgrade(this, 4);
         this.componentUpgrade = this.addComponent(new ComponentUpgradeSlots(this, upgradeSlot));
-        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("weeder_soil_pollution_amount", 0.1D)));
-        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("weeder_air_pollution_amount", 0.1D)));
+        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("weeder_soil_pollution_amount",
+                0.1D)));
+        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("weeder_air_pollution_amount",
+                0.1D)));
         visible = this.addComponent(new ComponentVisibleArea(this));
     }
 
@@ -109,7 +109,8 @@ public class BlockEntityWeeder extends BlockEntityInventory implements IUpgradab
         super.onLoaded();
         visible.aabb = searchArea;
         if (!this.getWorld().isClientSide) {
-            this.player = new FakePlayerSpawner(level);
+            this.player = FakePlayerSpawner.playerSpawner == null ? new FakePlayerSpawner(getWorld()) : FakePlayerSpawner
+                    .playerSpawner;
             final AABB aabb = searchArea;
             int j2 = Mth.floor((aabb.minX - 2) / 16.0D);
             int k2 = Mth.ceil((aabb.maxX + 2) / 16.0D);
@@ -137,8 +138,8 @@ public class BlockEntityWeeder extends BlockEntityInventory implements IUpgradab
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
-
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenWeeder((ContainerMenuWeeder) menu);
     }
 
@@ -166,7 +167,7 @@ public class BlockEntityWeeder extends BlockEntityInventory implements IUpgradab
                 for (TileEntityCrop crop : crops) {
                     if (this.energy.getEnergy() > 5 && !this.slot.get(0).isEmpty() && crop.isLoaded) {
                         if (this.contains(crop.getPos()) && crop.getCrop() != null && crop.getCrop().getId() == 3) {
-                            this.slot.get(0).hurtAndBreak(1, player, (p) -> p.broadcastBreakEvent(EquipmentSlot.MAINHAND));
+                            this.slot.get(0).hurtAndBreak(1, player,(p) -> p.broadcastBreakEvent(EquipmentSlot.MAINHAND));
                             crop.resetCrop();
                             this.energy.useEnergy(5);
                         }
@@ -176,7 +177,6 @@ public class BlockEntityWeeder extends BlockEntityInventory implements IUpgradab
                 }
             }
         }
-
     }
 
     private void updateCrop() {
@@ -185,6 +185,4 @@ public class BlockEntityWeeder extends BlockEntityInventory implements IUpgradab
             this.list.add(CropNetwork.instance.getCropsFromChunk(level, chunk));
         }
     }
-
-
 }

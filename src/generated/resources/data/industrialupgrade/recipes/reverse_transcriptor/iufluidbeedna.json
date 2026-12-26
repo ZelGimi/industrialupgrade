@@ -1,0 +1,20 @@
+{
+  "type": "industrialupgrade:reverse_transcriptor",
+  "inputs": [
+    {
+      "type": "fluid",
+      "amount": 1000,
+      "id": "industrialupgrade:iufluidbeerna",
+      "toFluidRecipe": true
+    }
+  ],
+  "isFluidRecipe": true,
+  "outputs": [
+    {
+      "type": "fluid",
+      "amount": 500,
+      "id": "industrialupgrade:iufluidbeedna",
+      "toFluidRecipe": true
+    }
+  ]
+}

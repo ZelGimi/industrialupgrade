@@ -19,7 +19,8 @@ public class StarRecipe implements Recipe<Container> {
     public Integer angle;
     public Double size;
 
-    public StarRecipe(ResourceLocation id, String name, String systemName, String texturePath, Integer angle, Double size) {
+    public StarRecipe(ResourceLocation id, String name, String systemName, String texturePath, Integer angle,
+            Double size) {
         this.id = id;
         this.name = name;
         this.systemName = systemName;
@@ -38,7 +39,6 @@ public class StarRecipe implements Recipe<Container> {
         return ItemStack.EMPTY;
     }
 
-
     @Override
     public boolean canCraftInDimensions(int width, int height) {
         return true;
@@ -49,12 +49,10 @@ public class StarRecipe implements Recipe<Container> {
         return ItemStack.EMPTY;
     }
 
-
     @Override
     public ResourceLocation getId() {
         return id;
     }
-
 
     @Override
     public RecipeSerializer<?> getSerializer() {

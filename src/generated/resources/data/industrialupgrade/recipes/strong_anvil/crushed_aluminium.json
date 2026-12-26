@@ -1,0 +1,20 @@
+{
+  "type": "industrialupgrade:strong_anvil",
+  "inputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "forge:raw_materials/aluminium",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "tag",
+      "amount": 2,
+      "id": "forge:crushed/aluminium",
+      "toFluidRecipe": false
+    }
+  ]
+}

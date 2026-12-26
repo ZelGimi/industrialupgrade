@@ -4,7 +4,6 @@ import com.denfop.blockentity.mechanism.BlockEntitySolidFluidMixer;
 import net.minecraft.world.entity.player.Player;
 
 public class ContainerMenuSolidFluidMixer extends ContainerMenuFullInv<BlockEntitySolidFluidMixer> {
-
     public ContainerMenuSolidFluidMixer(Player var1, BlockEntitySolidFluidMixer tileEntity1) {
         super(var1, tileEntity1, 206);
 
@@ -22,5 +21,4 @@ public class ContainerMenuSolidFluidMixer extends ContainerMenuFullInv<BlockEnti
             ));
         }
     }
-
 }

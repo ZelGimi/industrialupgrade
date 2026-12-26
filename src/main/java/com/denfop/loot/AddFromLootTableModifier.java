@@ -12,10 +12,8 @@ import net.minecraftforge.common.loot.LootModifier;
 import net.minecraftforge.registries.RegistryObject;
 
 public class AddFromLootTableModifier extends LootModifier {
-
     public static final Codec<AddFromLootTableModifier> CODEC = RecordCodecBuilder.create(instance ->
             codecStart(instance)
-
 
                     .and(ResourceLocation.CODEC.fieldOf("loot_table").forGetter(modifier -> modifier.lootTable))
                     .apply(instance, AddFromLootTableModifier::new)

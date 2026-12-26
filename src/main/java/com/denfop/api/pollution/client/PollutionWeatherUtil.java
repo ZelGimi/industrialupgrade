@@ -5,7 +5,6 @@ import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.util.Mth;
 
 public final class PollutionWeatherUtil {
-
     private PollutionWeatherUtil() {
     }
 
@@ -86,13 +85,13 @@ public final class PollutionWeatherUtil {
         }
 
         if (radiation > 0.01F) {
-            int radRain = mixPair(PollutionVisualColors.RADIATION_FOG, PollutionVisualColors.RADIATION_OVERLAY, 0.60F);
+            int radRain = mixPair(PollutionVisualColors.RADIATION_FOG, PollutionVisualColors.RADIATION_OVERLAY,
+                    0.60F);
             color = PollutionVisualColors.lerpColor(color, radRain, radiation * 0.92F);
         }
 
         return color;
     }
-
 
     public static boolean shouldReplaceVanillaWeather(Minecraft minecraft, PollutionVisualData state, float partialTick) {
         if (minecraft == null || minecraft.level == null || minecraft.player == null || !state.isActive()) {
@@ -105,6 +104,4 @@ public final class PollutionWeatherUtil {
 
         return getPollutedPrecipitationStrength(minecraft, state, partialTick) > 0.025F;
     }
-
-
 }

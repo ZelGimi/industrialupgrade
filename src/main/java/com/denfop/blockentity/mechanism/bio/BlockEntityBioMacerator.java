@@ -13,8 +13,6 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityBioMacerator extends BlockEntityBioMultiMachine {
-
-
     public BlockEntityBioMacerator(BlockPos pos, BlockState state) {
         super(
                 EnumMultiMachine.MACERATOR.usagePerTick,
@@ -40,10 +38,8 @@ public class BlockEntityBioMacerator extends BlockEntityBioMultiMachine {
         return Localization.translate("iu.blockMacerator.name");
     }
 
-
     @Override
     public SoundEvent getSound() {
         return EnumSound.steam.getSoundEvent();
     }
-
 }

@@ -5,12 +5,10 @@ import net.minecraft.world.level.Level;
 import net.minecraftforge.event.level.LevelEvent;
 
 public class RocketPadReLoadEvent extends LevelEvent {
-
     public final IRocketLaunchPad table;
 
     public RocketPadReLoadEvent(Level world, IRocketLaunchPad table) {
         super(world);
         this.table = table;
     }
-
 }

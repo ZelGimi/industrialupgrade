@@ -14,18 +14,17 @@ import net.minecraft.world.level.Level;
 import java.util.List;
 
 public class ColonyRecipe implements Recipe<Container> {
-    final String bodyName;
-    final List<IInputItemStack> input;
-    final int level;
+    public final String bodyName;
+    public final List<IInputItemStack> input;
+    public final List<Integer> level;
     private final ResourceLocation id;
 
-    public ColonyRecipe(ResourceLocation id, String bodyName, List<IInputItemStack> input, int level) {
+    public ColonyRecipe(ResourceLocation id, String bodyName, List<IInputItemStack> input, List<Integer> level) {
         this.id = id;
         this.bodyName = bodyName;
         this.input = input;
         this.level = level;
     }
-
 
     @Override
     public boolean matches(Container inv, Level world) {
@@ -37,7 +36,6 @@ public class ColonyRecipe implements Recipe<Container> {
         return ItemStack.EMPTY;
     }
 
-
     @Override
     public boolean canCraftInDimensions(int width, int height) {
         return true;
@@ -48,12 +46,10 @@ public class ColonyRecipe implements Recipe<Container> {
         return ItemStack.EMPTY;
     }
 
-
     @Override
     public ResourceLocation getId() {
         return id;
     }
-
 
     @Override
     public RecipeSerializer<?> getSerializer() {

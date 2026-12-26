@@ -28,7 +28,6 @@ import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import java.io.IOException;
 
 public class BlockEntityMainTank extends BlockEntityMultiBlockElement implements ITank {
-
     public final Fluids fluids;
     public final Fluids.InternalFluidTank tank;
     public int level = 0;
@@ -44,7 +43,7 @@ public class BlockEntityMainTank extends BlockEntityMultiBlockElement implements
     public void updateEntityServer() {
         super.updateEntityServer();
         tank.setCanAccept(this.getMain() != null && this.getMain().isFull());
-        int level = (int) (3 * (this.tank.getFluidAmount() / (this.tank.getCapacity() * 1D)));
+        int level = (int)(3 * (this.tank.getFluidAmount() / (this.tank.getCapacity() * 1D)));
         if (level != this.level) {
             this.level = level;
             new PacketUpdateFieldTile(this, "level", this.level);
@@ -58,17 +57,15 @@ public class BlockEntityMainTank extends BlockEntityMultiBlockElement implements
 
     @Override
     public boolean onActivated(Player player, InteractionHand hand, Direction side, Vec3 vec3) {
-        if (!this.getWorld().isClientSide && FluidHandlerFix.getFluidHandler(player.getItemInHand(hand)) != null && this.getMain() != null) {
-
+        if (!this.getWorld().isClientSide && FluidHandlerFix.getFluidHandler(player.getItemInHand(hand)) != null
+                && this.getMain() != null) {
             return ModUtils.interactWithFluidHandler(player, hand,
                     fluids.getCapability(ForgeCapabilities.FLUID_HANDLER, side)
             );
         } else {
             return super.onActivated(player, hand, side, vec3);
         }
-
     }
-
 
     @Override
     public boolean hasOwnInventory() {
@@ -89,7 +86,8 @@ public class BlockEntityMainTank extends BlockEntityMultiBlockElement implements
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenMainTank((ContainerMenuWaterTank) menu);
     }
 
@@ -110,5 +108,4 @@ public class BlockEntityMainTank extends BlockEntityMultiBlockElement implements
     public void setFluid(final Fluid fluid) {
         tank.setAcceptedFluids(Fluids.fluidPredicate(fluid));
     }
-
 }

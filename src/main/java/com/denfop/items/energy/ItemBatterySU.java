@@ -27,7 +27,6 @@ public class ItemBatterySU extends Item implements IItemTab {
 
     public String getDescriptionId() {
         if (this.nameItem == null) {
-
             this.nameItem = "iu.single_use_battery";
         }
 
@@ -49,9 +48,15 @@ public class ItemBatterySU extends Item implements IItemTab {
         return new InteractionResultHolder<>(InteractionResult.PASS, stack);
     }
 
-
     @Override
     public CreativeModeTab getItemCategory() {
         return IUCore.RecourseTab;
+    }
+    @Override
+    public void appendHoverText(net.minecraft.world.item.ItemStack stack, net.minecraft.world.level.Level context,
+            java.util.List<net.minecraft.network.chat.Component> tooltip, net.minecraft.world.item.TooltipFlag flag) {
+        super.appendHoverText(stack, context, tooltip, flag);
+        tooltip.add(net.minecraft.network.chat.Component.literal(com.denfop.utils.Localization.translate("iu.battery.energy_tier",
+                this.tier)));
     }
 }

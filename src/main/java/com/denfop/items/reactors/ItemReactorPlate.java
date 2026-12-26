@@ -1,6 +1,5 @@
 package com.denfop.items.reactors;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUCore;
 import com.denfop.api.reactors.EnumTypeComponent;
@@ -22,7 +21,6 @@ import org.jetbrains.annotations.Nullable;
 import java.util.List;
 
 public class ItemReactorPlate extends ItemDamage implements IReactorItem, IItemTab {
-
     private final int level;
     private final double percent;
 
@@ -60,7 +58,6 @@ public class ItemReactorPlate extends ItemDamage implements IReactorItem, IItemT
         super.appendHoverText(p_41421_, p_41422_, p_41423_, p_41424_);
         p_41423_.add(Component.literal(Localization.translate("reactor.component_level") + this.level));
         p_41423_.add(Component.literal(Localization.translate("reactor.component_level1")));
-
     }
 
     @Override
@@ -111,7 +108,6 @@ public class ItemReactorPlate extends ItemDamage implements IReactorItem, IItemT
 
     @Override
     public void damageItem(final ItemStack stack, final int damage) {
-
     }
 
     @Override
@@ -129,4 +125,3 @@ public class ItemReactorPlate extends ItemDamage implements IReactorItem, IItemT
         return 0;
     }
 }
-

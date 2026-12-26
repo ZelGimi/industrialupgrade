@@ -26,14 +26,14 @@ public class ItemPreciousGem<T extends Enum<T> & SubEnum> extends ItemMain<T> im
 
     @Override
     public String[] getTags() {
-        return new String[]{"forge:gems/" + getElement().getName().substring(0, getElement().getName().indexOf("_")), "forge:gems"};
+        return new String[]{"forge:gems/" + getElement().getName().substring(0, getElement().getName().indexOf("_")),
+                    "forge:gems"};
     }
 
     public enum Types implements SubEnum {
         ruby_gem(0),
         sapphire_gem(1),
         topaz_gem(2);
-
 
         private final String name;
         private final int ID;
@@ -61,5 +61,4 @@ public class ItemPreciousGem<T extends Enum<T> & SubEnum> extends ItemMain<T> im
             return this.ID;
         }
     }
-
 }

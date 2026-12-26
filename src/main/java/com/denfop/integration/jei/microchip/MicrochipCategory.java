@@ -25,7 +25,6 @@ import net.minecraft.resources.ResourceLocation;
 import javax.annotation.Nonnull;
 
 public class MicrochipCategory extends ScreenMain implements IRecipeCategory<MicrochipHandler> {
-
     private final JeiInform jeiInform;
 
     private final IDrawableStatic bg;
@@ -35,9 +34,11 @@ public class MicrochipCategory extends ScreenMain implements IRecipeCategory<Mic
     public MicrochipCategory(
             IGuiHelper guiHelper, JeiInform jeiInform
     ) {
-        super(((BlockEntityMatterFactory) BlockBaseMachine3Entity.matter_factory.getDummyTe()).getGuiContainer(Minecraft.getInstance().player));
+        super(((BlockEntityMatterFactory) BlockBaseMachine3Entity.matter_factory.getDummyTe()).getGuiContainer(Minecraft
+                .getInstance().player));
 
-        bg = guiHelper.createDrawable(new ResourceLocation(Constants.MOD_ID, "textures/gui/GUICirsuit".toLowerCase() +
+        bg = guiHelper.createDrawable(new ResourceLocation(Constants.MOD_ID, "textures/gui/GUICirsuit".toLowerCase()
+                +
                         ".png"), 3, 3, 140,
                 77
         );
@@ -45,13 +46,11 @@ public class MicrochipCategory extends ScreenMain implements IRecipeCategory<Mic
         this.title = net.minecraft.network.chat.Component.literal(getTitles());
     }
 
-
     @Nonnull
     @Override
     public String getTitles() {
         return Localization.translate(ItemStackHelper.fromData(IUItem.machines, 1, 6).getDescriptionId());
     }
-
 
     @Nonnull
     @Override
@@ -65,7 +64,8 @@ public class MicrochipCategory extends ScreenMain implements IRecipeCategory<Mic
     }
 
     @Override
-    public void draw(MicrochipHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX, double mouseY) {
+    public void draw(MicrochipHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX,
+            double mouseY) {
         progress++;
         energy++;
         double energylevel = Math.min(14.0F * energy / 100, 14);
@@ -83,17 +83,14 @@ public class MicrochipCategory extends ScreenMain implements IRecipeCategory<Mic
         if (temperature > 0) {
             drawTexturedModalRect(stack, 67, 60, 176, 21, temperature + 1, 11);
         }
-        drawTexturedModalRect(stack, 25, 9, 176, 34, (int) (xScale + 1), 32);
+        drawTexturedModalRect(stack, 25, 9, 176, 34,(int)(xScale + 1), 32);
 
+        drawTexturedModalRect(stack, 57, 13, 176, 65,(int)(xScale1 + 1), 21);
 
-        drawTexturedModalRect(stack, 57, 13, 176, 65, (int) (xScale1 + 1), 21);
-
-
-        drawTexturedModalRect(stack, 86, 19, 176, 86, (int) (xScale2 + 1), 7);
-
+        drawTexturedModalRect(stack, 86, 19, 176, 86,(int)(xScale2 + 1), 7);
 
         drawTexturedModalRect(stack, 2, 72 - 13 + 14 - (int) energylevel, 176, 14 - (int) energylevel,
-                14, (int) energylevel
+                14,(int) energylevel
         );
     }
 
@@ -105,13 +102,9 @@ public class MicrochipCategory extends ScreenMain implements IRecipeCategory<Mic
         JeiIngredientHelper.addInputSlot(builder, RecipeIngredientRole.INPUT, 40, 26, recipe, 3, recipe.getInput3());
         JeiIngredientHelper.addInputSlot(builder, RecipeIngredientRole.INPUT, 68, 16, recipe, 4, recipe.getInput4());
         builder.addSlot(RecipeIngredientRole.OUTPUT, 109, 16).addItemStack(recipe.getOutput());
-
     }
-
 
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/GUICirsuit.png".toLowerCase());
     }
-
-
 }

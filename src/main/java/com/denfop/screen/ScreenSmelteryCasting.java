@@ -11,11 +11,9 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
 
 public class ScreenSmelteryCasting<T extends ContainerMenuSmelteryCasting> extends ScreenMain<ContainerMenuSmelteryCasting> {
-
     public ScreenSmelteryCasting(ContainerMenuSmelteryCasting guiContainer) {
         super(guiContainer);
         this.componentList.clear();
-
     }
 
     @Override
@@ -27,19 +25,22 @@ public class ScreenSmelteryCasting<T extends ContainerMenuSmelteryCasting> exten
         if (container.base.getMain() != null) {
             BlockEntitySmelteryController controller = (BlockEntitySmelteryController) container.base.getMain();
             if (controller.getFirstTank() != null) {
-                new FluidDefaultWidget(this, 49, 34, controller.getFirstTank().getFluid()).drawForeground(poseStack, par1, par2);
+                new FluidDefaultWidget(this, 49, 34, controller.getFirstTank().getFluid()).drawForeground(poseStack,
+                        par1, par2);
             }
         }
     }
 
     @Override
-    protected void drawBackgroundAndTitle(GuiGraphics poseStack, final float partialTicks, final int mouseX, final int mouseY) {
+    protected void drawBackgroundAndTitle(GuiGraphics poseStack, final float partialTicks, final int mouseX,
+            final int mouseY) {
         this.bindTexture();
         this.drawTexturedModalRect(poseStack, this.guiLeft, this.guiTop, 0, 0, this.imageWidth, this.imageHeight);
     }
 
     @Override
-    protected void drawGuiContainerBackgroundLayer(GuiGraphics poseStack, final float partialTicks, final int mouseX, final int mouseY) {
+    protected void drawGuiContainerBackgroundLayer(GuiGraphics poseStack, final float partialTicks, final int mouseX,
+            final int mouseY) {
         super.drawGuiContainerBackgroundLayer(poseStack, partialTicks, mouseX, mouseY);
         this.bindTexture();
         RenderSystem.setShaderColor(1, 1, 1, 1);
@@ -48,7 +49,7 @@ public class ScreenSmelteryCasting<T extends ContainerMenuSmelteryCasting> exten
                 guiTop + 34,
                 177,
                 1,
-                (int) (this.getContainer().base.progress.getBar() * 32),
+                (int)(this.getContainer().base.progress.getBar() * 32),
                 20
         );
         if (container.base.getMain() != null) {
@@ -66,5 +67,4 @@ public class ScreenSmelteryCasting<T extends ContainerMenuSmelteryCasting> exten
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guismeltery_casting.png");
     }
-
 }

@@ -1,0 +1,23 @@
+{
+  "type": "industrialupgrade:earthcollector",
+  "inputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "forge:ingots/chromium",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "forge:ingots/mikhail",
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "need": 3.6
+  }
+}

@@ -22,9 +22,7 @@ import javax.annotation.Nonnull;
 import java.util.Set;
 
 public enum BlockQuantumCableEntity implements MultiBlockEntity, MultiBlockItem {
-
     quantum(BlockEntityQuantumCable.class, 0);
-
 
     private final Class<? extends BlockEntityBase> teClass;
     private final int itemMeta;
@@ -38,8 +36,6 @@ public enum BlockQuantumCableEntity implements MultiBlockEntity, MultiBlockItem 
     BlockQuantumCableEntity(final Class<? extends BlockEntityBase> teClass, final int itemMeta) {
         this.teClass = teClass;
         this.itemMeta = itemMeta;
-
-
     }
 
     ;
@@ -59,9 +55,9 @@ public enum BlockQuantumCableEntity implements MultiBlockEntity, MultiBlockItem 
         }
         if (this.teClass != null) {
             try {
-                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO, defaultState);
+                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO,
+                        defaultState);
             } catch (Exception e) {
-
             }
         }
     }
@@ -86,7 +82,6 @@ public enum BlockQuantumCableEntity implements MultiBlockEntity, MultiBlockItem 
         return true;
     }
 
-
     @Override
     public String getUniqueName() {
         return "iu.qcable";
@@ -102,7 +97,6 @@ public enum BlockQuantumCableEntity implements MultiBlockEntity, MultiBlockItem 
         return this.name();
     }
 
-
     @Override
     public String getMainPath() {
         return "wiring";
@@ -112,7 +106,6 @@ public enum BlockQuantumCableEntity implements MultiBlockEntity, MultiBlockItem 
     public int getId() {
         return this.itemMeta;
     }
-
 
     @Override
     public boolean hasItem() {
@@ -162,11 +155,8 @@ public enum BlockQuantumCableEntity implements MultiBlockEntity, MultiBlockItem 
         return this.dummyTe;
     }
 
-
     @Override
     public boolean hasUniqueRender(ItemStack var1) {
         return true;
     }
-
-
 }

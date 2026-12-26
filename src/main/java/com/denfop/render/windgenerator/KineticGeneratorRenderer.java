@@ -19,7 +19,6 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class KineticGeneratorRenderer implements BlockEntityRenderer<BlockEntityWindGenerator> {
-
     private static final Map<Integer, RotorModel> ROTOR_MODELS = new HashMap<>();
 
     public KineticGeneratorRenderer(BlockEntityRendererProvider.Context context) {

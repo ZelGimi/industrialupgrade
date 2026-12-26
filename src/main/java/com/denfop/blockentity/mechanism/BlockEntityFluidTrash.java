@@ -11,7 +11,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.fluids.capability.IFluidHandler;
 
 public class BlockEntityFluidTrash extends BlockEntityInventory {
-
     private final Fluids.InternalFluidTank tank;
 
     public BlockEntityFluidTrash(BlockPos pos, BlockState state) {
@@ -37,6 +36,4 @@ public class BlockEntityFluidTrash extends BlockEntityInventory {
     public MultiBlockEntity getTeBlock() {
         return BlockBaseMachine3Entity.fluid_trash;
     }
-
-
 }

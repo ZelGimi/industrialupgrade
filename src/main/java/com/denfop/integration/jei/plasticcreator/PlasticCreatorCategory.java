@@ -40,7 +40,6 @@ import java.util.Arrays;
 import java.util.List;
 
 public class PlasticCreatorCategory extends ScreenMain implements IRecipeCategory<PlasticCreatorHandler> {
-
     private final IDrawableStatic bg;
     private final ContainerMenuEnchanterBooks container1;
     private final ScreenWidget progress_bar;
@@ -51,7 +50,8 @@ public class PlasticCreatorCategory extends ScreenMain implements IRecipeCategor
     public PlasticCreatorCategory(
             IGuiHelper guiHelper, JeiInform jeiInform
     ) {
-        super(((BlockEntityEnchanterBooks) BlockBaseMachine3Entity.enchanter_books.getDummyTe()).getGuiContainer(Minecraft.getInstance().player));
+        super(((BlockEntityEnchanterBooks) BlockBaseMachine3Entity.enchanter_books.getDummyTe()).getGuiContainer(Minecraft
+                .getInstance().player));
         bg = guiHelper.createDrawable(new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine" +
                         ".png"), 3, 3, 140,
                 77
@@ -71,16 +71,13 @@ public class PlasticCreatorCategory extends ScreenMain implements IRecipeCategor
         this.addWidget(TankWidget.createNormal(this, 0, 4,
                 ((BlockEntityPlasticCreator) BlockBaseMachine2Entity.plastic_creator.getDummyTe()).fluidTank
         ));
-
     }
-
 
     @Nonnull
     @Override
     public String getTitles() {
         return Localization.translate(ItemStackHelper.fromData(IUItem.basemachine1, 1, 11).getDescriptionId());
     }
-
 
     @Nonnull
     @Override
@@ -89,7 +86,8 @@ public class PlasticCreatorCategory extends ScreenMain implements IRecipeCategor
     }
 
     @Override
-    public void draw(PlasticCreatorHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX, double mouseY) {
+    public void draw(PlasticCreatorHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX,
+            double mouseY) {
         progress++;
         if (this.energy < 100) {
             energy++;
@@ -108,7 +106,6 @@ public class PlasticCreatorCategory extends ScreenMain implements IRecipeCategor
         }
     }
 
-
     @Override
     public RecipeType<PlasticCreatorHandler> getRecipeType() {
         return jeiInform.recipeType;
@@ -116,23 +113,21 @@ public class PlasticCreatorCategory extends ScreenMain implements IRecipeCategor
 
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, PlasticCreatorHandler recipe, IFocusGroup focuses) {
-        builder.addSlot(RecipeIngredientRole.INPUT, 9 - 5, 8 - 5).setFluidRenderer(10000, true, 12, 47).addFluidStack(recipe.getInput2().getFluid(), recipe.getInput2().getAmount());
+        builder.addSlot(RecipeIngredientRole.INPUT, 9 - 5, 8 - 5).setFluidRenderer(10000, true, 12, 47).addFluidStack(recipe
+                .getInput2().getFluid(), recipe.getInput2().getAmount());
         final List<SlotInvSlot> slots1 = container1.findClassSlots(InventoryRecipes.class);
         final List<ItemStack> inputs = Arrays.asList(recipe.getInput(), recipe.getInput1());
         int i = 0;
         for (; i < inputs.size(); i++) {
-            JeiIngredientHelper.addInputSlot(builder, RecipeIngredientRole.INPUT, slots1.get(i).getJeiX(), slots1.get(i).getJeiY(), recipe, i, inputs.get(i));
-
+            JeiIngredientHelper.addInputSlot(builder, RecipeIngredientRole.INPUT, slots1.get(i).getJeiX(),
+                    slots1.get(i).getJeiY(), recipe, i, inputs.get(i));
         }
         final SlotInvSlot outputSlot = container1.findClassSlot(InventoryOutput.class);
 
         builder.addSlot(RecipeIngredientRole.OUTPUT, outputSlot.getJeiX(), outputSlot.getJeiY()).addItemStack(recipe.getOutput());
     }
 
-
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/GUIPlastic.png".toLowerCase());
     }
-
-
 }

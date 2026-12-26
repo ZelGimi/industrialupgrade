@@ -4,7 +4,6 @@ import com.denfop.blockentity.base.BlockEntityBase;
 import com.denfop.network.packet.PacketUpdateServerTile;
 
 public class ComponentButton {
-
     private final BlockEntityBase entityBlock;
     private final int event;
     private final String text;
@@ -40,5 +39,4 @@ public class ComponentButton {
     public String getText() {
         return text;
     }
-
 }

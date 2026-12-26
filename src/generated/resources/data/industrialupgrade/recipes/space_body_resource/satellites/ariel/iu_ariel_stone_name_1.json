@@ -1,0 +1,15 @@
+{
+  "type": "industrialupgrade:body_resource",
+  "body": "ariel",
+  "chance": 40,
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 4,
+      "id": "industrialupgrade:spacestone/ariel_stone"
+    }
+  ],
+  "maxChance": 100,
+  "percent": 65,
+  "roverType": "satellite"
+}

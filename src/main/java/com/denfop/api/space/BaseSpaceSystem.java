@@ -15,7 +15,6 @@ import java.util.List;
 import java.util.Map;
 
 public class BaseSpaceSystem implements ISpaceNet {
-
     public static Map<Integer, Integer> rocketFuel = Map.of(
             1, 10000,
             2, 20000,
@@ -50,7 +49,7 @@ public class BaseSpaceSystem implements ISpaceNet {
     List<IStar> starList;
     Map<String, IBody> bodyMap;
     List<IBody> bodies;
-
+    boolean reload = false;
     public BaseSpaceSystem() {
         this.planetISatelliteMap = new HashMap<>();
         this.systemIBodyMap = new HashMap<>();
@@ -70,7 +69,6 @@ public class BaseSpaceSystem implements ISpaceNet {
         this.asteroidList = new ArrayList<>();
         this.starAsteroidMap = new HashMap<>();
         this.colonienet = new ColonyNet();
-
     }
 
     public void reset() {
@@ -88,6 +86,19 @@ public class BaseSpaceSystem implements ISpaceNet {
         starList = new ArrayList<>();
         bodyMap = new HashMap<>();
         bodies = new ArrayList<>();
+        this.getColonieNet().getFluidsFromBody().clear();
+        this.getColonieNet().getItemsFromBody().clear();
+        reload = true;
+    }
+
+    @Override
+    public void resetReload() {
+        reload = false;
+    }
+
+    @Override
+    public boolean isReloaded() {
+        return reload;
     }
 
     @Override
@@ -98,6 +109,10 @@ public class BaseSpaceSystem implements ISpaceNet {
     @Override
     public List<IAsteroid> getAsteroidList() {
         return this.asteroidList;
+    }
+
+    public List<IStar> getStarList() {
+        return starList;
     }
 
     @Override
@@ -182,6 +197,7 @@ public class BaseSpaceSystem implements ISpaceNet {
         this.starListMap.put(star, star.getPlanetList());
         this.starAsteroidMap.put(star, star.getAsteroidList());
         this.systemIBodyMap.put(star, star.getSystem());
+        this.bodyMap.put(star.getName(), star);
         if (this.starSystemMap.containsKey(star.getSystem())) {
             List<IStar> satelliteList = this.starSystemMap.get(star.getSystem());
             satelliteList.add(star);
@@ -225,5 +241,4 @@ public class BaseSpaceSystem implements ISpaceNet {
             asteroid.getResources().add(resource);
         }
     }
-
 }

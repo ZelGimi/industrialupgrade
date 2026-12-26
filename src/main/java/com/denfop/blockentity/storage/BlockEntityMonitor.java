@@ -35,8 +35,6 @@ import java.util.List;
 import java.util.Locale;
 
 public class BlockEntityMonitor extends BlockEntityInventory implements IMonitor {
-
-
     private final ComponentBaseEnergy energy;
     public StorageNetwork network;
     public int sizeMode = 0;
@@ -86,7 +84,8 @@ public class BlockEntityMonitor extends BlockEntityInventory implements IMonitor
         return 1;
     }
     @Override
-    public @NotNull <T> LazyOptional<T> getCapability(@NotNull Capability<T> cap, @Nullable Direction facing) {
+    public @NotNull
+    <T> LazyOptional<T> getCapability(@NotNull Capability<T> cap, @Nullable Direction facing) {
         if (ForgeCapabilities.ITEM_HANDLER == cap)
             return LazyOptional.empty();
         return super.getCapability(cap, facing);
@@ -94,7 +93,6 @@ public class BlockEntityMonitor extends BlockEntityInventory implements IMonitor
 
     @Override
     public ContainerMonitor getGuiContainer(Player var1) {
-
         return new ContainerMonitor(this, var1);
     }
 
@@ -155,7 +153,8 @@ public class BlockEntityMonitor extends BlockEntityInventory implements IMonitor
     }
 
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player entityPlayer, ContainerMenuBase<? extends CustomWorldContainer> isAdmin) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player entityPlayer,
+            ContainerMenuBase<? extends CustomWorldContainer> isAdmin) {
         return new ScreenMonitor((ContainerMonitor) isAdmin);
     }
 

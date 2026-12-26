@@ -11,7 +11,7 @@ public class StorageStack {
     private int slot;
 
     public StorageStack(CompoundTag tag, int count, int slot) {
-        this.tag = tag;
+        this.tag = tag == null ? null : tag.copy();
         this.count = count;
         this.slot = slot;
     }
@@ -26,16 +26,10 @@ public class StorageStack {
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null) return false;
-        if (!(o.getClass() == this.getClass() || o instanceof CompoundTag))
-            return false;
-        if (o instanceof StorageStack) {
-            StorageStack that = (StorageStack) o;
-            return ModUtils.compareNbt(tag, that.tag, true);
-        }
-        CompoundTag that = (CompoundTag) o;
-        return ModUtils.compareNbt(tag, that, true);
+        if (this == o)
+            return true;
+        return o instanceof StorageStack that && com.denfop.api.storage.autocrafting.SameStack.exactTagsEqual(tag,
+                that.tag);
     }
 
     public CompoundTag getTag() {
@@ -56,6 +50,6 @@ public class StorageStack {
 
     @Override
     public int hashCode() {
-        return Objects.hash(tag);
+        return com.denfop.api.storage.autocrafting.SameStack.exactTagHash(tag);
     }
 }

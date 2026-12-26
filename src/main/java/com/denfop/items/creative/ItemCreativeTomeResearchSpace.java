@@ -35,8 +35,8 @@ public class ItemCreativeTomeResearchSpace extends Item implements IItemTab {
 
     @OnlyIn(Dist.CLIENT)
     public void appendHoverText(ItemStack stack, @Nullable Level world, @Nonnull List<Component> tooltip, @Nonnull TooltipFlag advanced) {
-        tooltip.add(Component.literal(Localization.translate("iu.tome_research1")));
-        tooltip.add(Component.literal(Localization.translate("iu.tome_research2")));
+        tooltip.add(Component.literal(Localization.translate("iu.creative_tome_research.info")));
+        tooltip.add(Component.literal(Localization.translate("iu.creative_tome_research.info1")));
     }
 
     @Override
@@ -72,11 +72,9 @@ public class ItemCreativeTomeResearchSpace extends Item implements IItemTab {
         if (!world.isClientSide) {
             stack = player.getItemInHand(hand);
 
-            final Map<IBody, Data> data = new HashMap<>();
+            final Map<String, Double> data = new HashMap<>();
             for (IBody body : SpaceNet.instance.getBodyList()) {
-                Data dataBody = new Data(player.getUUID(), body);
-                dataBody.setInformation(100);
-                data.put(body, dataBody);
+                data.put(body.getName(), 100.0);
             }
             if (!data.isEmpty()) {
                 SpaceNet.instance.getFakeSpaceSystem().copyData(data, player.getUUID());
@@ -85,5 +83,4 @@ public class ItemCreativeTomeResearchSpace extends Item implements IItemTab {
         }
         return super.use(world, player, hand);
     }
-
 }

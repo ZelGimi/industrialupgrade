@@ -7,7 +7,6 @@ import net.minecraft.core.BlockPos;
 import java.util.List;
 
 public interface IRod extends com.denfop.api.steam.IRod {
-
     BlockPos getPos();
 
     Inventory getSlot();

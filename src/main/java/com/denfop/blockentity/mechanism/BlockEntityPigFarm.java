@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.blockentity.MultiBlockEntity;
@@ -39,7 +38,6 @@ import java.util.List;
 import java.util.Set;
 
 public class BlockEntityPigFarm extends BlockEntityInventory implements IUpgradableBlock {
-
     private static final int RADIUS = 4;
     private static final int MAX_PIGS = 20;
     public final Inventory slotSeeds;
@@ -68,8 +66,10 @@ public class BlockEntityPigFarm extends BlockEntityInventory implements IUpgrada
         this.upgradeSlot = new InventoryUpgrade(this, 4);
         this.componentUpgrade = this.addComponent(new ComponentUpgradeSlots(this, upgradeSlot));
 
-        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("pig_farm_soil_pollution_amount", 0.1D)));
-        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("pig_farm_air_pollution_amount", 0.1D)));
+        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("pig_farm_soil_pollution_amount",
+                0.1D)));
+        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("pig_farm_air_pollution_amount",
+                0.1D)));
 
         visible = this.addComponent(new ComponentVisibleArea(this));
     }
@@ -106,7 +106,6 @@ public class BlockEntityPigFarm extends BlockEntityInventory implements IUpgrada
         return BlockBaseMachine3Entity.pig_farm;
     }
 
-
     @Override
     public void onLoaded() {
         super.onLoaded();
@@ -120,8 +119,8 @@ public class BlockEntityPigFarm extends BlockEntityInventory implements IUpgrada
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
-
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenPigFarm((ContainerMenuPigFarm) menu);
     }
 
@@ -132,15 +131,11 @@ public class BlockEntityPigFarm extends BlockEntityInventory implements IUpgrada
             this.energy.useEnergy(50);
             List<Pig> pigs = level.getEntitiesOfClass(Pig.class, searchArea);
 
-
             breedPigs(pigs);
-
 
             killOldPigs(pigs);
         }
-
     }
-
 
     private void breedPigs(List<Pig> pigs) {
         for (int i = 0; i < pigs.size(); i++) {
@@ -151,7 +146,6 @@ public class BlockEntityPigFarm extends BlockEntityInventory implements IUpgrada
                 if (!pig1.isBaby() && !pig2.isBaby() &&
                         !pig1.isInLove() && !pig2.isInLove() &&
                         this.slotSeeds.get(0).getCount() >= 2) {
-
                     pig1.setInLove(null);
                     pig2.setInLove(null);
                     this.slotSeeds.get(0).shrink(2);
@@ -169,6 +163,4 @@ public class BlockEntityPigFarm extends BlockEntityInventory implements IUpgrada
             this.output.add(new ItemStack(Items.PORKCHOP, 1));
         }
     }
-
-
 }

@@ -680,6 +680,9 @@
     "industrialupgrade:storagesystem/pattern_monitor",
     "industrialupgrade:storagesystem/fluid_monitor",
     "industrialupgrade:storagesystem/precraft",
-    "industrialupgrade:storagesystem/autocraft_monitor"
+    "industrialupgrade:storagesystem/autocraft_monitor",
+    "industrialupgrade:storagesystem/craft_monitor",
+    "industrialupgrade:storagesystem/quantity_monitor",
+    "industrialupgrade:storagesystem/crafting_status_monitor"
   ]
 }

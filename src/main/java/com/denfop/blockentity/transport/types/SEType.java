@@ -14,11 +14,9 @@ public enum SEType implements SubEnum, ICableItem {
     private static final Map<String, SEType> nameMap = new HashMap<>();
 
     static {
-
         for (SEType type : values) {
             nameMap.put(type.getName(), type);
         }
-
     }
 
     public final int maxInsulation;
@@ -48,7 +46,6 @@ public enum SEType implements SubEnum, ICableItem {
     public String getName() {
         return this.name() + "_scable";
     }
-
 
     public int getId() {
         return this.ordinal();

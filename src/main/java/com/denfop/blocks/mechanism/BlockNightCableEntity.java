@@ -22,9 +22,7 @@ import javax.annotation.Nonnull;
 import java.util.Set;
 
 public enum BlockNightCableEntity implements MultiBlockEntity, MultiBlockItem {
-
     night(BlockEntityNightCable.class, 0);
-
 
     private final Class<? extends BlockEntityBase> teClass;
     private final int itemMeta;
@@ -38,8 +36,6 @@ public enum BlockNightCableEntity implements MultiBlockEntity, MultiBlockItem {
     BlockNightCableEntity(final Class<? extends BlockEntityBase> teClass, final int itemMeta) {
         this.teClass = teClass;
         this.itemMeta = itemMeta;
-
-
     }
 
     ;
@@ -59,9 +55,9 @@ public enum BlockNightCableEntity implements MultiBlockEntity, MultiBlockItem {
         }
         if (this.teClass != null) {
             try {
-                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO, defaultState);
+                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO,
+                        defaultState);
             } catch (Exception e) {
-
             }
         }
     }
@@ -81,7 +77,6 @@ public enum BlockNightCableEntity implements MultiBlockEntity, MultiBlockItem {
         this.blockType = blockEntityType;
     }
 
-
     @Override
     public MapColor getMaterial() {
         return CABLE;
@@ -92,7 +87,6 @@ public enum BlockNightCableEntity implements MultiBlockEntity, MultiBlockItem {
         return this.name();
     }
 
-
     @Override
     public String getMainPath() {
         return "wiring";
@@ -102,7 +96,6 @@ public enum BlockNightCableEntity implements MultiBlockEntity, MultiBlockItem {
     public int getId() {
         return this.itemMeta;
     }
-
 
     @Override
     public boolean hasItem() {
@@ -162,11 +155,8 @@ public enum BlockNightCableEntity implements MultiBlockEntity, MultiBlockItem {
         return this.dummyTe;
     }
 
-
     @Override
     public boolean hasUniqueRender(ItemStack var1) {
         return true;
     }
-
-
 }

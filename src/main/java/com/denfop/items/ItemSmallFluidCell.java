@@ -1,6 +1,5 @@
 package com.denfop.items;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUCore;
 import com.denfop.tabs.IItemTab;
@@ -39,15 +38,13 @@ public class ItemSmallFluidCell extends ItemFluidContainer implements IItemTab {
     public void fillItemCategory(CreativeModeTab p_41391_, NonNullList<ItemStack> p_41392_) {
         if (this.allowedIn(p_41391_)) {
             p_41392_.addAll(getAllStacks());
-
         }
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, @org.jetbrains.annotations.Nullable Level level, List<Component> list, TooltipFlag tooltipFlag) {
+    public void appendHoverText(ItemStack stack, @org.jetbrains.annotations.Nullable Level level, List<Component> list,
+            TooltipFlag tooltipFlag) {
         super.appendHoverText(stack, level, list, tooltipFlag);
-
-
     }
 
     public ICapabilityProvider initCapabilities(@NotNull ItemStack stack, CompoundTag nbt) {
@@ -69,13 +66,14 @@ public class ItemSmallFluidCell extends ItemFluidContainer implements IItemTab {
             }
 
             @Override
-            public @NotNull FluidStack drain(int maxDrain, FluidAction doDrain) {
-
+            public @NotNull
+            FluidStack drain(int maxDrain, FluidAction doDrain) {
                 return super.drain(maxDrain, doDrain);
             }
 
             @Override
-            public @NotNull FluidStack drain(FluidStack resource, FluidAction doDrain) {
+            public @NotNull
+            FluidStack drain(FluidStack resource, FluidAction doDrain) {
                 if (resource == FluidStack.EMPTY) {
                     return FluidStack.EMPTY;
                 }
@@ -92,9 +90,6 @@ public class ItemSmallFluidCell extends ItemFluidContainer implements IItemTab {
 
     @Override
     public InteractionResultHolder<ItemStack> use(Level world, Player player, InteractionHand hand) {
-
         return InteractionResultHolder.pass(player.getItemInHand(hand));
     }
-
-
 }

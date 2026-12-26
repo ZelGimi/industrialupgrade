@@ -18,7 +18,6 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 public class ItemFactory extends Building implements IColonyMiningFactory {
-
     private final EnumMiningFactory type;
     private byte people;
 
@@ -68,16 +67,19 @@ public class ItemFactory extends Building implements IColonyMiningFactory {
         if (WorldBaseGen.random.nextInt(100) < this.type.getChance()) {
             for (IStorage storage : storageList) {
                 if (storage.work()) {
-                    List<DataItem<ItemStack>> itemStacks = SpaceNet.instance.getColonieNet().getItemsFromBody(getColony().getBody());
+                    List<DataItem<ItemStack>> itemStacks = SpaceNet.instance.getColonieNet().getItemsFromBody(getColony()
+                            .getBody());
                     if (itemStacks.isEmpty()) {
                         return;
                     }
-                    itemStacks = itemStacks.stream().filter(fluidStackDataItem -> fluidStackDataItem.getLevel() <= this.getColony().getLevel()).collect(
+                    itemStacks = itemStacks.stream().filter(fluidStackDataItem -> fluidStackDataItem.getLevel() <= this
+                            .getColony().getLevel()).collect(
                             Collectors.toList());
                     if (itemStacks.isEmpty())
                         return;
                     ItemStack itemStack = itemStacks.get(WorldBaseGen.random.nextInt(itemStacks.size())).getElement().copy();
-                    int amount = (int) ((WorldBaseGen.random.nextInt(this.type.getMaxItemValue()) + 1) * this.getColony().getPercentEntertainment());
+                    int amount = (int)((WorldBaseGen.random.nextInt(this.type.getMaxItemValue()) + 1) * this.getColony()
+                            .getPercentEntertainment());
                     amount = Math.min(amount, this.getColony().getAvailableItem());
                     if (amount != 0) {
                         this.getColony().removeAvailableItem(amount);
@@ -105,7 +107,7 @@ public class ItemFactory extends Building implements IColonyMiningFactory {
     @Override
     public CompoundTag writeTag(final CompoundTag tag) {
         super.writeTag(tag);
-        tag.putByte("id", (byte) this.type.ordinal());
+        tag.putByte("id",(byte) this.type.ordinal());
         tag.putByte("people", people);
         return tag;
     }
@@ -115,12 +117,10 @@ public class ItemFactory extends Building implements IColonyMiningFactory {
         return this.type.getLevel();
     }
 
-
     @Override
     public int getEnergy() {
         return this.type.getEnergy();
     }
-
 
     @Override
     public EnumMiningFactory getFactory() {
@@ -146,5 +146,4 @@ public class ItemFactory extends Building implements IColonyMiningFactory {
     public void removeWorkers(final int remove) {
         people -= remove;
     }
-
 }

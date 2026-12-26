@@ -12,8 +12,6 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityBioRolling extends BlockEntityBioMultiMachine {
-
-
     public BlockEntityBioRolling(BlockPos pos, BlockState state) {
         super(
                 EnumMultiMachine.Rolling.usagePerTick,
@@ -35,10 +33,8 @@ public class BlockEntityBioRolling extends BlockEntityBioMultiMachine {
         return EnumMultiMachine.Rolling;
     }
 
-
     @Override
     public SoundEvent getSound() {
         return EnumSound.steam.getSoundEvent();
     }
-
 }

@@ -56,14 +56,15 @@ import java.util.*;
 import static net.minecraft.world.level.storage.loot.parameters.LootContextParams.ORIGIN;
 import static net.minecraft.world.level.storage.loot.parameters.LootContextParams.TOOL;
 
-public class BlockDeposits1<T extends Enum<T> & SubEnum> extends BlockCore<T> implements IBlockTag, SimpleWaterloggedBlock, com.denfop.blocks.Deposits {
-
+public class BlockDeposits1<T extends Enum<T> & SubEnum> extends BlockCore<T> implements IBlockTag, SimpleWaterloggedBlock,
+        com.denfop.blocks.Deposits {
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
     public static final VoxelShape Deposits = Shapes.box(0.0D, 0.0D, 0.0D, 1.0D, 0.2D, 1.0D);
     Map<Integer, List<String>> mapInf = new HashMap<>();
 
     public BlockDeposits1(T[] elements, T element, DataBlock<T, ? extends BlockCore<T>, ? extends ItemBlockCore<T>> dataBlock) {
-        super(Properties.of().mapColor(MapColor.STONE).destroyTime(3f).noOcclusion().explosionResistance(5F).sound(SoundType.STONE).requiresCorrectToolForDrops(), elements, element, dataBlock);
+        super(Properties.of().mapColor(MapColor.STONE).destroyTime(3f).noOcclusion().explosionResistance(5F).sound(SoundType
+                .STONE).requiresCorrectToolForDrops(), elements, element, dataBlock);
         this.registerDefaultState(this.defaultBlockState().setValue(WATERLOGGED, false));
         BlockTagsProvider.list.add(this);
     }
@@ -77,33 +78,36 @@ public class BlockDeposits1<T extends Enum<T> & SubEnum> extends BlockCore<T> im
         int meta = this.getElement().getId();
         List<String> inf = mapInf.get(meta);
         if (inf == null) {
-            final VeinType vein = WorldBaseGen.veinTypes.get(16 + meta);
+            final VeinType vein = VeinType.veinTypeMap.get(16 + meta);
+            if (vein == null)
+                return List.of();
             List<String> stringList = new ArrayList<>();
             final String s = Localization.translate("deposists.jei1") + (vein.getHeavyOre() != null ?
-                    com.denfop.utils.ModUtils.cleanComponentString(new ItemStack(vein.getHeavyOre().getBlock(), 1).getDisplayName().getString()) :
-                    com.denfop.utils.ModUtils.cleanComponentString(new ItemStack(vein.getOres().get(0).getBlock().getBlock(), 1
-                    ).getDisplayName().getString()));
+                    new ItemStack(vein.getHeavyOre().getBlock(), 1).getHoverName().getString() :
+                    new ItemStack(vein.getOres().get(0).getBlock().getBlock(), 1
+            ).getHoverName().getString());
             stringList.add(s);
             if (vein.getHeavyOre() != null) {
-                final String s1 = com.denfop.utils.ModUtils.cleanComponentString(new ItemStack(vein.getHeavyOre().getBlock(), 1).getDisplayName().getString()) + " 50%";
+                final String s1 = new ItemStack(vein.getHeavyOre().getBlock(), 1).getHoverName().getString()
+                        + " 50%";
                 stringList.add(s1);
                 for (int i = 0; i < vein.getOres().size(); i++) {
                     final ChanceOre chanceOre = vein.getOres().get(i);
                     String s2 =
-                            com.denfop.utils.ModUtils.cleanComponentString(new ItemStack(
-                                    chanceOre.getBlock().getBlock(),
-                                    1
-                            ).getDisplayName().getString()) + " " + chanceOre.getChance() + "%";
+                            new ItemStack(
+                            chanceOre.getBlock().getBlock(),
+                            1
+                    ).getHoverName().getString() + " " + chanceOre.getChance() + "%";
                     stringList.add(s2);
                 }
             } else {
                 for (int i = 0; i < vein.getOres().size(); i++) {
                     final ChanceOre chanceOre = vein.getOres().get(i);
                     String s2 =
-                            com.denfop.utils.ModUtils.cleanComponentString(new ItemStack(
-                                    chanceOre.getBlock().getBlock(),
-                                    1
-                            ).getDisplayName().getString()) + " " + chanceOre.getChance() + "%";
+                            new ItemStack(
+                            chanceOre.getBlock().getBlock(),
+                            1
+                    ).getHoverName().getString() + " " + chanceOre.getChance() + "%";
                     stringList.add(s2);
                 }
             }
@@ -128,17 +132,22 @@ public class BlockDeposits1<T extends Enum<T> & SubEnum> extends BlockCore<T> im
     @Override
     public List<ItemStack> getDrops(BlockState p_60537_, LootParams.Builder p_60538_) {
         ItemStack tool = p_60538_.getParameter(TOOL);
-        BlockPos pos = new BlockPos((int) p_60538_.getParameter(ORIGIN).x, (int) p_60538_.getParameter(ORIGIN).y, (int) p_60538_.getParameter(ORIGIN).z);
+        BlockPos pos = new BlockPos((int) p_60538_.getParameter(ORIGIN).x,(int) p_60538_.getParameter(ORIGIN).y,
+                (int) p_60538_.getParameter(ORIGIN).z);
         List<ItemStack> drops = NonNullList.create();
-        drops = getDrops(p_60538_.getLevel(), pos, p_60537_, EnchantmentHelper.getItemEnchantmentLevel(Enchantments.BLOCK_FORTUNE, tool), tool);
+        drops = getDrops(p_60538_.getLevel(), pos, p_60537_, EnchantmentHelper.getItemEnchantmentLevel(Enchantments.BLOCK_FORTUNE,
+                tool), tool);
         return drops;
     }
 
-    public List<ItemStack> getDrops(@NotNull Level world, @NotNull BlockPos pos, @NotNull BlockState state, int fortune, ItemStack tool) {
+    public List<ItemStack> getDrops(@NotNull Level world, @NotNull BlockPos pos, @NotNull BlockState state,
+            int fortune, ItemStack tool) {
         List<ItemStack> drops = new ArrayList<>();
         if (tool.getItem() instanceof ItemHammer) {
             final int meta = getMetaFromState(state);
-            final VeinType vein = WorldBaseGen.veinTypes.get(16 + meta);
+            final VeinType vein = VeinType.veinTypeMap.get(16 + meta);
+            if (vein == null)
+                return drops;
             if (vein.getHeavyOre() == null) {
                 final ChanceOre block = vein.getOres().get(0);
                 drops.add(new ItemStack(block.getBlock().getBlock(), 1));
@@ -165,7 +174,8 @@ public class BlockDeposits1<T extends Enum<T> & SubEnum> extends BlockCore<T> im
                         }
                     }
                     for (ItemStack stack : stacks) {
-                        final BaseMachineRecipe rec1 = Recipes.recipes.getRecipeOutput("macerator", false, stack);
+                        final BaseMachineRecipe rec1 = Recipes.recipes.getRecipeOutput("macerator", false,
+                                stack);
                         if (rec1 != null) {
                             ItemStack stack1 = rec1.output.items.get(0).copy();
                             stack1.setCount(1);
@@ -178,7 +188,9 @@ public class BlockDeposits1<T extends Enum<T> & SubEnum> extends BlockCore<T> im
             }
         } else {
             final int meta = getMetaFromState(state);
-            final VeinType vein = WorldBaseGen.veinTypes.get(16 + meta);
+            final VeinType vein = VeinType.veinTypeMap.get(16 + meta);
+            if (vein == null)
+                return drops;
             if (vein.getHeavyOre() == null) {
                 final ChanceOre block = vein.getOres().get(0);
                 drops.add(new ItemStack(block.getBlock().getBlock(), 1));
@@ -192,7 +204,9 @@ public class BlockDeposits1<T extends Enum<T> & SubEnum> extends BlockCore<T> im
     @Override
     public ItemStack getCloneItemStack(BlockGetter pLevel, BlockPos pPos, BlockState pState) {
         final int meta = getMetaFromState(pState);
-        final VeinType vein = WorldBaseGen.veinTypes.get(16 + meta);
+        final VeinType vein = VeinType.veinTypeMap.get(16 + meta);
+        if (vein == null)
+            return ItemStack.EMPTY;
         if (vein.getHeavyOre() == null) {
             final ChanceOre block = vein.getOres().get(0);
             return new ItemStack(block.getBlock().getBlock(), 1);
@@ -202,9 +216,12 @@ public class BlockDeposits1<T extends Enum<T> & SubEnum> extends BlockCore<T> im
     }
 
     @Override
-    public ItemStack getCloneItemStack(BlockState state, HitResult target, BlockGetter world, BlockPos pos, Player player) {
+    public ItemStack getCloneItemStack(BlockState state, HitResult target, BlockGetter world, BlockPos pos,
+            Player player) {
         final int meta = getMetaFromState(state);
-        final VeinType vein = WorldBaseGen.veinTypes.get(16 + meta);
+        final VeinType vein = VeinType.veinTypeMap.get(16 + meta);
+        if (vein == null)
+            return ItemStack.EMPTY;
         if (vein.getHeavyOre() == null) {
             final ChanceOre block = vein.getOres().get(0);
             return new ItemStack(block.getBlock().getBlock(), 1);
@@ -213,7 +230,8 @@ public class BlockDeposits1<T extends Enum<T> & SubEnum> extends BlockCore<T> im
         }
     }
 
-    public BlockState updateShape(BlockState p_154530_, Direction p_154531_, BlockState p_154532_, LevelAccessor p_154533_, BlockPos p_154534_, BlockPos p_154535_) {
+    public BlockState updateShape(BlockState p_154530_, Direction p_154531_, BlockState p_154532_, LevelAccessor p_154533_,
+            BlockPos p_154534_, BlockPos p_154535_) {
         BlockState blockstate = super.updateShape(p_154530_, p_154531_, p_154532_, p_154533_, p_154534_, p_154535_);
         p_154533_.scheduleTick(p_154534_, this, this.getDelayAfterPlace());
         FluidState fluidState = p_154533_.getFluidState(p_154534_);
@@ -239,7 +257,6 @@ public class BlockDeposits1<T extends Enum<T> & SubEnum> extends BlockCore<T> im
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         super.createBlockStateDefinition(builder);
         builder.add(WATERLOGGED);
-
     }
 
     public boolean canPlaceLiquid(BlockGetter p_154505_, BlockPos p_154506_, BlockState p_154507_, Fluid p_154508_) {
@@ -272,7 +289,7 @@ public class BlockDeposits1<T extends Enum<T> & SubEnum> extends BlockCore<T> im
     }
 
     @Override
-    public <T extends Enum<T> & SubEnum> BlockState getStateForPlacement(T element, BlockPlaceContext context) {
+    public<T extends Enum<T> & SubEnum> BlockState getStateForPlacement(T element, BlockPlaceContext context) {
         FluidState fluidState = context.getLevel().getFluidState(context.getClickedPos());
         return this.defaultBlockState().setValue(WATERLOGGED, fluidState.getType() == Fluids.WATER);
     }
@@ -295,10 +312,10 @@ public class BlockDeposits1<T extends Enum<T> & SubEnum> extends BlockCore<T> im
                 double d0 = (double) p_221131_.getX() + p_221132_.nextDouble();
                 double d1 = (double) p_221131_.getY() - 0.05D;
                 double d2 = (double) p_221131_.getZ() + p_221132_.nextDouble();
-                p_221130_.addParticle(new BlockParticleOption(ParticleTypes.FALLING_DUST, p_221129_), d0, d1, d2, 0.0D, 0.0D, 0.0D);
+                p_221130_.addParticle(new BlockParticleOption(ParticleTypes.FALLING_DUST, p_221129_), d0, d1,
+                        d2, 0.0D, 0.0D, 0.0D);
             }
         }
-
     }
 
     protected void falling(FallingBlockEntity p_53206_) {
@@ -309,13 +326,13 @@ public class BlockDeposits1<T extends Enum<T> & SubEnum> extends BlockCore<T> im
     }
 
     @Override
-    public void neighborChanged(BlockState state, Level worldIn, BlockPos pos, Block blockIn, BlockPos fromPos, boolean isMoving) {
+    public void neighborChanged(BlockState state, Level worldIn, BlockPos pos, Block blockIn, BlockPos fromPos,
+            boolean isMoving) {
         worldIn.scheduleTick(pos, this, 3);
     }
 
     @Override
     public VoxelShape getShape(BlockState state, BlockGetter worldIn, BlockPos pos, CollisionContext context) {
-
         return Deposits;
     }
 
@@ -334,12 +351,11 @@ public class BlockDeposits1<T extends Enum<T> & SubEnum> extends BlockCore<T> im
         return super.getInteractionShape(p_60547_, p_60548_, p_60549_);
     }
 
-
     @Override
-    public <T extends Enum<T> & SubEnum> void fillItemCategory(CreativeModeTab p40569, NonNullList<ItemStack> p40570, T element) {
+    public<T extends Enum<T> & SubEnum> void fillItemCategory(CreativeModeTab p40569, NonNullList<ItemStack> p40570,
+            T element) {
         p40570.add(new ItemStack(this.stateDefinition.any().getBlock()));
     }
-
 
     @Override
     public Block getBlock() {
@@ -353,28 +369,28 @@ public class BlockDeposits1<T extends Enum<T> & SubEnum> extends BlockCore<T> im
 
     public enum Type implements SubEnum {
         deposits_iridium(0),
-        deposits_germanium(1),
-        deposits_vanadium(2),
+                deposits_germanium(1),
+                deposits_vanadium(2),
 
-        deposits_osmium(3),
+                deposits_osmium(3),
 
-        deposits_tantalum(4),
-        deposits_cadmium(5),
-        deposits_copper(6),
-        deposits_tin(7),
+                deposits_tantalum(4),
+                deposits_cadmium(5),
+                deposits_copper(6),
+                deposits_tin(7),
 
-        deposits_arsenopyrite(8),
-        deposits_braggite(9),
-        deposits_wolframite(10),
+                deposits_arsenopyrite(8),
+                deposits_braggite(9),
+                deposits_wolframite(10),
 
-        deposits_xenotime(11),
+                deposits_xenotime(11),
 
-        deposits_tetrahedrite(12),
-        deposits_crocoite(13),
-        deposits_zircon(14),
-        deposits_celestine(15),
+                deposits_tetrahedrite(12),
+                deposits_crocoite(13),
+                deposits_zircon(14),
+                deposits_celestine(15),
 
-        ;
+                ;
 
         private final int metadata;
         private final String name;
@@ -420,7 +436,5 @@ public class BlockDeposits1<T extends Enum<T> & SubEnum> extends BlockCore<T> im
         public int getLight() {
             return 0;
         }
-
-
     }
 }

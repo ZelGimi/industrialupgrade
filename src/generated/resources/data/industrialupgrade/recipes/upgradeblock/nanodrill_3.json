@@ -1,0 +1,29 @@
+{
+  "type": "industrialupgrade:upgradeblock",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:energy_tools/nanodrill",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:upgrademodules/upgrademodule37",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:energy_tools/nanodrill",
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "mode_module": "random"
+  }
+}

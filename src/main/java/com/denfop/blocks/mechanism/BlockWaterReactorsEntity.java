@@ -61,7 +61,6 @@ import javax.annotation.Nonnull;
 import java.util.Set;
 
 public enum BlockWaterReactorsEntity implements MultiBlockEntity {
-
     water_casing(BlockEntitySimpleCasing.class, 0),
     water_adv_casing(BlockEntityAdvCasing.class, 1),
     water_imp_casing(BlockEntityImpCasing.class, 2),
@@ -111,9 +110,7 @@ public enum BlockWaterReactorsEntity implements MultiBlockEntity {
     water_imp_reactor(BlockEntityImpReactor.class, 38),
     water_per_reactor(BlockEntityPerReactor.class, 39),
 
-
     ;
-
 
     private final Class<? extends BlockEntityBase> teClass;
     private final int itemMeta;
@@ -125,7 +122,6 @@ public enum BlockWaterReactorsEntity implements MultiBlockEntity {
 
     BlockWaterReactorsEntity(final Class<? extends BlockEntityBase> teClass, final int itemMeta) {
         this(teClass, itemMeta, Rarity.UNCOMMON);
-
     }
 
     ;
@@ -134,8 +130,6 @@ public enum BlockWaterReactorsEntity implements MultiBlockEntity {
         this.teClass = teClass;
         this.itemMeta = itemMeta;
         this.rarity = rarity;
-
-
     }
 
     ;
@@ -155,7 +149,8 @@ public enum BlockWaterReactorsEntity implements MultiBlockEntity {
         }
         if (this.getTeClass() != null) {
             try {
-                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO, defaultState);
+                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO,
+                        defaultState);
             } catch (Exception e) {
                 e.printStackTrace();
             }
@@ -192,7 +187,6 @@ public enum BlockWaterReactorsEntity implements MultiBlockEntity {
         return this.itemMeta;
     }
 
-
     @Override
     public boolean hasItem() {
         return true;
@@ -205,7 +199,6 @@ public enum BlockWaterReactorsEntity implements MultiBlockEntity {
 
     @Override
     public boolean hasActive() {
-        // TODO Auto-generated method stub
         return true;
     }
 
@@ -249,21 +242,22 @@ public enum BlockWaterReactorsEntity implements MultiBlockEntity {
 
     @Override
     public String[] getMultiModels(final MultiBlockEntity teBlock) {
-        if (teBlock == BlockWaterReactorsEntity.water_security || teBlock == BlockWaterReactorsEntity.water_per_security || teBlock == BlockWaterReactorsEntity.water_adv_security || teBlock == BlockWaterReactorsEntity.water_imp_security) {
+        if (teBlock == BlockWaterReactorsEntity.water_security || teBlock == BlockWaterReactorsEntity.water_per_security
+                || teBlock == BlockWaterReactorsEntity.water_adv_security || teBlock == BlockWaterReactorsEntity.water_imp_security) {
             return new String[]{"stable", "unstable", "error"};
         } else {
-            if (teBlock == BlockWaterReactorsEntity.water_tank || teBlock == BlockWaterReactorsEntity.water_per_tank || teBlock == BlockWaterReactorsEntity.water_adv_tank || teBlock == BlockWaterReactorsEntity.water_imp_tank) {
+            if (teBlock == BlockWaterReactorsEntity.water_tank || teBlock == BlockWaterReactorsEntity.water_per_tank
+                    || teBlock == BlockWaterReactorsEntity.water_adv_tank || teBlock == BlockWaterReactorsEntity.water_imp_tank) {
                 return new String[]{"1", "2", "3"};
             } else {
-
-                if (teBlock == BlockWaterReactorsEntity.water_controller || teBlock == BlockWaterReactorsEntity.water_per_controller || teBlock == BlockWaterReactorsEntity.water_adv_controller || teBlock == BlockWaterReactorsEntity.water_imp_controller) {
+                if (teBlock == BlockWaterReactorsEntity.water_controller || teBlock == BlockWaterReactorsEntity.water_per_controller
+                        || teBlock == BlockWaterReactorsEntity.water_adv_controller || teBlock == BlockWaterReactorsEntity
+                        .water_imp_controller) {
                     return new String[]{};
                 } else {
-
                     return MultiBlockEntity.super.getMultiModels(teBlock);
                 }
             }
-
         }
     }
 }

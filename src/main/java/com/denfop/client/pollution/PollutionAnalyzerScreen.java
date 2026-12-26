@@ -8,13 +8,25 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.*;
 import com.mojang.math.Axis;
 import net.minecraft.ChatFormatting;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.client.renderer.block.model.BakedQuad;
+import net.minecraft.client.resources.model.BakedModel;
+import net.minecraft.util.RandomSource;
+import net.minecraftforge.client.model.data.ModelData;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.renderer.GameRenderer;
-import net.minecraft.client.renderer.ItemBlockRenderTypes;
+import net.minecraft.client.renderer.RenderStateShard;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.texture.MissingTextureAtlasSprite;
+import net.minecraft.world.level.block.RenderShape;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.client.multiplayer.ClientLevel;
+import org.lwjgl.opengl.GL11;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.network.chat.Component;
@@ -33,6 +45,41 @@ import org.joml.Vector4f;
 import java.util.*;
 
 public class PollutionAnalyzerScreen extends Screen {
+    private static final org.slf4j.Logger GPU_LOG = com.mojang.logging.LogUtils.getLogger();
+
+    private abstract static class PreviewRenderTypes extends RenderStateShard {
+        private PreviewRenderTypes() {
+            super("pollution_preview",() -> {},() -> {});
+        }
+
+        private static RenderType fluid() {
+            return RenderType.create("industrialupgrade:pollution_preview_fluid",
+                    DefaultVertexFormat.BLOCK, VertexFormat.Mode.QUADS, 256, true, true,
+                    RenderType.CompositeState.builder()
+                    .setShaderState(RENDERTYPE_TRANSLUCENT_SHADER)
+                    .setTextureState(BLOCK_SHEET_MIPPED)
+                    .setTransparencyState(TRANSLUCENT_TRANSPARENCY)
+                    .setCullState(NO_CULL)
+                    .setLightmapState(LIGHTMAP)
+                    .setWriteMaskState(COLOR_WRITE)
+                    .createCompositeState(false));
+        }
+    }
+    private static final RenderType PREVIEW_FLUID = PreviewRenderTypes.fluid();
+
+    private final RandomSource previewModelRandom = RandomSource.create();
+    private static final Direction[] PREVIEW_DIRECTIONS = Direction.values();
+
+    private static final int GPU_BUILD_BLOCKS_PER_FRAME = 384;
+    private static final long GPU_BUILD_BUDGET_NS = 3_000_000L;
+    private final Map<Long, GpuChunk> gpuChunks = new LinkedHashMap<>();
+    private List<PollutionAnalyzerWorldPreviewCache.PreviewChunk> gpuSnapshot;
+    private Map<Long, PollutionAnalyzerWorldPreviewCache.PreviewFluidCell> gpuFluids = Collections.emptyMap();
+    private ClientLevel gpuLevel;
+    private Object gpuModelManager;
+    private TextureAtlasSprite gpuAtlasGeneration;
+    private GpuBuildJob gpuJob;
+    private final Matrix4f gpuView = new Matrix4f();
 
     private final ItemStack analyzerStack;
     private final List<PollutionAnalyzerButton> tabButtons = new ArrayList<>();
@@ -40,10 +87,18 @@ public class PollutionAnalyzerScreen extends Screen {
     private final PollutionAnalyzerClientHistory historyTracker = new PollutionAnalyzerClientHistory();
     private Tab activeTab = Tab.OVERVIEW;
     private PollutionAnalyzerButton resetViewButton;
-    private float yaw = -44.0F;
-    private float pitch = 30.0F;
+    private static final float DEFAULT_PREVIEW_YAW = -44.0F;
+    private static final float DEFAULT_PREVIEW_PITCH = 30.0F;
+    private static final float MIN_PREVIEW_ZOOM = 0.35F;
+    private static final float MAX_PREVIEW_ZOOM = 6.0F;
+    private float yaw = DEFAULT_PREVIEW_YAW;
+    private float pitch = DEFAULT_PREVIEW_PITCH;
     private float zoom = 1.0F;
-    private boolean previewDragging;
+
+    private float previewPanX;
+    private float previewPanY;
+    private int previewDragButton = -1;
+    private boolean previewPanning;
     private boolean previewMoved;
     private double previewMouseDownX;
     private double previewMouseDownY;
@@ -56,6 +111,7 @@ public class PollutionAnalyzerScreen extends Screen {
     private long hoveredChunkKey = Long.MIN_VALUE;
     private ItemStack hoveredItem = ItemStack.EMPTY;
     private List<Component> hoveredTextTooltip = List.of();
+
     public PollutionAnalyzerScreen(ItemStack analyzerStack) {
         super(analyzerStack.getHoverName().copy());
         this.analyzerStack = analyzerStack.copy();
@@ -64,6 +120,8 @@ public class PollutionAnalyzerScreen extends Screen {
     @Override
     protected void init() {
         super.init();
+        cancelPreviewDrag();
+        this.rightScrollbarDragging = false;
         this.tabButtons.clear();
 
         int resetWidth = 124;
@@ -127,9 +185,12 @@ public class PollutionAnalyzerScreen extends Screen {
     }
 
     private void resetView() {
-        this.yaw = -44.0F;
-        this.pitch = 30.0F;
+        this.yaw = DEFAULT_PREVIEW_YAW;
+        this.pitch = DEFAULT_PREVIEW_PITCH;
         this.zoom = 1.0F;
+        this.previewPanX = 0.0F;
+        this.previewPanY = 0.0F;
+        cancelPreviewDrag();
     }
 
     @Override
@@ -141,9 +202,14 @@ public class PollutionAnalyzerScreen extends Screen {
             return;
         }
 
+        if (this.previewDragButton >= 0 && org.lwjgl.glfw.GLFW.glfwGetMouseButton(
+                this.minecraft.getWindow().getWindow(), this.previewDragButton) != org.lwjgl.glfw.GLFW.GLFW_PRESS) {
+            cancelPreviewDrag();
+        }
+
         boolean holdingAnalyzer =
                 this.minecraft.player.getMainHandItem().getItem() instanceof ItemPollutionDevice
-                        || this.minecraft.player.getOffhandItem().getItem() instanceof ItemPollutionDevice;
+                || this.minecraft.player.getOffhandItem().getItem() instanceof ItemPollutionDevice;
 
         if (!holdingAnalyzer) {
             this.onClose();
@@ -167,6 +233,15 @@ public class PollutionAnalyzerScreen extends Screen {
                     this.minecraft.level,
                     new net.minecraft.world.level.ChunkPos(this.minecraft.player.blockPosition())
             );
+        }
+    }
+
+    @Override
+    public void removed() {
+        try {
+            releaseGpuPreview();
+        } finally {
+            super.removed();
         }
     }
 
@@ -200,7 +275,7 @@ public class PollutionAnalyzerScreen extends Screen {
     }
 
     private int previewW() {
-        return (int) (panelW() * 0.61F);
+        return (int)(panelW() * 0.61F);
     }
 
     private int previewH() {
@@ -316,8 +391,11 @@ public class PollutionAnalyzerScreen extends Screen {
                 previewX() + previewW() - 1,
                 previewY() + previewH() - 1
         );
-        renderPreview(graphics, snapshot, partialTick);
-        graphics.disableScissor();
+        try {
+            renderPreview(graphics, snapshot, partialTick);
+        } finally {
+            graphics.disableScissor();
+        }
 
         graphics.enableScissor(
                 previewX() + 1,
@@ -359,15 +437,19 @@ public class PollutionAnalyzerScreen extends Screen {
         int z1 = z0 + 15;
 
         List<Component> lines = new ArrayList<>();
-        lines.add(Component.translatable("iu.pollution_analyzer.source.chunk", chunk.getChunkX(), chunk.getChunkZ()).withStyle(ChatFormatting.AQUA));
-        lines.add(Component.translatable("iu.pollution_analyzer.tooltip.bounds.short", x0, x1, z0, z1).withStyle(ChatFormatting.GRAY));
+        lines.add(Component.translatable("iu.pollution_analyzer.source.chunk", chunk.getChunkX(), chunk.getChunkZ()).withStyle(ChatFormatting
+                .AQUA));
+        lines.add(Component.translatable("iu.pollution_analyzer.tooltip.bounds.short", x0, x1, z0, z1).withStyle(ChatFormatting
+                .GRAY));
         lines.add(Component.translatable(
                 "iu.pollution_analyzer.source.air_full",
-                formatTotalUnit("air", chunk.getAirSeverity()) + " (" + formatRateUnit("air", chunk.getAirRatePerSecond()) + ")"
+                formatTotalUnit("air", chunk.getAirSeverity()) + " (" + formatRateUnit("air", chunk.getAirRatePerSecond())
+                + ")"
         ).withStyle(ChatFormatting.GRAY));
         lines.add(Component.translatable(
                 "iu.pollution_analyzer.source.soil_full",
-                formatTotalUnit("soil", chunk.getSoilSeverity()) + " (" + formatRateUnit("soil", chunk.getSoilRatePerSecond()) + ")"
+                formatTotalUnit("soil", chunk.getSoilSeverity()) + " (" + formatRateUnit("soil", chunk.getSoilRatePerSecond())
+                + ")"
         ).withStyle(ChatFormatting.GRAY));
 
         if (chunk.getAirCleaningPerSecond() > 0.0D) {
@@ -437,23 +519,21 @@ public class PollutionAnalyzerScreen extends Screen {
 
         int globalBaseY = worldPreviewCache.getGlobalBaseY();
         int globalMaxY = worldPreviewCache.getGlobalMaxVisibleY();
-        int displayHeight = Math.max(18, (globalMaxY - globalBaseY) + 2);
+        int displayHeight = Math.max(18,(globalMaxY - globalBaseY) + 2);
 
         float chunkGap = 0.0F;
-        float totalWidth = 16 * 3 + chunkGap * 2;
-        float fitByWidth = (previewW() - 44.0F) / totalWidth;
-        float fitByHeight = (previewSceneH() - 40.0F) / (displayHeight + totalWidth * 0.42F);
-        float scale = Math.min(fitByWidth, fitByHeight) * this.zoom;
+        float scale = previewScale(displayHeight);
 
-        int centerX = previewX() + previewW() / 2;
-        int centerY = previewSceneY() + (previewSceneH() / 2) + 20;
+        float centerX = previewCenterX();
+        float centerY = previewCenterY();
 
         int centerChunkX = snapshot.getCenterChunkX();
         int centerChunkZ = snapshot.getCenterChunkZ();
 
         float chunkShiftX = (chunk.getChunkX() - centerChunkX) * (16.0F + chunkGap);
         float chunkShiftZ = (chunk.getChunkZ() - centerChunkZ) * (16.0F + chunkGap);
-        float chunkCenterY = previewChunk.getDisplayCenterHeight(globalBaseY);
+        float lift = chunk.key() == selectedChunkKey ? 0.90F : chunk.key() == hoveredChunkKey ? 0.28F : 0.0F;
+        float chunkCenterY = (previewChunk.getCenterGroundY() - globalBaseY) + 1.0F - lift;
 
         double[] projected = projectPoint(centerX, centerY, scale, chunkShiftX, chunkCenterY, chunkShiftZ);
         return new int[]{Mth.floor((float) projected[0]), Mth.floor((float) projected[1])};
@@ -591,7 +671,8 @@ public class PollutionAnalyzerScreen extends Screen {
 
     private void renderBodyFrames(GuiGraphics graphics) {
         graphics.fill(previewX(), previewY(), previewX() + previewW(), previewY() + previewH(), 0xD00A101A);
-        graphics.fill(previewX() + 1, previewY() + 1, previewX() + previewW() - 1, previewY() + previewH() - 1, 0xD00C1220);
+        graphics.fill(previewX() + 1, previewY() + 1, previewX() + previewW() - 1, previewY() + previewH()
+                - 1, 0xD00C1220);
 
         graphics.fill(sideX(), sideY(), sideX() + sideW(), sideY() + sideH(), 0xD0111722);
         graphics.fill(sideX() + 1, sideY() + 1, sideX() + sideW() - 1, sideY() + sideH() - 1, 0xD0141B28);
@@ -612,10 +693,10 @@ public class PollutionAnalyzerScreen extends Screen {
         graphics.drawString(
                 this.font,
                 Component.translatable(
-                        "iu.pollution_analyzer.footer.wind",
-                        resolveWindDirection(snapshot.getWindSide()),
-                        resolveWindLevel(snapshot.getWindType())
-                ),
+                "iu.pollution_analyzer.footer.wind",
+                resolveWindDirection(snapshot.getWindSide()),
+                resolveWindLevel(snapshot.getWindType())
+        ),
                 previewX() + 2,
                 footerY(),
                 0xA8BCD9,
@@ -658,7 +739,8 @@ public class PollutionAnalyzerScreen extends Screen {
             case CLEANERS ->
                     renderCleanersTab(graphics, snapshot, mouseX, mouseY, contentX, contentY, contentW, contentH);
             case INFO -> renderInfoTab(graphics, contentX, contentY, contentW, contentH);
-            case GRAPHS -> renderGraphsTab(graphics, snapshot, mouseX, mouseY, contentX, contentY, contentW, contentH);
+            case GRAPHS -> renderGraphsTab(graphics, snapshot, mouseX, mouseY, contentX, contentY, contentW,
+                    contentH);
         }
 
         graphics.disableScissor();
@@ -752,18 +834,21 @@ public class PollutionAnalyzerScreen extends Screen {
             int textX = x + 34;
             int textW = calcInnerTextWidth(x, width, textX, 12);
 
-            List<FormattedCharSequence> nameLines = new ArrayList<>(this.font.split(Component.literal(source.getName()), textW));
+            List<FormattedCharSequence> nameLines = new ArrayList<>(this.font.split(Component.literal(source.getName()),
+                    textW));
             List<BlockLine> statLines = new ArrayList<>();
 
             appendWrappedColored(
                     statLines,
-                    Component.translatable("iu.pollution_analyzer.source.air_short", formatRateUnit("air", source.getAirCurrentContribution())),
+                    Component.translatable("iu.pollution_analyzer.source.air_short", formatRateUnit("air",
+                    source.getAirCurrentContribution())),
                     0x9DB0C8,
                     textW
             );
             appendWrappedColored(
                     statLines,
-                    Component.translatable("iu.pollution_analyzer.source.soil_short", formatRateUnit("soil", source.getSoilCurrentContribution())),
+                    Component.translatable("iu.pollution_analyzer.source.soil_short", formatRateUnit("soil",
+                    source.getSoilCurrentContribution())),
                     0x9DB0C8,
                     textW
             );
@@ -777,13 +862,13 @@ public class PollutionAnalyzerScreen extends Screen {
 
         this.rightContentHeight =
                 12
-                        + headerLines.size() * (this.font.lineHeight + 2)
-                        + 6
-                        + airCard.height
-                        + 10
-                        + soilCard.height
-                        + 10
-                        + localHeight;
+                + headerLines.size() * (this.font.lineHeight + 2)
+                + 6
+                + airCard.height
+                + 10
+                + soilCard.height
+                + 10
+                + localHeight;
 
         this.rightMaxScroll = Math.max(0, this.rightContentHeight - visibleHeight);
         this.rightScroll = Mth.clamp(this.rightScroll, 0, this.rightMaxScroll);
@@ -885,24 +970,25 @@ public class PollutionAnalyzerScreen extends Screen {
 
         appendWrapped(lines,
                 Component.translatable(
-                        "iu.pollution_analyzer.metric.band",
-                        formatRawUnit(medium, bandPollution),
-                        currentLevel
-                ),
+                "iu.pollution_analyzer.metric.band",
+                formatRawUnit(medium, bandPollution),
+                currentLevel
+        ),
                 0xB4C1D6,
                 lineWidth);
 
         appendWrapped(lines,
                 Component.translatable(
-                        "iu.pollution_analyzer.metric.trend",
-                        trendText(ratePerSecond),
-                        formatRateUnit(medium, ratePerSecond)
-                ),
+                "iu.pollution_analyzer.metric.trend",
+                trendText(ratePerSecond),
+                formatRateUnit(medium, ratePerSecond)
+        ),
                 0xDDE7F7,
                 lineWidth);
 
         appendWrapped(lines,
-                Component.translatable("iu.pollution_analyzer.metric.forecast_5m", formatTotalUnit(medium, forecastFiveMinutes)),
+                Component.translatable("iu.pollution_analyzer.metric.forecast_5m", formatTotalUnit(medium,
+                forecastFiveMinutes)),
                 0xDDE7F7,
                 lineWidth);
 
@@ -965,7 +1051,7 @@ public class PollutionAnalyzerScreen extends Screen {
     }
 
     private int calcInnerTextWidth(int cardX, int cardWidth, int textX, int rightPadding) {
-        return Math.max(72, (cardX + cardWidth - rightPadding) - textX);
+        return Math.max(72,(cardX + cardWidth - rightPadding) - textX);
     }
 
     private void renderSourcesTab(
@@ -987,18 +1073,21 @@ public class PollutionAnalyzerScreen extends Screen {
             int textX = x + 34;
             int textW = calcInnerTextWidth(x, width, textX, 12);
 
-            List<FormattedCharSequence> nameLines = new ArrayList<>(this.font.split(Component.literal(source.getName()), textW));
+            List<FormattedCharSequence> nameLines = new ArrayList<>(this.font.split(Component.literal(source.getName()),
+                    textW));
             List<BlockLine> statLines = new ArrayList<>();
 
             appendWrappedColored(
                     statLines,
-                    Component.translatable("iu.pollution_analyzer.source.air_short", formatRateUnit("air", source.getAirCurrentContribution())),
+                    Component.translatable("iu.pollution_analyzer.source.air_short", formatRateUnit("air",
+                    source.getAirCurrentContribution())),
                     0xE7C55F,
                     textW
             );
             appendWrappedColored(
                     statLines,
-                    Component.translatable("iu.pollution_analyzer.source.soil_short", formatRateUnit("soil", source.getSoilCurrentContribution())),
+                    Component.translatable("iu.pollution_analyzer.source.soil_short", formatRateUnit("soil",
+                    source.getSoilCurrentContribution())),
                     0xE7C55F,
                     textW
             );
@@ -1008,12 +1097,12 @@ public class PollutionAnalyzerScreen extends Screen {
             List<FormattedCharSequence> posLines = new ArrayList<>();
             posLines.addAll(this.font.split(
                     Component.translatable("iu.pollution_analyzer.source.position",
-                            source.getBlockX(), source.getBlockY(), source.getBlockZ()),
+                    source.getBlockX(), source.getBlockY(), source.getBlockZ()),
                     textW
             ));
             posLines.addAll(this.font.split(
                     Component.translatable("iu.pollution_analyzer.source.chunk",
-                            source.getChunkX(), source.getChunkZ()),
+                    source.getChunkX(), source.getChunkZ()),
                     textW
             ));
 
@@ -1081,7 +1170,8 @@ public class PollutionAnalyzerScreen extends Screen {
         int totalHeight = 0;
 
         for (PollutionAnalyzerRecommendation recommendation : recommendations) {
-            List<FormattedCharSequence> titleLines = this.font.split(recommendation.titleComponent(), width - 20);
+            List<FormattedCharSequence> titleLines = this.font.split(recommendation.titleComponent(), width
+                    - 20);
             List<FormattedCharSequence> bodyLines = this.font.split(recommendation.bodyComponent(), width - 20);
 
             int height = 16
@@ -1284,11 +1374,16 @@ public class PollutionAnalyzerScreen extends Screen {
         List<BlockLine> lines = new ArrayList<>();
         int wrapWidth = width - 22;
 
-        appendWrapped(lines, Component.translatable("iu.pollution_analyzer.info.stage.very_low." + medium), 0xA7E2B4, wrapWidth);
-        appendWrapped(lines, Component.translatable("iu.pollution_analyzer.info.stage.low." + medium), 0xD9E3F0, wrapWidth);
-        appendWrapped(lines, Component.translatable("iu.pollution_analyzer.info.stage.medium." + medium), 0xF1D577, wrapWidth);
-        appendWrapped(lines, Component.translatable("iu.pollution_analyzer.info.stage.high." + medium), 0xF2A65A, wrapWidth);
-        appendWrapped(lines, Component.translatable("iu.pollution_analyzer.info.stage.very_high." + medium), 0xF08A8A, wrapWidth);
+        appendWrapped(lines, Component.translatable("iu.pollution_analyzer.info.stage.very_low." + medium),
+                0xA7E2B4, wrapWidth);
+        appendWrapped(lines, Component.translatable("iu.pollution_analyzer.info.stage.low." + medium), 0xD9E3F0,
+                wrapWidth);
+        appendWrapped(lines, Component.translatable("iu.pollution_analyzer.info.stage.medium." + medium), 0xF1D577,
+                wrapWidth);
+        appendWrapped(lines, Component.translatable("iu.pollution_analyzer.info.stage.high." + medium), 0xF2A65A,
+                wrapWidth);
+        appendWrapped(lines, Component.translatable("iu.pollution_analyzer.info.stage.very_high." + medium),
+                0xF08A8A, wrapWidth);
 
         int height = 28 + lines.size() * (this.font.lineHeight + 2) + 10;
         return new InfoSection(
@@ -1320,47 +1415,47 @@ public class PollutionAnalyzerScreen extends Screen {
 
         List<GraphLayout> graphs = List.of(
                 new GraphLayout(
-                        Component.translatable("iu.pollution_analyzer.graph.air_rate"),
-                        historyTracker.getAirRate(key),
-                        0xFFE35A5A,
-                        "air",
-                        true
-                ),
+                Component.translatable("iu.pollution_analyzer.graph.air_rate"),
+                historyTracker.getAirRate(key),
+                0xFFE35A5A,
+                "air",
+                true
+        ),
                 new GraphLayout(
-                        Component.translatable("iu.pollution_analyzer.graph.soil_rate"),
-                        historyTracker.getSoilRate(key),
-                        0xFFE35A5A,
-                        "soil",
-                        true
-                ),
+                Component.translatable("iu.pollution_analyzer.graph.soil_rate"),
+                historyTracker.getSoilRate(key),
+                0xFFE35A5A,
+                "soil",
+                true
+        ),
                 new GraphLayout(
-                        Component.translatable("iu.pollution_analyzer.graph.air_total"),
-                        historyTracker.getAirTotal(key),
-                        0xFFE35A5A,
-                        "air",
-                        false
-                ),
+                Component.translatable("iu.pollution_analyzer.graph.air_total"),
+                historyTracker.getAirTotal(key),
+                0xFFE35A5A,
+                "air",
+                false
+        ),
                 new GraphLayout(
-                        Component.translatable("iu.pollution_analyzer.graph.soil_total"),
-                        historyTracker.getSoilTotal(key),
-                        0xFFE35A5A,
-                        "soil",
-                        false
-                ),
+                Component.translatable("iu.pollution_analyzer.graph.soil_total"),
+                historyTracker.getSoilTotal(key),
+                0xFFE35A5A,
+                "soil",
+                false
+        ),
                 new GraphLayout(
-                        Component.translatable("iu.pollution_analyzer.graph.air_cleaning"),
-                        historyTracker.getAirCleaning(key),
-                        0xFF69B4FF,
-                        "air",
-                        true
-                ),
+                Component.translatable("iu.pollution_analyzer.graph.air_cleaning"),
+                historyTracker.getAirCleaning(key),
+                0xFF69B4FF,
+                "air",
+                true
+        ),
                 new GraphLayout(
-                        Component.translatable("iu.pollution_analyzer.graph.soil_cleaning"),
-                        historyTracker.getSoilCleaning(key),
-                        0xFF69B4FF,
-                        "soil",
-                        true
-                )
+                Component.translatable("iu.pollution_analyzer.graph.soil_cleaning"),
+                historyTracker.getSoilCleaning(key),
+                0xFF69B4FF,
+                "soil",
+                true
+        )
         );
 
         int graphHeight = 138;
@@ -1402,19 +1497,20 @@ public class PollutionAnalyzerScreen extends Screen {
 
         String minLabel = trimToWidth(
                 graph.rate()
-                        ? formatRateUnit(graph.medium(), min(graph.values()))
-                        : formatTotalUnit(graph.medium(), min(graph.values())),
+                ? formatRateUnit(graph.medium(), min(graph.values()))
+                : formatTotalUnit(graph.medium(), min(graph.values())),
                 labelW
         );
         String maxLabel = trimToWidth(
                 graph.rate()
-                        ? formatRateUnit(graph.medium(), max(graph.values()))
-                        : formatTotalUnit(graph.medium(), max(graph.values())),
+                ? formatRateUnit(graph.medium(), max(graph.values()))
+                : formatTotalUnit(graph.medium(), max(graph.values())),
                 labelW
         );
 
         graphics.drawString(this.font, minLabel, x + 10, labelY, 0x90A7C5, false);
-        graphics.drawString(this.font, maxLabel, x + width - 10 - this.font.width(maxLabel), labelY, 0x90A7C5, false);
+        graphics.drawString(this.font, maxLabel, x + width - 10 - this.font.width(maxLabel), labelY, 0x90A7C5,
+                false);
 
         int chartX = x + 10;
         int chartY = labelY + this.font.lineHeight + 4;
@@ -1431,7 +1527,8 @@ public class PollutionAnalyzerScreen extends Screen {
         if (hoveredIndex >= 0) {
             drawGraphDot(graphics, plot.px()[hoveredIndex], plot.py()[hoveredIndex], 2, 0xFFFFFFFF);
             drawGraphDot(graphics, plot.px()[hoveredIndex], plot.py()[hoveredIndex], 1, graph.color());
-            this.hoveredTextTooltip = buildGraphTooltip(graph, plot.values()[hoveredIndex], hoveredIndex, plot.values().length);
+            this.hoveredTextTooltip = buildGraphTooltip(graph, plot.values()[hoveredIndex], hoveredIndex, plot.values()
+                    .length);
         }
 
         Component historyLabel = Component.translatable("iu.pollution_analyzer.graph.legend.history");
@@ -1494,7 +1591,7 @@ public class PollutionAnalyzerScreen extends Screen {
 
         int zeroY = Integer.MIN_VALUE;
         if (min <= 0.0D && max >= 0.0D) {
-            float t = (float) ((0.0D - min) / (max - min));
+            float t = (float)((0.0D - min) / (max - min));
             zeroY = top + h - Math.round(t * h);
             zeroY = Mth.clamp(zeroY, top, top + h);
         }
@@ -1504,12 +1601,12 @@ public class PollutionAnalyzerScreen extends Screen {
 
         if (values.length == 1) {
             px[0] = left + (w / 2.0F);
-            float t = (float) ((values[0] - min) / (max - min));
+            float t = (float)((values[0] - min) / (max - min));
             py[0] = Mth.clamp(top + h - (t * h), top + 1, top + h - 1);
         } else {
             for (int i = 0; i < values.length; i++) {
-                float tX = (float) i / (float) (values.length - 1);
-                float tY = (float) ((values[i] - min) / (max - min));
+                float tX = (float) i / (float)(values.length - 1);
+                float tY = (float)((values[i] - min) / (max - min));
                 px[i] = left + tX * w;
                 py[i] = Mth.clamp(top + h - (tY * h), top + 1, top + h - 1);
             }
@@ -1528,14 +1625,16 @@ public class PollutionAnalyzerScreen extends Screen {
         }
 
         for (int i = 0; i < plot.values().length - 1; i++) {
-            drawThickSegment(graphics, plot.px()[i], plot.py()[i], plot.px()[i + 1], plot.py()[i + 1], 2.8F, 0xFF101218);
+            drawThickSegment(graphics, plot.px()[i], plot.py()[i], plot.px()[i + 1], plot.py()[i + 1], 2.8F,
+                    0xFF101218);
         }
         if (plot.values().length == 1) {
             drawGraphDot(graphics, plot.px()[0], plot.py()[0], 2, 0xFF101218);
         }
 
         for (int i = 0; i < plot.values().length - 1; i++) {
-            drawThickSegment(graphics, plot.px()[i], plot.py()[i], plot.px()[i + 1], plot.py()[i + 1], 1.4F, lineColor);
+            drawThickSegment(graphics, plot.px()[i], plot.py()[i], plot.px()[i + 1], plot.py()[i + 1], 1.4F,
+                    lineColor);
         }
         if (plot.values().length == 1) {
             drawGraphDot(graphics, plot.px()[0], plot.py()[0], 1, lineColor);
@@ -1583,7 +1682,8 @@ public class PollutionAnalyzerScreen extends Screen {
                 ? formatRateUnit(graph.medium(), value)
                 : formatTotalUnit(graph.medium(), value);
 
-        tooltip.add(Component.translatable("iu.pollution_analyzer.graph.hover.value", valueText).withStyle(ChatFormatting.GRAY));
+        tooltip.add(Component.translatable("iu.pollution_analyzer.graph.hover.value", valueText).withStyle(ChatFormatting
+                .GRAY));
 
         if (totalPoints > 1) {
             int secondsAgo = Math.round((totalPoints - 1 - pointIndex) * 60.0F / (totalPoints - 1));
@@ -1591,7 +1691,8 @@ public class PollutionAnalyzerScreen extends Screen {
                     ? Component.translatable("iu.pollution_analyzer.graph.hover.now")
                     : Component.translatable("iu.pollution_analyzer.graph.hover.seconds_ago", secondsAgo);
 
-            tooltip.add(Component.translatable("iu.pollution_analyzer.graph.hover.time", timeComponent).withStyle(ChatFormatting.DARK_GRAY));
+            tooltip.add(Component.translatable("iu.pollution_analyzer.graph.hover.time", timeComponent).withStyle(ChatFormatting
+                    .DARK_GRAY));
         }
 
         return tooltip;
@@ -1618,40 +1719,40 @@ public class PollutionAnalyzerScreen extends Screen {
 
         footerLines.addAll(this.font.split(
                 Component.translatable(cleaner.isBlockLike()
-                        ? "iu.pollution_analyzer.cleaner.type.block"
-                        : "iu.pollution_analyzer.cleaner.type.module"),
+                ? "iu.pollution_analyzer.cleaner.type.block"
+                : "iu.pollution_analyzer.cleaner.type.module"),
                 textW
         ));
 
         if (cleaner.getDetectedLevel() >= 0) {
             footerLines.addAll(this.font.split(
                     Component.translatable(
-                            "iu.pollution_analyzer.cleaner.current_level",
-                            cleaner.getDetectedLevel(),
-                            cleaner.getMaxLevel()
-                    ),
+                    "iu.pollution_analyzer.cleaner.current_level",
+                    cleaner.getDetectedLevel(),
+                    cleaner.getMaxLevel()
+            ),
                     textW
             ));
         }
 
         footerLines.addAll(this.font.split(
                 Component.translatable(
-                        "iu.pollution_analyzer.cleaner.base_power",
-                        "air".equals(cleaner.getMedium())
-                                ? formatRateUnit("air", cleaner.getBaseReductionPerSecond())
-                                : formatRateUnit("soil", cleaner.getBaseReductionPerSecond())
-                ),
+                "iu.pollution_analyzer.cleaner.base_power",
+                "air".equals(cleaner.getMedium())
+                ? formatRateUnit("air", cleaner.getBaseReductionPerSecond())
+                : formatRateUnit("soil", cleaner.getBaseReductionPerSecond())
+        ),
                 textW
         ));
 
         if (cleaner.getLevelBonusReductionPerSecond() > 0.0D) {
             footerLines.addAll(this.font.split(
                     Component.translatable(
-                            "iu.pollution_analyzer.cleaner.per_level_power",
-                            "air".equals(cleaner.getMedium())
-                                    ? formatRateUnit("air", cleaner.getLevelBonusReductionPerSecond())
-                                    : formatRateUnit("soil", cleaner.getLevelBonusReductionPerSecond())
-                    ),
+                    "iu.pollution_analyzer.cleaner.per_level_power",
+                    "air".equals(cleaner.getMedium())
+                    ? formatRateUnit("air", cleaner.getLevelBonusReductionPerSecond())
+                    : formatRateUnit("soil", cleaner.getLevelBonusReductionPerSecond())
+            ),
                     textW
             ));
         }
@@ -1659,11 +1760,11 @@ public class PollutionAnalyzerScreen extends Screen {
         if (cleaner.getEstimatedReductionPerSecond() >= 0.0D) {
             footerLines.addAll(this.font.split(
                     Component.translatable(
-                            "iu.pollution_analyzer.cleaner.current_power",
-                            "air".equals(cleaner.getMedium())
-                                    ? formatRateUnit("air", cleaner.getEstimatedReductionPerSecond())
-                                    : formatRateUnit("soil", cleaner.getEstimatedReductionPerSecond())
-                    ),
+                    "iu.pollution_analyzer.cleaner.current_power",
+                    "air".equals(cleaner.getMedium())
+                    ? formatRateUnit("air", cleaner.getEstimatedReductionPerSecond())
+                    : formatRateUnit("soil", cleaner.getEstimatedReductionPerSecond())
+            ),
                     textW
             ));
         }
@@ -1671,31 +1772,31 @@ public class PollutionAnalyzerScreen extends Screen {
         if (cleaner.getRecommendedSingleMachineLevel() >= 0) {
             footerLines.addAll(this.font.split(
                     Component.translatable(
-                            "iu.pollution_analyzer.cleaner.plan.dual_single",
-                            cleaner.getRecommendedBaseMachineCount(),
-                            cleaner.getMaxLevel(),
-                            cleaner.getRecommendedSingleMachineLevel(),
-                            cleaner.getMaxLevel()
-                    ),
+                    "iu.pollution_analyzer.cleaner.plan.dual_single",
+                    cleaner.getRecommendedBaseMachineCount(),
+                    cleaner.getMaxLevel(),
+                    cleaner.getRecommendedSingleMachineLevel(),
+                    cleaner.getMaxLevel()
+            ),
                     textW
             ));
         } else {
             footerLines.addAll(this.font.split(
                     Component.translatable(
-                            "iu.pollution_analyzer.cleaner.plan.dual_only",
-                            cleaner.getRecommendedBaseMachineCount(),
-                            cleaner.getMaxLevel()
-                    ),
+                    "iu.pollution_analyzer.cleaner.plan.dual_only",
+                    cleaner.getRecommendedBaseMachineCount(),
+                    cleaner.getMaxLevel()
+            ),
                     textW
             ));
         }
 
         footerLines.addAll(this.font.split(
                 Component.translatable(
-                        "air".equals(cleaner.getMedium())
-                                ? "iu.pollution_analyzer.cleaner.module.air"
-                                : "iu.pollution_analyzer.cleaner.module.soil"
-                ),
+                "air".equals(cleaner.getMedium())
+                ? "iu.pollution_analyzer.cleaner.module.air"
+                : "iu.pollution_analyzer.cleaner.module.soil"
+        ),
                 textW
         ));
 
@@ -1745,7 +1846,8 @@ public class PollutionAnalyzerScreen extends Screen {
         return out;
     }
 
-    private void drawThickSegment(GuiGraphics graphics, float x1, float y1, float x2, float y2, float thickness, int color) {
+    private void drawThickSegment(GuiGraphics graphics, float x1, float y1, float x2, float y2, float thickness,
+            int color) {
         float dx = x2 - x1;
         float dy = y2 - y1;
         float len = Mth.sqrt(dx * dx + dy * dy);
@@ -1781,7 +1883,7 @@ public class PollutionAnalyzerScreen extends Screen {
     }
 
     private void drawGraphDot(GuiGraphics graphics, float x, float y, int radius, int color) {
-        graphics.fill((int) x - radius, (int) y - radius, (int) x + radius + 1, (int) y + radius + 1, color);
+        graphics.fill((int) x - radius,(int) y - radius,(int) x + radius + 1,(int) y + radius + 1, color);
     }
 
     private void renderRightScrollbar(GuiGraphics graphics, int x, int y, int visibleHeight) {
@@ -1792,7 +1894,7 @@ public class PollutionAnalyzerScreen extends Screen {
             return;
         }
 
-        int thumbHeight = Math.max(18, (int) ((visibleHeight / (float) rightContentHeight) * visibleHeight));
+        int thumbHeight = Math.max(18,(int)((visibleHeight / (float) rightContentHeight) * visibleHeight));
         int movable = visibleHeight - thumbHeight;
         int thumbY = y + Math.round((rightScroll / (float) rightMaxScroll) * movable);
 
@@ -1850,177 +1952,561 @@ public class PollutionAnalyzerScreen extends Screen {
 
     private void renderPreview(GuiGraphics graphics, PollutionAnalyzerSnapshot snapshot, float partialTick) {
         List<PollutionAnalyzerWorldPreviewCache.PreviewChunk> chunks = worldPreviewCache.getChunks();
-        if (chunks.isEmpty()) {
-            drawCenteredBlockText(
-                    graphics,
-                    previewX(),
-                    previewSceneY(),
-                    previewW(),
-                    previewSceneH(),
-                    Component.translatable("iu.pollution_analyzer.no_data"),
-                    0xD2DDEF
-            );
+        if (chunks.isEmpty() || this.minecraft == null || this.minecraft.level == null) {
+            releaseGpuPreview();
+            drawCenteredBlockText(graphics, previewX(), previewSceneY(), previewW(), previewSceneH(),
+                    Component.translatable("iu.pollution_analyzer.no_data"), 0xD2DDEF);
             return;
         }
 
         int globalBaseY = worldPreviewCache.getGlobalBaseY();
-        int globalMaxY = worldPreviewCache.getGlobalMaxVisibleY();
-        int displayHeight = Math.max(18, (globalMaxY - globalBaseY) + 2);
-
-        float chunkGap = 0.0F;
-        float totalWidth = 16 * 3 + chunkGap * 2;
-        float fitByWidth = (previewW() - 44.0F) / totalWidth;
-        float fitByHeight = (previewSceneH() - 40.0F) / (displayHeight + totalWidth * 0.42F);
-        float scale = Math.min(fitByWidth, fitByHeight) * this.zoom;
-
-        int centerX = previewX() + previewW() / 2;
-        int centerY = previewSceneY() + (previewSceneH() / 2) + 20;
-
-        RenderSystem.enableDepthTest();
-        RenderSystem.enableBlend();
-        RenderSystem.defaultBlendFunc();
-        RenderSystem.disableCull();
-        Lighting.setupForFlatItems();
-
-        PoseStack poseStack = graphics.pose();
-        poseStack.pushPose();
-        poseStack.translate(centerX, centerY, 320.0F);
-        poseStack.scale(scale, -scale, scale);
-        poseStack.mulPose(Axis.XP.rotationDegrees(this.pitch));
-        poseStack.mulPose(Axis.YP.rotationDegrees(this.yaw));
-
-        MultiBufferSource.BufferSource bufferSource = Minecraft.getInstance().renderBuffers().bufferSource();
-
-        Map<Long, PollutionAnalyzerWorldPreviewCache.PreviewFluidCell> globalFluidMap = new HashMap<>();
-        for (PollutionAnalyzerWorldPreviewCache.PreviewChunk chunk : chunks) {
-            for (PollutionAnalyzerWorldPreviewCache.PreviewFluidCell fluid : chunk.getFluids()) {
-                int worldX = (chunk.getChunkX() << 4) + fluid.getLocalX();
-                int worldZ = (chunk.getChunkZ() << 4) + fluid.getLocalZ();
-                globalFluidMap.put(fluidWorldKey(worldX, worldZ, fluid.getWorldY()), fluid);
-            }
-        }
-
+        int displayHeight = Math.max(18, worldPreviewCache.getGlobalMaxVisibleY() - globalBaseY + 2);
+        float scale = previewScale(displayHeight);
+        float centerX = previewCenterX();
+        float centerY = previewCenterY();
         int centerChunkX = snapshot.getCenterChunkX();
         int centerChunkZ = snapshot.getCenterChunkZ();
 
-        for (PollutionAnalyzerWorldPreviewCache.PreviewChunk chunk : chunks) {
-            long chunkKey = net.minecraft.world.level.ChunkPos.asLong(chunk.getChunkX(), chunk.getChunkZ());
+        graphics.flush();
+        boolean previousDepth = GL11.glIsEnabled(GL11.GL_DEPTH_TEST);
+        boolean previousDepthWrite = GL11.glGetBoolean(GL11.GL_DEPTH_WRITEMASK);
+        int previousDepthFunc = GL11.glGetInteger(GL11.GL_DEPTH_FUNC);
+        boolean previousCull = GL11.glIsEnabled(GL11.GL_CULL_FACE);
+        boolean previousBlend = GL11.glIsEnabled(GL11.GL_BLEND);
+        float[] previousColor = RenderSystem.getShaderColor().clone();
+        PoseStack poseStack = graphics.pose();
+        poseStack.pushPose();
+        try {
+            clearPreviewDepth();
+            RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+            RenderSystem.enableDepthTest();
+            RenderSystem.enableBlend();
+            RenderSystem.defaultBlendFunc();
+            RenderSystem.disableCull();
+            Lighting.setupFor3DItems();
+            syncGpuPreview(chunks);
+            buildGpuPreview(globalBaseY, centerChunkX, centerChunkZ);
 
-            float shiftX = (chunk.getChunkX() - centerChunkX) * (16.0F + chunkGap);
-            float shiftZ = (chunk.getChunkZ() - centerChunkZ) * (16.0F + chunkGap);
+            poseStack.translate(centerX, centerY, 320.0F);
+            poseStack.scale(scale, -scale, previewDepthScale(scale, displayHeight));
+            poseStack.mulPose(Axis.XP.rotationDegrees(this.pitch));
+            poseStack.mulPose(Axis.YP.rotationDegrees(this.yaw));
+            poseStack.translate(0.0F, -displayHeight * 0.5F, 0.0F);
 
-            float lift = 0.0F;
-            if (chunkKey == selectedChunkKey) {
-                lift = 0.90F;
-            } else if (chunkKey == hoveredChunkKey) {
-                lift = 0.28F;
-            }
+            List<GpuChunk> ordered = new ArrayList<>(gpuChunks.values());
 
-            int tintColor = 0x00000000;
-            if (chunkKey == selectedChunkKey) {
-                PollutionAnalyzerChunkSnapshot data = snapshot.getChunk(chunkKey);
-                if (data != null) {
-                    tintColor = (riskColor(Math.max(data.getAirSeverity(), data.getSoilSeverity()), snapshot.getAirThresholds()) & 0x00FFFFFF) | 0x44000000;
+            ordered.sort(Comparator.comparingDouble(chunk -> projectPoint(centerX, centerY, scale,
+                    (chunk.target.getChunkX() - centerChunkX) * 16.0F,
+                    (chunk.target.getCenterGroundY() - globalBaseY) + 1.0F,
+                    (chunk.target.getChunkZ() - centerChunkZ) * 16.0F)[2]));
+            drawGpuChunks(poseStack, ordered, centerChunkX, centerChunkZ, globalBaseY, false);
+            drawUncachedSolids(poseStack, ordered, centerChunkX, centerChunkZ, globalBaseY);
+            drawGpuChunks(poseStack, ordered, centerChunkX, centerChunkZ, globalBaseY, true);
+            drawUncachedFluids(poseStack, ordered, centerChunkX, centerChunkZ, globalBaseY);
+
+            RenderSystem.enableDepthTest();
+            RenderSystem.depthMask(false);
+            RenderSystem.disableCull();
+            try {
+                for (GpuChunk cached : ordered) {
+                    var chunk = cached.target;
+                    long key = chunkKey(chunk);
+                    boolean selected = key == selectedChunkKey;
+                    boolean hovered = key == hoveredChunkKey;
+                    if (!selected && !hovered)
+                        continue;
+                    PollutionAnalyzerChunkSnapshot data = snapshot.getChunk(key);
+                    int outline = selected && data != null
+                            ? riskColor(Math.max(data.getAirSeverity(), data.getSoilSeverity()), snapshot.getAirThresholds())
+                            : selected ? 0xFF69B4FF : 0xFF90D8FF;
+                    int tint = selected ? (outline & 0x00FFFFFF) | 0x44000000 : 0x224FC7FF;
+                    poseStack.pushPose();
+                    try {
+                        translateChunk(poseStack, chunk, centerChunkX, centerChunkZ);
+                        renderChunkSideTint(poseStack, chunk, globalBaseY, tint);
+                        drawChunkOutlineImmediate(poseStack, -8.0F, 1.0F, -8.0F,
+                                8.0F,(chunk.getMaxTopY() - globalBaseY) + 2.0F, 8.0F, outline);
+                    } finally {
+                        poseStack.popPose();
+                    }
                 }
-            } else if (chunkKey == hoveredChunkKey) {
-                tintColor = 0x224FC7FF;
+            } finally {
+                RenderSystem.depthMask(true);
             }
-
-            poseStack.pushPose();
-            poseStack.translate(shiftX, -lift, shiftZ);
-
-            if ((tintColor >>> 24) != 0) {
-                renderChunkSideTint(poseStack, chunk, globalBaseY, tintColor);
-            }
-
-            for (PollutionAnalyzerWorldPreviewCache.PreviewSolid solid : chunk.getSolids()) {
-                renderRealPreviewBlock(
-                        poseStack,
-                        bufferSource,
-                        solid.getState(),
-                        solid.displayX(),
-                        solid.displayY(globalBaseY),
-                        solid.displayZ()
-                );
-            }
-
+        } finally {
             poseStack.popPose();
+            VertexBuffer.unbind();
+            clearPreviewDepth();
+            Lighting.setupForFlatItems();
+            RenderSystem.depthMask(previousDepthWrite);
+            RenderSystem.depthFunc(previousDepthFunc);
+            if (previousDepth)
+                RenderSystem.enableDepthTest();
+            else
+                RenderSystem.disableDepthTest();
+            if (previousCull)
+                RenderSystem.enableCull();
+            else
+                RenderSystem.disableCull();
+            if (previousBlend)
+                RenderSystem.enableBlend();
+            else
+                RenderSystem.disableBlend();
+            RenderSystem.setShaderColor(previousColor[0], previousColor[1], previousColor[2], previousColor[3]);
+        }
+    }
+
+    private static void clearPreviewDepth() {
+        RenderSystem.depthMask(true);
+        RenderSystem.clearDepth(1.0D);
+        RenderSystem.clear(GL11.GL_DEPTH_BUFFER_BIT, Minecraft.ON_OSX);
+        RenderSystem.depthFunc(GL11.GL_LEQUAL);
+    }
+
+    private float previewCenterX() {
+        return previewX() + previewW() * 0.5F + this.previewPanX;
+    }
+
+    private float previewCenterY() {
+        return previewSceneY() + previewSceneH() * 0.5F + this.previewPanY;
+    }
+
+    private float previewScale(int displayHeight) {
+        double yawRad = Math.toRadians(DEFAULT_PREVIEW_YAW);
+        double pitchRad = Math.toRadians(DEFAULT_PREVIEW_PITCH);
+        double projectedWidth = 48.0D * (Math.abs(Math.cos(yawRad)) + Math.abs(Math.sin(yawRad)));
+        double projectedHeight = projectedWidth * Math.abs(Math.sin(pitchRad))
+                + displayHeight * Math.abs(Math.cos(pitchRad));
+        return Mth.clamp((float) Math.min((previewW() - 16.0D) / Math.max(1.0D, projectedWidth),
+                (previewSceneH() - 16.0D) / Math.max(1.0D, projectedHeight)) * zoom, 0.02F, 32.0F);
+    }
+
+    private static float previewDepthScale(float scale, int displayHeight) {
+        double radius = Math.sqrt(2.0D * 26.0D * 26.0D + (displayHeight + 2.0D) * (displayHeight + 2.0D));
+        return Math.min(scale,(float)(150.0D / Math.max(1.0D, radius)));
+    }
+
+    private static long chunkKey(PollutionAnalyzerWorldPreviewCache.PreviewChunk chunk) {
+        return ChunkPos.asLong(chunk.getChunkX(), chunk.getChunkZ());
+    }
+
+    private void translateChunk(PoseStack pose, PollutionAnalyzerWorldPreviewCache.PreviewChunk chunk,
+            int centerX, int centerZ) {
+        long key = chunkKey(chunk);
+        float lift = key == selectedChunkKey ? 0.90F : key == hoveredChunkKey ? 0.28F : 0.0F;
+        pose.translate((chunk.getChunkX() - centerX) * 16.0F, -lift,
+                (chunk.getChunkZ() - centerZ) * 16.0F);
+    }
+
+    private static final class GpuLayer implements AutoCloseable {
+        final RenderType type;
+        final VertexBuffer buffer;
+        final boolean transparent;
+
+        GpuLayer(RenderType type, VertexBuffer buffer, boolean transparent) {
+            this.type = type;
+            this.buffer = buffer;
+            this.transparent = transparent;
         }
 
-        bufferSource.endBatch();
+        @Override
+        public void close() {
+            buffer.close();
+        }
+    }
 
-        for (PollutionAnalyzerWorldPreviewCache.PreviewChunk chunk : chunks) {
-            float shiftX = (chunk.getChunkX() - centerChunkX) * (16.0F + chunkGap);
-            float shiftZ = (chunk.getChunkZ() - centerChunkZ) * (16.0F + chunkGap);
+    private static final class GpuChunk implements AutoCloseable {
+        PollutionAnalyzerWorldPreviewCache.PreviewChunk target;
+        List<PollutionAnalyzerWorldPreviewCache.PreviewSolid> animated = List.of();
+        List<GpuLayer> layers = List.of();
+        int baseY;
+        boolean dirty = true;
+        boolean failed;
 
-            long chunkKey = net.minecraft.world.level.ChunkPos.asLong(chunk.getChunkX(), chunk.getChunkZ());
-
-            float lift = 0.0F;
-            if (chunkKey == selectedChunkKey) {
-                lift = 0.90F;
-            } else if (chunkKey == hoveredChunkKey) {
-                lift = 0.28F;
-            }
-
-            poseStack.pushPose();
-            poseStack.translate(shiftX, -lift, shiftZ);
-
-            renderChunkFluidCellsTextured(
-                    poseStack,
-                    bufferSource,
-                    chunk,
-                    globalBaseY,
-                    globalFluidMap
-            );
-
-            poseStack.popPose();
+        GpuChunk(PollutionAnalyzerWorldPreviewCache.PreviewChunk target) {
+            setTarget(target);
         }
 
-        bufferSource.endBatch();
+        void setTarget(PollutionAnalyzerWorldPreviewCache.PreviewChunk target) {
+            this.target = target;
 
-        for (PollutionAnalyzerWorldPreviewCache.PreviewChunk chunk : chunks) {
-            long chunkKey = net.minecraft.world.level.ChunkPos.asLong(chunk.getChunkX(), chunk.getChunkZ());
+            this.animated = target.getSolids().stream()
+                    .filter(s -> s.getState().getRenderShape() != RenderShape.MODEL).toList();
+            this.dirty = true;
+            this.failed = false;
+        }
 
-            boolean selected = chunkKey == selectedChunkKey;
-            boolean hovered = chunkKey == hoveredChunkKey;
+        @Override
+        public void close() {
+            for (GpuLayer layer : layers)
+                layer.close();
+            layers = List.of();
+        }
+    }
 
-            if (!selected && !hovered) {
+    private static final class GpuBuildJob implements AutoCloseable {
+        final GpuChunk chunk;
+        final PollutionAnalyzerWorldPreviewCache.PreviewChunk source;
+        final Map<Long, PollutionAnalyzerWorldPreviewCache.PreviewFluidCell> fluidMap;
+        final int baseY;
+        final PoseStack pose = new PoseStack();
+        final GpuCapture solids = new GpuCapture(false);
+        final GpuCapture fluids = new GpuCapture(true);
+        int solidIndex, fluidIndex;
+
+        GpuBuildJob(GpuChunk chunk, int baseY, Map<Long, PollutionAnalyzerWorldPreviewCache.PreviewFluidCell> fluidMap) {
+            this.chunk = chunk;
+            this.source = chunk.target;
+            this.baseY = baseY;
+            this.fluidMap = fluidMap;
+        }
+
+        @Override
+        public void close() {
+            try {
+                solids.close();
+            } finally {
+                fluids.close();
+            }
+        }
+    }
+
+    private void releaseGpuPreview() {
+        cancelGpuJob();
+        for (GpuChunk chunk : gpuChunks.values())
+            chunk.close();
+        gpuChunks.clear();
+        gpuSnapshot = null;
+        gpuFluids = Collections.emptyMap();
+        gpuLevel = null;
+        gpuModelManager = null;
+        gpuAtlasGeneration = null;
+    }
+
+    private void cancelGpuJob() {
+        if (gpuJob != null) {
+            GpuBuildJob old = gpuJob;
+            gpuJob = null;
+            old.close();
+        }
+    }
+
+    private void syncGpuPreview(List<PollutionAnalyzerWorldPreviewCache.PreviewChunk> chunks) {
+        Object manager = minecraft.getModelManager();
+        TextureAtlasSprite atlas = minecraft.getModelManager().getAtlas(InventoryMenu.BLOCK_ATLAS)
+                .getSprite(MissingTextureAtlasSprite.getLocation());
+        if (gpuLevel != minecraft.level || gpuModelManager != manager || gpuAtlasGeneration != atlas) {
+            releaseGpuPreview();
+            gpuLevel = minecraft.level;
+            gpuModelManager = manager;
+            gpuAtlasGeneration = atlas;
+        }
+        if (gpuSnapshot == chunks)
+            return;
+
+        Map<Long, PollutionAnalyzerWorldPreviewCache.PreviewFluidCell> newFluids = new HashMap<>();
+        Set<Long> visible = new HashSet<>();
+        for (var chunk : chunks) {
+            visible.add(chunkKey(chunk));
+            for (var fluid : chunk.getFluids()) {
+                newFluids.put(fluidWorldKey((chunk.getChunkX() << 4) + fluid.getLocalX(),
+                        (chunk.getChunkZ() << 4) + fluid.getLocalZ(), fluid.getWorldY()), fluid);
+            }
+        }
+        Iterator<Map.Entry<Long, GpuChunk>> iterator = gpuChunks.entrySet().iterator();
+        while (iterator.hasNext()) {
+            var entry = iterator.next();
+            if (!visible.contains(entry.getKey())) {
+                if (gpuJob != null && gpuJob.chunk == entry.getValue())
+                    cancelGpuJob();
+                entry.getValue().close();
+                iterator.remove();
+            }
+        }
+        for (var chunk : chunks) {
+            long key = chunkKey(chunk);
+            GpuChunk cached = gpuChunks.get(key);
+            if (cached == null) {
+                gpuChunks.put(key, new GpuChunk(chunk));
+            } else if (!samePreviewGeometry(cached.target, chunk, gpuFluids, newFluids)) {
+                if (gpuJob != null && gpuJob.chunk == cached)
+                    cancelGpuJob();
+
+                cached.setTarget(chunk);
+            }
+        }
+        gpuFluids = newFluids;
+        gpuSnapshot = chunks;
+    }
+
+    private boolean samePreviewGeometry(PollutionAnalyzerWorldPreviewCache.PreviewChunk old,
+            PollutionAnalyzerWorldPreviewCache.PreviewChunk next,
+            Map<Long, PollutionAnalyzerWorldPreviewCache.PreviewFluidCell> oldFluids,
+            Map<Long, PollutionAnalyzerWorldPreviewCache.PreviewFluidCell> nextFluids) {
+        if (old.getCenterGroundY() != next.getCenterGroundY() || old.getMaxTopY() != next.getMaxTopY())
+            return false;
+        var a = old.getSolids();
+        var b = next.getSolids();
+        if (a.size() != b.size())
+            return false;
+        for (int i = 0; i < a.size(); i++) {
+            var x = a.get(i);
+            var y = b.get(i);
+            if (x.getState() != y.getState() || x.getWorldY() != y.getWorldY()
+                    || x.displayX() != y.displayX() || x.displayZ() != y.displayZ())
+                return false;
+        }
+        var f = old.getFluids();
+        var g = next.getFluids();
+        if (f.size() != g.size())
+            return false;
+        for (int i = 0; i < f.size(); i++) {
+            var x = f.get(i);
+            var y = g.get(i);
+            if (x.getFluidState() != y.getFluidState() || x.getWorldY() != y.getWorldY()
+                    || x.getLocalX() != y.getLocalX() || x.getLocalZ() != y.getLocalZ()
+                    || x.getTint() != y.getTint() || x.fluidHeight() != y.fluidHeight()
+                    || fluidOpenMask(old, x, oldFluids) != fluidOpenMask(next, y, nextFluids))
+                return false;
+        }
+        return true;
+    }
+
+    private void buildGpuPreview(int baseY, int centerX, int centerZ) {
+        RenderSystem.assertOnRenderThread();
+        if (gpuJob == null) {
+            GpuChunk best = null;
+            long bestDistance = Long.MAX_VALUE;
+            for (GpuChunk candidate : gpuChunks.values()) {
+                if (!candidate.dirty || candidate.failed)
+                    continue;
+                long dx = (long) candidate.target.getChunkX() - centerX;
+                long dz = (long) candidate.target.getChunkZ() - centerZ;
+                long distance = dx * dx + dz * dz;
+                if (distance < bestDistance) {
+                    best = candidate;
+                    bestDistance = distance;
+                }
+            }
+            if (best == null)
+                return;
+            gpuJob = new GpuBuildJob(best, baseY, gpuFluids);
+        }
+        GpuBuildJob job = gpuJob;
+        int count = 0;
+        long started = System.nanoTime();
+        List<GpuLayer> replacement = new ArrayList<>();
+        try {
+            var solids = job.source.getSolids();
+            var fluids = job.source.getFluids();
+            while (count < GPU_BUILD_BLOCKS_PER_FRAME && (count == 0 || System.nanoTime() - started < GPU_BUILD_BUDGET_NS)) {
+                if (job.solidIndex < solids.size()) {
+                    var solid = solids.get(job.solidIndex++);
+                    if (solid.getState().getRenderShape() == RenderShape.MODEL) {
+                        renderPreviewModel(job.pose, job.solids, job.source, solid, job.baseY);
+                    }
+                } else if (job.fluidIndex < fluids.size()) {
+                    renderPreviewFluid(job.pose, job.fluids, job.source, fluids.get(job.fluidIndex++),
+                            job.baseY, job.fluidMap);
+                } else
+                    break;
+                count++;
+            }
+            if (job.solidIndex != solids.size() || job.fluidIndex != fluids.size())
+                return;
+
+            job.solids.upload(replacement);
+            job.fluids.upload(replacement);
+            job.chunk.close();
+            job.chunk.layers = List.copyOf(replacement);
+            replacement.clear();
+            job.chunk.baseY = job.baseY;
+            job.chunk.dirty = false;
+            cancelGpuJob();
+        } catch (RuntimeException failure) {
+            for (GpuLayer layer : replacement)
+                layer.close();
+            job.chunk.close();
+            job.chunk.failed = true;
+            job.chunk.dirty = false;
+            GPU_LOG.warn("[IU/PollutionPreview] GPU chunk {} {} failed; using immediate compatibility rendering",
+                    job.source.getChunkX(), job.source.getChunkZ(), failure);
+            cancelGpuJob();
+        }
+    }
+
+    private static boolean transparentLayer(RenderType type) {
+        return type == RenderType.translucent() || type.toString().contains("translucent") || type.toString().contains("tripwire");
+    }
+
+    private void drawGpuChunks(PoseStack pose, List<GpuChunk> ordered, int centerX, int centerZ,
+            int baseY, boolean transparent) {
+        for (GpuChunk chunk : ordered) {
+            if (chunk.layers.isEmpty())
                 continue;
+            pose.pushPose();
+            try {
+                translateChunk(pose, chunk.target, centerX, centerZ);
+                pose.translate(0.0F, chunk.baseY - baseY, 0.0F);
+                gpuView.set(RenderSystem.getModelViewMatrix()).mul(pose.last().pose());
+                for (GpuLayer layer : chunk.layers) {
+                    if (layer.buffer.isInvalid()) {
+                        chunk.dirty = true;
+                        continue;
+                    }
+                    if (layer.transparent != transparent)
+                        continue;
+                    layer.type.setupRenderState();
+                    try {
+                        RenderSystem.disableCull();
+                        RenderSystem.enableDepthTest();
+                        RenderSystem.depthFunc(GL11.GL_LEQUAL);
+                        RenderSystem.depthMask(!transparent);
+
+                        RenderSystem.setShaderTexture(0, InventoryMenu.BLOCK_ATLAS);
+                        RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+                        var shader = RenderSystem.getShader();
+                        if (shader != null) {
+                            layer.buffer.bind();
+                            layer.buffer.drawWithShader(gpuView, RenderSystem.getProjectionMatrix(), shader);
+                        }
+                    } finally {
+                        VertexBuffer.unbind();
+                        layer.type.clearRenderState();
+                        RenderSystem.depthMask(true);
+                    }
+                }
+            } catch (RuntimeException failure) {
+                chunk.close();
+                chunk.failed = true;
+                chunk.dirty = false;
+                if (gpuJob != null && gpuJob.chunk == chunk)
+                    cancelGpuJob();
+                GPU_LOG.warn("[IU/PollutionPreview] GPU draw failed for chunk {} {}",
+                        chunk.target.getChunkX(), chunk.target.getChunkZ(), failure);
+            } finally {
+                pose.popPose();
             }
+        }
+    }
 
-            float shiftX = (chunk.getChunkX() - centerChunkX) * (16.0F + chunkGap);
-            float shiftZ = (chunk.getChunkZ() - centerChunkZ) * (16.0F + chunkGap);
-
-            float lift = selected ? 0.90F : 0.28F;
-
-            int outlineColor;
-            if (selected) {
-                PollutionAnalyzerChunkSnapshot data = snapshot.getChunk(chunkKey);
-                outlineColor = data != null
-                        ? riskColor(Math.max(data.getAirSeverity(), data.getSoilSeverity()), snapshot.getAirThresholds())
-                        : 0xFF69B4FF;
-            } else {
-                outlineColor = 0xFF90D8FF;
+    private void drawUncachedSolids(PoseStack pose, List<GpuChunk> ordered, int centerX, int centerZ, int baseY) {
+        MultiBufferSource.BufferSource source = minecraft.renderBuffers().bufferSource();
+        RenderSystem.enableDepthTest();
+        RenderSystem.disableCull();
+        for (GpuChunk chunk : ordered) {
+            var solids = chunk.failed ? chunk.target.getSolids() : chunk.animated;
+            if (solids.isEmpty())
+                continue;
+            pose.pushPose();
+            try {
+                translateChunk(pose, chunk.target, centerX, centerZ);
+                for (var solid : solids)
+                    renderRealPreviewBlock(pose, source, solid.getState(),
+                            solid.displayX(), solid.displayY(baseY), solid.displayZ());
+            } finally {
+                pose.popPose();
             }
+        }
+        source.endBatch();
+    }
 
-            float minX = -8.0F;
-            float minZ = -8.0F;
-            float maxX = 8.0F;
-            float maxZ = 8.0F;
-            float minY = 1.0F;
-            float maxY = (chunk.getMaxTopY() - globalBaseY) + 2.0F;
+    private void drawUncachedFluids(PoseStack pose, List<GpuChunk> ordered, int centerX, int centerZ, int baseY) {
+        MultiBufferSource.BufferSource source = minecraft.renderBuffers().bufferSource();
+        for (GpuChunk chunk : ordered) {
+            if (!chunk.failed || chunk.target.getFluids().isEmpty())
+                continue;
+            pose.pushPose();
+            try {
+                translateChunk(pose, chunk.target, centerX, centerZ);
+                renderChunkFluidCellsTextured(pose, source, chunk.target, baseY, gpuFluids);
+            } finally {
+                pose.popPose();
+            }
+        }
+        source.endBatch();
+    }
 
-            poseStack.pushPose();
-            poseStack.translate(shiftX, -lift, shiftZ);
-            drawChunkOutlineImmediate(poseStack, minX, minY, minZ, maxX, maxY, maxZ, outlineColor);
-            poseStack.popPose();
+    private static final ArrayDeque<BufferBuilder> GPU_BUILDERS = new ArrayDeque<>();
+    private static int allocatedGpuBuilders;
+    private static final int MAX_GPU_BUILDERS = 64;
+
+    private static BufferBuilder takeGpuBuilder(RenderType type) {
+        BufferBuilder builder = GPU_BUILDERS.pollFirst();
+        if (builder == null) {
+            if (allocatedGpuBuilders >= MAX_GPU_BUILDERS)
+                throw new IllegalStateException("Preview builder limit");
+            builder = new BufferBuilder(1024);
+            allocatedGpuBuilders++;
+        }
+        builder.begin(type.mode(), type.format());
+        return builder;
+    }
+
+    private static void recycleGpuBuilder(BufferBuilder builder) {
+        try {
+            if (builder.building()) {
+                BufferBuilder.RenderedBuffer partial = builder.endOrDiscardIfEmpty();
+                if (partial != null)
+                    partial.release();
+            }
+        } catch (RuntimeException failure) {
+            GPU_LOG.warn("[IU/PollutionPreview] Discarding an interrupted legacy builder", failure);
+        } finally {
+            builder.discard();
+            if (!builder.building())
+                GPU_BUILDERS.addFirst(builder);
+            else
+                allocatedGpuBuilders--;
+        }
+    }
+
+    private static final class GpuCapture implements MultiBufferSource, AutoCloseable {
+        private final Map<RenderType, BufferBuilder> layers = new LinkedHashMap<>();
+        private final boolean fluid;
+
+        GpuCapture(boolean fluid) {
+            this.fluid = fluid;
         }
 
-        poseStack.popPose();
+        @Override
+        public VertexConsumer getBuffer(RenderType type) {
+            if (type.mode() != VertexFormat.Mode.QUADS || layers.size() >= 32 && !layers.containsKey(type))
+                throw new IllegalArgumentException("Unsupported preview render layer: " + type);
+            return layers.computeIfAbsent(type, PollutionAnalyzerScreen::takeGpuBuilder);
+        }
 
-        Lighting.setupForFlatItems();
-        RenderSystem.enableCull();
-        RenderSystem.disableDepthTest();
+        void upload(List<GpuLayer> result) {
+            for (var entry : layers.entrySet()) {
+                BufferBuilder.RenderedBuffer mesh = entry.getValue().endOrDiscardIfEmpty();
+                if (mesh == null)
+                    continue;
+                VertexBuffer buffer = null;
+                boolean handedToUpload = false;
+                try {
+                    buffer = new VertexBuffer(VertexBuffer.Usage.STATIC);
+                    buffer.bind();
+                    handedToUpload = true;
+
+                    buffer.upload(mesh);
+                    result.add(new GpuLayer(entry.getKey(), buffer, fluid || transparentLayer(entry.getKey())));
+                    buffer = null;
+                } finally {
+                    VertexBuffer.unbind();
+                    if (!handedToUpload)
+                        mesh.release();
+                    if (buffer != null)
+                        buffer.close();
+                }
+            }
+        }
+
+        @Override
+        public void close() {
+            for (BufferBuilder builder : layers.values())
+                recycleGpuBuilder(builder);
+            layers.clear();
+        }
     }
 
     private void renderChunkSideTint(
@@ -2086,7 +2572,7 @@ public class PollutionAnalyzerScreen extends Screen {
 
     private void renderChunkFluidCellsTextured(
             PoseStack poseStack,
-            MultiBufferSource.BufferSource bufferSource,
+            MultiBufferSource bufferSource,
             PollutionAnalyzerWorldPreviewCache.PreviewChunk chunk,
             int globalBaseY,
             Map<Long, PollutionAnalyzerWorldPreviewCache.PreviewFluidCell> globalFluidMap
@@ -2095,38 +2581,60 @@ public class PollutionAnalyzerScreen extends Screen {
             return;
         }
 
-        for (PollutionAnalyzerWorldPreviewCache.PreviewFluidCell fluid : chunk.getFluids()) {
-            int worldX = (chunk.getChunkX() << 4) + fluid.getLocalX();
-            int worldZ = (chunk.getChunkZ() << 4) + fluid.getLocalZ();
-            int y = fluid.getWorldY();
-
-            PollutionAnalyzerWorldPreviewCache.PreviewFluidCell north = globalFluidMap.get(fluidWorldKey(worldX, worldZ - 1, y));
-            PollutionAnalyzerWorldPreviewCache.PreviewFluidCell south = globalFluidMap.get(fluidWorldKey(worldX, worldZ + 1, y));
-            PollutionAnalyzerWorldPreviewCache.PreviewFluidCell west = globalFluidMap.get(fluidWorldKey(worldX - 1, worldZ, y));
-            PollutionAnalyzerWorldPreviewCache.PreviewFluidCell east = globalFluidMap.get(fluidWorldKey(worldX + 1, worldZ, y));
-
-            renderFluidCell(
-                    poseStack,
-                    bufferSource,
-                    fluid,
-                    globalBaseY,
-                    north == null,
-                    south == null,
-                    west == null,
-                    east == null
-            );
+        for (var fluid : chunk.getFluids()) {
+            renderPreviewFluid(poseStack, bufferSource, chunk, fluid, globalBaseY, globalFluidMap);
         }
+    }
+
+    private void renderPreviewFluid(PoseStack poseStack, MultiBufferSource bufferSource,
+            PollutionAnalyzerWorldPreviewCache.PreviewChunk chunk,
+            PollutionAnalyzerWorldPreviewCache.PreviewFluidCell fluid,
+            int globalBaseY,
+            Map<Long, PollutionAnalyzerWorldPreviewCache.PreviewFluidCell> globalFluidMap) {
+        int mask = fluidOpenMask(chunk, fluid, globalFluidMap);
+        if (mask == 0)
+            return;
+        renderFluidCell(poseStack, bufferSource, fluid, globalBaseY,
+                (mask & 1) != 0,(mask & 2) != 0,(mask & 4) != 0,(mask & 8) != 0,(mask & 16) != 0);
+    }
+
+    private int fluidOpenMask(PollutionAnalyzerWorldPreviewCache.PreviewChunk chunk,
+            PollutionAnalyzerWorldPreviewCache.PreviewFluidCell fluid,
+            Map<Long, PollutionAnalyzerWorldPreviewCache.PreviewFluidCell> map) {
+        int x = (chunk.getChunkX() << 4) + fluid.getLocalX();
+        int z = (chunk.getChunkZ() << 4) + fluid.getLocalZ();
+        int y = fluid.getWorldY();
+        int mask = 0;
+        if (!sameFluid(fluid, map.get(fluidWorldKey(x, z - 1, y))))
+            mask |= 1;
+        if (!sameFluid(fluid, map.get(fluidWorldKey(x, z + 1, y))))
+            mask |= 2;
+        if (!sameFluid(fluid, map.get(fluidWorldKey(x - 1, z, y))))
+            mask |= 4;
+        if (!sameFluid(fluid, map.get(fluidWorldKey(x + 1, z, y))))
+            mask |= 8;
+        var above = map.get(fluidWorldKey(x, z, y + 1));
+        if (above == null || !fluid.getFluidState().getType().isSame(above.getFluidState().getType()))
+            mask |= 16;
+        return mask;
+    }
+
+    private static boolean sameFluid(PollutionAnalyzerWorldPreviewCache.PreviewFluidCell a,
+            PollutionAnalyzerWorldPreviewCache.PreviewFluidCell b) {
+        return b != null && a.getFluidState().getType().isSame(b.getFluidState().getType())
+                && b.fluidHeight() >= a.fluidHeight();
     }
 
     private void renderFluidCell(
             PoseStack poseStack,
-            MultiBufferSource.BufferSource bufferSource,
+            MultiBufferSource bufferSource,
             PollutionAnalyzerWorldPreviewCache.PreviewFluidCell fluid,
             int globalBaseY,
             boolean northOpen,
             boolean southOpen,
             boolean westOpen,
-            boolean eastOpen
+            boolean eastOpen,
+            boolean topOpen
     ) {
         FluidState state = fluid.getFluidState();
         FluidStack fluidStack = new FluidStack(state.getType(), 1000);
@@ -2153,7 +2661,7 @@ public class PollutionAnalyzerScreen extends Screen {
                 .getTextureAtlas(InventoryMenu.BLOCK_ATLAS)
                 .apply(flowTexture);
 
-        VertexConsumer builder = bufferSource.getBuffer(ItemBlockRenderTypes.getRenderLayer(state));
+        VertexConsumer builder = bufferSource.getBuffer(PREVIEW_FLUID);
 
         float minX = fluid.minX();
         float minZ = fluid.minZ();
@@ -2174,13 +2682,15 @@ public class PollutionAnalyzerScreen extends Screen {
         }
         tint = (alpha << 24) | (tint & 0x00FFFFFF);
 
-        drawFluidQuad(
-                builder, poseStack,
-                minX, topY, minZ,
-                maxX, topY, maxZ,
-                still.getU0(), still.getV0(), still.getU1(), still.getV1(),
-                packedLight, tint
-        );
+        if (topOpen) {
+            drawFluidQuad(
+                    builder, poseStack,
+                    minX, topY, minZ,
+                    maxX, topY, maxZ,
+                    still.getU0(), still.getV0(), still.getU1(), still.getV1(),
+                    packedLight, tint
+            );
+        }
 
         if (northOpen) {
             drawFluidQuad(
@@ -2253,15 +2763,23 @@ public class PollutionAnalyzerScreen extends Screen {
         float nx = west ? -1.0F : 1.0F;
 
         if (west) {
-            builder.vertex(matrix, x, y0, z1).color(r, g, b, a).uv(u0, v1).uv2(packedLight).normal(nx, 0.0F, 0.0F).endVertex();
-            builder.vertex(matrix, x, y1, z1).color(r, g, b, a).uv(u0, v0).uv2(packedLight).normal(nx, 0.0F, 0.0F).endVertex();
-            builder.vertex(matrix, x, y1, z0).color(r, g, b, a).uv(u1, v0).uv2(packedLight).normal(nx, 0.0F, 0.0F).endVertex();
-            builder.vertex(matrix, x, y0, z0).color(r, g, b, a).uv(u1, v1).uv2(packedLight).normal(nx, 0.0F, 0.0F).endVertex();
+            builder.vertex(matrix, x, y0, z1).color(r, g, b, a).uv(u0, v1).uv2(packedLight).normal(nx, 0.0F,
+                    0.0F).endVertex();
+            builder.vertex(matrix, x, y1, z1).color(r, g, b, a).uv(u0, v0).uv2(packedLight).normal(nx, 0.0F,
+                    0.0F).endVertex();
+            builder.vertex(matrix, x, y1, z0).color(r, g, b, a).uv(u1, v0).uv2(packedLight).normal(nx, 0.0F,
+                    0.0F).endVertex();
+            builder.vertex(matrix, x, y0, z0).color(r, g, b, a).uv(u1, v1).uv2(packedLight).normal(nx, 0.0F,
+                    0.0F).endVertex();
         } else {
-            builder.vertex(matrix, x, y0, z0).color(r, g, b, a).uv(u0, v1).uv2(packedLight).normal(nx, 0.0F, 0.0F).endVertex();
-            builder.vertex(matrix, x, y1, z0).color(r, g, b, a).uv(u0, v0).uv2(packedLight).normal(nx, 0.0F, 0.0F).endVertex();
-            builder.vertex(matrix, x, y1, z1).color(r, g, b, a).uv(u1, v0).uv2(packedLight).normal(nx, 0.0F, 0.0F).endVertex();
-            builder.vertex(matrix, x, y0, z1).color(r, g, b, a).uv(u1, v1).uv2(packedLight).normal(nx, 0.0F, 0.0F).endVertex();
+            builder.vertex(matrix, x, y0, z0).color(r, g, b, a).uv(u0, v1).uv2(packedLight).normal(nx, 0.0F,
+                    0.0F).endVertex();
+            builder.vertex(matrix, x, y1, z0).color(r, g, b, a).uv(u0, v0).uv2(packedLight).normal(nx, 0.0F,
+                    0.0F).endVertex();
+            builder.vertex(matrix, x, y1, z1).color(r, g, b, a).uv(u1, v0).uv2(packedLight).normal(nx, 0.0F,
+                    0.0F).endVertex();
+            builder.vertex(matrix, x, y0, z1).color(r, g, b, a).uv(u1, v1).uv2(packedLight).normal(nx, 0.0F,
+                    0.0F).endVertex();
         }
     }
 
@@ -2290,10 +2808,14 @@ public class PollutionAnalyzerScreen extends Screen {
         }
 
         Matrix4f matrix = poseStack.last().pose();
-        builder.vertex(matrix, x0, y0, z0).color(r, g, b, a).uv(u0, v0).uv2(packedLight).normal(0.0F, 1.0F, 0.0F).endVertex();
-        builder.vertex(matrix, x0, y1, z1).color(r, g, b, a).uv(u0, v1).uv2(packedLight).normal(0.0F, 1.0F, 0.0F).endVertex();
-        builder.vertex(matrix, x1, y1, z1).color(r, g, b, a).uv(u1, v1).uv2(packedLight).normal(0.0F, 1.0F, 0.0F).endVertex();
-        builder.vertex(matrix, x1, y0, z0).color(r, g, b, a).uv(u1, v0).uv2(packedLight).normal(0.0F, 1.0F, 0.0F).endVertex();
+        builder.vertex(matrix, x0, y0, z0).color(r, g, b, a).uv(u0, v0).uv2(packedLight).normal(0.0F, 1.0F,
+                0.0F).endVertex();
+        builder.vertex(matrix, x0, y1, z1).color(r, g, b, a).uv(u0, v1).uv2(packedLight).normal(0.0F, 1.0F,
+                0.0F).endVertex();
+        builder.vertex(matrix, x1, y1, z1).color(r, g, b, a).uv(u1, v1).uv2(packedLight).normal(0.0F, 1.0F,
+                0.0F).endVertex();
+        builder.vertex(matrix, x1, y0, z0).color(r, g, b, a).uv(u1, v0).uv2(packedLight).normal(0.0F, 1.0F,
+                0.0F).endVertex();
     }
 
     private void drawChunkOutlineImmediate(
@@ -2307,36 +2829,36 @@ public class PollutionAnalyzerScreen extends Screen {
             int color
     ) {
         drawLineStripImmediate(poseStack, color, new float[][]{
-                {minX, minY, minZ},
-                {maxX, minY, minZ},
-                {maxX, minY, maxZ},
-                {minX, minY, maxZ},
-                {minX, minY, minZ}
+            {minX, minY, minZ},
+                    {maxX, minY, minZ},
+                    {maxX, minY, maxZ},
+                    {minX, minY, maxZ},
+                    {minX, minY, minZ}
         });
 
         drawLineStripImmediate(poseStack, color, new float[][]{
-                {minX, maxY, minZ},
-                {maxX, maxY, minZ},
-                {maxX, maxY, maxZ},
-                {minX, maxY, maxZ},
-                {minX, maxY, minZ}
+            {minX, maxY, minZ},
+                    {maxX, maxY, minZ},
+                    {maxX, maxY, maxZ},
+                    {minX, maxY, maxZ},
+                    {minX, maxY, minZ}
         });
 
         drawLineStripImmediate(poseStack, color, new float[][]{
-                {minX, minY, minZ},
-                {minX, maxY, minZ}
+            {minX, minY, minZ},
+                    {minX, maxY, minZ}
         });
         drawLineStripImmediate(poseStack, color, new float[][]{
-                {maxX, minY, minZ},
-                {maxX, maxY, minZ}
+            {maxX, minY, minZ},
+                    {maxX, maxY, minZ}
         });
         drawLineStripImmediate(poseStack, color, new float[][]{
-                {maxX, minY, maxZ},
-                {maxX, maxY, maxZ}
+            {maxX, minY, maxZ},
+                    {maxX, maxY, maxZ}
         });
         drawLineStripImmediate(poseStack, color, new float[][]{
-                {minX, minY, maxZ},
-                {minX, maxY, maxZ}
+            {minX, minY, maxZ},
+                    {minX, maxY, maxZ}
         });
     }
 
@@ -2344,7 +2866,7 @@ public class PollutionAnalyzerScreen extends Screen {
         int r = (color >> 16) & 0xFF;
         int g = (color >> 8) & 0xFF;
         int b = color & 0xFF;
-        int a = Math.max(170, (color >> 24) & 0xFF);
+        int a = Math.max(170,(color >> 24) & 0xFF);
 
         Matrix4f matrix = poseStack.last().pose();
 
@@ -2363,9 +2885,83 @@ public class PollutionAnalyzerScreen extends Screen {
         BufferUploader.drawWithShader(buffer.end());
     }
 
+    private void renderPreviewModel(PoseStack pose, MultiBufferSource buffers,
+            PollutionAnalyzerWorldPreviewCache.PreviewChunk chunk,
+            PollutionAnalyzerWorldPreviewCache.PreviewSolid solid, int baseY) {
+        BlockState state = solid.getState();
+        if (state.isAir())
+            return;
+        Minecraft mc = this.minecraft;
+        ClientLevel level = mc.level;
+        BlockPos pos = new BlockPos((chunk.getChunkX() << 4) + (int)(solid.displayX() + 8.0F),
+                solid.getWorldY(),(chunk.getChunkZ() << 4) + (int)(solid.displayZ() + 8.0F));
+        BakedModel model = mc.getBlockRenderer().getBlockModel(state);
+        ModelData data = ModelData.EMPTY;
+        boolean loaded = level != null && level.hasChunkAt(pos);
+        if (loaded) {
+            ModelData blockEntityData = level.getBlockState(pos).getBlock() == state.getBlock()
+                    ? level.getModelDataManager().getAt(pos) : ModelData.EMPTY;
+            ModelData resolved = model.getModelData(level, pos, state,
+                    blockEntityData == null ? ModelData.EMPTY : blockEntityData);
+            if (resolved != null)
+                data = resolved;
+        }
+        long seed = state.getSeed(pos);
+        previewModelRandom.setSeed(seed);
+        pose.pushPose();
+        pose.translate(solid.displayX(), solid.displayY(baseY), solid.displayZ());
+        try {
+            for (RenderType modelLayer : model.getRenderTypes(state, previewModelRandom, data)) {
+                RenderType layer = previewTerrainLayer(modelLayer);
+                VertexConsumer consumer = buffers.getBuffer(layer);
+                for (Direction face : PREVIEW_DIRECTIONS) {
+                    previewModelRandom.setSeed(seed);
+                    for (BakedQuad quad : model.getQuads(state, face, previewModelRandom, data, modelLayer)) {
+                        emitPreviewQuad(pose.last(), consumer, state, loaded ? level : null, pos, quad);
+                    }
+                }
+                previewModelRandom.setSeed(seed);
+                for (BakedQuad quad : model.getQuads(state, null, previewModelRandom, data, modelLayer)) {
+                    emitPreviewQuad(pose.last(), consumer, state, loaded ? level : null, pos, quad);
+                }
+            }
+        } finally {
+            pose.popPose();
+        }
+    }
+
+    private static RenderType previewTerrainLayer(RenderType type) {
+        if (type == RenderType.solid() || type == RenderType.cutout() || type == RenderType.cutoutMipped()) {
+            return type;
+        }
+        if (type == RenderType.translucent() || type == RenderType.tripwire()) {
+            return PREVIEW_FLUID;
+        }
+
+        throw new IllegalArgumentException("Unsupported terrain layer in pollution preview: " + type);
+    }
+
+    private void emitPreviewQuad(PoseStack.Pose pose, VertexConsumer consumer, BlockState state,
+            ClientLevel level, BlockPos pos, BakedQuad quad) {
+        int tint = quad.getTintIndex() < 0 || level == null ? 0xFFFFFF
+                : this.minecraft.getBlockColors().getColor(state, level, pos, quad.getTintIndex());
+
+        float shade = !quad.isShade() ? 1.0F : switch (quad.getDirection()) {
+            case UP -> 1.0F;
+            case DOWN -> 0.72F;
+            case NORTH, SOUTH -> 0.90F;
+            case EAST, WEST -> 0.82F;
+        };
+        consumer.putBulkData(pose, quad,
+                ((tint >> 16) & 255) / 255.0F * shade,
+                ((tint >> 8) & 255) / 255.0F * shade,
+                (tint & 255) / 255.0F * shade,
+                1.0F, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, false);
+    }
+
     private void renderRealPreviewBlock(
             PoseStack poseStack,
-            MultiBufferSource.BufferSource bufferSource,
+            MultiBufferSource bufferSource,
             BlockState state,
             float x,
             float y,
@@ -2379,18 +2975,21 @@ public class PollutionAnalyzerScreen extends Screen {
 
         poseStack.pushPose();
         poseStack.translate(x, y, z);
-        minecraft.getBlockRenderer().renderSingleBlock(
-                state,
-                poseStack,
-                bufferSource,
-                LightTexture.FULL_BRIGHT,
-                OverlayTexture.NO_OVERLAY
-        );
-        poseStack.popPose();
+        try {
+            minecraft.getBlockRenderer().renderSingleBlock(
+                    state,
+                    poseStack,
+                    bufferSource,
+                    LightTexture.FULL_BRIGHT,
+                    OverlayTexture.NO_OVERLAY
+            );
+        } finally {
+            poseStack.popPose();
+        }
     }
 
     private void updateHoveredChunk(PollutionAnalyzerSnapshot snapshot, int mouseX, int mouseY) {
-        if (!insidePreviewScene(mouseX, mouseY)) {
+        if (this.previewDragButton >= 0 || !insidePreviewScene(mouseX, mouseY)) {
             hoveredChunkKey = Long.MIN_VALUE;
             return;
         }
@@ -2403,16 +3002,13 @@ public class PollutionAnalyzerScreen extends Screen {
 
         int globalBaseY = worldPreviewCache.getGlobalBaseY();
         int globalMaxY = worldPreviewCache.getGlobalMaxVisibleY();
-        int displayHeight = Math.max(18, (globalMaxY - globalBaseY) + 2);
+        int displayHeight = Math.max(18,(globalMaxY - globalBaseY) + 2);
 
         float chunkGap = 0.0F;
-        float totalWidth = 16 * 3 + chunkGap * 2;
-        float fitByWidth = (previewW() - 44.0F) / totalWidth;
-        float fitByHeight = (previewSceneH() - 40.0F) / (displayHeight + totalWidth * 0.42F);
-        float scale = Math.min(fitByWidth, fitByHeight) * this.zoom;
+        float scale = previewScale(displayHeight);
 
-        int centerX = previewX() + previewW() / 2;
-        int centerY = previewSceneY() + (previewSceneH() / 2) + 20;
+        float centerX = previewCenterX();
+        float centerY = previewCenterY();
 
         double bestScore = Double.MAX_VALUE;
         long bestKey = Long.MIN_VALUE;
@@ -2426,7 +3022,8 @@ public class PollutionAnalyzerScreen extends Screen {
             float chunkShiftX = (chunk.getChunkX() - centerChunkX) * (16.0F + chunkGap);
             float chunkShiftZ = (chunk.getChunkZ() - centerChunkZ) * (16.0F + chunkGap);
 
-            float chunkCenterY = (chunk.getCenterGroundY() - globalBaseY) + 1.0F;
+            float lift = key == selectedChunkKey ? 0.90F : key == hoveredChunkKey ? 0.28F : 0.0F;
+            float chunkCenterY = (chunk.getCenterGroundY() - globalBaseY) + 1.0F - lift;
 
             double[] projected = projectPoint(centerX, centerY, scale, chunkShiftX, chunkCenterY, chunkShiftZ);
             double dx = mouseX - projected[0];
@@ -2434,7 +3031,8 @@ public class PollutionAnalyzerScreen extends Screen {
             double distSq = dx * dx + dy * dy;
             double score = distSq - projected[2] * 0.001D;
 
-            if (distSq < 1600.0D && score < bestScore) {
+            double hitRadius = Math.max(12.0D, 12.0D * scale);
+            if (distSq < hitRadius * hitRadius && score < bestScore) {
                 bestScore = score;
                 bestKey = key;
             }
@@ -2443,12 +3041,15 @@ public class PollutionAnalyzerScreen extends Screen {
         hoveredChunkKey = bestKey;
     }
 
-    private double[] projectPoint(int centerX, int centerY, float scale, float x, float y, float z) {
+    private double[] projectPoint(float centerX, float centerY, float scale, float x, float y, float z) {
+        int displayHeight = Math.max(18, worldPreviewCache.getGlobalMaxVisibleY() - worldPreviewCache.getGlobalBaseY()
+                + 2);
         Matrix4f matrix = new Matrix4f()
-                .translation(centerX, centerY, 300.0F)
-                .scale(scale, -scale, scale)
+                .translation(centerX, centerY, 320.0F)
+                .scale(scale, -scale, previewDepthScale(scale, displayHeight))
                 .rotate(Axis.XP.rotationDegrees(this.pitch))
-                .rotate(Axis.YP.rotationDegrees(this.yaw));
+                .rotate(Axis.YP.rotationDegrees(this.yaw))
+                .translate(0.0F, -displayHeight * 0.5F, 0.0F);
 
         Vector4f vec = new Vector4f(x, y, z, 1.0F);
         vec.mul(matrix);
@@ -2495,7 +3096,7 @@ public class PollutionAnalyzerScreen extends Screen {
         if (rightMaxScroll <= 0 || rightContentHeight <= 0) {
             return visibleHeight;
         }
-        return Math.max(18, (int) ((visibleHeight / (float) rightContentHeight) * visibleHeight));
+        return Math.max(18,(int)((visibleHeight / (float) rightContentHeight) * visibleHeight));
     }
 
     private int rightScrollbarThumbY() {
@@ -2527,8 +3128,33 @@ public class PollutionAnalyzerScreen extends Screen {
         this.rightScroll = Math.round(t * rightMaxScroll);
     }
 
+    private void cancelPreviewDrag() {
+        this.previewDragButton = -1;
+        this.previewPanning = false;
+        this.previewMoved = false;
+    }
+
+    private void zoomPreviewAt(double mouseX, double mouseY, double delta) {
+        int displayHeight = Math.max(18, worldPreviewCache.getGlobalMaxVisibleY()
+                - worldPreviewCache.getGlobalBaseY() + 2);
+        float before = previewScale(displayHeight);
+        float oldZoom = this.zoom;
+        this.zoom = Mth.clamp((float)(oldZoom * Math.pow(1.12D, delta)),
+                MIN_PREVIEW_ZOOM, MAX_PREVIEW_ZOOM);
+        float after = previewScale(displayHeight);
+        if (after != before) {
+            float ratio = after / before;
+
+            this.previewPanX += (float)((mouseX - previewCenterX()) * (1.0F - ratio));
+            this.previewPanY += (float)((mouseY - previewCenterY()) * (1.0F - ratio));
+        }
+    }
+
     @Override
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
+        if (this.previewDragButton >= 0) {
+            return true;
+        }
         if (button == 0 && insideRightScrollbar(mouseX, mouseY)) {
             this.rightScrollbarDragging = true;
             this.rightScrollbarGrabOffset = (int) mouseY - rightScrollbarThumbY();
@@ -2537,11 +3163,15 @@ public class PollutionAnalyzerScreen extends Screen {
             return true;
         }
 
-        if (insidePreviewScene(mouseX, mouseY) && button == 0) {
-            this.previewDragging = true;
-            this.previewMoved = false;
-            this.previewMouseDownX = mouseX;
-            this.previewMouseDownY = mouseY;
+        if (insidePreviewScene(mouseX, mouseY) && button >= 0 && button <= 2) {
+            if (this.previewDragButton < 0 && !this.rightScrollbarDragging) {
+                this.previewDragButton = button;
+                this.previewPanning = button != 0 || Screen.hasShiftDown();
+                this.previewMoved = false;
+                this.previewMouseDownX = mouseX;
+                this.previewMouseDownY = mouseY;
+                this.hoveredChunkKey = Long.MIN_VALUE;
+            }
             return true;
         }
 
@@ -2555,13 +3185,20 @@ public class PollutionAnalyzerScreen extends Screen {
             return true;
         }
 
-        if (this.previewDragging && button == 0) {
-            if (!this.previewMoved && this.hoveredChunkKey != Long.MIN_VALUE) {
-                this.selectedChunkKey = this.hoveredChunkKey;
+        if (this.previewDragButton == button) {
+            boolean select = button == 0 && !this.previewPanning && !this.previewMoved
+                    && Math.hypot(mouseX - this.previewMouseDownX, mouseY - this.previewMouseDownY) <= 3.0D
+                    && insidePreviewScene(mouseX, mouseY);
+            cancelPreviewDrag();
+            if (select) {
+                PollutionAnalyzerSnapshot snapshot = PollutionAnalyzerClientCache.getSnapshot();
+                if (snapshot != null && snapshot.isSupportedDimension()) {
+                    updateHoveredChunk(snapshot, Mth.floor(mouseX), Mth.floor(mouseY));
+                    if (this.hoveredChunkKey != Long.MIN_VALUE) {
+                        this.selectedChunkKey = this.hoveredChunkKey;
+                    }
+                }
             }
-
-            this.previewDragging = false;
-            this.previewMoved = false;
             return true;
         }
 
@@ -2575,13 +3212,24 @@ public class PollutionAnalyzerScreen extends Screen {
             return true;
         }
 
-        if (this.previewDragging && button == 0) {
-            double moved = Math.abs(mouseX - this.previewMouseDownX) + Math.abs(mouseY - this.previewMouseDownY);
-            if (moved > 3.0D) {
+        if (this.previewDragButton == button) {
+            if (!this.previewMoved) {
+                double totalX = mouseX - this.previewMouseDownX;
+                double totalY = mouseY - this.previewMouseDownY;
+                if (Math.hypot(totalX, totalY) <= 3.0D) {
+                    return true;
+                }
+
                 this.previewMoved = true;
-                this.yaw += (float) dragX * 0.85F;
-                this.pitch += (float) dragY * 0.60F;
-                this.pitch = Mth.clamp(this.pitch, -78.0F, 78.0F);
+                dragX = totalX;
+                dragY = totalY;
+            }
+            if (this.previewPanning) {
+                this.previewPanX += (float) dragX;
+                this.previewPanY += (float) dragY;
+            } else {
+                this.yaw = Mth.wrapDegrees(this.yaw + (float) dragX * 0.85F);
+                this.pitch = Mth.clamp(this.pitch + (float) dragY * 0.60F, -90.0F, 90.0F);
             }
             return true;
         }
@@ -2592,7 +3240,7 @@ public class PollutionAnalyzerScreen extends Screen {
     @Override
     public boolean mouseScrolled(double mouseX, double mouseY, double delta) {
         if (insidePreviewScene(mouseX, mouseY)) {
-            this.zoom = Mth.clamp(this.zoom + (float) delta * 0.08F, 0.70F, 1.85F);
+            zoomPreviewAt(mouseX, mouseY, delta);
             return true;
         }
 
@@ -2670,10 +3318,10 @@ public class PollutionAnalyzerScreen extends Screen {
         appendWrappedColored(
                 lines,
                 Component.translatable(
-                        "iu.pollution_analyzer.source.cleaner.level",
-                        source.getMechanismLevel(),
-                        source.getMaxMechanismLevel()
-                ),
+                "iu.pollution_analyzer.source.cleaner.level",
+                source.getMechanismLevel(),
+                source.getMaxMechanismLevel()
+        ),
                 0x7EC8FF,
                 textW
         );
@@ -2682,9 +3330,9 @@ public class PollutionAnalyzerScreen extends Screen {
             appendWrappedColored(
                     lines,
                     Component.translatable(
-                            "iu.pollution_analyzer.source.cleaner.air_cleaning",
-                            formatRateUnit("air", source.getAirCleaningPerSecond())
-                    ),
+                    "iu.pollution_analyzer.source.cleaner.air_cleaning",
+                    formatRateUnit("air", source.getAirCleaningPerSecond())
+            ),
                     0x7EC8FF,
                     textW
             );
@@ -2694,9 +3342,9 @@ public class PollutionAnalyzerScreen extends Screen {
             appendWrappedColored(
                     lines,
                     Component.translatable(
-                            "iu.pollution_analyzer.source.cleaner.soil_cleaning",
-                            formatRateUnit("soil", source.getSoilCleaningPerSecond())
-                    ),
+                    "iu.pollution_analyzer.source.cleaner.soil_cleaning",
+                    formatRateUnit("soil", source.getSoilCleaningPerSecond())
+            ),
                     0x7EC8FF,
                     textW
             );
@@ -2705,12 +3353,13 @@ public class PollutionAnalyzerScreen extends Screen {
 
     private int riskColor(double severity, PollutionAnalyzerThresholds thresholds) {
         if (severity <= thresholds.getRecommendedMax()) {
-            float t = Mth.clamp((float) (severity / Math.max(1.0D, thresholds.getRecommendedMax())), 0.0F, 1.0F);
+            float t = Mth.clamp((float)(severity / Math.max(1.0D, thresholds.getRecommendedMax())), 0.0F, 1.0F);
             return lerpColor(0xFF39B46C, 0xFFE1C34F, t);
         }
         if (severity < thresholds.getDangerFrom()) {
             float t = Mth.clamp(
-                    (float) ((severity - thresholds.getWarningFrom()) / Math.max(1.0D, thresholds.getDangerFrom() - thresholds.getWarningFrom())),
+                    (float)((severity - thresholds.getWarningFrom()) / Math.max(1.0D, thresholds.getDangerFrom()
+                    - thresholds.getWarningFrom())),
                     0.0F,
                     1.0F
             );
@@ -2718,7 +3367,8 @@ public class PollutionAnalyzerScreen extends Screen {
         }
         if (severity < thresholds.getCriticalFrom()) {
             float t = Mth.clamp(
-                    (float) ((severity - thresholds.getDangerFrom()) / Math.max(1.0D, thresholds.getCriticalFrom() - thresholds.getDangerFrom())),
+                    (float)((severity - thresholds.getDangerFrom()) / Math.max(1.0D, thresholds.getCriticalFrom()
+                    - thresholds.getDangerFrom())),
                     0.0F,
                     1.0F
             );
@@ -2786,20 +3436,26 @@ public class PollutionAnalyzerScreen extends Screen {
 
     private String formatTotalUnit(String medium, double value) {
         return "air".equals(medium)
-                ? String.format(Locale.ROOT, "%.1f " + Localization.translate("iu.pollution_analyzer.kg_unit"), value)
-                : String.format(Locale.ROOT, "%.1f " + Localization.translate("iu.pollution_analyzer.g_unit"), value);
+                ? String.format(Locale.ROOT, "%.1f " + Localization.translate("iu.pollution_analyzer.kg_unit"),
+                value)
+                : String.format(Locale.ROOT, "%.1f " + Localization.translate("iu.pollution_analyzer.g_unit"),
+                value);
     }
 
     private String formatRawUnit(String medium, double value) {
         return "air".equals(medium)
-                ? String.format(Locale.ROOT, "%.1f " + Localization.translate("iu.pollution_analyzer.kg_unit"), value)
-                : String.format(Locale.ROOT, "%.1f " + Localization.translate("iu.pollution_analyzer.g_unit"), value);
+                ? String.format(Locale.ROOT, "%.1f " + Localization.translate("iu.pollution_analyzer.kg_unit"),
+                value)
+                : String.format(Locale.ROOT, "%.1f " + Localization.translate("iu.pollution_analyzer.g_unit"),
+                value);
     }
 
     private String formatRateUnit(String medium, double value) {
         return "air".equals(medium)
-                ? String.format(Locale.ROOT, "%+.2f " + Localization.translate("iu.pollution_analyzer.kg_per_sec_unit"), value)
-                : String.format(Locale.ROOT, "%+.2f " + Localization.translate("iu.pollution_analyzer.g_per_sec_unit"), value);
+                ? String.format(Locale.ROOT, "%+.2f " + Localization.translate("iu.pollution_analyzer.kg_per_sec_unit"),
+                value)
+                : String.format(Locale.ROOT, "%+.2f " + Localization.translate("iu.pollution_analyzer.g_per_sec_unit"),
+                value);
     }
 
     private String formatTimeOrDash(int seconds) {
@@ -2838,11 +3494,11 @@ public class PollutionAnalyzerScreen extends Screen {
 
     private enum Tab {
         OVERVIEW("iu.pollution_analyzer.tab.overview", 0x5CD3A0),
-        SOURCES("iu.pollution_analyzer.tab.sources", 0x69B4FF),
-        RECOMMENDATIONS("iu.pollution_analyzer.tab.recommendations", 0xF0B44F),
-        CLEANERS("iu.pollution_analyzer.tab.cleaners", 0x86D96E),
-        INFO("iu.pollution_analyzer.tab.info", 0xC68BFF),
-        GRAPHS("iu.pollution_analyzer.tab.graphs", 0xF26D8E);
+                SOURCES("iu.pollution_analyzer.tab.sources", 0x69B4FF),
+                RECOMMENDATIONS("iu.pollution_analyzer.tab.recommendations", 0xF0B44F),
+                CLEANERS("iu.pollution_analyzer.tab.cleaners", 0x86D96E),
+                INFO("iu.pollution_analyzer.tab.info", 0xC68BFF),
+                GRAPHS("iu.pollution_analyzer.tab.graphs", 0xF26D8E);
 
         private final String key;
         private final int accent;

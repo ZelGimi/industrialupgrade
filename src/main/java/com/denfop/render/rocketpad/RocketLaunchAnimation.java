@@ -4,9 +4,8 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
 
 public class RocketLaunchAnimation {
-
-    private static final int PRE_LAUNCH_TICKS = 30;   // 1.5 сек
-    private static final int LIFTOFF_TICKS = 20;      // повільний старт
+    private static final int PRE_LAUNCH_TICKS = 30;
+    private static final int LIFTOFF_TICKS = 20;
     private static final int TOTAL_FLIGHT_TICKS = 180;
     private final ItemStack rocketStack;
     private final double baseX;
@@ -16,7 +15,8 @@ public class RocketLaunchAnimation {
     private final long launchStartTick;
     private boolean finished;
 
-    public RocketLaunchAnimation(ItemStack rocketStack, double baseX, double baseY, double baseZ, long launchStartTick, long seed) {
+    public RocketLaunchAnimation(ItemStack rocketStack, double baseX, double baseY, double baseZ, long launchStartTick,
+            long seed) {
         this.rocketStack = rocketStack;
         this.baseX = baseX;
         this.baseY = baseY;
@@ -70,10 +70,8 @@ public class RocketLaunchAnimation {
         float flightAge = age - PRE_LAUNCH_TICKS;
         float t = Mth.clamp(flightAge / (TOTAL_FLIGHT_TICKS - PRE_LAUNCH_TICKS), 0.0F, 1.0F);
 
-        // ease-in + прискорення вгору
         float eased = RocketAnimationMath.easeInQuad(t);
 
-        // максимальна висота рендеру
         double maxLift = 260.0D - baseY;
         return baseY + eased * maxLift;
     }

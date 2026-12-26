@@ -1,0 +1,15 @@
+{
+  "type": "industrialupgrade:body_resource",
+  "body": "proteus",
+  "chance": 40,
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:blockspace3/proteus_palladium"
+    }
+  ],
+  "maxChance": 100,
+  "percent": 70,
+  "roverType": "satellite"
+}

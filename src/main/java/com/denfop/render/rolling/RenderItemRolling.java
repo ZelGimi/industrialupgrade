@@ -2,6 +2,7 @@ package com.denfop.render.rolling;
 
 import com.denfop.blockentity.mechanism.BlockEntityRollingMachine;
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.denfop.render.animation.PrimalMachineAnimation;
 import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -29,34 +30,33 @@ public class RenderItemRolling implements BlockEntityRenderer<BlockEntityRolling
             int packedLight,
             int packedOverlay
     ) {
+        PrimalMachineAnimation.renderParts(tile, partialTicks, poseStack, bufferSource, packedLight, packedOverlay);
         ItemStack itemstack = tile.inputSlotA.get(0);
-        if (!itemstack.isEmpty()) {
+        ItemStack workpiece = PrimalMachineAnimation.manualItem(tile, partialTicks, itemstack);
+        if (!workpiece.isEmpty()) {
+            float motion = PrimalMachineAnimation.rolling(tile, partialTicks);
+            boolean block = workpiece.getItem() instanceof net.minecraft.world.item.BlockItem;
+            float width = (3.8f - 2f * motion) / 16f;
+            float length = (6f + 3f * motion) / 16f;
+            float height = (1.25f - .35f * motion) / 16f;
+            float yaw = switch (tile.getFacing()) {
+                case EAST -> -90;
+                case SOUTH -> 180;
+                case WEST -> 90;
+                default -> 0;
+            };
             poseStack.pushPose();
-            poseStack.translate(0, 0, 0);
-
-            Minecraft mc = Minecraft.getInstance();
-            ItemRenderer itemRenderer = mc.getItemRenderer();
-
-            if (!tile.getActive()) {
-                poseStack.translate(0.5, 0.8, 0.4);
-                if (tile.getFacing() == Direction.EAST || tile.getFacing() == Direction.WEST) {
-                    poseStack.translate(0, 0, 0.02);
-                }
-                poseStack.scale(0.65f, 0.65f, 0.65f);
-            } else {
-                poseStack.translate(0.49, 0.8, 0.3);
-                if (tile.getFacing() == Direction.EAST || tile.getFacing() == Direction.WEST) {
-                    poseStack.translate(0, 0, 0.15);
-                    poseStack.scale(1.5f, 0.4f, 0.4f);
-                } else {
-                    poseStack.scale(0.4f, 0.4f, 1.5f);
-                }
+            try {
+                poseStack.translate(.5, 13.4 / 16.0, .5);
+                poseStack.mulPose(Axis.YP.rotationDegrees(yaw));
+                poseStack.scale(width, block ? height : height * 16, length);
+                if (!block)
+                    poseStack.mulPose(Axis.XP.rotationDegrees(90));
+                itemRenderer.renderStatic(workpiece, net.minecraft.world.item.ItemDisplayContext.NONE, packedLight,
+                        packedOverlay, poseStack, bufferSource, tile.getLevel(), 0);
+            } finally {
+                poseStack.popPose();
             }
-
-            poseStack.mulPose(Axis.XP.rotationDegrees(90));
-
-            itemRenderer.renderStatic(itemstack, GROUND, packedLight, packedOverlay, poseStack, bufferSource, tile.getLevel(), 0);
-            poseStack.popPose();
         }
 
         if (!itemstack.isEmpty()) {
@@ -76,9 +76,10 @@ public class RenderItemRolling implements BlockEntityRenderer<BlockEntityRolling
                     poseStack.mulPose(Axis.ZP.rotationDegrees(90));
                 }
 
-                for (int i = 0; i < itemstack.getCount() - 1; i++) {
+                for (int i = 0; i < Math.min(16, itemstack.getCount() - 1); i++) {
                     poseStack.translate(0, 0, -0.0075);
-                    itemRenderer.renderStatic(itemstack, GROUND, packedLight, packedOverlay, poseStack, bufferSource, tile.getLevel(), 0);
+                    itemRenderer.renderStatic(itemstack, GROUND, packedLight, packedOverlay, poseStack, bufferSource,
+                            tile.getLevel(), 0);
                 }
             }
 
@@ -104,9 +105,10 @@ public class RenderItemRolling implements BlockEntityRenderer<BlockEntityRolling
                 poseStack.mulPose(Axis.ZP.rotationDegrees(90));
             }
 
-            for (int i = 0; i <= itemstack1.getCount(); i++) {
+            for (int i = 0; i < Math.min(16, itemstack1.getCount()); i++) {
                 poseStack.translate(0, 0, -0.0075);
-                itemRenderer.renderStatic(itemstack1, GROUND, packedLight, packedOverlay, poseStack, bufferSource, tile.getLevel(), 0);
+                itemRenderer.renderStatic(itemstack1, GROUND, packedLight, packedOverlay, poseStack, bufferSource,
+                        tile.getLevel(), 0);
             }
 
             poseStack.popPose();

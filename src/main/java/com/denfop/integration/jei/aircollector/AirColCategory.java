@@ -26,7 +26,6 @@ import javax.annotation.Nonnull;
 import java.util.List;
 
 public class AirColCategory extends ScreenMain implements IRecipeCategory<AirColHandler> {
-
     private final IDrawableStatic bg;
     private final JeiInform<AirColCategory, AirColHandler> jeiInform;
     private int energy = 0;
@@ -34,20 +33,20 @@ public class AirColCategory extends ScreenMain implements IRecipeCategory<AirCol
     public AirColCategory(
             final IGuiHelper guiHelper, JeiInform<AirColCategory, AirColHandler> jeiInform
     ) {
-        super(((BlockEntityAdvOilRefiner) BlockAdvRefinerEntity.adv_refiner.getDummyTe()).getGuiContainer(Minecraft.getInstance().player));
+        super(((BlockEntityAdvOilRefiner) BlockAdvRefinerEntity.adv_refiner.getDummyTe()).getGuiContainer(Minecraft.getInstance()
+                .player));
         this.jeiInform = jeiInform;
         bg = guiHelper.createDrawable(new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine" +
                         ".png"), 3, 3, 140,
                 77
         );
         this.componentList.clear();
-        this.addWidget(TankWidget.createNormal(this, 20, 20, ((BlockEntityAdvOilRefiner) container.base).getFluidTank(0)));
-        this.addWidget(TankWidget.createNormal(this, 60, 20, ((BlockEntityAdvOilRefiner) container.base).getFluidTank(1)));
-        this.addWidget(TankWidget.createNormal(this, 100, 20, ((BlockEntityAdvOilRefiner) container.base).getFluidTank(2)));
+        this.addWidget(TankWidget.createNormal(this, 20, 20,((BlockEntityAdvOilRefiner) container.base).getFluidTank(0)));
+        this.addWidget(TankWidget.createNormal(this, 60, 20,((BlockEntityAdvOilRefiner) container.base).getFluidTank(1)));
+        this.addWidget(TankWidget.createNormal(this, 100, 20,((BlockEntityAdvOilRefiner) container.base).getFluidTank(2)));
 
         this.title = net.minecraft.network.chat.Component.literal(getTitles());
     }
-
 
     @Override
     public RecipeType<AirColHandler> getRecipeType() {
@@ -59,7 +58,6 @@ public class AirColCategory extends ScreenMain implements IRecipeCategory<AirCol
     public String getTitles() {
         return Localization.translate(ItemStackHelper.fromData(IUItem.basemachine2, 1, 11).getDescriptionId());
     }
-
 
     @SuppressWarnings("removal")
     @Nonnull
@@ -75,14 +73,17 @@ public class AirColCategory extends ScreenMain implements IRecipeCategory<AirCol
 
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, AirColHandler recipes, IFocusGroup focuses) {
-        builder.addSlot(RecipeIngredientRole.OUTPUT, 24, 24).setFluidRenderer(10000, true, 12, 47).addFluidStack(recipes.getOutput().getFluid(), recipes.getOutput().getAmount());
-        builder.addSlot(RecipeIngredientRole.OUTPUT, 64, 24).setFluidRenderer(10000, true, 12, 47).addFluidStack(recipes.getOutput1().getFluid(), recipes.getOutput1().getAmount());
-        builder.addSlot(RecipeIngredientRole.OUTPUT, 104, 24).setFluidRenderer(10000, true, 12, 47).addFluidStack(recipes.getOutput2().getFluid(), recipes.getOutput2().getAmount());
+        builder.addSlot(RecipeIngredientRole.OUTPUT, 24, 24).setFluidRenderer(10000, true, 12, 47).addFluidStack(recipes
+                .getOutput().getFluid(), recipes.getOutput().getAmount());
+        builder.addSlot(RecipeIngredientRole.OUTPUT, 64, 24).setFluidRenderer(10000, true, 12, 47).addFluidStack(recipes
+                .getOutput1().getFluid(), recipes.getOutput1().getAmount());
+        builder.addSlot(RecipeIngredientRole.OUTPUT, 104, 24).setFluidRenderer(10000, true, 12, 47).addFluidStack(recipes
+                .getOutput2().getFluid(), recipes.getOutput2().getAmount());
     }
 
     @Override
-    public void draw(AirColHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX, double mouseY) {
-
+    public void draw(AirColHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX,
+            double mouseY) {
         new ScreenWidget(this, 44, 40, EnumTypeComponent.PLUS_BUTTON,
                 new WidgetDefault<>(new EmptyWidget())
         ).drawBackground(stack, this.guiLeft, this.guiTop);
@@ -94,10 +95,7 @@ public class AirColCategory extends ScreenMain implements IRecipeCategory<AirCol
         }
     }
 
-
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guiaircollector.png");
     }
-
-
 }

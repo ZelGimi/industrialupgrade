@@ -6,9 +6,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 
 public class PacketItemStackEvent implements IPacket {
-
     public PacketItemStackEvent() {
-
     }
 
     public PacketItemStackEvent(int event, Player player) {
@@ -31,6 +29,13 @@ public class PacketItemStackEvent implements IPacket {
             return;
         }
         ItemStack stack = entityPlayer.getItemInHand(InteractionHand.MAIN_HAND);
+        if (entityPlayer.containerMenu instanceof com.denfop.items.book.ContainerMenuBook bookMenu) {
+            if (!bookMenu.stillValid(entityPlayer))
+                return;
+            stack = bookMenu.base.getContainerStack();
+            if (!(stack.getItem() instanceof com.denfop.items.book.ItemBook))
+                return;
+        }
         if (!stack.isEmpty() && stack.getItem() instanceof IUpdatableItemStackEvent) {
             ((IUpdatableItemStackEvent) stack.getItem()).updateEvent(customPacketBuffer.readInt(), stack);
         }
@@ -40,5 +45,4 @@ public class PacketItemStackEvent implements IPacket {
     public EnumTypePacket getPacketType() {
         return EnumTypePacket.CLIENT;
     }
-
 }

@@ -1,6 +1,7 @@
 package com.denfop.items.reactors;
 
 import com.denfop.api.item.DamageItem;
+import com.denfop.utils.Localization;
 import com.denfop.utils.ModUtils;
 import net.minecraft.Util;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -13,8 +14,6 @@ import net.minecraft.world.item.ItemStack;
 import javax.annotation.Nonnull;
 
 public class ItemDamage extends Item implements DamageItem {
-
-
     private final int maxDamageItem;
     protected String nameItem;
 
@@ -45,7 +44,6 @@ public class ItemDamage extends Item implements DamageItem {
         return getMaxCustomDamage(stack);
     }
 
-
     @Override
     public int getDamage(ItemStack stack) {
         return !stack.hasTag() ? 0 : stack.getTag().getInt("damage");
@@ -56,12 +54,13 @@ public class ItemDamage extends Item implements DamageItem {
     }
 
     public int getBarWidth(@Nonnull ItemStack stack) {
-        return Math.round(13.0F - (float) ((double) this.getCustomDamage(stack) * 13.0F / (double) this.getMaxCustomDamage(stack)));
+        return Math.round(13.0F - (float)((double) this.getCustomDamage(stack) * 13.0F / (double) this.getMaxCustomDamage(stack)));
     }
 
     @Override
     public int getBarColor(ItemStack stack) {
-        return Mth.hsvToRgb((float) (Math.max(0.0F, 1.0F - (this.getCustomDamage(stack) / (double) this.getMaxCustomDamage(stack))) / 3.0F), 1.0F, 1.0F);
+        return Mth.hsvToRgb((float)(Math.max(0.0F, 1.0F - (this.getCustomDamage(stack) / (double) this.getMaxCustomDamage(stack))) / 3.0F),
+                1.0F, 1.0F);
     }
 
     @Override
@@ -69,11 +68,19 @@ public class ItemDamage extends Item implements DamageItem {
         return true;
     }
 
-
     public boolean isDamaged(@Nonnull ItemStack stack) {
         return this.getCustomDamage(stack) > 0;
     }
 
+    protected String getRemainingWorkTime(ItemStack stack) {
+        int remaining = Math.max(0, this.getMaxCustomDamage(stack) - Math.max(0, this.getCustomDamage(stack)));
+        int hours = remaining / 3600;
+        int minutes = (remaining % 3600) / 60;
+        int seconds = remaining % 60;
+        return hours + " " + Localization.translate("iu.hour").stripTrailing() + " "
+                + minutes + " " + Localization.translate("iu.minutes").stripTrailing() + " "
+                + seconds + " " + Localization.translate("iu.seconds").stripTrailing();
+    }
 
     public int getCustomDamage(ItemStack stack) {
         if (!stack.hasTag()) {
@@ -84,13 +91,11 @@ public class ItemDamage extends Item implements DamageItem {
         }
     }
 
-
     public int getMaxCustomDamage(ItemStack stack) {
         return this.maxDamageItem;
     }
 
     public void setDamage(@Nonnull ItemStack stack, int damage) {
-
     }
 
     public void setCustomDamage(ItemStack stack, int damage) {
@@ -108,6 +113,4 @@ public class ItemDamage extends Item implements DamageItem {
         this.setCustomDamage(stack, damage1);
         return getBarWidth(stack) == 0;
     }
-
-
 }

@@ -15,13 +15,14 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import java.util.*;
 
 public final class CablePreviewStateFactory {
-
     private static final double CABLE_MIN = 5.0D / 16.0D;
     private static final double CABLE_MAX = 11.0D / 16.0D;
     private static final double FACE_THICKNESS = 1.0D / 16.0D;
 
-    private static final String[] DISCONNECTED_ENUM_VALUES = new String[]{"none", "false", "disabled", "disconnected", "off"};
-    private static final String[] CONNECTED_ENUM_VALUES = new String[]{"side", "connected", "true", "enabled", "on"};
+    private static final String[] DISCONNECTED_ENUM_VALUES = new String[]{"none", "false", "disabled", "disconnected",
+                "off"};
+    private static final String[] CONNECTED_ENUM_VALUES = new String[]{"side", "connected", "true", "enabled",
+                "on"};
 
     private CablePreviewStateFactory() {
     }
@@ -88,8 +89,9 @@ public final class CablePreviewStateFactory {
     }
 
     @SuppressWarnings("unchecked")
-    private static <T extends Comparable<T>> BlockState setEnumValue(BlockState state, Property<T> property, Object value) {
-        return state.setValue(property, (T) value);
+    private static<T extends Comparable<T>> BlockState setEnumValue(BlockState state, Property<T> property,
+            Object value) {
+        return state.setValue(property,(T) value);
     }
 
     private static Object findEnumMatch(Collection<?> values, boolean connected, Direction direction) {
@@ -272,7 +274,6 @@ public final class CablePreviewStateFactory {
     }
 
     public record PreparedPreview(BlockState state, Map<CablePreviewPart, List<AABB>> boxes) {
-
         public List<AABB> boxes(CablePreviewPart part) {
             return this.boxes.getOrDefault(part, Collections.emptyList());
         }

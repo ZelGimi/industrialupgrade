@@ -14,7 +14,6 @@ import java.util.Iterator;
 import java.util.List;
 
 public class BeeBase implements Bee {
-
     private final int weatherResistance;
     private final int maxSwarm;
     private final Crop cropFlower;
@@ -60,7 +59,6 @@ public class BeeBase implements Bee {
         return maxSwarm;
     }
 
-
     @Override
     public BeeBase copy() {
         BeeBase bee = new BeeBase(
@@ -84,12 +82,13 @@ public class BeeBase implements Bee {
         return bee;
     }
 
-
     @Override
     public Crop getCropFlower() {
-        return cropFlower;
+        if (cropFlower == null)
+            return null;
+        var current = com.denfop.api.crop.CropNetwork.instance.getCrop(cropFlower.getId());
+        return current != null ? current : cropFlower;
     }
-
 
     @Override
     public List<Bee> getUnCompatibleBees() {
@@ -126,18 +125,15 @@ public class BeeBase implements Bee {
         this.chance = chance;
     }
 
-
     @Override
     public int getId() {
         return id;
     }
 
-
     @Override
     public List<ResourceKey<Biome>> getBiomes() {
         return biomes;
     }
-
 
     @Override
     public boolean canWorkInBiome(ResourceKey<Biome> biomeName) {
@@ -156,24 +152,20 @@ public class BeeBase implements Bee {
         biomes.add(biomeName);
     }
 
-
     @Override
     public int getOffspring() {
         return offspring;
     }
-
 
     @Override
     public AABB getSizeTerritory() {
         return sizeTerritory;
     }
 
-
     @Override
     public int getTickLifecycles() {
         return tickLifecycles;
     }
-
 
     @Override
     public double getMaxMortalityRate() {
@@ -192,7 +184,6 @@ public class BeeBase implements Bee {
 
     @Override
     public void addPercentProduct(Crop crop, double percent) {
-
         Product target = null;
         for (Product product : products) {
             if (product.getCrop().getId() == crop.getId()) {
@@ -201,29 +192,22 @@ public class BeeBase implements Bee {
             }
         }
 
-
         if (target == null) {
             target = new Product(0, crop);
             products.add(target);
         }
 
-
         double currentTotal = products.stream().mapToDouble(Product::getChance).sum();
 
-
         double availableSpace = 100.0 - currentTotal;
-
 
         double actualAdd = Math.min(percent, availableSpace);
         target.addChance(actualAdd);
 
-
         double overflow = percent - actualAdd;
-
 
         if (overflow > 0) {
             double toReduce = overflow;
-
 
             Product finalTarget = target;
             List<Product> others = products.stream()
@@ -232,7 +216,8 @@ public class BeeBase implements Bee {
                     .toList();
 
             for (Product other : others) {
-                if (toReduce <= 0) break;
+                if (toReduce <= 0)
+                    break;
 
                 double chance = other.getChance();
                 double reducible = Math.min(chance, toReduce);
@@ -241,11 +226,9 @@ public class BeeBase implements Bee {
                 toReduce -= reducible;
             }
 
-
             products.removeIf(p -> p.getChance() <= 0);
         }
     }
-
 
     @Override
     public void removeAllPercent(double range) {
@@ -264,13 +247,11 @@ public class BeeBase implements Bee {
         return name;
     }
 
-
     @Override
-    public void readPacket(CustomPacketBuffer buffer) { /* Implementation logic */ }
+    public void readPacket(CustomPacketBuffer buffer) {}
 
     @Override
     public CustomPacketBuffer writePacket() {
         return null;
     }
-
 }

@@ -12,7 +12,6 @@ import org.jetbrains.annotations.Nullable;
 import java.util.function.Consumer;
 
 public class IUFluidType extends FluidType {
-
     private final FluidName fluidName;
 
     public IUFluidType(FluidName fluidName, Properties properties) {
@@ -25,12 +24,9 @@ public class IUFluidType extends FluidType {
         return fluidName == FluidName.fluidpahoehoe_lava ? 15 : super.getLightLevel();
     }
 
-
     @Override
     public void initializeClient(Consumer<IClientFluidTypeExtensions> consumer) {
         consumer.accept(new IClientFluidTypeExtensions() {
-
-
             @Override
             public ResourceLocation getStillTexture() {
                 return fluidName.getTextureLocation(false);
@@ -42,7 +38,8 @@ public class IUFluidType extends FluidType {
             }
 
             @Override
-            public @Nullable ResourceLocation getOverlayTexture() {
+            public @Nullable
+            ResourceLocation getOverlayTexture() {
                 return fluidName.getTextureLocation(false);
             }
 

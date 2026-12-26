@@ -2,6 +2,7 @@ package com.denfop.blockentity.bee;
 
 import com.denfop.IUItem;
 import com.denfop.api.bee.Bee;
+import com.denfop.api.bee.BeeNetwork;
 import com.denfop.api.blockentity.MultiBlockEntity;
 import com.denfop.blockentity.base.BlockEntityBase;
 import com.denfop.blocks.BlockTileEntity;
@@ -24,14 +25,16 @@ import java.util.List;
 import static com.denfop.blockentity.bee.BlockEntityApiary.hasDamagePlayer;
 
 public class TileEntityHive extends BlockEntityBase {
-
-    private final Bee bee;
+    private final int beeId;
 
     public TileEntityHive(Bee bee, MultiBlockEntity tileBlock, BlockPos pos, BlockState state) {
-        super(tileBlock, pos, state);
-        this.bee = bee;
+        this(bee.getId(), tileBlock, pos, state);
     }
 
+    public TileEntityHive(int beeId, MultiBlockEntity tileBlock, BlockPos pos, BlockState state) {
+        super(tileBlock, pos, state);
+        this.beeId = beeId;
+    }
 
     @Override
     public boolean canEntityDestroy(final Entity entity) {
@@ -44,6 +47,9 @@ public class TileEntityHive extends BlockEntityBase {
 
     @Override
     public List<ItemStack> getSelfDrops(final int fortune, final boolean wrench) {
+        Bee bee = BeeNetwork.instance == null ? null : BeeNetwork.instance.getBee(beeId);
+        if (bee == null)
+            return Collections.emptyList();
         ItemStack stack = new ItemStack(IUItem.jarBees.getStack(0));
         final CompoundTag nbt = ModUtils.nbt(stack);
         nbt.putInt("bee_id", bee.getId());
@@ -58,7 +64,8 @@ public class TileEntityHive extends BlockEntityBase {
 
     public void onClicked(Player player) {
         if (hasDamagePlayer)
-            player.hurt(new DamageSource(player.level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.beeObject)), 5);
+            player.hurt(new DamageSource(player.level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes
+                    .beeObject)), 5);
     }
 
     @Override
@@ -70,5 +77,4 @@ public class TileEntityHive extends BlockEntityBase {
     public BlockTileEntity getBlock() {
         return null;
     }
-
 }

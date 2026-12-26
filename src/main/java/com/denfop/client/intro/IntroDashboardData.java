@@ -5,7 +5,6 @@ import java.util.Arrays;
 import java.util.List;
 
 public class IntroDashboardData {
-
     public static final String DEFAULT_MARKDOWN = "intro.markdown.default";
     private final String modTitle;
     private final String subtitle;
@@ -261,12 +260,16 @@ public class IntroDashboardData {
 
     private static List<IntroFaqEntry> buildFaqEntries() {
         List<IntroFaqEntry> list = new ArrayList<>();
-        list.add(new IntroFaqEntry("intro.faq.category.general", "intro.faq.general.independent.question", "intro.faq.general.independent.answer"));
-        list.add(new IntroFaqEntry("intro.faq.category.general", "intro.faq.general.frequent_updates.question", "intro.faq.general.frequent_updates.answer"));
+        list.add(new IntroFaqEntry("intro.faq.category.general", "intro.faq.general.independent.question",
+                "intro.faq.general.independent.answer"));
+        list.add(new IntroFaqEntry("intro.faq.category.general", "intro.faq.general.frequent_updates.question",
+                "intro.faq.general.frequent_updates.answer"));
         list.add(new IntroFaqEntry("intro.faq.category.general", "intro.faq.general.size.question", "intro.faq.general.size.answer"));
-        list.add(new IntroFaqEntry("intro.faq.category.general", "intro.faq.general.unusual_mechanics.question", "intro.faq.general.unusual_mechanics.answer"));
+        list.add(new IntroFaqEntry("intro.faq.category.general", "intro.faq.general.unusual_mechanics.question",
+                "intro.faq.general.unusual_mechanics.answer"));
         list.add(new IntroFaqEntry("intro.faq.category.general", "intro.faq.general.addons.question", "intro.faq.general.addons.answer"));
-        list.add(new IntroFaqEntry("intro.faq.category.general", "intro.faq.general.auto_addons.question", "intro.faq.general.auto_addons.answer"));
+        list.add(new IntroFaqEntry("intro.faq.category.general", "intro.faq.general.auto_addons.question",
+                "intro.faq.general.auto_addons.answer"));
         list.add(new IntroFaqEntry("intro.faq.category.general", "intro.faq.general.ideas.question", "intro.faq.general.ideas.answer"));
         return list;
     }

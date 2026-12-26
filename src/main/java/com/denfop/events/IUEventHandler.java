@@ -89,20 +89,19 @@ import java.util.stream.StreamSupport;
 import static com.denfop.blockentity.lightning_rod.BlockEntityLightningRodController.controllerMap;
 
 public class IUEventHandler {
-
     public static TagKey<Item> electrumTag = TagKey.create(Registries.ITEM, ResourceLocation.tryParse("forge:ingots/electrum"));
     public static TagKey<Item> coalDustTag = TagKey.create(Registries.ITEM, ResourceLocation.tryParse("forge:dusts/coal"));
     public static List<ItemEntity> entityItemList = new LinkedList<>();
     final ChatFormatting[] name = {ChatFormatting.DARK_PURPLE, ChatFormatting.YELLOW, ChatFormatting.BLUE,
             ChatFormatting.RED, ChatFormatting.GRAY, ChatFormatting.GREEN, ChatFormatting.DARK_AQUA, ChatFormatting.AQUA};
-    final String[] mattertype = {"matter.name", "sun_matter.name", "aqua_matter.name", "nether_matter.name", "night_matter.name", "earth_matter.name", "end_matter.name", "aer_matter.name"};
+    final String[] mattertype = {"matter.name", "sun_matter.name", "aqua_matter.name", "nether_matter.name",
+                "night_matter.name", "earth_matter.name", "end_matter.name", "aer_matter.name"};
     Tuple<ItemStack, BaseMachineRecipe> tupleRecipe;
     Tuple<ItemStack, BaseMachineRecipe> tupleReplicatorRecipe;
 
     public static boolean getUpgradeItem(ItemStack stack) {
         Item item = stack.getItem();
         return item instanceof UpgradeItem;
-
     }
 
     @SubscribeEvent
@@ -114,7 +113,6 @@ public class IUEventHandler {
         if (!(event.level instanceof ServerLevel level)) {
             return;
         }
-
 
         if (level.getGameTime() % 20 != 0) {
             return;
@@ -132,7 +130,6 @@ public class IUEventHandler {
                 continue;
             }
 
-
             BlockPos belowPos = BlockPos.containing(
                     itemEntity.getX(),
                     itemEntity.getBoundingBox().minY - 0.05D,
@@ -144,7 +141,6 @@ public class IUEventHandler {
             }
 
             BlockPos aboveMud = belowPos.above();
-
 
             if (itemEntity.getY() < aboveMud.getY() - 0.2D) {
                 continue;
@@ -165,8 +161,6 @@ public class IUEventHandler {
             } else {
                 itemEntity.setItem(stack);
             }
-
-
         }
     }
 
@@ -174,14 +168,7 @@ public class IUEventHandler {
     public void onWorldTick1(TickEvent.LevelTickEvent event) {
         if (event.phase == TickEvent.Phase.END) {
             Level level = event.level;
-            if (level.dimension() == Level.OVERWORLD) {
-                if (BlockEntityBase.ticker % 120 == 0) {
-                    BlockEntityBase.ticker = 1;
-                    BlockEntityBase.updates.clear();
-                } else {
-                    BlockEntityBase.ticker++;
-                }
-            }
+
             if (!level.isThundering() || level.isClientSide || level.getGameTime() % 20 != 0) {
                 return;
             }
@@ -219,9 +206,7 @@ public class IUEventHandler {
             return;
         }
 
-
         if (stack.getItem() == IUItem.cutter.getItem()) {
-
             BlockEntity tile = world.getBlockEntity(pos);
             if (tile instanceof BlockEntityMultiCable) {
                 BlockEntityMultiCable cable = (BlockEntityMultiCable) tile;
@@ -303,7 +288,6 @@ public class IUEventHandler {
         Level world = (Level) event.getLevel();
         ChunkPos chunkPos = new ChunkPos(pos);
 
-
         final ChunkLevel pollution = PollutionManager.pollutionManager.getChunkLevelSoil(chunkPos);
 
         if (pollution != null) {
@@ -333,7 +317,6 @@ public class IUEventHandler {
         BlockPos pos = event.getPos().below();
         Level world = (Level) event.getLevel();
         BlockState state = world.getBlockState(pos);
-
 
         if (state.getBlock() == IUItem.humus.getBlock(0)) {
             if (world.random.nextFloat() < 0.5f) {
@@ -397,7 +380,6 @@ public class IUEventHandler {
                 changed = true;
             }
 
-
             float targetSpeed;
 
             boolean edit = playerData.getBoolean("edit_fly");
@@ -406,7 +388,7 @@ public class IUEventHandler {
                         ? UpgradeSystem.system.getModules(EnumInfoUpgradeModules.FLYSPEED, stack).number
                         : 0;
 
-                targetSpeed = (float) (0.1F + 0.05F * flyspeed);
+                targetSpeed = (float)(0.1F + 0.05F * flyspeed);
             } else {
                 targetSpeed = playerData.getFloat("fly_speed");
             }
@@ -463,7 +445,8 @@ public class IUEventHandler {
                         .getListCapability()
                         .contains(EnumCapability.FLY) || ((ItemSpecialArmor) stack.getItem()).getListCapability().contains(
                         EnumCapability.JETPACK_FLY))) || (stack
-                .getItem() instanceof ItemAdvJetpack && UpgradeSystem.system.hasModules(EnumInfoUpgradeModules.FLY, stack));
+                .getItem() instanceof ItemAdvJetpack && UpgradeSystem.system.hasModules(EnumInfoUpgradeModules.FLY,
+                stack));
     }
 
     @SubscribeEvent
@@ -472,13 +455,11 @@ public class IUEventHandler {
             return;
         }
 
-
         if (player.level().isClientSide) {
             return;
         }
 
         CompoundTag playerData = player.getPersistentData();
-
 
         if (player.isCreative() || player.isSpectator()) {
             if (playerData.getBoolean("isFlyActive")) {
@@ -506,7 +487,8 @@ public class IUEventHandler {
             if (world.getGameTime() % 20 != 0)
                 return;
             LevelEntityGetter<Entity> iterable = (world).getEntities();
-            List<Entity> list = StreamSupport.stream(iterable.getAll().spliterator(), false).filter(entity -> entity instanceof ItemEntity)
+            List<Entity> list = StreamSupport.stream(iterable.getAll().spliterator(), false).filter(entity
+                    -> entity instanceof ItemEntity)
                     .toList();
 
             for (Entity entity : list) {
@@ -515,7 +497,7 @@ public class IUEventHandler {
                     if (itemEntity.isRemoved()) {
                         continue;
                     }
-                    BlockPos pos = new BlockPos((int) itemEntity.getX(), (int) itemEntity.getY(), (int) itemEntity.getZ());
+                    BlockPos pos = new BlockPos((int) itemEntity.getX(),(int) itemEntity.getY(),(int) itemEntity.getZ());
 
                     if (itemEntity.isInWater()) {
                         ItemEntity entityItem = (checkAndTransform(world, itemEntity));
@@ -537,9 +519,45 @@ public class IUEventHandler {
     @OnlyIn(Dist.CLIENT)
     public void addInformItem(ItemTooltipEvent event) {
         ItemStack stack = event.getItemStack();
+        final int firstAdded = event.getToolTip().size();
         if (event.getItemStack().isEmpty())
             return;
         Item item = stack.getItem();
+
+        if (item == IUItem.double_molecular.getItem()) {
+            event.getToolTip().add(Component.translatable("iu.mechanics_tooltip.molecular.double"));
+            event.getToolTip().add(Component.translatable("iu.mechanics_tooltip.molecular.install"));
+        } else if (item == IUItem.quad_molecular.getItem()) {
+            event.getToolTip().add(Component.translatable("iu.mechanics_tooltip.molecular.quad"));
+            event.getToolTip().add(Component.translatable("iu.mechanics_tooltip.molecular.required"));
+            event.getToolTip().add(Component.translatable("iu.mechanics_tooltip.molecular.install"));
+        } else if (item == IUItem.antiairpollution.getItem() || item == IUItem.antiairpollution1.getItem()
+                || item == IUItem.antisoilpollution.getItem() || item == IUItem.antisoilpollution1.getItem()) {
+            boolean full = item == IUItem.antiairpollution1.getItem() || item == IUItem.antisoilpollution1.getItem();
+            boolean air = item == IUItem.antiairpollution.getItem() || item == IUItem.antiairpollution1.getItem();
+            event.getToolTip().add(Component.translatable("iu.mechanics_tooltip.pollution."
+                    + (air ? "air" : "soil") + (full ? "100" : "50")));
+            if (full) {
+                event.getToolTip().add(Component.translatable("iu.mechanics_tooltip.pollution.required"));
+            }
+            event.getToolTip().add(Component.translatable("iu.mechanics_tooltip.pollution.install"));
+        } else if (item == IUItem.module_infinity_water.getItem()) {
+            event.getToolTip().add(Component.translatable("iu.mechanics_tooltip.water.install"));
+            event.getToolTip().add(Component.translatable("iu.mechanics_tooltip.water.effect"));
+        } else if (item == IUItem.module_separate.getItem()) {
+            event.getToolTip().add(Component.translatable("iu.mechanics_tooltip.separate.install"));
+            event.getToolTip().add(Component.translatable("iu.mechanics_tooltip.separate.effect"));
+        }
+
+        int coolingTicks = item == Items.SNOWBALL ? 2
+                : item == Blocks.SNOW.asItem() ? 10
+                : item == Blocks.ICE.asItem() ? 30
+                : item == Blocks.PACKED_ICE.asItem() ? 90
+                : item == Blocks.BLUE_ICE.asItem() ? 810 : 0;
+        if (coolingTicks > 0) {
+            event.getToolTip().add(Component.translatable("iu.mechanics_tooltip.cooling.value", coolingTicks / 20.0));
+        }
+
         if (!(event.getEntity() instanceof Player)) {
             return;
         }
@@ -554,6 +572,36 @@ public class IUEventHandler {
         }
         if (item == IUItem.crafting_elements.getStack(40)) {
             event.getToolTip().add(Component.literal(Localization.translate("iu.dosimeter.info")));
+            event.getToolTip().add(Component.translatable("iu.radiation.sound.key",
+                    com.denfop.utils.KeyboardClient.changemode.getKey().getDisplayName(),
+                    com.denfop.utils.KeyboardClient.armormode.getKey().getDisplayName()));
+            event.getToolTip().add(Component.translatable(ClientTickHandler.isRadiationSoundEnabled()
+                    ? "iu.radiation.sound.on" : "iu.radiation.sound.off"));
+        }
+        if (item instanceof com.denfop.items.ItemRadioprotector) {
+            event.getToolTip().add(Component.translatable("iu.radioprotector.use"));
+            event.getToolTip().add(Component.translatable("iu.radioprotector.condition"));
+            event.getToolTip().add(Component.translatable("iu.radioprotector.effects"));
+        }
+        if (item instanceof com.denfop.items.armour.ItemArmorHazmat
+                || item instanceof com.denfop.items.armour.ItemAdvArmorHazmat) {
+            event.getToolTip().add(Component.translatable(item instanceof com.denfop.items.armour.ItemAdvArmorHazmat
+                    ? "iu.hazmat.advanced.protection" : "iu.hazmat.protection"));
+            event.getToolTip().add(Component.translatable("iu.hazmat.hud"));
+            event.getToolTip().add(Component.translatable("iu.radiation.sound.key",
+                    com.denfop.utils.KeyboardClient.changemode.getKey().getDisplayName(),
+                    com.denfop.utils.KeyboardClient.armormode.getKey().getDisplayName()));
+            event.getToolTip().add(Component.translatable(ClientTickHandler.isRadiationSoundEnabled()
+                    ? "iu.radiation.sound.on" : "iu.radiation.sound.off"));
+        }
+        if (item instanceof com.denfop.items.armour.ItemArmorVolcanoHazmat) {
+            event.getToolTip().add(Component.translatable("iu.volcano.suit.protection"));
+            event.getToolTip().add(Component.translatable("iu.volcano.suit.fire"));
+        }
+        if (item instanceof com.denfop.items.energy.ItemToolWrench) {
+            event.getToolTip().add(Component.translatable("iu.wrench.info"));
+            event.getToolTip().add(Component.translatable("iu.wrench.rotate",
+                    com.denfop.utils.KeyboardClient.changemode.getKey().getDisplayName()));
         }
         if (item == IUItem.crafting_elements.getStack(143)) {
             event.getToolTip().add(Component.literal(Localization.translate("iu.schedule_reactor.info")));
@@ -571,7 +619,6 @@ public class IUEventHandler {
             event.getToolTip().add(Component.literal(Localization.translate("iu.reactor_data.info")));
         }
         Player player = (Player) event.getEntity();
-
 
         if (item == IUItem.charged_redstone.getItem()) {
             event.getToolTip().add(Component.literal(Localization.translate("charged_redstone.info")));
@@ -593,12 +640,15 @@ public class IUEventHandler {
             event.getToolTip().add(Component.literal(Localization.translate("iu.radioprotector.info")));
         }
 
-
-        for (Map.Entry<ItemStack, Double> entry : BlockEntityPalletGenerator.integerMap.entrySet()) {
-            if (entry.getKey().is(stack.getItem())) {
-                event.getToolTip().add(Component.literal(Localization.translate("iu.pellets.info") + entry.getValue()));
-                event.getToolTip().add(Component.literal(Localization.translate("iu.pellets.info1")));
-            }
+        double pelletCoefficient = BlockEntityPalletGenerator.getPelletCoefficient(stack);
+        if (pelletCoefficient > 0) {
+            event.getToolTip().add(Component.literal(Localization.translate("iu.pellets.info") + pelletCoefficient));
+            event.getToolTip().add(Component.translatable("iu.pellets.cost.one",
+                    BlockEntityPalletGenerator.formatRadiation(BlockEntityPalletGenerator.radiationPerCycle(pelletCoefficient))));
+            event.getToolTip().add(Component.translatable("iu.pellets.cost.six",
+                    BlockEntityPalletGenerator.formatRadiation(BlockEntityPalletGenerator.radiationPerCycle(
+                            BlockEntityPalletGenerator.combinedCoefficient(pelletCoefficient, 6)))));
+            event.getToolTip().add(Component.translatable("iu.pellets.not_consumed"));
         }
 
         if (item.equals(IUItem.module_quickly.getItem())) {
@@ -611,16 +661,18 @@ public class IUEventHandler {
             event.getToolTip().add(Component.literal(Localization.translate("iu.info.module.sorting")));
         }
 
-        if (item instanceof ItemCraftingElements<?> && ((ItemCraftingElements<?>) item).getElement().getId() >= 206 && ((ItemCraftingElements<?>) item).getElement().getId() <= 216) {
-
+        if (item instanceof ItemCraftingElements<?> && ((ItemCraftingElements<?>) item).getElement().getId() >= 206
+                && ((ItemCraftingElements<?>) item).getElement().getId() <= 216) {
             int meta = ((ItemCraftingElements<?>) item).getElement().getId() - 205;
-            event.getToolTip().add(Component.literal(Localization.translate("iu.limiter.info9") + EnergyNetGlobal.instance.getPowerFromTier(meta) + " EF"));
+            event.getToolTip().add(Component.literal(Localization.translate("iu.limiter.info9") + EnergyNetGlobal.instance
+                    .getPowerFromTier(meta) + " EF"));
         }
 
-
-        if ((item instanceof ItemBaseCircuit<?> && (((ItemBaseCircuit<?>) item).getElement().getId() == 9 || ((ItemBaseCircuit<?>) item).getElement().getId() == 10 || ((ItemBaseCircuit<?>) item).getElement().getId() == 11 || ((ItemBaseCircuit<?>) item).getElement().getId() == 21)) ||
-                (item instanceof ItemCraftingElements<?> && (((ItemCraftingElements<?>) item).getElement().getId() == 272 || ((ItemCraftingElements<?>) item).getElement().getId() == 273))) {
-
+        if ((item instanceof ItemBaseCircuit<?> && (((ItemBaseCircuit<?>) item).getElement().getId() == 9 || ((ItemBaseCircuit<
+                ?>) item).getElement().getId() == 10 || ((ItemBaseCircuit<?>) item).getElement().getId() == 11
+                || ((ItemBaseCircuit<?>) item).getElement().getId() == 21)) ||
+                (item instanceof ItemCraftingElements<?> && (((ItemCraftingElements<?>) item).getElement().getId() == 272
+                || ((ItemCraftingElements<?>) item).getElement().getId() == 273))) {
             final CompoundTag nbt = ModUtils.nbt(stack);
             final int level = nbt.getInt("level");
             if (level != 0) {
@@ -632,10 +684,13 @@ public class IUEventHandler {
             event.getToolTip().add(Component.literal(Localization.translate("module.wireless")));
         }
 
-        if (item.equals(IUItem.upgrade_speed_creation.getItem()) || item.equals(IUItem.autoheater.getItem()) ||
+        if (item.equals(IUItem.upgrade_speed_creation.getItem()) || item.equals(IUItem.autoheater.getItem())
+                ||
                 (item instanceof ItemCoolingUpgrade<?>) || item.equals(IUItem.module_quickly.getItem()) ||
-                item.equals(IUItem.module_stack.getItem()) || item.equals(IUItem.module_storage.getItem()) ||
-                (item instanceof ItemAdditionModule<?> && (((ItemAdditionModule<?>) item).getElement().getId() == 4 || ((ItemAdditionModule<?>) item).getElement().getId() == 10))) {
+                item.equals(IUItem.module_stack.getItem()) || item.equals(IUItem.module_storage.getItem())
+                ||
+                (item instanceof ItemAdditionModule<?> && (((ItemAdditionModule<?>) item).getElement().getId() == 4
+                || ((ItemAdditionModule<?>) item).getElement().getId() == 10))) {
             event.getToolTip().add(Component.literal(Localization.translate("module.wireless")));
         }
 
@@ -648,10 +703,12 @@ public class IUEventHandler {
         }
 
         if (ListInformationUtils.mechanism_info != null && !ListInformationUtils.mechanism_info.isEmpty())
-            if (item.equals(IUItem.module_quickly.getItem()) || item.equals(IUItem.module_stack.getItem()) || item.equals(IUItem.module_storage.getItem())) {
+            if (item.equals(IUItem.module_quickly.getItem()) || item.equals(IUItem.module_stack.getItem())
+                    || item.equals(IUItem.module_storage.getItem())) {
                 event.getToolTip().add(Component.literal(Localization.translate("using_kit")));
                 if (!Keyboard.isKeyDown(Keyboard.KEY_LSHIFT)) {
-                    event.getToolTip().add(Component.literal(ListInformationUtils.mechanism_info.get(ListInformationUtils.index)));
+                    event.getToolTip().add(Component.literal(ListInformationUtils.mechanism_info.get(ListInformationUtils
+                            .index)));
                 } else {
                     for (String name : ListInformationUtils.mechanism_info) {
                         event.getToolTip().add(Component.literal(name));
@@ -661,7 +718,8 @@ public class IUEventHandler {
 
         if (item instanceof ItemCoolingUpgrade<?>) {
             event.getToolTip().add(Component.literal(Localization.translate("using_kit")));
-            final List<String> list = ListInformationUtils.integerListMap.get(((ItemCoolingUpgrade<?>) item).getElement().getId());
+            final List<String> list = ListInformationUtils.integerListMap.get(((ItemCoolingUpgrade<?>) item).getElement()
+                    .getId());
             if (list != null)
                 if (!Keyboard.isKeyDown(Keyboard.KEY_LSHIFT)) {
                     event.getToolTip().add(Component.literal(list.get(ListInformationUtils.index % list.size())));
@@ -683,13 +741,18 @@ public class IUEventHandler {
             }
         }
 
-        if (item.equals(IUItem.upgrade_speed_creation.getItem()) && ListInformationUtils.mechanism_info1.size() > 0) {
+        if (item.equals(IUItem.upgrade_speed_creation.getItem())) {
+            ListInformationUtils.initProductivityMachines();
+            if (!ListInformationUtils.mechanism_info1.isEmpty()) {
             event.getToolTip().add(Component.literal(Localization.translate("using_kit")));
             if (!Keyboard.isKeyDown(Keyboard.KEY_LSHIFT)) {
-                event.getToolTip().add(new ArrayList<>(ListInformationUtils.mechanism_info1.values()).get(ListInformationUtils.index1));
-            } else {
+                event.getToolTip().add(new ArrayList<>(ListInformationUtils.mechanism_info1.values()).get(
+                        Math.floorMod(ListInformationUtils.index1, ListInformationUtils.mechanism_info1.size())));
+                event.getToolTip().add(Component.literal(Localization.translate("iu.productivity.compatible.shift")));
+                } else {
                 for (Component name : ListInformationUtils.mechanism_info1.values()) {
                     event.getToolTip().add(name);
+                    }
                 }
             }
         }
@@ -767,12 +830,14 @@ public class IUEventHandler {
                 event.getToolTip().add(Component.literal(Localization.translate("not_free_slot")));
             }
         }
+        ElectricItemTooltipHandler.moveArmorTooltipBeforeAttributes(stack, event.getToolTip(), firstAdded);
     }
 
     @SubscribeEvent
     @OnlyIn(Dist.CLIENT)
     public void addInfo(ItemTooltipEvent event) {
         ItemStack stack = event.getItemStack();
+        final int firstAdded = event.getToolTip().size();
         if (IUItem.machineRecipe == null)
             IUItem.machineRecipe = Recipes.recipes.getRecipeStack("converter");
         if (IUItem.fluidMatterRecipe == null)
@@ -793,7 +858,8 @@ public class IUEventHandler {
                                 if (output1.metadata.getDouble(("quantitysolid_" + i)) != 0) {
                                     event
                                             .getToolTip()
-                                            .add(Component.nullToEmpty(name[i] + Localization.translate(mattertype[i]) + ": " + output1.metadata.getDouble(
+                                            .add(Component.nullToEmpty(name[i] + Localization.translate(mattertype[i])
+                                            + ": " + output1.metadata.getDouble(
                                                     ("quantitysolid_" + i)) + Localization.translate("matternumber")));
                                 }
                             }
@@ -818,7 +884,8 @@ public class IUEventHandler {
                                 if (output1.metadata.getDouble(("quantitysolid_" + i)) != 0) {
                                     event
                                             .getToolTip()
-                                            .add(Component.nullToEmpty(name[i] + Localization.translate(mattertype[i]) + ": " + output1.metadata.getDouble(
+                                            .add(Component.nullToEmpty(name[i] + Localization.translate(mattertype[i])
+                                            + ": " + output1.metadata.getDouble(
                                                     ("quantitysolid_" + i)) + Localization.translate("matternumber")));
                                 }
                             }
@@ -841,7 +908,8 @@ public class IUEventHandler {
                                     if (output1.metadata.getDouble(("quantitysolid_" + i)) != 0) {
                                         event
                                                 .getToolTip()
-                                                .add(Component.nullToEmpty(name[i] + Localization.translate(mattertype[i]) + ": " + output1.metadata.getDouble(
+                                                .add(Component.nullToEmpty(name[i] + Localization.translate(mattertype[i])
+                                                + ": " + output1.metadata.getDouble(
                                                         ("quantitysolid_" + i)) + Localization.translate("matternumber")));
                                     }
                                 }
@@ -864,15 +932,15 @@ public class IUEventHandler {
                         }
                         tupleReplicatorRecipe = new Tuple<>(stack, entry.getValue());
                         if (Keyboard.isKeyDown(Keyboard.KEY_LSHIFT)) {
-
                             final RecipeOutput output1 = entry.getValue().output;
                             final double matter = output1.metadata.getDouble("matter");
-                            String usingMatter = ModUtils.getStringBukket(matter) + Localization.translate(Constants.ABBREVIATION +
+                            String usingMatter = ModUtils.getStringBukket(matter) + Localization.translate(Constants.ABBREVIATION
+                                    +
                                     ".generic.text.bucketUnit");
                             event
                                     .getToolTip()
-                                    .add(Component.nullToEmpty(Localization.translate(Constants.ABBREVIATION + ".replicator_using_matter") + ChatFormatting.DARK_PURPLE + usingMatter));
-
+                                    .add(Component.nullToEmpty(Localization.translate(Constants.ABBREVIATION
+                                    + ".replicator_using_matter") + ChatFormatting.DARK_PURPLE + usingMatter));
                         }
                         break;
                     }
@@ -889,15 +957,15 @@ public class IUEventHandler {
                             }
                         }
                         if (Keyboard.isKeyDown(Keyboard.KEY_LSHIFT)) {
-
                             final RecipeOutput output1 = tupleReplicatorRecipe.getB().output;
                             final double matter = output1.metadata.getDouble("matter");
-                            String usingMatter = ModUtils.getStringBukket(matter) + Localization.translate(Constants.ABBREVIATION +
+                            String usingMatter = ModUtils.getStringBukket(matter) + Localization.translate(Constants.ABBREVIATION
+                                    +
                                     ".generic.text.bucketUnit");
                             event
                                     .getToolTip()
-                                    .add(Component.nullToEmpty(Localization.translate(Constants.ABBREVIATION + ".replicator_using_matter") + ChatFormatting.DARK_PURPLE + usingMatter));
-
+                                    .add(Component.nullToEmpty(Localization.translate(Constants.ABBREVIATION
+                                    + ".replicator_using_matter") + ChatFormatting.DARK_PURPLE + usingMatter));
                         }
                     }
                 } else {
@@ -911,15 +979,15 @@ public class IUEventHandler {
                             }
                             tupleReplicatorRecipe = new Tuple<>(stack, entry.getValue());
                             if (Keyboard.isKeyDown(Keyboard.KEY_LSHIFT)) {
-
                                 final RecipeOutput output1 = entry.getValue().output;
                                 final double matter = output1.metadata.getDouble("matter");
-                                String usingMatter = ModUtils.getStringBukket(matter) + Localization.translate(Constants.ABBREVIATION +
+                                String usingMatter = ModUtils.getStringBukket(matter) + Localization.translate(Constants
+                                        .ABBREVIATION +
                                         ".generic.text.bucketUnit");
                                 event
                                         .getToolTip()
-                                        .add(Component.nullToEmpty(Localization.translate(Constants.ABBREVIATION + ".replicator_using_matter") + ChatFormatting.DARK_PURPLE + usingMatter));
-
+                                        .add(Component.nullToEmpty(Localization.translate(Constants.ABBREVIATION
+                                        + ".replicator_using_matter") + ChatFormatting.DARK_PURPLE + usingMatter));
                             }
                             break;
                         }
@@ -932,6 +1000,7 @@ public class IUEventHandler {
         } catch (Exception e) {
         }
         ;
+        ElectricItemTooltipHandler.moveArmorTooltipBeforeAttributes(stack, event.getToolTip(), firstAdded);
     }
 
     private ItemEntity checkAndTransform(ServerLevel world, ItemEntity entityItem) {
@@ -939,7 +1008,7 @@ public class IUEventHandler {
         List<ItemEntity> nearbyItems = Lists.newArrayList();
         list1.get(new AABB(entityItem.getX() - 1, entityItem.getY() - 1, entityItem.getZ() - 1,
                 entityItem.getX() + 1, entityItem.getY() + 1, entityItem.getZ() + 1
-        ), (p_151522_) -> {
+        ),(p_151522_) -> {
             if (p_151522_ instanceof ItemEntity) {
                 nearbyItems.add((ItemEntity) p_151522_);
             }
@@ -951,7 +1020,6 @@ public class IUEventHandler {
         List<ItemEntity> redstoneItems = new LinkedList<>();
         List<ItemEntity> poloniumItems = new LinkedList<>();
         List<ItemEntity> electrumItems = new LinkedList<>();
-
 
         for (ItemEntity item : nearbyItems) {
             if (item.isRemoved()) {
@@ -971,7 +1039,6 @@ public class IUEventHandler {
             }
         }
 
-
         if (redstoneNeeded <= 0 && poloniumNeeded <= 0 && electrumNeeded <= 0) {
             int remainingRedstone = 4;
             for (ItemEntity item : redstoneItems) {
@@ -985,7 +1052,6 @@ public class IUEventHandler {
                 }
             }
 
-
             int remainingPolonium = 1;
             for (ItemEntity item : poloniumItems) {
                 ItemStack stack = item.getItem();
@@ -998,7 +1064,6 @@ public class IUEventHandler {
                 }
             }
 
-
             int remainingElectrum = 1;
             for (ItemEntity item : electrumItems) {
                 ItemStack stack = item.getItem();
@@ -1010,7 +1075,6 @@ public class IUEventHandler {
                     break;
                 }
             }
-
 
             ItemStack chargedRedstone = new ItemStack(IUItem.charged_redstone.getItem());
             return new ItemEntity(world, entityItem.getX(), entityItem.getY(), entityItem.getZ(), chargedRedstone);

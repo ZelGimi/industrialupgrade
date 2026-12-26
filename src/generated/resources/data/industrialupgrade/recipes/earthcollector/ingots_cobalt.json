@@ -1,0 +1,23 @@
+{
+  "type": "industrialupgrade:earthcollector",
+  "inputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "forge:ingots/manganese",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "forge:ingots/cobalt",
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "need": 1.4
+  }
+}

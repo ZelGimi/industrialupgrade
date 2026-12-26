@@ -36,7 +36,6 @@ import static com.denfop.screen.ScreenResearchTableSpace.enableScissor;
 import static com.mojang.blaze3d.systems.RenderSystem.disableScissor;
 
 public class MultiblockPreviewScreen extends Screen {
-
     private static final int MARGIN = 12;
     private static final int HEADER_H = 18;
     private static final int FOOTER_H = 26;
@@ -442,8 +441,8 @@ public class MultiblockPreviewScreen extends Screen {
         appendWrappedLines(
                 lines,
                 this.blueprintView
-                        ? Component.translatable("iu.multiblock.info.blueprint").withStyle(ChatFormatting.LIGHT_PURPLE)
-                        : Component.translatable("iu.multiblock.info.solid").withStyle(ChatFormatting.GOLD),
+                ? Component.translatable("iu.multiblock.info.blueprint").withStyle(ChatFormatting.LIGHT_PURPLE)
+                : Component.translatable("iu.multiblock.info.solid").withStyle(ChatFormatting.GOLD),
                 color,
                 contentWidth
         );
@@ -463,8 +462,8 @@ public class MultiblockPreviewScreen extends Screen {
         appendWrappedLines(
                 lines,
                 this.autoPlay
-                        ? Component.translatable("iu.multiblock.info.playing").withStyle(ChatFormatting.GREEN)
-                        : Component.translatable("iu.multiblock.info.stopped").withStyle(ChatFormatting.RED),
+                ? Component.translatable("iu.multiblock.info.playing").withStyle(ChatFormatting.GREEN)
+                : Component.translatable("iu.multiblock.info.stopped").withStyle(ChatFormatting.RED),
                 color,
                 contentWidth
         );
@@ -548,15 +547,17 @@ public class MultiblockPreviewScreen extends Screen {
         int visibleHeight = panelH - INFO_PADDING_Y * 2;
         int totalHeight = visibleHeight + this.infoMaxScroll;
 
-        int thumbHeight = Math.max(14, (int) ((visibleHeight / (float) totalHeight) * trackHeight));
+        int thumbHeight = Math.max(14,(int)((visibleHeight / (float) totalHeight) * trackHeight));
         int movable = trackHeight - thumbHeight;
         int thumbY = trackY1 + Math.round((this.infoScrollOffset / (float) this.infoMaxScroll) * movable);
 
         guiGraphics.fill(trackX1, thumbY, trackX2, thumbY + thumbHeight, 0xC0D0D0F0);
     }
 
-    private void renderUsedBlocksPanel(GuiGraphics guiGraphics, int panelX, int panelY, int panelW, int panelH, int mouseX, int mouseY) {
-        guiGraphics.drawString(this.font, Component.translatable("iu.multiblock.used"), panelX + 6, panelY + 6, 0xFFFFFF);
+    private void renderUsedBlocksPanel(GuiGraphics guiGraphics, int panelX, int panelY, int panelW, int panelH,
+            int mouseX, int mouseY) {
+        guiGraphics.drawString(this.font, Component.translatable("iu.multiblock.used"), panelX + 6, panelY
+                + 6, 0xFFFFFF);
 
         List<MultiblockPreviewModel.UsedStackEntry> used = this.model.usedStacks();
         this.clampUsedScroll();
@@ -596,7 +597,8 @@ public class MultiblockPreviewScreen extends Screen {
         renderUsedScrollbar(guiGraphics, panelX, panelY, panelW, panelH, used.size());
     }
 
-    private void renderUsedScrollbar(GuiGraphics guiGraphics, int panelX, int panelY, int panelW, int panelH, int totalEntries) {
+    private void renderUsedScrollbar(GuiGraphics guiGraphics, int panelX, int panelY, int panelW, int panelH,
+            int totalEntries) {
         int trackX1 = panelX + panelW - 6;
         int trackX2 = panelX + panelW - 3;
         int trackY1 = panelY + USED_HEADER_HEIGHT;
@@ -611,14 +613,15 @@ public class MultiblockPreviewScreen extends Screen {
         }
 
         int trackHeight = trackY2 - trackY1;
-        int thumbHeight = Math.max(14, (int) ((getUsedMaxVisible() / (float) totalEntries) * trackHeight));
+        int thumbHeight = Math.max(14,(int)((getUsedMaxVisible() / (float) totalEntries) * trackHeight));
         int movable = trackHeight - thumbHeight;
         int thumbY = trackY1 + Math.round((this.usedScrollOffset / (float) maxScroll) * movable);
 
         guiGraphics.fill(trackX1, thumbY, trackX2, thumbY + thumbHeight, 0xC0D0D0F0);
     }
 
-    private void renderPreview(GuiGraphics guiGraphics, int x, int y, int w, int h, float partialTick, int mouseX, int mouseY) {
+    private void renderPreview(GuiGraphics guiGraphics, int x, int y, int w, int h, float partialTick, int mouseX,
+            int mouseY) {
         Minecraft minecraft = Minecraft.getInstance();
 
         float fitScale = computeFitScale(w, h);
@@ -640,9 +643,9 @@ public class MultiblockPreviewScreen extends Screen {
         poseStack.mulPose(Axis.XP.rotationDegrees(this.pitch));
         poseStack.mulPose(Axis.YP.rotationDegrees(this.yaw));
 
-        float centerOffsetX = -(this.model.minX() + this.model.maxX() + 1) / 2.0F;
-        float centerOffsetY = -(this.model.minY() + this.model.maxY() + 1) / 2.0F;
-        float centerOffsetZ = -(this.model.minZ() + this.model.maxZ() + 1) / 2.0F;
+        float centerOffsetX = - (this.model.minX() + this.model.maxX() + 1) / 2.0F;
+        float centerOffsetY = - (this.model.minY() + this.model.maxY() + 1) / 2.0F;
+        float centerOffsetZ = - (this.model.minZ() + this.model.maxZ() + 1) / 2.0F;
 
         poseStack.translate(centerOffsetX, -centerOffsetY, centerOffsetZ);
 
@@ -656,7 +659,8 @@ public class MultiblockPreviewScreen extends Screen {
 
         if (this.hoveredPreviewBlock != null) {
             RenderSystem.lineWidth(2.5F);
-            renderHoveredBlockOutline(poseStack, bufferSource, this.hoveredPreviewBlock.entry.relativePos(), 1.0F, 0.35F, 1.0F, 1.0F);
+            renderHoveredBlockOutline(poseStack, bufferSource, this.hoveredPreviewBlock.entry.relativePos(),
+                    1.0F, 0.35F, 1.0F, 1.0F);
         }
 
         bufferSource.endBatch();
@@ -676,17 +680,17 @@ public class MultiblockPreviewScreen extends Screen {
         int horizontalSpan = Math.max(spanX, spanZ);
         int verticalSpan = spanY;
 
-        float byWidth = (previewWidth - 30.0F) / (float) (horizontalSpan * 18.0F);
-        float byHeight = (previewHeight - 30.0F) / (float) ((verticalSpan + horizontalSpan * 0.35F) * 18.0F);
+        float byWidth = (previewWidth - 30.0F) / (float)(horizontalSpan * 18.0F);
+        float byHeight = (previewHeight - 30.0F) / (float)((verticalSpan + horizontalSpan * 0.35F) * 18.0F);
 
         return Math.min(byWidth, byHeight) * 4.8F;
     }
 
     private void renderStepMode(GuiGraphics guiGraphics,
-                                MultiBufferSource.BufferSource bufferSource,
-                                float partialTick,
-                                int previewX, int previewY, int previewW, int previewH,
-                                int mouseX, int mouseY) {
+            MultiBufferSource.BufferSource bufferSource,
+            float partialTick,
+            int previewX, int previewY, int previewW, int previewH,
+            int mouseX, int mouseY) {
         float dropOffset = (1.0F - getAnimatedProgress(partialTick)) * DROP_BLOCKS;
         PoseStack poseStack = guiGraphics.pose();
 
@@ -706,10 +710,10 @@ public class MultiblockPreviewScreen extends Screen {
     }
 
     private void renderLayerMode(GuiGraphics guiGraphics,
-                                 MultiBufferSource.BufferSource bufferSource,
-                                 float partialTick,
-                                 int previewX, int previewY, int previewW, int previewH,
-                                 int mouseX, int mouseY) {
+            MultiBufferSource.BufferSource bufferSource,
+            float partialTick,
+            int previewX, int previewY, int previewW, int previewH,
+            int mouseX, int mouseY) {
         float dropOffset = (1.0F - getAnimatedProgress(partialTick)) * DROP_BLOCKS;
         PoseStack poseStack = guiGraphics.pose();
 
@@ -730,10 +734,10 @@ public class MultiblockPreviewScreen extends Screen {
     }
 
     private void renderBlueprintEntry(PoseStack poseStack,
-                                      MultiBufferSource.BufferSource bufferSource,
-                                      BlockPos pos,
-                                      boolean current,
-                                      boolean hovered) {
+            MultiBufferSource.BufferSource bufferSource,
+            BlockPos pos,
+            boolean current,
+            boolean hovered) {
         float r;
         float g;
         float b;
@@ -767,9 +771,9 @@ public class MultiblockPreviewScreen extends Screen {
     }
 
     private void renderBlockEntry(GuiGraphics guiGraphics,
-                                  MultiBufferSource.BufferSource bufferSource,
-                                  MultiblockPreviewEntry entry,
-                                  float dropOffsetBlocks) {
+            MultiBufferSource.BufferSource bufferSource,
+            MultiblockPreviewEntry entry,
+            float dropOffsetBlocks) {
         Minecraft minecraft = Minecraft.getInstance();
         PoseStack poseStack = guiGraphics.pose();
 
@@ -906,9 +910,9 @@ public class MultiblockPreviewScreen extends Screen {
     }
 
     private double[] projectBlockToScreen(BlockPos pos, int centerX, int centerY, float scale) {
-        float centerOffsetX = -(this.model.minX() + this.model.maxX() + 1) / 2.0F;
-        float centerOffsetY = -(this.model.minY() + this.model.maxY() + 1) / 2.0F;
-        float centerOffsetZ = -(this.model.minZ() + this.model.maxZ() + 1) / 2.0F;
+        float centerOffsetX = - (this.model.minX() + this.model.maxX() + 1) / 2.0F;
+        float centerOffsetY = - (this.model.minY() + this.model.maxY() + 1) / 2.0F;
+        float centerOffsetZ = - (this.model.minZ() + this.model.maxZ() + 1) / 2.0F;
 
         Matrix4f matrix = new Matrix4f()
                 .translation(centerX, centerY, 300.0F)
@@ -929,9 +933,9 @@ public class MultiblockPreviewScreen extends Screen {
     }
 
     private void renderHoveredBlockOutline(PoseStack poseStack,
-                                           MultiBufferSource.BufferSource bufferSource,
-                                           BlockPos pos,
-                                           float r, float g, float b, float a) {
+            MultiBufferSource.BufferSource bufferSource,
+            BlockPos pos,
+            float r, float g, float b, float a) {
         poseStack.pushPose();
 
         float minX = pos.getX() - 0.505F;

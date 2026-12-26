@@ -1,0 +1,29 @@
+{
+  "type": "industrialupgrade:alloysmelter",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 2,
+      "id": "industrialupgrade:itemingots/arsenic",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:itemingots/gallium",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:alloyingot/gallium_arsenic",
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "temperature": 4000
+  }
+}

@@ -23,7 +23,6 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 
 public class BlockEntityGraphiteController extends BlockEntityMultiBlockElement implements IGraphiteController,
         IUpdatableTileEvent {
-
     public final Inventory slot;
     private final int levelBlock;
     public double fuel;
@@ -64,7 +63,6 @@ public class BlockEntityGraphiteController extends BlockEntityMultiBlockElement 
         };
     }
 
-
     public double getFuel() {
         return fuel;
     }
@@ -80,11 +78,10 @@ public class BlockEntityGraphiteController extends BlockEntityMultiBlockElement 
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
-
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenHeatGraphiteGraphiteController((ContainerMenuHeatGraphiteController) menu);
     }
-
 
     @Override
     public CustomPacketBuffer writeContainerPacket() {
@@ -199,9 +196,7 @@ public class BlockEntityGraphiteController extends BlockEntityMultiBlockElement 
                 this.index = Math.max(this.index - 1, 0);
             }
 
-
             heatReactor.updateDataReactor();
         }
     }
-
 }

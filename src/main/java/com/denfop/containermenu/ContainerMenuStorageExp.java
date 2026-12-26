@@ -4,10 +4,8 @@ import com.denfop.blockentity.mechanism.exp.BlockEntityStorageExp;
 import net.minecraft.world.entity.player.Player;
 
 public class ContainerMenuStorageExp extends ContainerMenuFullInv<BlockEntityStorageExp> {
-
     public ContainerMenuStorageExp(Player entityPlayer, BlockEntityStorageExp tileEntity1) {
         this(entityPlayer, tileEntity1, 166);
-
     }
 
     public ContainerMenuStorageExp(Player entityPlayer, BlockEntityStorageExp tileEntity1, int height) {
@@ -16,8 +14,5 @@ public class ContainerMenuStorageExp extends ContainerMenuFullInv<BlockEntitySto
         addSlotToContainer(new SlotInvSlot(tileEntity1.inputSlot,
                 0, 80, 41
         ));
-
     }
-
-
 }

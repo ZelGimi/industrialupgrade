@@ -1,6 +1,5 @@
 package com.denfop.screen;
 
-
 import com.denfop.Constants;
 import com.denfop.api.widget.*;
 import com.denfop.containermenu.ContainerMenuLavaGenerator;
@@ -12,7 +11,6 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
 public class ScreenLavaGenerator<T extends ContainerMenuLavaGenerator> extends ScreenMain<ContainerMenuLavaGenerator> {
-
     public final ContainerMenuLavaGenerator container;
     public final String progressLabel;
     public final String amplifierLabel;
@@ -28,25 +26,17 @@ public class ScreenLavaGenerator<T extends ContainerMenuLavaGenerator> extends S
         ));
     }
 
-
     protected void drawForegroundLayer(GuiGraphics poseStack, int par1, int par2) {
         super.drawForegroundLayer(poseStack, par1, par2);
         draw(poseStack, this.progressLabel, 8, 22, 4210752);
         draw(poseStack, this.container.base.getProgressAsString(), 18, 31, 4210752);
-
-
     }
-
 
     public String getName() {
         return this.container.base.getName();
     }
 
     public ResourceLocation getTexture() {
-
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine.png");
-
-
     }
-
 }

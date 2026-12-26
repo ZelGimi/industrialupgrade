@@ -1,12 +1,10 @@
 package com.denfop.blocks.state;
 
-
 import com.denfop.api.blockentity.MultiBlockEntity;
 
 import java.util.Objects;
 
 public class State implements Comparable<State> {
-
     public final MultiBlockEntity teBlock;
     public final String state;
 
@@ -33,13 +31,11 @@ public class State implements Comparable<State> {
 
     @Override
     public int hashCode() {
-        return Objects.hash(state);
+        return Objects.hash(teBlock, state);
     }
 
     public int compareTo(State o) {
         int ret = this.teBlock.getId() - o.teBlock.getId();
         return ret != 0 ? ret : compare(this.state, o.state);
     }
-
-
 }

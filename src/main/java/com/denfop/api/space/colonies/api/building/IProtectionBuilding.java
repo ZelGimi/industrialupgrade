@@ -3,7 +3,6 @@ package com.denfop.api.space.colonies.api.building;
 import com.denfop.api.space.colonies.api.IColonyBuilding;
 
 public interface IProtectionBuilding extends IColonyBuilding {
-
     int getProtection();
 
     short needWorkers();
@@ -13,5 +12,4 @@ public interface IProtectionBuilding extends IColonyBuilding {
     int getWorkers();
 
     void removeWorkers(int addWorkers);
-
 }

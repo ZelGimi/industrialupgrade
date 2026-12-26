@@ -9,8 +9,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityPerWindGenerator extends BlockEntityWindGenerator {
-
-
     public BlockEntityPerWindGenerator(BlockPos pos, BlockState state) {
         super(EnumLevelGenerators.FOUR, BlockBaseMachine3Entity.per_wind_generator, pos, state);
     }
@@ -22,5 +20,4 @@ public class BlockEntityPerWindGenerator extends BlockEntityWindGenerator {
     public BlockTileEntity getBlock() {
         return IUItem.basemachine2.getBlock(getTeBlock());
     }
-
 }

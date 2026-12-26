@@ -32,7 +32,6 @@ import javax.annotation.Nonnull;
 import java.util.List;
 
 public class OilPurifierCategory extends ScreenMain implements IRecipeCategory<OilPurifierHandler> {
-
     private final IDrawableStatic bg;
     private final ContainerMenuFluidIntegrator container1;
     private final ScreenWidget slots1;
@@ -40,11 +39,11 @@ public class OilPurifierCategory extends ScreenMain implements IRecipeCategory<O
     private final JeiInform jeiInform;
     private int progress;
 
-
     public OilPurifierCategory(
             IGuiHelper guiHelper, JeiInform jeiInform
     ) {
-        super(((BlockEntityFluidIntegrator) BlockBaseMachine3Entity.fluid_integrator.getDummyTe()).getGuiContainer(Minecraft.getInstance().player));
+        super(((BlockEntityFluidIntegrator) BlockBaseMachine3Entity.fluid_integrator.getDummyTe()).getGuiContainer(Minecraft
+                .getInstance().player));
 
         bg = guiHelper.createDrawable(new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine" +
                         ".png"), 3, 3, 140,
@@ -59,13 +58,12 @@ public class OilPurifierCategory extends ScreenMain implements IRecipeCategory<O
         );
         this.container1 = (ContainerMenuFluidIntegrator) this.getContainer();
         progress_bar = new ScreenWidget(this, 70, 35, EnumTypeComponent.PROCESS,
-                new WidgetDefault<>(new ComponentProgress(this.container1.base, 1, (short) 100))
+                new WidgetDefault<>(new ComponentProgress(this.container1.base, 1,(short) 100))
         );
         this.componentList.add(progress_bar);
         this.addWidget(TankWidget.createNormal(this, 30, 17, container1.base.fluidTank1));
         this.addWidget(TankWidget.createNormal(this, 46 + 71, 17, container1.base.fluidTank2));
     }
-
 
     @Nonnull
     @Override
@@ -80,7 +78,8 @@ public class OilPurifierCategory extends ScreenMain implements IRecipeCategory<O
     }
 
     @Override
-    public void draw(OilPurifierHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX, double mouseY) {
+    public void draw(OilPurifierHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX,
+            double mouseY) {
         double xScale = progress / 100D;
         if (xScale >= 1) {
             progress = 0;
@@ -95,8 +94,10 @@ public class OilPurifierCategory extends ScreenMain implements IRecipeCategory<O
 
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, OilPurifierHandler recipe, IFocusGroup focuses) {
-        builder.addSlot(RecipeIngredientRole.INPUT, 34, 21).setFluidRenderer(10000, true, 12, 47).addFluidStack(recipe.getInputFluid().getFluid(), recipe.getInputFluid().getAmount());
-        builder.addSlot(RecipeIngredientRole.OUTPUT, 50 + 71, 21).setFluidRenderer(10000, true, 12, 47).addFluidStack(recipe.getOutputFluid().getFluid(), recipe.getOutputFluid().getAmount());
+        builder.addSlot(RecipeIngredientRole.INPUT, 34, 21).setFluidRenderer(10000, true, 12, 47).addFluidStack(recipe.getInputFluid()
+                .getFluid(), recipe.getInputFluid().getAmount());
+        builder.addSlot(RecipeIngredientRole.OUTPUT, 50 + 71, 21).setFluidRenderer(10000, true, 12, 47).addFluidStack(recipe
+                .getOutputFluid().getFluid(), recipe.getOutputFluid().getAmount());
         builder.addSlot(RecipeIngredientRole.OUTPUT, 116 - 26, 45 - 1).addItemStack(recipe.getOutput());
     }
 
@@ -108,6 +109,4 @@ public class OilPurifierCategory extends ScreenMain implements IRecipeCategory<O
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine.png");
     }
-
-
 }

@@ -25,7 +25,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class ItemRecipeSchedule extends Item implements IItemTab, IProperties {
-
     private final String name;
 
     public ItemRecipeSchedule() {
@@ -39,10 +38,10 @@ public class ItemRecipeSchedule extends Item implements IItemTab, IProperties {
         return new String[]{"mode"};
     }
 
-
     @OnlyIn(Dist.CLIENT)
     @Override
-    public float getItemProperty(ItemStack itemStack, ClientLevel level, LivingEntity entity, int p174679, String property) {
+    public float getItemProperty(ItemStack itemStack, ClientLevel level, LivingEntity entity, int p174679,
+            String property) {
         return ModUtils.nbt(itemStack).getBoolean("mode") ? 1 : 0;
     }
 
@@ -112,8 +111,6 @@ public class ItemRecipeSchedule extends Item implements IItemTab, IProperties {
                 }
             }
             return recipeArrayList;
-
-
         }
     }
 
@@ -140,10 +137,9 @@ public class ItemRecipeSchedule extends Item implements IItemTab, IProperties {
                 }
             }
             for (BagsDescription description : list) {
-                tooltip.add(Component.literal(ChatFormatting.GREEN + com.denfop.utils.ModUtils.cleanComponentString(description.getStack().getHoverName().getString())));
+                tooltip.add(Component.empty().withStyle(ChatFormatting.GREEN).append(description.getStack().getHoverName()
+                        .copy()));
             }
         }
     }
-
-
 }

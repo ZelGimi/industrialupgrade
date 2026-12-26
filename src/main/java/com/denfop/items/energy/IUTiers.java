@@ -10,10 +10,8 @@ import net.minecraft.world.item.crafting.Ingredient;
 import java.util.function.Supplier;
 
 public enum IUTiers implements Tier {
-
-    RUBY(3, (int) (250 * 2.5), 8.0F, 3.0F, 10, () -> Ingredient.of()),
-    IRON(3, (int) (250 * 3), 6.0F, 2.0F, 14, () -> Ingredient.of(new ItemStack(IUItem.advIronIngot.getItem())));
-
+    RUBY(3,(int)(250 * 2.5), 8.0F, 3.0F, 10,() -> Ingredient.of()),
+    IRON(3,(int)(250 * 3), 6.0F, 2.0F, 14,() -> Ingredient.of(new ItemStack(IUItem.advIronIngot.getItem())));
 
     private final int level;
     private final int uses;

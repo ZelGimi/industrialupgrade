@@ -40,7 +40,8 @@ public record SpacePlanetTraits(
         double minerals = extractDouble(candidate, 0.50D, "mineral", "ore", "richness");
         double anomaly = extractDouble(candidate, 0.20D, "anomaly", "strange", "artifact", "distortion");
 
-        return new SpacePlanetTraits(dimensionId, gravity, temperature, atmosphere, tectonics, volatility, minerals, anomaly);
+        return new SpacePlanetTraits(dimensionId, gravity, temperature, atmosphere, tectonics, volatility,
+                minerals, anomaly);
     }
 
     private static Object detectBodyDefinition(WorldGenLevel level) {
@@ -126,7 +127,8 @@ public record SpacePlanetTraits(
             }
 
             Class<?> returnType = method.getReturnType();
-            if (!(returnType == double.class || returnType == Double.class || returnType == float.class || returnType == Float.class
+            if (!(returnType == double.class || returnType == Double.class || returnType == float.class || returnType == Float
+                    .class
                     || returnType == int.class || returnType == Integer.class)) {
                 continue;
             }
@@ -145,7 +147,8 @@ public record SpacePlanetTraits(
 
         for (Field field : candidate.getClass().getDeclaredFields()) {
             Class<?> fieldType = field.getType();
-            if (!(fieldType == double.class || fieldType == Double.class || fieldType == float.class || fieldType == Float.class
+            if (!(fieldType == double.class || fieldType == Double.class || fieldType == float.class || fieldType == Float
+                    .class
                     || fieldType == int.class || fieldType == Integer.class)) {
                 continue;
             }
@@ -247,7 +250,8 @@ public record SpacePlanetTraits(
             gravity = Math.max(gravity, 1.25D);
         }
 
-        return new SpacePlanetTraits(dimensionId, gravity, temperature, atmosphere, tectonics, volatility, mineralRichness, anomaly);
+        return new SpacePlanetTraits(dimensionId, gravity, temperature, atmosphere, tectonics, volatility,
+                mineralRichness, anomaly);
     }
 
     public boolean lowGravity() {

@@ -1,6 +1,5 @@
 package com.denfop.blockentity.base;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.blockentity.MultiBlockEntity;
@@ -34,7 +33,6 @@ import java.util.List;
 import java.util.Map;
 
 public class BlockEntityWirelessMatterCollector extends BlockEntityInventory {
-
     private final Fluids fluids;
     private final Fluids.InternalFluidTank fluidTank;
     private final Energy energy;
@@ -44,10 +42,13 @@ public class BlockEntityWirelessMatterCollector extends BlockEntityInventory {
     public BlockEntityWirelessMatterCollector(BlockPos pos, BlockState state) {
         super(BlockBaseMachine3Entity.matter_collector, pos, state);
         this.fluids = this.addComponent(new Fluids(this));
-        this.fluidTank = this.fluids.addTank("tank", 16384000, Fluids.fluidPredicate(FluidName.fluiduu_matter.getInstance().get()));
+        this.fluidTank = this.fluids.addTank("tank", 16384000, Fluids.fluidPredicate(FluidName.fluiduu_matter.getInstance()
+                .get()));
         this.energy = this.addComponent(Energy.asBasicSink(this, 10000, 14));
-        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("wireless_matter_collector_soil_pollution_amount", 0.15D)));
-        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("wireless_matter_collector_air_pollution_amount", 0.15D)));
+        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("wireless_matter_collector_soil_pollution_amount",
+                0.15D)));
+        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("wireless_matter_collector_air_pollution_amount",
+                0.15D)));
         visible = this.addComponent(new ComponentVisibleArea(this));
     }
 
@@ -78,7 +79,8 @@ public class BlockEntityWirelessMatterCollector extends BlockEntityInventory {
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenWirelessMatterCollector((ContainerMenuWirelessMatterCollector) menu);
     }
 
@@ -96,10 +98,14 @@ public class BlockEntityWirelessMatterCollector extends BlockEntityInventory {
                 int chunkX = (chunkPos.x + dx) * 16;
                 int chunkZ = (chunkPos.z + dz) * 16;
 
-                if (chunkX < minX) minX = chunkX;
-                if (chunkZ < minZ) minZ = chunkZ;
-                if (chunkX + 15 > maxX) maxX = chunkX + 15;
-                if (chunkZ + 15 > maxZ) maxZ = chunkZ + 15;
+                if (chunkX < minX)
+                    minX = chunkX;
+                if (chunkZ < minZ)
+                    minZ = chunkZ;
+                if (chunkX + 15 > maxX)
+                    maxX = chunkX + 15;
+                if (chunkZ + 15 > maxZ)
+                    maxZ = chunkZ + 15;
             }
         }
 
@@ -138,7 +144,8 @@ public class BlockEntityWirelessMatterCollector extends BlockEntityInventory {
                     int amount = matter.getMatterTank().getFluidAmount();
                     amount = Math.min(amount, this.fluidTank.getCapacity() - this.fluidTank.getFluidAmount());
                     if (amount > 0) {
-                        this.fluidTank.fill(new FluidStack(FluidName.fluiduu_matter.getInstance().get(), amount), IFluidHandler.FluidAction.EXECUTE);
+                        this.fluidTank.fill(new FluidStack(FluidName.fluiduu_matter.getInstance().get(), amount),
+                                IFluidHandler.FluidAction.EXECUTE);
                         matter.getMatterTank().drain(amount, IFluidHandler.FluidAction.EXECUTE);
                         this.energy.useEnergy(30);
                         active = true;
@@ -150,15 +157,14 @@ public class BlockEntityWirelessMatterCollector extends BlockEntityInventory {
     }
 
     public int getFilled(int i) {
-        return (int) (i * this.getFluidTank().getFluidAmount() / (this.getFluidTank().getCapacity() * 1D));
+        return (int)(i * this.getFluidTank().getFluidAmount() / (this.getFluidTank().getCapacity() * 1D));
     }
 
     public int getIntegerPercentage() {
-        return (int) (100 * this.getFluidTank().getFluidAmount() / (this.getFluidTank().getCapacity() * 1D));
+        return (int)(100 * this.getFluidTank().getFluidAmount() / (this.getFluidTank().getCapacity() * 1D));
     }
 
     public Energy getEnergy() {
         return energy;
     }
-
 }

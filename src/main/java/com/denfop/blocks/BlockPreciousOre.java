@@ -28,12 +28,10 @@ import java.util.List;
 import java.util.Locale;
 
 public class BlockPreciousOre<T extends Enum<T> & SubEnum> extends BlockCore<T> implements IBlockTag {
-
-
     public BlockPreciousOre(T[] elements, T element, DataBlock<T, ? extends BlockCore<T>, ? extends ItemBlockCore<T>> dataBlock) {
-        super(Properties.of().mapColor(MapColor.STONE).destroyTime(1f).explosionResistance(5F).sound(SoundType.STONE).requiresCorrectToolForDrops(), elements, element, dataBlock);
+        super(Properties.of().mapColor(MapColor.STONE).destroyTime(1f).explosionResistance(5F).sound(SoundType.STONE).requiresCorrectToolForDrops(),
+                elements, element, dataBlock);
         BlockTagsProvider.list.add(this);
-
     }
 
     @Override
@@ -41,14 +39,12 @@ public class BlockPreciousOre<T extends Enum<T> & SubEnum> extends BlockCore<T> 
         return getElement().getId();
     }
 
-
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> p_49915_) {
-
     }
 
     @Override
-    public <T extends Enum<T> & SubEnum> BlockState getStateForPlacement(T element, BlockPlaceContext context) {
+    public<T extends Enum<T> & SubEnum> BlockState getStateForPlacement(T element, BlockPlaceContext context) {
         return this.stateDefinition.any();
     }
 
@@ -67,13 +63,11 @@ public class BlockPreciousOre<T extends Enum<T> & SubEnum> extends BlockCore<T> 
             } else {
                 list.add(new ItemStack(Items.QUARTZ));
             }
-
         }
         return list;
     }
 
     public int quantityDropped(int fortune, RandomSource random) {
-
         return quantityDroppedWithBonus(fortune, random);
     }
 
@@ -83,7 +77,8 @@ public class BlockPreciousOre<T extends Enum<T> & SubEnum> extends BlockCore<T> 
     }
 
     @Override
-    public <T extends Enum<T> & SubEnum> void fillItemCategory(CreativeModeTab p40569, NonNullList<ItemStack> p40570, T element) {
+    public<T extends Enum<T> & SubEnum> void fillItemCategory(CreativeModeTab p40569, NonNullList<ItemStack> p40570,
+            T element) {
         p40570.add(new ItemStack(this.stateDefinition.any().getBlock()));
     }
 
@@ -150,7 +145,5 @@ public class BlockPreciousOre<T extends Enum<T> & SubEnum> extends BlockCore<T> 
         public int getLight() {
             return 0;
         }
-
-
     }
 }

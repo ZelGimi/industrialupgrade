@@ -1,6 +1,5 @@
 package com.denfop.integration.jei.genmatter;
 
-
 import com.denfop.blocks.FluidName;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.fluids.FluidStack;
@@ -9,11 +8,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class GenMatterHandler {
-
     private static final List<GenMatterHandler> recipes = new ArrayList<>();
     private final FluidStack input2;
     private final int input;
-
 
     public GenMatterHandler(
             int input, FluidStack input2
@@ -51,12 +48,8 @@ public class GenMatterHandler {
     }
 
     public static void initRecipes() {
-
         addRecipe(1000000, new FluidStack(FluidName.fluiduu_matter.getInstance().get(), 1000));
-
-
     }
-
 
     public int getEnergy() {
         return input;
@@ -65,5 +58,4 @@ public class GenMatterHandler {
     public FluidStack getOutput() {
         return input2;
     }
-
 }

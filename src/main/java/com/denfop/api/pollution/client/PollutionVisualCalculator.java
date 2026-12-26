@@ -13,10 +13,9 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 
 public final class PollutionVisualCalculator {
-
-    private static final float AIR_RADIUS = 2.35F;
-    private static final float SOIL_RADIUS = 2.15F;
-    private static final float RADIATION_RADIUS = 2.55F;
+    private static final float AIR_RADIUS = 1F;
+    private static final float SOIL_RADIUS = 1F;
+    private static final float RADIATION_RADIUS = 1F;
 
     private PollutionVisualCalculator() {
     }
@@ -51,7 +50,8 @@ public final class PollutionVisualCalculator {
             return PollutionVisualData.NONE;
         }
 
-        float screen = Mth.clamp(overall * 0.42F + radiation * 0.36F + air * 0.16F + negativeEffects * 0.60F, 0.0F, 1.0F);
+        float screen = Mth.clamp(overall * 0.42F + radiation * 0.36F + air * 0.16F + negativeEffects * 0.60F,
+                0.0F, 1.0F);
         float sky = Mth.clamp(Math.max(air * 0.92F, radiation * 0.74F + soil * 0.10F), 0.0F, 1.0F);
         float fog = Mth.clamp(Math.max(air * 0.96F, radiation * 0.72F) + soil * 0.18F, 0.0F, 1.0F);
         float biome = Mth.clamp(soil * 0.94F + air * 0.30F + radiation * 0.26F, 0.0F, 1.0F);
@@ -246,7 +246,7 @@ public final class PollutionVisualCalculator {
 
         for (int dx = -maxOffset; dx <= maxOffset; dx++) {
             for (int dz = -maxOffset; dz <= maxOffset; dz++) {
-                float distance = Mth.sqrt((float) (dx * dx + dz * dz));
+                float distance = Mth.sqrt((float)(dx * dx + dz * dz));
                 if (distance > radius) {
                     continue;
                 }
@@ -287,9 +287,9 @@ public final class PollutionVisualCalculator {
         }
 
         float level = chunkLevel.getLevelPollution().ordinal();
-        float withinLevel = Mth.clamp((float) (chunkLevel.getPollution() / 125.0D), 0.0F, 1.0F);
+        float withinLevel = Mth.clamp((float)(chunkLevel.getPollution() / 125.0D), 0.0F, 1.0F);
 
-        if (level <= 0.0F && withinLevel < 0.05F) {
+        if (level <= 1F && withinLevel < 0.05F) {
             return 0.0F;
         }
 
@@ -302,9 +302,9 @@ public final class PollutionVisualCalculator {
         }
 
         float level = radiation.getLevel().ordinal();
-        float withinLevel = Mth.clamp((float) (radiation.getRadiation() / 1000.0D), 0.0F, 1.0F);
+        float withinLevel = Mth.clamp((float)(radiation.getRadiation() / 1000.0D), 0.0F, 1.0F);
 
-        if (level <= 0.0F && withinLevel < 0.03F) {
+        if (level <= 1F && withinLevel < 0.03F) {
             return 0.0F;
         }
 
@@ -335,7 +335,7 @@ public final class PollutionVisualCalculator {
 
         double storedRadiation = player.getPersistentData().getDouble("radiation");
         if (storedRadiation > 0.0D) {
-            bonus += Mth.clamp((float) (storedRadiation / 60.0D), 0.0F, 0.25F);
+            bonus += Mth.clamp((float)(storedRadiation / 60.0D), 0.0F, 0.25F);
         }
 
         return Mth.clamp(bonus, 0.0F, 1.0F);

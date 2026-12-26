@@ -31,7 +31,6 @@ import javax.annotation.Nonnull;
 import java.util.List;
 
 public class TunerCategory extends ScreenMain implements IRecipeCategory<TunerHandler> {
-
     private final IDrawableStatic bg;
     private final ContainerMenuTunerWireless container1;
     JeiInform jeiInform;
@@ -39,9 +38,11 @@ public class TunerCategory extends ScreenMain implements IRecipeCategory<TunerHa
     public TunerCategory(
             IGuiHelper guiHelper, JeiInform jeiInform
     ) {
-        super(((BlockEntityTunerWireless) BlockBaseMachine3Entity.tuner.getDummyTe()).getGuiContainer(Minecraft.getInstance().player));
+        super(((BlockEntityTunerWireless) BlockBaseMachine3Entity.tuner.getDummyTe()).getGuiContainer(Minecraft.getInstance()
+                .player));
 
-        bg = guiHelper.createDrawable(new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine.png"), 3, 3, 169,
+        bg = guiHelper.createDrawable(new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine.png"),
+                3, 3, 169,
                 75
         );
         this.jeiInform = jeiInform;
@@ -65,7 +66,6 @@ public class TunerCategory extends ScreenMain implements IRecipeCategory<TunerHa
         return Localization.translate(ItemStackHelper.fromData(IUItem.basemachine2, 1, 3).getDescriptionId());
     }
 
-
     @Nonnull
     @Override
     public IDrawable getBackground() {
@@ -73,21 +73,19 @@ public class TunerCategory extends ScreenMain implements IRecipeCategory<TunerHa
     }
 
     @Override
-    public void draw(TunerHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX, double mouseY) {
+    public void draw(TunerHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX,
+            double mouseY) {
         this.slots.drawBackground(stack, 0, 0);
     }
 
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, TunerHandler recipe, IFocusGroup focuses) {
         final List<SlotInvSlot> slots1 = container1.getSlots();
-        builder.addSlot(RecipeIngredientRole.INPUT, slots1.get(0).getJeiX(), slots1.get(0).getJeiY()).addItemStack(recipe.getOutput());
-
+        builder.addSlot(RecipeIngredientRole.INPUT, slots1.get(0).getJeiX(), slots1.get(0).getJeiY()).addItemStack(recipe
+                .getOutput());
     }
-
 
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guitunerwireless_jei.png");
     }
-
-
 }

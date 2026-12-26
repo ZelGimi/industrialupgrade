@@ -1,0 +1,20 @@
+{
+  "type": "industrialupgrade:rolling",
+  "inputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "forge:storage_blocks/galliumarsenic",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "tag",
+      "amount": 9,
+      "id": "forge:plates/galliumarsenic",
+      "toFluidRecipe": false
+    }
+  ]
+}

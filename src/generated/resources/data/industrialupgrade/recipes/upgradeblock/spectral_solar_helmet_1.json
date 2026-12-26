@@ -1,0 +1,29 @@
+{
+  "type": "industrialupgrade:upgradeblock",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:armour/spectral_solar_helmet",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:upgrademodules/upgrademodule1",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:armour/spectral_solar_helmet",
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "mode_module": "gennight"
+  }
+}

@@ -1,6 +1,5 @@
 package com.denfop.integration.jei.primalrolling;
 
-
 import com.denfop.integration.jei.JeiIngredientHelper;
 import com.denfop.integration.jei.IJeiVariantRecipe;
 import com.denfop.api.Recipes;
@@ -11,13 +10,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class PrimalRollingHandler implements IJeiVariantRecipe {
-
     private static final List<PrimalRollingHandler> recipes = new ArrayList<>();
-    
+
     private List<List<ItemStack>> inputVariants = new ArrayList<>();
 private final ItemStack input;
     private final ItemStack output;
-
 
     public PrimalRollingHandler(ItemStack input, ItemStack output) {
         this.input = input;
@@ -48,8 +45,6 @@ private final ItemStack input;
                     container.input.getInputs().get(0).getInputs().get(0),
                     container.getOutput().items.get(0)
             ), container);
-
-
         }
     }
 
@@ -60,9 +55,6 @@ private final ItemStack input;
     public ItemStack getOutput() {
         return output;
     }
-
-
-
 
     @Override
     public void setInputVariants(final List<List<ItemStack>> inputVariants) {

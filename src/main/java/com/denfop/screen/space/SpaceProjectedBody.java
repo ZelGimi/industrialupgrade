@@ -3,7 +3,6 @@ package com.denfop.screen.space;
 import com.denfop.api.space.IBody;
 
 public class SpaceProjectedBody {
-
     private final IBody body;
     private final float screenX;
     private final float screenY;

@@ -10,20 +10,19 @@ import net.minecraft.resources.ResourceLocation;
 import org.joml.Matrix4f;
 
 public final class SpaceBodyRenderHelper {
-
     private SpaceBodyRenderHelper() {
     }
 
     public static void renderCubeBody(GuiGraphics graphics,
-                                      ResourceLocation texture,
-                                      float x,
-                                      float y,
-                                      float z,
-                                      float radius,
-                                      float rotY,
-                                      float rotX,
-                                      boolean selected,
-                                      boolean hovered) {
+            ResourceLocation texture,
+            float x,
+            float y,
+            float z,
+            float radius,
+            float rotY,
+            float rotX,
+            boolean selected,
+            boolean hovered) {
         PoseStack pose = graphics.pose();
         pose.pushPose();
         pose.translate(x, y, z);
@@ -47,12 +46,18 @@ public final class SpaceBodyRenderHelper {
         int alpha = 255;
         int boost = selected ? 55 : (hovered ? 28 : 0);
 
-        face(buffer, matrix, -1, -1, -1, 1, -1, -1, 1, 1, -1, -1, 1, -1, 190 + boost, 190 + boost, 190 + boost, alpha); // front
-        face(buffer, matrix, -1, -1, 1, -1, 1, 1, 1, 1, 1, 1, -1, 1, 140 + boost, 140 + boost, 140 + boost, alpha); // back
-        face(buffer, matrix, -1, -1, -1, -1, 1, -1, -1, 1, 1, -1, -1, 1, 165 + boost, 165 + boost, 165 + boost, alpha); // left
-        face(buffer, matrix, 1, -1, -1, 1, -1, 1, 1, 1, 1, 1, 1, -1, 215 + boost, 215 + boost, 215 + boost, alpha); // right
-        face(buffer, matrix, -1, 1, -1, 1, 1, -1, 1, 1, 1, -1, 1, 1, 235 + boost, 235 + boost, 235 + boost, alpha); // top
-        face(buffer, matrix, -1, -1, -1, -1, -1, 1, 1, -1, 1, 1, -1, -1, 125 + boost, 125 + boost, 125 + boost, alpha); // bottom
+        face(buffer, matrix, -1, -1, -1, 1, -1, -1, 1, 1, -1, -1, 1, -1, 190 + boost, 190 + boost, 190 + boost,
+                alpha);
+        face(buffer, matrix, -1, -1, 1, -1, 1, 1, 1, 1, 1, 1, -1, 1, 140 + boost, 140 + boost, 140 + boost,
+                alpha);
+        face(buffer, matrix, -1, -1, -1, -1, 1, -1, -1, 1, 1, -1, -1, 1, 165 + boost, 165 + boost, 165 + boost,
+                alpha);
+        face(buffer, matrix, 1, -1, -1, 1, -1, 1, 1, 1, 1, 1, 1, -1, 215 + boost, 215 + boost, 215 + boost,
+                alpha);
+        face(buffer, matrix, -1, 1, -1, 1, 1, -1, 1, 1, 1, -1, 1, 1, 235 + boost, 235 + boost, 235 + boost,
+                alpha);
+        face(buffer, matrix, -1, -1, -1, -1, -1, 1, 1, -1, 1, 1, -1, -1, 125 + boost, 125 + boost, 125 + boost,
+                alpha);
 
         tess.end();
 
@@ -73,11 +78,11 @@ public final class SpaceBodyRenderHelper {
     }
 
     public static void renderRing(GuiGraphics graphics,
-                                  float x,
-                                  float y,
-                                  float radiusX,
-                                  float radiusY,
-                                  boolean selected) {
+            float x,
+            float y,
+            float radiusX,
+            float radiusY,
+            boolean selected) {
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
         RenderSystem.setShader(GameRenderer::getPositionColorShader);
@@ -95,7 +100,7 @@ public final class SpaceBodyRenderHelper {
         int blue = selected ? 80 : 180;
 
         for (int i = 0; i <= segments; i++) {
-            float a = (float) (Math.PI * 2.0 * i / segments);
+            float a = (float)(Math.PI * 2.0 * i / segments);
             float px = x + (float) Math.cos(a) * radiusX;
             float py = y + (float) Math.sin(a) * radiusY;
             buffer.vertex(matrix, px, py, 0).color(red, green, blue, 180).endVertex();
@@ -106,12 +111,12 @@ public final class SpaceBodyRenderHelper {
     }
 
     private static void face(BufferBuilder buffer,
-                             Matrix4f matrix,
-                             float x1, float y1, float z1,
-                             float x2, float y2, float z2,
-                             float x3, float y3, float z3,
-                             float x4, float y4, float z4,
-                             int r, int g, int b, int a) {
+            Matrix4f matrix,
+            float x1, float y1, float z1,
+            float x2, float y2, float z2,
+            float x3, float y3, float z3,
+            float x4, float y4, float z4,
+            int r, int g, int b, int a) {
         buffer.vertex(matrix, x1, y1, z1).uv(0, 0).color(r, g, b, a).endVertex();
         buffer.vertex(matrix, x2, y2, z2).uv(1, 0).color(r, g, b, a).endVertex();
         buffer.vertex(matrix, x3, y3, z3).uv(1, 1).color(r, g, b, a).endVertex();
@@ -136,10 +141,10 @@ public final class SpaceBodyRenderHelper {
     }
 
     private static void v(BufferBuilder buffer,
-                          Matrix4f matrix,
-                          float x1, float y1, float z1,
-                          int r, int g, int b, int a,
-                          float x2, float y2, float z2) {
+            Matrix4f matrix,
+            float x1, float y1, float z1,
+            int r, int g, int b, int a,
+            float x2, float y2, float z2) {
         buffer.vertex(matrix, x1, y1, z1).color(r, g, b, a).endVertex();
         buffer.vertex(matrix, x2, y2, z2).color(r, g, b, a).endVertex();
     }

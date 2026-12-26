@@ -1,0 +1,23 @@
+{
+  "type": "industrialupgrade:nethercollector",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "minecraft:lava_bucket",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "minecraft:magma_block",
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "need": 4.0
+  }
+}

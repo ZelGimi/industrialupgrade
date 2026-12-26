@@ -28,13 +28,12 @@ public class ItemNuclearResource<T extends Enum<T> & SubEnum> extends ItemMain<T
         if (entity instanceof LivingEntity) {
             LivingEntity entityLiving = (LivingEntity) entity;
             if (!HazmatLike.hasCompleteHazmat(entityLiving)) {
-                IUPotion.radiation.applyEffect(entityLiving, ((Types) getElement()).getRadiationDuration());
+                IUPotion.radiation.applyEffect(entityLiving,((Types) getElement()).getRadiationDuration());
             }
         }
     }
 
     public enum Types implements SubEnum, IRadioactiveItemType {
-
         uranium(0, 60, 100),
         uranium_235(1, 150, 100),
         uranium_238(2, 150, 90),
@@ -93,6 +92,5 @@ public class ItemNuclearResource<T extends Enum<T> & SubEnum> extends ItemMain<T
         public int getRadiationAmplifier() {
             return this.radAmplifier;
         }
-
     }
 }

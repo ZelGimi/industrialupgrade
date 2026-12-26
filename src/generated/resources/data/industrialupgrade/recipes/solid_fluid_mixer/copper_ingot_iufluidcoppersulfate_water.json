@@ -1,0 +1,50 @@
+{
+  "type": "industrialupgrade:solid_fluid_mixer",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "minecraft:copper_ingot",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "fluid",
+      "amount": 200,
+      "id": "industrialupgrade:iufluidsulfuricacid",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "minecraft:copper_ingot",
+      "toFluidRecipe": true
+    },
+    {
+      "type": "fluid",
+      "amount": 200,
+      "id": "industrialupgrade:iufluidsulfuricacid",
+      "toFluidRecipe": true
+    }
+  ],
+  "isFluidRecipe": true,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "minecraft:copper_ingot",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "fluid",
+      "amount": 200,
+      "id": "industrialupgrade:iufluidcoppersulfate",
+      "toFluidRecipe": true
+    },
+    {
+      "type": "fluid",
+      "amount": 50,
+      "id": "minecraft:water",
+      "toFluidRecipe": true
+    }
+  ]
+}

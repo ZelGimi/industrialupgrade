@@ -13,7 +13,6 @@ import org.lwjgl.glfw.GLFW;
 
 @Mod.EventBusSubscriber(modid = IntroConstants.MODID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.MOD)
 public class IntroClientEvents {
-
     public static final KeyMapping OPEN_INTRO = new KeyMapping(
             "key.industrialupgrade.open_intro",
             KeyConflictContext.IN_GAME,
@@ -29,7 +28,6 @@ public class IntroClientEvents {
 
     @Mod.EventBusSubscriber(modid = IntroConstants.MODID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.FORGE)
     public static class ForgeEvents {
-
         @SubscribeEvent
         public static void onClientTick(TickEvent.ClientTickEvent event) {
             if (event.phase != TickEvent.Phase.END) {

@@ -52,7 +52,8 @@ public class ItemReactorVent extends ItemDamage implements IReactorItem, IItemTa
                     index = pathBuilder.indexOf(targetString, index + replacement.length());
                 }
             }
-            this.nameItem = res.getNamespace().startsWith(Constants.MOD_ID) ? "iu." + pathBuilder.toString().split("\\.")[2] : res.getNamespace() + "." + pathBuilder.toString().split("\\.")[2];
+            this.nameItem = res.getNamespace().startsWith(Constants.MOD_ID) ? "iu." + pathBuilder.toString().split("\\.")[2]
+                    : res.getNamespace() + "." + pathBuilder.toString().split("\\.")[2];
         }
 
         return this.nameItem;
@@ -61,14 +62,15 @@ public class ItemReactorVent extends ItemDamage implements IReactorItem, IItemTa
     @Override
     public void appendHoverText(ItemStack p_41421_, @Nullable Level p_41422_, List<Component> p_41423_, TooltipFlag p_41424_) {
         super.appendHoverText(p_41421_, p_41422_, p_41423_, p_41424_);
-        p_41423_.add(Component.literal(Localization.translate("iu.reactoritem.durability") + " " + (this.getMaxCustomDamage(p_41421_) - this.getCustomDamage(
+        p_41423_.add(Component.literal(Localization.translate("iu.reactoritem.durability") + " " + (this.getMaxCustomDamage(p_41421_)
+                - this.getCustomDamage(
                 p_41421_)) + "/" + this.getMaxCustomDamage(p_41421_)));
         p_41423_.add(Component.literal(Localization.translate("reactor.vent", this.autoRepair)));
         p_41423_.add(Component.literal((Localization.translate("reactor.vent1", 1, this.heat_to_damage))));
-        p_41423_.add(Component.literal(Localization.translate("reactor.vent2", (int) Math.ceil((1.0 - this.heat_damage) * 100), '%')));
+        p_41423_.add(Component.literal(Localization.translate("reactor.vent2",(int) Math.ceil((1.0 - this.heat_damage) * 100),
+                '%')));
         p_41423_.add(Component.literal(Localization.translate("reactor.component_level") + this.level));
         p_41423_.add(Component.literal(Localization.translate("reactor.component_level1")));
-
     }
 
     @Override
@@ -83,7 +85,7 @@ public class ItemReactorVent extends ItemDamage implements IReactorItem, IItemTa
 
     @Override
     public int getAutoRepair(final IAdvReactor reactor) {
-        return (int) (autoRepair * reactor.getModuleComponentVent());
+        return (int)(autoRepair * reactor.getModuleComponentVent());
     }
 
     @Override

@@ -5,7 +5,6 @@ import com.denfop.api.space.IBody;
 import java.util.Collection;
 
 public final class SpacePickingHelper {
-
     private SpacePickingHelper() {
     }
 

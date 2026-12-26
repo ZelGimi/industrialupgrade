@@ -1,0 +1,15 @@
+{
+  "type": "industrialupgrade:body_resource",
+  "body": "pluto",
+  "chance": 100,
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 4,
+      "id": "industrialupgrade:blockspace3/pluto_iridium"
+    }
+  ],
+  "maxChance": 100,
+  "percent": 90,
+  "roverType": "rocket"
+}

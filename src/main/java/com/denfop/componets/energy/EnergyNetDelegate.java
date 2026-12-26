@@ -27,7 +27,7 @@ public abstract class EnergyNetDelegate implements EnergyTile {
     protected double perenergy;
     protected double pastEnergy1;
     protected double perenergy1;
-    List<InfoTile<EnergyTile>> validReceivers = new LinkedList<>();
+    public List<InfoTile<EnergyTile>> validReceivers = new LinkedList<>();
     private long id;
 
     public EnergyNetDelegate(Energy block) {
@@ -37,7 +37,13 @@ public abstract class EnergyNetDelegate implements EnergyTile {
         sourceDirections = block.sourceDirections;
         this.buffer = block.buffer;
     }
-
+    public EnergyNetDelegate(Energy block, BlockPos pos) {
+        this.worldPosition = pos;
+        this.clientSide = block.getParent().getLevel().isClientSide;
+        sinkDirections = block.sinkDirections;
+        sourceDirections = block.sourceDirections;
+        this.buffer = block.buffer;
+    }
     public EnergyNetDelegate(BlockEntityBase block, Set<Direction> sourceDirection, BufferEnergy bufferEnergy) {
         this.worldPosition = block.pos;
         this.clientSide = block.getLevel().isClientSide;
@@ -50,7 +56,6 @@ public abstract class EnergyNetDelegate implements EnergyTile {
         if (!limit) {
             return Math.min(this.buffer.storage, EnergyNetGlobal.instance.getPowerFromTier(buffer.sourceTier));
         } else {
-
             return Math.min(this.buffer.storage, this.limit_amount);
         }
     }
@@ -101,5 +106,4 @@ public abstract class EnergyNetDelegate implements EnergyTile {
             }
         }
     }
-
 }

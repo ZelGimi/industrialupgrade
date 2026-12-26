@@ -1,11 +1,9 @@
 package com.denfop.render.oilquarry;
 
-
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class DataBlock {
-
     BakedModel state;
     private BlockState blockState;
 
@@ -28,5 +26,4 @@ public class DataBlock {
     public void setBlockState(final BlockState blockState) {
         this.blockState = blockState;
     }
-
 }

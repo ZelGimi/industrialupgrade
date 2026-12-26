@@ -21,8 +21,6 @@ import javax.annotation.Nonnull;
 import java.util.Set;
 
 public enum BlockGasTurbineEntity implements MultiBlockEntity {
-
-
     gas_turbine_controller(BlockEntityGasTurbineController.class, 0),
     gas_turbine_socket(BlockEntityGasTurbineSocket.class, 1),
     gas_turbine_airbearings(BlockEntityGasTurbineAirBearings.class, 2),
@@ -31,7 +29,6 @@ public enum BlockGasTurbineEntity implements MultiBlockEntity {
     gas_turbine_recuperator(BlockEntityGasTurbineRecuperator.class, 5),
     gas_turbine_tank(BlockEntityGasTurbineTank.class, 6),
     ;
-
 
     private final Class<? extends BlockEntityBase> teClass;
     private final int itemMeta;
@@ -45,7 +42,6 @@ public enum BlockGasTurbineEntity implements MultiBlockEntity {
 
     BlockGasTurbineEntity(final Class<? extends BlockEntityBase> teClass, final int itemMeta) {
         this(teClass, itemMeta, Rarity.UNCOMMON);
-
     }
 
     ;
@@ -54,8 +50,6 @@ public enum BlockGasTurbineEntity implements MultiBlockEntity {
         this.teClass = teClass;
         this.itemMeta = itemMeta;
         this.rarity = rarity;
-
-
     }
 
     public int getIDBlock() {
@@ -78,9 +72,9 @@ public enum BlockGasTurbineEntity implements MultiBlockEntity {
         }
         if (this.getTeClass() != null) {
             try {
-                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO, defaultState);
+                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO,
+                        defaultState);
             } catch (Exception e) {
-
             }
         }
     }
@@ -105,7 +99,6 @@ public enum BlockGasTurbineEntity implements MultiBlockEntity {
         return "gas_turbine";
     }
 
-
     @Override
     public String getName() {
         return this.name();
@@ -115,7 +108,6 @@ public enum BlockGasTurbineEntity implements MultiBlockEntity {
     public int getId() {
         return this.itemMeta;
     }
-
 
     @Override
     public boolean hasItem() {
@@ -129,7 +121,6 @@ public enum BlockGasTurbineEntity implements MultiBlockEntity {
 
     @Override
     public boolean hasActive() {
-        // TODO Auto-generated method stub
         return true;
     }
 

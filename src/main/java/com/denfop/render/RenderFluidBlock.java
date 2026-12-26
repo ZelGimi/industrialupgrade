@@ -30,13 +30,15 @@ public class RenderFluidBlock {
         return lerp.startAmount + (lerp.targetAmount - lerp.startAmount) * progress;
     }
 
-    public static void renderFluid(FluidStack fluidStack, MultiBufferSource bufferSource, Level level, BlockPos pos, PoseStack poseStack, float scale, float scale1, int tank) {
-        if (fluidStack.isEmpty()) return;
-
+    public static void renderFluid(FluidStack fluidStack, MultiBufferSource bufferSource, Level level, BlockPos pos,
+            PoseStack poseStack, float scale, float scale1, int tank) {
+        if (fluidStack.isEmpty())
+            return;
 
         IClientFluidTypeExtensions fluidTypeExtensions = IClientFluidTypeExtensions.of(fluidStack.getFluid());
         ResourceLocation stillTexture = fluidTypeExtensions.getStillTexture(fluidStack);
-        if (stillTexture == null) return;
+        if (stillTexture == null)
+            return;
 
         FluidState state = fluidStack.getFluid().defaultFluidState();
         TextureAtlasSprite sprite = Minecraft.getInstance().getTextureAtlas(InventoryMenu.BLOCK_ATLAS).apply(stillTexture);
@@ -60,43 +62,51 @@ public class RenderFluidBlock {
 
         float height = 1;
 
-        scale = (float) (getCurrentLerpHeight(lerp, gameTime));
+        scale = (float)(getCurrentLerpHeight(lerp, gameTime));
         poseStack.translate(-0.5, 0, -0.5);
         poseStack.scale(2f * scale1, scale, 2f * scale1);
 
         VertexConsumer builder = bufferSource.getBuffer(ItemBlockRenderTypes.getRenderLayer(state));
         int i = (level != null) ? LevelRenderer.getLightColor(level, pos) : 15728880;
 
-        drawQuad(builder, poseStack, 0.25f, height, 0.25f, 0.75f, height, 0.75f, sprite.getU0(), sprite.getV0(), sprite.getU1(), sprite.getV1(), i, tintColor);
-        drawQuad(builder, poseStack, 0.25f, 0, 0.25f, 0.75f, height, 0.25f, sprite.getU0(), sprite.getV0(), sprite.getU1(), sprite.getV1(), i, tintColor);
+        drawQuad(builder, poseStack, 0.25f, height, 0.25f, 0.75f, height, 0.75f, sprite.getU0(), sprite.getV0(),
+                sprite.getU1(), sprite.getV1(), i, tintColor);
+        drawQuad(builder, poseStack, 0.25f, 0, 0.25f, 0.75f, height, 0.25f, sprite.getU0(), sprite.getV0(),
+                sprite.getU1(), sprite.getV1(), i, tintColor);
 
         poseStack.pushPose();
         poseStack.mulPose(Axis.YP.rotationDegrees(180));
         poseStack.translate(-1f, 0, -1.5f);
-        drawQuad(builder, poseStack, 0.25f, 0, 0.75f, 0.75f, height, 0.75f, sprite.getU0(), sprite.getV0(), sprite.getU1(), sprite.getV1(), i, tintColor);
+        drawQuad(builder, poseStack, 0.25f, 0, 0.75f, 0.75f, height, 0.75f, sprite.getU0(), sprite.getV0(),
+                sprite.getU1(), sprite.getV1(), i, tintColor);
         poseStack.popPose();
 
         poseStack.pushPose();
         poseStack.mulPose(Axis.YP.rotationDegrees(90));
         poseStack.translate(-1f, 0, 0);
-        drawQuad(builder, poseStack, 0.25f, 0, 0.25f, 0.75f, height, 0.25f, sprite.getU0(), sprite.getV0(), sprite.getU1(), sprite.getV1(), i, tintColor);
+        drawQuad(builder, poseStack, 0.25f, 0, 0.25f, 0.75f, height, 0.25f, sprite.getU0(), sprite.getV0(),
+                sprite.getU1(), sprite.getV1(), i, tintColor);
         poseStack.popPose();
 
         poseStack.pushPose();
         poseStack.mulPose(Axis.YN.rotationDegrees(90));
         poseStack.translate(0, 0, -1f);
-        drawQuad(builder, poseStack, 0.25f, 0, 0.25f, 0.75f, height, 0.25f, sprite.getU0(), sprite.getV0(), sprite.getU1(), sprite.getV1(), i, tintColor);
+        drawQuad(builder, poseStack, 0.25f, 0, 0.25f, 0.75f, height, 0.25f, sprite.getU0(), sprite.getV0(),
+                sprite.getU1(), sprite.getV1(), i, tintColor);
         poseStack.popPose();
 
         poseStack.pushPose();
         poseStack.translate(-0, 1.01, 1);
         poseStack.mulPose(Axis.XP.rotationDegrees(180));
-        drawQuad(builder, poseStack, 0.25f, height, 0.25f, 0.75f, height, 0.75f, sprite.getU0(), sprite.getV0(), sprite.getU1(), sprite.getV1(), i, tintColor);
-        drawQuad(builder, poseStack, 0.25f, 0, 0.25f, 0.75f, height, 0.25f, sprite.getU0(), sprite.getV0(), sprite.getU1(), sprite.getV1(), i, tintColor);
+        drawQuad(builder, poseStack, 0.25f, height, 0.25f, 0.75f, height, 0.75f, sprite.getU0(), sprite.getV0(),
+                sprite.getU1(), sprite.getV1(), i, tintColor);
+        drawQuad(builder, poseStack, 0.25f, 0, 0.25f, 0.75f, height, 0.25f, sprite.getU0(), sprite.getV0(),
+                sprite.getU1(), sprite.getV1(), i, tintColor);
         poseStack.popPose();
     }
 
-    public static void renderFluid(FluidStack fluidStack, MultiBufferSource bufferSource, Level level, BlockPos pos, PoseStack poseStack, float scale, float scale1, float scale2) {
+    public static void renderFluid(FluidStack fluidStack, MultiBufferSource bufferSource, Level level, BlockPos pos,
+            PoseStack poseStack, float scale, float scale1, float scale2) {
         if (fluidStack.isEmpty())
             return;
 
@@ -111,7 +121,6 @@ public class RenderFluidBlock {
         TextureAtlasSprite sprite = Minecraft.getInstance().getTextureAtlas(InventoryMenu.BLOCK_ATLAS).apply(stillTexture);
         int tintColor = fluidTypeExtensions.getTintColor(state, level, pos);
 
-
         float height = 1;
         poseStack.translate(-0.5, 0, -0.5);
         poseStack.scale(2f * scale1, scale, 2f * scale2);
@@ -123,36 +132,44 @@ public class RenderFluidBlock {
         } else {
             i = 15728880;
         }
-        drawQuad(builder, poseStack, 0.25f, height, 0.25f, 0.75f, height, 0.75f, sprite.getU0(), sprite.getV0(), sprite.getU1(), sprite.getV1(), i, tintColor);
+        drawQuad(builder, poseStack, 0.25f, height, 0.25f, 0.75f, height, 0.75f, sprite.getU0(), sprite.getV0(),
+                sprite.getU1(), sprite.getV1(), i, tintColor);
 
-        drawQuad(builder, poseStack, 0.25f, 0, 0.25f, 0.75f, height, 0.25f, sprite.getU0(), sprite.getV0(), sprite.getU1(), sprite.getV1(), i, tintColor);
+        drawQuad(builder, poseStack, 0.25f, 0, 0.25f, 0.75f, height, 0.25f, sprite.getU0(), sprite.getV0(),
+                sprite.getU1(), sprite.getV1(), i, tintColor);
 
         poseStack.pushPose();
         poseStack.mulPose(Axis.YP.rotationDegrees(180));
         poseStack.translate(-1f, 0, -1.5f);
-        drawQuad(builder, poseStack, 0.25f, 0, 0.75f, 0.75f, height, 0.75f, sprite.getU0(), sprite.getV0(), sprite.getU1(), sprite.getV1(), i, tintColor);
+        drawQuad(builder, poseStack, 0.25f, 0, 0.75f, 0.75f, height, 0.75f, sprite.getU0(), sprite.getV0(),
+                sprite.getU1(), sprite.getV1(), i, tintColor);
         poseStack.popPose();
 
         poseStack.pushPose();
         poseStack.mulPose(Axis.YP.rotationDegrees(90));
         poseStack.translate(-1f, 0, 0);
-        drawQuad(builder, poseStack, 0.25f, 0, 0.25f, 0.75f, height, 0.25f, sprite.getU0(), sprite.getV0(), sprite.getU1(), sprite.getV1(), i, tintColor);
+        drawQuad(builder, poseStack, 0.25f, 0, 0.25f, 0.75f, height, 0.25f, sprite.getU0(), sprite.getV0(),
+                sprite.getU1(), sprite.getV1(), i, tintColor);
         poseStack.popPose();
 
         poseStack.pushPose();
         poseStack.mulPose(Axis.YN.rotationDegrees(90));
         poseStack.translate(0, 0, -1f);
-        drawQuad(builder, poseStack, 0.25f, 0, 0.25f, 0.75f, height, 0.25f, sprite.getU0(), sprite.getV0(), sprite.getU1(), sprite.getV1(), i, tintColor);
+        drawQuad(builder, poseStack, 0.25f, 0, 0.25f, 0.75f, height, 0.25f, sprite.getU0(), sprite.getV0(),
+                sprite.getU1(), sprite.getV1(), i, tintColor);
         poseStack.popPose();
         poseStack.pushPose();
         poseStack.translate(-0, 1.01, 1);
         poseStack.mulPose(Axis.XP.rotationDegrees(180));
-        drawQuad(builder, poseStack, 0.25f, height, 0.25f, 0.75f, height, 0.75f, sprite.getU0(), sprite.getV0(), sprite.getU1(), sprite.getV1(), i, tintColor);
-        drawQuad(builder, poseStack, 0.25f, 0, 0.25f, 0.75f, height, 0.25f, sprite.getU0(), sprite.getV0(), sprite.getU1(), sprite.getV1(), i, tintColor);
+        drawQuad(builder, poseStack, 0.25f, height, 0.25f, 0.75f, height, 0.75f, sprite.getU0(), sprite.getV0(),
+                sprite.getU1(), sprite.getV1(), i, tintColor);
+        drawQuad(builder, poseStack, 0.25f, 0, 0.25f, 0.75f, height, 0.25f, sprite.getU0(), sprite.getV0(),
+                sprite.getU1(), sprite.getV1(), i, tintColor);
         poseStack.popPose();
     }
 
-    private static void drawVertex(VertexConsumer builder, PoseStack poseStack, float x, float y, float z, float u, float v, int packedLight, int color) {
+    private static void drawVertex(VertexConsumer builder, PoseStack poseStack, float x, float y, float z,
+            float u, float v, int packedLight, int color) {
         builder.vertex(poseStack.last().pose(), x, y, z)
                 .color(color)
                 .uv(u, v)
@@ -161,7 +178,8 @@ public class RenderFluidBlock {
                 .endVertex();
     }
 
-    private static void drawQuad(VertexConsumer builder, PoseStack poseStack, float x0, float y0, float z0, float x1, float y1, float z1, float u0, float v0, float u1, float v1, int packedLight, int color) {
+    private static void drawQuad(VertexConsumer builder, PoseStack poseStack, float x0, float y0, float z0,
+            float x1, float y1, float z1, float u0, float v0, float u1, float v1, int packedLight, int color) {
         drawVertex(builder, poseStack, x0, y0, z0, u0, v0, packedLight, color);
         drawVertex(builder, poseStack, x0, y1, z1, u0, v1, packedLight, color);
         drawVertex(builder, poseStack, x1, y1, z1, u1, v1, packedLight, color);

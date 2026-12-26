@@ -5,16 +5,13 @@ import com.denfop.api.widget.ITypeSlot;
 import com.denfop.blockentity.base.BlockEntityCombinerSEGenerators;
 import com.denfop.items.modules.EnumBaseType;
 import com.denfop.items.modules.EnumModule;
-import com.denfop.items.modules.ItemBaseModules;
 import net.minecraft.world.item.ItemStack;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class InventoryGenCombinerSunarrium extends Inventory implements ITypeSlot {
-
     private final BlockEntityCombinerSEGenerators tile;
-    private int stackSizeLimit;
 
     public InventoryGenCombinerSunarrium(BlockEntityCombinerSEGenerators base1) {
         super(base1, TypeItemSlot.INPUT, 4);
@@ -28,7 +25,7 @@ public class InventoryGenCombinerSunarrium extends Inventory implements ITypeSlo
     }
 
     public boolean canPlaceItem(final int index, ItemStack itemStack) {
-        return itemStack.getItem() instanceof ItemBaseModules && (((ItemBaseModules<?>) itemStack.getItem()).getElement().getId() < 6 || ((ItemBaseModules<?>) itemStack.getItem()).getElement().getId() > 14);
+        return InventoryGenSunarrium.supportedSolarModule(itemStack) != null;
     }
 
     @Override
@@ -48,10 +45,8 @@ public class InventoryGenCombinerSunarrium extends Inventory implements ITypeSlo
         double coef2 = 0;
         List<Double> lst = new ArrayList<>();
         for (int i = 0; i < this.size(); i++) {
-            if (!this.get(i).isEmpty() && EnumModule.getFromID(((ItemBaseModules<?>) this.get(i).getItem()).getElement().getId()) != null && this
-                    .get(i)
-                    .getItem() instanceof ItemBaseModules) {
-                EnumModule module = EnumModule.getFromID(((ItemBaseModules<?>) this.get(i).getItem()).getElement().getId());
+            EnumModule module = InventoryGenSunarrium.supportedSolarModule(this.get(i));
+            if (module != null) {
                 EnumBaseType type = module.type;
                 double percent = module.percent;
                 switch (type) {
@@ -62,7 +57,7 @@ public class InventoryGenCombinerSunarrium extends Inventory implements ITypeSlo
                         coef1 += percent;
                         break;
                     case MOON_LINSE:
-                        coef2 = percent;
+                        coef2 = Math.max(coef2, percent);
                         break;
                 }
             }
@@ -80,6 +75,4 @@ public class InventoryGenCombinerSunarrium extends Inventory implements ITypeSlo
     public void setStackSizeLimit(int stackSizeLimit) {
         this.stackSizeLimit = stackSizeLimit;
     }
-
-
 }

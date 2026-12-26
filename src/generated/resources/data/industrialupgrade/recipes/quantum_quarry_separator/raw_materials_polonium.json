@@ -1,0 +1,20 @@
+{
+  "type": "industrialupgrade:quantum_quarry_separator",
+  "inputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "forge:raw_materials/polonium",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "forge:raw_materials/polonium",
+      "toFluidRecipe": false
+    }
+  ]
+}

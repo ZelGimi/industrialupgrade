@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.Recipes;
@@ -48,8 +47,8 @@ import java.util.EnumSet;
 import java.util.List;
 import java.util.Set;
 
-public class BlockEntityPerAlloySmelter extends BlockEntityElectricMachine implements IHasRecipe, IType, IUpdateTick, IUpgradableBlock {
-
+public class BlockEntityPerAlloySmelter extends BlockEntityElectricMachine implements IHasRecipe, IType, IUpdateTick,
+        IUpgradableBlock {
     public final HeatComponent heat;
     public final Inventory input_slot;
     public final InventoryUpgrade upgradeSlot;
@@ -63,7 +62,8 @@ public class BlockEntityPerAlloySmelter extends BlockEntityElectricMachine imple
     public MachineRecipe output;
 
     public BlockEntityPerAlloySmelter(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismDouble("perfect_alloy_smelter_energy_storage", 300.0D), 1, 1, BlockBaseMachine3Entity.per_alloy_smelter, pos, state);
+        super(ModConfig.mechanismDouble("perfect_alloy_smelter_energy_storage", 300.0D), 1, 1, BlockBaseMachine3Entity.per_alloy_smelter,
+                pos, state);
         this.upgradeSlot = new InventoryUpgrade(this, 4);
         this.inputSlotA = new InventoryRecipes(this, "peralloysmelter", this);
         this.dischargeSlot = new InventoryDischarge(this, Inventory.TypeItemSlot.INPUT, 1, false);
@@ -102,8 +102,10 @@ public class BlockEntityPerAlloySmelter extends BlockEntityElectricMachine imple
                 return EnumTypeSlot.RECIPE_SCHEDULE;
             }
         };
-        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("perfect_alloy_smelter_soil_pollution_amount", 0.025D)));
-        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("perfect_alloy_smelter_air_pollution_amount", 0.1D)));
+        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("perfect_alloy_smelter_soil_pollution_amount",
+                0.025D)));
+        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("perfect_alloy_smelter_air_pollution_amount",
+                0.1D)));
     }
 
     public static void addAlloysmelter(
@@ -112,14 +114,13 @@ public class BlockEntityPerAlloySmelter extends BlockEntityElectricMachine imple
     ) {
         final IInputHandler input = com.denfop.api.Recipes.inputFactory;
         final CompoundTag nbt = ModUtils.nbt();
-        nbt.putShort("temperature", (short) temperature);
+        nbt.putShort("temperature",(short) temperature);
         Recipes.recipes.addRecipe("peralloysmelter", new BaseMachineRecipe(
                 new Input(input.getInput(container), input.getInput(fill), input.getInput(fill1), input.getInput(fill2),
                         input.getInput(fill3)
                 ),
                 new RecipeOutput(nbt, output)
         ));
-
     }
 
     @Override
@@ -131,25 +132,22 @@ public class BlockEntityPerAlloySmelter extends BlockEntityElectricMachine imple
     }
 
     public void addInformation(ItemStack stack, List<String> tooltip) {
-
         if (!Keyboard.isKeyDown(Keyboard.KEY_LSHIFT)) {
             tooltip.add(Localization.translate("press.lshift"));
         }
         if (Keyboard.isKeyDown(Keyboard.KEY_LSHIFT)) {
             tooltip.add(Localization.translate("iu.heatmachine.info"));
-            tooltip.add(Localization.translate("iu.machines_work_energy") + this.componentProcess.getEnergyConsume() + Localization.translate(
+            tooltip.add(Localization.translate("iu.machines_work_energy") + this.componentProcess.getEnergyConsume()
+                    + Localization.translate(
                     "iu.machines_work_energy_type_eu"));
             tooltip.add(Localization.translate("iu.machines_work_length") + this.componentProcess.getDefaultOperationLength());
-
         }
-
 
         super.addInformation(stack, tooltip);
     }
 
     @Override
     public void onUpdate() {
-
     }
 
     @Override
@@ -165,7 +163,6 @@ public class BlockEntityPerAlloySmelter extends BlockEntityElectricMachine imple
     public void readFromNBT(CompoundTag nbttagcompound) {
         super.readFromNBT(nbttagcompound);
         this.sound = nbttagcompound.getBoolean("sound");
-
     }
 
     public CompoundTag writeToNBT(CompoundTag nbttagcompound) {
@@ -175,8 +172,6 @@ public class BlockEntityPerAlloySmelter extends BlockEntityElectricMachine imple
     }
 
     public MachineRecipe getOutput() {
-
-
         this.output = this.inputSlotA.process();
 
         return this.output;
@@ -207,19 +202,21 @@ public class BlockEntityPerAlloySmelter extends BlockEntityElectricMachine imple
     @Override
 
     public void init() {
-        addAlloysmelter("forge:ingots/Cobalt", "forge:ingots/Chromium", "forge:ingots/Nickel", "forge:ingots/Molybdenum", "forge:ingots/Aluminium",
+        addAlloysmelter("forge:ingots/Cobalt", "forge:ingots/Chromium", "forge:ingots/Nickel", "forge:ingots/Molybdenum",
+                "forge:ingots/Aluminium",
                 new ItemStack(IUItem.alloysingot.getStack(19), 1)
                 , 7000
         );
 
-
-        addAlloysmelter("forge:ingots/StainlessSteel", "forge:ingots/Redbrass", "forge:ingots/Vanadoalumite", "forge:ingots/Barium",
+        addAlloysmelter("forge:ingots/StainlessSteel", "forge:ingots/Redbrass", "forge:ingots/Vanadoalumite",
+                "forge:ingots/Barium",
                 "forge:ingots/TantalumTungstenHafnium",
                 new ItemStack(IUItem.alloysingot.getStack(28), 1)
                 , 8000
         );
 
-        addAlloysmelter("forge:ingots/SuperalloyHaynes", "forge:ingots/Gadolinium", "forge:ingots/Polonium", "forge:ingots/Zirconium",
+        addAlloysmelter("forge:ingots/SuperalloyHaynes", "forge:ingots/Gadolinium", "forge:ingots/Polonium",
+                "forge:ingots/Zirconium",
                 "forge:ingots/Woods",
                 new ItemStack(IUItem.alloysingot.getStack(29), 1)
                 , 10000
@@ -230,13 +227,12 @@ public class BlockEntityPerAlloySmelter extends BlockEntityElectricMachine imple
         return new ContainerMenuPerAlloySmelter(entityPlayer, this);
     }
 
-
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenPerAlloySmelter((ContainerMenuPerAlloySmelter) menu);
     }
-
 
     @Override
     public EnumTypeStyle getStyle() {
@@ -252,13 +248,11 @@ public class BlockEntityPerAlloySmelter extends BlockEntityElectricMachine imple
             if (this.getTypeAudio() == EnumTypeAudio.ON) {
                 setType(EnumTypeAudio.OFF);
                 initiate(2);
-
             }
         }
     }
 
     public void updateField(String name, CustomPacketBuffer is) {
-
         if (name.equals("sound")) {
             try {
                 this.sound = (boolean) DecoderHandler.decode(is);
@@ -290,7 +284,8 @@ public class BlockEntityPerAlloySmelter extends BlockEntityElectricMachine imple
             this.getWorld().playSound(null, this.pos, getSound(), SoundSource.BLOCKS, 1F, 1);
         } else if (soundEvent == 1) {
             new PacketStopSound(getWorld(), this.pos);
-            this.getWorld().playSound(null, this.pos, EnumSound.InterruptOne.getSoundEvent(), SoundSource.BLOCKS, 1F, 1);
+            this.getWorld().playSound(null, this.pos, EnumSound.InterruptOne.getSoundEvent(), SoundSource.BLOCKS,
+                    1F, 1);
         } else {
             new PacketStopSound(getWorld(), this.pos);
         }
@@ -306,5 +301,4 @@ public class BlockEntityPerAlloySmelter extends BlockEntityElectricMachine imple
                 UpgradableProperty.ItemInput
         );
     }
-
 }

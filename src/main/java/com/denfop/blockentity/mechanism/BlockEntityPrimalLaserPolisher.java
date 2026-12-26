@@ -33,7 +33,6 @@ import java.util.Map;
 import java.util.UUID;
 
 public class BlockEntityPrimalLaserPolisher extends BlockEntityInventory implements IUpdateTick, IHasRecipe {
-
     public final InventoryRecipes inputSlotA;
     public final InventoryOutput outputSlot;
     public int progress;
@@ -42,7 +41,6 @@ public class BlockEntityPrimalLaserPolisher extends BlockEntityInventory impleme
     public Map<UUID, Double> data;
     ItemStack prevInput = ItemStack.EMPTY;
     ItemStack prevOutput = ItemStack.EMPTY;
-
 
     public BlockEntityPrimalLaserPolisher(BlockPos pos, BlockState state) {
         super(BlockPrimalLaserPolisherEntity.primal_laser_polisher, pos, state);
@@ -82,16 +80,20 @@ public class BlockEntityPrimalLaserPolisher extends BlockEntityInventory impleme
     @Override
     public void updateField(final String name, final CustomPacketBuffer is) {
         super.updateField(name, is);
+        if (name.equals("primal_manual_stroke")) {
+            receivePrimalManualStroke(is, 10);
+            return;
+        }
         if (name.equals("slot")) {
             try {
-                inputSlotA.readFromNbt(((Inventory) (DecoderHandler.decode(is))).writeToNbt(new CompoundTag()));
+                inputSlotA.readFromNbt(((Inventory)(DecoderHandler.decode(is))).writeToNbt(new CompoundTag()));
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
         }
         if (name.equals("slot1")) {
             try {
-                outputSlot.readFromNbt(((Inventory) (DecoderHandler.decode(is))).writeToNbt(new CompoundTag()));
+                outputSlot.readFromNbt(((Inventory)(DecoderHandler.decode(is))).writeToNbt(new CompoundTag()));
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
@@ -108,8 +110,8 @@ public class BlockEntityPrimalLaserPolisher extends BlockEntityInventory impleme
     public void readPacket(final CustomPacketBuffer customPacketBuffer) {
         super.readPacket(customPacketBuffer);
         try {
-            inputSlotA.readFromNbt(((Inventory) (DecoderHandler.decode(customPacketBuffer))).writeToNbt(new CompoundTag()));
-            outputSlot.readFromNbt(((Inventory) (DecoderHandler.decode(customPacketBuffer))).writeToNbt(new CompoundTag()));
+            inputSlotA.readFromNbt(((Inventory)(DecoderHandler.decode(customPacketBuffer))).writeToNbt(new CompoundTag()));
+            outputSlot.readFromNbt(((Inventory)(DecoderHandler.decode(customPacketBuffer))).writeToNbt(new CompoundTag()));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -171,8 +173,10 @@ public class BlockEntityPrimalLaserPolisher extends BlockEntityInventory impleme
     ) {
         ItemStack stack = player.getItemInHand(hand);
 
-        if (stack.getItem() == IUItem.laser.getItem() && this.output != null && this.outputSlot.isEmpty() && this.getWorld().isDay()) {
-            progress += (short) (5 + (short) (data.getOrDefault(player.getUUID(), 0.0) / 10d));
+        if (stack.getItem() == IUItem.laser.getItem() && this.output != null && this.outputSlot.isEmpty() && this.getWorld()
+                .isDay()) {
+            sendPrimalManualStroke(this.inputSlotA.get(0));
+            progress += (short)(5 + (short)(data.getOrDefault(player.getUUID(), 0.0) / 10d));
             this.getCooldownTracker().setTick(10);
             if (progress >= 100) {
                 this.progress = 0;
@@ -183,7 +187,6 @@ public class BlockEntityPrimalLaserPolisher extends BlockEntityInventory impleme
                 this.inputSlotA.consume(0, this.output.getRecipe().input.getInputs().get(0).getAmount());
                 if (this.inputSlotA.isEmpty() || this.outputSlot.get(0).getCount() >= 64) {
                     this.output = null;
-
                 }
                 if (!level.isClientSide) {
                     new PacketUpdateFieldTile(this, "slot", this.inputSlotA);
@@ -239,15 +242,12 @@ public class BlockEntityPrimalLaserPolisher extends BlockEntityInventory impleme
             }
         }
 
-
         return false;
     }
 
     @Override
     public void onUpdate() {
-
     }
-
 
     @Override
     public MachineRecipe getRecipeOutput() {
@@ -379,4 +379,8 @@ public class BlockEntityPrimalLaserPolisher extends BlockEntityInventory impleme
         }
     }
 
+    @Override
+    public net.minecraft.world.phys.AABB getRenderBoundingBox() {
+        return new net.minecraft.world.phys.AABB(getBlockPos()).expandTowards(0, 0.45, 0);
+    }
 }

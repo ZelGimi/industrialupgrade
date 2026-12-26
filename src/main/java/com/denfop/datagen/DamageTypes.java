@@ -26,6 +26,5 @@ public class DamageTypes {
         pContext.register(frostbiteObject, new DamageType("frostbite", 0.1F, DamageEffects.HURT));
         pContext.register(poison_gasObject, new DamageType("poison_gas", 0.1F, DamageEffects.HURT));
         pContext.register(beeObject, new DamageType("bee", 0.1F, DamageEffects.HURT));
-
     }
 }

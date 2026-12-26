@@ -1,0 +1,23 @@
+{
+  "type": "industrialupgrade:aquacollector",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "minecraft:lime_dye",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "minecraft:slime_ball",
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "need": 32.0
+  }
+}

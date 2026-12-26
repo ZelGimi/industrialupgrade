@@ -20,14 +20,13 @@ import javax.annotation.Nonnull;
 import java.util.Set;
 
 public enum BlockHydroTurbineEntity implements MultiBlockEntity {
-
     hydro_turbine_controller(BlockEntityHydroTurbineController.class, 0),
     hydro_turbine_socket(BlockEntityHydroTurbineSocket.class, 1),
     hydro_turbine_stabilizer(BlockEntityHydroTurbineStabilizer.class, 2),
     hydro_turbine_casing_1(BlockEntityHydroTurbineCasing.class, 3),
     hydro_turbine_casing_2(BlockEntityHydroTurbineCasing1.class, 4),
-    hydro_turbine_casing_3(BlockEntityHydroTurbineCasing2.class, 5);;
-
+    hydro_turbine_casing_3(BlockEntityHydroTurbineCasing2.class, 5);
+    ;
 
     private final Class<? extends BlockEntityBase> teClass;
     private final int itemMeta;
@@ -39,7 +38,6 @@ public enum BlockHydroTurbineEntity implements MultiBlockEntity {
 
     BlockHydroTurbineEntity(final Class<? extends BlockEntityBase> teClass, final int itemMeta) {
         this(teClass, itemMeta, Rarity.UNCOMMON);
-
     }
 
     ;
@@ -48,8 +46,6 @@ public enum BlockHydroTurbineEntity implements MultiBlockEntity {
         this.teClass = teClass;
         this.itemMeta = itemMeta;
         this.rarity = rarity;
-
-
     }
 
     ;
@@ -69,9 +65,9 @@ public enum BlockHydroTurbineEntity implements MultiBlockEntity {
         }
         if (this.getTeClass() != null) {
             try {
-                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO, defaultState);
+                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO,
+                        defaultState);
             } catch (Exception e) {
-
             }
         }
     }
@@ -106,7 +102,6 @@ public enum BlockHydroTurbineEntity implements MultiBlockEntity {
         return this.itemMeta;
     }
 
-
     @Override
     public boolean hasItem() {
         return true;
@@ -119,7 +114,6 @@ public enum BlockHydroTurbineEntity implements MultiBlockEntity {
 
     @Override
     public boolean hasActive() {
-        // TODO Auto-generated method stub
         return true;
     }
 
@@ -156,6 +150,4 @@ public enum BlockHydroTurbineEntity implements MultiBlockEntity {
     public BlockEntityBase getDummyTe() {
         return this.dummyTe;
     }
-
-
 }

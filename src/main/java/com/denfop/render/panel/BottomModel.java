@@ -12,7 +12,6 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.world.entity.Entity;
 
 public class BottomModel<T extends Entity> extends EntityModel<T> {
-
     private final ModelPart glass;
 
     public BottomModel(int number) {
@@ -58,14 +57,14 @@ public class BottomModel<T extends Entity> extends EntityModel<T> {
         this.glass = partdefinition.addOrReplaceChild("glass", builder, PartPose.ZERO).bake(64, 64);
     }
 
-
     @Override
-    public void setupAnim(T entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
-
+    public void setupAnim(T entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw,
+            float headPitch) {
     }
 
     @Override
-    public void renderToBuffer(PoseStack stack, VertexConsumer buffer, int packedLight, int packedOverlay, float red, float green, float blue, float alpha) {
+    public void renderToBuffer(PoseStack stack, VertexConsumer buffer, int packedLight, int packedOverlay,
+            float red, float green, float blue, float alpha) {
         glass.render(stack, buffer, packedLight, packedOverlay, red, green, blue, alpha);
     }
 }

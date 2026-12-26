@@ -1,6 +1,6 @@
 package com.denfop.items.energy;
 
-
+import com.denfop.items.RepairMaterial;
 import com.denfop.config.ModConfig;
 import com.denfop.items.energy.instruments.EnumTypeInstruments;
 import com.denfop.utils.ExperienceUtils;
@@ -44,14 +44,17 @@ public class ItemIronHammer extends ItemToolIU {
     private final List<TagKey<Block>> item_tools;
 
     public ItemIronHammer() {
-        super(ModConfig.itemDouble("hammer_durability", 2.0D), -3, BlockTags.MINEABLE_WITH_PICKAXE);
+        super(ModConfig.itemDouble("hammer_durability", 2.0D), -3, BlockTags.MINEABLE_WITH_PICKAXE, new Properties().stacksTo(1),
+                Tiers.IRON);
         this.mineableBlocks = EnumTypeInstruments.DRILL.getMineableBlocks();
         this.item_tools = EnumTypeInstruments.DRILL.getListItems();
     }
 
     @Override
-    public void appendHoverText(ItemStack pStack, @Nullable Level pLevel, List<Component> pTooltipComponents, TooltipFlag pIsAdvanced) {
+    public void appendHoverText(ItemStack pStack, @Nullable Level pLevel, List<Component> pTooltipComponents,
+            TooltipFlag pIsAdvanced) {
         super.appendHoverText(pStack, pLevel, pTooltipComponents, pIsAdvanced);
+        RepairMaterial.IRON_PLATE.appendTooltip(pTooltipComponents);
         pTooltipComponents.add(Component.literal(Localization.translate("iu.hammer.info")));
     }
 
@@ -82,7 +85,7 @@ public class ItemIronHammer extends ItemToolIU {
             }
         }
 
-        return breakBlock(world, block, mop, (byte) (1 + aoe), player, pos, stack);
+        return breakBlock(world, block, mop,(byte)(1 + aoe), player, pos, stack);
     }
 
     @Override
@@ -120,7 +123,6 @@ public class ItemIronHammer extends ItemToolIU {
             Level level, Block block, BlockHitResult mop, byte modeItem, Player player, BlockPos pos,
             ItemStack stack
     ) {
-
         byte xRange = modeItem;
         byte yRange = modeItem;
         byte zRange = modeItem;
@@ -167,7 +169,8 @@ public class ItemIronHammer extends ItemToolIU {
                                     breakBlocks = mineBlock(stack, level, state, blockPos, player) || breakBlocks;
                                 }
                                 if (!silkTouch) {
-                                    ExperienceUtils.addPlayerXP(player, getExperience(state, level, blockPos, fortune, stack, localBlock));
+                                    ExperienceUtils.addPlayerXP(player, getExperience(state, level, blockPos,
+                                            fortune, stack, localBlock));
                                 }
                             }
                         } else {
@@ -187,7 +190,8 @@ public class ItemIronHammer extends ItemToolIU {
                         breakBlocks = mineBlock(stack, level, state, pos, player) || breakBlocks;
                     }
                     if (!silkTouch) {
-                        ExperienceUtils.addPlayerXP(player, getExperience(state, level, pos, fortune, stack, localBlock));
+                        ExperienceUtils.addPlayerXP(player, getExperience(state, level, pos, fortune, stack,
+                                localBlock));
                     }
                 } else {
                     if (state.getDestroySpeed(level, pos) >= 0.0F) {
@@ -197,14 +201,15 @@ public class ItemIronHammer extends ItemToolIU {
             }
         }
         if (breakBlocks)
-            stack.hurtAndBreak(1, player, (p) -> p.broadcastBreakEvent(EquipmentSlot.MAINHAND));
+            stack.hurtAndBreak(1, player,(p) -> p.broadcastBreakEvent(EquipmentSlot.MAINHAND));
 
         return true;
     }
 
     @Override
     public float getDestroySpeed(ItemStack stack, BlockState state) {
-        return state.is(BlockTags.MINEABLE_WITH_PICKAXE) || state.is(BlockTags.MINEABLE_WITH_SHOVEL) ? this.speed : 1.0F;
+        return state.is(BlockTags.MINEABLE_WITH_PICKAXE) || state.is(BlockTags.MINEABLE_WITH_SHOVEL) ? this.speed
+                : 1.0F;
     }
 
     @Override
@@ -230,13 +235,14 @@ public class ItemIronHammer extends ItemToolIU {
             ServerLevel serverWorld = (ServerLevel) world;
             ServerPlayer serverPlayer = (ServerPlayer) player;
 
-            if (ForgeHooks.onBlockBreakEvent(serverWorld, serverPlayer.gameMode.getGameModeForPlayer(), serverPlayer, pos) == -1) {
+            if (ForgeHooks.onBlockBreakEvent(serverWorld, serverPlayer.gameMode.getGameModeForPlayer(), serverPlayer,
+                    pos) == -1) {
                 return false;
             }
             BlockEntity blockEntity = world.getBlockEntity(pos);
-            if (block.onDestroyedByPlayer(state, world, pos, (ServerPlayer) entity, true, world.getFluidState(pos))) {
+            if (block.onDestroyedByPlayer(state, world, pos,(ServerPlayer) entity, true, world.getFluidState(pos))) {
                 block.destroy(world, pos, state);
-                block.playerDestroy(world, (ServerPlayer) entity, pos, state, blockEntity, stack);
+                block.playerDestroy(world,(ServerPlayer) entity, pos, state, blockEntity, stack);
 
                 List<ItemEntity> items = world.getEntitiesOfClass(
                         ItemEntity.class,
@@ -262,17 +268,19 @@ public class ItemIronHammer extends ItemToolIU {
                     }
                 }
             }
-
         } else {
             BlockEntity blockEntity = world.getBlockEntity(pos);
-            if (block.onDestroyedByPlayer(state, world, pos, (Player) entity, true, world.getFluidState(pos))) {
+            if (block.onDestroyedByPlayer(state, world, pos,(Player) entity, true, world.getFluidState(pos))) {
                 block.destroy(world, pos, state);
-                block.playerDestroy(world, (Player) entity, pos, state, blockEntity, stack);
+                block.playerDestroy(world,(Player) entity, pos, state, blockEntity, stack);
             }
-
         }
 
         return true;
     }
 
+    @Override
+    public boolean isValidRepairItem(ItemStack stack, ItemStack ingredient) {
+        return RepairMaterial.IRON_PLATE.matches(ingredient);
+    }
 }

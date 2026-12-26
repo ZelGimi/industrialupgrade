@@ -21,7 +21,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class IndustrialShapelessRecipeSerializer implements RecipeSerializer<BaseShapelessRecipe> {
-
     @Override
     public BaseShapelessRecipe fromJson(ResourceLocation id, JsonObject json) {
         String group = GsonHelper.getAsString(json, "group", "");
@@ -29,7 +28,6 @@ public class IndustrialShapelessRecipeSerializer implements RecipeSerializer<Bas
                 GsonHelper.getAsString(json, "category", null),
                 CraftingBookCategory.MISC
         );
-
 
         JsonArray ingredientsJson = GsonHelper.getAsJsonArray(json, "ingredients");
         if (ingredientsJson.size() == 0) {
@@ -48,14 +46,12 @@ public class IndustrialShapelessRecipeSerializer implements RecipeSerializer<Bas
 
         ItemStack result = ShapedRecipe.itemStackFromJson(GsonHelper.getAsJsonObject(json, "result"));
 
-
         return new BaseShapelessRecipe(id, group, category, result, inputList);
     }
 
-
     @Override
-    public @Nullable BaseShapelessRecipe fromNetwork(ResourceLocation id, FriendlyByteBuf pBuffer) {
-
+    public @Nullable
+    BaseShapelessRecipe fromNetwork(ResourceLocation id, FriendlyByteBuf pBuffer) {
         return BaseShapelessRecipe.create(id, new CustomPacketBuffer(pBuffer));
     }
 

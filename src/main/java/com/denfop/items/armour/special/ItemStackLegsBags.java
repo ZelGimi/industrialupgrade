@@ -22,7 +22,6 @@ import java.util.Collections;
 import java.util.List;
 
 public class ItemStackLegsBags extends ItemStackInventory {
-
     public final int inventorySize;
     public final ItemStack itemStack1;
     private final double coef;
@@ -33,7 +32,6 @@ public class ItemStackLegsBags extends ItemStackInventory {
         this.itemStack1 = stack;
         this.coef = 1D - (UpgradeSystem.system.hasModules(EnumInfoUpgradeModules.ENERGY, stack) ?
                 UpgradeSystem.system.getModules(EnumInfoUpgradeModules.ENERGY, stack).number * 0.25D : 0);
-
     }
 
     public ContainerMenuBase<ItemStackLegsBags> getGuiContainer(Player player) {
@@ -41,16 +39,14 @@ public class ItemStackLegsBags extends ItemStackInventory {
     }
 
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player player, ContainerMenuBase<? extends CustomWorldContainer> isAdmin) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player player,
+            ContainerMenuBase<? extends CustomWorldContainer> isAdmin) {
         return new ScreenLegsBags((ContainerMenuLegsBags) isAdmin, itemStack1);
     }
 
-
     @Override
     public void addInventorySlot(final Inventory var1) {
-
     }
-
 
     @Nonnull
     public String getName() {
@@ -58,9 +54,7 @@ public class ItemStackLegsBags extends ItemStackInventory {
     }
 
     public boolean hasCustomName() {
-
         return false;
-
     }
 
     @Override
@@ -78,7 +72,6 @@ public class ItemStackLegsBags extends ItemStackInventory {
         this.updatelist();
         this.save();
     }
-
 
     private void updatelist() {
         List<BagsDescription> list = new ArrayList<>();
@@ -129,7 +122,6 @@ public class ItemStackLegsBags extends ItemStackInventory {
 
     private boolean add(List<ItemStack> stacks, boolean simulate) {
         if (stacks != null && !stacks.isEmpty()) {
-
             for (ItemStack stack : stacks) {
                 for (int i = 0; i < this.inventory.length; i++) {
                     if (this.get(i) == null || this.get(i).isEmpty()) {
@@ -153,7 +145,6 @@ public class ItemStackLegsBags extends ItemStackInventory {
                                         if (!simulate) {
                                             this.get(i).grow(stack.getCount());
                                             stack.setCount(0);
-
                                         }
                                         return true;
                                     }
@@ -176,7 +167,6 @@ public class ItemStackLegsBags extends ItemStackInventory {
         }
     }
 
-
     public boolean canAdd(ItemStack stack) {
         if (stack == null) {
             throw new NullPointerException("null ItemStack");
@@ -186,13 +176,10 @@ public class ItemStackLegsBags extends ItemStackInventory {
     }
 
     public boolean isItemValidForSlot(int i, ItemStack itemstack) {
-
-
         if (ElectricItem.manager.canUse(itemStack1, 50 * coef)) {
             return !itemstack.isEmpty();
         } else {
             return false;
         }
     }
-
 }

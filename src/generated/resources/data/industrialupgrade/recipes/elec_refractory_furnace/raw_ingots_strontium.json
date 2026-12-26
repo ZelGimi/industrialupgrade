@@ -1,0 +1,29 @@
+{
+  "type": "industrialupgrade:elec_refractory_furnace",
+  "inputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "forge:crushed/strontium",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "fluid",
+      "amount": 2,
+      "id": "industrialupgrade:iufluidfluorhyd",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "forge:raw_ingots/strontium",
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "temperature": 1000
+  }
+}

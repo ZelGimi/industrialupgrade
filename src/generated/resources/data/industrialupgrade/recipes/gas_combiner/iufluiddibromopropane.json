@@ -1,0 +1,26 @@
+{
+  "type": "industrialupgrade:gas_combiner",
+  "inputs": [
+    {
+      "type": "fluid",
+      "amount": 400,
+      "id": "industrialupgrade:iufluidpropane",
+      "toFluidRecipe": true
+    },
+    {
+      "type": "fluid",
+      "amount": 800,
+      "id": "industrialupgrade:iufluidbromine",
+      "toFluidRecipe": true
+    }
+  ],
+  "isFluidRecipe": true,
+  "outputs": [
+    {
+      "type": "fluid",
+      "amount": 400,
+      "id": "industrialupgrade:iufluiddibromopropane",
+      "toFluidRecipe": true
+    }
+  ]
+}

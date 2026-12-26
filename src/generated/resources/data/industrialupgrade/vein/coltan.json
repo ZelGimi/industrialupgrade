@@ -1,0 +1,28 @@
+{
+  "type": "small",
+  "colors": [],
+  "deposit_meta": 20,
+  "enabled": true,
+  "heavy_ore": {
+    "id": "industrialupgrade:mineral/coltan",
+    "meta": 4
+  },
+  "inputs": [
+    {
+      "chance": 50,
+      "id": "industrialupgrade:baseore1/tantalum",
+      "meta": 4
+    },
+    {
+      "chance": 25,
+      "id": "industrialupgrade:baseore/manganese",
+      "meta": 13
+    },
+    {
+      "chance": 25,
+      "id": "industrialupgrade:baseore2/niobium",
+      "meta": 9
+    }
+  ],
+  "meta": 4
+}

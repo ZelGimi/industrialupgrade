@@ -1,0 +1,29 @@
+{
+  "type": "industrialupgrade:doublemolecular",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:spawnermodules/spawner_module6",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:spawnermodules/spawner_module6",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:spawnermodules/spawner_module7",
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "energy": 2.0E7
+  }
+}

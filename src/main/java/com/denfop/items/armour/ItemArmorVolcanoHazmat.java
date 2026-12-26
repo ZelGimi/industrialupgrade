@@ -1,5 +1,6 @@
 package com.denfop.items.armour;
 
+import com.denfop.items.RepairMaterial;
 import com.denfop.Constants;
 import com.denfop.api.item.armor.VolcanoArmor;
 import com.denfop.componets.Fluids;
@@ -28,14 +29,12 @@ import java.util.Arrays;
 import java.util.Iterator;
 
 public class ItemArmorVolcanoHazmat extends ItemArmorUtility implements VolcanoArmor, ISpecialArmor {
-
     public ItemArmorVolcanoHazmat(String name, Type type) {
-        super(ArmorMaterials.HAZMAT, name, type);
+        super(ArmorMaterials.HAZMAT, name, type, RepairMaterial.CARBON_PLATE);
         if (type.getSlot() == EquipmentSlot.FEET) {
             MinecraftForge.EVENT_BUS.register(this);
         }
         this.armorName = name;
-
     }
 
     public static boolean hasCompleteHazmat(LivingEntity living) {
@@ -95,7 +94,6 @@ public class ItemArmorVolcanoHazmat extends ItemArmorUtility implements VolcanoA
         return Constants.MOD_ID + ":textures/armor/" + "volcano_hazmat" + '_' + suffix1 + ".png";
     }
 
-
     public ISpecialArmor.ArmorProperties getProperties(
             LivingEntity player,
             ItemStack armor,
@@ -110,22 +108,24 @@ public class ItemArmorVolcanoHazmat extends ItemArmorUtility implements VolcanoA
 
             return new ISpecialArmor.ArmorProperties(10, 1.0, Integer.MAX_VALUE, this);
         } else {
-            return this.getEquipmentSlot() == EquipmentSlot.FEET && source.is(DamageTypeTags.IS_FALL) ? new ISpecialArmor.ArmorProperties(
+            return this.getEquipmentSlot() == EquipmentSlot.FEET && source.is(DamageTypeTags.IS_FALL) ? new ISpecialArmor
+                    .ArmorProperties(
                     10,
                     damage < 8.0 ? 1.0 : 0.875,
                     (armor.getMaxDamage() - armor.getDamageValue() + 2) * 2 * 25, this
-            ) : new ISpecialArmor.ArmorProperties(0, 0.05, (armor.getMaxDamage() - armor.getDamageValue() + 2) / 2 * 25, this);
+            ) : new ISpecialArmor.ArmorProperties(0, 0.05,(armor.getMaxDamage() - armor.getDamageValue() + 2) / 2 * 25,
+                    this);
         }
     }
 
     public void damageArmor(LivingEntity entity, ItemStack stack, DamageSource source, float damage, int slot) {
         if (!hazmatAbsorbs(source) || !hasCompleteHazmat(entity)) {
-            int damageTotal = (int) (damage * 2);
+            int damageTotal = (int)(damage * 2);
             if (this.getEquipmentSlot() == EquipmentSlot.FEET && source.is(DamageTypeTags.IS_FALL)) {
-                damageTotal = (int) ((damage + 1) / 2);
+                damageTotal = (int)((damage + 1) / 2);
             }
             if (entity instanceof ServerPlayer)
-                stack.hurt(damageTotal, entity.getRandom(), (ServerPlayer) entity);
+                stack.hurt(damageTotal, entity.getRandom(),(ServerPlayer) entity);
         }
     }
 
@@ -149,17 +149,11 @@ public class ItemArmorVolcanoHazmat extends ItemArmorUtility implements VolcanoA
                 }
             }
         }
-
-    }
-
-    public boolean isRepairable() {
-        return true;
     }
 
     public int getArmorDisplay(Player player, ItemStack armor, int slot) {
         return 1;
     }
-
 
     public void onArmorTick(ItemStack stack, Level world, Player player) {
         if (!world.isClientSide && this.getEquipmentSlot() == EquipmentSlot.HEAD) {
@@ -170,10 +164,7 @@ public class ItemArmorVolcanoHazmat extends ItemArmorUtility implements VolcanoA
 
                 player.clearFire();
             }
-
-
         }
-
     }
 
     public boolean isInLava(Player player) {
@@ -185,7 +176,7 @@ public class ItemArmorVolcanoHazmat extends ItemArmorUtility implements VolcanoA
             Integer level = state.getAmount();
             if (level > 8)
                 level = 0;
-            float height = (float) (y + 1) - level / 9F;
+            float height = (float)(y + 1) - level / 9F;
             return player.getY() < (double) height;
         } else {
             return false;
@@ -195,6 +186,4 @@ public class ItemArmorVolcanoHazmat extends ItemArmorUtility implements VolcanoA
     public boolean addsProtection(LivingEntity entity, EquipmentSlot slot, ItemStack stack) {
         return true;
     }
-
-
 }

@@ -1,0 +1,31 @@
+{
+  "type": "industrialupgrade:handlerho",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:heavyore/galena",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:baseore/silver",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:classicore/lead",
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "input0": 13,
+    "input1": 87,
+    "temperature": 5000
+  }
+}

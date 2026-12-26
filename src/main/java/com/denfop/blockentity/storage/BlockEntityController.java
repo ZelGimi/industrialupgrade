@@ -17,10 +17,12 @@ import com.denfop.componets.Energy;
 import com.denfop.containermenu.ContainerMenuBase;
 import com.denfop.containermenu.ContainerMenuTank;
 import com.denfop.network.packet.CustomPacketBuffer;
+import com.denfop.network.packet.PacketClientUpdateNetworkSystem;
 import com.denfop.network.packet.PacketCreateNetwork;
 import com.denfop.network.packet.PacketUpdateNetworkSystem;
 import com.denfop.screen.ScreenIndustrialUpgrade;
 import com.denfop.utils.Localization;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.entity.LivingEntity;
@@ -28,18 +30,15 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.ChatFormatting;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 import java.util.Locale;
+import java.util.Map;
 
 public class BlockEntityController extends BlockEntityInventory implements Controller {
-
-
     public final Energy energyDefault;
     public final StorageNetwork networkSystem;
     public ComponentBaseEnergy energy;
@@ -62,6 +61,14 @@ public class BlockEntityController extends BlockEntityInventory implements Contr
     }
 
     @Override
+    public void loadBeforeFirstClientUpdate() {
+        super.loadBeforeFirstClientUpdate();
+        if (this.getLevel().isClientSide) {
+            new PacketClientUpdateNetworkSystem(this.getWorld(), this.pos);
+        }
+    }
+
+    @Override
     public void loadBeforeFirstUpdate() {
         super.loadBeforeFirstUpdate();
         if (!this.getLevel().isClientSide) {
@@ -76,18 +83,12 @@ public class BlockEntityController extends BlockEntityInventory implements Contr
                         posList.add(sink.getPos());
                     }
                 });
-            if (!posList.isEmpty()) {
-                new PacketCreateNetwork(pos, level, posList);
-                new PacketUpdateNetworkSystem(level, posList, pos, false);
-            }
         }
     }
 
     @Override
     public void readContainerPacket(final CustomPacketBuffer customPacketBuffer) {
         super.readContainerPacket(customPacketBuffer);
-
-
     }
 
     @Override
@@ -96,7 +97,6 @@ public class BlockEntityController extends BlockEntityInventory implements Contr
 
         return packet;
     }
-
 
     @Override
     public void addInformation(final ItemStack stack, final List<String> tooltip) {
@@ -107,7 +107,8 @@ public class BlockEntityController extends BlockEntityInventory implements Contr
     private void addStorageSystemConsumptionInformation(final List<String> tooltip) {
         tooltip.add(ChatFormatting.GOLD + Localization.translate("iu.storage_system.tooltip.header"));
         tooltip.add(ChatFormatting.GRAY + Localization.translate("iu.storage_system.tooltip.consumption_system")
-                + ": " + ChatFormatting.YELLOW + formatStorageSystemPower(this.networkSystem.getConsumeEnergy()) + " "
+                + ": " + ChatFormatting.YELLOW + formatStorageSystemPower(this.networkSystem.getConsumeEnergy())
+                + " "
                 + Localization.translate("iu.storage_system.tooltip.unit"));
         tooltip.add(ChatFormatting.DARK_GRAY + Localization.translate("iu.storage_system.tooltip.consumption.description"));
     }
@@ -122,17 +123,14 @@ public class BlockEntityController extends BlockEntityInventory implements Contr
     @Override
     public void onPlaced(final ItemStack stack, final LivingEntity placer, final Direction facing) {
         super.onPlaced(stack, placer, facing);
-
     }
 
     @Override
     public List<ItemStack> getWrenchDrops(final Player player, final int fortune) {
         List<ItemStack> itemStackList = super.getWrenchDrops(player, fortune);
 
-
         return itemStackList;
     }
-
 
     public CustomPacketBuffer writePacket() {
         final CustomPacketBuffer packet = super.writePacket();
@@ -142,14 +140,11 @@ public class BlockEntityController extends BlockEntityInventory implements Contr
 
     public void readPacket(CustomPacketBuffer customPacketBuffer) {
         super.readPacket(customPacketBuffer);
-
     }
-
 
     @Override
     public void onNeighborChange(BlockState neighbor, BlockPos neighborPos) {
         super.onNeighborChange(neighbor, neighborPos);
-
     }
 
     @Override
@@ -162,7 +157,8 @@ public class BlockEntityController extends BlockEntityInventory implements Contr
         List<Path> pathTemp = paths;
         paths = EnergyBase.storage.getLocalSystem(this.level).getPaths((ISource) this.energy.delegate);
         this.energy.buffer.storage = 1;
-        if (paths == null && pathTemp != null || paths != null && pathTemp == null || paths != null && paths.size() != pathTemp.size()) {
+        if (paths == null && pathTemp != null || paths != null && pathTemp == null || paths != null && paths.size() != pathTemp
+                .size()) {
             networkSystem.reBuild(paths, level);
             List<BlockPos> posList = new ArrayList<>();
             if (paths != null)
@@ -181,33 +177,30 @@ public class BlockEntityController extends BlockEntityInventory implements Contr
     }
 
     public void updateField(String name, CustomPacketBuffer is) {
-
         super.updateField(name, is);
     }
-
 
     public ContainerMenuTank getGuiContainer(Player entityPlayer) {
         return null;
     }
 
-
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player entityPlayer, ContainerMenuBase<? extends CustomWorldContainer> isAdmin) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player entityPlayer,
+            ContainerMenuBase<? extends CustomWorldContainer> isAdmin) {
         return null;
     }
-
 
     public void onLoaded() {
         super.onLoaded();
         if (!this.level.isClientSide) {
-
         }
     }
 
     @Override
     public void onUnloaded() {
         super.onUnloaded();
-        this.networkSystem.onUnload(this.level);
+        if (!this.getWorld().isClientSide())
+            this.networkSystem.onUnload(this.level);
     }
 
     @Override
@@ -254,6 +247,5 @@ public class BlockEntityController extends BlockEntityInventory implements Contr
 
     @Override
     public void setStorageNetwork(StorageNetwork network) {
-
     }
 }

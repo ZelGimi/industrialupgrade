@@ -9,7 +9,6 @@ import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.state.BlockState;
 
 public final class SpaceWorldgenFluidHelper {
-
     private SpaceWorldgenFluidHelper() {
     }
 
@@ -62,7 +61,8 @@ public final class SpaceWorldgenFluidHelper {
     public static boolean isAdjacentToLava(WorldGenLevel level, BlockPos pos) {
         for (Direction direction : Direction.values()) {
             BlockPos offset = pos.relative(direction);
-            if (level.getBlockState(offset).is(Blocks.LAVA) || level.getFluidState(offset).is(net.minecraft.tags.FluidTags.LAVA)) {
+            if (level.getBlockState(offset).is(Blocks.LAVA) || level.getFluidState(offset).is(net.minecraft.tags.FluidTags
+                    .LAVA)) {
                 return true;
             }
         }

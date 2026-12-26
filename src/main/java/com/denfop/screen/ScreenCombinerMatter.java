@@ -15,9 +15,7 @@ import java.util.List;
 
 @OnlyIn(Dist.CLIENT)
 public class ScreenCombinerMatter<T extends ContainerMenuCombinerMatter> extends ScreenMain<ContainerMenuCombinerMatter> {
-
     public final ContainerMenuCombinerMatter container;
-
 
     public ScreenCombinerMatter(ContainerMenuCombinerMatter container1) {
         super(container1);
@@ -29,7 +27,6 @@ public class ScreenCombinerMatter<T extends ContainerMenuCombinerMatter> extends
         List<String> ret = new ArrayList<>();
         ret.add(Localization.translate("iu.combMatterinformation1"));
         ret.add(Localization.translate("iu.combMatterinformation2"));
-
 
         return ret;
     }
@@ -44,7 +41,7 @@ public class ScreenCombinerMatter<T extends ContainerMenuCombinerMatter> extends
     }
 
     public void handleUpgradeTooltip(int x, int y) {
-        if (x >= 0 && x <= 12 && y >= 0 && y <= 12) {
+        if (x >= 3 && x < 13 && y >= 3 && y < 13) {
             List<String> text = new ArrayList<>();
             text.add(Localization.translate("iu.combMatterinformation"));
             List<String> compatibleUpgrades = getInformation();
@@ -61,14 +58,10 @@ public class ScreenCombinerMatter<T extends ContainerMenuCombinerMatter> extends
 
     protected void drawForegroundLayer(GuiGraphics poseStack, int par1, int par2) {
         super.drawForegroundLayer(poseStack, par1, par2);
-        handleUpgradeTooltip(par1 - this.guiLeft(), par2 - this.guiTop());
+        handleUpgradeTooltip(par1, par2);
     }
-
 
     public ResourceLocation getTexture() {
-
         return new ResourceLocation(Constants.TEXTURES, "textures/gui/guimachine.png");
-
     }
-
 }

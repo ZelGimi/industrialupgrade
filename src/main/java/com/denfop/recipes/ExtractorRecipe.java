@@ -13,9 +13,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 
 public class ExtractorRecipe {
-
     public static void addextractor(ItemStack input, int n, ItemStack output) {
-
         final IInputHandler input1 = Recipes.inputFactory;
         com.denfop.api.Recipes.recipes.addRecipe(
                 "extractor",
@@ -26,8 +24,6 @@ public class ExtractorRecipe {
                         new RecipeOutput(null, output)
                 )
         );
-
-
     }
 
     public static void addextractor(String input, int n, ItemStack output) {
@@ -51,7 +47,7 @@ public class ExtractorRecipe {
                         new Input(
                                 input1.getInput(input, n)
                         ),
-                        new RecipeOutput(null, input1.getInput(output).getInputs().get(0))
+                        new RecipeOutput(null, input1.getInput(output))
                 )
         );
     }
@@ -85,8 +81,6 @@ public class ExtractorRecipe {
     }
 
     public static void init() {
-
-
         addextractor(
                 new ItemStack(Blocks.SNOW),
                 1,
@@ -99,7 +93,8 @@ public class ExtractorRecipe {
         );
         addextractor(new ItemStack(IUItem.crafting_elements.getStack(481), 4), new ItemStack(Items.BONE, 2));
 
-        addextractor(new ItemStack(IUItem.ore2.getItem(7)), new ItemStack(IUItem.crafting_elements.getStack(481), 2));
+        addextractor(new ItemStack(IUItem.ore2.getItem(7)), new ItemStack(IUItem.crafting_elements.getStack(481),
+                2));
         addextractor(
                 "wool",
                 1,
@@ -118,10 +113,6 @@ public class ExtractorRecipe {
                 new ItemStack(IUItem.crafting_elements.getStack(477), 4),
                 new ItemStack(IUItem.ore2.getItem(2), 1), 1
         );
-     /*   addextractor(
-                new ItemStack(IUItem.crafting_elements,1,477),
-                new ItemStack(IUItem.iudust,4,31)
-        );*/
 
         addextractor(
                 new ItemStack(Blocks.CLAY),
@@ -138,8 +129,5 @@ public class ExtractorRecipe {
                 1,
                 new ItemStack(Items.BRICK, 4)
         );
-
-
     }
-
 }

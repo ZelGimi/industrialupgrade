@@ -13,8 +13,6 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityBioFurnace extends BlockEntityBioMultiMachine {
-
-
     public BlockEntityBioFurnace(BlockPos pos, BlockState state) {
         super(
                 EnumMultiMachine.ELECTRIC_FURNACE.usagePerTick,
@@ -40,10 +38,8 @@ public class BlockEntityBioFurnace extends BlockEntityBioMultiMachine {
         return Localization.translate("iu.blockFurnace.name");
     }
 
-
     @Override
     public SoundEvent getSound() {
         return EnumSound.steam.getSoundEvent();
     }
-
 }

@@ -104,5 +104,4 @@ public class HiveGenerator extends Feature<NoneFeatureConfiguration> {
             }
         }
     }
-
 }

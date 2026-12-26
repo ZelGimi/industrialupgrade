@@ -5,7 +5,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 
 public class ContainerMenuSimulationReactors extends ContainerMenuFullInv<BlockEntitySimulatorReactor> {
-
     public ContainerMenuSimulationReactors(BlockEntitySimulatorReactor tileEntitySimulatorReactor, Player var1) {
         super(var1, tileEntitySimulatorReactor, 235, 228);
         addSlotToContainer(new SlotInvSlot(
@@ -14,9 +13,10 @@ public class ContainerMenuSimulationReactors extends ContainerMenuFullInv<BlockE
                 9,
                 121
         ));
-        if (tileEntitySimulatorReactor.type != -1 && tileEntitySimulatorReactor.levelReactor != -1 && tileEntitySimulatorReactor.reactors != null) {
-            int minX = (int) (240 / 2 - (tileEntitySimulatorReactor.reactors.getWidth() / 2D) * 18);
-            int minY = (int) (150 / 2 - (tileEntitySimulatorReactor.reactors.getHeight() / 2D) * 18);
+        if (tileEntitySimulatorReactor.type != -1 && tileEntitySimulatorReactor.levelReactor != -1 && tileEntitySimulatorReactor
+                .reactors != null) {
+            int minX = (int)(240 / 2 - (tileEntitySimulatorReactor.reactors.getWidth() / 2D) * 18);
+            int minY = (int)(150 / 2 - (tileEntitySimulatorReactor.reactors.getHeight() / 2D) * 18);
 
             for (int y = 0; y < tileEntitySimulatorReactor.reactors.getHeight(); y++) {
                 for (int x = 0; x < tileEntitySimulatorReactor.reactors.getWidth(); x++) {
@@ -29,8 +29,6 @@ public class ContainerMenuSimulationReactors extends ContainerMenuFullInv<BlockE
                             minY + finalY * 18,
                             tileEntitySimulatorReactor.invSlot
                     ) {
-
-
                         @Override
                         public void set(final ItemStack stack) {
                             super.set(stack);
@@ -46,5 +44,4 @@ public class ContainerMenuSimulationReactors extends ContainerMenuFullInv<BlockE
             }
         }
     }
-
 }

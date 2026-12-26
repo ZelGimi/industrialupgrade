@@ -1,0 +1,20 @@
+{
+  "type": "industrialupgrade:furnace_test",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:alloydust/niobium_titanium",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:alloyingot/niobium_titanium",
+      "toFluidRecipe": false
+    }
+  ]
+}

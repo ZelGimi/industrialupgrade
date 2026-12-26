@@ -9,7 +9,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityUMVTransformer extends BlockEntityTransformer {
-
     public BlockEntityUMVTransformer(BlockPos pos, BlockState state) {
         super(5, BlockTransformerEntity.umv, pos, state);
     }

@@ -4,7 +4,6 @@ import com.denfop.blockentity.mechanism.BlockEntityEnchanterBooks;
 import net.minecraft.world.entity.player.Player;
 
 public class ContainerMenuEnchanterBooks extends ContainerMenuFullInv<BlockEntityEnchanterBooks> {
-
     public ContainerMenuEnchanterBooks(BlockEntityEnchanterBooks tileEntityEnchanterBooks, Player var1) {
         super(tileEntityEnchanterBooks, var1);
         this.addSlotToContainer(new SlotInvSlot(base.inputSlotA, 0, 20, 35));
@@ -14,5 +13,4 @@ public class ContainerMenuEnchanterBooks extends ContainerMenuFullInv<BlockEntit
             addSlotToContainer(new SlotInvSlot(base.upgradeSlot, i, 152, 8 + i * 18));
         }
     }
-
 }

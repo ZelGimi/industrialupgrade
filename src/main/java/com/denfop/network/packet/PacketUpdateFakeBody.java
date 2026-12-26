@@ -16,9 +16,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import java.io.IOException;
 
 public class PacketUpdateFakeBody implements IPacket {
-
     public PacketUpdateFakeBody() {
-
     }
 
     ;
@@ -27,8 +25,8 @@ public class PacketUpdateFakeBody implements IPacket {
         CustomPacketBuffer packetBuffer = new CustomPacketBuffer();
         packetBuffer.writeByte(getId());
         try {
-            EncoderHandler.encode(packetBuffer, ((BlockEntityBase) tileEntityResearchTableSpace).getWorld());
-            EncoderHandler.encode(packetBuffer, ((BlockEntityBase) tileEntityResearchTableSpace).getPos());
+            EncoderHandler.encode(packetBuffer,((BlockEntityBase) tileEntityResearchTableSpace).getWorld());
+            EncoderHandler.encode(packetBuffer,((BlockEntityBase) tileEntityResearchTableSpace).getPos());
             if (fakeBody instanceof IFakePlanet) {
                 packetBuffer.writeByte(0);
             }
@@ -65,7 +63,6 @@ public class PacketUpdateFakeBody implements IPacket {
             if (entityPlayer.level().dimension() == world.dimension()) {
                 BlockEntity tile = world.getBlockEntity(pos);
                 if (tile instanceof BlockEntityResearchTableSpace) {
-
                     if (id == 0) {
                         CompoundTag nbt = (CompoundTag) DecoderHandler.decode(customPacketBuffer);
                         FakePlanet fakePlanet = new FakePlanet(nbt);
@@ -86,7 +83,6 @@ public class PacketUpdateFakeBody implements IPacket {
                     }
                 }
             }
-
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -96,5 +92,4 @@ public class PacketUpdateFakeBody implements IPacket {
     public EnumTypePacket getPacketType() {
         return EnumTypePacket.SERVER;
     }
-
 }

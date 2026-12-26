@@ -14,20 +14,23 @@ import com.denfop.componets.ComponentStorageEnergy;
 import com.denfop.containermenu.ContainerInterface;
 import com.denfop.containermenu.ContainerMenuBase;
 import com.denfop.inventory.Inventory;
+import com.denfop.network.DecoderHandler;
+import com.denfop.network.EncoderHandler;
 import com.denfop.network.IUpdatableTileEvent;
 import com.denfop.network.packet.CustomPacketBuffer;
 import com.denfop.screen.ScreenIndustrialUpgrade;
 import com.denfop.screen.ScreenInterface;
 import com.denfop.utils.Localization;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.ChatFormatting;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.common.capabilities.Capability;
@@ -37,10 +40,10 @@ import net.minecraftforge.fluids.FluidStack;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+import java.io.IOException;
 import java.util.*;
 
 public class BlockEntityInterface extends BlockEntityInventory implements IMechanismInterface, IUpdatableTileEvent {
-
     private final Inventory slotSlots;
     protected ComponentBaseEnergy energy;
     Map<Integer, PatternStack> patternItemHashMap = new HashMap<>();
@@ -50,7 +53,6 @@ public class BlockEntityInterface extends BlockEntityInventory implements IMecha
     Map<Direction, BlockEntity> blockEntityMap = new HashMap<>();
     boolean update = false;
     private StorageNetwork network;
-
 
     public BlockEntityInterface(BlockPos pos, BlockState state) {
         super(BlockStorageSystemEntity.interface_entity, pos, state);
@@ -62,13 +64,13 @@ public class BlockEntityInterface extends BlockEntityInventory implements IMecha
         this.slotSlots = new Inventory(this, Inventory.TypeItemSlot.INPUT, 36) {
             @Override
             public boolean canPlaceItem(int index, ItemStack stack) {
-                return stack.getItem() instanceof PatternItem && ((PatternItem) stack.getItem()).hasPattern(stack) && ((PatternItem) stack.getItem()).getPattern(stack).typeRecipe() == TypeRecipe.BLOCK;
+                return stack.getItem() instanceof PatternItem && ((PatternItem) stack.getItem()).hasPattern(stack)
+                        && ((PatternItem) stack.getItem()).getPattern(stack).typeRecipe() == TypeRecipe.BLOCK;
             }
 
             @Override
             public ItemStack set(int i, ItemStack empty) {
                 ItemStack stack = super.set(i, empty);
-                reload();
                 if (network != null) {
                     StorageNetwork storageNetwork = network;
                     storageNetwork.reBuildPatterns = true;
@@ -78,6 +80,37 @@ public class BlockEntityInterface extends BlockEntityInventory implements IMecha
         };
 
         slotSlots.setStackSizeLimit(1);
+    }
+
+    @Override
+    public boolean needUpdate() {
+        return true;
+    }
+
+    @Override
+    public void readUpdatePacket(CustomPacketBuffer packetBuffer) {
+        super.readUpdatePacket(packetBuffer);
+        try {
+            slotSlots.readFromNbt((CompoundTag) DecoderHandler.decode(packetBuffer));
+            if (network != null) {
+                StorageNetwork storageNetwork = network;
+                storageNetwork.reBuildPatterns = true;
+            }
+            reload();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    @Override
+    public CustomPacketBuffer writeUpdatePacket() {
+        CustomPacketBuffer packetBuffer = super.writeUpdatePacket();
+        try {
+            EncoderHandler.encode(packetBuffer, slotSlots.writeToNbt(new CompoundTag()));
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        return packetBuffer;
     }
 
     public void reload() {
@@ -96,12 +129,15 @@ public class BlockEntityInterface extends BlockEntityInventory implements IMecha
             }
         }
     }
+
     @Override
-    public @NotNull <T> LazyOptional<T> getCapability(@NotNull Capability<T> cap, @Nullable Direction facing) {
+    public @NotNull
+    <T> LazyOptional<T> getCapability(@NotNull Capability<T> cap, @Nullable Direction facing) {
         if (ForgeCapabilities.ITEM_HANDLER == cap)
             return LazyOptional.empty();
         return super.getCapability(cap, facing);
     }
+
     public MultiBlockEntity getTeBlock() {
         return BlockStorageSystemEntity.interface_entity;
     }
@@ -119,7 +155,6 @@ public class BlockEntityInterface extends BlockEntityInventory implements IMecha
         super.readFromNBT(nbt);
         if (nbt.contains("InterfaceIndexSideMap"))
             interfaceIndexSideMap.clear();
-
 
         CompoundTag mapTag = nbt.getCompound("InterfaceIndexSideMap");
 
@@ -163,7 +198,6 @@ public class BlockEntityInterface extends BlockEntityInventory implements IMecha
             InterfaceSide side = InterfaceSide.values()[enumId];
             interfaceIndexSideMap.put(index, side);
         }
-
     }
 
     @Override
@@ -173,7 +207,8 @@ public class BlockEntityInterface extends BlockEntityInventory implements IMecha
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<?>> getGui(final Player var1, final ContainerMenuBase<?> var2) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<?>> getGui(final Player var1, final ContainerMenuBase<
+            ?> var2) {
         return new ScreenInterface((ContainerInterface) var2);
     }
 
@@ -215,13 +250,11 @@ public class BlockEntityInterface extends BlockEntityInventory implements IMecha
     @Override
     public void onPlaced(final ItemStack stack, final LivingEntity placer, final Direction facing) {
         super.onPlaced(stack, placer, facing);
-
     }
 
     @Override
     public List<ItemStack> getWrenchDrops(final Player player, final int fortune) {
         List<ItemStack> itemStackList = super.getWrenchDrops(player, fortune);
-
 
         return itemStackList;
     }
@@ -234,7 +267,6 @@ public class BlockEntityInterface extends BlockEntityInventory implements IMecha
 
     public void readPacket(CustomPacketBuffer customPacketBuffer) {
         super.readPacket(customPacketBuffer);
-
     }
 
     @Override
@@ -255,10 +287,8 @@ public class BlockEntityInterface extends BlockEntityInventory implements IMecha
     }
 
     public void updateField(String name, CustomPacketBuffer is) {
-
         super.updateField(name, is);
     }
-
 
     public void onLoaded() {
         super.onLoaded();
@@ -286,7 +316,6 @@ public class BlockEntityInterface extends BlockEntityInventory implements IMecha
         }
     }
 
-
     @Override
     public double getRequiredPower() {
         return 1;
@@ -298,7 +327,6 @@ public class BlockEntityInterface extends BlockEntityInventory implements IMecha
         if (this.network != null)
             network.reBuildPatterns = true;
     }
-
 
     @Override
     public List<PatternStack> getPatterns() {
@@ -344,7 +372,7 @@ public class BlockEntityInterface extends BlockEntityInventory implements IMecha
 
     @Override
     public void updateTileServer(Player var1, double var2) {
-        int index = (int) (var2 / 10);
+        int index = (int)(var2 / 10);
         InterfaceSide side = this.interfaceIndexSideMap.getOrDefault(index, InterfaceSide.ANY);
         side = InterfaceSide.values()[(side.ordinal() + 1) % InterfaceSide.values().length];
         this.interfaceIndexSideMap.put(index, side);

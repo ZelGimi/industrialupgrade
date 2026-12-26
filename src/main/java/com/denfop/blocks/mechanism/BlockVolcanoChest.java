@@ -20,12 +20,9 @@ import javax.annotation.Nonnull;
 import java.util.Set;
 
 public enum BlockVolcanoChest implements MultiBlockEntity {
-
     volcano_chest(BlockEntityVolcanoChest.class, 0),
 
-
     ;
-
 
     private final Class<? extends BlockEntityBase> teClass;
     private final int itemMeta;
@@ -37,7 +34,6 @@ public enum BlockVolcanoChest implements MultiBlockEntity {
 
     BlockVolcanoChest(final Class<? extends BlockEntityBase> teClass, final int itemMeta) {
         this(teClass, itemMeta, Rarity.UNCOMMON);
-
     }
 
     ;
@@ -46,8 +42,6 @@ public enum BlockVolcanoChest implements MultiBlockEntity {
         this.teClass = teClass;
         this.itemMeta = itemMeta;
         this.rarity = rarity;
-
-
     }
 
     ;
@@ -67,9 +61,9 @@ public enum BlockVolcanoChest implements MultiBlockEntity {
         }
         if (this.getTeClass() != null) {
             try {
-                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO, defaultState);
+                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO,
+                        defaultState);
             } catch (Exception e) {
-
             }
         }
     }
@@ -104,7 +98,6 @@ public enum BlockVolcanoChest implements MultiBlockEntity {
         return this.itemMeta;
     }
 
-
     @Override
     public boolean hasItem() {
         return true;
@@ -117,7 +110,6 @@ public enum BlockVolcanoChest implements MultiBlockEntity {
 
     @Override
     public boolean hasActive() {
-        // TODO Auto-generated method stub
         return false;
     }
 
@@ -154,6 +146,4 @@ public enum BlockVolcanoChest implements MultiBlockEntity {
     public BlockEntityBase getDummyTe() {
         return this.dummyTe;
     }
-
-
 }

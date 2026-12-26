@@ -1,0 +1,38 @@
+{
+  "type": "industrialupgrade:handlerho",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:basaltheavyore1/tetrahedrite",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:baseore2/strontium",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:baseore2/bismuth",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:baseore2/arsenic",
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "input0": 50,
+    "input1": 20,
+    "input2": 30,
+    "temperature": 4000
+  }
+}

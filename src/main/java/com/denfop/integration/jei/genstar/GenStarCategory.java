@@ -25,7 +25,6 @@ import net.minecraft.resources.ResourceLocation;
 import javax.annotation.Nonnull;
 
 public class GenStarCategory extends ScreenMain implements IRecipeCategory<GenStarHandler> {
-
     private final IDrawableStatic bg;
     private final JeiInform jeiInform;
     private int progress = 0;
@@ -34,22 +33,22 @@ public class GenStarCategory extends ScreenMain implements IRecipeCategory<GenSt
     public GenStarCategory(
             IGuiHelper guiHelper, JeiInform jeiInform
     ) {
-        super(((BlockEntityNuclearWasteRecycler) BlockBaseMachine3Entity.nuclear_waste_recycler.getDummyTe()).getGuiContainer(Minecraft.getInstance().player));
+        super(((BlockEntityNuclearWasteRecycler) BlockBaseMachine3Entity.nuclear_waste_recycler.getDummyTe()).getGuiContainer(Minecraft
+                .getInstance().player));
         this.jeiInform = jeiInform;
         this.title = net.minecraft.network.chat.Component.literal(getTitles());
-        bg = guiHelper.createDrawable(new ResourceLocation(Constants.MOD_ID, "textures/gui/GuiWitherMaker".toLowerCase() +
+        bg = guiHelper.createDrawable(new ResourceLocation(Constants.MOD_ID, "textures/gui/GuiWitherMaker".toLowerCase()
+                +
                         ".png"), 3, 3, 147,
                 78
         );
     }
-
 
     @Nonnull
     @Override
     public String getTitles() {
         return Localization.translate(ItemStackHelper.fromData(IUItem.basemachine, 1, 13).getDescriptionId());
     }
-
 
     @Nonnull
     @Override
@@ -63,21 +62,18 @@ public class GenStarCategory extends ScreenMain implements IRecipeCategory<GenSt
     }
 
     @Override
-    public void draw(GenStarHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX, double mouseY) {
+    public void draw(GenStarHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX,
+            double mouseY) {
         progress++;
 
-
-        int xScale = (int) (22D * progress / 100D);
+        int xScale = (int)(22D * progress / 100D);
         if (xScale >= 22) {
             progress = 0;
         }
 
-
         bindTexture(getTexture());
 
-
         drawTexturedModalRect(stack, +74, +32, 177, 0, xScale, 18);
-
     }
 
     @Override
@@ -92,10 +88,7 @@ public class GenStarCategory extends ScreenMain implements IRecipeCategory<GenSt
         builder.addSlot(RecipeIngredientRole.OUTPUT, 117, 33).addItemStack(recipe.getOutput());
     }
 
-
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/GuiWitherMaker.png".toLowerCase());
     }
-
-
 }

@@ -9,6 +9,4 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 public interface RenderChunkRegionAccessor {
     @Accessor
     Level getLevel();
-
-
 }

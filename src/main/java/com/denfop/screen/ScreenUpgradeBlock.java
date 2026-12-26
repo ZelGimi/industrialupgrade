@@ -28,7 +28,6 @@ import static com.denfop.events.IUEventHandler.getUpgradeItem;
 
 @OnlyIn(Dist.CLIENT)
 public class ScreenUpgradeBlock<T extends ContainerMenuDoubleElectricMachine> extends ScreenMain<ContainerMenuDoubleElectricMachine> {
-
     public final ContainerMenuDoubleElectricMachine container;
 
     public ScreenUpgradeBlock(ContainerMenuDoubleElectricMachine container1) {
@@ -43,13 +42,12 @@ public class ScreenUpgradeBlock<T extends ContainerMenuDoubleElectricMachine> ex
         ));
     }
 
-
     protected void drawGuiContainerBackgroundLayer(GuiGraphics poseStack, float f, int x, int y) {
         super.drawGuiContainerBackgroundLayer(poseStack, f, x, y);
         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
         bindTexture(getTexture());
-        int progress = (int) (27 * this.container.base.getProgress());
-        int progress1 = (int) (27 * this.container.base.getProgress());
+        int progress = (int)(27 * this.container.base.getProgress());
+        int progress1 = (int)(27 * this.container.base.getProgress());
         final int xoffset = guiLeft;
         final int yoffset = guiTop;
 
@@ -66,7 +64,6 @@ public class ScreenUpgradeBlock<T extends ContainerMenuDoubleElectricMachine> ex
                 false, this.container.base.inputSlotA.get(0),
                 this.container.base.inputSlotA.get(1)
 
-
         );
 
         if (output != null) {
@@ -74,7 +71,8 @@ public class ScreenUpgradeBlock<T extends ContainerMenuDoubleElectricMachine> ex
                 allow = false;
             }
             if (module.getItem() instanceof ItemUpgradeModule) {
-                EnumInfoUpgradeModules type = ItemUpgradeModule.getType(IUItem.upgrademodule.getMeta((ItemUpgradeModule) module.getItem()));
+                EnumInfoUpgradeModules type = ItemUpgradeModule.getType(IUItem.upgrademodule.getMeta((ItemUpgradeModule) module
+                        .getItem()));
                 int min = 0;
                 final List<UpgradeModificator> list = UpgradeSystem.system.getListModifications(stack1);
                 for (int i = 0; i < 4 + list.size(); i++) {
@@ -95,8 +93,6 @@ public class ScreenUpgradeBlock<T extends ContainerMenuDoubleElectricMachine> ex
                 } else {
                     drawTexturedModalRect(poseStack, xoffset + 36, yoffset + 38, 180, 32, 27, 16);
                     drawTexturedModalRect(poseStack, xoffset + 81, yoffset + 38, 180, 48, 27, 16);
-
-
                 }
             } else {
                 if (progress > 0) {
@@ -109,9 +105,7 @@ public class ScreenUpgradeBlock<T extends ContainerMenuDoubleElectricMachine> ex
         }
     }
 
-
     public ResourceLocation getTexture() {
         return new ResourceLocation(Constants.TEXTURES, "textures/gui/GuiUpgradeBlock.png".toLowerCase());
     }
-
 }

@@ -7,7 +7,6 @@ import com.denfop.blockentity.mechanism.exp.BlockEntityStorageExp;
 import net.minecraft.world.item.ItemStack;
 
 public class InventoryExpStorage extends Inventory implements ITypeSlot {
-
     private final BlockEntityStorageExp base1;
     private int stackSizeLimit;
 
@@ -36,7 +35,6 @@ public class InventoryExpStorage extends Inventory implements ITypeSlot {
     }
 
     public boolean canPlaceItem(final int index, ItemStack itemStack) {
-
         return itemStack.getItem().equals(IUItem.expmodule.getItem());
     }
 
@@ -47,5 +45,4 @@ public class InventoryExpStorage extends Inventory implements ITypeSlot {
     public void setStackSizeLimit(int stackSizeLimit) {
         this.stackSizeLimit = stackSizeLimit;
     }
-
 }

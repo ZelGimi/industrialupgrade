@@ -1,0 +1,20 @@
+{
+  "type": "industrialupgrade:strong_anvil",
+  "inputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "forge:raw_materials/titanium",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "tag",
+      "amount": 2,
+      "id": "forge:crushed/titanium",
+      "toFluidRecipe": false
+    }
+  ]
+}

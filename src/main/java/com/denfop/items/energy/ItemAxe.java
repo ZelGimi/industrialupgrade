@@ -1,5 +1,10 @@
 package com.denfop.items.energy;
 
+import net.minecraft.world.level.Level;
+import java.util.List;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.TooltipFlag;
+import com.denfop.items.RepairMaterial;
 import com.denfop.IUCore;
 import com.denfop.tabs.IItemTab;
 import net.minecraft.Util;
@@ -45,5 +50,19 @@ public class ItemAxe extends AxeItem implements IItemTab {
     @Override
     public CreativeModeTab getItemCategory() {
         return IUCore.EnergyTab;
+    }
+
+    @Override
+    public boolean isValidRepairItem(ItemStack stack, ItemStack ingredient) {
+        RepairMaterial material = RepairMaterial.forTool(this.name);
+        return material != null ? material.matches(ingredient) : false;
+    }
+
+    @Override
+    public void appendHoverText(ItemStack stack, Level context, List<Component> tooltip, TooltipFlag flag) {
+        super.appendHoverText(stack, context, tooltip, flag);
+        RepairMaterial material = RepairMaterial.forTool(this.name);
+        if (material != null)
+            material.appendTooltip(tooltip);
     }
 }

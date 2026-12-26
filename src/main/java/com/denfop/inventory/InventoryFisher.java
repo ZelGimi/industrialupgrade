@@ -7,7 +7,6 @@ import net.minecraft.world.item.FishingRodItem;
 import net.minecraft.world.item.ItemStack;
 
 public class InventoryFisher extends Inventory implements ITypeSlot {
-
     private int stackSizeLimit;
 
     public InventoryFisher(BlockEntityInventory base1) {
@@ -51,5 +50,4 @@ public class InventoryFisher extends Inventory implements ITypeSlot {
             }
         }
     }
-
 }

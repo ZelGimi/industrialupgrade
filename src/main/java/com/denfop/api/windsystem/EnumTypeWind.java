@@ -18,7 +18,6 @@ public enum EnumTypeWind {
     EnumTypeWind(double min, double max) {
         this.min = min;
         this.max = max;
-
     }
 
     public static EnumTypeWind getValueFromWind(double wind_speed) {

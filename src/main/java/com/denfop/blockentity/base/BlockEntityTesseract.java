@@ -38,7 +38,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class BlockEntityTesseract extends BlockEntityInventory implements IUpdatableTileEvent, ITesseract {
-
     private final Energy energy;
     private final Fluids fluids;
     private final Fluids.InternalFluidTank tank;
@@ -51,7 +50,8 @@ public class BlockEntityTesseract extends BlockEntityInventory implements IUpdat
 
     public BlockEntityTesseract(BlockPos pos, BlockState state) {
         super(BlockBaseMachine3Entity.tesseract, pos, state);
-        this.energy = this.addComponent(new Energy(this, Integer.MAX_VALUE, ModUtils.allFacings, ModUtils.allFacings, 14));
+        this.energy = this.addComponent(new Energy(this, Integer.MAX_VALUE, ModUtils.allFacings, ModUtils.allFacings,
+                14));
         this.fluids = this.addComponent(new Fluids(this));
         tank = this.fluids.addTank("tank", 64000);
         this.slot = new Inventory(this, Inventory.TypeItemSlot.INPUT_OUTPUT, 18);
@@ -76,11 +76,10 @@ public class BlockEntityTesseract extends BlockEntityInventory implements IUpdat
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenTesseract((ContainerMenuTesseract) menu);
-
     }
-
 
     @Override
     public CustomPacketBuffer writeContainerPacket() {
@@ -115,7 +114,6 @@ public class BlockEntityTesseract extends BlockEntityInventory implements IUpdat
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
 
         return customPacketBuffer;
     }
@@ -214,7 +212,6 @@ public class BlockEntityTesseract extends BlockEntityInventory implements IUpdat
         if (channel != null) {
             channel.setTesseract(this);
         }
-
     }
 
     @Override
@@ -292,7 +289,8 @@ public class BlockEntityTesseract extends BlockEntityInventory implements IUpdat
                 if (maxValue3 != -1) {
                     MinecraftForge.EVENT_BUS.post(new EventRemoverChannel(channel, this.getWorld()));
                     channelList.remove(channel);
-                    this.channel = new Channel(maxValue3, this, channel.getMode(), channel.getTypeChannel(), channel.isPrivate());
+                    this.channel = new Channel(maxValue3, this, channel.getMode(), channel.getTypeChannel(),
+                            channel.isPrivate());
                     channelList.add(channel);
                     MinecraftForge.EVENT_BUS.post(new EventAdderChannel(channel, this.getWorld()));
                 }
@@ -389,7 +387,7 @@ public class BlockEntityTesseract extends BlockEntityInventory implements IUpdat
                 if (var2 == 0) {
                     this.channel = this.getChannels().get(0);
                 } else {
-                    int col = (int) (var2 * 10);
+                    int col = (int)(var2 * 10);
                     int i = 0;
                     var2 *= 10;
                     var2 -= col;
@@ -404,12 +402,9 @@ public class BlockEntityTesseract extends BlockEntityInventory implements IUpdat
                 }
                 break;
         }
-
-
     }
 
     public List<Channel> getPublicChannel() {
         return publicChannel;
     }
-
 }

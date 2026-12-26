@@ -16,10 +16,10 @@ public class SlotVirtualPreCraft extends Slot {
     private final BlockEntityPreCraft preCraft;
 
     public SlotVirtualPreCraft(final BlockEntityPreCraft inventoryIn,
-                               final int index,
-                               final int xPosition,
-                               final int yPosition,
-                               VirtualSlot slotInfo) {
+            final int index,
+            final int xPosition,
+            final int yPosition,
+            VirtualSlot slotInfo) {
         super(slotInfo instanceof Inventory ? ((Inventory) slotInfo) : inventoryIn,
                 index,
                 xPosition,
@@ -41,7 +41,8 @@ public class SlotVirtualPreCraft extends Slot {
         return this.y - 1;
     }
 
-    public @NotNull ItemStack getItem() {
+    public @NotNull
+    ItemStack getItem() {
         return this.slotInfo.get(this.index);
     }
 
@@ -54,13 +55,11 @@ public class SlotVirtualPreCraft extends Slot {
         return false;
     }
 
-
     public void slotClick(int slotId, int dragType, ClickType clickType, Player player) {
         ItemStack itemstack12 = player.containerMenu.getCarried();
         if (clickType == ClickType.CLONE)
             return;
         if (!itemstack12.isEmpty()) {
-
             ItemStack stack = itemstack12.copy();
 
             stack.setCount(1);

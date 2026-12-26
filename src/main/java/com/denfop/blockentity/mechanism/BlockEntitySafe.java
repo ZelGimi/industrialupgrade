@@ -27,7 +27,6 @@ import java.util.Collections;
 import java.util.List;
 
 public class BlockEntitySafe extends BlockEntityInventory {
-
     public final Inventory slot;
     public int timer = 10;
 
@@ -37,14 +36,13 @@ public class BlockEntitySafe extends BlockEntityInventory {
         this.slot = new Inventory(this, Inventory.TypeItemSlot.INPUT_OUTPUT, 63);
     }
 
-
     @Override
-    public @NotNull <T> LazyOptional<T> getCapability(@NotNull Capability<T> cap, @Nullable Direction facing) {
+    public @NotNull
+    <T> LazyOptional<T> getCapability(@NotNull Capability<T> cap, @Nullable Direction facing) {
         if (cap == ForgeCapabilities.ITEM_HANDLER)
             return LazyOptional.empty();
         return super.getCapability(cap, facing);
     }
-
 
     public List<Inventory> getInputSlots() {
         return Collections.emptyList();
@@ -59,7 +57,6 @@ public class BlockEntitySafe extends BlockEntityInventory {
                 this.setActive(false);
             }
         }
-
     }
 
     @Override
@@ -69,10 +66,9 @@ public class BlockEntitySafe extends BlockEntityInventory {
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
-
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenSafe((ContainerMenuSafe) menu);
-
     }
 
     @Override
@@ -84,5 +80,4 @@ public class BlockEntitySafe extends BlockEntityInventory {
     public MultiBlockEntity getTeBlock() {
         return BlockBaseMachine3Entity.safe;
     }
-
 }

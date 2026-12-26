@@ -12,7 +12,6 @@ import java.io.IOException;
 import java.util.UUID;
 
 public class PacketDeleteColony implements IPacket {
-
     public PacketDeleteColony() {
     }
 
@@ -56,5 +55,4 @@ public class PacketDeleteColony implements IPacket {
     public EnumTypePacket getPacketType() {
         return EnumTypePacket.CLIENT;
     }
-
 }

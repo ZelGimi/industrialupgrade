@@ -16,18 +16,18 @@
       "y": 90
     },
     "facing=north,type=ender_assembler_active": {
-      "model": "industrialupgrade:block/basemachine/ender_assembler"
+      "model": "industrialupgrade:block/animation/elemental/end/static"
     },
     "facing=south,type=ender_assembler_active": {
-      "model": "industrialupgrade:block/basemachine/ender_assembler",
+      "model": "industrialupgrade:block/animation/elemental/end/static",
       "y": 180
     },
     "facing=west,type=ender_assembler_active": {
-      "model": "industrialupgrade:block/basemachine/ender_assembler",
+      "model": "industrialupgrade:block/animation/elemental/end/static",
       "y": 270
     },
     "facing=east,type=ender_assembler_active": {
-      "model": "industrialupgrade:block/basemachine/ender_assembler",
+      "model": "industrialupgrade:block/animation/elemental/end/static",
       "y": 90
     },
     "facing=up,type=ender_assembler": {
@@ -35,11 +35,11 @@
       "x": 270
     },
     "facing=down,type=ender_assembler_active": {
-      "model": "industrialupgrade:block/basemachine/ender_assembler",
+      "model": "industrialupgrade:block/animation/elemental/end/static",
       "x": 90
     },
     "facing=up,type=ender_assembler_active": {
-      "model": "industrialupgrade:block/basemachine/ender_assembler",
+      "model": "industrialupgrade:block/animation/elemental/end/static",
       "x": 270
     },
     "facing=down,type=ender_assembler": {

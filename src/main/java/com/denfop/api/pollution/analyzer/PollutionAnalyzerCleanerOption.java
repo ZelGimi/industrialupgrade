@@ -5,7 +5,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 
 public class PollutionAnalyzerCleanerOption {
-
     private final String medium;
     private final ItemStack stack;
     private final String displayName;

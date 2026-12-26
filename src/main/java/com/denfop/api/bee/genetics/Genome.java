@@ -8,7 +8,6 @@ import net.minecraft.world.item.ItemStack;
 import java.util.*;
 
 public class Genome implements GenomeBase {
-
     Map<EnumGenetic, GeneticTraits> geneticTraitsMap = new HashMap<>();
     private ItemStack stack;
 
@@ -100,7 +99,7 @@ public class Genome implements GenomeBase {
         ListTag genomeNBT = new ListTag();
         for (GeneticTraits geneticTraits : geneticTraitsMap.values()) {
             CompoundTag nbtTagCompound1 = new CompoundTag();
-            nbtTagCompound1.putByte("meta", (byte) geneticTraits.ordinal());
+            nbtTagCompound1.putByte("meta",(byte) geneticTraits.ordinal());
             genomeNBT.add(nbtTagCompound1);
         }
         CompoundTag nbt = nbtTagCompound.getCompound("genome");
@@ -115,7 +114,7 @@ public class Genome implements GenomeBase {
     }
 
     @Override
-    public <T> T getLevelGenome(final EnumGenetic genome, Class<T> tClass) {
+    public<T> T getLevelGenome(final EnumGenetic genome, Class<T> tClass) {
         return geneticTraitsMap.get(genome).getValue(tClass);
     }
 
@@ -128,6 +127,4 @@ public class Genome implements GenomeBase {
         genome.stack = this.stack.copy();
         return genome;
     }
-
-
 }

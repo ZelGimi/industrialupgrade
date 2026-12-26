@@ -1,0 +1,30 @@
+{
+  "type": "industrialupgrade:converter",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:itemplates/molybdenum",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:itemplates/molybdenum",
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "quantitysolid_0": 12.0,
+    "quantitysolid_1": 0.0,
+    "quantitysolid_2": 0.0,
+    "quantitysolid_3": 0.0,
+    "quantitysolid_4": 0.0,
+    "quantitysolid_5": 36.0,
+    "quantitysolid_6": 0.0,
+    "quantitysolid_7": 0.0
+  }
+}

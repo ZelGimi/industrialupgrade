@@ -22,7 +22,6 @@ import java.util.List;
 
 @OnlyIn(Dist.CLIENT)
 public class ScreenFisher<T extends ContainerMenuFisher> extends ScreenMain<ContainerMenuFisher> {
-
     public final ContainerMenuFisher container;
 
     public ScreenFisher(ContainerMenuFisher container1) {
@@ -35,21 +34,20 @@ public class ScreenFisher<T extends ContainerMenuFisher> extends ScreenMain<Cont
                 new WidgetDefault<>(this.container.base.energy)
         ));
         this.addComponent(new ScreenWidget(this, 41, 45, EnumTypeComponent.PROGRESS4,
-                new WidgetDefault<>(new ComponentProgress(this.container.base, 1, (short) 0) {
+                new WidgetDefault<>(new ComponentProgress(this.container.base, 1,(short) 0) {
                     @Override
                     public double getBar() {
                         return container.base.progress / 100D;
-                    }
-                })
+            }
+        })
         ));
-
     }
 
     protected void drawForegroundLayer(GuiGraphics poseStack, int par1, int par2) {
         this.drawForeground(poseStack, par1, par2);
         draw(poseStack,
                 this.getName(),
-                (int) ((float) (this.imageWidth - this.getStringWidth(this.getName())) / 2),
+                (int)((float)(this.imageWidth - this.getStringWidth(this.getName())) / 2),
                 6,
                 4210752
         );
@@ -90,29 +88,27 @@ public class ScreenFisher<T extends ContainerMenuFisher> extends ScreenMain<Cont
         }
     }
 
-
     protected void drawGuiContainerBackgroundLayer(GuiGraphics poseStack, float f, int x, int y) {
-
         bindTexture(getTexture());
         this.drawTexturedModalRect(poseStack, this.guiLeft(), this.guiTop(), 0, 0, this.imageWidth, this.imageHeight);
         this.drawBackground(poseStack);
         bindTexture(new ResourceLocation(Constants.MOD_ID, "textures/gui/infobutton.png"));
         drawTexturedModalRect(poseStack, this.guiLeft() + 3, this.guiTop() + 3, 0, 0, 10, 10);
         bindTexture(getTexture());
-        int chargeLevel = (int) (48.0F * this.container.base.energy.getEnergy()
+        int chargeLevel = (int)(48.0F * this.container.base.energy.getEnergy()
                 / this.container.base.energy.getCapacity());
         int progress = (15 * this.container.base.progress / 100);
         if (chargeLevel > 0) {
-            drawTexturedModalRect(poseStack, this.guiLeft() + 140 + 1 + 5, this.guiTop() + 28 + 48 - chargeLevel, 176,
+            drawTexturedModalRect(poseStack, this.guiLeft() + 140 + 1 + 5, this.guiTop() + 28 + 48 - chargeLevel,
+                    176,
                     48 - chargeLevel, 48, chargeLevel
             );
         }
 
         if (progress > 0) {
-            drawTexturedModalRect(poseStack, this.guiLeft() + 42, this.guiTop() + 46, 177, 48, progress + 1, 14);
+            drawTexturedModalRect(poseStack, this.guiLeft() + 42, this.guiTop() + 46, 177, 48, progress + 1,
+                    14);
         }
-
-
     }
 
     public String getName() {
@@ -122,5 +118,4 @@ public class ScreenFisher<T extends ContainerMenuFisher> extends ScreenMain<Cont
     public ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine.png");
     }
-
 }

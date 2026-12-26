@@ -10,12 +10,10 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityPhotonicExtruder extends BlockEntityMultiMachine {
-
     public BlockEntityPhotonicExtruder(BlockPos pos, BlockState state) {
         super(
                 EnumMultiMachine.PHO_Extruding, BlocksPhotonicMachine.photonic_extruding, pos, state
         );
-
     }
 
     @Override
@@ -36,6 +34,4 @@ public class BlockEntityPhotonicExtruder extends BlockEntityMultiMachine {
     public EnumMultiMachine getMachine() {
         return EnumMultiMachine.PHO_Extruding;
     }
-
-
 }

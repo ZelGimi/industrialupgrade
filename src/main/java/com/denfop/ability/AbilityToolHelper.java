@@ -6,7 +6,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.common.ToolActions;
 
 public final class AbilityToolHelper {
-
     private AbilityToolHelper() {
     }
 
@@ -55,7 +54,7 @@ public final class AbilityToolHelper {
             return 1;
         }
 
-        final float progress = Mth.clamp((brokenBlocks - 1) / (float) (maxBlocksForScale - 1), 0.0F, 1.0F);
+        final float progress = Mth.clamp((brokenBlocks - 1) / (float)(maxBlocksForScale - 1), 0.0F, 1.0F);
         return 1 + Mth.floor(progress * 4.0F);
     }
 }

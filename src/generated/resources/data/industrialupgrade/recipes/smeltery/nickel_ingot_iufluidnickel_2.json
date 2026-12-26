@@ -1,0 +1,32 @@
+{
+  "type": "industrialupgrade:smeltery",
+  "inputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "forge:casings/nickel",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "forge:casings/nickel",
+      "toFluidRecipe": true
+    }
+  ],
+  "isFluidRecipe": true,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:itemingots/nickel_ingot",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "fluid",
+      "amount": 45,
+      "id": "industrialupgrade:iufluidnickel",
+      "toFluidRecipe": true
+    }
+  ]
+}

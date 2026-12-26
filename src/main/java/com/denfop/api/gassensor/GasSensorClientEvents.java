@@ -9,7 +9,6 @@ import net.minecraftforge.fml.common.Mod;
 
 @Mod.EventBusSubscriber(modid = "industrialupgrade", value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public final class GasSensorClientEvents {
-
     private GasSensorClientEvents() {
     }
 

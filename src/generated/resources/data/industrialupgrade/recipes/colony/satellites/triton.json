@@ -1,0 +1,24 @@
+{
+  "type": "industrialupgrade:colony_resource_add",
+  "body": "triton",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:blockspace4/triton_neodymium",
+      "level": 10
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:blockspace4/triton_strontium",
+      "level": 15
+    },
+    {
+      "type": "fluid",
+      "amount": 1,
+      "id": "industrialupgrade:iufluidiodine",
+      "level": 20
+    }
+  ]
+}

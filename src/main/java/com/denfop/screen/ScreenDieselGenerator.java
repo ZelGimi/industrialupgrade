@@ -14,7 +14,6 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
 public class ScreenDieselGenerator<T extends ContainerMenuDieselGenerator> extends ScreenMain<ContainerMenuDieselGenerator> {
-
     public ContainerMenuDieselGenerator container;
     public String name;
 
@@ -22,7 +21,7 @@ public class ScreenDieselGenerator<T extends ContainerMenuDieselGenerator> exten
         super(container1);
         this.container = container1;
         this.name = Localization.translate((container.base).getName());
-        this.addWidget(TankWidget.createNormal(this, 70, 20, (container.base).fluidTank));
+        this.addWidget(TankWidget.createNormal(this, 70, 20,(container.base).fluidTank));
         this.addComponent(new ScreenWidget(this, 3, 14, EnumTypeComponent.SOUND_BUTTON,
                 new WidgetDefault<>(new ComponentSoundButton(this.container.base, 10, this.container.base))
         ));
@@ -36,7 +35,6 @@ public class ScreenDieselGenerator<T extends ContainerMenuDieselGenerator> exten
 
     protected void drawForegroundLayer(GuiGraphics poseStack, int par1, int par2) {
         super.drawForegroundLayer(poseStack, par1, par2);
-
     }
 
     @Override
@@ -52,9 +50,5 @@ public class ScreenDieselGenerator<T extends ContainerMenuDieselGenerator> exten
             bindTexture(new ResourceLocation("industrialupgrade", "textures/gui/infobutton.png"));
             this.drawTexturedRect(poseStack, 3.0D, 3.0D, 10.0D, 10.0D, 0.0D, 0.0D);
         }
-
-
     }
-
-
 }

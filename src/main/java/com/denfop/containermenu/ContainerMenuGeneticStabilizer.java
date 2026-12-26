@@ -4,7 +4,6 @@ import com.denfop.blockentity.mechanism.BlockEntityGeneticStabilize;
 import net.minecraft.world.entity.player.Player;
 
 public class ContainerMenuGeneticStabilizer extends ContainerMenuFullInv<BlockEntityGeneticStabilize> {
-
     public ContainerMenuGeneticStabilizer(Player var1, BlockEntityGeneticStabilize tileEntity1) {
         super(var1, tileEntity1, 206);
 
@@ -20,5 +19,4 @@ public class ContainerMenuGeneticStabilizer extends ContainerMenuFullInv<BlockEn
             ));
         }
     }
-
 }

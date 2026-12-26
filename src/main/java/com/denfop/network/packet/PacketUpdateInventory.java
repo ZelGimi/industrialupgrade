@@ -12,11 +12,8 @@ import net.minecraft.world.item.ItemStack;
 import java.util.List;
 
 public class PacketUpdateInventory implements IPacket {
-
     public PacketUpdateInventory() {
-
     }
-
 
     public PacketUpdateInventory(ContainerMenuBase<CustomWorldContainer> tContainerMenuBase, ServerPlayer player) {
         CustomPacketBuffer packetBuffer = new CustomPacketBuffer();
@@ -31,7 +28,6 @@ public class PacketUpdateInventory implements IPacket {
         packetBuffer.flip();
         IUCore.network.getServer().sendPacket(packetBuffer, player);
     }
-
 
     @Override
     public byte getId() {
@@ -52,12 +48,10 @@ public class PacketUpdateInventory implements IPacket {
                 }
                 entityPlayer.containerMenu.broadcastChanges();
             }
-
     }
 
     @Override
     public EnumTypePacket getPacketType() {
         return EnumTypePacket.SERVER;
     }
-
 }

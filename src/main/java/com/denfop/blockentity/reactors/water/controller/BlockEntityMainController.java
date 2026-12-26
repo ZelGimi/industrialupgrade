@@ -54,7 +54,6 @@ import java.util.List;
 import java.util.Map;
 
 public class BlockEntityMainController extends BlockEntityMultiBlockBase implements IFluidReactor, IUpdatableTileEvent {
-
     public final EnumFluidReactors enumFluidReactors;
     public final Inventory reactorsElements;
     public final InventoryReactorModules<BlockEntityMainController> reactorsModules;
@@ -81,7 +80,8 @@ public class BlockEntityMainController extends BlockEntityMultiBlockBase impleme
     List<Fluids.InternalFluidTank> fluidTankHotCoolantList = new ArrayList<>();
     List<ISecurity> securities = new ArrayList<>();
 
-    public BlockEntityMainController(final MultiBlockStructure multiBlockStructure, EnumFluidReactors enumFluidReactors, MultiBlockEntity block, BlockPos pos, BlockState state) {
+    public BlockEntityMainController(final MultiBlockStructure multiBlockStructure, EnumFluidReactors enumFluidReactors,
+            MultiBlockEntity block, BlockPos pos, BlockState state) {
         super(multiBlockStructure, block, pos, state);
         this.enumFluidReactors = enumFluidReactors;
 
@@ -116,7 +116,8 @@ public class BlockEntityMainController extends BlockEntityMultiBlockBase impleme
 
         this.reactorsElements.setStackSizeLimit(1);
         this.reactorsModules = new InventoryReactorModules<>(this);
-        this.scheduleReactor = new InventoryScheduleReactor(this, 1, enumFluidReactors.ordinal() + 1, enumFluidReactors.getWidth(),
+        this.scheduleReactor = new InventoryScheduleReactor(this, 1, enumFluidReactors.ordinal() + 1, enumFluidReactors
+                .getWidth(),
                 enumFluidReactors.getHeight()
         );
         this.rad = this.addComponent(new ComponentBaseEnergy(EnergyType.RADIATION, this, enumFluidReactors.getRadiation() * 100));
@@ -171,7 +172,8 @@ public class BlockEntityMainController extends BlockEntityMultiBlockBase impleme
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         if (menu instanceof ContainerMenuLevelFuel)
             return new ScreenLevelFuel((ContainerMenuLevelFuel) menu);
         return new ScreenWaterMainController((ContainerMenuWaterMainController) menu);
@@ -217,7 +219,6 @@ public class BlockEntityMainController extends BlockEntityMultiBlockBase impleme
                 if (tile instanceof ILevelFuel) {
                     ((ILevelFuel) tile).setMainMultiElement(null);
                 }
-
             }
         }
     }
@@ -235,17 +236,14 @@ public class BlockEntityMainController extends BlockEntityMultiBlockBase impleme
         } else if (var2 == 2) {
             this.pressure--;
             this.pressure = Math.max(1, this.pressure);
-
         } else if (var2 == -1) {
             if (!this.stable_sensor) {
                 this.heat_sensor = !this.heat_sensor;
             }
-
         } else if (var2 == -2) {
             if (!this.heat_sensor) {
                 this.stable_sensor = !this.stable_sensor;
             }
-
         } else {
             if (this.typeWork == EnumTypeWork.WORK && this.getLevelReactor() < this.getMaxLevelReactor()) {
                 this.typeWork = EnumTypeWork.LEVEL_INCREASE;
@@ -267,7 +265,6 @@ public class BlockEntityMainController extends BlockEntityMultiBlockBase impleme
                     case 3:
                         this.energy.setCapacity(500000000);
                         break;
-
                 }
             } else if (this.typeWork == EnumTypeWork.LEVEL_INCREASE && this.getLevelReactor() < this.getMaxLevelReactor()) {
                 this.typeWork = EnumTypeWork.WORK;
@@ -308,9 +305,7 @@ public class BlockEntityMainController extends BlockEntityMultiBlockBase impleme
                         case 3:
                             this.energy.setCapacity(500000000);
                             break;
-
                     }
-
                 }
             } catch (Exception ignored) {
             }
@@ -324,11 +319,9 @@ public class BlockEntityMainController extends BlockEntityMultiBlockBase impleme
         }
     }
 
-
     @Override
     public void loadBeforeFirstUpdate() {
         super.loadBeforeFirstUpdate();
-
     }
 
     @Override
@@ -354,11 +347,12 @@ public class BlockEntityMainController extends BlockEntityMultiBlockBase impleme
         } else {
             if (this.full) {
                 if (this.typeWork == EnumTypeWork.WORK) {
-                    this.energy.buffer.capacity = Math.max(this.output, this.energy.getDefaultCapacity());
                     if (this.work) {
                         if (this.getWorld().getGameTime() % 20 == 0) {
                             reactor.onTick();
-                            if (this.rad.getEnergy() >= this.rad.getCapacity() * 0.5 && this.rad.getEnergy() < this.rad.getCapacity() * 0.75) {
+                            this.setChanged();
+                            if (this.rad.getEnergy() >= this.rad.getCapacity() * 0.5 && this.rad.getEnergy() < this.rad
+                                    .getCapacity() * 0.75) {
                                 this.setSecurity(EnumTypeSecurity.UNSTABLE);
                             }
                             workTimer();
@@ -371,13 +365,15 @@ public class BlockEntityMainController extends BlockEntityMultiBlockBase impleme
                             } else if (!this.red_timer.canWork()) {
                                 this.explode();
                                 this.reactor = null;
-                            } else if (this.reactor != null && this.getHeat() >= this.getMaxHeat() && this.reactor.getMaxHeat() >= this.getMaxHeat() * 1.5) {
+                            } else if (this.reactor != null && this.getHeat() >= this.getMaxHeat() && this.reactor.getMaxHeat() >= this
+                                    .getMaxHeat() * 1.5) {
                                 this.explode();
                                 this.reactor = null;
                             }
-
                         }
                         if (this.work && this.reactor != null) {
+                            this.energy.setCapacity(Math.max(this.energy.getEnergy(),
+                                    Math.max(this.energy.getDefaultCapacity(), 2.0D * this.output)));
                             this.energy.setSourceTier(EnergyNetGlobal.instance.getTierFromPower(output));
                             this.energy.addEnergy(this.output);
                         }
@@ -395,7 +391,6 @@ public class BlockEntityMainController extends BlockEntityMultiBlockBase impleme
                         this.energy.buffer.storage = 0;
                     }
                 }
-
             }
         }
     }
@@ -515,28 +510,28 @@ public class BlockEntityMainController extends BlockEntityMultiBlockBase impleme
         customPacketBuffer.writeInt(this.typeWork.ordinal());
         for (Fluids.InternalFluidTank fluidTank : this.fluidTankCoolantList) {
             try {
-                EncoderHandler.encode(customPacketBuffer, (FluidTank) fluidTank);
+                EncoderHandler.encode(customPacketBuffer,(FluidTank) fluidTank);
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
         }
         for (Fluids.InternalFluidTank fluidTank : this.fluidTankInputList) {
             try {
-                EncoderHandler.encode(customPacketBuffer, (FluidTank) fluidTank);
+                EncoderHandler.encode(customPacketBuffer,(FluidTank) fluidTank);
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
         }
         for (Fluids.InternalFluidTank fluidTank : this.fluidTankOutputList) {
             try {
-                EncoderHandler.encode(customPacketBuffer, (FluidTank) fluidTank);
+                EncoderHandler.encode(customPacketBuffer,(FluidTank) fluidTank);
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
         }
         for (Fluids.InternalFluidTank fluidTank : this.fluidTankHotCoolantList) {
             try {
-                EncoderHandler.encode(customPacketBuffer, (FluidTank) fluidTank);
+                EncoderHandler.encode(customPacketBuffer,(FluidTank) fluidTank);
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
@@ -545,7 +540,6 @@ public class BlockEntityMainController extends BlockEntityMultiBlockBase impleme
         this.yellow_timer.writeBuffer(customPacketBuffer);
         return customPacketBuffer;
     }
-
 
     @Override
     public void readFromNBT(final CompoundTag nbttagcompound) {
@@ -627,7 +621,8 @@ public class BlockEntityMainController extends BlockEntityMultiBlockBase impleme
                 case 0:
                     fluidTankInputList.add(tank.getTank());
                     tank.setFluid(net.minecraft.world.level.material.Fluids.WATER);
-                    if (!tank.getTank().getFluid().isEmpty() && !tank.getTank().getFluid().getFluid().equals(net.minecraft.world.level.material.Fluids.WATER)) {
+                    if (!tank.getTank().getFluid().isEmpty() && !tank.getTank().getFluid().getFluid().equals(net.minecraft
+                            .world.level.material.Fluids.WATER)) {
                         tank.getTank().drain(tank.getTank().getFluidAmount(), IFluidHandler.FluidAction.EXECUTE);
                     }
                     inputs.add(tank.getFluids());
@@ -678,7 +673,6 @@ public class BlockEntityMainController extends BlockEntityMultiBlockBase impleme
         for (BlockPos pos2 : pos1) {
             IInput input = (IInput) this.getWorld().getBlockEntity(pos2);
             inputs.forEach(input1 -> input.addFluids(input1));
-
         }
         pos1 = this
                 .getMultiBlockStucture()
@@ -688,7 +682,6 @@ public class BlockEntityMainController extends BlockEntityMultiBlockBase impleme
         for (BlockPos pos2 : pos1) {
             IOutput output = (IOutput) this.getWorld().getBlockEntity(pos2);
             outputs.forEach(output1 -> output.addFluids(output1));
-
         }
         pos1 = this
                 .getMultiBlockStucture()
@@ -712,7 +705,6 @@ public class BlockEntityMainController extends BlockEntityMultiBlockBase impleme
         for (BlockPos pos2 : pos1) {
             ISecurity security = (ISecurity) this.getWorld().getBlockEntity(pos2);
             securities.add(security);
-
         }
         pos1 = this
                 .getMultiBlockStucture()
@@ -722,7 +714,6 @@ public class BlockEntityMainController extends BlockEntityMultiBlockBase impleme
         for (BlockPos pos2 : pos1) {
             ILevelFuel levelFuel = (ILevelFuel) this.getWorld().getBlockEntity(pos2);
             levelFuel.setMainMultiElement(this);
-
         }
         if (!this.getWorld().isClientSide) {
             this.reactorsModules.load();
@@ -747,18 +738,13 @@ public class BlockEntityMainController extends BlockEntityMultiBlockBase impleme
                     case 3:
                         this.energy.setCapacity(500000000);
                         break;
-
                 }
-
             }
         }
-
-
     }
 
     @Override
     public void usingBeforeGUI() {
-
     }
 
     @Override
@@ -812,12 +798,12 @@ public class BlockEntityMainController extends BlockEntityMultiBlockBase impleme
 
     @Override
     public int getMaxHeat() {
-        return (int) (enumFluidReactors.getMaxHeat() * this.reactorsModules.getStableHeat());
+        return (int)(enumFluidReactors.getMaxHeat() * this.reactorsModules.getStableHeat());
     }
 
     @Override
     public int getStableMaxHeat() {
-        return (int) (enumFluidReactors.getMaxStable() * this.reactorsModules.getStableHeat());
+        return (int)(enumFluidReactors.getMaxStable() * this.reactorsModules.getStableHeat());
     }
 
     @Override
@@ -856,7 +842,8 @@ public class BlockEntityMainController extends BlockEntityMultiBlockBase impleme
 
         this.setFull(false);
         this.activate = false;
-        Explosion explosion = new Explosion(this.level, null, this.getPos().getX() + weight, this.getPos().getY() + height,
+        Explosion explosion = new Explosion(this.level, null, this.getPos().getX() + weight, this.getPos().getY()
+                + height,
                 this.getPos().getZ() + length, 25, false, Explosion.BlockInteraction.KEEP
         );
 
@@ -874,24 +861,25 @@ public class BlockEntityMainController extends BlockEntityMultiBlockBase impleme
                     pos1 = pos.offset(entry.getKey().getZ() * -1, entry.getKey().getY(), entry.getKey().getX());
                     break;
                 case WEST:
-                    pos1 = pos.offset(entry.getKey().getZ(), entry.getKey().getY(), entry.getKey().getX() * -1);
+                    pos1 = pos.offset(entry.getKey().getZ(), entry.getKey().getY(), entry.getKey().getX() *
+                            -1);
                     break;
                 case SOUTH:
-                    pos1 = pos.offset(entry.getKey().getX() * -1, entry.getKey().getY(), entry.getKey().getZ() * -1);
+                    pos1 = pos.offset(entry.getKey().getX() * -1, entry.getKey().getY(), entry.getKey().getZ() *
+                            -1);
                     break;
                 default:
                     throw new IllegalStateException("Unexpected value: " + facing);
             }
             level.setBlock(pos1, Blocks.AIR.defaultBlockState(), 11);
-
         }
 
         if (this.level.dimension() == Level.OVERWORLD) {
             for (ChunkPos pos1 : chunkPosList) {
                 if (!pos1.equals(chunkPos)) {
-                    new PacketUpdateRadiationValue(pos1, (int) (rad * 10));
+                    new PacketUpdateRadiationValue(pos1,(int)(rad * 10));
                 } else {
-                    new PacketUpdateRadiationValue(pos1, (int) (rad * 50));
+                    new PacketUpdateRadiationValue(pos1,(int)(rad * 50));
                 }
             }
         }
@@ -1018,7 +1006,6 @@ public class BlockEntityMainController extends BlockEntityMultiBlockBase impleme
         return enumFluidReactors.ordinal() + 1;
     }
 
-
     @Override
     public void increaseLevelReactor() {
         this.blockLevel++;
@@ -1118,5 +1105,4 @@ public class BlockEntityMainController extends BlockEntityMultiBlockBase impleme
     public void removePressure(int pressure) {
         this.pressure -= pressure;
     }
-
 }

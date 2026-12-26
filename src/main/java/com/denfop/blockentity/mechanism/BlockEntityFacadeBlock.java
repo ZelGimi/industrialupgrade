@@ -31,8 +31,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class BlockEntityFacadeBlock extends BlockEntityInventory implements IUpdatableTileEvent {
-
-
     public final Inventory stackSlot;
 
     public BlockEntityFacadeBlock(BlockPos pos, BlockState state) {
@@ -59,7 +57,8 @@ public class BlockEntityFacadeBlock extends BlockEntityInventory implements IUpd
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenFacadeBlock((ContainerMenuFacadeBlock) menu);
     }
 
@@ -125,5 +124,4 @@ public class BlockEntityFacadeBlock extends BlockEntityInventory implements IUpd
             }
         }
     }
-
 }

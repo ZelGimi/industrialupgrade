@@ -16,7 +16,6 @@ import java.util.List;
 import java.util.Map;
 
 public class RotorUpgradeSystem implements IRotorUpgradeSystem {
-
     public static IRotorUpgradeSystem instance;
 
     Map<Integer, List<RotorUpgradeItemInform>> map;
@@ -38,7 +37,6 @@ public class RotorUpgradeSystem implements IRotorUpgradeSystem {
 
     @SubscribeEvent
     public void loadItem(EventRotorItemLoad event) {
-
         updateListFromNBT(event.item, event.stack);
     }
 
@@ -188,7 +186,7 @@ public class RotorUpgradeSystem implements IRotorUpgradeSystem {
     public void removeUpdate(ItemStack stack, Level world, int index) {
         CompoundTag nbt = ModUtils.nbt(stack);
         nbt.putString("mode_module" + index, "");
-        MinecraftForge.EVENT_BUS.post(new EventRotorItemLoad(world, (IRotorUpgradeItem) stack.getItem(), stack));
+        MinecraftForge.EVENT_BUS.post(new EventRotorItemLoad(world,(IRotorUpgradeItem) stack.getItem(), stack));
     }
 
     public List<ItemStack> getListStack(ItemStack stack) {
@@ -199,7 +197,8 @@ public class RotorUpgradeSystem implements IRotorUpgradeSystem {
             if (!name.isEmpty()) {
                 for (EnumInfoRotorUpgradeModules enumInfoRotorUpgradeModules : EnumInfoRotorUpgradeModules.values()) {
                     if (enumInfoRotorUpgradeModules.name.equals(name)) {
-                        list.add(new ItemStack(IUItem.water_rotors_upgrade.getStack(enumInfoRotorUpgradeModules.ordinal()), 1));
+                        list.add(new ItemStack(IUItem.water_rotors_upgrade.getStack(enumInfoRotorUpgradeModules.ordinal()),
+                                1));
                     }
                 }
             } else {
@@ -217,7 +216,8 @@ public class RotorUpgradeSystem implements IRotorUpgradeSystem {
             if (!name.isEmpty()) {
                 for (EnumInfoRotorUpgradeModules enumInfoRotorUpgradeModules : EnumInfoRotorUpgradeModules.values()) {
                     if (enumInfoRotorUpgradeModules.name.equals(name)) {
-                        map.put(i, new ItemStack(IUItem.water_rotors_upgrade.getStack(enumInfoRotorUpgradeModules.ordinal()), 1));
+                        map.put(i, new ItemStack(IUItem.water_rotors_upgrade.getStack(enumInfoRotorUpgradeModules.ordinal()),
+                                1));
                     }
                 }
             } else {
@@ -237,5 +237,4 @@ public class RotorUpgradeSystem implements IRotorUpgradeSystem {
         }
         return true;
     }
-
 }

@@ -1,0 +1,38 @@
+{
+  "type": "industrialupgrade:handlerho",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:baseore1/saltpeter",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 3,
+      "id": "industrialupgrade:crafting_elements/crafting_463_element",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 2,
+      "id": "industrialupgrade:crafting_elements/crafting_461_element",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 3,
+      "id": "industrialupgrade:crafting_elements/crafting_462_element",
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "input0": 50,
+    "input1": 5,
+    "input2": 45,
+    "temperature": 1000
+  }
+}

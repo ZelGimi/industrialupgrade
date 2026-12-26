@@ -5,7 +5,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 
 public interface IPlayerAbility {
-
     EnumPlayerAbility type();
 
     boolean supports(ItemStack stack);

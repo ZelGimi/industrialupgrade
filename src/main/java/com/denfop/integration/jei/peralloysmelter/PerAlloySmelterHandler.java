@@ -1,6 +1,5 @@
 package com.denfop.integration.jei.peralloysmelter;
 
-
 import com.denfop.integration.jei.JeiIngredientHelper;
 import com.denfop.integration.jei.IJeiVariantRecipe;
 import com.denfop.api.Recipes;
@@ -12,7 +11,6 @@ import java.util.Arrays;
 import java.util.List;
 
 public class PerAlloySmelterHandler implements IJeiVariantRecipe {
-
     public static final List<PerAlloySmelterHandler> recipes = new ArrayList<>();
     public final ItemStack input, input1, input2, input3, input4, output;
     public final short temperature;
@@ -54,7 +52,8 @@ public class PerAlloySmelterHandler implements IJeiVariantRecipe {
             ItemStack output,
             final short temperature,
             BaseMachineRecipe container) {
-        PerAlloySmelterHandler recipe = new PerAlloySmelterHandler(input, input1, input2, input3, input4, output, temperature, container);
+        PerAlloySmelterHandler recipe = new PerAlloySmelterHandler(input, input1, input2, input3, input4, output,
+                temperature, container);
         if (recipes.contains(recipe)) {
             return null;
         }
@@ -79,14 +78,15 @@ public class PerAlloySmelterHandler implements IJeiVariantRecipe {
             try {
                 JeiIngredientHelper.attachInputVariants(addRecipe(container.input.getInputs().get(0).getInputs().get(0),
                         container.input.getInputs().get(1).getInputs().get(0),
-                        container.input.getInputs().get(2).getInputs().get(0), container.input.getInputs().get(3).getInputs().get(0),
+                        container.input.getInputs().get(2).getInputs().get(0), container.input.getInputs().get(3).getInputs()
+                        .get(0),
                         container.input.getInputs().get(4).getInputs().get(0),
-                        container.getOutput().items.get(0), container.getOutput().metadata.getShort("temperature"), container
+                        container.getOutput().items.get(0), container.getOutput().metadata.getShort("temperature"),
+                        container
                 ), container);
             } catch (Exception e) {
                 System.out.println(2);
             }
-
         }
     }
 
@@ -125,7 +125,6 @@ public class PerAlloySmelterHandler implements IJeiVariantRecipe {
     public List<ItemStack> getInputs() {
         return Arrays.asList(input, input1, input2, input3, input4);
     }
-
 
     @Override
     public void setInputVariants(final List<List<ItemStack>> inputVariants) {

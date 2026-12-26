@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism.multimechanism.dual;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.blockentity.MultiBlockEntity;
@@ -16,18 +15,20 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityDoubleCentrifuge extends BlockEntityMultiMachine {
-
     private final SoilPollutionComponent pollutionSoil;
     private final AirPollutionComponent pollutionAir;
 
     public BlockEntityDoubleCentrifuge(BlockPos pos, BlockState state) {
         super(
                 EnumMultiMachine.DOUBLE_Centrifuge.usagePerTick,
-                EnumMultiMachine.DOUBLE_Centrifuge.lenghtOperation, BlockMoreMachine3Entity.doublecentrifuge, pos, state
+                EnumMultiMachine.DOUBLE_Centrifuge.lenghtOperation, BlockMoreMachine3Entity.doublecentrifuge,
+                pos, state
         );
 
-        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("double_centrifuge_soil_pollution_amount", 0.075D)));
-        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("double_centrifuge_air_pollution_amount", 0.1D)));
+        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("double_centrifuge_soil_pollution_amount",
+                0.075D)));
+        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("double_centrifuge_air_pollution_amount",
+                0.1D)));
     }
 
     @Override
@@ -53,5 +54,4 @@ public class BlockEntityDoubleCentrifuge extends BlockEntityMultiMachine {
     public SoundEvent getSound() {
         return EnumSound.centrifuge.getSoundEvent();
     }
-
 }

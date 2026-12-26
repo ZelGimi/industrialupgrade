@@ -25,12 +25,10 @@ import java.util.Locale;
 import java.util.Random;
 
 public class BlockSpace2<T extends Enum<T> & SubEnum> extends BlockCore<T> implements IBlockTag {
-
-
     public BlockSpace2(T[] elements, T element, DataBlock<T, ? extends BlockCore<T>, ? extends ItemBlockCore<T>> dataBlock) {
-        super(Properties.of().mapColor(MapColor.STONE).destroyTime(1f).explosionResistance(5F).sound(SoundType.STONE).requiresCorrectToolForDrops(), elements, element, dataBlock);
+        super(Properties.of().mapColor(MapColor.STONE).destroyTime(1f).explosionResistance(5F).sound(SoundType.STONE).requiresCorrectToolForDrops(),
+                elements, element, dataBlock);
         BlockTagsProvider.list.add(this);
-
     }
 
     @Override
@@ -44,7 +42,7 @@ public class BlockSpace2<T extends Enum<T> & SubEnum> extends BlockCore<T> imple
                                     @Nonnull final BlockState state,
                                     final int fortune) {
         RandomSource rand = world.random;
-        //
+
         NonNullList<ItemStack> ret = NonNullList.create();
         BlockSpace2.Type type = (Type) this.getElement();
         if (type.ordinal() != 2 && type.ordinal() != 3 && type.ordinal() != 6 && type.ordinal() != 12) {
@@ -60,12 +58,9 @@ public class BlockSpace2<T extends Enum<T> & SubEnum> extends BlockCore<T> imple
             ret.add(new ItemStack(this, 1));
         }
         return ret;
-        //
-
     }
 
     public int quantityDropped(int fortune, RandomSource random) {
-
         return quantityDroppedWithBonus(fortune, random);
     }
 
@@ -76,7 +71,6 @@ public class BlockSpace2<T extends Enum<T> & SubEnum> extends BlockCore<T> imple
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> p_49915_) {
-
     }
 
     public int quantityRedstoneDroppedWithBonus(int fortune, Random random) {
@@ -100,14 +94,14 @@ public class BlockSpace2<T extends Enum<T> & SubEnum> extends BlockCore<T> imple
         }
     }
 
-
     @Override
-    public <T extends Enum<T> & SubEnum> BlockState getStateForPlacement(T element, BlockPlaceContext context) {
+    public<T extends Enum<T> & SubEnum> BlockState getStateForPlacement(T element, BlockPlaceContext context) {
         return this.stateDefinition.any();
     }
 
     @Override
-    public <T extends Enum<T> & SubEnum> void fillItemCategory(CreativeModeTab p40569, NonNullList<ItemStack> p40570, T element) {
+    public<T extends Enum<T> & SubEnum> void fillItemCategory(CreativeModeTab p40569, NonNullList<ItemStack> p40570,
+            T element) {
         p40570.add(new ItemStack(this.stateDefinition.any().getBlock()));
     }
 
@@ -199,6 +193,5 @@ public class BlockSpace2<T extends Enum<T> & SubEnum> extends BlockCore<T> imple
         public void setStack(ItemStack stack) {
             this.stack = stack;
         }
-
     }
 }

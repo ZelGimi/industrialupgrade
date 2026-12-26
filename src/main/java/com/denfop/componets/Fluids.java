@@ -27,12 +27,22 @@ import java.io.IOException;
 import java.util.*;
 
 public class Fluids extends AbstractComponent {
-
     public static final Fluid LAVA = net.minecraft.world.level.material.Fluids.LAVA;
     public static final Fluid WATER = net.minecraft.world.level.material.Fluids.WATER;
     public static final Fluid EMPTY = net.minecraft.world.level.material.Fluids.EMPTY;
     protected final List<Fluids.InternalFluidTank> managedTanks = new ArrayList<>();
     protected final List<Supplier<? extends Collection<Fluids.InternalFluidTank>>> unmanagedTanks = new ArrayList();
+
+    private final List<com.denfop.api.recipe.FluidHandlerRecipe> recipeBookHandlers = new ArrayList<>();
+
+    public void registerRecipeBookHandler(com.denfop.api.recipe.FluidHandlerRecipe handler) {
+        if (!recipeBookHandlers.contains(handler))
+            recipeBookHandlers.add(handler);
+    }
+
+    public List<com.denfop.api.recipe.FluidHandlerRecipe> getRecipeBookHandlers() {
+        return Collections.unmodifiableList(recipeBookHandlers);
+    }
 
     public Fluids(BlockEntityInventory parent) {
         super(parent);
@@ -63,11 +73,9 @@ public class Fluids extends AbstractComponent {
         return acceptedFluids::contains;
     }
 
-
     public Fluids.InternalFluidTank addTankInsert(String name, int capacity) {
         return this.addTankInsert(name, capacity, Predicates.alwaysTrue());
     }
-
 
     public Fluids.InternalFluidTank addTankInsert(
             String name,
@@ -123,7 +131,8 @@ public class Fluids extends AbstractComponent {
             Collection<Direction> outputSides,
             Predicate<Fluid> acceptedFluids, Inventory.TypeItemSlot typeItemSlot
     ) {
-        return this.addTank(new Fluids.InternalFluidTank(name, inputSides, outputSides, acceptedFluids, capacity, typeItemSlot));
+        return this.addTank(new Fluids.InternalFluidTank(name, inputSides, outputSides, acceptedFluids, capacity,
+                typeItemSlot));
     }
     boolean hasExtract = false;
     boolean hasInput = false;
@@ -224,17 +233,14 @@ public class Fluids extends AbstractComponent {
         for (final InternalFluidTank tank : this.managedTanks) {
             tank.readFromNBT((CompoundTag) DecoderHandler.decode(is));
         }
-
     }
 
     public void readFromNbt(CompoundTag nbt) {
-
         for (final InternalFluidTank tank : this.managedTanks) {
             if (nbt.contains(tank.identifier, 10)) {
                 tank.readFromNBT(nbt.getCompound(tank.identifier));
             }
         }
-
     }
 
     public CompoundTag writeToNbt() {
@@ -255,7 +261,7 @@ public class Fluids extends AbstractComponent {
     }
 
     @Override
-    public <T> T getCapability(Capability<T> cap, Direction side) {
+    public<T> T getCapability(Capability<T> cap, Direction side) {
         return cap == ForgeCapabilities.FLUID_HANDLER ? (T) new FluidHandler(side) : super.getCapability(
                 cap,
                 side)
@@ -265,7 +271,6 @@ public class Fluids extends AbstractComponent {
     public List<InternalFluidTank> getManagedTanks() {
         return managedTanks;
     }
-
 
     public Iterable<Fluids.InternalFluidTank> getAllTanks() {
         if (this.unmanagedTanks.isEmpty()) {
@@ -283,7 +288,6 @@ public class Fluids extends AbstractComponent {
     }
 
     public static class InternalFluidTank extends FluidTank {
-
         protected final String identifier;
         List<String> fluidList = new ArrayList<>();
         private Inventory.TypeItemSlot typeItemSlot;
@@ -309,7 +313,6 @@ public class Fluids extends AbstractComponent {
             for (Fluid fluid1 : fluidList1) {
                 fluidList.add(Localization.translate(fluid1.getFluidType().getDescriptionId()));
             }
-
         }
 
         public String getIdentifier() {
@@ -325,7 +328,7 @@ public class Fluids extends AbstractComponent {
         public void readPacket(CustomPacketBuffer packetBuffer) {
             this.fluid = FluidStack.readFromPacket(packetBuffer);
         }
-
+        public int modeFluid;
         public List<String> getFluidList() {
             return fluidList;
         }
@@ -353,11 +356,9 @@ public class Fluids extends AbstractComponent {
             return this.typeItemSlot.isOutput();
         }
 
-
         public boolean isFluidValid(FluidStack stack) {
             return this.acceptsFluid(stack.getFluid());
         }
-
 
         public boolean acceptsFluid(Fluid fluid) {
             return this.acceptedFluids.apply(fluid);
@@ -374,7 +375,6 @@ public class Fluids extends AbstractComponent {
             for (Fluid fluid1 : fluidList1) {
                 fluidList.add(Localization.translate(fluid1.getFluidType().getDescriptionId()));
             }
-
         }
 
         public boolean canFill(Direction side) {
@@ -388,26 +388,23 @@ public class Fluids extends AbstractComponent {
         public void setCanAccept(boolean b) {
             this.canAccept = b;
         }
-
     }
 
     private class FluidHandler implements IFluidHandler {
-
         private final Direction side;
 
         FluidHandler(Direction side) {
             this.side = side;
         }
 
-
         @Override
         public int getTanks() {
             return Fluids.this.managedTanks.size();
         }
 
-
         @Override
-        public @NotNull FluidStack getFluidInTank(int tank) {
+        public @NotNull
+        FluidStack getFluidInTank(int tank) {
             return Fluids.this.managedTanks.get(tank).getFluid();
         }
 
@@ -421,72 +418,83 @@ public class Fluids extends AbstractComponent {
             return Fluids.this.managedTanks.get(tank).acceptsFluid(stack.getFluid());
         }
 
-
         @Override
         public int fill(FluidStack resource, FluidAction action) {
-            if (resource != null && resource.getAmount() > 0) {
-                int total = 0;
-                FluidStack missing = resource.copy();
-                for (final InternalFluidTank tank : Fluids.this.getAllTanks()) {
-                    if (tank.canFill(this.side)) {
-                        total += tank.fill(missing, action);
-                        missing.setAmount(resource.getAmount() - total);
-                        if (missing.getAmount() <= 0) {
-                            break;
-                        }
-                    }
-                }
-
-                return total;
-            } else {
+            if (resource == null || resource.isEmpty()) {
                 return 0;
             }
+            int total = 0;
+            FluidStack missing = resource.copy();
+            for (final InternalFluidTank tank : Fluids.this.getAllTanks()) {
+                if (!tank.canFill(this.side)) {
+                    continue;
+                }
+                int filled = tank.fill(missing, action);
+                if (filled > 0 && action == FluidAction.EXECUTE) {
+                    tank.modeFluid = 1;
+                }
+                total += filled;
+                if (total >= resource.getAmount()) {
+                    break;
+                }
+                missing.setAmount(resource.getAmount() - total);
+            }
+            return total;
         }
 
         @Override
-        public @NotNull FluidStack drain(FluidStack resource, FluidAction action) {
-            if (resource != null && resource.getAmount() > 0) {
-                FluidStack ret = new FluidStack(resource.getFluid(), 0);
-
-                for (final InternalFluidTank tank : Fluids.this.getAllTanks()) {
-                    if (tank.canDrain(this.side)) {
-                        FluidStack inTank = tank.getFluid();
-                        if (!inTank.isEmpty() && inTank.getFluid() == resource.getFluid()) {
-                            FluidStack add = tank.drain(resource.getAmount() - ret.getAmount(), action);
-                            if (!add.isEmpty()) {
-                                assert add.getFluid() == resource.getFluid();
-
-                                ret.setAmount(ret.getAmount() + add.getAmount());
-                                if (ret.getAmount() >= resource.getAmount()) {
-                                    break;
-                                }
-                            }
-                        }
-                    }
-                }
-
-                return ret.getAmount() == 0 ? FluidStack.EMPTY : ret;
-            } else {
+        public @NotNull
+        FluidStack drain(FluidStack resource, FluidAction action) {
+            if (resource == null || resource.isEmpty()) {
                 return FluidStack.EMPTY;
             }
+            FluidStack result = FluidStack.EMPTY;
+            int total = 0;
+            for (final InternalFluidTank tank : Fluids.this.getAllTanks()) {
+                if (!tank.canDrain(this.side)) {
+                    continue;
+                }
+                FluidStack inTank = tank.getFluid();
+                if (inTank.isEmpty() || !inTank.isFluidEqual(resource)) {
+                    continue;
+                }
+                FluidStack requested = resource.copy();
+                requested.setAmount(resource.getAmount() - total);
+                FluidStack drained = tank.drain(requested, action);
+                if (drained.isEmpty()) {
+                    continue;
+                }
+                if (action == FluidAction.EXECUTE) {
+                    tank.modeFluid = 1;
+                }
+                total += drained.getAmount();
+                if (result.isEmpty()) {
+                    result = drained.copy();
+                } else {
+                    result.setAmount(total);
+                }
+                if (total >= resource.getAmount()) {
+                    break;
+                }
+            }
+            return result;
         }
 
         @Override
-        public @NotNull FluidStack drain(int maxDrain, FluidAction action) {
-            Iterable<InternalFluidTank> tanks = Fluids.this.getAllTanks();
-            for (final InternalFluidTank tank : tanks) {
-                if (tank.canDrain(this.side)) {
-                    FluidStack stack = tank.drain(maxDrain, action);
-                    if (!stack.isEmpty()) {
-                        stack.setAmount(maxDrain);
-                        return this.drain(stack, action);
-                    }
-                }
+        public @NotNull
+        FluidStack drain(int maxDrain, FluidAction action) {
+            if (maxDrain <= 0) {
+                return FluidStack.EMPTY;
             }
 
+            for (final InternalFluidTank tank : Fluids.this.getAllTanks()) {
+                if (tank.canDrain(this.side) && !tank.getFluid().isEmpty()) {
+                    FluidStack requested = tank.getFluid().copy();
+                    requested.setAmount(maxDrain);
+                    return this.drain(requested, action);
+                }
+            }
             return FluidStack.EMPTY;
         }
     }
-
-
 }

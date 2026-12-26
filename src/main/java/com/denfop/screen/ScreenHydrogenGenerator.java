@@ -14,7 +14,6 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
 public class ScreenHydrogenGenerator<T extends ContainerMenuHydrogenGenerator> extends ScreenMain<ContainerMenuHydrogenGenerator> {
-
     public ContainerMenuHydrogenGenerator container;
     public String name;
 
@@ -22,7 +21,7 @@ public class ScreenHydrogenGenerator<T extends ContainerMenuHydrogenGenerator> e
         super(container1);
         this.container = container1;
         this.name = Localization.translate((container.base).getName());
-        this.addWidget(TankWidget.createNormal(this, 70, 20, (container.base).fluidTank));
+        this.addWidget(TankWidget.createNormal(this, 70, 20,(container.base).fluidTank));
         this.addComponent(new ScreenWidget(this, 3, 14, EnumTypeComponent.SOUND_BUTTON,
                 new WidgetDefault<>(new ComponentSoundButton(this.container.base, 10, this.container.base))
         ));
@@ -33,7 +32,6 @@ public class ScreenHydrogenGenerator<T extends ContainerMenuHydrogenGenerator> e
                 new WidgetDefault<>(new EmptyWidget())
         ));
     }
-
 
     @Override
     protected ResourceLocation getTexture() {
@@ -47,9 +45,5 @@ public class ScreenHydrogenGenerator<T extends ContainerMenuHydrogenGenerator> e
             bindTexture(new ResourceLocation("industrialupgrade", "textures/gui/infobutton.png"));
             this.drawTexturedRect(poseStack, 3.0D, 3.0D, 10.0D, 10.0D, 0.0D, 0.0D);
         }
-
-
     }
-
-
 }

@@ -1,0 +1,29 @@
+{
+  "type": "industrialupgrade:centrifuge",
+  "inputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "forge:purifiedcrushed/cadmium",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "forge:dusts/cadmium",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:smalldust/germanium",
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "minHeat": 2000
+  }
+}

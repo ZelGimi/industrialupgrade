@@ -17,7 +17,6 @@ public class ItemBlockRadiationOre extends ItemBlockCore<BlocksRadiationOre.Type
         return this;
     }
 
-
     @Override
     public String[] getTags() {
         return new String[]{"forge:ores/" + getElement().getName().split("_")[0], "forge:ores"};

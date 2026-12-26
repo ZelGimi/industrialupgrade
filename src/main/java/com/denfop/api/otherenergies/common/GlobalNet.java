@@ -9,7 +9,6 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class GlobalNet implements IGlobalNet {
-
     private final EnergyType type;
     Map<ResourceKey<Level>, ILocalNet> worldILocalNetMap = new HashMap<>(3);
 
@@ -39,7 +38,6 @@ public class GlobalNet implements IGlobalNet {
         } else {
             localNet.addTile(var2);
         }
-
     }
 
     @Override
@@ -48,9 +46,7 @@ public class GlobalNet implements IGlobalNet {
         if (localNet != null) {
             localNet.removeTile(var2);
         }
-
     }
-
 
     @Override
     public ILocalNet getLocalSystem(final Level world) {
@@ -91,5 +87,4 @@ public class GlobalNet implements IGlobalNet {
         }
         return null;
     }
-
 }

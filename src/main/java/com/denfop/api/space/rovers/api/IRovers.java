@@ -4,7 +4,6 @@ import com.denfop.api.space.rovers.enums.EnumTypeRovers;
 import net.minecraft.world.item.ItemStack;
 
 public interface IRovers {
-
     String getName();
 
     EnumTypeRovers getType();
@@ -12,5 +11,4 @@ public interface IRovers {
     IRoversItem getItem();
 
     ItemStack getItemStack();
-
 }

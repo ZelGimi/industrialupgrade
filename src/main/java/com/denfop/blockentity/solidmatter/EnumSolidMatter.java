@@ -14,7 +14,6 @@ public enum EnumSolidMatter {
     SUN(new ItemStack(IUItem.matter.getItemFromMeta(1), 1)),
     ;
 
-
     public final ItemStack stack;
 
     EnumSolidMatter(ItemStack stack) {

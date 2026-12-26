@@ -4,7 +4,6 @@ import com.denfop.blockentity.mechanism.BlockEntitySolidStateElectrolyzer;
 import net.minecraft.world.entity.player.Player;
 
 public class ContainerMenuSolidStateElectrolyzer extends ContainerMenuFullInv<BlockEntitySolidStateElectrolyzer> {
-
     public ContainerMenuSolidStateElectrolyzer(Player var1, BlockEntitySolidStateElectrolyzer tileEntity1) {
         super(var1, tileEntity1, 206);
 
@@ -20,5 +19,4 @@ public class ContainerMenuSolidStateElectrolyzer extends ContainerMenuFullInv<Bl
             ));
         }
     }
-
 }

@@ -16,7 +16,6 @@ public class ItemIngots<T extends Enum<T> & SubEnum> extends ItemMain<T> impleme
         super(new Item.Properties(), element);
     }
 
-
     @Override
     public Item getItem() {
         return this;

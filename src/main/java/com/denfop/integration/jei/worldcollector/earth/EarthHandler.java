@@ -1,6 +1,5 @@
 package com.denfop.integration.jei.worldcollector.earth;
 
-
 import com.denfop.integration.jei.JeiIngredientHelper;
 import com.denfop.integration.jei.IJeiVariantRecipe;
 import com.denfop.api.Recipes;
@@ -11,9 +10,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class EarthHandler implements IJeiVariantRecipe {
-
     private static final List<EarthHandler> recipes = new ArrayList<>();
-    
+
     private List<List<ItemStack>> inputVariants = new ArrayList<>();
 private final ItemStack input, output;
     private final double need;
@@ -81,7 +79,6 @@ private final ItemStack input, output;
         return input;
     }
 
-
     public ItemStack getOutput() {
         return output.copy();
     }
@@ -89,8 +86,6 @@ private final ItemStack input, output;
     public boolean matchesInput(ItemStack is) {
         return true;
     }
-
-
 
     @Override
     public void setInputVariants(final List<List<ItemStack>> inputVariants) {

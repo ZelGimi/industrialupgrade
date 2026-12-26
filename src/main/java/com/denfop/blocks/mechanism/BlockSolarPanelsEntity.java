@@ -20,7 +20,6 @@ import javax.annotation.Nonnull;
 import java.util.Set;
 
 public enum BlockSolarPanelsEntity implements MultiBlockEntity {
-
     advanced_solar_paneliu(BlockEntityAdvancedSolarPanel.class, 0, Rarity.RARE),
     hybrid_solar_paneliu(BlockEntityHybridSolarPanel.class, 1, Rarity.RARE),
     ultimate_solar_paneliu(BlockEntityUltimateSolarPanel.class, 2, Rarity.EPIC),
@@ -36,9 +35,7 @@ public enum BlockSolarPanelsEntity implements MultiBlockEntity {
     graviton_solar_panel(BlockEntityGravitonSolarPanel.class, 12, Rarity.EPIC),
     quark_solar_panel(BlockEntityQuarkSolarPanel.class, 13, Rarity.EPIC),
 
-
     ;
-
 
     private final Class<? extends BlockEntityBase> teClass;
     private final int itemMeta;
@@ -54,8 +51,6 @@ public enum BlockSolarPanelsEntity implements MultiBlockEntity {
         this.teClass = teClass;
         this.itemMeta = itemMeta;
         this.rarity = rarity;
-
-
     }
 
     ;
@@ -79,9 +74,9 @@ public enum BlockSolarPanelsEntity implements MultiBlockEntity {
         }
         if (this.teClass != null) {
             try {
-                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO, defaultState);
+                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO,
+                        defaultState);
             } catch (Exception e) {
-
             }
         }
     }
@@ -101,7 +96,6 @@ public enum BlockSolarPanelsEntity implements MultiBlockEntity {
         this.blockType = blockEntityType;
     }
 
-
     @Override
     public String getMainPath() {
         return "machines";
@@ -117,7 +111,6 @@ public enum BlockSolarPanelsEntity implements MultiBlockEntity {
         return this.itemMeta;
     }
 
-
     @Override
     public boolean hasItem() {
         return true;
@@ -130,7 +123,6 @@ public enum BlockSolarPanelsEntity implements MultiBlockEntity {
 
     @Override
     public boolean hasActive() {
-        // TODO Auto-generated method stub
         return true;
     }
 

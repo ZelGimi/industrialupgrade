@@ -9,11 +9,9 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityPerVending extends BlockEntityBaseVending {
-
     public BlockEntityPerVending(BlockPos pos, BlockState state) {
         super(EnumTypeStyle.PERFECT, BlockBaseMachine3Entity.per_vending, pos, state);
     }
-
 
     @Override
     public BlockTileEntity getBlock() {
@@ -24,5 +22,4 @@ public class BlockEntityPerVending extends BlockEntityBaseVending {
     public MultiBlockEntity getTeBlock() {
         return BlockBaseMachine3Entity.per_vending;
     }
-
 }

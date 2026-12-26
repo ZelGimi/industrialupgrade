@@ -1,7 +1,6 @@
 package com.denfop.api.windsystem;
 
 public class Wind {
-
     private int time;
     private double Wind_Strength;
 
@@ -25,5 +24,4 @@ public class Wind {
     public void setWind_Strength(double Wind_Strength) {
         this.Wind_Strength = Wind_Strength;
     }
-
 }

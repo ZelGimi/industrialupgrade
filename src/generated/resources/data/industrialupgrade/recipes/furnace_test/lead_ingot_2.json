@@ -1,0 +1,20 @@
+{
+  "type": "industrialupgrade:furnace_test",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:raw_metals/raw_lead",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:itemingots/lead_ingot",
+      "toFluidRecipe": false
+    }
+  ]
+}

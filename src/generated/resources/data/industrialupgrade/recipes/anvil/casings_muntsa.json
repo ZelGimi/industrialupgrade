@@ -1,0 +1,20 @@
+{
+  "type": "industrialupgrade:anvil",
+  "inputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "forge:plates/muntsa",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "tag",
+      "amount": 2,
+      "id": "forge:casings/muntsa",
+      "toFluidRecipe": false
+    }
+  ]
+}

@@ -15,11 +15,9 @@ public enum StorageSystemCableType implements SubEnum, ICableItem {
     private static final Map<String, StorageSystemCableType> nameMap = new HashMap<>();
 
     static {
-
         for (StorageSystemCableType type : values) {
             nameMap.put(type.getName(), type);
         }
-
     }
 
     public final int maxInsulation;
@@ -68,7 +66,6 @@ public enum StorageSystemCableType implements SubEnum, ICableItem {
     public String getMainPath() {
         return "storagecable";
     }
-
 
     @Override
     public ResourceLocation getRecourse() {

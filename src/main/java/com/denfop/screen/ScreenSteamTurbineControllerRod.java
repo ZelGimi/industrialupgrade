@@ -15,8 +15,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 
 public class ScreenSteamTurbineControllerRod<T extends ContainerMenuSteamTurbineControllerRod> extends ScreenMain<ContainerMenuSteamTurbineControllerRod> {
-
-
     private final ItemStack stack;
 
     public ScreenSteamTurbineControllerRod(ContainerMenuSteamTurbineControllerRod guiContainer) {
@@ -47,23 +45,23 @@ public class ScreenSteamTurbineControllerRod<T extends ContainerMenuSteamTurbine
                 }
             }
         }
-
     }
-
 
     @Override
     protected void drawForegroundLayer(GuiGraphics poseStack, final int par1, final int par2) {
         super.drawForegroundLayer(poseStack, par1, par2);
         for (int i = 0; i < this.container.base.getRods().size(); i++) {
             BlockPos pos = container.base.getRods().get(i).getPos();
-            new TooltipWidget(this, 6 + (i) * 21, 34, 18, 18).withTooltip(com.denfop.utils.ModUtils.cleanComponentString(stack.getDisplayName().getString()) + "\n" + "x" +
-                    ": " + pos.getX() + " y: " + pos.getY() + " z: " + pos.getZ()).drawForeground(poseStack, par1, par2);
-
+            new TooltipWidget(this, 6 + (i) * 21, 34, 18, 18).withTooltip(stack.getHoverName().getString()
+                    + "\n" + "x" +
+                    ": " + pos.getX() + " y: " + pos.getY() + " z: " + pos.getZ()).drawForeground(poseStack,
+                    par1, par2);
         }
     }
 
     @Override
-    protected void drawGuiContainerBackgroundLayer(GuiGraphics poseStack, final float partialTicks, final int mouseX, final int mouseY) {
+    protected void drawGuiContainerBackgroundLayer(GuiGraphics poseStack, final float partialTicks, final int mouseX,
+            final int mouseY) {
         super.drawGuiContainerBackgroundLayer(poseStack, partialTicks, mouseX, mouseY);
         this.bindTexture();
         for (int i = 0; i < this.container.base.getRods().size(); i++) {
@@ -72,16 +70,13 @@ public class ScreenSteamTurbineControllerRod<T extends ContainerMenuSteamTurbine
                             .getRods()
                             .get(i);
             if (tileMultiBlockBase.getRods().size() == 4) {
-                drawTexturedModalRect(poseStack, this.guiLeft + 5 + (i) * 21, this.guiTop + 33, 236, 21, 20, 20);
-
+                drawTexturedModalRect(poseStack, this.guiLeft + 5 + (i) * 21, this.guiTop + 33, 236, 21, 20,
+                        20);
             }
-
-
         }
     }
 
     public ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guisteamturbine_controllerblade.png");
     }
-
 }

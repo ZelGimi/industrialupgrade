@@ -1,0 +1,20 @@
+{
+  "type": "industrialupgrade:cutting",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:graphene_plate",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 4,
+      "id": "industrialupgrade:graphene_wire",
+      "toFluidRecipe": false
+    }
+  ]
+}

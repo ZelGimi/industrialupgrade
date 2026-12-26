@@ -20,12 +20,10 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 import javax.annotation.Nonnull;
 
 public class ItemStackAgriculturalAnalyzer extends ItemStackInventory {
-
     public final int inventorySize;
     public final ItemStack itemStack1;
     public Genome genome;
     public Crop crop;
-
 
     public ItemStackAgriculturalAnalyzer(Player player, ItemStack stack, int inventorySize) {
         super(player, stack, inventorySize);
@@ -34,7 +32,6 @@ public class ItemStackAgriculturalAnalyzer extends ItemStackInventory {
     }
 
     public boolean isItemValidForSlot(int i, ItemStack itemstack) {
-
         return itemstack.getItem() instanceof CropItem;
     }
 
@@ -48,7 +45,7 @@ public class ItemStackAgriculturalAnalyzer extends ItemStackInventory {
         for (int i = 0; i < this.inventory.length; ++i) {
             if (!ModUtils.isEmpty(this.inventory[i])) {
                 CompoundTag nbt = new CompoundTag();
-                nbt.putByte("Slot", (byte) i);
+                nbt.putByte("Slot",(byte) i);
                 this.inventory[i].save(nbt);
                 contentList.add(nbt);
             }
@@ -67,12 +64,9 @@ public class ItemStackAgriculturalAnalyzer extends ItemStackInventory {
         return new ScreenAgriculturalAnalyzer((ContainerMenuAgriculturalAnalyzer) isAdmin, itemStack1);
     }
 
-
     @Override
     public void addInventorySlot(final Inventory var1) {
-
     }
-
 
     public ItemStack get(int index) {
         return this.inventory[index];
@@ -83,7 +77,6 @@ public class ItemStackAgriculturalAnalyzer extends ItemStackInventory {
             throw new IllegalArgumentException("invalid array size");
         } else {
             System.arraycopy(backup, 0, this.inventory, 0, this.inventory.length);
-
         }
     }
 
@@ -95,7 +88,6 @@ public class ItemStackAgriculturalAnalyzer extends ItemStackInventory {
     public boolean hasCustomName() {
         return false;
     }
-
 
     protected ItemStack[] backup() {
         ItemStack[] ret = new ItemStack[this.inventory.length];
@@ -124,6 +116,4 @@ public class ItemStackAgriculturalAnalyzer extends ItemStackInventory {
     public int getStackSizeLimit() {
         return 64;
     }
-
-
 }

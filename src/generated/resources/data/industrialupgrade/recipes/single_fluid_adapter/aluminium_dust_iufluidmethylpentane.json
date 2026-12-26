@@ -1,0 +1,44 @@
+{
+  "type": "industrialupgrade:single_fluid_adapter",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 4,
+      "id": "industrialupgrade:itemdust/aluminium_dust",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "fluid",
+      "amount": 400,
+      "id": "industrialupgrade:iufluidpropane",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 4,
+      "id": "industrialupgrade:itemdust/aluminium_dust",
+      "toFluidRecipe": true
+    },
+    {
+      "type": "fluid",
+      "amount": 400,
+      "id": "industrialupgrade:iufluidpropane",
+      "toFluidRecipe": true
+    }
+  ],
+  "isFluidRecipe": true,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 4,
+      "id": "industrialupgrade:itemdust/aluminium_dust",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "fluid",
+      "amount": 200,
+      "id": "industrialupgrade:iufluidmethylpentane",
+      "toFluidRecipe": true
+    }
+  ]
+}

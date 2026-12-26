@@ -57,7 +57,6 @@ import java.util.stream.Collectors;
 public class BlockEntityElectricBlock extends BlockEntityInventory implements
         IUpdatableTileEvent,
         Storage {
-
     public final WirelessComponent wirelessComponent;
     public final double tier;
     public final boolean chargepad;
@@ -84,17 +83,17 @@ public class BlockEntityElectricBlock extends BlockEntityInventory implements
     private byte redstoneMode = 0;
     private Player player;
 
-
-    public BlockEntityElectricBlock(double tier1, double output1, double maxStorage1, boolean chargepad, String name, MultiBlockEntity block, BlockPos pos, BlockState state) {
+    public BlockEntityElectricBlock(double tier1, double output1, double maxStorage1, boolean chargepad, String name,
+            MultiBlockEntity block, BlockPos pos, BlockState state) {
         super(block, pos, state);
         this.tier = tier1;
         this.output = EnergyNetGlobal.instance.getPowerFromTier((int) tier);
         this.maxStorage2 = maxStorage1 * 4;
         this.chargepad = chargepad;
         this.name = name;
-        this.inputslotA = new InventoryCharge(this, (int) tier);
+        this.inputslotA = new InventoryCharge(this,(int) tier);
 
-        this.inputslotB = new InventoryDischarge(this, (int) tier);
+        this.inputslotB = new InventoryDischarge(this,(int) tier);
         this.inputslotC = new InventoryElectricBlock(this, 3, 2);
         this.output_plus = 0;
         this.temp = 0;
@@ -113,16 +112,16 @@ public class BlockEntityElectricBlock extends BlockEntityInventory implements
         this.energy.addManagedSlot(this.inputslotB);
         this.redstone = this.addComponent(new Redstone(this));
         this.wirelessComponent = this.addComponent(new WirelessComponent(this));
-
     }
 
-    public BlockEntityElectricBlock(EnumElectricBlock electricBlock, MultiBlockEntity block, BlockPos pos, BlockState state) {
-        this(electricBlock.tier, electricBlock.producing, electricBlock.maxstorage, electricBlock.chargepad, electricBlock.name1, block, pos, state);
+    public BlockEntityElectricBlock(EnumElectricBlock electricBlock, MultiBlockEntity block, BlockPos pos,
+            BlockState state) {
+        this(electricBlock.tier, electricBlock.producing, electricBlock.maxstorage, electricBlock.chargepad,
+                electricBlock.name1, block, pos, state);
         electricblock = electricBlock;
     }
 
     public EnumElectricBlock getElectricBlock() {
-
         return electricblock;
     }
 
@@ -136,8 +135,6 @@ public class BlockEntityElectricBlock extends BlockEntityInventory implements
     }
 
     public ItemStack getItem(Player player, HitResult target) {
-
-
         return super.getPickBlock(player, target);
     }
 
@@ -149,7 +146,6 @@ public class BlockEntityElectricBlock extends BlockEntityInventory implements
         if (totalEnergy > 0.0D) {
             CompoundTag nbt = ModUtils.nbt(stack);
             nbt.putDouble("energy", Math.round(totalEnergy * retainedRatio));
-
         }
         return super.getPickBlock(player, target);
     }
@@ -176,7 +172,8 @@ public class BlockEntityElectricBlock extends BlockEntityInventory implements
             this.getWorld().playSound(null, this.pos, getSound(), SoundSource.BLOCKS, 1F, 1);
         } else if (soundEvent == 1) {
             new PacketStopSound(getWorld(), this.pos);
-            this.getWorld().playSound(null, this.pos, EnumSound.InterruptOne.getSoundEvent(), SoundSource.BLOCKS, 1F, 1);
+            this.getWorld().playSound(null, this.pos, EnumSound.InterruptOne.getSoundEvent(), SoundSource.BLOCKS,
+                    1F, 1);
         } else {
             new PacketStopSound(getWorld(), this.pos);
         }
@@ -192,11 +189,10 @@ public class BlockEntityElectricBlock extends BlockEntityInventory implements
 
     @Override
     public void addInformation(final ItemStack itemStack, final List<String> info) {
-
-
         info.add(Localization.translate("iu.item.tooltip.Output") + " " + ModUtils.getString(EnergyNetGlobal.instance.getPowerFromTier(
                 this.energy.getSourceTier())) + " EF/t ");
-        info.add(Localization.translate("iu.item.tooltip.Capacity") + " " + ModUtils.getString(this.energy.getCapacity()) + " EF ");
+        info.add(Localization.translate("iu.item.tooltip.Capacity") + " " + ModUtils.getString(this.energy.getCapacity())
+                + " EF ");
         CompoundTag nbttagcompound = ModUtils.nbt(itemStack);
         if (this.energy == null || this.energy.getEnergy() == 0) {
             info.add(Localization.translate("iu.item.tooltip.Store") + " " + ModUtils.getString(nbttagcompound.getDouble("energy"))
@@ -206,8 +202,6 @@ public class BlockEntityElectricBlock extends BlockEntityInventory implements
                     + " EF ");
         }
         info.add(Localization.translate("iu.tier") + ModUtils.getString(this.tier));
-
-
     }
 
     public ContainerMenuElectricBlock getGuiContainer(Player player) {
@@ -215,7 +209,8 @@ public class BlockEntityElectricBlock extends BlockEntityInventory implements
     }
 
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player entityPlayer, ContainerMenuBase<? extends CustomWorldContainer> isAdmin) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player entityPlayer,
+            ContainerMenuBase<? extends CustomWorldContainer> isAdmin) {
         return new ScreenElectricBlock((ContainerMenuElectricBlock) isAdmin);
     }
 
@@ -230,15 +225,12 @@ public class BlockEntityElectricBlock extends BlockEntityInventory implements
                         Arrays.stream(Direction.values())
                                 .filter(facing -> facing != this.getFacing())
                                 .collect(Collectors.toList()), Collections.singletonList(this.getFacing()));
-
             } else {
                 this.energy.setDirections(
 
                         Arrays.stream(Direction.values())
                                 .filter(facing1 -> facing1 != Direction.UP && facing1 != getFacing())
                                 .collect(Collectors.toList()), Collections.singletonList(this.getFacing()));
-
-
             }
         }
         wirelessComponent.setEnergySource((EnergySource) this.energy.getDelegate());
@@ -260,7 +252,6 @@ public class BlockEntityElectricBlock extends BlockEntityInventory implements
         return this.energy.getEnergy();
     }
 
-
     @Override
     public double getOutput() {
         return this.output;
@@ -271,7 +262,6 @@ public class BlockEntityElectricBlock extends BlockEntityInventory implements
             IUCore.proxy.messagePlayer(player, Localization.translate("iu.error"));
             return;
         }
-
 
         for (ItemStack current : player.getInventory().armor) {
             if (current != null) {
@@ -284,7 +274,6 @@ public class BlockEntityElectricBlock extends BlockEntityInventory implements
             }
         }
         player.containerMenu.broadcastChanges();
-
     }
 
     @OnlyIn(Dist.CLIENT)
@@ -323,22 +312,21 @@ public class BlockEntityElectricBlock extends BlockEntityInventory implements
         if (!(itemstack.getItem() instanceof EnergyItem)) {
             return;
         }
-        double freeamount = ElectricItem.manager.charge(itemstack, Double.POSITIVE_INFINITY, Integer.MAX_VALUE, true, true);
+        double freeamount = ElectricItem.manager.charge(itemstack, Double.POSITIVE_INFINITY, Integer.MAX_VALUE,
+                true, true);
         double charge;
         if (freeamount > 0.0D) {
             charge = Math.min(freeamount, chargefactor);
-            charge = Math.min(charge, ((EnergyItem) itemstack.getItem()).getTransferEnergy(itemstack));
+            charge = Math.min(charge,((EnergyItem) itemstack.getItem()).getTransferEnergy(itemstack));
             if (this.energy.getEnergy() < charge) {
                 charge = this.energy.getEnergy();
             }
-            this.energy.useEnergy(ElectricItem.manager.charge(itemstack, charge, (int) this.tier, true, false));
+            this.energy.useEnergy(ElectricItem.manager.charge(itemstack, charge,(int) this.tier, true, false));
         }
-
     }
 
     public float getChargeLevel() {
-
-        float ret = (float) ((float) this.energy.getEnergy() / (this.energy.getCapacity()));
+        float ret = (float)((float) this.energy.getEnergy() / (this.energy.getCapacity()));
 
         if (ret > 1.0F) {
             ret = 1.0F;
@@ -346,15 +334,13 @@ public class BlockEntityElectricBlock extends BlockEntityInventory implements
         return ret;
     }
 
-
     public void module_charge(Player entityPlayer) {
-
         if (this.movementcharge) {
-
             for (ItemStack armorcharged : entityPlayer.getInventory().armor) {
                 if (armorcharged != null) {
                     if (armorcharged.getItem() instanceof EnergyItem && this.energy.getEnergy() > 0) {
-                        double sent = ElectricItem.manager.charge(armorcharged, this.energy.getEnergy(), 2147483647, true,
+                        double sent = ElectricItem.manager.charge(armorcharged, this.energy.getEnergy(), 2147483647,
+                                true,
                                 false
                         );
                         entityPlayer.containerMenu.broadcastChanges();
@@ -365,27 +351,23 @@ public class BlockEntityElectricBlock extends BlockEntityInventory implements
                             CommonProxy.sendPlayerMessage(
                                     entityPlayer,
                                     Localization.translate("successfully.charged")
-                                            + com.denfop.utils.ModUtils.cleanComponentString(armorcharged.getDisplayName().getString())
+                                            + armorcharged.getHoverName().getString()
                                             + Localization.translate("iu.sendenergy")
                                             + ModUtils.getString(sent) + " EF"
                             );
                             entityPlayer.containerMenu.broadcastChanges();
                         }
-
-
                     }
-
                 }
-
             }
-
         }
 
         if (this.movementchargeitem) {
             for (ItemStack charged : entityPlayer.getInventory().items) {
                 if (charged != null) {
                     if (charged.getItem() instanceof EnergyItem && this.energy.getEnergy() > 0) {
-                        double sent = ElectricItem.manager.charge(charged, this.energy.getEnergy(), 2147483647, true, false);
+                        double sent = ElectricItem.manager.charge(charged, this.energy.getEnergy(), 2147483647,
+                                true, false);
 
                         this.energy.useEnergy(sent);
                         this.needsInvUpdate = (sent > 0.0D);
@@ -393,20 +375,15 @@ public class BlockEntityElectricBlock extends BlockEntityInventory implements
                             CommonProxy.sendPlayerMessage(
                                     entityPlayer,
                                     Localization.translate("successfully.charged")
-                                            + com.denfop.utils.ModUtils.cleanComponentString(charged.getDisplayName().getString())
+                                            + charged.getHoverName().getString()
                                             + Localization.translate("iu.sendenergy")
                                             + ModUtils.getString(sent) + " EF"
                             );
                             entityPlayer.containerMenu.broadcastChanges();
                         }
-
-
                     }
-
                 }
-
             }
-
         }
     }
 
@@ -420,7 +397,6 @@ public class BlockEntityElectricBlock extends BlockEntityInventory implements
 
     protected void updatePlayer(Player entity) {
         this.player = entity;
-
     }
 
     public void onEntityCollision(Entity entity) {
@@ -429,16 +405,12 @@ public class BlockEntityElectricBlock extends BlockEntityInventory implements
             if (this.chargepad && this.canEntityDestroy(entity)) {
                 this.updatePlayer((Player) entity);
             }
-
         }
-
     }
-
 
     public void updateEntityServer() {
         super.updateEntityServer();
         if (!load) {
-
             this.inputslotC.wirelessmodule();
             this.load = true;
         }
@@ -473,7 +445,6 @@ public class BlockEntityElectricBlock extends BlockEntityInventory implements
         return this.energy.getCapacity();
     }
 
-
     public int addEnergy(int amount) {
         this.energy.addEnergy(amount);
         return amount;
@@ -483,7 +454,6 @@ public class BlockEntityElectricBlock extends BlockEntityInventory implements
     public int getTier() {
         return this.energy.getSinkTier();
     }
-
 
     public void onPlaced(ItemStack stack, LivingEntity placer, Direction facing) {
         super.onPlaced(stack, placer, facing);
@@ -520,7 +490,6 @@ public class BlockEntityElectricBlock extends BlockEntityInventory implements
             if (totalEnergy > 0.0D) {
                 CompoundTag nbt = ModUtils.nbt(drop);
                 nbt.putDouble("energy", Math.round(totalEnergy * retainedRatio));
-
             }
         }
         return drop;
@@ -534,12 +503,10 @@ public class BlockEntityElectricBlock extends BlockEntityInventory implements
             if (totalEnergy > 0.0D) {
                 CompoundTag nbt = ModUtils.nbt(drop);
                 nbt.putDouble("energy", Math.round(totalEnergy * retainedRatio));
-
             }
         }
         return drop;
     }
-
 
     public void readFromNBT(CompoundTag nbttagcompound) {
         super.readFromNBT(nbttagcompound);
@@ -565,8 +532,6 @@ public class BlockEntityElectricBlock extends BlockEntityInventory implements
                             .stream()
                             .filter(facing1 -> facing1 != Direction.UP && facing1 != getFacing())
                             .collect(Collectors.toList()), Collections.singletonList(this.getFacing()));
-
-
         }
     }
 
@@ -577,13 +542,13 @@ public class BlockEntityElectricBlock extends BlockEntityInventory implements
         return nbttagcompound;
     }
 
-
     public boolean shouldEmitRedstone() {
         switch (this.redstoneMode) {
             case 1:
                 return this.energy.getEnergy() >= this.energy.getCapacity() - this.output * 20.0;
             case 2:
-                return this.energy.getEnergy() > this.output && this.energy.getEnergy() < this.energy.getCapacity() - this.output;
+                return this.energy.getEnergy() > this.output && this.energy.getEnergy() < this.energy.getCapacity()
+                        - this.output;
             case 3:
                 return this.energy.getEnergy() < this.energy.getCapacity() - this.output;
             case 4:
@@ -594,15 +559,12 @@ public class BlockEntityElectricBlock extends BlockEntityInventory implements
     }
 
     public void updateTileServer(Player player, double event) {
-
         ++this.redstoneMode;
         if (this.redstoneMode >= 7) {
             this.redstoneMode = 0;
         }
 
         IUCore.proxy.messagePlayer(player, this.getStringRedstoneMode());
-
-
     }
 
     public byte getRedstoneMode() {
@@ -614,10 +576,7 @@ public class BlockEntityElectricBlock extends BlockEntityInventory implements
                 Localization.translate("iu.EUStorage.gui.mod.redstone" + this.redstoneMode) : "";
     }
 
-
     public String getInventoryName() {
         return Localization.translate(this.name);
     }
-
-
 }

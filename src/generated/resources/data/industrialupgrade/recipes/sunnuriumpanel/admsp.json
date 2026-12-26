@@ -1,0 +1,26 @@
+{
+  "type": "industrialupgrade:sunnuriumpanel",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:itemsunnariumpanel/ssp",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:itemplates/manganese_plate",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:itemsunnariumpanel/admsp",
+      "toFluidRecipe": false
+    }
+  ]
+}

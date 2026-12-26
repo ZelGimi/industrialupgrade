@@ -4,7 +4,6 @@ import com.denfop.blockentity.mechanism.BlockEntityAutoOpenBox;
 import net.minecraft.world.entity.player.Player;
 
 public class ContainerMenuAutoOpenBox extends ContainerMenuFullInv<BlockEntityAutoOpenBox> {
-
     public ContainerMenuAutoOpenBox(BlockEntityAutoOpenBox tileEntityAutoOpenBox, Player var1) {
         super(tileEntityAutoOpenBox, var1);
         for (int i = 0; i < 15; i++) {
@@ -15,5 +14,4 @@ public class ContainerMenuAutoOpenBox extends ContainerMenuFullInv<BlockEntityAu
             this.addSlotToContainer(new SlotInvSlot(tileEntityAutoOpenBox.upgradeSlot, i, 152, 26 + i * 18));
         }
     }
-
 }

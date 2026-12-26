@@ -12,7 +12,6 @@ public class ItemBlockRubWood extends ItemBlockCore<BlockRubWood.RubberWoodState
 
     public String getDescriptionId() {
         if (this.nameItem == null) {
-
             this.nameItem = "iu.rubber_wood";
         }
 

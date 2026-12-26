@@ -8,7 +8,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityAdvSteamTurbineExchanger extends BlockEntityBaseSteamTurbineExchanger {
-
     public BlockEntityAdvSteamTurbineExchanger(BlockPos pos, BlockState state) {
         super(1, BlockSteamTurbineEntity.steam_turbine_adv_exchanger, pos, state);
     }
@@ -22,5 +21,4 @@ public class BlockEntityAdvSteamTurbineExchanger extends BlockEntityBaseSteamTur
     public BlockTileEntity getBlock() {
         return IUItem.steam_turbine.getBlock(getTeBlock());
     }
-
 }

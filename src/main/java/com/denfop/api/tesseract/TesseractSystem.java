@@ -1,6 +1,5 @@
 package com.denfop.api.tesseract;
 
-
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.Level;
 
@@ -10,7 +9,6 @@ import java.util.List;
 import java.util.Map;
 
 public class TesseractSystem implements ITesseractSystem {
-
     public static TesseractSystem instance;
     public static Map<ResourceKey<Level>, TesseractLocalSystem> localSystemMap = new HashMap<>();
 
@@ -23,8 +21,6 @@ public class TesseractSystem implements ITesseractSystem {
         if (instance == null) {
             new TesseractSystem();
         }
-
-
     }
 
     public TesseractLocalSystem getForWorld(final Level world) {
@@ -90,5 +86,4 @@ public class TesseractSystem implements ITesseractSystem {
         }
         return Collections.emptyList();
     }
-
 }

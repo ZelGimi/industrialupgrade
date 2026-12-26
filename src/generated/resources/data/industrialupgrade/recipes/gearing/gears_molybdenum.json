@@ -1,0 +1,20 @@
+{
+  "type": "industrialupgrade:gearing",
+  "inputs": [
+    {
+      "type": "tag",
+      "amount": 4,
+      "id": "forge:ingots/molybdenum",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "forge:gears/molybdenum",
+      "toFluidRecipe": false
+    }
+  ]
+}

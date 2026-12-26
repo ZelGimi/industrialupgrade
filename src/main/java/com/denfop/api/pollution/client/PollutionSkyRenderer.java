@@ -10,7 +10,6 @@ import net.minecraftforge.client.event.RenderLevelStageEvent;
 import org.joml.Matrix4f;
 
 public final class PollutionSkyRenderer {
-
     private PollutionSkyRenderer() {
     }
 
@@ -83,7 +82,8 @@ public final class PollutionSkyRenderer {
         );
 
         if (state.getRadiationInfluence() > 0.18F) {
-            int anomalyColor = PollutionVisualColors.lerpColor(PollutionVisualColors.RADIATION_SKY, state.getSkyColor(), 0.45F);
+            int anomalyColor = PollutionVisualColors.lerpColor(PollutionVisualColors.RADIATION_SKY, state.getSkyColor(),
+                    0.45F);
             float anomalyAlpha = 0.01F + state.getRadiationInfluence() * 0.08F * (0.85F + 0.15F * pulse);
 
             drawHorizontalLayer(
@@ -105,7 +105,8 @@ public final class PollutionSkyRenderer {
         RenderSystem.disableBlend();
     }
 
-    private static void drawHorizontalLayer(Matrix4f matrix, double centerX, double y, double centerZ, float halfSize, int rgb, float alpha) {
+    private static void drawHorizontalLayer(Matrix4f matrix, double centerX, double y, double centerZ, float halfSize,
+            int rgb, float alpha) {
         if (alpha <= 0.001F) {
             return;
         }
@@ -115,10 +116,10 @@ public final class PollutionSkyRenderer {
         int g = PollutionVisualColors.green(rgb);
         int b = PollutionVisualColors.blue(rgb);
 
-        float minX = (float) (centerX - halfSize);
-        float maxX = (float) (centerX + halfSize);
-        float minZ = (float) (centerZ - halfSize);
-        float maxZ = (float) (centerZ + halfSize);
+        float minX = (float)(centerX - halfSize);
+        float maxX = (float)(centerX + halfSize);
+        float minZ = (float)(centerZ - halfSize);
+        float maxZ = (float)(centerZ + halfSize);
         float fy = (float) y;
 
         Tesselator tesselator = Tesselator.getInstance();

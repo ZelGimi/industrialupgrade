@@ -1,6 +1,5 @@
 package com.denfop.items.energy;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.utils.Localization;
 import net.minecraft.network.chat.Component;
@@ -18,7 +17,8 @@ public class ItemHammer extends ItemToolIU {
     }
 
     @Override
-    public void appendHoverText(ItemStack pStack, @Nullable Level pLevel, List<Component> pTooltipComponents, TooltipFlag pIsAdvanced) {
+    public void appendHoverText(ItemStack pStack, @Nullable Level pLevel, List<Component> pTooltipComponents,
+            TooltipFlag pIsAdvanced) {
         super.appendHoverText(pStack, pLevel, pTooltipComponents, pIsAdvanced);
         pTooltipComponents.add(Component.literal(Localization.translate("iu.ferromanganese.hammer.info")));
     }

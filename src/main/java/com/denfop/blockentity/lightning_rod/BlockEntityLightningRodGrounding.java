@@ -9,8 +9,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityLightningRodGrounding extends BlockEntityMultiBlockElement implements IGrounding {
-
-
     public BlockEntityLightningRodGrounding(BlockPos pos, BlockState state) {
         super(BlockLightningRodEntity.lightning_rod_grounding, pos, state);
     }
@@ -24,5 +22,4 @@ public class BlockEntityLightningRodGrounding extends BlockEntityMultiBlockEleme
     public BlockTileEntity getBlock() {
         return IUItem.lightning_rod.getBlock(getTeBlock());
     }
-
 }

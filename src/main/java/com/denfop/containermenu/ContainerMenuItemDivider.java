@@ -4,7 +4,6 @@ import com.denfop.blockentity.mechanism.BlockEntityItemDivider;
 import net.minecraft.world.entity.player.Player;
 
 public class ContainerMenuItemDivider extends ContainerMenuFullInv<BlockEntityItemDivider> {
-
     public ContainerMenuItemDivider(Player var1, BlockEntityItemDivider tileEntity1) {
         super(var1, tileEntity1, 206);
 
@@ -21,5 +20,4 @@ public class ContainerMenuItemDivider extends ContainerMenuFullInv<BlockEntityIt
             ));
         }
     }
-
 }

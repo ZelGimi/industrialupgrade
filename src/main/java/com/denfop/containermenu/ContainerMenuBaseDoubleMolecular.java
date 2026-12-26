@@ -1,12 +1,10 @@
 package com.denfop.containermenu;
 
-
 import com.denfop.blockentity.base.BlockEntityDoubleMolecular;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.Slot;
 
 public class ContainerMenuBaseDoubleMolecular extends ContainerMenuBase<BlockEntityDoubleMolecular> {
-
     public ContainerMenuBaseDoubleMolecular(Player entityPlayer, BlockEntityDoubleMolecular tileEntity1) {
         super(tileEntity1, null);
         this.player = entityPlayer;
@@ -14,7 +12,6 @@ public class ContainerMenuBaseDoubleMolecular extends ContainerMenuBase<BlockEnt
 
         addSlotToContainer(
                 new SlotInvSlot(tileEntity1.inputSlot, 1, 39, 57));
-
 
         addSlotToContainer(
                 new SlotInvSlot(tileEntity1.inputSlot, 0, 19, 57));
@@ -31,6 +28,4 @@ public class ContainerMenuBaseDoubleMolecular extends ContainerMenuBase<BlockEnt
             this.addSlotToContainer(new Slot(entityPlayer.getInventory(), j, 27 + j * 21, 195));
         }
     }
-
-
 }

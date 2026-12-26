@@ -58,7 +58,6 @@ public class BaseEnergyItem extends Item implements EnergyItem, IItemTab {
         return this.nameItem;
     }
 
-
     public boolean isBarVisible(final ItemStack stack) {
         return true;
     }
@@ -67,10 +66,8 @@ public class BaseEnergyItem extends Item implements EnergyItem, IItemTab {
         return ModUtils.convertRGBcolorToInt(33, 91, 199);
     }
 
-
     public int getBarWidth(ItemStack stack) {
-
-        return 13 - (int) (13.0F * Math.min(
+        return 13 - (int)(13.0F * Math.min(
                 Math.max(
                         1 - ElectricItem.manager.getCharge(stack) / ElectricItem.manager.getMaxCharge(stack),
                         0.0
@@ -94,6 +91,4 @@ public class BaseEnergyItem extends Item implements EnergyItem, IItemTab {
     public double getTransferEnergy(ItemStack stack) {
         return this.transferLimit;
     }
-
-
 }

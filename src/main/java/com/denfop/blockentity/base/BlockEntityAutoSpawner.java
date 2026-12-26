@@ -1,7 +1,5 @@
 package com.denfop.blockentity.base;
 
-
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.Recipes;
@@ -57,7 +55,6 @@ import java.util.Set;
 
 public class BlockEntityAutoSpawner extends BlockEntityElectricMachine
         implements IUpgradableBlock {
-
     public final InventoryModules module_slot;
     public final double[] maxprogress;
     public final InventoryUpgradeModule module_upgrade;
@@ -84,7 +81,8 @@ public class BlockEntityAutoSpawner extends BlockEntityElectricMachine
     public int fireAspect;
 
     public BlockEntityAutoSpawner(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismDouble("automatic_hunter_energy_storage", 150000.0D), 14, 27, BlockBaseMachine3Entity.spawner, pos, state);
+        super(ModConfig.mechanismDouble("automatic_hunter_energy_storage", 150000.0D), 14, 27, BlockBaseMachine3Entity.spawner,
+                pos, state);
         this.module_slot = new InventoryModules(this);
         this.module_upgrade = new InventoryUpgradeModule(this);
         this.progress = new int[module_slot.size()];
@@ -98,9 +96,12 @@ public class BlockEntityAutoSpawner extends BlockEntityElectricMachine
         this.spawn = 1;
         this.experience = 0;
         this.defaultconsume = this.costenergy;
-        this.exp = this.addComponent(ComponentBaseEnergy.asBasicSource(EnergyType.EXPERIENCE, this, 15000, 14));
-        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("auto_spawner_soil_pollution_amount", 0.1D)));
-        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("auto_spawner_air_pollution_amount", 0.1D)));
+        this.exp = this.addComponent(ComponentBaseEnergy.asBasicSource(EnergyType.EXPERIENCE, this, 15000,
+                14));
+        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("auto_spawner_soil_pollution_amount",
+                0.1D)));
+        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("auto_spawner_air_pollution_amount",
+                0.1D)));
     }
 
     public MultiBlockEntity getTeBlock() {
@@ -110,7 +111,6 @@ public class BlockEntityAutoSpawner extends BlockEntityElectricMachine
     public BlockTileEntity getBlock() {
         return IUItem.basemachine2.getBlock(getTeBlock());
     }
-
 
     @Override
     public int getContainerSize() {
@@ -127,7 +127,6 @@ public class BlockEntityAutoSpawner extends BlockEntityElectricMachine
                     "iu.machines_work_energy_type_eu"));
         }
         super.addInformation(stack, tooltip);
-
     }
 
     public int receiveEnergy(int paramInt, boolean paramBoolean) {
@@ -152,7 +151,6 @@ public class BlockEntityAutoSpawner extends BlockEntityElectricMachine
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     @Override
@@ -173,18 +171,17 @@ public class BlockEntityAutoSpawner extends BlockEntityElectricMachine
     public void onLoaded() {
         super.onLoaded();
         if (!this.level.isClientSide) {
-            this.player = new FakePlayerSpawner(getWorld());
+            this.player = FakePlayerSpawner.playerSpawner == null ? new FakePlayerSpawner(getWorld()) : FakePlayerSpawner
+                    .playerSpawner;
         }
         this.module_slot.update();
         this.module_upgrade.update();
-
     }
-
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
-
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenAutoSpawner((ContainerMenuAutoSpawner) menu);
     }
 
@@ -192,11 +189,8 @@ public class BlockEntityAutoSpawner extends BlockEntityElectricMachine
         return new ContainerMenuAutoSpawner(entityPlayer, this);
     }
 
-
     public void updateEntityServer() {
-
         super.updateEntityServer();
-
 
         if (this.level.getGameTime() % 20 == 0 && !this.outputSlot.isEmpty()) {
             ModUtils.tick(this.outputSlot, this);
@@ -214,7 +208,7 @@ public class BlockEntityAutoSpawner extends BlockEntityElectricMachine
                         this.energy2 -= this.costenergy * 4;
                     }
                 }
-                this.tempprogress[i] = (int) (this.maxprogress[i] - (this.maxprogress[i] * this.speed / 100D));
+                this.tempprogress[i] = (int)(this.maxprogress[i] - (this.maxprogress[i] * this.speed / 100D));
                 this.tempprogress[i] = Math.max(1, this.tempprogress[i]);
                 if (this.progress[i] >= this.tempprogress[i]) {
                     this.progress[i] = 0;
@@ -223,11 +217,10 @@ public class BlockEntityAutoSpawner extends BlockEntityElectricMachine
                     }
 
                     final LivingEntity entity = this.mobUtils[i];
-                    dropItemFromEntity(entity, player.damageSources().playerAttack(player), this.loot_Tables[i], i);
+                    dropItemFromEntity(entity, player.damageSources().playerAttack(player), this.loot_Tables[i],
+                            i);
                     int exp = Math.max(entity.getExperienceReward(), 1);
                     this.exp.addEnergy((exp + this.experience * exp / 100D));
-
-
                 }
             }
         }
@@ -249,8 +242,11 @@ public class BlockEntityAutoSpawner extends BlockEntityElectricMachine
                     }
                     if (lootcontext$builder == null) {
                         lootcontext$builder = this.lootContext[index] = (new LootParams.Builder((ServerLevel) this.level))
-                                .withParameter(LootContextParams.THIS_ENTITY, entity).withParameter(LootContextParams.KILLER_ENTITY, this.player).withParameter(LootContextParams.LAST_DAMAGE_PLAYER, player)
-                                .withParameter(LootContextParams.DAMAGE_SOURCE, source).withParameter(LootContextParams.DIRECT_KILLER_ENTITY, entity).withLuck(i).withParameter(LootContextParams.ORIGIN, new Vec3(pos.getX(), pos.getY(), pos.getZ()));
+                                .withParameter(LootContextParams.THIS_ENTITY, entity).withParameter(LootContextParams.KILLER_ENTITY,
+                                this.player).withParameter(LootContextParams.LAST_DAMAGE_PLAYER, player)
+                                .withParameter(LootContextParams.DAMAGE_SOURCE, source).withParameter(LootContextParams
+                                .DIRECT_KILLER_ENTITY, entity).withLuck(i).withParameter(LootContextParams.ORIGIN,
+                                new Vec3(pos.getX(), pos.getY(), pos.getZ()));
                     }
                     final LootParams context = lootcontext$builder.create(LootContextParamSets.ENTITY);
 
@@ -259,11 +255,10 @@ public class BlockEntityAutoSpawner extends BlockEntityElectricMachine
                         table.getRandomItems(context, list::add);
                     }
                     for (ItemStack item : list) {
-
-
                         ItemStack smelt = ItemStack.EMPTY;
                         if (this.fireAspect > 0) {
-                            MachineRecipe recipe = Recipes.recipes.getRecipeMachineMultiOutput(Recipes.recipes.getRecipe("furnace"), Recipes.recipes.getRecipeList("furnace"), false, Collections.singletonList(item));
+                            MachineRecipe recipe = Recipes.recipes.getRecipeMachineMultiOutput(Recipes.recipes.getRecipe("furnace"),
+                                    Recipes.recipes.getRecipeList("furnace"), false, Collections.singletonList(item));
                             if (recipe != null) {
                                 smelt = recipe.getRecipe().output.items.get(0).copy();
                                 smelt.setCount(item.getCount());
@@ -271,20 +266,15 @@ public class BlockEntityAutoSpawner extends BlockEntityElectricMachine
                         }
                         if (smelt.isEmpty()) {
                             this.outputSlot.add(item);
-
-
                         } else {
                             this.outputSlot.add(smelt);
-
                         }
-
                     }
                 } catch (Exception e) {
                 }
             }
         }
     }
-
 
     public CompoundTag writeToNBT(CompoundTag nbttagcompound) {
         super.writeToNBT(nbttagcompound);
@@ -300,9 +290,7 @@ public class BlockEntityAutoSpawner extends BlockEntityElectricMachine
         for (int i = 0; i < 4; i++) {
             progress[i] = nbttagcompound.getInt("progress" + i);
         }
-
     }
-
 
     @Override
     public Set<UpgradableProperty> getUpgradableProperties() {
@@ -315,5 +303,4 @@ public class BlockEntityAutoSpawner extends BlockEntityElectricMachine
     public SoundEvent getSound() {
         return null;
     }
-
 }

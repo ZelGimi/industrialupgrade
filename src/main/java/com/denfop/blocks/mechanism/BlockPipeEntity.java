@@ -22,7 +22,6 @@ import javax.annotation.Nonnull;
 import java.util.Set;
 
 public enum BlockPipeEntity implements MultiBlockEntity, MultiBlockItem {
-
     pipes(BlockEntityPipes.class, 0),
     pipes1(BlockEntityPipes1.class, 1),
     pipes2(BlockEntityPipes2.class, 2),
@@ -30,7 +29,6 @@ public enum BlockPipeEntity implements MultiBlockEntity, MultiBlockItem {
     pipes4(BlockEntityPipes4.class, 4),
 
     ;
-
 
     static final String[] name = {"itempipes", "itempipes1", "itempipes2", "itempipes3", "itempipes4",};
     private final Class<? extends BlockEntityBase> teClass;
@@ -47,8 +45,6 @@ public enum BlockPipeEntity implements MultiBlockEntity, MultiBlockItem {
     BlockPipeEntity(final Class<? extends BlockEntityBase> teClass, final int itemMeta) {
         this.teClass = teClass;
         this.itemMeta = itemMeta;
-
-
     }
 
     public int getIDBlock() {
@@ -66,9 +62,9 @@ public enum BlockPipeEntity implements MultiBlockEntity, MultiBlockItem {
         }
         if (this.teClass != null) {
             try {
-                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO, defaultState);
+                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO,
+                        defaultState);
             } catch (Exception e) {
-
             }
         }
     }
@@ -98,7 +94,6 @@ public enum BlockPipeEntity implements MultiBlockEntity, MultiBlockItem {
         this.blockType = blockEntityType;
     }
 
-
     @Override
     public MapColor getMaterial() {
         return CABLE;
@@ -109,7 +104,6 @@ public enum BlockPipeEntity implements MultiBlockEntity, MultiBlockItem {
         return this.name();
     }
 
-
     @Override
     public String getMainPath() {
         return "wiring";
@@ -119,7 +113,6 @@ public enum BlockPipeEntity implements MultiBlockEntity, MultiBlockItem {
     public int getId() {
         return this.itemMeta;
     }
-
 
     @Override
     public boolean hasItem() {
@@ -169,11 +162,8 @@ public enum BlockPipeEntity implements MultiBlockEntity, MultiBlockItem {
         return this.dummyTe;
     }
 
-
     @Override
     public boolean hasUniqueRender(ItemStack var1) {
         return true;
     }
-
-
 }

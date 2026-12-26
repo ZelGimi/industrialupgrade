@@ -19,9 +19,91 @@ import java.util.List;
 import java.util.Set;
 
 public class ComponentSteamEnergy extends ComponentBaseEnergy {
-
     public static int speedGeneration = 1;
-    FluidTank fluidTank;
+    Fluids.InternalFluidTank fluidTank;
+
+    private boolean boilerManaged;
+
+    public void setBoilerManaged() {
+        this.boilerManaged = true;
+    }
+
+    private boolean hasSteamOrEmpty() {
+        return fluidTank != null && (fluidTank.getFluid().isEmpty()
+                || fluidTank.getFluid().getFluid() == FluidName.fluidsteam.getInstance().get());
+    }
+
+    @Override
+    public void onLoaded() {
+        if (!boilerManaged && !this.loaded) {
+            super.onLoaded();
+        }
+    }
+
+    public void activateBoilerOutput() {
+        if (!boilerManaged || this.loaded || !hasSteamOrEmpty()
+                || this.parent.getLevel() == null || this.parent.getLevel().isClientSide) {
+            return;
+        }
+
+        this.buffer.storage = fluidTank.getFluidAmount();
+        fluidTank.modeFluid = 0;
+        super.onLoaded();
+    }
+
+    @Override
+    public void onUnloaded() {
+        if (boilerManaged && this.loaded) {
+            syncBoilerTank();
+
+            this.setSendingEnabled(false);
+        }
+        super.onUnloaded();
+    }
+
+    public boolean syncBoilerTank() {
+        if (!boilerManaged || !this.loaded || !hasSteamOrEmpty()) {
+            return false;
+        }
+        int amount = (int) Math.max(0, this.buffer.storage);
+        if (fluidTank.getFluidAmount() != amount) {
+            if (amount == 0) {
+                fluidTank.setFluid(FluidStack.EMPTY);
+            } else {
+                FluidStack remaining = fluidTank.getFluid().isEmpty()
+                        ? new FluidStack(FluidName.fluidsteam.getInstance().get(), amount)
+                        : fluidTank.getFluid().copy();
+                remaining.setAmount(amount);
+                fluidTank.setFluid(remaining);
+            }
+        }
+        return true;
+    }
+
+    public boolean boilWater(Fluids.InternalFluidTank waterTank) {
+        if (!boilerManaged || !this.loaded || waterTank == null || waterTank == fluidTank
+                || !syncBoilerTank() || waterTank.getFluid().isEmpty()
+                || waterTank.getFluid().getFluid() != net.minecraft.world.level.material.Fluids.WATER
+                || waterTank.getFluidAmount() < 4 || this.buffer.capacity - this.buffer.storage < 8) {
+            return false;
+        }
+        FluidStack steam = new FluidStack(FluidName.fluidsteam.getInstance().get(), 8);
+        if (waterTank.drain(4, IFluidHandler.FluidAction.SIMULATE).getAmount() != 4
+                || fluidTank.fill(steam, IFluidHandler.FluidAction.SIMULATE) != 8) {
+            return false;
+        }
+        FluidStack oldWater = waterTank.getFluid().copy();
+        FluidStack oldSteam = fluidTank.getFluid().copy();
+
+        if (fluidTank.fill(steam, IFluidHandler.FluidAction.EXECUTE) != 8
+                || waterTank.drain(4, IFluidHandler.FluidAction.EXECUTE).getAmount() != 4) {
+            fluidTank.setFluid(oldSteam);
+            waterTank.setFluid(oldWater);
+            return false;
+        }
+        this.buffer.storage += 8;
+        return true;
+    }
 
     public ComponentSteamEnergy(EnergyType type, BlockEntityInventory parent, double capacity) {
         this(type, parent, capacity, Collections.emptySet(), Collections.emptySet(), 1);
@@ -66,7 +148,8 @@ public class ComponentSteamEnergy extends ComponentBaseEnergy {
     }
 
     public static ComponentSteamEnergy asBasicSink(BlockEntityInventory parent, double capacity, int tier) {
-        return new ComponentSteamEnergy(EnergyType.STEAM, parent, capacity, ModUtils.allFacings, Collections.emptySet(), tier);
+        return new ComponentSteamEnergy(EnergyType.STEAM, parent, capacity, ModUtils.allFacings, Collections.emptySet(),
+                tier);
     }
 
     public static ComponentSteamEnergy asBasicSource(BlockEntityInventory parent, double capacity) {
@@ -74,7 +157,8 @@ public class ComponentSteamEnergy extends ComponentBaseEnergy {
     }
 
     public static ComponentSteamEnergy asBasicSource(BlockEntityInventory parent, double capacity, int tier) {
-        return new ComponentSteamEnergy(EnergyType.STEAM, parent, capacity, Collections.emptySet(), ModUtils.allFacings, tier);
+        return new ComponentSteamEnergy(EnergyType.STEAM, parent, capacity, Collections.emptySet(), ModUtils.allFacings,
+                tier);
     }
 
     public FluidTank getFluidTank() {
@@ -82,7 +166,13 @@ public class ComponentSteamEnergy extends ComponentBaseEnergy {
     }
 
     public void setFluidTank(final FluidTank fluidTank) {
-        this.fluidTank = fluidTank;
+        this.fluidTank = (Fluids.InternalFluidTank) fluidTank;
+        fluidTank.setCapacity((int) this.buffer.capacity);
+    }
+
+    @Override
+    public boolean writeInBuffer() {
+        return true;
     }
 
     @Override
@@ -92,9 +182,14 @@ public class ComponentSteamEnergy extends ComponentBaseEnergy {
 
     @Override
     public double addEnergy(final double amount) {
+        if (boilerManaged) {
+            return 0;
+        }
+        this.buffer.storage = fluidTank.getFluidAmount();
         super.addEnergy(amount);
         if (fluidTank.getFluid().isEmpty() && amount >= 1) {
-            fluidTank.fill(new FluidStack(FluidName.fluidsteam.getInstance().get(), (int) this.buffer.storage), IFluidHandler.FluidAction.EXECUTE);
+            fluidTank.fill(new FluidStack(FluidName.fluidsteam.getInstance().get(),(int) this.buffer.storage),
+                    IFluidHandler.FluidAction.EXECUTE);
         } else if (!fluidTank.getFluid().isEmpty()) {
             fluidTank.getFluid().setAmount((int) this.buffer.storage);
         }
@@ -108,15 +203,27 @@ public class ComponentSteamEnergy extends ComponentBaseEnergy {
 
     @Override
     public void updateEntityServer() {
+        if (!this.loaded || !hasSteamOrEmpty()) {
+            return;
+        }
+        if (boilerManaged) {
+            syncBoilerTank();
+            return;
+        }
         super.updateEntityServer();
-        if (this.delegate != null) {
-            if (fluidTank.getFluid().getAmount() != this.buffer.storage && (this.buffer.storage > fluidTank.getFluid().getAmount())) {
-                fluidTank.fill(new FluidStack(FluidName.fluidsteam.getInstance().get(), (int) this.buffer.storage - fluidTank.getFluid().getAmount()), IFluidHandler.FluidAction.EXECUTE);
-            }
-            if (fluidTank.getFluid().getAmount() != this.buffer.storage && (this.buffer.storage < fluidTank.getFluid().getAmount())) {
-                fluidTank.drain(fluidTank.getFluid().getAmount() - (int) this.buffer.storage, IFluidHandler.FluidAction.EXECUTE);
+        if (this.buffer.storage != fluidTank.getFluid().getAmount()) {
+            if (fluidTank.modeFluid == 1) {
+                fluidTank.modeFluid = 0;
+                this.buffer.storage = fluidTank.getFluid().getAmount();
+            } else {
+                fluidTank.drain(fluidTank.getFluidAmount(), IFluidHandler.FluidAction.EXECUTE);
+                if (this.buffer.storage != 0)
+                    fluidTank.fill(new FluidStack(FluidName.fluidsteam.getInstance().get(),(int) this.buffer.storage),
+                            IFluidHandler.FluidAction.EXECUTE);
             }
         }
+        this.buffer.storage = fluidTank.getFluid().getAmount();
+        fluidTank.modeFluid = 0;
     }
 
     @Override
@@ -124,9 +231,15 @@ public class ComponentSteamEnergy extends ComponentBaseEnergy {
         return true;
     }
 
-
     @Override
     public boolean useEnergy(final double amount) {
+        if (boilerManaged) {
+            if (!this.loaded || !hasSteamOrEmpty() || amount < 0 || !super.useEnergy(amount)) {
+                return false;
+            }
+            syncBoilerTank();
+            return true;
+        }
         super.useEnergy(amount);
         if (!fluidTank.getFluid().isEmpty()) {
             fluidTank.getFluid().setAmount((int) this.buffer.storage);

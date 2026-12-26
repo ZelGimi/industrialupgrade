@@ -8,7 +8,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityImpCoolant extends BlockEntityBaseCoolant {
-
     public BlockEntityImpCoolant(BlockPos pos, BlockState state) {
         super(2, 15000, BlockHeatReactorEntity.heat_imp_coolant, pos, state);
     }
@@ -22,5 +21,4 @@ public class BlockEntityImpCoolant extends BlockEntityBaseCoolant {
     public BlockTileEntity getBlock() {
         return IUItem.heat_reactor.getBlock(getTeBlock());
     }
-
 }

@@ -18,10 +18,8 @@ import java.util.Iterator;
 import java.util.List;
 
 public class FacadeItemInventory extends ItemStackInventory {
-
     public final int inventorySize;
     public final ItemStack itemStack1;
-
 
     public FacadeItemInventory(Player player, ItemStack stack, int inventorySize) {
         super(player, stack, inventorySize);
@@ -39,7 +37,7 @@ public class FacadeItemInventory extends ItemStackInventory {
         for (int i = 0; i < this.inventory.length; ++i) {
             if (!ModUtils.isEmpty(this.inventory[i])) {
                 CompoundTag nbt = new CompoundTag();
-                nbt.putByte("Slot", (byte) i);
+                nbt.putByte("Slot",(byte) i);
                 this.inventory[i].save(nbt);
                 contentList.add(nbt);
             }
@@ -49,12 +47,9 @@ public class FacadeItemInventory extends ItemStackInventory {
         this.clear();
     }
 
-
     @Override
     public void addInventorySlot(final Inventory var1) {
-
     }
-
 
     @OnlyIn(Dist.CLIENT)
     @Override
@@ -67,7 +62,6 @@ public class FacadeItemInventory extends ItemStackInventory {
         return new ContainerMenuFacadeItem(player, this);
     }
 
-
     public ItemStack get(int index) {
         return this.inventory[index];
     }
@@ -77,7 +71,6 @@ public class FacadeItemInventory extends ItemStackInventory {
             throw new IllegalArgumentException("invalid array size");
         } else {
             System.arraycopy(backup, 0, this.inventory, 0, this.inventory.length);
-
         }
     }
 
@@ -89,7 +82,6 @@ public class FacadeItemInventory extends ItemStackInventory {
     public boolean hasCustomName() {
         return false;
     }
-
 
     public int add(Collection<ItemStack> stacks) {
         return this.add(stacks, false);
@@ -145,13 +137,11 @@ public class FacadeItemInventory extends ItemStackInventory {
 
     private boolean add(List<ItemStack> stacks, boolean simulate) {
         if (stacks != null && !stacks.isEmpty()) {
-
             for (ItemStack stack : stacks) {
                 for (int i = 0; i < this.inventory.length; i++) {
                     if (this.get(i) == null || this.get(i).isEmpty()) {
                         if (!simulate) {
                             this.put(i, stack.copy());
-
                         }
                         return true;
                     } else {
@@ -167,7 +157,6 @@ public class FacadeItemInventory extends ItemStackInventory {
                                             stack.getTag().equals(this.get(i).getTag())) {
                                         if (!simulate) {
                                             this.get(i).grow(stack.getCount());
-
                                         }
                                         return true;
                                     }
@@ -247,5 +236,4 @@ public class FacadeItemInventory extends ItemStackInventory {
             return 0;
         }
     }
-
 }

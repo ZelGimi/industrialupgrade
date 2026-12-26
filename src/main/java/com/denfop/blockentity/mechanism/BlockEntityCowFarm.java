@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.blockentity.MultiBlockEntity;
@@ -38,7 +37,6 @@ import java.util.List;
 import java.util.Set;
 
 public class BlockEntityCowFarm extends BlockEntityInventory implements IUpgradableBlock {
-
     private static final int RADIUS = 4;
     private static final int MAX_COWS = 20;
     public final Inventory slotSeeds;
@@ -69,8 +67,10 @@ public class BlockEntityCowFarm extends BlockEntityInventory implements IUpgrada
         this.upgradeSlot = new InventoryUpgrade(this, 4);
         this.componentUpgrade = this.addComponent(new ComponentUpgradeSlots(this, upgradeSlot));
 
-        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("cow_farm_soil_pollution_amount", 0.1D)));
-        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("cow_farm_air_pollution_amount", 0.1D)));
+        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("cow_farm_soil_pollution_amount",
+                0.1D)));
+        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("cow_farm_air_pollution_amount",
+                0.1D)));
         visible = this.addComponent(new ComponentVisibleArea(this));
     }
 
@@ -93,7 +93,6 @@ public class BlockEntityCowFarm extends BlockEntityInventory implements IUpgrada
         return BlockBaseMachine3Entity.cow_farm;
     }
 
-
     @Override
     public void onLoaded() {
         super.onLoaded();
@@ -107,8 +106,8 @@ public class BlockEntityCowFarm extends BlockEntityInventory implements IUpgrada
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
-
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenCowFarm((ContainerMenuCowFarm) menu);
     }
 
@@ -119,9 +118,7 @@ public class BlockEntityCowFarm extends BlockEntityInventory implements IUpgrada
             this.energy.useEnergy(50);
             List<Cow> cows = level.getEntitiesOfClass(Cow.class, searchArea);
 
-
             breedCows(cows);
-
 
             killOldCows(cows);
         }
@@ -141,7 +138,6 @@ public class BlockEntityCowFarm extends BlockEntityInventory implements IUpgrada
         }
     }
 
-
     private void breedCows(List<Cow> cows) {
         for (int i = 0; i < cows.size(); i++) {
             for (int j = i + 1; j < cows.size(); j++) {
@@ -156,7 +152,6 @@ public class BlockEntityCowFarm extends BlockEntityInventory implements IUpgrada
                         cow2.getLoveCause() == null &&
                         !slotSeeds.isEmpty() &&
                         slotSeeds.get(0).getCount() >= 2) {
-
                     cow1.setInLove(null);
                     cow2.setInLove(null);
                     slotSeeds.get(0).shrink(2);
@@ -176,6 +171,4 @@ public class BlockEntityCowFarm extends BlockEntityInventory implements IUpgrada
             }
         }
     }
-
-
 }

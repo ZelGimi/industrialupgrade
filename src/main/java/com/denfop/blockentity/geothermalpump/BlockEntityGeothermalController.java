@@ -30,14 +30,14 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class BlockEntityGeothermalController extends BlockEntityMultiBlockBase implements IController {
-
     public boolean work = false;
     List<IGenerator> generatorList = new ArrayList<>();
     List<IWaste> wasteList = new ArrayList<>();
     IExchanger exchanger;
 
     public BlockEntityGeothermalController(BlockPos pos, BlockState state) {
-        super(InitMultiBlockSystem.GeoThermalPumpMultiBlock, BlockGeothermalPumpEntity.geothermal_controller, pos, state);
+        super(InitMultiBlockSystem.GeoThermalPumpMultiBlock, BlockGeothermalPumpEntity.geothermal_controller,
+                pos, state);
     }
 
     @Override
@@ -65,8 +65,8 @@ public class BlockEntityGeothermalController extends BlockEntityMultiBlockBase i
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
-
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenGeothermalController((ContainerMenuGeothermalController) menu);
     }
 
@@ -89,7 +89,8 @@ public class BlockEntityGeothermalController extends BlockEntityMultiBlockBase i
                 final int canAdd = generator.getFluidTank().getCapacity() - generator.getFluidTank().getFluidAmount();
                 if (baseEnergy.getEnergy() >= 10) {
                     if (canAdd >= 1) {
-                        generator.getFluidTank().fill(new FluidStack(FluidName.fluidpetroleum.getInstance().get(), 1), IFluidHandler.FluidAction.EXECUTE);
+                        generator.getFluidTank().fill(new FluidStack(FluidName.fluidpetroleum.getInstance().get(),
+                                1), IFluidHandler.FluidAction.EXECUTE);
                         baseEnergy.useEnergy(10);
                         fluidTank.drain(3, IFluidHandler.FluidAction.EXECUTE);
                         if (IUCore.random.nextInt(100) >= 98) {
@@ -146,13 +147,10 @@ public class BlockEntityGeothermalController extends BlockEntityMultiBlockBase i
             this.wasteList.clear();
             this.exchanger = null;
         }
-
-
     }
 
     @Override
     public void updateAfterAssembly() {
-
         List<BlockPos> pos1 = this
                 .getMultiBlockStucture()
                 .getPosFromClass(this.getFacing(), this.getBlockPos(),
@@ -179,7 +177,6 @@ public class BlockEntityGeothermalController extends BlockEntityMultiBlockBase i
 
     @Override
     public void usingBeforeGUI() {
-
     }
 
     @Override
@@ -191,5 +188,4 @@ public class BlockEntityGeothermalController extends BlockEntityMultiBlockBase i
     public BlockTileEntity getBlock() {
         return IUItem.geothermalpump.getBlock(getTeBlock());
     }
-
 }

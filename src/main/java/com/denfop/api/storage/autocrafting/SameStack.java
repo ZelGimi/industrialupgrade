@@ -9,7 +9,6 @@ import net.minecraftforge.fluids.FluidStack;
 import java.util.Objects;
 
 public class SameStack {
-
     public static CompoundTag EMPTY = new CompoundTag();
     public String key = "";
     private ItemStack stack = ItemStack.EMPTY;
@@ -19,11 +18,11 @@ public class SameStack {
     }
 
     public SameStack(ItemStack stack) {
-        this.stack = stack;
+        this.stack = stack.copy();
     }
 
     public SameStack(FluidStack stack) {
-        this.fluidStack = stack;
+        this.fluidStack = stack.copy();
     }
 
     public static SameStack readFromNBT(CompoundTag nbt) {
@@ -50,13 +49,15 @@ public class SameStack {
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-        SameStack sameStack = (SameStack) o;
-        if (sameStack.stack.isEmpty() && this.stack.isEmpty() && !fluidStack.isEmpty() && !sameStack.fluidStack.isEmpty())
-            return fluidStack.getFluid() == sameStack.fluidStack.getFluid();
-        if (!sameStack.stack.isEmpty() && !this.stack.isEmpty() && fluidStack.isEmpty() && sameStack.fluidStack.isEmpty())
-            return ModUtils.checkItemEquality(stack, sameStack.stack) && ModUtils.checkNbtEquality(stack.getTag(), sameStack.stack.getTag());
+        if (this == o)
+            return true;
+        if (!(o instanceof SameStack other))
+            return false;
+        if (isItem() && !isFluid() && other.isItem() && !other.isFluid())
+            return stack.getItem() == other.stack.getItem() && itemTagsEqual(stack.getTag(), other.stack.getTag());
+        if (isFluid() && !isItem() && other.isFluid() && !other.isItem())
+            return fluidStack.getFluid() == other.fluidStack.getFluid() && exactTagsEqual(fluidStack.getTag(),
+                    other.fluidStack.getTag());
         return false;
     }
 
@@ -65,7 +66,8 @@ public class SameStack {
     }
 
     public void setStack(ItemStack stack) {
-        this.stack = stack;
+        this.key = "";
+        this.stack = stack.copy();
     }
 
     public FluidStack getFluidStack() {
@@ -73,23 +75,59 @@ public class SameStack {
     }
 
     public void setFluidStack(FluidStack fluidStack) {
-        this.fluidStack = fluidStack;
+        this.key = "";
+        this.fluidStack = fluidStack.copy();
     }
 
     @Override
     public int hashCode() {
-        if (this.isItem())
-            return Objects.hash(stack.getItem(), this.getTag());
-        else
-            return Objects.hash(fluidStack.getFluid());
+        if (isItem())
+            return Objects.hash(stack.getItem(), itemTagHash(stack.getTag()));
+        return Objects.hash(fluidStack.getFluid(), exactTagHash(fluidStack.getTag()));
+    }
+
+    public static boolean itemTagsEqual(CompoundTag a, CompoundTag b) {
+        if (a == b)
+            return true;
+        if (a != null)
+            for (String k : a.getAllKeys()) {
+                if (!ModUtils.ignoredNbtKeys.contains(k) && (b == null || !Objects.equals(a.get(k), b.get(k))))
+                    return false;
+            }
+        if (b != null)
+            for (String k : b.getAllKeys()) {
+                if (!ModUtils.ignoredNbtKeys.contains(k) && (a == null || !Objects.equals(b.get(k), a.get(k))))
+                    return false;
+            }
+        return true;
+    }
+
+    public static int itemTagHash(CompoundTag tag) {
+        int hash = 0;
+        if (tag != null)
+            for (String k : tag.getAllKeys()) {
+                if (!ModUtils.ignoredNbtKeys.contains(k))
+                    hash += k.hashCode() ^ Objects.hashCode(tag.get(k));
+            }
+        return hash;
+    }
+
+    public static boolean exactTagsEqual(CompoundTag a, CompoundTag b) {
+        return (a == null || a.isEmpty()) ? b == null || b.isEmpty() : a.equals(b);
+    }
+
+    public static int exactTagHash(CompoundTag tag) {
+        return tag == null || tag.isEmpty() ? 0 : tag.hashCode();
     }
 
     public boolean isCorrect(FluidStack stack) {
-        return fluidStack.getFluid() == stack.getFluid();
+        return stack != null && !stack.isEmpty() && isFluid() && fluidStack.getFluid() == stack.getFluid()
+                && exactTagsEqual(fluidStack.getTag(), stack.getTag());
     }
 
     public boolean isCorrect(ItemStack stack) {
-        return ModUtils.checkItemEquality(stack, this.stack) && ModUtils.checkNbtEquality(this.stack.getTag(), stack.getTag());
+        return stack != null && !stack.isEmpty() && isItem() && this.stack.getItem() == stack.getItem()
+                && itemTagsEqual(this.stack.getTag(), stack.getTag());
     }
 
     public CompoundTag getTag() {
@@ -117,7 +155,6 @@ public class SameStack {
     }
 
     public int getAmount() {
-
         return this.getAmount(false);
     }
 
@@ -145,9 +182,10 @@ public class SameStack {
         CompoundTag nbt = new CompoundTag();
         nbt.putInt("count", this.getAmount());
         if (!stack.isEmpty()) {
-            if (stack.getCount() > 127)
-                stack.setCount(127);
-            nbt.put("Item", stack.save(new CompoundTag()));
+            ItemStack serialized = stack.copy();
+            if (serialized.getCount() > 127)
+                serialized.setCount(127);
+            nbt.put("Item", serialized.save(new CompoundTag()));
         }
         if (!fluidStack.isEmpty()) {
             nbt.put("Fluid", fluidStack.writeToNBT(new CompoundTag()));
@@ -186,7 +224,6 @@ public class SameStack {
         SameStack sameStack = new SameStack(this.stack.copy());
         sameStack.setFluidStack(this.fluidStack.copy());
         return sameStack;
-
     }
 
     public void setAmount(int amount, boolean ignoreFluid) {
@@ -195,7 +232,6 @@ public class SameStack {
         } else {
             if (this.isFluid()) {
                 this.fluidStack.setAmount(amount);
-
             } else {
                 this.stack.setCount(amount);
             }

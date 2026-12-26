@@ -9,7 +9,6 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
 
 public class ScreenGraphite<T extends ContainerMenuGraphite> extends ScreenMain<ContainerMenuGraphite> {
-
     public ScreenGraphite(ContainerMenuGraphite guiContainer) {
         super(guiContainer);
         this.addComponent(new ScreenWidget(this, 130, 55, EnumTypeComponent.ENERGY,
@@ -23,15 +22,14 @@ public class ScreenGraphite<T extends ContainerMenuGraphite> extends ScreenMain<
     @Override
     protected void drawForegroundLayer(GuiGraphics poseStack, final int par1, final int par2) {
         super.drawForegroundLayer(poseStack, par1, par2);
-        draw(poseStack, "Silicon concentration: " + (int) ((this.container.base.col / 90D) * 100) + "%", 30, 20,
+        draw(poseStack, "Silicon concentration: " + (int)((this.container.base.col / 90D) * 100) + "%", 30,
+                20,
                 4210752
         );
     }
-
 
     @Override
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine.png");
     }
-
 }

@@ -1,5 +1,7 @@
 package com.denfop.blockentity.crop;
 
+import net.minecraftforge.client.model.data.ModelData;
+import net.minecraftforge.client.model.data.ModelProperty;
 
 import com.denfop.IUCore;
 import com.denfop.IUItem;
@@ -62,6 +64,25 @@ import static com.denfop.api.crop.genetics.GeneticsManager.geneticTraitsMap;
 import static com.denfop.api.crop.genetics.Genome.geneticBiomes;
 
 public class TileEntityCrop extends BlockEntityBase implements ICropTile {
+    public static final ModelProperty<String> CROP_STAGE = new ModelProperty<>();
+    private String lastRequestedModelStage;
+    private long cropDefinitionRevision;
+
+    @Override
+    public ModelData getModelData() {
+        return ModelData.builder().with(CROP_STAGE, this.active == null ? "" : this.active).build();
+    }
+
+    @Override
+    public void rerender() {
+        if (this.level != null && this.level.isClientSide
+                && !java.util.Objects.equals(lastRequestedModelStage, this.active)) {
+            lastRequestedModelStage = this.active;
+            this.requestModelDataUpdate();
+            com.denfop.render.crop.CropModelCache.markDirty(this.level, this.worldPosition);
+        }
+        super.rerender();
+    }
 
     public static boolean hasWeed = true;
     @OnlyIn(Dist.CLIENT)
@@ -93,7 +114,6 @@ public class TileEntityCrop extends BlockEntityBase implements ICropTile {
 
     public TileEntityCrop(BlockPos pos, BlockState state) {
         super(BlockCropEntity.crop, pos, state);
-
     }
 
     public ItemStack getCropItem() {
@@ -139,8 +159,8 @@ public class TileEntityCrop extends BlockEntityBase implements ICropTile {
     public CompoundTag writeToNBT(CompoundTag nbt) {
         super.writeToNBT(nbt);
         nbt.putBoolean("hasDouble", hasDouble);
-        nbt.putByte("pestUse", (byte) pestUse);
-        nbt.putShort("tickPest", (short) tickPest);
+        nbt.putByte("pestUse",(byte) pestUse);
+        nbt.putShort("tickPest",(short) tickPest);
         if (this.crop != null) {
             nbt.putInt("tick", crop.getTick());
             nbt.putInt("generation", crop.getGeneration());
@@ -169,8 +189,9 @@ public class TileEntityCrop extends BlockEntityBase implements ICropTile {
         }
         if (name.equals("tick")) {
             try {
-                int stage = crop.getStage();
-                this.crop.setTick((int) DecoderHandler.decode(is));
+                int newTick = (int) DecoderHandler.decode(is);
+                if (this.crop != null)
+                    this.crop.setTick(newTick);
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
@@ -190,7 +211,6 @@ public class TileEntityCrop extends BlockEntityBase implements ICropTile {
             }
         }
         if (name.equals("texture")) {
-
         }
         if (name.equals("crop")) {
             try {
@@ -220,7 +240,8 @@ public class TileEntityCrop extends BlockEntityBase implements ICropTile {
         downState = world.getBlockState(pos.below());
         downBlock = downState.getBlock();
         for (EnumSoil soil1 : soil) {
-            if ((soil1.getState().getBlock() == downBlock && !soil1.isIgnore()) || (soil1.getBlock() == downBlock && soil1.isIgnore()) || (downBlock == IUItem.humus.getBlock(0))) {
+            if ((soil1.getState().getBlock() == downBlock && !soil1.isIgnore()) || (soil1.getBlock() == downBlock
+                    && soil1.isIgnore()) || (downBlock == IUItem.humus.getBlock(0))) {
                 return true;
             }
         }
@@ -275,7 +296,7 @@ public class TileEntityCrop extends BlockEntityBase implements ICropTile {
                 final BlockPos pos1 = pos.offset(facing1.getNormal());
                 BlockEntity tile = this.getWorld().getBlockEntity(pos1);
                 if (tile instanceof TileEntityCrop) {
-                    cropMap.put(pos1, (TileEntityCrop) tile);
+                    cropMap.put(pos1,(TileEntityCrop) tile);
                 }
             }
             if (!added) {
@@ -308,7 +329,6 @@ public class TileEntityCrop extends BlockEntityBase implements ICropTile {
             }
         }
 
-
         if (downState == null) {
             downState = level.getBlockState(pos.below());
             downBlock = downState.getBlock();
@@ -329,11 +349,8 @@ public class TileEntityCrop extends BlockEntityBase implements ICropTile {
         this.level.setBlock(pos.below(), downState, 3);
     }
 
-
     @Override
     public CustomPacketBuffer writePacket() {
-
-
         CustomPacketBuffer customPacketBuffer = super.writePacket();
         customPacketBuffer.writeBoolean(this.hasDouble);
         customPacketBuffer.writeBoolean(crop != null);
@@ -355,7 +372,6 @@ public class TileEntityCrop extends BlockEntityBase implements ICropTile {
             int id = customPacketBuffer.readInt();
             this.crop = CropNetwork.instance.getCrop(id).copy();
             this.crop.readPacket(customPacketBuffer);
-
         }
     }
 
@@ -380,7 +396,8 @@ public class TileEntityCrop extends BlockEntityBase implements ICropTile {
                 downState = neighbor;
                 downBlock = downState.getBlock();
                 for (EnumSoil soil1 : soil) {
-                    if ((soil1.getState() == downState && !soil1.isIgnore()) || (soil1.getBlock() == downBlock && soil1.isIgnore()) || (downBlock == IUItem.humus.getBlock(0))) {
+                    if ((soil1.getState() == downState && !soil1.isIgnore()) || (soil1.getBlock() == downBlock
+                            && soil1.isIgnore()) || (downBlock == IUItem.humus.getBlock(0))) {
                         return;
                     }
                 }
@@ -401,7 +418,7 @@ public class TileEntityCrop extends BlockEntityBase implements ICropTile {
                 } else {
                     BlockEntity tile = this.getWorld().getBlockEntity(neighborPos);
                     if (tile instanceof TileEntityCrop) {
-                        cropMap.put(neighborPos, (TileEntityCrop) tile);
+                        cropMap.put(neighborPos,(TileEntityCrop) tile);
                     }
                 }
             }
@@ -411,13 +428,14 @@ public class TileEntityCrop extends BlockEntityBase implements ICropTile {
     public List<ItemStack> harvest(boolean dropInWorld) {
         this.crop.setGeneration(crop.getGeneration() + 1);
         this.crop.setTick(0);
-        this.setActive(crop.getName().toLowerCase() + "_" + this.crop.getStage());
+        this.setActive(this.crop.getName() + "_" + this.crop.getStage());
         if (dropInWorld) {
             for (ItemStack stack1 : crop.getDrops()) {
                 ModUtils.dropAsEntity(level, pos, stack1, this.crop.getYield());
             }
             if (WorldBaseGen.random.nextInt(100) < 25) {
-                ModUtils.dropAsEntity(level, pos, this.cropItem, WorldBaseGen.random.nextInt(crop.getSizeSeed() + 1));
+                ModUtils.dropAsEntity(level, pos, this.cropItem, WorldBaseGen.random.nextInt(crop.getSizeSeed()
+                        + 1));
             }
         }
         if (this.crop.getId() != 3) {
@@ -506,7 +524,6 @@ public class TileEntityCrop extends BlockEntityBase implements ICropTile {
                                                 genome.removeGenome(traits, this.cropItem);
                                                 crop.setAirRequirements(LevelPollution.LOW);
                                             }
-
                                         } else {
                                             GeneticTraits traits = genome.getGenome(enumGenetic);
                                             GeneticTraits traits1 = geneticTraitsMap.get(traits);
@@ -550,8 +567,6 @@ public class TileEntityCrop extends BlockEntityBase implements ICropTile {
                                                 crop.setSoilRequirements(traits1.getValue(LevelPollution.class));
                                             }
                                         }
-
-
                                     }
                                     break cycle;
                                 case WATER:
@@ -572,7 +587,7 @@ public class TileEntityCrop extends BlockEntityBase implements ICropTile {
                                         GeneticTraits geneticTraits = genetic.get(WorldBaseGen.random.nextInt(genetic.size()));
                                         int level = geneticTraits.getValue(Integer.class);
                                         genome.addGenome(geneticTraits, cropItem);
-                                        crop.setPestResistance(level);
+                                        GeneticsManager.applyPestBonus(crop, level);
                                     } else {
                                         GeneticTraits traits = genome.getGenome(enumGenetic);
                                         int level = traits.getValue(Integer.class);
@@ -582,23 +597,19 @@ public class TileEntityCrop extends BlockEntityBase implements ICropTile {
                                             if (traits.getPrev() != null) {
                                                 genome.removeGenome(traits, this.cropItem);
                                                 genome.addGenome(traits.getPrev(), cropItem);
-                                                crop.setPestResistance(crop.getPestResistance() - level + traits
-                                                        .getPrev()
-                                                        .getValue(Integer.class));
+                                                GeneticsManager.applyPestBonus(crop, traits.getPrev().getValue(Integer.class));
                                             } else {
                                                 genome.removeGenome(traits, this.cropItem);
-                                                crop.setPestResistance(crop.getPestResistance() - level);
+                                                crop.setPestResistance(crop.getDefaultPestResistance());
                                             }
                                         } else {
                                             GeneticTraits traits1 = geneticTraitsMap.get(traits);
                                             if (traits1 != null) {
                                                 genome.removeGenome(traits, this.cropItem);
                                                 genome.addGenome(traits1, cropItem);
-                                                crop.setPestResistance(crop.getPestResistance() - level + traits1.getValue(Integer.class));
+                                                GeneticsManager.applyPestBonus(crop, traits1.getValue(Integer.class));
                                             }
                                         }
-
-
                                     }
                                     break cycle;
                                 case WEED:
@@ -606,7 +617,7 @@ public class TileEntityCrop extends BlockEntityBase implements ICropTile {
                                         GeneticTraits geneticTraits = genetic.get(WorldBaseGen.random.nextInt(genetic.size()));
                                         int level = geneticTraits.getValue(Integer.class);
                                         genome.addGenome(geneticTraits, cropItem);
-                                        crop.addChanceWeed(level);
+                                        GeneticsManager.applyWeedBonus(crop, level);
                                     } else {
                                         GeneticTraits traits = genome.getGenome(enumGenetic);
                                         int level = traits.getValue(Integer.class);
@@ -616,21 +627,19 @@ public class TileEntityCrop extends BlockEntityBase implements ICropTile {
                                             if (traits.getPrev() != null) {
                                                 genome.removeGenome(traits, this.cropItem);
                                                 genome.addGenome(traits.getPrev(), cropItem);
-                                                crop.addChanceWeed(-level + traits.getPrev().getValue(Integer.class));
+                                                GeneticsManager.applyWeedBonus(crop, traits.getPrev().getValue(Integer.class));
                                             } else {
                                                 genome.removeGenome(traits, this.cropItem);
-                                                crop.addChanceWeed(-level);
+                                                crop.setChanceWeed(crop.getDefaultChanceWeed());
                                             }
                                         } else {
                                             GeneticTraits traits1 = geneticTraitsMap.get(traits);
                                             if (traits1 != null) {
                                                 genome.removeGenome(traits, this.cropItem);
                                                 genome.addGenome(traits1, cropItem);
-                                                crop.addChanceWeed(-level + traits1.getValue(Integer.class));
+                                                GeneticsManager.applyWeedBonus(crop, traits1.getValue(Integer.class));
                                             }
                                         }
-
-
                                     }
                                     break cycle;
                                 case LIGHT:
@@ -660,8 +669,6 @@ public class TileEntityCrop extends BlockEntityBase implements ICropTile {
                                                 crop.setLight(traits1.getValue(Integer.class));
                                             }
                                         }
-
-
                                     }
                                     break cycle;
                                 case RADIATION:
@@ -698,8 +705,6 @@ public class TileEntityCrop extends BlockEntityBase implements ICropTile {
                                                 crop.setRadiationRequirements(traits1.getValue(EnumLevelRadiation.class));
                                             }
                                         }
-
-
                                     }
                                     break cycle;
                                 case SEED:
@@ -730,8 +735,6 @@ public class TileEntityCrop extends BlockEntityBase implements ICropTile {
                                                 crop.addSizeSeed(-level + traits1.getValue(Integer.class));
                                             }
                                         }
-
-
                                     }
                                     break cycle;
                                 case YIELD:
@@ -749,7 +752,8 @@ public class TileEntityCrop extends BlockEntityBase implements ICropTile {
                                             if (traits.getPrev() != null) {
                                                 genome.removeGenome(traits, this.cropItem);
                                                 genome.addGenome(traits.getPrev(), cropItem);
-                                                crop.setYield(crop.getYield() - level + traits.getPrev().getValue(Integer.class));
+                                                crop.setYield(crop.getYield() - level + traits.getPrev().getValue(Integer
+                                                        .class));
                                             } else {
                                                 genome.removeGenome(traits, this.cropItem);
                                                 crop.setYield(crop.getYield() - level);
@@ -762,8 +766,6 @@ public class TileEntityCrop extends BlockEntityBase implements ICropTile {
                                                 crop.setYield(crop.getYield() - level + traits1.getValue(Integer.class));
                                             }
                                         }
-
-
                                     }
                                     break cycle;
                                 case BEE:
@@ -814,8 +816,6 @@ public class TileEntityCrop extends BlockEntityBase implements ICropTile {
                                                 crop.setChance(crop.getChance() - level + traits1.getValue(Integer.class));
                                             }
                                         }
-
-
                                     }
                                     break cycle;
                                 case GROW_SPEED:
@@ -838,7 +838,7 @@ public class TileEntityCrop extends BlockEntityBase implements ICropTile {
                                                         .getValue(Double.class));
                                             } else {
                                                 genome.removeGenome(traits, this.cropItem);
-                                                crop.setGrowthSpeed(1);
+                                                crop.setGrowthSpeed(crop.getDefaultGrowthSpeed());
                                             }
                                         } else {
                                             GeneticTraits traits1 = geneticTraitsMap.get(traits);
@@ -848,8 +848,6 @@ public class TileEntityCrop extends BlockEntityBase implements ICropTile {
                                                 crop.setGrowthSpeed(traits1.getValue(Double.class));
                                             }
                                         }
-
-
                                     }
                                     break cycle;
                                 case WEATHER:
@@ -879,8 +877,6 @@ public class TileEntityCrop extends BlockEntityBase implements ICropTile {
                                                 crop.setWeatherResistance(traits1.getValue(Integer.class));
                                             }
                                         }
-
-
                                     }
                                     break cycle;
                                 case GENOME_ADAPTIVE:
@@ -910,11 +906,10 @@ public class TileEntityCrop extends BlockEntityBase implements ICropTile {
                                             if (traits1 != null) {
                                                 genome.removeGenome(traits, this.cropItem);
                                                 genome.addGenome(traits1, cropItem);
-                                                crop.setGenomeAdaptive(crop.getGenomeAdaptive() - level + traits1.getValue(Integer.class));
+                                                crop.setGenomeAdaptive(crop.getGenomeAdaptive() - level + traits1.getValue(Integer
+                                                        .class));
                                             }
                                         }
-
-
                                     }
                                     break cycle;
                                 case GENOME_RESISTANCE:
@@ -932,7 +927,8 @@ public class TileEntityCrop extends BlockEntityBase implements ICropTile {
                                             if (traits.getPrev() != null) {
                                                 genome.removeGenome(traits, this.cropItem);
                                                 genome.addGenome(traits.getPrev(), cropItem);
-                                                crop.setGenomeResistance(crop.getGenomeResistance() - level + traits
+                                                crop.setGenomeResistance(crop.getGenomeResistance() - level
+                                                        + traits
                                                         .getPrev()
                                                         .getValue(Integer.class));
                                             } else {
@@ -944,12 +940,11 @@ public class TileEntityCrop extends BlockEntityBase implements ICropTile {
                                             if (traits1 != null) {
                                                 genome.removeGenome(traits, this.cropItem);
                                                 genome.addGenome(traits1, cropItem);
-                                                crop.setGenomeResistance(crop.getGenomeResistance() - level + traits1.getValue(
+                                                crop.setGenomeResistance(crop.getGenomeResistance() - level
+                                                        + traits1.getValue(
                                                         Integer.class));
                                             }
                                         }
-
-
                                     }
                                     break cycle;
                             }
@@ -982,6 +977,24 @@ public class TileEntityCrop extends BlockEntityBase implements ICropTile {
 
     public void updateEntityServer() {
         super.updateEntityServer();
+        long revision = com.denfop.api.crop.CropRegistryData.revision();
+        if (cropDefinitionRevision != revision) {
+            cropDefinitionRevision = revision;
+            if (this.crop != null) {
+                var template = CropNetwork.instance.getCrop(this.crop.getId());
+                if (template != null) {
+                    int tick = this.crop.getTick(), generation = this.crop.getGeneration();
+                    this.crop = template.copy();
+                    this.crop.setGeneration(generation);
+                    if (this.genome != null)
+                        this.genome.loadCrop(this.crop);
+                    this.crop.setTick(Math.max(0, Math.min(tick, this.crop.getMaxTick())));
+                    this.biomeCoef = this.crop.canGrowInBiome(this.biome) ? 1 : 0.5;
+                    this.setActive(this.crop.getName() + "_" + this.crop.getStage());
+                    this.setChanged();
+                }
+            }
+        }
         if (crop != null) {
             BeeId = 0;
             boolean work = false;
@@ -1004,12 +1017,12 @@ public class TileEntityCrop extends BlockEntityBase implements ICropTile {
                     this.biome = this.getWorld().getBiome(pos);
                 }
                 if (this.getWorld().getGameTime() % 60 == 0) {
-                    this.canGrow = CropNetwork.instance.canGrow(level, pos, chunkPos, crop, radLevel, chunk, biome, chunkLevel);
+                    this.canGrow = CropNetwork.instance.canGrow(level, pos, chunkPos, crop, radLevel, chunk,
+                            biome, chunkLevel);
                 }
                 if (this.canGrow && (this
                         .getWorld()
                         .getGameTime() % 400 != 0 || canGrow())) {
-
                     if (crop.getTick() < crop.getMaxTick() && this.getWorld().getGameTime() % 400 == 0 && crop.getId() != 3) {
                         int chanceWeed = 100 - crop.getChanceWeed() - (5 * (crop.getSizeSeed() - 1));
                         work = true;
@@ -1020,7 +1033,7 @@ public class TileEntityCrop extends BlockEntityBase implements ICropTile {
                                 pestUse = 0;
                                 this.cropItem = CropInit.weed_seed.getStack();
                                 this.genome = new Genome(this.cropItem);
-                                this.setActive(crop.getName().toLowerCase() + "_" + this.crop.getStage());
+                                this.setActive(this.crop.getName() + "_" + this.crop.getStage());
                             }
                         }
                     }
@@ -1034,10 +1047,10 @@ public class TileEntityCrop extends BlockEntityBase implements ICropTile {
                     }
                     if (crop.getTick() < crop.getMaxTick()) {
                         int stage = crop.getStage();
-                        crop.addTick((int) (biomeCoef * 20 * crop.getGrowthSpeed() * (this.humus ? 1.25 : 1)));
+                        crop.addTick((int)(biomeCoef * 20 * crop.getGrowthSpeed() * (this.humus ? 1.25 : 1)));
                         boolean needUpdate = stage != crop.getStage();
                         if (needUpdate) {
-                            this.setActive(crop.getName().toLowerCase() + "_" + this.crop.getStage());
+                            this.setActive(this.crop.getName() + "_" + this.crop.getStage());
                         }
                     }
                 }
@@ -1048,12 +1061,13 @@ public class TileEntityCrop extends BlockEntityBase implements ICropTile {
         }
         if (this
                 .getWorld()
-                .getGameTime() % 400 == 0 && hasWeed && tickPest == 0 && this.crop == null && !hasDouble && WorldBaseGen.random.nextInt(200) == 0) {
+                .getGameTime() % 400 == 0 && hasWeed && tickPest == 0 && this.crop == null && !hasDouble && WorldBaseGen
+                .random.nextInt(200) == 0) {
             this.crop = CropInit.weed_seed.copy();
             pestUse = 0;
             this.cropItem = CropInit.weed_seed.getStack();
             this.genome = new Genome(this.cropItem);
-            this.setActive(crop.getName().toLowerCase() + "_" + this.crop.getStage());
+            this.setActive(this.crop.getName() + "_" + this.crop.getStage());
         }
         if (hasDouble && this
                 .getWorld()
@@ -1065,12 +1079,13 @@ public class TileEntityCrop extends BlockEntityBase implements ICropTile {
             if (crops.size() < 2) {
                 if (this
                         .getWorld()
-                        .getGameTime() % 400 == 0 && hasWeed && tickPest == 0 && this.crop == null && WorldBaseGen.random.nextInt(200) == 0) {
+                        .getGameTime() % 400 == 0 && hasWeed && tickPest == 0 && this.crop == null && WorldBaseGen.random
+                        .nextInt(200) == 0) {
                     this.hasDouble = false;
                     this.crop = CropInit.weed_seed.copy();
                     pestUse = 0;
                     this.cropItem = CropInit.weed_seed.getStack();
-                    this.setActive(crop.getName().toLowerCase() + "_" + this.crop.getStage());
+                    this.setActive(this.crop.getName() + "_" + this.crop.getStage());
                 }
                 return;
             }
@@ -1081,7 +1096,6 @@ public class TileEntityCrop extends BlockEntityBase implements ICropTile {
                             cropTile -> cropTile,
                             (existing, replacement) -> existing
                     ));
-
 
             List<List<Crop>> combinations = new ArrayList<>();
             for (int i = 0; i < crops.size() - 1; i++) {
@@ -1097,7 +1111,6 @@ public class TileEntityCrop extends BlockEntityBase implements ICropTile {
                     }
                 }
             }
-
 
             for (int i = 0; i < crops.size() - 3; i++) {
                 for (int j = i + 1; j < crops.size() - 2; j++) {
@@ -1127,13 +1140,13 @@ public class TileEntityCrop extends BlockEntityBase implements ICropTile {
                         cycle:
                         for (List<BlockEntityApiary> apiaries : crop2.getChunkPosListMap().values()) {
                             for (BlockEntityApiary apiary : apiaries) {
-                                if (contains(apiary.getPos()) && apiary.getQueen() != null && (apiary.ill * 1D / apiary.bees < 0.2)) {
+                                if (contains(apiary.getPos()) && apiary.getQueen() != null && (apiary.ill * 1D / apiary
+                                        .bees < 0.2)) {
                                     additionChance += apiary.getQueen().getChance();
                                     break cycle;
                                 }
                             }
                         }
-
                     }
                     chance = Math.max(chance, crop1.getChance() + additionChance);
                 }
@@ -1171,10 +1184,8 @@ public class TileEntityCrop extends BlockEntityBase implements ICropTile {
                     }
                     int nextIndex = (i + 1) % size;
 
-
                     Genome currentGenome = cropMap1.get(pair.get(i)).getGenome();
                     Genome nextGenome = cropMap1.get(pair.get(nextIndex)).getGenome();
-
 
                     int adaptive = currentGenome.hasGenome(EnumGenetic.GENOME_ADAPTIVE)
                             ? currentGenome.getLevelGenome(EnumGenetic.GENOME_ADAPTIVE, Integer.class)
@@ -1198,19 +1209,20 @@ public class TileEntityCrop extends BlockEntityBase implements ICropTile {
                 this.biomeCoef = crop.canGrowInBiome(biome) ? 1 : 0.5;
                 this.genome = combinedGenome;
                 this.genome.loadCrop(this.crop);
-                this.setActive(crop.getName().toLowerCase() + "_" + this.crop.getStage());
+                this.setActive(this.crop.getName() + "_" + this.crop.getStage());
                 can = true;
                 break;
             }
             if (!can) {
                 if (this
                         .getWorld()
-                        .getGameTime() % 400 == 0 && hasWeed && tickPest == 0 && this.crop == null && WorldBaseGen.random.nextInt(200) == 0) {
+                        .getGameTime() % 400 == 0 && hasWeed && tickPest == 0 && this.crop == null && WorldBaseGen.random
+                        .nextInt(200) == 0) {
                     this.hasDouble = false;
                     this.crop = CropInit.weed_seed.copy();
                     pestUse = 0;
                     this.cropItem = CropInit.weed_seed.getStack();
-                    this.setActive(crop.getName().toLowerCase() + "_" + this.crop.getStage());
+                    this.setActive(this.crop.getName() + "_" + this.crop.getStage());
                 }
             }
         }
@@ -1224,7 +1236,6 @@ public class TileEntityCrop extends BlockEntityBase implements ICropTile {
                         genome2.addGenome(geneticTraits, cropItem);
                     }
                 }
-
             }
         }
     }
@@ -1297,18 +1308,15 @@ public class TileEntityCrop extends BlockEntityBase implements ICropTile {
                 : 5;
     }
 
-
     @Override
     public void updateEntityClient() {
         super.updateEntityClient();
-
     }
 
     @Override
     public boolean onActivated(Player player, InteractionHand hand, Direction side, Vec3 vec3) {
         return this.getWorld().isClientSide || this.rightClick(player, hand);
     }
-
 
     @Override
     public boolean onSneakingActivated(Player player, InteractionHand hand, Direction side, Vec3 vec3) {
@@ -1325,16 +1333,13 @@ public class TileEntityCrop extends BlockEntityBase implements ICropTile {
         return super.onSneakingActivated(player, hand, side, vec3);
     }
 
-
     private boolean rightClick(Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
-
 
         if (stack.isEmpty() && this.hasDouble && this.crop == null) {
             handleDoubleCropRemoval(player);
             return true;
         }
-
 
         if (stack.is(this.getPickBlock(player, null).getItem()) && !this.hasDouble && this.crop == null) {
             stack.shrink(1);
@@ -1343,20 +1348,19 @@ public class TileEntityCrop extends BlockEntityBase implements ICropTile {
             return true;
         }
 
-
         if (stack.getItem() instanceof HoeItem && !this.hasDouble && this.crop != null && this.crop.getId() == 3) {
             resetCrop();
             return true;
         }
 
-
-        if (stack.getItem() == IUItem.fertilizer.getItem() && !this.hasDouble && this.crop != null && this.crop.getTick() < this.crop.getMaxTick() && this.crop.getId() != 3) {
+        if (stack.getItem() == IUItem.fertilizer.getItem() && !this.hasDouble && this.crop != null && this.crop.getTick() < this
+                .crop.getMaxTick() && this.crop.getId() != 3) {
             fertilizeCrop(stack);
             return true;
         }
 
-
-        if ((stack.getItem() instanceof CropItem || IUCore.cropMap.containsKey(stack.getItem())) && !this.hasDouble && this.crop == null && CropNetwork.instance.canPlantCrop(
+        if ((stack.getItem() instanceof CropItem || IUCore.cropMap.containsKey(stack.getItem())) && !this.hasDouble
+                && this.crop == null && CropNetwork.instance.canPlantCrop(
                 stack,
                 level,
                 pos,
@@ -1367,7 +1371,6 @@ public class TileEntityCrop extends BlockEntityBase implements ICropTile {
             return true;
         }
 
-
         if (this.crop != null && this.crop.getTick() == this.crop.getMaxTick() && this.crop.getId() != 3) {
             harvest(true);
             return true;
@@ -1375,7 +1378,6 @@ public class TileEntityCrop extends BlockEntityBase implements ICropTile {
 
         return false;
     }
-
 
     private void handleDoubleCropRemoval(Player player) {
         ItemStack stack1 = this.getPickBlock(player, null);
@@ -1391,34 +1393,31 @@ public class TileEntityCrop extends BlockEntityBase implements ICropTile {
         this.setActive("");
     }
 
-
     public void fertilizeCrop(ItemStack stack) {
         stack.shrink(1);
-        this.crop.addTick((int) (this.crop.getMaxTick() * 0.2));
+        this.crop.addTick((int)(this.crop.getMaxTick() * 0.2));
         this.pestUse++;
         event();
         if (this.pestUse > 40) {
             handlePestResistance();
         } else {
-            this.setActive(crop.getName().toLowerCase() + "_" + this.crop.getStage());
+            this.setActive(this.crop.getName() + "_" + this.crop.getStage());
         }
     }
 
-
     private void handlePestResistance() {
-        int resistance = this.crop.getPestResistance();
-        boolean pestResistance = WorldBaseGen.random.nextInt(100) < (100 - resistance);
+        int resistance = Math.max(0, Math.min(100, this.crop.getPestResistance()));
+        boolean pestResistance = WorldBaseGen.random.nextInt(100) < resistance;
         if (!pestResistance && hasWeed) {
             this.crop = CropInit.weed_seed.copy();
             this.pestUse = 0;
             this.cropItem = CropInit.weed_seed.getStack();
             this.genome = new Genome(this.cropItem);
-            this.setActive(crop.getName().toLowerCase() + "_0");
+            this.setActive(this.crop.getName() + "_0");
         } else {
-            this.setActive(crop.getName().toLowerCase() + "_" + this.crop.getStage());
+            this.setActive(this.crop.getName() + "_" + this.crop.getStage());
         }
     }
-
 
     public void plantNewCrop(ItemStack stack) {
         if (IUCore.cropMap.containsKey(stack.getItem())) {
@@ -1431,7 +1430,7 @@ public class TileEntityCrop extends BlockEntityBase implements ICropTile {
                 this.biome = this.getLevel().getBiome(pos);
             this.biomeCoef = crop.canGrowInBiome(biome) ? 1 : 0.5;
             this.genome.loadCrop(this.crop);
-            this.setActive(crop.getName().toLowerCase() + "_0");
+            this.setActive(this.crop.getName() + "_0");
         } else {
             this.cropItem = stack.copy();
             this.cropItem.setCount(1);
@@ -1442,15 +1441,13 @@ public class TileEntityCrop extends BlockEntityBase implements ICropTile {
                 this.biome = this.getLevel().getBiome(pos);
             this.biomeCoef = crop.canGrowInBiome(biome) ? 1 : 0.5;
             this.genome.loadCrop(this.crop);
-            this.setActive(crop.getName().toLowerCase() + "_0");
+            this.setActive(this.crop.getName() + "_0");
         }
     }
-
 
     public SoundType getBlockSound(Entity entity) {
         return SoundType.CROP;
     }
-
 
     public AABB getPhysicsBoundingBox() {
         return new AABB(
@@ -1463,12 +1460,10 @@ public class TileEntityCrop extends BlockEntityBase implements ICropTile {
         );
     }
 
-
     @Override
     public MultiBlockEntity getTeBlock() {
         return BlockCropEntity.crop;
     }
-
 
     @Override
     public BlockTileEntity getBlock() {
@@ -1501,10 +1496,7 @@ public class TileEntityCrop extends BlockEntityBase implements ICropTile {
         return this.crop;
     }
 
-
     public boolean wrenchCanRemove(Player player) {
         return false;
     }
-
-
 }

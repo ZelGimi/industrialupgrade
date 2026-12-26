@@ -13,7 +13,6 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 public class IntroHeadProfileCache {
-
     private final Map<String, HeadEntry> cache = new ConcurrentHashMap<>();
 
     private IntroHeadProfileCache() {

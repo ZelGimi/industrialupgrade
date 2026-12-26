@@ -10,7 +10,6 @@ import com.denfop.blocks.mechanism.BlocksPhotonicMachine;
 import net.minecraft.world.item.ItemStack;
 
 public class InventoryMatter extends Inventory implements ITypeSlot {
-
     private final BlockEntityCombinerMatter tile;
     private int stackSizeLimit;
 
@@ -41,25 +40,31 @@ public class InventoryMatter extends Inventory implements ITypeSlot {
     }
 
     public boolean canPlaceItem(final int index, ItemStack itemStack) {
-
         return (itemStack
                 .getItem()
-                instanceof ItemBlockTileEntity<?> && ((ItemBlockTileEntity<?>) itemStack.getItem()).getTeBlock(itemStack).getIDBlock() == BlockBaseMachineEntity.adv_matter.getIDBlock() && ((ItemBlockTileEntity<?>) itemStack.getItem()).getTeBlock(itemStack).getId() <= 3)
+                instanceof ItemBlockTileEntity<?> && ((ItemBlockTileEntity<?>) itemStack.getItem()).getTeBlock(itemStack)
+                .getIDBlock() == BlockBaseMachineEntity.adv_matter.getIDBlock() && ((ItemBlockTileEntity<?>) itemStack.getItem())
+                .getTeBlock(itemStack).getId() <= 3)
                 || (itemStack
                 .getItem()
-                instanceof ItemBlockTileEntity<?> && ((ItemBlockTileEntity<?>) itemStack.getItem()).getTeBlock(itemStack).getIDBlock() == BlockSimpleMachineEntity.generator_matter.getIDBlock() && ((ItemBlockTileEntity<?>) itemStack.getItem()).getTeBlock(itemStack).getId() == 6)
+                instanceof ItemBlockTileEntity<?> && ((ItemBlockTileEntity<?>) itemStack.getItem()).getTeBlock(itemStack)
+                .getIDBlock() == BlockSimpleMachineEntity.generator_matter.getIDBlock() && ((ItemBlockTileEntity<
+                ?>) itemStack.getItem()).getTeBlock(itemStack).getId() == 6)
                 || (itemStack
                 .getItem()
-                instanceof ItemBlockTileEntity<?> && ((ItemBlockTileEntity<?>) itemStack.getItem()).getTeBlock(itemStack).getIDBlock() == BlockBaseMachineEntity.imp_matter.getIDBlock())
+                instanceof ItemBlockTileEntity<?> && ((ItemBlockTileEntity<?>) itemStack.getItem()).getTeBlock(itemStack)
+                .getIDBlock() == BlockBaseMachineEntity.imp_matter.getIDBlock())
                 || (itemStack
                 .getItem()
-                instanceof ItemBlockTileEntity<?> && ((ItemBlockTileEntity<?>) itemStack.getItem()).getTeBlock(itemStack).getIDBlock() == BlockBaseMachineEntity.per_matter.getIDBlock())
+                instanceof ItemBlockTileEntity<?> && ((ItemBlockTileEntity<?>) itemStack.getItem()).getTeBlock(itemStack)
+                .getIDBlock() == BlockBaseMachineEntity.per_matter.getIDBlock())
                 || (itemStack
                 .getItem()
-                instanceof ItemBlockTileEntity<?> && ((ItemBlockTileEntity<?>) itemStack.getItem()).getTeBlock(itemStack).getIDBlock() == BlocksPhotonicMachine.photonic_gen_matter.getIDBlock() && ((ItemBlockTileEntity<?>) itemStack.getItem()).getTeBlock(itemStack).getId() == 12)
+                instanceof ItemBlockTileEntity<?> && ((ItemBlockTileEntity<?>) itemStack.getItem()).getTeBlock(itemStack)
+                .getIDBlock() == BlocksPhotonicMachine.photonic_gen_matter.getIDBlock() && ((ItemBlockTileEntity<
+                ?>) itemStack.getItem()).getTeBlock(itemStack).getId() == 12)
 
                 ;
-
     }
 
     public int getStackSizeLimit() {
@@ -81,7 +86,6 @@ public class InventoryMatter extends Inventory implements ITypeSlot {
                 return 700000;
             case 12:
                 return 600000;
-
         }
         return 1000000;
     }
@@ -107,7 +111,6 @@ public class InventoryMatter extends Inventory implements ITypeSlot {
             if (!inputSlot.get(i).isEmpty()) {
                 maxEnergy += (getMatterenergy(inputSlot.get(i)) * inputSlot.get(i).getCount());
             }
-
         }
         return maxEnergy;
     }
@@ -119,9 +122,7 @@ public class InventoryMatter extends Inventory implements ITypeSlot {
             if (!inputSlot.get(i).isEmpty()) {
                 cost += (getMattercostenergy(inputSlot.get(i)) * inputSlot.get(i).getCount());
                 k += (inputSlot.get(i).getCount());
-
             }
-
         }
         return cost / k;
     }
@@ -150,5 +151,4 @@ public class InventoryMatter extends Inventory implements ITypeSlot {
         }
         return 10;
     }
-
 }

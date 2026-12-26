@@ -14,15 +14,15 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
 
-@Mixin(LiquidBlockRenderer.class)
+@Mixin(value = LiquidBlockRenderer.class, priority = 9000)
 public abstract class MixinLiquidBlockRendererTint {
-
     @Redirect(
             method = "tesselate",
             at = @At(
                     value = "INVOKE",
                     target = "Lnet/minecraftforge/client/extensions/common/IClientFluidTypeExtensions;getTintColor(Lnet/minecraft/world/level/material/FluidState;Lnet/minecraft/world/level/BlockAndTintGetter;Lnet/minecraft/core/BlockPos;)I"
-            )
+            ),
+            require = 0
     )
     private int iu$applyPollutionWaterTint(
             IClientFluidTypeExtensions extensions,

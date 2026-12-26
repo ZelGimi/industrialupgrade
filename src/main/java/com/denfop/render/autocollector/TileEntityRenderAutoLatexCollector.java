@@ -18,19 +18,18 @@ public class TileEntityRenderAutoLatexCollector implements BlockEntityRenderer<B
 
     @Override
     public void render(BlockEntityAutoLatexCollector te, float partialTicks, PoseStack poseStack,
-                       MultiBufferSource bufferSource, int packedLight, int combinedOverlay) {
+            MultiBufferSource bufferSource, int packedLight, int combinedOverlay) {
         FluidTank tank = te.tank;
         FluidStack fluidStack = tank.getFluid();
         if (!fluidStack.isEmpty()) {
             final float scale = (te.tank.getFluidAmount()) * 1F / te.tank.getCapacity();
 
-
             poseStack.pushPose();
             poseStack.translate(0.55, -0.38, 0.55);
             poseStack.translate(0.0, 0.4, 0.0);
-            RenderFluidBlock.renderFluid(fluidStack, bufferSource, te.getLevel(), te.getPos(), poseStack, scale * 0.5f, 0.45f, 0);
+            RenderFluidBlock.renderFluid(fluidStack, bufferSource, te.getLevel(), te.getPos(), poseStack, scale * 0.5f,
+                    0.45f, 0);
             poseStack.popPose();
         }
-
     }
 }

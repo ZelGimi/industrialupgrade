@@ -22,7 +22,6 @@ import org.jetbrains.annotations.Nullable;
 import java.util.List;
 
 public class ItemPollutionDevice extends Item implements IItemTab {
-
     private String nameItem;
 
     public ItemPollutionDevice() {
@@ -51,7 +50,7 @@ public class ItemPollutionDevice extends Item implements IItemTab {
         ItemStack stack = player.getItemInHand(hand);
 
         if (world.isClientSide) {
-            DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> PollutionAnalyzerClientHooks.open(stack.copy()));
+            DistExecutor.unsafeRunWhenOn(Dist.CLIENT,() -> () -> PollutionAnalyzerClientHooks.open(stack.copy()));
         }
 
         return InteractionResultHolder.sidedSuccess(stack, world.isClientSide);

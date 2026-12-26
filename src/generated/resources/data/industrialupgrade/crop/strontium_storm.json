@@ -1,0 +1,55 @@
+{
+  "bee_combine": false,
+  "biome_groups": [
+    "biome"
+  ],
+  "chance": 2,
+  "combine": true,
+  "drops": [
+    {
+      "count": 1,
+      "item": "industrialupgrade:smalldust/strontium"
+    }
+  ],
+  "growth_speed": 1.0,
+  "growth_ticks": 4500,
+  "ignore_soil": false,
+  "incompatible": [],
+  "light": 10,
+  "name": "strontium_storm",
+  "night": false,
+  "parents": [
+    "industrialupgrade:karav_green",
+    "industrialupgrade:germanite_wonders"
+  ],
+  "pest_resistance": 60,
+  "planting_items": [],
+  "render": 1,
+  "seed_count": 1,
+  "soil": "strontium",
+  "stage_count": 4,
+  "stages": [
+    {
+      "model": 1,
+      "texture": "industrialupgrade:block/crop/strontium_storm_0"
+    },
+    {
+      "model": 1,
+      "texture": "industrialupgrade:block/crop/strontium_storm_1"
+    },
+    {
+      "model": 1,
+      "texture": "industrialupgrade:block/crop/strontium_storm_2"
+    },
+    {
+      "model": 1,
+      "texture": "industrialupgrade:block/crop/strontium_storm_3"
+    }
+  ],
+  "sun": true,
+  "texture_base": "industrialupgrade:blocks/crop/strontium_storm",
+  "water_requirement": 1,
+  "weather_resistance": 0,
+  "weed_chance": 50,
+  "yield": 1
+}

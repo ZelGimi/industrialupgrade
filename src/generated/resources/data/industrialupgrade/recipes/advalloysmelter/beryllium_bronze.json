@@ -1,0 +1,35 @@
+{
+  "type": "industrialupgrade:advalloysmelter",
+  "inputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "forge:gems/beryllium",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 3,
+      "id": "minecraft:copper_ingot",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "forge:ingots/tin",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:alloyingot/beryllium_bronze",
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "temperature": 4000
+  }
+}

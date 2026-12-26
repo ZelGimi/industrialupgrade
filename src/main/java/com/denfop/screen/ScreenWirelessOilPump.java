@@ -16,20 +16,18 @@ import java.util.Iterator;
 import java.util.List;
 
 public class ScreenWirelessOilPump<T extends ContainerMenuWirelessOilPump> extends ScreenMain<ContainerMenuWirelessOilPump> {
-
     private final ItemStack stack;
 
     public ScreenWirelessOilPump(ContainerMenuWirelessOilPump guiContainer) {
         super(guiContainer);
         this.stack = new ItemStack(IUItem.oilblock.getItem());
-        this.addComponent(TankWidget.createNormal(this, this.imageWidth / 2 - 10, 20, (guiContainer.base).fluidTank));
-        this.addComponent(new ScreenWidget(this, 10, (this.imageHeight - 80) / 2,
+        this.addComponent(TankWidget.createNormal(this, this.imageWidth / 2 - 10, 20,(guiContainer.base).fluidTank));
+        this.addComponent(new ScreenWidget(this, 10,(this.imageHeight - 80) / 2,
                 EnumTypeComponent.ENERGY_WEIGHT,
                 new WidgetDefault<>((this.container.base).energy)
         ));
         this.addWidget(new ImageInterfaceWidget(this, 0, 0, imageWidth, imageHeight));
     }
-
 
     public void handleUpgradeTooltip(int mouseX, int mouseY) {
         if (mouseX >= 3 && mouseX <= 15 && mouseY >= 3 && mouseY <= 15) {
@@ -61,13 +59,7 @@ public class ScreenWirelessOilPump<T extends ContainerMenuWirelessOilPump> exten
                 int col = vein.getCol();
                 int colmax = vein.getMaxCol();
                 boolean isOil = vein.getType() == Type.OIL;
-                int variety = vein.getMeta() / 3;
-                int type = vein.getMeta() % 3;
-                String varietyString = variety == 0 ? "iu.sweet_oil" : "iu.sour_oil";
-                String typeString = type == 0 ? "iu.light_oil" : type == 1 ? "iu.medium_oil" : "iu.heavy_oil";
-                String name_vein = Localization.translate(varietyString) + " " + Localization.translate(
-                        typeString) + " " + Localization.translate(new ItemStack(IUItem.oilblock.getItem()).getDescriptionId());
-
+                String name_vein = Localization.oilName(vein.getMeta());
 
                 new TooltipWidget(this, 130, 8 + i * 18, 18, 18)
                         .withTooltip(name_vein + " " + col + (isOil ? "mb" : "") + "/" + colmax + (
@@ -81,21 +73,20 @@ public class ScreenWirelessOilPump<T extends ContainerMenuWirelessOilPump> exten
     }
 
     @Override
-    protected void drawGuiContainerBackgroundLayer(GuiGraphics poseStack, final float partialTicks, final int mouseX, final int mouseY) {
+    protected void drawGuiContainerBackgroundLayer(GuiGraphics poseStack, final float partialTicks, final int mouseX,
+            final int mouseY) {
         super.drawGuiContainerBackgroundLayer(poseStack, partialTicks, mouseX, mouseY);
         this.bindTexture();
         for (int i = 0, j = 0; i < 4; i++) {
             if (!this.container.base.invslot.get(i).isEmpty()) {
-                new ItemStackWidget(this, 130, 8 + i * 18, () -> stack).drawBackground(poseStack, guiLeft, guiTop);
+                new ItemStackWidget(this, 130, 8 + i * 18,() -> stack).drawBackground(poseStack, guiLeft, guiTop);
             }
         }
         bindTexture(new ResourceLocation(Constants.MOD_ID, "textures/gui/infobutton.png"));
         drawTexturedModalRect(poseStack, this.guiLeft + 3, guiTop + 3, 0, 0, 10, 10);
-
     }
 
     public ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine.png");
     }
-
 }

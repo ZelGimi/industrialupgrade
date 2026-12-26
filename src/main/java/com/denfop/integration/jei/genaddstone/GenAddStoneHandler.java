@@ -1,6 +1,5 @@
 package com.denfop.integration.jei.genaddstone;
 
-
 import com.denfop.integration.jei.JeiIngredientHelper;
 import com.denfop.integration.jei.IJeiVariantRecipe;
 import com.denfop.api.Recipes;
@@ -12,9 +11,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class GenAddStoneHandler implements IJeiVariantRecipe {
-
     private static final List<GenAddStoneHandler> recipes = new ArrayList<>();
-    
+
     private List<List<ItemStack>> inputVariants = new ArrayList<>();
 private final ItemStack input, input1, output;
 
@@ -24,7 +22,7 @@ private final ItemStack input, input1, output;
         this.output = output;
     }
 
-    public static List<GenAddStoneHandler> getRecipes() { // Получатель всех рецептов.
+    public static List<GenAddStoneHandler> getRecipes() {
         if (recipes.isEmpty()) {
             initRecipes();
         }
@@ -53,7 +51,6 @@ private final ItemStack input, input1, output;
     }
 
     public static void initRecipes() {
-
         for (BaseMachineRecipe container : Recipes.recipes.getRecipeList("genadditionstone")) {
             JeiIngredientHelper.attachInputVariants(addRecipe(
                     container.input.getInputs().get(0).getInputs().get(0),
@@ -71,9 +68,7 @@ private final ItemStack input, input1, output;
                     new ItemStack(Blocks.DIORITE)
             ), container);
         }
-
     }
-
 
     public ItemStack getInput() {
         return input;
@@ -90,8 +85,6 @@ private final ItemStack input, input1, output;
     public boolean matchesInput(ItemStack is) {
         return true;
     }
-
-
 
     @Override
     public void setInputVariants(final List<List<ItemStack>> inputVariants) {

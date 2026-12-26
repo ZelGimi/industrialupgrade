@@ -6,7 +6,6 @@ import net.minecraft.nbt.CompoundTag;
 import java.util.Objects;
 
 public class Bee {
-
     final long id;
     private final int maxLife;
     private final int birthTick;
@@ -63,14 +62,14 @@ public class Bee {
 
     public CompoundTag writeToNBT() {
         final CompoundTag tagCompound = new CompoundTag();
-        tagCompound.putShort("maxLife", (short) this.maxLife);
-        tagCompound.putByte("type", (byte) this.type.ordinal());
-        tagCompound.putByte("typeBee", (byte) this.typeBee.ordinal());
+        tagCompound.putShort("maxLife",(short) this.maxLife);
+        tagCompound.putByte("type",(byte) this.type.ordinal());
+        tagCompound.putByte("typeBee",(byte) this.typeBee.ordinal());
         tagCompound.putBoolean("ill", ill);
-        tagCompound.putShort("birthTick", (short) birthTick);
-        tagCompound.putShort("tick", (short) tick);
-        tagCompound.putShort("jelly", (short) (this.jelly * 100));
-        tagCompound.putShort("food", (short) (this.food * 100));
+        tagCompound.putShort("birthTick",(short) birthTick);
+        tagCompound.putShort("tick",(short) tick);
+        tagCompound.putShort("jelly",(short)(this.jelly * 100));
+        tagCompound.putShort("food",(short)(this.food * 100));
 
         return tagCompound;
     }
@@ -159,5 +158,4 @@ public class Bee {
     public void setTypeBee(final EnumTypeBee typeBee) {
         this.typeBee = typeBee;
     }
-
 }

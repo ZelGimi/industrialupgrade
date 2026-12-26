@@ -4,5 +4,4 @@ public enum EffectType {
     HEAT,
     WATER_GENERATOR,
     REFRIGERATOR
-
 }

@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:planet_add",
+  "angle": 1,
+  "colonies": true,
+  "distance": 1.8,
+  "level": "second",
+  "name": "ceres",
+  "oxygen": false,
+  "pressure": false,
+  "rotation": 3.3,
+  "size": 0.03,
+  "star": "sun",
+  "system": "solarsystem",
+  "temperature": -45,
+  "texture": "industrialupgrade:textures/planet/ceres.png",
+  "time": 0.45,
+  "type_body": "neutral"
+}

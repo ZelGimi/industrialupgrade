@@ -28,7 +28,6 @@ public class EnergyConductor implements com.denfop.api.energy.interfaces.EnergyC
         this.cableType = tileEntityCable.getCableItem();
         this.pos = tileEntityCable.getPos();
         this.conductor = new ConductorInfo(tileEntityCable.pos, this);
-
     }
 
     @Override
@@ -88,7 +87,6 @@ public class EnergyConductor implements com.denfop.api.energy.interfaces.EnergyC
 
     @Override
     public void removeConductor() {
-
     }
 
     @Override

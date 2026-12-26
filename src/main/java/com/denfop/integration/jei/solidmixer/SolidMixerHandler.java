@@ -1,6 +1,5 @@
 package com.denfop.integration.jei.solidmixer;
 
-
 import com.denfop.integration.jei.JeiIngredientHelper;
 import com.denfop.integration.jei.IJeiVariantRecipe;
 import com.denfop.api.Recipes;
@@ -12,9 +11,8 @@ import java.util.Arrays;
 import java.util.List;
 
 public class SolidMixerHandler implements IJeiVariantRecipe {
-
     private static final List<SolidMixerHandler> recipes = new ArrayList<>();
-    
+
     private List<List<ItemStack>> inputVariants = new ArrayList<>();
 private final ItemStack input, input1, output, output1;
 
@@ -67,8 +65,6 @@ private final ItemStack input, input1, output, output1;
                     container.getOutput().items.get(0),
                     container.getOutput().items.get(1)
             ), container);
-
-
         }
     }
 
@@ -83,7 +79,6 @@ private final ItemStack input, input1, output, output1;
     public ItemStack getInput() {
         return input;
     }
-
 
     public ItemStack getOutput() {
         return output.copy();
@@ -100,7 +95,6 @@ private final ItemStack input, input1, output, output1;
     public List<ItemStack> getOutputs() {
         return Arrays.asList(output, output1);
     }
-
 
     @Override
     public void setInputVariants(final List<List<ItemStack>> inputVariants) {

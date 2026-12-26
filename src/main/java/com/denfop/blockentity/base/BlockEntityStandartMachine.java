@@ -15,8 +15,6 @@ import net.minecraft.world.level.block.state.BlockState;
 
 public abstract class BlockEntityStandartMachine extends BlockEntityInventory implements AudioFixer,
         IUpdatableTileEvent {
-
-
     public InventoryOutput outputSlot = null;
 
     public Energy energy;
@@ -28,8 +26,6 @@ public abstract class BlockEntityStandartMachine extends BlockEntityInventory im
         if (count != 0) {
             this.outputSlot = new InventoryOutput(this, count);
         }
-
-
     }
 
     public EnumTypeAudio getTypeAudio() {
@@ -56,21 +52,18 @@ public abstract class BlockEntityStandartMachine extends BlockEntityInventory im
             this.getWorld().playSound(null, this.getBlockPos(), getSound(), SoundSource.BLOCKS, 1F, 1);
         } else if (soundEvent == 1) {
             new PacketStopSound(getWorld(), this.getBlockPos());
-            this.getWorld().playSound(null, this.getBlockPos(), EnumSound.InterruptOne.getSoundEvent(), SoundSource.BLOCKS, 1F, 1);
+            this.getWorld().playSound(null, this.getBlockPos(), EnumSound.InterruptOne.getSoundEvent(), SoundSource.BLOCKS,
+                    1F, 1);
         } else {
             new PacketStopSound(getWorld(), this.getBlockPos());
         }
     }
 
-
     public SoundEvent getSound() {
         return null;
     }
 
-
     public float getChargeLevel() {
         return (float) Math.min(1, this.energy.getEnergy() / this.energy.getCapacity());
     }
-
-
 }

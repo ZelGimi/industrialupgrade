@@ -18,13 +18,11 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
 public class BlockEntityChemicalPlantGenerator extends BlockEntityMultiBlockElement implements IGenerator {
-
     private final ComponentBaseEnergy energy;
 
     public BlockEntityChemicalPlantGenerator(BlockPos pos, BlockState state) {
         super(BlockChemicalPlantEntity.chemical_plant_generator, pos, state);
         this.energy = this.addComponent(ComponentBaseEnergy.asBasicSink(EnergyType.QUANTUM, this, 1000));
-
     }
 
     @Override
@@ -54,8 +52,8 @@ public class BlockEntityChemicalPlantGenerator extends BlockEntityMultiBlockElem
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<?>> getGui(final Player var1, final ContainerMenuBase<?> var2) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<?>> getGui(final Player var1, final ContainerMenuBase<
+            ?> var2) {
         return new ScreenChemicalGenerator((ContainerMenuDefaultMultiElement) var2);
     }
-
 }

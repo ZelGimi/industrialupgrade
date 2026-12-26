@@ -1,0 +1,23 @@
+{
+  "type": "industrialupgrade:ore_purifier",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:nuclearresource/unprocessed_radioactive_neptunium",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:radiationresources/neptunium_gem",
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "se": 15.0
+  }
+}

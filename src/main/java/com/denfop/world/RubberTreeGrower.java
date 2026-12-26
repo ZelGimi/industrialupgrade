@@ -16,6 +16,4 @@ public class RubberTreeGrower extends AbstractTreeGrower {
     protected ResourceKey<ConfiguredFeature<?, ?>> getConfiguredFeature(RandomSource randomSource, boolean b) {
         return ConfiguredFeaturesGen.RUB_TREE;
     }
-
-
 }

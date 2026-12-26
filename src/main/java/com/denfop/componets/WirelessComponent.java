@@ -19,7 +19,6 @@ import java.util.List;
 import java.util.Objects;
 
 public class WirelessComponent extends AbstractComponent {
-
     boolean hasUpdate = false;
     List<Connect> connectList = new LinkedList<>();
     EnergySource energySource;
@@ -131,7 +130,6 @@ public class WirelessComponent extends AbstractComponent {
                     connectNbt.getInt("z")
             ));
             this.connectList.add(connect);
-
         }
         if (!connectList.isEmpty()) {
             setUpdate(true);
@@ -141,12 +139,9 @@ public class WirelessComponent extends AbstractComponent {
     public void removeAll() {
         this.connectList.clear();
     }
-
 }
 
-
 class Connect {
-
     private final BlockPos pos;
     private boolean isDual;
     private EnergyTile tile;
@@ -194,6 +189,4 @@ class Connect {
         this.tile = tile;
         this.isDual = this.tile instanceof Dual;
     }
-
 }
-

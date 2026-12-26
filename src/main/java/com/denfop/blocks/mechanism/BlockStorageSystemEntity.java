@@ -42,8 +42,10 @@ public enum BlockStorageSystemEntity implements MultiBlockEntity {
     fluid_monitor(BlockEntityFluidMonitor.class, 16),
     precraft(BlockEntityPreCraft.class, 12),
     autocraft_monitor(BlockEntityAutoCraftMonitor.class, 13),
+    craft_monitor(BlockEntityCraftMonitor.class, 14),
+    quantity_monitor(BlockEntityQuantityMonitor.class, 20),
+    crafting_status_monitor(BlockEntityCraftingStatusMonitor.class, 21),
     ;
-
 
     private final Class<? extends BlockEntityBase> teClass;
     private final int itemMeta;
@@ -57,7 +59,6 @@ public enum BlockStorageSystemEntity implements MultiBlockEntity {
 
     BlockStorageSystemEntity(final Class<? extends BlockEntityBase> teClass, final int itemMeta) {
         this(teClass, itemMeta, Rarity.UNCOMMON);
-
     }
 
     ;
@@ -66,8 +67,6 @@ public enum BlockStorageSystemEntity implements MultiBlockEntity {
         this.teClass = teClass;
         this.itemMeta = itemMeta;
         this.rarity = rarity;
-
-
     }
 
     @Override
@@ -92,9 +91,9 @@ public enum BlockStorageSystemEntity implements MultiBlockEntity {
         }
         if (this.getTeClass() != null) {
             try {
-                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO, defaultState);
+                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO,
+                        defaultState);
             } catch (Exception e) {
-
             }
         }
     }
@@ -129,7 +128,6 @@ public enum BlockStorageSystemEntity implements MultiBlockEntity {
         return this.itemMeta;
     }
 
-
     @Override
     public boolean hasItem() {
         return true;
@@ -142,7 +140,6 @@ public enum BlockStorageSystemEntity implements MultiBlockEntity {
 
     @Override
     public boolean hasActive() {
-
         return true;
     }
 

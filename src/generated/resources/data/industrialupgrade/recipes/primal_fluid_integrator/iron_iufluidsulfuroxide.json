@@ -1,0 +1,44 @@
+{
+  "type": "industrialupgrade:primal_fluid_integrator",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:heavyore/pyrite",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "fluid",
+      "amount": 1000,
+      "id": "minecraft:water",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:heavyore/pyrite",
+      "toFluidRecipe": true
+    },
+    {
+      "type": "fluid",
+      "amount": 1000,
+      "id": "minecraft:water",
+      "toFluidRecipe": true
+    }
+  ],
+  "isFluidRecipe": true,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:smalldust/iron",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "fluid",
+      "amount": 200,
+      "id": "industrialupgrade:iufluidsulfuroxide",
+      "toFluidRecipe": true
+    }
+  ]
+}

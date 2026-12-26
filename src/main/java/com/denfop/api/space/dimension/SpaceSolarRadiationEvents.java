@@ -1,5 +1,6 @@
 package com.denfop.api.space.dimension;
 
+import com.denfop.Constants;
 import com.denfop.IUCore;
 import com.denfop.api.item.armor.HazmatLike;
 import com.denfop.api.pollution.radiation.EnumLevelRadiation;
@@ -13,7 +14,6 @@ import net.minecraftforge.fml.common.Mod;
 
 @Mod.EventBusSubscriber(modid = IUCore.MODID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public final class SpaceSolarRadiationEvents {
-
     private static final int RADIATION_PULSE_TICKS = 40;
 
     private SpaceSolarRadiationEvents() {
@@ -33,7 +33,8 @@ public final class SpaceSolarRadiationEvents {
         if ((player.tickCount % RADIATION_PULSE_TICKS) != 0) {
             return;
         }
-
+        if (!player.level().dimension().location().getNamespace().equals(Constants.MOD_ID))
+            return;
         final SpaceDimensionProfile profile = SpaceBodyProfiles.byDimensionPath(
                 player.level().dimension().location().getPath()
         );
@@ -58,7 +59,6 @@ public final class SpaceSolarRadiationEvents {
         }
 
         final EnumLevelRadiation requiredProtection = getRequiredProtectionLevel(exposure);
-
 
         final double dose = getDosePerPulse(exposure);
         if (dose <= 0.0D) {

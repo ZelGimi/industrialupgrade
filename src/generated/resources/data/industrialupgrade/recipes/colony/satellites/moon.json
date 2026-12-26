@@ -1,0 +1,24 @@
+{
+  "type": "industrialupgrade:colony_resource_add",
+  "body": "moon",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:blockspace3/moon_tin_ore",
+      "level": 10
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:blockspace3/moon_meteoric_iron_ore",
+      "level": 25
+    },
+    {
+      "type": "fluid",
+      "amount": 1,
+      "id": "industrialupgrade:iufluidhydrogen",
+      "level": 17
+    }
+  ]
+}

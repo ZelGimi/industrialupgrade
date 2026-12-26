@@ -15,7 +15,8 @@ public class ContainerMonitor extends ContainerMenuFullInv<BlockEntityMonitor> {
         this.addPlayerInventorySlots(player.getInventory(), 214, 218);
     }
 
-    protected void addPlayerInventorySlots(net.minecraft.world.entity.player.Inventory inventory, int width, int height) {
+    protected void addPlayerInventorySlots(net.minecraft.world.entity.player.Inventory inventory, int width,
+            int height) {
         int n4 = (width - 162) / 2;
 
         int n3;
@@ -38,7 +39,6 @@ public class ContainerMonitor extends ContainerMenuFullInv<BlockEntityMonitor> {
                 }
             });
         }
-
 
         for (n3 = 0; n3 < 3; ++n3) {
             for (int i = 0; i < 9; ++i) {
@@ -106,6 +106,5 @@ public class ContainerMonitor extends ContainerMenuFullInv<BlockEntityMonitor> {
         }
 
         return ModUtils.emptyStack;
-
     }
 }

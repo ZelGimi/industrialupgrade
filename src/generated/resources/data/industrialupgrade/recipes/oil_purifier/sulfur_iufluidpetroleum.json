@@ -1,0 +1,26 @@
+{
+  "type": "industrialupgrade:oil_purifier",
+  "inputs": [
+    {
+      "type": "fluid",
+      "amount": 300,
+      "id": "industrialupgrade:iufluidsour_light_oil",
+      "toFluidRecipe": true
+    }
+  ],
+  "isFluidRecipe": true,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:smalldust/sulfur",
+      "toFluidRecipe": true
+    },
+    {
+      "type": "fluid",
+      "amount": 225,
+      "id": "industrialupgrade:iufluidpetroleum",
+      "toFluidRecipe": true
+    }
+  ]
+}

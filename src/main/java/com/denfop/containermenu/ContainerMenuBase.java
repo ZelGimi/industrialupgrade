@@ -29,7 +29,6 @@ import java.util.ListIterator;
 import java.util.function.Supplier;
 
 public class ContainerMenuBase<T extends CustomWorldContainer> extends AbstractContainerMenu {
-
     public final T base;
     public Player player;
     net.minecraft.world.entity.player.Inventory inventory;
@@ -83,7 +82,8 @@ public class ContainerMenuBase<T extends CustomWorldContainer> extends AbstractC
         return slots.get(slotIn % slots.size());
     }
 
-    protected void addPlayerInventorySlots(net.minecraft.world.entity.player.Inventory inventory, int width, int height) {
+    protected void addPlayerInventorySlots(net.minecraft.world.entity.player.Inventory inventory, int width,
+            int height) {
         int n4 = (width - 162) / 2;
 
         int n3;
@@ -96,7 +96,6 @@ public class ContainerMenuBase<T extends CustomWorldContainer> extends AbstractC
         for (n3 = 0; n3 < 9; ++n3) {
             this.addSlot(new Slot(inventory, n3, n4 + n3 * 18, height + -24));
         }
-
     }
 
     protected Slot addSlot(Slot p_38898_) {
@@ -132,8 +131,6 @@ public class ContainerMenuBase<T extends CustomWorldContainer> extends AbstractC
             if (slot instanceof SlotVirtualPreCraft)
                 ((SlotVirtualPreCraft) slot).slotClick(slotId, dragType, clickType, player);
         }
-
-
     }
 
     @OnlyIn(Dist.CLIENT)
@@ -163,7 +160,6 @@ public class ContainerMenuBase<T extends CustomWorldContainer> extends AbstractC
         }
 
         return ModUtils.emptyStack;
-
     }
 
     protected boolean moveItemStackTo(ItemStack stack, int startIndex, int endIndex, boolean reverseDirection) {
@@ -237,7 +233,6 @@ public class ContainerMenuBase<T extends CustomWorldContainer> extends AbstractC
 
     protected ItemStack handlePlayerSlotShiftClick(Player player, ItemStack sourceItemStack) {
         for (int run = 0; run < 4 && !ModUtils.isEmpty(sourceItemStack); ++run) {
-
             for (final Slot targetSlot : this.slots) {
                 if (targetSlot instanceof SlotVirtual || targetSlot instanceof SlotVirtualMonitor || targetSlot instanceof SlotVirtualPreCraft) {
                     continue;
@@ -270,7 +265,8 @@ public class ContainerMenuBase<T extends CustomWorldContainer> extends AbstractC
                     continue;
                 }
 
-                if (targetSlot.container == player.getInventory() && isValidTargetSlot(targetSlot, sourceItemStack, run == 1, false)) {
+                if (targetSlot.container == player.getInventory() && isValidTargetSlot(targetSlot, sourceItemStack,
+                        run == 1, false)) {
                     sourceItemStack = this.transfer(sourceItemStack, targetSlot);
                     if (sourceItemStack.isEmpty()) {
                         break;
@@ -288,7 +284,6 @@ public class ContainerMenuBase<T extends CustomWorldContainer> extends AbstractC
 
     public void broadcastChanges() {
         for (int i = 0; i < this.slots.size(); ++i) {
-
             if (this.slots.get(i).container != player.getInventory() && slots.get(i) instanceof SlotInvSlot) {
                 continue;
             }
@@ -302,7 +297,7 @@ public class ContainerMenuBase<T extends CustomWorldContainer> extends AbstractC
         ((AbstractContainerMenuAccessor) this).invokeSynchronizeCarriedToRemote();
         if (this.base instanceof BlockEntity) {
             if (player instanceof ServerPlayer) {
-                new PacketUpdateFieldContainerTile((BlockEntityBase) this.base, (ServerPlayer) player);
+                new PacketUpdateFieldContainerTile((BlockEntityBase) this.base,(ServerPlayer) player);
             }
 
             if (this.base instanceof BlockEntityInventory) {
@@ -312,11 +307,8 @@ public class ContainerMenuBase<T extends CustomWorldContainer> extends AbstractC
                     }
                 }
             }
-
         }
-
     }
-
 
     protected final ItemStack transfer(ItemStack stack, Slot dst) {
         int amount = this.getTransferAmount(stack, dst);
@@ -349,7 +341,6 @@ public class ContainerMenuBase<T extends CustomWorldContainer> extends AbstractC
         return amount;
     }
 
-
     public SlotInvSlot findClassSlot(Class<? extends Inventory> invSlotClass) {
         for (Slot slot : this.slots) {
             if (slot instanceof SlotInvSlot) {
@@ -372,7 +363,6 @@ public class ContainerMenuBase<T extends CustomWorldContainer> extends AbstractC
         }
         return list;
     }
-
 
     public List<SlotInvSlot> getSlots() {
         List<SlotInvSlot> list = new ArrayList<>();

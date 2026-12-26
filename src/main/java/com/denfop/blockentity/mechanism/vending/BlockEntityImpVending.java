@@ -9,7 +9,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityImpVending extends BlockEntityBaseVending {
-
     public BlockEntityImpVending(BlockPos pos, BlockState state) {
         super(EnumTypeStyle.IMPROVED, BlockBaseMachine3Entity.imp_vending, pos, state);
     }
@@ -23,5 +22,4 @@ public class BlockEntityImpVending extends BlockEntityBaseVending {
     public MultiBlockEntity getTeBlock() {
         return BlockBaseMachine3Entity.imp_vending;
     }
-
 }

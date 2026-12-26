@@ -10,7 +10,6 @@ import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 
 public class SpaceVerticalShaftFeature extends Feature<SpaceBodyFeatureConfig> {
-
     public SpaceVerticalShaftFeature(final Codec<SpaceBodyFeatureConfig> codec) {
         super(codec);
     }

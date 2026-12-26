@@ -7,7 +7,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
 
 public class HueSliderWidget extends AbstractWidget {
-
     private final Listener listener;
     private float hue;
     private boolean dragging;
@@ -23,7 +22,8 @@ public class HueSliderWidget extends AbstractWidget {
 
     @Override
     protected void renderWidget(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-        ColorPickerRenderUtil.drawInsetPanel(graphics, this.getX(), this.getY(), this.width, this.height, 0xFF11161D, 0xFF2D3542);
+        ColorPickerRenderUtil.drawInsetPanel(graphics, this.getX(), this.getY(), this.width, this.height, 0xFF11161D,
+                0xFF2D3542);
 
         int innerX = this.getX() + 1;
         int innerY = this.getY() + 1;
@@ -67,7 +67,7 @@ public class HueSliderWidget extends AbstractWidget {
     }
 
     private void updateFromMouse(double mouseY) {
-        float localY = (float) ((mouseY - (this.getY() + 1)) / (double) (this.height - 2));
+        float localY = (float)((mouseY - (this.getY() + 1)) / (double)(this.height - 2));
         this.hue = Mth.clamp(localY, 0.0F, 1.0F);
         if (this.listener != null) {
             this.listener.onHueChanged(this.hue);

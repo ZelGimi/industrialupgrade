@@ -25,7 +25,6 @@ public class ItemRotorsUpgrade<T extends Enum<T> & SubEnum> extends ItemMain<T> 
 
     public EnumInfoRotorUpgradeModules getType(int meta) {
         return EnumInfoRotorUpgradeModules.getFromID(meta);
-
     }
 
     @Override
@@ -36,7 +35,8 @@ public class ItemRotorsUpgrade<T extends Enum<T> & SubEnum> extends ItemMain<T> 
     @Override
     public void appendHoverText(ItemStack p_41421_, @Nullable Level p_41422_, List<Component> p_41423_, TooltipFlag p_41424_) {
         super.appendHoverText(p_41421_, p_41422_, p_41423_, p_41424_);
-        final RotorUpgradeItemInform upgrade = new RotorUpgradeItemInform(getType(this.getElement().getId()), 1);
+        final RotorUpgradeItemInform upgrade = new RotorUpgradeItemInform(getType(this.getElement().getId()),
+                1);
         p_41423_.add(Component.literal(upgrade.getName()));
         p_41423_.add(Component.literal(Localization.translate("iu.upgrade_item.info") + upgrade.upgrade.max));
         switch (getElement().getId()) {
@@ -50,11 +50,8 @@ public class ItemRotorsUpgrade<T extends Enum<T> & SubEnum> extends ItemMain<T> 
             case 18:
             case 19:
                 p_41423_.add(Component.literal(ChatFormatting.RED + Localization.translate("wind.limit_upgrades.info")));
-
         }
-
     }
-
 
     public enum Types implements SubEnum {
         rotorupgrade(0),

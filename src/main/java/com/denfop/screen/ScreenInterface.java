@@ -14,7 +14,6 @@ import java.util.List;
 import java.util.Optional;
 
 public class ScreenInterface<T extends ContainerInterface> extends ScreenMain<ContainerInterface> {
-
     private final boolean[] hover = new boolean[]{false, false, false, false};
 
     public ScreenInterface(ContainerInterface guiContainer) {

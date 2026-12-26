@@ -1,0 +1,15 @@
+{
+  "type": "industrialupgrade:body_resource",
+  "body": "ceres",
+  "chance": 20,
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:spacecobblestone/ceres_cobblestone"
+    }
+  ],
+  "maxChance": 100,
+  "percent": 20,
+  "roverType": "probe"
+}

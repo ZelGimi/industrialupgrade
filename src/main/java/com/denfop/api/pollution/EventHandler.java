@@ -15,14 +15,14 @@ import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 
 public class EventHandler {
-
     private static final String LAST_SYNC_CHUNK_X = "iu_pollution_sync_chunk_x";
     private static final String LAST_SYNC_CHUNK_Z = "iu_pollution_sync_chunk_z";
     private static final String LAST_SYNC_TIME = "iu_pollution_sync_time";
 
     @SubscribeEvent
     public void tick(TickEvent.PlayerTickEvent event) {
-        if (event.player.level().dimension() != Level.OVERWORLD || event.player.level().isClientSide || event.phase == TickEvent.Phase.START) {
+        if (event.player.level().dimension() != Level.OVERWORLD || event.player.level().isClientSide || event.phase == TickEvent
+                .Phase.START) {
             return;
         }
         PollutionManager.pollutionManager.work(event.player);

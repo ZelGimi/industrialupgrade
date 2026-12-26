@@ -1,11 +1,9 @@
 package com.denfop.api.multiblock.preview;
 
-
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 
 public final class MultiblockPreviewScreens {
-
     private MultiblockPreviewScreens() {
     }
 

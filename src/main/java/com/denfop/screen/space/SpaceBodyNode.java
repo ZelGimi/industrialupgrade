@@ -5,7 +5,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.phys.Vec3;
 
 public class SpaceBodyNode {
-
     private final IBody body;
     private final Type type;
     private final SpaceBodyNode parent;
@@ -17,17 +16,18 @@ public class SpaceBodyNode {
     private final float selfRotation;
     private final float orbitVisualRadius;
     private final int orbitColor;
+
     public SpaceBodyNode(IBody body,
-                         Type type,
-                         SpaceBodyNode parent,
-                         Vec3 worldPos,
-                         float visualRadius,
-                         ResourceLocation texture,
-                         boolean hasRing,
-                         boolean horizontalRing,
-                         float selfRotation,
-                         float orbitVisualRadius,
-                         int orbitColor) {
+            Type type,
+            SpaceBodyNode parent,
+            Vec3 worldPos,
+            float visualRadius,
+            ResourceLocation texture,
+            boolean hasRing,
+            boolean horizontalRing,
+            float selfRotation,
+            float orbitVisualRadius,
+            int orbitColor) {
         this.body = body;
         this.type = type;
         this.parent = parent;
@@ -87,8 +87,8 @@ public class SpaceBodyNode {
 
     public enum Type {
         STAR,
-        PLANET,
-        SATELLITE,
-        ASTEROID
+                PLANET,
+                SATELLITE,
+                ASTEROID
     }
 }

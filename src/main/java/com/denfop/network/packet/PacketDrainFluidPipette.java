@@ -16,9 +16,7 @@ import net.minecraftforge.fluids.capability.templates.FluidTank;
 import java.io.IOException;
 
 public class PacketDrainFluidPipette implements IPacket {
-
     public PacketDrainFluidPipette() {
-
     }
 
     public PacketDrainFluidPipette(BlockEntity te, String tank, int amount) {
@@ -65,6 +63,4 @@ public class PacketDrainFluidPipette implements IPacket {
     public EnumTypePacket getPacketType() {
         return EnumTypePacket.CLIENT;
     }
-
-
 }

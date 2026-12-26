@@ -8,7 +8,6 @@ import net.minecraft.world.item.ItemStack;
 import java.util.*;
 
 public class MultiBlockHandler {
-
     private static final List<MultiBlockHandler> RECIPES = new ArrayList<>();
 
     private final String name;

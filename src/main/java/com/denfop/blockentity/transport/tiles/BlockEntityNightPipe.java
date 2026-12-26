@@ -1,6 +1,5 @@
 package com.denfop.blockentity.transport.tiles;
 
-
 import com.denfop.api.blockentity.MultiBlockEntity;
 import com.denfop.api.energy.networking.ConductorInfo;
 import com.denfop.api.otherenergies.common.*;
@@ -19,10 +18,7 @@ import net.minecraftforge.common.MinecraftForge;
 import java.io.IOException;
 import java.util.*;
 
-
 public class BlockEntityNightPipe extends BlockEntityMultiCable implements IConductor {
-
-
     public boolean addedToEnergyNet;
     protected NightType cableType;
     Map<Direction, ITile> energyConductorMap = new HashMap<>();
@@ -68,7 +64,7 @@ public class BlockEntityNightPipe extends BlockEntityMultiCable implements ICond
 
     public CompoundTag writeToNBT(CompoundTag nbt) {
         super.writeToNBT(nbt);
-        nbt.putByte("cableType", (byte) this.cableType.ordinal());
+        nbt.putByte("cableType",(byte) this.cableType.ordinal());
         return nbt;
     }
 
@@ -129,7 +125,8 @@ public class BlockEntityNightPipe extends BlockEntityMultiCable implements ICond
     @Override
     public void updateTileServer(final Player var1, final double var2) {
         super.updateTileServer(var1, var2);
-        MinecraftForge.EVENT_BUS.post(new EnergyEvent(this.getWorld(), EnumTypeEvent.UNLOAD, EnergyType.NIGHT, this));
+        MinecraftForge.EVENT_BUS.post(new EnergyEvent(this.getWorld(), EnumTypeEvent.UNLOAD, EnergyType.NIGHT,
+                this));
         this.needUpdate = true;
     }
 
@@ -139,7 +136,8 @@ public class BlockEntityNightPipe extends BlockEntityMultiCable implements ICond
         if (this.needUpdate) {
             this.energyConductorMap.clear();
             validReceivers.clear();
-            MinecraftForge.EVENT_BUS.post(new EnergyEvent(this.getWorld(), EnumTypeEvent.LOAD, EnergyType.NIGHT, this));
+            MinecraftForge.EVENT_BUS.post(new EnergyEvent(this.getWorld(), EnumTypeEvent.LOAD, EnergyType.NIGHT,
+                    this));
             this.needUpdate = false;
             this.updateConnectivity();
         }
@@ -164,40 +162,36 @@ public class BlockEntityNightPipe extends BlockEntityMultiCable implements ICond
         if (!this.getWorld().isClientSide && !this.addedToEnergyNet) {
             this.energyConductorMap.clear();
             this.validReceivers.clear();
-            MinecraftForge.EVENT_BUS.post(new EnergyEvent(this.getWorld(), EnumTypeEvent.LOAD, EnergyType.NIGHT, this));
+            MinecraftForge.EVENT_BUS.post(new EnergyEvent(this.getWorld(), EnumTypeEvent.LOAD, EnergyType.NIGHT,
+                    this));
             this.addedToEnergyNet = true;
             this.updateConnectivity();
-
         }
-
     }
 
     public void onUnloaded() {
         if (!this.getWorld().isClientSide && this.addedToEnergyNet) {
-            MinecraftForge.EVENT_BUS.post(new EnergyEvent(this.getWorld(), EnumTypeEvent.UNLOAD, EnergyType.NIGHT, this));
+            MinecraftForge.EVENT_BUS.post(new EnergyEvent(this.getWorld(), EnumTypeEvent.UNLOAD, EnergyType.NIGHT,
+                    this));
             this.addedToEnergyNet = false;
         }
 
-
         super.onUnloaded();
     }
-
 
     public void onNeighborChange(BlockState neighbor, BlockPos neighborPos) {
         super.onNeighborChange(neighbor, neighborPos);
         if (!this.getWorld().isClientSide) {
             this.updateConnectivity();
         }
-
     }
-
 
     public void updateConnectivity() {
         byte newConnectivity = 0;
         Direction[] var4 = Direction.values();
         final Map<Direction, ITile> map = this.energyConductorMap;
         for (Direction dir : var4) {
-            newConnectivity = (byte) (newConnectivity << 1);
+            newConnectivity = (byte)(newConnectivity << 1);
             final ITile tile = map.get(dir);
             if (dir != null && !getBlackList().contains(dir)) {
                 if (tile instanceof IAcceptor && ((IAcceptor) tile).acceptsFrom(
@@ -207,17 +201,14 @@ public class BlockEntityNightPipe extends BlockEntityMultiCable implements ICond
                         this,
                         dir.getOpposite()
                 )) {
-                    newConnectivity = (byte) (newConnectivity + 1);
+                    newConnectivity = (byte)(newConnectivity + 1);
                 }
             }
-
-
         }
 
         setConnectivity(newConnectivity);
         this.cableItem = cableType;
     }
-
 
     public boolean wrenchCanRemove(Player player) {
         return false;
@@ -232,14 +223,12 @@ public class BlockEntityNightPipe extends BlockEntityMultiCable implements ICond
     }
 
     public boolean canInteractWith() {
-
         return true;
     }
 
     public double getConductorBreakdownEnergy(EnergyType type) {
         return this.cableType.capacity + 1;
     }
-
 
     @Override
     public EnergyType getEnergyType() {
@@ -255,7 +244,6 @@ public class BlockEntityNightPipe extends BlockEntityMultiCable implements ICond
     public List<EnergyType> getEnergies() {
         return null;
     }
-
 
     public CustomPacketBuffer writePacket() {
         final CustomPacketBuffer packet = super.writePacket();
@@ -278,6 +266,4 @@ public class BlockEntityNightPipe extends BlockEntityMultiCable implements ICond
             throw new RuntimeException(e);
         }
     }
-
-
 }

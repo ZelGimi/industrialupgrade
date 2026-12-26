@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:satellite_add",
+  "angle": 1,
+  "colonies": true,
+  "distance": 0.625,
+  "level": "fourth",
+  "name": "oberon",
+  "oxygen": false,
+  "planet": "uranus",
+  "pressure": false,
+  "rotation": 2.4,
+  "size": 0.035,
+  "system": "solarsystem",
+  "temperature": -195,
+  "texture": "industrialupgrade:textures/planet/oberon.png",
+  "time": 2.0,
+  "type_body": "neutral"
+}

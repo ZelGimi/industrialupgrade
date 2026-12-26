@@ -5,6 +5,7 @@ import com.denfop.api.blockentity.MultiBlockEntity;
 import com.denfop.api.multiblock.IMainMultiBlock;
 import com.denfop.blockentity.mechanism.multiblocks.base.BlockEntityMultiBlockElement;
 import com.denfop.blocks.BlockTileEntity;
+import com.denfop.blocks.FluidName;
 import com.denfop.blocks.mechanism.BlockSteamBoilerEntity;
 import com.denfop.componets.ComponentSteamEnergy;
 import com.denfop.componets.Fluids;
@@ -17,6 +18,7 @@ import com.denfop.utils.FluidHandlerFix;
 import com.denfop.utils.ModUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.state.BlockState;
@@ -27,7 +29,6 @@ import net.minecraftforge.fluids.capability.templates.FluidTank;
 import java.io.IOException;
 
 public class BlockEntitySteamTankBoiler extends BlockEntityMultiBlockElement implements ITank {
-
     private final Fluids fluids;
     private final Fluids.InternalFluidTank tank;
     private ComponentSteamEnergy steam;
@@ -39,10 +40,10 @@ public class BlockEntitySteamTankBoiler extends BlockEntityMultiBlockElement imp
         this.tank = this.fluids.addTank("tank", 4000);
         this.steam = this.addComponent(ComponentSteamEnergy.asBasicSource(this, 4000));
         this.steam.setFluidTank(tank);
+        this.steam.setBoilerManaged();
     }
 
     public void updateField(String name, CustomPacketBuffer is) {
-
         if (name.equals("fluidTank")) {
             try {
                 this.tank.setFluid(((FluidTank) DecoderHandler.decode(is)).getFluid());
@@ -65,7 +66,6 @@ public class BlockEntitySteamTankBoiler extends BlockEntityMultiBlockElement imp
 
     @Override
     public CustomPacketBuffer writePacket() {
-
         CustomPacketBuffer customPacketBuffer = super.writePacket();
         try {
             EncoderHandler.encode(customPacketBuffer, tank);
@@ -76,11 +76,16 @@ public class BlockEntitySteamTankBoiler extends BlockEntityMultiBlockElement imp
     }
 
     @Override
+    public CompoundTag writeToNBT(CompoundTag nbt) {
+        this.steam.syncBoilerTank();
+        return super.writeToNBT(nbt);
+    }
+
+    @Override
     public void onLoaded() {
         super.onLoaded();
         if (!this.getWorld().isClientSide) {
             new PacketUpdateFieldTile(this, "fluidTank", tank);
-
         }
     }
 
@@ -88,22 +93,20 @@ public class BlockEntitySteamTankBoiler extends BlockEntityMultiBlockElement imp
         super.updateEntityServer();
         if (amount != tank.getFluidAmount()) {
             amount = tank.getFluidAmount();
+            this.setChanged();
             new PacketUpdateFieldTile(this, "fluidTank", tank);
         }
-
     }
 
     @Override
     public boolean onActivated(Player player, InteractionHand hand, Direction side, Vec3 vec3) {
         if (!this.getWorld().isClientSide && FluidHandlerFix.getFluidHandler(player.getItemInHand(hand)) != null) {
-
             return ModUtils.interactWithFluidHandler(player, hand,
                     this.getComp(Fluids.class).getCapability(ForgeCapabilities.FLUID_HANDLER, side)
             );
         }
         return super.onActivated(player, hand, side, vec3);
     }
-
 
     @Override
     public Fluids.InternalFluidTank getTank() {
@@ -112,8 +115,14 @@ public class BlockEntitySteamTankBoiler extends BlockEntityMultiBlockElement imp
 
     @Override
     public void setSteam() {
+        if (!this.tank.getFluid().isEmpty()
+                && this.tank.getFluid().getFluid() != FluidName.fluidsteam.getInstance().get()) {
+            this.steam.onUnloaded();
+            this.tank.setTypeItemSlot(Inventory.TypeItemSlot.OUTPUT);
+            return;
+        }
         this.tank.setTypeItemSlot(Inventory.TypeItemSlot.NONE);
-        this.steam.onLoaded();
+        this.steam.activateBoilerOutput();
     }
 
     @Override
@@ -141,8 +150,6 @@ public class BlockEntitySteamTankBoiler extends BlockEntityMultiBlockElement imp
         super.setMainMultiElement(main);
         if (main == null && steam != null) {
             steam.onUnloaded();
-
         }
     }
-
 }

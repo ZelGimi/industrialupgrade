@@ -1,0 +1,26 @@
+{
+  "type": "small",
+  "colors": [],
+  "deposit_meta": 29,
+  "enabled": true,
+  "heavy_ore": {
+    "id": "industrialupgrade:mineral/crocoite",
+    "meta": 5
+  },
+  "inputs": [
+    {
+      "chance": 50,
+      "id": "industrialupgrade:baseore2/thallium",
+      "meta": 13
+    },
+    {
+      "chance": 50,
+      "id": "industrialupgrade:classicore/lead",
+      "meta": 2,
+      "properties": {
+        "hasdamage": "true"
+      }
+    }
+  ],
+  "meta": 5
+}

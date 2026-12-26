@@ -12,8 +12,6 @@ import java.util.LinkedList;
 import java.util.List;
 
 public final class TileBlockCreator {
-
-
     public static TileBlockCreator instance;
     public int index = 0;
     private List<InfoAboutTile<?>> dataInfo = new LinkedList<>();
@@ -22,8 +20,7 @@ public final class TileBlockCreator {
         instance = this;
     }
 
-
-    public <E extends Enum<E> & MultiBlockEntity> BlockTileEntity<E> create(E enumClass, ResourceLocation location) {
+    public<E extends Enum<E> & MultiBlockEntity> BlockTileEntity<E> create(E enumClass, ResourceLocation location) {
         InfoAboutTile<E> instance = new InfoAboutTile<>(enumClass, index);
         final BlockTileEntity<E> block = BlockTileEntity.create(
                 enumClass,
@@ -36,16 +33,16 @@ public final class TileBlockCreator {
         return block;
     }
 
-
     public void buildBlocks() {
         for (InfoAboutTile<?> tile : dataInfo) {
             for (MultiBlockEntity multiTileBlock : tile.teBlocks) {
-                multiTileBlock.buildDummies();
+                try {
+                    multiTileBlock.buildDummies();
+                } catch (IllegalAccessError ignored) {};
             }
         }
         dataInfo = new ArrayList<>(dataInfo);
     }
-
 
     public BlockTileEntity get(int index) {
         return dataInfo.get(index).getBlock();
@@ -60,7 +57,6 @@ public final class TileBlockCreator {
     }
 
     public static class InfoAboutTile<E extends Enum<E> & MultiBlockEntity> {
-
         private final boolean specialModels;
         private final int index;
         private final CreativeModeTab tab;
@@ -126,8 +122,6 @@ public final class TileBlockCreator {
                     this.idMap.set(ID, block);
                 }
             }
-
-
         }
 
         public List<MultiBlockEntity> getTeBlocks() {
@@ -142,7 +136,6 @@ public final class TileBlockCreator {
             this.block = block;
         }
 
-
         public MapColor getDefaultMaterial() {
             return this.defaultMaterial;
         }
@@ -154,7 +147,5 @@ public final class TileBlockCreator {
         public List<MultiBlockEntity> getIdMap() {
             return idMap;
         }
-
     }
-
 }

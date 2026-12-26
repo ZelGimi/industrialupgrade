@@ -7,7 +7,6 @@ import com.denfop.utils.ModUtils;
 import net.minecraft.world.item.ItemStack;
 
 public class InventoryCharge extends Inventory {
-
     public int tier;
     private boolean ignore;
 
@@ -22,7 +21,8 @@ public class InventoryCharge extends Inventory {
     }
 
     public boolean canPlaceItem(int index, ItemStack stack) {
-        return stack.getItem() instanceof EnergyItem && ElectricItem.manager.charge(stack, 1.0D / 0.0, this.tier, true,
+        return stack.getItem() instanceof EnergyItem && ElectricItem.manager.charge(stack, 1.0D / 0.0, this.tier,
+                true,
                 true
         ) > 0.0D;
     }
@@ -32,12 +32,12 @@ public class InventoryCharge extends Inventory {
             return 0;
         } else {
             ItemStack stack = this.get(0);
-            return ModUtils.isEmpty(stack) ? 0.0D : ElectricItem.manager.charge(stack, amount, this.tier, this.ignore, false);
+            return ModUtils.isEmpty(stack) ? 0.0D : ElectricItem.manager.charge(stack, amount, this.tier, this.ignore,
+                    false);
         }
     }
 
     public void setTier(int tier1) {
         this.tier = tier1;
     }
-
 }

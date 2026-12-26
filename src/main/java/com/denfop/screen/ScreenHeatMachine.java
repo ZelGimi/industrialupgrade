@@ -16,7 +16,6 @@ import java.util.Iterator;
 import java.util.List;
 
 public class ScreenHeatMachine<T extends ContainerMenuHeatMachine> extends ScreenMain<ContainerMenuHeatMachine> {
-
     public ContainerMenuHeatMachine container;
     public String name;
 
@@ -29,7 +28,7 @@ public class ScreenHeatMachine<T extends ContainerMenuHeatMachine> extends Scree
             this.componentList.add(new ScreenWidget(this, 117, 41, EnumTypeComponent.FLUID_PART,
                     new WidgetDefault<>(new EmptyWidget())
             ));
-            this.addWidget(TankWidget.createNormal(this, 96, 22, (container.base).fluidTank));
+            this.addWidget(TankWidget.createNormal(this, 96, 22,(container.base).fluidTank));
         } else {
             this.componentList.add(new ScreenWidget(this, 113, 21, EnumTypeComponent.ENERGY_HEIGHT,
                     new WidgetDefault<>(this.container.base.energy)
@@ -42,36 +41,34 @@ public class ScreenHeatMachine<T extends ContainerMenuHeatMachine> extends Scree
                 new WidgetDefault<>(new ComponentButton(this.container.base, 2, "") {
                     @Override
                     public String getText() {
-                        return ((BlockEntityBaseHeatMachine) this.getEntityBlock()).work ? Localization.translate("turn_off") :
+                        return ((BlockEntityBaseHeatMachine) this.getEntityBlock()).work ? Localization.translate("turn_off")
+                        :
                                 Localization.translate("turn_on");
-                    }
+            }
 
                     @Override
                     public boolean active() {
                         return !((BlockEntityBaseHeatMachine) this.getEntityBlock()).work;
-                    }
-                })
+            }
+        })
         ));
         this.componentList.add(new ScreenWidget(this, 53, 60, EnumTypeComponent.PLUS_BUTTON,
                 new WidgetDefault<>(new ComponentButton(this.container.base, 0, "") {
                     @Override
                     public String getText() {
                         return "+1000";
-                    }
-
-                })
+            }
+        })
         ));
         this.componentList.add(new ScreenWidget(this, 78, 60, EnumTypeComponent.MINUS_BUTTON,
                 new WidgetDefault<>(new ComponentButton(this.container.base, 1, "") {
                     @Override
                     public String getText() {
                         return "-1000";
-                    }
-
-                })
+            }
+        })
         ));
     }
-
 
     public void handleUpgradeTooltip(int mouseX, int mouseY) {
         if (mouseX >= 3 && mouseX <= 15 && mouseY >= 3 && mouseY <= 15) {
@@ -92,8 +89,6 @@ public class ScreenHeatMachine<T extends ContainerMenuHeatMachine> extends Scree
     protected void drawForegroundLayer(GuiGraphics poseStack, int par1, int par2) {
         super.drawForegroundLayer(poseStack, par1, par2);
         handleUpgradeTooltip(par1, par2);
-
-
     }
 
     protected void drawGuiContainerBackgroundLayer(GuiGraphics poseStack, float f, int x, int y) {
@@ -102,15 +97,10 @@ public class ScreenHeatMachine<T extends ContainerMenuHeatMachine> extends Scree
         bindTexture(new ResourceLocation(Constants.MOD_ID, "textures/gui/infobutton.png"));
         drawTexturedModalRect(poseStack, this.guiLeft + 3, guiTop + 3, 0, 0, 10, 10);
         bindTexture(getTexture());
-
-
     }
 
     @Override
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine.png");
-
     }
-
-
 }

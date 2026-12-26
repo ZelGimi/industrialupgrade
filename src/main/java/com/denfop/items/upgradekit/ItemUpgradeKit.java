@@ -61,7 +61,6 @@ public class ItemUpgradeKit<T extends Enum<T> & SubEnum> extends ItemMain<T> {
             return InteractionResult.PASS;
         }
 
-
         int meta = this.getElement().getId();
         BlockEntity blockEntity = world.getBlockEntity(pos);
 
@@ -89,13 +88,15 @@ public class ItemUpgradeKit<T extends Enum<T> & SubEnum> extends ItemMain<T> {
                     item.discard();
                 }
 
-                ItemEntity itemEntity = new ItemEntity(world, player.getX(), player.getY(), player.getZ(), stack1);
+                ItemEntity itemEntity = new ItemEntity(world, player.getX(), player.getY(), player.getZ(),
+                        stack1);
                 itemEntity.setPickUpDelay(0);
                 world.addFreshEntity(itemEntity);
 
                 List<ItemStack> dropList = tile.getDrop();
                 for (ItemStack drop : dropList) {
-                    ItemEntity dropEntity = new ItemEntity(world, player.getX(), player.getY(), player.getZ(), drop);
+                    ItemEntity dropEntity = new ItemEntity(world, player.getX(), player.getY(), player.getZ(),
+                            drop);
                     dropEntity.setPickUpDelay(0);
                     world.addFreshEntity(dropEntity);
                 }

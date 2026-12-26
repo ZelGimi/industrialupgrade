@@ -1,7 +1,6 @@
 package com.denfop.api.pollution.client;
 
 public final class PollutionVisualData {
-
     public static final PollutionVisualData NONE = new PollutionVisualData(
             PollutionVisualType.NONE,
             0.0F,

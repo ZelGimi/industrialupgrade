@@ -6,7 +6,6 @@ import java.util.Map;
 import java.util.Set;
 
 public class PollutionAnalyzerClientHistory {
-
     public static final int HISTORY_TICKS = 20 * 60;
 
     private final Map<Long, Series> seriesMap = new HashMap<>();

@@ -19,7 +19,6 @@ import java.util.Arrays;
 import java.util.List;
 
 public class CraftingManager {
-
     public CraftingManager() {
     }
 
@@ -36,7 +35,8 @@ public class CraftingManager {
     }
 
     public BaseRecipe addRecipe(String output, int amount, Object... input) {
-        return addRecipe(ModUtils.setSize(Recipes.inputFactory.getInput(output).getInputs().get(0), amount), input);
+        return addRecipe(ModUtils.setSize(Recipes.inputFactory.getInput(output).getInputs().get(0), amount),
+                input);
     }
 
     public BaseRecipe addRecipe(ItemStack output, Object... input) {
@@ -73,7 +73,8 @@ public class CraftingManager {
     }
 
     public BaseRecipe addShapelessRecipe(String output, int amount, Object... input) {
-        return addRecipe(ModUtils.setSize(Recipes.inputFactory.getInput(output).getInputs().get(0), amount), input);
+        return addRecipe(ModUtils.setSize(Recipes.inputFactory.getInput(output).getInputs().get(0), amount),
+                input);
     }
 
     public BaseShapelessRecipe addShapelessRecipe(Item output, Object... input) {
@@ -114,9 +115,8 @@ public class CraftingManager {
         } else if (o instanceof Fluid) {
             return Recipes.inputFactory.getInput((Fluid) o);
         } else if (o instanceof FluidStack) {
-            return Recipes.inputFactory.getInput(((FluidStack) o).getFluid(), ((FluidStack) o).getAmount());
+            return Recipes.inputFactory.getInput(((FluidStack) o).getFluid(),((FluidStack) o).getAmount());
         }
         throw new RuntimeException();
     }
-
 }

@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism.steam;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.Recipes;
@@ -49,8 +48,6 @@ import java.util.List;
 
 public class BlockEntitySteamSolidFluidMixer extends BlockEntityElectricMachine implements
         IUpdateTick, IUpdatableTileEvent, IHasRecipe {
-
-
     public final InventoryRecipes inputSlotA;
     public final Fluids.InternalFluidTank fluidTank1;
     public final Fluids.InternalFluidTank fluidTank2;
@@ -73,11 +70,13 @@ public class BlockEntitySteamSolidFluidMixer extends BlockEntityElectricMachine 
     protected short progress;
 
     public BlockEntitySteamSolidFluidMixer(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismDouble("steam_solid_fluid_mixer_energy_storage", 0.0D), 1, 1, BlockBaseMachine3Entity.steam_solid_fluid_mixer, pos, state);
+        super(ModConfig.mechanismDouble("steam_solid_fluid_mixer_energy_storage", 0.0D), 1, 1, BlockBaseMachine3Entity.steam_solid_fluid_mixer,
+                pos, state);
         Recipes.recipes.addInitRecipes(this);
 
         this.progress = 0;
-        this.defaultEnergyConsume = this.energyConsume = ModConfig.mechanismInt("steam_solid_fluid_mixer_energy_use", 1);
+        this.defaultEnergyConsume = this.energyConsume = ModConfig.mechanismInt("steam_solid_fluid_mixer_energy_use",
+                1);
         this.defaultOperationLength = this.operationLength = 200;
         this.defaultTier = 1;
         this.defaultEnergyStorage = 100;
@@ -87,10 +86,9 @@ public class BlockEntitySteamSolidFluidMixer extends BlockEntityElectricMachine 
         this.fluidTank3 = fluids.addTank("fluidTank3", 12 * 1000, Inventory.TypeItemSlot.OUTPUT);
         this.inputSlotA = new InventoryRecipes(this, "solid_fluid_mixer", this, this.fluidTank1);
 
-
         this.fluid_handler = new FluidHandlerRecipe("solid_fluid_mixer", fluids);
         this.pressure = this.addComponent(PressureComponent.asBasicSink(this, 2));
-        this.fluidTank = fluids.addTank("fluidTank6", 4000, Inventory.TypeItemSlot.NONE, Fluids.fluidPredicate(
+        this.fluidTank = fluids.addTank("fluidTank6", 4000, Inventory.TypeItemSlot.INPUT, Fluids.fluidPredicate(
                 FluidName.fluidsteam.getInstance().get()
         ));
         this.steam = this.addComponent(ComponentSteamEnergy.asBasicSink(this, 4000));
@@ -98,8 +96,6 @@ public class BlockEntitySteamSolidFluidMixer extends BlockEntityElectricMachine 
         this.fluidTank1.setAcceptedFluids(Fluids.fluidPredicate(this.fluid_handler.getFluids(0)));
         this.fluidTank2.setAcceptedFluids(Fluids.fluidPredicate(this.fluid_handler.getOutputFluids(0)));
         this.fluidTank3.setAcceptedFluids(Fluids.fluidPredicate(this.fluid_handler.getOutputFluids(1)));
-
-
     }
 
     public static void addRecipe(
@@ -117,7 +113,6 @@ public class BlockEntitySteamSolidFluidMixer extends BlockEntityElectricMachine 
         Recipes.recipes.getRecipeFluid().addRecipe("solid_fluid_mixer", new BaseFluidMachineRecipe(new InputFluid(
                 fluidStack), Arrays.asList(
                 outputfluidStack, outputfluidStack1)));
-
     }
 
     @Override
@@ -125,11 +120,9 @@ public class BlockEntitySteamSolidFluidMixer extends BlockEntityElectricMachine 
         return EnumSound.steam.getSoundEvent();
     }
 
-
     @Override
     public boolean onActivated(Player player, InteractionHand hand, Direction side, Vec3 vec3) {
         if (!this.getWorld().isClientSide && FluidHandlerFix.hasFluidHandler(player.getItemInHand(hand))) {
-
             return ModUtils.interactWithFluidHandler(player, hand,
                     fluids.getCapability(ForgeCapabilities.FLUID_HANDLER, side)
             );
@@ -143,27 +136,23 @@ public class BlockEntitySteamSolidFluidMixer extends BlockEntityElectricMachine 
             tooltip.add(Localization.translate("press.lshift"));
         }
         if (Keyboard.isKeyDown(Keyboard.KEY_LSHIFT)) {
-
         }
         super.addInformation(stack, tooltip);
-
     }
 
     public ContainerMenuSteamSolidFluidMixer getGuiContainer(final Player var1) {
         return new ContainerMenuSteamSolidFluidMixer(var1, this);
-
     }
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
-
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenSteamSolidFluidMixer((ContainerMenuSteamSolidFluidMixer) menu);
     }
 
     @Override
     public void init() {
-
     }
 
     @Override
@@ -178,7 +167,6 @@ public class BlockEntitySteamSolidFluidMixer extends BlockEntityElectricMachine 
 
     @Override
     public void onUpdate() {
-
     }
 
     public void onLoaded() {
@@ -188,14 +176,11 @@ public class BlockEntitySteamSolidFluidMixer extends BlockEntityElectricMachine 
             this.fluid_handler.load(this.inputSlotA.get(0));
             this.getOutput();
         }
-
-
     }
 
     public void readFromNBT(CompoundTag nbttagcompound) {
         super.readFromNBT(nbttagcompound);
         this.progress = nbttagcompound.getShort("progress");
-
     }
 
     public CompoundTag writeToNBT(CompoundTag nbttagcompound) {
@@ -212,7 +197,6 @@ public class BlockEntitySteamSolidFluidMixer extends BlockEntityElectricMachine 
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     @Override
@@ -246,7 +230,6 @@ public class BlockEntitySteamSolidFluidMixer extends BlockEntityElectricMachine 
     public void updateEntityServer() {
         super.updateEntityServer();
 
-
         if ((this.fluid_handler.output() == null && this.output != null && this.fluidTank1.getFluidAmount() > 0)) {
             this.fluid_handler.getOutput(this.inputSlotA.get(0));
         } else {
@@ -255,8 +238,9 @@ public class BlockEntitySteamSolidFluidMixer extends BlockEntityElectricMachine 
             }
         }
 
-
-        if (this.output != null && !this.inputSlotA.isEmpty() && this.inputSlotA.continue_process(this.output) && this.fluid_handler.output() != null && fluid_handler.canOperate() && this.fluid_handler.canFillFluid() && this.steam.canUseEnergy(
+        if (this.output != null && !this.inputSlotA.isEmpty() && this.inputSlotA.continue_process(this.output)
+                && this.fluid_handler.output() != null && fluid_handler.canOperate() && this.fluid_handler.canFillFluid()
+                && this.steam.canUseEnergy(
                 energyConsume) && this.pressure.getEnergy() == 2) {
             if (!this.getActive()) {
                 setActive(true);
@@ -264,7 +248,7 @@ public class BlockEntitySteamSolidFluidMixer extends BlockEntityElectricMachine 
             if (this.progress == 0) {
                 initiate(0);
             }
-            this.progress = (short) (this.progress + 1);
+            this.progress = (short)(this.progress + 1);
             this.steam.useEnergy(energyConsume);
             double k = this.progress;
 
@@ -287,10 +271,7 @@ public class BlockEntitySteamSolidFluidMixer extends BlockEntityElectricMachine 
                 setActive(false);
             }
         }
-
-
     }
-
 
     public void operate() {
         for (int i = 0; i < 1; i++) {
@@ -308,9 +289,7 @@ public class BlockEntitySteamSolidFluidMixer extends BlockEntityElectricMachine 
         this.fluid_handler.fillFluid();
     }
 
-
     public double getProgress() {
         return this.guiProgress;
     }
-
 }

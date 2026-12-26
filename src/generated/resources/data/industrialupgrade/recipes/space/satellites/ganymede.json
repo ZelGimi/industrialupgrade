@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:satellite_add",
+  "angle": 3,
+  "colonies": true,
+  "distance": 0.57,
+  "level": "second",
+  "name": "ganymede",
+  "oxygen": false,
+  "planet": "jupiter",
+  "pressure": false,
+  "rotation": 3.2,
+  "size": 0.0425,
+  "system": "solarsystem",
+  "temperature": -110,
+  "texture": "industrialupgrade:textures/planet/ganymede.png",
+  "time": 0.353,
+  "type_body": "neutral"
+}

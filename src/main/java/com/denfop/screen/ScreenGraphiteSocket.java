@@ -9,7 +9,6 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
 
 public class ScreenGraphiteSocket<T extends ContainerMenuGraphiteSocket> extends ScreenMain<ContainerMenuGraphiteSocket> {
-
     public ScreenGraphiteSocket(ContainerMenuGraphiteSocket guiContainer) {
         super(guiContainer);
         this.componentList.clear();
@@ -26,12 +25,14 @@ public class ScreenGraphiteSocket<T extends ContainerMenuGraphiteSocket> extends
     }
 
     @Override
-    protected void drawGuiContainerBackgroundLayer(GuiGraphics poseStack, final float partialTicks, final int mouseX, final int mouseY) {
+    protected void drawGuiContainerBackgroundLayer(GuiGraphics poseStack, final float partialTicks, final int mouseX,
+            final int mouseY) {
         super.drawGuiContainerBackgroundLayer(poseStack, partialTicks, mouseX, mouseY);
     }
 
     @Override
-    protected void drawBackgroundAndTitle(GuiGraphics poseStack, final float partialTicks, final int mouseX, final int mouseY) {
+    protected void drawBackgroundAndTitle(GuiGraphics poseStack, final float partialTicks, final int mouseX,
+            final int mouseY) {
         this.bindTexture();
         this.drawTexturedModalRect(poseStack, this.guiLeft, this.guiTop, 0, 0, this.imageWidth, this.imageHeight);
     }
@@ -40,5 +41,4 @@ public class ScreenGraphiteSocket<T extends ContainerMenuGraphiteSocket> extends
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guigraphite4.png");
     }
-
 }

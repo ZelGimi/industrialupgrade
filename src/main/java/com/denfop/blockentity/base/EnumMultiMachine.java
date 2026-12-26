@@ -11,7 +11,6 @@ import java.util.Collections;
 import java.util.List;
 
 public enum EnumMultiMachine {
-
     DOUBLE_MACERATOR(
             2,
             300,
@@ -463,8 +462,8 @@ public enum EnumMultiMachine {
             EnumTypeMachines.ELECTRICFURNACE, IUItem.simplemachine
     ),
 
-
-    RECYCLER(1, 45, 1, IUItem.machines_base1, 0, 0, 5, EnumTypeMachines.RECYCLER, IUItem.simplemachine, 1, 8),
+    RECYCLER(1, 45, 1, IUItem.machines_base1, 0, 0, 5, EnumTypeMachines.RECYCLER, IUItem.simplemachine, 1,
+            8),
 
     OreWashing(
             4,
@@ -611,8 +610,6 @@ public enum EnumMultiMachine {
             int meta_new,
             int upgrade, int meta, EnumTypeMachines type, DataBlockEntity block
     ) {
-
-
         this.usagePerTick = usagePerTick;
         this.lenghtOperation = lenghtOperation;
         this.sizeWorkingSlot = sizeWorkingSlot;
@@ -636,8 +633,6 @@ public enum EnumMultiMachine {
             int meta_new,
             int upgrade, int meta, EnumTypeMachines type, DataBlockEntity block, boolean double_output
     ) {
-
-
         this.usagePerTick = usagePerTick;
         this.lenghtOperation = lenghtOperation;
         this.sizeWorkingSlot = sizeWorkingSlot;
@@ -661,8 +656,6 @@ public enum EnumMultiMachine {
             int meta_new,
             int upgrade, int meta, EnumTypeMachines type, DataBlockEntity block, int min, int max
     ) {
-
-
         this.usagePerTick = usagePerTick;
         this.lenghtOperation = lenghtOperation;
         this.sizeWorkingSlot = sizeWorkingSlot;
@@ -679,7 +672,6 @@ public enum EnumMultiMachine {
     }
 
     public static void write() {
-
         final ItemStack stack = new ItemStack(IUItem.oilquarry.getItem());
         IUItem.map_upgrades.put(0, Collections.singletonList(stack));
         IUItem.map_upgrades.put(1, Collections.singletonList(stack));
@@ -699,13 +691,10 @@ public enum EnumMultiMachine {
         List<ItemStack> list2 = new ArrayList<>();
 
         for (EnumMultiMachine multiMachine : values()) {
-
             list2.add(new ItemStack(multiMachine.block.getItem(multiMachine.meta), 1));
-
         }
         IUItem.upgrades_panels = list2;
     }
-
 
     public int getMin() {
         return min;

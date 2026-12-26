@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.blockentity.MultiBlockEntity;
@@ -33,7 +32,6 @@ import java.util.Collections;
 import java.util.List;
 
 public class BlockEntitySoilAnalyzer extends BlockEntityElectricMachine {
-
     private static final List<AABB> aabbs = Collections.singletonList(new AABB(0, 0.0D, 0, 1, 2.0D,
             1
     ));
@@ -44,11 +42,14 @@ public class BlockEntitySoilAnalyzer extends BlockEntityElectricMachine {
     public Radiation radiation;
 
     public BlockEntitySoilAnalyzer(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismDouble("soil_analyzer_energy_storage", 5000.0D), 14, 0, BlockBaseMachine3Entity.soil_analyzer, pos, state);
-        this.progress = this.addComponent(new ComponentProgress(this, 1, (short) 400));
+        super(ModConfig.mechanismDouble("soil_analyzer_energy_storage", 5000.0D), 14, 0, BlockBaseMachine3Entity.soil_analyzer,
+                pos, state);
+        this.progress = this.addComponent(new ComponentProgress(this, 1,(short) 400));
         this.analyzed = false;
-        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("soil_analyzer_soil_pollution_amount", 0.05D)));
-        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("soil_analyzer_air_pollution_amount", 0.05D)));
+        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("soil_analyzer_soil_pollution_amount",
+                0.05D)));
+        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("soil_analyzer_air_pollution_amount",
+                0.05D)));
     }
 
     @Override
@@ -65,8 +66,8 @@ public class BlockEntitySoilAnalyzer extends BlockEntityElectricMachine {
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
-
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenSoilAnalyzer((ContainerMenuSoilAnalyzer) menu);
     }
 
@@ -131,7 +132,6 @@ public class BlockEntitySoilAnalyzer extends BlockEntityElectricMachine {
                         .getChunkAt(this.pos)
                         .getPos());
             }
-
         }
     }
 
@@ -143,9 +143,7 @@ public class BlockEntitySoilAnalyzer extends BlockEntityElectricMachine {
         return IUItem.basemachine2.getBlock(getTeBlock());
     }
 
-
     public List<AABB> getAabbs(boolean forCollision) {
         return aabbs;
     }
-
 }

@@ -4,7 +4,6 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class LogicCreativeHeatReactor extends LogicCreativeReactor {
-
     public double temp_heat = 0;
     int[] pump = new int[]{1, 2, 4, 8};
     int[] power_pump = new int[]{1, 2, 3, 4};
@@ -34,7 +33,6 @@ public class LogicCreativeHeatReactor extends LogicCreativeReactor {
     @Override
     public void onTick() {
         if (this.rodsList.isEmpty()) {
-
             if (this.temp_heat >= 1) {
                 temp_heat -= rand.nextInt((int) this.temp_heat);
             }
@@ -49,17 +47,15 @@ public class LogicCreativeHeatReactor extends LogicCreativeReactor {
             if (temp_heat < 0) {
                 temp_heat = 0;
             }
-            int temp = (int) (this.generation * 1.05);
+            double temp = this.getEffectiveGeneration();
             super.onTick();
             if (temp_heat < 0) {
                 temp_heat = 0;
             }
             if (this.temp_heat >= 0 && this.temp_heat < this.getMaxHeat() && this.getMaxHeat() > 1) {
-
-                temp_heat += rand.nextInt((int) ((this.getMaxHeat() - this.temp_heat)));
+                temp_heat += rand.nextInt((int)((this.getMaxHeat() - this.temp_heat)));
             }
             for (int j = 0; j < pump[this.reactor.getBlockLevel() - 1]; j++) {
-
                 final int power = power_pump[this.reactor.getBlockLevel() - 1];
                 int col = rand.nextInt(10);
                 if (power > col) {
@@ -74,7 +70,6 @@ public class LogicCreativeHeatReactor extends LogicCreativeReactor {
                     }
                 }
                 if (rand.nextInt(80) > 15 * power) {
-
                     this.temp_heat -= rand.nextInt(power * 20);
                     if (temp_heat < 0) {
                         temp_heat = 0;
@@ -82,10 +77,7 @@ public class LogicCreativeHeatReactor extends LogicCreativeReactor {
                 }
             }
 
-
             reactor.setOutput(temp);
-
-
         }
         reactor.setHeat(temp_heat);
     }
@@ -97,5 +89,4 @@ public class LogicCreativeHeatReactor extends LogicCreativeReactor {
     public void setTemp_heat(final double temp_heat) {
         this.temp_heat = temp_heat;
     }
-
 }

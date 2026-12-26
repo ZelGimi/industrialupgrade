@@ -9,7 +9,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityAdvOutputPort extends BlockEntityOutputFluid implements IOutput {
-
     public BlockEntityAdvOutputPort(BlockPos pos, BlockState state) {
         super(BlockWaterReactorsEntity.water_adv_output, pos, state);
     }
@@ -28,5 +27,4 @@ public class BlockEntityAdvOutputPort extends BlockEntityOutputFluid implements 
     public int getBlockLevel() {
         return 1;
     }
-
 }

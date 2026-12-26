@@ -24,7 +24,6 @@ public enum EnergyType {
         this.draw = draw;
     }
 
-
     public String getPrefix() {
         return prefix;
     }

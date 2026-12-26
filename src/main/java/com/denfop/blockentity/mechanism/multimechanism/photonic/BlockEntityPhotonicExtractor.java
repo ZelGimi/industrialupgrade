@@ -10,12 +10,10 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityPhotonicExtractor extends BlockEntityMultiMachine {
-
     public BlockEntityPhotonicExtractor(BlockPos pos, BlockState state) {
         super(
                 EnumMultiMachine.Pho_EXTRACTOR, BlocksPhotonicMachine.photonic_extractor, pos, state
         );
-
     }
 
     @Override
@@ -36,6 +34,4 @@ public class BlockEntityPhotonicExtractor extends BlockEntityMultiMachine {
     public EnumMultiMachine getMachine() {
         return EnumMultiMachine.Pho_EXTRACTOR;
     }
-
-
 }

@@ -33,11 +33,11 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 public class BlockEntitySolariumStorage extends BlockEntityInventory implements IType {
-
     public final ComponentBaseEnergy se;
     private final EnumTypeStyle enumTypeStyle;
 
-    public BlockEntitySolariumStorage(double maxStorage1, EnumTypeStyle enumTypeStyle, MultiBlockEntity block, BlockPos pos, BlockState state) {
+    public BlockEntitySolariumStorage(double maxStorage1, EnumTypeStyle enumTypeStyle, MultiBlockEntity block,
+            BlockPos pos, BlockState state) {
         super(block, pos, state);
         this.se = this.addComponent((new ComponentBaseEnergy(EnergyType.SOLARIUM, this, maxStorage1,
 
@@ -62,10 +62,12 @@ public class BlockEntitySolariumStorage extends BlockEntityInventory implements 
     public void addInformation(final ItemStack stack, final List<String> tooltip) {
         final CompoundTag nbt = ModUtils.nbt(stack);
         final double energy1 = nbt.getDouble("energy");
-        tooltip.add(Localization.translate("iu.item.tooltip.Capacity") + " " + ModUtils.getString(this.se.getCapacity()) + " " +
+        tooltip.add(Localization.translate("iu.item.tooltip.Capacity") + " " + ModUtils.getString(this.se.getCapacity())
+                + " " +
                 "SE");
         if (energy1 != 0) {
-            tooltip.add(Localization.translate("iu.item.tooltip.Store") + " " + ModUtils.getString(energy1) + "/" + ModUtils.getString(
+            tooltip.add(Localization.translate("iu.item.tooltip.Store") + " " + ModUtils.getString(energy1)
+                    + "/" + ModUtils.getString(
                     se.getCapacity())
                     + " SE");
         }
@@ -122,14 +124,13 @@ public class BlockEntitySolariumStorage extends BlockEntityInventory implements 
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(final Player entityPlayer, final ContainerMenuBase<? extends CustomWorldContainer> b) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(final Player entityPlayer,
+            final ContainerMenuBase<? extends CustomWorldContainer> b) {
         return new ScreenSolariumStorage((ContainerMenuSolariumStorage) b);
     }
-
 
     @Override
     public EnumTypeStyle getStyle() {
         return enumTypeStyle;
     }
-
 }

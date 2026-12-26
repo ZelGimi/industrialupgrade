@@ -5,7 +5,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.Slot;
 
 public class ContainerMenuBaseMolecular extends ContainerMenuBase<BlockEntityMolecularTransformer> {
-
     public ContainerMenuBaseMolecular(Player entityPlayer, BlockEntityMolecularTransformer tileEntity1) {
         super(tileEntity1, entityPlayer);
         this.player = entityPlayer;
@@ -53,6 +52,4 @@ public class ContainerMenuBaseMolecular extends ContainerMenuBase<BlockEntityMol
             this.addSlotToContainer(new Slot(entityPlayer.getInventory(), j, 20 + j * 21 + dopX, 195));
         }
     }
-
-
 }

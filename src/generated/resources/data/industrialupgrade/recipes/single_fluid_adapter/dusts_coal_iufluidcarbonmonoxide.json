@@ -1,0 +1,44 @@
+{
+  "type": "industrialupgrade:single_fluid_adapter",
+  "inputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "forge:dusts/coal",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "fluid",
+      "amount": 400,
+      "id": "industrialupgrade:iufluidoxygen",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "forge:dusts/coal",
+      "toFluidRecipe": true
+    },
+    {
+      "type": "fluid",
+      "amount": 400,
+      "id": "industrialupgrade:iufluidoxygen",
+      "toFluidRecipe": true
+    }
+  ],
+  "isFluidRecipe": true,
+  "outputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "forge:dusts/coal",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "fluid",
+      "amount": 200,
+      "id": "industrialupgrade:iufluidcarbonmonoxide",
+      "toFluidRecipe": true
+    }
+  ]
+}

@@ -11,7 +11,6 @@ import java.io.IOException;
 import java.util.UUID;
 
 public class PacketCreateColony implements IPacket {
-
     public PacketCreateColony() {
     }
 
@@ -58,5 +57,4 @@ public class PacketCreateColony implements IPacket {
     public EnumTypePacket getPacketType() {
         return EnumTypePacket.CLIENT;
     }
-
 }

@@ -4,10 +4,9 @@ import com.denfop.blockentity.reactors.gas.recirculation_pump.BlockEntityBaseReC
 import net.minecraft.world.entity.player.Player;
 
 public class ContainerMenuReCirculationPump extends ContainerMenuFullInv<BlockEntityBaseReCirculationPump> {
-
-    public ContainerMenuReCirculationPump(BlockEntityBaseReCirculationPump tileEntityBaseReCirculationPump, Player var1) {
+    public ContainerMenuReCirculationPump(BlockEntityBaseReCirculationPump tileEntityBaseReCirculationPump,
+            Player var1) {
         super(var1, tileEntityBaseReCirculationPump, 188, 209);
         this.addSlotToContainer(new SlotInvSlot(tileEntityBaseReCirculationPump.getSlot(), 0, 86, 51));
     }
-
 }

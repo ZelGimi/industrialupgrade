@@ -4,7 +4,6 @@ import com.denfop.blockentity.mechanism.BlockEntityTripleSolidMixer;
 import net.minecraft.world.entity.player.Player;
 
 public class ContainerMenuTripleSolidMixer extends ContainerMenuFullInv<BlockEntityTripleSolidMixer> {
-
     public ContainerMenuTripleSolidMixer(Player var1, BlockEntityTripleSolidMixer tileEntity1) {
         super(var1, tileEntity1);
 
@@ -20,5 +19,4 @@ public class ContainerMenuTripleSolidMixer extends ContainerMenuFullInv<BlockEnt
             ));
         }
     }
-
 }

@@ -1,0 +1,28 @@
+{
+  "type": "small",
+  "colors": [],
+  "deposit_meta": 0,
+  "enabled": true,
+  "heavy_ore": {
+    "id": "industrialupgrade:heavyore/magnetite",
+    "meta": 0
+  },
+  "inputs": [
+    {
+      "chance": 60,
+      "id": "minecraft:iron_ore",
+      "meta": 0
+    },
+    {
+      "chance": 25,
+      "id": "minecraft:gold_ore",
+      "meta": 0
+    },
+    {
+      "chance": 15,
+      "id": "industrialupgrade:baseore1/tantalum",
+      "meta": 4
+    }
+  ],
+  "meta": 0
+}

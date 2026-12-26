@@ -8,7 +8,6 @@ import net.minecraft.world.item.ItemStack;
 import static com.denfop.register.InitMultiBlockSystem.SmelterMultiBlock;
 
 public class MultiBlockSmelter {
-
     public static void init() {
         SmelterMultiBlock.add(SmelterMultiBlock.getPos(), IController.class,
                 new ItemStack(IUItem.smeltery.getItem(0)),
@@ -56,7 +55,5 @@ public class MultiBlockSmelter {
                 }
             }
         }
-
     }
-
 }

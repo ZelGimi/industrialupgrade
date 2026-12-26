@@ -5,7 +5,6 @@ import com.denfop.api.crop.Crop;
 import java.util.Objects;
 
 public class Product {
-
     private final Crop crop;
     private double chance;
 
@@ -52,5 +51,4 @@ public class Product {
     public int hashCode() {
         return Objects.hash(crop.getId());
     }
-
 }

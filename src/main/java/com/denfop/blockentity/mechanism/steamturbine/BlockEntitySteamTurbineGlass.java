@@ -9,8 +9,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntitySteamTurbineGlass extends BlockEntityMultiBlockElement implements IGlass {
-
-
     public BlockEntitySteamTurbineGlass(BlockPos pos, BlockState state) {
         super(BlockSteamTurbineEntity.steam_turbine_casing_glass, pos, state);
     }
@@ -29,6 +27,4 @@ public class BlockEntitySteamTurbineGlass extends BlockEntityMultiBlockElement i
     public BlockTileEntity getBlock() {
         return IUItem.steam_turbine.getBlock(getTeBlock());
     }
-
-
 }

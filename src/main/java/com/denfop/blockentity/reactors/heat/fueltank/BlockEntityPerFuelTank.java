@@ -8,7 +8,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityPerFuelTank extends BlockEntityMainTank {
-
     public BlockEntityPerFuelTank(BlockPos pos, BlockState state) {
         super(160000, BlockHeatReactorEntity.heat_per_fueltank, pos, state);
     }
@@ -27,5 +26,4 @@ public class BlockEntityPerFuelTank extends BlockEntityMainTank {
     public BlockTileEntity getBlock() {
         return IUItem.heat_reactor.getBlock(getTeBlock());
     }
-
 }

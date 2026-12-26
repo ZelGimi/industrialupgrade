@@ -1,6 +1,5 @@
 package com.denfop.integration.jei;
 
-
 import com.denfop.recipes.ScrapboxRecipeManager;
 import net.minecraft.world.item.ItemStack;
 
@@ -9,7 +8,6 @@ import java.util.List;
 import java.util.Map;
 
 public class ScrapboxRecipeHandler {
-
     private static final List<ScrapboxRecipeHandler> recipes = new ArrayList<>();
     private final ItemStack input, output;
     private final double need;
@@ -70,7 +68,6 @@ public class ScrapboxRecipeHandler {
         return input;
     }
 
-
     public ItemStack getOutput() {
         return output.copy();
     }
@@ -78,5 +75,4 @@ public class ScrapboxRecipeHandler {
     public boolean matchesInput(ItemStack is) {
         return true;
     }
-
 }

@@ -4,7 +4,6 @@ import com.denfop.blockentity.mechanism.BlockEntityCrystalCharger;
 import net.minecraft.world.entity.player.Player;
 
 public class ContainerMenuCrystalCharger extends ContainerMenuFullInv<BlockEntityCrystalCharger> {
-
     public ContainerMenuCrystalCharger(final Player player, final BlockEntityCrystalCharger base) {
         super(player, base);
         this.addSlotToContainer(new SlotInvSlot(base.inputSlotA, 0, 50, 35));
@@ -16,6 +15,4 @@ public class ContainerMenuCrystalCharger extends ContainerMenuFullInv<BlockEntit
                 0, -20, 84
         ));
     }
-
-
 }

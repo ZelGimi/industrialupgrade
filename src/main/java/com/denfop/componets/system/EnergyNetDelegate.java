@@ -27,12 +27,16 @@ public class EnergyNetDelegate implements ITile {
     List<InfoTile<ITile>> validReceivers = new LinkedList<>();
     private long id;
 
+    protected ComponentBaseEnergy baseEnergy;
+
     public EnergyNetDelegate(ComponentBaseEnergy block) {
         this.worldPosition = block.getParent().pos;
         this.clientSide = block.getParent().getLevel().isClientSide;
         sinkDirections = block.sinkDirections;
         sourceDirections = block.sourceDirections;
         this.buffer = block.buffer;
+        if (block.writeInBuffer())
+            this.baseEnergy = block;
     }
 
     public double getSourceEnergy() {

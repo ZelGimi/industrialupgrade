@@ -1,0 +1,29 @@
+{
+  "type": "industrialupgrade:welding",
+  "inputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "forge:nuggets/electrum",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "forge:ingots/electrum",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:crafting_elements/crafting_406_element",
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "temperature": 2000
+  }
+}

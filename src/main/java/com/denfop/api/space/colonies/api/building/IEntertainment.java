@@ -4,7 +4,6 @@ import com.denfop.api.space.colonies.api.IColonyBuilding;
 import com.denfop.api.space.colonies.enums.EnumEntertainment;
 
 public interface IEntertainment extends IColonyBuilding {
-
     int getWorkers();
 
     int needWorkers();
@@ -14,5 +13,4 @@ public interface IEntertainment extends IColonyBuilding {
     void removeWorkers(int remove);
 
     EnumEntertainment getType();
-
 }

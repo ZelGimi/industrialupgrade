@@ -8,7 +8,6 @@ import com.denfop.containermenu.ContainerMenuProgrammingTable;
 import net.minecraft.resources.ResourceLocation;
 
 public class ScreenProgrammingTable<T extends ContainerMenuProgrammingTable> extends ScreenMain<ContainerMenuProgrammingTable> {
-
     public ScreenProgrammingTable(ContainerMenuProgrammingTable guiContainer) {
         super(guiContainer);
         this.addComponent(new ScreenWidget(this, 130, 55, EnumTypeComponent.ENERGY,
@@ -19,10 +18,8 @@ public class ScreenProgrammingTable<T extends ContainerMenuProgrammingTable> ext
         ));
     }
 
-
     @Override
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine.png");
     }
-
 }

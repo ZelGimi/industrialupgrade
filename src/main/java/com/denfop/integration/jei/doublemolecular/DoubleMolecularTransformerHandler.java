@@ -1,6 +1,5 @@
 package com.denfop.integration.jei.doublemolecular;
 
-
 import com.denfop.integration.jei.JeiIngredientHelper;
 import com.denfop.integration.jei.IJeiVariantRecipe;
 import com.denfop.Constants;
@@ -14,9 +13,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class DoubleMolecularTransformerHandler implements IJeiVariantRecipe {
-
     private static final List<DoubleMolecularTransformerHandler> recipes = new ArrayList<>();
-    
+
     private List<List<ItemStack>> inputVariants = new ArrayList<>();
 public final String inputText;
     public final String inputText1;
@@ -33,16 +31,17 @@ public final String inputText;
         String inputText = null;
         String inputText1 = null;
         if (!this.input.isEmpty() && !this.input1.isEmpty()) {
-            inputText = com.denfop.utils.ModUtils.cleanComponentString(input.getDisplayName().getString());
-            inputText1 = com.denfop.utils.ModUtils.cleanComponentString(input1.getDisplayName().getString());
+            inputText = input.getHoverName().getString();
+            inputText1 = input1.getHoverName().getString();
         }
 
         this.inputText = Localization.translate("gui.MolecularTransformer.input") + ": " + inputText;
         this.inputText1 = Localization.translate("gui.MolecularTransformer.input") + ": " + inputText1;
 
         this.outputText =
-                Localization.translate("gui.MolecularTransformer.output") + ": " + com.denfop.utils.ModUtils.cleanComponentString(output.getDisplayName().getString());
-        this.totalEU = String.format("%s %s %s", Localization.translate("gui.MolecularTransformer.energyPerOperation") + ":",
+                Localization.translate("gui.MolecularTransformer.output") + ": " + output.getHoverName().getString();
+        this.totalEU = String.format("%s %s %s", Localization.translate("gui.MolecularTransformer.energyPerOperation")
+                + ":",
                 ModUtils.getString(energy),
                 Localization.translate(Constants.ABBREVIATION + ".generic.text.EF")
         );
@@ -61,7 +60,8 @@ public final String inputText;
             ItemStack output,
             double energy
     ) {
-        DoubleMolecularTransformerHandler recipe = new DoubleMolecularTransformerHandler(input, input1, output, energy);
+        DoubleMolecularTransformerHandler recipe = new DoubleMolecularTransformerHandler(input, input1, output,
+                energy);
         if (recipes.contains(recipe)) {
             return null;
         }
@@ -89,33 +89,28 @@ public final String inputText;
                     container.getOutput().items.get(0),
                     container.getOutput().metadata.getDouble("energy")
             ), container);
-
-
         }
     }
 
-
-    public ItemStack getInput() { // Получатель входного предмета рецепта.
+    public ItemStack getInput() {
         return input;
     }
 
-    public ItemStack getInput1() { // Получатель входного предмета рецепта.
+    public ItemStack getInput1() {
         return input1;
     }
 
-    public ItemStack getOutput() { // Получатель выходного предмета рецепта.
+    public ItemStack getOutput() {
         return output.copy();
     }
 
-    public double getEnergy() { // Получатель выходного предмета рецепта.
+    public double getEnergy() {
         return energy;
     }
 
     public boolean matchesInput(ItemStack is) {
         return true;
     }
-
-
 
     @Override
     public void setInputVariants(final List<List<ItemStack>> inputVariants) {

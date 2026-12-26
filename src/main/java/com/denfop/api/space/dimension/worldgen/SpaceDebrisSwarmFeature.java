@@ -24,7 +24,9 @@ public class SpaceDebrisSwarmFeature extends AbstractSpaceExoticFeature<SpaceDeb
             int z = base.getZ() + SpaceShapeMath.hashInt(seed + i * 31L, radius * 2 + 1) - radius;
             int y = base.getY() + SpaceShapeMath.hashInt(seed + i * 73L, radius + 1) - radius / 3;
             BlockPos pos = new BlockPos(x, y, z);
-            SpaceCarvingSupport.fillEllipsoid(context.level(), net.minecraft.world.phys.Vec3.atCenterOf(pos), 1.0D + SpaceShapeMath.unit(seed + i * 101L) * 2.1D, 0.8D, 1.0D + SpaceShapeMath.unit(seed + i * 151L) * 2.1D, seed ^ i, config.roughness(), i % 3 == 0 ? materials.accent() : materials.stone());
+            SpaceCarvingSupport.fillEllipsoid(context.level(), net.minecraft.world.phys.Vec3.atCenterOf(pos),
+                    1.0D + SpaceShapeMath.unit(seed + i * 101L) * 2.1D, 0.8D, 1.0D + SpaceShapeMath.unit(seed
+                    + i * 151L) * 2.1D, seed ^ i, config.roughness(), i % 3 == 0 ? materials.accent() : materials.stone());
         }
 
         return true;

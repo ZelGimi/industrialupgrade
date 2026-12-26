@@ -8,7 +8,6 @@ import net.minecraft.world.level.Level;
 import org.joml.Vector3f;
 
 public final class RocketPadEffects {
-
     private static final DustParticleOptions ENGINE_GLOW =
             new DustParticleOptions(new Vector3f(1.0F, 0.25F, 0.05F), 1.2F);
 

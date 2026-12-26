@@ -34,7 +34,6 @@ import java.io.IOException;
 import java.util.List;
 
 public class BlockEntityGasWellController extends BlockEntityMultiBlockBase implements IController, IUpdatableTileEvent {
-
     public boolean work;
     public ITank tank;
     public ISocket socket;
@@ -42,7 +41,6 @@ public class BlockEntityGasWellController extends BlockEntityMultiBlockBase impl
 
     public BlockEntityGasWellController(BlockPos pos, BlockState state) {
         super(InitMultiBlockSystem.GasWellMultiBlock, BlockGasWellEntity.gas_well_controller, pos, state);
-
     }
 
     @Override
@@ -52,10 +50,10 @@ public class BlockEntityGasWellController extends BlockEntityMultiBlockBase impl
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenGasWellController((ContainerMenuGasWellController) menu);
     }
-
 
     @Override
     public void onLoaded() {
@@ -86,7 +84,6 @@ public class BlockEntityGasWellController extends BlockEntityMultiBlockBase impl
                 if (vein.getType() == TypeGas.IODINE) {
                     fluid = FluidName.fluidiodine.getInstance().get();
                 }
-
 
                 if (vein.getType() == TypeGas.BROMIDE) {
                     fluid = FluidName.fluidbromine.getInstance().get();
@@ -135,7 +132,6 @@ public class BlockEntityGasWellController extends BlockEntityMultiBlockBase impl
         return customPacketBuffer;
     }
 
-
     @Override
     public void readContainerPacket(final CustomPacketBuffer customPacketBuffer) {
         super.readContainerPacket(customPacketBuffer);
@@ -160,8 +156,6 @@ public class BlockEntityGasWellController extends BlockEntityMultiBlockBase impl
             this.socket = null;
             this.tank = null;
         }
-
-
     }
 
     @Override
@@ -171,7 +165,6 @@ public class BlockEntityGasWellController extends BlockEntityMultiBlockBase impl
 
     @Override
     public void updateAfterAssembly() {
-
         List<BlockPos> pos1 = this
                 .getMultiBlockStucture()
                 .getPosFromClass(this.getFacing(), this.getBlockPos(),
@@ -189,7 +182,5 @@ public class BlockEntityGasWellController extends BlockEntityMultiBlockBase impl
 
     @Override
     public void usingBeforeGUI() {
-
     }
-
 }

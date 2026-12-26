@@ -15,7 +15,6 @@ import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
 
 public final class WorldgenSupport {
-
     private WorldgenSupport() {
     }
 

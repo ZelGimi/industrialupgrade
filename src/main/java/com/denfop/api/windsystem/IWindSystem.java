@@ -1,13 +1,11 @@
 package com.denfop.api.windsystem;
 
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
 public interface IWindSystem {
-
     double getPower(Level world, BlockPos pos, boolean min, IWindMechanism rotor);
 
     double getSpeedFromPower(BlockPos pos, IWindMechanism rotor, double power);
@@ -41,6 +39,4 @@ public interface IWindSystem {
     int getLevelWind();
 
     EnumTypeWind getEnumTypeWind();
-
-
 }

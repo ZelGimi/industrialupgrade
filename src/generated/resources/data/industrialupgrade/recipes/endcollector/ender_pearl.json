@@ -1,0 +1,23 @@
+{
+  "type": "industrialupgrade:endcollector",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "minecraft:magma_cream",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "minecraft:ender_pearl",
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "need": 32.0
+  }
+}

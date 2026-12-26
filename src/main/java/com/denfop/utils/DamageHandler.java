@@ -1,6 +1,5 @@
 package com.denfop.utils;
 
-
 import com.denfop.api.item.DamageItem;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
@@ -8,7 +7,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
 public class DamageHandler {
-
     public DamageHandler() {
     }
 
@@ -29,7 +27,6 @@ public class DamageHandler {
             } else {
                 stack.setDamageValue(damage);
             }
-
         }
     }
 
@@ -51,8 +48,7 @@ public class DamageHandler {
         } else if (item instanceof DamageItem) {
             return ((DamageItem) item).applyCustomDamage(stack, damage, src);
         } else
-            stack.hurtAndBreak(damage, src, (p) -> p.broadcastBreakEvent(EquipmentSlot.MAINHAND));
+            stack.hurtAndBreak(damage, src,(p) -> p.broadcastBreakEvent(EquipmentSlot.MAINHAND));
         return false;
     }
-
 }

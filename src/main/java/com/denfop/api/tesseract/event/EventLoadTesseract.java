@@ -5,7 +5,6 @@ import net.minecraft.world.level.Level;
 import net.minecraftforge.event.level.LevelEvent;
 
 public class EventLoadTesseract extends LevelEvent {
-
     private final ITesseract tesseract;
 
     public EventLoadTesseract(ITesseract tesseract, final Level world) {
@@ -16,5 +15,4 @@ public class EventLoadTesseract extends LevelEvent {
     public ITesseract getTesseract() {
         return tesseract;
     }
-
 }

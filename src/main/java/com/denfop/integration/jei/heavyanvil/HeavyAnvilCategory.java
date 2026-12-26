@@ -27,14 +27,14 @@ import net.minecraft.world.item.ItemStack;
 import javax.annotation.Nonnull;
 
 public class HeavyAnvilCategory extends ScreenMain implements IRecipeCategory<HeavyAnvilHandler> {
-
     private final IDrawableStatic bg;
     private final JeiInform jeiInform;
 
     public HeavyAnvilCategory(
             IGuiHelper guiHelper, JeiInform jeiInform
     ) {
-        super(((BlockEntityBaseHandlerHeavyOre) BlockBaseMachine1Entity.handler_ho.getDummyTe()).getGuiContainer(Minecraft.getInstance().player));
+        super(((BlockEntityBaseHandlerHeavyOre) BlockBaseMachine1Entity.handler_ho.getDummyTe()).getGuiContainer(Minecraft
+                .getInstance().player));
         this.jeiInform = jeiInform;
         this.title = net.minecraft.network.chat.Component.literal(getTitles());
         bg = guiHelper.createDrawable(new ResourceLocation(Constants.MOD_ID, "textures/gui/common3" +
@@ -54,16 +54,15 @@ public class HeavyAnvilCategory extends ScreenMain implements IRecipeCategory<He
         return jeiInform.recipeType;
     }
 
-
     @Nonnull
     @Override
     public IDrawable getBackground() {
         return bg;
     }
 
-
     @Override
-    public void draw(HeavyAnvilHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX, double mouseY) {
+    public void draw(HeavyAnvilHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX,
+            double mouseY) {
         drawSplitString(stack, Localization.translate("iu.anvil.jei"), 5, 3,
                 140 - 5, 4210752
         );
@@ -84,14 +83,9 @@ public class HeavyAnvilCategory extends ScreenMain implements IRecipeCategory<He
         JeiIngredientHelper.addInputSlot(builder, RecipeIngredientRole.INPUT, 5, 25, recipes, 0, recipes.getInput());
         builder.addSlot(RecipeIngredientRole.INPUT, 30, 25).addItemStack(new ItemStack(IUItem.ObsidianForgeHammer.getItem()));
         builder.addSlot(RecipeIngredientRole.OUTPUT, 60, 25).addItemStack(recipes.getOutput());
-
-
     }
-
 
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guivein.png");
     }
-
-
 }

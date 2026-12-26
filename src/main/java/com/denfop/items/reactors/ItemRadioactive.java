@@ -8,8 +8,6 @@ import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 
 public class ItemRadioactive extends Item implements IItemTab {
-
-
     private String nameItem;
 
     public ItemRadioactive() {

@@ -6,7 +6,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.fluids.FluidStack;
 
 public interface IBaseResource {
-
     ItemStack getItemStack();
 
     FluidStack getFluidStack();
@@ -24,5 +23,4 @@ public interface IBaseResource {
     CompoundTag writeNBTTag(CompoundTag tagCompound);
 
     EnumTypeRovers getTypeRovers();
-
 }

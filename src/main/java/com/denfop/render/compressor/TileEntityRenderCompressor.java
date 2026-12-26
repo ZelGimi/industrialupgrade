@@ -1,9 +1,9 @@
 package com.denfop.render.compressor;
 
-
 import com.denfop.IUItem;
 import com.denfop.blockentity.mechanism.BlockEntityCompressor;
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.denfop.render.animation.PrimalMachineAnimation;
 import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -21,37 +21,28 @@ import static net.minecraft.world.item.ItemDisplayContext.GROUND;
 public class TileEntityRenderCompressor implements BlockEntityRenderer<BlockEntityCompressor> {
     private final BlockEntityRendererProvider.Context contex;
     private ItemStack stack;
-    private float rotation;
-    private float prevRotation;
 
     public TileEntityRenderCompressor(BlockEntityRendererProvider.Context p_173636_) {
         this.contex = p_173636_;
     }
 
-    private int transformModelCount(PoseStack poseStack, float partialTicks
-    ) {
-
+    private int transformModelCount(PoseStack poseStack, float partialTicks, Level level) {
         int modelCount = 1;
         float offsetY = 1.0F;
 
-
         poseStack.translate(0.5, 0.25F * offsetY + 0.25, 0.5);
-
 
         poseStack.scale(0.4F, 0.4F, 0.4F);
 
-        rotation = (prevRotation + (rotation - prevRotation) * (partialTicks)) % 360;
-
-        prevRotation = rotation;
-        rotation += 2F;
+        float rotation = (float)((level.getGameTime() % 180 + partialTicks) * 2.0);
 
         poseStack.mulPose(Axis.YP.rotationDegrees(rotation));
-
 
         return modelCount;
     }
 
-    public void renderItem(ItemStack itemStack, Level level, PoseStack poseStack, MultiBufferSource buffer, int light, int overlay) {
+    public void renderItem(ItemStack itemStack, Level level, PoseStack poseStack, MultiBufferSource buffer,
+            int light, int overlay) {
         if (itemStack.isEmpty()) {
             return;
         }
@@ -64,7 +55,7 @@ public class TileEntityRenderCompressor implements BlockEntityRenderer<BlockEnti
             poseStack.pushPose();
             poseStack.translate(0, 2, 0);
 
-            int count = transformModelCount(poseStack, Minecraft.getInstance().getPartialTick());
+            int count = transformModelCount(poseStack, Minecraft.getInstance().getPartialTick(), level);
 
             for (int i = 0; i < 1; ++i) {
                 poseStack.pushPose();
@@ -89,7 +80,8 @@ public class TileEntityRenderCompressor implements BlockEntityRenderer<BlockEnti
                         GROUND,
                         false
                 );
-                contex.getItemRenderer().render(itemStack, FIXED, false, poseStack, buffer, light, overlay, transformedModel);
+                contex.getItemRenderer().render(itemStack, FIXED, false, poseStack, buffer, light, overlay,
+                        transformedModel);
                 poseStack.popPose();
             }
 
@@ -99,49 +91,41 @@ public class TileEntityRenderCompressor implements BlockEntityRenderer<BlockEnti
 
     @Override
     public void render(BlockEntityCompressor te, float partialTicks, PoseStack poseStack,
-                       MultiBufferSource bufferSource, int packedLight, int combinedOverlay) {
-        ItemStack itemstack = te.outputSlot.get(0);
-        if (!itemstack.isEmpty()) {
+            MultiBufferSource bufferSource, int packedLight, int combinedOverlay) {
+        PrimalMachineAnimation.renderParts(te, partialTicks, poseStack, bufferSource, packedLight, combinedOverlay);
+        if (te.durability == 0) {
+            if (this.stack == null)
+                this.stack = new ItemStack(IUItem.crafting_elements.getStack(76));
             poseStack.pushPose();
-            if ((itemstack.getItem() instanceof BlockItem)) {
-                if (te.facing == 4 || te.facing == 5) {
-                    poseStack.translate(0.5, 0.41, 0.31);
-                } else {
-                    poseStack.translate(0.5, 0.41, 0.3);
-                }
-            } else {
-                poseStack.translate(0.5, 0.42, 0.37501);
-            }
-
-            poseStack.mulPose(Axis.XP.rotationDegrees(90));
-            contex.getItemRenderer().renderStatic(itemstack, GROUND,
-                    packedLight, combinedOverlay, poseStack, bufferSource, te.getLevel(), 0);
+            renderItem(stack, te.getLevel(), poseStack, bufferSource, packedLight, combinedOverlay);
             poseStack.popPose();
         }
-        poseStack.pushPose();
-        if (te.durability == 0) {
-            if (this.stack == null) {
-                this.stack = new ItemStack(IUItem.crafting_elements.getStack(76));
-            }
-            renderItem(stack, te.getLevel(), poseStack, bufferSource, packedLight, combinedOverlay);
-        }
-        poseStack.popPose();
-        itemstack = te.inputSlotA.get(0);
-        if (!itemstack.isEmpty()) {
-            poseStack.pushPose();
-            if ((itemstack.getItem() instanceof BlockItem)) {
-                if (te.facing == 4 || te.facing == 5) {
-                    poseStack.translate(0.5, 0.41, 0.31);
-                } else {
-                    poseStack.translate(0.5, 0.41, 0.3);
-                }
-            } else {
-                poseStack.translate(0.5, 0.42, 0.37501);
-            }
 
-            poseStack.mulPose(Axis.XP.rotationDegrees(90));
-            contex.getItemRenderer().renderStatic(itemstack, GROUND,
+        ItemStack idle = te.outputSlot.get(0).isEmpty() ? te.inputSlotA.get(0) : te.outputSlot.get(0);
+        ItemStack workpiece = PrimalMachineAnimation.manualItem(te, partialTicks, idle);
+        if (workpiece.isEmpty())
+            return;
+        float pressure = PrimalMachineAnimation.manualPressure(te, partialTicks);
+        boolean block = workpiece.getItem() instanceof BlockItem;
+        float height = (float) com.denfop.render.animation.ManualWorkCycle.compressorHeight(block, pressure);
+        float width = (float) com.denfop.render.animation.ManualWorkCycle.compressorWidth(block, pressure);
+        float yaw = switch (te.getFacing()) {
+            case EAST -> -90;
+            case SOUTH -> 180;
+            case WEST -> 90;
+            default -> 0;
+        };
+        poseStack.pushPose();
+        try {
+            poseStack.translate(.5, 6.5 / 16.0 + height / 2, .5);
+            poseStack.mulPose(Axis.YP.rotationDegrees(yaw));
+
+            poseStack.scale(width, block ? height : height * 16, width);
+            if (!block)
+                poseStack.mulPose(Axis.XP.rotationDegrees(90));
+            contex.getItemRenderer().renderStatic(workpiece, net.minecraft.world.item.ItemDisplayContext.NONE,
                     packedLight, combinedOverlay, poseStack, bufferSource, te.getLevel(), 0);
+        } finally {
             poseStack.popPose();
         }
     }

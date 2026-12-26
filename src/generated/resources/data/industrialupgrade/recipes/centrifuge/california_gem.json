@@ -1,0 +1,23 @@
+{
+  "type": "industrialupgrade:centrifuge",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:reactors/reactorcaliforniadual",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 2,
+      "id": "industrialupgrade:radiationresources/california_gem",
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "minHeat": 5000
+  }
+}

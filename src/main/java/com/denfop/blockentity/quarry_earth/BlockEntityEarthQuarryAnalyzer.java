@@ -31,7 +31,6 @@ import java.util.List;
 import java.util.Map;
 
 public class BlockEntityEarthQuarryAnalyzer extends BlockEntityMultiBlockElement implements IAnalyzer, IUpdatableTileEvent {
-
     public int blockCol;
     public int blockOres;
     Map<ChunkPos, List<DataPos>> chunkPosListHashMap = new HashMap<>();
@@ -44,7 +43,6 @@ public class BlockEntityEarthQuarryAnalyzer extends BlockEntityMultiBlockElement
     public BlockEntityEarthQuarryAnalyzer(BlockPos pos, BlockState state) {
         super(BlockEarthQuarryEntity.earth_analyzer, pos, state);
     }
-
 
     @Override
     public BlockTileEntity getBlock() {
@@ -63,7 +61,8 @@ public class BlockEntityEarthQuarryAnalyzer extends BlockEntityMultiBlockElement
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenEarthAnalyzer((ContainerMenuEarthAnalyzer) menu);
     }
 
@@ -143,7 +142,6 @@ public class BlockEntityEarthQuarryAnalyzer extends BlockEntityMultiBlockElement
 
             chunkPosListHashMap.put(pos, dataPosList);
         }
-
     }
 
     @Override
@@ -185,7 +183,8 @@ public class BlockEntityEarthQuarryAnalyzer extends BlockEntityMultiBlockElement
                                     );
                                     this.blockCol++;
                                     BlockState state = level.getBlockState(pos);
-                                    if (state.getBlock() == Blocks.DIRT || state.getBlock() == Blocks.GRAVEL || state.getBlock() == Blocks.SAND) {
+                                    if (state.getBlock() == Blocks.DIRT || state.getBlock() == Blocks.GRAVEL
+                                            || state.getBlock() == Blocks.SAND) {
                                         List<DataPos> dataPos = this.chunkPosListHashMap.getOrDefault(
                                                 chunk1.getPos(),
                                                 new ArrayList<>()
@@ -205,7 +204,6 @@ public class BlockEntityEarthQuarryAnalyzer extends BlockEntityMultiBlockElement
                                 }
                             }
                         }
-
                     }
                     if (x < 1) {
                         x++;
@@ -255,5 +253,4 @@ public class BlockEntityEarthQuarryAnalyzer extends BlockEntityMultiBlockElement
             }
         }
     }
-
 }

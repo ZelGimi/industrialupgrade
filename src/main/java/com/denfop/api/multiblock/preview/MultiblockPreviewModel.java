@@ -7,19 +7,22 @@ import net.minecraft.world.item.ItemStack;
 import java.util.*;
 
 public class MultiblockPreviewModel {
-
     private static final Comparator<MultiblockPreviewEntry> STEP_ORDER = (a, b) -> {
-        if (a.isOrigin() && !b.isOrigin()) return -1;
-        if (!a.isOrigin() && b.isOrigin()) return 1;
+        if (a.isOrigin() && !b.isOrigin())
+            return -1;
+        if (!a.isOrigin() && b.isOrigin())
+            return 1;
 
         BlockPos pa = a.relativePos();
         BlockPos pb = b.relativePos();
 
         int byY = Integer.compare(pa.getY(), pb.getY());
-        if (byY != 0) return byY;
+        if (byY != 0)
+            return byY;
 
         int byZ = Integer.compare(pa.getZ(), pb.getZ());
-        if (byZ != 0) return byZ;
+        if (byZ != 0)
+            return byZ;
 
         return Integer.compare(pa.getX(), pb.getX());
     };

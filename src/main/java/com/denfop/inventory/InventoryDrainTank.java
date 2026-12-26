@@ -10,7 +10,6 @@ import java.util.HashSet;
 import java.util.Set;
 
 public class InventoryDrainTank extends InventoryFluid implements ITypeSlot {
-
     private final Set<Fluid> acceptedFluids;
 
     public InventoryDrainTank(
@@ -36,6 +35,4 @@ public class InventoryDrainTank extends InventoryFluid implements ITypeSlot {
     public Iterable<Fluid> getPossibleFluids() {
         return this.acceptedFluids;
     }
-
-
 }

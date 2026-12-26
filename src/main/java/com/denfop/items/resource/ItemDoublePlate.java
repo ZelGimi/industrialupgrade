@@ -46,7 +46,6 @@ public class ItemDoublePlate<T extends Enum<T> & SubEnum> extends ItemMain<T> im
             case 50:
                 name = "mithril";
                 break;
-
         }
         return new String[]{"forge:doubleplate/" + name.replace("_doubleplate", ""), "forge:doubleplate"};
     }

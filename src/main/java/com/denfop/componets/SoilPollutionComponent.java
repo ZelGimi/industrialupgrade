@@ -25,7 +25,6 @@ import java.io.IOException;
 import java.util.List;
 
 public class SoilPollutionComponent extends AbstractComponent {
-
     private PollutionMechanism pollution;
     private double default_pollution;
     private ChunkPos chunkPos;
@@ -38,7 +37,8 @@ public class SoilPollutionComponent extends AbstractComponent {
     }
 
     public static void spawnSoilPollution(Level level, BlockPos pos, RandomSource random) {
-        if (!(level instanceof ServerLevel server)) return;
+        if (!(level instanceof ServerLevel server))
+            return;
 
         double x = pos.getX() + 0.5;
         double y = pos.getY() + 0.1;

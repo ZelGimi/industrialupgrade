@@ -36,7 +36,6 @@ import java.util.Set;
 
 public abstract class BlockEntityBaseGenStone extends BlockEntityElectricMachine implements
         IUpgradableBlock, IUpdateTick, IUpdatableTileEvent {
-
     public final double defaultEnergyConsume;
     public final int defaultOperationLength;
     public final int defaultTier;
@@ -54,8 +53,8 @@ public abstract class BlockEntityBaseGenStone extends BlockEntityElectricMachine
     protected short progress;
     protected double guiProgress;
 
-
-    public BlockEntityBaseGenStone(int energyPerTick, int length, int outputSlots, MultiBlockEntity multiTileBlock, BlockPos pos, BlockState state) {
+    public BlockEntityBaseGenStone(int energyPerTick, int length, int outputSlots, MultiBlockEntity multiTileBlock,
+            BlockPos pos, BlockState state) {
         super((double) energyPerTick * length, 1, outputSlots, multiTileBlock, pos, state);
         this.progress = 0;
         this.defaultEnergyConsume = this.energyConsume = energyPerTick;
@@ -82,7 +81,6 @@ public abstract class BlockEntityBaseGenStone extends BlockEntityElectricMachine
 
     @Override
     public void onUpdate() {
-
     }
 
     @Override
@@ -94,7 +92,6 @@ public abstract class BlockEntityBaseGenStone extends BlockEntityElectricMachine
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     @Override
@@ -123,12 +120,11 @@ public abstract class BlockEntityBaseGenStone extends BlockEntityElectricMachine
         this.output = output;
     }
 
-
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player entityPlayer, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player entityPlayer,
+            ContainerMenuBase<? extends CustomWorldContainer> menu) {
         return new ScreenGenStone((ContainerMenuGenStone) menu);
     }
-
 
     public Set<UpgradableProperty> getUpgradableProperties() {
         return EnumSet.of(
@@ -149,7 +145,6 @@ public abstract class BlockEntityBaseGenStone extends BlockEntityElectricMachine
             tooltip.add(Localization.translate("iu.machines_work_length") + this.defaultOperationLength);
         }
         super.addInformation(stack, tooltip);
-
     }
 
     public CompoundTag writeToNBT(CompoundTag nbttagcompound) {
@@ -171,10 +166,7 @@ public abstract class BlockEntityBaseGenStone extends BlockEntityElectricMachine
             inputSlotA.load();
             this.getOutput();
         }
-
-
     }
-
 
     public void updateEntityServer() {
         super.updateEntityServer();
@@ -189,7 +181,7 @@ public abstract class BlockEntityBaseGenStone extends BlockEntityElectricMachine
                     initiate(0);
                 }
             }
-            this.progress = (short) (this.progress + 1);
+            this.progress = (short)(this.progress + 1);
             this.energy.useEnergy(this.energyConsume);
             double k = this.progress;
 
@@ -198,14 +190,16 @@ public abstract class BlockEntityBaseGenStone extends BlockEntityElectricMachine
                 this.guiProgress = 0;
                 operate(output);
                 this.progress = 0;
-                if (this.operationLength > this.defaultOperationLength * 0.1 || (this.getTypeAudio() != valuesAudio[2 % valuesAudio.length])) {
+                if (this.operationLength > this.defaultOperationLength * 0.1 || (this.getTypeAudio() != valuesAudio[2 % valuesAudio
+                        .length])) {
                     initiate(2);
                 }
             }
         } else {
             if (output == null && this.getActive()) {
                 this.progress = 0;
-                if (this.operationLength > this.defaultOperationLength * 0.1 || (this.getTypeAudio() != valuesAudio[1 % valuesAudio.length])) {
+                if (this.operationLength > this.defaultOperationLength * 0.1 || (this.getTypeAudio() != valuesAudio[1 % valuesAudio
+                        .length])) {
                     initiate(1);
                 }
             }
@@ -216,7 +210,6 @@ public abstract class BlockEntityBaseGenStone extends BlockEntityElectricMachine
         if (this.upgradeSlot.tickNoMark()) {
             setOverclockRates();
         }
-
     }
 
     private boolean canAdd() {
@@ -228,7 +221,6 @@ public abstract class BlockEntityBaseGenStone extends BlockEntityElectricMachine
 
             case GRAVEL:
                 return this.outputSlot.canAdd(this.gravel);
-
         }
     }
 
@@ -246,11 +238,8 @@ public abstract class BlockEntityBaseGenStone extends BlockEntityElectricMachine
     }
 
     public void operate(MachineRecipe output) {
-
         List<ItemStack> processResult = output.getRecipe().output.items;
         operateOnce(output, processResult);
-
-
     }
 
     public void operateOnce(MachineRecipe output, List<ItemStack> processResult) {
@@ -285,12 +274,9 @@ public abstract class BlockEntityBaseGenStone extends BlockEntityElectricMachine
         return new ContainerMenuGenStone(entityPlayer, this);
     }
 
-
     public enum Mode {
         COBBLESTONE,
         GRAVEL,
         SAND
     }
-
 }
-

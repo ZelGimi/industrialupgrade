@@ -25,17 +25,18 @@ import net.minecraft.resources.ResourceLocation;
 import javax.annotation.Nonnull;
 
 public class MatterCategory extends ScreenMain implements IRecipeCategory<MatterHandler> {
-
     private final IDrawableStatic bg;
     JeiInform jeiInform;
 
     public MatterCategory(
             IGuiHelper guiHelper, JeiInform jeiInform
     ) {
-        super(((BlockEntitySolidFluidIntegrator) BlockBaseMachine3Entity.solid_fluid_integrator.getDummyTe()).getGuiContainer(Minecraft.getInstance().player));
+        super(((BlockEntitySolidFluidIntegrator) BlockBaseMachine3Entity.solid_fluid_integrator.getDummyTe()).getGuiContainer(Minecraft
+                .getInstance().player));
         this.jeiInform = jeiInform;
         this.title = net.minecraft.network.chat.Component.literal(getTitles());
-        bg = guiHelper.createDrawable(new ResourceLocation(Constants.MOD_ID, "textures/gui/guisolidmatter" +
+        bg = guiHelper.createDrawable(new ResourceLocation(Constants.MOD_ID, "textures/gui/guisolidmatter"
+                +
                         ".png"), 3, 3, 148,
                 80
         );
@@ -52,18 +53,18 @@ public class MatterCategory extends ScreenMain implements IRecipeCategory<Matter
         return Localization.translate(ItemStackHelper.fromData(IUItem.solidmatter, 1, 4).getDescriptionId());
     }
 
-
     @Nonnull
     @Override
     public IDrawable getBackground() {
         return bg;
     }
 
-
     @Override
-    public void draw(MatterHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX, double mouseY) {
+    public void draw(MatterHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX,
+            double mouseY) {
         drawSplitString(stack,
-                Localization.translate("cost.name") + " " + ModUtils.getString((double) recipe.getEnergy()) + "EF",
+                Localization.translate("cost.name") + " " + ModUtils.getString((double) recipe.getEnergy())
+                + "EF",
                 10,
                 67,
                 150 - 10,
@@ -76,10 +77,7 @@ public class MatterCategory extends ScreenMain implements IRecipeCategory<Matter
         builder.addSlot(RecipeIngredientRole.OUTPUT, 77, 23).addItemStack(recipe.getInput());
     }
 
-
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guisynthesis.png");
     }
-
-
 }

@@ -9,7 +9,6 @@ import net.minecraft.world.phys.Vec3;
 import org.joml.Vector3f;
 
 public final class PollutionVisualController {
-
     private static final PollutionVisualUpdateCache UPDATE_CACHE = new PollutionVisualUpdateCache();
     private static PollutionVisualData current = PollutionVisualData.NONE;
     private static PollutionVisualData target = PollutionVisualData.NONE;
@@ -40,7 +39,7 @@ public final class PollutionVisualController {
         float alpha = computeLerpAlpha(current, target);
         current = current.lerpTo(target, alpha);
 
-        if (!target.isActive() && current.getOverallInfluence() < 0.01F) {
+        if (!target.isActive() && current.getOverallInfluence() < 0.1F) {
             current = PollutionVisualData.NONE;
         }
 

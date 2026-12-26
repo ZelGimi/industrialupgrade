@@ -3,7 +3,6 @@ package com.denfop.screen.space;
 import net.minecraft.util.Mth;
 
 public class SpaceMapCamera {
-
     private float yaw = 35.0f;
     private float pitch = 22.0f;
 
@@ -49,11 +48,8 @@ public class SpaceMapCamera {
 
         this.panX += (dx * cos - dy * sin) * 0.6f;
         this.panY += dy * 0.6f;
-
-
     }
 
-    // Подтягиваем камеру к объекту по экрану + делаем почти close-up
     public void followProjected(float targetScreenX, float targetScreenY, float centerX, float centerY, float desiredDistance) {
         float dx = targetScreenX - centerX;
         float dy = targetScreenY - centerY;

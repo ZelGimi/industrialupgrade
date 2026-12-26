@@ -20,7 +20,6 @@ public class Progress {
         this.g = color1.getGreen();
         this.b = color1.getBlue();
         this.prefix = prefix;
-
     }
 
     public Progress(int progress, int max, String suffix, int color) {
@@ -32,9 +31,7 @@ public class Progress {
         this.g = color1.getGreen();
         this.b = color1.getBlue();
         this.prefix = "";
-
     }
-
 
     public Progress(int progress, int max, String suffix, int r, int g, int b, String prefix) {
         this.progress = progress;

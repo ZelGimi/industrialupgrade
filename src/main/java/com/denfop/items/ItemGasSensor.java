@@ -22,7 +22,6 @@ import org.jetbrains.annotations.Nullable;
 import java.util.List;
 
 public class ItemGasSensor extends Item implements IItemTab {
-
     private String nameItem;
 
     public ItemGasSensor() {
@@ -30,11 +29,10 @@ public class ItemGasSensor extends Item implements IItemTab {
     }
 
     @Override
-    public void appendHoverText(ItemStack pStack, @Nullable Level pLevel, List<Component> pTooltipComponents, TooltipFlag pIsAdvanced) {
+    public void appendHoverText(ItemStack pStack, @Nullable Level pLevel, List<Component> pTooltipComponents,
+            TooltipFlag pIsAdvanced) {
         super.appendHoverText(pStack, pLevel, pTooltipComponents, pIsAdvanced);
         pTooltipComponents.add(Component.literal(Localization.translate("iu.gas_sensor.info")));
-        pTooltipComponents.add(Component.literal(Localization.translate("iu.gas_sensor.info1")));
-        pTooltipComponents.add(Component.literal(Localization.translate("iu.gas_sensor.info2")));
     }
 
     @Override
@@ -45,7 +43,8 @@ public class ItemGasSensor extends Item implements IItemTab {
     @Override
     protected String getOrCreateDescriptionId() {
         if (this.nameItem == null) {
-            StringBuilder pathBuilder = new StringBuilder(Util.makeDescriptionId("iu", net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(this)));
+            StringBuilder pathBuilder = new StringBuilder(Util.makeDescriptionId("iu", net.minecraft.core.registries.BuiltInRegistries
+                    .ITEM.getKey(this)));
             String targetString = "industrialupgrade.";
             String replacement = "";
 
@@ -70,7 +69,7 @@ public class ItemGasSensor extends Item implements IItemTab {
         }
 
         if (level.isClientSide) {
-            DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> GasSensorClientHooks.open(stack));
+            DistExecutor.unsafeRunWhenOn(Dist.CLIENT,() -> () -> GasSensorClientHooks.open(stack));
         }
 
         return new InteractionResultHolder<>(InteractionResult.SUCCESS, stack);

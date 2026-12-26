@@ -14,7 +14,9 @@ import com.denfop.world.vein.VeinType;
 import com.google.common.base.Preconditions;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.Holder;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -23,6 +25,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.Container;
 import net.minecraft.world.InteractionHand;
@@ -65,11 +68,11 @@ import java.awt.*;
 import java.util.List;
 import java.util.*;
 
-
 public class ModUtils {
-
-    public static final Set<String> ignoredNbtKeys = new HashSet<>(Arrays.asList("damage", "Damage", "charge", "energy", "advDmg"));
-    private static final Direction[] BY_2D_DATA = Arrays.stream(Direction.values()).filter((p_235685_) -> p_235685_.getAxis().isHorizontal()).sorted(Comparator.comparingInt(Direction::get2DDataValue)).toArray(Direction[]::new);
+    public static final Set<String> ignoredNbtKeys = new HashSet<>(Arrays.asList("damage", "Damage", "charge",
+            "energy", "advDmg", "hasID", "canupgrade", "ID_Item", "mode", "bee_id", "genome", "crop_id"));
+    private static final Direction[] BY_2D_DATA = Arrays.stream(Direction.values()).filter((p_235685_) -> p_235685_.getAxis()
+            .isHorizontal()).sorted(Comparator.comparingInt(Direction::get2DDataValue)).toArray(Direction[]::new);
     public static Logger log;
     public static Direction[] facings = Direction.values();
     public static ItemStack emptyStack = ItemStack.EMPTY;
@@ -82,7 +85,6 @@ public class ModUtils {
     public static Set<Direction> allFacings;
 
     static {
-
         onlyNorth = Collections.unmodifiableSet(EnumSet.of(Direction.NORTH));
         horizontalFacings = Collections.unmodifiableSet(EnumSet.copyOf(Arrays.asList(BY_2D_DATA)));
         HORIZONTALS = BY_2D_DATA;
@@ -90,7 +92,6 @@ public class ModUtils {
         downSideFacings = Collections.unmodifiableSet(EnumSet.complementOf(EnumSet.of(Direction.UP)));
         allFacings = Collections.unmodifiableSet(EnumSet.allOf(Direction.class));
     }
-
 
     public static double getEnergyValue(ItemStack stack) {
         if (ModUtils.isEmpty(stack)) {
@@ -120,7 +121,6 @@ public class ModUtils {
             }
         }
     }
-
 
     public static boolean compareNbt(@Nullable Tag pTag, @Nullable Tag pOther, boolean pCompareListTag) {
         if (pTag == null && pOther == null)
@@ -204,14 +204,14 @@ public class ModUtils {
     }
 
     public static boolean isEmpty(FluidStack stack) {
-        if (stack.isEmpty()) return true;
+        if (stack.isEmpty())
+            return true;
         return stack.getAmount() <= 0;
     }
 
     public static FluidStack incSize(FluidStack stack, int amount) {
         return setSize(stack, getSize(stack) + amount);
     }
-
 
     public static boolean storeInventoryItem(ItemStack stack, Player player, boolean simulate) {
         if (!simulate) {
@@ -257,7 +257,6 @@ public class ModUtils {
         }
     }
 
-
     public static boolean checkItemEquality(ItemStack a, ItemStack b) {
         return isEmpty(a) && isEmpty(b) || !isEmpty(a) && !isEmpty(b) && a.getItem() == b.getItem() && checkNbtEquality(
                 a,
@@ -270,7 +269,8 @@ public class ModUtils {
     }
 
     public static boolean checkItemEqualityStrict(ItemStack a, ItemStack b) {
-        return isEmpty(a) && isEmpty(b) || !isEmpty(a) && !isEmpty(b) && a.is(b.getItem()) && checkNbtEqualityStrict(a, b);
+        return isEmpty(a) && isEmpty(b) || !isEmpty(a) && !isEmpty(b) && a.is(b.getItem()) && checkNbtEqualityStrict(a,
+                b);
     }
 
     private static boolean checkNbtEquality(ItemStack a, ItemStack b) {
@@ -281,6 +281,8 @@ public class ModUtils {
         if (a == b) {
             return true;
         } else {
+            if (a == null && b != null)
+                return true;
             Set<String> keysA = a != null ? a.getAllKeys() : Collections.emptySet();
             Set<String> keysB = b != null ? b.getAllKeys() : Collections.emptySet();
             if (keysA.isEmpty() && keysB.isEmpty()) {
@@ -343,7 +345,8 @@ public class ModUtils {
     }
 
     public static boolean isEmpty(ItemStack stack) {
-        if (stack == emptyStack || stack == null) return true;
+        if (stack == emptyStack || stack == null)
+            return true;
         stack.getItem();
         return stack.getCount() <= 0;
     }
@@ -355,7 +358,6 @@ public class ModUtils {
     public static int getSize(ItemStack stack) {
         return isEmpty(stack) ? 0 : stack.getCount();
     }
-
 
     public static List<ItemStack> get_blacklist_block() {
         List<ItemStack> list = new ArrayList<>();
@@ -378,7 +380,6 @@ public class ModUtils {
         log.info(message);
     }
 
-
     public static List<ItemStack> getListFromModule(ItemStack stack) {
         List<ItemStack> stacks = new ArrayList<>();
         if (!stack.isEmpty()) {
@@ -390,7 +391,6 @@ public class ModUtils {
                 TagKey<Item> tag = TagKey.create(Registries.ITEM, new ResourceLocation(temp));
                 List<ItemStack> list = new Ingredient.TagValue(tag).getItems().stream().toList();
                 stacks.addAll(list);
-
             }
         }
         return stacks;
@@ -404,8 +404,8 @@ public class ModUtils {
             for (int j = 0; j < size; j++) {
                 String l = "number_" + j;
                 String temp = ModUtils.NBTGetString(stack, l);
-                stacks.add(new QuarryItem(temp));
-
+                if (temp != null && !temp.isBlank() && net.minecraft.resources.ResourceLocation.tryParse(temp) != null)
+                    stacks.add(new QuarryItem(temp));
             }
         }
         return stacks;
@@ -438,6 +438,8 @@ public class ModUtils {
         }
         return true;
     }
+    public static TagKey<Block> ORES = TagKey.create(BuiltInRegistries.BLOCK.key(), ResourceLocation.tryBuild("forge",
+            "ores"));
 
     public static boolean getore(Block stack, Block localBlock) {
         ItemStack stack1 = new ItemStack(localBlock);
@@ -449,15 +451,7 @@ public class ModUtils {
         if (stack != localBlock) {
             return false;
         }
-
-
-        for (ItemStack itemstack : IUCore.get_ore) {
-            BlockItem blockItem = (BlockItem) itemstack.getItem();
-            if (stack == blockItem.getBlock()) {
-                return true;
-            }
-        }
-        return localBlock == Blocks.REDSTONE_ORE;
+        return stack.builtInRegistryHolder().is(ORES);
     }
 
     public static List<Double> Time(double time) {
@@ -471,7 +465,6 @@ public class ModUtils {
         temp = Math.floor(temp);
         list.add(Math.floor(temp));
         double temp1 = 0;
-
 
         if (((time - temp * 3600) / 60) >= 1) {
             temp1 = ((time - temp * 3600) / 60);
@@ -511,7 +504,6 @@ public class ModUtils {
             NBTTagCompound = new CompoundTag();
         }
         NBTTagCompound.putDouble(name, amount);
-
     }
 
     public static String Boolean(boolean boolean1) {
@@ -520,7 +512,6 @@ public class ModUtils {
         } else {
             return Localization.translate("iu.no");
         }
-
     }
 
     public static void mode(ItemStack stack, List<Component> list) {
@@ -605,32 +596,23 @@ public class ModUtils {
         } else if (i < 3) {
             maxstorage_2 = String.format("%.0f", number);
         } else if (i < 6) {
-
             maxstorage_2 = String.format("%.2fK", number / 10E2D);
         } else if (i < 9) {
-
             maxstorage_2 = String.format("%.2fM", number / 10E5D);
         } else if (i < 12) {
-
             maxstorage_2 = String.format("%.2fG", number / 10E8D);
         } else if (i < 15) {
-
             maxstorage_2 = String.format("%.2fT", number / 10E11D);
         } else if (i < 18) {
-
             maxstorage_2 = String.format("%.2fP", number / 10E14D);
         } else if (i < 21) {
-
             maxstorage_2 = String.format("%.2fE", number / 10E17D);
         } else if (i < 24) {
-
             maxstorage_2 = String.format("%.2fZ", number / 10E20D);
         } else if (i < 27) {
-
             maxstorage_2 = String.format("%.2fY", number / 10E23D);
         }
         return maxstorage_2;
-
     }
 
     public static String getUnit(EnumCoefficient coefficient) {
@@ -662,28 +644,20 @@ public class ModUtils {
         } else if (i < 3) {
             maxstorage_2 = String.format("%.0f", number);
         } else if (i < 6) {
-
             maxstorage_2 = String.format("%.2fK", number / 10E2D);
         } else if (i < 9) {
-
             maxstorage_2 = String.format("%.2fM", number / 10E5D);
         } else if (i < 12) {
-
             maxstorage_2 = String.format("%.2fG", number / 10E8D);
         } else if (i < 15) {
-
             maxstorage_2 = String.format("%.2fT", number / 10E11D);
         } else if (i < 18) {
-
             maxstorage_2 = String.format("%.2fP", number / 10E14D);
         } else if (i < 21) {
-
             maxstorage_2 = String.format("%.2fE", number / 10E17D);
         } else if (i < 24) {
-
             maxstorage_2 = String.format("%.2fZ", number / 10E20D);
         } else if (i < 27) {
-
             maxstorage_2 = String.format("%.2fY", number / 10E23D);
         }
         return maxstorage_2;
@@ -703,32 +677,23 @@ public class ModUtils {
         } else if (i < 3) {
             maxstorage_2 = String.format("%.0f", number);
         } else if (i < 6) {
-
             maxstorage_2 = String.format("%.2fK", number / 10E2D);
         } else if (i < 9) {
-
             maxstorage_2 = String.format("%.2fM", number / 10E5D);
         } else if (i < 12) {
-
             maxstorage_2 = String.format("%.2fG", number / 10E8D);
         } else if (i < 15) {
-
             maxstorage_2 = String.format("%.2fT", number / 10E11D);
         } else if (i < 18) {
-
             maxstorage_2 = String.format("%.2fP", number / 10E14D);
         } else if (i < 21) {
-
             maxstorage_2 = String.format("%.2fE", number / 10E17D);
         } else if (i < 24) {
-
             maxstorage_2 = String.format("%.2fZ", number / 10E20D);
         } else if (i < 27) {
-
             maxstorage_2 = String.format("%.2fY", number / 10E23D);
         }
         return maxstorage_2;
-
     }
 
     public static String getStringBukket(double number) {
@@ -745,32 +710,23 @@ public class ModUtils {
         } else if (i < 3) {
             maxstorage_2 = String.format("%.0fm", number * 1000);
         } else if (i < 6) {
-
             maxstorage_2 = String.format("%.2fK", number / 10E2D);
         } else if (i < 9) {
-
             maxstorage_2 = String.format("%.2fM", number / 10E5D);
         } else if (i < 12) {
-
             maxstorage_2 = String.format("%.2fG", number / 10E8D);
         } else if (i < 15) {
-
             maxstorage_2 = String.format("%.2fT", number / 10E11D);
         } else if (i < 18) {
-
             maxstorage_2 = String.format("%.2fP", number / 10E14D);
         } else if (i < 21) {
-
             maxstorage_2 = String.format("%.2fE", number / 10E17D);
         } else if (i < 24) {
-
             maxstorage_2 = String.format("%.2fZ", number / 10E20D);
         } else if (i < 27) {
-
             maxstorage_2 = String.format("%.2fY", number / 10E23D);
         }
         return maxstorage_2;
-
     }
 
     public static CompoundTag nbt() {
@@ -799,11 +755,9 @@ public class ModUtils {
     public static int slot(List<Integer> list) {
         int meta = 0;
         for (Integer integer : list) {
-
             if (integer != 0) {
                 meta = integer;
             }
-
         }
         return meta;
     }
@@ -818,7 +772,6 @@ public class ModUtils {
         CompoundTag NBTTagCompound = nbt(stack);
 
         return NBTTagCompound.getString(name);
-
     }
 
     public static int NBTGetInteger(ItemStack stack, String name) {
@@ -863,7 +816,8 @@ public class ModUtils {
             return null;
         }
 
-        @NotNull LazyOptional<IItemHandler> capability = tile.getCapability(ForgeCapabilities.ITEM_HANDLER, side);
+        @NotNull LazyOptional<IItemHandler> capability = tile.getCapability(ForgeCapabilities.ITEM_HANDLER,
+                side);
         IItemHandler handler = capability.orElseGet(() -> null);
         if (handler == null) {
             if (side != null && tile instanceof WorldlyContainer) {
@@ -875,7 +829,6 @@ public class ModUtils {
 
         return handler;
     }
-
 
     public static ItemStack setSize(ItemStack stack, int col) {
         stack = stack.copy();
@@ -918,7 +871,6 @@ public class ModUtils {
             return min;
         }
     }
-
 
     public static ItemStack getRecipeFromType(Level world, ItemStack stack1, RecipeType<SmeltingRecipe> type) {
         List<SmeltingRecipe> recipes = world.getRecipeManager().getAllRecipesFor(type);
@@ -976,7 +928,6 @@ public class ModUtils {
     }
 
     public static void tick(InventoryOutput slot, BlockEntityBase tile) {
-
         for (Direction facing1 : facings) {
             BlockPos pos = tile.getBlockPos().offset(facing1.getNormal());
             final BlockEntity tile1 = tile.getWorld().getBlockEntity(pos);
@@ -985,7 +936,7 @@ public class ModUtils {
                 for (Inventory invSlot : inventory.getInputSlots()) {
                     if (invSlot.acceptAllOrIndex()) {
                         cycle2:
-                        for (int j = 0; j < slot.size(); j++) {
+                                for (int j = 0; j < slot.size(); j++) {
                             ItemStack output = slot.get(j);
                             if (output.isEmpty()) {
                                 continue;
@@ -1005,7 +956,8 @@ public class ModUtils {
                                         if (!ModUtils.checkItemEquality(input, output)) {
                                             continue;
                                         }
-                                        int maxCount = Math.min(input.getMaxStackSize() - input.getCount(), output.getCount());
+                                        int maxCount = Math.min(input.getMaxStackSize() - input.getCount(),
+                                                output.getCount());
                                         if (maxCount > 0) {
                                             input.grow(maxCount);
                                             output.shrink(maxCount);
@@ -1016,8 +968,7 @@ public class ModUtils {
                         }
                     } else {
                         cycle3:
-                        for (int jj = 0; jj < slot.size(); jj++) {
-
+                                for (int jj = 0; jj < slot.size(); jj++) {
                             for (int j = 0; j < invSlot.size(); j++) {
                                 ItemStack output = slot.get(jj);
                                 if (output.isEmpty()) {
@@ -1083,11 +1034,9 @@ public class ModUtils {
                             insertItem1(handler, stack1, false, slots);
                         }
                     }
-
                 }
             }
         }
-
     }
 
     @Nonnull
@@ -1135,7 +1084,6 @@ public class ModUtils {
                 return stack;
             }
 
-
             m = Math.min(max, limit) - stackInSlot.getCount();
 
             if (stack.getCount() <= m) {
@@ -1145,9 +1093,7 @@ public class ModUtils {
                     ((SidedInvWrapper) dest).setStackInSlot(slot, copy);
                     return ItemStack.EMPTY;
                 }
-
             } else {
-                // copy the stack to not modify the original one
                 stack = stack.copy();
                 if (!simulate) {
                     ItemStack copy = stack.split(m);
@@ -1158,11 +1104,8 @@ public class ModUtils {
             }
             return stack;
         } else {
-
-
             m = Math.min(stack.getMaxStackSize(), dest.getSlotLimit(slot));
             if (m < stack.getCount()) {
-                // copy the stack to not modify the original one
                 stack = stack.copy();
                 if (!simulate) {
                     ((SidedInvWrapper) dest).setStackInSlot(slot, stack.split(m));
@@ -1175,27 +1118,28 @@ public class ModUtils {
                 return ItemStack.EMPTY;
             }
         }
-
     }
 
-
     @NotNull
-    public static FluidActionResult tryFillContainer(@NotNull ItemStack container, IFluidHandler fluidSource, int maxAmount, @org.jetbrains.annotations.Nullable Player player, boolean doFill) {
+    public static FluidActionResult tryFillContainer(@NotNull ItemStack container, IFluidHandler fluidSource,
+            int maxAmount, @org.jetbrains.annotations.Nullable Player player, boolean doFill) {
         ItemStack containerCopy = ItemHandlerHelper.copyStackWithSize(container, 1);
-        IFluidHandlerItem containerFluidHandler = containerCopy.getCapability(ForgeCapabilities.FLUID_HANDLER_ITEM).orElse((IFluidHandlerItem) containerCopy.getItem().initCapabilities(containerCopy, containerCopy.getTag()));
+        IFluidHandlerItem containerFluidHandler = containerCopy.getCapability(ForgeCapabilities.FLUID_HANDLER_ITEM).orElse((IFluidHandlerItem) containerCopy
+                .getItem().initCapabilities(containerCopy, containerCopy.getTag()));
         for (int i = 0; i < fluidSource.getTanks(); i++) {
-            FluidStack simulatedTransfer = tryFluidTransfer(containerFluidHandler, fluidSource, maxAmount, false, i);
+            FluidStack simulatedTransfer = tryFluidTransfer(containerFluidHandler, fluidSource, maxAmount,
+                    false, i);
             if (!simulatedTransfer.isEmpty()) {
                 if (doFill) {
                     tryFluidTransfer(containerFluidHandler, fluidSource, maxAmount, true, i);
                     if (player != null) {
-                        SoundEvent soundevent = simulatedTransfer.getFluid().getFluidType().getSound(simulatedTransfer, SoundActions.BUCKET_FILL);
+                        SoundEvent soundevent = simulatedTransfer.getFluid().getFluidType().getSound(simulatedTransfer,
+                                SoundActions.BUCKET_FILL);
                         if (soundevent != null)
-                            player.level().playSound(null, player.getX(), player.getY() + 0.5, player.getZ(), soundevent, SoundSource.BLOCKS, 1.0F, 1.0F);
+                            player.level().playSound(null, player.getX(), player.getY() + 0.5, player.getZ(),
+                                    soundevent, SoundSource.BLOCKS, 1.0F, 1.0F);
                     }
                 } else {
-                    // We are acting on a COPY of the stack, so performing changes on the source is acceptable even if we are simulating.
-                    // We need to perform the change otherwise the call to getContainer() will be incorrect.
                     containerFluidHandler.fill(simulatedTransfer, IFluidHandler.FluidAction.EXECUTE);
                 }
 
@@ -1207,7 +1151,8 @@ public class ModUtils {
     }
 
     @NotNull
-    public static FluidActionResult tryFillContainerAndStow(@NotNull ItemStack container, IFluidHandler fluidSource, IItemHandler inventory, int maxAmount, @org.jetbrains.annotations.Nullable Player player, boolean doFill) {
+    public static FluidActionResult tryFillContainerAndStow(@NotNull ItemStack container, IFluidHandler fluidSource,
+            IItemHandler inventory, int maxAmount, @org.jetbrains.annotations.Nullable Player player, boolean doFill) {
         if (container.isEmpty()) {
             return FluidActionResult.FAILURE;
         }
@@ -1215,24 +1160,25 @@ public class ModUtils {
         if (player != null && player.getAbilities().instabuild) {
             FluidActionResult filledReal = tryFillContainer(container, fluidSource, maxAmount, player, doFill);
             if (filledReal.isSuccess()) {
-                return new FluidActionResult(container); // creative mode: item does not change
+                return new FluidActionResult(container);
             }
-        } else if (container.getCount() == 1) // don't need to stow anything, just fill the container stack
+        } else if (container.getCount() == 1)
         {
             FluidActionResult filledReal = tryFillContainer(container, fluidSource, maxAmount, player, doFill);
             if (filledReal.isSuccess()) {
                 return filledReal;
             }
         } else {
-            FluidActionResult filledSimulated = tryFillContainer(container, fluidSource, maxAmount, player, false);
+            FluidActionResult filledSimulated = tryFillContainer(container, fluidSource, maxAmount, player,
+                    false);
             if (filledSimulated.isSuccess()) {
-                // check if we can give the itemStack to the inventory
-                ItemStack remainder = ItemHandlerHelper.insertItemStacked(inventory, filledSimulated.getResult(), true);
+                ItemStack remainder = ItemHandlerHelper.insertItemStacked(inventory, filledSimulated.getResult(),
+                        true);
                 if (remainder.isEmpty() || player != null) {
-                    FluidActionResult filledReal = tryFillContainer(container, fluidSource, maxAmount, player, doFill);
+                    FluidActionResult filledReal = tryFillContainer(container, fluidSource, maxAmount, player,
+                            doFill);
                     remainder = ItemHandlerHelper.insertItemStacked(inventory, filledReal.getResult(), !doFill);
 
-                    // give it to the player or drop it at their feet
                     if (!remainder.isEmpty() && player != null && doFill) {
                         ItemHandlerHelper.giveItemToPlayer(player, remainder);
                     }
@@ -1258,8 +1204,8 @@ public class ModUtils {
 
         ItemStack heldItem = player.getItemInHand(hand);
         if (!heldItem.isEmpty()) {
-
-            IItemHandler playerInventory = player.getCapability(ForgeCapabilities.ITEM_HANDLER, null).orElse(new InvWrapper(player.getInventory()));
+            IItemHandler playerInventory = player.getCapability(ForgeCapabilities.ITEM_HANDLER, null).orElse(new InvWrapper(player
+                    .getInventory()));
             if (playerInventory != null) {
                 FluidActionResult fluidActionResult = tryFillContainerAndStow(heldItem, handler, playerInventory,
                         Integer.MAX_VALUE, player, true
@@ -1271,10 +1217,15 @@ public class ModUtils {
                     @NotNull ItemStack stack1 = ItemHandlerHelper.copyStackWithSize(heldItem, 1);
                     IFluidHandlerItem containerFluidHandler = FluidHandlerFix.getFluidHandler(stack1);
                     for (int i = 0; i < sizeTanks; i++) {
-                        if ((handler.getFluidInTank(i).isEmpty() && handler.fill(containerFluidHandler.drain(Integer.MAX_VALUE, IFluidHandler.FluidAction.SIMULATE), IFluidHandler.FluidAction.SIMULATE) > 0) || (!handler.getFluidInTank(i).isEmpty() && handler.getFluidInTank(i).isFluidEqual(containerFluidHandler.drain(Integer.MAX_VALUE, IFluidHandler.FluidAction.SIMULATE)) && handler.fill(containerFluidHandler.drain(Integer.MAX_VALUE, IFluidHandler.FluidAction.SIMULATE), IFluidHandler.FluidAction.SIMULATE) > 0)) {
-                            capacity = handler.getTankCapacity(i) - (handler.getFluidInTank(i).isEmpty() ? 0 :
+                        if ((handler.getFluidInTank(i).isEmpty() && handler.fill(containerFluidHandler.drain(Integer.MAX_VALUE,
+                                IFluidHandler.FluidAction.SIMULATE), IFluidHandler.FluidAction.SIMULATE) > 0)
+                                || (!handler.getFluidInTank(i).isEmpty() && handler.getFluidInTank(i).isFluidEqual(containerFluidHandler
+                                .drain(Integer.MAX_VALUE, IFluidHandler.FluidAction.SIMULATE)) && handler.fill(containerFluidHandler
+                                .drain(Integer.MAX_VALUE, IFluidHandler.FluidAction.SIMULATE), IFluidHandler.FluidAction
+                                .SIMULATE) > 0)) {
+                            capacity = handler.getTankCapacity(i) - (handler.getFluidInTank(i).isEmpty() ? 0
+                                    :
                                     handler.getFluidInTank(i).getAmount());
-
                         }
                     }
                     if (capacity <= 0) {
@@ -1297,32 +1248,36 @@ public class ModUtils {
     }
 
     @NotNull
-    public static FluidActionResult tryEmptyContainerAndStow(@NotNull ItemStack container, IFluidHandler fluidDestination, IItemHandler inventory, int maxAmount, @org.jetbrains.annotations.Nullable Player player, boolean doDrain) {
+    public static FluidActionResult tryEmptyContainerAndStow(@NotNull ItemStack container, IFluidHandler fluidDestination,
+            IItemHandler inventory, int maxAmount, @org.jetbrains.annotations.Nullable Player player, boolean doDrain) {
         if (container.isEmpty()) {
             return FluidActionResult.FAILURE;
         }
 
         if (player != null && player.getAbilities().instabuild) {
-            FluidActionResult emptiedReal = tryEmptyContainer(container, fluidDestination, maxAmount, player, doDrain);
+            FluidActionResult emptiedReal = tryEmptyContainer(container, fluidDestination, maxAmount, player,
+                    doDrain);
             if (emptiedReal.isSuccess()) {
-                return new FluidActionResult(container); // creative mode: item does not change
+                return new FluidActionResult(container);
             }
-        } else if (container.getCount() == 1) // don't need to stow anything, just fill and edit the container stack
+        } else if (container.getCount() == 1)
         {
-            FluidActionResult emptiedReal = tryEmptyContainer(container, fluidDestination, maxAmount, player, doDrain);
+            FluidActionResult emptiedReal = tryEmptyContainer(container, fluidDestination, maxAmount, player,
+                    doDrain);
             if (emptiedReal.isSuccess()) {
                 return emptiedReal;
             }
         } else {
-            FluidActionResult emptiedSimulated = tryEmptyContainer(container, fluidDestination, maxAmount, player, false);
+            FluidActionResult emptiedSimulated = tryEmptyContainer(container, fluidDestination, maxAmount,
+                    player, false);
             if (emptiedSimulated.isSuccess()) {
-                // check if we can give the itemStack to the inventory
-                ItemStack remainder = ItemHandlerHelper.insertItemStacked(inventory, emptiedSimulated.getResult(), true);
+                ItemStack remainder = ItemHandlerHelper.insertItemStacked(inventory, emptiedSimulated.getResult(),
+                        true);
                 if (remainder.isEmpty() || player != null) {
-                    FluidActionResult emptiedReal = tryEmptyContainer(container, fluidDestination, maxAmount, player, doDrain);
+                    FluidActionResult emptiedReal = tryEmptyContainer(container, fluidDestination, maxAmount,
+                            player, doDrain);
                     remainder = ItemHandlerHelper.insertItemStacked(inventory, emptiedReal.getResult(), !doDrain);
 
-                    // give it to the player or drop it at their feet
                     if (!remainder.isEmpty() && player != null && doDrain) {
                         ItemHandlerHelper.giveItemToPlayer(player, remainder);
                     }
@@ -1338,8 +1293,9 @@ public class ModUtils {
     }
 
     @NotNull
-    public static FluidActionResult tryEmptyContainer(@NotNull ItemStack container, IFluidHandler fluidDestination, int maxAmount, @org.jetbrains.annotations.Nullable Player player, boolean doDrain) {
-        ItemStack containerCopy = ItemHandlerHelper.copyStackWithSize(container, 1); // do not modify the input
+    public static FluidActionResult tryEmptyContainer(@NotNull ItemStack container, IFluidHandler fluidDestination,
+            int maxAmount, @org.jetbrains.annotations.Nullable Player player, boolean doDrain) {
+        ItemStack containerCopy = ItemHandlerHelper.copyStackWithSize(container, 1);
         IFluidHandlerItem containerFluidHandler;
         containerFluidHandler = FluidHandlerFix.getFluidHandler(containerCopy);
         if (containerFluidHandler != null) {
@@ -1347,15 +1303,14 @@ public class ModUtils {
             if (transfer.isEmpty())
                 return FluidActionResult.FAILURE;
             if (!doDrain) {
-                // We are acting on a COPY of the stack, so performing changes on the source is acceptable even if we are simulating.
-                // We need to perform the change otherwise the call to getContainer() will be incorrect.
                 containerFluidHandler.drain(transfer, IFluidHandler.FluidAction.EXECUTE);
             }
 
             if (doDrain && player != null) {
                 SoundEvent soundevent = transfer.getFluid().getFluidType().getSound(transfer, SoundActions.BUCKET_EMPTY);
                 if (soundevent != null)
-                    player.level().playSound(null, player.getX(), player.getY() + 0.5, player.getZ(), soundevent, SoundSource.BLOCKS, 1.0F, 1.0F);
+                    player.level().playSound(null, player.getX(), player.getY() + 0.5, player.getZ(), soundevent,
+                            SoundSource.BLOCKS, 1.0F, 1.0F);
             }
 
             ItemStack resultContainer = containerFluidHandler.getContainer();
@@ -1365,7 +1320,8 @@ public class ModUtils {
     }
 
     @NotNull
-    public static FluidStack tryFluidTransfer(IFluidHandler fluidDestination, IFluidHandler fluidSource, int maxAmount, boolean doTransfer, int index) {
+    public static FluidStack tryFluidTransfer(IFluidHandler fluidDestination, IFluidHandler fluidSource, int maxAmount,
+            boolean doTransfer, int index) {
         FluidStack stack = fluidSource.getFluidInTank(index).copy();
         if (stack.isEmpty())
             return FluidStack.EMPTY;
@@ -1378,7 +1334,8 @@ public class ModUtils {
     }
 
     @NotNull
-    public static FluidStack tryFluidTransfer(IFluidHandler fluidDestination, IFluidHandler fluidSource, int maxAmount, boolean doTransfer) {
+    public static FluidStack tryFluidTransfer(IFluidHandler fluidDestination, IFluidHandler fluidSource, int maxAmount,
+            boolean doTransfer) {
         FluidStack drainable = fluidSource.drain(maxAmount, IFluidHandler.FluidAction.SIMULATE);
         if (!drainable.isEmpty()) {
             return tryFluidTransfer_Internal(fluidDestination, fluidSource, drainable, doTransfer);
@@ -1387,7 +1344,8 @@ public class ModUtils {
     }
 
     @NotNull
-    public static FluidStack tryFluidTransfer(IFluidHandler fluidDestination, IFluidHandler fluidSource, FluidStack resource, boolean doTransfer) {
+    public static FluidStack tryFluidTransfer(IFluidHandler fluidDestination, IFluidHandler fluidSource, FluidStack resource,
+            boolean doTransfer) {
         FluidStack drainable = fluidSource.drain(resource, IFluidHandler.FluidAction.SIMULATE);
         if (!drainable.isEmpty() && resource.isFluidEqual(drainable)) {
             return tryFluidTransfer_Internal(fluidDestination, fluidSource, drainable, doTransfer);
@@ -1395,7 +1353,8 @@ public class ModUtils {
         return FluidStack.EMPTY;
     }
 
-    private static FluidStack tryFluidTransfer_Internal(IFluidHandler fluidDestination, IFluidHandler fluidSource, FluidStack drainable, boolean doTransfer) {
+    private static FluidStack tryFluidTransfer_Internal(IFluidHandler fluidDestination, IFluidHandler fluidSource,
+            FluidStack drainable, boolean doTransfer) {
         int fillableAmount = fluidDestination.fill(drainable, IFluidHandler.FluidAction.SIMULATE);
         if (fillableAmount > 0) {
             drainable.setAmount(fillableAmount);
@@ -1411,7 +1370,6 @@ public class ModUtils {
         }
         return FluidStack.EMPTY;
     }
-
 
     public static Direction getFacingFromTwoPositions(BlockPos fromPos, BlockPos toPos) {
         int dx = toPos.getX() - fromPos.getX();
@@ -1430,7 +1388,6 @@ public class ModUtils {
         } else if (dz < 0) {
             return Direction.NORTH;
         }
-
 
         return Direction.DOWN;
     }
@@ -1452,9 +1409,9 @@ public class ModUtils {
                     state
             )) {
                 final Component s = (vein.getHeavyOre() != null ?
-                        new ItemStack(vein.getHeavyOre().getBlock(), 1).getDisplayName() :
+                        new ItemStack(vein.getHeavyOre().getBlock(), 1).getHoverName() :
                         new ItemStack(vein.getOres().get(0).getBlock().getBlock(), 1
-                        ).getDisplayName());
+                ).getHoverName());
                 stringList.add(s);
             }
         }
@@ -1462,7 +1419,8 @@ public class ModUtils {
     }
 
     public static void removeIgnoreKeys(ItemStack stack) {
-        if (stack == null || stack.isEmpty()) return;
+        if (stack == null || stack.isEmpty())
+            return;
 
         if (!stack.hasTag()) {
             stack.setTag(null);
@@ -1484,7 +1442,7 @@ public class ModUtils {
         }
     }
 
-
+    @Deprecated
     public static String cleanComponentString(String text) {
         if (text == null) {
             return "";
@@ -1505,5 +1463,4 @@ public class ModUtils {
         String inner = text.substring(1, text.length() - 1).trim();
         return !inner.isEmpty() && inner.indexOf(',') < 0 && inner.indexOf(';') < 0;
     }
-
 }

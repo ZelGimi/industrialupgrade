@@ -10,10 +10,6 @@ public enum FrameAttribute {
     STORAGE_FOOD(),
     STORAGE_JELLY();
 
-
     FrameAttribute() {
-
     }
-
-
 }

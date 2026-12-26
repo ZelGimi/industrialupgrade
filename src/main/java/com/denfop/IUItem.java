@@ -1,6 +1,5 @@
 package com.denfop;
 
-
 import com.denfop.api.recipe.BaseMachineRecipe;
 import com.denfop.blockentity.collision.BlockEntityCollisionProxy;
 import com.denfop.blockentity.panels.entity.EnumSolarPanels;
@@ -883,7 +882,8 @@ public class IUItem {
     public static DataSimpleItem<ItemCell, ResourceLocation> itemCell1048576000;
     public static DataSimpleItem<ItemCell, ResourceLocation> itemCell2097152000;
     public static DataSimpleItem<ItemWirelessTerminal, ResourceLocation> terminalWireless;
-    public static DataBlock<SootBlock.Type, SootBlock, ItemBlockSoot> sootBlock;    public static final RegistryObject<BlockEntityType<BlockEntityCollisionProxy>> COLLISION_PROXY_STATE =
+    public static DataBlock<SootBlock.Type, SootBlock, ItemBlockSoot> sootBlock;
+    public static final RegistryObject<BlockEntityType<BlockEntityCollisionProxy>> COLLISION_PROXY_STATE =
             BLOCK_ENTITIES.register("collision_proxy",
                     () -> BlockEntityType.Builder.of(
                             BlockEntityCollisionProxy::new,
@@ -893,47 +893,48 @@ public class IUItem {
     public static DataBlock<BlockNitrateMud.Type, BlockNitrateMud, ItemBlockNitrateMud> nitrate_mud;
     public static DataBlock<BlockRawSaltpeter.Type, BlockRawSaltpeter, ItemBlockRawSaltpeter> raw_saltpeter;
     public static DataSimpleItem<ItemPlanetaryTranslocator, ResourceLocation> planetary_translocator;
+    public static DataBlockEntity<BlockPressurePipeEntity> pressure_pipes;
 
     public static void register_mineral() {
         name_mineral = new ArrayList<>();
         name_alloys = new ArrayList<>();
         name_mineral1 = new ArrayList<>();
 
-        name_mineral.add("mikhail");//0
-        name_mineral.add("aluminium");//1
-        name_mineral.add("vanadium");//2
-        name_mineral.add("tungsten");//3
-        name_mineral.add("invar");//4
-        name_mineral.add("caravky");//5
-        name_mineral.add("cobalt");//6
-        name_mineral.add("magnesium");//7
-        name_mineral.add("nickel");//8
-        name_mineral.add("platinum");//9
-        name_mineral.add("titanium");//10
-        name_mineral.add("chromium");//11
-        name_mineral.add("spinel");//12
-        name_mineral.add("electrum");//13
-        name_mineral.add("silver");//14
-        name_mineral.add("zinc");//15
-        name_mineral.add("manganese");//0 ore1
-        name_mineral.add("iridium");//1
-        name_mineral.add("germanium");//2
-        //
-        name_mineral1.add("mikhail");//0
-        name_mineral1.add("aluminium");//1
-        name_mineral1.add("vanadium");//2
-        name_mineral1.add("tungsten");//3
-        name_mineral1.add("cobalt");//4
-        name_mineral1.add("magnesium");//5
-        name_mineral1.add("nickel");//6
-        name_mineral1.add("platinum");//7
-        name_mineral1.add("titanium");//8
-        name_mineral1.add("chromium");//9
-        name_mineral1.add("spinel");//10
-        name_mineral1.add("silver");//11
-        name_mineral1.add("zinc");//12
-        name_mineral1.add("manganese");// 13
-        //
+        name_mineral.add("mikhail");
+        name_mineral.add("aluminium");
+        name_mineral.add("vanadium");
+        name_mineral.add("tungsten");
+        name_mineral.add("invar");
+        name_mineral.add("caravky");
+        name_mineral.add("cobalt");
+        name_mineral.add("magnesium");
+        name_mineral.add("nickel");
+        name_mineral.add("platinum");
+        name_mineral.add("titanium");
+        name_mineral.add("chromium");
+        name_mineral.add("spinel");
+        name_mineral.add("electrum");
+        name_mineral.add("silver");
+        name_mineral.add("zinc");
+        name_mineral.add("manganese");
+        name_mineral.add("iridium");
+        name_mineral.add("germanium");
+
+        name_mineral1.add("mikhail");
+        name_mineral1.add("aluminium");
+        name_mineral1.add("vanadium");
+        name_mineral1.add("tungsten");
+        name_mineral1.add("cobalt");
+        name_mineral1.add("magnesium");
+        name_mineral1.add("nickel");
+        name_mineral1.add("platinum");
+        name_mineral1.add("titanium");
+        name_mineral1.add("chromium");
+        name_mineral1.add("spinel");
+        name_mineral1.add("silver");
+        name_mineral1.add("zinc");
+        name_mineral1.add("manganese");
+
         name_alloys.add("aluminum_bronze");
         name_alloys.add("alumel");
         name_alloys.add("red_brass");
@@ -945,10 +946,5 @@ public class IUItem {
         name_alloys.add("vitalium");
         name_alloys.add("duralumin");
         name_alloys.add("ferromanganese");
-
-
     }
-
-
-
 }

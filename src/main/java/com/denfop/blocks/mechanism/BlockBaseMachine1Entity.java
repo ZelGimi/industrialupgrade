@@ -30,7 +30,6 @@ import javax.annotation.Nonnull;
 import java.util.Set;
 
 public enum BlockBaseMachine1Entity implements MultiBlockEntity, MultiBlockItem {
-
     adv_alloy_smelter(BlockEntityAdvAlloySmelter.class, 3),
     adv_geo(BlockEntityAdvGeoGenerator.class, 4),
     imp_geo(BlockEntityImpGeoGenerator.class, 5),
@@ -44,7 +43,6 @@ public enum BlockBaseMachine1Entity implements MultiBlockEntity, MultiBlockItem 
 
     ;
 
-
     private final Class<? extends BlockEntityBase> teClass;
     private final int itemMeta;
     int idBlock;
@@ -57,8 +55,6 @@ public enum BlockBaseMachine1Entity implements MultiBlockEntity, MultiBlockItem 
     BlockBaseMachine1Entity(final Class<? extends BlockEntityBase> teClass, final int itemMeta) {
         this.teClass = teClass;
         this.itemMeta = itemMeta;
-
-
     }
 
     ;
@@ -73,14 +69,12 @@ public enum BlockBaseMachine1Entity implements MultiBlockEntity, MultiBlockItem 
 
     public void buildDummies() {
         final ModContainer mc = ModLoadingContext.get().getActiveContainer();
-        if (mc == null || !Constants.MOD_ID.equals(mc.getModId())) {
-            throw new IllegalAccessError("Don't mess with this please.");
-        }
+
         if (this.getTeClass() != null) {
             try {
-                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO, defaultState);
+                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO,
+                        defaultState);
             } catch (Exception e) {
-
             }
         }
     }
@@ -115,7 +109,6 @@ public enum BlockBaseMachine1Entity implements MultiBlockEntity, MultiBlockItem 
         return this.itemMeta;
     }
 
-
     @Override
     public boolean hasItem() {
         return true;
@@ -128,7 +121,6 @@ public enum BlockBaseMachine1Entity implements MultiBlockEntity, MultiBlockItem 
 
     @Override
     public boolean hasActive() {
-        // TODO Auto-generated method stub
         return true;
     }
 
@@ -169,5 +161,4 @@ public enum BlockBaseMachine1Entity implements MultiBlockEntity, MultiBlockItem 
     public boolean hasUniqueRender(final ItemStack itemStack) {
         return false;
     }
-
 }

@@ -36,7 +36,6 @@ import java.util.Arrays;
 import java.util.List;
 
 public class WeldingCategory extends ScreenMain implements IRecipeCategory<WeldingHandler> {
-
     private final IDrawableStatic bg;
     private final ContainerMenuEnchanterBooks container1;
     private final ScreenWidget progress_bar;
@@ -47,7 +46,8 @@ public class WeldingCategory extends ScreenMain implements IRecipeCategory<Weldi
     public WeldingCategory(
             IGuiHelper guiHelper, JeiInform jeiInform
     ) {
-        super(((BlockEntityEnchanterBooks) BlockBaseMachine3Entity.enchanter_books.getDummyTe()).getGuiContainer(Minecraft.getInstance().player));
+        super(((BlockEntityEnchanterBooks) BlockBaseMachine3Entity.enchanter_books.getDummyTe()).getGuiContainer(Minecraft
+                .getInstance().player));
 
         bg = guiHelper.createDrawable(new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine" +
                         ".png"), 3, 3, 140,
@@ -86,7 +86,8 @@ public class WeldingCategory extends ScreenMain implements IRecipeCategory<Weldi
     }
 
     @Override
-    public void draw(WeldingHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX, double mouseY) {
+    public void draw(WeldingHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX,
+            double mouseY) {
         progress++;
         if (this.energy < 100) {
             energy++;
@@ -102,30 +103,24 @@ public class WeldingCategory extends ScreenMain implements IRecipeCategory<Weldi
         int temp = recipe.temperature;
 
         draw(stack, "" + temp + "°C", 82, 55, 4210752);
-
     }
 
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, WeldingHandler recipe, IFocusGroup focuses) {
-
         final List<SlotInvSlot> slots1 = container1.findClassSlots(InventoryRecipes.class);
         final List<ItemStack> inputs = Arrays.asList(recipe.getInput(), recipe.getInput1());
         int i = 0;
         for (; i < inputs.size(); i++) {
-            JeiIngredientHelper.addInputSlot(builder, RecipeIngredientRole.INPUT, slots1.get(i).getJeiX(), slots1.get(i).getJeiY(), recipe, i, inputs.get(i));
-
-
+            JeiIngredientHelper.addInputSlot(builder, RecipeIngredientRole.INPUT, slots1.get(i).getJeiX(),
+                    slots1.get(i).getJeiY(), recipe, i, inputs.get(i));
         }
 
         final SlotInvSlot outputSlot = container1.findClassSlot(InventoryOutput.class);
 
         builder.addSlot(RecipeIngredientRole.OUTPUT, outputSlot.getJeiX(), outputSlot.getJeiY()).addItemStack(recipe.output);
-
     }
 
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guialloysmelter.png");
     }
-
-
 }

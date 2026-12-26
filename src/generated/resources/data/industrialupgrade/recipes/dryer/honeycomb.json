@@ -1,0 +1,20 @@
+{
+  "type": "industrialupgrade:dryer",
+  "inputs": [
+    {
+      "type": "fluid",
+      "amount": 500,
+      "id": "industrialupgrade:iufluidhoney",
+      "toFluidRecipe": true
+    }
+  ],
+  "isFluidRecipe": true,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:honeycomb",
+      "toFluidRecipe": true
+    }
+  ]
+}

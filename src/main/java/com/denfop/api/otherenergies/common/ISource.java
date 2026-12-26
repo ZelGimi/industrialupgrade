@@ -1,7 +1,6 @@
 package com.denfop.api.otherenergies.common;
 
 public interface ISource extends IEmitter {
-
     double canProvideEnergy();
 
     void extractEnergy(double var1);
@@ -15,5 +14,4 @@ public interface ISource extends IEmitter {
     void addPerEnergy(double setEnergy);
 
     boolean isSource();
-
 }

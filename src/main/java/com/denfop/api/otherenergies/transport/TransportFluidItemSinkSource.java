@@ -13,7 +13,6 @@ import net.minecraftforge.items.IItemHandler;
 import java.util.*;
 
 public class TransportFluidItemSinkSource implements ITransportSource, ITransportSink {
-
     private static final Direction[] DIRECTIONS = Direction.values();
 
     private final BlockPos pos;
@@ -228,7 +227,7 @@ public class TransportFluidItemSinkSource implements ITransportSource, ITranspor
         if (this.isSource && var instanceof ItemStack) {
             final IItemHandler itemHandler = handler.getItemHandler();
             if (itemHandler != null) {
-                itemHandler.extractItem(col, ((ItemStack) var).getCount(), false);
+                itemHandler.extractItem(col,((ItemStack) var).getCount(), false);
             }
         }
 

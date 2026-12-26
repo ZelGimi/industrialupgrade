@@ -18,7 +18,6 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
 public class BlockEntityBaseCompressor extends BlockEntityMultiBlockElement implements ICompressor, IUpdatableTileEvent {
-
     private final int level;
     private int pressure;
 
@@ -26,7 +25,6 @@ public class BlockEntityBaseCompressor extends BlockEntityMultiBlockElement impl
         super(block, pos, state);
         this.level = level;
         this.pressure = 1;
-
     }
 
     @Override
@@ -72,7 +70,8 @@ public class BlockEntityBaseCompressor extends BlockEntityMultiBlockElement impl
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenCompressor((ContainerMenuCompressor) menu);
     }
 
@@ -94,5 +93,4 @@ public class BlockEntityBaseCompressor extends BlockEntityMultiBlockElement impl
             this.pressure = Math.max(1, pressure - 1);
         }
     }
-
 }

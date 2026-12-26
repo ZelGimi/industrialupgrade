@@ -1,348 +1,348 @@
 {
   "variants": {
     "facing=north,type=squeezer": {
-      "model": "industrialupgrade:block/basemachine/squeezer"
+      "model": "industrialupgrade:block/animation/primal/squeezer/body"
     },
     "facing=south,type=squeezer": {
-      "model": "industrialupgrade:block/basemachine/squeezer",
+      "model": "industrialupgrade:block/animation/primal/squeezer/body",
       "y": 180
     },
     "facing=west,type=squeezer": {
-      "model": "industrialupgrade:block/basemachine/squeezer",
+      "model": "industrialupgrade:block/animation/primal/squeezer/body",
       "y": 270
     },
     "facing=east,type=squeezer": {
-      "model": "industrialupgrade:block/basemachine/squeezer",
+      "model": "industrialupgrade:block/animation/primal/squeezer/body",
       "y": 90
     },
     "facing=north,type=squeezer_1": {
-      "model": "industrialupgrade:block/basemachine/squeezer_1"
+      "model": "industrialupgrade:block/animation/primal/squeezer/body"
     },
     "facing=south,type=squeezer_1": {
-      "model": "industrialupgrade:block/basemachine/squeezer_1",
+      "model": "industrialupgrade:block/animation/primal/squeezer/body",
       "y": 180
     },
     "facing=west,type=squeezer_1": {
-      "model": "industrialupgrade:block/basemachine/squeezer_1",
+      "model": "industrialupgrade:block/animation/primal/squeezer/body",
       "y": 270
     },
     "facing=east,type=squeezer_1": {
-      "model": "industrialupgrade:block/basemachine/squeezer_1",
+      "model": "industrialupgrade:block/animation/primal/squeezer/body",
       "y": 90
     },
     "facing=north,type=squeezer_2": {
-      "model": "industrialupgrade:block/basemachine/squeezer_2"
+      "model": "industrialupgrade:block/animation/primal/squeezer/body"
     },
     "facing=south,type=squeezer_2": {
-      "model": "industrialupgrade:block/basemachine/squeezer_2",
+      "model": "industrialupgrade:block/animation/primal/squeezer/body",
       "y": 180
     },
     "facing=west,type=squeezer_2": {
-      "model": "industrialupgrade:block/basemachine/squeezer_2",
+      "model": "industrialupgrade:block/animation/primal/squeezer/body",
       "y": 270
     },
     "facing=east,type=squeezer_2": {
-      "model": "industrialupgrade:block/basemachine/squeezer_2",
+      "model": "industrialupgrade:block/animation/primal/squeezer/body",
       "y": 90
     },
     "facing=north,type=squeezer_3": {
-      "model": "industrialupgrade:block/basemachine/squeezer_3"
+      "model": "industrialupgrade:block/animation/primal/squeezer/body"
     },
     "facing=south,type=squeezer_3": {
-      "model": "industrialupgrade:block/basemachine/squeezer_3",
+      "model": "industrialupgrade:block/animation/primal/squeezer/body",
       "y": 180
     },
     "facing=west,type=squeezer_3": {
-      "model": "industrialupgrade:block/basemachine/squeezer_3",
+      "model": "industrialupgrade:block/animation/primal/squeezer/body",
       "y": 270
     },
     "facing=east,type=squeezer_3": {
-      "model": "industrialupgrade:block/basemachine/squeezer_3",
+      "model": "industrialupgrade:block/animation/primal/squeezer/body",
       "y": 90
     },
     "facing=north,type=squeezer_4": {
-      "model": "industrialupgrade:block/basemachine/squeezer_4"
+      "model": "industrialupgrade:block/animation/primal/squeezer/body"
     },
     "facing=south,type=squeezer_4": {
-      "model": "industrialupgrade:block/basemachine/squeezer_4",
+      "model": "industrialupgrade:block/animation/primal/squeezer/body",
       "y": 180
     },
     "facing=west,type=squeezer_4": {
-      "model": "industrialupgrade:block/basemachine/squeezer_4",
+      "model": "industrialupgrade:block/animation/primal/squeezer/body",
       "y": 270
     },
     "facing=east,type=squeezer_4": {
-      "model": "industrialupgrade:block/basemachine/squeezer_4",
+      "model": "industrialupgrade:block/animation/primal/squeezer/body",
       "y": 90
     },
     "facing=north,type=squeezer_5": {
-      "model": "industrialupgrade:block/basemachine/squeezer_5"
+      "model": "industrialupgrade:block/animation/primal/squeezer/body"
     },
     "facing=south,type=squeezer_5": {
-      "model": "industrialupgrade:block/basemachine/squeezer_5",
+      "model": "industrialupgrade:block/animation/primal/squeezer/body",
       "y": 180
     },
     "facing=west,type=squeezer_5": {
-      "model": "industrialupgrade:block/basemachine/squeezer_5",
+      "model": "industrialupgrade:block/animation/primal/squeezer/body",
       "y": 270
     },
     "facing=east,type=squeezer_5": {
-      "model": "industrialupgrade:block/basemachine/squeezer_5",
+      "model": "industrialupgrade:block/animation/primal/squeezer/body",
       "y": 90
     },
     "facing=north,type=squeezer_6": {
-      "model": "industrialupgrade:block/basemachine/squeezer_6"
+      "model": "industrialupgrade:block/animation/primal/squeezer/body"
     },
     "facing=south,type=squeezer_6": {
-      "model": "industrialupgrade:block/basemachine/squeezer_6",
+      "model": "industrialupgrade:block/animation/primal/squeezer/body",
       "y": 180
     },
     "facing=west,type=squeezer_6": {
-      "model": "industrialupgrade:block/basemachine/squeezer_6",
+      "model": "industrialupgrade:block/animation/primal/squeezer/body",
       "y": 270
     },
     "facing=east,type=squeezer_6": {
-      "model": "industrialupgrade:block/basemachine/squeezer_6",
+      "model": "industrialupgrade:block/animation/primal/squeezer/body",
       "y": 90
     },
     "facing=north,type=squeezer_7": {
-      "model": "industrialupgrade:block/basemachine/squeezer_7"
+      "model": "industrialupgrade:block/animation/primal/squeezer/body"
     },
     "facing=south,type=squeezer_7": {
-      "model": "industrialupgrade:block/basemachine/squeezer_7",
+      "model": "industrialupgrade:block/animation/primal/squeezer/body",
       "y": 180
     },
     "facing=west,type=squeezer_7": {
-      "model": "industrialupgrade:block/basemachine/squeezer_7",
+      "model": "industrialupgrade:block/animation/primal/squeezer/body",
       "y": 270
     },
     "facing=east,type=squeezer_7": {
-      "model": "industrialupgrade:block/basemachine/squeezer_7",
+      "model": "industrialupgrade:block/animation/primal/squeezer/body",
       "y": 90
     },
     "facing=north,type=squeezer_8": {
-      "model": "industrialupgrade:block/basemachine/squeezer_8"
+      "model": "industrialupgrade:block/animation/primal/squeezer/body"
     },
     "facing=south,type=squeezer_8": {
-      "model": "industrialupgrade:block/basemachine/squeezer_8",
+      "model": "industrialupgrade:block/animation/primal/squeezer/body",
       "y": 180
     },
     "facing=west,type=squeezer_8": {
-      "model": "industrialupgrade:block/basemachine/squeezer_8",
+      "model": "industrialupgrade:block/animation/primal/squeezer/body",
       "y": 270
     },
     "facing=east,type=squeezer_8": {
-      "model": "industrialupgrade:block/basemachine/squeezer_8",
+      "model": "industrialupgrade:block/animation/primal/squeezer/body",
       "y": 90
     },
     "facing=north,type=squeezer_9": {
-      "model": "industrialupgrade:block/basemachine/squeezer_9"
+      "model": "industrialupgrade:block/animation/primal/squeezer/body"
     },
     "facing=south,type=squeezer_9": {
-      "model": "industrialupgrade:block/basemachine/squeezer_9",
+      "model": "industrialupgrade:block/animation/primal/squeezer/body",
       "y": 180
     },
     "facing=west,type=squeezer_9": {
-      "model": "industrialupgrade:block/basemachine/squeezer_9",
+      "model": "industrialupgrade:block/animation/primal/squeezer/body",
       "y": 270
     },
     "facing=east,type=squeezer_9": {
-      "model": "industrialupgrade:block/basemachine/squeezer_9",
+      "model": "industrialupgrade:block/animation/primal/squeezer/body",
       "y": 90
     },
     "facing=north,type=squeezer_10": {
-      "model": "industrialupgrade:block/basemachine/squeezer_10"
+      "model": "industrialupgrade:block/animation/primal/squeezer/body"
     },
     "facing=south,type=squeezer_10": {
-      "model": "industrialupgrade:block/basemachine/squeezer_10",
+      "model": "industrialupgrade:block/animation/primal/squeezer/body",
       "y": 180
     },
     "facing=west,type=squeezer_10": {
-      "model": "industrialupgrade:block/basemachine/squeezer_10",
+      "model": "industrialupgrade:block/animation/primal/squeezer/body",
       "y": 270
     },
     "facing=east,type=squeezer_10": {
-      "model": "industrialupgrade:block/basemachine/squeezer_10",
+      "model": "industrialupgrade:block/animation/primal/squeezer/body",
       "y": 90
     },
     "facing=north,type=squeezer_11": {
-      "model": "industrialupgrade:block/basemachine/squeezer_11"
+      "model": "industrialupgrade:block/animation/primal/squeezer/body"
     },
     "facing=south,type=squeezer_11": {
-      "model": "industrialupgrade:block/basemachine/squeezer_11",
+      "model": "industrialupgrade:block/animation/primal/squeezer/body",
       "y": 180
     },
     "facing=west,type=squeezer_11": {
-      "model": "industrialupgrade:block/basemachine/squeezer_11",
+      "model": "industrialupgrade:block/animation/primal/squeezer/body",
       "y": 270
     },
     "facing=east,type=squeezer_11": {
-      "model": "industrialupgrade:block/basemachine/squeezer_11",
+      "model": "industrialupgrade:block/animation/primal/squeezer/body",
       "y": 90
     },
     "facing=north,type=squeezer_12": {
-      "model": "industrialupgrade:block/basemachine/squeezer_12"
+      "model": "industrialupgrade:block/animation/primal/squeezer/body"
     },
     "facing=south,type=squeezer_12": {
-      "model": "industrialupgrade:block/basemachine/squeezer_12",
+      "model": "industrialupgrade:block/animation/primal/squeezer/body",
       "y": 180
     },
     "facing=west,type=squeezer_12": {
-      "model": "industrialupgrade:block/basemachine/squeezer_12",
+      "model": "industrialupgrade:block/animation/primal/squeezer/body",
       "y": 270
     },
     "facing=east,type=squeezer_12": {
-      "model": "industrialupgrade:block/basemachine/squeezer_12",
+      "model": "industrialupgrade:block/animation/primal/squeezer/body",
       "y": 90
     },
     "facing=north,type=squeezer_13": {
-      "model": "industrialupgrade:block/basemachine/squeezer_13"
+      "model": "industrialupgrade:block/animation/primal/squeezer/body"
     },
     "facing=south,type=squeezer_13": {
-      "model": "industrialupgrade:block/basemachine/squeezer_13",
+      "model": "industrialupgrade:block/animation/primal/squeezer/body",
       "y": 180
     },
     "facing=west,type=squeezer_13": {
-      "model": "industrialupgrade:block/basemachine/squeezer_13",
+      "model": "industrialupgrade:block/animation/primal/squeezer/body",
       "y": 270
     },
     "facing=east,type=squeezer_13": {
-      "model": "industrialupgrade:block/basemachine/squeezer_13",
+      "model": "industrialupgrade:block/animation/primal/squeezer/body",
       "y": 90
     },
     "facing=north,type=squeezer_14": {
-      "model": "industrialupgrade:block/basemachine/squeezer_14"
+      "model": "industrialupgrade:block/animation/primal/squeezer/body"
     },
     "facing=south,type=squeezer_14": {
-      "model": "industrialupgrade:block/basemachine/squeezer_14",
+      "model": "industrialupgrade:block/animation/primal/squeezer/body",
       "y": 180
     },
     "facing=west,type=squeezer_14": {
-      "model": "industrialupgrade:block/basemachine/squeezer_14",
+      "model": "industrialupgrade:block/animation/primal/squeezer/body",
       "y": 270
     },
     "facing=east,type=squeezer_14": {
-      "model": "industrialupgrade:block/basemachine/squeezer_14",
+      "model": "industrialupgrade:block/animation/primal/squeezer/body",
       "y": 90
     },
     "facing=down,type=squeezer": {
-      "model": "industrialupgrade:block/basemachine/squeezer",
+      "model": "industrialupgrade:block/animation/primal/squeezer/body",
       "x": 90
     },
     "facing=up,type=squeezer_10": {
-      "model": "industrialupgrade:block/basemachine/squeezer_10",
+      "model": "industrialupgrade:block/animation/primal/squeezer/body",
       "x": 270
     },
     "facing=up,type=squeezer": {
-      "model": "industrialupgrade:block/basemachine/squeezer",
+      "model": "industrialupgrade:block/animation/primal/squeezer/body",
       "x": 270
     },
     "facing=down,type=squeezer_13": {
-      "model": "industrialupgrade:block/basemachine/squeezer_13",
+      "model": "industrialupgrade:block/animation/primal/squeezer/body",
       "x": 90
     },
     "facing=down,type=squeezer_12": {
-      "model": "industrialupgrade:block/basemachine/squeezer_12",
+      "model": "industrialupgrade:block/animation/primal/squeezer/body",
       "x": 90
     },
     "facing=down,type=squeezer_11": {
-      "model": "industrialupgrade:block/basemachine/squeezer_11",
+      "model": "industrialupgrade:block/animation/primal/squeezer/body",
       "x": 90
     },
     "facing=down,type=squeezer_10": {
-      "model": "industrialupgrade:block/basemachine/squeezer_10",
+      "model": "industrialupgrade:block/animation/primal/squeezer/body",
       "x": 90
     },
     "facing=down,type=squeezer_14": {
-      "model": "industrialupgrade:block/basemachine/squeezer_14",
+      "model": "industrialupgrade:block/animation/primal/squeezer/body",
       "x": 90
     },
     "facing=up,type=squeezer_12": {
-      "model": "industrialupgrade:block/basemachine/squeezer_12",
+      "model": "industrialupgrade:block/animation/primal/squeezer/body",
       "x": 270
     },
     "facing=up,type=squeezer_1": {
-      "model": "industrialupgrade:block/basemachine/squeezer_1",
+      "model": "industrialupgrade:block/animation/primal/squeezer/body",
       "x": 270
     },
     "facing=up,type=squeezer_11": {
-      "model": "industrialupgrade:block/basemachine/squeezer_11",
+      "model": "industrialupgrade:block/animation/primal/squeezer/body",
       "x": 270
     },
     "facing=up,type=squeezer_2": {
-      "model": "industrialupgrade:block/basemachine/squeezer_2",
+      "model": "industrialupgrade:block/animation/primal/squeezer/body",
       "x": 270
     },
     "facing=up,type=squeezer_14": {
-      "model": "industrialupgrade:block/basemachine/squeezer_14",
+      "model": "industrialupgrade:block/animation/primal/squeezer/body",
       "x": 270
     },
     "facing=up,type=squeezer_3": {
-      "model": "industrialupgrade:block/basemachine/squeezer_3",
+      "model": "industrialupgrade:block/animation/primal/squeezer/body",
       "x": 270
     },
     "facing=up,type=squeezer_13": {
-      "model": "industrialupgrade:block/basemachine/squeezer_13",
+      "model": "industrialupgrade:block/animation/primal/squeezer/body",
       "x": 270
     },
     "facing=down,type=squeezer_2": {
-      "model": "industrialupgrade:block/basemachine/squeezer_2",
+      "model": "industrialupgrade:block/animation/primal/squeezer/body",
       "x": 90
     },
     "facing=down,type=squeezer_1": {
-      "model": "industrialupgrade:block/basemachine/squeezer_1",
+      "model": "industrialupgrade:block/animation/primal/squeezer/body",
       "x": 90
     },
     "facing=down,type=squeezer_4": {
-      "model": "industrialupgrade:block/basemachine/squeezer_4",
+      "model": "industrialupgrade:block/animation/primal/squeezer/body",
       "x": 90
     },
     "facing=down,type=squeezer_3": {
-      "model": "industrialupgrade:block/basemachine/squeezer_3",
+      "model": "industrialupgrade:block/animation/primal/squeezer/body",
       "x": 90
     },
     "facing=down,type=squeezer_6": {
-      "model": "industrialupgrade:block/basemachine/squeezer_6",
+      "model": "industrialupgrade:block/animation/primal/squeezer/body",
       "x": 90
     },
     "facing=down,type=squeezer_5": {
-      "model": "industrialupgrade:block/basemachine/squeezer_5",
+      "model": "industrialupgrade:block/animation/primal/squeezer/body",
       "x": 90
     },
     "facing=down,type=squeezer_8": {
-      "model": "industrialupgrade:block/basemachine/squeezer_8",
+      "model": "industrialupgrade:block/animation/primal/squeezer/body",
       "x": 90
     },
     "facing=down,type=squeezer_7": {
-      "model": "industrialupgrade:block/basemachine/squeezer_7",
+      "model": "industrialupgrade:block/animation/primal/squeezer/body",
       "x": 90
     },
     "facing=down,type=squeezer_9": {
-      "model": "industrialupgrade:block/basemachine/squeezer_9",
+      "model": "industrialupgrade:block/animation/primal/squeezer/body",
       "x": 90
     },
     "facing=up,type=squeezer_4": {
-      "model": "industrialupgrade:block/basemachine/squeezer_4",
+      "model": "industrialupgrade:block/animation/primal/squeezer/body",
       "x": 270
     },
     "facing=up,type=squeezer_5": {
-      "model": "industrialupgrade:block/basemachine/squeezer_5",
+      "model": "industrialupgrade:block/animation/primal/squeezer/body",
       "x": 270
     },
     "facing=up,type=squeezer_6": {
-      "model": "industrialupgrade:block/basemachine/squeezer_6",
+      "model": "industrialupgrade:block/animation/primal/squeezer/body",
       "x": 270
     },
     "facing=up,type=squeezer_7": {
-      "model": "industrialupgrade:block/basemachine/squeezer_7",
+      "model": "industrialupgrade:block/animation/primal/squeezer/body",
       "x": 270
     },
     "facing=up,type=squeezer_8": {
-      "model": "industrialupgrade:block/basemachine/squeezer_8",
+      "model": "industrialupgrade:block/animation/primal/squeezer/body",
       "x": 270
     },
     "facing=up,type=squeezer_9": {
-      "model": "industrialupgrade:block/basemachine/squeezer_9",
+      "model": "industrialupgrade:block/animation/primal/squeezer/body",
       "x": 270
     }
   }

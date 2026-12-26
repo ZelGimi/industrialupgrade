@@ -1,12 +1,10 @@
 package com.denfop.inventory;
 
-
 import com.denfop.blockentity.base.BlockEntityLimiter;
 import com.denfop.items.ItemCraftingElements;
 import net.minecraft.world.item.ItemStack;
 
 public class InventoryLimiter extends Inventory {
-
     private final BlockEntityLimiter limiter;
 
     public InventoryLimiter(
@@ -18,7 +16,8 @@ public class InventoryLimiter extends Inventory {
 
     @Override
     public boolean canPlaceItem(final int index, final ItemStack stack) {
-        return stack.getItem() instanceof ItemCraftingElements && ((ItemCraftingElements<?>) stack.getItem()).getElement().getId() >= 206 && ((ItemCraftingElements<?>) stack.getItem()).getElement().getId() <= 216;
+        return stack.getItem() instanceof ItemCraftingElements && ((ItemCraftingElements<?>) stack.getItem()).getElement()
+                .getId() >= 206 && ((ItemCraftingElements<?>) stack.getItem()).getElement().getId() <= 216;
     }
 
     @Override
@@ -31,5 +30,4 @@ public class InventoryLimiter extends Inventory {
         }
         return content;
     }
-
 }

@@ -4,7 +4,6 @@ import com.denfop.blockentity.mechanism.BlockEntityWaterRotorModifier;
 import net.minecraft.world.entity.player.Player;
 
 public class ContainerMenuWaterRotorUpgrade extends ContainerMenuFullInv<BlockEntityWaterRotorModifier> {
-
     public ContainerMenuWaterRotorUpgrade(BlockEntityWaterRotorModifier tileEntityRotorModifier, Player entityPlayer) {
         super(entityPlayer, tileEntityRotorModifier);
         addSlotToContainer(new SlotInvSlot(tileEntityRotorModifier.slot,
@@ -23,6 +22,4 @@ public class ContainerMenuWaterRotorUpgrade extends ContainerMenuFullInv<BlockEn
                 0, 80, 36
         ));
     }
-
-
 }

@@ -1,12 +1,10 @@
 package com.denfop.api.item.upgrade;
 
-
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.registries.RegistryObject;
 
 public class UpgradeModificator {
-
     public final RegistryObject<? extends Item> itemstack;
     public final String type;
 
@@ -34,6 +32,4 @@ public class UpgradeModificator {
         UpgradeModificator that = (UpgradeModificator) o;
         return this.itemstack.get() == that.itemstack.get();
     }
-
-
 }

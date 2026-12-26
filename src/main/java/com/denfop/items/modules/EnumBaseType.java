@@ -7,5 +7,4 @@ public enum EnumBaseType {
     OUTPUT(),
     PHASE(),
     MOON_LINSE()
-
 }

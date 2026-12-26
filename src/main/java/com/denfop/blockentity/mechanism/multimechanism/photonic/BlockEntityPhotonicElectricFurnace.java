@@ -10,12 +10,10 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityPhotonicElectricFurnace extends BlockEntityMultiMachine {
-
     public BlockEntityPhotonicElectricFurnace(BlockPos pos, BlockState state) {
         super(
                 EnumMultiMachine.PHO_ELECTRIC_FURNACE, BlocksPhotonicMachine.photonic_furnace, pos, state
         );
-
     }
 
     @Override
@@ -36,6 +34,4 @@ public class BlockEntityPhotonicElectricFurnace extends BlockEntityMultiMachine 
     public EnumMultiMachine getMachine() {
         return EnumMultiMachine.PHO_ELECTRIC_FURNACE;
     }
-
-
 }

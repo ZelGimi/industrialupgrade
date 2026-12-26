@@ -42,8 +42,6 @@ import java.io.IOException;
 import java.util.*;
 
 public class BlockEntityItemPipes extends BlockEntityMultiCable implements ITransportConductor {
-
-
     private final Redstone redstone;
     public SlotInfo list;
     public boolean addedToEnergyNet = false;
@@ -71,7 +69,6 @@ public class BlockEntityItemPipes extends BlockEntityMultiCable implements ITran
     private int max;
     private int hashCode;
 
-
     public BlockEntityItemPipes(ItemType cableType, MultiBlockEntity block, BlockPos pos, BlockState state) {
         super(cableType, block, pos, state);
         this.cableType = cableType;
@@ -86,16 +83,16 @@ public class BlockEntityItemPipes extends BlockEntityMultiCable implements ITran
                                     @Override
                                     public void action(final int input) {
                                         work = input != 0;
-                                    }
-                                }
+            }
+        }
         );
     }
 
     @Override
     public void addInformation(ItemStack stack, List<String> info) {
         final ItemType type = cableType;
-        info.add(Localization.translate("iu.tooltip.maximum") + type.getMax() + (type.isItem() ? Localization.translate("iu.unit.items_per_tick") : Localization.translate("iu.unit.millibuckets_per_tick")));
-
+        info.add(Localization.translate("iu.tooltip.maximum") + type.getMax() + (type.isItem() ? Localization.translate("iu.unit.items_per_tick")
+                : Localization.translate("iu.unit.millibuckets_per_tick")));
     }
 
     @Override
@@ -114,7 +111,6 @@ public class BlockEntityItemPipes extends BlockEntityMultiCable implements ITran
     public boolean isWork() {
         return work;
     }
-
 
     public ICableItem getCableItem() {
         return cableType;
@@ -136,7 +132,7 @@ public class BlockEntityItemPipes extends BlockEntityMultiCable implements ITran
 
     public CompoundTag writeToNBT(CompoundTag nbt) {
         super.writeToNBT(nbt);
-        nbt.putByte("cableType", (byte) this.cableType.ordinal());
+        nbt.putByte("cableType",(byte) this.cableType.ordinal());
         nbt.putBoolean("redstoneSignal", redstoneSignal);
         return nbt;
     }
@@ -197,14 +193,14 @@ public class BlockEntityItemPipes extends BlockEntityMultiCable implements ITran
 
     public void AddTile(ITransportTile tile, final Direction facing1) {
         if (!this.getWorld().isClientSide) {
-            if (!this.energyConductorMap.containsKey(facing1) && ((isOutput() || isInput()) || (!isOutput() && !isInput() && tile instanceof ITransportConductor))) {
+            if (!this.energyConductorMap.containsKey(facing1) && ((isOutput() || isInput()) || (!isOutput()
+                    && !isInput() && tile instanceof ITransportConductor))) {
                 this.energyConductorMap.put(facing1, tile);
                 validReceivers.add(new InfoTile<>(tile, facing1.getOpposite()));
                 this.update = true;
             }
         }
     }
-
 
     @Override
     public void onNeighborChange(final BlockState neighbor, final BlockPos neighborPos) {
@@ -216,7 +212,8 @@ public class BlockEntityItemPipes extends BlockEntityMultiCable implements ITran
                 ITransportTile transportTile = TransportNetGlobal.instance.getSubTile(level, neighborPos);
                 if (transportTile == null) {
                     for (Direction enumFacing : Direction.values()) {
-                        if (tile.getCapability(ForgeCapabilities.ITEM_HANDLER, enumFacing).orElse(null) != null && tile.getCapability(
+                        if (tile.getCapability(ForgeCapabilities.ITEM_HANDLER, enumFacing).orElse(null) != null
+                                && tile.getCapability(
                                 ForgeCapabilities.FLUID_HANDLER,
                                 enumFacing
                         ).orElse(null) != null) {
@@ -231,7 +228,8 @@ public class BlockEntityItemPipes extends BlockEntityMultiCable implements ITran
                             ));
                             break;
                         } else if (tile.getCapability(ForgeCapabilities.ITEM_HANDLER, enumFacing).orElse(null) != null) {
-                            final TransportFluidItemSinkSource transport = new TransportFluidItemSinkSource(tile, neighborPos
+                            final TransportFluidItemSinkSource transport = new TransportFluidItemSinkSource(tile,
+                                    neighborPos
                             );
 
                             MinecraftForge.EVENT_BUS.post(new TransportTileLoadEvent(
@@ -240,7 +238,8 @@ public class BlockEntityItemPipes extends BlockEntityMultiCable implements ITran
                             ));
                             break;
                         } else if (tile.getCapability(ForgeCapabilities.FLUID_HANDLER, enumFacing).orElse(null) != null) {
-                            final TransportFluidItemSinkSource transport = new TransportFluidItemSinkSource(tile, neighborPos
+                            final TransportFluidItemSinkSource transport = new TransportFluidItemSinkSource(tile,
+                                    neighborPos
                             );
 
                             MinecraftForge.EVENT_BUS.post(new TransportTileLoadEvent(
@@ -253,18 +252,17 @@ public class BlockEntityItemPipes extends BlockEntityMultiCable implements ITran
                 }
             }
         }
-
     }
 
     @Override
     public void loadBeforeFirstUpdate() {
         super.loadBeforeFirstUpdate();
-
     }
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<?>> getGui(final Player var1, final ContainerMenuBase<?> var2) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<?>> getGui(final Player var1, final ContainerMenuBase<
+            ?> var2) {
         if (var1.getItemInHand(InteractionHand.MAIN_HAND).getItem() == IUItem.connect_item.getItem()) {
             return super.getGui(var1, var2);
         } else {
@@ -291,7 +289,6 @@ public class BlockEntityItemPipes extends BlockEntityMultiCable implements ITran
     public void onLoaded() {
         super.onLoaded();
         if (!(getWorld()).isClientSide && !addedToEnergyNet) {
-
             if (this.cableType.isItem()) {
                 MinecraftForge.EVENT_BUS.post(new TransportTileLoadEvent(getWorld(), this));
             } else {
@@ -306,7 +303,8 @@ public class BlockEntityItemPipes extends BlockEntityMultiCable implements ITran
                 if (tile != null && !(tile instanceof ITransportConductor)) {
                     if (!tile.isRemoved()) {
                         for (Direction enumFacing : Direction.values()) {
-                            if (tile.getCapability(ForgeCapabilities.ITEM_HANDLER, enumFacing).orElse(null) != null && tile.getCapability(
+                            if (tile.getCapability(ForgeCapabilities.ITEM_HANDLER, enumFacing).orElse(null) != null
+                                    && tile.getCapability(
                                     ForgeCapabilities.FLUID_HANDLER,
                                     enumFacing
                             ).orElse(null) != null) {
@@ -321,7 +319,8 @@ public class BlockEntityItemPipes extends BlockEntityMultiCable implements ITran
                                 ));
                                 break;
                             } else if (tile.getCapability(ForgeCapabilities.ITEM_HANDLER, enumFacing).orElse(null) != null) {
-                                final TransportFluidItemSinkSource transport = new TransportFluidItemSinkSource(tile, neighborPos
+                                final TransportFluidItemSinkSource transport = new TransportFluidItemSinkSource(tile,
+                                        neighborPos
                                 );
 
                                 MinecraftForge.EVENT_BUS.post(new TransportTileLoadEvent(
@@ -330,7 +329,8 @@ public class BlockEntityItemPipes extends BlockEntityMultiCable implements ITran
                                 ));
                                 break;
                             } else if (tile.getCapability(ForgeCapabilities.FLUID_HANDLER, enumFacing).orElse(null) != null) {
-                                final TransportFluidItemSinkSource transport = new TransportFluidItemSinkSource(tile, neighborPos
+                                final TransportFluidItemSinkSource transport = new TransportFluidItemSinkSource(tile,
+                                        neighborPos
                                 );
 
                                 MinecraftForge.EVENT_BUS.post(new TransportTileLoadEvent(
@@ -361,7 +361,7 @@ public class BlockEntityItemPipes extends BlockEntityMultiCable implements ITran
                 this.redstoneSignal = !this.redstoneSignal;
             }
             if (var2 >= 100 && var2 != 150) {
-                int index = (int) (var2 - 100);
+                int index = (int)(var2 - 100);
                 this.facingSide = Direction.values()[index];
                 this.onActivated(var1, var1.getUsedItemHand(), facingSide, new Vec3(0, 0, 0));
             } else {
@@ -374,7 +374,6 @@ public class BlockEntityItemPipes extends BlockEntityMultiCable implements ITran
     public void updateEntityServer() {
         super.updateEntityServer();
         if (this.needUpdate) {
-
             if (this.cableType.isItem()) {
                 MinecraftForge.EVENT_BUS.post(new TransportTileLoadEvent(getWorld(), this));
             } else {
@@ -407,7 +406,6 @@ public class BlockEntityItemPipes extends BlockEntityMultiCable implements ITran
         return super.onActivated(player, hand, side, vec3);
     }
 
-
     public SlotInfo getInfoSlotFromFacing(Direction facing) {
         if (facing == null) {
             return listUp;
@@ -429,12 +427,11 @@ public class BlockEntityItemPipes extends BlockEntityMultiCable implements ITran
         return listUp;
     }
 
-
     public void updateConnectivity() {
         byte newConnectivity = 0;
         Direction[] var4 = Direction.values();
         for (Direction dir : var4) {
-            newConnectivity = (byte) (newConnectivity << 1);
+            newConnectivity = (byte)(newConnectivity << 1);
             ITransportTile tile = getTiles().get(dir);
             if (!getBlackList().contains(dir)) {
                 if ((tile instanceof ITransportAcceptor && ((ITransportAcceptor) tile).acceptsFrom(this, dir
@@ -443,10 +440,9 @@ public class BlockEntityItemPipes extends BlockEntityMultiCable implements ITran
                         .emitsTo(this, dir
 
                                 .getOpposite()))) {
-                    newConnectivity = (byte) (newConnectivity + 1);
+                    newConnectivity = (byte)(newConnectivity + 1);
                 }
             }
-
         }
         setConnectivity(newConnectivity);
         this.cableItem = cableType;
@@ -489,27 +485,24 @@ public class BlockEntityItemPipes extends BlockEntityMultiCable implements ITran
     public List<ItemStack> getWhiteListItems(Direction facing) {
         list = getInfoSlotFromFacing(facing.getOpposite());
         return this.list.getListWhite();
-
     }
 
     @Override
     public List<FluidStack> getBlackListFluids(Direction facing) {
-        list = getInfoSlotFromFacing(facing);
+        list = getInfoSlotFromFacing(facing.getOpposite());
         this.blackList = this.list
                 .getListFluidBlack();
         return this.list
                 .getListFluidBlack();
-
     }
 
     @Override
     public List<FluidStack> getWhiteListFluids(Direction facing) {
-        list = getInfoSlotFromFacing(facing);
+        list = getInfoSlotFromFacing(facing.getOpposite());
 
         return whiteList =
                 this.list
                         .getListFluidWhite();
-
     }
 
     @Override
@@ -567,7 +560,6 @@ public class BlockEntityItemPipes extends BlockEntityMultiCable implements ITran
                 this.listEast = null;
                 this.listNorth = null;
                 this.listSouth = null;
-
             }
             connectivity = (byte) DecoderHandler.decode(customPacketBuffer);
             if (listUp != null) {
@@ -583,7 +575,6 @@ public class BlockEntityItemPipes extends BlockEntityMultiCable implements ITran
             throw new RuntimeException(e);
         }
     }
-
 
     public boolean acceptsFrom(ITransportEmitter var1, Direction var2) {
         if (getBlackList().contains(var2)) {
@@ -626,6 +617,4 @@ public class BlockEntityItemPipes extends BlockEntityMultiCable implements ITran
         }
         return new FluidHandler();
     }
-
-
 }

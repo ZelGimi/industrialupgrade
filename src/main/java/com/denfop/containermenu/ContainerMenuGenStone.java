@@ -1,11 +1,9 @@
 package com.denfop.containermenu;
 
-
 import com.denfop.blockentity.mechanism.BlockEntityBaseGenStone;
 import net.minecraft.world.entity.player.Player;
 
 public class ContainerMenuGenStone extends ContainerMenuFullInv<BlockEntityBaseGenStone> {
-
     public ContainerMenuGenStone(Player entityPlayer, BlockEntityBaseGenStone tileEntity1) {
         this(entityPlayer, tileEntity1, 166, 56 - 48, 53, 152, 8);
     }
@@ -29,9 +27,8 @@ public class ContainerMenuGenStone extends ContainerMenuFullInv<BlockEntityBaseG
         if (tileEntity1.outputSlot != null) {
             for (int i = 0; i < tileEntity1.outputSlot.size(); i++) {
                 int count = i / 3;
-                addSlotToContainer(new SlotInvSlot(tileEntity1.outputSlot, i, 90 + (i - (3 * count)) * 18, 9 + count * 18));
-
-
+                addSlotToContainer(new SlotInvSlot(tileEntity1.outputSlot, i, 90 + (i - (3 * count)) * 18,
+                        9 + count * 18));
             }
         }
         for (int i = 0; i < 4; i++) {
@@ -40,6 +37,4 @@ public class ContainerMenuGenStone extends ContainerMenuFullInv<BlockEntityBaseG
             ));
         }
     }
-
-
 }

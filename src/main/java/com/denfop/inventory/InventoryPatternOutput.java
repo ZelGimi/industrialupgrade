@@ -2,8 +2,10 @@ package com.denfop.inventory;
 
 import com.denfop.api.menu.VirtualSlot;
 import com.denfop.api.storage.autocrafting.SameStack;
+import com.denfop.blockentity.base.BlockEntityInventory;
 import com.denfop.blockentity.storage.BlockEntityPatternMonitor;
 import com.denfop.utils.FluidHandlerFix;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.ByteTag;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -17,11 +19,10 @@ import java.util.Collections;
 import java.util.List;
 
 public class InventoryPatternOutput extends Inventory implements VirtualSlot {
-
     public List<SameStack> sameStackList;
     public List<Boolean> booleanList;
 
-    public InventoryPatternOutput(BlockEntityPatternMonitor base, final int count) {
+    public InventoryPatternOutput(BlockEntityInventory base, final int count) {
         super(base, TypeItemSlot.INPUT_OUTPUT, count);
         SameStack[] sameStacks = new SameStack[count];
         Boolean[] booleans = new Boolean[count];
@@ -39,7 +40,6 @@ public class InventoryPatternOutput extends Inventory implements VirtualSlot {
         Arrays.fill(sameStacks, new SameStack());
         sameStackList = Arrays.asList(sameStacks);
         booleanList = Arrays.asList(booleans);
-
     }
 
     @Override
@@ -47,7 +47,8 @@ public class InventoryPatternOutput extends Inventory implements VirtualSlot {
         super.set(index, content);
         sameStackList.set(index, new SameStack(content));
         if (!content.isEmpty() && booleanList.get(index)) {
-            FluidStack fluidStack = FluidHandlerFix.getFluidHandler(content).drain(Integer.MAX_VALUE, IFluidHandler.FluidAction.SIMULATE);
+            FluidStack fluidStack = FluidHandlerFix.getFluidHandler(content).drain(Integer.MAX_VALUE, IFluidHandler.FluidAction
+                    .SIMULATE);
             sameStackList.set(index, new SameStack(fluidStack));
         } else
             booleanList.set(index, false);
@@ -61,7 +62,7 @@ public class InventoryPatternOutput extends Inventory implements VirtualSlot {
         ListTag listTag = new ListTag();
 
         for (Boolean value : booleanList) {
-            listTag.add(ByteTag.valueOf((byte) (value ? 1 : 0)));
+            listTag.add(ByteTag.valueOf((byte)(value ? 1 : 0)));
         }
 
         tag.put("BooleanList", listTag);
@@ -83,7 +84,7 @@ public class InventoryPatternOutput extends Inventory implements VirtualSlot {
             ListTag listTag = nbt.getList("BooleanList", Tag.TAG_BYTE);
 
             for (int i = 0; i < listTag.size(); i++) {
-                booleanList.set(i, ((ByteTag) listTag.get(i)).getAsByte() != 0);
+                booleanList.set(i,((ByteTag) listTag.get(i)).getAsByte() != 0);
             }
         }
         if (nbt.contains("SameStack", Tag.TAG_LIST)) {
@@ -107,7 +108,6 @@ public class InventoryPatternOutput extends Inventory implements VirtualSlot {
 
     @Override
     public void setFluidList(final List<FluidStack> fluidStackList) {
-
     }
 
     @Override

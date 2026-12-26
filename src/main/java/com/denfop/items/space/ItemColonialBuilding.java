@@ -31,7 +31,6 @@ public class ItemColonialBuilding<T extends Enum<T> & SubEnum> extends ItemMain<
 
     public static EnumTypeUpgrade getType(int meta) {
         return EnumTypeUpgrade.getFromID(meta);
-
     }
 
     @Override
@@ -195,53 +194,67 @@ public class ItemColonialBuilding<T extends Enum<T> & SubEnum> extends ItemMain<
             if (building instanceof IBuildingHouse) {
                 IBuildingHouse buildingHouse = (IBuildingHouse) building;
                 tooltip.add(Component.translatable("iu.colony_building.houses").append(" " + buildingHouse.getMaxPeople()));
-                tooltip.add(Component.translatable("iu.colony_building.houses_oxygen").append(" " + (int) (buildingHouse.getMaxPeople() * buildingHouse.getHouses().getConsumeOxygen())));
-                tooltip.add(Component.translatable("iu.colony_building.houses_food").append(" " + (int) (buildingHouse.getMaxPeople())));
-                tooltip.add(Component.translatable("iu.colony_building.houses_energy").append(" " + (int) (buildingHouse.getHouses().getEnergy())));
+                tooltip.add(Component.translatable("iu.colony_building.houses_oxygen").append(" " + (int)(buildingHouse
+                        .getMaxPeople() * buildingHouse.getHouses().getConsumeOxygen())));
+                tooltip.add(Component.translatable("iu.colony_building.houses_food").append(" " + (int)(buildingHouse.getMaxPeople())));
+                tooltip.add(Component.translatable("iu.colony_building.houses_energy").append(" " + (int)(buildingHouse
+                        .getHouses().getEnergy())));
             }
             if (building instanceof IFactory) {
                 IFactory buildingHouse = (IFactory) building;
                 tooltip.add(Component.translatable("iu.colony_building.need_workers").append(" " + buildingHouse.needWorkers()));
-                tooltip.add(Component.translatable("iu.colony_building.generate_food").append(" " + (int) (buildingHouse.needWorkers() * 2)));
-                tooltip.add(Component.translatable("iu.colony_building.houses_energy").append(" " + (int) (buildingHouse.getEnergy())));
+                tooltip.add(Component.translatable("iu.colony_building.generate_food").append(" " + (int)(buildingHouse
+                        .needWorkers() * 2)));
+                tooltip.add(Component.translatable("iu.colony_building.houses_energy").append(" " + (int)(buildingHouse
+                        .getEnergy())));
             }
             if (building instanceof ColonyPanelFactory) {
                 ColonyPanelFactory buildingHouse = (ColonyPanelFactory) building;
                 tooltip.add(Component.translatable("iu.colony_building.need_workers").append(" " + buildingHouse.needWorkers()));
-                tooltip.add(Component.translatable("iu.colony_building.generate_energy").append(" " + (int) (buildingHouse.getEnergy())));
+                tooltip.add(Component.translatable("iu.colony_building.generate_energy").append(" " + (int)(buildingHouse
+                        .getEnergy())));
             }
             if (building instanceof OxygenFactory) {
                 OxygenFactory buildingHouse = (OxygenFactory) building;
                 tooltip.add(Component.translatable("iu.colony_building.need_workers").append(" " + buildingHouse.needWorkers()));
-                tooltip.add(Component.translatable("iu.colony_building.houses_energy").append(" " + (int) (buildingHouse.getEnergy())));
-                tooltip.add(Component.translatable("iu.colony_building.generate_oxygen").append(" " + (int) (buildingHouse.getGeneration())));
+                tooltip.add(Component.translatable("iu.colony_building.houses_energy").append(" " + (int)(buildingHouse
+                        .getEnergy())));
+                tooltip.add(Component.translatable("iu.colony_building.generate_oxygen").append(" " + (int)(buildingHouse
+                        .getGeneration())));
             }
             if (building instanceof ProtectionBuilding) {
                 ProtectionBuilding buildingHouse = (ProtectionBuilding) building;
                 tooltip.add(Component.translatable("iu.colony_building.need_workers").append(" " + buildingHouse.needWorkers()));
-                tooltip.add(Component.translatable("iu.colony_building.protection").append(" " + (int) (buildingHouse.getProtectionBuilding().getProtection())));
-                tooltip.add(Component.translatable("iu.colony_building.houses_energy").append(" " + (int) (buildingHouse.getProtectionBuilding().getEnergy())));
+                tooltip.add(Component.translatable("iu.colony_building.protection").append(" " + (int)(buildingHouse.getProtectionBuilding()
+                        .getProtection())));
+                tooltip.add(Component.translatable("iu.colony_building.houses_energy").append(" " + (int)(buildingHouse
+                        .getProtectionBuilding().getEnergy())));
             }
             if (building instanceof ItemFactory) {
                 ItemFactory buildingHouse = (ItemFactory) building;
                 tooltip.add(Component.translatable("iu.colony_building.need_workers").append(" " + buildingHouse.needWorkers()));
-                tooltip.add(Component.translatable("iu.colony_building.houses_energy").append(" " + (int) (buildingHouse.getEnergy())));
+                tooltip.add(Component.translatable("iu.colony_building.houses_energy").append(" " + (int)(buildingHouse
+                        .getEnergy())));
             }
             if (building instanceof FluidFactory) {
                 FluidFactory buildingHouse = (FluidFactory) building;
                 tooltip.add(Component.translatable("iu.colony_building.need_workers").append(" " + buildingHouse.needWorkers()));
-                tooltip.add(Component.translatable("iu.colony_building.houses_energy").append(" " + (int) (buildingHouse.getEnergy())));
+                tooltip.add(Component.translatable("iu.colony_building.houses_energy").append(" " + (int)(buildingHouse
+                        .getEnergy())));
             }
             if (building instanceof StorageBuilding) {
                 StorageBuilding buildingHouse = (StorageBuilding) building;
                 tooltip.add(Component.translatable("iu.colony_building.need_workers").append(" " + buildingHouse.needWorkers()));
-                tooltip.add(Component.translatable("iu.colony_building.houses_energy").append(" " + (int) (buildingHouse.getEnergy())));
+                tooltip.add(Component.translatable("iu.colony_building.houses_energy").append(" " + (int)(buildingHouse
+                        .getEnergy())));
             }
             if (building instanceof ColonyEntertainment) {
                 ColonyEntertainment buildingHouse = (ColonyEntertainment) building;
                 tooltip.add(Component.translatable("iu.colony_building.need_workers").append(" " + buildingHouse.needWorkers()));
-                tooltip.add(Component.translatable("iu.colony_building.houses_energy").append(" " + (int) (buildingHouse.getType().getEnergy())));
-                tooltip.add(Component.translatable("iu.colony_building.entertainment").append(" " + (int) (buildingHouse.getType().getEntertainment())));
+                tooltip.add(Component.translatable("iu.colony_building.houses_energy").append(" " + (int)(buildingHouse
+                        .getType().getEnergy())));
+                tooltip.add(Component.translatable("iu.colony_building.entertainment").append(" " + (int)(buildingHouse
+                        .getType().getEntertainment())));
             }
             tooltip.add(Component.translatable("iu.colonial_building.info").append(" " + building.getMinLevelColony()));
         }
@@ -304,5 +317,4 @@ public class ItemColonialBuilding<T extends Enum<T> & SubEnum> extends ItemMain<
             return this.ID;
         }
     }
-
 }

@@ -1,0 +1,15 @@
+{
+  "type": "industrialupgrade:body_resource",
+  "body": "phobos",
+  "chance": 100,
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 2,
+      "id": "industrialupgrade:blockspace3/phobos_zirconium_ore"
+    }
+  ],
+  "maxChance": 100,
+  "percent": 100,
+  "roverType": "rocket"
+}

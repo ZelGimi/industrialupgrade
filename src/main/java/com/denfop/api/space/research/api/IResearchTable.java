@@ -8,14 +8,11 @@ import java.util.Map;
 import java.util.UUID;
 
 public interface IResearchTable {
-
-    Map<IBody, SpaceOperation> getSpaceBody();
+    Map<String, SpaceOperation> getSpaceBody();
 
     UUID getPlayer();
-
 
     EnumLevels getLevelTable();
 
     void setLevel(EnumLevels level);
-
 }

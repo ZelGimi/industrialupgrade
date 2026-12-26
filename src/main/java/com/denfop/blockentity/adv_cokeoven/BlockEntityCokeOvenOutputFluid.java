@@ -13,8 +13,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.fluids.capability.templates.FluidTank;
 
 public class BlockEntityCokeOvenOutputFluid extends BlockEntityMultiBlockElement implements IOutputFluid {
-
-
     private final Fluids fluids;
     FluidTank tank;
 
@@ -24,14 +22,12 @@ public class BlockEntityCokeOvenOutputFluid extends BlockEntityMultiBlockElement
         this.tank = fluids.addTank("tank", 10000, Inventory.TypeItemSlot.OUTPUT,
                 Fluids.fluidPredicate(FluidName.fluidcreosote.getInstance().get())
         );
-
     }
 
     @Override
     public FluidTank getFluidTank() {
         return tank;
     }
-
 
     @Override
     public Fluids getFluid() {
@@ -45,6 +41,4 @@ public class BlockEntityCokeOvenOutputFluid extends BlockEntityMultiBlockElement
     public BlockTileEntity getBlock() {
         return IUItem.adv_cokeoven.getBlock(getTeBlock());
     }
-
-
 }

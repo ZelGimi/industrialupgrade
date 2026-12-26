@@ -9,6 +9,4 @@ public class ItemBlockRawSaltpeter extends ItemBlockCore<BlockRawSaltpeter.Type>
     public ItemBlockRawSaltpeter(BlockCore p_40565_, BlockRawSaltpeter.Type element) {
         super(p_40565_, element, new Properties(), IUCore.OreTab);
     }
-
-
 }

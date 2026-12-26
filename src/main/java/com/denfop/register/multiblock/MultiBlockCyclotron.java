@@ -8,7 +8,6 @@ import net.minecraft.world.item.ItemStack;
 import static com.denfop.register.InitMultiBlockSystem.CyclotronMultiBlock;
 
 public class MultiBlockCyclotron {
-
     public static void init() {
         CyclotronMultiBlock.add(CyclotronMultiBlock.getPos(), IController.class,
                 new ItemStack(IUItem.cyclotron.getItem(0)),
@@ -84,5 +83,4 @@ public class MultiBlockCyclotron {
                 Direction.NORTH
         );
     }
-
 }

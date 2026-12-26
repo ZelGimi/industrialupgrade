@@ -1,0 +1,31 @@
+{
+  "type": "industrialupgrade:handlerho",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:heavyore/smithsonite",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:baseore/zinc",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "minecraft:coal_ore",
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "input0": 65,
+    "input1": 35,
+    "temperature": 4000
+  }
+}

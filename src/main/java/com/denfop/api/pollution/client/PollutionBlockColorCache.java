@@ -10,7 +10,6 @@ import net.minecraft.world.level.Level;
 import java.util.function.IntSupplier;
 
 public final class PollutionBlockColorCache {
-
     private static final int MAX_CACHE_ENTRIES = 1024;
     private static final long CACHE_TTL_TICKS = 4L;
 
@@ -99,7 +98,6 @@ public final class PollutionBlockColorCache {
         }
     }
 
-
     private static long packKey(long cellKey, byte tintType) {
         return cellKey | (tintType & 0x3L);
     }
@@ -117,7 +115,7 @@ public final class PollutionBlockColorCache {
     }
 
     private static int unpackZ(long packed) {
-        return (int) (packed >>> 32);
+        return (int)(packed >>> 32);
     }
 
     public enum TintType {

@@ -1,0 +1,8 @@
+{
+  "type": "industrialupgrade:star_add",
+  "angle": 7,
+  "name": "sun",
+  "size": 0.5,
+  "system": "solarsystem",
+  "texture": "industrialupgrade:textures/planet/sun.png"
+}

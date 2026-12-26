@@ -16,18 +16,18 @@
       "y": 90
     },
     "facing=north,type=earth_assembler_active": {
-      "model": "industrialupgrade:block/basemachine/earth_collector"
+      "model": "industrialupgrade:block/animation/elemental/earth/static"
     },
     "facing=south,type=earth_assembler_active": {
-      "model": "industrialupgrade:block/basemachine/earth_collector",
+      "model": "industrialupgrade:block/animation/elemental/earth/static",
       "y": 180
     },
     "facing=west,type=earth_assembler_active": {
-      "model": "industrialupgrade:block/basemachine/earth_collector",
+      "model": "industrialupgrade:block/animation/elemental/earth/static",
       "y": 270
     },
     "facing=east,type=earth_assembler_active": {
-      "model": "industrialupgrade:block/basemachine/earth_collector",
+      "model": "industrialupgrade:block/animation/elemental/earth/static",
       "y": 90
     },
     "facing=up,type=earth_assembler": {
@@ -35,7 +35,7 @@
       "x": 270
     },
     "facing=down,type=earth_assembler_active": {
-      "model": "industrialupgrade:block/basemachine/earth_collector",
+      "model": "industrialupgrade:block/animation/elemental/earth/static",
       "x": 90
     },
     "facing=down,type=earth_assembler": {
@@ -43,7 +43,7 @@
       "x": 90
     },
     "facing=up,type=earth_assembler_active": {
-      "model": "industrialupgrade:block/basemachine/earth_collector",
+      "model": "industrialupgrade:block/animation/elemental/earth/static",
       "x": 270
     }
   }

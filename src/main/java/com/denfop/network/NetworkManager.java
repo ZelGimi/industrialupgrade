@@ -27,8 +27,7 @@ import java.util.*;
 import java.util.function.Supplier;
 
 public class NetworkManager {
-
-    public static Map<Byte, IPacket> packetMap = new HashMap<>();
+    public static final Map<Byte, IPacket> packetMap = new HashMap<>();
     private static SimpleChannel channel;
     private static ResourceLocation handler;
 
@@ -36,7 +35,7 @@ public class NetworkManager {
         handler = new ResourceLocation("industrialupgrade", "network");
 
         if (channel == null) {
-            channel = NetworkRegistry.newSimpleChannel(handler, () -> "1.0.0", (e) -> true, (e) -> true);
+            channel = NetworkRegistry.newSimpleChannel(handler,() -> "1.0.0",(e) -> true,(e) -> true);
         }
         this.registerPacket(new PacketKeys());
         this.registerPacket(new PacketAbstractComponent());
@@ -78,12 +77,11 @@ public class NetworkManager {
         this.registerPacket(new PacketUpdateInformationAboutQuestsPlayer());
         this.registerPacket(new PacketSynhronyzationRelocator());
         this.registerPacket(new PacketUpdateRelocator());
-        this.registerPacket(new PacketFixerRecipe());
         this.registerPacket(new PacketDrainFluidPipette());
-        this.registerPacket(new PacketUpdateRecipe());
         this.registerPacket(new PacketUpdateSkipQuest());
         this.registerPacket(new PacketUpdateBookMarks());
         this.registerPacket(new PacketUpdateVeinData());
+        this.registerPacket(new PacketUpdateSpeciesData());
 
         this.registerPacket(new PacketCreateNetwork());
         this.registerPacket(new PacketUpdateStorageCell());
@@ -102,18 +100,19 @@ public class NetworkManager {
         this.registerPacket(new PacketChangeSameStack());
         this.registerPacket(new PacketUpdatePreCraft());
         this.registerPacket(new PacketUpdateNetworkSystem());
-
+        this.registerPacket(new PacketClientUpdateNetworkSystem());
 
         this.registerPacket(new PacketUpdatePollutionValue());
         this.registerPacket(new PacketUpdatePollution());
         this.registerPacket(new PacketPollution());
         this.registerPacket(new PacketPollutionAnalyzerRequest());
         this.registerPacket(new PacketPollutionAnalyzerSnapshot());
+        this.registerPacket(new com.denfop.network.packet.PacketMachineHudRequest());
+        this.registerPacket(new com.denfop.network.packet.PacketMachineHudSnapshot());
 
         this.registerPacket(new PacketGasSensorScanRequest());
         this.registerPacket(new PacketGasSensorScanProgress());
         this.registerPacket(new PacketGasSensorScanResult());
-
 
         this.registerPacket(new PacketOpenPlanetaryTranslocatorScreen());
         this.registerPacket(new PacketPlanetaryTeleportRequest());
@@ -121,14 +120,16 @@ public class NetworkManager {
         this.registerPacket(new PacketSpaceTeleportStateSync());
         this.registerPacket(new PacketSpaceTeleportFx());
 
-
         this.registerPacket(new PacketActivateAbility());
         this.registerPacket(new PacketSyncAbilityCooldowns());
-
+        this.registerPacket(new PacketClearUpdatePatternMonitor());
+        this.registerPacket(new PacketUpdatePatternMonitor());
+        this.registerPacket(new PacketVeinSurveyRequest());
+        this.registerPacket(new PacketVeinSurveySync());
         channel.registerMessage(0, CustomPacketBuffer.class,
                 (customPacketBuffer, buf) -> {
                     buf.writeBytes(customPacketBuffer);
-                }, CustomPacketBuffer::new
+        }, CustomPacketBuffer::new
                 , this::onPacketData);
     }
 
@@ -136,11 +137,12 @@ public class NetworkManager {
         return channel;
     }
 
-    public static <T extends Collection<ServerPlayer>> T getPlayersInRange(Level world, BlockPos pos, T result) {
+    public static<T extends Collection<ServerPlayer>> T getPlayersInRange(Level world, BlockPos pos, T result) {
         if (!(world instanceof ServerLevel)) {
             return result;
         } else {
-            List<ServerPlayer> list = ((ServerLevel) world).getChunkSource().chunkMap.getPlayers(new ChunkPos(pos), false);
+            List<ServerPlayer> list = ((ServerLevel) world).getChunkSource().chunkMap.getPlayers(new ChunkPos(pos),
+                    false);
             result.addAll(list);
             return result;
         }
@@ -150,7 +152,7 @@ public class NetworkManager {
         FriendlyByteBuf buf = new FriendlyByteBuf(Unpooled.buffer());
         buf.writeByte(0);
         buf.writeBoolean(this.isClient());
-        buf.writeBytes(buffer);
+        buf.writeBytes(buffer, buffer.readerIndex(), buffer.readableBytes());
         return direction.buildPacket(Pair.of(buf, 0), handler).getThis();
     }
 
@@ -160,17 +162,13 @@ public class NetworkManager {
         } else {
             IUCore.network.getClient().sendPacket(packetDistributor, buffer);
         }
-
     }
 
     public void registerPacket(IPacket packet) {
-
         if (!packetMap.containsKey(packet.getId())) {
             packetMap.put(packet.getId(), packet);
         }
-
     }
-
 
     protected boolean isClient() {
         return false;
@@ -178,38 +176,35 @@ public class NetworkManager {
 
     public void onPacketData(CustomPacketBuffer is, Supplier<NetworkEvent.Context> ctx) {
         boolean isClient = is.readBoolean();
-        if (!isClient) {
-            is.retain();
-            byte[] bytes = new byte[is.writerIndex() - is.readerIndex()];
-            is.readBytes(bytes);
-            ctx.get().enqueueWork(() -> {
-                CustomPacketBuffer is1 = new CustomPacketBuffer(bytes);
-                if (is1.writerIndex() > is1.readerIndex()) {
-                    byte type = is1.readByte();
-                    IUCore.network.getClient().onPacketData(is1, type);
 
-                }
-            });
-        } else {
-            is.retain();
-            byte[] bytes = new byte[is.writerIndex() - is.readerIndex()];
-            is.readBytes(bytes);
-            ctx.get().enqueueWork(() -> {
-                CustomPacketBuffer is1 = new CustomPacketBuffer(bytes);
-                if (is1.writerIndex() > is1.readerIndex()) {
-                    try {
-                        byte type = is1.readByte();
-                        IPacket packet = packetMap.get(type);
-                        if (packet != null && packet.getPacketType() == EnumTypePacket.CLIENT) {
-                            packet.readPacket(is1, ctx.get().getSender());
-                        }
-                    } catch (Exception e) {
-                        System.err.println("Ошибка обработки пакета: " + e.getMessage());
-                        e.printStackTrace();
+        byte[] bytes = new byte[is.readableBytes()];
+        is.readBytes(bytes);
+
+        ctx.get().enqueueWork(() -> {
+            CustomPacketBuffer copy = new CustomPacketBuffer(bytes);
+
+            if (copy.readableBytes() <= 0) {
+                return;
+            }
+
+            if (!isClient) {
+                byte type = copy.readByte();
+                IUCore.network.getClient().onPacketData(copy, type);
+            } else {
+                try {
+                    byte type = copy.readByte();
+
+                    IPacket packet = packetMap.get(type);
+
+                    if (packet != null && packet.getPacketType() == EnumTypePacket.CLIENT) {
+                        packet.readPacket(copy, ctx.get().getSender());
                     }
+                } catch (Exception e) {
+                    e.printStackTrace();
                 }
-            });
-        }
+            }
+        });
+
         ctx.get().setPacketHandled(true);
     }
 
@@ -223,12 +218,19 @@ public class NetworkManager {
     public void sendPacket(CustomPacketBuffer buffer) {
         if (!this.isClient()) {
             PlayerList players = ServerLifecycleHooks.getCurrentServer().getPlayerList();
-            for (ServerPlayer player : players.getPlayers())
-                this.sendPacket(PacketDistributor.PLAYER.with(() -> player), buffer);
+
+            byte[] data = new byte[buffer.readableBytes()];
+            buffer.getBytes(buffer.readerIndex(), data);
+
+            for (ServerPlayer player : players.getPlayers()) {
+                sendPacket(
+                        PacketDistributor.PLAYER.with(() -> player),
+                        new CustomPacketBuffer(data)
+                );
+            }
         } else {
             IUCore.network.getClient().sendPacket(buffer);
         }
-
     }
 
     public void onTickEnd(WorldData worldData) {
@@ -284,6 +286,4 @@ public class NetworkManager {
             worldData.mapUpdateField.put(te, new LinkedList<>(Collections.singletonList(packet)));
         }
     }
-
-
 }

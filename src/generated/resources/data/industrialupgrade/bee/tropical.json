@@ -1,0 +1,30 @@
+{
+  "biome_groups": [
+    "biome_i"
+  ],
+  "biomes": [],
+  "birth_ticks": 290,
+  "chance": 15,
+  "flower": "industrialupgrade:reed",
+  "incompatible": [
+    "industrialupgrade:winter",
+    "industrialupgrade:plains"
+  ],
+  "item_texture": "industrialupgrade:item/tropical_bee",
+  "lifecycle_ticks": 8593,
+  "max_swarm": 80,
+  "mortality_rate": 0.01,
+  "name": "tropical",
+  "night": false,
+  "offspring": 2,
+  "sun": true,
+  "territory": [
+    -7,
+    -4,
+    -7,
+    7,
+    4,
+    7
+  ],
+  "weather_resistance": 1
+}

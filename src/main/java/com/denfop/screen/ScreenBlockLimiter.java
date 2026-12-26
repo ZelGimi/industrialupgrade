@@ -22,8 +22,6 @@ import java.util.Iterator;
 import java.util.List;
 
 public class ScreenBlockLimiter<T extends ContainerMenuBlockLimiter> extends ScreenMain<ContainerMenuBlockLimiter> {
-
-
     public ScreenBlockLimiter(ContainerMenuBlockLimiter guiContainer) {
         super(guiContainer);
         for (int m = 0; m < 6; m++) {
@@ -36,7 +34,7 @@ public class ScreenBlockLimiter<T extends ContainerMenuBlockLimiter> extends Scr
                             mod = Keyboard.isKeyDown(Keyboard.KEY_LSHIFT) ? mod * 10 : mod;
                             mod = Keyboard.isKeyDown(Keyboard.KEY_LCONTROL) ? mod * 10 : mod;
                             return "+" + ModUtils.getString(Math.pow(10, finalM) * mod);
-                        }
+                }
 
                         @Override
                         public void ClickEvent() {
@@ -44,8 +42,8 @@ public class ScreenBlockLimiter<T extends ContainerMenuBlockLimiter> extends Scr
                             mod = Keyboard.isKeyDown(Keyboard.KEY_LSHIFT) ? mod * 10 : mod;
                             mod = Keyboard.isKeyDown(Keyboard.KEY_LCONTROL) ? mod * 10 : mod;
                             new PacketUpdateServerTile(getEntityBlock(), Math.pow(10, finalM) * mod);
-                        }
-                    })
+                }
+            })
             ));
         }
         for (int m = 0; m < 6; m++) {
@@ -59,7 +57,7 @@ public class ScreenBlockLimiter<T extends ContainerMenuBlockLimiter> extends Scr
                             mod = Keyboard.isKeyDown(Keyboard.KEY_LCONTROL) ? mod * 10 : mod;
 
                             return "-" + ModUtils.getString(Math.pow(10, finalM) * mod);
-                        }
+                }
 
                         @Override
                         public void ClickEvent() {
@@ -67,13 +65,11 @@ public class ScreenBlockLimiter<T extends ContainerMenuBlockLimiter> extends Scr
                             mod = Keyboard.isKeyDown(Keyboard.KEY_LSHIFT) ? mod * 10 : mod;
                             mod = Keyboard.isKeyDown(Keyboard.KEY_LCONTROL) ? mod * 10 : mod;
                             new PacketUpdateServerTile(getEntityBlock(), -1 * Math.pow(10, finalM) * mod);
-                        }
-
-                    })
+                }
+            })
             ));
         }
         this.addWidget(new ImageScreenWidget(this, 10, 25, 86, 18));
-
     }
 
     public void handleUpgradeTooltip(int mouseX, int mouseY) {
@@ -95,19 +91,17 @@ public class ScreenBlockLimiter<T extends ContainerMenuBlockLimiter> extends Scr
     @Override
     protected void mouseClicked(final int i, final int j, final int k) {
         super.mouseClicked(i, j, k);
-
     }
 
     @Override
     protected void drawForegroundLayer(GuiGraphics poseStack, final int par1, final int par2) {
         super.drawForegroundLayer(poseStack, par1, par2);
         handleUpgradeTooltip(par1, par2);
-        poseStack.drawString(Minecraft.getInstance().font, ChatFormatting.GREEN + ModUtils.getString(this.container.base.getEnergy().limit_amount),
+        poseStack.drawString(Minecraft.getInstance().font, ChatFormatting.GREEN + ModUtils.getString(this.container.base
+                .getEnergy().limit_amount),
                 (64 - getStringWidth(ModUtils.getString(this.container.base.getEnergy().limit_amount))), 31,
                 ModUtils.convertRGBcolorToInt(217, 217, 217), false
         );
-
-
     }
 
     protected void drawGuiContainerBackgroundLayer(GuiGraphics poseStack, float f, int x, int y) {
@@ -124,5 +118,4 @@ public class ScreenBlockLimiter<T extends ContainerMenuBlockLimiter> extends Scr
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine.png");
     }
-
 }

@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.blockentity.MultiBlockEntity;
@@ -19,9 +18,10 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityMatter extends BlockEntityMultiMatter implements IHasRecipe {
-
     public BlockEntityMatter(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismDouble("matter_fabricator_energy_storage", 1000000.0D), ModConfig.mechanismInt("matter_fabricator_tank_capacity", 10), ModConfig.mechanismDouble("matter_fabricator_energy_storage", 5000000.0D), BlockSimpleMachineEntity.generator_matter, pos, state);
+        super(ModConfig.mechanismDouble("matter_fabricator_energy_storage", 1000000.0D), ModConfig.mechanismInt("matter_fabricator_tank_capacity",
+                10), ModConfig.mechanismDouble("matter_fabricator_energy_storage", 5000000.0D), BlockSimpleMachineEntity
+                .generator_matter, pos, state);
         com.denfop.api.Recipes.recipes.addInitRecipes(this);
     }
 
@@ -29,11 +29,10 @@ public class BlockEntityMatter extends BlockEntityMultiMatter implements IHasRec
         final IInputHandler input = com.denfop.api.Recipes.inputFactory;
         final CompoundTag nbt = new CompoundTag();
         nbt.putInt("amount", amplification);
-        com.denfop.api.Recipes.recipes.addRecipe("matterAmplifier", new BaseMachineRecipe(
+        com.denfop.api.Recipes.recipes.addRecipe("matteramplifier", new BaseMachineRecipe(
                 new Input(input.getInput(stack)),
                 new RecipeOutput(nbt, stack)
         ));
-
     }
 
     public MultiBlockEntity getTeBlock() {
@@ -55,5 +54,4 @@ public class BlockEntityMatter extends BlockEntityMultiMatter implements IHasRec
         addAmplifier(IUItem.scrap, 5000);
         addAmplifier(IUItem.scrapBox, 45000);
     }
-
 }

@@ -23,9 +23,7 @@ import java.io.IOException;
 import java.util.List;
 
 public class PacketChangeSolarPanel implements IPacket {
-
     public PacketChangeSolarPanel() {
-
     }
 
     public PacketChangeSolarPanel(EnumSolarPanels typePacket, BlockEntitySolarPanel tileEntityBlock) {
@@ -41,12 +39,14 @@ public class PacketChangeSolarPanel implements IPacket {
         ItemBlockTileEntity itemBlockTileEntity = (ItemBlockTileEntity) stack.getItem();
 
         tileEntityBlock.onUnloaded();
-        FakePlayerSpawner fakePlayerSpawner = new FakePlayerSpawner(world);
+        FakePlayerSpawner fakePlayerSpawner = FakePlayerSpawner.playerSpawner == null ? new FakePlayerSpawner(world)
+                : FakePlayerSpawner.playerSpawner;
         tileEntityBlock.getWorld().setBlock(pos, Blocks.AIR.defaultBlockState(), 3);
         tileEntityBlock.getWorld().removeBlockEntity(pos);
         fakePlayerSpawner.startUsingItem(InteractionHand.MAIN_HAND);
         fakePlayerSpawner.setItemInHand(InteractionHand.MAIN_HAND, stack);
-        UseOnContext context = new UseOnContext(fakePlayerSpawner, fakePlayerSpawner.getUsedItemHand(), new BlockHitResult(new Vec3(0, 0, 0),
+        UseOnContext context = new UseOnContext(fakePlayerSpawner, fakePlayerSpawner.getUsedItemHand(), new BlockHitResult(new Vec3(0,
+                0, 0),
                 Direction.values()[facing], pos, false));
         itemBlockTileEntity.useOn(context);
         BlockEntitySolarPanel tileSolarPanel = (BlockEntitySolarPanel) world.getBlockEntity(pos);
@@ -81,7 +81,6 @@ public class PacketChangeSolarPanel implements IPacket {
             BlockPos pos = (BlockPos) DecoderHandler.decode(customPacketBuffer);
             CompoundTag tagCompound = (CompoundTag) DecoderHandler.decode(customPacketBuffer);
             BlockEntitySolarPanel tileSolarPanel = (BlockEntitySolarPanel) entityPlayer.level().getBlockEntity(pos);
-
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -91,5 +90,4 @@ public class PacketChangeSolarPanel implements IPacket {
     public EnumTypePacket getPacketType() {
         return EnumTypePacket.SERVER;
     }
-
 }

@@ -18,7 +18,6 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
 public class BlockEntityGasWellTank extends BlockEntityMultiBlockElement implements ITank {
-
     private final Fluids fluids;
     private final Fluids.InternalFluidTank fluidTank;
 
@@ -27,7 +26,6 @@ public class BlockEntityGasWellTank extends BlockEntityMultiBlockElement impleme
         this.fluids = this.addComponent(new Fluids(this));
         this.fluidTank = this.fluids.addTankExtract("fluids", 10000);
     }
-
 
     @Override
     public boolean hasOwnInventory() {
@@ -41,7 +39,8 @@ public class BlockEntityGasWellTank extends BlockEntityMultiBlockElement impleme
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenGasWellTank((ContainerMenuGasWellTank) menu);
     }
 
@@ -59,5 +58,4 @@ public class BlockEntityGasWellTank extends BlockEntityMultiBlockElement impleme
     public BlockTileEntity getBlock() {
         return IUItem.gas_well.getBlock(getTeBlock());
     }
-
 }

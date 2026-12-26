@@ -9,7 +9,6 @@ import net.minecraft.world.item.ItemStack;
 import static com.denfop.register.InitMultiBlockSystem.GasReactorMultiBlock;
 
 public class MultiBlockGasReactor {
-
     public static void init() {
         GasReactorMultiBlock.add(GasReactorMultiBlock.getPos(), IGasReactor.class,
                 new ItemStack(IUItem.gas_reactor.getItem(24)),
@@ -106,5 +105,4 @@ public class MultiBlockGasReactor {
             }
         }
     }
-
 }

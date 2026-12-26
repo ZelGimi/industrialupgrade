@@ -8,7 +8,6 @@ import com.denfop.containermenu.ContainerMenuMachineCharger;
 import net.minecraft.resources.ResourceLocation;
 
 public class ScreenMachineCharger<T extends ContainerMenuMachineCharger> extends ScreenMain<ContainerMenuMachineCharger> {
-
     public ScreenMachineCharger(ContainerMenuMachineCharger guiContainer) {
         super(guiContainer);
         this.addComponent(new ScreenWidget(this, this.imageWidth / 2 - 20, 40, EnumTypeComponent.ENERGY_WEIGHT,
@@ -20,5 +19,4 @@ public class ScreenMachineCharger<T extends ContainerMenuMachineCharger> extends
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine.png");
     }
-
 }

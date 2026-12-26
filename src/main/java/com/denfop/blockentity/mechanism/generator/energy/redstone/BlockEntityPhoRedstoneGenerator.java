@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism.generator.energy.redstone;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.blockentity.MultiBlockEntity;
@@ -11,10 +10,9 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityPhoRedstoneGenerator extends BlockEntityBaseRedstoneGenerator {
-
-
     public BlockEntityPhoRedstoneGenerator(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismDouble("photonic_redstone_generator_efficiency", 6.0D), 8, BlocksPhotonicMachine.photonic_redstone_generator, pos, state);
+        super(ModConfig.mechanismDouble("photonic_redstone_generator_efficiency", 6.0D), 8, BlocksPhotonicMachine.photonic_redstone_generator,
+                pos, state);
     }
 
     @Override
@@ -29,5 +27,4 @@ public class BlockEntityPhoRedstoneGenerator extends BlockEntityBaseRedstoneGene
     public BlockTileEntity getBlock() {
         return IUItem.pho_machine.getBlock(getTeBlock().getId());
     }
-
 }

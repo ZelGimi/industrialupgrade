@@ -1,0 +1,89 @@
+{
+  "texture_size": [
+    128,
+    128
+  ],
+  "textures": {
+    "0": "industrialupgrade:block/probe_assembler",
+    "particle": "industrialupgrade:block/probe_assembler"
+  },
+  "elements": [
+    {
+      "from": [
+        7.29,
+        15.62613,
+        -3.20656
+      ],
+      "to": [
+        8.53,
+        16.86613,
+        -0.38656
+      ],
+      "rotation": {
+        "angle": -22.5,
+        "axis": "x",
+        "origin": [
+          8.26,
+          16.52493,
+          1.12698
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            9.625,
+            9.25,
+            9.75,
+            9.375
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            6.25,
+            9.375,
+            6.625,
+            9.5
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            9.375,
+            9.625,
+            9.5,
+            9.75
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            6.625,
+            9.375,
+            7,
+            9.5
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            8.625,
+            9.75,
+            8.5,
+            9.375
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            8.75,
+            9.375,
+            8.625,
+            9.75
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

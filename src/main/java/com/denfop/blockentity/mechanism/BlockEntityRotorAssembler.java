@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.Recipes;
@@ -36,7 +35,6 @@ import java.io.IOException;
 import java.util.List;
 
 public class BlockEntityRotorAssembler extends BlockEntityInventory implements IUpdateTick, IHasRecipe {
-
     public final InventoryRecipes inputSlotA;
     public final Energy energy;
     public final int defaultEnergyConsume;
@@ -47,6 +45,7 @@ public class BlockEntityRotorAssembler extends BlockEntityInventory implements I
     private final SoilPollutionComponent pollutionSoil;
     private final AirPollutionComponent pollutionAir;
     public MachineRecipe recipe;
+    public final RotorAssemblyState rotorAssembly = new RotorAssemblyState();
     public short progress;
     public double guiProgress;
     public int energyConsume;
@@ -57,7 +56,8 @@ public class BlockEntityRotorAssembler extends BlockEntityInventory implements I
         super(BlockBaseMachine3Entity.rotor_assembler, pos, state);
         this.inputSlotA = new InventoryRecipes(this, "rotor_assembler", this);
         inputSlotA.setStackSizeLimit(1);
-        this.defaultEnergyConsume = this.energyConsume = ModConfig.mechanismInt("rotor_assembler_energy_use", 2);
+        this.defaultEnergyConsume = this.energyConsume = ModConfig.mechanismInt("rotor_assembler_energy_use",
+                2);
         this.defaultOperationLength = this.operationLength = 100;
         this.defaultTier = 14;
         this.defaultEnergyStorage = 2 * 100;
@@ -65,8 +65,10 @@ public class BlockEntityRotorAssembler extends BlockEntityInventory implements I
         this.outputSlot = new InventoryOutput(this, 1);
         this.energy = this.addComponent(Energy.asBasicSink(this, defaultEnergyStorage, defaultTier));
         Recipes.recipes.addInitRecipes(this);
-        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("rotor_assembler_soil_pollution_amount", 0.05D)));
-        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("rotor_assembler_air_pollution_amount", 0.05D)));
+        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("rotor_assembler_soil_pollution_amount",
+                0.05D)));
+        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("rotor_assembler_air_pollution_amount",
+                0.05D)));
     }
 
     public static void addRecipe(int meta, int meta1, ItemStack stack) {
@@ -85,18 +87,17 @@ public class BlockEntityRotorAssembler extends BlockEntityInventory implements I
         ));
     }
 
-
     @Override
     public void readContainerPacket(final CustomPacketBuffer customPacketBuffer) {
         super.readContainerPacket(customPacketBuffer);
         try {
             inputSlotA.readFromNbt(getNBTFromSlot(customPacketBuffer));
+            inputSlotA.setStackSizeLimit(1);
             progress = (short) DecoderHandler.decode(customPacketBuffer);
             guiProgress = (double) DecoderHandler.decode(customPacketBuffer);
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     @Override
@@ -161,8 +162,8 @@ public class BlockEntityRotorAssembler extends BlockEntityInventory implements I
 
     public void readFromNBT(CompoundTag nbttagcompound) {
         super.readFromNBT(nbttagcompound);
+        this.inputSlotA.setStackSizeLimit(1);
         this.progress = nbttagcompound.getShort("progress");
-
     }
 
     public CompoundTag writeToNBT(CompoundTag nbttagcompound) {
@@ -173,6 +174,7 @@ public class BlockEntityRotorAssembler extends BlockEntityInventory implements I
 
     public void onLoaded() {
         super.onLoaded();
+        inputSlotA.setStackSizeLimit(1);
         inputSlotA.load();
         this.getOutput();
     }
@@ -190,19 +192,15 @@ public class BlockEntityRotorAssembler extends BlockEntityInventory implements I
                 break;
             }
         }
-
-
     }
 
     public MachineRecipe getOutput() {
         this.recipe = this.inputSlotA.process();
 
-
         return this.recipe;
     }
 
     public void operateOnce(List<ItemStack> processResult) {
-
         this.inputSlotA.consume();
 
         this.outputSlot.addAll(processResult);
@@ -211,10 +209,14 @@ public class BlockEntityRotorAssembler extends BlockEntityInventory implements I
     @Override
     public void updateEntityServer() {
         super.updateEntityServer();
-        if (this.recipe != null && this.energy.canUseEnergy(energyConsume) && !this.inputSlotA.isEmpty() && this.outputSlot.canAdd(
+        if (this.recipe != null && this.energy.canUseEnergy(energyConsume) && !this.inputSlotA.isEmpty() && this.outputSlot
+                .canAdd(
                 this.recipe.getRecipe().getOutput().items)) {
-
+            final int previousAssemblyProgress = this.progress;
             this.progress += 1;
+            final ItemStack assemblyOutput = getAssemblyVisualOutput();
+            rotorAssembly.publish(this, assemblyOutput, this.progress, this.operationLength, true);
+            RotorAssemblyState.weld(this, assemblyOutput, previousAssemblyProgress, this.progress, this.operationLength);
             this.energy.useEnergy(energyConsume);
             double k = this.progress;
 
@@ -223,18 +225,47 @@ public class BlockEntityRotorAssembler extends BlockEntityInventory implements I
                 this.guiProgress = 0;
                 operate(this.recipe);
                 this.progress = 0;
-
             }
-
         } else {
             if (this.recipe == null) {
                 this.progress = 0;
             }
-
-
+            rotorAssembly.publish(this, getAssemblyVisualOutput(), this.progress, this.operationLength, false);
         }
     }
 
+    private ItemStack getAssemblyVisualOutput() {
+        if (this.recipe == null || this.recipe.getRecipe().getOutput().items.isEmpty()) {
+            return ItemStack.EMPTY;
+        }
+        return this.recipe.getRecipe().getOutput().items.get(0);
+    }
+
+    @Override
+    public CustomPacketBuffer writePacket() {
+        CustomPacketBuffer buf = super.writePacket();
+        buf.writeLong(rotorAssembly.snapshot());
+        return buf;
+    }
+
+    @Override
+    public void readPacket(final CustomPacketBuffer buf) {
+        super.readPacket(buf);
+        rotorAssembly.accept(this, buf.readLong(), true);
+    }
+
+    @Override
+    public void updateField(String field, CustomPacketBuffer buf) {
+        if (RotorAssemblyState.FIELD.equals(field)) {
+            try {
+                rotorAssembly.accept(this,(Long) DecoderHandler.decode(buf), false);
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+            return;
+        }
+        super.updateField(field, buf);
+    }
 
     @Override
     public ContainerMenuRotorAssembler getGuiContainer(final Player entityPlayer) {
@@ -243,15 +274,13 @@ public class BlockEntityRotorAssembler extends BlockEntityInventory implements I
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
-
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenRotorAssembler((ContainerMenuRotorAssembler) menu);
     }
 
-
     @Override
     public void onUpdate() {
-
     }
 
     @Override
@@ -268,5 +297,4 @@ public class BlockEntityRotorAssembler extends BlockEntityInventory implements I
     public void setRecipeOutput(final MachineRecipe output) {
         this.recipe = output;
     }
-
 }

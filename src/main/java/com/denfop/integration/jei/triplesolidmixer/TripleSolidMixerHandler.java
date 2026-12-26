@@ -1,6 +1,5 @@
 package com.denfop.integration.jei.triplesolidmixer;
 
-
 import com.denfop.integration.jei.JeiIngredientHelper;
 import com.denfop.integration.jei.IJeiVariantRecipe;
 import com.denfop.api.Recipes;
@@ -12,9 +11,8 @@ import java.util.Arrays;
 import java.util.List;
 
 public class TripleSolidMixerHandler implements IJeiVariantRecipe {
-
     private static final List<TripleSolidMixerHandler> recipes = new ArrayList<>();
-    
+
     private List<List<ItemStack>> inputVariants = new ArrayList<>();
 private final ItemStack input, input1, input2, output, output1;
     private final BaseMachineRecipe container;
@@ -42,7 +40,8 @@ private final ItemStack input, input1, input2, output, output1;
     public static TripleSolidMixerHandler addRecipe(
             ItemStack input, ItemStack input1, ItemStack input2, ItemStack output, ItemStack output1,
             BaseMachineRecipe container) {
-        TripleSolidMixerHandler recipe = new TripleSolidMixerHandler(input, input1, input2, output, output1, container);
+        TripleSolidMixerHandler recipe = new TripleSolidMixerHandler(input, input1, input2, output, output1,
+                container);
         if (recipes.contains(recipe)) {
             return null;
         }
@@ -65,11 +64,10 @@ private final ItemStack input, input1, input2, output, output1;
     public static void initRecipes() {
         for (BaseMachineRecipe container : Recipes.recipes.getRecipeList("triple_solid_mixer")) {
             JeiIngredientHelper.attachInputVariants(addRecipe(container.input.getInputs().get(0).getInputs().get(0),
-                    container.input.getInputs().get(1).getInputs().get(0), container.input.getInputs().get(2).getInputs().get(0),
+                    container.input.getInputs().get(1).getInputs().get(0), container.input.getInputs().get(2).getInputs()
+                    .get(0),
                     container.getOutput().items.get(0), container.getOutput().items.get(1), container
             ), container);
-
-
         }
     }
 
@@ -101,7 +99,6 @@ private final ItemStack input, input1, input2, output, output1;
         return input;
     }
 
-
     public ItemStack getOutput() {
         return output.copy();
     }
@@ -109,8 +106,6 @@ private final ItemStack input, input1, input2, output, output1;
     public boolean matchesInput(ItemStack is) {
         return true;
     }
-
-
 
     @Override
     public void setInputVariants(final List<List<ItemStack>> inputVariants) {

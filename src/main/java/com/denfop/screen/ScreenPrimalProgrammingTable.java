@@ -20,7 +20,6 @@ import java.util.List;
 
 @OnlyIn(Dist.CLIENT)
 public class ScreenPrimalProgrammingTable<T extends ContainerMenuPrimalProgrammingTable> extends ScreenMain<ContainerMenuPrimalProgrammingTable> {
-
     public final ContainerMenuPrimalProgrammingTable container;
     int pointer;
     int prevPointer;
@@ -33,7 +32,6 @@ public class ScreenPrimalProgrammingTable<T extends ContainerMenuPrimalProgrammi
         super(container1);
         this.container = container1;
         this.componentList.clear();
-
     }
 
     @Override
@@ -44,7 +42,7 @@ public class ScreenPrimalProgrammingTable<T extends ContainerMenuPrimalProgrammi
     }
 
     public void handleUpgradeTooltip(int mouseX, int mouseY) {
-        if (mouseX >= 3 && mouseX <= 13 && mouseY >= 3 && mouseY <= 13) {
+        if (mouseX >= 3 && mouseX < 13 && mouseY >= 3 && mouseY < 13) {
             List<String> text = new ArrayList<>();
             text.add(Localization.translate("programming_table.info"));
             List<String> compatibleUpgrades = new ArrayList<>();
@@ -120,7 +118,6 @@ public class ScreenPrimalProgrammingTable<T extends ContainerMenuPrimalProgrammi
         } else {
             pointer--;
         }
-
     }
 
     ;
@@ -130,7 +127,7 @@ public class ScreenPrimalProgrammingTable<T extends ContainerMenuPrimalProgrammi
         int xoffset = (this.width - this.imageWidth) / 2;
         int yoffset = (this.height - this.imageHeight) / 2;
         bindTexture(getTexture());
-        int progress = (int) (34.0F * this.container.base.componentProgress.getBar());
+        int progress = (int)(34.0F * this.container.base.componentProgress.getBar());
         this.drawTexturedModalRect(poseStack, this.guiLeft + 85, this.guiTop + 24, 177, 1, progress, 20);
 
         if (hover) {
@@ -153,15 +150,15 @@ public class ScreenPrimalProgrammingTable<T extends ContainerMenuPrimalProgrammi
                 if (i == 3) {
                     y1 = 172;
                 }
-                this.drawTexturedModalRect(poseStack, this.guiLeft + 20 + k, this.guiTop + 66, 1 + k, y1, 1, 4);
+                this.drawTexturedModalRect(poseStack, this.guiLeft + 20 + k, this.guiTop + 66, 1 + k, y1, 1,
+                        4);
                 k++;
             }
-            this.drawTexturedModalRect(poseStack, this.guiLeft + pointer - 1, this.guiTop + 68, 177, 25, 4, 4);
-
+            this.drawTexturedModalRect(poseStack, this.guiLeft + pointer - 1, this.guiTop + 68, 177, 25, 4,
+                    4);
         }
         bindTexture(new ResourceLocation("industrialupgrade", "textures/gui/infobutton.png"));
         this.drawTexturedRect(poseStack, 3.0D, 3.0D, 10.0D, 10.0D, 0.0D, 0.0D);
-
     }
 
     public String getName() {
@@ -171,5 +168,4 @@ public class ScreenPrimalProgrammingTable<T extends ContainerMenuPrimalProgrammi
     public ResourceLocation getTexture() {
         return new ResourceLocation(Constants.TEXTURES, "textures/gui/guiprogrammingtable.png");
     }
-
 }

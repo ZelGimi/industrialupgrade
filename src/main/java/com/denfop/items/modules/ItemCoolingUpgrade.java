@@ -16,7 +16,6 @@ public class ItemCoolingUpgrade<T extends Enum<T> & SubEnum> extends ItemMain<T>
         super(new Item.Properties(), element);
     }
 
-
     @Override
     public EnumCoolUpgrade getTypeUpgrade(ItemStack stack) {
         return switch (this.getElement().getId()) {

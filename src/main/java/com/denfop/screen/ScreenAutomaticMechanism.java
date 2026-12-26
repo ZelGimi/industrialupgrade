@@ -15,7 +15,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 
 public class ScreenAutomaticMechanism<T extends ContainerMenuAutomaticMechanism> extends ScreenMain<ContainerMenuAutomaticMechanism> {
-
     public ScreenAutomaticMechanism(ContainerMenuAutomaticMechanism guiContainer) {
         super(guiContainer);
         this.imageWidth = 212;
@@ -40,7 +39,8 @@ public class ScreenAutomaticMechanism<T extends ContainerMenuAutomaticMechanism>
     }
 
     @Override
-    protected void drawGuiContainerBackgroundLayer(GuiGraphics poseStack, final float partialTicks, final int mouseX, final int mouseY) {
+    protected void drawGuiContainerBackgroundLayer(GuiGraphics poseStack, final float partialTicks, final int mouseX,
+            final int mouseY) {
         super.drawGuiContainerBackgroundLayer(poseStack, partialTicks, mouseX, mouseY);
         for (int index = 0; index < 6; index++) {
             Direction facing = Direction.values()[index];
@@ -49,14 +49,14 @@ public class ScreenAutomaticMechanism<T extends ContainerMenuAutomaticMechanism>
             bindTexture();
             switch (upgrade) {
                 case EXTRACT:
-                    new ItemStackWidget(this, 115, 24 + 18 * index, () -> IUItem.ejectorUpgrade).drawBackground(poseStack,
+                    new ItemStackWidget(this, 115, 24 + 18 * index,() -> IUItem.ejectorUpgrade).drawBackground(poseStack,
                             this.guiLeft,
                             this.guiTop
                     );
                     break;
                 case PULLING:
                 case EXT_PUL:
-                    new ItemStackWidget(this, 115, 24 + 18 * index, () -> IUItem.pullingUpgrade).drawBackground(poseStack,
+                    new ItemStackWidget(this, 115, 24 + 18 * index,() -> IUItem.pullingUpgrade).drawBackground(poseStack,
                             this.guiLeft,
                             this.guiTop
                     );
@@ -67,7 +67,8 @@ public class ScreenAutomaticMechanism<T extends ContainerMenuAutomaticMechanism>
                             Constants.MOD_ID,
                             "textures/gui/gui_progressbars.png"
                     ));
-                    drawTexturedModalRect(poseStack, this.guiLeft + 118, this.guiTop + 27 + 18 * index, 85, 60, 11, 11);
+                    drawTexturedModalRect(poseStack, this.guiLeft + 118, this.guiTop + 27 + 18 * index, 85,
+                            60, 11, 11);
                     break;
             }
         }
@@ -118,21 +119,23 @@ public class ScreenAutomaticMechanism<T extends ContainerMenuAutomaticMechanism>
             switch (upgrade) {
                 case EXTRACT:
                     new TooltipWidget(this, 115, 24 + 18 * index, 18, 18)
-                            .withTooltip(com.denfop.utils.ModUtils.cleanComponentString(IUItem.ejectorUpgrade.getDisplayName().getString()))
+                            .withTooltip(IUItem.ejectorUpgrade.getHoverName().getString())
                             .drawForeground(poseStack, par1, par2);
                     break;
                 case PULLING:
                     new TooltipWidget(this, 115, 24 + 18 * index, 18, 18)
-                            .withTooltip(com.denfop.utils.ModUtils.cleanComponentString(IUItem.pullingUpgrade.getDisplayName().getString()))
+                            .withTooltip(IUItem.pullingUpgrade.getHoverName().getString())
                             .drawForeground(poseStack, par1, par2);
                     break;
                 case EXT_PUL:
                     new TooltipWidget(this, 115, 24 + 18 * index, 18, 18)
-                            .withTooltip(com.denfop.utils.ModUtils.cleanComponentString(IUItem.ejectorUpgrade.getDisplayName().getString()) + "\n" + com.denfop.utils.ModUtils.cleanComponentString(IUItem.pullingUpgrade.getDisplayName().getString()))
+                            .withTooltip(IUItem.ejectorUpgrade.getHoverName().getString() + "\n" + IUItem.pullingUpgrade
+                            .getHoverName().getString())
                             .drawForeground(poseStack, par1, par2);
                     break;
                 case NONE:
-                    new TooltipWidget(this, 115, 24 + 18 * index, 18, 18).withTooltip(Localization.translate("iu.tooltip.none")).drawForeground(poseStack, par1, par2);
+                    new TooltipWidget(this, 115, 24 + 18 * index, 18, 18).withTooltip(Localization.translate("iu.tooltip.none"))
+                            .drawForeground(poseStack, par1, par2);
                     break;
             }
         }
@@ -142,5 +145,4 @@ public class ScreenAutomaticMechanism<T extends ContainerMenuAutomaticMechanism>
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guiautomaticmechanism.png");
     }
-
 }

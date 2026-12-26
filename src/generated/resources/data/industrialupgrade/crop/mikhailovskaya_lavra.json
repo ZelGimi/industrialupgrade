@@ -1,0 +1,55 @@
+{
+  "bee_combine": false,
+  "biome_groups": [
+    "biome"
+  ],
+  "chance": 3,
+  "combine": true,
+  "drops": [
+    {
+      "count": 1,
+      "item": "industrialupgrade:smalldust/mikhail"
+    }
+  ],
+  "growth_speed": 1.0,
+  "growth_ticks": 6000,
+  "ignore_soil": false,
+  "incompatible": [],
+  "light": 3,
+  "name": "mikhailovskaya_lavra",
+  "night": false,
+  "parents": [
+    "industrialupgrade:lead_stream",
+    "industrialupgrade:blue_orchid"
+  ],
+  "pest_resistance": 50,
+  "planting_items": [],
+  "render": 1,
+  "seed_count": 1,
+  "soil": "michalov",
+  "stage_count": 4,
+  "stages": [
+    {
+      "model": 1,
+      "texture": "industrialupgrade:block/crop/mikhailovskaya_lavra_0"
+    },
+    {
+      "model": 1,
+      "texture": "industrialupgrade:block/crop/mikhailovskaya_lavra_1"
+    },
+    {
+      "model": 1,
+      "texture": "industrialupgrade:block/crop/mikhailovskaya_lavra_2"
+    },
+    {
+      "model": 1,
+      "texture": "industrialupgrade:block/crop/mikhailovskaya_lavra_3"
+    }
+  ],
+  "sun": true,
+  "texture_base": "industrialupgrade:blocks/crop/mikhailovskaya_lavra",
+  "water_requirement": 1,
+  "weather_resistance": 0,
+  "weed_chance": 40,
+  "yield": 1
+}

@@ -24,14 +24,14 @@ import net.minecraft.resources.ResourceLocation;
 import javax.annotation.Nonnull;
 
 public class GasWellCategory extends ScreenMain implements IRecipeCategory<GasWellHandler> {
-
     private final IDrawableStatic bg;
     private final JeiInform jeiInform;
 
     public GasWellCategory(
             final IGuiHelper guiHelper, JeiInform jeiInform
     ) {
-        super(((BlockEntityOilRefiner) BlockRefinerEntity.refiner.getDummyTe()).getGuiContainer(Minecraft.getInstance().player));
+        super(((BlockEntityOilRefiner) BlockRefinerEntity.refiner.getDummyTe()).getGuiContainer(Minecraft.getInstance()
+                .player));
         this.jeiInform = jeiInform;
         this.title = net.minecraft.network.chat.Component.literal(getTitles());
         bg = guiHelper.createDrawable(new ResourceLocation(Constants.MOD_ID, "textures/gui/common3" +
@@ -39,7 +39,6 @@ public class GasWellCategory extends ScreenMain implements IRecipeCategory<GasWe
                 140
         );
     }
-
 
     @Nonnull
     @Override
@@ -58,13 +57,12 @@ public class GasWellCategory extends ScreenMain implements IRecipeCategory<GasWe
         return bg;
     }
 
-
     @Override
-    public void draw(GasWellHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX, double mouseY) {
+    public void draw(GasWellHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX,
+            double mouseY) {
         drawSplitString(stack, Localization.translate(recipe.output), 5, 3,
                 140 - 5, 4210752
         );
-
     }
 
     @Override
@@ -72,10 +70,7 @@ public class GasWellCategory extends ScreenMain implements IRecipeCategory<GasWe
         builder.addInvisibleIngredients(RecipeIngredientRole.OUTPUT).addFluidStack(recipe.input, 1);
     }
 
-
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guivein.png");
     }
-
-
 }

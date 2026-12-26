@@ -42,5 +42,4 @@ public class ItemMesh extends ItemDamage implements IItemTab {
         tooltip.add(Component.translatable("iu.reactoritem.durability")
                 .append(" " + (this.getMaxCustomDamage(stack) - this.getCustomDamage(stack)) + "/" + this.getMaxCustomDamage(stack)));
     }
-
 }

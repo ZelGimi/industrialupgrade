@@ -22,7 +22,8 @@ public class SpaceBodyRecipe implements Recipe<Container> {
     public final List<IInputItemStack> input;
     private final ResourceLocation id;
 
-    public SpaceBodyRecipe(ResourceLocation id, String bodyName, Integer percent, Integer chance, String roverType, String operationType, List<IInputItemStack> input) {
+    public SpaceBodyRecipe(ResourceLocation id, String bodyName, Integer percent, Integer chance, String roverType,
+            String operationType, List<IInputItemStack> input) {
         this.id = id;
         this.bodyName = bodyName;
         this.percent = percent;
@@ -42,7 +43,6 @@ public class SpaceBodyRecipe implements Recipe<Container> {
         return ItemStack.EMPTY;
     }
 
-
     @Override
     public boolean canCraftInDimensions(int width, int height) {
         return true;
@@ -53,12 +53,10 @@ public class SpaceBodyRecipe implements Recipe<Container> {
         return ItemStack.EMPTY;
     }
 
-
     @Override
     public ResourceLocation getId() {
         return id;
     }
-
 
     @Override
     public RecipeSerializer<?> getSerializer() {

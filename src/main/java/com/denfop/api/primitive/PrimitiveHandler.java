@@ -6,7 +6,6 @@ import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
 public class PrimitiveHandler {
-
     static Map<EnumPrimitive, Map<UUID, Double>> mapPrimitives = new ConcurrentHashMap<>();
 
     public static Map<UUID, Double> getPlayersData(EnumPrimitive enumPrimitive) {
@@ -25,5 +24,4 @@ public class PrimitiveHandler {
     public static Map<EnumPrimitive, Map<UUID, Double>> getMapPrimitives() {
         return mapPrimitives;
     }
-
 }

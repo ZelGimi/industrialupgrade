@@ -132,5 +132,4 @@ public class ItemPlate<T extends Enum<T> & SubEnum> extends ItemMain<T> implemen
             return this.ID;
         }
     }
-
 }

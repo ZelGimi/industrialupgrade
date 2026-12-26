@@ -32,12 +32,10 @@ public class ItemBlockOre extends ItemBlockCore<BlockOre.Type> implements IItemT
         return this.nameItem + ".name";
     }
 
-
     @Override
     public Item getItem() {
         return this;
     }
-
 
     @Override
     public String[] getTags() {

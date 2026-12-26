@@ -12,7 +12,6 @@ import com.denfop.api.space.colonies.enums.EnumHousesLevel;
 import com.denfop.api.space.colonies.enums.EnumProtectionLevel;
 import com.denfop.api.space.colonies.enums.EnumTypeFactory;
 import com.denfop.api.space.colonies.enums.EnumTypeSolarPanel;
-import com.denfop.api.space.fakebody.Data;
 import com.denfop.network.packet.PacketSuccessUpdateColony;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
@@ -25,7 +24,6 @@ import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 
 public class ColonyNet implements IColonyNet {
-
     Map<UUID, List<IColony>> fakePlayerListMap;
     List<IColony> colonyList;
     List<UUID> fakePlayerList;
@@ -47,10 +45,10 @@ public class ColonyNet implements IColonyNet {
 
     @Override
     public boolean canAddColony(final IBody body, final Player player) {
-        final Data data = SpaceNet.instance
+        final Double data = SpaceNet.instance
                 .getFakeSpaceSystem()
                 .getDataFromUUID(player.getUUID())
-                .get(body);
+                .get(body.getName());
         if (data == null) {
             return false;
         }
@@ -236,6 +234,16 @@ public class ColonyNet implements IColonyNet {
     }
 
     @Override
+    public Map<IBody, List<DataItem<FluidStack>>> getFluidsFromBody() {
+        return bodyFluidStackList;
+    }
+
+    @Override
+    public Map<IBody, List<DataItem<ItemStack>>> getItemsFromBody() {
+        return bodyItemStackList;
+    }
+
+    @Override
     public List<DataItem<FluidStack>> getFluidsFromBody(final IBody body) {
         return bodyFluidStackList.getOrDefault(body, Collections.emptyList());
     }
@@ -286,7 +294,6 @@ public class ColonyNet implements IColonyNet {
             IColony colonies = new Colony(nbt2, player);
             list.add(colonies);
             colonyList.add(colonies);
-
         }
         sends.put(player, list1);
         fakePlayerListMap.put(player, new ArrayList<>(list));
@@ -351,5 +358,4 @@ public class ColonyNet implements IColonyNet {
             }
         }
     }
-
 }

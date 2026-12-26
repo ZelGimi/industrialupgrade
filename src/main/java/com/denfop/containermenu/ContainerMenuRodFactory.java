@@ -4,7 +4,6 @@ import com.denfop.blockentity.mechanism.BlockEntityRodFactory;
 import net.minecraft.world.entity.player.Player;
 
 public class ContainerMenuRodFactory extends ContainerMenuFullInv<BlockEntityRodFactory> {
-
     public ContainerMenuRodFactory(BlockEntityRodFactory tileEntityRodFactory, Player var1) {
         super(var1, tileEntityRodFactory);
         if (tileEntityRodFactory.type == 0) {
@@ -69,5 +68,4 @@ public class ContainerMenuRodFactory extends ContainerMenuFullInv<BlockEntityRod
             addSlotToContainer(new SlotInvSlot(tileEntityRodFactory.upgradeSlot, i, 152, 8 + i * 18));
         }
     }
-
 }

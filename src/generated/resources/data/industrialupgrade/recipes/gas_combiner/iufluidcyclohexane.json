@@ -1,0 +1,26 @@
+{
+  "type": "industrialupgrade:gas_combiner",
+  "inputs": [
+    {
+      "type": "fluid",
+      "amount": 300,
+      "id": "industrialupgrade:iufluidbenzene",
+      "toFluidRecipe": true
+    },
+    {
+      "type": "fluid",
+      "amount": 900,
+      "id": "industrialupgrade:iufluidhydrogen",
+      "toFluidRecipe": true
+    }
+  ],
+  "isFluidRecipe": true,
+  "outputs": [
+    {
+      "type": "fluid",
+      "amount": 300,
+      "id": "industrialupgrade:iufluidcyclohexane",
+      "toFluidRecipe": true
+    }
+  ]
+}

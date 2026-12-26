@@ -18,7 +18,6 @@ import java.util.Collections;
 
 @OnlyIn(Dist.CLIENT)
 public class ScreenPlasticPlateCreator<T extends ContainerMenuPlasticPlateCreator> extends ScreenMain<ContainerMenuPlasticPlateCreator> {
-
     public final ContainerMenuPlasticPlateCreator container;
 
     public ScreenPlasticPlateCreator(ContainerMenuPlasticPlateCreator container1) {
@@ -47,11 +46,11 @@ public class ScreenPlasticPlateCreator<T extends ContainerMenuPlasticPlateCreato
                         Collections.singletonList(this.container.base.input_slot)
                 ))
         ));
-        this.addComponent(new ScreenWidget(this, 58, 35, EnumTypeComponent.ENERGY, new WidgetDefault<>(this.container.base.energy)));
+        this.addComponent(new ScreenWidget(this, 58, 35, EnumTypeComponent.ENERGY, new WidgetDefault<>(this.container.base
+                .energy)));
 
         this.addWidget(TankWidget.createNormal(this, 6, 5, container.base.fluidTank));
     }
-
 
     protected void drawGuiContainerBackgroundLayer(GuiGraphics poseStack, float f, int x, int y) {
         super.drawGuiContainerBackgroundLayer(poseStack, f, x, y);
@@ -68,5 +67,4 @@ public class ScreenPlasticPlateCreator<T extends ContainerMenuPlasticPlateCreato
     public ResourceLocation getTexture() {
         return new ResourceLocation(Constants.TEXTURES, "textures/gui/guimachine.png");
     }
-
 }

@@ -15,12 +15,10 @@ public class ItemBlockDeposits extends ItemBlockCore<BlockDeposits.Type> {
 
     @Override
     public Component getName(ItemStack pStack) {
-        return getBlock().getCloneItemStack(null, null, null).getDisplayName();
+        return getBlock().getCloneItemStack(null, null, null).getHoverName();
     }
-
 
     @Override
     public void fillItemCategory(CreativeModeTab p_40569_, NonNullList<ItemStack> p_40570_) {
-
     }
 }

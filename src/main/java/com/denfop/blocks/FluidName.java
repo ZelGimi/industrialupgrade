@@ -7,7 +7,6 @@ import net.minecraft.world.level.material.Fluid;
 import net.minecraftforge.registries.RegistryObject;
 
 public enum FluidName implements SubEnum {
-
     fluidneutron,
     fluidhelium,
     fluidgasoline,
@@ -113,7 +112,6 @@ public enum FluidName implements SubEnum {
     fluidnitrogenhydride(),
     fluidnitrogendioxide(),
     fluidnitricacid(),
-
 
     fluidbenzene,
 
@@ -226,7 +224,6 @@ public enum FluidName implements SubEnum {
     private RegistryObject<IUFluid> instance;
     private FluidHandler handler;
 
-
     FluidName(FluidName fluidName) {
         this(true);
         this.fluidname = fluidName;
@@ -274,14 +271,16 @@ public enum FluidName implements SubEnum {
                 return new ResourceLocation(Constants.MOD_ID, "block/fluid/molten_flow");
             } else {
                 String type = flowing && this.hasFlowTexture ? "flow" : "still";
-                return new ResourceLocation(Constants.MOD_ID, "block/fluid/" + this.name().substring(5).toLowerCase() + "_" + type);
+                return new ResourceLocation(Constants.MOD_ID, "block/fluid/" + this.name().substring(5).toLowerCase()
+                        + "_" + type);
             }
         } else {
             if (fluidname.name().startsWith("fluidmolten")) {
                 return new ResourceLocation(Constants.MOD_ID, "block/fluid/molten_flow");
             } else {
                 String type = flowing && this.hasFlowTexture ? "flow" : "still";
-                return new ResourceLocation(Constants.MOD_ID, "block/fluid/" + fluidname.name().substring(5).toLowerCase() + "_" + type);
+                return new ResourceLocation(Constants.MOD_ID, "block/fluid/" + fluidname.name().substring(5).toLowerCase()
+                        + "_" + type);
             }
         }
     }
@@ -289,7 +288,6 @@ public enum FluidName implements SubEnum {
     public boolean hasInstance() {
         return this.instance != null;
     }
-
 
     public RegistryObject<IUFluid> getInstance() {
         if (this.instance == null) {

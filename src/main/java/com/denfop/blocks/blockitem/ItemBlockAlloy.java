@@ -12,16 +12,13 @@ public class ItemBlockAlloy extends ItemBlockCore<BlocksAlloy.Type> implements I
         super(p_40565_, element, new Properties(), IUCore.RecourseTab);
     }
 
-
     @Override
     public Item getItem() {
         return this;
     }
 
-
     public String getDescriptionId() {
         if (this.nameItem == null) {
-
             this.nameItem = "iu." + this.getElement().getName() + "_block.name";
         }
 
@@ -30,6 +27,7 @@ public class ItemBlockAlloy extends ItemBlockCore<BlocksAlloy.Type> implements I
 
     @Override
     public String[] getTags() {
-        return new String[]{"forge:storage_blocks/" + getElement().getName().replace("_", "").replace("_", ""), "forge:storage_blocks"};
+        return new String[]{"forge:storage_blocks/" + getElement().getName().replace("_", "").replace("_",
+                    ""), "forge:storage_blocks"};
     }
 }

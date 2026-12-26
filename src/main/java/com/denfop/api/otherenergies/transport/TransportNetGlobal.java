@@ -1,6 +1,5 @@
 package com.denfop.api.otherenergies.transport;
 
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.Level;
@@ -10,8 +9,6 @@ import java.util.Map;
 import java.util.WeakHashMap;
 
 public class TransportNetGlobal implements ITransportNet {
-
-
     public static TransportNetGlobal instance;
     private static Map<ResourceKey<Level>, TransportNetLocal> worldToEnergyNetMap;
 
@@ -42,14 +39,12 @@ public class TransportNetGlobal implements ITransportNet {
         return TransportNetGlobal.worldToEnergyNetMap.get(world.dimension());
     }
 
-
     public static void onTickEnd(final Level world) {
         final TransportNetLocal energyNet = getForWorld(world);
         if (energyNet != null) {
             energyNet.onTickEnd();
         }
     }
-
 
     @Override
     public ITransportTile getSubTile(final Level var1, final BlockPos var2) {
@@ -61,7 +56,7 @@ public class TransportNetGlobal implements ITransportNet {
     }
 
     @Override
-    public <T extends BlockEntity & ITransportTile> void addTile(final T var1) {
+    public<T extends BlockEntity & ITransportTile> void addTile(final T var1) {
         final TransportNetLocal local = getForWorld(var1.getLevel());
         local.addTile(var1);
     }
@@ -71,5 +66,4 @@ public class TransportNetGlobal implements ITransportNet {
         final TransportNetLocal local = getForWorld(((BlockEntity) var1).getLevel());
         local.removeTile(var1);
     }
-
 }

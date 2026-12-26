@@ -13,14 +13,12 @@ import java.util.Collections;
 import java.util.List;
 
 public class InventorySubstitute extends Inventory {
-
     private final BlockEntityEnergySubstitute tile;
 
     public InventorySubstitute(BlockEntityEnergySubstitute tileEntityEnergySubstitute) {
         super(tileEntityEnergySubstitute, TypeItemSlot.INPUT, 16);
         this.tile = tileEntityEnergySubstitute;
     }
-
 
     public boolean addAll(List<ItemStack> stacks) {
         return this.add(stacks, false);
@@ -76,7 +74,8 @@ public class InventorySubstitute extends Inventory {
                     ItemBlockTileEntity<BlockCableEntity> cable1 = IUItem.cable.getItem(stack);
                     boolean need = false;
                     for (CableItem cableItem : cableItemList) {
-                        if (cableItem.equals(new CableItem(((CableType) ((BlockEntityCable) cable1.getElement().getDummyTe()).cableItem).capacity,
+                        if (cableItem.equals(new CableItem(((CableType)((BlockEntityCable) cable1.getElement().getDummyTe())
+                                .cableItem).capacity,
                                 stack.getCount(), stack
                         ))) {
                             cableItem.addCount(stack.getCount());
@@ -85,12 +84,11 @@ public class InventorySubstitute extends Inventory {
                         }
                     }
                     if (!need) {
-                        cableItemList.add(new CableItem(((CableType) ((BlockEntityCable) cable1.getElement().getDummyTe()).cableItem).capacity,
+                        cableItemList.add(new CableItem(((CableType)((BlockEntityCable) cable1.getElement().getDummyTe())
+                                .cableItem).capacity,
                                 stack.getCount(), stack
                         ));
                     }
-
-
                 }
 
                 this.tile.setCableItemList(cableItemList);
@@ -99,11 +97,8 @@ public class InventorySubstitute extends Inventory {
                         cableItem.getProvider(),
                         cableItem
                 ));
-
             }
         } catch (Exception ignored) {
         }
-
     }
-
 }

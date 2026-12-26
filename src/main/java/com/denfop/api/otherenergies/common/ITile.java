@@ -1,6 +1,5 @@
 package com.denfop.api.otherenergies.common;
 
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 
@@ -8,7 +7,6 @@ import java.util.List;
 import java.util.Map;
 
 public interface ITile {
-
     BlockPos getPos();
 
     long getIdNetwork();

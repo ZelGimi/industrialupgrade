@@ -26,7 +26,6 @@ import net.minecraft.resources.ResourceLocation;
 import javax.annotation.Nonnull;
 
 public class CrystallizeCategory extends ScreenMain implements IRecipeCategory<CrystallizeHandler> {
-
     private final IDrawableStatic bg;
     JeiInform jeiInform;
     private int progress = 0;
@@ -35,11 +34,13 @@ public class CrystallizeCategory extends ScreenMain implements IRecipeCategory<C
     public CrystallizeCategory(
             IGuiHelper guiHelper, JeiInform jeiInform
     ) {
-        super(((BlockEntityEnchanterBooks) BlockBaseMachine3Entity.enchanter_books.getDummyTe()).getGuiContainer(Minecraft.getInstance().player));
+        super(((BlockEntityEnchanterBooks) BlockBaseMachine3Entity.enchanter_books.getDummyTe()).getGuiContainer(Minecraft
+                .getInstance().player));
 
         this.jeiInform = jeiInform;
         this.title = net.minecraft.network.chat.Component.literal(getTitles());
-        bg = guiHelper.createDrawable(new ResourceLocation(Constants.MOD_ID, "textures/gui/guicrystallize" +
+        bg = guiHelper.createDrawable(new ResourceLocation(Constants.MOD_ID, "textures/gui/guicrystallize"
+                +
                         ".png"), 5, 5, 140,
                 75
         );
@@ -56,7 +57,6 @@ public class CrystallizeCategory extends ScreenMain implements IRecipeCategory<C
         return Localization.translate(ItemStackHelper.fromData(IUItem.basemachine2, 1, 39).getDescriptionId());
     }
 
-
     @Nonnull
     @Override
     public IDrawable getBackground() {
@@ -64,11 +64,12 @@ public class CrystallizeCategory extends ScreenMain implements IRecipeCategory<C
     }
 
     @Override
-    public void draw(CrystallizeHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX, double mouseY) {
+    public void draw(CrystallizeHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX,
+            double mouseY) {
         progress++;
         energy++;
         int energylevel = (int) Math.min(51.0F * energy / 100, 51.0F);
-        int xScale = (int) (34 * progress / 100);
+        int xScale = (int)(34 * progress / 100);
 
         if (xScale > 34) {
             progress = 0;
@@ -76,16 +77,14 @@ public class CrystallizeCategory extends ScreenMain implements IRecipeCategory<C
 
         bindTexture(getTexture());
 
-
         drawTexturedModalRect(stack,
                 25 + 1, 12 + 51 - energylevel, 179, 2 + 51 - energylevel,
                 5, energylevel
         );
 
-
         drawTexturedModalRect(stack, +66 - 5, +34 - 5, 177, 60, xScale, 18);
         drawSplitString(stack,
-                Localization.translate("iu.need_info") +ModUtils.getString(recipe.getNeed()) + Localization.translate("iu.need_info_matter"),
+                Localization.translate("iu.need_info") + ModUtils.getString(recipe.getNeed()) + Localization.translate("iu.need_info_matter"),
                 79,
                 54,
                 150 - 69,
@@ -99,10 +98,7 @@ public class CrystallizeCategory extends ScreenMain implements IRecipeCategory<C
         builder.addSlot(RecipeIngredientRole.OUTPUT, 105, 30).addItemStack(recipe.getOutput());
     }
 
-
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guicrystallize.png");
     }
-
-
 }

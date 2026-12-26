@@ -48,17 +48,16 @@ import java.util.Set;
 import java.util.function.Supplier;
 
 public class ProfessionHamletPiece extends ScatteredFeaturePiece {
-
     public static final int WIDTH = 58;
     public static final int HEIGHT = 20;
     public static final int DEPTH = 42;
 
     private static final HouseSlot[] HOUSE_SLOTS = new HouseSlot[]{
-            new HouseSlot(2, 2),
-            new HouseSlot(15, 2),
-            new HouseSlot(28, 2),
-            new HouseSlot(41, 2),
-            new HouseSlot(2, 19)
+        new HouseSlot(2, 2),
+                new HouseSlot(15, 2),
+                new HouseSlot(28, 2),
+                new HouseSlot(41, 2),
+                new HouseSlot(2, 19)
     };
 
     private final boolean includeNuclear;
@@ -141,11 +140,11 @@ public class ProfessionHamletPiece extends ScatteredFeaturePiece {
 
     private ProfessionHouseKind[] createDeterministicLayout(final BlockPos origin) {
         final ProfessionHouseKind[] layout = new ProfessionHouseKind[]{
-                ProfessionHouseKind.ENGINEER,
-                ProfessionHouseKind.MECHANIC,
-                ProfessionHouseKind.METALLURG,
-                ProfessionHouseKind.CHEMIST,
-                ProfessionHouseKind.BOTANIST
+            ProfessionHouseKind.ENGINEER,
+                    ProfessionHouseKind.MECHANIC,
+                    ProfessionHouseKind.METALLURG,
+                    ProfessionHouseKind.CHEMIST,
+                    ProfessionHouseKind.BOTANIST
         };
 
         final long seed = 341873128712L * origin.getX()
@@ -176,11 +175,11 @@ public class ProfessionHamletPiece extends ScatteredFeaturePiece {
         final int[] saved = tag.getIntArray("HouseLayout");
         if (saved.length != HOUSE_SLOTS.length) {
             return new ProfessionHouseKind[]{
-                    ProfessionHouseKind.ENGINEER,
-                    ProfessionHouseKind.MECHANIC,
-                    ProfessionHouseKind.METALLURG,
-                    ProfessionHouseKind.CHEMIST,
-                    ProfessionHouseKind.BOTANIST
+                ProfessionHouseKind.ENGINEER,
+                        ProfessionHouseKind.MECHANIC,
+                        ProfessionHouseKind.METALLURG,
+                        ProfessionHouseKind.CHEMIST,
+                        ProfessionHouseKind.BOTANIST
             };
         }
 
@@ -200,7 +199,8 @@ public class ProfessionHamletPiece extends ScatteredFeaturePiece {
     private VillagePalette resolvePalette(final WorldGenLevel level) {
         final int centerX = this.getWorldX(WIDTH / 2, DEPTH / 2);
         final int centerZ = this.getWorldZ(WIDTH / 2, DEPTH / 2);
-        final ResourceKey<Biome> biomeKey = level.getBiome(new BlockPos(centerX, this.getWorldY(1), centerZ)).unwrapKey().orElse(null);
+        final ResourceKey<Biome> biomeKey = level.getBiome(new BlockPos(centerX, this.getWorldY(1), centerZ)).unwrapKey()
+                .orElse(null);
         final String path = biomeKey == null ? "" : biomeKey.location().getPath();
 
         final BiomeStyle style;
@@ -385,7 +385,8 @@ public class ProfessionHamletPiece extends ScatteredFeaturePiece {
                 case MECHANIC -> this.buildMechanicGarage(level, box, random, chunkPos, slot.x, slot.z, palette);
                 case METALLURG -> this.buildMetallurgForge(level, box, random, chunkPos, slot.x, slot.z, palette);
                 case CHEMIST -> this.buildChemistLab(level, box, random, chunkPos, slot.x, slot.z, palette);
-                case BOTANIST -> this.buildBotanistHomestead(level, box, random, chunkPos, slot.x, slot.z, palette);
+                case BOTANIST -> this.buildBotanistHomestead(level, box, random, chunkPos, slot.x, slot.z,
+                        palette);
             }
         }
     }
@@ -484,7 +485,8 @@ public class ProfessionHamletPiece extends ScatteredFeaturePiece {
         this.placeWindow(level, box, minX, 2, baseZ + 3, palette.window);
 
         this.placeJobBlock(level, box, baseX + 2, 1, baseZ + 2,
-                withFacing(IUItem.basemachine2.getObject(BlockBaseMachine3Entity.generator_iu.getId()).get().defaultBlockState(), Direction.SOUTH));
+                withFacing(IUItem.basemachine2.getObject(BlockBaseMachine3Entity.generator_iu.getId()).get().defaultBlockState(),
+                Direction.SOUTH));
         this.placeBlock(level, Blocks.BLAST_FURNACE.defaultBlockState(), baseX + 6, 1, baseZ + 2, box);
         this.placeBlock(level, Blocks.SMITHING_TABLE.defaultBlockState(), baseX + 6, 1, baseZ + 4, box);
         this.placeBlock(level, Blocks.BARREL.defaultBlockState(), baseX + 1, 1, baseZ + 4, box);
@@ -534,7 +536,8 @@ public class ProfessionHamletPiece extends ScatteredFeaturePiece {
         this.placeBlock(level, Blocks.BLAST_FURNACE.defaultBlockState(), baseX + 7, 1, baseZ + 2, box);
         this.placeBlock(level, Blocks.SMITHING_TABLE.defaultBlockState(), baseX + 7, 1, baseZ + 5, box);
         this.placeBlock(level, Blocks.CHAIN.defaultBlockState(), baseX + 4, 4, baseZ + 3, box);
-        this.placeBlock(level, Blocks.LANTERN.defaultBlockState().setValue(LanternBlock.HANGING, true), baseX + 4, 3, baseZ + 3, box);
+        this.placeBlock(level, Blocks.LANTERN.defaultBlockState().setValue(LanternBlock.HANGING, true), baseX
+                + 4, 3, baseZ + 3, box);
         this.placeBlock(level, Blocks.CAULDRON.defaultBlockState(), baseX + 3, 1, baseZ + 5, box);
         this.placeBlock(level, Blocks.CHEST.defaultBlockState(), baseX + 0, 1, baseZ + 5, box);
         this.placeBlock(level, Blocks.CHEST.defaultBlockState(), baseX + 1, 1, baseZ + 5, box);
@@ -565,7 +568,8 @@ public class ProfessionHamletPiece extends ScatteredFeaturePiece {
         final BlockState cleanWall = this.getLabWall(palette);
 
         this.buildCleanLabHouse(level, box, minX, minZ, maxX, maxZ, palette);
-        this.buildInsetSecondFloor(level, box, baseX + 1, baseZ + 1, baseX + 7, baseZ + 4, cleanWall, palette, 5, 7, true);
+        this.buildInsetSecondFloor(level, box, baseX + 1, baseZ + 1, baseX + 7, baseZ + 4, cleanWall, palette,
+                5, 7, true);
         this.placeDoorway(level, box, baseX + 4, 1, maxZ, Direction.SOUTH, palette.doorBlock);
         this.buildCoveredPorch(level, box, baseX + 2, baseX + 6, maxZ + 1, palette);
         this.buildChemistStairs(level, box, baseX + 7, baseZ + 3, palette);
@@ -616,7 +620,8 @@ public class ProfessionHamletPiece extends ScatteredFeaturePiece {
         final int greenhouseMaxZ = baseZ + 6;
 
         this.buildFramedHouse(level, box, mainMinX, mainMinZ, mainMaxX, mainMaxZ, palette, 4);
-        this.buildGreenhouseAnnex(level, box, greenhouseMinX, greenhouseMinZ, greenhouseMaxX, greenhouseMaxZ, palette);
+        this.buildGreenhouseAnnex(level, box, greenhouseMinX, greenhouseMinZ, greenhouseMaxX, greenhouseMaxZ,
+                palette);
         this.clearVolume(level, box, mainMaxX, 1, baseZ + 3, greenhouseMinX, 2, baseZ + 4);
         this.placeBlock(level, palette.trim, mainMaxX, 3, baseZ + 3, box);
         this.placeBlock(level, palette.trim, mainMaxX, 3, baseZ + 4, box);
@@ -643,12 +648,18 @@ public class ProfessionHamletPiece extends ScatteredFeaturePiece {
         this.placeBlock(level, Blocks.AIR.defaultBlockState(), baseX + 1, 2, baseZ + 1, box);
         this.placeBlock(level, Blocks.AIR.defaultBlockState(), baseX + 2, 2, baseZ + 1, box);
 
-        this.placeBlock(level, Blocks.BARREL.defaultBlockState(), greenhouseMinX + 1, 1, greenhouseMinZ + 1, box);
-        this.placeBlock(level, Blocks.POTTED_FERN.defaultBlockState(), greenhouseMinX + 1, 2, greenhouseMinZ + 1, box);
-        this.placeBlock(level, Blocks.BARREL.defaultBlockState(), greenhouseMaxX - 1, 1, greenhouseMaxZ - 1, box);
-        this.placeBlock(level, Blocks.POTTED_DANDELION.defaultBlockState(), greenhouseMaxX - 1, 2, greenhouseMaxZ - 1, box);
-        this.placeBlock(level, Blocks.MOSS_BLOCK.defaultBlockState(), greenhouseMinX + 1, 1, greenhouseMinZ + 3, box);
-        this.placeBlock(level, Blocks.FLOWERING_AZALEA.defaultBlockState(), greenhouseMinX + 1, 2, greenhouseMinZ + 3, box);
+        this.placeBlock(level, Blocks.BARREL.defaultBlockState(), greenhouseMinX + 1, 1, greenhouseMinZ + 1,
+                box);
+        this.placeBlock(level, Blocks.POTTED_FERN.defaultBlockState(), greenhouseMinX + 1, 2, greenhouseMinZ
+                + 1, box);
+        this.placeBlock(level, Blocks.BARREL.defaultBlockState(), greenhouseMaxX - 1, 1, greenhouseMaxZ - 1,
+                box);
+        this.placeBlock(level, Blocks.POTTED_DANDELION.defaultBlockState(), greenhouseMaxX - 1, 2, greenhouseMaxZ
+                - 1, box);
+        this.placeBlock(level, Blocks.MOSS_BLOCK.defaultBlockState(), greenhouseMinX + 1, 1, greenhouseMinZ
+                + 3, box);
+        this.placeBlock(level, Blocks.FLOWERING_AZALEA.defaultBlockState(), greenhouseMinX + 1, 2, greenhouseMinZ
+                + 3, box);
 
         this.tryCreateChest(level, box, random, chunkPos, baseX + 7, 1, baseZ + 4, BuiltInLootTables.VILLAGE_PLAINS_HOUSE);
         this.trySpawnVillager(level, box, chunkPos, baseX + 4, 1, baseZ + 4, VillagerInit.BOTANIST.get());
@@ -669,10 +680,12 @@ public class ProfessionHamletPiece extends ScatteredFeaturePiece {
     ) {
         this.clearVolume(level, box, minX, 1, minZ, maxX, 12, maxZ);
         this.foundationRect(level, box, minX, minZ, maxX, maxZ, palette.foundation);
-        this.generateBox(level, box, minX + 1, 0, minZ + 1, maxX - 1, 0, maxZ - 1, palette.floor, palette.floor, false);
+        this.generateBox(level, box, minX + 1, 0, minZ + 1, maxX - 1, 0, maxZ - 1, palette.floor, palette.floor,
+                false);
 
         this.generateBox(level, box, minX, 1, minZ, maxX, wallHeight, maxZ, palette.wall, palette.wall, false);
-        this.generateBox(level, box, minX + 1, 1, minZ + 1, maxX - 1, wallHeight - 1, maxZ - 1, Blocks.AIR.defaultBlockState(), Blocks.AIR.defaultBlockState(), false);
+        this.generateBox(level, box, minX + 1, 1, minZ + 1, maxX - 1, wallHeight - 1, maxZ - 1, Blocks.AIR.defaultBlockState(),
+                Blocks.AIR.defaultBlockState(), false);
 
         for (int x = minX; x <= maxX; x++) {
             this.placeBlock(level, palette.wallAccent, x, 1, minZ, box);
@@ -709,11 +722,13 @@ public class ProfessionHamletPiece extends ScatteredFeaturePiece {
     ) {
         this.clearVolume(level, box, minX, 1, minZ, maxX, 12, maxZ);
         this.foundationRect(level, box, minX, minZ, maxX, maxZ, palette.foundation);
-        this.generateBox(level, box, minX + 1, 0, minZ + 1, maxX - 1, 0, maxZ - 1, palette.floor, palette.floor, false);
+        this.generateBox(level, box, minX + 1, 0, minZ + 1, maxX - 1, 0, maxZ - 1, palette.floor, palette.floor,
+                false);
 
         final BlockState workshopWall = this.getWorkshopWall(palette);
         this.generateBox(level, box, minX, 1, minZ, maxX, wallHeight, maxZ, workshopWall, workshopWall, false);
-        this.generateBox(level, box, minX + 1, 1, minZ + 1, maxX - 1, wallHeight - 1, maxZ - 1, Blocks.AIR.defaultBlockState(), Blocks.AIR.defaultBlockState(), false);
+        this.generateBox(level, box, minX + 1, 1, minZ + 1, maxX - 1, wallHeight - 1, maxZ - 1, Blocks.AIR.defaultBlockState(),
+                Blocks.AIR.defaultBlockState(), false);
 
         for (int x = minX; x <= maxX; x++) {
             this.placeBlock(level, palette.wallAccent, x, 1, minZ, box);
@@ -750,10 +765,12 @@ public class ProfessionHamletPiece extends ScatteredFeaturePiece {
     ) {
         this.clearVolume(level, box, minX, 1, minZ, maxX, 13, maxZ);
         this.foundationRect(level, box, minX, minZ, maxX, maxZ, wall);
-        this.generateBox(level, box, minX + 1, 0, minZ + 1, maxX - 1, 0, maxZ - 1, Blocks.POLISHED_ANDESITE.defaultBlockState(), Blocks.POLISHED_ANDESITE.defaultBlockState(), false);
+        this.generateBox(level, box, minX + 1, 0, minZ + 1, maxX - 1, 0, maxZ - 1, Blocks.POLISHED_ANDESITE.defaultBlockState(),
+                Blocks.POLISHED_ANDESITE.defaultBlockState(), false);
 
         this.generateBox(level, box, minX, 1, minZ, maxX, 4, maxZ, wall, wall, false);
-        this.generateBox(level, box, minX + 1, 1, minZ + 1, maxX - 1, 3, maxZ - 1, Blocks.AIR.defaultBlockState(), Blocks.AIR.defaultBlockState(), false);
+        this.generateBox(level, box, minX + 1, 1, minZ + 1, maxX - 1, 3, maxZ - 1, Blocks.AIR.defaultBlockState(),
+                Blocks.AIR.defaultBlockState(), false);
 
         for (int y = 1; y <= 5; y++) {
             this.placeBlock(level, wall, minX, y, minZ, box);
@@ -777,10 +794,12 @@ public class ProfessionHamletPiece extends ScatteredFeaturePiece {
         final BlockState cleanWall = this.getLabWall(palette);
         this.clearVolume(level, box, minX, 1, minZ, maxX, 12, maxZ);
         this.foundationRect(level, box, minX, minZ, maxX, maxZ, palette.foundation);
-        this.generateBox(level, box, minX + 1, 0, minZ + 1, maxX - 1, 0, maxZ - 1, palette.floor, palette.floor, false);
+        this.generateBox(level, box, minX + 1, 0, minZ + 1, maxX - 1, 0, maxZ - 1, palette.floor, palette.floor,
+                false);
 
         this.generateBox(level, box, minX, 1, minZ, maxX, 4, maxZ, cleanWall, cleanWall, false);
-        this.generateBox(level, box, minX + 1, 1, minZ + 1, maxX - 1, 3, maxZ - 1, Blocks.AIR.defaultBlockState(), Blocks.AIR.defaultBlockState(), false);
+        this.generateBox(level, box, minX + 1, 1, minZ + 1, maxX - 1, 3, maxZ - 1, Blocks.AIR.defaultBlockState(),
+                Blocks.AIR.defaultBlockState(), false);
 
         for (int y = 1; y <= 4; y++) {
             this.placeBlock(level, palette.pillar, minX, y, minZ, box);
@@ -836,7 +855,8 @@ public class ProfessionHamletPiece extends ScatteredFeaturePiece {
         final BlockState southFacing = withFacing(palette.roofStairsBlock.defaultBlockState(), Direction.SOUTH);
 
         while (north <= south) {
-            this.generateBox(level, box, minX, y, north, maxX, y, south, palette.roofFill, palette.roofFill, false);
+            this.generateBox(level, box, minX, y, north, maxX, y, south, palette.roofFill, palette.roofFill,
+                    false);
 
             for (int x = minX - 1; x <= maxX + 1; x++) {
                 this.placeBlock(level, northFacing, x, y, north - 1, box);
@@ -864,7 +884,8 @@ public class ProfessionHamletPiece extends ScatteredFeaturePiece {
             final int maxZ,
             final VillagePalette palette
     ) {
-        this.generateBox(level, box, minX - 1, roofBaseY, minZ - 1, maxX + 1, roofBaseY, maxZ + 1, palette.roofFill, palette.roofFill, false);
+        this.generateBox(level, box, minX - 1, roofBaseY, minZ - 1, maxX + 1, roofBaseY, maxZ + 1, palette.roofFill,
+                palette.roofFill, false);
 
         for (int x = minX - 1; x <= maxX + 1; x++) {
             this.placeBlock(level, palette.trim, x, roofBaseY + 1, minZ - 1, box);
@@ -875,10 +896,14 @@ public class ProfessionHamletPiece extends ScatteredFeaturePiece {
             this.placeBlock(level, palette.trim, maxX + 1, roofBaseY + 1, z, box);
         }
 
-        this.placeBlock(level, palette.roofSlabBlock.defaultBlockState(), minX + 1, roofBaseY + 1, minZ + 1, box);
-        this.placeBlock(level, palette.roofSlabBlock.defaultBlockState(), maxX - 1, roofBaseY + 1, minZ + 1, box);
-        this.placeBlock(level, palette.roofSlabBlock.defaultBlockState(), minX + 1, roofBaseY + 1, maxZ - 1, box);
-        this.placeBlock(level, palette.roofSlabBlock.defaultBlockState(), maxX - 1, roofBaseY + 1, maxZ - 1, box);
+        this.placeBlock(level, palette.roofSlabBlock.defaultBlockState(), minX + 1, roofBaseY + 1, minZ + 1,
+                box);
+        this.placeBlock(level, palette.roofSlabBlock.defaultBlockState(), maxX - 1, roofBaseY + 1, minZ + 1,
+                box);
+        this.placeBlock(level, palette.roofSlabBlock.defaultBlockState(), minX + 1, roofBaseY + 1, maxZ - 1,
+                box);
+        this.placeBlock(level, palette.roofSlabBlock.defaultBlockState(), maxX - 1, roofBaseY + 1, maxZ - 1,
+                box);
     }
 
     private BlockState getWorkshopWall(final VillagePalette palette) {
@@ -934,10 +959,13 @@ public class ProfessionHamletPiece extends ScatteredFeaturePiece {
         this.placeBlock(level, palette.fenceBlock.defaultBlockState(), maxX, 2, z, box);
         this.placeBlock(level, palette.fenceBlock.defaultBlockState(), maxX, 3, z, box);
 
-        this.generateBox(level, box, minX - 1, 4, z - 1, maxX + 1, 4, z + 1, palette.roofFill, palette.roofFill, false);
+        this.generateBox(level, box, minX - 1, 4, z - 1, maxX + 1, 4, z + 1, palette.roofFill, palette.roofFill,
+                false);
         for (int x = minX - 1; x <= maxX + 1; x++) {
-            this.placeBlock(level, withFacing(palette.roofStairsBlock.defaultBlockState(), Direction.SOUTH), x, 4, z + 2, box);
-            this.placeBlock(level, withFacing(palette.roofStairsBlock.defaultBlockState(), Direction.NORTH), x, 4, z - 2, box);
+            this.placeBlock(level, withFacing(palette.roofStairsBlock.defaultBlockState(), Direction.SOUTH),
+                    x, 4, z + 2, box);
+            this.placeBlock(level, withFacing(palette.roofStairsBlock.defaultBlockState(), Direction.NORTH),
+                    x, 4, z - 2, box);
         }
     }
 
@@ -958,7 +986,8 @@ public class ProfessionHamletPiece extends ScatteredFeaturePiece {
 
         this.generateBox(level, box, minX, 4, z - 1, maxX, 4, z, palette.roofFill, palette.roofFill, false);
         for (int x = minX; x <= maxX; x++) {
-            this.placeBlock(level, withFacing(palette.roofStairsBlock.defaultBlockState(), Direction.SOUTH), x, 4, z + 1, box);
+            this.placeBlock(level, withFacing(palette.roofStairsBlock.defaultBlockState(), Direction.SOUTH),
+                    x, 4, z + 1, box);
         }
     }
 
@@ -1036,7 +1065,8 @@ public class ProfessionHamletPiece extends ScatteredFeaturePiece {
         this.placeWaterCell(level, box, 24, 25, palette);
         this.placeWaterCell(level, box, 24, 31, palette);
 
-        this.placeJobBlock(level, box, 22, 1, 28, withFacing(IUItem.apiary.getObject(0).get().defaultBlockState(), Direction.SOUTH));
+        this.placeJobBlock(level, box, 22, 1, 28, withFacing(IUItem.apiary.getObject(0).get().defaultBlockState(),
+                Direction.SOUTH));
         this.populateApiary(level, box, 22, 1, 28, random, gardenPlan);
 
         final List<GardenCropSpec> beds;
@@ -1079,10 +1109,12 @@ public class ProfessionHamletPiece extends ScatteredFeaturePiece {
     ) {
         this.clearVolume(level, box, minX, 1, minZ, maxX, 10, maxZ);
         this.foundationRect(level, box, minX, minZ, maxX, maxZ, palette.foundation);
-        this.generateBox(level, box, minX + 1, 0, minZ + 1, maxX - 1, 0, maxZ - 1, palette.floor, palette.floor, false);
+        this.generateBox(level, box, minX + 1, 0, minZ + 1, maxX - 1, 0, maxZ - 1, palette.floor, palette.floor,
+                false);
 
         this.generateBox(level, box, minX, 1, minZ, maxX, wallHeight, maxZ, wallState, wallState, false);
-        this.generateBox(level, box, minX + 1, 1, minZ + 1, maxX - 1, wallHeight - 1, maxZ - 1, Blocks.AIR.defaultBlockState(), Blocks.AIR.defaultBlockState(), false);
+        this.generateBox(level, box, minX + 1, 1, minZ + 1, maxX - 1, wallHeight - 1, maxZ - 1, Blocks.AIR.defaultBlockState(),
+                Blocks.AIR.defaultBlockState(), false);
 
         for (int y = 1; y <= wallHeight; y++) {
             this.placeBlock(level, palette.pillar, minX, y, minZ, box);
@@ -1116,9 +1148,11 @@ public class ProfessionHamletPiece extends ScatteredFeaturePiece {
             final int topY,
             final boolean useFlatRoof
     ) {
-        this.generateBox(level, box, minX, bottomY - 1, minZ, maxX, bottomY - 1, maxZ, palette.floor, palette.floor, false);
+        this.generateBox(level, box, minX, bottomY - 1, minZ, maxX, bottomY - 1, maxZ, palette.floor, palette.floor,
+                false);
         this.generateBox(level, box, minX, bottomY, minZ, maxX, topY, maxZ, wallState, wallState, false);
-        this.generateBox(level, box, minX + 1, bottomY, minZ + 1, maxX - 1, topY - 1, maxZ - 1, Blocks.AIR.defaultBlockState(), Blocks.AIR.defaultBlockState(), false);
+        this.generateBox(level, box, minX + 1, bottomY, minZ + 1, maxX - 1, topY - 1, maxZ - 1, Blocks.AIR.defaultBlockState(),
+                Blocks.AIR.defaultBlockState(), false);
 
         for (int y = bottomY; y <= topY; y++) {
             this.placeBlock(level, palette.pillar, minX, y, minZ, box);
@@ -1195,9 +1229,11 @@ public class ProfessionHamletPiece extends ScatteredFeaturePiece {
     ) {
         this.clearVolume(level, box, minX, 1, minZ, maxX, 9, maxZ);
         this.foundationRect(level, box, minX, minZ, maxX, maxZ, palette.foundation);
-        this.generateBox(level, box, minX + 1, 0, minZ + 1, maxX - 1, 0, maxZ - 1, Blocks.POLISHED_ANDESITE.defaultBlockState(), Blocks.POLISHED_ANDESITE.defaultBlockState(), false);
+        this.generateBox(level, box, minX + 1, 0, minZ + 1, maxX - 1, 0, maxZ - 1, Blocks.POLISHED_ANDESITE.defaultBlockState(),
+                Blocks.POLISHED_ANDESITE.defaultBlockState(), false);
         this.generateBox(level, box, minX, 1, minZ, maxX, 3, maxZ, wallState, wallState, false);
-        this.generateBox(level, box, minX + 1, 1, minZ + 1, maxX - 1, 2, maxZ - 1, Blocks.AIR.defaultBlockState(), Blocks.AIR.defaultBlockState(), false);
+        this.generateBox(level, box, minX + 1, 1, minZ + 1, maxX - 1, 2, maxZ - 1, Blocks.AIR.defaultBlockState(),
+                Blocks.AIR.defaultBlockState(), false);
 
         for (int y = 1; y <= 3; y++) {
             this.placeBlock(level, palette.pillar, minX, y, minZ, box);
@@ -1220,7 +1256,8 @@ public class ProfessionHamletPiece extends ScatteredFeaturePiece {
     ) {
         this.clearVolume(level, box, minX, 1, minZ, maxX, 8, maxZ);
         this.foundationRect(level, box, minX, minZ, maxX, maxZ, palette.foundation);
-        this.generateBox(level, box, minX + 1, 0, minZ + 1, maxX - 1, 0, maxZ - 1, palette.floor, palette.floor, false);
+        this.generateBox(level, box, minX + 1, 0, minZ + 1, maxX - 1, 0, maxZ - 1, palette.floor, palette.floor,
+                false);
 
         for (int y = 1; y <= 3; y++) {
             this.placeBlock(level, palette.pillar, minX, y, minZ, box);
@@ -1245,13 +1282,16 @@ public class ProfessionHamletPiece extends ScatteredFeaturePiece {
         this.generateBox(level, box, minX, 3, minZ, maxX, 3, maxZ, palette.trim, palette.trim, false);
         this.generateBox(level, box, minX, 4, minZ, maxX, 4, maxZ, palette.window, palette.window, false);
         for (int x = minX; x <= maxX; x++) {
-            this.placeBlock(level, withFacing(palette.roofStairsBlock.defaultBlockState(), Direction.NORTH), x, 4, minZ - 1, box);
-            this.placeBlock(level, withFacing(palette.roofStairsBlock.defaultBlockState(), Direction.SOUTH), x, 4, maxZ + 1, box);
+            this.placeBlock(level, withFacing(palette.roofStairsBlock.defaultBlockState(), Direction.NORTH),
+                    x, 4, minZ - 1, box);
+            this.placeBlock(level, withFacing(palette.roofStairsBlock.defaultBlockState(), Direction.SOUTH),
+                    x, 4, maxZ + 1, box);
         }
     }
 
     private GardenPlan createBotanistGardenPlan(final WorldGenLevel level, final RandomSource random) {
-        final BlockPos apiaryCenter = new BlockPos(this.getWorldX(22, 28), this.getWorldY(1), this.getWorldZ(22, 28));
+        final BlockPos apiaryCenter = new BlockPos(this.getWorldX(22, 28), this.getWorldY(1), this.getWorldZ(22,
+                28));
 
         final List<Bee> biomeBees = this.selectBiomeBees(level, apiaryCenter, random);
 
@@ -1274,10 +1314,10 @@ public class ProfessionHamletPiece extends ScatteredFeaturePiece {
         final GardenCropSpec secondaryBeeCrop = beeFlowerPool.size() > 1 ? beeFlowerPool.get(1) : primaryBeeCrop;
 
         final List<GardenCropSpec> commonPool = new ArrayList<>();
-        commonPool.add(this.vanillaCrop("wheat", () -> new ItemStack(Items.WHEAT_SEEDS), EnumSoil.FARMLAND));
-        commonPool.add(this.vanillaCrop("carrot", () -> new ItemStack(Items.CARROT), EnumSoil.FARMLAND));
-        commonPool.add(this.vanillaCrop("beetroot", () -> new ItemStack(Items.BEETROOT_SEEDS), EnumSoil.FARMLAND));
-        commonPool.add(this.vanillaCrop("potato", () -> new ItemStack(Items.POTATO), EnumSoil.FARMLAND));
+        commonPool.add(this.vanillaCrop("wheat",() -> new ItemStack(Items.WHEAT_SEEDS), EnumSoil.FARMLAND));
+        commonPool.add(this.vanillaCrop("carrot",() -> new ItemStack(Items.CARROT), EnumSoil.FARMLAND));
+        commonPool.add(this.vanillaCrop("beetroot",() -> new ItemStack(Items.BEETROOT_SEEDS), EnumSoil.FARMLAND));
+        commonPool.add(this.vanillaCrop("potato",() -> new ItemStack(Items.POTATO), EnumSoil.FARMLAND));
         commonPool.add(this.modCrop("corn", 16, CropInit.corn.getSoil()));
         commonPool.add(this.modCrop("tomato", 22, CropInit.tomato.getSoil()));
         commonPool.add(this.modCrop("raspberry", 20, CropInit.raspberry.getSoil()));
@@ -1305,9 +1345,9 @@ public class ProfessionHamletPiece extends ScatteredFeaturePiece {
         usedSupport.add(secondaryBeeCrop.id);
 
         supportCrops.add(this.takeUnique(commonPool, usedSupport, random,
-                this.vanillaCrop("wheat", () -> new ItemStack(Items.WHEAT_SEEDS), EnumSoil.FARMLAND)));
+                this.vanillaCrop("wheat",() -> new ItemStack(Items.WHEAT_SEEDS), EnumSoil.FARMLAND)));
         supportCrops.add(this.takeUnique(commonPool, usedSupport, random,
-                this.vanillaCrop("carrot", () -> new ItemStack(Items.CARROT), EnumSoil.FARMLAND)));
+                this.vanillaCrop("carrot",() -> new ItemStack(Items.CARROT), EnumSoil.FARMLAND)));
 
         if (random.nextInt(100) < 35) {
             supportCrops.add(this.takeUnique(industrialPool, usedSupport, random,
@@ -1399,28 +1439,50 @@ public class ProfessionHamletPiece extends ScatteredFeaturePiece {
 
         final EnumSoil soil = crop.getSoil() == null ? EnumSoil.FARMLAND : crop.getSoil();
 
-        if (crop == CropInit.dandelion) return this.modCrop("dandelion", 12, soil);
-        if (crop == CropInit.poppy) return this.modCrop("poppy", 6, soil);
-        if (crop == CropInit.chamomile) return this.modCrop("chamomile", 10, soil);
-        if (crop == CropInit.blue_orchid) return this.modCrop("blue_orchid", 15, soil);
-        if (crop == CropInit.tulip_red) return this.modCrop("tulip_red", 13, soil);
-        if (crop == CropInit.tulip_white) return this.modCrop("tulip_white", 11, soil);
-        if (crop == CropInit.tulip_orange) return this.modCrop("tulip_orange", 9, soil);
-        if (crop == CropInit.tulip_pink) return this.modCrop("tulip_pink", 4, soil);
-        if (crop == CropInit.haustonia_gray) return this.modCrop("haustonia_gray", 5, soil);
-        if (crop == CropInit.onion) return this.modCrop("onion", 7, soil);
-        if (crop == CropInit.red_mushroom) return this.modCrop("red_mushroom", 14, soil);
-        if (crop == CropInit.brown_mushroom) return this.modCrop("brown_mushroom", 8, soil);
-        if (crop == CropInit.wheat_seed) return this.vanillaCrop("wheat", () -> new ItemStack(Items.WHEAT_SEEDS), soil);
-        if (crop == CropInit.carrot) return this.vanillaCrop("carrot", () -> new ItemStack(Items.CARROT), soil);
-        if (crop == CropInit.beet) return this.vanillaCrop("beetroot", () -> new ItemStack(Items.BEETROOT_SEEDS), soil);
-        if (crop == CropInit.potato) return this.vanillaCrop("potato", () -> new ItemStack(Items.POTATO), soil);
-        if (crop == CropInit.corn) return this.modCrop("corn", 16, soil);
-        if (crop == CropInit.tomato) return this.modCrop("tomato", 22, soil);
-        if (crop == CropInit.raspberry) return this.modCrop("raspberry", 20, soil);
-        if (crop == CropInit.hops) return this.modCrop("hops", 21, soil);
-        if (crop == CropInit.melon) return this.modCrop("melon", 23, soil);
-        if (crop == CropInit.pumpkin) return this.modCrop("pumpkin", 24, soil);
+        if (crop == CropInit.dandelion)
+            return this.modCrop("dandelion", 12, soil);
+        if (crop == CropInit.poppy)
+            return this.modCrop("poppy", 6, soil);
+        if (crop == CropInit.chamomile)
+            return this.modCrop("chamomile", 10, soil);
+        if (crop == CropInit.blue_orchid)
+            return this.modCrop("blue_orchid", 15, soil);
+        if (crop == CropInit.tulip_red)
+            return this.modCrop("tulip_red", 13, soil);
+        if (crop == CropInit.tulip_white)
+            return this.modCrop("tulip_white", 11, soil);
+        if (crop == CropInit.tulip_orange)
+            return this.modCrop("tulip_orange", 9, soil);
+        if (crop == CropInit.tulip_pink)
+            return this.modCrop("tulip_pink", 4, soil);
+        if (crop == CropInit.haustonia_gray)
+            return this.modCrop("haustonia_gray", 5, soil);
+        if (crop == CropInit.onion)
+            return this.modCrop("onion", 7, soil);
+        if (crop == CropInit.red_mushroom)
+            return this.modCrop("red_mushroom", 14, soil);
+        if (crop == CropInit.brown_mushroom)
+            return this.modCrop("brown_mushroom", 8, soil);
+        if (crop == CropInit.wheat_seed)
+            return this.vanillaCrop("wheat",() -> new ItemStack(Items.WHEAT_SEEDS), soil);
+        if (crop == CropInit.carrot)
+            return this.vanillaCrop("carrot",() -> new ItemStack(Items.CARROT), soil);
+        if (crop == CropInit.beet)
+            return this.vanillaCrop("beetroot",() -> new ItemStack(Items.BEETROOT_SEEDS), soil);
+        if (crop == CropInit.potato)
+            return this.vanillaCrop("potato",() -> new ItemStack(Items.POTATO), soil);
+        if (crop == CropInit.corn)
+            return this.modCrop("corn", 16, soil);
+        if (crop == CropInit.tomato)
+            return this.modCrop("tomato", 22, soil);
+        if (crop == CropInit.raspberry)
+            return this.modCrop("raspberry", 20, soil);
+        if (crop == CropInit.hops)
+            return this.modCrop("hops", 21, soil);
+        if (crop == CropInit.melon)
+            return this.modCrop("melon", 23, soil);
+        if (crop == CropInit.pumpkin)
+            return this.modCrop("pumpkin", 24, soil);
 
         return null;
     }
@@ -1475,9 +1537,11 @@ public class ProfessionHamletPiece extends ScatteredFeaturePiece {
         this.prepareGroundRect(level, box, 41, 19, 55, 33, palette);
         this.paveRect(level, box, 40, 29, 50, 31, palette.path, palette.path);
         this.foundationRect(level, box, 42, 21, 54, 31, shell);
-        this.generateBox(level, box, 43, 0, 22, 53, 0, 30, Blocks.POLISHED_ANDESITE.defaultBlockState(), Blocks.POLISHED_ANDESITE.defaultBlockState(), false);
+        this.generateBox(level, box, 43, 0, 22, 53, 0, 30, Blocks.POLISHED_ANDESITE.defaultBlockState(), Blocks.POLISHED_ANDESITE
+                .defaultBlockState(), false);
         this.generateBox(level, box, 42, 1, 21, 54, 6, 31, shell, shell, false);
-        this.generateBox(level, box, 43, 1, 22, 53, 5, 30, Blocks.AIR.defaultBlockState(), Blocks.AIR.defaultBlockState(), false);
+        this.generateBox(level, box, 43, 1, 22, 53, 5, 30, Blocks.AIR.defaultBlockState(), Blocks.AIR.defaultBlockState(),
+                false);
 
         for (int y = 1; y <= 7; y++) {
             this.placeBlock(level, shell, 42, y, 21, box);
@@ -1503,7 +1567,8 @@ public class ProfessionHamletPiece extends ScatteredFeaturePiece {
         }
 
         this.placeJobBlock(level, box, 45, 1, 24,
-                withFacing(IUItem.basemachine.getObject(BlockBaseMachine1Entity.enrichment.getId()).get().defaultBlockState(), Direction.SOUTH));
+                withFacing(IUItem.basemachine.getObject(BlockBaseMachine1Entity.enrichment.getId()).get().defaultBlockState(),
+                Direction.SOUTH));
         this.placeBlock(level, Blocks.IRON_BLOCK.defaultBlockState(), 50, 1, 24, box);
         this.placeBlock(level, Blocks.BARREL.defaultBlockState(), 52, 1, 24, box);
         this.placeBlock(level, Blocks.LIGHTNING_ROD.defaultBlockState(), 48, 1, 27, box);
@@ -1531,7 +1596,8 @@ public class ProfessionHamletPiece extends ScatteredFeaturePiece {
         this.prepareGroundRect(level, box, 41, 19, 55, 33, palette);
         this.fenceYard(level, box, 42, 20, 54, 32, palette);
         this.placeBlock(level, palette.fenceBlock.defaultBlockState(), 48, 1, 20, box);
-        this.placeBlock(level, palette.gateBlock.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, Direction.SOUTH), 48, 1, 32, box);
+        this.placeBlock(level, palette.gateBlock.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING,
+                Direction.SOUTH), 48, 1, 32, box);
         this.buildWorkshopHouse(level, box, 43, 21, 53, 29, palette, 4);
         this.placeDoorway(level, box, 48, 1, 29, Direction.SOUTH, palette.doorBlock);
         this.buildCoveredPorch(level, box, 46, 50, 30, palette);
@@ -1577,46 +1643,46 @@ public class ProfessionHamletPiece extends ScatteredFeaturePiece {
     private BlockState[] getDecorFlowers(final BiomeStyle style) {
         return switch (style) {
             case DESERT -> new BlockState[]{
-                    Blocks.DANDELION.defaultBlockState(),
-                    Blocks.POPPY.defaultBlockState(),
-                    Blocks.ALLIUM.defaultBlockState(),
-                    Blocks.AZURE_BLUET.defaultBlockState(),
-                    Blocks.CORNFLOWER.defaultBlockState()
+                Blocks.DANDELION.defaultBlockState(),
+                        Blocks.POPPY.defaultBlockState(),
+                        Blocks.ALLIUM.defaultBlockState(),
+                        Blocks.AZURE_BLUET.defaultBlockState(),
+                        Blocks.CORNFLOWER.defaultBlockState()
             };
             case SAVANNA -> new BlockState[]{
-                    Blocks.DANDELION.defaultBlockState(),
-                    Blocks.ORANGE_TULIP.defaultBlockState(),
-                    Blocks.RED_TULIP.defaultBlockState(),
-                    Blocks.AZURE_BLUET.defaultBlockState(),
-                    Blocks.FERN.defaultBlockState()
+                Blocks.DANDELION.defaultBlockState(),
+                        Blocks.ORANGE_TULIP.defaultBlockState(),
+                        Blocks.RED_TULIP.defaultBlockState(),
+                        Blocks.AZURE_BLUET.defaultBlockState(),
+                        Blocks.FERN.defaultBlockState()
             };
             case SNOWY -> new BlockState[]{
-                    Blocks.DANDELION.defaultBlockState(),
-                    Blocks.AZURE_BLUET.defaultBlockState(),
-                    Blocks.OXEYE_DAISY.defaultBlockState(),
-                    Blocks.WHITE_TULIP.defaultBlockState(),
-                    Blocks.CORNFLOWER.defaultBlockState()
+                Blocks.DANDELION.defaultBlockState(),
+                        Blocks.AZURE_BLUET.defaultBlockState(),
+                        Blocks.OXEYE_DAISY.defaultBlockState(),
+                        Blocks.WHITE_TULIP.defaultBlockState(),
+                        Blocks.CORNFLOWER.defaultBlockState()
             };
             case SWAMP -> new BlockState[]{
-                    Blocks.BLUE_ORCHID.defaultBlockState(),
-                    Blocks.AZURE_BLUET.defaultBlockState(),
-                    Blocks.DANDELION.defaultBlockState(),
-                    Blocks.POPPY.defaultBlockState(),
-                    Blocks.CORNFLOWER.defaultBlockState()
+                Blocks.BLUE_ORCHID.defaultBlockState(),
+                        Blocks.AZURE_BLUET.defaultBlockState(),
+                        Blocks.DANDELION.defaultBlockState(),
+                        Blocks.POPPY.defaultBlockState(),
+                        Blocks.CORNFLOWER.defaultBlockState()
             };
             case JUNGLE -> new BlockState[]{
-                    Blocks.JUNGLE_SAPLING.defaultBlockState(),
-                    Blocks.POPPY.defaultBlockState(),
-                    Blocks.DANDELION.defaultBlockState(),
-                    Blocks.CORNFLOWER.defaultBlockState(),
-                    Blocks.FERN.defaultBlockState()
+                Blocks.JUNGLE_SAPLING.defaultBlockState(),
+                        Blocks.POPPY.defaultBlockState(),
+                        Blocks.DANDELION.defaultBlockState(),
+                        Blocks.CORNFLOWER.defaultBlockState(),
+                        Blocks.FERN.defaultBlockState()
             };
             default -> new BlockState[]{
-                    Blocks.DANDELION.defaultBlockState(),
-                    Blocks.POPPY.defaultBlockState(),
-                    Blocks.AZURE_BLUET.defaultBlockState(),
-                    Blocks.OXEYE_DAISY.defaultBlockState(),
-                    Blocks.CORNFLOWER.defaultBlockState()
+                Blocks.DANDELION.defaultBlockState(),
+                        Blocks.POPPY.defaultBlockState(),
+                        Blocks.AZURE_BLUET.defaultBlockState(),
+                        Blocks.OXEYE_DAISY.defaultBlockState(),
+                        Blocks.CORNFLOWER.defaultBlockState()
             };
         };
     }
@@ -1669,7 +1735,8 @@ public class ProfessionHamletPiece extends ScatteredFeaturePiece {
     ) {
         for (int x = minX; x <= maxX; x++) {
             if (x == gateX) {
-                this.placeBlock(level, palette.gateBlock.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, Direction.SOUTH), x, 1, minZ, box);
+                this.placeBlock(level, palette.gateBlock.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING,
+                        Direction.SOUTH), x, 1, minZ, box);
             } else {
                 this.placeBlock(level, palette.fenceBlock.defaultBlockState(), x, 1, minZ, box);
             }
@@ -1686,7 +1753,8 @@ public class ProfessionHamletPiece extends ScatteredFeaturePiece {
         }
     }
 
-    private void placeWaterCell(final WorldGenLevel level, final BoundingBox box, final int x, final int z, final VillagePalette palette) {
+    private void placeWaterCell(final WorldGenLevel level, final BoundingBox box, final int x, final int z,
+            final VillagePalette palette) {
         this.placeBlock(level, Blocks.WATER.defaultBlockState(), x, 0, z, box);
         this.fillColumnDown(level, palette.pathBorder, x, -1, z, box);
     }
@@ -1714,7 +1782,8 @@ public class ProfessionHamletPiece extends ScatteredFeaturePiece {
             final int minZ,
             final VillagePalette palette
     ) {
-        this.generateBox(level, box, minX, 0, minZ, minX + 5, 0, minZ + 5, palette.pathBorder, palette.pathBorder, false);
+        this.generateBox(level, box, minX, 0, minZ, minX + 5, 0, minZ + 5, palette.pathBorder, palette.pathBorder,
+                false);
 
         for (int x = minX; x <= minX + 5; x++) {
             this.placeBlock(level, palette.pathBorder, x, 1, minZ, box);
@@ -1742,7 +1811,8 @@ public class ProfessionHamletPiece extends ScatteredFeaturePiece {
             final int minZ,
             final VillagePalette palette
     ) {
-        this.generateBox(level, box, minX, 0, minZ, minX + 2, 0, minZ + 2, palette.pathBorder, palette.pathBorder, false);
+        this.generateBox(level, box, minX, 0, minZ, minX + 2, 0, minZ + 2, palette.pathBorder, palette.pathBorder,
+                false);
 
         this.placeBlock(level, palette.pathBorder, minX, 0, minZ, box);
         this.placeBlock(level, palette.pathBorder, minX + 1, 0, minZ, box);
@@ -1874,7 +1944,8 @@ public class ProfessionHamletPiece extends ScatteredFeaturePiece {
         this.fillColumnDown(level, palette.pathBorder, x + 1, y - 1, z, box);
     }
 
-    private void placeLanternPost(final WorldGenLevel level, final BoundingBox box, final int x, final int y, final int z, final VillagePalette palette) {
+    private void placeLanternPost(final WorldGenLevel level, final BoundingBox box, final int x, final int y,
+            final int z, final VillagePalette palette) {
         this.placeBlock(level, palette.pathBorder, x, y, z, box);
         this.placeBlock(level, palette.fenceBlock.defaultBlockState(), x, y + 1, z, box);
         this.placeBlock(level, palette.fenceBlock.defaultBlockState(), x, y + 2, z, box);
@@ -1882,9 +1953,11 @@ public class ProfessionHamletPiece extends ScatteredFeaturePiece {
         this.fillColumnDown(level, palette.pathBorder, x, y - 1, z, box);
     }
 
-    private void placeCeilingLantern(final WorldGenLevel level, final BoundingBox box, final int x, final int y, final int z) {
+    private void placeCeilingLantern(final WorldGenLevel level, final BoundingBox box, final int x, final int y,
+            final int z) {
         this.placeBlock(level, Blocks.CHAIN.defaultBlockState(), x, y, z, box);
-        this.placeBlock(level, Blocks.LANTERN.defaultBlockState().setValue(LanternBlock.HANGING, true), x, y - 1, z, box);
+        this.placeBlock(level, Blocks.LANTERN.defaultBlockState().setValue(LanternBlock.HANGING, true), x,
+                y - 1, z, box);
     }
 
     private void placeBench(
@@ -1897,7 +1970,8 @@ public class ProfessionHamletPiece extends ScatteredFeaturePiece {
             final VillagePalette palette
     ) {
         final BlockState stair = withFacing(
-                palette.woodStairsBlock.defaultBlockState().setValue(StairBlock.HALF, net.minecraft.world.level.block.state.properties.Half.BOTTOM),
+                palette.woodStairsBlock.defaultBlockState().setValue(StairBlock.HALF, net.minecraft.world.level.block.state
+                .properties.Half.BOTTOM),
                 facing
         );
 
@@ -1926,7 +2000,8 @@ public class ProfessionHamletPiece extends ScatteredFeaturePiece {
                 false);
     }
 
-    private void foundationRect(final WorldGenLevel level, final BoundingBox box, final int minX, final int minZ, final int maxX, final int maxZ, final BlockState state) {
+    private void foundationRect(final WorldGenLevel level, final BoundingBox box, final int minX, final int minZ,
+            final int maxX, final int maxZ, final BlockState state) {
         for (int x = minX; x <= maxX; x++) {
             for (int z = minZ; z <= maxZ; z++) {
                 this.placeBlock(level, state, x, 0, z, box);
@@ -1935,7 +2010,8 @@ public class ProfessionHamletPiece extends ScatteredFeaturePiece {
         }
     }
 
-    private void paveRect(final WorldGenLevel level, final BoundingBox box, final int minX, final int minZ, final int maxX, final int maxZ, final BlockState middle, final BlockState border) {
+    private void paveRect(final WorldGenLevel level, final BoundingBox box, final int minX, final int minZ,
+            final int maxX, final int maxZ, final BlockState middle, final BlockState border) {
         for (int x = minX; x <= maxX; x++) {
             for (int z = minZ; z <= maxZ; z++) {
                 final boolean edge = x == minX || x == maxX || z == minZ || z == maxZ;
@@ -1970,7 +2046,8 @@ public class ProfessionHamletPiece extends ScatteredFeaturePiece {
             this.fillColumnDown(level, palette.pathBorder, maxX, 0, z, box);
         }
 
-        this.placeBlock(level, palette.gateBlock.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, Direction.SOUTH), minX + 6, 1, minZ, box);
+        this.placeBlock(level, palette.gateBlock.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING,
+                Direction.SOUTH), minX + 6, 1, minZ, box);
     }
 
     private void placeDoorway(
@@ -1997,17 +2074,20 @@ public class ProfessionHamletPiece extends ScatteredFeaturePiece {
         this.fillColumnDown(level, Blocks.COBBLESTONE.defaultBlockState(), x, y - 1, z, box);
     }
 
-    private void placeWindow(final WorldGenLevel level, final BoundingBox box, final int x, final int y, final int z, final BlockState glass) {
+    private void placeWindow(final WorldGenLevel level, final BoundingBox box, final int x, final int y, final int z,
+            final BlockState glass) {
         this.placeBlock(level, glass, x, y, z, box);
         this.placeBlock(level, glass, x, y + 1, z, box);
     }
 
-    private void placeJobBlock(final WorldGenLevel level, final BoundingBox box, final int x, final int y, final int z, final BlockState state) {
+    private void placeJobBlock(final WorldGenLevel level, final BoundingBox box, final int x, final int y,
+            final int z, final BlockState state) {
         this.placeBlock(level, state, x, y, z, box);
         this.fillColumnDown(level, Blocks.COBBLESTONE.defaultBlockState(), x, y - 1, z, box);
     }
 
-    private void placeBed(final WorldGenLevel level, final BoundingBox box, final int x, final int y, final int z, final Direction facing, final Block bedBlock) {
+    private void placeBed(final WorldGenLevel level, final BoundingBox box, final int x, final int y, final int z,
+            final Direction facing, final Block bedBlock) {
         final BlockState foot = bedBlock.defaultBlockState()
                 .setValue(BedBlock.FACING, facing)
                 .setValue(BedBlock.PART, BedPart.FOOT)
@@ -2061,33 +2141,34 @@ public class ProfessionHamletPiece extends ScatteredFeaturePiece {
         }
 
         villager.moveTo(worldPos.getX() + 0.5D, worldPos.getY(), worldPos.getZ() + 0.5D, 0.0F, 0.0F);
-        villager.finalizeSpawn(level, level.getCurrentDifficultyAt(worldPos), MobSpawnType.STRUCTURE, null, null);
+        villager.finalizeSpawn(level, level.getCurrentDifficultyAt(worldPos), MobSpawnType.STRUCTURE, null,
+                null);
         villager.setVillagerData(villager.getVillagerData().setProfession(profession));
         level.addFreshEntityWithPassengers(villager);
     }
 
     private enum ProfessionHouseKind {
         ENGINEER,
-        MECHANIC,
-        METALLURG,
-        CHEMIST,
-        BOTANIST
+                MECHANIC,
+                METALLURG,
+                CHEMIST,
+                BOTANIST
     }
 
     private enum GardenVariant {
         SMALL,
-        MEDIUM,
-        LARGE
+                MEDIUM,
+                LARGE
     }
 
     private enum BiomeStyle {
         PLAINS,
-        TAIGA,
-        DESERT,
-        SAVANNA,
-        SNOWY,
-        SWAMP,
-        JUNGLE
+                TAIGA,
+                DESERT,
+                SAVANNA,
+                SNOWY,
+                SWAMP,
+                JUNGLE
     }
 
     private static final class VillagePalette {

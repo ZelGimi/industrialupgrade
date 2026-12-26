@@ -37,7 +37,6 @@ public class ItemPattern extends Item implements PatternItem, IItemTab, IPropert
     public ItemPattern() {
         super(new Properties().setNoRepair().stacksTo(64));
         IUCore.proxy.addProperties(this);
-
     }
 
     @Override
@@ -58,7 +57,6 @@ public class ItemPattern extends Item implements PatternItem, IItemTab, IPropert
     @Override
     @OnlyIn(Dist.CLIENT)
     public float getItemProperty(ItemStack stack, ClientLevel level, LivingEntity entity, int p174679, String property) {
-
         if (property.trim().equals("written")) {
             if (stack.getItem() instanceof ItemPattern patternItem) {
                 if (!patternItem.hasPattern(stack)) {
@@ -66,7 +64,6 @@ public class ItemPattern extends Item implements PatternItem, IItemTab, IPropert
                 }
                 return Screen.hasShiftDown() ? 1.0F : 0.5F;
             }
-
         }
 
         return 0.0F;
@@ -174,16 +171,14 @@ public class ItemPattern extends Item implements PatternItem, IItemTab, IPropert
         super.appendHoverText(stack, level, tooltip, flag);
 
         PatternStack pattern = getPattern(stack);
-        if (pattern == null) return;
-
+        if (pattern == null)
+            return;
 
         tooltip.add(Component.translatable("iu.pattern_type")
                 .append(": ")
                 .append(Component.translatable("iu.pattern_type_" + pattern.typeRecipe().name().toLowerCase())));
 
-
         if (!pattern.output().isEmpty()) {
-
             List<Component> parts = new ArrayList<>();
 
             for (SameStack s : pattern.output()) {
@@ -203,9 +198,7 @@ public class ItemPattern extends Item implements PatternItem, IItemTab, IPropert
                     .append(joinComponents(parts)));
         }
 
-
         if (!pattern.inputs().isEmpty() && pattern.typeRecipe() != TypeRecipe.WORKBENCH) {
-
             List<Component> parts = new ArrayList<>();
 
             for (SameStack s : pattern.inputs()) {
@@ -224,7 +217,6 @@ public class ItemPattern extends Item implements PatternItem, IItemTab, IPropert
                     .append("")
                     .append(joinComponents(parts)));
         }
-
 
         ModUtils.nbt(stack).putBoolean("shift", Keyboard.isKeyDown(Keyboard.KEY_LSHIFT));
     }

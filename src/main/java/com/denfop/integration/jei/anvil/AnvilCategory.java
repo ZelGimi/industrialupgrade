@@ -27,14 +27,14 @@ import net.minecraft.world.item.ItemStack;
 import javax.annotation.Nonnull;
 
 public class AnvilCategory extends ScreenMain implements IRecipeCategory<AnvilHandler> {
-
     private final IDrawableStatic bg;
     JeiInform jeiInform;
 
     public AnvilCategory(
             final IGuiHelper guiHelper, JeiInform jeiInform
     ) {
-        super(((BlockEntityAdvAlloySmelter) BlockBaseMachine1Entity.adv_alloy_smelter.getDummyTe()).getGuiContainer(Minecraft.getInstance().player));
+        super(((BlockEntityAdvAlloySmelter) BlockBaseMachine1Entity.adv_alloy_smelter.getDummyTe()).getGuiContainer(Minecraft
+                .getInstance().player));
         this.jeiInform = jeiInform;
         bg = guiHelper.createDrawable(new ResourceLocation(Constants.MOD_ID, "textures/gui/common3" +
                         ".png"), 3, 3, 140,
@@ -43,7 +43,6 @@ public class AnvilCategory extends ScreenMain implements IRecipeCategory<AnvilHa
         this.init();
         this.title = net.minecraft.network.chat.Component.literal(getTitles());
     }
-
 
     @Override
     public RecipeType<AnvilHandler> getRecipeType() {
@@ -55,7 +54,6 @@ public class AnvilCategory extends ScreenMain implements IRecipeCategory<AnvilHa
     public String getTitles() {
         return Localization.translate(JEICompat.getBlockStack(BlockAnvilEntity.block_anvil).getDescriptionId());
     }
-
 
     @SuppressWarnings("removal")
     @Nonnull
@@ -74,14 +72,13 @@ public class AnvilCategory extends ScreenMain implements IRecipeCategory<AnvilHa
         JeiIngredientHelper.addInputSlot(builder, RecipeIngredientRole.INPUT, 5, 25, recipes, 0, recipes.getInput());
         builder.addSlot(RecipeIngredientRole.INPUT, 30, 25).addItemStack(new ItemStack(IUItem.ForgeHammer.getItem()));
         builder.addSlot(RecipeIngredientRole.OUTPUT, 60, 25).addItemStack(recipes.getOutput());
-
-
     }
 
-
     @Override
-    public void draw(AnvilHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX, double mouseY) {
-        this.drawSplitString(stack, Minecraft.getInstance().font, Localization.translate("iu.anvil.jei"), 5, 3,
+    public void draw(AnvilHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX,
+            double mouseY) {
+        this.drawSplitString(stack, Minecraft.getInstance().font, Localization.translate("iu.anvil.jei"), 5,
+                3,
                 140 - 5, 4210752
         );
         this.drawSplitString(stack, Minecraft.getInstance().font, "+", 26, 31,
@@ -90,16 +87,14 @@ public class AnvilCategory extends ScreenMain implements IRecipeCategory<AnvilHa
         this.drawSplitString(stack, Minecraft.getInstance().font, "->", 47, 31,
                 140 - 5, 4210752
         );
-        this.drawSplitString(stack, Minecraft.getInstance().font, Localization.translate("iu.anvil.jei1") + "." + Localization.translate(
+        this.drawSplitString(stack, Minecraft.getInstance().font, Localization.translate("iu.anvil.jei1") + "."
+                + Localization.translate(
                         "iu.anvil.jei2"), 5, 50,
                 140 - 5, 4210752
         );
     }
 
-
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guivein.png");
     }
-
-
 }

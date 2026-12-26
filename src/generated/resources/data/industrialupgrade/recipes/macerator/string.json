@@ -1,0 +1,20 @@
+{
+  "type": "industrialupgrade:macerator",
+  "inputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "minecraft:wool",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "tag",
+      "amount": 4,
+      "id": "forge:string",
+      "toFluidRecipe": false
+    }
+  ]
+}

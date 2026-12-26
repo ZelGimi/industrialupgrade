@@ -1,6 +1,5 @@
 package com.denfop.events;
 
-
 import com.denfop.Constants;
 import com.denfop.mixin.access.StructureTemplatePoolAccessor;
 import com.mojang.datafixers.util.Pair;
@@ -22,7 +21,6 @@ import java.util.Objects;
 
 @Mod.EventBusSubscriber(modid = Constants.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public final class VillagePoolInjectorNbt {
-
     private VillagePoolInjectorNbt() {
     }
 
@@ -78,8 +76,8 @@ public final class VillagePoolInjectorNbt {
         );
     }
 
-
-    private static void addToPool(ResourceLocation poolId, ResourceLocation toAdd, RegistryAccess regAccess, int weight) {
+    private static void addToPool(ResourceLocation poolId, ResourceLocation toAdd, RegistryAccess regAccess,
+            int weight) {
         Registry<StructureTemplatePool> registry = regAccess.registryOrThrow(Registries.TEMPLATE_POOL);
         Registry<StructureProcessorList> holdergetter1 = regAccess.registryOrThrow(Registries.PROCESSOR_LIST);
         Holder<StructureProcessorList> holder3 = holdergetter1.getHolder(ProcessorLists.MOSSIFY_10_PERCENT).get();
@@ -88,7 +86,8 @@ public final class VillagePoolInjectorNbt {
         if (!(poolAccess.getRawTemplates() instanceof ArrayList)) {
             poolAccess.setRawTemplates(new ArrayList(poolAccess.getRawTemplates()));
         }
-        SinglePoolElement addedElement = SinglePoolElement.legacy(toAdd.toString(), holder3).apply(StructureTemplatePool.Projection.RIGID);
+        SinglePoolElement addedElement = SinglePoolElement.legacy(toAdd.toString(), holder3).apply(StructureTemplatePool
+                .Projection.RIGID);
         poolAccess.getRawTemplates().add(Pair.of(addedElement, 6));
         poolAccess.getTemplates().add(addedElement);
     }

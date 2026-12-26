@@ -23,22 +23,22 @@ import net.minecraft.resources.ResourceLocation;
 import javax.annotation.Nonnull;
 
 public class RotorsCategory extends ScreenMain implements IRecipeCategory<RotorsHandler> {
-
     private final IDrawableStatic bg;
     JeiInform jeiInform;
 
     public RotorsCategory(
             IGuiHelper guiHelper, JeiInform jeiInform
     ) {
-        super(((BlockEntityRodManufacturer) BlockBaseMachine3Entity.rods_manufacturer.getDummyTe()).getGuiContainer(Minecraft.getInstance().player));
+        super(((BlockEntityRodManufacturer) BlockBaseMachine3Entity.rods_manufacturer.getDummyTe()).getGuiContainer(Minecraft
+                .getInstance().player));
         this.jeiInform = jeiInform;
         this.title = net.minecraft.network.chat.Component.literal(getTitles());
-        bg = guiHelper.createDrawable(new ResourceLocation(Constants.MOD_ID, "textures/gui/guirotorsr_jei" +
+        bg = guiHelper.createDrawable(new ResourceLocation(Constants.MOD_ID, "textures/gui/guirotorsr_jei"
+                +
                         ".png"), 5, 5, 140,
                 80
         );
     }
-
 
     @Nonnull
     @Override
@@ -65,13 +65,9 @@ public class RotorsCategory extends ScreenMain implements IRecipeCategory<Rotors
         JeiIngredientHelper.addInputSlot(builder, RecipeIngredientRole.INPUT, 74, 37, recipe, 0, recipe.getInputs()[0]);
         JeiIngredientHelper.addInputSlot(builder, RecipeIngredientRole.INPUT, 52, 59, recipe, 0, recipe.getInputs()[0]);
         builder.addSlot(RecipeIngredientRole.OUTPUT, 113, 37).addItemStack(recipe.getOutput());
-
     }
-
 
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guirotorsr_jei.png");
     }
-
-
 }

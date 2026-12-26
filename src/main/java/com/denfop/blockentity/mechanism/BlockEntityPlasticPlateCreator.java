@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.Recipes;
@@ -40,14 +39,15 @@ import net.minecraftforge.fluids.FluidStack;
 import java.util.EnumSet;
 import java.util.Set;
 
-public class BlockEntityPlasticPlateCreator extends BlockEntityBasePlasticPlateCreator implements IUpdateTick, IHasRecipe {
-
+public class BlockEntityPlasticPlateCreator extends BlockEntityBasePlasticPlateCreator implements IUpdateTick,
+        IHasRecipe {
     public final Inventory input_slot;
     private final SoilPollutionComponent pollutionSoil;
     private final AirPollutionComponent pollutionAir;
 
     public BlockEntityPlasticPlateCreator(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismInt("plastic_plate_machine_energy_per_tick", 1), ModConfig.mechanismInt("plastic_plate_machine_operation_length", 300), 1, BlockBaseMachine2Entity.plastic_plate_creator, pos, state);
+        super(ModConfig.mechanismInt("plastic_plate_machine_energy_per_tick", 1), ModConfig.mechanismInt("plastic_plate_machine_operation_length",
+                300), 1, BlockBaseMachine2Entity.plastic_plate_creator, pos, state);
         this.inputSlotA = new InventoryRecipes(this, "plasticplate", this, this.fluidTank);
         fluidTank.setTypeItemSlot(Inventory.TypeItemSlot.INPUT);
         this.componentProcess.setInvSlotRecipes(inputSlotA);
@@ -75,8 +75,10 @@ public class BlockEntityPlasticPlateCreator extends BlockEntityBasePlasticPlateC
                 return EnumTypeSlot.RECIPE_SCHEDULE;
             }
         };
-        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("plastic_plate_machine_soil_pollution_amount", 0.1D)));
-        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("plastic_plate_machine_air_pollution_amount", 0.1D)));
+        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("plastic_plate_machine_soil_pollution_amount",
+                0.1D)));
+        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("plastic_plate_machine_air_pollution_amount",
+                0.1D)));
     }
 
     @Override
@@ -112,7 +114,6 @@ public class BlockEntityPlasticPlateCreator extends BlockEntityBasePlasticPlateC
                 input.getInput(new ItemStack(Blocks.DIRT))
         ), new RecipeOutput(null, new ItemStack(Blocks.CLAY))));
 
-
         Recipes.recipes.addRecipe("plasticplate", new BaseMachineRecipe(
                 new Input(
                         new FluidStack(FluidName.fluidglucose.getInstance().get(), 200),
@@ -144,7 +145,6 @@ public class BlockEntityPlasticPlateCreator extends BlockEntityBasePlasticPlateC
                 input.getInput(new ItemStack(IUItem.iudust.getStack(77), 1))
         ), new RecipeOutput(null, new ItemStack(Items.GHAST_TEAR))));
 
-
         Recipes.recipes.addRecipe("plasticplate", new BaseMachineRecipe(new Input(
                 new FluidStack(FluidName.fluidchlorum.getInstance().get(), 180),
                 input.getInput(new ItemStack(IUItem.iudust.getStack(26), 2))
@@ -169,7 +169,10 @@ public class BlockEntityPlasticPlateCreator extends BlockEntityBasePlasticPlateC
                 new FluidStack(FluidName.fluidroyaljelly.getInstance().get(), 200),
                 input.getInput(Items.WHEAT)
         ), new RecipeOutput(null, new ItemStack(IUItem.royal_jelly.getItem()))));
-
+        Recipes.recipes.addRecipe("plasticplate", new BaseMachineRecipe(new Input(
+                new FluidStack(Fluids.WATER, 100),
+                input.getInput(Blocks.DIRT)
+        ), new RecipeOutput(null, new ItemStack(Blocks.MUD))));
     }
 
     public MultiBlockEntity getTeBlock() {
@@ -181,7 +184,6 @@ public class BlockEntityPlasticPlateCreator extends BlockEntityBasePlasticPlateC
     }
 
     public String getInventoryName() {
-
         return Localization.translate("iu.blockPlasticPlateCreator.name");
     }
 
@@ -205,11 +207,10 @@ public class BlockEntityPlasticPlateCreator extends BlockEntityBasePlasticPlateC
     }
 
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player entityPlayer, ContainerMenuBase<? extends CustomWorldContainer> isAdmin) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player entityPlayer,
+            ContainerMenuBase<? extends CustomWorldContainer> isAdmin) {
         return new ScreenPlasticPlateCreator((ContainerMenuPlasticPlateCreator) isAdmin);
-
     }
-
 
     @Override
     public SoundEvent getSound() {
@@ -229,7 +230,6 @@ public class BlockEntityPlasticPlateCreator extends BlockEntityBasePlasticPlateC
 
     @Override
     public void onUpdate() {
-
     }
 
     @Override
@@ -241,5 +241,4 @@ public class BlockEntityPlasticPlateCreator extends BlockEntityBasePlasticPlateC
     public void setRecipeOutput(final MachineRecipe output) {
         this.output = output;
     }
-
 }

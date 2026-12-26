@@ -4,25 +4,20 @@ import com.denfop.api.space.IBody;
 import net.minecraft.nbt.CompoundTag;
 
 public class SpaceOperation {
-
-    private final IBody body;
     private EnumOperation operation;
     private boolean auto;
 
-    public SpaceOperation(IBody fakeBody, EnumOperation operation) {
-        this.body = fakeBody;
+    public SpaceOperation(EnumOperation operation) {
         this.operation = operation;
         this.auto = false;
     }
 
-    public SpaceOperation(IBody fakeBody, EnumOperation operation, boolean auto) {
-        this.body = fakeBody;
+    public SpaceOperation(EnumOperation operation, boolean auto) {
         this.operation = operation;
         this.auto = auto;
     }
 
-    public SpaceOperation(IBody body, CompoundTag tag) {
-        this.body = body;
+    public SpaceOperation(CompoundTag tag) {
         this.operation = EnumOperation.getID(tag.getByte("id"));
         this.auto = tag.getBoolean("auto");
     }
@@ -36,13 +31,9 @@ public class SpaceOperation {
     }
 
     public CompoundTag writeTag(CompoundTag nbt) {
-        nbt.putByte("id", (byte) this.operation.ordinal());
+        nbt.putByte("id",(byte) this.operation.ordinal());
         nbt.putBoolean("auto", this.auto);
         return nbt;
-    }
-
-    public IBody getBody() {
-        return this.body;
     }
 
     public EnumOperation getOperation() {
@@ -52,6 +43,4 @@ public class SpaceOperation {
     public void setOperation(EnumOperation operation) {
         this.operation = operation;
     }
-
-
 }

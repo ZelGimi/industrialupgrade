@@ -1,14 +1,11 @@
 package com.denfop.api.space;
 
-
 import net.minecraft.resources.ResourceLocation;
 
 import java.util.List;
 
 public interface IPlanet extends IBody {
-
     ResourceLocation getResource();
-
 
     EnumLevels getLevels();
 
@@ -29,5 +26,4 @@ public interface IPlanet extends IBody {
     boolean canHaveColonies();
 
     EnumRing getRing();
-
 }

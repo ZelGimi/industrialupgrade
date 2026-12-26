@@ -1,6 +1,5 @@
 package com.denfop.network.packet;
 
-
 import com.denfop.IUCore;
 import com.denfop.IUItem;
 import com.denfop.api.storage.autocrafting.SameStack;
@@ -19,11 +18,8 @@ import net.minecraftforge.fluids.capability.IFluidHandler;
 import java.io.IOException;
 
 public class PacketUpdatePreCraft implements IPacket {
-
     public PacketUpdatePreCraft() {
-
     }
-
 
     public PacketUpdatePreCraft(BlockEntityPreCraft base, boolean input, int slotId, SameStack sameStack, boolean item_to_fluid) {
         CustomPacketBuffer customPacketBuffer = new CustomPacketBuffer();
@@ -90,13 +86,10 @@ public class PacketUpdatePreCraft implements IPacket {
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
-
 
     @Override
     public EnumTypePacket getPacketType() {
         return EnumTypePacket.CLIENT;
     }
 }
-

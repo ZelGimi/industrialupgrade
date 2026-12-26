@@ -1,21 +1,17 @@
 package com.denfop.containermenu;
 
-
 import com.denfop.blockentity.mechanism.BlockEntityItemManipulator;
 import net.minecraft.world.entity.player.Player;
 
 public class ContainerMenuItemManipulator extends ContainerMenuFullInv<BlockEntityItemManipulator> {
-
     public ContainerMenuItemManipulator(Player entityPlayer, BlockEntityItemManipulator tileEntity1) {
         this(entityPlayer, tileEntity1, 221);
         for (int j = 0; j < 27; ++j) {
-
             addSlotToContainer(new SlotInvSlot(tileEntity1.outputSlot1,
                     j, 8 + 18 * (j % 9), 20 + 18 * (j / 9)
             ));
         }
         for (int j = 0; j < 27; ++j) {
-
             addSlotToContainer(new SlotInvSlot(tileEntity1.inputslot2,
                     j, 8 + 18 * (j % 9), 80 + 18 * (j / 9)
             ));
@@ -31,5 +27,4 @@ public class ContainerMenuItemManipulator extends ContainerMenuFullInv<BlockEnti
     public ContainerMenuItemManipulator(Player entityPlayer, BlockEntityItemManipulator tileEntity1, int height) {
         super(entityPlayer, tileEntity1, height);
     }
-
 }

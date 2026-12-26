@@ -7,6 +7,16 @@ import net.minecraft.server.level.ServerPlayer;
 import java.io.IOException;
 
 public class ComponentProgress extends AbstractComponent {
+    private String jeiCategory;
+
+    public ComponentProgress supportJei(String category) {
+        this.jeiCategory = java.util.Objects.requireNonNull(category, "category");
+        return this;
+    }
+
+    public String getJeiCategory() {
+        return this.jeiCategory;
+    }
 
     private final short[] progress;
     private short maxValue;
@@ -106,5 +116,4 @@ public class ComponentProgress extends AbstractComponent {
         }
         this.maxValue = is.readShort();
     }
-
 }

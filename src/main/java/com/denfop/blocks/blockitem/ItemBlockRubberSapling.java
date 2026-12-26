@@ -11,7 +11,7 @@ public class ItemBlockRubberSapling extends BlockItem implements IItemTab {
     private String nameItem;
 
     public ItemBlockRubberSapling(Block p_40565_) {
-        super(p_40565_, (new Item.Properties()));
+        super(p_40565_,(new Item.Properties()));
     }
 
     @Override
@@ -21,7 +21,6 @@ public class ItemBlockRubberSapling extends BlockItem implements IItemTab {
 
     public String getDescriptionId() {
         if (this.nameItem == null) {
-
             this.nameItem = "iu.sapling";
         }
 

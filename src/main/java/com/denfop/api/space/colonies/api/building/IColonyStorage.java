@@ -1,7 +1,6 @@
 package com.denfop.api.space.colonies.api.building;
 
 public interface IColonyStorage {
-
     IStorage getStorage();
 
     int getEnergy();
@@ -19,5 +18,4 @@ public interface IColonyStorage {
     void addWorkers(int workers);
 
     void removeWorkers(int remove);
-
 }

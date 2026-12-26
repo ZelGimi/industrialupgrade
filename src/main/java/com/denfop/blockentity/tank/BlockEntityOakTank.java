@@ -1,6 +1,5 @@
 package com.denfop.blockentity.tank;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.blockentity.MultiBlockEntity;
@@ -19,7 +18,6 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
 public class BlockEntityOakTank extends BlockEntityLiquedTank {
-
     public BlockEntityOakTank(BlockPos pos, BlockState state) {
         super(ModConfig.mechanismInt("oak_tank_tank_capacity", 4), BlockBaseMachine3Entity.oak_tank, pos, state);
         this.containerslot1.setTypeItemSlot(Inventory.TypeItemSlot.NONE);
@@ -31,7 +29,8 @@ public class BlockEntityOakTank extends BlockEntityLiquedTank {
     }
 
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player entityPlayer, ContainerMenuBase<? extends CustomWorldContainer> isAdmin) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player entityPlayer,
+            ContainerMenuBase<? extends CustomWorldContainer> isAdmin) {
         return null;
     }
 
@@ -42,5 +41,4 @@ public class BlockEntityOakTank extends BlockEntityLiquedTank {
     public BlockTileEntity getBlock() {
         return IUItem.basemachine2.getBlock(getTeBlock());
     }
-
 }

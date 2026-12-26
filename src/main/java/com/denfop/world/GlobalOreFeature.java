@@ -16,7 +16,6 @@ import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 
 public class GlobalOreFeature extends Feature<NoneFeatureConfiguration> {
-
     public GlobalOreFeature() {
         super(NoneFeatureConfiguration.CODEC);
     }

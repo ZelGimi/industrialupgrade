@@ -16,7 +16,6 @@ import java.util.function.Predicate;
 import static net.minecraft.world.level.block.Blocks.AIR;
 
 public class SpaceAdditionCraterFeature extends Feature<SpaceCraterFeatureConfig> {
-
     public SpaceAdditionCraterFeature(final Codec<SpaceCraterFeatureConfig> codec) {
         super(codec);
     }
@@ -41,7 +40,8 @@ public class SpaceAdditionCraterFeature extends Feature<SpaceCraterFeatureConfig
 
         for (int candidateChunkX = bounds.chunkX - searchChunks; candidateChunkX <= bounds.chunkX + searchChunks; candidateChunkX++) {
             for (int candidateChunkZ = bounds.chunkZ - searchChunks; candidateChunkZ <= bounds.chunkZ + searchChunks; candidateChunkZ++) {
-                final RandomSource craterRandom = RandomSource.create(mixSeed(worldSeed, candidateChunkX, candidateChunkZ, 0x9E3779B97F4A7C15L));
+                final RandomSource craterRandom = RandomSource.create(mixSeed(worldSeed, candidateChunkX, candidateChunkZ,
+                        0x9E3779B97F4A7C15L));
 
                 for (int attempt = 0; attempt < cfg.attemptsPerCandidateChunk(); attempt++) {
                     if (craterRandom.nextFloat() > cfg.spawnChance()) {
@@ -53,8 +53,10 @@ public class SpaceAdditionCraterFeature extends Feature<SpaceCraterFeatureConfig
                         continue;
                     }
 
-                    final CraterDescriptor crater = createCraterDescriptor(craterRandom, cfg, candidateChunkX, candidateChunkZ, size);
-                    if (!bounds.intersects(crater.centerX - crater.outerRadius - 1, crater.centerZ - crater.outerRadius - 1,
+                    final CraterDescriptor crater = createCraterDescriptor(craterRandom, cfg, candidateChunkX,
+                            candidateChunkZ, size);
+                    if (!bounds.intersects(crater.centerX - crater.outerRadius - 1, crater.centerZ - crater.outerRadius
+                            - 1,
                             crater.centerX + crater.outerRadius + 1, crater.centerZ + crater.outerRadius + 1)) {
                         continue;
                     }
@@ -109,7 +111,8 @@ public class SpaceAdditionCraterFeature extends Feature<SpaceCraterFeatureConfig
                 final double roughnessFactor = dist <= crater.radius ? 1.0D : 0.35D;
 
                 final double targetSurfaceRaw = surfaceY + rim + ejecta + peak - bowl + roughnessNoise * roughnessFactor;
-                final int targetSurface = Mth.clamp(Mth.floor(targetSurfaceRaw), bounds.minY + 2, bounds.maxY - 2);
+                final int targetSurface = Mth.clamp(Mth.floor(targetSurfaceRaw), bounds.minY + 2, bounds.maxY
+                        - 2);
 
                 final BlockState topMaterial;
                 final BlockState fillMaterial;
@@ -274,8 +277,10 @@ public class SpaceAdditionCraterFeature extends Feature<SpaceCraterFeatureConfig
         final boolean centralPeak = cfg.centralPeaks() && (size == CraterSize.LARGE || size == CraterSize.GIANT)
                 && random.nextFloat() < (size == CraterSize.GIANT ? 0.85F : 0.55F);
 
-        final int peakRadius = centralPeak ? Math.max(2, Mth.floor(radius * (size == CraterSize.GIANT ? 0.20D : 0.16D))) : 0;
-        final int peakHeight = centralPeak ? Math.max(2, Mth.floor(depth * (0.45D + random.nextDouble() * 0.35D))) : 0;
+        final int peakRadius = centralPeak ? Math.max(2, Mth.floor(radius * (size == CraterSize.GIANT ? 0.20D
+                : 0.16D))) : 0;
+        final int peakHeight = centralPeak ? Math.max(2, Mth.floor(depth * (0.45D + random.nextDouble() * 0.35D)))
+                : 0;
 
         final double roughness = switch (size) {
             case SMALL -> 0.35D + random.nextDouble() * 0.25D;
@@ -343,9 +348,9 @@ public class SpaceAdditionCraterFeature extends Feature<SpaceCraterFeatureConfig
         }
 
         final double peakRadius = crater.radius * 1.03D;
-        final double sigma = Math.max(1.0D, (crater.rimOuterRadius - crater.radius) * 0.48D);
+        final double sigma = Math.max(1.0D,(crater.rimOuterRadius - crater.radius) * 0.48D);
         final double d = (distance - peakRadius) / sigma;
-        return crater.rimHeight * Math.exp(-(d * d) * 1.75D);
+        return crater.rimHeight * Math.exp(- (d * d) * 1.75D);
     }
 
     private double craterEjecta(final double distance, final CraterDescriptor crater) {

@@ -5,7 +5,6 @@ import com.denfop.componets.HeatComponent;
 import net.minecraftforge.fluids.capability.templates.FluidTank;
 
 public interface IMultiMachine {
-
     FluidTank getTank();
 
     int getSize(int size);

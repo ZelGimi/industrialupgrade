@@ -5,7 +5,6 @@ import net.minecraft.world.entity.player.Player;
 
 public class ContainerMenuElectricElectronicsAssembler
         extends ContainerMenuFullInv<BlockEntityElectronicsAssembler> {
-
     public ContainerMenuElectricElectronicsAssembler(Player entityPlayer, BlockEntityElectronicsAssembler tileEntity1) {
         this(entityPlayer, tileEntity1, 166, 152, 8);
     }
@@ -44,6 +43,4 @@ public class ContainerMenuElectricElectronicsAssembler
                     new SlotInvSlot((tileEntity1).upgradeSlot, i, upgradeX, upgradeY + i * 18));
         }
     }
-
-
 }

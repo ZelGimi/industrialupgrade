@@ -5,12 +5,10 @@ import net.minecraft.world.level.Level;
 import net.minecraftforge.event.level.LevelEvent;
 
 public class ResearchTableReLoadEvent extends LevelEvent {
-
     public final IResearchTable table;
 
     public ResearchTableReLoadEvent(Level world, IResearchTable table) {
         super(world);
         this.table = table;
     }
-
 }

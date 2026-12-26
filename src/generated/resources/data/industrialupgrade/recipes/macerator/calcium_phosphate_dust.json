@@ -1,0 +1,20 @@
+{
+  "type": "industrialupgrade:macerator",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:apatite/calcium_phosphate",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:itemdust/calcium_phosphate_dust",
+      "toFluidRecipe": false
+    }
+  ]
+}

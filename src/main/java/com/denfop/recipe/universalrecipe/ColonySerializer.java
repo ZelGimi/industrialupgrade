@@ -1,6 +1,8 @@
 package com.denfop.recipe.universalrecipe;
 
-import com.denfop.api.space.SpaceNet;
+import com.denfop.network.DecoderHandler;
+import com.denfop.network.EncoderHandler;
+import com.denfop.network.packet.CustomPacketBuffer;
 import com.denfop.recipe.IInputItemStack;
 import com.denfop.recipe.InputFluidStack;
 import com.denfop.recipe.InputItemStack;
@@ -16,11 +18,9 @@ import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.registries.ForgeRegistries;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
-
-import static com.denfop.IUCore.updateRecipe;
-import static com.denfop.api.space.SpaceInit.regColonyBaseResource;
 
 public class ColonySerializer implements RecipeSerializer<ColonyRecipe> {
     public static final ColonySerializer INSTANCE = new ColonySerializer();
@@ -30,6 +30,7 @@ public class ColonySerializer implements RecipeSerializer<ColonyRecipe> {
         String bodyName = GsonHelper.getAsString(json, "body");
 
         List<IInputItemStack> input = new ArrayList<>();
+        List<Integer> levels = new ArrayList<>();
         if (GsonHelper.isValidNode(json, "inputs")) {
             JsonArray inArray = GsonHelper.getAsJsonArray(json, "inputs");
             for (JsonElement el : inArray) {
@@ -37,7 +38,8 @@ public class ColonySerializer implements RecipeSerializer<ColonyRecipe> {
                 String type = GsonHelper.getAsString(obj, "type");
                 String itemId = GsonHelper.getAsString(obj, "id");
                 int amount = GsonHelper.getAsInt(obj, "amount", 1);
-
+                int level = GsonHelper.getAsInt(obj, "level");
+                levels.add(level);
                 switch (type) {
                     case "item":
                         ItemStack stack = new ItemStack(
@@ -62,25 +64,19 @@ public class ColonySerializer implements RecipeSerializer<ColonyRecipe> {
             }
         }
 
-        int level = GsonHelper.getAsInt(json, "level");
-        for (IInputItemStack itemStack : input) {
-            if (itemStack instanceof InputItemStack)
-                regColonyBaseResource.add(() -> SpaceNet.instance.getColonieNet().addItemStack(SpaceNet.instance.getBodyFromName(bodyName.toLowerCase()), (short) level, ((InputItemStack) itemStack).input));
-            if (itemStack instanceof InputFluidStack)
-                regColonyBaseResource.add(() -> SpaceNet.instance.getColonieNet().addFluidStack(SpaceNet.instance.getBodyFromName(bodyName.toLowerCase()), (short) level, ((InputFluidStack) itemStack).getFluid()));
-            if (itemStack instanceof InputOreDict)
-                regColonyBaseResource.add(() -> SpaceNet.instance.getColonieNet().addItemStack(SpaceNet.instance.getBodyFromName(bodyName.toLowerCase()), (short) level, ((InputOreDict) itemStack).getInputs().get(0)));
-
-        }
-
-        return new ColonyRecipe(id, bodyName, input, level);
+        return new ColonyRecipe(id, bodyName, input, levels);
     }
 
     @Override
     public ColonyRecipe fromNetwork(ResourceLocation id, FriendlyByteBuf buf) {
-
+        CustomPacketBuffer buffer = new CustomPacketBuffer(buf);
         String bodyName = buf.readUtf();
-        int level = buf.readVarInt();
+        List<Integer> levels = null;
+        try {
+            levels = (List<Integer>) DecoderHandler.decode(buffer);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
         int inputSize = buf.readVarInt();
         List<IInputItemStack> input = new ArrayList<>();
 
@@ -109,24 +105,19 @@ public class ColonySerializer implements RecipeSerializer<ColonyRecipe> {
                     throw new IllegalArgumentException("Unknown input type: " + type);
             }
         }
-        if (!updateRecipe) {
-            for (IInputItemStack itemStack : input) {
-                if (itemStack instanceof InputItemStack)
-                    regColonyBaseResource.add(() -> SpaceNet.instance.getColonieNet().addItemStack(SpaceNet.instance.getBodyFromName(bodyName.toLowerCase()), (short) level, ((InputItemStack) itemStack).input));
-                if (itemStack instanceof InputFluidStack)
-                    regColonyBaseResource.add(() -> SpaceNet.instance.getColonieNet().addFluidStack(SpaceNet.instance.getBodyFromName(bodyName.toLowerCase()), (short) level, ((InputFluidStack) itemStack).getFluid()));
-                if (itemStack instanceof InputOreDict)
-                    regColonyBaseResource.add(() -> SpaceNet.instance.getColonieNet().addItemStack(SpaceNet.instance.getBodyFromName(bodyName.toLowerCase()), (short) level, ((InputOreDict) itemStack).getInputs().get(0)));
 
-            }
-        }
-        return new ColonyRecipe(id, bodyName, input, level);
+        return new ColonyRecipe(id, bodyName, input, levels);
     }
 
     @Override
     public void toNetwork(FriendlyByteBuf buf, ColonyRecipe recipe) {
+        CustomPacketBuffer buffer = new CustomPacketBuffer(buf);
         buf.writeUtf(recipe.bodyName);
-        buf.writeVarInt(recipe.level);
+        try {
+            EncoderHandler.encode(buffer, recipe.level);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
         buf.writeVarInt(recipe.input.size());
 
         for (IInputItemStack inputStack : recipe.input) {
@@ -146,6 +137,5 @@ public class ColonySerializer implements RecipeSerializer<ColonyRecipe> {
                 throw new IllegalArgumentException("Unknown input type: " + inputStack);
             }
         }
-
     }
 }

@@ -5,6 +5,8 @@ import com.denfop.api.otherenergies.common.IDual;
 import com.denfop.api.otherenergies.common.IEmitter;
 import com.denfop.api.otherenergies.common.ISource;
 import com.denfop.componets.ComponentBaseEnergy;
+import com.denfop.componets.Energy;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 
 import java.util.LinkedList;
@@ -12,7 +14,6 @@ import java.util.List;
 
 public class EnergyNetDelegateDual extends EnergyNetDelegate implements IDual {
     List<ISource> systemTicks = new LinkedList<>();
-
 
     public EnergyNetDelegateDual(ComponentBaseEnergy baseEnergy) {
         super(baseEnergy);
@@ -25,7 +26,6 @@ public class EnergyNetDelegateDual extends EnergyNetDelegate implements IDual {
     public boolean emitsTo(IAcceptor receiver, Direction dir) {
         return this.sourceDirections.contains(dir);
     }
-
 
     public double canProvideEnergy() {
         return !this.sendingSidabled && !this.sourceDirections.isEmpty()
@@ -49,7 +49,10 @@ public class EnergyNetDelegateDual extends EnergyNetDelegate implements IDual {
 
     @Override
     public void receivedEnergy(final double var2) {
-        this.buffer.storage = this.buffer.storage + var2;
+        if (baseEnergy != null)
+            baseEnergy.addEnergy(var2);
+        else
+            this.buffer.storage = this.buffer.storage + var2;
     }
 
     @Override
@@ -84,8 +87,10 @@ public class EnergyNetDelegateDual extends EnergyNetDelegate implements IDual {
 
     public void extractEnergy(double amount) {
         assert amount <= this.buffer.storage;
-
-        this.buffer.storage -= amount;
+        if (baseEnergy != null)
+            baseEnergy.useEnergy(amount);
+        else
+            this.buffer.storage -= amount;
     }
 
     @Override
@@ -132,6 +137,4 @@ public class EnergyNetDelegateDual extends EnergyNetDelegate implements IDual {
     public List<ISource> getEnergyTickList() {
         return systemTicks;
     }
-
-
 }

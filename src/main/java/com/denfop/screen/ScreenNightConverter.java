@@ -8,7 +8,6 @@ import com.denfop.containermenu.ContainerMenuNightConverter;
 import net.minecraft.resources.ResourceLocation;
 
 public class ScreenNightConverter<T extends ContainerMenuNightConverter> extends ScreenMain<ContainerMenuNightConverter> {
-
     public ScreenNightConverter(ContainerMenuNightConverter guiContainer) {
         super(guiContainer);
         this.addComponent(new ScreenWidget(this, 120, 35, EnumTypeComponent.NIGHT_ENERGY_WEIGHT,
@@ -19,10 +18,8 @@ public class ScreenNightConverter<T extends ContainerMenuNightConverter> extends
         ));
     }
 
-
     @Override
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine.png");
     }
-
 }

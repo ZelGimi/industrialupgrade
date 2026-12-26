@@ -1,6 +1,5 @@
 package com.denfop.network;
 
-
 import com.denfop.api.pollution.radiation.Radiation;
 import com.denfop.api.recipe.*;
 import com.denfop.api.vein.common.VeinBase;
@@ -38,7 +37,6 @@ import java.lang.reflect.Array;
 import java.util.*;
 
 public class EncoderHandler {
-
     private static final Map<Class<?>, EncodedType> classToTypeCache =
             Collections.synchronizedMap(new IdentityHashMap<>());
 
@@ -46,15 +44,12 @@ public class EncoderHandler {
         try {
             encode(os, o, true);
         } catch (IllegalArgumentException ignored) {
-
         }
-
     }
 
     private static int idFromType(EncodedType type) {
         return type.ordinal();
     }
-
 
     private static EncodedType typeFromObject(Object o) {
         return o == null ? EncodedType.Null : typeFromClass(o.getClass());
@@ -98,7 +93,6 @@ public class EncoderHandler {
                 if (ret != null) {
                     return ret;
                 } else {
-
                     EncodedType[] var3 = EncodedType.types;
 
                     for (EncodedType type : var3) {
@@ -109,7 +103,6 @@ public class EncoderHandler {
                     }
 
                     throw new IllegalStateException("unmatched " + cls);
-
                 }
             }
         }
@@ -230,7 +223,7 @@ public class EncoderHandler {
                 os.writeBytes(((DataOre) o).getCustomPacket());
                 break;
             case Collection:
-                encode(os, ((Collection) o).toArray(), false);
+                encode(os,((Collection) o).toArray(), false);
                 break;
             case Component:
                 os.writeBytes(((AbstractComponent) o).updateComponent());
@@ -357,11 +350,7 @@ public class EncoderHandler {
                 encode(os, te.getLevel(), false);
                 encode(os, te.getBlockPos(), false);
                 break;
-      /*      case BaseLevelSystem:
-                BaseLevelSystem baseResearch = (BaseLevelSystem) o;
-                os.writeString(baseResearch.getPlayer().getName());
-                encode(os, baseResearch.write(), true);
-                break;*/
+
             case UUID:
                 UUID uuid = (UUID) o;
                 os.writeLong(uuid.getMostSignificantBits());
@@ -389,14 +378,8 @@ public class EncoderHandler {
                 os.writeBytes(radiation.writePacket());
                 break;
 
-            /* case FAKE_PLANET:
-                break;
-*/
-
             default:
                 throw new IllegalArgumentException("unhandled type: " + type);
         }
-
     }
-
 }

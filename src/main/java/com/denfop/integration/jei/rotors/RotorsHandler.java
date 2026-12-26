@@ -1,6 +1,5 @@
 package com.denfop.integration.jei.rotors;
 
-
 import com.denfop.integration.jei.JeiIngredientHelper;
 import com.denfop.integration.jei.IJeiVariantRecipe;
 import com.denfop.api.Recipes;
@@ -11,9 +10,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class RotorsHandler implements IJeiVariantRecipe {
-
     private static final List<RotorsHandler> recipes = new ArrayList<>();
-    
+
     private List<List<ItemStack>> inputVariants = new ArrayList<>();
 private final ItemStack output;
     private final ItemStack[] input;
@@ -39,7 +37,6 @@ private final ItemStack output;
         return recipe;
     }
 
-
     public static void initRecipes() {
         for (BaseMachineRecipe container : Recipes.recipes.getRecipeList("rotor_assembler")) {
             JeiIngredientHelper.attachInputVariants(addRecipe(
@@ -50,22 +47,16 @@ private final ItemStack output;
                     container.input.getInputs().get(3).getInputs().get(0),
                     container.input.getInputs().get(4).getInputs().get(0)
             ), container);
-
-
         }
     }
 
-
-    public ItemStack[] getInputs() { // Получатель входного предмета рецепта.
+    public ItemStack[] getInputs() {
         return input;
     }
 
-    public ItemStack getOutput() { // Получатель выходного предмета рецепта.
+    public ItemStack getOutput() {
         return output.copy();
     }
-
-
-
 
     @Override
     public void setInputVariants(final List<List<ItemStack>> inputVariants) {

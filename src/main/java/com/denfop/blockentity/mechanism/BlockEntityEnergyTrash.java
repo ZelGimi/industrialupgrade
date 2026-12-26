@@ -12,7 +12,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityEnergyTrash extends BlockEntityInventory {
-
     private final Energy energy;
     private final ComponentBaseEnergy expEnergy;
     private final ComponentBaseEnergy quantumEnergy;
@@ -44,6 +43,4 @@ public class BlockEntityEnergyTrash extends BlockEntityInventory {
     public MultiBlockEntity getTeBlock() {
         return BlockBaseMachine3Entity.energy_trash;
     }
-
-
 }

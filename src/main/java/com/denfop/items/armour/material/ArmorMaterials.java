@@ -1,6 +1,5 @@
 package com.denfop.items.armour.material;
 
-
 import com.denfop.IUItem;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -12,22 +11,23 @@ import net.minecraft.world.item.crafting.Ingredient;
 import java.util.function.Supplier;
 
 public enum ArmorMaterials implements ArmorMaterial {
-    RUBY("ruby", 450, new int[]{2, 7, 3, 1}, 25, SoundEvents.ARMOR_EQUIP_IRON, 0.0F, 0.0F, () -> {
+    RUBY("ruby", 450, new int[]{2, 7, 3, 1}, 25, SoundEvents.ARMOR_EQUIP_IRON, 0.0F, 0.0F,() -> {
         return Ingredient.of(IUItem.preciousgem.getItemFromMeta(0));
     }),
-    SAPPHIRE("sapphire", 550, new int[]{3, 5, 3, 2}, 25, SoundEvents.ARMOR_EQUIP_IRON, 0.0F, 0.0F, () -> {
+    SAPPHIRE("sapphire", 550, new int[]{3, 5, 3, 2}, 25, SoundEvents.ARMOR_EQUIP_IRON, 0.0F, 0.0F,() -> {
         return Ingredient.of(IUItem.preciousgem.getItemFromMeta(1));
     }),
-    TOPAZ("topaz", 650, new int[]{3, 5, 4, 1}, 25, SoundEvents.ARMOR_EQUIP_IRON, 0.0F, 0.0F, () -> {
+    TOPAZ("topaz", 650, new int[]{3, 5, 4, 1}, 25, SoundEvents.ARMOR_EQUIP_IRON, 0.0F, 0.0F,() -> {
         return Ingredient.of(IUItem.preciousgem.getItemFromMeta(2));
     }),
-    HAZMAT("hazmat", 64, new int[]{1, 4, 5, 2}, 0, SoundEvents.ARMOR_EQUIP_DIAMOND, 2.0F, 0.0F, () -> {
+    HAZMAT("hazmat", 64, new int[]{1, 4, 5, 2}, 0, SoundEvents.ARMOR_EQUIP_DIAMOND, 2.0F, 0.0F,() -> {
         return null;
     }),
-    ENERGY_ITEM("energy_item", 0, new int[]{3, 6, 8, 3}, 25, SoundEvents.ARMOR_EQUIP_DIAMOND, 2.0F, 0.0F, () -> null),
+    ENERGY_ITEM("energy_item", 0, new int[]{3, 6, 8, 3}, 25, SoundEvents.ARMOR_EQUIP_DIAMOND, 2.0F, 0.0F,()
+            -> null),
     BRONZE("bronze", 15, new int[]{2, 5, 6, 2}, 9,
-            SoundEvents.ARMOR_EQUIP_IRON, 0.0F, 0.0F, () -> Ingredient.of(IUItem.bronzeIngot));;
-
+            SoundEvents.ARMOR_EQUIP_IRON, 0.0F, 0.0F,() -> Ingredient.of(IUItem.bronzeIngot));
+    ;
 
     private final String name;
     private final int durabilityMultiplier;
@@ -38,7 +38,8 @@ public enum ArmorMaterials implements ArmorMaterial {
     private final float knockbackResistance;
     private final LazyLoadedValue<Ingredient> repairIngredient;
 
-    ArmorMaterials(String p_40474_, int p_40475_, int[] p_40476_, int p_40477_, SoundEvent p_40478_, float p_40479_, float p_40480_, Supplier<Ingredient> p_40481_) {
+    ArmorMaterials(String p_40474_, int p_40475_, int[] p_40476_, int p_40477_, SoundEvent p_40478_, float p_40479_,
+            float p_40480_, Supplier<Ingredient> p_40481_) {
         this.name = p_40474_;
         this.durabilityMultiplier = p_40475_;
         this.slotProtections = p_40476_;
@@ -48,7 +49,6 @@ public enum ArmorMaterials implements ArmorMaterial {
         this.knockbackResistance = p_40480_;
         this.repairIngredient = new LazyLoadedValue<>(p_40481_);
     }
-
 
     @Override
     public int getDurabilityForType(ArmorItem.Type type) {

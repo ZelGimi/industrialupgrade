@@ -1,13 +1,9 @@
 package com.denfop.api.otherenergies.cool;
 
-
 import com.denfop.api.energy.networking.ConductorInfo;
 
 public interface ICoolConductor extends ICoolAcceptor, ICoolEmitter {
-
-
     double getConductorBreakdownCold();
-
 
     void removeConductor();
 
@@ -19,4 +15,3 @@ public interface ICoolConductor extends ICoolAcceptor, ICoolEmitter {
 
     ConductorInfo getCoolConductor();
 }
-

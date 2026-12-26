@@ -44,8 +44,6 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 public class BlockEntityCreativeSteamStorage extends BlockEntityInventory {
-
-
     public final Fluids fluids;
     protected final ComponentSteamEnergy steam;
     public FluidTank fluidTank;
@@ -58,12 +56,11 @@ public class BlockEntityCreativeSteamStorage extends BlockEntityInventory {
         this.steam = this.addComponent((new ComponentSteamEnergy(
                 EnergyType.STEAM, this, 1024 * 1000,
 
-                Arrays.stream(Direction.values()).filter(f -> f != this.getFacing()).collect(Collectors.toList()),
-                Collections.singletonList(this.getFacing()),
+                Collections.EMPTY_LIST,
+                Arrays.stream(Direction.values()).toList(),
                 EnergyNetGlobal.instance.getTierFromPower(14),
                 EnergyNetGlobal.instance.getTierFromPower(14), false
         )));
-
 
         this.fluids = this.addComponent(new Fluids(this));
         this.fluidTank = this.fluids.addTank("fluidTank", 1024 * 1000, Inventory.TypeItemSlot.NONE,
@@ -71,7 +68,6 @@ public class BlockEntityCreativeSteamStorage extends BlockEntityInventory {
         );
         this.steam.setFluidTank(fluidTank);
     }
-
 
     @Override
     public int getLightValue() {
@@ -81,7 +77,6 @@ public class BlockEntityCreativeSteamStorage extends BlockEntityInventory {
             return this.fluidTank.getFluid().getFluid().getFluidType().getLightLevel();
         }
     }
-
 
     @Override
     public BlockTileEntity getBlock() {
@@ -101,7 +96,6 @@ public class BlockEntityCreativeSteamStorage extends BlockEntityInventory {
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     @Override
@@ -115,16 +109,14 @@ public class BlockEntityCreativeSteamStorage extends BlockEntityInventory {
         return packet;
     }
 
-
     @Override
     public void addInformation(final ItemStack stack, final List<String> tooltip) {
         tooltip.add(Localization.translate("iu.steam_storage.info"));
         if (stack.hasTag() && stack.getTag().contains("fluid")) {
             FluidStack fluidStack = FluidStack.loadFluidStackFromNBT((CompoundTag) stack.getTag().get("fluid"));
 
-            tooltip.add(Localization.translate("iu.fluid.info") + com.denfop.utils.ModUtils.cleanComponentString(fluidStack.getDisplayName().getString()));
+            tooltip.add(Localization.translate("iu.fluid.info") + fluidStack.getDisplayName().getString());
             tooltip.add(Localization.translate("iu.fluid.info1") + fluidStack.getAmount() / 1000 + " B");
-
         }
         super.addInformation(stack, tooltip);
     }
@@ -203,11 +195,9 @@ public class BlockEntityCreativeSteamStorage extends BlockEntityInventory {
             amount = fluidTank.getFluidAmount();
             new PacketUpdateFieldTile(this, "fluidTank", fluidTank);
         }
-
     }
 
     public void updateField(String name, CustomPacketBuffer is) {
-
         if (name.equals("fluidTank")) {
             try {
                 this.fluidTank.setFluid(((FluidTank) DecoderHandler.decode(is)).getFluid());
@@ -222,7 +212,6 @@ public class BlockEntityCreativeSteamStorage extends BlockEntityInventory {
         return true;
     }
 
-
     public boolean canDrain() {
         return true;
     }
@@ -231,18 +220,16 @@ public class BlockEntityCreativeSteamStorage extends BlockEntityInventory {
         return this.fluidTank;
     }
 
-
     public ContainerMenuCreativeSteamTank getGuiContainer(Player entityPlayer) {
         return new ContainerMenuCreativeSteamTank(entityPlayer, this);
     }
 
-
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenCreativeSteamTank((ContainerMenuCreativeSteamTank) menu);
     }
-
 
     public void onLoaded() {
         super.onLoaded();
@@ -258,13 +245,10 @@ public class BlockEntityCreativeSteamStorage extends BlockEntityInventory {
     public void setUpgradestat() {
     }
 
-
     public void setChanged() {
         super.setChanged();
         if (!level.isClientSide) {
             setUpgradestat();
         }
     }
-
-
 }

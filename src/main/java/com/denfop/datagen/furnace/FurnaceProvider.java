@@ -23,6 +23,5 @@ public class FurnaceProvider extends VanillaRecipeProvider {
 
     @Override
     protected void buildRecipes(Consumer<FinishedRecipe> consumer) {
-
     }
 }

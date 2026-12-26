@@ -23,10 +23,6 @@ public class ModItemModelProvider extends ItemModelProvider {
 
     @Override
     protected void registerModels() {
-
-
-        //   simple(IUItem.crops.getRegistryObject(0));
-
     }
 
     private void simple(RegistryObject<ItemCrops> item) {
@@ -52,8 +48,5 @@ public class ModItemModelProvider extends ItemModelProvider {
                     .predicate(new ResourceLocation("id"), id)
                     .model(new ModelFile.UncheckedModelFile(dropId));
         }
-
-
     }
-
 }

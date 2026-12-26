@@ -11,11 +11,17 @@ public class AutoCraftOutput {
     private int amount;
     private int all;
     private int create = 0;
+    private long graphInitial = -1;
+
+    public long getGraphInitial() {
+        return graphInitial;
+    }
 
     public AutoCraftOutput(Tuple<PatternStack, SameStack> patternStack, int amount) {
         this.patternStack = patternStack;
         this.amount = amount;
         this.all = patternStack.getB().getAmount() * amount;
+        this.graphInitial = this.all;
     }
 
     public AutoCraftOutput(Tuple<PatternStack, SameStack> patternStack, int amount, int all, int create) {
@@ -31,9 +37,12 @@ public class AutoCraftOutput {
         int amount = nbt.getInt("Amount");
         int all = nbt.getInt("All");
         int create = nbt.getInt("Create");
-        AutoCraftOutput autoCraftOutput = new AutoCraftOutput(new Tuple<>(patternStack, sameStack), amount, all, create);
+        AutoCraftOutput autoCraftOutput = new AutoCraftOutput(new Tuple<>(patternStack, sameStack), amount,
+                all, create);
         int index = nbt.getInt("Index");
         autoCraftOutput.setIndex(index);
+        if (nbt.contains("GraphInitial"))
+            autoCraftOutput.graphInitial = nbt.getLong("GraphInitial");
         return autoCraftOutput;
     }
 
@@ -59,8 +68,10 @@ public class AutoCraftOutput {
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
+        if (this == o)
+            return true;
+        if (o == null || getClass() != o.getClass())
+            return false;
         AutoCraftOutput that = (AutoCraftOutput) o;
         return Objects.equals(patternStack, that.patternStack) && index == that.index;
     }
@@ -71,6 +82,8 @@ public class AutoCraftOutput {
         nbt.put("SameStack", patternStack.getB().writeToNBT());
         nbt.putInt("Amount", amount);
         nbt.putInt("All", all);
+        if (graphInitial >= 0)
+            nbt.putLong("GraphInitial", graphInitial);
         nbt.putInt("Create", create);
         nbt.putInt("Index", index);
         return nbt;
@@ -112,7 +125,6 @@ public class AutoCraftOutput {
     public void addAmount(int amount) {
         this.amount += amount;
     }
-
 
     public int count() {
         return amount;

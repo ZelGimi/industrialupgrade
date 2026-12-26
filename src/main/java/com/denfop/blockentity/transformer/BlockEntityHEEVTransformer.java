@@ -9,7 +9,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityHEEVTransformer extends BlockEntityTransformer {
-
     public BlockEntityHEEVTransformer(BlockPos pos, BlockState state) {
         super(11, BlockTransformerEntity.heev, pos, state);
     }
@@ -21,5 +20,4 @@ public class BlockEntityHEEVTransformer extends BlockEntityTransformer {
     public BlockTileEntity getBlock() {
         return IUItem.tranformer.getBlock(getTeBlock().getId());
     }
-
 }

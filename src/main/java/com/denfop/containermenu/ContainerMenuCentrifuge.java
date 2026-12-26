@@ -4,7 +4,6 @@ import com.denfop.blockentity.mechanism.BlockEntityCentrifuge;
 import net.minecraft.world.entity.player.Player;
 
 public class ContainerMenuCentrifuge extends ContainerMenuFullInv<BlockEntityCentrifuge> {
-
     public ContainerMenuCentrifuge(final Player player, final BlockEntityCentrifuge base) {
         super(player, base);
         this.addSlotToContainer(new SlotInvSlot(base.inputSlotA, 0, 50, 35));
@@ -16,6 +15,4 @@ public class ContainerMenuCentrifuge extends ContainerMenuFullInv<BlockEntityCen
                 0, -20, 84
         ));
     }
-
-
 }

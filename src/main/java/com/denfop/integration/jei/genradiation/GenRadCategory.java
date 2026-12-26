@@ -35,8 +35,6 @@ import java.util.Collections;
 import java.util.List;
 
 public class GenRadCategory extends ScreenMain implements IRecipeCategory<GenRadHandler> {
-
-
     private final ContainerMenuNuclearWasteRecycler container1;
     private final ScreenWidget progress_bar;
     private final IDrawableStatic bg;
@@ -46,7 +44,8 @@ public class GenRadCategory extends ScreenMain implements IRecipeCategory<GenRad
     public GenRadCategory(
             IGuiHelper guiHelper, JeiInform jeiInform
     ) {
-        super(((BlockEntityNuclearWasteRecycler) BlockBaseMachine3Entity.nuclear_waste_recycler.getDummyTe()).getGuiContainer(Minecraft.getInstance().player));
+        super(((BlockEntityNuclearWasteRecycler) BlockBaseMachine3Entity.nuclear_waste_recycler.getDummyTe()).getGuiContainer(Minecraft
+                .getInstance().player));
         this.jeiInform = jeiInform;
         this.title = net.minecraft.network.chat.Component.literal(getTitles());
         bg = guiHelper.createDrawable(new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine" +
@@ -76,7 +75,6 @@ public class GenRadCategory extends ScreenMain implements IRecipeCategory<GenRad
         return Localization.translate(JEICompat.getBlockStack(BlockBaseMachine3Entity.nuclear_waste_recycler).getDescriptionId());
     }
 
-
     @Nonnull
     @Override
     public IDrawable getBackground() {
@@ -84,8 +82,8 @@ public class GenRadCategory extends ScreenMain implements IRecipeCategory<GenRad
     }
 
     @Override
-    public void draw(GenRadHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX, double mouseY) {
-
+    public void draw(GenRadHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX,
+            double mouseY) {
         progress++;
         double xScale = progress / 100D;
         if (xScale >= 1) {
@@ -110,16 +108,12 @@ public class GenRadCategory extends ScreenMain implements IRecipeCategory<GenRad
         final List<ItemStack> inputs = Collections.singletonList(recipes.getOutput());
         int i = 0;
         for (; i < inputs.size(); i++) {
-            builder.addSlot(RecipeIngredientRole.OUTPUT, slots1.get(i).getJeiX(), slots1.get(i).getJeiY()).addItemStack(inputs.get(i));
-
-
+            builder.addSlot(RecipeIngredientRole.OUTPUT, slots1.get(i).getJeiX(), slots1.get(i).getJeiY()).addItemStack(inputs
+                    .get(i));
         }
     }
-
 
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine.png");
     }
-
-
 }

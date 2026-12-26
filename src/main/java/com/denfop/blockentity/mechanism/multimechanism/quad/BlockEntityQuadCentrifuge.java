@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism.multimechanism.quad;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.blockentity.MultiBlockEntity;
@@ -14,18 +13,20 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityQuadCentrifuge extends BlockEntityMultiMachine {
-
     private final SoilPollutionComponent pollutionSoil;
     private final AirPollutionComponent pollutionAir;
 
     public BlockEntityQuadCentrifuge(BlockPos pos, BlockState state) {
         super(
                 EnumMultiMachine.QUAD_Centrifuge.usagePerTick,
-                EnumMultiMachine.QUAD_Centrifuge.lenghtOperation, BlockMoreMachine3Entity.quadcentrifuge, pos, state
+                EnumMultiMachine.QUAD_Centrifuge.lenghtOperation, BlockMoreMachine3Entity.quadcentrifuge, pos,
+                state
         );
 
-        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("quad_centrifuge_soil_pollution_amount", 0.025D)));
-        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("quad_centrifuge_air_pollution_amount", 0.05D)));
+        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("quad_centrifuge_soil_pollution_amount",
+                0.025D)));
+        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("quad_centrifuge_air_pollution_amount",
+                0.05D)));
     }
 
     @Override
@@ -46,6 +47,4 @@ public class BlockEntityQuadCentrifuge extends BlockEntityMultiMachine {
     public EnumMultiMachine getMachine() {
         return EnumMultiMachine.QUAD_Centrifuge;
     }
-
-
 }

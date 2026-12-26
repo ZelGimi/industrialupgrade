@@ -35,7 +35,6 @@ import java.util.*;
 import static com.denfop.utils.ModUtils.getItemHandler;
 
 public class BlockEntityAutomaticMechanism extends BlockEntityInventory implements IUpdatableTileEvent {
-
     public final SlotInfo slot;
     public final Inventory slotOI;
     public final Map<Direction, HandlerInventory> iItemHandlerMap = new HashMap<>();
@@ -102,7 +101,6 @@ public class BlockEntityAutomaticMechanism extends BlockEntityInventory implemen
         this.typeUpgradeMap.clear();
         for (Direction facing1 : Direction.values()) {
             this.typeUpgradeMap.put(facing1, Upgrade.values()[nbtTagCompound.getInt(facing1.name().toLowerCase())]);
-
         }
     }
 
@@ -140,17 +138,15 @@ public class BlockEntityAutomaticMechanism extends BlockEntityInventory implemen
                         this.iItemHandlerMap.put(facing, new HandlerInventory(handler, null));
                     }
                 } else {
-                    this.iItemHandlerMap.put(facing, new HandlerInventory(handler, (Container) tile1));
+                    this.iItemHandlerMap.put(facing, new HandlerInventory(handler,(Container) tile1));
                 }
 
                 if (handler != null) {
                     this.slotHandler.put(handler, handler.getSlots());
                 }
             }
-
         }
         if (this.level.getGameTime() % 3 == 0) {
-
             for (Map.Entry<Direction, Upgrade> enumFacingTypeUpgradeEntry : this.typeUpgradeMap.entrySet()) {
                 switch (enumFacingTypeUpgradeEntry.getValue()) {
                     case EXTRACT:
@@ -171,7 +167,6 @@ public class BlockEntityAutomaticMechanism extends BlockEntityInventory implemen
     private void tickPullIn(Direction facing) {
         List<ItemStack> itemStackList = this.pulling.getOrDefault(facing, Collections.emptyList());
         if (facing != null) {
-
             final HandlerInventory handler = this.iItemHandlerMap.get(facing);
             if (handler == null) {
                 return;
@@ -234,7 +229,6 @@ public class BlockEntityAutomaticMechanism extends BlockEntityInventory implemen
                         } else {
                             cycle3:
                             for (int jj = 0; jj < slot.size(); jj++) {
-
                                 for (int j = 0; j < invSlot.size(); j++) {
                                     ItemStack output = slot.get(jj);
                                     if (output.isEmpty()) {
@@ -321,7 +315,6 @@ public class BlockEntityAutomaticMechanism extends BlockEntityInventory implemen
     private void tick(Direction facing) {
         List<ItemStack> itemStackList = this.extract.getOrDefault(facing, Collections.emptyList());
         if (facing != null) {
-
             final HandlerInventory handler = this.iItemHandlerMap.get(facing);
             if (handler == null) {
                 return;
@@ -382,7 +375,6 @@ public class BlockEntityAutomaticMechanism extends BlockEntityInventory implemen
                     } else {
                         cycle3:
                         for (int jj = 0; jj < slot.size(); jj++) {
-
                             for (int j = 0; j < invSlot.size(); j++) {
                                 ItemStack output = slot.get(jj);
                                 ItemStack input = invSlot.get(j);
@@ -424,7 +416,6 @@ public class BlockEntityAutomaticMechanism extends BlockEntityInventory implemen
                             }
                         }
                     }
-
                 }
             } else {
                 try {
@@ -461,10 +452,7 @@ public class BlockEntityAutomaticMechanism extends BlockEntityInventory implemen
                             stack.setCount(col);
                             insertItem1(handler, stack, false, slots);
                         }
-
-
                     }
-
                 } else {
                     Inventory slot = slotOI;
                     for (int j = 0; j < slot.size(); j++) {
@@ -495,15 +483,10 @@ public class BlockEntityAutomaticMechanism extends BlockEntityInventory implemen
                             stack.setCount(col);
                             ModUtils.insertItem(handler.getHandler(), stack, false, slots);
                         }
-
                     }
-
                 }
             }
-
-
         }
-
     }
 
     @Nonnull
@@ -549,15 +532,12 @@ public class BlockEntityAutomaticMechanism extends BlockEntityInventory implemen
         }
         int m;
         if (!stackInSlot.isEmpty()) {
-
             int max = stackInSlot.getMaxStackSize();
             int limit = dest.getSlotLimit(slot);
             if (stackInSlot.getCount() >= Math.min(max, limit)) {
                 return stack;
             }
             if (simulate) {
-
-
                 if (!inventory.canPlaceItem(slot, stack)) {
                     return stack;
                 }
@@ -566,7 +546,6 @@ public class BlockEntityAutomaticMechanism extends BlockEntityInventory implemen
             if (!canItemStacksStack(stack, stackInSlot)) {
                 return stack;
             }
-
 
             m = Math.min(max, limit) - stackInSlot.getCount();
 
@@ -591,8 +570,6 @@ public class BlockEntityAutomaticMechanism extends BlockEntityInventory implemen
                 }
             }
         } else {
-
-
             if (!inventory.canPlaceItem(slot, stack)) {
                 return stack;
             }
@@ -601,7 +578,6 @@ public class BlockEntityAutomaticMechanism extends BlockEntityInventory implemen
                 stack = stack.copy();
                 if (!simulate) {
                     inventory.setItem(slot, stack.split(m));
-
                 }
                 return stack;
             } else {
@@ -611,15 +587,11 @@ public class BlockEntityAutomaticMechanism extends BlockEntityInventory implemen
                     } catch (ArrayIndexOutOfBoundsException e) {
                         dest.insertItem(slot, stack, false);
                     }
-
-
                 }
                 return ItemStack.EMPTY;
             }
         }
-
     }
-
 
     @Override
     public ContainerMenuAutomaticMechanism getGuiContainer(final Player var1) {
@@ -628,7 +600,8 @@ public class BlockEntityAutomaticMechanism extends BlockEntityInventory implemen
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenAutomaticMechanism((ContainerMenuAutomaticMechanism) menu);
     }
 
@@ -685,6 +658,4 @@ public class BlockEntityAutomaticMechanism extends BlockEntityInventory implemen
         this.typeUpgradeMap.replace(Direction.values()[(int) var2], newTypeUpgrade);
         this.updateList();
     }
-
 }
-

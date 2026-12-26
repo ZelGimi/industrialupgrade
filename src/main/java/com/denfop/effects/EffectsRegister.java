@@ -10,7 +10,7 @@ public class EffectsRegister {
     public static RegistryObject<SimpleParticleType> ANVIL;
 
     public static void register(DeferredRegister<ParticleType<?>> PARTICLES) {
-        STEAM_ASH = PARTICLES.register("steam_ash", () -> new SimpleParticleType(true));
-        ANVIL = PARTICLES.register("anvil", () -> new SimpleParticleType(true));
+        STEAM_ASH = PARTICLES.register("steam_ash",() -> new SimpleParticleType(true));
+        ANVIL = PARTICLES.register("anvil",() -> new SimpleParticleType(true));
     }
 }

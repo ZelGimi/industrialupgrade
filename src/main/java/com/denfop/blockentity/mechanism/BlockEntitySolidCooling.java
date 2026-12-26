@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.blockentity.MultiBlockEntity;
@@ -40,8 +39,6 @@ import java.util.List;
 import java.util.Map;
 
 public class BlockEntitySolidCooling extends BlockEntityElectricMachine implements IUpdatableTileEvent {
-
-
     public static boolean init = false;
     static Map<ItemStack, Integer> timerItem = new HashMap<>();
     public final Inventory slot;
@@ -51,7 +48,8 @@ public class BlockEntitySolidCooling extends BlockEntityElectricMachine implemen
     public boolean work;
 
     public BlockEntitySolidCooling(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismDouble("solid_refrigerator_energy_storage", 0.0D), 0, 1, BlockBaseMachine3Entity.solid_cooling, pos, state);
+        super(ModConfig.mechanismDouble("solid_refrigerator_energy_storage", 0.0D), 0, 1, BlockBaseMachine3Entity.solid_cooling,
+                pos, state);
         this.cold = this.addComponent(CoolComponent.asBasicSource(this, 4, 14));
         this.max = 4;
         this.componentClientEffectRender = new ComponentClientEffectRender(this, EffectType.REFRIGERATOR);
@@ -69,7 +67,6 @@ public class BlockEntitySolidCooling extends BlockEntityElectricMachine implemen
                 return find;
             }
         };
-
     }
 
     public static void init() {
@@ -79,7 +76,6 @@ public class BlockEntitySolidCooling extends BlockEntityElectricMachine implemen
         timerItem.put(new ItemStack(Blocks.PACKED_ICE, 1), 90);
         timerItem.put(new ItemStack(Blocks.BLUE_ICE, 1), 90 * 9);
     }
-
 
     @Override
     public boolean needUpdate() {
@@ -117,7 +113,6 @@ public class BlockEntitySolidCooling extends BlockEntityElectricMachine implemen
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     @Override
@@ -172,9 +167,7 @@ public class BlockEntitySolidCooling extends BlockEntityElectricMachine implemen
         nbttagcompound.putInt("max", this.max);
         nbttagcompound.putBoolean("work", this.work);
         return nbttagcompound;
-
     }
-
 
     @Override
     public void updateTileServer(final Player entityPlayer, final double i) {
@@ -182,7 +175,6 @@ public class BlockEntitySolidCooling extends BlockEntityElectricMachine implemen
             this.cold.setCapacity(this.max + 4);
             if (this.cold.getCapacity() > 16) {
                 this.cold.setCapacity(16);
-
             }
             this.max = (int) this.cold.getCapacity();
         }
@@ -190,7 +182,6 @@ public class BlockEntitySolidCooling extends BlockEntityElectricMachine implemen
             this.cold.setCapacity(this.max - 4);
             if (this.cold.getCapacity() < 4) {
                 this.cold.setCapacity(4);
-
             }
             this.max = (int) this.cold.getCapacity();
         }
@@ -201,7 +192,6 @@ public class BlockEntitySolidCooling extends BlockEntityElectricMachine implemen
             super.updateTileServer(entityPlayer, i);
         }
     }
-
 
     @Override
     public void addInformation(final ItemStack stack, final List<String> tooltip) {
@@ -215,7 +205,6 @@ public class BlockEntitySolidCooling extends BlockEntityElectricMachine implemen
     @Override
     public void onLoaded() {
         super.onLoaded();
-
     }
 
     public void updateEntityServer() {
@@ -237,7 +226,6 @@ public class BlockEntitySolidCooling extends BlockEntityElectricMachine implemen
                 this.time--;
                 initiate(0);
                 this.setActive(true);
-
             }
             if (this.level.getGameTime() % 400 == 0) {
                 initiate(2);
@@ -249,7 +237,6 @@ public class BlockEntitySolidCooling extends BlockEntityElectricMachine implemen
             } else {
                 initiate(0);
             }
-
         } else {
             initiate(2);
             this.setActive(false);
@@ -259,7 +246,6 @@ public class BlockEntitySolidCooling extends BlockEntityElectricMachine implemen
         }
     }
 
-
     @Override
     public ContainerMenuSolidCoolMachine getGuiContainer(final Player entityPlayer) {
         return new ContainerMenuSolidCoolMachine(entityPlayer, this);
@@ -267,14 +253,13 @@ public class BlockEntitySolidCooling extends BlockEntityElectricMachine implemen
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenSolidCoolMachine((ContainerMenuSolidCoolMachine) menu);
     }
-
 
     @Override
     public SoundEvent getSound() {
         return EnumSound.cooling.getSoundEvent();
     }
-
 }

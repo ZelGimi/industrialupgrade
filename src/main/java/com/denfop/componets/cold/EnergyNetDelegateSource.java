@@ -4,15 +4,12 @@ import com.denfop.api.otherenergies.cool.ICoolSource;
 import com.denfop.componets.CoolComponent;
 
 public class EnergyNetDelegateSource extends EnergyNetDelegate implements ICoolSource {
-
-
     public EnergyNetDelegateSource(CoolComponent coolComponent) {
         super(coolComponent);
     }
 
-
     public double getOfferedCool() {
-        assert !this.sourceDirections.isEmpty();
+        assert!this.sourceDirections.isEmpty();
 
         return !this.sendingSidabled ? this.getSourceEnergy() : 0.0D;
     }
@@ -26,6 +23,4 @@ public class EnergyNetDelegateSource extends EnergyNetDelegate implements ICoolS
     public void setAllowed(final boolean allowed) {
         this.buffer.allow = allowed;
     }
-
-
 }

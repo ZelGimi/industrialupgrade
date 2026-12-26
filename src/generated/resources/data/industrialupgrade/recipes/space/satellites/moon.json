@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:satellite_add",
+  "angle": 0,
+  "colonies": true,
+  "distance": 0.12,
+  "level": "first",
+  "name": "moon",
+  "oxygen": false,
+  "planet": "earth",
+  "pressure": false,
+  "rotation": 1.1,
+  "size": 0.035,
+  "system": "solarsystem",
+  "temperature": -20,
+  "texture": "industrialupgrade:textures/planet/moon.png",
+  "time": 1.5,
+  "type_body": "neutral"
+}

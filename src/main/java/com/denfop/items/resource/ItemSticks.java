@@ -31,7 +31,6 @@ public class ItemSticks<T extends Enum<T> & SubEnum> extends ItemMain<T> impleme
         return new String[]{"forge:rods/" + name, "forge:rods"};
     }
 
-
     public enum Types implements SubEnum {
         mikhail(0),
         aluminium(1),
@@ -99,5 +98,4 @@ public class ItemSticks<T extends Enum<T> & SubEnum> extends ItemMain<T> impleme
             return this.ID;
         }
     }
-
 }

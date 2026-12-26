@@ -8,7 +8,6 @@ import java.util.HashMap;
 import java.util.Map;
 
 public final class SpaceTerrainSupportHelper {
-
     private SpaceTerrainSupportHelper() {
     }
 
@@ -121,7 +120,7 @@ public final class SpaceTerrainSupportHelper {
     }
 
     private static int unpackX(final long packed) {
-        return (int) (packed >> 32);
+        return (int)(packed >> 32);
     }
 
     private static int unpackZ(final long packed) {

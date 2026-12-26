@@ -6,7 +6,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import java.util.List;
 
 public final class SpaceBlockResolver {
-
     private SpaceBlockResolver() {
     }
 
@@ -15,7 +14,8 @@ public final class SpaceBlockResolver {
 
         final BlockState stone = valueOr(definition.getLayer(SpaceBodyDefinitionRegistry.STONE), Blocks.STONE.defaultBlockState());
         final BlockState top = valueOr(definition.getLayer(SpaceBodyDefinitionRegistry.TOP), stone);
-        final BlockState subsurface = valueOr(definition.getLayer(SpaceBodyDefinitionRegistry.SUBSURFACE), stone);
+        final BlockState subsurface = valueOr(definition.getLayer(SpaceBodyDefinitionRegistry.SUBSURFACE),
+                stone);
         final BlockState rim = valueOr(definition.getLayer(SpaceBodyDefinitionRegistry.RIM), subsurface);
         final BlockState cobble = valueOr(definition.getLayer(SpaceBodyDefinitionRegistry.COBBLE), stone);
         final BlockState fluid = valueOr(definition.getLayer(SpaceBodyDefinitionRegistry.FLUID), Blocks.AIR.defaultBlockState());

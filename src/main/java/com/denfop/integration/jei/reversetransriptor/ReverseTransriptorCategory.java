@@ -31,7 +31,6 @@ import javax.annotation.Nonnull;
 import java.util.List;
 
 public class ReverseTransriptorCategory extends ScreenMain implements IRecipeCategory<ReverseTransriptorHandler> {
-
     private final IDrawableStatic bg;
     private final ContainerMenuImpOilRefiner container1;
     private final ScreenWidget progress_bar;
@@ -42,7 +41,8 @@ public class ReverseTransriptorCategory extends ScreenMain implements IRecipeCat
     public ReverseTransriptorCategory(
             IGuiHelper guiHelper, JeiInform jeiInform
     ) {
-        super(((BlockEntityImpOilRefiner) BlockBaseMachine3Entity.imp_refiner.getDummyTe()).getGuiContainer(Minecraft.getInstance().player));
+        super(((BlockEntityImpOilRefiner) BlockBaseMachine3Entity.imp_refiner.getDummyTe()).getGuiContainer(Minecraft.getInstance()
+                .player));
         bg = guiHelper.createDrawable(new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine" +
                         ".png"), 3, 3, 140,
                 77
@@ -52,7 +52,7 @@ public class ReverseTransriptorCategory extends ScreenMain implements IRecipeCat
         this.componentList.clear();
         this.container1 = (ContainerMenuImpOilRefiner) this.getContainer();
         progress_bar = new ScreenWidget(this, 70, 35, EnumTypeComponent.PROCESS,
-                new WidgetDefault<>(new ComponentProgress(this.container1.base, 1, (short) 100))
+                new WidgetDefault<>(new ComponentProgress(this.container1.base, 1,(short) 100))
         );
         this.componentList.add(progress_bar);
         this.addWidget(TankWidget.createNormal(this, 40, 4,
@@ -62,7 +62,6 @@ public class ReverseTransriptorCategory extends ScreenMain implements IRecipeCat
         this.addWidget(TankWidget.createNormal(this, 100, 4,
                 ((BlockEntityPolymerizer) BlockBaseMachine3Entity.polymerizer.getDummyTe()).fluidTank2
         ));
-
     }
 
     @Override
@@ -76,7 +75,6 @@ public class ReverseTransriptorCategory extends ScreenMain implements IRecipeCat
         return Localization.translate(JEICompat.getBlockStack(BlockBaseMachine3Entity.reverse_transcriptor).getDescriptionId());
     }
 
-
     @Nonnull
     @Override
     public IDrawable getBackground() {
@@ -84,7 +82,8 @@ public class ReverseTransriptorCategory extends ScreenMain implements IRecipeCat
     }
 
     @Override
-    public void draw(ReverseTransriptorHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX, double mouseY) {
+    public void draw(ReverseTransriptorHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack,
+            double mouseX, double mouseY) {
         progress++;
         if (this.energy < 100) {
             energy++;
@@ -105,15 +104,13 @@ public class ReverseTransriptorCategory extends ScreenMain implements IRecipeCat
 
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, ReverseTransriptorHandler recipe, IFocusGroup focuses) {
-        builder.addSlot(RecipeIngredientRole.INPUT, 44, 8).setFluidRenderer(10000, true, 12, 47).addFluidStack(recipe.getInput().getFluid(), recipe.getInput().getAmount());
-        builder.addSlot(RecipeIngredientRole.OUTPUT, 104, 8).setFluidRenderer(10000, true, 12, 47).addFluidStack(recipe.getOutput().getFluid(), recipe.getOutput().getAmount());
-
+        builder.addSlot(RecipeIngredientRole.INPUT, 44, 8).setFluidRenderer(10000, true, 12, 47).addFluidStack(recipe.getInput()
+                .getFluid(), recipe.getInput().getAmount());
+        builder.addSlot(RecipeIngredientRole.OUTPUT, 104, 8).setFluidRenderer(10000, true, 12, 47).addFluidStack(recipe
+                .getOutput().getFluid(), recipe.getOutput().getAmount());
     }
-
 
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine.png");
     }
-
-
 }

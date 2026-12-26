@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.api.Recipes;
 import com.denfop.api.blockentity.MultiBlockEntity;
@@ -46,7 +45,6 @@ import java.util.*;
 
 public class BlockEntityBaseReplicator extends BlockEntityElectricMachine implements IUpgradableBlock, IType,
         IUpdatableTileEvent {
-
     public final InventoryFluid fluidSlot;
     public final InventoryOutput cellSlot;
     public final InventoryOutput outputSlot;
@@ -81,7 +79,8 @@ public class BlockEntityBaseReplicator extends BlockEntityElectricMachine implem
         this.outputSlot = new InventoryOutput(this, 1);
         this.upgradeSlot = new InventoryUpgrade(this, 4);
         this.fluids = this.addComponent(new Fluids(this));
-        this.fluidTank = this.fluids.addTank("fluidTank", 16000, Fluids.fluidPredicate(FluidName.fluiduu_matter.getInstance().get()));
+        this.fluidTank = this.fluids.addTank("fluidTank", 16000, Fluids.fluidPredicate(FluidName.fluiduu_matter.getInstance()
+                .get()));
         this.coef = coef;
         this.componentUpgrades = this.addComponent(new ComponentUpgrade(this, TypeUpgrade.INSTANT, TypeUpgrade.STACK));
         this.componentUpgrade = this.addComponent(new ComponentUpgradeSlots(this, this.upgradeSlot) {
@@ -91,7 +90,6 @@ public class BlockEntityBaseReplicator extends BlockEntityElectricMachine implem
                 ((BlockEntityBaseReplicator) this.getParent()).setOverclockRates();
             }
         });
-
     }
 
     private static int applyModifier(int base, int extra, double multiplier) {
@@ -117,7 +115,6 @@ public class BlockEntityBaseReplicator extends BlockEntityElectricMachine implem
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     @Override
@@ -145,7 +142,7 @@ public class BlockEntityBaseReplicator extends BlockEntityElectricMachine implem
         if (tile instanceof IPatternStorage) {
             if (!this.iPatternStorageList.contains((IPatternStorage) tile)) {
                 this.iPatternStorageList.add((IPatternStorage) tile);
-                this.iPatternStorageMap.put(neighborPos, (IPatternStorage) tile);
+                this.iPatternStorageMap.put(neighborPos,(IPatternStorage) tile);
             }
         } else if (tile == null) {
             IPatternStorage storage = iPatternStorageMap.get(neighborPos);
@@ -173,13 +170,13 @@ public class BlockEntityBaseReplicator extends BlockEntityElectricMachine implem
         boolean newActive = false;
         double energyConsume = this.euPerTick;
 
-        if (this.instant) energyConsume *= 10;
+        if (this.instant)
+            energyConsume *= 10;
 
         if ((this.mode != Mode.STOPPED) &&
                 this.energy.getEnergy() >= energyConsume &&
                 this.pattern != null &&
                 this.outputSlot.canAdd(this.pattern.getStack())) {
-
             double uuRemaining = this.patternUu - this.uuProcessed;
             boolean finish;
 
@@ -233,12 +230,9 @@ public class BlockEntityBaseReplicator extends BlockEntityElectricMachine implem
             }
 
             if (this.consumeUu(requiredUU)) {
-
                 newActive = true;
                 this.energy.useEnergy(energyConsume);
                 this.uuProcessed += uuRemaining * size;
-
-
             }
             if (finish) {
                 this.uuProcessed = 0.0D;
@@ -259,9 +253,9 @@ public class BlockEntityBaseReplicator extends BlockEntityElectricMachine implem
         this.setActive(newActive);
     }
 
-
     private boolean consumeUu(double amount) {
-        if (amount < 1e-9) return false;
+        if (amount < 1e-9)
+            return false;
 
         if (amount <= this.extraUuStored) {
             this.extraUuStored -= amount;
@@ -272,7 +266,8 @@ public class BlockEntityBaseReplicator extends BlockEntityElectricMachine implem
         this.extraUuStored = 0.0D;
 
         int toDrain = (int) Math.ceil(amount * 1000D);
-        if (toDrain <= 0) return false;
+        if (toDrain <= 0)
+            return false;
 
         FluidStack drained = this.fluidTank.drain(toDrain, IFluidHandler.FluidAction.SIMULATE);
 
@@ -281,7 +276,6 @@ public class BlockEntityBaseReplicator extends BlockEntityElectricMachine implem
 
         if (drained.getFluid() == FluidName.fluiduu_matter.getInstance().get()
                 && drained.getAmount() == toDrain) {
-
             this.fluidTank.drain(toDrain, IFluidHandler.FluidAction.EXECUTE);
 
             double drainedUU = drained.getAmount() / 1000D;
@@ -326,7 +320,6 @@ public class BlockEntityBaseReplicator extends BlockEntityElectricMachine implem
             this.uuProcessed = 0.0D;
             this.mode = Mode.STOPPED;
         }
-
     }
 
     public IPatternStorage getPatternStorage() {
@@ -349,14 +342,13 @@ public class BlockEntityBaseReplicator extends BlockEntityElectricMachine implem
     }
 
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player player, ContainerMenuBase<? extends CustomWorldContainer> isAdmin) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player player,
+            ContainerMenuBase<? extends CustomWorldContainer> isAdmin) {
         return new ScreenReplicator((ContainerMenuReplicator) isAdmin);
-
     }
 
     public ContainerMenuReplicator getGuiContainer(Player player) {
         return new ContainerMenuReplicator(player, this);
-
     }
 
     public void onLoaded() {
@@ -369,7 +361,7 @@ public class BlockEntityBaseReplicator extends BlockEntityElectricMachine implem
                 if (tile instanceof IPatternStorage) {
                     if (!this.iPatternStorageList.contains((IPatternStorage) tile)) {
                         this.iPatternStorageList.add((IPatternStorage) tile);
-                        this.iPatternStorageMap.put(neighborPos, (IPatternStorage) tile);
+                        this.iPatternStorageMap.put(neighborPos,(IPatternStorage) tile);
                     }
                 } else if (tile == null) {
                     IPatternStorage storage = iPatternStorageMap.get(neighborPos);
@@ -381,9 +373,7 @@ public class BlockEntityBaseReplicator extends BlockEntityElectricMachine implem
             }
             this.refreshInfo();
         }
-
     }
-
 
     public void gainFluid() {
         this.fluidSlot.processIntoTank(this.fluidTank, this.cellSlot);
@@ -471,18 +461,14 @@ public class BlockEntityBaseReplicator extends BlockEntityElectricMachine implem
             case 4:
                 if (this.pattern != null) {
                     this.mode = Mode.SINGLE;
-
                 }
                 break;
             case 5:
                 if (this.pattern != null) {
                     this.mode = Mode.CONTINUOUS;
-
                 }
         }
-
     }
-
 
     public Mode getMode() {
         return this.mode;
@@ -516,5 +502,4 @@ public class BlockEntityBaseReplicator extends BlockEntityElectricMachine implem
         Mode() {
         }
     }
-
 }

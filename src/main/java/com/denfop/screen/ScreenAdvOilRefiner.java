@@ -15,7 +15,6 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
 public class ScreenAdvOilRefiner<T extends ContainerMenuAdvOilRefiner> extends ScreenMain<ContainerMenuAdvOilRefiner> {
-
     private static final ResourceLocation background;
 
     static {
@@ -69,7 +68,6 @@ public class ScreenAdvOilRefiner<T extends ContainerMenuAdvOilRefiner> extends S
 
     protected void drawForegroundLayer(GuiGraphics poseStack, int par1, int par2) {
         super.drawForegroundLayer(poseStack, par1, par2);
-
     }
 
     @Override
@@ -85,7 +83,5 @@ public class ScreenAdvOilRefiner<T extends ContainerMenuAdvOilRefiner> extends S
             bindTexture(new ResourceLocation("industrialupgrade", "textures/gui/infobutton.png"));
             this.drawTexturedRect(poseStack, 3.0D, 3.0D, 10.0D, 10.0D, 0.0D, 0.0D);
         }
-
     }
-
 }

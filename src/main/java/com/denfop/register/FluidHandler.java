@@ -25,16 +25,20 @@ public class FluidHandler {
 
     public FluidHandler(IUFluidType fluidType, FluidName fluidName) {
         this.fluidType = fluidType;
-        this.source = Register.FLUIDS.register(fluidName.getName().toLowerCase(), () -> new IUFluid(this.properties, true));
+        this.source = Register.FLUIDS.register(fluidName.getName().toLowerCase(),() -> new IUFluid(this.properties,
+                true));
         this.flowing = Register.FLUIDS.register(fluidName.getName().toLowerCase() + "_flowing",
                 () -> new IUFluid(this.properties, false));
         MapColor steam = MapColor.COLOR_GRAY;
-        RegistryObject<Item> bucket = ITEMS.register("bucket/" + fluidName.name().toLowerCase().replace("fluid", ""), () -> new ItemBucket(source, fluidName));
+        RegistryObject<Item> bucket = ITEMS.register("bucket/" + fluidName.name().toLowerCase().replace("fluid",
+                ""),() -> new ItemBucket(source, fluidName));
         objects.add(bucket);
-        RegistryObject<LiquidBlock> blockRegistryObject = BLOCKS.register("fluid/" + fluidName.name().toLowerCase(), () -> new BlockFluidIU(source, BlockBehaviour.Properties.of().mapColor(steam).replaceable().liquid().lightLevel(state -> source.get().getFluidType().getLightLevel())));
+        RegistryObject<LiquidBlock> blockRegistryObject = BLOCKS.register("fluid/" + fluidName.name().toLowerCase(),
+                () -> new BlockFluidIU(source, BlockBehaviour.Properties.of().mapColor(steam).replaceable().liquid().lightLevel(state
+                -> source.get().getFluidType().getLightLevel())));
         this.liquedBlock = blockRegistryObject;
-        this.properties = new ForgeFlowingFluid.Properties(() -> this.fluidType, this.source, this.flowing).slopeFindDistance(2).bucket(bucket).levelDecreasePerBlock(2).block(blockRegistryObject);
-
+        this.properties = new ForgeFlowingFluid.Properties(() -> this.fluidType, this.source, this.flowing).slopeFindDistance(2)
+                .bucket(bucket).levelDecreasePerBlock(2).block(blockRegistryObject);
     }
 
     public RegistryObject<LiquidBlock> getLiquedBlock() {
@@ -52,6 +56,4 @@ public class FluidHandler {
     public void setProperties(ForgeFlowingFluid.Properties properties) {
         this.properties = properties;
     }
-
-
 }

@@ -1,0 +1,20 @@
+{
+  "type": "industrialupgrade:quantum_quarry",
+  "inputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "forge:raw_materials/gold",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "forge:raw_materials/gold",
+      "toFluidRecipe": false
+    }
+  ]
+}

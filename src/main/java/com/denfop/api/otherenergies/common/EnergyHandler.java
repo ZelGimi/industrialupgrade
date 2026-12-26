@@ -7,7 +7,6 @@ import net.minecraftforge.event.level.LevelEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 
 public class EnergyHandler {
-
     public EnergyHandler() {
         MinecraftForge.EVENT_BUS.register(this);
     }
@@ -32,12 +31,10 @@ public class EnergyHandler {
         for (IGlobalNet globalNet : EnergyBase.listGlobal) {
             globalNet.onUnload(((Level) event.getLevel()).dimension());
         }
-
     }
 
     @SubscribeEvent
     public void tick(final EnergyEvent event) {
-
         IGlobalNet globalNet = EnergyBase.globalNetMap.get(event.getEnergyType());
         if (globalNet != null) {
             if (event.getEvent() == EnumTypeEvent.LOAD) {
@@ -46,8 +43,5 @@ public class EnergyHandler {
                 globalNet.removeTile((Level) event.getLevel(), event.getTile());
             }
         }
-
-
     }
-
 }

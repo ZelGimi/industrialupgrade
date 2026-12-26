@@ -1,0 +1,29 @@
+{
+  "type": "industrialupgrade:elec_refractory_furnace",
+  "inputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "forge:crushed/palladium",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "fluid",
+      "amount": 5,
+      "id": "industrialupgrade:iufluidnitricacid",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "forge:raw_ingots/palladium",
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "temperature": 1000
+  }
+}

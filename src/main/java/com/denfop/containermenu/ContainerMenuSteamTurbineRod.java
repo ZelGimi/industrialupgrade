@@ -4,7 +4,6 @@ import com.denfop.blockentity.mechanism.steamturbine.BlockEntitySteamTurbineRod;
 import net.minecraft.world.entity.player.Player;
 
 public class ContainerMenuSteamTurbineRod extends ContainerMenuFullInv<BlockEntitySteamTurbineRod> {
-
     public ContainerMenuSteamTurbineRod(
             final BlockEntitySteamTurbineRod tileEntity1,
             Player entityPlayer
@@ -16,6 +15,4 @@ public class ContainerMenuSteamTurbineRod extends ContainerMenuFullInv<BlockEnti
         addSlotToContainer(new SlotInvSlot((tileEntity1).getSlot(), 2, 80, 59));
         addSlotToContainer(new SlotInvSlot((tileEntity1).getSlot(), 3, 104, 35));
     }
-
-
 }

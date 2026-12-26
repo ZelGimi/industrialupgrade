@@ -34,8 +34,6 @@ import java.util.LinkedList;
 import java.util.List;
 
 public class BlockEntityWirelessControllerReactors extends BlockEntityInventory implements IUpdatableTileEvent {
-
-
     public final Inventory invslot;
     public List<ItemStack> itemStacks = new LinkedList<>();
 
@@ -74,7 +72,8 @@ public class BlockEntityWirelessControllerReactors extends BlockEntityInventory 
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenWirelessControllerReactors((ContainerMenuWirelessControllerReactors) menu);
     }
 
@@ -83,14 +82,12 @@ public class BlockEntityWirelessControllerReactors extends BlockEntityInventory 
         return BlockBaseMachine3Entity.wireless_controller_reactors;
     }
 
-
     @Override
     public void addInformation(final ItemStack stack, final List<String> tooltip) {
         if (!Keyboard.isKeyDown(Keyboard.KEY_LSHIFT)) {
             tooltip.add(Localization.translate("press.lshift"));
         }
         if (Keyboard.isKeyDown(Keyboard.KEY_LSHIFT)) {
-
         }
 
         super.addInformation(stack, tooltip);
@@ -115,7 +112,6 @@ public class BlockEntityWirelessControllerReactors extends BlockEntityInventory 
             }
         }
     }
-
 
     @Override
     public void onLoaded() {
@@ -142,16 +138,14 @@ public class BlockEntityWirelessControllerReactors extends BlockEntityInventory 
         }
     }
 
-
     @Override
     public void updateTileServer(final Player var1, final double var2) {
         if (!this.itemStacks.get((int) var2).isEmpty()) {
             BlockEntityMultiBlockBase tileMultiBlockBase = this.tileMultiBlockBaseList.get((int) var2);
             if (tileMultiBlockBase != null && tileMultiBlockBase.isFull() && !tileMultiBlockBase.isRemoved()) {
-                tileMultiBlockBase.onActivated(var1, var1.getUsedItemHand(), Direction.NORTH, new Vec3(0, 0, 0));
-
+                tileMultiBlockBase.onActivated(var1, var1.getUsedItemHand(), Direction.NORTH, new Vec3(0, 0,
+                        0));
             }
         }
     }
-
 }

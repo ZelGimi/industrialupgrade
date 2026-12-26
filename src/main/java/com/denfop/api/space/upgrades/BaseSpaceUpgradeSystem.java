@@ -26,7 +26,6 @@ import java.util.*;
 import java.util.stream.Collectors;
 
 public class BaseSpaceUpgradeSystem implements ISpaceUpgradeSystem {
-
     public static List<Runnable> list = new ArrayList<>();
     Map<Integer, List<SpaceUpgradeItemInform>> map;
     Map<Integer, ItemStack> map_stack;
@@ -40,7 +39,6 @@ public class BaseSpaceUpgradeSystem implements ISpaceUpgradeSystem {
         this.map_stack = new HashMap<>();
 
         MinecraftForge.EVENT_BUS.register(this);
-
     }
 
     public static void addupgrade(Item container, ItemStack fill) {
@@ -59,7 +57,6 @@ public class BaseSpaceUpgradeSystem implements ISpaceUpgradeSystem {
 
     @SubscribeEvent
     public void loadItem(EventItemLoad event) {
-
         this.updateListFromNBT(event.item, event.stack);
     }
 
@@ -131,7 +128,6 @@ public class BaseSpaceUpgradeSystem implements ISpaceUpgradeSystem {
             nbt.putBoolean("hasID", true);
         }
 
-
         ListTag modesTagList = nbt.getList("modes", 10);
         List<EnumTypeUpgrade> lst = new ArrayList<>();
         for (int i = 0; i < modesTagList.size(); i++) {
@@ -149,9 +145,7 @@ public class BaseSpaceUpgradeSystem implements ISpaceUpgradeSystem {
             this.map_col.put(id, ost);
         }
 
-
         this.setInformation(item, lst, stack);
-
     }
 
     @Override
@@ -186,7 +180,6 @@ public class BaseSpaceUpgradeSystem implements ISpaceUpgradeSystem {
                 .map(entry -> new SpaceUpgradeItemInform(entry.getKey(), entry.getValue()))
                 .collect(Collectors.toList());
 
-
         this.map.put(id, upgrades);
         this.map_stack.put(id, stack);
     }
@@ -211,8 +204,7 @@ public class BaseSpaceUpgradeSystem implements ISpaceUpgradeSystem {
             }
         }
         modesTagList.remove(i);
-        MinecraftForge.EVENT_BUS.post(new EventItemLoad(world, (IRoversItem) stack.getItem(), stack));
-
+        MinecraftForge.EVENT_BUS.post(new EventItemLoad(world,(IRoversItem) stack.getItem(), stack));
     }
 
     @Override
@@ -231,7 +223,6 @@ public class BaseSpaceUpgradeSystem implements ISpaceUpgradeSystem {
     public void addRecipe(final Item stack, final EnumTypeUpgrade... lst) {
         for (EnumTypeUpgrade upgrades : lst) {
             addupgrade(stack, new ItemStack(IUItem.spaceupgrademodule.getStack(upgrades.ordinal()), 1));
-
         }
     }
 
@@ -260,22 +251,21 @@ public class BaseSpaceUpgradeSystem implements ISpaceUpgradeSystem {
             for (SpaceUpgradeItemInform upgradeItemInform : list) {
                 if (upgradeItemInform.upgrade.equals(enumInfoUpgradeModules)) {
                     if (upgradeItemInform.number < upgradeItemInform.upgrade.getMax()) {
-                        stringList.add(ChatFormatting.GREEN + "" + (upgradeItemInform.upgrade.getMax() - upgradeItemInform.number) +
-                                "x " + (com.denfop.utils.ModUtils.cleanComponentString(new ItemStack(
+                        stringList.add(ChatFormatting.GREEN + "" + (upgradeItemInform.upgrade.getMax() - upgradeItemInform
+                                .number) +
+                                "x " + (new ItemStack(
                                 IUItem.spaceupgrademodule.getStack(enumInfoUpgradeModules.ordinal()),
                                 1
-                        ).getDisplayName().getString())));
+                        ).getHoverName().getString()));
                     }
                     continue cycle;
                 }
             }
-            stringList.add(ChatFormatting.GREEN + "" + (enumInfoUpgradeModules.getMax()) + "x " + (com.denfop.utils.ModUtils.cleanComponentString(new ItemStack(
+            stringList.add(ChatFormatting.GREEN + "" + (enumInfoUpgradeModules.getMax()) + "x " + (new ItemStack(
                     IUItem.spaceupgrademodule.getStack(enumInfoUpgradeModules.ordinal()),
                     1
-            ).getDisplayName().getString())));
-
+            ).getHoverName().getString()));
         }
         return list != null ? stringList : Collections.emptyList();
     }
-
 }

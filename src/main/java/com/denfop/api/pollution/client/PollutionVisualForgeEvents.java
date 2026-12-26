@@ -1,6 +1,7 @@
 package com.denfop.api.pollution.client;
 
 import com.denfop.Constants;
+import com.denfop.config.ModConfig;
 import com.mojang.blaze3d.shaders.FogShape;
 import net.minecraft.client.Minecraft;
 import net.minecraft.util.Mth;
@@ -14,7 +15,6 @@ import net.minecraftforge.fml.common.Mod;
 
 @Mod.EventBusSubscriber(modid = Constants.MOD_ID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public final class PollutionVisualForgeEvents {
-
     private PollutionVisualForgeEvents() {
     }
 
@@ -23,13 +23,18 @@ public final class PollutionVisualForgeEvents {
         if (event.phase == TickEvent.Phase.START) {
             return;
         }
-
+        if (!ModConfig.COMMON.radiationRenderEnabled.get()) {
+            return;
+        }
         PollutionVisualController.tickClient(Minecraft.getInstance());
     }
 
     @SubscribeEvent
     public static void onComputeFogColor(ViewportEvent.ComputeFogColor event) {
         PollutionVisualData state = PollutionVisualController.getCurrent();
+        if (!ModConfig.COMMON.radiationRenderEnabled.get()) {
+            return;
+        }
         if (!state.isActive()) {
             return;
         }
@@ -74,6 +79,9 @@ public final class PollutionVisualForgeEvents {
     @SubscribeEvent
     public static void onRenderFog(ViewportEvent.RenderFog event) {
         PollutionVisualData state = PollutionVisualController.getCurrent();
+        if (!ModConfig.COMMON.radiationRenderEnabled.get()) {
+            return;
+        }
         if (!state.isActive()) {
             return;
         }
@@ -163,6 +171,9 @@ public final class PollutionVisualForgeEvents {
     @SubscribeEvent
     public static void onRenderLevelStage(RenderLevelStageEvent event) {
         PollutionVisualData state = PollutionVisualController.getCurrent();
+        if (!ModConfig.COMMON.radiationRenderEnabled.get()) {
+            return;
+        }
         if (!state.isActive()) {
             return;
         }

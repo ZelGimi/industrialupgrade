@@ -24,7 +24,6 @@ import java.util.Iterator;
 import java.util.List;
 
 public class ScreenGasTurbine<T extends ContainerMenuGasTurbineController> extends ScreenMain<ContainerMenuGasTurbineController> {
-
     boolean hoverButton;
 
     public ScreenGasTurbine(ContainerMenuGasTurbineController guiContainer) {
@@ -38,11 +37,13 @@ public class ScreenGasTurbine<T extends ContainerMenuGasTurbineController> exten
                 73 - 15,
                 container.base.tank.getTank()
         ) {
-
             protected List<String> getToolTip() {
                 List<String> ret = new ArrayList<>();
                 FluidStack fs = container.base.tank.getTank().getFluid();
-                if (Keyboard.isKeyDown(Keyboard.KEY_LSHIFT)) {
+                boolean canViewFluids = this.tank instanceof Fluids.InternalFluidTank availableTank
+                        && !availableTank.getFluidList().isEmpty();
+                boolean showFluids = canViewFluids && Keyboard.isKeyDown(Keyboard.KEY_LSHIFT);
+                if (showFluids) {
                     if (this.tank instanceof Fluids.InternalFluidTank) {
                         Fluids.InternalFluidTank tank1 = (Fluids.InternalFluidTank) this.tank;
                         ret.add(Localization.translate("iu.tank.fluids"));
@@ -51,7 +52,8 @@ public class ScreenGasTurbine<T extends ContainerMenuGasTurbineController> exten
                 } else if (!fs.isEmpty() && fs.getAmount() > 0) {
                     Fluid fluid = fs.getFluid();
                     if (fluid != null) {
-                        ret.add(fluid.getFluidType().getDescription().getString() + ": " + fs.getAmount() + " " + Localization.translate("iu.generic.text.mb"));
+                        ret.add(fluid.getFluidType().getDescription().getString() + ": " + fs.getAmount() + " "
+                                + Localization.translate("iu.generic.text.mb"));
                     } else {
                         ret.add(Localization.translate("iu.tooltip.fluid.invalid"));
                     }
@@ -59,12 +61,14 @@ public class ScreenGasTurbine<T extends ContainerMenuGasTurbineController> exten
                     ret.add(Localization.translate("iu.generic.text.empty"));
                 }
 
+                if (canViewFluids && !showFluids) {
+                    ret.add(Localization.translate("iu.tank.fluids.shift"));
+                }
                 return ret;
             }
 
             @Override
             public void drawBackground(GuiGraphics poseStack, final int mouseX, final int mouseY) {
-
                 FluidStack fs = container.base.tank.getTank().getFluid();
                 if (!fs.isEmpty() && fs.getAmount() > 0) {
                     int fluidX = this.x;
@@ -88,7 +92,7 @@ public class ScreenGasTurbine<T extends ContainerMenuGasTurbineController> exten
                     bindBlockTexture();
                     this.gui.drawSprite(poseStack, mouseX +
                                     fluidX,
-                            mouseY + (double) (fluidY + fluidHeight) - renderHeight,
+                            mouseY + (double)(fluidY + fluidHeight) - renderHeight,
                             fluidWidth,
                             renderHeight,
                             sprite,
@@ -99,10 +103,9 @@ public class ScreenGasTurbine<T extends ContainerMenuGasTurbineController> exten
                     );
                     RenderSystem.setShaderColor(1, 1, 1, 1);
                     this.gui.bindTexture();
-                    this.gui.drawTexturedModalRect(poseStack, this.gui.guiLeft + 97, this.gui.guiTop + 21, 208, 4, 7, 46);
+                    this.gui.drawTexturedModalRect(poseStack, this.gui.guiLeft + 97, this.gui.guiTop + 21,
+                            208, 4, 7, 46);
                 }
-
-
             }
         });
     }
@@ -112,7 +115,7 @@ public class ScreenGasTurbine<T extends ContainerMenuGasTurbineController> exten
             List<String> text = new ArrayList<>();
             text.add(Localization.translate("quarry.guide.gasturbine"));
             List<String> compatibleUpgrades = new ArrayList<>();
-            for (int i = 1; i < 4; i++) {
+            for (int i = 1; i <= 6; i++) {
                 compatibleUpgrades.add(Localization.translate("quarry.guide.gasturbine" + i));
             }
             Iterator<String> var5 = compatibleUpgrades.iterator();
@@ -151,18 +154,19 @@ public class ScreenGasTurbine<T extends ContainerMenuGasTurbineController> exten
     }
 
     @Override
-    protected void drawGuiContainerBackgroundLayer(GuiGraphics poseStack, final float partialTicks, final int mouseX, final int mouseY) {
+    protected void drawGuiContainerBackgroundLayer(GuiGraphics poseStack, final float partialTicks, final int mouseX,
+            final int mouseY) {
         super.drawGuiContainerBackgroundLayer(poseStack, partialTicks, mouseX, mouseY);
     }
 
     @Override
-    protected void drawBackgroundAndTitle(GuiGraphics poseStack, final float partialTicks, final int mouseX, final int mouseY) {
+    protected void drawBackgroundAndTitle(GuiGraphics poseStack, final float partialTicks, final int mouseX,
+            final int mouseY) {
         this.bindTexture();
         poseStack.blit(currentTexture, this.getGuiLeft(), this.getGuiTop(), 0, 0, this.getXSize(), this.getYSize());
-        String name = com.denfop.utils.ModUtils.cleanComponentString(this.container.base.getDisplayName().getString());
+        String name = this.container.base.getDisplayName().getString();
         int textWidth = this.getStringWidth(name);
         float scale = 1.0f;
-
 
         if (textWidth > 120) {
             scale = 120f / textWidth;
@@ -172,11 +176,9 @@ public class ScreenGasTurbine<T extends ContainerMenuGasTurbineController> exten
         pose.pushPose();
         pose.scale(scale, scale, 1.0f);
 
-
         int centerX = this.guiLeft + this.imageWidth / 2;
-        int textX = (int) ((centerX / scale) - (textWidth / 2.0f));
-        int textY = (int) ((this.guiTop + 3) / scale);
-
+        int textX = (int)((centerX / scale) - (textWidth / 2.0f));
+        int textY = (int)((this.guiTop + 3) / scale);
 
         poseStack.drawString(Minecraft.getInstance().font, name, textX, textY, 4210752, false);
         pose.scale(1 / scale, 1 / scale, 1);
@@ -188,19 +190,16 @@ public class ScreenGasTurbine<T extends ContainerMenuGasTurbineController> exten
         bindTexture();
         if (hoverButton) {
             drawTexturedModalRect(poseStack, this.guiLeft + 7, this.guiTop + 39, 234, 0, 23, 23);
-
         }
         if (container.base.work) {
             drawTexturedModalRect(poseStack, this.guiLeft + 7, this.guiTop + 39, 234, 24, 22, 23);
-
         }
-        drawTexturedModalRect(poseStack, this.guiLeft + 11, this.guiTop + 69, 11, 172, (int) (this.container.base.energy.getEnergy().getFillRatio() * 154), 8);
-
+        drawTexturedModalRect(poseStack, this.guiLeft + 11, this.guiTop + 69, 11, 172,(int)(this.container.base.energy.getEnergy()
+                .getFillRatio() * 154), 8);
     }
 
     @Override
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guigas_turbine.png");
     }
-
 }

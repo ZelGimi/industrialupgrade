@@ -4,7 +4,6 @@ import com.denfop.blockentity.mechanism.BlockEntityOilPurifier;
 import net.minecraft.world.entity.player.Player;
 
 public class ContainerMenuOilPurifier extends ContainerMenuFullInv<BlockEntityOilPurifier> {
-
     public ContainerMenuOilPurifier(Player entityPlayer, BlockEntityOilPurifier tileEntity1) {
         super(entityPlayer, tileEntity1, 206);
 
@@ -18,8 +17,5 @@ public class ContainerMenuOilPurifier extends ContainerMenuFullInv<BlockEntityOi
                     i, 152, 21 + i * 18
             ));
         }
-
     }
-
-
 }

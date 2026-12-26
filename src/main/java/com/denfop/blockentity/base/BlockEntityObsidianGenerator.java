@@ -1,6 +1,5 @@
 package com.denfop.blockentity.base;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.Recipes;
@@ -34,26 +33,23 @@ import java.util.EnumSet;
 import java.util.Set;
 
 public class BlockEntityObsidianGenerator extends BlockEntityBaseObsidianGenerator implements IHasRecipe {
-
-
     private final SoilPollutionComponent pollutionSoil;
     private final AirPollutionComponent pollutionAir;
 
     public BlockEntityObsidianGenerator(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismInt("obsidian_generator_energy_per_tick", 1), ModConfig.mechanismInt("obsidian_generator_operation_length", 300), 1, BlockBaseMachine2Entity.gen_obsidian, pos, state);
+        super(ModConfig.mechanismInt("obsidian_generator_energy_per_tick", 1), ModConfig.mechanismInt("obsidian_generator_operation_length",
+                300), 1, BlockBaseMachine2Entity.gen_obsidian, pos, state);
         Recipes.recipes.getRecipeFluid().addInitRecipes(this);
-        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("obsidian_generator_soil_pollution_amount", 0.1D)));
-        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("obsidian_generator_air_pollution_amount", 0.25D)));
+        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("obsidian_generator_soil_pollution_amount",
+                0.1D)));
+        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("obsidian_generator_air_pollution_amount",
+                0.25D)));
     }
 
     public void init() {
-
-
         Recipes.recipes.getRecipeFluid().addRecipe("obsidian", new BaseFluidMachineRecipe(new InputFluid(
                 new FluidStack(Fluids.WATER, 1000), new FluidStack(Fluids.LAVA, 1000)
         ), new RecipeOutput(null, new ItemStack(Blocks.OBSIDIAN))));
-
-
     }
 
     public MultiBlockEntity getTeBlock() {
@@ -65,16 +61,14 @@ public class BlockEntityObsidianGenerator extends BlockEntityBaseObsidianGenerat
     }
 
     public String getInventoryName() {
-
         return Localization.translate("iu.blockObsGen.name");
     }
 
-
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player entityPlayer, ContainerMenuBase<? extends CustomWorldContainer> isAdmin) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player entityPlayer,
+            ContainerMenuBase<? extends CustomWorldContainer> isAdmin) {
         return new ScreenObsidianGenerator((ContainerMenuObsidianGenerator) isAdmin);
     }
-
 
     public Set<UpgradableProperty> getUpgradableProperties() {
         return EnumSet.of(UpgradableProperty.Processing, UpgradableProperty.Transformer,
@@ -82,6 +76,4 @@ public class BlockEntityObsidianGenerator extends BlockEntityBaseObsidianGenerat
                 UpgradableProperty.FluidInput
         );
     }
-
-
 }

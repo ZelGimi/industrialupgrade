@@ -1,10 +1,8 @@
 package com.denfop.api.otherenergies.pressure;
 
-
 import java.util.ArrayList;
 
 public class PressureTickList<T extends PressureTick<IPressureSource, PressurePath>> extends ArrayList<T> {
-
     @Override
     public boolean contains(final Object o) {
         if (o instanceof IPressureSource) {

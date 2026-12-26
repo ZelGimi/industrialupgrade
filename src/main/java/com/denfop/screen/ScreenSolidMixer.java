@@ -13,7 +13,6 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
 
 public class ScreenSolidMixer<T extends ContainerMenuSolidMixer> extends ScreenMain<ContainerMenuSolidMixer> {
-
     public final ContainerMenuSolidMixer container;
 
     public ScreenSolidMixer(ContainerMenuSolidMixer container1) {
@@ -32,11 +31,10 @@ public class ScreenSolidMixer<T extends ContainerMenuSolidMixer> extends ScreenM
                     @Override
                     public double getBar() {
                         return container.base.getProgress();
-                    }
-                })
+            }
+        })
         ));
     }
-
 
     protected void drawBackgroundAndTitle(GuiGraphics poseStack, float partialTicks, int mouseX, int mouseY) {
         this.bindTexture();
@@ -51,18 +49,14 @@ public class ScreenSolidMixer<T extends ContainerMenuSolidMixer> extends ScreenM
         }
         bindTexture(getTexture());
 
-
         int xoffset = guiLeft;
         int yoffset = guiTop;
 
         String name = Localization.translate(this.container.base.getName());
         this.drawXCenteredString(poseStack, this.imageWidth / 2 + 15, 5, name, 4210752, false);
-
     }
-
 
     public ResourceLocation getTexture() {
         return new ResourceLocation(Constants.TEXTURES, "textures/gui/guimachine.png");
     }
-
 }

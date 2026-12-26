@@ -8,7 +8,6 @@ import com.denfop.containermenu.ContainerMenuSawmill;
 import net.minecraft.resources.ResourceLocation;
 
 public class ScreenSawmill<T extends ContainerMenuSawmill> extends ScreenMain<ContainerMenuSawmill> {
-
     public ScreenSawmill(ContainerMenuSawmill guiContainer) {
         super(guiContainer);
         this.addComponent(new ScreenWidget(this, 130, 55, EnumTypeComponent.ENERGY,
@@ -19,10 +18,8 @@ public class ScreenSawmill<T extends ContainerMenuSawmill> extends ScreenMain<Co
         ));
     }
 
-
     @Override
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine.png");
     }
-
 }

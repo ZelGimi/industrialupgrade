@@ -1,7 +1,6 @@
 package com.denfop.api.space.fakebody;
 
 public interface IData {
-
     double getPercent();
 
     void addInformation();
@@ -9,5 +8,4 @@ public interface IData {
     void setInformation(double information);
 
     void addInformation(double information);
-
 }

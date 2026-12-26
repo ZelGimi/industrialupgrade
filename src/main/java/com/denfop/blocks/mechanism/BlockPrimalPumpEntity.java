@@ -21,10 +21,8 @@ import javax.annotation.Nonnull;
 import java.util.Set;
 
 public enum BlockPrimalPumpEntity implements MultiBlockEntity {
-
     primal_pump(BlockEntityPrimalPump.class, 0),
     ;
-
 
     private final Class<? extends BlockEntityBase> teClass;
     private final int itemMeta;
@@ -36,7 +34,6 @@ public enum BlockPrimalPumpEntity implements MultiBlockEntity {
 
     BlockPrimalPumpEntity(final Class<? extends BlockEntityBase> teClass, final int itemMeta) {
         this(teClass, itemMeta, Rarity.UNCOMMON);
-
     }
 
     ;
@@ -49,8 +46,6 @@ public enum BlockPrimalPumpEntity implements MultiBlockEntity {
         this.teClass = teClass;
         this.itemMeta = itemMeta;
         this.rarity = rarity;
-
-
     }
 
     ;
@@ -70,9 +65,9 @@ public enum BlockPrimalPumpEntity implements MultiBlockEntity {
         }
         if (this.getTeClass() != null) {
             try {
-                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO, defaultState);
+                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO,
+                        defaultState);
             } catch (Exception e) {
-
             }
         }
     }
@@ -106,7 +101,6 @@ public enum BlockPrimalPumpEntity implements MultiBlockEntity {
     public int getId() {
         return this.itemMeta;
     }
-
 
     @Override
     public boolean hasItem() {
@@ -165,6 +159,4 @@ public enum BlockPrimalPumpEntity implements MultiBlockEntity {
     public BlockEntityBase getDummyTe() {
         return this.dummyTe;
     }
-
-
 }

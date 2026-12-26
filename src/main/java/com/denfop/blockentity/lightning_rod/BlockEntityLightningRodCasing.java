@@ -9,8 +9,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityLightningRodCasing extends BlockEntityMultiBlockElement implements ICasing {
-
-
     public BlockEntityLightningRodCasing(BlockPos pos, BlockState state) {
         super(BlockLightningRodEntity.lightning_rod_casing, pos, state);
     }
@@ -24,5 +22,4 @@ public class BlockEntityLightningRodCasing extends BlockEntityMultiBlockElement 
     public BlockTileEntity getBlock() {
         return IUItem.lightning_rod.getBlock(getTeBlock());
     }
-
 }

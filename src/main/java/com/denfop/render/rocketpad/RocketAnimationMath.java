@@ -3,7 +3,6 @@ package com.denfop.render.rocketpad;
 import net.minecraft.util.Mth;
 
 public final class RocketAnimationMath {
-
     private RocketAnimationMath() {
     }
 
@@ -16,7 +15,6 @@ public final class RocketAnimationMath {
     }
 
     public static double getShakeOffset(long seed, float age, int axis) {
-        // shake тільки до старту і трохи під час відриву
         if (age > 40.0F) {
             return 0.0D;
         }
@@ -41,7 +39,6 @@ public final class RocketAnimationMath {
         float flightAge = age - 30.0F;
         float t = Mth.clamp(flightAge / 80.0F, 0.0F, 1.0F);
 
-        // невеликий нахил назад/вперед під час набору швидкості
         return -8.0F * easeInQuad(t);
     }
 

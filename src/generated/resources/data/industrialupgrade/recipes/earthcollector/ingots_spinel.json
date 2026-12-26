@@ -1,0 +1,23 @@
+{
+  "type": "industrialupgrade:earthcollector",
+  "inputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "forge:ingots/tungsten",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "forge:ingots/spinel",
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "need": 3.2
+  }
+}

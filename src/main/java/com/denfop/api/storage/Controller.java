@@ -7,7 +7,6 @@ import java.util.List;
 import java.util.Map;
 
 public interface Controller extends ElectricStorage {
-
     StorageNetwork getStorageNetwork();
 
     void setStack(boolean isFluid, boolean isCreate, List<SameStack> stacks);

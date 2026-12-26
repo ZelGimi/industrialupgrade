@@ -46,7 +46,6 @@ import java.io.IOException;
 import java.util.*;
 
 public class BlockEntityAnvil extends BlockEntityInventory implements IUpdateTick, IHasRecipe, AudioFixer {
-
     public static final List<String> list_string = itemNames();
     private static final List<AABB> aabbs = Collections.singletonList(new AABB(0, 0.0D, -1, 1, 1.0D,
             2
@@ -78,25 +77,25 @@ public class BlockEntityAnvil extends BlockEntityInventory implements IUpdateTic
 
     public static List<String> itemNames() {
         List<String> list = new ArrayList<>();
-        list.add("Mikhail");//0
-        list.add("Aluminium");//1
-        list.add("Vanadium");//2
-        list.add("Tungsten");//3
-        list.add("Invar");//4
-        list.add("Caravky");//5
-        list.add("Cobalt");//6
-        list.add("Magnesium");//7
-        list.add("Nickel");//8
-        list.add("Platinum");//9
-        list.add("Titanium");//10
-        list.add("Chromium");//11
-        list.add("Spinel");//12
-        list.add("Electrum");//13
-        list.add("Silver");//14
-        list.add("Zinc");//15
-        list.add("Manganese");//16
-        list.add("Iridium");//17
-        list.add("Germanium");//18
+        list.add("Mikhail");
+        list.add("Aluminium");
+        list.add("Vanadium");
+        list.add("Tungsten");
+        list.add("Invar");
+        list.add("Caravky");
+        list.add("Cobalt");
+        list.add("Magnesium");
+        list.add("Nickel");
+        list.add("Platinum");
+        list.add("Titanium");
+        list.add("Chromium");
+        list.add("Spinel");
+        list.add("Electrum");
+        list.add("Silver");
+        list.add("Zinc");
+        list.add("Manganese");
+        list.add("Iridium");
+        list.add("Germanium");
         return list;
     }
 
@@ -121,8 +120,8 @@ public class BlockEntityAnvil extends BlockEntityInventory implements IUpdateTic
     }
 
     @Override
-    public @NotNull <T> LazyOptional<T> getCapability(@NotNull Capability<T> cap, @Nullable Direction facing) {
-
+    public @NotNull
+    <T> LazyOptional<T> getCapability(@NotNull Capability<T> cap, @Nullable Direction facing) {
         return super.getCapability(cap, facing);
     }
 
@@ -140,7 +139,6 @@ public class BlockEntityAnvil extends BlockEntityInventory implements IUpdateTic
 
         tooltip.add(Localization.translate("primitive_rcm.info"));
         tooltip.add(Localization.translate("primitive_use.info") + IUItem.ForgeHammer.getItem().getDescription().getString());
-
     }
 
     @Override
@@ -189,7 +187,6 @@ public class BlockEntityAnvil extends BlockEntityInventory implements IUpdateTic
             } else {
                 this.setActive("3");
             }
-
         }
         this.output = inputSlotA.process();
     }
@@ -228,14 +225,14 @@ public class BlockEntityAnvil extends BlockEntityInventory implements IUpdateTic
         super.updateField(name, is);
         if (name.equals("slot")) {
             try {
-                inputSlotA.readFromNbt(((Inventory) (DecoderHandler.decode(is))).writeToNbt(new CompoundTag()));
+                inputSlotA.readFromNbt(((Inventory)(DecoderHandler.decode(is))).writeToNbt(new CompoundTag()));
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
         }
         if (name.equals("slot1")) {
             try {
-                outputSlot.readFromNbt(((Inventory) (DecoderHandler.decode(is))).writeToNbt(new CompoundTag()));
+                outputSlot.readFromNbt(((Inventory)(DecoderHandler.decode(is))).writeToNbt(new CompoundTag()));
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
@@ -254,7 +251,6 @@ public class BlockEntityAnvil extends BlockEntityInventory implements IUpdateTic
             outputSlot.set(0, ItemStack.EMPTY);
         }
         if (name.equals("effect")) {
-
             spawnItemParticles(level, pos, this.inputSlotA.get(0));
         }
     }
@@ -279,8 +275,8 @@ public class BlockEntityAnvil extends BlockEntityInventory implements IUpdateTic
     public void readPacket(final CustomPacketBuffer customPacketBuffer) {
         super.readPacket(customPacketBuffer);
         try {
-            inputSlotA.readFromNbt(((Inventory) (DecoderHandler.decode(customPacketBuffer))).writeToNbt(new CompoundTag()));
-            outputSlot.readFromNbt(((Inventory) (DecoderHandler.decode(customPacketBuffer))).writeToNbt(new CompoundTag()));
+            inputSlotA.readFromNbt(((Inventory)(DecoderHandler.decode(customPacketBuffer))).writeToNbt(new CompoundTag()));
+            outputSlot.readFromNbt(((Inventory)(DecoderHandler.decode(customPacketBuffer))).writeToNbt(new CompoundTag()));
             this.durability = (int) DecoderHandler.decode(customPacketBuffer);
         } catch (IOException e) {
             throw new RuntimeException(e);
@@ -336,8 +332,8 @@ public class BlockEntityAnvil extends BlockEntityInventory implements IUpdateTic
     public boolean onActivated(Player player, InteractionHand hand, Direction side, Vec3 vec3) {
         ItemStack stack = player.getItemInHand(hand);
         if (!this.getWorld().isClientSide) {
-
-            if (durability > 0 && (stack.getItem() == IUItem.ForgeHammer.getItem() || stack.getItem() == IUItem.ObsidianForgeHammer.getItem()) && this.output != null && this.outputSlot.canAdd(
+            if (durability > 0 && (stack.getItem() == IUItem.ForgeHammer.getItem() || stack.getItem() == IUItem.ObsidianForgeHammer
+                    .getItem()) && this.output != null && this.outputSlot.canAdd(
                     this.output.getRecipe().output.items.get(
                             0))) {
                 progress += 10;
@@ -346,7 +342,7 @@ public class BlockEntityAnvil extends BlockEntityInventory implements IUpdateTic
                 if (stack.getItem() == IUItem.ObsidianForgeHammer.getItem()) {
                     progress += 10;
                 }
-                progress += (int) (data.getOrDefault(player.getUUID(), 0.0) / 5D);
+                progress += (int)(data.getOrDefault(player.getUUID(), 0.0) / 5D);
                 if (!this.getWorld().isClientSide) {
                     this.initiate(0);
                 }
@@ -370,7 +366,6 @@ public class BlockEntityAnvil extends BlockEntityInventory implements IUpdateTic
                     this.inputSlotA.consume(0, this.output.getRecipe().input.getInputs().get(0).getAmount());
                     if (this.inputSlotA.isEmpty()) {
                         this.output = null;
-
                     }
                     if (!level.isClientSide) {
                         if (!this.inputSlotA.get(0).isEmpty()) {
@@ -380,17 +375,15 @@ public class BlockEntityAnvil extends BlockEntityInventory implements IUpdateTic
                         }
                         new PacketUpdateFieldTile(this, "slot1", this.outputSlot);
                         new PacketUpdateFieldTile(this, "durability", this.durability);
-
-
                     }
-                    if (WorldBaseGen.random.nextInt(100) < data.getOrDefault(player.getUUID(), 0.0) & this.output != null && this.outputSlot.canAdd(
+                    if (WorldBaseGen.random.nextInt(100) < data.getOrDefault(player.getUUID(), 0.0) & this.output != null
+                            && this.outputSlot.canAdd(
                             this.output.getRecipe().output.items.get(
                                     0))) {
                         this.outputSlot.add(this.output.getRecipe().output.items.get(0));
                         this.inputSlotA.consume(0, this.output.getRecipe().input.getInputs().get(0).getAmount());
                         if (this.inputSlotA.isEmpty() || this.outputSlot.get(0).getCount() >= 64) {
                             this.output = null;
-
                         }
                         if (!level.isClientSide) {
                             if (!this.inputSlotA.get(0).isEmpty()) {
@@ -400,8 +393,6 @@ public class BlockEntityAnvil extends BlockEntityInventory implements IUpdateTic
                             }
                             new PacketUpdateFieldTile(this, "slot1", this.outputSlot);
                             new PacketUpdateFieldTile(this, "durability", this.durability);
-
-
                         }
                     }
                 }
@@ -451,20 +442,17 @@ public class BlockEntityAnvil extends BlockEntityInventory implements IUpdateTic
                     }
                 }
             }
-
         }
         return true;
     }
 
     @Override
     public void onUpdate() {
-
     }
 
     public void readFromNBT(CompoundTag nbttagcompound) {
         super.readFromNBT(nbttagcompound);
         this.durability = nbttagcompound.getInt("durability");
-
     }
 
     public CompoundTag writeToNBT(CompoundTag nbttagcompound) {
@@ -494,7 +482,7 @@ public class BlockEntityAnvil extends BlockEntityInventory implements IUpdateTic
                                     input.getInput("forge:ingots/" + s.toLowerCase(), 1)
 
                             ),
-                            new RecipeOutput(null, input.getInput("forge:plates/" + s.toLowerCase()).getInputs())
+                            new RecipeOutput(null, input.getInput("forge:plates/" + s.toLowerCase()))
                     )
             );
             Recipes.recipes.addRecipe(
@@ -504,7 +492,7 @@ public class BlockEntityAnvil extends BlockEntityInventory implements IUpdateTic
                                     input.getInput("forge:plates/" + s.toLowerCase(), 1)
 
                             ),
-                            new RecipeOutput(null, input.getInput("forge:casings/" + s.toLowerCase(), 2).getInputs())
+                            new RecipeOutput(null, input.getInput("forge:casings/" + s.toLowerCase(), 2))
                     )
             );
         }
@@ -516,7 +504,7 @@ public class BlockEntityAnvil extends BlockEntityInventory implements IUpdateTic
                                     input.getInput("forge:ingots/" + s, 1)
 
                             ),
-                            new RecipeOutput(null, input.getInput("forge:plates/" + s).getInputs().get(0))
+                            new RecipeOutput(null, input.getInput("forge:plates/" + s))
                     )
             );
             Recipes.recipes.addRecipe(
@@ -526,7 +514,7 @@ public class BlockEntityAnvil extends BlockEntityInventory implements IUpdateTic
                                     input.getInput("forge:plates/" + s, 1)
 
                             ),
-                            new RecipeOutput(null, input.getInput("forge:casings/" + s, 2).getInputs().get(0))
+                            new RecipeOutput(null, input.getInput("forge:casings/" + s, 2))
                     )
             );
         }
@@ -538,7 +526,7 @@ public class BlockEntityAnvil extends BlockEntityInventory implements IUpdateTic
                                     input.getInput("forge:ingots/" + s, 1)
 
                             ),
-                            new RecipeOutput(null, input.getInput("forge:plates/" + s).getInputs().get(0))
+                            new RecipeOutput(null, input.getInput("forge:plates/" + s))
                     )
             );
             Recipes.recipes.addRecipe(
@@ -548,7 +536,7 @@ public class BlockEntityAnvil extends BlockEntityInventory implements IUpdateTic
                                     input.getInput("forge:plates/" + s, 1)
 
                             ),
-                            new RecipeOutput(null, input.getInput("forge:casings/" + s, 2).getInputs().get(0))
+                            new RecipeOutput(null, input.getInput("forge:casings/" + s, 2))
                     )
             );
         }
@@ -559,7 +547,7 @@ public class BlockEntityAnvil extends BlockEntityInventory implements IUpdateTic
                                 input.getInput("forge:ingots/Iron", 1)
 
                         ),
-                        new RecipeOutput(null, input.getInput("forge:plates/Iron").getInputs().get(0))
+                        new RecipeOutput(null, input.getInput("forge:plates/Iron"))
                 )
         );
         Recipes.recipes.addRecipe(
@@ -579,7 +567,7 @@ public class BlockEntityAnvil extends BlockEntityInventory implements IUpdateTic
                                 input.getInput("forge:plates/Iron", 1)
 
                         ),
-                        new RecipeOutput(null, input.getInput("forge:casings/Iron", 2).getInputs().get(0))
+                        new RecipeOutput(null, input.getInput("forge:casings/Iron", 2))
                 )
         );
         Recipes.recipes.addRecipe(
@@ -589,7 +577,7 @@ public class BlockEntityAnvil extends BlockEntityInventory implements IUpdateTic
                                 input.getInput("forge:ingots/Gold", 1)
 
                         ),
-                        new RecipeOutput(null, input.getInput("forge:plates/Gold").getInputs().get(0))
+                        new RecipeOutput(null, input.getInput("forge:plates/Gold"))
                 )
         );
 
@@ -600,7 +588,7 @@ public class BlockEntityAnvil extends BlockEntityInventory implements IUpdateTic
                                 input.getInput("forge:ingots/Lead", 1)
 
                         ),
-                        new RecipeOutput(null, input.getInput("forge:plates/Lead").getInputs().get(0))
+                        new RecipeOutput(null, input.getInput("forge:plates/Lead"))
                 )
         );
 
@@ -611,7 +599,7 @@ public class BlockEntityAnvil extends BlockEntityInventory implements IUpdateTic
                                 input.getInput("forge:ingots/Tin", 1)
 
                         ),
-                        new RecipeOutput(null, input.getInput("forge:plates/Tin").getInputs().get(0))
+                        new RecipeOutput(null, input.getInput("forge:plates/Tin"))
                 )
         );
         Recipes.recipes.addRecipe(
@@ -621,7 +609,7 @@ public class BlockEntityAnvil extends BlockEntityInventory implements IUpdateTic
                                 input.getInput("forge:plates/Tin", 1)
 
                         ),
-                        new RecipeOutput(null, input.getInput("forge:casings/Tin", 2).getInputs().get(0))
+                        new RecipeOutput(null, input.getInput("forge:casings/Tin", 2))
                 )
         );
         Recipes.recipes.addRecipe(
@@ -631,7 +619,7 @@ public class BlockEntityAnvil extends BlockEntityInventory implements IUpdateTic
                                 input.getInput("forge:plates/Bronze", 1)
 
                         ),
-                        new RecipeOutput(null, input.getInput("forge:casings/Bronze", 2).getInputs().get(0))
+                        new RecipeOutput(null, input.getInput("forge:casings/Bronze", 2))
                 )
         );
         Recipes.recipes.addRecipe(
@@ -641,7 +629,7 @@ public class BlockEntityAnvil extends BlockEntityInventory implements IUpdateTic
                                 input.getInput("forge:ingots/Osmium", 1)
 
                         ),
-                        new RecipeOutput(null, input.getInput("forge:plates/Osmium").getInputs().get(0))
+                        new RecipeOutput(null, input.getInput("forge:plates/Osmium"))
                 )
         );
         Recipes.recipes.addRecipe(
@@ -651,7 +639,7 @@ public class BlockEntityAnvil extends BlockEntityInventory implements IUpdateTic
                                 input.getInput("forge:ingots/Tantalum", 1)
 
                         ),
-                        new RecipeOutput(null, input.getInput("forge:plates/Tantalum").getInputs().get(0))
+                        new RecipeOutput(null, input.getInput("forge:plates/Tantalum"))
                 )
         );
         Recipes.recipes.addRecipe(
@@ -661,7 +649,7 @@ public class BlockEntityAnvil extends BlockEntityInventory implements IUpdateTic
                                 input.getInput("forge:ingots/Cadmium", 1)
 
                         ),
-                        new RecipeOutput(null, input.getInput("forge:plates/Cadmium").getInputs().get(0))
+                        new RecipeOutput(null, input.getInput("forge:plates/Cadmium"))
                 )
         );
         Recipes.recipes.addRecipe(
@@ -671,7 +659,7 @@ public class BlockEntityAnvil extends BlockEntityInventory implements IUpdateTic
                                 input.getInput("forge:ingots/Steel", 1)
 
                         ),
-                        new RecipeOutput(null, input.getInput("forge:plates/Steel").getInputs().get(0))
+                        new RecipeOutput(null, input.getInput("forge:plates/Steel"))
                 )
         );
         Recipes.recipes.addRecipe(
@@ -681,7 +669,7 @@ public class BlockEntityAnvil extends BlockEntityInventory implements IUpdateTic
                                 input.getInput("forge:ingots/Bronze", 1)
 
                         ),
-                        new RecipeOutput(null, input.getInput("forge:plates/Bronze").getInputs().get(0))
+                        new RecipeOutput(null, input.getInput("forge:plates/Bronze"))
                 )
         );
         Recipes.recipes.addRecipe(
@@ -691,7 +679,7 @@ public class BlockEntityAnvil extends BlockEntityInventory implements IUpdateTic
                                 input.getInput("forge:ingots/Copper", 1)
 
                         ),
-                        new RecipeOutput(null, input.getInput("forge:plates/Copper").getInputs().get(0))
+                        new RecipeOutput(null, input.getInput("forge:plates/Copper"))
                 )
         );
         Recipes.recipes.addRecipe(
@@ -701,7 +689,7 @@ public class BlockEntityAnvil extends BlockEntityInventory implements IUpdateTic
                                 input.getInput("forge:plates/Copper", 1)
 
                         ),
-                        new RecipeOutput(null, input.getInput("forge:casings/Copper", 2).getInputs().get(0))
+                        new RecipeOutput(null, input.getInput("forge:casings/Copper", 2))
                 )
         );
     }
@@ -713,7 +701,6 @@ public class BlockEntityAnvil extends BlockEntityInventory implements IUpdateTic
 
     @Override
     public void setType(final EnumTypeAudio type) {
-
     }
 
     @Override
@@ -732,5 +719,4 @@ public class BlockEntityAnvil extends BlockEntityInventory implements IUpdateTic
     public boolean getEnable() {
         return true;
     }
-
 }

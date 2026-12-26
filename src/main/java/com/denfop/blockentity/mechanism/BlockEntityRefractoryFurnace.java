@@ -41,8 +41,6 @@ import java.util.Collections;
 import java.util.List;
 
 public class BlockEntityRefractoryFurnace extends BlockEntityInventory implements IUpdateTick, IHasRecipe {
-
-
     public final InventoryRecipes inputSlotA;
     public final Fluids.InternalFluidTank fluidTank1;
     public final InventoryFluidByList fluidSlot1;
@@ -78,7 +76,6 @@ public class BlockEntityRefractoryFurnace extends BlockEntityInventory implement
         Recipes.recipes.getRecipeFluid().addRecipe("refractory_furnace", new BaseFluidMachineRecipe(new InputFluid(
                 container), Collections.singletonList(
                 fluidStack)));
-
     }
 
     @Override
@@ -89,177 +86,174 @@ public class BlockEntityRefractoryFurnace extends BlockEntityInventory implement
     }
 
     @Override
-    public @NotNull <T> LazyOptional<T> getCapability(@NotNull Capability<T> cap, @Nullable Direction facing) {
+    public @NotNull
+    <T> LazyOptional<T> getCapability(@NotNull Capability<T> cap, @Nullable Direction facing) {
         if (cap == ForgeCapabilities.ITEM_HANDLER)
             return LazyOptional.empty();
         return super.getCapability(cap, facing);
     }
 
-
     @Override
     public void init() {
         addRecipe(
-                new ItemStack(IUItem.crushed.getStack(0)), // mikhail
+                new ItemStack(IUItem.crushed.getStack(0)),
                 new FluidStack(FluidName.fluidmoltenmikhail.getInstance().get(), 90)
         );
         addRecipe(
-                new ItemStack(IUItem.crushed.getStack(1)), // aluminium
+                new ItemStack(IUItem.crushed.getStack(1)),
                 new FluidStack(FluidName.fluidmoltenaluminium.getInstance().get(), 90)
         );
         addRecipe(
-                new ItemStack(IUItem.crushed.getStack(2)), // vanadium
+                new ItemStack(IUItem.crushed.getStack(2)),
                 new FluidStack(FluidName.fluidmoltenvanadium.getInstance().get(), 90)
         );
         addRecipe(
-                new ItemStack(IUItem.crushed.getStack(3)), // tungsten
+                new ItemStack(IUItem.crushed.getStack(3)),
                 new FluidStack(FluidName.fluidmoltentungsten.getInstance().get(), 90)
         );
         addRecipe(
-                new ItemStack(IUItem.crushed.getStack(6)), // cobalt
+                new ItemStack(IUItem.crushed.getStack(6)),
                 new FluidStack(FluidName.fluidmoltencobalt.getInstance().get(), 90)
         );
         addRecipe(
-                new ItemStack(IUItem.crushed.getStack(7)), // magnesium
+                new ItemStack(IUItem.crushed.getStack(7)),
                 new FluidStack(FluidName.fluidmoltenmagnesium.getInstance().get(), 90)
         );
         addRecipe(
-                new ItemStack(IUItem.crushed.getStack(8)), // nickel
+                new ItemStack(IUItem.crushed.getStack(8)),
                 new FluidStack(FluidName.fluidmoltennickel.getInstance().get(), 90)
         );
         addRecipe(
-                new ItemStack(IUItem.crushed.getStack(9)), // platinum
+                new ItemStack(IUItem.crushed.getStack(9)),
                 new FluidStack(FluidName.fluidmoltenplatinum.getInstance().get(), 90)
         );
         addRecipe(
-                new ItemStack(IUItem.crushed.getStack(10)), // titanium
+                new ItemStack(IUItem.crushed.getStack(10)),
                 new FluidStack(FluidName.fluidmoltentitanium.getInstance().get(), 90)
         );
         addRecipe(
-                new ItemStack(IUItem.crushed.getStack(11)), // chromium
+                new ItemStack(IUItem.crushed.getStack(11)),
                 new FluidStack(FluidName.fluidmoltenchromium.getInstance().get(), 90)
         );
         addRecipe(
-                new ItemStack(IUItem.crushed.getStack(12)), // spinel
+                new ItemStack(IUItem.crushed.getStack(12)),
                 new FluidStack(FluidName.fluidmoltenspinel.getInstance().get(), 90)
         );
 
         addRecipe(
-                new ItemStack(IUItem.crushed.getStack(14)), // silver
+                new ItemStack(IUItem.crushed.getStack(14)),
                 new FluidStack(FluidName.fluidmoltensilver.getInstance().get(), 90)
         );
         addRecipe(
-                new ItemStack(IUItem.crushed.getStack(15)), // zinc
+                new ItemStack(IUItem.crushed.getStack(15)),
                 new FluidStack(FluidName.fluidmoltenzinc.getInstance().get(), 90)
         );
         addRecipe(
-                new ItemStack(IUItem.crushed.getStack(16)), // manganese
+                new ItemStack(IUItem.crushed.getStack(16)),
                 new FluidStack(FluidName.fluidmoltenmanganese.getInstance().get(), 90)
         );
         addRecipe(
-                new ItemStack(IUItem.crushed.getStack(17)), // iridium
+                new ItemStack(IUItem.crushed.getStack(17)),
                 new FluidStack(FluidName.fluidmolteniridium.getInstance().get(), 90)
         );
         addRecipe(
-                new ItemStack(IUItem.crushed.getStack(18)), // germanium
+                new ItemStack(IUItem.crushed.getStack(18)),
                 new FluidStack(FluidName.fluidmoltengermanium.getInstance().get(), 90)
         );
         addRecipe(
-                new ItemStack(IUItem.crushed.getStack(19)), // copper
+                new ItemStack(IUItem.crushed.getStack(19)),
                 new FluidStack(FluidName.fluidmoltencopper.getInstance().get(), 90)
         );
         addRecipe(
-                new ItemStack(IUItem.crushed.getStack(20)), // gold
+                new ItemStack(IUItem.crushed.getStack(20)),
                 new FluidStack(FluidName.fluidmoltengold.getInstance().get(), 90)
         );
         addRecipe(
-                new ItemStack(IUItem.crushed.getStack(21)), // iron
+                new ItemStack(IUItem.crushed.getStack(21)),
                 new FluidStack(FluidName.fluidmolteniron.getInstance().get(), 90)
         );
         addRecipe(
-                new ItemStack(IUItem.crushed.getStack(22)), // lead
+                new ItemStack(IUItem.crushed.getStack(22)),
                 new FluidStack(FluidName.fluidmoltenlead.getInstance().get(), 90)
         );
         addRecipe(
-                new ItemStack(IUItem.crushed.getStack(23)), // tin
+                new ItemStack(IUItem.crushed.getStack(23)),
                 new FluidStack(FluidName.fluidmoltentin.getInstance().get(), 90)
         );
 
         addRecipe(
-                new ItemStack(IUItem.crushed.getStack(25)), // osmium
+                new ItemStack(IUItem.crushed.getStack(25)),
                 new FluidStack(FluidName.fluidmoltenosmium.getInstance().get(), 90)
         );
         addRecipe(
-                new ItemStack(IUItem.crushed.getStack(26)), // tantalum
+                new ItemStack(IUItem.crushed.getStack(26)),
                 new FluidStack(FluidName.fluidmoltentantalum.getInstance().get(), 90)
         );
         addRecipe(
-                new ItemStack(IUItem.crushed.getStack(27)), // cadmium
+                new ItemStack(IUItem.crushed.getStack(27)),
                 new FluidStack(FluidName.fluidmoltencadmium.getInstance().get(), 90)
         );
         addRecipe(
-                new ItemStack(IUItem.crushed.getStack(28)), // arsenic
+                new ItemStack(IUItem.crushed.getStack(28)),
                 new FluidStack(FluidName.fluidmoltenarsenic.getInstance().get(), 90)
         );
         addRecipe(
-                new ItemStack(IUItem.crushed.getStack(29)), // barium
+                new ItemStack(IUItem.crushed.getStack(29)),
                 new FluidStack(FluidName.fluidmoltenbarium.getInstance().get(), 90)
         );
         addRecipe(
-                new ItemStack(IUItem.crushed.getStack(30)), // bismuth
+                new ItemStack(IUItem.crushed.getStack(30)),
                 new FluidStack(FluidName.fluidmoltenbismuth.getInstance().get(), 90)
         );
         addRecipe(
-                new ItemStack(IUItem.crushed.getStack(31)), // gadolinium
+                new ItemStack(IUItem.crushed.getStack(31)),
                 new FluidStack(FluidName.fluidmoltengadolinium.getInstance().get(), 90)
         );
         addRecipe(
-                new ItemStack(IUItem.crushed.getStack(32)), // gallium
+                new ItemStack(IUItem.crushed.getStack(32)),
                 new FluidStack(FluidName.fluidmoltengallium.getInstance().get(), 90)
         );
         addRecipe(
-                new ItemStack(IUItem.crushed.getStack(33)), // hafnium
+                new ItemStack(IUItem.crushed.getStack(33)),
                 new FluidStack(FluidName.fluidmoltenhafnium.getInstance().get(), 90)
         );
         addRecipe(
-                new ItemStack(IUItem.crushed.getStack(34)), // yttrium
+                new ItemStack(IUItem.crushed.getStack(34)),
                 new FluidStack(FluidName.fluidmoltenyttrium.getInstance().get(), 90)
         );
         addRecipe(
-                new ItemStack(IUItem.crushed.getStack(35)), // molybdenum
+                new ItemStack(IUItem.crushed.getStack(35)),
                 new FluidStack(FluidName.fluidmoltenmolybdenum.getInstance().get(), 90)
         );
         addRecipe(
-                new ItemStack(IUItem.crushed.getStack(36)), // neodymium
+                new ItemStack(IUItem.crushed.getStack(36)),
                 new FluidStack(FluidName.fluidmoltenneodymium.getInstance().get(), 90)
         );
         addRecipe(
-                new ItemStack(IUItem.crushed.getStack(37)), // niobium
+                new ItemStack(IUItem.crushed.getStack(37)),
                 new FluidStack(FluidName.fluidmoltenniobium.getInstance().get(), 90)
         );
         addRecipe(
-                new ItemStack(IUItem.crushed.getStack(38)), // palladium
+                new ItemStack(IUItem.crushed.getStack(38)),
                 new FluidStack(FluidName.fluidmoltenpalladium.getInstance().get(), 90)
         );
         addRecipe(
-                new ItemStack(IUItem.crushed.getStack(39)), // polonium
+                new ItemStack(IUItem.crushed.getStack(39)),
                 new FluidStack(FluidName.fluidmoltenpolonium.getInstance().get(), 90)
         );
         addRecipe(
-                new ItemStack(IUItem.crushed.getStack(40)), // strontium
+                new ItemStack(IUItem.crushed.getStack(40)),
                 new FluidStack(FluidName.fluidmoltenstrontium.getInstance().get(), 90)
         );
         addRecipe(
-                new ItemStack(IUItem.crushed.getStack(41)), // thallium
+                new ItemStack(IUItem.crushed.getStack(41)),
                 new FluidStack(FluidName.fluidmoltenthallium.getInstance().get(), 90)
         );
         addRecipe(
-                new ItemStack(IUItem.crushed.getStack(42)), // zirconium
+                new ItemStack(IUItem.crushed.getStack(42)),
                 new FluidStack(FluidName.fluidmoltenzirconium.getInstance().get(), 90)
         );
-
-
     }
-
 
     @Override
     public BlockTileEntity getBlock() {
@@ -286,8 +280,6 @@ public class BlockEntityRefractoryFurnace extends BlockEntityInventory implement
             }
             this.getOutput();
         }
-
-
     }
 
     @Override
@@ -317,7 +309,6 @@ public class BlockEntityRefractoryFurnace extends BlockEntityInventory implement
     public void readFromNBT(CompoundTag nbttagcompound) {
         super.readFromNBT(nbttagcompound);
         this.progress = nbttagcompound.getShort("progress");
-
     }
 
     public CompoundTag writeToNBT(CompoundTag nbttagcompound) {
@@ -328,7 +319,6 @@ public class BlockEntityRefractoryFurnace extends BlockEntityInventory implement
 
     @Override
     public void onUpdate() {
-
     }
 
     @Override
@@ -352,7 +342,7 @@ public class BlockEntityRefractoryFurnace extends BlockEntityInventory implement
     public void readPacket(final CustomPacketBuffer customPacketBuffer) {
         super.readPacket(customPacketBuffer);
         try {
-            inputSlotA.readFromNbt(((Inventory) (DecoderHandler.decode(customPacketBuffer))).writeToNbt(new CompoundTag()));
+            inputSlotA.readFromNbt(((Inventory)(DecoderHandler.decode(customPacketBuffer))).writeToNbt(new CompoundTag()));
             FluidTank fluidTank1 = (FluidTank) DecoderHandler.decode(customPacketBuffer);
             if (fluidTank1 != null) {
                 this.fluidTank1.readFromNBT(fluidTank1.writeToNBT(new CompoundTag()));
@@ -367,7 +357,7 @@ public class BlockEntityRefractoryFurnace extends BlockEntityInventory implement
         super.updateField(name, is);
         if (name.equals("slot")) {
             try {
-                inputSlotA.readFromNbt(((Inventory) (DecoderHandler.decode(is))).writeToNbt(new CompoundTag()));
+                inputSlotA.readFromNbt(((Inventory)(DecoderHandler.decode(is))).writeToNbt(new CompoundTag()));
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
@@ -406,7 +396,6 @@ public class BlockEntityRefractoryFurnace extends BlockEntityInventory implement
             return true;
         }
 
-
         if (!stack.isEmpty() && this.inputSlotA.canPlaceItem(0, stack)) {
             if (this.inputSlotA.get(0).isEmpty()) {
                 ItemStack stack1 = stack.copy();
@@ -442,11 +431,9 @@ public class BlockEntityRefractoryFurnace extends BlockEntityInventory implement
                     return true;
                 }
             }
-
         }
         return super.onActivated(player, hand, side, vec3);
     }
-
 
     public void updateEntityServer() {
         super.updateEntityServer();
@@ -459,7 +446,8 @@ public class BlockEntityRefractoryFurnace extends BlockEntityInventory implement
             }
         }
         if (work) {
-            if (!inputSlotA.isEmpty() && this.output != null && this.fluid_handler.output() != null && this.fluid_handler.canFillFluid()) {
+            if (!inputSlotA.isEmpty() && this.output != null && this.fluid_handler.output() != null && this.fluid_handler
+                    .canFillFluid()) {
                 progress += 2;
                 this.setActive(true);
                 if (progress >= 150) {
@@ -480,5 +468,4 @@ public class BlockEntityRefractoryFurnace extends BlockEntityInventory implement
             this.setActive(false);
         }
     }
-
 }

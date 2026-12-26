@@ -23,7 +23,6 @@ import net.minecraft.resources.ResourceLocation;
 import javax.annotation.Nonnull;
 
 public class UpgradeRoverCategory extends ScreenMain implements IRecipeCategory<UpgradeRoverHandler> {
-
     private final IDrawableStatic bg;
     JeiInform jeiInform;
     private int progress = 0;
@@ -32,14 +31,16 @@ public class UpgradeRoverCategory extends ScreenMain implements IRecipeCategory<
     public UpgradeRoverCategory(
             IGuiHelper guiHelper, JeiInform jeiInform
     ) {
-        super(((BlockEntityUpgradeMachineFactory) BlockBaseMachine3Entity.upgrade_machine.getDummyTe()).getGuiContainer(Minecraft.getInstance().player));
+        super(((BlockEntityUpgradeMachineFactory) BlockBaseMachine3Entity.upgrade_machine.getDummyTe()).getGuiContainer(Minecraft
+                .getInstance().player));
 
-        bg = guiHelper.createDrawable(new ResourceLocation(Constants.MOD_ID, "textures/gui/GuiUpgradeBlock".toLowerCase() +
+        bg = guiHelper.createDrawable(new ResourceLocation(Constants.MOD_ID, "textures/gui/GuiUpgradeBlock".toLowerCase()
+                +
                         ".png"), 3, 3, 148,
                 80
         );
         this.jeiInform = jeiInform;
-        this.title = net.minecraft.network.chat.Component.literal(getTitles());
+        this.title = JEICompat.getBlockStack(BlockBaseMachine3Entity.upgrade_rover).getHoverName().copy();
     }
 
     @Override
@@ -50,9 +51,8 @@ public class UpgradeRoverCategory extends ScreenMain implements IRecipeCategory<
     @Nonnull
     @Override
     public String getTitles() {
-        return com.denfop.utils.ModUtils.cleanComponentString(JEICompat.getBlockStack(BlockBaseMachine3Entity.upgrade_rover).getDisplayName().getString());
+        return JEICompat.getBlockStack(BlockBaseMachine3Entity.upgrade_rover).getHoverName().getString();
     }
-
 
     @Nonnull
     @Override
@@ -61,8 +61,8 @@ public class UpgradeRoverCategory extends ScreenMain implements IRecipeCategory<
     }
 
     @Override
-    public void draw(UpgradeRoverHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX, double mouseY) {
-
+    public void draw(UpgradeRoverHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX,
+            double mouseY) {
         int xScale = 27 * progress / 100;
         int xScale1 = 27 * progress / 100;
         if (xScale > 27) {
@@ -73,9 +73,7 @@ public class UpgradeRoverCategory extends ScreenMain implements IRecipeCategory<
 
         drawTexturedModalRect(stack, +33, +35, 180, 7, xScale + 1, 16);
 
-
         drawTexturedModalRect(stack, +78, +35, 225, 7, xScale1 + 1, 16);
-
     }
 
     @Override
@@ -85,10 +83,7 @@ public class UpgradeRoverCategory extends ScreenMain implements IRecipeCategory<
         builder.addSlot(RecipeIngredientRole.OUTPUT, 110, 35).addItemStack(recipe.getOutput());
     }
 
-
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/GuiUpgradeBlock.png".toLowerCase());
     }
-
-
 }

@@ -38,7 +38,6 @@ import javax.annotation.Nonnull;
 import java.util.List;
 
 public class StampCategory extends ScreenMain implements IRecipeCategory<StampHandler> {
-
     private final IDrawableStatic bg;
     private final ContainerMenuStamp container1;
     private final ScreenWidget progress_bar;
@@ -49,7 +48,8 @@ public class StampCategory extends ScreenMain implements IRecipeCategory<StampHa
     public StampCategory(
             IGuiHelper guiHelper, JeiInform jeiInform
     ) {
-        super(((BlockEntityStampMechanism) BlockBaseMachine3Entity.stamp_mechanism.getDummyTe()).getGuiContainer(Minecraft.getInstance().player));
+        super(((BlockEntityStampMechanism) BlockBaseMachine3Entity.stamp_mechanism.getDummyTe()).getGuiContainer(Minecraft
+                .getInstance().player));
         bg = guiHelper.createDrawable(new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine" +
                         ".png"), 3, 3, 140,
                 77
@@ -79,7 +79,6 @@ public class StampCategory extends ScreenMain implements IRecipeCategory<StampHa
         return Localization.translate(JEICompat.getBlockStack(BlockBaseMachine3Entity.stamp_mechanism).getDescriptionId());
     }
 
-
     @Nonnull
     @Override
     public IDrawable getBackground() {
@@ -87,7 +86,8 @@ public class StampCategory extends ScreenMain implements IRecipeCategory<StampHa
     }
 
     @Override
-    public void draw(StampHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX, double mouseY) {
+    public void draw(StampHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX,
+            double mouseY) {
         progress++;
         if (this.energy < 100) {
             energy++;
@@ -108,9 +108,8 @@ public class StampCategory extends ScreenMain implements IRecipeCategory<StampHa
         final List<ItemStack> inputs = recipe.getInputs();
         int i = 0;
         for (; i < inputs.size(); i++) {
-            JeiIngredientHelper.addInputSlot(builder, RecipeIngredientRole.INPUT, slots1.get(i).getJeiX(), slots1.get(i).getJeiY(), recipe, i, inputs.get(i));
-
-
+            JeiIngredientHelper.addInputSlot(builder, RecipeIngredientRole.INPUT, slots1.get(i).getJeiX(),
+                    slots1.get(i).getJeiY(), recipe, i, inputs.get(i));
         }
 
         final SlotInvSlot outputSlot = container1.findClassSlot(InventoryOutput.class);
@@ -121,7 +120,6 @@ public class StampCategory extends ScreenMain implements IRecipeCategory<StampHa
         ;
         switch (recipe.getName()) {
             case "stamp_coolant":
-
 
                 slot.addItemStack(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 369));
                 break;
@@ -137,15 +135,10 @@ public class StampCategory extends ScreenMain implements IRecipeCategory<StampHa
             case "stamp_capacitor":
                 slot.addItemStack(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 438));
                 break;
-
-
         }
     }
-
 
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine.png");
     }
-
-
 }

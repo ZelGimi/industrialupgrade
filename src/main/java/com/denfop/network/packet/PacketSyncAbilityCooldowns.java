@@ -10,7 +10,6 @@ import java.util.EnumMap;
 import java.util.Map;
 
 public class PacketSyncAbilityCooldowns implements IPacket {
-
     public PacketSyncAbilityCooldowns() {
     }
 

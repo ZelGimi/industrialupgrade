@@ -16,7 +16,6 @@ import java.util.Iterator;
 import java.util.List;
 
 public class ScreenGeothermalController<T extends ContainerMenuGeothermalController> extends ScreenMain<ContainerMenuGeothermalController> {
-
     private boolean hover = false;
 
     public ScreenGeothermalController(ContainerMenuGeothermalController guiContainer) {
@@ -30,13 +29,13 @@ public class ScreenGeothermalController<T extends ContainerMenuGeothermalControl
                         return ((BlockEntityGeothermalController) this.getEntityBlock()).work ? Localization.translate(
                                 "turn_off") :
                                 Localization.translate("turn_on");
-                    }
+            }
 
                     @Override
                     public boolean active() {
                         return !((BlockEntityGeothermalController) this.getEntityBlock()).work;
-                    }
-                })
+            }
+        })
         ));
     }
 
@@ -45,7 +44,7 @@ public class ScreenGeothermalController<T extends ContainerMenuGeothermalControl
             List<String> text = new ArrayList<>();
             text.add(Localization.translate("guide.geothermalpump"));
             List<String> compatibleUpgrades = new ArrayList<>();
-            for (int i = 1; i < 4; i++) {
+            for (int i = 1; i < 6; i++) {
                 compatibleUpgrades.add(Localization.translate("guide.geothermalpump" + i));
             }
             Iterator<String> var5 = compatibleUpgrades.iterator();
@@ -58,7 +57,6 @@ public class ScreenGeothermalController<T extends ContainerMenuGeothermalControl
             this.drawTooltip(mouseX, mouseY, text);
         }
     }
-
 
     @Override
     protected void drawForegroundLayer(GuiGraphics poseStack, final int par1, final int par2) {
@@ -73,12 +71,14 @@ public class ScreenGeothermalController<T extends ContainerMenuGeothermalControl
     }
 
     @Override
-    protected void drawGuiContainerBackgroundLayer(GuiGraphics poseStack, final float partialTicks, final int mouseX, final int mouseY) {
+    protected void drawGuiContainerBackgroundLayer(GuiGraphics poseStack, final float partialTicks, final int mouseX,
+            final int mouseY) {
         super.drawGuiContainerBackgroundLayer(poseStack, partialTicks, mouseX, mouseY);
     }
 
     @Override
-    protected void drawBackgroundAndTitle(GuiGraphics poseStack, final float partialTicks, final int mouseX, final int mouseY) {
+    protected void drawBackgroundAndTitle(GuiGraphics poseStack, final float partialTicks, final int mouseX,
+            final int mouseY) {
         super.drawBackgroundAndTitle(poseStack, partialTicks, mouseX, mouseY);
 
         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
@@ -107,5 +107,4 @@ public class ScreenGeothermalController<T extends ContainerMenuGeothermalControl
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guigeothermalpump.png");
     }
-
 }

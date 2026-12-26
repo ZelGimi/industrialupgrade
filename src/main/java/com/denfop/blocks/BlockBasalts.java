@@ -34,14 +34,14 @@ import java.util.Locale;
 import java.util.Random;
 
 public class BlockBasalts<T extends Enum<T> & SubEnum> extends BlockCore<T> implements IBlockTag {
-
-
     public static final BooleanProperty BOOL_PROPERTY = BooleanProperty.create("hasdamage");
 
     public BlockBasalts(T[] elements, T element, DataBlock<T, ? extends BlockCore<T>, ? extends ItemBlockCore<T>> dataBlock) {
-        super(Properties.of().mapColor(MapColor.STONE).randomTicks().lightLevel((blockState) -> element.getId() == 4 ? 8 : 0).destroyTime(((BlockBasalts.Type) element).getHardness()).explosionResistance(((BlockBasalts.Type) element).getExplosionResistance()).sound(((BlockBasalts.Type) element).metal ? SoundType.METAL : SoundType.STONE).requiresCorrectToolForDrops(), elements, element, dataBlock);
+        super(Properties.of().mapColor(MapColor.STONE).randomTicks().lightLevel((blockState) -> element.getId() == 4
+                ? 8 : 0).destroyTime(((BlockBasalts.Type) element).getHardness()).explosionResistance(((BlockBasalts.Type) element)
+                .getExplosionResistance()).sound(((BlockBasalts.Type) element).metal ? SoundType.METAL : SoundType.STONE)
+                .requiresCorrectToolForDrops(), elements, element, dataBlock);
         BlockTagsProvider.list.add(this);
-
     }
 
     @Override
@@ -54,9 +54,11 @@ public class BlockBasalts<T extends Enum<T> & SubEnum> extends BlockCore<T> impl
 
         int meta = this.getElement().getId();
         if (meta == 6) {
-            drops.add(new ItemStack(IUItem.iudust.getItemFromMeta(31), rand.nextInt(2) + 1 + rand.nextInt(fortune + 1)));
+            drops.add(new ItemStack(IUItem.iudust.getItemFromMeta(31), rand.nextInt(2) + 1 + rand.nextInt(fortune
+                    + 1)));
         } else if (meta == 7) {
-            drops.add(new ItemStack(IUItem.crafting_elements.getItemFromMeta(477), rand.nextInt(2) + 1 + rand.nextInt(fortune + 1)));
+            drops.add(new ItemStack(IUItem.crafting_elements.getItemFromMeta(477), rand.nextInt(2) + 1 + rand.nextInt(fortune
+                    + 1)));
         } else if (meta == 5) {
             drops.add(new ItemStack(IUItem.basalts.getItem(2), 1));
         } else if (meta == 1) {
@@ -70,12 +72,15 @@ public class BlockBasalts<T extends Enum<T> & SubEnum> extends BlockCore<T> impl
 
     @Override
     public void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
-        if (level.isClientSide) return;
+        if (level.isClientSide)
+            return;
 
         boolean damage = state.getValue(BOOL_PROPERTY);
-        if (!damage) return;
+        if (!damage)
+            return;
 
-        AABB axisAlignedBB = new AABB(pos.getX() - 2, pos.getY() - 2, pos.getZ() - 2, pos.getX() + 2, pos.getY() + 2, pos.getZ() + 2);
+        AABB axisAlignedBB = new AABB(pos.getX() - 2, pos.getY() - 2, pos.getZ() - 2, pos.getX() + 2, pos.getY()
+                + 2, pos.getZ() + 2);
         List<Player> players = level.getEntitiesOfClass(Player.class, axisAlignedBB);
 
         for (Player player : players) {
@@ -98,7 +103,6 @@ public class BlockBasalts<T extends Enum<T> & SubEnum> extends BlockCore<T> impl
         return getElement().getId();
     }
 
-
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> p_49915_) {
         super.createBlockStateDefinition(p_49915_);
@@ -106,12 +110,13 @@ public class BlockBasalts<T extends Enum<T> & SubEnum> extends BlockCore<T> impl
     }
 
     @Override
-    public <T extends Enum<T> & SubEnum> BlockState getStateForPlacement(T element, BlockPlaceContext context) {
+    public<T extends Enum<T> & SubEnum> BlockState getStateForPlacement(T element, BlockPlaceContext context) {
         return this.stateDefinition.any().setValue(BOOL_PROPERTY, true);
     }
 
     @Override
-    public <T extends Enum<T> & SubEnum> void fillItemCategory(CreativeModeTab p40569, NonNullList<ItemStack> p40570, T element) {
+    public<T extends Enum<T> & SubEnum> void fillItemCategory(CreativeModeTab p40569, NonNullList<ItemStack> p40570,
+            T element) {
         p40570.add(new ItemStack(this.stateDefinition.any().getBlock()));
     }
 
@@ -194,7 +199,5 @@ public class BlockBasalts<T extends Enum<T> & SubEnum> extends BlockCore<T> impl
         public int getLight() {
             return 0;
         }
-
-
     }
 }

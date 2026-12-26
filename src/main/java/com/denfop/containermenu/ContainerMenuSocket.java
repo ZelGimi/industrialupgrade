@@ -4,7 +4,6 @@ import com.denfop.blockentity.mechanism.BlockEntitySocketFactory;
 import net.minecraft.world.entity.player.Player;
 
 public class ContainerMenuSocket extends ContainerMenuFullInv<BlockEntitySocketFactory> {
-
     public ContainerMenuSocket(BlockEntitySocketFactory var1, Player var11) {
         super(var11, var1);
         for (int i = 0; i < 2; i++) {
@@ -21,5 +20,4 @@ public class ContainerMenuSocket extends ContainerMenuFullInv<BlockEntitySocketF
             addSlotToContainer(new SlotInvSlot(var1.upgradeSlot, i, 152, 8 + i * 18));
         }
     }
-
 }

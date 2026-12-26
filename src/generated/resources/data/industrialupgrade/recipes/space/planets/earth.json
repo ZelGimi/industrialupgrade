@@ -1,0 +1,18 @@
+{
+  "type": "industrialupgrade:planet_add",
+  "angle": 23,
+  "colonies": false,
+  "distance": 0.9,
+  "level": "none",
+  "name": "earth",
+  "oxygen": true,
+  "pressure": false,
+  "rotation": 4.1,
+  "size": 0.1,
+  "star": "sun",
+  "system": "solarsystem",
+  "temperature": 20,
+  "texture": "industrialupgrade:textures/planet/earth.png",
+  "time": 0.6,
+  "type_body": "safe"
+}

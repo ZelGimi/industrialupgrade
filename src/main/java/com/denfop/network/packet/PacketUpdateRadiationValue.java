@@ -12,7 +12,6 @@ import net.minecraft.world.level.ChunkPos;
 import java.io.IOException;
 
 public class PacketUpdateRadiationValue implements IPacket {
-
     public PacketUpdateRadiationValue() {
     }
 

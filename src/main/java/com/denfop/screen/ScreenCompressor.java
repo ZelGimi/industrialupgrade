@@ -10,7 +10,6 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
 
 public class ScreenCompressor<T extends ContainerMenuCompressor> extends ScreenMain<ContainerMenuCompressor> {
-
     public ScreenCompressor(ContainerMenuCompressor guiContainer) {
         super(guiContainer);
         this.componentList.clear();
@@ -21,19 +20,18 @@ public class ScreenCompressor<T extends ContainerMenuCompressor> extends ScreenM
                     @Override
                     public String getText() {
                         return "+1";
-                    }
-                })
+            }
+        })
         ));
         this.addComponent(new ScreenWidget(this, 83, 57 + 20, 22, 22,
                 new WidgetDefault<>(new ComponentButton(this.container.base, 1) {
                     @Override
                     public String getText() {
                         return "-1";
-                    }
-                })
+            }
+        })
         ));
     }
-
 
     @Override
     protected void drawForegroundLayer(GuiGraphics poseStack, final int par1, final int par2) {
@@ -43,20 +41,18 @@ public class ScreenCompressor<T extends ContainerMenuCompressor> extends ScreenM
         ));
     }
 
-
     @Override
-    protected void drawBackgroundAndTitle(GuiGraphics poseStack, final float partialTicks, final int mouseX, final int mouseY) {
+    protected void drawBackgroundAndTitle(GuiGraphics poseStack, final float partialTicks, final int mouseX,
+            final int mouseY) {
         this.bindTexture();
         this.drawTexturedModalRect(poseStack, this.guiLeft, this.guiTop, 0, 0, this.imageWidth, this.imageHeight);
         this.drawTexturedModalRect(poseStack, this.guiLeft + 83, this.guiTop + 57 - 26, 188, 43, 22, 22);
         this.drawTexturedModalRect(poseStack, this.guiLeft + 80, this.guiTop + 57, 197, 26, 30, 15);
         this.drawTexturedModalRect(poseStack, this.guiLeft + 83, this.guiTop + 57 + 20, 211, 43, 22, 22);
-
     }
 
     @Override
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guigasreactor5.png");
     }
-
 }

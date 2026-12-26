@@ -14,8 +14,6 @@ import java.util.Collections;
 import java.util.List;
 
 public class ButtonWidget extends ScreenWidget {
-
-
     private final EnumTypeComponent type;
     private final String text;
     private final int event;
@@ -36,7 +34,6 @@ public class ButtonWidget extends ScreenWidget {
         this.type = EnumTypeComponent.BUTTON;
         this.x1 = x1;
         this.y1 = y1;
-
     }
 
     public String getText() {
@@ -216,24 +213,24 @@ public class ButtonWidget extends ScreenWidget {
                 );
             }
             if (!this.highlighted) {
-                this.getGui().drawXCenteredString(poseStack, this.getX() + x1 / 2, this.getY() + y1 / 2 - 4, Component.literal(getText()), 4210752, false);
+                this.getGui().drawXCenteredString(poseStack, this.getX() + x1 / 2, this.getY() + y1 / 2 - 4,
+                        Component.literal(getText()), 4210752, false);
             } else {
-                this.getGui().drawXCenteredString(poseStack, this.getX() + x1 / 2, this.getY() + y1 / 2 - 4, Component.literal(getText()),
+                this.getGui().drawXCenteredString(poseStack, this.getX() + x1 / 2, this.getY() + y1 / 2 - 4,
+                        Component.literal(getText()),
                         ModUtils.convertRGBcolorToInt(255, 255, 255), false
                 );
             }
-
         }
     }
 
     @Override
     public boolean onMouseClick(final int mouseX, final int mouseY, final MouseButton button) {
         if (this.visible() && this.contains(mouseX, mouseY)) {
-            this.getGui().getMinecraft().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+            this.getGui().getMinecraft().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK,
+                    1.0F));
             new PacketUpdateServerTile(tile, event);
         }
         return super.onMouseClick(mouseX, mouseY, button);
-
     }
-
 }

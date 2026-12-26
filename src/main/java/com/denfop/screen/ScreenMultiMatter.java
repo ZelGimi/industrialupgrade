@@ -1,6 +1,5 @@
 package com.denfop.screen;
 
-
 import com.denfop.Constants;
 import com.denfop.api.upgrades.IUpgradableBlock;
 import com.denfop.api.upgrades.IUpgradeItem;
@@ -25,7 +24,6 @@ import java.util.Set;
 
 @OnlyIn(Dist.CLIENT)
 public class ScreenMultiMatter<T extends ContainerMenuMultiMatter> extends ScreenMain<ContainerMenuMultiMatter> {
-
     public final ContainerMenuMultiMatter container;
     public final String progressLabel;
     public final String amplifierLabel;
@@ -47,15 +45,16 @@ public class ScreenMultiMatter<T extends ContainerMenuMultiMatter> extends Scree
                 new WidgetDefault<>(new ComponentButton(this.container.base, 0, "") {
                     @Override
                     public String getText() {
-                        return ((BlockEntityMultiMatter) this.getEntityBlock()).work ? Localization.translate("turn_off") :
+                        return ((BlockEntityMultiMatter) this.getEntityBlock()).work ? Localization.translate("turn_off")
+                        :
                                 Localization.translate("turn_on");
-                    }
+            }
 
                     @Override
                     public boolean active() {
                         return !((BlockEntityMultiMatter) this.getEntityBlock()).work;
-                    }
-                })
+            }
+        })
         ));
     }
 
@@ -79,21 +78,10 @@ public class ScreenMultiMatter<T extends ContainerMenuMultiMatter> extends Scree
         int yMin = (this.height - this.getYSize()) / 2;
         int x = i - xMin;
         int y = j - yMin;
-
     }
 
     public void handleUpgradeTooltip(int mouseX, int mouseY) {
-
-        if (mouseX >= 0 && mouseX <= 12 && mouseY >= 0 && mouseY <= 12) {
-            List<String> text = new ArrayList<>();
-            text.add(Localization.translate(Constants.ABBREVIATION + ".generic.text.upgrade"));
-
-            for (final ItemStack stack : getCompatibleUpgrades(this.container.base)) {
-                text.add(com.denfop.utils.ModUtils.cleanComponentString(stack.getDisplayName().getString()));
-            }
-
-            this.drawTooltip(mouseX, mouseY, text);
-        }
+        queueMachineUpgradeTooltip(mouseX, mouseY);
     }
 
     protected void drawForegroundLayer(GuiGraphics poseStack, int par1, int par2) {
@@ -107,13 +95,13 @@ public class ScreenMultiMatter<T extends ContainerMenuMultiMatter> extends Scree
             draw(poseStack, "" + (this.container.base).scrap, 8, 59, 4210752);
         }
         this.drawForeground(poseStack, par1, par2);
-
     }
 
     @Override
     protected void renderBg(GuiGraphics poseStack, final float partialTicks, final int mouseX, final int mouseY) {
         super.renderBg(poseStack, partialTicks, mouseX, mouseY);
-        TankWidget.createNormal(this, 96, 22, container.base.fluidTank).drawBackground(poseStack, this.guiLeft(), guiTop());
+        TankWidget.createNormal(this, 96, 22, container.base.fluidTank).drawBackground(poseStack, this.guiLeft(),
+                guiTop());
     }
 
     protected void drawBackgroundAndTitle(GuiGraphics poseStack, float partialTicks, int mouseX, int mouseY) {
@@ -123,7 +111,6 @@ public class ScreenMultiMatter<T extends ContainerMenuMultiMatter> extends Scree
         int textWidth = this.getStringWidth(name);
         float scale = 1.0f;
 
-
         if (textWidth > 120) {
             scale = 120f / textWidth;
         }
@@ -132,23 +119,16 @@ public class ScreenMultiMatter<T extends ContainerMenuMultiMatter> extends Scree
         pose.pushPose();
         pose.scale(scale, scale, 1.0f);
 
-
         int centerX = this.guiLeft() + this.getXSize() / 2;
-        int textX = (int) ((centerX / scale) - (textWidth / 2.0f));
-        int textY = (int) ((this.guiTop() + 6) / scale);
-
+        int textX = (int)((centerX / scale) - (textWidth / 2.0f));
+        int textY = (int)((this.guiTop() + 6) / scale);
 
         draw(poseStack, name, textX, textY, 4210752);
-
 
         pose.popPose();
     }
 
     public ResourceLocation getTexture() {
-
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine.png");
-
-
     }
-
 }

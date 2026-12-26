@@ -8,7 +8,6 @@ import java.util.Comparator;
 import java.util.List;
 
 public class SpaceMapScene3D {
-
     private final IStar star;
     private final List<SpaceBodyNode> nodes = new ArrayList<>();
 
@@ -32,7 +31,7 @@ public class SpaceMapScene3D {
                 SpaceBodyNode.Type.STAR,
                 null,
                 new Vec3(0, 0, 0),
-                (float) (star.getSize() * 32),
+                (float)(star.getSize() * 32),
                 star.getLocation(),
                 false,
                 false,
@@ -53,7 +52,7 @@ public class SpaceMapScene3D {
                     SpaceBodyNode.Type.PLANET,
                     starNode,
                     planetPos,
-                    (float) (planet.getSize() * 32f),
+                    (float)(planet.getSize() * 32f),
                     planet.getLocation(),
                     hasRing,
                     horizontal,
@@ -77,7 +76,7 @@ public class SpaceMapScene3D {
                         false,
                         false,
                         (float) satellite.getRotation(gameTime),
-                        (float) (satellite.getDistance() * 0.8f),
+                        (float)(satellite.getDistance() * 0.8f),
                         satelliteOrbitColor
                 );
                 nodes.add(satelliteNode);
@@ -91,12 +90,12 @@ public class SpaceMapScene3D {
                     SpaceBodyNode.Type.ASTEROID,
                     starNode,
                     asteroidPos,
-                    Math.max(0.28f, (float) asteroid.getSize() * 0.08f),
+                    Math.max(0.28f,(float) asteroid.getSize() * 0.08f),
                     asteroid.getLocation(),
                     false,
                     false,
                     (float) asteroid.getRotation(gameTime),
-                    (float) ((asteroid.getMinDistance() + asteroid.getMaxDistance()) * 0.5),
+                    (float)((asteroid.getMinDistance() + asteroid.getMaxDistance()) * 0.5),
                     0xFF9C9C9C
             );
             nodes.add(asteroidNode);

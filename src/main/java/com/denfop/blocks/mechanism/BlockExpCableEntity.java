@@ -22,9 +22,7 @@ import javax.annotation.Nonnull;
 import java.util.Set;
 
 public enum BlockExpCableEntity implements MultiBlockEntity, MultiBlockItem {
-
     experience(BlockEntityExpCable.class, 0);
-
 
     static String[] name = {"itempipes", "itempipes1", "itempipes2", "itempipes3", "itempipes4",};
     private final Class<? extends BlockEntityBase> teClass;
@@ -41,8 +39,6 @@ public enum BlockExpCableEntity implements MultiBlockEntity, MultiBlockItem {
     BlockExpCableEntity(final Class<? extends BlockEntityBase> teClass, final int itemMeta) {
         this.teClass = teClass;
         this.itemMeta = itemMeta;
-
-
     }
 
     public int getIDBlock() {
@@ -60,9 +56,9 @@ public enum BlockExpCableEntity implements MultiBlockEntity, MultiBlockItem {
         }
         if (this.teClass != null) {
             try {
-                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO, defaultState);
+                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO,
+                        defaultState);
             } catch (Exception e) {
-
             }
         }
     }
@@ -160,11 +156,8 @@ public enum BlockExpCableEntity implements MultiBlockEntity, MultiBlockItem {
         return this.dummyTe;
     }
 
-
     @Override
     public boolean hasUniqueRender(ItemStack var1) {
         return true;
     }
-
-
 }

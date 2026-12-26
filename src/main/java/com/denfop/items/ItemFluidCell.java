@@ -1,6 +1,5 @@
 package com.denfop.items;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUCore;
 import com.denfop.IUItem;
@@ -63,12 +62,12 @@ public class ItemFluidCell extends ItemFluidContainer implements IItemTab {
     public void fillItemCategory(CreativeModeTab p_41391_, NonNullList<ItemStack> p_41392_) {
         if (this.allowedIn(p_41391_)) {
             p_41392_.addAll(getAllStacks());
-
         }
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, @org.jetbrains.annotations.Nullable Level level, List<Component> list, TooltipFlag tooltipFlag) {
+    public void appendHoverText(ItemStack stack, @org.jetbrains.annotations.Nullable Level level, List<Component> list,
+            TooltipFlag tooltipFlag) {
         super.appendHoverText(stack, level, list, tooltipFlag);
         if (!KeyboardIU.isKeyDown(InputConstants.KEY_LSHIFT)) {
             list.add(Component.literal(Localization.translate("press.lshift")));
@@ -76,7 +75,6 @@ public class ItemFluidCell extends ItemFluidContainer implements IItemTab {
         if (KeyboardIU.isKeyDown(InputConstants.KEY_LSHIFT)) {
             list.add(Component.literal(Localization.translate("iu.fluid_cell.info")));
         }
-
     }
 
     public ICapabilityProvider initCapabilities(@NotNull ItemStack stack, CompoundTag nbt) {
@@ -98,7 +96,8 @@ public class ItemFluidCell extends ItemFluidContainer implements IItemTab {
             }
 
             @Override
-            public @NotNull FluidStack drain(int maxDrain, FluidAction doDrain) {
+            public @NotNull
+            FluidStack drain(int maxDrain, FluidAction doDrain) {
                 if (maxDrain < 1000) {
                     return FluidStack.EMPTY;
                 }
@@ -106,7 +105,8 @@ public class ItemFluidCell extends ItemFluidContainer implements IItemTab {
             }
 
             @Override
-            public @NotNull FluidStack drain(FluidStack resource, FluidAction doDrain) {
+            public @NotNull
+            FluidStack drain(FluidStack resource, FluidAction doDrain) {
                 if (resource == FluidStack.EMPTY || resource.getAmount() < 1000) {
                     return FluidStack.EMPTY;
                 }
@@ -123,12 +123,12 @@ public class ItemFluidCell extends ItemFluidContainer implements IItemTab {
 
     @Override
     public InteractionResultHolder<ItemStack> use(Level world, Player player, InteractionHand hand) {
-
         ItemStack itemstack = player.getItemInHand(hand);
         IFluidHandlerItem fs = itemstack.getCapability(ForgeCapabilities.FLUID_HANDLER_ITEM, null).orElse(null);
         if (fs == null)
             fs = (IFluidHandlerItem) initCapabilities(itemstack, itemstack.getOrCreateTag());
-        BlockHitResult blockhitresult = getPlayerPOVHitResult(world, player, fs.getFluidInTank(0).getFluid() == Fluids.EMPTY ? ClipContext.Fluid.SOURCE_ONLY : ClipContext.Fluid.NONE);
+        BlockHitResult blockhitresult = getPlayerPOVHitResult(world, player, fs.getFluidInTank(0).getFluid() == Fluids.EMPTY
+                ? ClipContext.Fluid.SOURCE_ONLY : ClipContext.Fluid.NONE);
         if (blockhitresult.getType() == HitResult.Type.MISS) {
             return InteractionResultHolder.pass(itemstack);
         } else if (blockhitresult.getType() != HitResult.Type.BLOCK) {
@@ -141,7 +141,8 @@ public class ItemFluidCell extends ItemFluidContainer implements IItemTab {
                 if (fs.getFluidInTank(0).getFluid() != Fluids.EMPTY) {
                     Fluid fluid = fs.getFluidInTank(0).getFluid();
                     boolean flag1 = world.getBlockState(blockpos).canBeReplaced();
-                    BlockPos blockpos2 = flag1 && blockhitresult.getDirection() == Direction.UP ? blockpos : blockpos.offset(blockhitresult.getDirection().getNormal());
+                    BlockPos blockpos2 = flag1 && blockhitresult.getDirection() == Direction.UP ? blockpos
+                            : blockpos.offset(blockhitresult.getDirection().getNormal());
                     if (tryPlaceContainedLiquid(new FluidStack(fluid, 1000), player, world, blockpos2)) {
                         ItemStack emptyCell = new ItemStack(this, 1);
 
@@ -160,7 +161,6 @@ public class ItemFluidCell extends ItemFluidContainer implements IItemTab {
                             return InteractionResultHolder.sidedSuccess(itemstack, world.isClientSide);
                         }
                     }
-
                 } else {
                     BlockState block = world.getBlockState(blockpos);
                     if (block.liquid()) {
@@ -176,26 +176,21 @@ public class ItemFluidCell extends ItemFluidContainer implements IItemTab {
 
                         stack = stack.copy();
                         if (!ModUtils.storeInventoryItem(stack, player, false)) {
-
                             if (!world.isClientSide()) {
                                 ModUtils.dropAsEntity(world, player.blockPosition(), stack);
                             }
-
                         }
                         world.setBlock(blockpos, Blocks.AIR.defaultBlockState(), 3);
                         itemstack.shrink(1);
                         return InteractionResultHolder.sidedSuccess(itemstack, world.isClientSide);
                     }
                 }
-
             }
         }
         return InteractionResultHolder.fail(itemstack);
     }
 
-
     public boolean tryPlaceContainedLiquid(FluidStack fs, @Nullable Player player, Level worldIn, BlockPos posIn) {
-
         Block containedBlock;
         if (fs.getFluid() == Fluids.WATER) {
             containedBlock = Blocks.WATER;

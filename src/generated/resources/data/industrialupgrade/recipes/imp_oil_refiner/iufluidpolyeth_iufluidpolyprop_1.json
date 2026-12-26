@@ -1,0 +1,26 @@
+{
+  "type": "industrialupgrade:imp_oil_refiner",
+  "inputs": [
+    {
+      "type": "fluid",
+      "amount": 10,
+      "id": "industrialupgrade:iufluidsweet_medium_oil",
+      "toFluidRecipe": true
+    }
+  ],
+  "isFluidRecipe": true,
+  "outputs": [
+    {
+      "type": "fluid",
+      "amount": 4,
+      "id": "industrialupgrade:iufluidpolyeth",
+      "toFluidRecipe": true
+    },
+    {
+      "type": "fluid",
+      "amount": 4,
+      "id": "industrialupgrade:iufluidpolyprop",
+      "toFluidRecipe": true
+    }
+  ]
+}

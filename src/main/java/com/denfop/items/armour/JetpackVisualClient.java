@@ -18,7 +18,6 @@ import java.util.Map;
 import java.util.UUID;
 
 public final class JetpackVisualClient {
-
     private static final Map<UUID, Data> DATA = new HashMap<>();
     private static final Vec3 WORLD_UP = new Vec3(0.0D, 1.0D, 0.0D);
     private static final Vec3 FALLBACK_RIGHT = new Vec3(1.0D, 0.0D, 0.0D);
@@ -192,7 +191,8 @@ public final class JetpackVisualClient {
         updateSound(player, data);
         spawnParticles(level, player, partialTicks, forwardPressed, descendPressed, energyRatio, data);
 
-        if (!jetpackEnabled && !thrustActive && data.state == State.IDLE && !data.loopSoundPlaying && player.tickCount - data.lastSeenTick > 20) {
+        if (!jetpackEnabled && !thrustActive && data.state == State.IDLE && !data.loopSoundPlaying && player.tickCount
+                - data.lastSeenTick > 20) {
             DATA.remove(id);
             return;
         }

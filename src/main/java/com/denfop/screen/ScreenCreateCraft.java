@@ -7,7 +7,6 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
 
 public class ScreenCreateCraft extends ScreenMain<ContainerMonitor> {
-
     private final ScreenMonitor<ContainerMonitor> monitor;
     private final SameStack sameStack;
     int count = 1;
@@ -24,19 +23,15 @@ public class ScreenCreateCraft extends ScreenMain<ContainerMonitor> {
         int yMin = (monitor.height - monitor.getYSize()) / 2;
         int x = i - xMin;
         int y = j - yMin;
-
     }
 
     public void drawForegroundLayer(GuiGraphics poseStack, final int par1, final int par2) {
-
     }
 
     public void drawGuiContainerBackgroundLayer(GuiGraphics poseStack, float f, int x, int y) {
-
     }
 
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine.png");
-
     }
 }

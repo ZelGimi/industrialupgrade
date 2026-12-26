@@ -13,7 +13,6 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
 public class ScreenWitherMaker<T extends ContainerMenuBaseWitherMaker> extends ScreenMain<ContainerMenuBaseWitherMaker> {
-
     public final ContainerMenuBaseWitherMaker container;
 
     public ScreenWitherMaker(
@@ -33,20 +32,17 @@ public class ScreenWitherMaker<T extends ContainerMenuBaseWitherMaker> extends S
     @Override
     protected void drawForegroundLayer(GuiGraphics poseStack, final int mouseX, final int mouseY) {
         super.drawForegroundLayer(poseStack, mouseX, mouseY);
-
     }
 
     protected void renderBg(GuiGraphics poseStack, float f, int x, int y) {
         super.renderBg(poseStack, f, x, y);
 
-        int progress = (int) (22 * this.container.base.componentProgress.getBar());
+        int progress = (int)(22 * this.container.base.componentProgress.getBar());
         bindTexture(getTexture());
-
 
         if (progress > 0) {
             drawTexturedModalRect(poseStack, guiLeft() + 77, guiTop() + 35, 177, 0, progress, 18);
         }
-
     }
 
     public String getName() {
@@ -56,5 +52,4 @@ public class ScreenWitherMaker<T extends ContainerMenuBaseWitherMaker> extends S
     public ResourceLocation getTexture() {
         return new ResourceLocation(Constants.TEXTURES, "textures/gui/GuiWitherMaker.png".toLowerCase());
     }
-
 }

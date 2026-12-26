@@ -1,0 +1,23 @@
+{
+  "type": "industrialupgrade:replicator",
+  "inputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "forge:storage_blocks/cadmium",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "forge:storage_blocks/cadmium",
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "matter": 0.225
+  }
+}

@@ -4,10 +4,8 @@ import com.denfop.blockentity.base.BlockEntityAnalyzer;
 import net.minecraft.world.entity.player.Player;
 
 public class ContainerMenuAnalyzer extends ContainerMenuFullInv<BlockEntityAnalyzer> {
-
     public ContainerMenuAnalyzer(Player entityPlayer, BlockEntityAnalyzer tileEntity1) {
         this(entityPlayer, tileEntity1, 214, 198 + 58);
-
     }
 
     public ContainerMenuAnalyzer(Player entityPlayer, BlockEntityAnalyzer tileEntity1, int width, int height) {
@@ -20,8 +18,5 @@ public class ContainerMenuAnalyzer extends ContainerMenuFullInv<BlockEntityAnaly
         addSlotToContainer(new SlotInvSlot(tileEntity1.inputslotA,
                 0, 78, 56
         ));
-
     }
-
-
 }

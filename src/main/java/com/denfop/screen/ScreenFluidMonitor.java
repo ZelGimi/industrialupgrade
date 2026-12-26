@@ -8,6 +8,7 @@ import com.denfop.api.storage.autocrafting.SameStack;
 import com.denfop.api.storage.autocrafting.graph.*;
 import com.denfop.api.widget.*;
 import com.denfop.containermenu.ContainerFluidMonitor;
+import com.denfop.integration.jei.JEICompat;
 import com.denfop.network.packet.*;
 import com.denfop.utils.FluidHandlerFix;
 import com.denfop.utils.Keyboard;
@@ -31,6 +32,7 @@ import net.minecraft.world.level.material.Fluid;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.capability.IFluidHandler;
 import net.minecraftforge.fluids.capability.IFluidHandlerItem;
+import net.minecraftforge.fml.ModList;
 import org.jetbrains.annotations.NotNull;
 
 import java.text.Collator;
@@ -40,7 +42,6 @@ import static com.denfop.screen.ScreenResearchTableSpace.enableScissor;
 import static com.mojang.blaze3d.systems.RenderSystem.disableScissor;
 
 public class ScreenFluidMonitor<T extends ContainerFluidMonitor> extends ScreenMain<ContainerFluidMonitor> {
-
     public static boolean canAddAutoCraft = false;
     private final ImageInterfaceWidget imageOne;
     private final StorageInterfaceWidget imageTwo;
@@ -84,6 +85,7 @@ public class ScreenFluidMonitor<T extends ContainerFluidMonitor> extends ScreenM
     private int value1;
     private int maxValue1 = 0;
     private CraftGraph craftGraph;
+    private CraftGraphWidget graphWidget;
     private CraftGraphRenderer craftGraphRenderer;
     private double graphCameraX = 0.0;
     private double graphCameraY = 0.0;
@@ -96,6 +98,7 @@ public class ScreenFluidMonitor<T extends ContainerFluidMonitor> extends ScreenM
     private Set<Integer> graphHighlightedNodes = Collections.emptySet();
     private boolean mainScrollbarDragging = false;
     private boolean visualScrollbarDragging = false;
+    private FluidStack hoveredJeiStack = FluidStack.EMPTY;
 
     public ScreenFluidMonitor(ContainerFluidMonitor guiContainer) {
         super(guiContainer);
@@ -130,7 +133,8 @@ public class ScreenFluidMonitor<T extends ContainerFluidMonitor> extends ScreenM
         minusTenThousandButton = new StorageButtonWidget(this, 135, 118, 40, 20, guiContainer.base, 0, "-10000");
 
         graphButton = new StorageButtonWidget(this, 12, 143, 52, 20, guiContainer.base, 0, Localization.translate("iu.monitor.graph"));
-        backGraphButton = new StorageButtonWidget(this, (255 / 2) - (52 / 2), 160, 52, 20, guiContainer.base, 0, Localization.translate("iu.monitor.back"));
+        backGraphButton = new StorageButtonWidget(this,(255 / 2) - (52 / 2), 160, 52, 20, guiContainer.base,
+                0, Localization.translate("iu.monitor.back"));
     }
 
     private int getMainScrollbarX() {
@@ -260,7 +264,9 @@ public class ScreenFluidMonitor<T extends ContainerFluidMonitor> extends ScreenM
             this.topPos = (this.height - this.imageHeight) / 2;
         }
 
-        this.searchField = new EditBox(this.font, this.leftPos + 99, this.topPos + 6, 209 - 130, 10, Component.literal("")) {
+        this.searchField = new EditBox(this.font, this.leftPos + 99, this.topPos + 6, 209 - 130, 10, Component.literal(""))
+
+        {
             @Override
             public int getX() {
                 return leftPos + 99;
@@ -279,7 +285,9 @@ public class ScreenFluidMonitor<T extends ContainerFluidMonitor> extends ScreenM
         this.addWidget(this.searchField);
         this.addRenderableWidget(this.searchField);
 
-        this.countField = new EditBox(this.font, this.leftPos + 50, this.topPos + 100, 209 - 130, 10, Component.literal("")) {
+        this.countField = new EditBox(this.font, this.leftPos + 50, this.topPos + 100, 209 - 130, 10, Component.literal(""))
+
+        {
             @Override
             public int getX() {
                 return leftPos + 53;
@@ -358,7 +366,9 @@ public class ScreenFluidMonitor<T extends ContainerFluidMonitor> extends ScreenM
         imageTwo.visible = canCreate != null && hasCreateCraftScreen;
         imageThree.visible = canCreate != null && hasCreateVisualCraftScreen && !hasCreateGraphScreen;
 
-        if ((prevVisible1 != imageOne.visible) || (prevVisible2 != imageTwo.visible) || (prevVisible3 != (imageThree.visible) || craftGraph != null)) {
+        if ((prevVisible1 != imageOne.visible) || (prevVisible2 != imageTwo.visible) || (prevVisible3 != (imageThree.visible)
+                || this.container.isActiveAllInventory != !(this.imageTwo.visible || this.imageThree.visible
+                || craftGraph != null))) {
             this.container.isActiveAllInventory = !(this.imageTwo.visible || this.imageThree.visible || craftGraph != null);
             new PacketUpdateMonitorInterface(this.container.player, !(this.imageTwo.visible || this.imageThree.visible));
         }
@@ -392,8 +402,10 @@ public class ScreenFluidMonitor<T extends ContainerFluidMonitor> extends ScreenM
             if (searchActive) {
                 if (viewMode == 0 || viewMode == 1) {
                     for (SameStack s : stacks) {
-                        if (ChatFormatting.stripFormatting(com.denfop.utils.ModUtils.cleanComponentString(s.getFluidStack().getDisplayName().getString()).toLowerCase()).startsWith(query)
-                                || (searchModId && BuiltInRegistries.FLUID.getKey(s.getFluidStack().getFluid()).getNamespace().startsWith(modId))
+                        if (ChatFormatting.stripFormatting(s.getFluidStack().getDisplayName().getString().toLowerCase())
+                                .startsWith(query)
+                                || (searchModId && BuiltInRegistries.FLUID.getKey(s.getFluidStack().getFluid()).getNamespace()
+                                .startsWith(modId))
                                 || (key != null && s.getFluidStack().getFluid().is(key))) {
                             filteredSize++;
                         }
@@ -402,8 +414,10 @@ public class ScreenFluidMonitor<T extends ContainerFluidMonitor> extends ScreenM
                 if (viewMode == 0 || viewMode == 2) {
                     if (viewMode == 2) {
                         for (SameStack s : stacks) {
-                            if ((ChatFormatting.stripFormatting(com.denfop.utils.ModUtils.cleanComponentString(s.getFluidStack().getDisplayName().getString()).toLowerCase()).startsWith(query)
-                                    || (searchModId && BuiltInRegistries.FLUID.getKey(s.getFluidStack().getFluid()).getNamespace().startsWith(modId))
+                            if ((ChatFormatting.stripFormatting(s.getFluidStack().getDisplayName().getString().toLowerCase())
+                                    .startsWith(query)
+                                    || (searchModId && BuiltInRegistries.FLUID.getKey(s.getFluidStack().getFluid()).getNamespace()
+                                    .startsWith(modId))
                                     || (key != null && s.getFluidStack().getFluid().is(key)))
                                     && this.container.base.network.findPatternFor(s.getFluidStack()) != null) {
                                 filteredSize++;
@@ -411,8 +425,10 @@ public class ScreenFluidMonitor<T extends ContainerFluidMonitor> extends ScreenM
                         }
                     }
                     for (SameStack s : creatable) {
-                        if (ChatFormatting.stripFormatting(com.denfop.utils.ModUtils.cleanComponentString(s.getFluidStack().getDisplayName().getString()).toLowerCase()).startsWith(query)
-                                || (searchModId && BuiltInRegistries.FLUID.getKey(s.getFluidStack().getFluid()).getNamespace().startsWith(modId))
+                        if (ChatFormatting.stripFormatting(s.getFluidStack().getDisplayName().getString().toLowerCase())
+                                .startsWith(query)
+                                || (searchModId && BuiltInRegistries.FLUID.getKey(s.getFluidStack().getFluid()).getNamespace()
+                                .startsWith(modId))
                                 || (key != null && s.getFluidStack().getFluid().is(key))) {
                             filteredSize++;
                         }
@@ -480,38 +496,23 @@ public class ScreenFluidMonitor<T extends ContainerFluidMonitor> extends ScreenM
     }
 
     private void rebuildCraftGraph() {
-        if (this.canCreate == null || this.container.base == null || this.container.base.network == null) {
-            this.craftGraph = null;
+        this.craftGraph = autoCraftSystemVisual == null ? null : autoCraftSystemVisual.getCraftGraph();
+        if (craftGraph == null) {
+            hasCreateGraphScreen = false;
+            hasCreateVisualCraftScreen = true;
             return;
         }
-
-        List<PatternStack> patterns = this.container.base.network.getAllPatterns();
-        if (patterns == null || patterns.isEmpty()) {
-            this.craftGraph = null;
-            return;
-        }
-
-        SameStack target = this.canCreate.copy();
-        this.craftGraph = this.craftGraphBuilder.buildGraph(patterns, target);
-        this.craftGraphLayout.layout(this.craftGraph);
-
-        CraftNode root = this.craftGraph.getNode(this.craftGraph.getRootNodeId());
-        if (root != null) {
-            this.graphCameraX = root.getX();
-            this.graphCameraY = root.getY();
-        } else {
-            this.graphCameraX = 0.0;
-            this.graphCameraY = 0.0;
-        }
-
-        this.graphZoom = 0.52D;
-        this.graphHoveredNodeId = null;
-        this.graphSelectedNodeId = null;
-        this.graphHighlightedNodes = Collections.emptySet();
+        this.graphWidget = new CraftGraphWidget(this, craftGraph);
+        this.craftGraphLayout.layout(craftGraph);
     }
 
     @Override
     public boolean charTyped(char codePoint, int modifiers) {
+        if (hasCreateGraphScreen && graphWidget != null) {
+            graphWidget.type(codePoint);
+            return true;
+        }
+
         if (hasCreateCraftScreen) {
             if (this.countField.charTyped(codePoint, modifiers)) {
                 this.countField.setValue(countField.getValue().replaceAll("\\D+", ""));
@@ -533,6 +534,17 @@ public class ScreenFluidMonitor<T extends ContainerFluidMonitor> extends ScreenM
 
     @Override
     public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
+        if (hasCreateGraphScreen && graphWidget != null) {
+            if (graphWidget.key(keyCode, scanCode, modifiers))
+                closeGraphV2();
+            return true;
+        }
+
+        if (!this.hoveredJeiStack.isEmpty()
+                && ModList.get().isLoaded("jei")
+                && JEICompat.handleFluidKeyPressed(keyCode, scanCode, modifiers, this.hoveredJeiStack)) {
+            return true;
+        }
         if (hasCreateCraftScreen) {
             if (keyCode == this.minecraft.options.keyInventory.getKey().getValue()) {
                 this.countField.keyPressed(keyCode, scanCode, modifiers);
@@ -566,13 +578,19 @@ public class ScreenFluidMonitor<T extends ContainerFluidMonitor> extends ScreenM
 
     @Override
     public boolean mouseScrolled(double d, double d2, double d3) {
+        if (hasCreateGraphScreen && graphWidget != null) {
+            graphWidget.scroll(d, d2, d3);
+            return true;
+        }
+
         super.mouseScrolled(d, d2, d3);
 
-        int mouseX = (int) (d - this.guiLeft);
-        int mouseY = (int) (d2 - this.guiTop);
+        int mouseX = (int)(d - this.guiLeft);
+        int mouseY = (int)(d2 - this.guiTop);
 
         if (canCreate == null) {
-            ScrollDirection direction = d3 != 0.0 ? (d3 < 0.0 ? ScrollDirection.down : ScrollDirection.up) : ScrollDirection.stopped;
+            ScrollDirection direction = d3 != 0.0 ? (d3 < 0.0 ? ScrollDirection.down : ScrollDirection.up)
+                    : ScrollDirection.stopped;
 
             int endMouseY = switch (this.container.base.sizeMode) {
                 default -> 125;
@@ -606,7 +624,8 @@ public class ScreenFluidMonitor<T extends ContainerFluidMonitor> extends ScreenM
                 }
             }
         } else {
-            ScrollDirection direction = d3 != 0.0 ? (d3 < 0.0 ? ScrollDirection.down : ScrollDirection.up) : ScrollDirection.stopped;
+            ScrollDirection direction = d3 != 0.0 ? (d3 < 0.0 ? ScrollDirection.down : ScrollDirection.up)
+                    : ScrollDirection.stopped;
 
             if (hasCreateGraphScreen && craftGraph != null) {
                 double localX = d - this.guiLeft;
@@ -664,7 +683,7 @@ public class ScreenFluidMonitor<T extends ContainerFluidMonitor> extends ScreenM
     @Override
     protected void drawForegroundLayer(GuiGraphics poseStack, final int par1, final int par2) {
         super.drawForegroundLayer(poseStack, par1, par2);
-
+        hoveredJeiStack = FluidStack.EMPTY;
         if (this.container.base.network == null) {
             return;
         }
@@ -678,48 +697,62 @@ public class ScreenFluidMonitor<T extends ContainerFluidMonitor> extends ScreenM
             viewModeVisible = true;
             switch (this.viewMode) {
                 case 0 ->
-                        new AdvancedTooltipWidget(this, 0, 20, 16, 38).withTooltip(Localization.translate("iu.monitor.all")).drawForeground(poseStack, par1, par2);
+                        new AdvancedTooltipWidget(this, 0, 20, 16, 38).withTooltip(Localization.translate("iu.monitor.all"))
+                        .drawForeground(poseStack, par1, par2);
                 case 1 ->
-                        new AdvancedTooltipWidget(this, 0, 20, 16, 38).withTooltip(Localization.translate("iu.monitor.storage")).drawForeground(poseStack, par1, par2);
+                        new AdvancedTooltipWidget(this, 0, 20, 16, 38).withTooltip(Localization.translate("iu.monitor.storage"))
+                        .drawForeground(poseStack, par1, par2);
                 case 2 ->
-                        new AdvancedTooltipWidget(this, 0, 20, 16, 38).withTooltip(Localization.translate("iu.monitor.crafts")).drawForeground(poseStack, par1, par2);
+                        new AdvancedTooltipWidget(this, 0, 20, 16, 38).withTooltip(Localization.translate("iu.monitor.crafts"))
+                        .drawForeground(poseStack, par1, par2);
             }
         }
         if (par1 >= 0 && par1 <= 16 && par2 >= 0 && par2 <= 18) {
             viewSizeVisible = true;
             switch (this.container.base.sizeMode) {
                 case 2 ->
-                        new AdvancedTooltipWidget(this, 0, 0, 16, 18).withTooltip(Localization.translate("iu.monitor.small_size")).drawForeground(poseStack, par1, par2);
+                        new AdvancedTooltipWidget(this, 0, 0, 16, 18).withTooltip(Localization.translate("iu.monitor.small_size"))
+                        .drawForeground(poseStack, par1, par2);
                 case 0 ->
-                        new AdvancedTooltipWidget(this, 0, 0, 16, 18).withTooltip(Localization.translate("iu.monitor.medium_size")).drawForeground(poseStack, par1, par2);
+                        new AdvancedTooltipWidget(this, 0, 0, 16, 18).withTooltip(Localization.translate("iu.monitor.medium_size"))
+                        .drawForeground(poseStack, par1, par2);
                 case 1 ->
-                        new AdvancedTooltipWidget(this, 0, 0, 16, 18).withTooltip(Localization.translate("iu.monitor.big_size")).drawForeground(poseStack, par1, par2);
+                        new AdvancedTooltipWidget(this, 0, 0, 16, 18).withTooltip(Localization.translate("iu.monitor.big_size"))
+                        .drawForeground(poseStack, par1, par2);
             }
         }
         if (par1 >= 0 && par1 <= 16 && par2 >= 40 && par2 <= 58) {
             viewModeDecreasing = true;
             switch (this.decreasing) {
                 case 0 ->
-                        new AdvancedTooltipWidget(this, 0, 40, 16, 58).withTooltip(Localization.translate("iu.monitor.sort_decreasing")).drawForeground(poseStack, par1, par2);
+                        new AdvancedTooltipWidget(this, 0, 40, 16, 58).withTooltip(Localization.translate("iu.monitor.sort_decreasing"))
+                        .drawForeground(poseStack, par1, par2);
                 case 1 ->
-                        new AdvancedTooltipWidget(this, 0, 40, 16, 58).withTooltip(Localization.translate("iu.monitor.sort_increasing")).drawForeground(poseStack, par1, par2);
+                        new AdvancedTooltipWidget(this, 0, 40, 16, 58).withTooltip(Localization.translate("iu.monitor.sort_increasing"))
+                        .drawForeground(poseStack, par1, par2);
                 case 2 ->
-                        new AdvancedTooltipWidget(this, 0, 40, 16, 58).withTooltip(Localization.translate("iu.monitor.sort_az")).drawForeground(poseStack, par1, par2);
+                        new AdvancedTooltipWidget(this, 0, 40, 16, 58).withTooltip(Localization.translate("iu.monitor.sort_az"))
+                        .drawForeground(poseStack, par1, par2);
                 case 3 ->
-                        new AdvancedTooltipWidget(this, 0, 40, 16, 58).withTooltip(Localization.translate("iu.monitor.sort_za")).drawForeground(poseStack, par1, par2);
+                        new AdvancedTooltipWidget(this, 0, 40, 16, 58).withTooltip(Localization.translate("iu.monitor.sort_za"))
+                        .drawForeground(poseStack, par1, par2);
             }
         }
         if (par1 >= 0 && par1 <= 16 && par2 >= 60 && par2 <= 78) {
             viewModeField = true;
             switch (this.container.base.fieldMode) {
                 case 0 ->
-                        new AdvancedTooltipWidget(this, 0, 60, 16, 78).withTooltip(Localization.translate("iu.monitor.search_with")).drawForeground(poseStack, par1, par2);
+                        new AdvancedTooltipWidget(this, 0, 60, 16, 78).withTooltip(Localization.translate("iu.monitor.search_with"))
+                        .drawForeground(poseStack, par1, par2);
                 case 1 ->
-                        new AdvancedTooltipWidget(this, 0, 60, 16, 78).withTooltip(Localization.translate("iu.monitor.search_without")).drawForeground(poseStack, par1, par2);
+                        new AdvancedTooltipWidget(this, 0, 60, 16, 78).withTooltip(Localization.translate("iu.monitor.search_without"))
+                        .drawForeground(poseStack, par1, par2);
                 case 2 ->
-                        new AdvancedTooltipWidget(this, 0, 60, 16, 78).withTooltip(Localization.translate("iu.monitor.search_with_text")).drawForeground(poseStack, par1, par2);
+                        new AdvancedTooltipWidget(this, 0, 60, 16, 78).withTooltip(Localization.translate("iu.monitor.search_with_text"))
+                        .drawForeground(poseStack, par1, par2);
                 case 3 ->
-                        new AdvancedTooltipWidget(this, 0, 60, 16, 78).withTooltip(Localization.translate("iu.monitor.search_text")).drawForeground(poseStack, par1, par2);
+                        new AdvancedTooltipWidget(this, 0, 60, 16, 78).withTooltip(Localization.translate("iu.monitor.search_text"))
+                        .drawForeground(poseStack, par1, par2);
             }
         }
 
@@ -752,8 +785,9 @@ public class ScreenFluidMonitor<T extends ContainerFluidMonitor> extends ScreenM
                     for (SameStack s : stacks) {
                         FluidStack stack = s.getFluidStack();
                         if (!searchActive || (key != null && stack.getFluid().is(key))
-                                || (searchModId && BuiltInRegistries.FLUID.getKey(s.getFluidStack().getFluid()).getNamespace().startsWith(modId))
-                                || ChatFormatting.stripFormatting(com.denfop.utils.ModUtils.cleanComponentString(stack.getDisplayName().getString()).toLowerCase()).startsWith(query)) {
+                                || (searchModId && BuiltInRegistries.FLUID.getKey(s.getFluidStack().getFluid()).getNamespace()
+                                .startsWith(modId))
+                                || ChatFormatting.stripFormatting(stack.getDisplayName().getString().toLowerCase()).startsWith(query)) {
                             filtered.add(stack);
                             isCraft.add(false);
                         }
@@ -761,8 +795,9 @@ public class ScreenFluidMonitor<T extends ContainerFluidMonitor> extends ScreenM
                     for (SameStack s : creatable) {
                         FluidStack stack = s.getFluidStack();
                         if (!searchActive || (key != null && stack.getFluid().is(key))
-                                || (searchModId && BuiltInRegistries.FLUID.getKey(s.getFluidStack().getFluid()).getNamespace().startsWith(modId))
-                                || ChatFormatting.stripFormatting(com.denfop.utils.ModUtils.cleanComponentString(stack.getDisplayName().getString()).toLowerCase()).startsWith(query)) {
+                                || (searchModId && BuiltInRegistries.FLUID.getKey(s.getFluidStack().getFluid()).getNamespace()
+                                .startsWith(modId))
+                                || ChatFormatting.stripFormatting(stack.getDisplayName().getString().toLowerCase()).startsWith(query)) {
                             filtered.add(stack);
                             isCraft.add(true);
                         }
@@ -772,8 +807,9 @@ public class ScreenFluidMonitor<T extends ContainerFluidMonitor> extends ScreenM
                     for (SameStack s : stacks) {
                         FluidStack stack = s.getFluidStack();
                         if (!searchActive || (key != null && stack.getFluid().is(key))
-                                || (searchModId && BuiltInRegistries.FLUID.getKey(s.getFluidStack().getFluid()).getNamespace().startsWith(modId))
-                                || ChatFormatting.stripFormatting(com.denfop.utils.ModUtils.cleanComponentString(stack.getDisplayName().getString()).toLowerCase()).startsWith(query)) {
+                                || (searchModId && BuiltInRegistries.FLUID.getKey(s.getFluidStack().getFluid()).getNamespace()
+                                .startsWith(modId))
+                                || ChatFormatting.stripFormatting(stack.getDisplayName().getString().toLowerCase()).startsWith(query)) {
                             filtered.add(stack);
                             isCraft.add(false);
                         }
@@ -783,8 +819,9 @@ public class ScreenFluidMonitor<T extends ContainerFluidMonitor> extends ScreenM
                     for (SameStack s : stacks) {
                         FluidStack stack = s.getFluidStack();
                         if (!searchActive || (key != null && stack.getFluid().is(key))
-                                || (searchModId && BuiltInRegistries.FLUID.getKey(s.getFluidStack().getFluid()).getNamespace().startsWith(modId))
-                                || ChatFormatting.stripFormatting(com.denfop.utils.ModUtils.cleanComponentString(stack.getDisplayName().getString()).toLowerCase()).startsWith(query)) {
+                                || (searchModId && BuiltInRegistries.FLUID.getKey(s.getFluidStack().getFluid()).getNamespace()
+                                .startsWith(modId))
+                                || ChatFormatting.stripFormatting(stack.getDisplayName().getString().toLowerCase()).startsWith(query)) {
                             PatternStack patternStack = container.base.network.findPatternFor(stack);
                             if (patternStack != null) {
                                 filtered.add(stack);
@@ -795,8 +832,9 @@ public class ScreenFluidMonitor<T extends ContainerFluidMonitor> extends ScreenM
                     for (SameStack s : creatable) {
                         FluidStack stack = s.getFluidStack();
                         if (!searchActive || (key != null && stack.getFluid().is(key))
-                                || (searchModId && BuiltInRegistries.FLUID.getKey(s.getFluidStack().getFluid()).getNamespace().startsWith(modId))
-                                || ChatFormatting.stripFormatting(com.denfop.utils.ModUtils.cleanComponentString(stack.getDisplayName().getString()).toLowerCase()).startsWith(query)) {
+                                || (searchModId && BuiltInRegistries.FLUID.getKey(s.getFluidStack().getFluid()).getNamespace()
+                                .startsWith(modId))
+                                || ChatFormatting.stripFormatting(stack.getDisplayName().getString().toLowerCase()).startsWith(query)) {
                             filtered.add(stack);
                             PatternStack patternStack = container.base.network.findPatternFor(stack);
                             isCraft.add(patternStack != null);
@@ -821,10 +859,12 @@ public class ScreenFluidMonitor<T extends ContainerFluidMonitor> extends ScreenM
             collator.setStrength(Collator.PRIMARY);
 
             if (decreasing == 2) {
-                comparator = Comparator.comparing(ii -> com.denfop.utils.ModUtils.cleanComponentString(finalFiltered1.get(ii).getDisplayName().getString()), collator);
+                comparator = Comparator.comparing(ii -> finalFiltered1.get(ii).getDisplayName().getString(),
+                        collator);
             }
             if (decreasing == 3) {
-                comparator = Comparator.comparing(ii -> com.denfop.utils.ModUtils.cleanComponentString(finalFiltered1.get(ii).getDisplayName().getString()), collator.reversed());
+                comparator = Comparator.comparing(ii -> finalFiltered1.get(ii).getDisplayName().getString(),
+                        collator.reversed());
             }
 
             order.sort(comparator);
@@ -870,22 +910,24 @@ public class ScreenFluidMonitor<T extends ContainerFluidMonitor> extends ScreenM
 
                 if (inX && inY) {
                     hover = visibleIndex;
-
+                    hoveredJeiStack = stack;
                     if (!craft) {
                         SameStack sameStack = new SameStack(stack);
                         Integer mapForCraft = this.container.base.network.stacksMapCount
-                                .getOrDefault(BuiltInRegistries.FLUID.getKey(stack.getFluid()).toString(), new HashMap<>())
+                                .getOrDefault(BuiltInRegistries.FLUID.getKey(stack.getFluid()).toString(),
+                                new HashMap<>())
                                 .getOrDefault(sameStack, 0);
 
                         if (mapForCraft == 0) {
                             this.drawTooltipOnlyName(poseStack, par1, par2, stack,
-                                    Collections.singletonList(Localization.translate("chance.ore") + stack.getAmount() + "mB"));
+                                    Collections.singletonList(Localization.translate("chance.ore") + stack.getAmount()
+                                    + "mB"));
                         } else {
                             this.drawTooltipOnlyName(poseStack, par1, par2, stack,
                                     Collections.singletonList(
-                                            Localization.translate("chance.ore") + stack.getAmount() + "mB, "
-                                                    + Localization.translate("iu.monitor.blocked") + mapForCraft + "mB"
-                                    ));
+                                    Localization.translate("chance.ore") + stack.getAmount() + "mB, "
+                                    + Localization.translate("iu.monitor.blocked") + mapForCraft + "mB"
+                            ));
                         }
                     } else {
                         this.drawTooltipOnlyName(poseStack, par1, par2, stack,
@@ -953,7 +995,8 @@ public class ScreenFluidMonitor<T extends ContainerFluidMonitor> extends ScreenM
                     if (graphHoveredNodeId != null) {
                         CraftNode node = craftGraph.getNode(graphHoveredNodeId);
                         if (node != null) {
-                            poseStack.renderTooltip(this.font, craftGraphRenderer.buildTooltip(node), Optional.empty(), par1, par2);
+                            poseStack.renderTooltip(this.font, craftGraphRenderer.buildTooltip(node), Optional.empty(),
+                                    par1, par2);
                         }
                     }
                 }
@@ -1032,6 +1075,11 @@ public class ScreenFluidMonitor<T extends ContainerFluidMonitor> extends ScreenM
 
     @Override
     public boolean mouseDragged(double mouseX, double mouseY, int button, double dragX, double dragY) {
+        if (hasCreateGraphScreen && graphWidget != null) {
+            graphWidget.drag(mouseX, mouseY, button, dragX, dragY);
+            return true;
+        }
+
         if (button == 0) {
             if (this.mainScrollbarDragging && this.canCreate == null) {
                 this.updateMainScrollFromMouse(mouseY - this.topPos);
@@ -1057,6 +1105,11 @@ public class ScreenFluidMonitor<T extends ContainerFluidMonitor> extends ScreenM
 
     @Override
     public boolean mouseReleased(double mouseX, double mouseY, int button) {
+        if (hasCreateGraphScreen && graphWidget != null) {
+            graphWidget.release(button);
+            return true;
+        }
+
         boolean handled = false;
 
         if (button == 0) {
@@ -1238,7 +1291,8 @@ public class ScreenFluidMonitor<T extends ContainerFluidMonitor> extends ScreenM
                     stack.setAmount(count);
                     canCreate = new SameStack(stack);
 
-                    this.autoCraftSystemVisual = this.container.base.network.createAutoCraftVisual(canCreate);
+                    this.autoCraftSystemVisual = AutoCraftSystemVisual.createGraphPreview(this.container.base.network,
+                            canCreate);
                     this.hasCreateCraftScreen = false;
                     this.hasCreateVisualCraftScreen = true;
                 }
@@ -1303,7 +1357,7 @@ public class ScreenFluidMonitor<T extends ContainerFluidMonitor> extends ScreenM
                     FluidStack stack = s.getFluidStack();
                     if (!searchActive || (key != null && stack.getFluid().is(key))
                             || (searchModId && BuiltInRegistries.FLUID.getKey(stack.getFluid()).getNamespace().startsWith(modId))
-                            || ChatFormatting.stripFormatting(com.denfop.utils.ModUtils.cleanComponentString(stack.getDisplayName().getString()).toLowerCase()).startsWith(query)) {
+                            || ChatFormatting.stripFormatting(stack.getDisplayName().getString().toLowerCase()).startsWith(query)) {
                         filtered.add(stack);
                         isCraft.add(false);
                     }
@@ -1312,7 +1366,7 @@ public class ScreenFluidMonitor<T extends ContainerFluidMonitor> extends ScreenM
                     FluidStack stack = s.getFluidStack();
                     if (!searchActive || (key != null && stack.getFluid().is(key))
                             || (searchModId && BuiltInRegistries.FLUID.getKey(stack.getFluid()).getNamespace().startsWith(modId))
-                            || ChatFormatting.stripFormatting(com.denfop.utils.ModUtils.cleanComponentString(stack.getDisplayName().getString()).toLowerCase()).startsWith(query)) {
+                            || ChatFormatting.stripFormatting(stack.getDisplayName().getString().toLowerCase()).startsWith(query)) {
                         filtered.add(stack);
                         isCraft.add(true);
                     }
@@ -1323,7 +1377,7 @@ public class ScreenFluidMonitor<T extends ContainerFluidMonitor> extends ScreenM
                     FluidStack stack = s.getFluidStack();
                     if (!searchActive || (key != null && stack.getFluid().is(key))
                             || (searchModId && BuiltInRegistries.FLUID.getKey(stack.getFluid()).getNamespace().startsWith(modId))
-                            || ChatFormatting.stripFormatting(com.denfop.utils.ModUtils.cleanComponentString(stack.getDisplayName().getString()).toLowerCase()).startsWith(query)) {
+                            || ChatFormatting.stripFormatting(stack.getDisplayName().getString().toLowerCase()).startsWith(query)) {
                         filtered.add(stack);
                         isCraft.add(false);
                     }
@@ -1334,7 +1388,7 @@ public class ScreenFluidMonitor<T extends ContainerFluidMonitor> extends ScreenM
                     FluidStack stack = s.getFluidStack();
                     if (!searchActive || (key != null && stack.getFluid().is(key))
                             || (searchModId && BuiltInRegistries.FLUID.getKey(stack.getFluid()).getNamespace().startsWith(modId))
-                            || ChatFormatting.stripFormatting(com.denfop.utils.ModUtils.cleanComponentString(stack.getDisplayName().getString()).toLowerCase()).startsWith(query)) {
+                            || ChatFormatting.stripFormatting(stack.getDisplayName().getString().toLowerCase()).startsWith(query)) {
                         PatternStack patternStack = container.base.network.findPatternFor(stack);
                         if (patternStack != null) {
                             filtered.add(stack);
@@ -1346,7 +1400,7 @@ public class ScreenFluidMonitor<T extends ContainerFluidMonitor> extends ScreenM
                     FluidStack stack = s.getFluidStack();
                     if (!searchActive || (key != null && stack.getFluid().is(key))
                             || (searchModId && BuiltInRegistries.FLUID.getKey(stack.getFluid()).getNamespace().startsWith(modId))
-                            || ChatFormatting.stripFormatting(com.denfop.utils.ModUtils.cleanComponentString(stack.getDisplayName().getString()).toLowerCase()).startsWith(query)) {
+                            || ChatFormatting.stripFormatting(stack.getDisplayName().getString().toLowerCase()).startsWith(query)) {
                         filtered.add(stack);
                         isCraft.add(true);
                     }
@@ -1370,10 +1424,10 @@ public class ScreenFluidMonitor<T extends ContainerFluidMonitor> extends ScreenM
         collator.setStrength(Collator.PRIMARY);
 
         if (decreasing == 2) {
-            comparator = Comparator.comparing(ii -> com.denfop.utils.ModUtils.cleanComponentString(finalFiltered1.get(ii).getDisplayName().getString()), collator);
+            comparator = Comparator.comparing(ii -> finalFiltered1.get(ii).getDisplayName().getString(), collator);
         }
         if (decreasing == 3) {
-            comparator = Comparator.comparing(ii -> com.denfop.utils.ModUtils.cleanComponentString(finalFiltered1.get(ii).getDisplayName().getString()), collator.reversed());
+            comparator = Comparator.comparing(ii -> finalFiltered1.get(ii).getDisplayName().getString(), collator.reversed());
         }
 
         order.sort(comparator);
@@ -1430,7 +1484,8 @@ public class ScreenFluidMonitor<T extends ContainerFluidMonitor> extends ScreenM
             boolean craft = isCraft.get(globalIndex);
 
             if (!FluidHandlerFix.hasFluidHandler(carried) || carried.getCount() > 1) {
-                if (FluidHandlerFix.hasFluidHandler(carried) && carried.getCount() > 1 && !FluidHandlerFix.getFluidHandler(carried).getFluidInTank(0).isEmpty()) {
+                if (FluidHandlerFix.hasFluidHandler(carried) && carried.getCount() > 1 && !FluidHandlerFix.getFluidHandler(carried)
+                        .getFluidInTank(0).isEmpty()) {
                     carried = carried.copy();
                     int amount = carried.getCount();
                     carried.setCount(1);
@@ -1454,7 +1509,8 @@ public class ScreenFluidMonitor<T extends ContainerFluidMonitor> extends ScreenM
                             new PacketAddStack(container.player, insert, container.base.pos);
                         }
                     }
-                } else if (FluidHandlerFix.hasFluidHandler(carried) && !stack.isEmpty() && carried.getCount() > 1 && FluidHandlerFix.getFluidHandler(carried).getFluidInTank(0).isEmpty()) {
+                } else if (FluidHandlerFix.hasFluidHandler(carried) && !stack.isEmpty() && carried.getCount() > 1
+                        && FluidHandlerFix.getFluidHandler(carried).getFluidInTank(0).isEmpty()) {
                     carried = carried.copy();
                     int amount = carried.getCount();
                     carried.setCount(1);
@@ -1484,20 +1540,36 @@ public class ScreenFluidMonitor<T extends ContainerFluidMonitor> extends ScreenM
                     if (canRemove / amount == insertFluid) {
                         new PacketRemoveStack(container.player, insert, container.player.level(), container.base.pos);
                     }
-                } else if (craft && stack.isEmpty()) {
-                    if (left || right) {
-                        hasCreateCraftScreen = true;
-                        this.container.isActiveAllInventory = !(this.imageTwo.visible || this.imageThree.visible);
-                        new PacketUpdateMonitorInterface(this.container.player, !(this.imageTwo.visible || this.imageThree.visible));
-                        this.canCreate = new SameStack(stack);
-                    }
+                } else if (craft && (left || right)) {
+                    hasCreateCraftScreen = true;
+
+                    this.container.isActiveAllInventory =
+                            !(this.imageTwo.visible || this.imageThree.visible);
+
+                    new PacketUpdateMonitorInterface(
+                            this.container.player,
+                            !(this.imageTwo.visible || this.imageThree.visible)
+                    );
+
+                    this.canCreate = new SameStack(stack);
+                    this.countField.setValue("1");
                 } else if (middle) {
-                    PatternStack patternStack = container.base.network.findPatternFor(stack);
+                    PatternStack patternStack =
+                            container.base.network.findPatternFor(stack);
+
                     if (patternStack != null) {
                         hasCreateCraftScreen = true;
-                        this.container.isActiveAllInventory = !(this.imageTwo.visible || this.imageThree.visible);
-                        new PacketUpdateMonitorInterface(this.container.player, !(this.imageTwo.visible || this.imageThree.visible));
+
+                        this.container.isActiveAllInventory =
+                                !(this.imageTwo.visible || this.imageThree.visible);
+
+                        new PacketUpdateMonitorInterface(
+                                this.container.player,
+                                !(this.imageTwo.visible || this.imageThree.visible)
+                        );
+
                         this.canCreate = new SameStack(stack);
+                        this.countField.setValue("1");
                     }
                 }
                 return;
@@ -1510,7 +1582,8 @@ public class ScreenFluidMonitor<T extends ContainerFluidMonitor> extends ScreenM
                     if (left || right) {
                         hasCreateCraftScreen = true;
                         this.container.isActiveAllInventory = !(this.imageTwo.visible || this.imageThree.visible);
-                        new PacketUpdateMonitorInterface(this.container.player, !(this.imageTwo.visible || this.imageThree.visible));
+                        new PacketUpdateMonitorInterface(this.container.player, !(this.imageTwo.visible || this.imageThree
+                                .visible));
                         this.canCreate = new SameStack(stack);
                     }
                     return;
@@ -1564,7 +1637,8 @@ public class ScreenFluidMonitor<T extends ContainerFluidMonitor> extends ScreenM
                         if (patternStack != null) {
                             hasCreateCraftScreen = true;
                             this.container.isActiveAllInventory = !(this.imageTwo.visible || this.imageThree.visible);
-                            new PacketUpdateMonitorInterface(this.container.player, !(this.imageTwo.visible || this.imageThree.visible));
+                            new PacketUpdateMonitorInterface(this.container.player, !(this.imageTwo.visible
+                                    || this.imageThree.visible));
                             this.canCreate = new SameStack(stack);
                         }
                     }
@@ -1590,7 +1664,8 @@ public class ScreenFluidMonitor<T extends ContainerFluidMonitor> extends ScreenM
                     if (left || right) {
                         hasCreateCraftScreen = true;
                         this.container.isActiveAllInventory = !(this.imageTwo.visible || this.imageThree.visible);
-                        new PacketUpdateMonitorInterface(this.container.player, !(this.imageTwo.visible || this.imageThree.visible));
+                        new PacketUpdateMonitorInterface(this.container.player, !(this.imageTwo.visible || this.imageThree
+                                .visible));
                         this.canCreate = new SameStack(stack);
                     }
                 }
@@ -1604,7 +1679,8 @@ public class ScreenFluidMonitor<T extends ContainerFluidMonitor> extends ScreenM
         ItemStack carried = container.getCarried();
 
         if (!FluidHandlerFix.hasFluidHandler(carried) || carried.getCount() > 1) {
-            if (FluidHandlerFix.hasFluidHandler(carried) && carried.getCount() > 1 && inX && inY && !FluidHandlerFix.getFluidHandler(carried).getFluidInTank(0).isEmpty()) {
+            if (FluidHandlerFix.hasFluidHandler(carried) && carried.getCount() > 1 && inX && inY && !FluidHandlerFix.getFluidHandler(carried)
+                    .getFluidInTank(0).isEmpty()) {
                 carried = carried.copy();
                 int amount = carried.getCount();
                 carried.setCount(1);
@@ -1665,25 +1741,35 @@ public class ScreenFluidMonitor<T extends ContainerFluidMonitor> extends ScreenM
 
         if (canCreate == null) {
             switch (this.viewMode) {
-                case 1 -> drawTexturedModalRect(poseStack, this.guiLeft + 0, this.guiTop + 20, 239, 18, 17, 19);
-                case 2 -> drawTexturedModalRect(poseStack, this.guiLeft + 0, this.guiTop + 20, 239, 38, 17, 19);
+                case 1 -> drawTexturedModalRect(poseStack, this.guiLeft + 0, this.guiTop + 20, 239, 18, 17,
+                        19);
+                case 2 -> drawTexturedModalRect(poseStack, this.guiLeft + 0, this.guiTop + 20, 239, 38, 17,
+                        19);
             }
 
             switch (this.container.base.sizeMode) {
-                case 2 -> drawTexturedModalRect(poseStack, this.guiLeft + 0, this.guiTop + 0, 239, 118, 17, 19);
-                case 1 -> drawTexturedModalRect(poseStack, this.guiLeft + 0, this.guiTop + 0, 239, 138, 17, 19);
+                case 2 -> drawTexturedModalRect(poseStack, this.guiLeft + 0, this.guiTop + 0, 239, 118, 17,
+                        19);
+                case 1 -> drawTexturedModalRect(poseStack, this.guiLeft + 0, this.guiTop + 0, 239, 138, 17,
+                        19);
             }
 
             switch (decreasing) {
-                case 1 -> drawTexturedModalRect(poseStack, this.guiLeft + 0, this.guiTop + 40, 239, 58, 17, 19);
-                case 2 -> drawTexturedModalRect(poseStack, this.guiLeft + 0, this.guiTop + 40, 239, 78, 17, 19);
-                case 3 -> drawTexturedModalRect(poseStack, this.guiLeft + 0, this.guiTop + 40, 239, 98, 17, 19);
+                case 1 -> drawTexturedModalRect(poseStack, this.guiLeft + 0, this.guiTop + 40, 239, 58, 17,
+                        19);
+                case 2 -> drawTexturedModalRect(poseStack, this.guiLeft + 0, this.guiTop + 40, 239, 78, 17,
+                        19);
+                case 3 -> drawTexturedModalRect(poseStack, this.guiLeft + 0, this.guiTop + 40, 239, 98, 17,
+                        19);
             }
 
             switch (this.container.base.fieldMode) {
-                case 1 -> drawTexturedModalRect(poseStack, this.guiLeft + 0, this.guiTop + 60, 239, 176, 17, 17);
-                case 2 -> drawTexturedModalRect(poseStack, this.guiLeft + 0, this.guiTop + 60, 239, 194, 17, 17);
-                case 3 -> drawTexturedModalRect(poseStack, this.guiLeft + 0, this.guiTop + 60, 239, 212, 17, 17);
+                case 1 -> drawTexturedModalRect(poseStack, this.guiLeft + 0, this.guiTop + 60, 239, 176, 17,
+                        17);
+                case 2 -> drawTexturedModalRect(poseStack, this.guiLeft + 0, this.guiTop + 60, 239, 194, 17,
+                        17);
+                case 3 -> drawTexturedModalRect(poseStack, this.guiLeft + 0, this.guiTop + 60, 239, 212, 17,
+                        17);
             }
 
             if (viewModeVisible) {
@@ -1699,7 +1785,8 @@ public class ScreenFluidMonitor<T extends ContainerFluidMonitor> extends ScreenM
                 drawTexturedModalRect(poseStack, this.guiLeft + 0, this.guiTop + 0, 221, 14, 17, 19);
             }
 
-            drawTexturedModalRect(poseStack, this.guiLeft + 193, (int) (guiTop + 17 + (value) * pointScroll), 237, 0, 9, 13);
+            drawTexturedModalRect(poseStack, this.guiLeft + 193,(int)(guiTop + 17 + (value) * pointScroll),
+                    237, 0, 9, 13);
 
             List<SameStack> stacks = this.container.base.network.getFluids();
             List<SameStack> creatable = this.container.base.network.getFluidsCanCreate();
@@ -1726,9 +1813,10 @@ public class ScreenFluidMonitor<T extends ContainerFluidMonitor> extends ScreenM
                 case 0 -> {
                     for (SameStack s : stacks) {
                         FluidStack stack = s.getFluidStack();
-                        if (!searchActive || (searchModId && BuiltInRegistries.FLUID.getKey(stack.getFluid()).getNamespace().startsWith(modId))
+                        if (!searchActive || (searchModId && BuiltInRegistries.FLUID.getKey(stack.getFluid()).getNamespace()
+                                .startsWith(modId))
                                 || (key != null && stack.getFluid().is(key))
-                                || ChatFormatting.stripFormatting(com.denfop.utils.ModUtils.cleanComponentString(stack.getDisplayName().getString()).toLowerCase()).startsWith(query)) {
+                                || ChatFormatting.stripFormatting(stack.getDisplayName().getString().toLowerCase()).startsWith(query)) {
                             filtered.add(s);
                             isCraft.add(false);
                         }
@@ -1737,7 +1825,7 @@ public class ScreenFluidMonitor<T extends ContainerFluidMonitor> extends ScreenM
                         FluidStack stack = s.getFluidStack();
                         if (!searchActive || (key != null && stack.getFluid().is(key))
                                 || (searchModId && BuiltInRegistries.FLUID.getKey(stack.getFluid()).getNamespace().startsWith(modId))
-                                || ChatFormatting.stripFormatting(com.denfop.utils.ModUtils.cleanComponentString(stack.getDisplayName().getString()).toLowerCase()).startsWith(query)) {
+                                || ChatFormatting.stripFormatting(stack.getDisplayName().getString().toLowerCase()).startsWith(query)) {
                             filtered.add(s);
                             isCraft.add(true);
                         }
@@ -1748,7 +1836,7 @@ public class ScreenFluidMonitor<T extends ContainerFluidMonitor> extends ScreenM
                         FluidStack stack = s.getFluidStack();
                         if (!searchActive || (key != null && stack.getFluid().is(key))
                                 || (searchModId && BuiltInRegistries.FLUID.getKey(stack.getFluid()).getNamespace().startsWith(modId))
-                                || ChatFormatting.stripFormatting(com.denfop.utils.ModUtils.cleanComponentString(stack.getDisplayName().getString()).toLowerCase()).startsWith(query)) {
+                                || ChatFormatting.stripFormatting(stack.getDisplayName().getString().toLowerCase()).startsWith(query)) {
                             filtered.add(s);
                             isCraft.add(false);
                         }
@@ -1759,7 +1847,7 @@ public class ScreenFluidMonitor<T extends ContainerFluidMonitor> extends ScreenM
                         FluidStack stack = s.getFluidStack();
                         if (!searchActive || (key != null && stack.getFluid().is(key))
                                 || (searchModId && BuiltInRegistries.FLUID.getKey(stack.getFluid()).getNamespace().startsWith(modId))
-                                || ChatFormatting.stripFormatting(com.denfop.utils.ModUtils.cleanComponentString(stack.getDisplayName().getString()).toLowerCase()).startsWith(query)) {
+                                || ChatFormatting.stripFormatting(stack.getDisplayName().getString().toLowerCase()).startsWith(query)) {
                             PatternStack patternStack = container.base.network.findPatternFor(stack);
                             if (patternStack != null) {
                                 filtered.add(s);
@@ -1771,7 +1859,7 @@ public class ScreenFluidMonitor<T extends ContainerFluidMonitor> extends ScreenM
                         FluidStack stack = s.getFluidStack();
                         if (!searchActive || (key != null && stack.getFluid().is(key))
                                 || (searchModId && BuiltInRegistries.FLUID.getKey(stack.getFluid()).getNamespace().startsWith(modId))
-                                || ChatFormatting.stripFormatting(com.denfop.utils.ModUtils.cleanComponentString(stack.getDisplayName().getString()).toLowerCase()).startsWith(query)) {
+                                || ChatFormatting.stripFormatting(stack.getDisplayName().getString().toLowerCase()).startsWith(query)) {
                             filtered.add(s);
                             isCraft.add(true);
                         }
@@ -1795,10 +1883,12 @@ public class ScreenFluidMonitor<T extends ContainerFluidMonitor> extends ScreenM
             collator.setStrength(Collator.PRIMARY);
 
             if (decreasing == 2) {
-                comparator = Comparator.comparing(ii -> com.denfop.utils.ModUtils.cleanComponentString(finalFiltered1.get(ii).getFluidStack().getDisplayName().getString()), collator);
+                comparator = Comparator.comparing(ii -> finalFiltered1.get(ii).getFluidStack().getDisplayName().getString(),
+                        collator);
             }
             if (decreasing == 3) {
-                comparator = Comparator.comparing(ii -> com.denfop.utils.ModUtils.cleanComponentString(finalFiltered1.get(ii).getFluidStack().getDisplayName().getString()), collator.reversed());
+                comparator = Comparator.comparing(ii -> finalFiltered1.get(ii).getFluidStack().getDisplayName().getString(),
+                        collator.reversed());
             }
 
             order.sort(comparator);
@@ -1837,7 +1927,8 @@ public class ScreenFluidMonitor<T extends ContainerFluidMonitor> extends ScreenM
                 int drawY = 18 + ((visibleIndex / 9) * 18);
 
                 RenderSystem.enableBlend();
-                new FluidDefaultWidget(this, drawX - 1, drawY - 1, stack.getFluidStack()).drawBackground(poseStack, guiLeft, guiTop);
+                new FluidDefaultWidget(this, drawX - 1, drawY - 1, stack.getFluidStack()).drawBackground(poseStack,
+                        guiLeft, guiTop);
 
                 String s = craft ? "+" : ModUtils.getString(stack.getAmount());
                 float scale = 0.4f;
@@ -1872,7 +1963,8 @@ public class ScreenFluidMonitor<T extends ContainerFluidMonitor> extends ScreenM
 
                 if (!canCreate.isItem()) {
                     RenderSystem.enableBlend();
-                    new FluidDefaultWidget(this, 24, 94, canCreate.getFluidStack()).drawBackground(poseStack, guiLeft, guiTop);
+                    new FluidDefaultWidget(this, 24, 94, canCreate.getFluidStack()).drawBackground(poseStack,
+                            guiLeft, guiTop);
                     RenderSystem.disableBlend();
                 }
 
@@ -1891,7 +1983,8 @@ public class ScreenFluidMonitor<T extends ContainerFluidMonitor> extends ScreenM
             }
 
             if (canCreate != null && hasCreateGraphScreen) {
-                new StorageInterfaceWidget(this, 0, 0, this.imageWidth, 160).drawBackground(poseStack, guiLeft, guiTop);
+                new StorageInterfaceWidget(this, 0, 0, this.imageWidth, 160).drawBackground(poseStack, guiLeft,
+                        guiTop);
                 RenderSystem.setShaderColor(1, 1, 1, 1);
 
                 int graphPanelX = guiLeft + 3;
@@ -1937,7 +2030,8 @@ public class ScreenFluidMonitor<T extends ContainerFluidMonitor> extends ScreenM
                     drawTexturedModalRect(poseStack, guiLeft + 167, guiTop + 3, 186, 170, 12, 10);
                 }
 
-                drawTexturedModalRect(poseStack, this.guiLeft + 167, (int) (guiTop + 14 + (value1) * pointScroll1), 65, 170, 9, 13);
+                drawTexturedModalRect(poseStack, this.guiLeft + 167,(int)(guiTop + 14 + (value1) * pointScroll1),
+                        65, 170, 9, 13);
 
                 int cols = 3;
                 int slotSize = 52;
@@ -1978,11 +2072,13 @@ public class ScreenFluidMonitor<T extends ContainerFluidMonitor> extends ScreenM
                         if (i != 0 && step.have() >= step.need()) {
                             ScreenIndustrialUpgrade.bindTexture(new ResourceLocation("industrialupgrade", "textures/gui/guicreatecraft.png"));
                             RenderSystem.setShaderColor(1, 1, 1, 1);
-                            drawTexturedModalRect(poseStack, guiLeft + x1, guiTop + y2, 85, 170, slotSize, 20);
+                            drawTexturedModalRect(poseStack, guiLeft + x1, guiTop + y2, 85, 170, slotSize,
+                                    20);
                         } else if (i != 0) {
                             ScreenIndustrialUpgrade.bindTexture(new ResourceLocation("industrialupgrade", "textures/gui/guicreatecraft.png"));
                             RenderSystem.setShaderColor(1, 1, 1, 1);
-                            drawTexturedModalRect(poseStack, guiLeft + x1, guiTop + y2, 85, 191, slotSize, 20);
+                            drawTexturedModalRect(poseStack, guiLeft + x1, guiTop + y2, 85, 191, slotSize,
+                                    20);
                         }
                     }
                     if (step.willBeCreate() > 0 && step.create() == 0 && i != 0) {
@@ -1998,11 +2094,13 @@ public class ScreenFluidMonitor<T extends ContainerFluidMonitor> extends ScreenM
                         if (item.isItem()) {
                             this.drawItem(poseStack, x, y1, item.getStack());
                         } else {
-                            new FluidDefaultWidget(this, x, y1, item.getFluidStack()).drawBackground(poseStack, guiLeft, guiTop);
+                            new FluidDefaultWidget(this, x, y1, item.getFluidStack()).drawBackground(poseStack,
+                                    guiLeft, guiTop);
                         }
                     }
                     if (step.stack() instanceof FluidStack fluidStack) {
-                        new FluidDefaultWidget(this, x, y1, fluidStack).drawBackground(poseStack, guiLeft, guiTop);
+                        new FluidDefaultWidget(this, x, y1, fluidStack).drawBackground(poseStack, guiLeft,
+                                guiTop);
                     }
 
                     List<String> lines = new ArrayList<>();
@@ -2016,18 +2114,23 @@ public class ScreenFluidMonitor<T extends ContainerFluidMonitor> extends ScreenM
                     }
 
                     if (step.create() > 0 && step.need() > 0) {
-                        lines.add(Localization.translate("iu.monitor.create") + ModUtils.getString(step.create()) + mb);
+                        lines.add(Localization.translate("iu.monitor.create") + ModUtils.getString(step.create())
+                                + mb);
                         if (i != 0) {
-                            lines.add(Localization.translate("iu.monitor.require") + ModUtils.getString(step.need()) + mb);
+                            lines.add(Localization.translate("iu.monitor.require") + ModUtils.getString(step.need())
+                                    + mb);
                         }
                     } else if (step.need() > 0) {
-                        lines.add(Localization.translate("iu.monitor.require") + ModUtils.getString(step.need()) + mb);
+                        lines.add(Localization.translate("iu.monitor.require") + ModUtils.getString(step.need())
+                                + mb);
                     }
                     if (step.have() > 0) {
-                        lines.add(Localization.translate("iu.monitor.available") + ModUtils.getString(step.have()) + mb);
+                        lines.add(Localization.translate("iu.monitor.available") + ModUtils.getString(step.have())
+                                + mb);
                     }
                     if (step.willBeCreate() > 0) {
-                        lines.add(Localization.translate("iu.monitor.will_create") + ModUtils.getString(step.willBeCreate()) + mb);
+                        lines.add(Localization.translate("iu.monitor.will_create") + ModUtils.getString(step.willBeCreate())
+                                + mb);
                     }
 
                     float textX = guiLeft + x1 + 20f;
@@ -2064,5 +2167,36 @@ public class ScreenFluidMonitor<T extends ContainerFluidMonitor> extends ScreenM
             case 1 -> new ResourceLocation(Constants.MOD_ID, "textures/gui/guibigstoragemonitor.png");
             case 2 -> new ResourceLocation(Constants.MOD_ID, "textures/gui/guismallstoragemonitor.png");
         };
+    }
+
+    private void closeGraphV2() {
+        hasCreateGraphScreen = false;
+        hasCreateVisualCraftScreen = true;
+        craftGraph = null;
+        graphWidget = null;
+        graphDragging = false;
+    }
+
+    @Override
+    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+        if (hasCreateGraphScreen && graphWidget != null) {
+            graphWidget.render(graphics, width, height, mouseX, mouseY);
+            return;
+        }
+        super.render(graphics, mouseX, mouseY, partialTick);
+    }
+
+    @Override
+    public boolean mouseClicked(double x, double y, int button) {
+        if (hasCreateGraphScreen && graphWidget != null) {
+            if (graphWidget.click(x, y, button))
+                closeGraphV2();
+            return true;
+        }
+        return super.mouseClicked(x, y, button);
+    }
+
+    public boolean isCraftGraphOpen() {
+        return hasCreateGraphScreen && graphWidget != null;
     }
 }

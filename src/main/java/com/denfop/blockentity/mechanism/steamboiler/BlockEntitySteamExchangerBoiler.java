@@ -24,7 +24,6 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 import java.util.List;
 
 public class BlockEntitySteamExchangerBoiler extends BlockEntityMultiBlockElement implements IExchanger {
-
     public final Inventory slot;
     public final Inventory slot1;
 
@@ -33,7 +32,8 @@ public class BlockEntitySteamExchangerBoiler extends BlockEntityMultiBlockElemen
         this.slot = new Inventory(this, Inventory.TypeItemSlot.INPUT, 1) {
             @Override
             public boolean canPlaceItem(final int index, final ItemStack stack) {
-                return stack.getItem() instanceof ItemCraftingElements && ((ItemCraftingElements<?>) stack.getItem()).getElement().getId() == 599;
+                return stack.getItem() instanceof ItemCraftingElements && ((ItemCraftingElements<?>) stack.getItem()).getElement()
+                        .getId() == 599;
             }
 
             @Override
@@ -44,7 +44,8 @@ public class BlockEntitySteamExchangerBoiler extends BlockEntityMultiBlockElemen
         this.slot1 = new Inventory(this, Inventory.TypeItemSlot.INPUT, 10) {
             @Override
             public boolean canPlaceItem(final int index, final ItemStack stack) {
-                return stack.getItem() instanceof ItemCraftingElements && ((ItemCraftingElements<?>) stack.getItem()).getElement().getId() == 294;
+                return stack.getItem() instanceof ItemCraftingElements && ((ItemCraftingElements<?>) stack.getItem()).getElement()
+                        .getId() == 294;
             }
 
             @Override
@@ -89,7 +90,8 @@ public class BlockEntitySteamExchangerBoiler extends BlockEntityMultiBlockElemen
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenSteamBoilerExchanger((ContainerMenuDefaultMultiElement) menu);
     }
 
@@ -112,5 +114,4 @@ public class BlockEntitySteamExchangerBoiler extends BlockEntityMultiBlockElemen
         }
         return !slot.isEmpty();
     }
-
 }

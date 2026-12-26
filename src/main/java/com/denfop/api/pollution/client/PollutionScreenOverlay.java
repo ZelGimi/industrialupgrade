@@ -8,7 +8,8 @@ import net.minecraftforge.client.gui.overlay.IGuiOverlay;
 public enum PollutionScreenOverlay implements IGuiOverlay {
     INSTANCE;
 
-    private static void renderBaseVeil(GuiGraphics guiGraphics, int width, int height, PollutionVisualData state, float pulse) {
+    private static void renderBaseVeil(GuiGraphics guiGraphics, int width, int height, PollutionVisualData state,
+            float pulse) {
         float screen = state.getScreenInfluence();
         float radiationPulse = state.getRadiationInfluence() * (0.75F + 0.25F * pulse);
         int alpha = Math.min(255, Math.round((screen * 24.0F) + (radiationPulse * 18.0F)));
@@ -19,10 +20,11 @@ public enum PollutionScreenOverlay implements IGuiOverlay {
         guiGraphics.fill(0, 0, width, height, PollutionVisualColors.argb(alpha, state.getOverlayColor()));
     }
 
-    private static void renderEdgeVignette(GuiGraphics guiGraphics, int width, int height, PollutionVisualData state, float pulse) {
+    private static void renderEdgeVignette(GuiGraphics guiGraphics, int width, int height, PollutionVisualData state,
+            float pulse) {
         float influence = state.getScreenInfluence();
         int rgb = PollutionVisualColors.lerpColor(0x101010, state.getOverlayColor(), 0.35F);
-        int layers = 22 + (int) (influence * 22.0F);
+        int layers = 22 + (int)(influence * 22.0F);
 
         for (int i = 0; i < layers; i++) {
             float t = 1.0F - (i / (float) layers);
@@ -45,36 +47,39 @@ public enum PollutionScreenOverlay implements IGuiOverlay {
         }
     }
 
-    private static void renderNoiseFilm(GuiGraphics guiGraphics, int width, int height, PollutionVisualData state, float partialTick) {
+    private static void renderNoiseFilm(GuiGraphics guiGraphics, int width, int height, PollutionVisualData state,
+            float partialTick) {
         Minecraft minecraft = Minecraft.getInstance();
         long time = minecraft.level != null ? minecraft.level.getGameTime() : 0L;
 
         float intensity = state.getScreenInfluence();
-        int dots = 35 + (int) (intensity * 120.0F);
+        int dots = 35 + (int)(intensity * 120.0F);
         int baseColor = PollutionVisualColors.lerpColor(state.getOverlayColor(), 0xFFFFFF, 0.15F);
 
         for (int i = 0; i < dots; i++) {
-            long hash = mix(time * 31L + i * 1315423911L + (long) (partialTick * 100.0F));
+            long hash = mix(time * 31L + i * 1315423911L + (long)(partialTick * 100.0F));
             int x = Math.floorMod((int) hash, Math.max(1, width));
-            int y = Math.floorMod((int) (hash >> 17), Math.max(1, height));
-            int size = 1 + Math.floorMod((int) (hash >> 29), 2);
+            int y = Math.floorMod((int)(hash >> 17), Math.max(1, height));
+            int size = 1 + Math.floorMod((int)(hash >> 29), 2);
 
             int maxAlpha = 4 + Math.round(intensity * 18.0F) + Math.round(state.getRadiationInfluence() * 10.0F);
-            int alpha = 2 + Math.floorMod((int) (hash >> 41), Math.max(1, maxAlpha));
+            int alpha = 2 + Math.floorMod((int)(hash >> 41), Math.max(1, maxAlpha));
             int color = PollutionVisualColors.argb(alpha, baseColor);
 
             guiGraphics.fill(x, y, Math.min(width, x + size), Math.min(height, y + size), color);
         }
     }
 
-    private static void renderScanlines(GuiGraphics guiGraphics, int width, int height, PollutionVisualData state, float pulse) {
+    private static void renderScanlines(GuiGraphics guiGraphics, int width, int height, PollutionVisualData state,
+            float pulse) {
         float strength = state.getScreenInfluence() * (0.05F + state.getAirInfluence() * 0.05F + state.getRadiationInfluence() * 0.07F);
         int alpha = Math.min(255, Math.round(strength * 255.0F * (0.75F + 0.25F * pulse)));
         if (alpha <= 0) {
             return;
         }
 
-        int color = PollutionVisualColors.argb(alpha, PollutionVisualColors.lerpColor(0x0D0D0D, state.getOverlayColor(), 0.12F));
+        int color = PollutionVisualColors.argb(alpha, PollutionVisualColors.lerpColor(0x0D0D0D, state.getOverlayColor(),
+                0.12F));
         int offset = (Minecraft.getInstance().player != null ? Minecraft.getInstance().player.tickCount : 0) & 3;
 
         for (int y = offset; y < height; y += 4) {
@@ -82,7 +87,8 @@ public enum PollutionScreenOverlay implements IGuiOverlay {
         }
     }
 
-    private static void renderAnomalyBands(GuiGraphics guiGraphics, int width, int height, PollutionVisualData state, float pulse) {
+    private static void renderAnomalyBands(GuiGraphics guiGraphics, int width, int height, PollutionVisualData state,
+            float pulse) {
         float radiation = state.getRadiationInfluence();
         if (radiation < 0.22F) {
             return;
@@ -93,7 +99,7 @@ public enum PollutionScreenOverlay implements IGuiOverlay {
 
         for (int i = 0; i < 3; i++) {
             long hash = mix(time * 73L + i * 9973L);
-            int bandWidth = 6 + Math.floorMod((int) (hash >> 11), 20);
+            int bandWidth = 6 + Math.floorMod((int)(hash >> 11), 20);
             int x = Math.floorMod((int) hash, Math.max(1, width + bandWidth)) - (bandWidth / 2);
             int startX = Math.max(0, x);
             int endX = Math.min(width, x + bandWidth);
@@ -130,10 +136,14 @@ public enum PollutionScreenOverlay implements IGuiOverlay {
         }
 
         float pulse = PollutionVisualController.getPulse(partialTick);
+        guiGraphics.pose().pushPose();
+        guiGraphics.pose().translate(0, 0, -200);
         renderBaseVeil(guiGraphics, screenWidth, screenHeight, state, pulse);
         renderEdgeVignette(guiGraphics, screenWidth, screenHeight, state, pulse);
         renderNoiseFilm(guiGraphics, screenWidth, screenHeight, state, partialTick);
         renderScanlines(guiGraphics, screenWidth, screenHeight, state, pulse);
         renderAnomalyBands(guiGraphics, screenWidth, screenHeight, state, pulse);
+
+        guiGraphics.pose().popPose();
     }
 }

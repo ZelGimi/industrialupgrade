@@ -10,7 +10,6 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
 
 public class ScreenInoculator<T extends ContainerMenuInoculator> extends ScreenMain<ContainerMenuInoculator> {
-
     public ScreenInoculator(ContainerMenuInoculator guiContainer) {
         super(guiContainer);
         this.addComponent(new ScreenWidget(this, 130, 55, EnumTypeComponent.ENERGY,
@@ -21,9 +20,9 @@ public class ScreenInoculator<T extends ContainerMenuInoculator> extends ScreenM
         ));
     }
 
-
     @Override
-    protected void drawGuiContainerBackgroundLayer(GuiGraphics poseStack, final float partialTicks, final int mouseX, final int mouseY) {
+    protected void drawGuiContainerBackgroundLayer(GuiGraphics poseStack, final float partialTicks, final int mouseX,
+            final int mouseY) {
         super.drawGuiContainerBackgroundLayer(poseStack, partialTicks, mouseX, mouseY);
         if (this.container.base instanceof IUpgradableBlock) {
             bindTexture(new ResourceLocation("industrialupgrade", "textures/gui/infobutton.png"));
@@ -32,7 +31,8 @@ public class ScreenInoculator<T extends ContainerMenuInoculator> extends ScreenM
     }
 
     @Override
-    protected void drawBackgroundAndTitle(GuiGraphics poseStack, final float partialTicks, final int mouseX, final int mouseY) {
+    protected void drawBackgroundAndTitle(GuiGraphics poseStack, final float partialTicks, final int mouseX,
+            final int mouseY) {
         super.drawBackgroundAndTitle(poseStack, partialTicks, mouseX, mouseY);
     }
 
@@ -40,5 +40,4 @@ public class ScreenInoculator<T extends ContainerMenuInoculator> extends ScreenM
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine.png");
     }
-
 }

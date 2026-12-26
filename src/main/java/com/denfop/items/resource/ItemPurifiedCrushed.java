@@ -31,8 +31,6 @@ public class ItemPurifiedCrushed<T extends Enum<T> & SubEnum> extends ItemMain<T
             case 3:
                 name = "tungsten";
                 break;
-
-
         }
         return new String[]{"forge:purifiedcrushed/" + name, "forge:purifiedcrushed"};
     }
@@ -105,5 +103,4 @@ public class ItemPurifiedCrushed<T extends Enum<T> & SubEnum> extends ItemMain<T
             return this.ID;
         }
     }
-
 }

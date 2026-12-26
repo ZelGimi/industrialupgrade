@@ -21,7 +21,6 @@ import javax.annotation.Nonnull;
 import java.util.Set;
 
 public enum BlockSmelteryEntity implements MultiBlockEntity {
-
     smeltery_controller(BlockEntitySmelteryController.class, 0),
     smeltery_casing(BlockEntitySmelteryCasing.class, 1),
     smeltery_fuel_tank(BlockEntitySmelteryFuelTank.class, 2),
@@ -29,7 +28,6 @@ public enum BlockSmelteryEntity implements MultiBlockEntity {
     smeltery_furnace(BlockEntitySmelteryFurnace.class, 4),
     smeltery_casting(BlockEntitySmelteryCasting.class, 5),
     ;
-
 
     private final Class<? extends BlockEntityBase> teClass;
     private final int itemMeta;
@@ -43,7 +41,6 @@ public enum BlockSmelteryEntity implements MultiBlockEntity {
 
     BlockSmelteryEntity(final Class<? extends BlockEntityBase> teClass, final int itemMeta) {
         this(teClass, itemMeta, Rarity.UNCOMMON);
-
     }
 
     ;
@@ -52,8 +49,6 @@ public enum BlockSmelteryEntity implements MultiBlockEntity {
         this.teClass = teClass;
         this.itemMeta = itemMeta;
         this.rarity = rarity;
-
-
     }
 
     public int getIDBlock() {
@@ -71,14 +66,12 @@ public enum BlockSmelteryEntity implements MultiBlockEntity {
 
     public void buildDummies() {
         final ModContainer mc = ModLoadingContext.get().getActiveContainer();
-        if (mc == null || !Constants.MOD_ID.equals(mc.getModId())) {
-            throw new IllegalAccessError("Don't mess with this please.");
-        }
+
         if (this.getTeClass() != null) {
             try {
-                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO, defaultState);
+                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO,
+                        defaultState);
             } catch (Exception e) {
-
             }
         }
     }
@@ -103,7 +96,6 @@ public enum BlockSmelteryEntity implements MultiBlockEntity {
         return "smeltery";
     }
 
-
     @Override
     public String getName() {
         return this.name();
@@ -113,7 +105,6 @@ public enum BlockSmelteryEntity implements MultiBlockEntity {
     public int getId() {
         return this.itemMeta;
     }
-
 
     @Override
     public boolean hasItem() {
@@ -127,7 +118,6 @@ public enum BlockSmelteryEntity implements MultiBlockEntity {
 
     @Override
     public boolean hasActive() {
-        // TODO Auto-generated method stub
         return true;
     }
 

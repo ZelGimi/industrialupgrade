@@ -36,7 +36,6 @@ import java.util.Arrays;
 import java.util.List;
 
 public class ImpAlloySmelterCategory extends ScreenMain implements IRecipeCategory<ImpAlloySmelterHandler> {
-
     private final IDrawableStatic bg;
     private final ContainerMenuImpAlloySmelter container1;
     private final ScreenWidget progress_bar;
@@ -48,7 +47,8 @@ public class ImpAlloySmelterCategory extends ScreenMain implements IRecipeCatego
     public ImpAlloySmelterCategory(
             IGuiHelper guiHelper, JeiInform jeiInform
     ) {
-        super(((BlockEntityImpAlloySmelter) BlockBaseMachine3Entity.imp_alloy_smelter.getDummyTe()).getGuiContainer(Minecraft.getInstance().player));
+        super(((BlockEntityImpAlloySmelter) BlockBaseMachine3Entity.imp_alloy_smelter.getDummyTe()).getGuiContainer(Minecraft
+                .getInstance().player));
         this.jeiInform = jeiInform;
         this.title = net.minecraft.network.chat.Component.literal(getTitles());
         bg = guiHelper.createDrawable(new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine" +
@@ -68,16 +68,13 @@ public class ImpAlloySmelterCategory extends ScreenMain implements IRecipeCatego
                 new WidgetDefault<>(this.container1.base.componentProgress)
         );
         this.componentList.add(progress_bar);
-
     }
-
 
     @Nonnull
     @Override
     public String getTitles() {
         return Localization.translate(JEICompat.getBlockStack(BlockBaseMachine3Entity.imp_alloy_smelter).getDescriptionId());
     }
-
 
     @Nonnull
     @Override
@@ -86,7 +83,8 @@ public class ImpAlloySmelterCategory extends ScreenMain implements IRecipeCatego
     }
 
     @Override
-    public void draw(ImpAlloySmelterHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX, double mouseY) {
+    public void draw(ImpAlloySmelterHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX,
+            double mouseY) {
         progress++;
         if (this.energy < 100) {
             energy++;
@@ -117,19 +115,15 @@ public class ImpAlloySmelterCategory extends ScreenMain implements IRecipeCatego
         );
         int i = 0;
         for (; i < inputs.size(); i++) {
-            JeiIngredientHelper.addInputSlot(builder, RecipeIngredientRole.INPUT, slots1.get(i).getJeiX(), slots1.get(i).getJeiY(), recipes, i, inputs.get(i));
-
+            JeiIngredientHelper.addInputSlot(builder, RecipeIngredientRole.INPUT, slots1.get(i).getJeiX(),
+                    slots1.get(i).getJeiY(), recipes, i, inputs.get(i));
         }
 
         final SlotInvSlot outputSlot = container1.findClassSlot(InventoryOutput.class);
         builder.addSlot(RecipeIngredientRole.OUTPUT, outputSlot.getJeiX(), outputSlot.getJeiY()).addItemStack(recipes.getOutput());
-
     }
-
 
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine.png");
     }
-
-
 }

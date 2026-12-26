@@ -1,6 +1,5 @@
 package com.denfop.integration.jei.genstar;
 
-
 import com.denfop.integration.jei.JeiIngredientHelper;
 import com.denfop.integration.jei.IJeiVariantRecipe;
 import com.denfop.api.Recipes;
@@ -11,9 +10,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class GenStarHandler implements IJeiVariantRecipe {
-
     private static final List<GenStarHandler> recipes = new ArrayList<>();
-    
+
     private List<List<ItemStack>> inputVariants = new ArrayList<>();
 private final ItemStack input, input1, input2, input3, input4, input5, input6, output;
 
@@ -75,22 +73,18 @@ private final ItemStack input, input1, input2, input3, input4, input5, input6, o
                     container.input.getInputs().get(6).getInputs().get(0),
                     container.getOutput().items.get(0)
             ), container);
-
-
         }
-
     }
 
-
-    public ItemStack getInput() { // Получатель входного предмета рецепта.
+    public ItemStack getInput() {
         return input;
     }
 
-    public ItemStack getInput1() { // Получатель входного предмета рецепта.
+    public ItemStack getInput1() {
         return input1;
     }
 
-    public ItemStack getInput2() { // Получатель входного предмета рецепта.
+    public ItemStack getInput2() {
         return input2;
     }
 
@@ -98,27 +92,25 @@ private final ItemStack input, input1, input2, input3, input4, input5, input6, o
         return input3;
     }
 
-    public ItemStack getInput4() { // Получатель входного предмета рецепта.
+    public ItemStack getInput4() {
         return input4;
     }
 
-    public ItemStack getInput5() { // Получатель входного предмета рецепта.
+    public ItemStack getInput5() {
         return input5;
     }
 
-    public ItemStack getInput6() { // Получатель входного предмета рецепта.
+    public ItemStack getInput6() {
         return input6;
     }
 
-    public ItemStack getOutput() { // Получатель выходного предмета рецепта.
+    public ItemStack getOutput() {
         return output.copy();
     }
 
     public boolean matchesInput(ItemStack is) {
         return true;
     }
-
-
 
     @Override
     public void setInputVariants(final List<List<ItemStack>> inputVariants) {

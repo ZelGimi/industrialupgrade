@@ -22,14 +22,14 @@ import net.minecraft.resources.ResourceLocation;
 import javax.annotation.Nonnull;
 
 public class SpaceBodyCategory extends ScreenMain implements IRecipeCategory<SpaceBodyHandler> {
-
     private final IDrawableStatic bg;
     JeiInform jeiInform;
 
     public SpaceBodyCategory(
             IGuiHelper guiHelper, JeiInform jeiInform
     ) {
-        super(((BlockEntitySolidMixer) BlockBaseMachine3Entity.solid_mixer.getDummyTe()).getGuiContainer(Minecraft.getInstance().player));
+        super(((BlockEntitySolidMixer) BlockBaseMachine3Entity.solid_mixer.getDummyTe()).getGuiContainer(Minecraft.getInstance()
+                .player));
         this.jeiInform = jeiInform;
         this.title = net.minecraft.network.chat.Component.literal(getTitles());
         bg = guiHelper.createDrawable(new ResourceLocation(Constants.MOD_ID, "textures/gui/common3" +
@@ -49,18 +49,18 @@ public class SpaceBodyCategory extends ScreenMain implements IRecipeCategory<Spa
         return Localization.translate("spacebody_jei");
     }
 
-
     @Nonnull
     @Override
     public IDrawable getBackground() {
         return bg;
     }
 
-
     @Override
-    public void draw(SpaceBodyHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX, double mouseY) {
+    public void draw(SpaceBodyHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX,
+            double mouseY) {
         drawSplitString(stack,
-                Localization.translate("iu.space_recipe.jei") + Localization.translate("iu.body." + recipe.body.getName().toLowerCase()),
+                Localization.translate("iu.space_recipe.jei") + Localization.translate("iu.body." + recipe.body.getName()
+                .toLowerCase()),
                 5,
                 3,
                 150 - 5,
@@ -85,18 +85,15 @@ public class SpaceBodyCategory extends ScreenMain implements IRecipeCategory<Spa
             int y = 65 + (i / 6) * 19;
             if (i < recipe.getInput().size()) {
                 builder.addSlot(RecipeIngredientRole.OUTPUT, x, y).addItemStack(recipe.getInput().get(i));
-
             } else {
-                builder.addSlot(RecipeIngredientRole.OUTPUT, x, y).setFluidRenderer(recipe.getOutput().get(i - recipe.getInput().size()).getAmount(), true, 16, 16).addFluidStack(recipe.getOutput().get(i - recipe.getInput().size()).getFluid(), recipe.getOutput().get(i - recipe.getInput().size()).getAmount());
+                builder.addSlot(RecipeIngredientRole.OUTPUT, x, y).setFluidRenderer(recipe.getOutput().get(i
+                        - recipe.getInput().size()).getAmount(), true, 16, 16).addFluidStack(recipe.getOutput().get(i
+                        - recipe.getInput().size()).getFluid(), recipe.getOutput().get(i - recipe.getInput().size()).getAmount());
             }
-
         }
     }
-
 
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guivein.png");
     }
-
-
 }

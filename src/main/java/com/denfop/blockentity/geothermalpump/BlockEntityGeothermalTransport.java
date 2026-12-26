@@ -9,7 +9,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityGeothermalTransport extends BlockEntityMultiBlockElement implements ITransport {
-
     public BlockEntityGeothermalTransport(BlockPos pos, BlockState state) {
         super(BlockGeothermalPumpEntity.geothermal_transport, pos, state);
     }
@@ -23,5 +22,4 @@ public class BlockEntityGeothermalTransport extends BlockEntityMultiBlockElement
     public BlockTileEntity getBlock() {
         return IUItem.geothermalpump.getBlock(getTeBlock());
     }
-
 }

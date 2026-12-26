@@ -36,7 +36,6 @@ import java.util.Collections;
 import java.util.List;
 
 public class MoonSpooterCategory extends ScreenMain implements IRecipeCategory<MoonSpooterHandler> {
-
     private final IDrawableStatic bg;
     private final ContainerMenuMoonSpotter container1;
     private final ScreenWidget progress_bar;
@@ -47,7 +46,8 @@ public class MoonSpooterCategory extends ScreenMain implements IRecipeCategory<M
     public MoonSpooterCategory(
             IGuiHelper guiHelper, JeiInform jeiInform
     ) {
-        super(((BlockEntityMoonSpotter) BlockBaseMachine3Entity.moon_spotter.getDummyTe()).getGuiContainer(Minecraft.getInstance().player));
+        super(((BlockEntityMoonSpotter) BlockBaseMachine3Entity.moon_spotter.getDummyTe()).getGuiContainer(Minecraft.getInstance()
+                .player));
         bg = guiHelper.createDrawable(new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine" +
                         ".png"), 3, 3, 140,
                 77
@@ -66,13 +66,11 @@ public class MoonSpooterCategory extends ScreenMain implements IRecipeCategory<M
         this.componentList.add(progress_bar);
     }
 
-
     @Nonnull
     @Override
     public String getTitles() {
         return Localization.translate(JEICompat.getBlockStack(BlockBaseMachine3Entity.moon_spotter).getDescriptionId());
     }
-
 
     @Nonnull
     @Override
@@ -81,7 +79,8 @@ public class MoonSpooterCategory extends ScreenMain implements IRecipeCategory<M
     }
 
     @Override
-    public void draw(MoonSpooterHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX, double mouseY) {
+    public void draw(MoonSpooterHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX,
+            double mouseY) {
         progress++;
         if (this.energy < 100) {
             energy++;
@@ -103,8 +102,8 @@ public class MoonSpooterCategory extends ScreenMain implements IRecipeCategory<M
         final List<ItemStack> inputs = Collections.singletonList(recipes.getInput());
         int i = 0;
         for (; i < inputs.size(); i++) {
-            JeiIngredientHelper.addInputSlot(builder, RecipeIngredientRole.INPUT, slots1.get(i).getJeiX(), slots1.get(i).getJeiY(), recipes, i, inputs.get(i));
-
+            JeiIngredientHelper.addInputSlot(builder, RecipeIngredientRole.INPUT, slots1.get(i).getJeiX(),
+                    slots1.get(i).getJeiY(), recipes, i, inputs.get(i));
         }
 
         final SlotInvSlot outputSlot = container1.findClassSlot(InventoryOutput.class);
@@ -119,6 +118,4 @@ public class MoonSpooterCategory extends ScreenMain implements IRecipeCategory<M
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine.png");
     }
-
-
 }

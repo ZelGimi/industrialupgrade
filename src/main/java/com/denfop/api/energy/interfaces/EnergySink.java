@@ -5,7 +5,6 @@ import net.minecraft.core.Direction;
 import java.util.List;
 
 public interface EnergySink extends EnergyAcceptor {
-
     double getPerEnergy();
 
     double getPastEnergy();
@@ -45,6 +44,4 @@ public interface EnergySink extends EnergyAcceptor {
     ;
 
     List<Integer> getEnergyTickList();
-
-
 }

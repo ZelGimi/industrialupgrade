@@ -1,6 +1,5 @@
 package com.denfop.items.energy;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUCore;
 import com.denfop.IUItem;
@@ -34,7 +33,6 @@ import org.jetbrains.annotations.Nullable;
 import java.util.*;
 
 public class ItemSprayer extends ItemFluidContainer implements IItemTab {
-
     public ItemSprayer() {
         super(8000, ModConfig.itemInt("sprayer_capacity", 1));
     }
@@ -81,7 +79,8 @@ public class ItemSprayer extends ItemFluidContainer implements IItemTab {
         }
 
         int maxFoamBlocks = 0;
-        IFluidHandlerItem fs = stack.getCapability(ForgeCapabilities.FLUID_HANDLER_ITEM, null).orElse((CapabilityFluidHandlerItem) this.initCapabilities(stack, stack.getTag()));
+        IFluidHandlerItem fs = stack.getCapability(ForgeCapabilities.FLUID_HANDLER_ITEM, null).orElse((CapabilityFluidHandlerItem) this
+                .initCapabilities(stack, stack.getTag()));
         FluidStack fluid = fs.getFluidInTank(0);
         if (!fluid.isEmpty() && fluid.getAmount() > 0) {
             maxFoamBlocks += fluid.getAmount() / this.getFluidPerFoam();
@@ -151,7 +150,6 @@ public class ItemSprayer extends ItemFluidContainer implements IItemTab {
         return 100;
     }
 
-
     public boolean canfill(Fluid fluid) {
         return fluid == FluidName.fluidconstruction_foam.getInstance().get();
     }
@@ -169,7 +167,6 @@ public class ItemSprayer extends ItemFluidContainer implements IItemTab {
         return IUCore.EnergyTab;
     }
 
-
     private enum Target {
         Any,
         Scaffold;
@@ -177,6 +174,4 @@ public class ItemSprayer extends ItemFluidContainer implements IItemTab {
         Target() {
         }
     }
-
-
 }

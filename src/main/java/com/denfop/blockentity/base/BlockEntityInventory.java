@@ -76,9 +76,7 @@ public class BlockEntityInventory extends BlockEntityBase implements CustomWorld
         return loc >>> 16;
     }
 
-
     public void onNetworkEvent(final int var1) {
-
     }
 
     @Override
@@ -163,54 +161,48 @@ public class BlockEntityInventory extends BlockEntityBase implements CustomWorld
         openContainer(player);
         return true;
     }
-    private Set<UpgradableProperty> cachedAllPossibleUpgradableProperties;
-    public Set<UpgradableProperty> getAllPossibleUpgradableProperties() {
-        if (this.cachedAllPossibleUpgradableProperties != null) {
-            return this.cachedAllPossibleUpgradableProperties;
-        }
 
-        if (!(this instanceof IUpgradableBlock upgradableBlock)) {
-            this.cachedAllPossibleUpgradableProperties = Collections.emptySet();
-            return this.cachedAllPossibleUpgradableProperties;
+    public Set<UpgradableProperty> getAllPossibleUpgradableProperties() {
+        if (!(this instanceof IUpgradableBlock upgradableBlock)
+                || this.inventories.stream().noneMatch(slot -> slot instanceof InventoryUpgrade)) {
+            return Collections.emptySet();
         }
         Set<UpgradableProperty> set = EnumSet.noneOf(UpgradableProperty.class);
-        Set<UpgradableProperty> baseProperties = upgradableBlock.getUpgradableProperties();
-        if (baseProperties != null && !baseProperties.isEmpty()) {
-            set.addAll(baseProperties);
-        }
+        Set<UpgradableProperty> declared = upgradableBlock.getUpgradableProperties();
+        if (declared != null)
+            set.addAll(declared);
 
-        if (!this.inputSlots.isEmpty()) {
+        if (this.inventories.stream().anyMatch(slot -> !(slot instanceof InventoryUpgrade) && slot.canInput()))
             set.add(UpgradableProperty.ItemInput);
-        }
-
-        if (!this.outputSlots.isEmpty()) {
+        else
+            set.remove(UpgradableProperty.ItemInput);
+        if (this.inventories.stream().anyMatch(slot -> slot instanceof com.denfop.api.recipe.InventoryOutput
+                && slot.canOutput()))
             set.add(UpgradableProperty.ItemExtract);
-        }
-
-        if (this.hasComponent(ComponentProcess.class) || this.hasComponent(ProcessMultiComponent.class)) {
-            set.add(UpgradableProperty.Processing);
-        }
-
-        if (this.hasComponent(Energy.class)) {
-            set.add(UpgradableProperty.Transformer);
-            set.add(UpgradableProperty.EnergyStorage);
-        }
-
-        if (this.hasComponent(Fluids.class)) {
-            Fluids fluids = this.getComp(Fluids.class);
-
-            if (fluids.isHasInput()) {
-                set.add(UpgradableProperty.FluidInput);
-            }
-
-            if (fluids.isHasExtract()) {
-                set.add(UpgradableProperty.FluidExtract);
+        else
+            set.remove(UpgradableProperty.ItemExtract);
+        if (java.util.stream.StreamSupport.stream(this.getComps().spliterator(), false).anyMatch(ComponentUpgradeSlots.class::isInstance)) {
+            if (this.hasComponent(ComponentProcess.class) || this.hasComponent(ProcessMultiComponent.class))
+                set.add(UpgradableProperty.Processing);
+            if (this.hasComponent(Energy.class)) {
+                set.add(UpgradableProperty.Transformer);
+                set.add(UpgradableProperty.EnergyStorage);
             }
         }
-
-        this.cachedAllPossibleUpgradableProperties = Collections.unmodifiableSet(set);
-        return this.cachedAllPossibleUpgradableProperties;
+        Fluids fluids = this.getComp(Fluids.class);
+        if (fluids != null && java.util.stream.StreamSupport.stream(fluids.getAllTanks().spliterator(), false).anyMatch(Fluids
+                .InternalFluidTank::isInput))
+            set.add(UpgradableProperty.FluidInput);
+        else
+            set.remove(UpgradableProperty.FluidInput);
+        if (fluids != null && java.util.stream.StreamSupport.stream(fluids.getAllTanks().spliterator(), false).anyMatch(Fluids
+                .InternalFluidTank::isOutput))
+            set.add(UpgradableProperty.FluidExtract);
+        else
+            set.remove(UpgradableProperty.FluidExtract);
+        return Collections.unmodifiableSet(set);
     }
+
     private void openContainer(Player player) {
         if (player.level().isClientSide)
             return;
@@ -251,11 +243,11 @@ public class BlockEntityInventory extends BlockEntityBase implements CustomWorld
     @Override
     public void onPlaced(final ItemStack stack, final LivingEntity placer, final Direction facing) {
         super.onPlaced(stack, placer, facing);
-
     }
 
     @Override
-    public @NotNull <T> LazyOptional<T> getCapability(@NotNull Capability<T> cap, @Nullable Direction facing) {
+    public @NotNull
+    <T> LazyOptional<T> getCapability(@NotNull Capability<T> cap, @Nullable Direction facing) {
         if (cap == ForgeCapabilities.ITEM_HANDLER) {
             if (facing == null) {
                 if (this.itemHandler[this.itemHandler.length - 1] == null) {
@@ -274,20 +266,18 @@ public class BlockEntityInventory extends BlockEntityBase implements CustomWorld
             if (this.capabilityComponents == null) {
                 return super.getCapability(cap, facing);
             } else {
-
                 AbstractComponent comp = this.capabilityComponents.get(cap);
-                return comp == null ? super.getCapability(cap, facing) : LazyOptional.of(() -> comp.getCapability(cap, facing)).cast();
+                return comp == null ? super.getCapability(cap, facing) : LazyOptional.of(() -> comp.getCapability(cap,
+                        facing)).cast();
             }
         }
     }
-
 
     @Override
     public void addInventorySlot(Inventory inventorySlot) {
         assert this.inventories.stream().noneMatch((slot) -> slot.equals(inventorySlot));
         this.inventories.add(inventorySlot);
     }
-
 
     @Override
     public MenuType<?> getMenuType() {
@@ -299,31 +289,27 @@ public class BlockEntityInventory extends BlockEntityBase implements CustomWorld
         return windowId;
     }
 
-
     @Override
     public ContainerMenuBase<?> getGuiContainer(Player var1) {
         return null;
     }
 
-
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return null;
     }
-
 
     @Override
     public MultiBlockEntity getTeBlock() {
         return null;
     }
 
-
     @Override
     public BlockTileEntity getBlock() {
         return null;
     }
-
 
     @Override
     public int[] getSlotsForFace(Direction p_19238_) {
@@ -333,11 +319,9 @@ public class BlockEntityInventory extends BlockEntityBase implements CustomWorld
             for (int i = 0; i < this.getContainerSize(); i++) {
                 this.slotsFace[i] = i;
             }
-
         }
         return this.slotsFace;
     }
-
 
     @Override
     public boolean canPlaceItemThroughFace(int index, ItemStack stack, @Nullable Direction p_19237_) {
@@ -348,7 +332,8 @@ public class BlockEntityInventory extends BlockEntityBase implements CustomWorld
             if (targetSlot == null) {
                 return false;
             } else {
-                return targetSlot.canInput() && targetSlot.canPlaceItem(this.locateInfoInvSlot(index).getB(), stack);
+                return targetSlot.canInput() && targetSlot.canPlaceItem(this.locateInfoInvSlot(index).getB(),
+                        stack);
             }
         }
     }
@@ -384,7 +369,6 @@ public class BlockEntityInventory extends BlockEntityBase implements CustomWorld
     public void onUnloaded() {
         super.onUnloaded();
     }
-
 
     @Override
     public void readPacket(final CustomPacketBuffer customPacketBuffer) {
@@ -441,7 +425,6 @@ public class BlockEntityInventory extends BlockEntityBase implements CustomWorld
         return targetSlot != null && targetSlot.canOutput();
     }
 
-
     @Override
     public int getContainerSize() {
         if (size_inventory == 0 && !this.inventories.isEmpty()) {
@@ -453,7 +436,6 @@ public class BlockEntityInventory extends BlockEntityBase implements CustomWorld
 
         return size_inventory;
     }
-
 
     @Override
     public boolean isEmpty() {
@@ -467,7 +449,6 @@ public class BlockEntityInventory extends BlockEntityBase implements CustomWorld
     public List<Inventory> getOutputSlots() {
         return outputSlots;
     }
-
 
     @Override
     public ItemStack getItem(int index) {
@@ -561,7 +542,6 @@ public class BlockEntityInventory extends BlockEntityBase implements CustomWorld
         if (componentClientEffectRender != null) {
             componentClientEffectRender.render();
         }
-
     }
 
     @Override
@@ -579,6 +559,10 @@ public class BlockEntityInventory extends BlockEntityBase implements CustomWorld
         }
     }
 
+    public void markUpgradeTransferChanged() {
+        super.setChanged();
+    }
+
     @Override
     public void setChanged() {
         super.setChanged();
@@ -587,14 +571,14 @@ public class BlockEntityInventory extends BlockEntityBase implements CustomWorld
         }
     }
 
-
     @Override
     public boolean canPlaceItem(int index, ItemStack stack) {
         if (stack.isEmpty()) {
             return false;
         } else {
             Inventory inventory = this.getInventorySlot(index);
-            return inventory != null && inventory.canInput() && inventory.canPlaceItem(this.locateInfoInvSlot(index).getB(), stack);
+            return inventory != null && inventory.canInput() && inventory.canPlaceItem(this.locateInfoInvSlot(index).getB(),
+                    stack);
         }
     }
 
@@ -602,7 +586,6 @@ public class BlockEntityInventory extends BlockEntityBase implements CustomWorld
         Tuple<Integer, Integer> tuple = this.locateInfoInvSlot(p_18944_);
         if (tuple == null) {
             assert false;
-
         } else {
             if (ModUtils.isEmpty(stack)) {
                 stack = ModUtils.emptyStack;
@@ -611,7 +594,6 @@ public class BlockEntityInventory extends BlockEntityBase implements CustomWorld
             this.putStackAt(tuple, stack);
         }
     }
-
 
     @Override
     public boolean stillValid(Player p_18946_) {
@@ -634,7 +616,8 @@ public class BlockEntityInventory extends BlockEntityBase implements CustomWorld
 
     @Nullable
     @Override
-    public AbstractContainerMenu createMenu(int p_39954_, net.minecraft.world.entity.player.Inventory p_39955_, Player p_39956_) {
+    public AbstractContainerMenu createMenu(int p_39954_, net.minecraft.world.entity.player.Inventory p_39955_,
+            Player p_39956_) {
         this.windowId = p_39954_;
         return getGuiContainer(p_39956_);
     }

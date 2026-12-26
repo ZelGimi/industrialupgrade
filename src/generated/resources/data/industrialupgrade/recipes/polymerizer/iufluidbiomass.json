@@ -1,0 +1,20 @@
+{
+  "type": "industrialupgrade:polymerizer",
+  "inputs": [
+    {
+      "type": "fluid",
+      "amount": 500,
+      "id": "industrialupgrade:iufluidhoney",
+      "toFluidRecipe": true
+    }
+  ],
+  "isFluidRecipe": true,
+  "outputs": [
+    {
+      "type": "fluid",
+      "amount": 250,
+      "id": "industrialupgrade:iufluidbiomass",
+      "toFluidRecipe": true
+    }
+  ]
+}

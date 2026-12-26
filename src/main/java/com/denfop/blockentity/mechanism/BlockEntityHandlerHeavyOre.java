@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.Recipes;
@@ -25,16 +24,16 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityHandlerHeavyOre extends BlockEntityBaseHandlerHeavyOre implements IHasRecipe {
-
-
     private final SoilPollutionComponent pollutionSoil;
     private final AirPollutionComponent pollutionAir;
 
     public BlockEntityHandlerHeavyOre(BlockPos pos, BlockState state) {
         super(EnumTypeStyle.DEFAULT, BlockBaseMachine1Entity.handler_ho, pos, state);
         Recipes.recipes.addInitRecipes(this);
-        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("handler_heavy_ore_soil_pollution_amount", 0.5D)));
-        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("handler_heavy_ore_air_pollution_amount", 1.0D)));
+        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("handler_heavy_ore_soil_pollution_amount",
+                0.5D)));
+        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("handler_heavy_ore_air_pollution_amount",
+                1.0D)));
     }
 
     public static void addhandlerore(ItemStack container, ItemStack[] output, short temperature, int... col) {
@@ -53,8 +52,6 @@ public class BlockEntityHandlerHeavyOre extends BlockEntityBaseHandlerHeavyOre i
                         new RecipeOutput(nbt, output)
                 )
         );
-
-
     }
 
     public MultiBlockEntity getTeBlock() {
@@ -68,7 +65,8 @@ public class BlockEntityHandlerHeavyOre extends BlockEntityBaseHandlerHeavyOre i
     public void init() {
         addhandlerore(
                 new ItemStack(IUItem.heavyore.getItem(0)),
-                new ItemStack[]{new ItemStack(Blocks.IRON_ORE), new ItemStack(Blocks.GOLD_ORE), new ItemStack(IUItem.ore2.getItem(4))},
+                new ItemStack[]{new ItemStack(Blocks.IRON_ORE), new ItemStack(Blocks.GOLD_ORE), new ItemStack(IUItem.ore2
+                    .getItem(4))},
                 (short) 1500, 60, 25, 15
         );
         addhandlerore(new ItemStack(IUItem.heavyore.getItem(1)), new ItemStack[]{new ItemStack(IUItem.ore.getItem(7)),
@@ -76,7 +74,7 @@ public class BlockEntityHandlerHeavyOre extends BlockEntityBaseHandlerHeavyOre i
                 (short) 3000, 28, 44, 28
         );
         addhandlerore(new ItemStack(IUItem.heavyore.getItem(2)), new ItemStack[]{new ItemStack(IUItem.ore.getItem(11)),
-                IUItem.classic_ore.getItemStack(BlockClassicOre.Type.lead)}, (short) 5000, 13, 87);
+                IUItem.classic_ore.getItemStack(BlockClassicOre.Type.lead)},(short) 5000, 13, 87);
         addhandlerore(
                 new ItemStack(IUItem.heavyore.getItem(3)),
                 new ItemStack[]{new ItemStack(IUItem.ore.getItem(8)), new ItemStack(IUItem.ore.getItem(6))},
@@ -109,7 +107,7 @@ public class BlockEntityHandlerHeavyOre extends BlockEntityBaseHandlerHeavyOre i
         );
 
         addhandlerore(new ItemStack(IUItem.heavyore.getItem(8)), new ItemStack[]{new ItemStack(IUItem.ore.getItem(13)),
-                        new ItemStack(IUItem.ore.getItem(5)), new ItemStack(Blocks.IRON_ORE)}, (short) 3000
+                        new ItemStack(IUItem.ore.getItem(5)), new ItemStack(Blocks.IRON_ORE)},(short) 3000
                 , 44, 28, 28);
         addhandlerore(
                 new ItemStack(IUItem.heavyore.getItem(9)),
@@ -118,7 +116,8 @@ public class BlockEntityHandlerHeavyOre extends BlockEntityBaseHandlerHeavyOre i
         );
         addhandlerore(new ItemStack(IUItem.heavyore.getItem(10)),
                 new ItemStack[]{new ItemStack(IUItem.ore.getItem(8)),
-                        new ItemStack(IUItem.toriyore.getItem(0)), IUItem.classic_ore.getItemStack(BlockClassicOre.Type.uranium)},
+                        new ItemStack(IUItem.toriyore.getItem(0)), IUItem.classic_ore.getItemStack(BlockClassicOre.Type
+                    .uranium)},
                 (short) 3000,
                 50,
                 25
@@ -133,37 +132,42 @@ public class BlockEntityHandlerHeavyOre extends BlockEntityBaseHandlerHeavyOre i
         );
 
         addhandlerore(new ItemStack(IUItem.heavyore.getItem(11)), new ItemStack[]{new ItemStack(IUItem.ore.getItem(12)),
-                new ItemStack(Blocks.COAL_ORE)}, (short) 4000, 65, 35);
+                new ItemStack(Blocks.COAL_ORE)},(short) 4000, 65, 35);
 
         addhandlerore(new ItemStack(IUItem.heavyore.getItem(12)), new ItemStack[]{new ItemStack(IUItem.ore.getItem(8)),
-                new ItemStack(Blocks.IRON_ORE)}, (short) 4500, 47, 53);
+                new ItemStack(Blocks.IRON_ORE)},(short) 4500, 47, 53);
         addhandlerore(new ItemStack(IUItem.heavyore.getItem(13)), new ItemStack[]{new ItemStack(IUItem.ore.getItem(13)),
-                new ItemStack(IUItem.ore.getItem(5)), new ItemStack(IUItem.ore.getItem(1))}, (short) 4000, 66, 17, 17);
+                new ItemStack(IUItem.ore.getItem(5)), new ItemStack(IUItem.ore.getItem(1))},(short) 4000, 66,
+                17, 17);
         addhandlerore(new ItemStack(IUItem.heavyore.getItem(14)), new ItemStack[]{new ItemStack(Blocks.IRON_ORE),
-                new ItemStack(IUItem.ore.getItem(5))}, (short) 4000, 60, 40);
+                new ItemStack(IUItem.ore.getItem(5))},(short) 4000, 60, 40);
         addhandlerore(new ItemStack(IUItem.heavyore.getItem(15)), new ItemStack[]{new ItemStack(IUItem.ore.getItem(3)),
-                IUItem.tinOre}, (short) 4000, 80, 20);
+                IUItem.tinOre},(short) 4000, 80, 20);
         addhandlerore(
                 new ItemStack(IUItem.ore2.getItem(6)),
-                new ItemStack[]{new ItemStack(IUItem.crafting_elements.getStack(463), 3), new ItemStack(IUItem.crafting_elements.getStack(461), 2),
+                new ItemStack[]{new ItemStack(IUItem.crafting_elements.getStack(463), 3), new ItemStack(IUItem.crafting_elements
+                    .getStack(461), 2),
                         new ItemStack(IUItem.crafting_elements.getStack(462), 3)},
                 (short) 1000, 50, 5, 45
         );
         addhandlerore(
                 new ItemStack(IUItem.ore2.getItem(7)),
-                new ItemStack[]{new ItemStack(IUItem.crafting_elements.getStack(481), 2), new ItemStack(IUItem.crafting_elements.getStack(481)),
+                new ItemStack[]{new ItemStack(IUItem.crafting_elements.getStack(481), 2), new ItemStack(IUItem.crafting_elements
+                    .getStack(481)),
                         new ItemStack(IUItem.crafting_elements.getStack(481))},
                 (short) 1000, 100, 50, 25
         );
         addhandlerore(
                 new ItemStack(IUItem.mineral.getItem(13)),
-                new ItemStack[]{new ItemStack(Blocks.DIAMOND_ORE, 1), new ItemStack(Blocks.EMERALD_ORE, 1),},
+                new ItemStack[]{new ItemStack(Blocks.DIAMOND_ORE, 1), new ItemStack(Blocks.EMERALD_ORE, 1),
+        },
                 (short) 5000, 35, 15
         );
 
         addhandlerore(
                 new ItemStack(IUItem.mineral.getItem(0)),
-                new ItemStack[]{new ItemStack(IUItem.ore3.getItem(0), 1), new ItemStack(Blocks.IRON_ORE, 1), new ItemStack(
+                new ItemStack[]{new ItemStack(IUItem.ore3.getItem(0), 1), new ItemStack(Blocks.IRON_ORE, 1),
+                    new ItemStack(
                         IUItem.ore.getItem(6),
                         1
                 )},
@@ -190,7 +194,8 @@ public class BlockEntityHandlerHeavyOre extends BlockEntityBaseHandlerHeavyOre i
         );
         addhandlerore(
                 new ItemStack(IUItem.mineral.getItem(4)),
-                new ItemStack[]{new ItemStack(IUItem.ore2.getItem(4)), new ItemStack(IUItem.ore.getItem(13)), new ItemStack(IUItem.ore3.getItem(9))},
+                new ItemStack[]{new ItemStack(IUItem.ore2.getItem(4)), new ItemStack(IUItem.ore.getItem(13)),
+                    new ItemStack(IUItem.ore3.getItem(9))},
                 (short) 4000, 50, 25, 25
         );
         addhandlerore(
@@ -215,7 +220,8 @@ public class BlockEntityHandlerHeavyOre extends BlockEntityBaseHandlerHeavyOre i
         );
         addhandlerore(
                 new ItemStack(IUItem.mineral.getItem(9)),
-                new ItemStack[]{new ItemStack(IUItem.ore3.getItem(12)), new ItemStack(IUItem.ore3.getItem(2)), new ItemStack(
+                new ItemStack[]{new ItemStack(IUItem.ore3.getItem(12)), new ItemStack(IUItem.ore3.getItem(2)),
+                    new ItemStack(
                         IUItem.ore3.getItem(
                                 0)
                 )},
@@ -239,20 +245,23 @@ public class BlockEntityHandlerHeavyOre extends BlockEntityBaseHandlerHeavyOre i
 
         addhandlerore(
                 new ItemStack(IUItem.space_ore1.getItem(5), 1),
-                new ItemStack[]{new ItemStack(IUItem.apatite.getItem(0), 1), new ItemStack(IUItem.apatite.getItem(1), 1)},
+                new ItemStack[]{new ItemStack(IUItem.apatite.getItem(0), 1), new ItemStack(IUItem.apatite.getItem(1),
+                    1)},
                 (short) 4000, 50, 50
         );
 
         addhandlerore(
                 new ItemStack(IUItem.space_ore1.getItem(3), 1),
-                new ItemStack[]{new ItemStack(IUItem.apatite.getItem(2), 1), new ItemStack(IUItem.apatite.getItem(3), 1),
+                new ItemStack[]{new ItemStack(IUItem.apatite.getItem(2), 1), new ItemStack(IUItem.apatite.getItem(3),
+                    1),
                         new ItemStack(IUItem.apatite.getItem(4), 1)},
                 (short) 4000, 33, 33, 33
         );
 
         addhandlerore(
                 new ItemStack(IUItem.basaltheavyore.getItem(0)),
-                new ItemStack[]{new ItemStack(Blocks.IRON_ORE), new ItemStack(Blocks.GOLD_ORE), new ItemStack(IUItem.ore2.getItem(4))},
+                new ItemStack[]{new ItemStack(Blocks.IRON_ORE), new ItemStack(Blocks.GOLD_ORE), new ItemStack(IUItem.ore2
+                    .getItem(4))},
                 (short) 1500, 60, 25, 15
         );
         addhandlerore(new ItemStack(IUItem.basaltheavyore.getItem(1)), new ItemStack[]{new ItemStack(IUItem.ore.getItem(7)),
@@ -260,7 +269,7 @@ public class BlockEntityHandlerHeavyOre extends BlockEntityBaseHandlerHeavyOre i
                 (short) 3000, 28, 44, 28
         );
         addhandlerore(new ItemStack(IUItem.basaltheavyore.getItem(2)), new ItemStack[]{new ItemStack(IUItem.ore.getItem(11)),
-                IUItem.classic_ore.getItemStack(BlockClassicOre.Type.lead)}, (short) 5000, 13, 87);
+                IUItem.classic_ore.getItemStack(BlockClassicOre.Type.lead)},(short) 5000, 13, 87);
         addhandlerore(
                 new ItemStack(IUItem.basaltheavyore.getItem(3)),
                 new ItemStack[]{new ItemStack(IUItem.ore.getItem(8)), new ItemStack(IUItem.ore.getItem(6))},
@@ -293,7 +302,7 @@ public class BlockEntityHandlerHeavyOre extends BlockEntityBaseHandlerHeavyOre i
         );
 
         addhandlerore(new ItemStack(IUItem.basaltheavyore.getItem(8)), new ItemStack[]{new ItemStack(IUItem.ore.getItem(13)),
-                        new ItemStack(IUItem.ore.getItem(5)), new ItemStack(Blocks.IRON_ORE)}, (short) 3000
+                        new ItemStack(IUItem.ore.getItem(5)), new ItemStack(Blocks.IRON_ORE)},(short) 3000
                 , 44, 28, 28);
         addhandlerore(
                 new ItemStack(IUItem.basaltheavyore.getItem(9)),
@@ -302,7 +311,8 @@ public class BlockEntityHandlerHeavyOre extends BlockEntityBaseHandlerHeavyOre i
         );
         addhandlerore(new ItemStack(IUItem.heavyore.getItem(10)),
                 new ItemStack[]{new ItemStack(IUItem.ore.getItem(8)),
-                        new ItemStack(IUItem.toriyore.getItem(0)), IUItem.classic_ore.getItemStack(BlockClassicOre.Type.uranium)},
+                        new ItemStack(IUItem.toriyore.getItem(0)), IUItem.classic_ore.getItemStack(BlockClassicOre.Type
+                    .uranium)},
                 (short) 3000,
                 50,
                 25
@@ -310,21 +320,22 @@ public class BlockEntityHandlerHeavyOre extends BlockEntityBaseHandlerHeavyOre i
                 25
         );
         addhandlerore(new ItemStack(IUItem.basaltheavyore.getItem(11)), new ItemStack[]{new ItemStack(IUItem.ore.getItem(12)),
-                new ItemStack(Blocks.COAL_ORE)}, (short) 4000, 65, 35);
+                new ItemStack(Blocks.COAL_ORE)},(short) 4000, 65, 35);
 
         addhandlerore(new ItemStack(IUItem.basaltheavyore.getItem(12)), new ItemStack[]{new ItemStack(IUItem.ore.getItem(8)),
-                new ItemStack(Blocks.IRON_ORE)}, (short) 4500, 47, 53);
+                new ItemStack(Blocks.IRON_ORE)},(short) 4500, 47, 53);
         addhandlerore(new ItemStack(IUItem.basaltheavyore.getItem(13)), new ItemStack[]{new ItemStack(IUItem.ore.getItem(13)),
-                new ItemStack(IUItem.ore.getItem(5)), new ItemStack(IUItem.ore.getItem(1))}, (short) 4000, 66, 17, 17);
+                new ItemStack(IUItem.ore.getItem(5)), new ItemStack(IUItem.ore.getItem(1))},(short) 4000, 66,
+                17, 17);
         addhandlerore(new ItemStack(IUItem.basaltheavyore.getItem(14)), new ItemStack[]{new ItemStack(Blocks.IRON_ORE),
-                new ItemStack(IUItem.ore.getItem(5))}, (short) 4000, 60, 40);
+                new ItemStack(IUItem.ore.getItem(5))},(short) 4000, 60, 40);
         addhandlerore(new ItemStack(IUItem.basaltheavyore.getItem(15)), new ItemStack[]{new ItemStack(IUItem.ore.getItem(3)),
-                IUItem.tinOre}, (short) 4000, 80, 20);
-
+                IUItem.tinOre},(short) 4000, 80, 20);
 
         addhandlerore(
                 new ItemStack(IUItem.basaltheavyore1.getItem(0)),
-                new ItemStack[]{new ItemStack(IUItem.ore3.getItem(0), 1), new ItemStack(Blocks.IRON_ORE, 1), new ItemStack(
+                new ItemStack[]{new ItemStack(IUItem.ore3.getItem(0), 1), new ItemStack(Blocks.IRON_ORE, 1),
+                    new ItemStack(
                         IUItem.ore.getItem(6),
                         1
                 )},
@@ -351,7 +362,8 @@ public class BlockEntityHandlerHeavyOre extends BlockEntityBaseHandlerHeavyOre i
         );
         addhandlerore(
                 new ItemStack(IUItem.basaltheavyore1.getItem(4)),
-                new ItemStack[]{new ItemStack(IUItem.ore2.getItem(4)), new ItemStack(IUItem.ore.getItem(13)), new ItemStack(IUItem.ore3.getItem(9))},
+                new ItemStack[]{new ItemStack(IUItem.ore2.getItem(4)), new ItemStack(IUItem.ore.getItem(13)),
+                    new ItemStack(IUItem.ore3.getItem(9))},
                 (short) 4000, 50, 25, 25
         );
         addhandlerore(
@@ -376,7 +388,8 @@ public class BlockEntityHandlerHeavyOre extends BlockEntityBaseHandlerHeavyOre i
         );
         addhandlerore(
                 new ItemStack(IUItem.basaltheavyore1.getItem(9)),
-                new ItemStack[]{new ItemStack(IUItem.ore3.getItem(12)), new ItemStack(IUItem.ore3.getItem(2)), new ItemStack(
+                new ItemStack[]{new ItemStack(IUItem.ore3.getItem(12)), new ItemStack(IUItem.ore3.getItem(2)),
+                    new ItemStack(
                         IUItem.ore3.getItem(
                                 0)
                 )},
@@ -398,6 +411,4 @@ public class BlockEntityHandlerHeavyOre extends BlockEntityBaseHandlerHeavyOre i
                 (short) 4000, 70, 30
         );
     }
-
-
 }

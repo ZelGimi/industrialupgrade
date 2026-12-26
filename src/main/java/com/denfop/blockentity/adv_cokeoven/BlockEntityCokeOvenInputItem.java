@@ -25,19 +25,18 @@ public class BlockEntityCokeOvenInputItem extends BlockEntityMultiBlockElement i
 
     @Override
     public void addInformation(final ItemStack stack, final List<String> tooltip) {
-
-        tooltip.add(Localization.translate("iu.blastfurnace.info5") + com.denfop.utils.ModUtils.cleanComponentString(new ItemStack(IUItem.ForgeHammer.getItem()).getDisplayName().getString()));
-
+        tooltip.add(Localization.translate("iu.blastfurnace.info5") + new ItemStack(IUItem.ForgeHammer.getItem()).getHoverName()
+                .getString());
     }
 
     @Override
-    public @NotNull <T> LazyOptional<T> getCapability(@NotNull Capability<T> cap, @Nullable Direction facing) {
+    public @NotNull
+    <T> LazyOptional<T> getCapability(@NotNull Capability<T> cap, @Nullable Direction facing) {
         if (this.getMain() != null) {
             return ((BlockEntityMultiBlockBase) this.getMain()).getCapability(cap, facing);
         }
         return super.getCapability(cap, facing);
     }
-
 
     public MultiBlockEntity getTeBlock() {
         return BlockAdvCokeOvenEntity.adv_coke_oven_input;
@@ -46,5 +45,4 @@ public class BlockEntityCokeOvenInputItem extends BlockEntityMultiBlockElement i
     public BlockTileEntity getBlock() {
         return IUItem.adv_cokeoven.getBlock(getTeBlock());
     }
-
 }

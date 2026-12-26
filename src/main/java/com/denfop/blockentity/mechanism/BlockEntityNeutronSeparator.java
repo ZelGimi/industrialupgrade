@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.Recipes;
@@ -41,7 +40,6 @@ import java.util.Set;
 
 public class BlockEntityNeutronSeparator extends BlockEntityElectricMachine implements
         IUpgradableBlock, IUpdateTick, IUpdatableTileEvent, IHasRecipe {
-
     public final InventoryUpgrade upgradeSlot;
     public final InventoryRecipes inputSlotA;
     public final ComponentBaseEnergy qe;
@@ -57,17 +55,18 @@ public class BlockEntityNeutronSeparator extends BlockEntityElectricMachine impl
     protected short progress;
 
     public BlockEntityNeutronSeparator(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismDouble("neutronium_transformer_energy_storage", 0.0D), 0, 1, BlockBaseMachine3Entity.neutronseparator, pos, state);
+        super(ModConfig.mechanismDouble("neutronium_transformer_energy_storage", 0.0D), 0, 1, BlockBaseMachine3Entity.neutronseparator,
+                pos, state);
         Recipes.recipes.addInitRecipes(this);
         this.qe = this.addComponent(ComponentBaseEnergy.asBasicSink(EnergyType.QUANTUM, this, 1000));
         this.progress = 0;
-        this.defaultEnergyConsume = this.energyConsume = ModConfig.mechanismInt("neutron_separator_energy_use", 50);
+        this.defaultEnergyConsume = this.energyConsume = ModConfig.mechanismInt("neutron_separator_energy_use",
+                50);
         this.defaultOperationLength = this.operationLength = 200;
         this.defaultTier = 1;
         this.defaultEnergyStorage = 100;
         this.inputSlotA = new InventoryRecipes(this, "neutron_separator", this);
         this.upgradeSlot = new InventoryUpgrade(this, 4);
-
     }
 
     public static void addRecipe(ItemStack container, ItemStack output) {
@@ -80,7 +79,6 @@ public class BlockEntityNeutronSeparator extends BlockEntityElectricMachine impl
                 )
         );
         ;
-
     }
 
     public void addInformation(ItemStack stack, List<String> tooltip) {
@@ -89,29 +87,30 @@ public class BlockEntityNeutronSeparator extends BlockEntityElectricMachine impl
         }
         if (Keyboard.isKeyDown(Keyboard.KEY_LSHIFT)) {
             tooltip.add(Localization.translate("iu.machines_work_energy") + defaultEnergyConsume + Localization.translate(
-                    "iu.machines_work_energy_type_eu"));
+                    "iu.machines_work_energy_type_qe"));
             tooltip.add(Localization.translate("iu.machines_work_length") + defaultOperationLength);
         }
         super.addInformation(stack, tooltip);
-
+        tooltip.add(Localization.translate("iu.neutron_separator.guide1"));
+        tooltip.add(Localization.translate("iu.neutron_separator.guide2"));
+        tooltip.add(Localization.translate("iu.neutron_separator.guide3"));
     }
 
     public ContainerMenuNeutronSeparator getGuiContainer(final Player var1) {
         return new ContainerMenuNeutronSeparator(var1, this);
-
     }
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
-
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenNeutronSeparator((ContainerMenuNeutronSeparator) menu);
     }
 
     @Override
     public void init() {
-        addRecipe(new ItemStack(IUItem.neutronium.getItem()), new ItemStack(IUItem.crafting_elements.getStack(352), 1));
-
+        addRecipe(new ItemStack(IUItem.neutronium.getItem()), new ItemStack(IUItem.crafting_elements.getStack(352),
+                1));
     }
 
     @Override
@@ -126,7 +125,6 @@ public class BlockEntityNeutronSeparator extends BlockEntityElectricMachine impl
 
     @Override
     public void onUpdate() {
-
     }
 
     public void onLoaded() {
@@ -135,14 +133,11 @@ public class BlockEntityNeutronSeparator extends BlockEntityElectricMachine impl
             inputSlotA.load();
             this.getOutput();
         }
-
-
     }
 
     public void readFromNBT(CompoundTag nbttagcompound) {
         super.readFromNBT(nbttagcompound);
         this.progress = nbttagcompound.getShort("progress");
-
     }
 
     public CompoundTag writeToNBT(CompoundTag nbttagcompound) {
@@ -159,7 +154,6 @@ public class BlockEntityNeutronSeparator extends BlockEntityElectricMachine impl
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     @Override
@@ -200,7 +194,7 @@ public class BlockEntityNeutronSeparator extends BlockEntityElectricMachine impl
             if (this.progress == 0) {
                 initiate(0);
             }
-            this.progress = (short) (this.progress + 1);
+            this.progress = (short)(this.progress + 1);
             this.qe.useEnergy(energyConsume);
             double k = this.progress;
 
@@ -224,9 +218,7 @@ public class BlockEntityNeutronSeparator extends BlockEntityElectricMachine impl
             }
         }
         this.upgradeSlot.tickNoMark();
-
     }
-
 
     public void operate() {
         for (int i = 0; i < 1; i++) {
@@ -252,9 +244,7 @@ public class BlockEntityNeutronSeparator extends BlockEntityElectricMachine impl
         );
     }
 
-
     public double getProgress() {
         return this.guiProgress;
     }
-
 }

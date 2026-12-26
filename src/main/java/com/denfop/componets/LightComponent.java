@@ -18,7 +18,6 @@ public class LightComponent extends AbstractComponent {
         return 15;
     }
 
-
     public int getLightOpacity() {
         return 15;
     }

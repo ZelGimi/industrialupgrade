@@ -21,14 +21,14 @@ import net.minecraft.resources.ResourceLocation;
 import javax.annotation.Nonnull;
 
 public class ScrapboxRecipeCategory extends ScreenMain implements IRecipeCategory<ScrapboxRecipeHandler> {
-
     private final IDrawableStatic bg;
     JeiInform jeiInform;
 
     public ScrapboxRecipeCategory(
             IGuiHelper guiHelper, JeiInform jeiInform
     ) {
-        super(((BlockEntityUpgradeMachineFactory) BlockBaseMachine3Entity.upgrade_machine.getDummyTe()).getGuiContainer(Minecraft.getInstance().player));
+        super(((BlockEntityUpgradeMachineFactory) BlockBaseMachine3Entity.upgrade_machine.getDummyTe()).getGuiContainer(Minecraft
+                .getInstance().player));
         bg = guiHelper.createDrawable(
                 new ResourceLocation(Constants.MOD_ID + ":textures/gui/ScrapboxRecipes.png".toLowerCase()),
                 55,
@@ -51,16 +51,15 @@ public class ScrapboxRecipeCategory extends ScreenMain implements IRecipeCategor
         return Localization.translate(Constants.ABBREVIATION + ".crafting.scrap_box");
     }
 
-
     @Nonnull
     @Override
     public IDrawable getBackground() {
         return bg;
     }
 
-
     @Override
-    public void draw(ScrapboxRecipeHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX, double mouseY) {
+    public void draw(ScrapboxRecipeHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX,
+            double mouseY) {
         float value = (float) recipe.getNeed();
         String text;
         if ((double) value < 0.001) {
@@ -81,6 +80,4 @@ public class ScrapboxRecipeCategory extends ScreenMain implements IRecipeCategor
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guivein.png");
     }
-
-
 }

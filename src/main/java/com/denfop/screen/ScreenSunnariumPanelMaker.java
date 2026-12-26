@@ -17,7 +17,6 @@ import java.util.Collections;
 
 @OnlyIn(Dist.CLIENT)
 public class ScreenSunnariumPanelMaker<T extends ContainerMenuDoubleElectricMachine> extends ScreenMain<ContainerMenuDoubleElectricMachine> {
-
     public final ContainerMenuDoubleElectricMachine container;
 
     public ScreenSunnariumPanelMaker(ContainerMenuDoubleElectricMachine container1) {
@@ -38,25 +37,20 @@ public class ScreenSunnariumPanelMaker<T extends ContainerMenuDoubleElectricMach
         ));
     }
 
-
     protected void drawGuiContainerBackgroundLayer(GuiGraphics poseStack, float f, int x, int y) {
         super.drawGuiContainerBackgroundLayer(poseStack, f, x, y);
         bindTexture(getTexture());
         int xoffset = guiLeft;
         int yoffset = guiTop;
 
-        int progress = (int) (14 * this.container.base.getProgress());
-
+        int progress = (int)(14 * this.container.base.getProgress());
 
         if (progress > 0) {
             drawTexturedModalRect(poseStack, xoffset + 77, yoffset + 36, 177, 15, progress + 1, 15);
         }
-
     }
-
 
     public ResourceLocation getTexture() {
         return new ResourceLocation(Constants.TEXTURES, "textures/gui/GuiSunnariumPanelMaker.png".toLowerCase());
     }
-
 }

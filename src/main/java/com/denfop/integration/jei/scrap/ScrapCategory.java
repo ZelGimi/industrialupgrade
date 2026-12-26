@@ -39,7 +39,6 @@ import java.util.Collections;
 import java.util.List;
 
 public class ScrapCategory extends ScreenMain implements IRecipeCategory<ScrapHandler> {
-
     private final IDrawableStatic bg;
     private final ContainerMenuMultiMachine container1;
     private final ScreenWidget progress_bar;
@@ -78,7 +77,6 @@ public class ScrapCategory extends ScreenMain implements IRecipeCategory<ScrapHa
                     this.progress_bar.setX(xX);
                     this.progress_bar.setY(yY + 19);
                 }
-
             }
         }
         this.componentList.add(progress_bar);
@@ -95,7 +93,6 @@ public class ScrapCategory extends ScreenMain implements IRecipeCategory<ScrapHa
         return Localization.translate(ItemStackHelper.fromData(IUItem.machines_base3, 1, 4).getDescriptionId());
     }
 
-
     @Nonnull
     @Override
     public IDrawable getBackground() {
@@ -103,7 +100,8 @@ public class ScrapCategory extends ScreenMain implements IRecipeCategory<ScrapHa
     }
 
     @Override
-    public void draw(ScrapHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX, double mouseY) {
+    public void draw(ScrapHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX,
+            double mouseY) {
         progress++;
         if (this.energy < 100) {
             energy++;
@@ -124,18 +122,15 @@ public class ScrapCategory extends ScreenMain implements IRecipeCategory<ScrapHa
         final List<ItemStack> inputs = Collections.singletonList(recipe.getInput());
         int i = 0;
         for (; i < inputs.size(); i++) {
-            JeiIngredientHelper.addInputSlot(builder, RecipeIngredientRole.INPUT, slots1.get(i).getJeiX(), slots1.get(i).getJeiY(), recipe, i, inputs.get(i));
-
+            JeiIngredientHelper.addInputSlot(builder, RecipeIngredientRole.INPUT, slots1.get(i).getJeiX(),
+                    slots1.get(i).getJeiY(), recipe, i, inputs.get(i));
         }
         final SlotInvSlot outputSlot = container1.findClassSlot(InventoryOutput.class);
 
         builder.addSlot(RecipeIngredientRole.OUTPUT, outputSlot.getJeiX(), outputSlot.getJeiY()).addItemStack(recipe.getOutput());
     }
 
-
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine3.png");
     }
-
-
 }

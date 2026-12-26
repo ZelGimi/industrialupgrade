@@ -43,10 +43,7 @@ import java.util.*;
 
 import static com.denfop.blocks.BlockTileEntity.*;
 
-
 public class BlockEntityCable extends BlockEntityMultiCable implements EnergyConductor {
-
-
     private final ConductorInfo conductor;
     public boolean addedToEnergyNet;
     public int type;
@@ -77,12 +74,9 @@ public class BlockEntityCable extends BlockEntityMultiCable implements EnergyCon
         capacity = type.capacity;
         loss = type.loss;
 
-
         info.add(ModUtils.getString(capacity) + " " + Localization.translate("iu.generic.text.EUt"));
         info.add(Localization.translate("cable.tooltip.loss", lossFormat.format(loss)));
-
     }
-
 
     public ICableItem getCableItem() {
         return cableType;
@@ -95,7 +89,7 @@ public class BlockEntityCable extends BlockEntityMultiCable implements EnergyCon
 
     public CompoundTag writeToNBT(CompoundTag nbt) {
         super.writeToNBT(nbt);
-        nbt.putByte("cableType", (byte) this.cableType.ordinal());
+        nbt.putByte("cableType",(byte) this.cableType.ordinal());
         return nbt;
     }
 
@@ -121,9 +115,11 @@ public class BlockEntityCable extends BlockEntityMultiCable implements EnergyCon
             this.updateConnectivity();
         }
         NodeStats stats = EnergyNetGlobal.instance.getNodeStats(this, this.level);
-        if ((cableType == CableType.tin || cableType == CableType.copper || cableType == CableType.gold || cableType == CableType.iron) && stats.getEnergyIn() > 0) {
+        if ((cableType == CableType.tin || cableType == CableType.copper || cableType == CableType.gold || cableType == CableType
+                .iron) && stats.getEnergyIn() > 0) {
             AABB aabb = new AABB(this.worldPosition.getX(), this.worldPosition.getY(), this.worldPosition.getZ(),
-                    this.worldPosition.getX() + 1, this.worldPosition.getY() + 1, this.worldPosition.getZ() + 1)
+                    this.worldPosition.getX() + 1, this.worldPosition.getY() + 1, this.worldPosition.getZ()
+                    + 1)
                     .inflate(0.1D, 0.1D, 0.1D);
 
             List<LivingEntity> targets = this.level.getEntitiesOfClass(LivingEntity.class, aabb);
@@ -132,12 +128,11 @@ public class BlockEntityCable extends BlockEntityMultiCable implements EnergyCon
                 if (entity instanceof Player) {
                     Player player = (Player) entity;
                     if (!HazmatLike.hasCompleteHazmat(player)) {
-
-                        entity.hurt(new DamageSource(registry.getHolderOrThrow(DamageTypes.currentObject)), 0.25f);
+                        entity.hurt(new DamageSource(registry.getHolderOrThrow(DamageTypes.currentObject)),
+                                0.25f);
                     }
                 } else if (stats.getEnergyIn() > 0) {
                     entity.hurt(new DamageSource(registry.getHolderOrThrow(DamageTypes.currentObject)), 0.25f);
-
                 }
         }
     }
@@ -150,9 +145,7 @@ public class BlockEntityCable extends BlockEntityMultiCable implements EnergyCon
             MinecraftForge.EVENT_BUS.post(new EnergyTileLoadEvent(this.getWorld(), this, this));
             this.addedToEnergyNet = true;
             this.updateConnectivity();
-
         }
-
     }
 
     public void onUnloaded() {
@@ -160,7 +153,6 @@ public class BlockEntityCable extends BlockEntityMultiCable implements EnergyCon
             MinecraftForge.EVENT_BUS.post(new EnergyTileUnLoadEvent(this.getWorld(), this));
             this.addedToEnergyNet = false;
         }
-
 
         super.onUnloaded();
     }
@@ -171,8 +163,6 @@ public class BlockEntityCable extends BlockEntityMultiCable implements EnergyCon
 
     public void onNeighborChange(BlockState neighbor, BlockPos neighborPos) {
         super.onNeighborChange(neighbor, neighborPos);
-
-
     }
 
     @Override
@@ -195,7 +185,7 @@ public class BlockEntityCable extends BlockEntityMultiCable implements EnergyCon
         Direction[] var4 = Direction.values();
 
         for (Direction dir : var4) {
-            newConnectivity = (byte) (newConnectivity << 1);
+            newConnectivity = (byte)(newConnectivity << 1);
             EnergyTile tile = energyConductorMap.get(dir);
             if (!this.getBlackList().contains(dir)) {
                 if ((tile instanceof EnergyAcceptor && ((EnergyAcceptor) tile).acceptsEnergyFrom(
@@ -205,15 +195,12 @@ public class BlockEntityCable extends BlockEntityMultiCable implements EnergyCon
                         this,
                         dir.getOpposite()
                 ))) {
-                    newConnectivity = (byte) (newConnectivity + 1);
+                    newConnectivity = (byte)(newConnectivity + 1);
                 }
             }
-
-
         }
         setConnectivity(newConnectivity);
         this.cableItem = cableType;
-
     }
 
     public boolean wrenchCanRemove(Player player) {
@@ -334,5 +321,4 @@ public class BlockEntityCable extends BlockEntityMultiCable implements EnergyCon
     public BlockPos getPos() {
         return this.pos;
     }
-
 }

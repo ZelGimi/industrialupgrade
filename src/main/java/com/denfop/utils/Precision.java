@@ -3,7 +3,6 @@ package com.denfop.utils;
 import java.math.BigDecimal;
 
 public class Precision {
-
     private Precision() {
     }
 
@@ -19,5 +18,4 @@ public class Precision {
             return Double.isInfinite(x) ? x : 0.0D / 0.0;
         }
     }
-
 }

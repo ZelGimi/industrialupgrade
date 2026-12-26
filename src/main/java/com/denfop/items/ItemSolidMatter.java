@@ -31,7 +31,6 @@ public class ItemSolidMatter<T extends Enum<T> & SubEnum> extends ItemMain<T> {
             case 7 -> EnumSolidMatter.SUN;
             default -> EnumSolidMatter.MATTER;
         };
-
     }
 
     @Override

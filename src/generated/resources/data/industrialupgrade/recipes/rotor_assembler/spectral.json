@@ -1,0 +1,47 @@
+{
+  "type": "industrialupgrade:rotor_assembler",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:windrod/carbon_rotor_model3",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:windrod/carbon_rotor_model3",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:windrod/carbon_rotor_model3",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:windrod/carbon_rotor_model3",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:corewind/core_wind7",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:rotor/spectral",
+      "nbt": {
+        "damage": 0
+      },
+      "toFluidRecipe": false
+    }
+  ]
+}

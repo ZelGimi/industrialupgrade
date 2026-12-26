@@ -5,13 +5,10 @@ import net.minecraft.world.level.Level;
 import net.minecraftforge.event.level.LevelEvent;
 
 public class PollutionSoilLoadEvent extends LevelEvent {
-
     public final PollutionMechanism tile;
-
 
     public PollutionSoilLoadEvent(Level world, PollutionMechanism energyTile1) {
         super(world);
         this.tile = energyTile1;
     }
-
 }

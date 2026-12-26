@@ -1,6 +1,5 @@
 package com.denfop.screen;
 
-
 import com.denfop.Constants;
 import com.denfop.api.widget.*;
 import com.denfop.blockentity.base.BlockEntityNeutronGenerator;
@@ -15,7 +14,6 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
 public class ScreenNeutronGenerator<T extends ContainerMenuNeutronGenerator> extends ScreenMain<ContainerMenuNeutronGenerator> {
-
     public final ContainerMenuNeutronGenerator container;
     public final String progressLabel;
     public final String amplifierLabel;
@@ -36,15 +34,16 @@ public class ScreenNeutronGenerator<T extends ContainerMenuNeutronGenerator> ext
                 new WidgetDefault<>(new ComponentButton(this.container.base, 0, "") {
                     @Override
                     public String getText() {
-                        return ((BlockEntityNeutronGenerator) this.getEntityBlock()).work ? Localization.translate("turn_off") :
+                        return ((BlockEntityNeutronGenerator) this.getEntityBlock()).work ? Localization.translate("turn_off")
+                        :
                                 Localization.translate("turn_on");
-                    }
+            }
 
                     @Override
                     public boolean active() {
                         return !((BlockEntityNeutronGenerator) this.getEntityBlock()).work;
-                    }
-                })
+            }
+        })
         ));
     }
 
@@ -54,27 +53,19 @@ public class ScreenNeutronGenerator<T extends ContainerMenuNeutronGenerator> ext
         int yMin = (this.height - this.imageHeight) / 2;
         int x = i - xMin;
         int y = j - yMin;
-
     }
 
     protected void drawForegroundLayer(GuiGraphics poseStack, int par1, int par2) {
         super.drawForegroundLayer(poseStack, par1, par2);
         draw(poseStack, this.progressLabel, 8, 28, 4210752);
         draw(poseStack, this.container.base.getProgressAsString(), 18, 39, 4210752);
-
-
     }
-
 
     public String getName() {
         return this.container.base.getName();
     }
 
     public ResourceLocation getTexture() {
-
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine.png");
-
-
     }
-
 }

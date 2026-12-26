@@ -1,0 +1,20 @@
+{
+  "type": "industrialupgrade:comb_macerator",
+  "inputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "forge:storage_blocks/raw_tin",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "tag",
+      "amount": 27,
+      "id": "forge:crushed/tin",
+      "toFluidRecipe": false
+    }
+  ]
+}

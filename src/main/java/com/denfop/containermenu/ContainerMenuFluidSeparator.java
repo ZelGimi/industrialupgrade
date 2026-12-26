@@ -4,7 +4,6 @@ import com.denfop.blockentity.mechanism.BlockEntityFluidSeparator;
 import net.minecraft.world.entity.player.Player;
 
 public class ContainerMenuFluidSeparator extends ContainerMenuFullInv<BlockEntityFluidSeparator> {
-
     public ContainerMenuFluidSeparator(Player entityPlayer, BlockEntityFluidSeparator tileEntity1) {
         super(entityPlayer, tileEntity1, 206);
 
@@ -19,8 +18,5 @@ public class ContainerMenuFluidSeparator extends ContainerMenuFullInv<BlockEntit
                     i, 152, 21 + i * 18
             ));
         }
-
     }
-
-
 }

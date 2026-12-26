@@ -1,6 +1,5 @@
 package com.denfop.integration.jei.sunnarium;
 
-
 import com.denfop.integration.jei.JeiIngredientHelper;
 import com.denfop.integration.jei.IJeiVariantRecipe;
 import com.denfop.api.Recipes;
@@ -12,9 +11,8 @@ import java.util.Arrays;
 import java.util.List;
 
 public class SunnariumHandler implements IJeiVariantRecipe {
-
     private static final List<SunnariumHandler> recipes = new ArrayList<>();
-    
+
     private List<List<ItemStack>> inputVariants = new ArrayList<>();
 private final ItemStack input, input1, input2, input3, output;
     private final BaseMachineRecipe container;
@@ -71,8 +69,6 @@ private final ItemStack input, input1, input2, input3, output;
                     container.input.getInputs().get(3).getInputs().get(0),
                     container.getOutput().items.get(0), container
             ), container);
-
-
         }
     }
 
@@ -84,31 +80,29 @@ private final ItemStack input, input1, input2, input3, output;
         return Arrays.asList(input, input1, input2, input3);
     }
 
-    public ItemStack getInput() { // Получатель входного предмета рецепта.
+    public ItemStack getInput() {
         return input;
     }
 
-    public ItemStack getInput1() { // Получатель входного предмета рецепта.
+    public ItemStack getInput1() {
         return input1;
     }
 
-    public ItemStack getInput2() { // Получатель входного предмета рецепта.
+    public ItemStack getInput2() {
         return input2;
     }
 
-    public ItemStack getInput3() { // Получатель входного предмета рецепта.
+    public ItemStack getInput3() {
         return input3;
     }
 
-    public ItemStack getOutput() { // Получатель выходного предмета рецепта.
+    public ItemStack getOutput() {
         return output.copy();
     }
 
     public boolean matchesInput(ItemStack is) {
         return true;
     }
-
-
 
     @Override
     public void setInputVariants(final List<List<ItemStack>> inputVariants) {

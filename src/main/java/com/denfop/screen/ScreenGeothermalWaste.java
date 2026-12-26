@@ -7,14 +7,14 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
 
 public class ScreenGeothermalWaste<T extends ContainerMenuGeothermalWaste> extends ScreenMain<ContainerMenuGeothermalWaste> {
-
     public ScreenGeothermalWaste(ContainerMenuGeothermalWaste guiContainer) {
         super(guiContainer);
         this.componentList.clear();
     }
 
     @Override
-    protected void drawGuiContainerBackgroundLayer(GuiGraphics poseStack, final float partialTicks, final int mouseX, final int mouseY) {
+    protected void drawGuiContainerBackgroundLayer(GuiGraphics poseStack, final float partialTicks, final int mouseX,
+            final int mouseY) {
         super.drawGuiContainerBackgroundLayer(poseStack, partialTicks, mouseX, mouseY);
         bindTexture();
         RenderSystem.setShaderColor(1, 1, 1, 1);
@@ -29,5 +29,4 @@ public class ScreenGeothermalWaste<T extends ContainerMenuGeothermalWaste> exten
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guigeothermalpump.png");
     }
-
 }

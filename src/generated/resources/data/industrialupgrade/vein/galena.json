@@ -1,0 +1,26 @@
+{
+  "type": "small",
+  "colors": [],
+  "deposit_meta": 2,
+  "enabled": true,
+  "heavy_ore": {
+    "id": "industrialupgrade:heavyore/galena",
+    "meta": 2
+  },
+  "inputs": [
+    {
+      "chance": 26,
+      "id": "industrialupgrade:baseore/silver",
+      "meta": 11
+    },
+    {
+      "chance": 74,
+      "id": "industrialupgrade:classicore/lead",
+      "meta": 2,
+      "properties": {
+        "hasdamage": "true"
+      }
+    }
+  ],
+  "meta": 2
+}

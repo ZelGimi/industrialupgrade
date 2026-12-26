@@ -1,0 +1,32 @@
+{
+  "type": "industrialupgrade:fluid_mixer",
+  "inputs": [
+    {
+      "type": "fluid",
+      "amount": 400,
+      "id": "industrialupgrade:iufluidethylhexanol",
+      "toFluidRecipe": true
+    },
+    {
+      "type": "fluid",
+      "amount": 400,
+      "id": "industrialupgrade:iufluidnitricacid",
+      "toFluidRecipe": true
+    }
+  ],
+  "isFluidRecipe": true,
+  "outputs": [
+    {
+      "type": "fluid",
+      "amount": 400,
+      "id": "industrialupgrade:iufluidethylhexylnitrate",
+      "toFluidRecipe": true
+    },
+    {
+      "type": "fluid",
+      "amount": 400,
+      "id": "minecraft:water",
+      "toFluidRecipe": true
+    }
+  ]
+}

@@ -10,9 +10,7 @@ import net.minecraft.world.entity.player.Player;
 import java.io.IOException;
 
 public class PacketRadiationChunk implements IPacket {
-
     public PacketRadiationChunk() {
-
     }
 
     public PacketRadiationChunk(Radiation radiation) {
@@ -20,8 +18,6 @@ public class PacketRadiationChunk implements IPacket {
         try {
             buffer.writeByte(this.getId());
             EncoderHandler.encode(buffer, radiation, false);
-
-
         } catch (IOException var5) {
             throw new RuntimeException(var5);
         }
@@ -51,5 +47,4 @@ public class PacketRadiationChunk implements IPacket {
     public EnumTypePacket getPacketType() {
         return EnumTypePacket.SERVER;
     }
-
 }

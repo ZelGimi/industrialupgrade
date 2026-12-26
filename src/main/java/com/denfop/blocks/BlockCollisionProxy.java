@@ -3,20 +3,28 @@ package com.denfop.blocks;
 import com.denfop.api.collision.MultiCellCollisionShapeHelper;
 import com.denfop.blockentity.base.BlockEntityBase;
 import com.denfop.blockentity.collision.BlockEntityCollisionProxy;
+import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
-import net.minecraft.world.level.block.*;
-import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.BaseEntityBlock;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.EntityBlock;
+import net.minecraft.world.level.block.RenderShape;
+import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
@@ -35,55 +43,89 @@ import java.util.Collections;
 import java.util.List;
 
 public class BlockCollisionProxy extends BaseEntityBlock implements EntityBlock {
-
     public BlockCollisionProxy() {
         super(BlockBehaviour.Properties.of()
                 .mapColor(MapColor.NONE)
                 .strength(-1.0F, 3600000.0F)
-                .noOcclusion().forceSolidOn()
+                .noOcclusion()
+                .forceSolidOn()
                 .sound(SoundType.STONE)
                 .noLootTable());
     }
 
-    private static double snap(double value) {
-        double eps = 1.0E-6D;
-        if (Math.abs(value) < eps) return 0.0D;
-        if (Math.abs(value - 1.0D) < eps) return 1.0D;
-        return value;
+    @Override
+    public void appendHoverText(
+            ItemStack stack,
+            @Nullable BlockGetter level,
+            List<Component> tooltip,
+            TooltipFlag flag
+    ) {
+        super.appendHoverText(stack, level, tooltip, flag);
     }
+
     @Override
     public boolean hasDynamicShape() {
         return true;
     }
 
-    private static VoxelShape simplifyWalkableShape(VoxelShape shape) {
-        AABB bounds = shape.bounds();
+    private static double snap(double value) {
+        double eps = 1.0E-6D;
 
-        double minX = snap(bounds.minX);
-        double minY = snap(bounds.minY);
-        double minZ = snap(bounds.minZ);
-        double maxX = snap(bounds.maxX);
-        double maxY = snap(bounds.maxY);
-        double maxZ = snap(bounds.maxZ);
-
-        if (minX == 0.0D && maxX == 1.0D && minZ == 0.0D && maxZ == 1.0D) {
-            return Shapes.box(minX, minY, minZ, maxX, maxY, maxZ);
+        if (Math.abs(value) < eps) {
+            return 0.0D;
         }
 
-        return shape;
+        if (Math.abs(value - 1.0D) < eps) {
+            return 1.0D;
+        }
+
+        return value;
     }
+
     @Override
-    public boolean canSurvive(@NotNull BlockState state, @NotNull LevelReader level, @NotNull BlockPos pos) {
+    public boolean canHarvestBlock(
+            BlockState state,
+            BlockGetter level,
+            BlockPos pos,
+            Player player
+    ) {
+        BlockPos masterPos = getMasterPos(level, pos);
+
+        if (masterPos == null) {
+            return false;
+        }
+
+        BlockState masterState =
+                level.getBlockState(masterPos);
+
+        return masterState.getBlock().canHarvestBlock(
+                masterState,
+                level,
+                masterPos,
+                player
+        );
+    }
+
+    @Override
+    public boolean canSurvive(
+            @NotNull BlockState state,
+            @NotNull LevelReader level,
+            @NotNull BlockPos pos
+    ) {
         return true;
     }
 
     @Override
-    public @NotNull FluidState getFluidState(@NotNull BlockState state) {
+    public @NotNull
+    FluidState getFluidState(
+            @NotNull BlockState state
+    ) {
         return Fluids.EMPTY.defaultFluidState();
     }
 
     @Override
-    public @NotNull BlockState updateShape(
+    public @NotNull
+    BlockState updateShape(
             @NotNull BlockState state,
             @NotNull Direction direction,
             @NotNull BlockState neighborState,
@@ -93,13 +135,21 @@ public class BlockCollisionProxy extends BaseEntityBlock implements EntityBlock 
     ) {
         return state;
     }
+
     @Override
-    public @NotNull RenderShape getRenderShape(@NotNull BlockState state) {
+    public @NotNull
+    RenderShape getRenderShape(
+            @NotNull BlockState state
+    ) {
         return RenderShape.INVISIBLE;
     }
 
     @Override
-    public boolean propagatesSkylightDown(BlockState state, BlockGetter level, BlockPos pos) {
+    public boolean propagatesSkylightDown(
+            BlockState state,
+            BlockGetter level,
+            BlockPos pos
+    ) {
         return true;
     }
 
@@ -109,178 +159,367 @@ public class BlockCollisionProxy extends BaseEntityBlock implements EntityBlock 
     }
 
     @Override
-    public boolean useShapeForLightOcclusion(BlockState state) {
+    public boolean useShapeForLightOcclusion(
+            BlockState state
+    ) {
         return false;
     }
 
     @Override
-    public @NotNull VoxelShape getOcclusionShape(@NotNull BlockState state, @NotNull BlockGetter level, @NotNull BlockPos pos) {
+    public @NotNull
+    VoxelShape getOcclusionShape(
+            @NotNull BlockState state,
+            @NotNull BlockGetter level,
+            @NotNull BlockPos pos
+    ) {
         return Shapes.empty();
     }
 
     @Override
-    public @NotNull VoxelShape getShape(@NotNull BlockState state, @NotNull BlockGetter level, @NotNull BlockPos pos, @NotNull CollisionContext context) {
-        return getDelegatedShape(level, pos, false);
+    public @NotNull
+    VoxelShape getShape(
+            @NotNull BlockState state,
+            @NotNull BlockGetter level,
+            @NotNull BlockPos pos,
+            @NotNull CollisionContext context
+    ) {
+        return getDelegatedShape(
+                level,
+                pos,
+                false
+        );
     }
 
     @Override
-    public @NotNull VoxelShape getCollisionShape(@NotNull BlockState state, @NotNull BlockGetter level, @NotNull BlockPos pos, @NotNull CollisionContext context) {
-
-        return getDelegatedShape(level, pos, true);
+    public @NotNull
+    VoxelShape getCollisionShape(
+            @NotNull BlockState state,
+            @NotNull BlockGetter level,
+            @NotNull BlockPos pos,
+            @NotNull CollisionContext context
+    ) {
+        return getDelegatedShape(
+                level,
+                pos,
+                true
+        );
     }
 
     @Override
-    public @NotNull VoxelShape getInteractionShape(@NotNull BlockState state, @NotNull BlockGetter level, @NotNull BlockPos pos) {
-        return getDelegatedShape(level, pos, false);
+    public @NotNull
+    VoxelShape getInteractionShape(
+            @NotNull BlockState state,
+            @NotNull BlockGetter level,
+            @NotNull BlockPos pos
+    ) {
+        return getDelegatedShape(
+                level,
+                pos,
+                false
+        );
     }
 
     @Override
-    public @NotNull VoxelShape getBlockSupportShape(@NotNull BlockState state, @NotNull BlockGetter level, @NotNull BlockPos pos) {
-        return getDelegatedShape(level, pos, true);
+    public @NotNull
+    VoxelShape getBlockSupportShape(
+            @NotNull BlockState state,
+            @NotNull BlockGetter level,
+            @NotNull BlockPos pos
+    ) {
+        return getDelegatedShape(
+                level,
+                pos,
+                true
+        );
     }
 
     @Override
-    public boolean isCollisionShapeFullBlock(BlockState state, BlockGetter level, BlockPos pos) {
+    public boolean canBeReplaced(
+            BlockState state,
+            net.minecraft.world.item.context.BlockPlaceContext context
+    ) {
         return false;
     }
 
     @Override
-    public boolean canBeReplaced(BlockState state, net.minecraft.world.item.context.BlockPlaceContext useContext) {
+    public boolean canBeReplaced(
+            BlockState state,
+            Fluid fluid
+    ) {
         return false;
     }
 
     @Override
-    public boolean canBeReplaced(BlockState state, Fluid fluid) {
-        return false;
-    }
+    public float getDestroyProgress(
+            BlockState state,
+            Player player,
+            BlockGetter level,
+            BlockPos pos
+    ) {
+        BlockPos masterPos = getMasterPos(
+                level,
+                pos
+        );
 
-    @Override
-    public float getDestroyProgress(BlockState state, Player player, BlockGetter level, BlockPos pos) {
-        BlockPos masterPos = getMasterPos(level, pos);
-        if (masterPos != null) {
-            BlockState masterState = level.getBlockState(masterPos);
-            return masterState.getDestroyProgress(player, level, masterPos);
+        if (masterPos == null) {
+            return 0.0F;
         }
-        return 0.0F;
+
+        BlockState masterState =
+                level.getBlockState(masterPos);
+
+        return masterState.getDestroyProgress(
+                player,
+                level,
+                masterPos
+        );
     }
 
     @Override
-    public void attack(BlockState state, Level level, BlockPos pos, Player player) {
-        BlockPos masterPos = getMasterPos(level, pos);
+    public void attack(
+            BlockState state,
+            Level level,
+            BlockPos pos,
+            Player player
+    ) {
+        BlockPos masterPos =
+                getMasterPos(level, pos);
+
         if (masterPos != null) {
-            BlockState masterState = level.getBlockState(masterPos);
-            masterState.attack(level, masterPos, player);
+            BlockState masterState =
+                    level.getBlockState(masterPos);
+
+            masterState.attack(
+                    level,
+                    masterPos,
+                    player
+            );
+
             return;
         }
-        super.attack(state, level, pos, player);
+
+        super.attack(
+                state,
+                level,
+                pos,
+                player
+        );
     }
 
     @Override
-    public void playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
-        BlockPos masterPos = getMasterPos(level, pos);
-        if (masterPos != null) {
-            BlockState masterState = level.getBlockState(masterPos);
-            masterState.getBlock().playerWillDestroy(level, masterPos, masterState, player);
-            return;
+    public void playerWillDestroy(
+            Level level,
+            BlockPos pos,
+            BlockState state,
+            Player player
+    ) {
+        super.playerWillDestroy(
+                level,
+                pos,
+                state,
+                player
+        );
+    }
+
+    @Override
+    public boolean onDestroyedByPlayer(
+            BlockState state,
+            Level level,
+            BlockPos pos,
+            Player player,
+            boolean willHarvest,
+            FluidState fluid
+    ) {
+        BlockPos masterPos =
+                getMasterPos(level, pos);
+
+        if (masterPos == null) {
+            return super.onDestroyedByPlayer(
+                    state,
+                    level,
+                    pos,
+                    player,
+                    willHarvest,
+                    fluid
+            );
         }
-        super.playerWillDestroy(level, pos, state, player);
-    }
 
-    @Override
-    public boolean onDestroyedByPlayer(BlockState state, Level level, BlockPos pos, Player player, boolean willHarvest, FluidState fluid) {
-        BlockPos masterPos = getMasterPos(level, pos);
-        if (masterPos != null) {
-            if (!level.isClientSide) {
-                BlockState masterState = level.getBlockState(masterPos);
-                if (!masterState.isAir()) {
-                    return level.destroyBlock(masterPos, true, player);
-                }
-            }
-            return true;
+        if (level.isClientSide) {
+            return level.setBlock(
+                    pos,
+                    Blocks.AIR.defaultBlockState(),
+                    11
+            );
         }
-        return super.onDestroyedByPlayer(state, level, pos, player, willHarvest, fluid);
+
+        BlockState masterState =
+                level.getBlockState(masterPos);
+
+        if (!masterState.isAir()) {
+            return level.destroyBlock(
+                    masterPos,
+                    true,
+                    player
+            );
+        }
+
+        return level.removeBlock(
+                pos,
+                false
+        );
     }
 
     @Override
-    public List<ItemStack> getDrops(BlockState state, LootParams.Builder builder) {
+    public List<ItemStack> getDrops(
+            BlockState state,
+            LootParams.Builder builder
+    ) {
         return Collections.emptyList();
     }
 
     @Override
-    public ItemStack getCloneItemStack(BlockState state, HitResult target, BlockGetter level, BlockPos pos, Player player) {
-        BlockPos masterPos = getMasterPos(level, pos);
-        if (masterPos != null) {
-            BlockState masterState = level.getBlockState(masterPos);
-            Block masterBlock = masterState.getBlock();
-            return masterBlock.getCloneItemStack(masterState, target, level, masterPos, player);
+    public ItemStack getCloneItemStack(
+            BlockState state,
+            HitResult target,
+            BlockGetter level,
+            BlockPos pos,
+            Player player
+    ) {
+        BlockPos masterPos =
+                getMasterPos(level, pos);
+
+        if (masterPos == null) {
+            return ItemStack.EMPTY;
         }
-        return ItemStack.EMPTY;
+
+        BlockState masterState =
+                level.getBlockState(masterPos);
+
+        Block masterBlock =
+                masterState.getBlock();
+
+        return masterBlock.getCloneItemStack(
+                masterState,
+                target,
+                level,
+                masterPos,
+                player
+        );
     }
 
-    private VoxelShape getDelegatedShape(BlockGetter level, BlockPos pos, boolean collision) {
-        BlockEntity be = level.getBlockEntity(pos);
+    private VoxelShape getDelegatedShape(
+            BlockGetter level,
+            BlockPos pos,
+            boolean collision
+    ) {
+        BlockEntity be =
+                level.getBlockEntity(pos);
+
         if (!(be instanceof BlockEntityCollisionProxy proxy)) {
             return Shapes.empty();
         }
 
-        BlockPos masterPos = proxy.getMasterPos();
+        BlockPos masterPos =
+                proxy.getMasterPos();
+
         if (masterPos == null) {
             return Shapes.empty();
         }
 
-        BlockEntity masterBe = level.getBlockEntity(masterPos);
+        if (masterPos.equals(pos)) {
+            return Shapes.empty();
+        }
+
+        BlockEntity masterBe =
+                level.getBlockEntity(masterPos);
+
         if (!(masterBe instanceof BlockEntityBase master)) {
             return Shapes.empty();
         }
 
-        return MultiCellCollisionShapeHelper.buildClippedShapeForCell(master, masterPos, pos, collision);
+        return MultiCellCollisionShapeHelper
+                .buildClippedShapeForCell(
+                        master,
+                        masterPos,
+                        pos,
+                        collision
+                );
     }
 
-    private @Nullable BlockPos getMasterPos(BlockGetter level, BlockPos pos) {
-        BlockEntity be = level.getBlockEntity(pos);
+    public @Nullable
+    BlockPos getMasterPos(
+            BlockGetter level,
+            BlockPos pos
+    ) {
+        BlockEntity be =
+                level.getBlockEntity(pos);
+
         if (be instanceof BlockEntityCollisionProxy proxy) {
             return proxy.getMasterPos();
         }
+
         return null;
     }
 
     @Override
-    public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
-        if (state.getBlock() != newState.getBlock()) {
-            BlockEntity be = level.getBlockEntity(pos);
-            if (be instanceof BlockEntityCollisionProxy proxy) {
-                if (!level.isClientSide) {
-                    BlockPos masterPos = proxy.getMasterPos();
-                    if (masterPos != null) {
-                        BlockEntity masterBe = level.getBlockEntity(masterPos);
-                        if (masterBe instanceof BlockEntityBase master) {
-                            master.setChanged();
-                        }
-                    }
-                }
-            }
-        }
-        super.onRemove(state, level, pos, newState, movedByPiston);
+    public void onRemove(
+            BlockState state,
+            Level level,
+            BlockPos pos,
+            BlockState newState,
+            boolean movedByPiston
+    ) {
+        super.onRemove(
+                state,
+                level,
+                pos,
+                newState,
+                movedByPiston
+        );
     }
 
     @Override
-    public @NotNull InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-        BlockPos masterPos = getMasterPos(level, pos);
-        if (masterPos != null) {
-            BlockState masterState = level.getBlockState(masterPos);
-            return masterState.use(level, player, hand, new BlockHitResult(
-                    hit.getLocation(),
-                    hit.getDirection(),
-                    masterPos,
-                    hit.isInside()
-            ));
+    public @NotNull
+    InteractionResult use(
+            BlockState state,
+            Level level,
+            BlockPos pos,
+            Player player,
+            InteractionHand hand,
+            BlockHitResult hit
+    ) {
+        BlockPos masterPos =
+                getMasterPos(level, pos);
+
+        if (masterPos == null) {
+            return InteractionResult.PASS;
         }
-        return InteractionResult.PASS;
+
+        BlockState masterState =
+                level.getBlockState(masterPos);
+
+        return masterState.use(
+                level,
+                player,
+                hand,
+                new BlockHitResult(
+                        hit.getLocation(),
+                        hit.getDirection(),
+                        masterPos,
+                        hit.isInside()
+                )
+        );
     }
 
     @Nullable
     @Override
-    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
-        return new BlockEntityCollisionProxy(pos, state);
+    public BlockEntity newBlockEntity(
+            BlockPos pos,
+            BlockState state
+    ) {
+        return new BlockEntityCollisionProxy(
+                pos,
+                state
+        );
     }
 }

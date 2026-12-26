@@ -63,9 +63,11 @@ public class ItemFluidContainer extends Item {
 
     public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> list, TooltipFlag tooltipFlag) {
         super.appendHoverText(stack, level, list, tooltipFlag);
-        IFluidHandlerItem fs = stack.getCapability(ForgeCapabilities.FLUID_HANDLER_ITEM, null).orElse((IFluidHandlerItem) this.initCapabilities(stack, stack.getTag()));
+        IFluidHandlerItem fs = stack.getCapability(ForgeCapabilities.FLUID_HANDLER_ITEM, null).orElse((IFluidHandlerItem) this
+                .initCapabilities(stack, stack.getTag()));
         if (fs.getFluidInTank(0).getFluid() != Fluids.EMPTY) {
-            list.add(Component.literal("< " + Localization.translate(fs.getFluidInTank(0).getFluid().getFluidType().getDescriptionId()) + ", " + fs.getFluidInTank(0).getAmount() + " mB >"));
+            list.add(Component.literal("< " + Localization.translate(fs.getFluidInTank(0).getFluid().getFluidType().getDescriptionId())
+                    + ", " + fs.getFluidInTank(0).getAmount() + " mB >"));
         } else {
             list.add(Component.literal(Localization.translate("iu.item.FluidContainer.Empty")));
         }
@@ -77,11 +79,11 @@ public class ItemFluidContainer extends Item {
             return super.getCraftingRemainingItem(stack);
         } else {
             ItemStack ret = ModUtils.setSize(stack, 1);
-            IFluidHandlerItem handler = stack.getCapability(ForgeCapabilities.FLUID_HANDLER_ITEM, null).orElse((IFluidHandlerItem) this.initCapabilities(stack, stack.getTag()));
+            IFluidHandlerItem handler = stack.getCapability(ForgeCapabilities.FLUID_HANDLER_ITEM, null).orElse((IFluidHandlerItem) this
+                    .initCapabilities(stack, stack.getTag()));
             handler.drain(Integer.MAX_VALUE, IFluidHandler.FluidAction.EXECUTE);
             return handler.getContainer();
         }
-
     }
 
     public ICapabilityProvider initCapabilities(ItemStack stack, @Nullable CompoundTag nbt) {
@@ -127,7 +129,8 @@ public class ItemFluidContainer extends Item {
             if (handler == null) {
                 return null;
             } else {
-                return handler.fill(new FluidStack(fluid, Integer.MAX_VALUE), IFluidHandler.FluidAction.EXECUTE) > 0 ? handler.getContainer() : null;
+                return handler.fill(new FluidStack(fluid, Integer.MAX_VALUE), IFluidHandler.FluidAction.EXECUTE) > 0
+                        ? handler.getContainer() : null;
             }
         }
     }
@@ -145,5 +148,4 @@ public class ItemFluidContainer extends Item {
             }
         }
     }
-
 }

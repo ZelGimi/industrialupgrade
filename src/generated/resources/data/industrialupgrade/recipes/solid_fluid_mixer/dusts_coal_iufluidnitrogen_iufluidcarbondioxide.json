@@ -1,0 +1,50 @@
+{
+  "type": "industrialupgrade:solid_fluid_mixer",
+  "inputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "forge:dusts/coal",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "fluid",
+      "amount": 200,
+      "id": "industrialupgrade:iufluidnitricoxide",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "forge:dusts/coal",
+      "toFluidRecipe": true
+    },
+    {
+      "type": "fluid",
+      "amount": 200,
+      "id": "industrialupgrade:iufluidnitricoxide",
+      "toFluidRecipe": true
+    }
+  ],
+  "isFluidRecipe": true,
+  "outputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "forge:dusts/coal",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "fluid",
+      "amount": 200,
+      "id": "industrialupgrade:iufluidnitrogen",
+      "toFluidRecipe": true
+    },
+    {
+      "type": "fluid",
+      "amount": 100,
+      "id": "industrialupgrade:iufluidcarbondioxide",
+      "toFluidRecipe": true
+    }
+  ]
+}

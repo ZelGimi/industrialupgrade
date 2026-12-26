@@ -32,18 +32,20 @@ import net.minecraftforge.common.Tags;
 import java.util.*;
 
 public class RubTreeFeature extends Feature<NoneFeatureConfiguration> {
-
     public RubTreeFeature(Codec<NoneFeatureConfiguration> codec) {
         super(codec);
     }
 
     protected boolean canGrowInto(Block blockType) {
         BlockState material = blockType.defaultBlockState();
-        return material.isAir() || material.is(BlockTags.LEAVES) || blockType == Blocks.GRASS_BLOCK || blockType == Blocks.DIRT || blockType.defaultBlockState().is(BlockTags.LOGS) || blockType.defaultBlockState().is(BlockTags.LEAVES) || blockType.defaultBlockState().is(BlockTags.SAPLINGS) || blockType == Blocks.VINE || blockType == IUItem.rubWood.getBlock().get() || blockType == IUItem.leaves.getBlock().get();
+        return material.isAir() || material.is(BlockTags.LEAVES) || blockType == Blocks.GRASS_BLOCK || blockType == Blocks
+                .DIRT || blockType.defaultBlockState().is(BlockTags.LOGS) || blockType.defaultBlockState().is(BlockTags
+                .LEAVES) || blockType.defaultBlockState().is(BlockTags.SAPLINGS) || blockType == Blocks.VINE
+                || blockType == IUItem.rubWood.getBlock().get() || blockType == IUItem.leaves.getBlock().get();
     }
 
-
-    public boolean placeInstantly(ServerLevel pLevel, ChunkGenerator generator, BlockState pState, RandomSource pRandom, BlockPos pPos) {
+    public boolean placeInstantly(ServerLevel pLevel, ChunkGenerator generator, BlockState pState, RandomSource pRandom,
+            BlockPos pPos) {
         int i = pRandom.nextInt(5) + pRandom.nextInt(4) + pRandom.nextInt(2);
         WorldGenLevel worldIn = pLevel;
         BlockPos position = pPos;
@@ -54,7 +56,8 @@ public class RubTreeFeature extends Feature<NoneFeatureConfiguration> {
         for (int x = -1; x < 2; x++) {
             for (int z = -1; z < 2; z++) {
                 BlockState state = worldIn.getBlockState(position.offset(x, 0, z));
-                if (state.getMapColor(pLevel, position.offset(x, 0, z)) == MapColor.WOOD || state.getBlock() == IUItem.rubWood.getBlock().get()) {
+                if (state.getMapColor(pLevel, position.offset(x, 0, z)) == MapColor.WOOD || state.getBlock() == IUItem.rubWood
+                        .getBlock().get()) {
                     return false;
                 }
             }
@@ -106,7 +109,6 @@ public class RubTreeFeature extends Feature<NoneFeatureConfiguration> {
                 if (isSoil && position.getY() < worldIn.getHeight() - i - 1) {
                     this.onPlantGrow(state, worldIn, down, position);
                     Holder<Biome> biome = worldIn.getBiome(position);
-
 
                     if (!biome.is(Tags.Biomes.IS_SWAMP) && !biome.is(BiomeTags.IS_JUNGLE)) {
                         for (int i2 = position.getY() - i / 2 + i; i2 <= position.getY() + i + 1 + rand.nextInt(3); ++i2) {
@@ -161,7 +163,8 @@ public class RubTreeFeature extends Feature<NoneFeatureConfiguration> {
                                         for (int k1 = position.getZ() - l2 / 2; k1 <= position.getZ() + l2 / 2; ++k1) {
                                             int l1 = k1 - position.getZ();
 
-                                            if (Math.abs(j1) != l2 || Math.abs(l1) != l2 || rand.nextInt(2) != 0 && k2 != 0) {
+                                            if (Math.abs(j1) != l2 || Math.abs(l1) != l2 || rand.nextInt(2) != 0
+                                                    && k2 != 0) {
                                                 BlockPos blockpos = new BlockPos(i3, i2 - 1, k1);
                                                 BlockState state2 = worldIn.getBlockState(blockpos);
 
@@ -177,7 +180,8 @@ public class RubTreeFeature extends Feature<NoneFeatureConfiguration> {
                                         for (int k1 = position.getZ() - 2; k1 <= position.getZ() + 2; k1 += 4) {
                                             int l1 = k1 - position.getZ();
 
-                                            if (Math.abs(j1) != l2 || Math.abs(l1) != l2 || rand.nextInt(2) != 0 && k2 != 0) {
+                                            if (Math.abs(j1) != l2 || Math.abs(l1) != l2 || rand.nextInt(2) != 0
+                                                    && k2 != 0) {
                                                 BlockPos blockpos = new BlockPos(i3, i2 - 1, k1);
                                                 BlockState state2 = worldIn.getBlockState(blockpos);
                                                 if (state2.isAir()) {
@@ -217,7 +221,8 @@ public class RubTreeFeature extends Feature<NoneFeatureConfiguration> {
                                     for (int k1 = position.getZ() - 2; k1 <= position.getZ() + 2; k1 += 4) {
                                         int l1 = k1 - position.getZ();
 
-                                        if (Math.abs(j1) != l2 || Math.abs(l1) != l2 || rand.nextInt(2) != 0 && k2 != 0) {
+                                        if (Math.abs(j1) != l2 || Math.abs(l1) != l2 || rand.nextInt(2) != 0
+                                                && k2 != 0) {
                                             BlockPos blockpos = new BlockPos(i3, i2, k1);
                                             BlockState state2 = worldIn.getBlockState(blockpos);
                                             if (state2.isAir()) {
@@ -243,7 +248,8 @@ public class RubTreeFeature extends Feature<NoneFeatureConfiguration> {
                                                     .defaultBlockState()
                                                     .setValue(
                                                             BlockRubWood.stateProperty,
-                                                            BlockRubWood.RubberWoodState.getWet(ModUtils.HORIZONTALS[rand.nextInt(
+                                                            BlockRubWood.RubberWoodState.getWet(ModUtils.HORIZONTALS[rand
+                                            .nextInt(
                                                                     4)])
                                                     )
                                     );
@@ -287,7 +293,6 @@ public class RubTreeFeature extends Feature<NoneFeatureConfiguration> {
                             }
                         }
                         return create;
-
                     }
 
                     return true;
@@ -300,10 +305,8 @@ public class RubTreeFeature extends Feature<NoneFeatureConfiguration> {
         }
     }
 
-
     @Override
     public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> p_159749_) {
-
         List<Holder<Biome>> biomes = new LinkedList<>();
 
         int rubberTrees;
@@ -323,7 +326,6 @@ public class RubTreeFeature extends Feature<NoneFeatureConfiguration> {
 
         rubberTrees = 0;
 
-
         for (Holder<Biome> biome : biomes) {
             if (biome != null) {
                 if (biome.is(Tags.Biomes.IS_SWAMP)) {
@@ -337,7 +339,6 @@ public class RubTreeFeature extends Feature<NoneFeatureConfiguration> {
                 }
             }
         }
-
 
         rubberTrees = Math.round((float) rubberTrees * 2);
         rubberTrees /= 2;
@@ -353,7 +354,8 @@ public class RubTreeFeature extends Feature<NoneFeatureConfiguration> {
         for (int x = -1; x < 2; x++) {
             for (int z = -1; z < 2; z++) {
                 BlockState state = worldIn.getBlockState(position.offset(x, 0, z));
-                if (state.getMapColor(worldIn, position.offset(x, 0, z)) == MapColor.WOOD || state.getBlock() == IUItem.rubWood.getBlock().get()) {
+                if (state.getMapColor(worldIn, position.offset(x, 0, z)) == MapColor.WOOD || state.getBlock() == IUItem
+                        .rubWood.getBlock().get()) {
                     return false;
                 }
             }
@@ -405,7 +407,6 @@ public class RubTreeFeature extends Feature<NoneFeatureConfiguration> {
                 if (isSoil && position.getY() < worldIn.getHeight() - i - 1) {
                     this.onPlantGrow(state, worldIn, down, position);
                     Holder<Biome> biome = worldIn.getBiome(position);
-
 
                     if (!biome.is(Tags.Biomes.IS_SWAMP) && !biome.is(BiomeTags.IS_JUNGLE)) {
                         for (int i2 = position.getY() - i / 2 + i; i2 <= position.getY() + i + 1 + rand.nextInt(3); ++i2) {
@@ -460,7 +461,8 @@ public class RubTreeFeature extends Feature<NoneFeatureConfiguration> {
                                         for (int k1 = position.getZ() - l2 / 2; k1 <= position.getZ() + l2 / 2; ++k1) {
                                             int l1 = k1 - position.getZ();
 
-                                            if (Math.abs(j1) != l2 || Math.abs(l1) != l2 || rand.nextInt(2) != 0 && k2 != 0) {
+                                            if (Math.abs(j1) != l2 || Math.abs(l1) != l2 || rand.nextInt(2) != 0
+                                                    && k2 != 0) {
                                                 BlockPos blockpos = new BlockPos(i3, i2 - 1, k1);
                                                 BlockState state2 = worldIn.getBlockState(blockpos);
 
@@ -476,7 +478,8 @@ public class RubTreeFeature extends Feature<NoneFeatureConfiguration> {
                                         for (int k1 = position.getZ() - 2; k1 <= position.getZ() + 2; k1 += 4) {
                                             int l1 = k1 - position.getZ();
 
-                                            if (Math.abs(j1) != l2 || Math.abs(l1) != l2 || rand.nextInt(2) != 0 && k2 != 0) {
+                                            if (Math.abs(j1) != l2 || Math.abs(l1) != l2 || rand.nextInt(2) != 0
+                                                    && k2 != 0) {
                                                 BlockPos blockpos = new BlockPos(i3, i2 - 1, k1);
                                                 BlockState state2 = worldIn.getBlockState(blockpos);
                                                 if (state2.isAir()) {
@@ -516,7 +519,8 @@ public class RubTreeFeature extends Feature<NoneFeatureConfiguration> {
                                     for (int k1 = position.getZ() - 2; k1 <= position.getZ() + 2; k1 += 4) {
                                         int l1 = k1 - position.getZ();
 
-                                        if (Math.abs(j1) != l2 || Math.abs(l1) != l2 || rand.nextInt(2) != 0 && k2 != 0) {
+                                        if (Math.abs(j1) != l2 || Math.abs(l1) != l2 || rand.nextInt(2) != 0
+                                                && k2 != 0) {
                                             BlockPos blockpos = new BlockPos(i3, i2, k1);
                                             BlockState state2 = worldIn.getBlockState(blockpos);
                                             if (state2.isAir()) {
@@ -542,7 +546,8 @@ public class RubTreeFeature extends Feature<NoneFeatureConfiguration> {
                                                     .defaultBlockState()
                                                     .setValue(
                                                             BlockRubWood.stateProperty,
-                                                            BlockRubWood.RubberWoodState.getWet(ModUtils.HORIZONTALS[rand.nextInt(
+                                                            BlockRubWood.RubberWoodState.getWet(ModUtils.HORIZONTALS[rand
+                                            .nextInt(
                                                                     4)])
                                                     )
                                     );
@@ -586,7 +591,6 @@ public class RubTreeFeature extends Feature<NoneFeatureConfiguration> {
                             }
                         }
                         return create;
-
                     }
 
                     return true;
@@ -626,7 +630,6 @@ public class RubTreeFeature extends Feature<NoneFeatureConfiguration> {
                                 BlockTropicalRubWood.stateProperty,
                                 rubberWoodState
                         ));
-
             }
         }
         for (int j2 = 0; j2 < max; ++j2) {
@@ -674,13 +677,13 @@ public class RubTreeFeature extends Feature<NoneFeatureConfiguration> {
                                         rubberWoodState
                                 ));
 
-
                         for (int xx = -1; xx < 2; xx++) {
                             for (int zz = -1; zz < 2; zz++) {
                                 if (xx == 0 && zz == 0) {
                                     continue;
                                 }
-                                if (xx == -1 && zz == -1 || xx == 1 && zz == 1 || xx == 1 && zz == -1 || xx == -1 && zz == 1) {
+                                if (xx == -1 && zz == -1 || xx == 1 && zz == 1 || xx == 1 && zz == -1 || xx ==
+                                        -1 && zz == 1) {
                                     continue;
                                 }
                                 BlockPos upN2 = upN1.offset(xx, 0, zz);
@@ -711,7 +714,8 @@ public class RubTreeFeature extends Feature<NoneFeatureConfiguration> {
                                             if (zz == 0 && yy == 0) {
                                                 continue;
                                             }
-                                            if ((zz == -1 && yy == -1 || zz == 1 && yy == 1 || zz == 1 && yy == -1 || zz == -1 && yy == 1)) {
+                                            if ((zz == -1 && yy == -1 || zz == 1 && yy == 1 || zz == 1 && yy ==
+                                                    -1 || zz == -1 && yy == 1)) {
                                                 continue;
                                             }
 
@@ -722,7 +726,6 @@ public class RubTreeFeature extends Feature<NoneFeatureConfiguration> {
                                     }
                                 }
                             }
-
                         } else if (z == -2) {
                             for (int xx = -1; xx < 2; xx++) {
                                 for (int yy = -1; yy < 2; yy++) {
@@ -764,7 +767,6 @@ public class RubTreeFeature extends Feature<NoneFeatureConfiguration> {
                                 final BlockPos upN2 = upN1.offset(0, j, 0);
                                 pos2 = upN2;
                                 map.put(pos2, leaves);
-
                             }
                         }
                     }
@@ -772,8 +774,8 @@ public class RubTreeFeature extends Feature<NoneFeatureConfiguration> {
                 upN1 = upN.above();
                 for (int xx = -1; xx < 2; xx++) {
                     for (int zz = -1; zz < 2; zz++) {
-
-                        if (!(xx == -1 && zz == -1 || xx == 1 && zz == 1 || xx == 1 && zz == -1 || xx == -1 && zz == 1)) {
+                        if (!(xx == -1 && zz == -1 || xx == 1 && zz == 1 || xx == 1 && zz == -1 || xx == -1
+                                && zz == 1)) {
                             continue;
                         }
                         BlockPos upN2 = upN1.offset(xx, 0, zz);
@@ -786,7 +788,6 @@ public class RubTreeFeature extends Feature<NoneFeatureConfiguration> {
                 upN1 = upN.above().above();
                 for (int xx = -1; xx < 2; xx++) {
                     for (int zz = -1; zz < 2; zz++) {
-
                         if (xx == -1 && zz == -1 || xx == 1 && zz == 1 || xx == 1 && zz == -1 || xx == -1 && zz == 1) {
                             continue;
                         }
@@ -794,7 +795,6 @@ public class RubTreeFeature extends Feature<NoneFeatureConfiguration> {
                         map.put(upN2, leaves);
                     }
                 }
-
             }
 
             if (state2.isAir() || state2.is(BlockTags.LEAVES) || state2.getBlock() == IUItem.rubberSapling.getBlock().get()) {
@@ -807,7 +807,6 @@ public class RubTreeFeature extends Feature<NoneFeatureConfiguration> {
                                     BlockTropicalRubWood.RubberWoodState.getWet(ModUtils.HORIZONTALS[rand.nextInt(
                                             4)])
                             ));
-
                 } else {
                     map.put(position.above(j2), woodBlock
                             .defaultBlockState()
@@ -815,7 +814,6 @@ public class RubTreeFeature extends Feature<NoneFeatureConfiguration> {
                                     BlockTropicalRubWood.stateProperty,
                                     BlockTropicalRubWood.RubberWoodState.plain_y
                             ));
-
                 }
             }
         }
@@ -843,7 +841,8 @@ public class RubTreeFeature extends Feature<NoneFeatureConfiguration> {
                             }
                             BlockPos pos1 = upN.offset(facing.getNormal());
                             final BlockState state1 = worldIn.getBlockState(pos1);
-                            if (state1.isAir() || state1.is(BlockTags.LEAVES) || state1.getBlock() == IUItem.rubberSapling.getBlock().get()) {
+                            if (state1.isAir() || state1.is(BlockTags.LEAVES) || state1.getBlock() == IUItem.rubberSapling
+                                    .getBlock().get()) {
                                 BlockSwampRubWood.RubberWoodState rubberWoodState;
                                 if (facing.getAxis() == Direction.Axis.X) {
                                     rubberWoodState = BlockSwampRubWood.RubberWoodState.plain_x;
@@ -860,13 +859,13 @@ public class RubTreeFeature extends Feature<NoneFeatureConfiguration> {
                                 return false;
                             }
 
-
                             for (int x = -1; x < 2; x++) {
                                 for (int z = -1; z < 2; z++) {
                                     if (x == 0 && z == 0) {
                                         continue;
                                     }
-                                    if (x == -1 && z == -1 || x == 1 && z == 1 || x == 1 && z == -1 || x == -1 && z == 1) {
+                                    if (x == -1 && z == -1 || x == 1 && z == 1 || x == 1 && z == -1 || x ==
+                                            -1 && z == 1) {
                                         continue;
                                     }
 
@@ -879,7 +878,6 @@ public class RubTreeFeature extends Feature<NoneFeatureConfiguration> {
                                     }
                                 }
                             }
-
                         } else if (type == 1) {
                             final Direction prevFacing = facing;
                             facing = Direction.values()[2 + WorldBaseGen.random.nextInt(4)];
@@ -891,7 +889,8 @@ public class RubTreeFeature extends Feature<NoneFeatureConfiguration> {
                             for (int ii = 0; ii < max1; ii++) {
                                 pos1 = pos1.offset(facing.getNormal());
                                 final BlockState state1 = worldIn.getBlockState(pos1);
-                                if (state1.isAir() || state1.is(BlockTags.LEAVES) || state1.getBlock() == IUItem.rubberSapling.getBlock().get()) {
+                                if (state1.isAir() || state1.is(BlockTags.LEAVES) || state1.getBlock() == IUItem.rubberSapling
+                                        .getBlock().get()) {
                                     BlockSwampRubWood.RubberWoodState rubberWoodState;
                                     if (facing.getAxis() == Direction.Axis.X) {
                                         rubberWoodState = BlockSwampRubWood.RubberWoodState.plain_x;
@@ -912,7 +911,8 @@ public class RubTreeFeature extends Feature<NoneFeatureConfiguration> {
                                         if (x == 0 && z == 0) {
                                             continue;
                                         }
-                                        if (x == -1 && z == -1 || x == 1 && z == 1 || x == 1 && z == -1 || x == -1 && z == 1) {
+                                        if (x == -1 && z == -1 || x == 1 && z == 1 || x == 1 && z == -1 || x ==
+                                                -1 && z == 1) {
                                             continue;
                                         }
 
@@ -937,7 +937,8 @@ public class RubTreeFeature extends Feature<NoneFeatureConfiguration> {
                                                     .defaultBlockState()
                                                     .setValue(
                                                             BlockSwampRubWood.stateProperty,
-                                                            BlockSwampRubWood.RubberWoodState.getWet(ModUtils.HORIZONTALS[rand.nextInt(
+                                                            BlockSwampRubWood.RubberWoodState.getWet(ModUtils.HORIZONTALS[rand
+                                            .nextInt(
                                                                     4)])
                                                     )
                                     );
@@ -958,7 +959,8 @@ public class RubTreeFeature extends Feature<NoneFeatureConfiguration> {
                                         if (x == 0 && z == 0) {
                                             continue;
                                         }
-                                        if (x == -1 && z == -1 || x == 1 && z == 1 || x == 1 && z == -1 || x == -1 && z == 1) {
+                                        if (x == -1 && z == -1 || x == 1 && z == 1 || x == 1 && z == -1 || x ==
+                                                -1 && z == 1) {
                                             continue;
                                         }
 
@@ -982,7 +984,8 @@ public class RubTreeFeature extends Feature<NoneFeatureConfiguration> {
                         }
                     }
                 }
-                if (state2.isAir() || state2.is(BlockTags.LEAVES) || state2.getBlock() == IUItem.rubberSapling.getBlock().get()) {
+                if (state2.isAir() || state2.is(BlockTags.LEAVES) || state2.getBlock() == IUItem.rubberSapling.getBlock()
+                        .get()) {
                     if (rand.nextInt(100) <= treeholechance) {
                         treeholechance -= 10;
                         map.put(position.above(j2), woodBlock
@@ -1008,7 +1011,8 @@ public class RubTreeFeature extends Feature<NoneFeatureConfiguration> {
                                     continue;
                                 }
                                 if (j2 >= max - 3) {
-                                    if (x == -1 && z == -1 || x == 1 && z == 1 || x == 1 && z == -1 || x == -1 && z == 1) {
+                                    if (x == -1 && z == -1 || x == 1 && z == 1 || x == 1 && z == -1 || x ==
+                                            -1 && z == 1) {
                                         continue;
                                     }
                                 }
@@ -1070,7 +1074,8 @@ public class RubTreeFeature extends Feature<NoneFeatureConfiguration> {
                 BlockPos upN = position.above(j2);
                 BlockState state2 = worldIn.getBlockState(upN);
                 if (j2 < max - 1) {
-                    if (state2.isAir() || state2.is(BlockTags.LEAVES) || state2.getBlock() == IUItem.rubberSapling.getBlock().get()) {
+                    if (state2.isAir() || state2.is(BlockTags.LEAVES) || state2.getBlock() == IUItem.rubberSapling.getBlock()
+                            .get()) {
                         if (rand.nextInt(100) <= treeholechance) {
                             treeholechance -= 10;
                             map.put(position.above(j2), woodBlock
@@ -1090,7 +1095,8 @@ public class RubTreeFeature extends Feature<NoneFeatureConfiguration> {
                         }
                     }
                 } else if (j2 == max - 1) {
-                    if (state2.isAir() || state2.is(BlockTags.LEAVES) || state2.getBlock() == IUItem.rubberSapling.getBlock().get()) {
+                    if (state2.isAir() || state2.is(BlockTags.LEAVES) || state2.getBlock() == IUItem.rubberSapling.getBlock()
+                            .get()) {
                         if (rand.nextInt(100) <= treeholechance) {
                             treeholechance -= 10;
                             map.put(position.above(j2), woodBlock
@@ -1128,7 +1134,8 @@ public class RubTreeFeature extends Feature<NoneFeatureConfiguration> {
                                     if (Math.abs(x) == Math.abs(z) && Math.abs(x) == 2) {
                                         continue;
                                     }
-                                    if (y == 2 && ((Math.abs(z) == 0 && Math.abs(x) == 3) || (Math.abs(z) == 3 && Math.abs(
+                                    if (y == 2 && ((Math.abs(z) == 0 && Math.abs(x) == 3) || (Math.abs(z) == 3
+                                            && Math.abs(
                                             x) == 0))) {
                                         continue;
                                     }
@@ -1228,7 +1235,6 @@ public class RubTreeFeature extends Feature<NoneFeatureConfiguration> {
                                             BlockSwampRubWood.stateProperty,
                                             rubberWoodState
                                     ));
-
                         }
                     }
                 }
@@ -1247,6 +1253,4 @@ public class RubTreeFeature extends Feature<NoneFeatureConfiguration> {
         BlockState state = world.getBlockState(pos);
         return state.isAir() || state.is(BlockTags.LEAVES) || state.is(BlockTags.LOGS) || canGrowInto(state.getBlock());
     }
-
-
 }

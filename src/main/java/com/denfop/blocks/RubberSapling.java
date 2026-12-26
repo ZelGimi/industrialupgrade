@@ -19,7 +19,8 @@ import static com.denfop.world.WorldBaseGen.RUB_TREE_GENERATOR;
 
 public class RubberSapling extends SaplingBlock {
     public RubberSapling() {
-        super(new RubberTreeGrower(), Properties.of().mapColor(MapColor.PLANT).noCollission().randomTicks().strength(0.0F).instabreak().sound(SoundType.GRASS));
+        super(new RubberTreeGrower(), Properties.of().mapColor(MapColor.PLANT).noCollission().randomTicks().strength(0.0F)
+                .instabreak().sound(SoundType.GRASS));
     }
 
     public List<ItemStack> getDrops(BlockState p_60537_, LootParams.Builder p_60538_) {
@@ -33,8 +34,8 @@ public class RubberSapling extends SaplingBlock {
         if (pState.getValue(STAGE) == 0) {
             pLevel.setBlock(pPos, pState.cycle(STAGE), 4);
         } else {
-            ((RubTreeFeature) RUB_TREE_GENERATOR.get()).placeInstantly(pLevel, pLevel.getChunkSource().getGenerator(), pState, pRandom, pPos);
+            ((RubTreeFeature) RUB_TREE_GENERATOR.get()).placeInstantly(pLevel, pLevel.getChunkSource().getGenerator(),
+                    pState, pRandom, pPos);
         }
-
     }
 }

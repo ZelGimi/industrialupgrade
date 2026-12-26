@@ -1,6 +1,5 @@
 package com.denfop.api.brewage;
 
-
 import net.minecraft.util.Tuple;
 
 import java.util.LinkedList;

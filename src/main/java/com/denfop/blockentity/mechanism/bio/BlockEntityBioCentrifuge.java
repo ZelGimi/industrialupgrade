@@ -12,8 +12,6 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityBioCentrifuge extends BlockEntityBioMultiMachine {
-
-
     public BlockEntityBioCentrifuge(BlockPos pos, BlockState state) {
         super(
                 EnumMultiMachine.Centrifuge.usagePerTick,
@@ -35,11 +33,8 @@ public class BlockEntityBioCentrifuge extends BlockEntityBioMultiMachine {
         return EnumMultiMachine.Centrifuge;
     }
 
-
     @Override
     public SoundEvent getSound() {
         return EnumSound.steam.getSoundEvent();
     }
-
-
 }

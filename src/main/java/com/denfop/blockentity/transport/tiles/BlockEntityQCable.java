@@ -1,6 +1,5 @@
 package com.denfop.blockentity.transport.tiles;
 
-
 import com.denfop.api.blockentity.MultiBlockEntity;
 import com.denfop.api.energy.networking.ConductorInfo;
 import com.denfop.api.otherenergies.common.*;
@@ -18,10 +17,7 @@ import net.minecraftforge.common.MinecraftForge;
 import java.io.IOException;
 import java.util.*;
 
-
 public class BlockEntityQCable extends BlockEntityMultiCable implements IConductor {
-
-
     public boolean addedToEnergyNet;
     protected QEType cableType;
     Map<Direction, ITile> energyConductorMap = new HashMap<>();
@@ -61,7 +57,6 @@ public class BlockEntityQCable extends BlockEntityMultiCable implements IConduct
         this.cable = cable;
     }
 
-
     @Override
     public BlockPos getBlockPos() {
         return this.pos;
@@ -74,14 +69,15 @@ public class BlockEntityQCable extends BlockEntityMultiCable implements IConduct
 
     public CompoundTag writeToNBT(CompoundTag nbt) {
         super.writeToNBT(nbt);
-        nbt.putByte("cableType", (byte) this.cableType.ordinal());
+        nbt.putByte("cableType",(byte) this.cableType.ordinal());
         return nbt;
     }
 
     @Override
     public void updateTileServer(final Player var1, final double var2) {
         super.updateTileServer(var1, var2);
-        MinecraftForge.EVENT_BUS.post(new EnergyEvent(this.getWorld(), EnumTypeEvent.UNLOAD, EnergyType.QUANTUM, this));
+        MinecraftForge.EVENT_BUS.post(new EnergyEvent(this.getWorld(), EnumTypeEvent.UNLOAD, EnergyType.QUANTUM,
+                this));
         this.needUpdate = true;
     }
 
@@ -91,7 +87,8 @@ public class BlockEntityQCable extends BlockEntityMultiCable implements IConduct
         if (this.needUpdate) {
             this.energyConductorMap.clear();
             validReceivers.clear();
-            MinecraftForge.EVENT_BUS.post(new EnergyEvent(this.getWorld(), EnumTypeEvent.LOAD, EnergyType.QUANTUM, this));
+            MinecraftForge.EVENT_BUS.post(new EnergyEvent(this.getWorld(), EnumTypeEvent.LOAD, EnergyType.QUANTUM,
+                    this));
             this.needUpdate = false;
             this.updateConnectivity();
         }
@@ -106,20 +103,19 @@ public class BlockEntityQCable extends BlockEntityMultiCable implements IConduct
         if (!this.getWorld().isClientSide && !addedToEnergyNet) {
             this.energyConductorMap.clear();
             this.validReceivers.clear();
-            MinecraftForge.EVENT_BUS.post(new EnergyEvent(this.getWorld(), EnumTypeEvent.LOAD, EnergyType.QUANTUM, this));
+            MinecraftForge.EVENT_BUS.post(new EnergyEvent(this.getWorld(), EnumTypeEvent.LOAD, EnergyType.QUANTUM,
+                    this));
             this.addedToEnergyNet = true;
             this.updateConnectivity();
-
         }
-
     }
 
     public void onUnloaded() {
         if (!this.getWorld().isClientSide && this.addedToEnergyNet) {
-            MinecraftForge.EVENT_BUS.post(new EnergyEvent(this.getWorld(), EnumTypeEvent.UNLOAD, EnergyType.QUANTUM, this));
+            MinecraftForge.EVENT_BUS.post(new EnergyEvent(this.getWorld(), EnumTypeEvent.UNLOAD, EnergyType.QUANTUM,
+                    this));
             this.addedToEnergyNet = false;
         }
-
 
         super.onUnloaded();
     }
@@ -128,13 +124,11 @@ public class BlockEntityQCable extends BlockEntityMultiCable implements IConduct
         return energyConductorMap;
     }
 
-
     public void onNeighborChange(BlockState neighbor, BlockPos neighborPos) {
         super.onNeighborChange(neighbor, neighborPos);
         if (!this.getWorld().isClientSide) {
             this.updateConnectivity();
         }
-
     }
 
     public void updateConnectivity() {
@@ -142,7 +136,7 @@ public class BlockEntityQCable extends BlockEntityMultiCable implements IConduct
         Direction[] var4 = Direction.values();
         final Map<Direction, ITile> map = this.energyConductorMap;
         for (Direction dir : var4) {
-            newConnectivity = (byte) (newConnectivity << 1);
+            newConnectivity = (byte)(newConnectivity << 1);
             final ITile tile = map.get(dir);
             if (dir != null && !getBlackList().contains(dir)) {
                 if (tile instanceof IAcceptor && ((IAcceptor) tile).acceptsFrom(
@@ -152,11 +146,9 @@ public class BlockEntityQCable extends BlockEntityMultiCable implements IConduct
                         this,
                         dir.getOpposite()
                 )) {
-                    newConnectivity = (byte) (newConnectivity + 1);
+                    newConnectivity = (byte)(newConnectivity + 1);
                 }
             }
-
-
         }
 
         setConnectivity(newConnectivity);
@@ -176,7 +168,6 @@ public class BlockEntityQCable extends BlockEntityMultiCable implements IConduct
     }
 
     public boolean canInteractWith() {
-
         return true;
     }
 
@@ -238,7 +229,6 @@ public class BlockEntityQCable extends BlockEntityMultiCable implements IConduct
         }
     }
 
-
     @Override
     public EnergyType getEnergyType() {
         return EnergyType.QUANTUM;
@@ -253,7 +243,6 @@ public class BlockEntityQCable extends BlockEntityMultiCable implements IConduct
     public List<EnergyType> getEnergies() {
         return null;
     }
-
 
     public CustomPacketBuffer writePacket() {
         final CustomPacketBuffer packet = super.writePacket();
@@ -276,6 +265,4 @@ public class BlockEntityQCable extends BlockEntityMultiCable implements IConduct
             throw new RuntimeException(e);
         }
     }
-
-
 }

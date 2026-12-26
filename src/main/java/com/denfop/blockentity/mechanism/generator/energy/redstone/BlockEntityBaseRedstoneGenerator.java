@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism.generator.energy.redstone;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.api.blockentity.MultiBlockEntity;
 import com.denfop.api.container.CustomWorldContainer;
@@ -33,20 +32,17 @@ import java.io.IOException;
 import java.util.List;
 
 public class BlockEntityBaseRedstoneGenerator extends BlockEntityElectricMachine implements IType {
-
-
     public final double coef;
     public final InventoryRedstoneGenerator slot;
-
 
     public int fuel = 0;
     public int max_fuel = 400;
     public int redstone_coef = 1;
 
     public BlockEntityBaseRedstoneGenerator(double coef, int tier, MultiBlockEntity block, BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismDouble("base_redstone_generator_energy_storage", 0.0D), tier, 0, block, pos, state);
+        super(ModConfig.mechanismDouble("base_redstone_generator_energy_storage", 0.0D), tier, 0, block, pos,
+                state);
         energy = this.addComponent(Energy.asBasicSource(this, 150000 * coef, tier));
-
 
         this.coef = coef;
         this.slot = new InventoryRedstoneGenerator(this);
@@ -58,7 +54,6 @@ public class BlockEntityBaseRedstoneGenerator extends BlockEntityElectricMachine
         if (this.getActive()) {
             ModUtils.showFlames(this.getWorld(), this.pos, this.getFacing());
         }
-
     }
 
     @Override
@@ -69,7 +64,6 @@ public class BlockEntityBaseRedstoneGenerator extends BlockEntityElectricMachine
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     @Override
@@ -83,7 +77,6 @@ public class BlockEntityBaseRedstoneGenerator extends BlockEntityElectricMachine
         return packet;
     }
 
-
     public void addInformation(ItemStack stack, List<String> tooltip) {
         if (!Keyboard.isKeyDown(Keyboard.KEY_LSHIFT)) {
             tooltip.add(Localization.translate("press.lshift"));
@@ -93,7 +86,6 @@ public class BlockEntityBaseRedstoneGenerator extends BlockEntityElectricMachine
         }
 
         super.addInformation(stack, tooltip);
-
     }
 
     @Override
@@ -140,16 +132,12 @@ public class BlockEntityBaseRedstoneGenerator extends BlockEntityElectricMachine
             this.energy.addEnergy(25 * this.coef * redstone_coef);
             fuel = Math.max(0, this.fuel - 1);
         }
-
-
     }
 
     public int gaugeFuelScaled(int i) {
         if (this.fuel <= 0) {
             return 0;
         } else {
-
-
             return Math.min(this.fuel * i / this.max_fuel, i);
         }
     }
@@ -160,7 +148,7 @@ public class BlockEntityBaseRedstoneGenerator extends BlockEntityElectricMachine
     }
 
     public int gaugeStorageScaled(int i) {
-        return (int) (this.energy.getEnergy() * (double) i / this.energy.getCapacity());
+        return (int)(this.energy.getEnergy() * (double) i / this.energy.getCapacity());
     }
 
     public CompoundTag writeToNBT(CompoundTag nbt) {
@@ -174,10 +162,10 @@ public class BlockEntityBaseRedstoneGenerator extends BlockEntityElectricMachine
     }
 
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player entityPlayer, ContainerMenuBase<? extends CustomWorldContainer> isAdmin) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player entityPlayer,
+            ContainerMenuBase<? extends CustomWorldContainer> isAdmin) {
         return new ScreenRedstoneGenerator((ContainerMenuRedstoneGenerator) isAdmin);
     }
-
 
     @Override
     public EnumTypeStyle getStyle() {
@@ -188,5 +176,4 @@ public class BlockEntityBaseRedstoneGenerator extends BlockEntityElectricMachine
     public SoundEvent getSound() {
         return null;
     }
-
 }

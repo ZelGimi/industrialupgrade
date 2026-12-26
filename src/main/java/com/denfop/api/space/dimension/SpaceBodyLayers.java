@@ -7,7 +7,6 @@ import java.util.HashMap;
 import java.util.Map;
 
 public final class SpaceBodyLayers {
-
     public static final String STONE = "stone";
     public static final String COBBLE = "cobble";
     public static final String TOP = "top";

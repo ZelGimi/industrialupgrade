@@ -9,9 +9,7 @@ import com.denfop.utils.Localization;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
 
-
 public class ScreenEnergyController<T extends ContainerMenuController> extends ScreenMain<ContainerMenuController> {
-
     public final ContainerMenuController container;
     boolean hoverFind;
     boolean hoverUpdate;
@@ -42,15 +40,19 @@ public class ScreenEnergyController<T extends ContainerMenuController> extends S
         hoverFind = false;
         hoverUpdate = false;
         if (par1 >= 130 && par1 <= 155 && par2 >= 17 && par2 <= 39) {
-            new AdvancedTooltipWidget(this, 130, 17, 155, 39).withTooltip(Localization.translate("button.find_energypaths")).drawForeground(poseStack, par1, par2);
+            new AdvancedTooltipWidget(this, 130, 17, 155, 39).withTooltip(Localization.translate("button.find_energypaths"))
+                    .drawForeground(poseStack, par1, par2);
             hoverFind = true;
         }
         if (par1 >= 130 && par1 <= 155 && par2 >= 17 + 25 && par2 <= 39 + 25) {
-            new AdvancedTooltipWidget(this, 130, 17 + 25, 155, 39 + 25).withTooltip(Localization.translate("button" +
+            new AdvancedTooltipWidget(this, 130, 17 + 25, 155, 39 + 25).withTooltip(Localization.translate("button"
+                    +
                     ".set_value_energypaths")).drawForeground(poseStack, par1, par2);
             hoverUpdate = true;
         }
-        draw(poseStack, Localization.translate("iu.energy_controller_info") + (this.container.base.size), 66 - getStringWidth(Localization.translate("iu.energy_controller_info") + (this.container.base.size)) / 2, 37,
+        draw(poseStack, Localization.translate("iu.energy_controller_info") + (this.container.base.size), 66
+                - getStringWidth(Localization.translate("iu.energy_controller_info") + (this.container.base.size)) / 2,
+                37,
                 2157374
         );
     }
@@ -62,17 +64,13 @@ public class ScreenEnergyController<T extends ContainerMenuController> extends S
         this.drawTexturedModalRect(poseStack, this.guiLeft + 130, this.guiTop + 17 + 25, 200, 26, 22, 22);
         if (hoverFind) {
             this.drawTexturedModalRect(poseStack, this.guiLeft + 130, this.guiTop + 17, 223, 1, 22, 22);
-
         }
         if (hoverUpdate) {
             this.drawTexturedModalRect(poseStack, this.guiLeft + 130, this.guiTop + 17 + 25, 223, 26, 22, 22);
-
         }
     }
-
 
     public ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine.png");
     }
-
 }

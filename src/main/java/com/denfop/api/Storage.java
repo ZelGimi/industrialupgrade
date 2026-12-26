@@ -1,9 +1,7 @@
 package com.denfop.api;
 
 public interface Storage {
-
     double getEUCapacity();
-
 
     int getTier();
 
@@ -16,5 +14,4 @@ public interface Storage {
     double getEUStored();
 
     double getOutput();
-
 }

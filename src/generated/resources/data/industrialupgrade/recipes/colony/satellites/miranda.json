@@ -1,0 +1,30 @@
+{
+  "type": "industrialupgrade:colony_resource_add",
+  "body": "miranda",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:blockspace3/miranda_thallium",
+      "level": 10
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:blockspace3/miranda_zirconium",
+      "level": 20
+    },
+    {
+      "type": "fluid",
+      "amount": 1,
+      "id": "industrialupgrade:iufluidsulfurtrioxide",
+      "level": 15
+    },
+    {
+      "type": "fluid",
+      "amount": 1,
+      "id": "industrialupgrade:iufluidnitrogenoxy",
+      "level": 25
+    }
+  ]
+}

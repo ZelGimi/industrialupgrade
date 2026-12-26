@@ -28,8 +28,6 @@ import net.minecraftforge.network.NetworkHooks;
 import javax.annotation.Nonnull;
 
 public class ItemBook extends Item implements IItemStackInventory, IItemTab, IUpdatableItemStackEvent {
-
-
     private final String internalName;
     private String nameItem;
 
@@ -60,7 +58,6 @@ public class ItemBook extends Item implements IItemStackInventory, IItemTab, IUp
     public String getUnlocalizedName() {
         return "item." + this.internalName + ".name";
     }
-
 
     public void save(ItemStack stack, Player player) {
         final CompoundTag nbt = ModUtils.nbt(stack);
@@ -95,8 +92,6 @@ public class ItemBook extends Item implements IItemStackInventory, IItemTab, IUp
                 }
             }
         }
-
-
     }
 
     @Override
@@ -124,13 +119,12 @@ public class ItemBook extends Item implements IItemStackInventory, IItemTab, IUp
             growingBuffer.writeByte(1);
 
             growingBuffer.flip();
-            NetworkHooks.openScreen((ServerPlayer) player, getInventory(player, player.getItemInHand(hand)), buf -> buf.writeBytes(growingBuffer));
+            NetworkHooks.openScreen((ServerPlayer) player, getInventory(player, player.getItemInHand(hand)),
+                    buf -> buf.writeBytes(growingBuffer));
         }
 
         return InteractionResultHolder.success(player.getItemInHand(hand));
-
     }
-
 
     @Override
     public CustomWorldContainer getInventory(Player player, ItemStack stack) {
@@ -144,7 +138,6 @@ public class ItemBook extends Item implements IItemStackInventory, IItemTab, IUp
 
     @Override
     public void updateField(String name, CustomPacketBuffer buffer, ItemStack stack) {
-
     }
 
     @Override

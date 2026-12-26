@@ -9,7 +9,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityCyclotronParticleAccelerator extends BlockEntityMultiBlockElement implements IParticleAccelerator {
-
     public BlockEntityCyclotronParticleAccelerator(BlockPos pos, BlockState state) {
         super(BlockCyclotronEntity.cyclotron_particle_accelerator, pos, state);
     }
@@ -23,5 +22,4 @@ public class BlockEntityCyclotronParticleAccelerator extends BlockEntityMultiBlo
     public BlockTileEntity getBlock() {
         return IUItem.cyclotron.getBlock(getTeBlock());
     }
-
 }

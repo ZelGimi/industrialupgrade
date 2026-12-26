@@ -1,0 +1,38 @@
+{
+  "type": "industrialupgrade:item_divider_fluid",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:spacestone1/miranda_stone",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:spacestone1/miranda_stone",
+      "toFluidRecipe": true
+    }
+  ],
+  "isFluidRecipe": true,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:spacestone1/miranda_stone",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "fluid",
+      "amount": 100,
+      "id": "industrialupgrade:iufluidnitricoxide",
+      "toFluidRecipe": true
+    },
+    {
+      "type": "fluid",
+      "amount": 150,
+      "id": "industrialupgrade:iufluidsulfurtrioxide",
+      "toFluidRecipe": true
+    }
+  ]
+}

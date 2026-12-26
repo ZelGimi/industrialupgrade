@@ -10,12 +10,10 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityPhotonicCentrifuge extends BlockEntityMultiMachine {
-
     public BlockEntityPhotonicCentrifuge(BlockPos pos, BlockState state) {
         super(
                 EnumMultiMachine.Pho_Centrifuge, BlocksPhotonicMachine.photonic_centrifuge, pos, state
         );
-
     }
 
     @Override
@@ -36,6 +34,4 @@ public class BlockEntityPhotonicCentrifuge extends BlockEntityMultiMachine {
     public EnumMultiMachine getMachine() {
         return EnumMultiMachine.Pho_Centrifuge;
     }
-
-
 }

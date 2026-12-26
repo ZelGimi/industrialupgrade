@@ -88,12 +88,11 @@ public class EnergyForgeSink extends EnergyForge implements EnergySink {
     @Override
     public void receiveEnergy(Direction direction, double var2) {
         IEnergyStorage energyStorage = storages.get(direction);
-        energyStorage.receiveEnergy((int) (var2 * 4), false);
+        energyStorage.receiveEnergy((int)(var2 * 4), false);
     }
 
     @Override
     public void receiveEnergy(double var2) {
-
     }
 
     @Override

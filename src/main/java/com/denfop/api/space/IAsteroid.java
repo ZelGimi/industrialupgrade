@@ -1,12 +1,10 @@
 package com.denfop.api.space;
 
-
 import net.minecraft.resources.ResourceLocation;
 
 import java.util.List;
 
 public interface IAsteroid extends IBody {
-
     ResourceLocation getResource();
 
     List<IBaseResource> getResources();
@@ -28,5 +26,4 @@ public interface IAsteroid extends IBody {
     double getMinDistance();
 
     double getMaxDistance();
-
 }

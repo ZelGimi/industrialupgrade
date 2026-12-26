@@ -8,7 +8,6 @@ import net.minecraftforge.server.ServerLifecycleHooks;
 
 @Mod.EventBusSubscriber(modid = "industrialupgrade", bus = Mod.EventBusSubscriber.Bus.FORGE)
 public final class GasSensorServerEvents {
-
     private GasSensorServerEvents() {
     }
 

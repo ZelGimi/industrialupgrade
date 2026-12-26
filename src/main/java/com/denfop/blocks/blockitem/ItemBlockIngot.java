@@ -19,7 +19,6 @@ public class ItemBlockIngot extends ItemBlockCore<BlocksIngot.Type> implements I
 
     public String getDescriptionId() {
         if (this.nameItem == null) {
-
             this.nameItem = "iu." + this.getElement().getName() + "_block.name";
         }
 
@@ -29,7 +28,6 @@ public class ItemBlockIngot extends ItemBlockCore<BlocksIngot.Type> implements I
     @Override
     public String[] getTags() {
         String name = getElement().getName();
-
 
         return new String[]{"forge:storage_blocks/" + name.replace("_", ""), "forge:storage_blocks"};
     }

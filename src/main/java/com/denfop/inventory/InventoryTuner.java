@@ -7,7 +7,6 @@ import com.denfop.items.modules.ItemAdditionModule;
 import net.minecraft.world.item.ItemStack;
 
 public class InventoryTuner extends Inventory implements ITypeSlot {
-
     private int stackSizeLimit;
 
     public InventoryTuner(BlockEntityInventory base1) {
@@ -16,9 +15,8 @@ public class InventoryTuner extends Inventory implements ITypeSlot {
     }
 
     public boolean canPlaceItem(final int index, ItemStack itemStack) {
-
-        return itemStack.getItem() instanceof ItemAdditionModule && ((ItemAdditionModule<?>) itemStack.getItem()).getElement().getId() == 10;
-
+        return itemStack.getItem() instanceof ItemAdditionModule && ((ItemAdditionModule<?>) itemStack.getItem()).getElement()
+                .getId() == 10;
     }
 
     @Override
@@ -33,5 +31,4 @@ public class InventoryTuner extends Inventory implements ITypeSlot {
     public void setStackSizeLimit(int stackSizeLimit) {
         this.stackSizeLimit = stackSizeLimit;
     }
-
 }

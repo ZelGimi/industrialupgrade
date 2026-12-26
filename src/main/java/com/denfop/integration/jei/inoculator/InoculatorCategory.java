@@ -36,7 +36,6 @@ import java.util.Arrays;
 import java.util.List;
 
 public class InoculatorCategory extends ScreenMain implements IRecipeCategory<InoculatorHandler> {
-
     private final IDrawableStatic bg;
     private final JeiInform jeiInform;
     private final ContainerMenuEnchanterBooks container1;
@@ -47,7 +46,8 @@ public class InoculatorCategory extends ScreenMain implements IRecipeCategory<In
     public InoculatorCategory(
             IGuiHelper guiHelper, JeiInform jeiInform
     ) {
-        super(((BlockEntityEnchanterBooks) BlockBaseMachine3Entity.enchanter_books.getDummyTe()).getGuiContainer(Minecraft.getInstance().player));
+        super(((BlockEntityEnchanterBooks) BlockBaseMachine3Entity.enchanter_books.getDummyTe()).getGuiContainer(Minecraft
+                .getInstance().player));
         this.jeiInform = jeiInform;
         this.title = net.minecraft.network.chat.Component.literal(getTitles());
         bg = guiHelper.createDrawable(new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine" +
@@ -66,13 +66,11 @@ public class InoculatorCategory extends ScreenMain implements IRecipeCategory<In
         this.componentList.add(progress_bar);
     }
 
-
     @Nonnull
     @Override
     public String getTitles() {
         return Localization.translate(JEICompat.getBlockStack(BlockBaseMachine3Entity.inoculator).getDescriptionId());
     }
-
 
     @Nonnull
     @Override
@@ -81,7 +79,8 @@ public class InoculatorCategory extends ScreenMain implements IRecipeCategory<In
     }
 
     @Override
-    public void draw(InoculatorHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX, double mouseY) {
+    public void draw(InoculatorHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX,
+            double mouseY) {
         progress++;
         if (this.energy < 100) {
             energy++;
@@ -97,21 +96,18 @@ public class InoculatorCategory extends ScreenMain implements IRecipeCategory<In
         bindTexture(getTexture());
     }
 
-
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, InoculatorHandler recipes, IFocusGroup focuses) {
         final List<SlotInvSlot> slots1 = container1.findClassSlots(InventoryRecipes.class);
         final List<ItemStack> inputs = Arrays.asList(recipes.getInput(), recipes.getInput1());
         int i = 0;
         for (; i < inputs.size(); i++) {
-            JeiIngredientHelper.addInputSlot(builder, RecipeIngredientRole.INPUT, slots1.get(i).getJeiX(), slots1.get(i).getJeiY(), recipes, i, inputs.get(i));
-
-
+            JeiIngredientHelper.addInputSlot(builder, RecipeIngredientRole.INPUT, slots1.get(i).getJeiX(),
+                    slots1.get(i).getJeiY(), recipes, i, inputs.get(i));
         }
 
         final SlotInvSlot outputSlot = container1.findClassSlot(InventoryOutput.class);
         builder.addSlot(RecipeIngredientRole.OUTPUT, outputSlot.getJeiX(), outputSlot.getJeiY()).addItemStack(recipes.output);
-
     }
 
     @Override
@@ -122,6 +118,4 @@ public class InoculatorCategory extends ScreenMain implements IRecipeCategory<In
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guialloysmelter.png");
     }
-
-
 }

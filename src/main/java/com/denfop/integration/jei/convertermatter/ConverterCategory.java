@@ -25,7 +25,6 @@ import net.minecraft.resources.ResourceLocation;
 import javax.annotation.Nonnull;
 
 public class ConverterCategory extends ScreenMain implements IRecipeCategory<ConverterHandler> {
-
     private final IDrawableStatic bg;
     private final JeiInform jeiInform;
     private int progress = 0;
@@ -39,7 +38,8 @@ public class ConverterCategory extends ScreenMain implements IRecipeCategory<Con
         ));
         this.jeiInform = jeiInform;
         this.title = net.minecraft.network.chat.Component.literal(getTitles());
-        bg = guiHelper.createDrawable(new ResourceLocation(Constants.MOD_ID, "textures/gui/guiconvertersolidmatter.png"), 3, 5,
+        bg = guiHelper.createDrawable(new ResourceLocation(Constants.MOD_ID, "textures/gui/guiconvertersolidmatter.png"),
+                3, 5,
                 168,
                 135
         );
@@ -56,7 +56,6 @@ public class ConverterCategory extends ScreenMain implements IRecipeCategory<Con
         return Localization.translate(ItemStackHelper.fromData(IUItem.convertersolidmatter, 1, 0).getDescriptionId());
     }
 
-
     @SuppressWarnings("removal")
     @Nonnull
     @Override
@@ -65,7 +64,8 @@ public class ConverterCategory extends ScreenMain implements IRecipeCategory<Con
     }
 
     @Override
-    public void draw(ConverterHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX, double mouseY) {
+    public void draw(ConverterHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX,
+            double mouseY) {
         progress++;
         energy++;
         int energylevel = (int) Math.min(38.0F * energy / 100, 38);
@@ -80,14 +80,12 @@ public class ConverterCategory extends ScreenMain implements IRecipeCategory<Con
                 81, energylevel, 11
         );
 
-
         drawTexturedModalRect(stack, 78, 46, 176, 24, xScale, 16);
-        drawTexturedModalRect(stack, (166) - xScale, 46, 208 - xScale, 24, xScale, 16);
+        drawTexturedModalRect(stack,(166) - xScale, 46, 208 - xScale, 24, xScale, 16);
 
         drawTexturedModalRect(stack, 114, 9 + 1, 177, 42, 16, xScale);
 
         drawTexturedModalRect(stack, 114, 98 - xScale, 177, 74 - xScale, 16, xScale);
-
     }
 
     @Override
@@ -96,10 +94,7 @@ public class ConverterCategory extends ScreenMain implements IRecipeCategory<Con
         builder.addSlot(RecipeIngredientRole.INPUT, 48, 46).addItemStack(recipe.getOutput());
     }
 
-
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guiconvertersolidmatter.png");
     }
-
-
 }

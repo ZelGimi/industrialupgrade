@@ -7,7 +7,6 @@ import java.util.EnumMap;
 import java.util.Map;
 
 public final class AbilityData {
-
     public static final String ROOT_TAG = "iu_ability_data";
 
     private final EnumMap<EnumPlayerAbility, Long> cooldownEndTicks = new EnumMap<>(EnumPlayerAbility.class);

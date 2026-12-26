@@ -24,7 +24,6 @@ import java.util.Set;
 import static com.denfop.api.space.dimension.worldgen.feature.SpaceVolcanoPlacementLogic.scheduleFluidAround;
 
 public class SpaceGeyserFeature extends Feature<SpaceBodyFeatureConfig> {
-
     public SpaceGeyserFeature(final Codec<SpaceBodyFeatureConfig> codec) {
         super(codec);
     }
@@ -111,7 +110,6 @@ public class SpaceGeyserFeature extends Feature<SpaceBodyFeatureConfig> {
         boolean placed = false;
         final Set<BlockPos> fluidPositions = new LinkedHashSet<>();
 
-
         placed |= this.collectReservoir(
                 level,
                 centerGround.below(mainShaftDepth + 4),
@@ -120,7 +118,6 @@ public class SpaceGeyserFeature extends Feature<SpaceBodyFeatureConfig> {
                 random,
                 fluidPositions
         );
-
 
         placed |= this.placeVentAndClosedShaft(
                 level,
@@ -133,7 +130,6 @@ public class SpaceGeyserFeature extends Feature<SpaceBodyFeatureConfig> {
                 true,
                 fluidPositions
         );
-
 
         final Set<BlockPos> usedPositions = new HashSet<>();
         usedPositions.add(centerGround);
@@ -188,11 +184,9 @@ public class SpaceGeyserFeature extends Feature<SpaceBodyFeatureConfig> {
             return placed;
         }
 
-
         for (BlockPos pos : fluidPositions) {
             level.setBlock(pos, fluidState, 2);
             scheduleFluidAround(level, pos, fluidState);
-
         }
 
         return true;
@@ -240,7 +234,6 @@ public class SpaceGeyserFeature extends Feature<SpaceBodyFeatureConfig> {
     ) {
         boolean placed = false;
 
-
         for (int dx = -ventBlockRadius; dx <= ventBlockRadius; dx++) {
             for (int dz = -ventBlockRadius; dz <= ventBlockRadius; dz++) {
                 final double distSq = dx * dx + dz * dz;
@@ -271,7 +264,6 @@ public class SpaceGeyserFeature extends Feature<SpaceBodyFeatureConfig> {
                 placed = true;
             }
         }
-
 
         for (int depth = 2; depth <= shaftDepth + 1; depth++) {
             int radius = shaftRadius;
@@ -408,5 +400,4 @@ public class SpaceGeyserFeature extends Feature<SpaceBodyFeatureConfig> {
 
         return true;
     }
-
 }

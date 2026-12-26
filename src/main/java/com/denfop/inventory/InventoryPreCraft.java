@@ -13,13 +13,12 @@ import java.util.Collections;
 import java.util.List;
 
 public class InventoryPreCraft extends Inventory implements VirtualSlot {
-
     public List<SameStack> sameStackList;
     public List<Boolean> booleanList;
     public List<Integer> integerList;
 
     public InventoryPreCraft(BlockEntityPreCraft base, final int count) {
-        super(base, TypeItemSlot.INPUT_OUTPUT, count);
+        super(base, null, count);
         SameStack[] sameStacks = new SameStack[count];
         Boolean[] booleans = new Boolean[count];
         Integer[] integers = new Integer[count];
@@ -42,7 +41,6 @@ public class InventoryPreCraft extends Inventory implements VirtualSlot {
         sameStackList = Arrays.asList(sameStacks);
         booleanList = Arrays.asList(booleans);
         integerList = Arrays.asList(integers);
-
     }
 
     @Override
@@ -67,7 +65,7 @@ public class InventoryPreCraft extends Inventory implements VirtualSlot {
         ListTag listTag = new ListTag();
 
         for (Boolean value : booleanList) {
-            listTag.add(ByteTag.valueOf((byte) (value ? 1 : 0)));
+            listTag.add(ByteTag.valueOf((byte)(value ? 1 : 0)));
         }
 
         tag.put("BooleanList", listTag);
@@ -96,14 +94,14 @@ public class InventoryPreCraft extends Inventory implements VirtualSlot {
             ListTag listTag = nbt.getList("BooleanList", Tag.TAG_BYTE);
 
             for (int i = 0; i < listTag.size(); i++) {
-                booleanList.set(i, ((ByteTag) listTag.get(i)).getAsByte() != 0);
+                booleanList.set(i,((ByteTag) listTag.get(i)).getAsByte() != 0);
             }
         }
         if (nbt.contains("IntegerList", Tag.TAG_LIST)) {
             ListTag listTag = nbt.getList("IntegerList", Tag.TAG_INT);
 
             for (int i = 0; i < listTag.size(); i++) {
-                integerList.set(i, ((IntTag) listTag.get(i)).getAsInt());
+                integerList.set(i,((IntTag) listTag.get(i)).getAsInt());
             }
         }
         if (nbt.contains("SameStack", Tag.TAG_LIST)) {
@@ -127,7 +125,6 @@ public class InventoryPreCraft extends Inventory implements VirtualSlot {
 
     @Override
     public void setFluidList(final List<FluidStack> fluidStackList) {
-
     }
 
     @Override

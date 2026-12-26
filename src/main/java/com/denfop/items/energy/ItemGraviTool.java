@@ -10,6 +10,7 @@ import com.denfop.api.item.upgrade.event.EventItemLoad;
 import com.denfop.blockentity.base.BlockEntityInventory;
 import com.denfop.blockentity.base.BlockEntityMultiMachine;
 import com.denfop.blockentity.base.IManufacturerBlock;
+import com.denfop.blocks.BlockCollisionProxy;
 import com.denfop.componets.AbstractComponent;
 import com.denfop.items.EnumInfoUpgradeModules;
 import com.denfop.items.IProperties;
@@ -72,7 +73,6 @@ public class ItemGraviTool extends TieredItem implements EnergyItem, UpgradeItem
         super(Tiers.IRON, new Properties().stacksTo(1).setNoRepair());
         IUCore.proxy.addProperties(this);
         IUCore.runnableListAfterRegisterItem.add(() -> UpgradeSystem.system.addRecipe(this, getUpgradeModules()));
-
     }
 
     public static GraviToolMode readToolMode(ItemStack stack) {
@@ -104,7 +104,6 @@ public class ItemGraviTool extends TieredItem implements EnergyItem, UpgradeItem
 
         if (ElectricItem.manager.use(stack, usage * coef, player)) {
             if (!supressSound && player.level().isClientSide) {
-
             }
 
             return true;
@@ -132,8 +131,7 @@ public class ItemGraviTool extends TieredItem implements EnergyItem, UpgradeItem
     }
 
     public int getBarWidth(ItemStack stack) {
-
-        return 13 - (int) (13.0F * Math.min(
+        return 13 - (int)(13.0F * Math.min(
                 Math.max(
                         1 - ElectricItem.manager.getCharge(stack) / ElectricItem.manager.getMaxCharge(stack),
                         0.0
@@ -167,7 +165,8 @@ public class ItemGraviTool extends TieredItem implements EnergyItem, UpgradeItem
 
     @OnlyIn(Dist.CLIENT)
     @Override
-    public float getItemProperty(ItemStack itemStack, ClientLevel level, LivingEntity entity, int p174679, String property) {
+    public float getItemProperty(ItemStack itemStack, ClientLevel level, LivingEntity entity, int p174679,
+            String property) {
         return readToolMode(itemStack).ordinal() * 0.25f;
     }
 
@@ -209,12 +208,18 @@ public class ItemGraviTool extends TieredItem implements EnergyItem, UpgradeItem
                 .append(": " + mode.colour)
                 .append(Component.translatable(mode.translationName)));
 
+        tooltip.add(Component.translatable("iu.gravitool.mode." + mode.name().toLowerCase(java.util.Locale.ROOT)));
         if (!Screen.hasShiftDown()) {
             tooltip.add(Component.translatable("press.lshift"));
         } else {
             tooltip.add(Component.translatable("iu.changemode_key")
-                    .append(" " + com.denfop.utils.ModUtils.cleanComponentString(KeyboardClient.changemode.getKey().getDisplayName().getString()))
+                    .append(" " + KeyboardClient.changemode.getKey().getDisplayName().getString())
                     .append(Component.translatable("iu.changemode_rcm")));
+            for (GraviToolMode supported : GraviToolMode.values()) {
+                if (supported != mode)
+                    tooltip.add(Component.translatable("iu.gravitool.mode."
+                        + supported.name().toLowerCase(java.util.Locale.ROOT)));
+            }
         }
 
         super.appendHoverText(stack, world, tooltip, flag);
@@ -229,7 +234,8 @@ public class ItemGraviTool extends TieredItem implements EnergyItem, UpgradeItem
         InteractionHand hand = context.getHand();
         return switch (readToolMode(stack)) {
             case WRENCH ->
-                    this.onWrenchUse(stack, player, level, pos, context.getClickedFace()) ? InteractionResult.SUCCESS : InteractionResult.FAIL;
+                    this.onWrenchUse(stack, player, level, pos, context.getClickedFace()) ? InteractionResult.SUCCESS
+                    : InteractionResult.FAIL;
             case SCREWDRIVER ->
                     this.onScrewdriverUse(stack, player, level, pos) ? InteractionResult.SUCCESS : InteractionResult.FAIL;
             default -> super.onItemUseFirst(stack, context);
@@ -244,7 +250,8 @@ public class ItemGraviTool extends TieredItem implements EnergyItem, UpgradeItem
         Player player = context.getPlayer();
         InteractionHand hand = context.getHand();
         ItemStack stack = player.getItemInHand(hand);
-        BlockHitResult hitResult = new BlockHitResult(context.getClickLocation(), context.getClickedFace(), pos, context.isInside());
+        BlockHitResult hitResult = new BlockHitResult(context.getClickLocation(), context.getClickedFace(),
+                pos, context.isInside());
 
         if (player == null) {
             return InteractionResult.PASS;
@@ -252,9 +259,11 @@ public class ItemGraviTool extends TieredItem implements EnergyItem, UpgradeItem
 
         switch (readToolMode(stack)) {
             case HOE:
-                return this.onHoeUse(stack, player, level, pos, hitResult.getDirection()) ? InteractionResult.SUCCESS : InteractionResult.FAIL;
+                return this.onHoeUse(stack, player, level, pos, hitResult.getDirection()) ? InteractionResult.SUCCESS
+                        : InteractionResult.FAIL;
             case TREETAP:
-                return this.onTreeTapUse(stack, player, level, pos, hitResult.getDirection()) ? InteractionResult.SUCCESS : InteractionResult.FAIL;
+                return this.onTreeTapUse(stack, player, level, pos, hitResult.getDirection()) ? InteractionResult.SUCCESS
+                        : InteractionResult.FAIL;
             case PURIFIER:
                 BlockEntity tile = level.getBlockEntity(pos);
                 if (!(tile instanceof BlockEntityInventory) && !(tile instanceof IManufacturerBlock)) {
@@ -325,10 +334,12 @@ public class ItemGraviTool extends TieredItem implements EnergyItem, UpgradeItem
 
                     for (ItemStack dropStack : stackList) {
                         if (!level.isClientSide) {
-                            ItemEntity itemEntity = new ItemEntity((ServerLevel) level, player.getX(), player.getY(), player.getZ(), dropStack);
+                            ItemEntity itemEntity = new ItemEntity((ServerLevel) level, player.getX(), player.getY(),
+                                    player.getZ(), dropStack);
                             itemEntity.setPickUpDelay(0);
                             level.addFreshEntity(itemEntity);
-                            player.playNotifySound(EnumSound.purifier.getSoundEvent(), SoundSource.PLAYERS, 1F, 1);
+                            player.playNotifySound(EnumSound.purifier.getSoundEvent(), SoundSource.PLAYERS,
+                                    1F, 1);
                         }
                     }
 
@@ -358,7 +369,6 @@ public class ItemGraviTool extends TieredItem implements EnergyItem, UpgradeItem
                 } else if (block == Blocks.COARSE_DIRT) {
                     return this.setHoedBlock(stack, player, world, pos, Blocks.DIRT.defaultBlockState());
                 }
-
             }
             return false;
         }
@@ -425,7 +435,11 @@ public class ItemGraviTool extends TieredItem implements EnergyItem, UpgradeItem
         if (state.isAir()) {
             return false;
         }
-
+        if (block instanceof BlockCollisionProxy blockCollision) {
+            pos = blockCollision.getMasterPos(world, pos);
+            state = world.getBlockState(pos);
+            block = state.getBlock();
+        }
         if (block instanceof Wrenchable) {
             Wrenchable wrenchable = (Wrenchable) block;
             Direction current = wrenchable.getFacing(world, pos);
@@ -435,7 +449,8 @@ public class ItemGraviTool extends TieredItem implements EnergyItem, UpgradeItem
                 newFacing = player.isShiftKeyDown() ? side.getOpposite() : side;
             } else {
                 Direction.Axis axis = side.getAxis();
-                if ((player.isShiftKeyDown() || side.getAxisDirection() != Direction.AxisDirection.POSITIVE) &&
+                if ((player.isShiftKeyDown() || side.getAxisDirection() != Direction.AxisDirection.POSITIVE)
+                        &&
                         (!player.isShiftKeyDown() || side.getAxisDirection() != Direction.AxisDirection.NEGATIVE)) {
                     newFacing = current.getCounterClockWise(axis)
                             .getCounterClockWise(axis)
@@ -488,7 +503,6 @@ public class ItemGraviTool extends TieredItem implements EnergyItem, UpgradeItem
 
                     int fortune = 100;
 
-
                     for (ItemStack drop : wrenchable.getWrenchDrops(world, pos, state, te, player, fortune)) {
                         ModUtils.dropAsEntity(world, pos, drop);
                     }
@@ -509,7 +523,8 @@ public class ItemGraviTool extends TieredItem implements EnergyItem, UpgradeItem
         BlockState state = world.getBlockState(pos);
         Block block = state.getBlock();
 
-        if (!state.isAir() && block instanceof HorizontalDirectionalBlock && checkNecessaryPower(stack, 500.0D, player)) {
+        if (!state.isAir() && block instanceof HorizontalDirectionalBlock && checkNecessaryPower(stack, 500.0D,
+                player)) {
             Direction facing = state.getValue(HorizontalDirectionalBlock.FACING);
 
             facing = player.isShiftKeyDown() ? facing.getCounterClockWise() : facing.getClockWise();
@@ -519,7 +534,6 @@ public class ItemGraviTool extends TieredItem implements EnergyItem, UpgradeItem
         }
         return false;
     }
-
 
     @Override
     public boolean canProvideEnergy(ItemStack stack) {
@@ -567,7 +581,6 @@ public class ItemGraviTool extends TieredItem implements EnergyItem, UpgradeItem
         public final String translationName = "iu.graviTool.snap." + this.name().toLowerCase(Locale.ENGLISH);
         public final ChatFormatting colour;
 
-
         GraviToolMode(ChatFormatting colour) {
             this.colour = colour;
         }
@@ -576,6 +589,4 @@ public class ItemGraviTool extends TieredItem implements EnergyItem, UpgradeItem
             return VALUES[ID % VALUES.length];
         }
     }
-
 }
-

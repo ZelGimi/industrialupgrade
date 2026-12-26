@@ -1,0 +1,44 @@
+{
+  "type": "industrialupgrade:rna_collector",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:plant_mixture",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "fluid",
+      "amount": 250,
+      "id": "industrialupgrade:iufluidseedoil",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:plant_mixture",
+      "toFluidRecipe": true
+    },
+    {
+      "type": "fluid",
+      "amount": 250,
+      "id": "industrialupgrade:iufluidseedoil",
+      "toFluidRecipe": true
+    }
+  ],
+  "isFluidRecipe": true,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:plant_mixture",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "fluid",
+      "amount": 250,
+      "id": "industrialupgrade:iufluidcroprna",
+      "toFluidRecipe": true
+    }
+  ]
+}

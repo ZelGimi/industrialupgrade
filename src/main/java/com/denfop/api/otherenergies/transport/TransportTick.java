@@ -5,7 +5,6 @@ import java.util.List;
 import java.util.Objects;
 
 public class TransportTick<T, E> {
-
     private final T source;
     LinkedList<ITransportConductor> conductors = new LinkedList<>();
     private List<E> energyPaths;
@@ -14,7 +13,6 @@ public class TransportTick<T, E> {
     public TransportTick(T source, List<E> list) {
         this.source = source;
         this.energyPaths = list;
-
     }
 
     public T getSource() {
@@ -69,5 +67,4 @@ public class TransportTick<T, E> {
     public void setFluidList(final List<E> energyPaths) {
         this.energyPaths1 = energyPaths;
     }
-
 }

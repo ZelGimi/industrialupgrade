@@ -1,6 +1,5 @@
 package com.denfop.integration.jei.genetic_transposer;
 
-
 import com.denfop.integration.jei.JeiIngredientHelper;
 import com.denfop.integration.jei.IJeiVariantRecipe;
 import com.denfop.api.Recipes;
@@ -13,9 +12,8 @@ import java.util.Arrays;
 import java.util.List;
 
 public class GeneticTransposerHandler implements IJeiVariantRecipe {
-
     private static final List<GeneticTransposerHandler> recipes = new ArrayList<>();
-    
+
     private List<List<ItemStack>> inputVariants = new ArrayList<>();
 private final FluidStack input2;
     private final ItemStack input, input1, input3, input4, output;
@@ -43,7 +41,8 @@ private final FluidStack input2;
             ItemStack input, ItemStack input1, ItemStack input3, ItemStack input4, FluidStack input2,
             ItemStack output
     ) {
-        GeneticTransposerHandler recipe = new GeneticTransposerHandler(input, input1, input3, input4, input2, output);
+        GeneticTransposerHandler recipe = new GeneticTransposerHandler(input, input1, input3, input4, input2,
+                output);
         if (recipes.contains(recipe)) {
             return null;
         }
@@ -65,7 +64,6 @@ private final FluidStack input2;
 
     public static void initRecipes() {
         for (BaseMachineRecipe container : Recipes.recipes.getRecipeList("genetic_transposer")) {
-
             JeiIngredientHelper.attachInputVariants(addRecipe(
                     container.input.getInputs().get(0).getInputs().get(0),
                     container.input.getInputs().get(1).getInputs().get(0),
@@ -75,7 +73,6 @@ private final FluidStack input2;
 
                     container.getOutput().items.get(0)
             ), container);
-
         }
     }
 
@@ -110,8 +107,6 @@ private final FluidStack input2;
     public boolean matchesInput(ItemStack is) {
         return true;
     }
-
-
 
     @Override
     public void setInputVariants(final List<List<ItemStack>> inputVariants) {

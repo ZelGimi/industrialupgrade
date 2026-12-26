@@ -25,28 +25,28 @@ import net.minecraft.resources.ResourceLocation;
 import javax.annotation.Nonnull;
 
 public class GasTurbineCategory extends ScreenMain implements IRecipeCategory<GasTurbineHandler> {
-
     private final IDrawableStatic bg;
     private final JeiInform jeiInform;
 
     public GasTurbineCategory(
             final IGuiHelper guiHelper, JeiInform jeiInform
     ) {
-        super(((BlockEntityOilRefiner) BlockRefinerEntity.refiner.getDummyTe()).getGuiContainer(Minecraft.getInstance().player));
+        super(((BlockEntityOilRefiner) BlockRefinerEntity.refiner.getDummyTe()).getGuiContainer(Minecraft.getInstance()
+                .player));
         this.jeiInform = jeiInform;
-        this.title = net.minecraft.network.chat.Component.literal(getTitles());
+        this.title = JEICompat.getBlockStack(BlockGasTurbineEntity.gas_turbine_controller).getHoverName().copy();
 
-        bg = guiHelper.createDrawable(new ResourceLocation(Constants.MOD_ID, "textures/gui/NeutronGeneratorGUI".toLowerCase() +
+        bg = guiHelper.createDrawable(new ResourceLocation(Constants.MOD_ID, "textures/gui/NeutronGeneratorGUI".toLowerCase()
+                +
                         ".png"), 5, 5, 140,
                 75
         );
     }
 
-
     @Nonnull
     @Override
     public String getTitles() {
-        return com.denfop.utils.ModUtils.cleanComponentString(JEICompat.getBlockStack(BlockGasTurbineEntity.gas_turbine_controller).getDisplayName().getString());
+        return JEICompat.getBlockStack(BlockGasTurbineEntity.gas_turbine_controller).getHoverName().getString();
     }
 
     @Override
@@ -61,7 +61,8 @@ public class GasTurbineCategory extends ScreenMain implements IRecipeCategory<Ga
     }
 
     @Override
-    public void draw(GasTurbineHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX, double mouseY) {
+    public void draw(GasTurbineHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX,
+            double mouseY) {
         drawSplitString(stack,
                 Localization.translate("iu.windgenerator1"),
                 5,
@@ -80,13 +81,11 @@ public class GasTurbineCategory extends ScreenMain implements IRecipeCategory<Ga
 
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, GasTurbineHandler recipe, IFocusGroup focuses) {
-        builder.addSlot(RecipeIngredientRole.INPUT, 95, 21).setFluidRenderer(10000, true, 12, 47).addFluidStack(recipe.getOutput().getFluid(), recipe.getOutput().getAmount());
+        builder.addSlot(RecipeIngredientRole.INPUT, 95, 21).setFluidRenderer(10000, true, 12, 47).addFluidStack(recipe.getOutput()
+                .getFluid(), recipe.getOutput().getAmount());
     }
-
 
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/NeutronGeneratorGUI.png");
     }
-
-
 }

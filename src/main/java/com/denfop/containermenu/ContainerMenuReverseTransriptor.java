@@ -4,7 +4,6 @@ import com.denfop.blockentity.mechanism.BlockEntityReverseTransriptor;
 import net.minecraft.world.entity.player.Player;
 
 public class ContainerMenuReverseTransriptor extends ContainerMenuFullInv<BlockEntityReverseTransriptor> {
-
     public ContainerMenuReverseTransriptor(Player entityPlayer, BlockEntityReverseTransriptor tileEntity1) {
         super(entityPlayer, tileEntity1, 206);
 
@@ -17,8 +16,5 @@ public class ContainerMenuReverseTransriptor extends ContainerMenuFullInv<BlockE
                     i, 152, 21 + i * 18
             ));
         }
-
     }
-
-
 }

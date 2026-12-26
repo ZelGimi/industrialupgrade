@@ -11,9 +11,7 @@ import java.util.Map;
 import java.util.UUID;
 
 public interface IFakeSpaceSystemBase {
-
-    Map<IBody, SpaceOperation> getSpaceTable(UUID player);
-
+    Map<String, SpaceOperation> getSpaceTable(UUID player);
 
     Map<UUID, IRocketLaunchPad> getRocketPadMap();
 
@@ -21,13 +19,11 @@ public interface IFakeSpaceSystemBase {
 
     Map<UUID, List<IFakeBody>> getBodyMap();
 
-
     List<FakeAsteroid> getFakeAsteroidList();
 
+    Map<String, Double> getDataFromUUID(UUID uuid);
 
-    Map<IBody, Data> getDataFromUUID(UUID uuid);
-
-
+    void reload();
     List<FakePlanet> getFakePlanetList();
 
     void working();
@@ -38,11 +34,9 @@ public interface IFakeSpaceSystemBase {
 
     void addFakeSatellite(FakeSatellite satellite);
 
-
     void addFakePlanet(FakePlanet planet);
 
     void addFakeAsteroid(FakeAsteroid asteroid);
-
 
     IRovers getRoversFromPlanet(FakePlanet planet);
 
@@ -58,7 +52,7 @@ public interface IFakeSpaceSystemBase {
 
     void unload();
 
-    void addDataBody(UUID name, Map<IBody, Data> map);
+    void addDataBody(UUID name, Map<String, Double> map);
 
-    void copyData(Map<IBody, Data> data, UUID uniqueID);
+    void copyData(Map<String, Double> data, UUID uniqueID);
 }

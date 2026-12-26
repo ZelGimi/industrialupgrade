@@ -4,7 +4,6 @@ import com.denfop.blockentity.mechanism.BlockEntityRotorAssembler;
 import net.minecraft.world.entity.player.Player;
 
 public class ContainerMenuRotorAssembler extends ContainerMenuFullInv<BlockEntityRotorAssembler> {
-
     public ContainerMenuRotorAssembler(
             final BlockEntityRotorAssembler tileEntity1,
             Player entityPlayer
@@ -18,6 +17,4 @@ public class ContainerMenuRotorAssembler extends ContainerMenuFullInv<BlockEntit
         addSlotToContainer(new SlotInvSlot((tileEntity1).inputSlotA, 4, 88, 71));
         addSlotToContainer(new SlotInvSlot((tileEntity1).outputSlot, 0, 183, 148));
     }
-
-
 }

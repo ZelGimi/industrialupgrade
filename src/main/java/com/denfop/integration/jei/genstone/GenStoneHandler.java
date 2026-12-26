@@ -1,6 +1,5 @@
 package com.denfop.integration.jei.genstone;
 
-
 import com.denfop.integration.jei.JeiIngredientHelper;
 import com.denfop.integration.jei.IJeiVariantRecipe;
 import com.denfop.api.Recipes;
@@ -12,9 +11,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class GenStoneHandler implements IJeiVariantRecipe {
-
     private static final List<GenStoneHandler> recipes = new ArrayList<>();
-    
+
     private List<List<ItemStack>> inputVariants = new ArrayList<>();
 private final ItemStack input, input1, output;
 
@@ -24,7 +22,7 @@ private final ItemStack input, input1, output;
         this.output = output;
     }
 
-    public static List<GenStoneHandler> getRecipes() { // Получатель всех рецептов.
+    public static List<GenStoneHandler> getRecipes() {
         if (recipes.isEmpty()) {
             initRecipes();
         }
@@ -53,7 +51,6 @@ private final ItemStack input, input1, output;
     }
 
     public static void initRecipes() {
-
         for (BaseMachineRecipe container : Recipes.recipes.getRecipeList("genstone")) {
             JeiIngredientHelper.attachInputVariants(addRecipe(
                     container.input.getInputs().get(0).getInputs().get(0),
@@ -71,27 +68,23 @@ private final ItemStack input, input1, output;
                     new ItemStack(Blocks.SAND, 8)
             ), container);
         }
-
     }
 
-
-    public ItemStack getInput() { // Получатель входного предмета рецепта.
+    public ItemStack getInput() {
         return input;
     }
 
-    public ItemStack getInput1() { // Получатель входного предмета рецепта.
+    public ItemStack getInput1() {
         return input1;
     }
 
-    public ItemStack getOutput() { // Получатель выходного предмета рецепта.
+    public ItemStack getOutput() {
         return output.copy();
     }
 
     public boolean matchesInput(ItemStack is) {
         return true;
     }
-
-
 
     @Override
     public void setInputVariants(final List<List<ItemStack>> inputVariants) {

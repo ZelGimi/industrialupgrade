@@ -11,7 +11,6 @@ import java.util.Map;
 
 @Mixin(RecipeManager.class)
 public interface RecipeManagerAccessor {
-
     @Accessor
     Map<RecipeType<?>, Map<ResourceLocation, Recipe<?>>> getRecipes();
 }

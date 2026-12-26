@@ -1,8 +1,8 @@
 package com.denfop.datagen.itemtag;
 
-
 import com.denfop.Constants;
 import com.denfop.IUItem;
+import com.denfop.register.Register;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
@@ -14,6 +14,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraftforge.common.data.ExistingFileHelper;
 
 import java.util.ArrayList;
@@ -26,7 +27,8 @@ public class ItemTagProvider extends ItemTagsProvider {
     public static List<IItemTag> list = new ArrayList<>();
     public static Map<ResourceLocation, List<ItemStack>> mapItems = new HashMap<>();
 
-    public ItemTagProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider, CompletableFuture<TagsProvider.TagLookup<Block>> blockTagProvider, ExistingFileHelper existingFileHelper) {
+    public ItemTagProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider, CompletableFuture<TagsProvider
+            .TagLookup<Block>> blockTagProvider, ExistingFileHelper existingFileHelper) {
         super(output, lookupProvider, blockTagProvider, Constants.MOD_ID, existingFileHelper);
     }
 
@@ -95,7 +97,6 @@ public class ItemTagProvider extends ItemTagsProvider {
         if (actualTag == null) {
             return false;
         }
-
 
         if (actualTag.equals(requiredTag)) {
             return true;
@@ -204,13 +205,12 @@ public class ItemTagProvider extends ItemTagsProvider {
         addIngot("Uranium", IUItem.itemiu.getStack(2));
         this.tag(TagKey.create(Registries.ITEM, new ResourceLocation("forge:crystal/proton"))).add(IUItem.proton.getItem());
         this.tag(TagKey.create(Registries.ITEM, new ResourceLocation("forge:crystal/photon"))).add(IUItem.photoniy.getItem());
-        this.tag(TagKey.create(Registries.ITEM, new ResourceLocation("forge:crystalingot/photon"))).add(IUItem.photoniy_ingot.getItem());
+        this.tag(TagKey.create(Registries.ITEM, new ResourceLocation("forge:crystalingot/photon"))).add(IUItem.photoniy_ingot
+                .getItem());
         this.tag(TagKey.create(Registries.ITEM, new ResourceLocation("forge:nuggets/neutron"))).add(IUItem.neutronium.getItem());
         TagKey<Item> logRubber = TagKey.create(Registries.ITEM, ResourceLocation.tryParse("forge:logs/rubber"));
         this.tag(logRubber).add(IUItem.swampRubWood.getItem(0));
         this.tag(logRubber).add(IUItem.rubWood.getItem(0));
         this.tag(logRubber).add(IUItem.tropicalRubWood.getItem(0));
-
-
     }
 }

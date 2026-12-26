@@ -14,11 +14,9 @@ public enum RadTypes implements SubEnum, ICableItem {
     private static final Map<String, RadTypes> nameMap = new HashMap<>();
 
     static {
-
         for (RadTypes type : values) {
             nameMap.put(type.getName(), type);
         }
-
     }
 
     public final int maxInsulation;
@@ -48,7 +46,6 @@ public enum RadTypes implements SubEnum, ICableItem {
     public String getName() {
         return this.name() + "_radcable";
     }
-
 
     public int getId() {
         return this.ordinal();

@@ -11,7 +11,6 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
 
 public class ScreenFluidHeater<T extends ContainerMenuHeatFluids> extends ScreenMain<ContainerMenuHeatFluids> {
-
     public final ContainerMenuHeatFluids container;
 
     public ScreenFluidHeater(ContainerMenuHeatFluids container1) {
@@ -39,11 +38,10 @@ public class ScreenFluidHeater<T extends ContainerMenuHeatFluids> extends Screen
                     @Override
                     public double getBar() {
                         return container.base.getProgress();
-                    }
-                })
+            }
+        })
         ));
     }
-
 
     protected void drawBackgroundAndTitle(GuiGraphics poseStack, float partialTicks, int mouseX, int mouseY) {
         this.bindTexture();
@@ -58,7 +56,7 @@ public class ScreenFluidHeater<T extends ContainerMenuHeatFluids> extends Screen
         }
         bindTexture(getTexture());
 
-        int progress = (int) (32 * this.container.base.getProgress());
+        int progress = (int)(32 * this.container.base.getProgress());
         int xoffset = guiLeft;
         int yoffset = guiTop;
 
@@ -67,12 +65,9 @@ public class ScreenFluidHeater<T extends ContainerMenuHeatFluids> extends Screen
         }
         String name = Localization.translate(this.container.base.getName());
         this.drawXCenteredString(poseStack, this.imageWidth / 2 + 15, 5, name, 4210752, false);
-
     }
-
 
     public ResourceLocation getTexture() {
         return new ResourceLocation(Constants.TEXTURES, "textures/gui/guimachine.png");
     }
-
 }

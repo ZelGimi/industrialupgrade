@@ -26,7 +26,6 @@ import java.util.List;
 
 @OnlyIn(Dist.CLIENT)
 public class ScreenBlastFurnace<T extends ContainerMenuBlastFurnace> extends ScreenMain<ContainerMenuBlastFurnace> {
-
     public final ContainerMenuBlastFurnace container;
     public boolean highlightedMinus = false;
     public boolean highlightedPlus = false;
@@ -37,13 +36,14 @@ public class ScreenBlastFurnace<T extends ContainerMenuBlastFurnace> extends Scr
         componentList.clear();
         this.imageHeight = 182;
 
-
         this.addComponent(new ScreenWidget(this, 142, 74, EnumTypeComponent.SOUND_BUTTON,
                 new WidgetDefault<>(new ComponentSoundButton(this.container.base, 10, this.container.base))
         ));
         this.addWidget(new AdvancedTooltipWidget(this, 137, 23, 150, 36).withTooltip("+1"));
         this.addWidget(new AdvancedTooltipWidget(this, 63, 23, 76, 36).withTooltip("-1"));
-        this.addWidget(new AdvancedTooltipWidget(this, 79, 76, 134, 89) {
+        this.addWidget(new AdvancedTooltipWidget(this, 79, 76, 134, 89)
+
+                {
             @Override
             protected List<String> getToolTip() {
                 if (container.base.heat == null) {
@@ -61,8 +61,9 @@ public class ScreenBlastFurnace<T extends ContainerMenuBlastFurnace> extends Scr
             }
         });
 
+        this.addWidget(new AdvancedTooltipWidget(this, 79, 25, 134, 34)
 
-        this.addWidget(new AdvancedTooltipWidget(this, 79, 25, 134, 34) {
+                {
             @Override
             protected List<String> getToolTip() {
                 String temp =
@@ -71,19 +72,23 @@ public class ScreenBlastFurnace<T extends ContainerMenuBlastFurnace> extends Scr
             }
         });
 
-        this.addWidget(new AdvancedTooltipWidget(this, 88, 46, 125, 57) {
-                           @Override
-                           protected List<String> getToolTip() {
-                               return Collections.singletonList(Localization.translate("gui.MolecularTransformer.progress") + ": " + (int) (Math.min(
-                                       container.base.getProgress() / 3600D,
-                                       1D
-                               ) * 100) + "%");
-                           }
-                       }
+        this.addWidget(new AdvancedTooltipWidget(this, 88, 46, 125, 57)
+
+                {
+            @Override
+            protected List<String> getToolTip() {
+                return Collections.singletonList(Localization.translate("gui.MolecularTransformer.progress")
+                        + ": " + (int)(Math.min(
+                        container.base.getProgress() / 3600D,
+                        1D
+                ) * 100) + "%");
+            }
+        }
         );
 
+        this.addWidget(new TankWidget(this, 6, 18, 20, 55, container.base.tank1)
 
-        this.addWidget(new TankWidget(this, 6, 18, 20, 55, container.base.tank1) {
+                {
             @Override
             protected List<String> getToolTip() {
                 List<String> ret = new ArrayList<>();
@@ -94,7 +99,8 @@ public class ScreenBlastFurnace<T extends ContainerMenuBlastFurnace> extends Scr
                     if (!fs.isEmpty() && fs.getAmount() > 0) {
                         Fluid fluid = fs.getFluid();
                         if (fluid != null) {
-                            ret.add(Localization.translate(fluid.getFluidType().getDescriptionId()) + ": " + fs.getAmount() + " " + Localization.translate(
+                            ret.add(Localization.translate(fluid.getFluidType().getDescriptionId()) + ": "
+                                    + fs.getAmount() + " " + Localization.translate(
                                     "iu.generic.text.mb"));
                         } else {
                             ret.add(Localization.translate("iu.tooltip.fluid.invalid"));
@@ -134,7 +140,7 @@ public class ScreenBlastFurnace<T extends ContainerMenuBlastFurnace> extends Scr
                     bindBlockTexture();
                     this.gui.drawSprite(poseStack,
                             mouseX + fluidX,
-                            mouseY + (double) (fluidY + fluidHeight) - renderHeight,
+                            mouseY + (double)(fluidY + fluidHeight) - renderHeight,
                             fluidWidth,
                             renderHeight,
                             sprite,
@@ -146,13 +152,15 @@ public class ScreenBlastFurnace<T extends ContainerMenuBlastFurnace> extends Scr
                     bindCommonTexture();
                     int gaugeX = this.x;
                     int gaugeY = this.y;
-                    this.gui.drawTexturedModalRect(poseStack, mouseX + gaugeX, mouseY + gaugeY, 38, 100, 20, 55);
-
+                    this.gui.drawTexturedModalRect(poseStack, mouseX + gaugeX, mouseY + gaugeY, 38, 100, 20,
+                            55);
                 }
             }
         });
 
-        this.addWidget(new TankWidget(this, 30, 18, 20, 55, container.base.tank) {
+        this.addWidget(new TankWidget(this, 30, 18, 20, 55, container.base.tank)
+
+                {
             @Override
             protected List<String> getToolTip() {
                 List<String> ret = new ArrayList<>();
@@ -163,7 +171,8 @@ public class ScreenBlastFurnace<T extends ContainerMenuBlastFurnace> extends Scr
                     if (!fs.isEmpty() && fs.getAmount() > 0) {
                         Fluid fluid = fs.getFluid();
                         if (fluid != null) {
-                            ret.add(Localization.translate(fluid.getFluidType().getDescriptionId()) + ": " + fs.getAmount() + " " + Localization.translate(
+                            ret.add(Localization.translate(fluid.getFluidType().getDescriptionId()) + ": "
+                                    + fs.getAmount() + " " + Localization.translate(
                                     "iu.generic.text.mb"));
                         } else {
                             ret.add(Localization.translate("iu.tooltip.fluid.invalid"));
@@ -203,7 +212,7 @@ public class ScreenBlastFurnace<T extends ContainerMenuBlastFurnace> extends Scr
                     bindBlockTexture();
                     this.gui.drawSprite(poseStack,
                             mouseX + fluidX,
-                            mouseY + (double) (fluidY + fluidHeight) - renderHeight,
+                            mouseY + (double)(fluidY + fluidHeight) - renderHeight,
                             fluidWidth,
                             renderHeight,
                             sprite,
@@ -215,8 +224,8 @@ public class ScreenBlastFurnace<T extends ContainerMenuBlastFurnace> extends Scr
                     bindCommonTexture();
                     int gaugeX = this.x;
                     int gaugeY = this.y;
-                    this.gui.drawTexturedModalRect(poseStack, mouseX + gaugeX, mouseY + gaugeY, 38, 100, 20, 55);
-
+                    this.gui.drawTexturedModalRect(poseStack, mouseX + gaugeX, mouseY + gaugeY, 38, 100, 20,
+                            55);
                 }
             }
         });
@@ -264,21 +273,21 @@ public class ScreenBlastFurnace<T extends ContainerMenuBlastFurnace> extends Scr
         if (x >= 137 && x <= 150 && y >= 23 && y <= 36) {
             new PacketUpdateServerTile(this.container.base, 0);
         }
-
     }
 
     protected void drawBackgroundAndTitle(GuiGraphics poseStack, float partialTicks, int mouseX, int mouseY) {
         this.bindTexture();
         this.drawTexturedModalRect(poseStack, this.guiLeft, this.guiTop, 0, 0, this.imageWidth, this.imageHeight);
         String name = Localization.translate(this.container.base.getName());
-        this.drawXCenteredString(poseStack, this.imageWidth / 2 + 20, 6, net.minecraft.network.chat.Component.nullToEmpty(name), 4210752, false);
+        this.drawXCenteredString(poseStack, this.imageWidth / 2 + 20, 6, net.minecraft.network.chat.Component.nullToEmpty(name),
+                4210752, false);
     }
 
     protected void drawGuiContainerBackgroundLayer(GuiGraphics poseStack, float f, int x, int y) {
         super.drawGuiContainerBackgroundLayer(poseStack, f, x, y);
         bindTexture(getTexture());
 
-        int progress = (int) (38.0F * this.container.base.getProgress() / 3600D);
+        int progress = (int)(38.0F * this.container.base.getProgress() / 3600D);
 
         int xoffset = (this.width - this.imageWidth) / 2;
         int yoffset = (this.height - this.imageHeight) / 2;
@@ -286,11 +295,9 @@ public class ScreenBlastFurnace<T extends ContainerMenuBlastFurnace> extends Scr
         bindTexture(getTexture());
         if (highlightedMinus) {
             drawTexturedModalRect(poseStack, xoffset + 63, yoffset + 23, 192, 3, 14, 14);
-
         }
         if (highlightedPlus) {
             drawTexturedModalRect(poseStack, xoffset + 137, yoffset + 23, 177, 3, 14, 14);
-
         }
         if (progress > 0) {
             drawTexturedModalRect(poseStack, xoffset + 88, yoffset + 46, 177, 19, progress, 11);
@@ -300,20 +307,17 @@ public class ScreenBlastFurnace<T extends ContainerMenuBlastFurnace> extends Scr
 
         bindTexture(getTexture());
 
-        int bar = (int) ((Math.min(this.container.base.bar * 1D, 5D) / 5D) * 50D);
+        int bar = (int)((Math.min(this.container.base.bar * 1D, 5D) / 5D) * 50D);
         if (bar > 0) {
             drawTexturedModalRect(poseStack, this.guiLeft + 82, this.guiTop + 28, 181, 53, bar, 5);
         }
         if (container.base.heat != null) {
-            progress = (int) (50.0F * container.base.heat.getFillRatio());
+            progress = (int)(50.0F * container.base.heat.getFillRatio());
             drawTexturedModalRect(poseStack, this.guiLeft + 82, this.guiTop + 79, 180, 34, progress, 8);
-
         }
     }
-
 
     public ResourceLocation getTexture() {
         return new ResourceLocation(Constants.TEXTURES, "textures/gui/guiblastfurnace.png");
     }
-
 }

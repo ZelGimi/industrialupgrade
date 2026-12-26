@@ -22,7 +22,6 @@ import java.util.Locale;
 import java.util.concurrent.CompletableFuture;
 
 public class BlockTagsProvider extends net.minecraftforge.common.data.BlockTagsProvider {
-
     public static final List<IBlockTag> list = new ArrayList<>();
 
     private final String key;
@@ -83,7 +82,6 @@ public class BlockTagsProvider extends net.minecraftforge.common.data.BlockTagsP
     @Override
     protected void addTags(HolderLookup.Provider provider) {
         addRegisteredBlockTags();
-
 
         addBlockTagsFromItemTags();
 

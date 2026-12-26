@@ -101,5 +101,4 @@ public class ItemRawMetals<T extends Enum<T> & SubEnum> extends ItemMain<T> impl
             return this.ID;
         }
     }
-
 }

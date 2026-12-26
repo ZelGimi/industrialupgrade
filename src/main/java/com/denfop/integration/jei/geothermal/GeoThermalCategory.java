@@ -35,7 +35,6 @@ import javax.annotation.Nonnull;
 import java.util.List;
 
 public class GeoThermalCategory extends ScreenMain implements IRecipeCategory<GeoThermalHandler> {
-
     private final IDrawableStatic bg;
     private final JeiInform jeiInform;
     private final ContainerMenuImpOilRefiner container1;
@@ -46,7 +45,8 @@ public class GeoThermalCategory extends ScreenMain implements IRecipeCategory<Ge
     public GeoThermalCategory(
             IGuiHelper guiHelper, JeiInform jeiInform
     ) {
-        super(((BlockEntityImpOilRefiner) BlockBaseMachine3Entity.imp_refiner.getDummyTe()).getGuiContainer(Minecraft.getInstance().player));
+        super(((BlockEntityImpOilRefiner) BlockBaseMachine3Entity.imp_refiner.getDummyTe()).getGuiContainer(Minecraft.getInstance()
+                .player));
         this.jeiInform = jeiInform;
         this.title = net.minecraft.network.chat.Component.literal(getTitles());
         bg = guiHelper.createDrawable(new ResourceLocation(Constants.MOD_ID, "textures/gui/common3" +
@@ -56,7 +56,7 @@ public class GeoThermalCategory extends ScreenMain implements IRecipeCategory<Ge
         this.componentList.clear();
         this.container1 = (ContainerMenuImpOilRefiner) this.getContainer();
         progress_bar = new ScreenWidget(this, 70, 35, EnumTypeComponent.PROCESS,
-                new WidgetDefault<>(new ComponentProgress(this.container1.base, 1, (short) 100))
+                new WidgetDefault<>(new ComponentProgress(this.container1.base, 1,(short) 100))
         );
         this.componentList.add(progress_bar);
         this.addWidget(TankWidget.createNormal(this, 40, 4,
@@ -66,7 +66,6 @@ public class GeoThermalCategory extends ScreenMain implements IRecipeCategory<Ge
         this.addWidget(TankWidget.createNormal(this, 100, 4,
                 ((BlockEntityRefrigeratorFluids) BlockBaseMachine3Entity.refrigerator_fluids.getDummyTe()).fluidTank2
         ));
-
     }
 
     @Override
@@ -74,13 +73,11 @@ public class GeoThermalCategory extends ScreenMain implements IRecipeCategory<Ge
         return jeiInform.recipeType;
     }
 
-
     @Nonnull
     @Override
     public String getTitles() {
         return Localization.translate(JEICompat.getBlockStack(BlockGeothermalPumpEntity.geothermal_controller).getDescriptionId());
     }
-
 
     @Nonnull
     @Override
@@ -89,7 +86,8 @@ public class GeoThermalCategory extends ScreenMain implements IRecipeCategory<Ge
     }
 
     @Override
-    public void draw(GeoThermalHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX, double mouseY) {
+    public void draw(GeoThermalHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX,
+            double mouseY) {
         progress++;
         if (this.energy < 100) {
             energy++;
@@ -123,23 +121,25 @@ public class GeoThermalCategory extends ScreenMain implements IRecipeCategory<Ge
         for (final ScreenWidget element : ((List<ScreenWidget>) this.elements)) {
             element.drawBackground(stack, this.guiLeft, this.guiTop);
         }
-
     }
 
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, GeoThermalHandler recipe, IFocusGroup focuses) {
-        builder.addSlot(RecipeIngredientRole.INPUT, 44, 8).setFluidRenderer(10000, true, 12, 47).addFluidStack(recipe.getInput().getFluid(), recipe.getInput().getAmount());
-        builder.addSlot(RecipeIngredientRole.OUTPUT, 104, 8).setFluidRenderer(10000, true, 12, 47).addFluidStack(recipe.getOutput().getFluid(), recipe.getOutput().getAmount());
-        builder.addSlot(RecipeIngredientRole.OUTPUT, 15, 75).addItemStack(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 457));
-        builder.addSlot(RecipeIngredientRole.OUTPUT, 15, 93).addItemStack(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 461));
-        builder.addSlot(RecipeIngredientRole.OUTPUT, 15, 108).addItemStack(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 462));
-        builder.addSlot(RecipeIngredientRole.OUTPUT, 15, 126).addItemStack(ItemStackHelper.fromData(IUItem.crafting_elements, 1, 463));
+        builder.addSlot(RecipeIngredientRole.INPUT, 44, 8).setFluidRenderer(10000, true, 12, 47).addFluidStack(recipe.getInput()
+                .getFluid(), recipe.getInput().getAmount());
+        builder.addSlot(RecipeIngredientRole.OUTPUT, 104, 8).setFluidRenderer(10000, true, 12, 47).addFluidStack(recipe
+                .getOutput().getFluid(), recipe.getOutput().getAmount());
+        builder.addSlot(RecipeIngredientRole.OUTPUT, 15, 75).addItemStack(ItemStackHelper.fromData(IUItem.crafting_elements,
+                1, 457));
+        builder.addSlot(RecipeIngredientRole.OUTPUT, 15, 93).addItemStack(ItemStackHelper.fromData(IUItem.crafting_elements,
+                1, 461));
+        builder.addSlot(RecipeIngredientRole.OUTPUT, 15, 108).addItemStack(ItemStackHelper.fromData(IUItem.crafting_elements,
+                1, 462));
+        builder.addSlot(RecipeIngredientRole.OUTPUT, 15, 126).addItemStack(ItemStackHelper.fromData(IUItem.crafting_elements,
+                1, 463));
     }
-
 
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine.png");
     }
-
-
 }

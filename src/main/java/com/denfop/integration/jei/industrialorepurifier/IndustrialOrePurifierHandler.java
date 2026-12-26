@@ -1,6 +1,5 @@
 package com.denfop.integration.jei.industrialorepurifier;
 
-
 import com.denfop.integration.jei.JeiIngredientHelper;
 import com.denfop.integration.jei.IJeiVariantRecipe;
 import com.denfop.api.Recipes;
@@ -11,9 +10,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class IndustrialOrePurifierHandler implements IJeiVariantRecipe {
-
     private static final List<IndustrialOrePurifierHandler> recipes = new ArrayList<>();
-    
+
     private List<List<ItemStack>> inputVariants = new ArrayList<>();
 private final ItemStack input, output;
     private final int chance;
@@ -64,8 +62,6 @@ private final ItemStack input, output;
                     container.input.getInputs().get(0).getInputs().get(0),
                     container.getOutput().items.get(0), container.getOutput().metadata.getInt("se")
             ), container);
-
-
         }
     }
 
@@ -77,7 +73,6 @@ private final ItemStack input, output;
         return input;
     }
 
-
     public ItemStack getOutput() {
         return output.copy();
     }
@@ -85,8 +80,6 @@ private final ItemStack input, output;
     public boolean matchesInput(ItemStack is) {
         return true;
     }
-
-
 
     @Override
     public void setInputVariants(final List<List<ItemStack>> inputVariants) {

@@ -35,7 +35,6 @@ import java.util.Collections;
 import java.util.List;
 
 public class AlkalineEarthQuarryCategory extends ScreenMain implements IRecipeCategory<AlkalineEarthQuarryHandler> {
-
     private final IDrawableStatic bg;
     private final ContainerMenuLaserPolisher container1;
     private final ScreenWidget progress_bar;
@@ -46,7 +45,8 @@ public class AlkalineEarthQuarryCategory extends ScreenMain implements IRecipeCa
     public AlkalineEarthQuarryCategory(
             final IGuiHelper guiHelper, JeiInform<AlkalineEarthQuarryCategory, AlkalineEarthQuarryHandler> jeiInform
     ) {
-        super(((BlockEntityLaserPolisher) BlockBaseMachine3Entity.laser_polisher.getDummyTe()).getGuiContainer1(Minecraft.getInstance().player));
+        super(((BlockEntityLaserPolisher) BlockBaseMachine3Entity.laser_polisher.getDummyTe()).getGuiContainer1(Minecraft
+                .getInstance().player));
         bg = guiHelper.createDrawable(new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine" +
                         ".png"), 3, 3, 140,
                 77
@@ -76,7 +76,6 @@ public class AlkalineEarthQuarryCategory extends ScreenMain implements IRecipeCa
         return Localization.translate(JEICompat.getBlockStack(BlockBaseMachine3Entity.alkalineearthquarry).getDescriptionId());
     }
 
-
     @SuppressWarnings("removal")
     @Nonnull
     @Override
@@ -91,23 +90,23 @@ public class AlkalineEarthQuarryCategory extends ScreenMain implements IRecipeCa
 
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, AlkalineEarthQuarryHandler recipes, IFocusGroup focuses) {
-
         final List<SlotInvSlot> slots1 = container1.findClassSlots(InventoryRecipes.class);
         final List<ItemStack> inputs = Collections.singletonList(recipes.getInput());
         int i = 0;
         for (; i < inputs.size(); i++) {
-            builder.addSlot(RecipeIngredientRole.INPUT, slots1.get(i).getJeiX(), slots1.get(i).getJeiY()).addItemStack(inputs.get(i));
-
-
+            builder.addSlot(RecipeIngredientRole.INPUT, slots1.get(i).getJeiX(), slots1.get(i).getJeiY()).addItemStack(inputs
+                    .get(i));
         }
 
         final SlotInvSlot outputSlot = container1.findClassSlot(InventoryOutput.class);
         builder.addSlot(RecipeIngredientRole.OUTPUT, outputSlot.getJeiX(), outputSlot.getJeiY()).addItemStack(recipes.getOutput());
-        builder.addSlot(RecipeIngredientRole.INPUT, slots1.get(0).getJeiX() + 15, slots1.get(0).getJeiY() + 15).addItemStack(recipes.getMesh());
+        builder.addSlot(RecipeIngredientRole.INPUT, slots1.get(0).getJeiX() + 15, slots1.get(0).getJeiY() + 15).addItemStack(recipes
+                .getMesh());
     }
 
     @Override
-    public void draw(AlkalineEarthQuarryHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX, double mouseY) {
+    public void draw(AlkalineEarthQuarryHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack,
+            double mouseX, double mouseY) {
         progress++;
         if (this.energy < 100) {
             energy++;
@@ -130,10 +129,7 @@ public class AlkalineEarthQuarryCategory extends ScreenMain implements IRecipeCa
         );
     }
 
-
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine.png");
     }
-
-
 }

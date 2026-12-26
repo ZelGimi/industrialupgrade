@@ -98,8 +98,6 @@ public class ItemFacadeItem extends Item implements IItemStackInventory, IItemTa
                 }
             }
         }
-
-
     }
 
     @Override
@@ -110,7 +108,6 @@ public class ItemFacadeItem extends Item implements IItemStackInventory, IItemTa
             List<Component> tooltip,
             TooltipFlag flag
     ) {
-
         super.appendHoverText(stack, world, tooltip, flag);
     }
 
@@ -139,16 +136,14 @@ public class ItemFacadeItem extends Item implements IItemStackInventory, IItemTa
             growingBuffer.writeByte(1);
 
             growingBuffer.flip();
-            NetworkHooks.openScreen((ServerPlayer) player, getInventory(player, player.getItemInHand(hand)), buf -> buf.writeBytes(growingBuffer));
+            NetworkHooks.openScreen((ServerPlayer) player, getInventory(player, player.getItemInHand(hand)),
+                    buf -> buf.writeBytes(growingBuffer));
         }
 
         return InteractionResultHolder.success(player.getItemInHand(hand));
-
     }
 
     public boolean canInsert(Player player, ItemStack stack, ItemStack stack1) {
-
         return true;
     }
-
 }

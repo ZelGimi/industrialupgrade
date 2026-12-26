@@ -31,7 +31,6 @@ public class ItemSmallDust<T extends Enum<T> & SubEnum> extends ItemMain<T> impl
         return new String[]{"forge:smalldust/" + name, "forge:smalldust"};
     }
 
-
     public enum Types implements SubEnum {
         mikhail(0),
         aluminium(1),
@@ -112,5 +111,4 @@ public class ItemSmallDust<T extends Enum<T> & SubEnum> extends ItemMain<T> impl
             return this.ID;
         }
     }
-
 }

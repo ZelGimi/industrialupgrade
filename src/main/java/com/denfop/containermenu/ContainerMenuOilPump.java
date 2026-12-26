@@ -4,7 +4,6 @@ import com.denfop.blockentity.mechanism.BlockEntityOilPump;
 import net.minecraft.world.entity.player.Player;
 
 public class ContainerMenuOilPump extends ContainerMenuFullInv<BlockEntityOilPump> {
-
     public ContainerMenuOilPump(Player entityPlayer, BlockEntityOilPump tileEntity1) {
         super(entityPlayer, tileEntity1, 166);
         addSlotToContainer(new SlotInvSlot(tileEntity1.outputSlot, 0, 125, 59));
@@ -13,6 +12,4 @@ public class ContainerMenuOilPump extends ContainerMenuFullInv<BlockEntityOilPum
             addSlotToContainer(new SlotInvSlot(tileEntity1.upgradeSlot, i, 152, 8 + i * 18));
         }
     }
-
-
 }

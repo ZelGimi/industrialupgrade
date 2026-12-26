@@ -26,7 +26,8 @@ public class StarSerializer implements RecipeSerializer<StarRecipe> {
             regStar.add(() -> new Star(name, SpaceNet.instance.getSystem().stream()
                     .filter(s -> s.getName().equals(systemStr.toLowerCase()))
                     .findFirst()
-                    .orElseThrow(() -> new IllegalArgumentException("System not found: " + systemStr)), texture, angle, size));
+                    .orElseThrow(() -> new IllegalArgumentException("System not found: " + systemStr)), texture,
+                    angle, size));
             stringList.add("star_" + name);
         }
         return new StarRecipe(id, name, systemStr, textureStr, angle, size);
@@ -40,13 +41,7 @@ public class StarSerializer implements RecipeSerializer<StarRecipe> {
         int angle = buf.readVarInt();
         double size = buf.readDouble();
         ResourceLocation texture = ResourceLocation.tryParse(texturePath + ".png");
-        if (!stringList.contains("star_" + name)) {
-            regStar.add(() -> new Star(name, SpaceNet.instance.getSystem().stream()
-                    .filter(s -> s.getName().equals(systemName.toLowerCase()))
-                    .findFirst()
-                    .orElseThrow(() -> new IllegalArgumentException("System not found: " + systemName)), texture, angle, size));
-            stringList.add("star_" + name);
-        }
+
         return new StarRecipe(id, name, systemName, texturePath, angle, size);
     }
 

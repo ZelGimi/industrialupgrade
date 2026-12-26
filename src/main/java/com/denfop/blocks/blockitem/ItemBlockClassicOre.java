@@ -19,7 +19,6 @@ public class ItemBlockClassicOre extends ItemBlockCore<BlockClassicOre.Type> imp
 
     public String getDescriptionId() {
         if (this.nameItem == null) {
-
             this.nameItem = "iu." + this.getElement().getName() + "_ore.name";
         }
 

@@ -4,9 +4,8 @@ import com.denfop.blockentity.mechanism.steamturbine.pressure.BlockEntityBaseSte
 import net.minecraft.world.entity.player.Player;
 
 public class ContainerMenuSteamTurbinePressure extends ContainerMenuFullInv<BlockEntityBaseSteamTurbinePressure> {
-
-    public ContainerMenuSteamTurbinePressure(BlockEntityBaseSteamTurbinePressure tileEntityBaseCompressor, Player var1) {
+    public ContainerMenuSteamTurbinePressure(BlockEntityBaseSteamTurbinePressure tileEntityBaseCompressor,
+            Player var1) {
         super(var1, tileEntityBaseCompressor);
     }
-
 }

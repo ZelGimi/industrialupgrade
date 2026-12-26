@@ -11,7 +11,6 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
 
 public class ScreenSiliconCrystalHandler<T extends ContainerMenuSiliconCrystalHandler> extends ScreenMain<ContainerMenuSiliconCrystalHandler> {
-
     public ScreenSiliconCrystalHandler(ContainerMenuSiliconCrystalHandler guiContainer) {
         super(guiContainer);
         this.addComponent(new ScreenWidget(this, 130, 55, EnumTypeComponent.ENERGY,
@@ -29,7 +28,8 @@ public class ScreenSiliconCrystalHandler<T extends ContainerMenuSiliconCrystalHa
         pose.pushPose();
         pose.scale(0.7f, 0.7f, 0.7f);
         draw(poseStack,
-                Localization.translate("iu.coal_concentration") + " " + (int) ((this.container.base.col / 90D) * 100) + "%",
+                Localization.translate("iu.coal_concentration") + " " + (int)((this.container.base.col / 90D) * 100)
+                + "%",
                 10,
                 30,
                 4210752
@@ -39,10 +39,8 @@ public class ScreenSiliconCrystalHandler<T extends ContainerMenuSiliconCrystalHa
         pose.popPose();
     }
 
-
     @Override
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine.png");
     }
-
 }

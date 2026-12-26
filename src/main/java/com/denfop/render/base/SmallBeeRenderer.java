@@ -14,7 +14,6 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class SmallBeeRenderer extends MobRenderer<SmallBee, BeeModel<SmallBee>> {
-
     private static final ResourceLocation ANGRY_BEE_TEXTURE =
             new ResourceLocation("minecraft", "textures/entity/bee/bee_angry.png");
     private static final ResourceLocation ANGRY_NECTAR_BEE_TEXTURE =

@@ -26,7 +26,6 @@ import net.minecraft.resources.ResourceLocation;
 import javax.annotation.Nonnull;
 
 public class AquaCategory extends ScreenMain implements IRecipeCategory<AquaHandler> {
-
     private final IDrawableStatic bg;
     JeiInform jeiInform;
     private int progress = 0;
@@ -35,11 +34,13 @@ public class AquaCategory extends ScreenMain implements IRecipeCategory<AquaHand
     public AquaCategory(
             IGuiHelper guiHelper, JeiInform jeiInform
     ) {
-        super(((BlockEntityEnchanterBooks) BlockBaseMachine3Entity.enchanter_books.getDummyTe()).getGuiContainer(Minecraft.getInstance().player));
+        super(((BlockEntityEnchanterBooks) BlockBaseMachine3Entity.enchanter_books.getDummyTe()).getGuiContainer(Minecraft
+                .getInstance().player));
 
         this.jeiInform = jeiInform;
         this.title = net.minecraft.network.chat.Component.literal(getTitles());
-        bg = guiHelper.createDrawable(new ResourceLocation(Constants.MOD_ID, "textures/gui/guiwaterassembler" +
+        bg = guiHelper.createDrawable(new ResourceLocation(Constants.MOD_ID, "textures/gui/guiwaterassembler"
+                +
                         ".png"), 5, 5, 140,
                 75
         );
@@ -56,7 +57,6 @@ public class AquaCategory extends ScreenMain implements IRecipeCategory<AquaHand
         return Localization.translate(ItemStackHelper.fromData(IUItem.basemachine2, 1, 35).getDescriptionId());
     }
 
-
     @Nonnull
     @Override
     public IDrawable getBackground() {
@@ -64,11 +64,12 @@ public class AquaCategory extends ScreenMain implements IRecipeCategory<AquaHand
     }
 
     @Override
-    public void draw(AquaHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX, double mouseY) {
+    public void draw(AquaHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX,
+            double mouseY) {
         progress++;
         energy++;
         int energylevel = (int) Math.min(51.0F * energy / 100, 51.0F);
-        int xScale = (int) (34 * progress / 100);
+        int xScale = (int)(34 * progress / 100);
 
         if (xScale > 34) {
             progress = 0;
@@ -76,12 +77,10 @@ public class AquaCategory extends ScreenMain implements IRecipeCategory<AquaHand
 
         bindTexture(getTexture());
 
-
         drawTexturedModalRect(stack,
                 25 + 1, 12 + 51 - energylevel, 179, 2 + 51 - energylevel,
                 5, energylevel
         );
-
 
         drawTexturedModalRect(stack, +66 - 5, +34 - 5, 177, 60, xScale, 18);
         drawSplitString(stack,
@@ -99,10 +98,7 @@ public class AquaCategory extends ScreenMain implements IRecipeCategory<AquaHand
         builder.addSlot(RecipeIngredientRole.OUTPUT, 105, 30).addItemStack(recipe.getOutput());
     }
 
-
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guiwaterassembler.png");
     }
-
-
 }

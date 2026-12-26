@@ -31,10 +31,7 @@ import net.minecraftforge.common.MinecraftForge;
 import java.io.IOException;
 import java.util.*;
 
-
 public class BlockEntityHeatColdPipes extends BlockEntityMultiCable implements ICoolConductor, IHeatConductor {
-
-
     private final ConductorInfo conductorHeat;
     private final ConductorInfo conductorCool;
     public boolean addedToEnergyNet;
@@ -55,8 +52,8 @@ public class BlockEntityHeatColdPipes extends BlockEntityMultiCable implements I
         this.cableType = cableType;
         this.connectivity = 0;
         this.addedToEnergyNet = false;
-        this.conductorCool = new ConductorInfo(pos, (ICoolConductor) this);
-        this.conductorHeat = new ConductorInfo(pos, (IHeatConductor) this);
+        this.conductorCool = new ConductorInfo(pos,(ICoolConductor) this);
+        this.conductorHeat = new ConductorInfo(pos,(IHeatConductor) this);
     }
 
     @Override
@@ -76,8 +73,6 @@ public class BlockEntityHeatColdPipes extends BlockEntityMultiCable implements I
         capacity = type.capacity;
         info.add(Localization.translate("iu.transport.cold") + "-" + ModUtils.getString(capacity) + " °C");
         info.add(Localization.translate("iu.transport.heat") + ModUtils.getString(type.capacity1) + " °C");
-
-
     }
 
     public ICableItem getCableItem() {
@@ -161,14 +156,13 @@ public class BlockEntityHeatColdPipes extends BlockEntityMultiCable implements I
 
     public CompoundTag writeToNBT(CompoundTag nbt) {
         super.writeToNBT(nbt);
-        nbt.putByte("cableType", (byte) this.cableType.ordinal());
+        nbt.putByte("cableType",(byte) this.cableType.ordinal());
         return nbt;
     }
 
     public void onLoaded() {
         super.onLoaded();
         if (!this.getWorld().isClientSide && !addedToEnergyNet) {
-
             this.energyCoolConductorMap.clear();
             this.validColdReceivers.clear();
 
@@ -177,9 +171,7 @@ public class BlockEntityHeatColdPipes extends BlockEntityMultiCable implements I
 
             this.addedToEnergyNet = true;
             this.updateConnectivity();
-
         }
-
     }
 
     @Override
@@ -216,7 +208,6 @@ public class BlockEntityHeatColdPipes extends BlockEntityMultiCable implements I
 
             this.addedToEnergyNet = false;
         }
-
 
         super.onUnloaded();
     }
@@ -268,13 +259,12 @@ public class BlockEntityHeatColdPipes extends BlockEntityMultiCable implements I
         return validHeatReceivers;
     }
 
-
     public void updateConnectivity() {
         byte newConnectivity = 0;
         Direction[] var4 = Direction.values();
 
         for (Direction dir : var4) {
-            newConnectivity = (byte) (newConnectivity << 1);
+            newConnectivity = (byte)(newConnectivity << 1);
             ICoolTile tile = energyCoolConductorMap.get(dir);
             if (!getBlackList().contains(dir)) {
                 if (tile != null) {
@@ -285,7 +275,7 @@ public class BlockEntityHeatColdPipes extends BlockEntityMultiCable implements I
                             this,
                             dir.getOpposite()
                     )) && this.canInteractWith()) {
-                        newConnectivity = (byte) (newConnectivity + 1);
+                        newConnectivity = (byte)(newConnectivity + 1);
                     }
                 } else {
                     IHeatTile heatTile = energyHeatConductorMap.get(dir);
@@ -297,9 +287,8 @@ public class BlockEntityHeatColdPipes extends BlockEntityMultiCable implements I
                             this,
                             dir.getOpposite()
                     )) && this.canInteractWith()) {
-                        newConnectivity = (byte) (newConnectivity + 1);
+                        newConnectivity = (byte)(newConnectivity + 1);
                     }
-
                 }
             }
         }
@@ -308,14 +297,11 @@ public class BlockEntityHeatColdPipes extends BlockEntityMultiCable implements I
         this.cableItem = cableType;
     }
 
-
     public boolean wrenchCanRemove(Player player) {
         return false;
     }
 
-
     public boolean canInteractWith() {
-
         return true;
     }
 
@@ -328,14 +314,12 @@ public class BlockEntityHeatColdPipes extends BlockEntityMultiCable implements I
         return this.cableType.capacity + 1;
     }
 
-
     @Override
     public void update_render() {
         if (!this.getWorld().isClientSide) {
             this.updateConnectivity();
         }
     }
-
 
     public CustomPacketBuffer writePacket() {
         final CustomPacketBuffer packet = super.writePacket();
@@ -358,7 +342,6 @@ public class BlockEntityHeatColdPipes extends BlockEntityMultiCable implements I
             throw new RuntimeException(e);
         }
     }
-
 
     @Override
     public boolean acceptsCoolFrom(final ICoolEmitter var1, final Direction var2) {
@@ -384,6 +367,4 @@ public class BlockEntityHeatColdPipes extends BlockEntityMultiCable implements I
     public BlockEntity getTile() {
         return this;
     }
-
-
 }

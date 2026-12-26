@@ -13,7 +13,6 @@ import java.util.Arrays;
 import java.util.List;
 
 public class ComponentTimer extends AbstractComponent {
-
     private final List<Timer> defaultTimers;
     private final List<Timer> timers;
     double percent = 1;
@@ -61,7 +60,6 @@ public class ComponentTimer extends AbstractComponent {
                 this.indexWork = -1;
             }
         }
-
     }
 
     public boolean isCanWork() {
@@ -84,7 +82,6 @@ public class ComponentTimer extends AbstractComponent {
         for (int i = 0; i < this.timers.size(); i++) {
             this.timers.get(i).readTimer(this.defaultTimers.get(i));
         }
-
     }
 
     public String getTime() {
@@ -93,7 +90,6 @@ public class ComponentTimer extends AbstractComponent {
         } else {
             return this.timers.get(this.timers.size() - 1).getDisplay();
         }
-
     }
 
     public double getTimes() {
@@ -104,7 +100,6 @@ public class ComponentTimer extends AbstractComponent {
             final int max = this.getDefaultTimers().get(this.timers.size() - 1).getBar();
             return (max - this.timers.get(this.timers.size() - 1).getBar()) / (max * 1D);
         }
-
     }
 
     public CompoundTag writeNBTToDrops(CompoundTag tagCompound) {
@@ -171,7 +166,6 @@ public class ComponentTimer extends AbstractComponent {
         buffer.writeInt(this.indexWork);
         buffer.flip();
         this.setNetworkUpdate(player, buffer);
-
     }
 
     public void onNetworkUpdate(CustomPacketBuffer is) throws IOException {
@@ -184,6 +178,4 @@ public class ComponentTimer extends AbstractComponent {
         });
         this.indexWork = is.readInt();
     }
-
-
 }

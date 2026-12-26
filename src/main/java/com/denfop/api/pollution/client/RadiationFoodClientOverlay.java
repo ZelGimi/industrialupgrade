@@ -13,7 +13,6 @@ import net.minecraftforge.fml.common.Mod;
 
 @Mod.EventBusSubscriber(modid = Constants.MOD_ID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public final class RadiationFoodClientOverlay {
-
     private static final int BAR_WIDTH = 13;
     private static final int BAR_HEIGHT = 2;
 

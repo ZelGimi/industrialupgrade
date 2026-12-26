@@ -3,7 +3,6 @@ package com.denfop.client.intro;
 import org.jetbrains.annotations.Nullable;
 
 public class IntroPartnerEntry {
-
     private final String name;
     private final String subtitle;
     @Nullable

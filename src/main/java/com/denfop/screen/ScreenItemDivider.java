@@ -11,7 +11,6 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
 
 public class ScreenItemDivider<T extends ContainerMenuItemDivider> extends ScreenMain<ContainerMenuItemDivider> {
-
     public final ContainerMenuItemDivider container;
 
     public ScreenItemDivider(ContainerMenuItemDivider container1) {
@@ -36,11 +35,10 @@ public class ScreenItemDivider<T extends ContainerMenuItemDivider> extends Scree
                     @Override
                     public double getBar() {
                         return container.base.getProgress();
-                    }
-                })
+            }
+        })
         ));
     }
-
 
     protected void drawBackgroundAndTitle(GuiGraphics poseStack, float partialTicks, int mouseX, int mouseY) {
         this.bindTexture();
@@ -55,7 +53,7 @@ public class ScreenItemDivider<T extends ContainerMenuItemDivider> extends Scree
         }
         bindTexture(getTexture());
 
-        int progress = (int) (32 * this.container.base.getProgress());
+        int progress = (int)(32 * this.container.base.getProgress());
         int xoffset = guiLeft;
         int yoffset = guiTop;
 
@@ -64,12 +62,9 @@ public class ScreenItemDivider<T extends ContainerMenuItemDivider> extends Scree
         }
         String name = Localization.translate(this.container.base.getName());
         this.drawXCenteredString(poseStack, this.imageWidth / 2 + 15, 5, name, 4210752, false);
-
     }
-
 
     public ResourceLocation getTexture() {
         return new ResourceLocation(Constants.TEXTURES, "textures/gui/guimachine.png");
     }
-
 }

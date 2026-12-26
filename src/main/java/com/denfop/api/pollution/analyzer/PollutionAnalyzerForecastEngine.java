@@ -12,7 +12,6 @@ import net.minecraft.world.level.ChunkPos;
 import java.util.*;
 
 public final class PollutionAnalyzerForecastEngine {
-
     private static final int HORIZON_SECONDS = 600;
     private static final int RUNS = 18;
     private static final int DECAY_INTERVAL_SECONDS = 300;
@@ -130,7 +129,7 @@ public final class PollutionAnalyzerForecastEngine {
         for (ChunkLevel level : air.values()) {
             ChunkLevel copy = cloneLevel(level);
             if (canMove(random, windType) && distance(copy.getDefaultPos(), copy.getPos()) <= 10.0D) {
-                copy.addChunkPos((int) windVector.x, (int) windVector.y);
+                copy.addChunkPos((int) windVector.x,(int) windVector.y);
             }
             moved.add(copy);
         }

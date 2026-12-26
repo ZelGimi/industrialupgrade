@@ -1,0 +1,15 @@
+{
+  "type": "industrialupgrade:body_resource",
+  "body": "moon",
+  "chance": 90,
+  "inputs": [
+    {
+      "type": "fluid",
+      "amount": 2500,
+      "id": "industrialupgrade:iufluidhydrogen"
+    }
+  ],
+  "maxChance": 100,
+  "percent": 80,
+  "roverType": "rocket"
+}

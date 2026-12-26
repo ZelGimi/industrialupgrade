@@ -13,7 +13,6 @@ import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 
 public final class SpaceSurfaceCoverFeature extends Feature<NoneFeatureConfiguration> {
-
     private final int minThickness;
     private final int maxThickness;
     private final boolean cryogenic;

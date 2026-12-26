@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.Recipes;
@@ -43,7 +42,6 @@ import java.util.Set;
 
 public class BlockEntityRodManufacturer extends BlockEntityInventory implements IUpgradableBlock, IUpdateTick,
         IHasRecipe {
-
     public final InventoryRecipes inputSlotA;
     public final Energy energy;
     public final InventoryUpgrade upgradeSlot;
@@ -65,7 +63,8 @@ public class BlockEntityRodManufacturer extends BlockEntityInventory implements 
     public BlockEntityRodManufacturer(BlockPos pos, BlockState state) {
         super(BlockBaseMachine3Entity.rods_manufacturer, pos, state);
 
-        this.defaultEnergyConsume = this.energyConsume = ModConfig.mechanismInt("rod_manufacturer_energy_use", 2);
+        this.defaultEnergyConsume = this.energyConsume = ModConfig.mechanismInt("rod_manufacturer_energy_use",
+                2);
         this.defaultOperationLength = this.operationLength = 300;
         this.defaultTier = 1;
         this.defaultEnergyStorage = 2 * 300;
@@ -76,8 +75,10 @@ public class BlockEntityRodManufacturer extends BlockEntityInventory implements 
         this.inputSlotA = new InventoryRecipes(this, "rod_assembler", this);
         inputSlotA.setStackSizeLimit(1);
         Recipes.recipes.addInitRecipes(this);
-        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("rod_manufacturer_soil_pollution_amount", 0.05D)));
-        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("rod_manufacturer_air_pollution_amount", 0.05D)));
+        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("rod_manufacturer_soil_pollution_amount",
+                0.05D)));
+        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("rod_manufacturer_air_pollution_amount",
+                0.05D)));
         this.input_slot = new Inventory(this, Inventory.TypeItemSlot.INPUT, 1) {
             @Override
             public ItemStack set(final int index, final ItemStack content) {
@@ -247,7 +248,6 @@ public class BlockEntityRodManufacturer extends BlockEntityInventory implements 
         return (ret > 2.147483647E9D) ? Integer.MAX_VALUE : (int) ret;
     }
 
-
     public MultiBlockEntity getTeBlock() {
         return BlockBaseMachine3Entity.rods_manufacturer;
     }
@@ -259,33 +259,49 @@ public class BlockEntityRodManufacturer extends BlockEntityInventory implements 
     public void init() {
         addRecipe("logs", "planks", new ItemStack(IUItem.windrod.getStack(0)));
         addRecipe1("logs", "planks", new ItemStack(IUItem.water_rod.getStack(0)));
-        addRecipe(new ItemStack(IUItem.windrod.getStack(0)), "forge:plates/Bronze", "forge:casings/Bronze", new ItemStack(IUItem.windrod.getStack(1)));
-        addRecipe(new ItemStack(IUItem.windrod.getStack(1)), "forge:plates/Iron", "forge:casings/Iron", new ItemStack(IUItem.windrod.getStack(2)));
-        addRecipe(new ItemStack(IUItem.windrod.getStack(2)), "forge:plates/Steel", "forge:casings/Steel", new ItemStack(IUItem.windrod.getStack(3)));
-        addRecipe(new ItemStack(IUItem.windrod.getStack(3)), "forge:plates/Carbon", "forge:plates/Carbon", new ItemStack(IUItem.windrod.getStack(4)));
-        addRecipe(new ItemStack(IUItem.windrod.getStack(4)), "forge:plates/Iridium", "forge:casings/Iridium", new ItemStack(IUItem.windrod.getStack(5)));
+        addRecipe(new ItemStack(IUItem.windrod.getStack(0)), "forge:plates/Bronze", "forge:casings/Bronze",
+                new ItemStack(IUItem.windrod.getStack(1)));
+        addRecipe(new ItemStack(IUItem.windrod.getStack(1)), "forge:plates/Iron", "forge:casings/Iron", new ItemStack(IUItem
+                .windrod.getStack(2)));
+        addRecipe(new ItemStack(IUItem.windrod.getStack(2)), "forge:plates/Steel", "forge:casings/Steel", new ItemStack(IUItem
+                .windrod.getStack(3)));
+        addRecipe(new ItemStack(IUItem.windrod.getStack(3)), "forge:plates/Carbon", "forge:plates/Carbon",
+                new ItemStack(IUItem.windrod.getStack(4)));
+        addRecipe(new ItemStack(IUItem.windrod.getStack(4)), "forge:plates/Iridium", "forge:casings/Iridium",
+                new ItemStack(IUItem.windrod.getStack(5)));
         addRecipe(
                 new ItemStack(IUItem.windrod.getStack(5)),
                 IUItem.iridiumOre,
                 "forge:doubleplate/Iridium",
                 new ItemStack(IUItem.windrod.getStack(6))
         );
-        addRecipe(new ItemStack(IUItem.windrod.getStack(6)), "forge:plates/Electrum", "forge:casings/Electrum", new ItemStack(IUItem.windrod.getStack(7)));
+        addRecipe(new ItemStack(IUItem.windrod.getStack(6)), "forge:plates/Electrum", "forge:casings/Electrum",
+                new ItemStack(IUItem.windrod.getStack(7)));
 
-        addRecipe(new ItemStack(IUItem.windrod.getStack(7)), "forge:crystal/Proton", "forge:crystal/Photon", new ItemStack(IUItem.windrod.getStack(8)));
-        addRecipe(new ItemStack(IUItem.windrod.getStack(8)), "forge:crystal/Photon", "forge:crystalingot/Photon", new ItemStack(IUItem.windrod.getStack(10), 1
+        addRecipe(new ItemStack(IUItem.windrod.getStack(7)), "forge:crystal/Proton", "forge:crystal/Photon",
+                new ItemStack(IUItem.windrod.getStack(8)));
+        addRecipe(new ItemStack(IUItem.windrod.getStack(8)), "forge:crystal/Photon", "forge:crystalingot/Photon",
+                new ItemStack(IUItem.windrod.getStack(10), 1
         ));
-        addRecipe(new ItemStack(IUItem.windrod.getStack(10)), "forge:nuggets/Neutron", "forge:casings/Vitalium", new ItemStack(IUItem.windrod.getStack(9)));
-        addRecipe(new ItemStack(IUItem.windrod.getStack(9)), "forge:plates/Spinel", "forge:casings/Spinel", new ItemStack(IUItem.windrod.getStack(11)));
-        addRecipe(new ItemStack(IUItem.windrod.getStack(11)), "forge:plates/Cobalt", "forge:casings/Cobalt", new ItemStack(IUItem.windrod.getStack(12)));
-        addRecipe(new ItemStack(IUItem.windrod.getStack(12)), "forge:plates/Mikhail", "forge:casings/Mikhail", new ItemStack(IUItem.windrod.getStack(13)));
+        addRecipe(new ItemStack(IUItem.windrod.getStack(10)), "forge:nuggets/Neutron", "forge:casings/Vitalium",
+                new ItemStack(IUItem.windrod.getStack(9)));
+        addRecipe(new ItemStack(IUItem.windrod.getStack(9)), "forge:plates/Spinel", "forge:casings/Spinel",
+                new ItemStack(IUItem.windrod.getStack(11)));
+        addRecipe(new ItemStack(IUItem.windrod.getStack(11)), "forge:plates/Cobalt", "forge:casings/Cobalt",
+                new ItemStack(IUItem.windrod.getStack(12)));
+        addRecipe(new ItemStack(IUItem.windrod.getStack(12)), "forge:plates/Mikhail", "forge:casings/Mikhail",
+                new ItemStack(IUItem.windrod.getStack(13)));
 
-
-        addRecipe(new ItemStack(IUItem.water_rod.getStack(0)), "forge:plates/Bronze", "forge:casings/Bronze", new ItemStack(IUItem.water_rod.getStack(1)));
-        addRecipe(new ItemStack(IUItem.water_rod.getStack(1)), "forge:plates/Iron", "forge:casings/Iron", new ItemStack(IUItem.water_rod.getStack(2)));
-        addRecipe(new ItemStack(IUItem.water_rod.getStack(2)), "forge:plates/Steel", "forge:casings/Steel", new ItemStack(IUItem.water_rod.getStack(3)));
-        addRecipe(new ItemStack(IUItem.water_rod.getStack(3)), "forge:plates/Carbon", "forge:plates/Carbon", new ItemStack(IUItem.water_rod.getStack(4)));
-        addRecipe(new ItemStack(IUItem.water_rod.getStack(4)), "forge:plates/Iridium", "forge:casings/Iridium", new ItemStack(IUItem.water_rod.getStack(5)));
+        addRecipe(new ItemStack(IUItem.water_rod.getStack(0)), "forge:plates/Bronze", "forge:casings/Bronze",
+                new ItemStack(IUItem.water_rod.getStack(1)));
+        addRecipe(new ItemStack(IUItem.water_rod.getStack(1)), "forge:plates/Iron", "forge:casings/Iron", new ItemStack(IUItem
+                .water_rod.getStack(2)));
+        addRecipe(new ItemStack(IUItem.water_rod.getStack(2)), "forge:plates/Steel", "forge:casings/Steel",
+                new ItemStack(IUItem.water_rod.getStack(3)));
+        addRecipe(new ItemStack(IUItem.water_rod.getStack(3)), "forge:plates/Carbon", "forge:plates/Carbon",
+                new ItemStack(IUItem.water_rod.getStack(4)));
+        addRecipe(new ItemStack(IUItem.water_rod.getStack(4)), "forge:plates/Iridium", "forge:casings/Iridium",
+                new ItemStack(IUItem.water_rod.getStack(5)));
         addRecipe(
                 new ItemStack(IUItem.water_rod.getStack(5)),
                 IUItem.iridiumOre,
@@ -299,8 +315,10 @@ public class BlockEntityRodManufacturer extends BlockEntityInventory implements 
                 new ItemStack(IUItem.water_rod.getStack(7))
         );
 
-        addRecipe(new ItemStack(IUItem.water_rod.getStack(7)), "forge:crystal/Proton", "forge:crystal/Photon", new ItemStack(IUItem.water_rod.getStack(8)));
-        addRecipe(new ItemStack(IUItem.water_rod.getStack(8)), "forge:crystal/Photon", "forge:crystalingot/Photon", new ItemStack(IUItem.water_rod.getStack(10), 1
+        addRecipe(new ItemStack(IUItem.water_rod.getStack(7)), "forge:crystal/Proton", "forge:crystal/Photon",
+                new ItemStack(IUItem.water_rod.getStack(8)));
+        addRecipe(new ItemStack(IUItem.water_rod.getStack(8)), "forge:crystal/Photon", "forge:crystalingot/Photon",
+                new ItemStack(IUItem.water_rod.getStack(10), 1
         ));
         addRecipe(
                 new ItemStack(IUItem.water_rod.getStack(10)),
@@ -308,15 +326,16 @@ public class BlockEntityRodManufacturer extends BlockEntityInventory implements 
                 "forge:casings/Vitalium",
                 new ItemStack(IUItem.water_rod.getStack(9))
         );
-        addRecipe(new ItemStack(IUItem.water_rod.getStack(9)), "forge:plates/Spinel", "forge:casings/Spinel", new ItemStack(IUItem.water_rod.getStack(11)));
-        addRecipe(new ItemStack(IUItem.water_rod.getStack(11)), "forge:plates/Cobalt", "forge:casings/Cobalt", new ItemStack(IUItem.water_rod.getStack(12)));
+        addRecipe(new ItemStack(IUItem.water_rod.getStack(9)), "forge:plates/Spinel", "forge:casings/Spinel",
+                new ItemStack(IUItem.water_rod.getStack(11)));
+        addRecipe(new ItemStack(IUItem.water_rod.getStack(11)), "forge:plates/Cobalt", "forge:casings/Cobalt",
+                new ItemStack(IUItem.water_rod.getStack(12)));
         addRecipe(
                 new ItemStack(IUItem.water_rod.getStack(12)),
                 "forge:plates/Mikhail",
                 "forge:casings/Mikhail",
                 new ItemStack(IUItem.water_rod.getStack(13))
         );
-
 
         addRecipe2("logs", "planks", new ItemStack(IUItem.wood_steam_blade.getItem()));
         addRecipe1(
@@ -343,7 +362,8 @@ public class BlockEntityRodManufacturer extends BlockEntityInventory implements 
                 "forge:plates/Carbon",
                 new ItemStack(IUItem.steel_steam_blade.getItem())
         );
-        addRecipe1(IUItem.iridium_steam_blade.getItemStack(), "forge:plates/Iridium", "forge:casings/Iridium", new ItemStack(IUItem.carbon_steam_blade.getItem()));
+        addRecipe1(IUItem.iridium_steam_blade.getItemStack(), "forge:plates/Iridium", "forge:casings/Iridium",
+                new ItemStack(IUItem.carbon_steam_blade.getItem()));
         addRecipe1(
                 IUItem.iridium_steam_blade.getItemStack(),
                 IUItem.iridiumOre,
@@ -357,16 +377,20 @@ public class BlockEntityRodManufacturer extends BlockEntityInventory implements 
                 IUItem.compressiridium_steam_blade.getItemStack()
         );
 
-        addRecipe1(IUItem.myphical_steam_blade.getItemStack(), "forge:crystal/Proton", "forge:crystal/Photon", IUItem.spectral_steam_blade.getItemStack());
-        addRecipe1(IUItem.photon_steam_blade.getItemStack(), "forge:crystal/Photon", "forge:crystalingot/Photon", IUItem.myphical_steam_blade.getItemStack());
+        addRecipe1(IUItem.myphical_steam_blade.getItemStack(), "forge:crystal/Proton", "forge:crystal/Photon",
+                IUItem.spectral_steam_blade.getItemStack());
+        addRecipe1(IUItem.photon_steam_blade.getItemStack(), "forge:crystal/Photon", "forge:crystalingot/Photon",
+                IUItem.myphical_steam_blade.getItemStack());
         addRecipe1(
                 IUItem.neutron_steam_blade.getItemStack(),
                 "forge:nuggets/Neutron",
                 "forge:casings/Vitalium",
                 IUItem.photon_steam_blade.getItemStack()
         );
-        addRecipe1(IUItem.barion_steam_blade.getItemStack(), "forge:plates/Spinel", "forge:casings/Spinel", IUItem.neutron_steam_blade.getItemStack());
-        addRecipe1(IUItem.hadron_steam_blade.getItemStack(), "forge:plates/Cobalt", "forge:casings/Cobalt", IUItem.barion_steam_blade.getItemStack());
+        addRecipe1(IUItem.barion_steam_blade.getItemStack(), "forge:plates/Spinel", "forge:casings/Spinel",
+                IUItem.neutron_steam_blade.getItemStack());
+        addRecipe1(IUItem.hadron_steam_blade.getItemStack(), "forge:plates/Cobalt", "forge:casings/Cobalt",
+                IUItem.barion_steam_blade.getItemStack());
         addRecipe1(
                 IUItem.ultramarine_steam_blade.getItemStack(),
                 "forge:plates/Mikhail",
@@ -383,7 +407,6 @@ public class BlockEntityRodManufacturer extends BlockEntityInventory implements 
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     @Override
@@ -398,14 +421,12 @@ public class BlockEntityRodManufacturer extends BlockEntityInventory implements 
     }
 
     public int getInventoryStackLimit() {
-
         return 1;
     }
 
     public void readFromNBT(CompoundTag nbttagcompound) {
         super.readFromNBT(nbttagcompound);
         this.progress = nbttagcompound.getShort("progress");
-
     }
 
     public double getProgress() {
@@ -423,10 +444,7 @@ public class BlockEntityRodManufacturer extends BlockEntityInventory implements 
                 (this).inputSlotA.changeAccepts(this.input_slot.get(0));
             }
             this.getOutput();
-
         }
-
-
     }
 
     public void setOverclockRates() {
@@ -460,7 +478,6 @@ public class BlockEntityRodManufacturer extends BlockEntityInventory implements 
     }
 
     public void addInformation(ItemStack stack, List<String> tooltip) {
-
         if (!Keyboard.isKeyDown(Keyboard.KEY_LSHIFT)) {
             tooltip.add(Localization.translate("press.lshift"));
         }
@@ -484,11 +501,10 @@ public class BlockEntityRodManufacturer extends BlockEntityInventory implements 
     public void updateEntityServer() {
         super.updateEntityServer();
         MachineRecipe output = this.output;
-        if (this.output != null && this.energy.canUseEnergy(energyConsume) && !this.inputSlotA.isEmpty() && this.outputSlot.canAdd(
+        if (this.output != null && this.energy.canUseEnergy(energyConsume) && !this.inputSlotA.isEmpty() && this.outputSlot
+                .canAdd(
                 this.output.getRecipe().getOutput().items)) {
-
-
-            this.progress = (short) (this.progress + 1);
+            this.progress = (short)(this.progress + 1);
             this.energy.useEnergy(energyConsume);
             double k = this.progress;
 
@@ -499,20 +515,16 @@ public class BlockEntityRodManufacturer extends BlockEntityInventory implements 
                 this.progress = 0;
             }
         } else {
-
             if (output == null) {
                 this.progress = 0;
             }
-
         }
         if (this.upgradeSlot.tickNoMark()) {
             setOverclockRates();
         }
-
     }
 
     public void operateOnce(List<ItemStack> processResult) {
-
         this.inputSlotA.consume();
 
         this.outputSlot.addAll(processResult);
@@ -541,7 +553,6 @@ public class BlockEntityRodManufacturer extends BlockEntityInventory implements 
 
     @Override
     public void onUpdate() {
-
     }
 
     @Override
@@ -554,7 +565,6 @@ public class BlockEntityRodManufacturer extends BlockEntityInventory implements 
         this.output = output;
     }
 
-
     @Override
     public ContainerMenuRodManufacturer getGuiContainer(final Player entityPlayer) {
         return new ContainerMenuRodManufacturer(this, entityPlayer);
@@ -562,9 +572,8 @@ public class BlockEntityRodManufacturer extends BlockEntityInventory implements 
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenRodManufacturer((ContainerMenuRodManufacturer) menu);
     }
-
-
 }

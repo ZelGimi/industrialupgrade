@@ -8,7 +8,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityAdvInterCooler extends BlockEntityBaseInterCooler {
-
     public BlockEntityAdvInterCooler(BlockPos pos, BlockState state) {
         super(1, BlockGasReactorEntity.adv_gas_intercooler, pos, state);
     }
@@ -22,6 +21,4 @@ public class BlockEntityAdvInterCooler extends BlockEntityBaseInterCooler {
     public BlockTileEntity getBlock() {
         return IUItem.gas_reactor.getBlock(getTeBlock());
     }
-
-
 }

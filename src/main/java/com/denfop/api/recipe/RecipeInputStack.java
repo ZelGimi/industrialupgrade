@@ -7,17 +7,14 @@ import net.minecraft.world.item.ItemStack;
 import java.util.List;
 
 public class RecipeInputStack implements IRecipeInputStack {
-
     private final IInputItemStack input;
 
     public RecipeInputStack(IInputItemStack input) {
         this.input = input;
-
     }
 
     public RecipeInputStack(ItemStack input) {
         this.input = Recipes.inputFactory.getInput(input);
-
     }
 
     @Override
@@ -31,6 +28,11 @@ public class RecipeInputStack implements IRecipeInputStack {
 
     @Override
     public boolean matched(final ItemStack stack) {
+        if (stack.isEmpty())
+            return false;
+        if (this.input.hasTag()) {
+            return stack.is(this.input.getTag());
+        }
         for (ItemStack input : getItemStack()) {
             if (input.getItem() == stack.getItem()) {
                 if (stack.getTag() == null || input.getTag() == null) {
@@ -53,7 +55,6 @@ public class RecipeInputStack implements IRecipeInputStack {
         }
         RecipeInputStack that = (RecipeInputStack) o;
         for (ItemStack input : getItemStack()) {
-
             for (ItemStack input1 : that.getItemStack()) {
                 if (input.getItem() == input1.getItem()) {
                     if (input.getTag() == null) {
@@ -66,6 +67,4 @@ public class RecipeInputStack implements IRecipeInputStack {
         }
         return false;
     }
-
-
 }

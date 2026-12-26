@@ -12,8 +12,6 @@ import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
 
 public class ItemToolWrenchEnergy extends ItemToolWrench implements EnergyItem {
-
-
     public boolean canTakeDamage(ItemStack stack, int amount) {
         amount *= 100;
         return ElectricItem.manager.getCharge(stack) >= (double) amount;
@@ -53,8 +51,7 @@ public class ItemToolWrenchEnergy extends ItemToolWrench implements EnergyItem {
     }
 
     public int getBarWidth(ItemStack stack) {
-
-        return 13 - (int) (13.0F * Math.min(
+        return 13 - (int)(13.0F * Math.min(
                 Math.max(
                         1 - ElectricItem.manager.getCharge(stack) / ElectricItem.manager.getMaxCharge(stack),
                         0.0
@@ -62,7 +59,6 @@ public class ItemToolWrenchEnergy extends ItemToolWrench implements EnergyItem {
                 1.0
         ));
     }
-
 
     public void damage(ItemStack stack, int amount, Player player) {
         ElectricItem.manager.use(stack, 100 * amount, player);
@@ -83,5 +79,4 @@ public class ItemToolWrenchEnergy extends ItemToolWrench implements EnergyItem {
     public double getTransferEnergy(ItemStack stack) {
         return 250.0;
     }
-
 }

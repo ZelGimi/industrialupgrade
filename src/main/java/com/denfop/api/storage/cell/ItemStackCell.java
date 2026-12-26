@@ -224,7 +224,7 @@ public class ItemStackCell extends ItemStackInventory implements ICell {
                 CompoundTag slotNbt = new CompoundTag();
                 slotNbt.putInt("full_count", stack.getCount());
                 stack.save(slotNbt);
-                slotNbt.putByte("Count", (byte) 127);
+                slotNbt.putByte("Count",(byte) 127);
                 slotNbt.putInt("Slot", idx);
                 itemsTag.put(String.valueOf(idx), slotNbt);
             }
@@ -256,7 +256,7 @@ public class ItemStackCell extends ItemStackInventory implements ICell {
             CompoundTag slotNbt = new CompoundTag();
             slotNbt.putInt("full_count", stack.getCount());
             stack.save(slotNbt);
-            slotNbt.putByte("Count", (byte) 127);
+            slotNbt.putByte("Count",(byte) 127);
             slotNbt.putInt("Slot", slot);
             itemsTag.put(key, slotNbt);
         }
@@ -335,21 +335,24 @@ public class ItemStackCell extends ItemStackInventory implements ICell {
     }
 
     public FluidStack addFluid(FluidStack stack) {
-        if (stack.isEmpty()) return FluidStack.EMPTY;
+        if (stack.isEmpty())
+            return FluidStack.EMPTY;
 
         ResourceLocation rl = BuiltInRegistries.FLUID.getKey(stack.getFluid());
         List<StorageStack> list = storageMap.get(rl.toString());
         int requestedMb = stack.getAmount();
 
         int freeMb = (maxCapacity - storage);
-        if (freeMb <= 0) return stack.copy();
+        if (freeMb <= 0)
+            return stack.copy();
 
         int toInsert = Math.min(requestedMb, freeMb);
 
         if (list == null) {
             list = new ArrayList<>();
             int slotId = addFluidDirect(stack.getFluid(), stack.getTag(), toInsert, false);
-            if (slotId < 0) return stack.copy(); // некуда положить
+            if (slotId < 0)
+                return stack.copy();
             list.add(new StorageStack(stack.getTag(), toInsert, slotId));
             storageMap.put(rl.toString(), list);
         } else {
@@ -366,7 +369,8 @@ public class ItemStackCell extends ItemStackInventory implements ICell {
 
             if (!added) {
                 int slotId = addFluidDirect(stack.getFluid(), stack.getTag(), toInsert, false);
-                if (slotId < 0) return stack.copy();
+                if (slotId < 0)
+                    return stack.copy();
                 list.add(new StorageStack(stack.getTag(), toInsert, slotId));
                 storageMap.put(rl.toString(), list);
             }
@@ -389,7 +393,7 @@ public class ItemStackCell extends ItemStackInventory implements ICell {
                 break;
             }
 
-            if (ModUtils.compareNbt(stored.getTag(), key.getTag(), true)) {
+            if (SameStack.itemTagsEqual(stored.getTag(), key.getTag())) {
                 int forCraft = this.stacksForCraft.getOrDefault(stored.getSlot(), 0);
                 int remove = Math.min(forCraft, value);
                 if (remove > 0) {
@@ -421,7 +425,7 @@ public class ItemStackCell extends ItemStackInventory implements ICell {
                 break;
             }
 
-            if (ModUtils.compareNbt(stored.getTag(), key.getFluidStack().getTag(), true)) {
+            if (SameStack.exactTagsEqual(stored.getTag(), key.getFluidStack().getTag())) {
                 int forCraft = this.stacksForCraft.getOrDefault(stored.getSlot(), 0);
                 int remove = Math.min(forCraft, value);
                 if (remove > 0) {
@@ -451,9 +455,9 @@ public class ItemStackCell extends ItemStackInventory implements ICell {
             return 0;
         }
 
-        for (Iterator<StorageStack> it = list.iterator(); it.hasNext(); ) {
+        for (Iterator<StorageStack> it = list.iterator(); it.hasNext();) {
             StorageStack stored = it.next();
-            if (ModUtils.compareNbt(stored.getTag(), request.getTag(), true)) {
+            if (SameStack.exactTagsEqual(stored.getTag(), request.getTag())) {
                 int available = stored.getCount();
                 int forCraft = this.stacksForCraft.getOrDefault(stored.getSlot(), 0);
                 int toExtract = Math.min(available - forCraft, request.getAmount());
@@ -494,9 +498,9 @@ public class ItemStackCell extends ItemStackInventory implements ICell {
             return 0;
         }
 
-        for (Iterator<StorageStack> it = list.iterator(); it.hasNext(); ) {
+        for (Iterator<StorageStack> it = list.iterator(); it.hasNext();) {
             StorageStack stored = it.next();
-            if (ModUtils.compareNbt(stored.getTag(), tag, true)) {
+            if (SameStack.exactTagsEqual(stored.getTag(), tag)) {
                 int available = stored.getCount();
                 int forCraft = this.stacksForCraft.getOrDefault(stored.getSlot(), 0);
                 int toExtract = Math.min(available - forCraft, remaining);
@@ -536,17 +540,16 @@ public class ItemStackCell extends ItemStackInventory implements ICell {
             return 0;
         }
 
-        for (Iterator<StorageStack> it = list.iterator(); it.hasNext(); ) {
+        for (Iterator<StorageStack> it = list.iterator(); it.hasNext();) {
             StorageStack stored = it.next();
-            if (ModUtils.compareNbt(stored.getTag(), tag, true) && this.stacksForCraft.containsKey(stored.getSlot())) {
+            if (SameStack.exactTagsEqual(stored.getTag(), tag) && this.stacksForCraft.containsKey(stored.getSlot())) {
                 int available = stored.getCount();
                 int forCraft = this.stacksForCraft.get(stored.getSlot());
                 available = Math.min(available, forCraft);
                 int toExtract = Math.min(available, remaining);
 
-                if (toExtract <= 0) {
-                    return 0;
-                }
+                if (toExtract <= 0)
+                    continue;
                 forCraft -= toExtract;
                 if (forCraft == 0)
                     this.stacksForCraft.remove(stored.getSlot());
@@ -601,7 +604,7 @@ public class ItemStackCell extends ItemStackInventory implements ICell {
         }
 
         int requestMb = stack.getAmount();
-        int freeMb = (int) ((maxCapacity - storage));
+        int freeMb = (int)((maxCapacity - storage));
         if (freeMb <= 0) {
             return 0;
         }
@@ -621,7 +624,6 @@ public class ItemStackCell extends ItemStackInventory implements ICell {
             if (!current.isEmpty() && current.getFluid() == stack.getFluid()) {
                 if ((current.getTag() == null && stack.getTag() == null) ||
                         ModUtils.checkNbtEquality(stack.getTag(), current.getTag())) {
-
                     int space = getInventoryStackLimit() - current.getAmount();
                     if (space > 0) {
                         int toMove = Math.min(space, remaining);
@@ -667,7 +669,8 @@ public class ItemStackCell extends ItemStackInventory implements ICell {
                     int space = getInventoryStackLimit() - current.getAmount();
                     if (space > 0) {
                         int toMove = Math.min(space, remaining);
-                        if (!simulate) current.grow(toMove);
+                        if (!simulate)
+                            current.grow(toMove);
                         remaining -= toMove;
                         slotId = i;
                     }
@@ -686,23 +689,26 @@ public class ItemStackCell extends ItemStackInventory implements ICell {
 
             if (!simulate) {
                 FluidStack newStack = new FluidStack(fluid, toMove);
-                if (tag != null) newStack.setTag(tag.copy());
+                if (tag != null)
+                    newStack.setTag(tag.copy());
                 this.setFluid(i, newStack);
-
             }
 
             slotId = i;
             remaining -= toMove;
         }
 
-        if (remaining > 0) return -1;
-        if (!simulate) save = true;
+        if (remaining > 0)
+            return -1;
+        if (!simulate)
+            save = true;
         return slotId;
     }
 
     public void addFluidDirect(int slot, int amount) {
         FluidStack current = this.getFluid(slot);
         current.grow(amount);
+        markSlotDirty(slot);
         save = true;
     }
 
@@ -730,77 +736,21 @@ public class ItemStackCell extends ItemStackInventory implements ICell {
     }
 
     public int canAdd(ItemStack stack) {
-        if (stack == null) {
-            throw new NullPointerException("null ItemStack");
-        }
-        if (stack.isEmpty()) {
-            return 0;
-        }
-
-        int request = stack.getCount();
-
-
-        if (this.storage >= this.maxCapacity) {
-            return 0;
-        }
-
-        int allowedByCapacity = Math.min(request, this.maxCapacity - this.storage);
-        ResourceLocation rl = BuiltInRegistries.ITEM.getKey(stack.getItem());
-        List<StorageStack> list = storageMap.get(rl.toString());
-        if (list != null) {
-            int canInsert;
-            for (StorageStack storageStack : list) {
-                if (ModUtils.compareNbt(storageStack.getTag(), stack.getTag(), true)) {
-                    canInsert = getInventoryStackLimit() - storageStack.getCount();
-                    canInsert = Math.min(canInsert, allowedByCapacity);
-                    return canInsert;
-                }
-            }
-            if (this.freeSlots.isEmpty())
-                return 0;
-            return allowedByCapacity;
-        } else {
-            if (this.freeSlots.isEmpty())
-                return 0;
-            return allowedByCapacity;
-        }
+        return stack == null || stack.isEmpty() ? 0 : canAdd(stack.getItem(), stack.getTag(), stack.getCount());
     }
 
     public int canAdd(Item stack, CompoundTag tag, int amount) {
-        if (stack == null) {
-            throw new NullPointerException("null ItemStack");
-        }
-        if (stack == Items.AIR) {
+        if (stack == null || stack == Items.AIR || amount <= 0)
             return 0;
-        }
-
-        int request = amount;
-
-
-        if (this.storage >= this.maxCapacity) {
-            return 0;
-        }
-
-        int allowedByCapacity = Math.min(request, this.maxCapacity - this.storage);
-        ResourceLocation rl = BuiltInRegistries.ITEM.getKey(stack);
-        List<StorageStack> list = storageMap.get(rl.toString());
-        if (list != null) {
-            int canInsert = 0;
-            for (StorageStack storageStack : list) {
-                if (ModUtils.compareNbt(storageStack.getTag(), tag, true)) {
-                    canInsert = getInventoryStackLimit() - storageStack.getCount();
-                    canInsert = Math.min(canInsert, allowedByCapacity);
-                    return canInsert;
-                }
+        int limit = Math.min(amount, Math.max(0, maxCapacity - storage));
+        long space = (long) freeSlots.size() * getInventoryStackLimit();
+        List<StorageStack> list = storageMap.get(BuiltInRegistries.ITEM.getKey(stack).toString());
+        if (list != null)
+            for (StorageStack entry : list) {
+                if (SameStack.exactTagsEqual(entry.getTag(), tag))
+                    space += Math.max(0, getInventoryStackLimit() - entry.getCount());
             }
-            if (this.freeSlots.isEmpty())
-                return 0;
-            return allowedByCapacity;
-        } else {
-            if (this.freeSlots.isEmpty())
-                return 0;
-            return allowedByCapacity;
-        }
+        return (int) Math.min(limit, space);
     }
 
     public int canAdd(Item stack, CompoundTag tag, int amount, StorageStack storageStack) {
@@ -813,13 +763,11 @@ public class ItemStackCell extends ItemStackInventory implements ICell {
 
         int request = amount;
 
-
         if (this.storage >= this.maxCapacity) {
             return 0;
         }
 
         int allowedByCapacity = Math.min(request, this.maxCapacity - this.storage);
-
 
         int canInsert = 0;
         if (ModUtils.compareNbt(storageStack.getTag(), tag, true)) {
@@ -840,13 +788,11 @@ public class ItemStackCell extends ItemStackInventory implements ICell {
 
         int request = amount;
 
-
         if (this.storage >= this.maxCapacity) {
             return 0;
         }
 
         int allowedByCapacity = Math.min(request, this.maxCapacity - this.storage);
-
 
         int canInsert = 0;
         if (ModUtils.compareNbt(storageStack.getTag(), tag, true)) {
@@ -859,82 +805,22 @@ public class ItemStackCell extends ItemStackInventory implements ICell {
 
     @Override
     public int canAdd(FluidStack stack) {
-        if (stack == null) {
-            throw new NullPointerException("null ItemStack");
-        }
-        if (stack.isEmpty()) {
-            return 0;
-        }
-
-        int request = stack.getAmount();
-
-
-        if (this.storage >= this.maxCapacity) {
-            return 0;
-        }
-
-        int allowedByCapacity = Math.min(request, this.maxCapacity - this.storage);
-
-
-        ResourceLocation rl = BuiltInRegistries.FLUID.getKey(stack.getFluid());
-        List<StorageStack> list = storageMap.get(rl.toString());
-        if (list != null) {
-            int canInsert = 0;
-            for (StorageStack storageStack : list) {
-                if (ModUtils.compareNbt(storageStack.getTag(), stack.getTag(), true)) {
-                    canInsert = getInventoryStackLimit() - storageStack.getCount();
-                    canInsert = Math.min(canInsert, allowedByCapacity);
-                    return canInsert;
-                }
-            }
-            if (this.freeSlots.isEmpty())
-                return 0;
-            return allowedByCapacity;
-        } else {
-            if (this.freeSlots.isEmpty())
-                return 0;
-            return allowedByCapacity;
-        }
+        return stack == null || stack.isEmpty() ? 0 : canAdd(stack.getFluid(), stack.getTag(), stack.getAmount());
     }
 
     @Override
     public int canAdd(Fluid stack, CompoundTag tag, int amount) {
-        if (stack == null) {
-            throw new NullPointerException("null ItemStack");
-        }
-        if (stack == Fluids.EMPTY) {
+        if (stack == null || stack == Fluids.EMPTY || amount <= 0)
             return 0;
-        }
-
-        int request = amount;
-
-
-        if (this.storage >= this.maxCapacity) {
-            return 0;
-        }
-
-        int allowedByCapacity = Math.min(request, this.maxCapacity - this.storage);
-
-
-        ResourceLocation rl = BuiltInRegistries.FLUID.getKey(stack);
-        List<StorageStack> list = storageMap.get(rl.toString());
-        if (list != null) {
-            int canInsert = 0;
-            for (StorageStack storageStack : list) {
-                if (ModUtils.compareNbt(storageStack.getTag(), tag, true)) {
-                    canInsert = getInventoryStackLimit() - storageStack.getCount();
-                    canInsert = Math.min(canInsert, allowedByCapacity);
-                    return canInsert;
-                }
+        int limit = Math.min(amount, Math.max(0, maxCapacity - storage));
+        long space = (long) freeSlots.size() * getInventoryStackLimit();
+        List<StorageStack> list = storageMap.get(BuiltInRegistries.FLUID.getKey(stack).toString());
+        if (list != null)
+            for (StorageStack entry : list) {
+                if (SameStack.exactTagsEqual(entry.getTag(), tag))
+                    space += Math.max(0, getInventoryStackLimit() - entry.getCount());
             }
-            if (this.freeSlots.isEmpty())
-                return 0;
-            return allowedByCapacity;
-        } else {
-            if (this.freeSlots.isEmpty())
-                return 0;
-            return allowedByCapacity;
-        }
+        return (int) Math.min(limit, space);
     }
 
     @Override
@@ -949,7 +835,7 @@ public class ItemStackCell extends ItemStackInventory implements ICell {
         List<StorageStack> storage = storageMap.get(rl.toString());
         if (storage != null) {
             for (StorageStack storageStack : storage) {
-                if (ModUtils.checkNbtEquality(stack.getTag(), storageStack.getTag())) {
+                if (SameStack.itemTagsEqual(stack.getTag(), storageStack.getTag())) {
                     stacks.add(storageStack);
                 }
             }
@@ -964,7 +850,7 @@ public class ItemStackCell extends ItemStackInventory implements ICell {
         List<StorageStack> storage = storageMap.get(rl.toString());
         if (storage != null) {
             for (StorageStack storageStack : storage) {
-                if (ModUtils.checkNbtEquality(stack.getTag(), storageStack.getTag())) {
+                if (SameStack.exactTagsEqual(stack.getTag(), storageStack.getTag())) {
                     stacks.add(storageStack);
                 }
             }
@@ -994,8 +880,7 @@ public class ItemStackCell extends ItemStackInventory implements ICell {
             ItemStack current = this.get(i);
             if (!current.isEmpty() && current.getItem() == stack.getItem()) {
                 if ((current.getTag() == null && stack.getTag() == null) ||
-                        ModUtils.compareNbt(current.getTag(), stack.getTag(), true)) {
-
+                        SameStack.exactTagsEqual(current.getTag(), stack.getTag())) {
                     int space = getInventoryStackLimit() - current.getCount();
                     if (space > 0) {
                         int toMove = Math.min(space, remaining);
@@ -1023,7 +908,6 @@ public class ItemStackCell extends ItemStackInventory implements ICell {
                 ItemStack newStack = stack.copy();
                 newStack.setCount(toMove);
                 this.setItem(i, newStack);
-
             }
 
             slotId = i;
@@ -1048,8 +932,7 @@ public class ItemStackCell extends ItemStackInventory implements ICell {
             ItemStack current = this.get(i);
             if (!current.isEmpty() && current.getItem() == item) {
                 if ((current.getTag() == null && tag == null) ||
-                        ModUtils.compareNbt(current.getTag(), tag, true)) {
-
+                        SameStack.exactTagsEqual(current.getTag(), tag)) {
                     int space = getInventoryStackLimit() - current.getCount();
                     if (space > 0) {
                         int toMove = Math.min(space, remaining);
@@ -1078,7 +961,6 @@ public class ItemStackCell extends ItemStackInventory implements ICell {
                 newStack.setTag(tag);
                 newStack.setCount(toMove);
                 this.setItem(i, newStack);
-
             }
 
             slotId = i;
@@ -1093,7 +975,6 @@ public class ItemStackCell extends ItemStackInventory implements ICell {
     }
 
     public boolean isItemValidForSlot(int i, ItemStack itemstack) {
-
         return true;
     }
 
@@ -1113,7 +994,7 @@ public class ItemStackCell extends ItemStackInventory implements ICell {
         List<StorageStack> list = storageMap.get(rl.toString());
         int amount = 0;
         for (StorageStack stack1 : list) {
-            if (ModUtils.compareNbt(stack1.getTag(), tag, true)) {
+            if (SameStack.itemTagsEqual(stack1.getTag(), tag)) {
                 if (this.stacksForCraft.getOrDefault(stack1.getSlot(), 0) != 0) {
                     amount += this.stacksForCraft.get(stack1.getSlot());
                 }
@@ -1138,11 +1019,11 @@ public class ItemStackCell extends ItemStackInventory implements ICell {
         return stacksForCraft;
     }
 
-
     public void loadForStacks(CompoundTag root) {
         stacksForCraft.clear();
 
-        if (!root.contains("stacksForCraft")) return;
+        if (!root.contains("stacksForCraft"))
+            return;
 
         CompoundTag stacksTag = root.getCompound("stacksForCraft");
 
@@ -1204,7 +1085,6 @@ public class ItemStackCell extends ItemStackInventory implements ICell {
         this.save = false;
     }
 
-
     public ItemStack addStack(ItemStack stack) {
         ResourceLocation rl = BuiltInRegistries.ITEM.getKey(stack.getItem());
         List<StorageStack> list = storageMap.get(rl.toString());
@@ -1219,10 +1099,10 @@ public class ItemStackCell extends ItemStackInventory implements ICell {
             } else {
                 double temp = Math.min(maxCapacity - storage, stack.getCount());
                 int slotId = this.add(stack.split((int) temp), false);
-                list.add(new StorageStack(stack.getTag(), (int) temp, slotId));
+                list.add(new StorageStack(stack.getTag(),(int) temp, slotId));
                 storageMap.put(rl.toString(), list);
 
-                return stack.split((int) (stack.getCount() - temp));
+                return stack.split((int)(stack.getCount() - temp));
             }
         } else {
             for (StorageStack stack1 : list) {
@@ -1237,7 +1117,7 @@ public class ItemStackCell extends ItemStackInventory implements ICell {
                         int temp = Math.min(maxCapacity - storage, stack.getCount());
                         stack1.addCount((int) temp);
                         this.add(temp, stack1.getSlot());
-                        return stack.split((int) (stack.getCount() - temp));
+                        return stack.split((int)(stack.getCount() - temp));
                     }
             }
             if (storage + stack.getCount() <= maxCapacity) {
@@ -1251,9 +1131,9 @@ public class ItemStackCell extends ItemStackInventory implements ICell {
                 double temp = Math.min(maxCapacity - storage, stack.getCount());
 
                 int slotId = this.add(stack.split((int) temp), false);
-                list.add(new StorageStack(stack.getTag(), (int) temp, slotId));
+                list.add(new StorageStack(stack.getTag(),(int) temp, slotId));
                 storageMap.replace(rl.toString(), list);
-                return stack.split((int) (stack.getCount() - temp));
+                return stack.split((int)(stack.getCount() - temp));
             }
         }
     }
@@ -1266,9 +1146,8 @@ public class ItemStackCell extends ItemStackInventory implements ICell {
             return ItemStack.EMPTY;
         }
 
-        for (Iterator<StorageStack> it = list.iterator(); it.hasNext(); ) {
+        for (Iterator<StorageStack> it = list.iterator(); it.hasNext();) {
             StorageStack stored = it.next();
-
 
             if (ModUtils.checkNbtEquality(stored.getTag(), tag)) {
                 int available = stored.getCount();
@@ -1281,18 +1160,15 @@ public class ItemStackCell extends ItemStackInventory implements ICell {
                 storage -= toExtract;
                 stored.addCount(-toExtract);
 
-
                 if (stored.getCount() <= 0) {
                     it.remove();
                 }
-
 
                 if (list.isEmpty()) {
                     storageMap.remove(rl.toString());
                 } else {
                     storageMap.put(rl.toString(), list);
                 }
-
 
                 ItemStack result = new ItemStack(request, toExtract);
                 result.setTag(tag);
@@ -1313,9 +1189,8 @@ public class ItemStackCell extends ItemStackInventory implements ICell {
             return 0;
         }
 
-        for (Iterator<StorageStack> it = list.iterator(); it.hasNext(); ) {
+        for (Iterator<StorageStack> it = list.iterator(); it.hasNext();) {
             StorageStack stored = it.next();
-
 
             if (ModUtils.checkNbtEquality(stored.getTag(), tag)) {
                 int available = stored.getCount();
@@ -1328,18 +1203,15 @@ public class ItemStackCell extends ItemStackInventory implements ICell {
                 storage -= toExtract;
                 stored.addCount(-toExtract);
 
-
                 if (stored.getCount() <= 0) {
                     it.remove();
                 }
-
 
                 if (list.isEmpty()) {
                     storageMap.remove(rl.toString());
                 } else {
                     storageMap.put(rl.toString(), list);
                 }
-
 
                 this.removeItem(stored.getSlot(), toExtract);
                 save = true;
@@ -1358,19 +1230,17 @@ public class ItemStackCell extends ItemStackInventory implements ICell {
             return 0;
         }
 
-        for (Iterator<StorageStack> it = list.iterator(); it.hasNext(); ) {
+        for (Iterator<StorageStack> it = list.iterator(); it.hasNext();) {
             StorageStack stored = it.next();
 
-
-            if (ModUtils.checkNbtEquality(stored.getTag(), tag) && this.stacksForCraft.containsKey(stored.getSlot())) {
+            if (SameStack.itemTagsEqual(stored.getTag(), tag) && this.stacksForCraft.containsKey(stored.getSlot())) {
                 int available = stored.getCount();
                 int forCrafing = this.stacksForCraft.get(stored.getSlot());
                 available = Math.min(available, forCrafing);
                 int toExtract = Math.min(available, amount);
 
-                if (toExtract <= 0) {
-                    return 0;
-                }
+                if (toExtract <= 0)
+                    continue;
 
                 storage -= toExtract;
                 forCrafing -= toExtract;
@@ -1385,13 +1255,11 @@ public class ItemStackCell extends ItemStackInventory implements ICell {
                     it.remove();
                 }
 
-
                 if (list.isEmpty()) {
                     storageMap.remove(rl.toString());
                 } else {
                     storageMap.put(rl.toString(), list);
                 }
-
 
                 this.removeItem(stored.getSlot(), toExtract);
                 save = true;
@@ -1404,167 +1272,125 @@ public class ItemStackCell extends ItemStackInventory implements ICell {
 
     @Override
     public void addStackCrafting(Item item, CompoundTag tag, int amount) {
-        ResourceLocation rl = BuiltInRegistries.ITEM.getKey(item);
-        List<StorageStack> list = storageMap.get(rl.toString());
-        if (list == null) {
-            list = new ArrayList<>();
-            if (storage + amount <= maxCapacity) {
-                storage += amount;
-                int slotId = this.add(item, tag, amount, false);
-                list.add(new StorageStack(tag, amount, slotId));
-                storageMap.put(rl.toString(), list);
-                this.stacksForCraft.put(slotId, amount);
-                return;
-            } else {
-                int temp = Math.min(maxCapacity - storage, amount);
-                int slotId = this.add(item, tag, temp, false);
-                list.add(new StorageStack(tag, (int) temp, slotId));
-                storageMap.put(rl.toString(), list);
-                this.stacksForCraft.put(slotId, temp);
-                return;
-            }
-        } else {
-            boolean added = false;
-            for (StorageStack stack1 : list) {
-                if (ModUtils.compareNbt(stack1.getTag(), tag, true)) {
-                    if (storage + amount <= maxCapacity) {
-                        storage += amount;
-
-                        stack1.addCount(amount);
-                        this.add(amount, stack1.getSlot());
-                        amount = 0;
-                        this.stacksForCraft.merge(stack1.getSlot(), amount, Integer::sum);
-                        added = true;
-                        break;
-                    } else {
-                        int temp = Math.min(maxCapacity - storage, amount);
-                        stack1.addCount((int) temp);
-                        this.add(temp, stack1.getSlot());
-                        this.stacksForCraft.merge(stack1.getSlot(), temp, Integer::sum);
-
-                        added = true;
-                        break;
-                    }
-                }
-            }
-            if (!added)
-                if (storage + amount <= maxCapacity) {
-                    storage += amount;
-                    int slotId = this.add(item, tag, amount, false);
-                    list.add(new StorageStack(tag, amount, slotId));
-                    storageMap.replace(rl.toString(), list);
-                    this.stacksForCraft.put(slotId, amount);
-                } else {
-                    int temp = Math.min(maxCapacity - storage, amount);
-
-                    int slotId = this.add(item, tag, temp, false);
-                    list.add(new StorageStack(tag, (int) temp, slotId));
-                    storageMap.replace(rl.toString(), list);
-                    this.stacksForCraft.put(slotId, temp);
-                    return;
-                }
+        if (item == null || item == Items.AIR || amount <= 0)
+            return;
+        int left = Math.min(amount, Math.max(0, maxCapacity - storage));
+        String key = BuiltInRegistries.ITEM.getKey(item).toString();
+        List<StorageStack> list = storageMap.computeIfAbsent(key, k -> new ArrayList<>());
+        for (StorageStack stored : list) {
+            if (left <= 0)
+                break;
+            if (!SameStack.exactTagsEqual(stored.getTag(), tag))
+                continue;
+            int take = Math.min(left, Math.max(0, getInventoryStackLimit() - stored.getCount()));
+            if (take <= 0)
+                continue;
+            this.add(take, stored.getSlot());
+            stored.addCount(take);
+            stacksForCraft.merge(stored.getSlot(), take, Integer::sum);
+            storage += take;
+            left -= take;
+            save = true;
         }
+        while (left > 0 && !freeSlots.isEmpty()) {
+            int take = Math.min(left, getInventoryStackLimit());
+            if (take <= 0)
+                break;
+            int slot = freeSlots.iterator().next();
+            ItemStack inserted = new ItemStack(item, take);
+            if (tag != null && !tag.isEmpty())
+                inserted.setTag(tag.copy());
+            setItem(slot, inserted);
+            list.add(new StorageStack(tag, take, slot));
+            stacksForCraft.merge(slot, take, Integer::sum);
+            storage += take;
+            left -= take;
+            save = true;
+        }
+        if (list.isEmpty())
+            storageMap.remove(key);
     }
 
     @Override
     public void addStack(Item item, CompoundTag tag, int amount) {
-        ResourceLocation rl = BuiltInRegistries.ITEM.getKey(item);
-        List<StorageStack> list = storageMap.get(rl.toString());
-        if (list == null) {
-            list = new ArrayList<>();
-            if (storage + amount <= maxCapacity) {
-                storage += amount;
-                int slotId = this.add(item, tag, amount, false);
-                list.add(new StorageStack(tag, amount, slotId));
-                storageMap.put(rl.toString(), list);
-                return;
-            } else {
-                int temp = Math.min(maxCapacity - storage, amount);
-                int slotId = this.add(item, tag, temp, false);
-                list.add(new StorageStack(tag, (int) temp, slotId));
-                storageMap.put(rl.toString(), list);
+        if (item == null || item == Items.AIR || amount <= 0)
+            return;
+        int left = Math.min(amount, Math.max(0, maxCapacity - storage));
+        String key = BuiltInRegistries.ITEM.getKey(item).toString();
+        List<StorageStack> list = storageMap.computeIfAbsent(key, k -> new ArrayList<>());
+        for (StorageStack stored : list) {
+            if (left <= 0)
+                break;
+            if (!SameStack.exactTagsEqual(stored.getTag(), tag))
+                continue;
+            int take = Math.min(left, Math.max(0, getInventoryStackLimit() - stored.getCount()));
+            if (take <= 0)
+                continue;
+            this.add(take, stored.getSlot());
+            stored.addCount(take);
 
-                return;
-            }
-        } else {
-            boolean added = false;
-            for (StorageStack stack1 : list) {
-                if (ModUtils.compareNbt(stack1.getTag(), tag, true))
-                    if (storage + amount <= maxCapacity) {
-                        storage += amount;
-
-                        stack1.addCount(amount);
-                        this.add(amount, stack1.getSlot());
-                        added = true;
-                        break;
-                    } else {
-                        int temp = Math.min(maxCapacity - storage, amount);
-                        stack1.addCount((int) temp);
-                        this.add(temp, stack1.getSlot());
-                        added = true;
-                        break;
-                    }
-
-            }
-            if (!added)
-                if (storage + amount <= maxCapacity) {
-                    storage += amount;
-                    int slotId = this.add(item, tag, amount, false);
-                    list.add(new StorageStack(tag, amount, slotId));
-                    storageMap.replace(rl.toString(), list);
-
-                } else {
-                    int temp = Math.min(maxCapacity - storage, amount);
-
-                    int slotId = this.add(item, tag, temp, false);
-                    list.add(new StorageStack(tag, (int) temp, slotId));
-                    storageMap.replace(rl.toString(), list);
-                    return;
-                }
+            storage += take;
+            left -= take;
+            save = true;
         }
+        while (left > 0 && !freeSlots.isEmpty()) {
+            int take = Math.min(left, getInventoryStackLimit());
+            if (take <= 0)
+                break;
+            int slot = freeSlots.iterator().next();
+            ItemStack inserted = new ItemStack(item, take);
+            if (tag != null && !tag.isEmpty())
+                inserted.setTag(tag.copy());
+            setItem(slot, inserted);
+            list.add(new StorageStack(tag, take, slot));
+
+            storage += take;
+            left -= take;
+            save = true;
+        }
+        if (list.isEmpty())
+            storageMap.remove(key);
     }
 
     @Override
     public void addFluidCrafting(Fluid fluid, CompoundTag tag, int amount) {
-        if (fluid == Fluids.EMPTY) {
+        if (fluid == null || fluid == Fluids.EMPTY || amount <= 0)
             return;
+        int left = Math.min(amount, Math.max(0, maxCapacity - storage));
+        String key = BuiltInRegistries.FLUID.getKey(fluid).toString();
+        List<StorageStack> list = storageMap.computeIfAbsent(key, k -> new ArrayList<>());
+        for (StorageStack stored : list) {
+            if (left <= 0)
+                break;
+            if (!SameStack.exactTagsEqual(stored.getTag(), tag))
+                continue;
+            int take = Math.min(left, Math.max(0, getInventoryStackLimit() - stored.getCount()));
+            if (take <= 0)
+                continue;
+            addFluidDirect(stored.getSlot(), take);
+            stored.addCount(take);
+            stacksForCraft.merge(stored.getSlot(), take, Integer::sum);
+            storage += take;
+            left -= take;
+            save = true;
         }
-
-        ResourceLocation rl = BuiltInRegistries.FLUID.getKey(fluid);
-        List<StorageStack> list = storageMap.get(rl.toString());
-        int requestedMb = amount;
-
-
-        int freeMb = (maxCapacity - storage);
-        if (freeMb <= 0) {
-            return;
+        while (left > 0 && !freeSlots.isEmpty()) {
+            int take = Math.min(left, getInventoryStackLimit());
+            if (take <= 0)
+                break;
+            int slot = freeSlots.iterator().next();
+            FluidStack inserted = new FluidStack(fluid, take);
+            if (tag != null && !tag.isEmpty())
+                inserted.setTag(tag.copy());
+            setFluid(slot, inserted);
+            list.add(new StorageStack(tag, take, slot));
+            stacksForCraft.merge(slot, take, Integer::sum);
+            storage += take;
+            left -= take;
+            save = true;
         }
-
-        int toInsert = Math.min(requestedMb, freeMb);
-
-        if (list == null) {
-            list = new ArrayList<>();
-            int slotId = addFluidDirect(fluid, tag, toInsert, false);
-            list.add(new StorageStack(tag, toInsert, slotId));
-            storageMap.put(rl.toString(), list);
-            this.stacksForCraft.put(slotId, toInsert);
-
-        } else {
-
-            for (StorageStack stored : list) {
-                if (ModUtils.compareNbt(stored.getTag(), tag, true)) {
-                    stored.addCount(toInsert);
-                    this.stacksForCraft.merge(stored.getSlot(), toInsert, Integer::sum);
-                    addFluidDirect(stored.getSlot(), toInsert);
-                    break;
-                }
-            }
-
-
-        }
-
-
-        storage += toInsert;
+        if (list.isEmpty())
+            storageMap.remove(key);
     }
 
     @Override
@@ -1575,7 +1401,6 @@ public class ItemStackCell extends ItemStackInventory implements ICell {
 
         int requestedMb = amount;
 
-
         int freeMb = (maxCapacity - storage);
         if (freeMb <= 0) {
             return;
@@ -1583,11 +1408,10 @@ public class ItemStackCell extends ItemStackInventory implements ICell {
 
         int toInsert = Math.min(requestedMb, freeMb);
 
-        if (ModUtils.compareNbt(stored.getTag(), tag, true)) {
+        if (SameStack.exactTagsEqual(stored.getTag(), tag)) {
             stored.addCount(toInsert);
             addFluidDirect(stored.getSlot(), toInsert);
         }
-
 
         storage += toInsert;
     }
@@ -1606,7 +1430,6 @@ public class ItemStackCell extends ItemStackInventory implements ICell {
                 stack1.addCount(amount);
                 this.add(amount, stack1.getSlot());
                 added = true;
-
             } else {
                 int temp = Math.min(maxCapacity - storage, amount);
                 stack1.addCount(temp);
@@ -1620,57 +1443,55 @@ public class ItemStackCell extends ItemStackInventory implements ICell {
                 int slotId = this.add(item, tag, amount, false);
                 list.add(new StorageStack(tag, amount, slotId));
                 storageMap.replace(rl.toString(), list);
-
             } else {
                 int temp = Math.min(maxCapacity - storage, amount);
 
                 int slotId = this.add(item, tag, temp, false);
-                list.add(new StorageStack(tag, (int) temp, slotId));
+                list.add(new StorageStack(tag,(int) temp, slotId));
                 storageMap.replace(rl.toString(), list);
                 return;
             }
-
     }
 
     @Override
     public void addFluid(Fluid fluid, CompoundTag tag, int amount) {
-        if (fluid == Fluids.EMPTY) return;
+        if (fluid == null || fluid == Fluids.EMPTY || amount <= 0)
+            return;
+        int left = Math.min(amount, Math.max(0, maxCapacity - storage));
+        String key = BuiltInRegistries.FLUID.getKey(fluid).toString();
+        List<StorageStack> list = storageMap.computeIfAbsent(key, k -> new ArrayList<>());
+        for (StorageStack stored : list) {
+            if (left <= 0)
+                break;
+            if (!SameStack.exactTagsEqual(stored.getTag(), tag))
+                continue;
+            int take = Math.min(left, Math.max(0, getInventoryStackLimit() - stored.getCount()));
+            if (take <= 0)
+                continue;
+            addFluidDirect(stored.getSlot(), take);
+            stored.addCount(take);
 
-        ResourceLocation rl = BuiltInRegistries.FLUID.getKey(fluid);
-        List<StorageStack> list = storageMap.get(rl.toString());
-
-        int freeMb = (maxCapacity - storage);
-        if (freeMb <= 0) return;
-
-        int toInsert = Math.min(amount, freeMb);
-
-        if (list == null) {
-            list = new ArrayList<>();
-            int slotId = addFluidDirect(fluid, tag, toInsert, false);
-            if (slotId < 0) return;
-            list.add(new StorageStack(tag, toInsert, slotId));
-            storageMap.put(rl.toString(), list);
-        } else {
-            boolean added = false;
-
-            for (StorageStack stored : list) {
-                if (ModUtils.compareNbt(stored.getTag(), tag, true)) {
-                    stored.addCount(toInsert);
-                    addFluidDirect(stored.getSlot(), toInsert);
-                    added = true;
-                    break;
-                }
-            }
-
-            if (!added) {
-                int slotId = addFluidDirect(fluid, tag, toInsert, false);
-                if (slotId < 0) return;
-                list.add(new StorageStack(tag, toInsert, slotId));
-                storageMap.put(rl.toString(), list);
-            }
+            storage += take;
+            left -= take;
+            save = true;
         }
+        while (left > 0 && !freeSlots.isEmpty()) {
+            int take = Math.min(left, getInventoryStackLimit());
+            if (take <= 0)
+                break;
+            int slot = freeSlots.iterator().next();
+            FluidStack inserted = new FluidStack(fluid, take);
+            if (tag != null && !tag.isEmpty())
+                inserted.setTag(tag.copy());
+            setFluid(slot, inserted);
+            list.add(new StorageStack(tag, take, slot));
 
-        storage += toInsert;
+            storage += take;
+            left -= take;
+            save = true;
+        }
+        if (list.isEmpty())
+            storageMap.remove(key);
     }
 
     public ItemStack removeStack(ItemStack request) {
@@ -1680,11 +1501,10 @@ public class ItemStackCell extends ItemStackInventory implements ICell {
             return ItemStack.EMPTY;
         }
 
-        for (Iterator<StorageStack> it = list.iterator(); it.hasNext(); ) {
+        for (Iterator<StorageStack> it = list.iterator(); it.hasNext();) {
             StorageStack stored = it.next();
 
-
-            if (ModUtils.compareNbt(stored.getTag(), request.getTag(), true)) {
+            if (SameStack.exactTagsEqual(stored.getTag(), request.getTag())) {
                 int available = stored.getCount();
                 int toExtract = Math.min(available, request.getCount());
 
@@ -1695,18 +1515,15 @@ public class ItemStackCell extends ItemStackInventory implements ICell {
                 storage -= toExtract;
                 stored.addCount(-toExtract);
 
-
                 if (stored.getCount() <= 0) {
                     it.remove();
                 }
-
 
                 if (list.isEmpty()) {
                     storageMap.remove(rl.toString());
                 } else {
                     storageMap.put(rl.toString(), list);
                 }
-
 
                 this.removeItem(stored.getSlot(), toExtract);
                 save = true;
@@ -1755,11 +1572,10 @@ public class ItemStackCell extends ItemStackInventory implements ICell {
             return 0;
         }
 
-        for (Iterator<StorageStack> it = list.iterator(); it.hasNext(); ) {
+        for (Iterator<StorageStack> it = list.iterator(); it.hasNext();) {
             StorageStack stored = it.next();
 
-
-            if (ModUtils.compareNbt(stored.getTag(), requestTag, true)) {
+            if (SameStack.exactTagsEqual(stored.getTag(), requestTag)) {
                 int available = stored.getCount();
                 int forCraft = this.stacksForCraft.getOrDefault(stored.getSlot(), 0);
                 int toExtract = Math.min(available - forCraft, toRemove);
@@ -1770,18 +1586,15 @@ public class ItemStackCell extends ItemStackInventory implements ICell {
                 storage -= toExtract;
                 stored.addCount(-toExtract);
 
-
                 if (stored.getCount() <= 0) {
                     it.remove();
                 }
-
 
                 if (list.isEmpty()) {
                     storageMap.remove(rl.toString());
                 } else {
                     storageMap.put(rl.toString(), list);
                 }
-
 
                 this.removeItem(stored.getSlot(), toExtract);
                 save = true;
@@ -1800,19 +1613,17 @@ public class ItemStackCell extends ItemStackInventory implements ICell {
             return 0;
         }
 
-        for (Iterator<StorageStack> it = list.iterator(); it.hasNext(); ) {
+        for (Iterator<StorageStack> it = list.iterator(); it.hasNext();) {
             StorageStack stored = it.next();
 
-
-            if (ModUtils.checkNbtEquality(stored.getTag(), requestTag) && this.stacksForCraft.containsKey(stored.getSlot())) {
+            if (SameStack.itemTagsEqual(stored.getTag(), requestTag) && this.stacksForCraft.containsKey(stored.getSlot())) {
                 int available = stored.getCount();
                 int forCrafting = this.stacksForCraft.get(stored.getSlot());
                 available = Math.min(available, forCrafting);
                 int toExtract = Math.min(available, toRemove);
 
-                if (toExtract <= 0) {
-                    return 0;
-                }
+                if (toExtract <= 0)
+                    continue;
                 forCrafting -= toExtract;
                 if (forCrafting != 0)
                     this.stacksForCraft.replace(stored.getSlot(), forCrafting);
@@ -1821,18 +1632,15 @@ public class ItemStackCell extends ItemStackInventory implements ICell {
                 storage -= toExtract;
                 stored.addCount(-toExtract);
 
-
                 if (stored.getCount() <= 0) {
                     it.remove();
                 }
-
 
                 if (list.isEmpty()) {
                     storageMap.remove(rl.toString());
                 } else {
                     storageMap.put(rl.toString(), list);
                 }
-
 
                 this.removeItem(stored.getSlot(), toExtract);
                 save = true;
@@ -1850,9 +1658,8 @@ public class ItemStackCell extends ItemStackInventory implements ICell {
             return ItemStack.EMPTY;
         }
 
-        for (Iterator<StorageStack> it = list.iterator(); it.hasNext(); ) {
+        for (Iterator<StorageStack> it = list.iterator(); it.hasNext();) {
             StorageStack stored = it.next();
-
 
             if (ModUtils.checkNbtEquality(stored.getTag(), request.getTag())) {
                 int available = stored.getCount();
@@ -1865,18 +1672,15 @@ public class ItemStackCell extends ItemStackInventory implements ICell {
                 storage -= toExtract;
                 stored.addCount(-toExtract);
 
-
                 if (stored.getCount() <= 0) {
                     it.remove();
                 }
-
 
                 if (list.isEmpty()) {
                     storageMap.remove(rl.toString());
                 } else {
                     storageMap.put(rl.toString(), list);
                 }
-
 
                 ItemStack result = new ItemStack(request.getItem(), toExtract);
                 result.setTag(request.getTag());
@@ -1889,7 +1693,6 @@ public class ItemStackCell extends ItemStackInventory implements ICell {
         return ItemStack.EMPTY;
     }
 
-
     public ContainerMenuAgriculturalAnalyzer getGuiContainer(Player player) {
         return null;
     }
@@ -1899,12 +1702,9 @@ public class ItemStackCell extends ItemStackInventory implements ICell {
         return null;
     }
 
-
     @Override
     public void addInventorySlot(final Inventory var1) {
-
     }
-
 
     public ItemStack get(int index) {
         return this.inventory[index];
@@ -1919,11 +1719,8 @@ public class ItemStackCell extends ItemStackInventory implements ICell {
         return "toolbox";
     }
 
-
     @Override
     public int getInventoryStackLimit() {
         return Integer.MAX_VALUE;
     }
-
-
 }

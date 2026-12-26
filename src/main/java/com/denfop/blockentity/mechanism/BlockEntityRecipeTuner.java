@@ -26,7 +26,6 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 import java.util.List;
 
 public class BlockEntityRecipeTuner extends BlockEntityInventory implements IUpdatableTileEvent {
-
     public final Inventory slot;
     public final Inventory input_slot;
 
@@ -54,7 +53,8 @@ public class BlockEntityRecipeTuner extends BlockEntityInventory implements IUpd
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenRecipeTuner((ContainerMenuTunerRecipe) menu);
     }
 
@@ -94,5 +94,4 @@ public class BlockEntityRecipeTuner extends BlockEntityInventory implements IUpd
             }
         }
     }
-
 }

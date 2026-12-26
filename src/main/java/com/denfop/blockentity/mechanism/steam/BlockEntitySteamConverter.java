@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism.steam;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.blockentity.MultiBlockEntity;
@@ -43,8 +42,6 @@ import java.io.IOException;
 import java.util.List;
 
 public class BlockEntitySteamConverter extends BlockEntityElectricMachine implements IUpdatableTileEvent {
-
-
     public final Fluids.InternalFluidTank fluidTank1;
     private final ComponentSteamEnergy steam;
     public FluidTank fluidTank;
@@ -52,19 +49,18 @@ public class BlockEntitySteamConverter extends BlockEntityElectricMachine implem
     public boolean work = true;
 
     public BlockEntitySteamConverter(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismDouble("steam_converter_energy_storage", 0.0D), 0, 1, BlockBaseMachine3Entity.steam_converter, pos, state);
-
+        super(ModConfig.mechanismDouble("steam_converter_energy_storage", 0.0D), 0, 1, BlockBaseMachine3Entity.steam_converter,
+                pos, state);
 
         this.fluids = this.addComponent(new Fluids(this));
         this.fluidTank = this.fluids.addTank("fluidTank", 4000, Inventory.TypeItemSlot.INPUT, Fluids.fluidPredicate(
                 Fluids.WATER
         ));
-        this.fluidTank1 = this.fluids.addTank("fluidTank1", 4000, Inventory.TypeItemSlot.NONE, Fluids.fluidPredicate(
+        this.fluidTank1 = this.fluids.addTank("fluidTank1", 4000, Inventory.TypeItemSlot.OUTPUT, Fluids.fluidPredicate(
                 FluidName.fluidsteam.getInstance().get()
         ));
         this.steam = this.addComponent(ComponentSteamEnergy.asBasicSource(this, 4000));
         this.steam.setFluidTank(fluidTank1);
-
     }
 
     @Override
@@ -75,7 +71,6 @@ public class BlockEntitySteamConverter extends BlockEntityElectricMachine implem
     @Override
     public boolean onActivated(Player player, InteractionHand hand, Direction side, Vec3 vec3) {
         if (!this.getWorld().isClientSide && FluidHandlerFix.hasFluidHandler(player.getItemInHand(hand))) {
-
             return ModUtils.interactWithFluidHandler(player, hand,
                     fluids.getCapability(ForgeCapabilities.FLUID_HANDLER, side)
             );
@@ -83,7 +78,6 @@ public class BlockEntitySteamConverter extends BlockEntityElectricMachine implem
             return super.onActivated(player, hand, side, vec3);
         }
     }
-
 
     @Override
     public void onNeighborChange(final BlockState neighbor, final BlockPos neighborPos) {
@@ -112,8 +106,6 @@ public class BlockEntitySteamConverter extends BlockEntityElectricMachine implem
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
-
     }
 
     @Override
@@ -133,7 +125,6 @@ public class BlockEntitySteamConverter extends BlockEntityElectricMachine implem
             EncoderHandler.encode(packet, fluidTank);
             EncoderHandler.encode(packet, fluidTank1);
             ;
-
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -144,22 +135,18 @@ public class BlockEntitySteamConverter extends BlockEntityElectricMachine implem
     public void onLoaded() {
         super.onLoaded();
         if (!this.getWorld().isClientSide) {
-
             FluidState blockState = level.getFluidState(this.pos.below());
             if (blockState.getType() != net.minecraft.world.level.material.Fluids.EMPTY) {
                 this.work = blockState.getType().isSame(Fluids.LAVA);
             } else {
                 work = false;
             }
-
         }
     }
 
     @Override
     public void updateTileServer(final Player entityPlayer, final double i) {
-
     }
-
 
     public void readFromNBT(CompoundTag nbttagcompound) {
         super.readFromNBT(nbttagcompound);
@@ -168,16 +155,15 @@ public class BlockEntitySteamConverter extends BlockEntityElectricMachine implem
     public CompoundTag writeToNBT(CompoundTag nbttagcompound) {
         super.writeToNBT(nbttagcompound);
         return nbttagcompound;
-
     }
-
 
     public void updateEntityServer() {
         super.updateEntityServer();
         if (this.work) {
             for (int i = 0; i < ComponentSteamEnergy.speedGeneration; i++)
                 if (this.getWorld().getGameTime() % 1 == 0) {
-                    if (!this.fluidTank.getFluid().isEmpty() && this.fluidTank.getFluid().getAmount() >= 2 && this.steam.getEnergy() + 2 <= this.steam.getCapacity()) {
+                    if (!this.fluidTank.getFluid().isEmpty() && this.fluidTank.getFluid().getAmount() >= 2
+                            && this.steam.getEnergy() + 2 <= this.steam.getCapacity()) {
                         this.steam.addEnergy(2);
                         this.fluidTank.drain(2, IFluidHandler.FluidAction.EXECUTE);
                         this.setActive(true);
@@ -190,11 +176,9 @@ public class BlockEntitySteamConverter extends BlockEntityElectricMachine implem
         }
     }
 
-
     public FluidTank getFluidTank() {
         return this.fluidTank;
     }
-
 
     @Override
     public ContainerMenuSteamConverter getGuiContainer(final Player entityPlayer) {
@@ -203,14 +187,13 @@ public class BlockEntitySteamConverter extends BlockEntityElectricMachine implem
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenSteamConverter((ContainerMenuSteamConverter) menu);
     }
-
 
     @Override
     public SoundEvent getSound() {
         return null;
     }
-
 }

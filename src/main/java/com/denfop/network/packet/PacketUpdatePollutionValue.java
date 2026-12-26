@@ -9,7 +9,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.ChunkPos;
 
 public class PacketUpdatePollutionValue implements IPacket {
-
     public PacketUpdatePollutionValue() {
     }
 

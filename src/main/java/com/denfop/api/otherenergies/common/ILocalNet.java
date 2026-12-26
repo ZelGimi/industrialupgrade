@@ -6,7 +6,6 @@ import net.minecraft.core.BlockPos;
 import java.util.List;
 
 public interface ILocalNet {
-
     void TickEnd();
 
     void addTile(ITile tile1);
@@ -22,5 +21,4 @@ public interface ILocalNet {
     List<Path> getPaths(final IAcceptor par1);
 
     List<Path> getPaths(final ISource par1);
-
 }

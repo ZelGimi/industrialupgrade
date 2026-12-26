@@ -10,7 +10,6 @@ import java.util.HashMap;
 import java.util.Map;
 
 public final class RotorDamageProfile {
-
     private static final int BLADE_COUNT = 4;
     private static final int CACHE_LIMIT = 2048;
     private static final int DAMAGE_STATES = 12;
@@ -115,7 +114,7 @@ public final class RotorDamageProfile {
         BladeRenderState[] blades = new BladeRenderState[BLADE_COUNT];
         for (int i = 0; i < BLADE_COUNT; i++) {
             BladeRenderState stateObj = new BladeRenderState();
-            stateObj.phase = range(seed, 300 + i, 0.0F, (float) (Math.PI * 2.0));
+            stateObj.phase = range(seed, 300 + i, 0.0F,(float)(Math.PI * 2.0));
             blades[i] = stateObj;
         }
 
@@ -127,7 +126,6 @@ public final class RotorDamageProfile {
 
         switch (state) {
             case 0 -> {
-                // Ідеальний стан.
             }
 
             case 1 -> {

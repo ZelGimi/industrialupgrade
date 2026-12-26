@@ -20,7 +20,6 @@ import java.util.List;
 import static com.denfop.utils.ModUtils.getUnit;
 
 public class ScreenRadiationPurifier<T extends ContainerMenuRadiationPurifier> extends ScreenMain<ContainerMenuRadiationPurifier> {
-
     public ScreenRadiationPurifier(ContainerMenuRadiationPurifier guiContainer) {
         super(guiContainer);
         this.componentList.clear();
@@ -68,7 +67,8 @@ public class ScreenRadiationPurifier<T extends ContainerMenuRadiationPurifier> e
     }
 
     @Override
-    protected void drawGuiContainerBackgroundLayer(GuiGraphics poseStack, final float partialTicks, final int mouseX, final int mouseY) {
+    protected void drawGuiContainerBackgroundLayer(GuiGraphics poseStack, final float partialTicks, final int mouseX,
+            final int mouseY) {
         super.drawGuiContainerBackgroundLayer(poseStack, partialTicks, mouseX, mouseY);
         bindTexture(new ResourceLocation(Constants.MOD_ID, "textures/gui/infobutton.png"));
         drawTexturedModalRect(poseStack, this.guiLeft + 3, this.guiTop + 3, 0, 0, 10, 10);
@@ -99,7 +99,8 @@ public class ScreenRadiationPurifier<T extends ContainerMenuRadiationPurifier> e
     }
 
     @Override
-    protected void drawBackgroundAndTitle(GuiGraphics poseStack, final float partialTicks, final int mouseX, final int mouseY) {
+    protected void drawBackgroundAndTitle(GuiGraphics poseStack, final float partialTicks, final int mouseX,
+            final int mouseY) {
         this.bindTexture();
         this.drawTexturedModalRect(poseStack, this.guiLeft, this.guiTop, 0, 0, this.imageWidth, this.imageHeight);
     }
@@ -108,5 +109,4 @@ public class ScreenRadiationPurifier<T extends ContainerMenuRadiationPurifier> e
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guipurifier.png");
     }
-
 }

@@ -1,6 +1,5 @@
 package com.denfop.integration.jei.reactorschemes.fluid.simple;
 
-
 import com.denfop.IUItem;
 import com.denfop.api.reactors.*;
 import com.denfop.inventory.Inventory;
@@ -12,7 +11,6 @@ import java.util.*;
 import java.util.concurrent.atomic.AtomicInteger;
 
 public class ReactorSchemesFluidSimpleHandler {
-
     private static final List<ReactorSchemesFluidSimpleHandler> recipes = new ArrayList<>();
 
     private final EnumReactors reactors;
@@ -24,15 +22,16 @@ public class ReactorSchemesFluidSimpleHandler {
     private boolean stable;
     private LogicCreativeReactor logicReactor;
 
-
-    public ReactorSchemesFluidSimpleHandler(EnumReactors reactors, List<String> pattern, List<Tuple<Character, Item>> tuple) {
+    public ReactorSchemesFluidSimpleHandler(EnumReactors reactors, List<String> pattern, List<Tuple<Character,
+            Item>> tuple) {
         this.input = tuple;
         this.reactors = reactors;
         this.pattern = pattern;
         AtomicInteger count = new AtomicInteger();
         pattern.forEach(patterns -> count.addAndGet(patterns.length()));
         Inventory invSlot = new Inventory(null, Inventory.TypeItemSlot.INPUT, count.get());
-        final List<ItemStack> inputs = Arrays.asList(convertPatternToLayout(pattern, tuple, reactors.getWidth(), reactors.getHeight()));
+        final List<ItemStack> inputs = Arrays.asList(convertPatternToLayout(pattern, tuple, reactors.getWidth(),
+                reactors.getHeight()));
         for (int i = 0; i < inputs.size(); i++) {
             invSlot.set(i, inputs.get(i));
         }
@@ -61,7 +60,6 @@ public class ReactorSchemesFluidSimpleHandler {
             }
         this.generation = logicReactor.getGeneration();
         this.radGen = logicReactor.getRadGeneration();
-
     }
 
     public static List<ReactorSchemesFluidSimpleHandler> getRecipes() {
@@ -71,8 +69,8 @@ public class ReactorSchemesFluidSimpleHandler {
         return recipes;
     }
 
-    public static ReactorSchemesFluidSimpleHandler addRecipe(int generation, EnumReactors reactors, int radGen, List<String> pattern, List<Tuple<Character, Item>> tuple) {
-
+    public static ReactorSchemesFluidSimpleHandler addRecipe(int generation, EnumReactors reactors, int radGen,
+            List<String> pattern, List<Tuple<Character, Item>> tuple) {
         ReactorSchemesFluidSimpleHandler recipe = new ReactorSchemesFluidSimpleHandler(reactors, pattern, tuple);
 
         recipes.add(recipe);
@@ -80,30 +78,63 @@ public class ReactorSchemesFluidSimpleHandler {
     }
 
     public static void initRecipes() {
-        addRecipe(18, EnumReactors.FS, 3, List.of(" A ", "ABA", " A "), List.of(new Tuple<>('A', IUItem.reactor_plate.getItem()), new Tuple<>('B', IUItem.mox_fuel_rod.getItem())));
-        addRecipe(149, EnumReactors.FS, 9, List.of("ABA", "BCB", "ADA"), List.of(new Tuple<>('A', IUItem.componentVent.getItem()), new Tuple<>('B', IUItem.vent.getItem()), new Tuple<>('C', IUItem.quad_uranium_fuel_rod.getItem()), new Tuple<>('D', IUItem.dual_uranium_fuel_rod.getItem())));
-        addRecipe(349, EnumReactors.FS, 21, List.of("ABA", "BCB", "ADA"), List.of(new Tuple<>('A', IUItem.componentVent.getItem()), new Tuple<>('B', IUItem.vent.getItem()), new Tuple<>('C', IUItem.quad_mox_fuel_rod.getItem()), new Tuple<>('D', IUItem.dual_mox_fuel_rod.getItem())));
-        addRecipe(300, EnumReactors.FS, 18, List.of("ABA", "BCB", "ADA"), List.of(new Tuple<>('A', IUItem.componentVent.getItem()), new Tuple<>('B', IUItem.vent.getItem()), new Tuple<>('C', IUItem.reactoruran233Quad.getItem()), new Tuple<>('D', IUItem.reactoruran233Dual.getItem())));
-        addRecipe(112, EnumReactors.FS, 6, List.of("ABA", "BCB", "ABA"), List.of(new Tuple<>('A', IUItem.componentVent.getItem()), new Tuple<>('B', IUItem.vent.getItem()), new Tuple<>('C', IUItem.quad_uranium_fuel_rod.getItem()), new Tuple<>('D', IUItem.dual_uranium_fuel_rod.getItem())));
-        addRecipe(262, EnumReactors.FS, 14, List.of("ABA", "BCB", "ABA"), List.of(new Tuple<>('A', IUItem.componentVent.getItem()), new Tuple<>('B', IUItem.vent.getItem()), new Tuple<>('C', IUItem.quad_mox_fuel_rod.getItem()), new Tuple<>('D', IUItem.dual_mox_fuel_rod.getItem())));
-        addRecipe(225, EnumReactors.FS, 12, List.of("ABA", "BCB", "ABA"), List.of(new Tuple<>('A', IUItem.componentVent.getItem()), new Tuple<>('B', IUItem.vent.getItem()), new Tuple<>('C', IUItem.reactoruran233Quad.getItem()), new Tuple<>('D', IUItem.reactoruran233Dual.getItem())));
-        addRecipe(37, EnumReactors.FS, 3, List.of(" B ", "BDB", " B "), List.of(new Tuple<>('A', IUItem.componentVent.getItem()), new Tuple<>('B', IUItem.vent.getItem()), new Tuple<>('C', IUItem.quad_uranium_fuel_rod.getItem()), new Tuple<>('D', IUItem.dual_uranium_fuel_rod.getItem())));
-        addRecipe(87, EnumReactors.FS, 7, List.of(" B ", "BDB", " B "), List.of(new Tuple<>('A', IUItem.componentVent.getItem()), new Tuple<>('B', IUItem.vent.getItem()), new Tuple<>('C', IUItem.quad_mox_fuel_rod.getItem()), new Tuple<>('D', IUItem.dual_mox_fuel_rod.getItem())));
-        addRecipe(75, EnumReactors.FS, 6, List.of(" B ", "BDB", " B "), List.of(new Tuple<>('A', IUItem.componentVent.getItem()), new Tuple<>('B', IUItem.vent.getItem()), new Tuple<>('C', IUItem.reactoruran233Quad.getItem()), new Tuple<>('D', IUItem.reactoruran233Dual.getItem())));
+        addRecipe(18, EnumReactors.FS, 3, List.of(" A ", "ABA", " A "), List.of(new Tuple<>('A', IUItem.reactor_plate.getItem()),
+                new Tuple<>('B', IUItem.mox_fuel_rod.getItem())));
+        addRecipe(149, EnumReactors.FS, 9, List.of("ABA", "BCB", "ADA"), List.of(new Tuple<>('A', IUItem.componentVent.getItem()),
+                new Tuple<>('B', IUItem.vent.getItem()), new Tuple<>('C', IUItem.quad_uranium_fuel_rod.getItem()),
+                new Tuple<>('D', IUItem.dual_uranium_fuel_rod.getItem())));
+        addRecipe(349, EnumReactors.FS, 21, List.of("ABA", "BCB", "ADA"), List.of(new Tuple<>('A', IUItem.componentVent
+                .getItem()), new Tuple<>('B', IUItem.vent.getItem()), new Tuple<>('C', IUItem.quad_mox_fuel_rod.getItem()),
+                new Tuple<>('D', IUItem.dual_mox_fuel_rod.getItem())));
+        addRecipe(300, EnumReactors.FS, 18, List.of("ABA", "BCB", "ADA"), List.of(new Tuple<>('A', IUItem.componentVent
+                .getItem()), new Tuple<>('B', IUItem.vent.getItem()), new Tuple<>('C', IUItem.reactoruran233Quad.getItem()),
+                new Tuple<>('D', IUItem.reactoruran233Dual.getItem())));
+        addRecipe(112, EnumReactors.FS, 6, List.of("ABA", "BCB", "ABA"), List.of(new Tuple<>('A', IUItem.componentVent.getItem()),
+                new Tuple<>('B', IUItem.vent.getItem()), new Tuple<>('C', IUItem.quad_uranium_fuel_rod.getItem()),
+                new Tuple<>('D', IUItem.dual_uranium_fuel_rod.getItem())));
+        addRecipe(262, EnumReactors.FS, 14, List.of("ABA", "BCB", "ABA"), List.of(new Tuple<>('A', IUItem.componentVent
+                .getItem()), new Tuple<>('B', IUItem.vent.getItem()), new Tuple<>('C', IUItem.quad_mox_fuel_rod.getItem()),
+                new Tuple<>('D', IUItem.dual_mox_fuel_rod.getItem())));
+        addRecipe(225, EnumReactors.FS, 12, List.of("ABA", "BCB", "ABA"), List.of(new Tuple<>('A', IUItem.componentVent
+                .getItem()), new Tuple<>('B', IUItem.vent.getItem()), new Tuple<>('C', IUItem.reactoruran233Quad.getItem()),
+                new Tuple<>('D', IUItem.reactoruran233Dual.getItem())));
+        addRecipe(37, EnumReactors.FS, 3, List.of(" B ", "BDB", " B "), List.of(new Tuple<>('A', IUItem.componentVent.getItem()),
+                new Tuple<>('B', IUItem.vent.getItem()), new Tuple<>('C', IUItem.quad_uranium_fuel_rod.getItem()),
+                new Tuple<>('D', IUItem.dual_uranium_fuel_rod.getItem())));
+        addRecipe(87, EnumReactors.FS, 7, List.of(" B ", "BDB", " B "), List.of(new Tuple<>('A', IUItem.componentVent.getItem()),
+                new Tuple<>('B', IUItem.vent.getItem()), new Tuple<>('C', IUItem.quad_mox_fuel_rod.getItem()),
+                new Tuple<>('D', IUItem.dual_mox_fuel_rod.getItem())));
+        addRecipe(75, EnumReactors.FS, 6, List.of(" B ", "BDB", " B "), List.of(new Tuple<>('A', IUItem.componentVent.getItem()),
+                new Tuple<>('B', IUItem.vent.getItem()), new Tuple<>('C', IUItem.reactoruran233Quad.getItem()),
+                new Tuple<>('D', IUItem.reactoruran233Dual.getItem())));
 
+        addRecipe(1350, EnumReactors.FA, 72, List.of(" BAB", "BACA", "ACAB", "BAB "), List.of(new Tuple<>('A',
+                IUItem.adv_heat_exchange.getItem()), new Tuple<>('B', IUItem.adv_componentVent.getItem()),
+                new Tuple<>('C', IUItem.reactoramericiumQuad.getItem())));
+        addRecipe(900, EnumReactors.FA, 48, List.of(" BAB", "BACA", "ACAB", "BAB "), List.of(new Tuple<>('A',
+                IUItem.adv_heat_exchange.getItem()), new Tuple<>('B', IUItem.adv_componentVent.getItem()),
+                new Tuple<>('C', IUItem.reactortoriyQuad.getItem())));
+        addRecipe(900, EnumReactors.FA, 48, List.of("ABAB", "BACA", "ACAB", "BABA"), List.of(new Tuple<>('A',
+                IUItem.adv_heat_exchange.getItem()), new Tuple<>('B', IUItem.adv_componentVent.getItem()),
+                new Tuple<>('C', IUItem.reactortoriyQuad.getItem())));
+        addRecipe(1050, EnumReactors.FA, 56, List.of(" BAB", "BACA", "ACAB", "BAB "), List.of(new Tuple<>('A',
+                IUItem.adv_heat_exchange.getItem()), new Tuple<>('B', IUItem.adv_componentVent.getItem()),
+                new Tuple<>('C', IUItem.reactorneptuniumQuad.getItem())));
+        addRecipe(1050, EnumReactors.FA, 56, List.of("ABAB", "BACA", "ACAB", "BABA"), List.of(new Tuple<>('A',
+                IUItem.adv_heat_exchange.getItem()), new Tuple<>('B', IUItem.adv_componentVent.getItem()),
+                new Tuple<>('C', IUItem.reactorneptuniumQuad.getItem())));
+        addRecipe(1397, EnumReactors.FA, 72, List.of("ABAC", "BDBA", "ABDB", "CABE"), List.of(new Tuple<>('A',
+                IUItem.adv_componentVent.getItem()), new Tuple<>('B', IUItem.adv_Vent.getItem()), new Tuple<>('C',
+                IUItem.reactoruran233Simple.getItem()), new Tuple<>('D', IUItem.reactoramericiumQuad.getItem()),
+                new Tuple<>('E', IUItem.uranium_fuel_rod.getItem())));
 
-        addRecipe(1350, EnumReactors.FA, 72, List.of(" BAB", "BACA", "ACAB", "BAB "), List.of(new Tuple<>('A', IUItem.adv_heat_exchange.getItem()), new Tuple<>('B', IUItem.adv_componentVent.getItem()), new Tuple<>('C', IUItem.reactoramericiumQuad.getItem())));
-        addRecipe(900, EnumReactors.FA, 48, List.of(" BAB", "BACA", "ACAB", "BAB "), List.of(new Tuple<>('A', IUItem.adv_heat_exchange.getItem()), new Tuple<>('B', IUItem.adv_componentVent.getItem()), new Tuple<>('C', IUItem.reactortoriyQuad.getItem())));
-        addRecipe(900, EnumReactors.FA, 48, List.of("ABAB", "BACA", "ACAB", "BABA"), List.of(new Tuple<>('A', IUItem.adv_heat_exchange.getItem()), new Tuple<>('B', IUItem.adv_componentVent.getItem()), new Tuple<>('C', IUItem.reactortoriyQuad.getItem())));
-        addRecipe(1050, EnumReactors.FA, 56, List.of(" BAB", "BACA", "ACAB", "BAB "), List.of(new Tuple<>('A', IUItem.adv_heat_exchange.getItem()), new Tuple<>('B', IUItem.adv_componentVent.getItem()), new Tuple<>('C', IUItem.reactorneptuniumQuad.getItem())));
-        addRecipe(1050, EnumReactors.FA, 56, List.of("ABAB", "BACA", "ACAB", "BABA"), List.of(new Tuple<>('A', IUItem.adv_heat_exchange.getItem()), new Tuple<>('B', IUItem.adv_componentVent.getItem()), new Tuple<>('C', IUItem.reactorneptuniumQuad.getItem())));
-        addRecipe(1397, EnumReactors.FA, 72, List.of("ABAC", "BDBA", "ABDB", "CABE"), List.of(new Tuple<>('A', IUItem.adv_componentVent.getItem()), new Tuple<>('B', IUItem.adv_Vent.getItem()), new Tuple<>('C', IUItem.reactoruran233Simple.getItem()), new Tuple<>('D', IUItem.reactoramericiumQuad.getItem()), new Tuple<>('E', IUItem.uranium_fuel_rod.getItem())));
-
-        addRecipe(16200, EnumReactors.FI, 864, List.of("ABABA", "BCBCB", "ABABA", "BCBCB", "ABABA"), List.of(new Tuple<>('A', IUItem.imp_componentVent.getItem()), new Tuple<>('B', IUItem.imp_Vent.getItem()), new Tuple<>('C', IUItem.reactorcaliforniaQuad.getItem())));
-
+        addRecipe(16200, EnumReactors.FI, 864, List.of("ABABA", "BCBCB", "ABABA", "BCBCB", "ABABA"), List.of(new Tuple<>('A',
+                IUItem.imp_componentVent.getItem()), new Tuple<>('B', IUItem.imp_Vent.getItem()), new Tuple<>('C',
+                IUItem.reactorcaliforniaQuad.getItem())));
     }
 
-    public ItemStack[] convertPatternToLayout(List<String> pattern, List<Tuple<Character, Item>> keys, int width, int height) {
+    public ItemStack[] convertPatternToLayout(List<String> pattern, List<Tuple<Character, Item>> keys, int width,
+            int height) {
         ItemStack[] layout = new ItemStack[width * height];
 
         Map<Character, ItemStack> keyMap = new HashMap<>();
@@ -123,7 +154,6 @@ public class ReactorSchemesFluidSimpleHandler {
                 }
             }
         }
-
 
         for (int y = pattern.size(); y < height; y++) {
             for (int x = 0; x < width; x++) {
@@ -153,6 +183,4 @@ public class ReactorSchemesFluidSimpleHandler {
     public int getRadGen() {
         return radGen;
     }
-
-
 }

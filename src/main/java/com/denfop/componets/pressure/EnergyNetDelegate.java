@@ -50,7 +50,8 @@ public class EnergyNetDelegate implements IPressureTile {
     }
 
     @Override
-    public @NotNull BlockPos getPos() {
+    public @NotNull
+    BlockPos getPos() {
         return worldPosition;
     }
 
@@ -99,7 +100,6 @@ public class EnergyNetDelegate implements IPressureTile {
         if (!clientSide) {
             this.energyConductorMap.put(facing1, tile);
             validReceivers.add(new InfoTile<>(tile, facing1.getOpposite()));
-
         }
     }
 
@@ -110,6 +110,4 @@ public class EnergyNetDelegate implements IPressureTile {
     public Set<Direction> getSinkDirs() {
         return Collections.unmodifiableSet(this.sinkDirections);
     }
-
 }
-

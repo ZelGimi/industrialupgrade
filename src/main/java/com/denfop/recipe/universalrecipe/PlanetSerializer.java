@@ -19,25 +19,24 @@ public class PlanetSerializer implements RecipeSerializer<PlanetRecipe> {
     public PlanetRecipe fromJson(ResourceLocation id, JsonObject json) {
         String name = json.get("name").getAsString();
 
-        ResourceLocation texture = new ResourceLocation(json.get("texture").getAsString() + ".png");
+        ResourceLocation texture = new ResourceLocation(json.get("texture").getAsString());
         EnumLevels level = EnumLevels.valueOf(json.get("level").getAsString().toUpperCase());
         int temperature = json.get("temperature").getAsInt();
         boolean pressure = json.get("pressure").getAsBoolean();
         double distance = json.get("distance").getAsDouble();
-        EnumType type = EnumType.valueOf(json.get("type").getAsString().toUpperCase());
+        EnumType type = EnumType.valueOf(json.get("type_body").getAsString().toUpperCase());
         boolean oxygen = json.get("oxygen").getAsBoolean();
         boolean colonies = json.get("colonies").getAsBoolean();
         int angle = json.get("angle").getAsInt();
         double time = json.get("time").getAsDouble();
         double size = json.get("size").getAsDouble();
         double rotation = json.get("rotation").getAsDouble();
-        if (!stringList.contains("planet_" + name)) {
-            regPlanet.add(() -> new Planet(name, SpaceNet.instance.getSystem().stream().filter(systems -> systems.getName().equals(json.get("system").getAsString().toLowerCase())).toList().get(0), texture, level, (IStar) SpaceNet.instance.getBodyFromName(json.get("star").getAsString()), temperature, pressure, distance, type,
-                    oxygen, colonies, angle, time, size, rotation));
-            stringList.add("planet_" + name);
-        }
-        return new PlanetRecipe(id, name, json.get("star").getAsString(), texture, level, json.get("star").getAsString(), temperature, pressure, distance, type,
-                oxygen, colonies, angle, time, size, rotation);
+
+        return new PlanetRecipe(id, name, json.get("system").getAsString().toLowerCase(), texture, level, json.get("star")
+                .getAsString(), temperature, pressure, distance, type,
+                oxygen, colonies, angle, time, size, rotation,
+                PlanetRecipe.parseRing(json.has("ring") && !json.get("ring").isJsonNull() ? json.get("ring").getAsString()
+                : ""));
     }
 
     @Override
@@ -58,17 +57,12 @@ public class PlanetSerializer implements RecipeSerializer<PlanetRecipe> {
         double time = buf.readDouble();
         double size = buf.readDouble();
         double rotation = buf.readDouble();
+        EnumRing ring = PlanetRecipe.parseRing(buf.readUtf());
 
-
-        if (!stringList.contains("planet_" + name)) {
-            regPlanet.add(() -> new Planet(name, SpaceNet.instance.getSystem().stream().filter(systems -> systems.getName().equals(systemName.toLowerCase())).toList().get(0), texture, level, (IStar) SpaceNet.instance.getBodyFromName(starName), temperature, pressure, distance, type,
-                    oxygen, colonies, angle, time, size, rotation));
-            stringList.add("planet_" + name);
-        }
         return new PlanetRecipe(
                 id, name, systemName, texture, level, starName,
                 temperature, pressure, distance, type,
-                oxygen, colonies, angle, time, size, rotation
+                oxygen, colonies, angle, time, size, rotation, ring
         );
     }
 
@@ -89,5 +83,6 @@ public class PlanetSerializer implements RecipeSerializer<PlanetRecipe> {
         buf.writeDouble(recipe.time);
         buf.writeDouble(recipe.size);
         buf.writeDouble(recipe.rotation);
+        buf.writeUtf(recipe.ring == null ? "" : recipe.ring.name());
     }
 }

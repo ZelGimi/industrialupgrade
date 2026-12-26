@@ -30,7 +30,6 @@ import java.util.Map;
 import java.util.UUID;
 
 public class BlockEntityRollingMachine extends BlockEntityInventory implements IUpdateTick, IHasRecipe {
-
     public final InventoryRecipes inputSlotA;
     public final InventoryOutput outputSlot;
     public int progress;
@@ -77,17 +76,21 @@ public class BlockEntityRollingMachine extends BlockEntityInventory implements I
 
     @Override
     public void updateField(final String name, final CustomPacketBuffer is) {
+        if (name.equals("primal_manual_stroke")) {
+            receivePrimalManualStroke(is, 9);
+            return;
+        }
         super.updateField(name, is);
         if (name.equals("slot")) {
             try {
-                inputSlotA.readFromNbt(((Inventory) (DecoderHandler.decode(is))).writeToNbt(new CompoundTag()));
+                inputSlotA.readFromNbt(((Inventory)(DecoderHandler.decode(is))).writeToNbt(new CompoundTag()));
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
         }
         if (name.equals("slot1")) {
             try {
-                outputSlot.readFromNbt(((Inventory) (DecoderHandler.decode(is))).writeToNbt(new CompoundTag()));
+                outputSlot.readFromNbt(((Inventory)(DecoderHandler.decode(is))).writeToNbt(new CompoundTag()));
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
@@ -105,7 +108,6 @@ public class BlockEntityRollingMachine extends BlockEntityInventory implements I
         super.updateEntityServer();
         if (tick > 0) {
             tick--;
-
         }
         if (tick <= 10) {
             this.progress = 0;
@@ -141,13 +143,12 @@ public class BlockEntityRollingMachine extends BlockEntityInventory implements I
     public void readPacket(final CustomPacketBuffer customPacketBuffer) {
         super.readPacket(customPacketBuffer);
         try {
-            inputSlotA.readFromNbt(((Inventory) (DecoderHandler.decode(customPacketBuffer))).writeToNbt(new CompoundTag()));
-            outputSlot.readFromNbt(((Inventory) (DecoderHandler.decode(customPacketBuffer))).writeToNbt(new CompoundTag()));
+            inputSlotA.readFromNbt(((Inventory)(DecoderHandler.decode(customPacketBuffer))).writeToNbt(new CompoundTag()));
+            outputSlot.readFromNbt(((Inventory)(DecoderHandler.decode(customPacketBuffer))).writeToNbt(new CompoundTag()));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
     }
-
 
     @Override
     public CustomPacketBuffer writePacket() {
@@ -175,7 +176,8 @@ public class BlockEntityRollingMachine extends BlockEntityInventory implements I
                 .get(0)
                 .getAmount() && this.outputSlot.canAdd(this.output.getRecipe().output.items.get(
                 0))) {
-            progress += (short) (10 + (short) (data.getOrDefault(player.getUUID(), 0.0) / 5d));
+            progress += (short)(10 + (short)(data.getOrDefault(player.getUUID(), 0.0) / 5d));
+            sendPrimalManualStroke(this.inputSlotA.get(0));
             this.getCooldownTracker().setTick(10);
             if (progress >= 100) {
                 this.progress = 0;
@@ -187,7 +189,6 @@ public class BlockEntityRollingMachine extends BlockEntityInventory implements I
                 this.inputSlotA.consume(0, this.output.getRecipe().input.getInputs().get(0).getAmount());
                 if (this.inputSlotA.isEmpty() || this.outputSlot.get(0).getCount() >= 64) {
                     this.output = null;
-
                 }
                 if (!level.isClientSide) {
                     new PacketUpdateFieldTile(this, "slot", this.inputSlotA);
@@ -241,16 +242,12 @@ public class BlockEntityRollingMachine extends BlockEntityInventory implements I
             }
         }
 
-
         return false;
     }
 
-
     @Override
     public void onUpdate() {
-
     }
-
 
     @Override
     public MachineRecipe getRecipeOutput() {
@@ -266,4 +263,8 @@ public class BlockEntityRollingMachine extends BlockEntityInventory implements I
     public void init() {
     }
 
+    @Override
+    public net.minecraft.world.phys.AABB getRenderBoundingBox() {
+        return new net.minecraft.world.phys.AABB(getBlockPos()).inflate(1.0, 2.0, 1.0);
+    }
 }

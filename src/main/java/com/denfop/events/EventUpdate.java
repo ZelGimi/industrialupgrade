@@ -19,7 +19,6 @@ import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
 public class EventUpdate {
-
     private final Set<UUID> notifiedPlayers = Collections.newSetFromMap(new ConcurrentHashMap<>());
 
     public EventUpdate() {
@@ -66,11 +65,11 @@ public class EventUpdate {
                                 "https://discord.gg/nFHcxqVx"
                         )));
 
-        Component fullMessage = Component.literal(Localization.translate("iu.intro.chat.discord_question") + " ")
+        Component fullMessage = Component.literal(Localization.translate("iu.intro.chat.discord_question")
+                + " ")
                 .withStyle(Style.EMPTY.withColor(ChatFormatting.AQUA))
                 .append(discordMessage);
 
         player.sendSystemMessage(fullMessage);
     }
-
 }

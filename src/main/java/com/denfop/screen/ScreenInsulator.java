@@ -10,9 +10,7 @@ import com.denfop.utils.Localization;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
 
-
 public class ScreenInsulator<T extends ContainerMenuInsulator> extends ScreenMain<ContainerMenuInsulator> {
-
     public final ContainerMenuInsulator container;
 
     public ScreenInsulator(ContainerMenuInsulator container1) {
@@ -38,11 +36,10 @@ public class ScreenInsulator<T extends ContainerMenuInsulator> extends ScreenMai
                     @Override
                     public double getBar() {
                         return container.base.getProgress();
-                    }
-                })
+            }
+        })
         ));
     }
-
 
     protected void drawBackgroundAndTitle(GuiGraphics poseStack, float partialTicks, int mouseX, int mouseY) {
         this.bindTexture();
@@ -57,7 +54,7 @@ public class ScreenInsulator<T extends ContainerMenuInsulator> extends ScreenMai
         }
         bindTexture(getTexture());
 
-        int progress = (int) (32 * this.container.base.getProgress());
+        int progress = (int)(32 * this.container.base.getProgress());
         int xoffset = guiLeft;
         int yoffset = guiTop;
 
@@ -66,12 +63,9 @@ public class ScreenInsulator<T extends ContainerMenuInsulator> extends ScreenMai
         }
         String name = Localization.translate(this.container.base.getName());
         this.drawXCenteredString(poseStack, this.imageWidth / 2 + 15, 5, name, 4210752, false);
-
     }
-
 
     public ResourceLocation getTexture() {
         return new ResourceLocation(Constants.TEXTURES, "textures/gui/guimachine.png");
     }
-
 }

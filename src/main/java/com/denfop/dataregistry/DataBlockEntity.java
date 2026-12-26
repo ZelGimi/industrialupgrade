@@ -24,7 +24,6 @@ import static com.denfop.dataregistry.DataBlock.objectsBlock;
 import static com.denfop.register.Register.*;
 
 public class DataBlockEntity<T extends Enum<T> & MultiBlockEntity> {
-
     public static final List<RegistryObject<?>> objects = Collections.synchronizedList(new LinkedList<>());
     public static TileBlockCreator instance;
     private final Map<T, RegistryObject<BlockTileEntity<T>>> block = new ConcurrentHashMap<>();
@@ -84,10 +83,10 @@ public class DataBlockEntity<T extends Enum<T> & MultiBlockEntity> {
                 (pos, state) -> {
                     try {
                         return constructor.newInstance(pos, state);
-                    } catch (InstantiationException | IllegalAccessException | InvocationTargetException e) {
+            } catch (InstantiationException | IllegalAccessException | InvocationTargetException e) {
                         throw new RuntimeException(e);
-                    }
-                },
+            }
+        },
                 Arrays.stream(blocks).map(RegistryObject::get).toArray(Block[]::new)
         ).build(null);
     }

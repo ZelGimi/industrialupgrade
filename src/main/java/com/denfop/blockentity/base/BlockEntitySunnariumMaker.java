@@ -1,6 +1,5 @@
 package com.denfop.blockentity.base;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.Recipes;
@@ -31,12 +30,22 @@ import java.util.EnumSet;
 import java.util.Set;
 
 public class BlockEntitySunnariumMaker extends BlockEntityBaseSunnariumMaker implements IUpdateTick, IHasRecipe {
+    public final com.denfop.render.animation.EnergyMatterVisual energyMatterVisual = new com.denfop.render.animation.EnergyMatterVisual();
 
+    @Override
+    public void updateField(String name, com.denfop.network.packet.CustomPacketBuffer buffer) {
+        if (com.denfop.render.animation.EnergyMatterVisual.FIELD.equals(name)) {
+            energyMatterVisual.receive(this, buffer);
+            return;
+        }
+        super.updateField(name, buffer);
+    }
 
     public final Inventory input_slot;
 
     public BlockEntitySunnariumMaker(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismInt("solarite_transformer_energy_per_tick", 1), ModConfig.mechanismInt("solarite_transformer_operation_length", 300), 1, BlockSunnariumPanelMakerEntity.gen_sunnarium, pos, state);
+        super(ModConfig.mechanismInt("solarite_transformer_energy_per_tick", 1), ModConfig.mechanismInt("solarite_transformer_operation_length",
+                300), 1, BlockSunnariumPanelMakerEntity.gen_sunnarium, pos, state);
         this.inputSlotA = new InventoryRecipes(this, "sunnurium", this);
         Recipes.recipes.addInitRecipes(this);
         this.componentProcess.setInvSlotRecipes(inputSlotA);
@@ -77,16 +86,20 @@ public class BlockEntitySunnariumMaker extends BlockEntityBaseSunnariumMaker imp
         TagKey<Item> name3 = null;
         TagKey<Item> name4 = null;
         if (!container.getTags().filter(itemTagKey -> itemTagKey.location().getPath().split("/").length > 1).toList().isEmpty()) {
-            name1 = container.getTags().filter(itemTagKey -> itemTagKey.location().getPath().split("/").length > 1).toList().get(0);
+            name1 = container.getTags().filter(itemTagKey -> itemTagKey.location().getPath().split("/").length > 1).toList()
+                    .get(0);
         }
         if (!container1.getTags().filter(itemTagKey -> itemTagKey.location().getPath().split("/").length > 1).toList().isEmpty()) {
-            name2 = container1.getTags().filter(itemTagKey -> itemTagKey.location().getPath().split("/").length > 1).toList().get(0);
+            name2 = container1.getTags().filter(itemTagKey -> itemTagKey.location().getPath().split("/").length > 1).toList()
+                    .get(0);
         }
         if (!container2.getTags().filter(itemTagKey -> itemTagKey.location().getPath().split("/").length > 1).toList().isEmpty()) {
-            name3 = container2.getTags().filter(itemTagKey -> itemTagKey.location().getPath().split("/").length > 1).toList().get(0);
+            name3 = container2.getTags().filter(itemTagKey -> itemTagKey.location().getPath().split("/").length > 1).toList()
+                    .get(0);
         }
         if (!container3.getTags().filter(itemTagKey -> itemTagKey.location().getPath().split("/").length > 1).toList().isEmpty()) {
-            name4 = container3.getTags().filter(itemTagKey -> itemTagKey.location().getPath().split("/").length > 1).toList().get(0);
+            name4 = container3.getTags().filter(itemTagKey -> itemTagKey.location().getPath().split("/").length > 1).toList()
+                    .get(0);
         }
         Recipes.recipes.addRecipe(
                 "sunnurium",
@@ -101,8 +114,6 @@ public class BlockEntitySunnariumMaker extends BlockEntityBaseSunnariumMaker imp
                         new RecipeOutput(null, output)
                 )
         );
-
-
     }
 
     @Override
@@ -239,13 +250,9 @@ public class BlockEntitySunnariumMaker extends BlockEntityBaseSunnariumMaker imp
                 new ItemStack(IUItem.crafting_elements.getStack(434)),
                 new ItemStack(IUItem.crafting_elements.getStack(320))
         );
-
-
     }
 
-
     public String getInventoryName() {
-
         return Localization.translate("blockSunnariumMaker.name");
     }
 
@@ -278,7 +285,6 @@ public class BlockEntitySunnariumMaker extends BlockEntityBaseSunnariumMaker imp
 
     @Override
     public void onUpdate() {
-
     }
 
     @Override
@@ -290,5 +296,4 @@ public class BlockEntitySunnariumMaker extends BlockEntityBaseSunnariumMaker imp
     public void setRecipeOutput(final MachineRecipe output) {
         this.output = output;
     }
-
 }

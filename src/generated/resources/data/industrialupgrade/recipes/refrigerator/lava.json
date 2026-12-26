@@ -1,0 +1,20 @@
+{
+  "type": "industrialupgrade:refrigerator",
+  "inputs": [
+    {
+      "type": "fluid",
+      "amount": 250,
+      "id": "industrialupgrade:iufluidpahoehoe_lava",
+      "toFluidRecipe": true
+    }
+  ],
+  "isFluidRecipe": true,
+  "outputs": [
+    {
+      "type": "fluid",
+      "amount": 250,
+      "id": "minecraft:lava",
+      "toFluidRecipe": true
+    }
+  ]
+}

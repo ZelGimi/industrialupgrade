@@ -12,9 +12,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class PacketStopSound implements IPacket {
-
     public PacketStopSound() {
-
     }
 
     public PacketStopSound(Level world, BlockPos pos) {
@@ -29,7 +27,6 @@ public class PacketStopSound implements IPacket {
         for (ServerPlayer player : playersInRange) {
             IUCore.network.getServer().sendPacket(buffer, player);
         }
-
     }
 
     @Override
@@ -41,12 +38,10 @@ public class PacketStopSound implements IPacket {
     public void readPacket(final CustomPacketBuffer customPacketBuffer, final Player entityPlayer) {
         BlockPos pos = customPacketBuffer.readBlockPos();
         SoundHandler.stopSound(pos);
-
     }
 
     @Override
     public EnumTypePacket getPacketType() {
         return EnumTypePacket.SERVER;
     }
-
 }

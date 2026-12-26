@@ -17,7 +17,6 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class TileEntitySolarPanelRender implements BlockEntityRenderer<BlockEntitySolarPanel> {
-
     public static final ResourceLocation texture = new ResourceLocation(
             Constants.TEXTURES,
             "textures/models/pollution.png"
@@ -33,7 +32,7 @@ public class TileEntitySolarPanelRender implements BlockEntityRenderer<BlockEnti
 
     @Override
     public void render(BlockEntitySolarPanel te, float partialTicks, PoseStack poseStack, MultiBufferSource bufferSource,
-                       int packedLight, int packedOverlay) {
+            int packedLight, int packedOverlay) {
         if (!te.canRender()) {
             return;
         }

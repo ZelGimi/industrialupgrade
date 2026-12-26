@@ -23,7 +23,6 @@ import java.util.stream.Collectors;
 
 @OnlyIn(Dist.CLIENT)
 public class ScreenBeeAnalyzer<T extends ContainerMenuBeeAnalyzer> extends ScreenMain<ContainerMenuBeeAnalyzer> {
-
     private static final ResourceLocation background = new ResourceLocation(Constants.TEXTURES, "textures/gui/guibeeanalyzer.png");
     private final String name;
     private int prevText;
@@ -36,12 +35,10 @@ public class ScreenBeeAnalyzer<T extends ContainerMenuBeeAnalyzer> extends Scree
         this.name = Localization.translate(itemStack1.getDescriptionId());
         this.componentList.clear();
         this.imageWidth = 203;
-
     }
 
-
     public void handleUpgradeTooltip(int mouseX, int mouseY) {
-        if (mouseX >= 3 && mouseX <= 13 && mouseY >= 3 && mouseY <= 13) {
+        if (mouseX >= 3 && mouseX < 13 && mouseY >= 3 && mouseY < 13) {
             List<String> text = new ArrayList<>();
             text.add(Localization.translate("iu.bee.info"));
             List<String> compatibleUpgrades = new ArrayList<>();
@@ -61,7 +58,8 @@ public class ScreenBeeAnalyzer<T extends ContainerMenuBeeAnalyzer> extends Scree
 
     protected void drawForegroundLayer(GuiGraphics poseStack, int par1, int par2) {
         super.drawForegroundLayer(poseStack, par1, par2);
-        poseStack.drawString(Minecraft.getInstance().font, this.name, (this.imageWidth - this.getStringWidth(this.name)) / 2 - 10, 4, 0, false);
+        poseStack.drawString(Minecraft.getInstance().font, this.name,(this.imageWidth - this.getStringWidth(this.name)) / 2
+                - 10, 4, 0, false);
         handleUpgradeTooltip(par1, par2);
         if (!this.container.base.get(0).isEmpty() && this.container.base.genome == null) {
             ModUtils.nbt(this.container.base.get(0)).putBoolean("analyzed", true);
@@ -83,7 +81,7 @@ public class ScreenBeeAnalyzer<T extends ContainerMenuBeeAnalyzer> extends Scree
             int canvasHeight = 112;
 
             float scale = 0.5f;
-            int maxWidth = (int) (canvasWidth / scale);
+            int maxWidth = (int)(canvasWidth / scale);
             double lineHeight = (font.lineHeight * 0.5);
             int x = canvasX;
             double y = canvasY;
@@ -91,7 +89,8 @@ public class ScreenBeeAnalyzer<T extends ContainerMenuBeeAnalyzer> extends Scree
             List<String> lines = wrapTextWithNewlines(text, maxWidth);
 
             for (String line : lines) {
-                if (y + lineHeight > canvasY + canvasHeight) break;
+                if (y + lineHeight > canvasY + canvasHeight)
+                    break;
 
                 pose.pushPose();
                 pose.translate(x, y, 0);
@@ -107,32 +106,47 @@ public class ScreenBeeAnalyzer<T extends ContainerMenuBeeAnalyzer> extends Scree
     private String getInformationFromCrop() {
         Bee queen = container.base.crop;
         List<String> namesBiomes = new ArrayList<>();
-        queen.getBiomes().forEach(biomeKey -> namesBiomes.add(Localization.translate("biome." + biomeKey.location().getNamespace() + "." + biomeKey.location().getPath())));
+        queen.getBiomes().forEach(biomeKey -> namesBiomes.add(Localization.translate("biome." + biomeKey.location().getNamespace()
+                + "." + biomeKey.location().getPath())));
 
         Genome genome = container.base.genome;
         return
-                Localization.translate("iu.bee_analyzer.name") + " " + Localization.translate("bee_" + queen.getName()) + "\n"
-                        + Localization.translate("iu.bee_analyzer.time_life") + " " + (new Timer((int) ((queen.getTickLifecycles() * container.base.populationGenome) / 20))).getDisplay() + "\n"
-                        + Localization.translate("iu.bee_analyzer.main_crop") + " " + Localization.translate("crop." + queen
+                Localization.translate("iu.bee_analyzer.name") + " " + Localization.translate("bee_" + queen.getName())
+                + "\n"
+                        + Localization.translate("iu.bee_analyzer.time_life") + " " + (new Timer((int)((queen.getTickLifecycles() * container
+                .base.populationGenome) / 20))).getDisplay() + "\n"
+                        + Localization.translate("iu.bee_analyzer.main_crop") + " " + Localization.translate("crop."
+                + queen
                         .getCropFlower()
                         .getName()) + "\n"
-                        + Localization.translate("iu.bee_analyzer.birth_rate") + " " + ModUtils.getString(queen.getOffspring() * container.base.birthRateGenome) + "\n"
-                        + Localization.translate("iu.bee_analyzer.pest_crop") + " " + ModUtils.getString(Math.abs(container.base.pestGenome - 1) * 100) + "%" + "\n"
+                        + Localization.translate("iu.bee_analyzer.birth_rate") + " " + ModUtils.getString(queen.getOffspring() * container
+                .base.birthRateGenome) + "\n"
+                        + Localization.translate("iu.bee_analyzer.pest_crop") + " " + ModUtils.getString(Math.abs(container
+                .base.pestGenome - 1) * 100) + "%" + "\n"
                         + Localization.translate("iu.bee_analyzer.daytime") + " " + ((queen.isSun() || container.base.sunGenome)
                         ? Localization.translate("iu.space_yes")
                         : Localization.translate("iu.space_no")) + "\n"
-                        + Localization.translate("iu.bee_analyzer.nighttime") + " " + ((queen.isNight() || container.base.nightGenome)
+                        + Localization.translate("iu.bee_analyzer.nighttime") + " " + ((queen.isNight() || container.base
+                .nightGenome)
                         ? Localization.translate("iu.space_yes")
                         : Localization.translate("iu.space_no")) + "\n"
-                        + Localization.translate("iu.bee_analyzer.radius") + " " + ModUtils.getString(queen.getSizeTerritory().maxX * container.base.radiusGenome) + "x" + ModUtils.getString(
-                        queen.getSizeTerritory().maxY * container.base.radiusGenome) + "x" + ModUtils.getString(queen.getSizeTerritory().maxZ * container.base.radiusGenome) + "\n"
-                        + Localization.translate("iu.bee_analyzer.increase_food") + " " + ModUtils.getString(Math.abs(container.base.foodGenome - 1) * 100) + "%" + "\n"
-                        + Localization.translate("iu.bee_analyzer.increase_jelly") + " " + ModUtils.getString(Math.abs(container.base.jellyGenome - 1) * 100) + "%" + "\n"
-                        + Localization.translate("iu.bee_analyzer.increase_getting_crop_percent") + " " + ModUtils.getString(Math.abs(
+                        + Localization.translate("iu.bee_analyzer.radius") + " " + ModUtils.getString(queen.getSizeTerritory()
+                .maxX * container.base.radiusGenome) + "x" + ModUtils.getString(
+                        queen.getSizeTerritory().maxY * container.base.radiusGenome) + "x" + ModUtils.getString(queen.getSizeTerritory()
+                .maxZ * container.base.radiusGenome) + "\n"
+                        + Localization.translate("iu.bee_analyzer.increase_food") + " " + ModUtils.getString(Math.abs(container
+                .base.foodGenome - 1) * 100) + "%" + "\n"
+                        + Localization.translate("iu.bee_analyzer.increase_jelly") + " " + ModUtils.getString(Math.abs(container
+                .base.jellyGenome - 1) * 100) + "%" + "\n"
+                        + Localization.translate("iu.bee_analyzer.increase_getting_crop_percent") + " " + ModUtils.getString(Math
+                .abs(
                         container.base.productGenome - 1) * 100) + "%" + "\n"
-                        + Localization.translate("iu.bee_analyzer.decrease_sicken") + " " + ModUtils.getString(Math.abs(container.base.hardeningGenome - 1) * 100) + "%" + "\n"
-                        + Localization.translate("iu.bee_analyzer.max_population") + " " + ModUtils.getString(queen.getMaxSwarm() * container.base.swarmGenome) + "\n"
-                        + Localization.translate("iu.bee_analyzer.mortality_rate") + " " + ModUtils.getString(queen.getMaxMortalityRate() * container.base.mortalityGenome * 100) + "%" + "\n"
+                        + Localization.translate("iu.bee_analyzer.decrease_sicken") + " " + ModUtils.getString(Math.abs(container
+                .base.hardeningGenome - 1) * 100) + "%" + "\n"
+                        + Localization.translate("iu.bee_analyzer.max_population") + " " + ModUtils.getString(queen.getMaxSwarm() * container
+                .base.swarmGenome) + "\n"
+                        + Localization.translate("iu.bee_analyzer.mortality_rate") + " " + ModUtils.getString(queen.getMaxMortalityRate() * container
+                .base.mortalityGenome * 100) + "%" + "\n"
                         + Localization.translate("iu.bee_analyzer.weather_resistance") + " " + (container.base.weatherGenome == 0
                         ? Localization.translate("iu.space_no")
                         :
@@ -147,18 +161,16 @@ public class ScreenBeeAnalyzer<T extends ContainerMenuBeeAnalyzer> extends Scree
                         container.base.genomeResistance) + "%" + "\n"
                         + Localization.translate("iu.crop_analyzer.biomes") + namesBiomes.stream()
                         .collect(Collectors.joining(", "));
-
-
     }
 
     protected void drawBackgroundAndTitle(GuiGraphics poseStack, float partialTicks, int mouseX, int mouseY) {
         this.bindTexture();
         this.drawTexturedModalRect(poseStack, this.guiLeft, this.guiTop, 0, 0, this.imageWidth, this.imageHeight);
-
     }
 
     @Override
-    protected void drawGuiContainerBackgroundLayer(GuiGraphics poseStack, final float partialTicks, final int mouseX, final int mouseY) {
+    protected void drawGuiContainerBackgroundLayer(GuiGraphics poseStack, final float partialTicks, final int mouseX,
+            final int mouseY) {
         super.drawGuiContainerBackgroundLayer(poseStack, partialTicks, mouseX, mouseY);
         bindTexture(new ResourceLocation("industrialupgrade", "textures/gui/infobutton.png"));
         this.drawTexturedRect(poseStack, 3.0D, 3.0D, 10.0D, 10.0D, 0.0D, 0.0D);
@@ -167,5 +179,4 @@ public class ScreenBeeAnalyzer<T extends ContainerMenuBeeAnalyzer> extends Scree
     protected ResourceLocation getTexture() {
         return background;
     }
-
 }

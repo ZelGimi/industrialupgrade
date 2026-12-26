@@ -1,6 +1,5 @@
 package com.denfop.integration.jei.crops;
 
-
 import com.denfop.api.crop.Crop;
 import com.denfop.api.crop.CropNetwork;
 import net.minecraft.world.item.ItemStack;
@@ -9,10 +8,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class CropHandler {
-
+    private static long loadedRevision = -1;
     private static final List<CropHandler> recipes = new ArrayList<>();
     public final Crop output;
-
 
     public CropHandler(
             Crop output
@@ -21,10 +19,13 @@ public class CropHandler {
     }
 
     public static List<CropHandler> getRecipes() {
-        if (recipes.isEmpty()) {
+        long revision = com.denfop.api.crop.CropRegistryData.revision();
+        if (loadedRevision != revision || recipes.isEmpty()) {
+            recipes.clear();
             initRecipes();
+            loadedRevision = revision;
         }
-        return recipes;
+        return List.copyOf(recipes);
     }
 
     public static CropHandler addRecipe(
@@ -42,22 +43,19 @@ public class CropHandler {
         if (is == null || is.isEmpty()) {
             return null;
         }
-        return recipes.get(0);
+        var current = getRecipes();
+        return current.isEmpty() ? null : current.get(0);
     }
 
     public static void initRecipes() {
-
         CropNetwork.instance.getCropMap().forEach((integer, crop) -> {
             if (crop.getId() != 3) {
                 addRecipe(crop);
             }
         });
-
-
     }
 
     public ItemStack getInputs() {
-
         return output.getStack();
     }
 
@@ -68,6 +66,4 @@ public class CropHandler {
     public ItemStack getOutputs() {
         return output.getDrop().isEmpty() ? ItemStack.EMPTY : output.getDrop().get(0);
     }
-
-
 }

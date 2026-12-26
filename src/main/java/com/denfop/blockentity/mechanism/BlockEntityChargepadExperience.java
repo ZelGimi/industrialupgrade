@@ -26,13 +26,13 @@ import java.util.Collections;
 import java.util.List;
 
 public class BlockEntityChargepadExperience extends BlockEntityInventory {
-
     private final ComponentBaseEnergy energy;
     private Player player;
 
     public BlockEntityChargepadExperience(BlockPos pos, BlockState state) {
         super(BlockBaseMachine3Entity.exp_chargepad, pos, state);
-        this.energy = this.addComponent(ComponentBaseEnergy.asBasicSink(EnergyType.EXPERIENCE, this, 2000000000, 14));
+        this.energy = this.addComponent(ComponentBaseEnergy.asBasicSink(EnergyType.EXPERIENCE, this, 2000000000,
+                14));
         this.energy.setDirections(ModUtils.allFacings, ModUtils.allFacings);
     }
 
@@ -42,9 +42,7 @@ public class BlockEntityChargepadExperience extends BlockEntityInventory {
             if (this.canEntityDestroy(entity)) {
                 this.updatePlayer((Player) entity);
             }
-
         }
-
     }
 
     protected void getItems(Player player) {
@@ -53,8 +51,6 @@ public class BlockEntityChargepadExperience extends BlockEntityInventory {
             return;
         }
         chargeitems(player);
-
-
     }
 
     @Override
@@ -84,7 +80,6 @@ public class BlockEntityChargepadExperience extends BlockEntityInventory {
 
     protected void updatePlayer(Player entity) {
         this.player = entity;
-
     }
 
     public List<AABB> getAabbs(boolean forCollision) {
@@ -93,7 +88,7 @@ public class BlockEntityChargepadExperience extends BlockEntityInventory {
 
     protected void chargeitems(Player player) {
         final double value = Math.min(this.energy.getEnergy(), 1);
-        this.energy.buffer.storage -= (value - ExperienceUtils.addPlayerXP1(player, (int) value));
+        this.energy.buffer.storage -= (value - ExperienceUtils.addPlayerXP1(player,(int) value));
     }
 
     @OnlyIn(Dist.CLIENT)
@@ -127,8 +122,5 @@ public class BlockEntityChargepadExperience extends BlockEntityInventory {
                 );
             }
         }
-
-
     }
-
 }

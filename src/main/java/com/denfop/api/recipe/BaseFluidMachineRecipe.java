@@ -1,16 +1,18 @@
 package com.denfop.api.recipe;
 
+import com.denfop.recipe.IInputItemStack;
+import com.denfop.recipe.InputItemStack;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.fluids.FluidStack;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
 public class BaseFluidMachineRecipe {
-
     public final IInputFluid input;
     public final List<FluidStack> output_fluid;
     private final RecipeOutput output;
@@ -38,17 +40,18 @@ public class BaseFluidMachineRecipe {
 
         List<FluidStack> fluids = new ArrayList<>();
         ListTag fluidsTag = tag.getList("OutputFluids", Tag.TAG_COMPOUND);
+
         for (Tag fluidTag : fluidsTag) {
             if (fluidTag instanceof CompoundTag fluidCompound) {
                 fluids.add(FluidStack.loadFluidStackFromNBT(fluidCompound));
             }
         }
 
-        List<ItemStack> items = new ArrayList<>();
         ListTag itemsTag = tag.getList("OutputItems", Tag.TAG_COMPOUND);
-        for (Tag itemTag : itemsTag) {
-            if (itemTag instanceof CompoundTag itemCompound) {
-                items.add(ItemStack.of(itemCompound));
+        List<IInputItemStack> items = new ArrayList<>();
+        for (Tag t : itemsTag) {
+            if (t instanceof CompoundTag itemTag) {
+                items.add(InputItemStack.create(itemTag));
             }
         }
 
@@ -56,7 +59,7 @@ public class BaseFluidMachineRecipe {
                 ? tag.getCompound("Metadata")
                 : null;
 
-        RecipeOutput output = new RecipeOutput(metadata, items);
+        RecipeOutput output = new RecipeOutput(metadata, items, false);
 
         return new BaseFluidMachineRecipe(input, output, fluids);
     }
@@ -64,25 +67,27 @@ public class BaseFluidMachineRecipe {
     public CompoundTag writeNBT() {
         CompoundTag tag = new CompoundTag();
 
-        tag.put("Input", input.writeNBT());
+            tag.put("Input", input.writeNBT());
 
-        ListTag fluidsTag = new ListTag();
-        for (FluidStack fluid : output_fluid) {
-            CompoundTag fluidTag = new CompoundTag();
-            fluid.writeToNBT(fluidTag);
-            fluidsTag.add(fluidTag);
+            ListTag fluidsTag = new ListTag();
+            for (FluidStack fluid : output_fluid) {
+                CompoundTag fluidTag = new CompoundTag();
+                fluid.writeToNBT(fluidTag);
+                fluidsTag.add(fluidTag);
         }
-        tag.put("OutputFluids", fluidsTag);
+            tag.put("OutputFluids", fluidsTag);
 
-        ListTag itemsTag = new ListTag();
-        if (output != null)
-            for (ItemStack stack : output.items) {
-                itemsTag.add(stack.save(new CompoundTag()));
-            }
-        tag.put("OutputItems", itemsTag);
-        if (output != null)
+            ListTag itemsTag = new ListTag();
+            if (output != null)
+            if (output.inputs != null)
+                for (IInputItemStack stack : output.inputs) {
+                        itemsTag.add(stack.writeNBT());
+                }
+            tag.put("OutputItems", itemsTag);
+
+            if (output != null)
             if (output.metadata != null) {
-                tag.put("Metadata", output.metadata);
+                    tag.put("Metadata", output.metadata);
             }
 
         return tag;
@@ -109,4 +114,9 @@ public class BaseFluidMachineRecipe {
         return input;
     }
 
+    public BaseFluidMachineRecipe reload() {
+        if (input.getStack() != null)
+            input.getStack().reload();
+        return new BaseFluidMachineRecipe(input, output == null ? null : output.reload(), output_fluid);
+    }
 }

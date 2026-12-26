@@ -11,7 +11,6 @@ import net.minecraftforge.event.level.LevelEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 
 public class EventHandler {
-
     public EventHandler() {
         MinecraftForge.EVENT_BUS.register(this);
     }
@@ -54,5 +53,4 @@ public class EventHandler {
         }
         TesseractSystem.instance.onWorldUnload((Level) event.getLevel());
     }
-
 }

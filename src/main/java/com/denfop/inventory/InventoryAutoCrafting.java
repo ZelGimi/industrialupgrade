@@ -6,7 +6,6 @@ import net.minecraft.world.inventory.TransientCraftingContainer;
 import net.minecraft.world.item.ItemStack;
 
 public class InventoryAutoCrafting extends TransientCraftingContainer {
-
     private final BlockEntityAutoCrafter tile;
 
     public InventoryAutoCrafting(BlockEntityAutoCrafter tile) {
@@ -38,6 +37,4 @@ public class InventoryAutoCrafting extends TransientCraftingContainer {
     public int getContainerSize() {
         return 9;
     }
-
-
 }

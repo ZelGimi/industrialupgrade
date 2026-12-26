@@ -1,6 +1,5 @@
 package com.denfop.entity;
 
-
 import com.denfop.IUItem;
 import com.denfop.api.item.armor.HazmatLike;
 import com.denfop.api.pollution.radiation.EnumLevelRadiation;
@@ -26,7 +25,8 @@ import net.minecraftforge.network.NetworkHooks;
 import java.util.List;
 
 public class EntityNuclearBombPrimed extends Entity {
-    private static final EntityDataAccessor<Integer> FUSE = SynchedEntityData.defineId(EntityNuclearBombPrimed.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> FUSE = SynchedEntityData.defineId(EntityNuclearBombPrimed.class,
+            EntityDataSerializers.INT);
 
     private LivingEntity owner;
 
@@ -85,7 +85,7 @@ public class EntityNuclearBombPrimed extends Entity {
 
     private void explode() {
         level().explode(this, this.getX(), this.getY(0.0625D), this.getZ(), 20.0F, Level.ExplosionInteraction.TNT);
-        BlockPos explosionPos = new BlockPos((int) this.getX(), (int) this.getY(), (int) this.getZ());
+        BlockPos explosionPos = new BlockPos((int) this.getX(),(int) this.getY(),(int) this.getZ());
 
         if (!this.level().isClientSide) {
             if (this.level().dimension() == Level.OVERWORLD) {
@@ -102,7 +102,7 @@ public class EntityNuclearBombPrimed extends Entity {
         for (int x = -radius; x <= radius; x++) {
             for (int z = -radius; z <= radius; z++) {
                 BlockPos chunkCenter = explosionPos.offset(x * 16, 0, z * 16);
-                int radiationLevel = (int) (initialRadiation / (1 + Math.sqrt(x * x + z * z)));
+                int radiationLevel = (int)(initialRadiation / (1 + Math.sqrt(x * x + z * z)));
                 new PacketUpdateRadiationValue(this.level().getChunk(chunkCenter).getPos(), radiationLevel);
             }
         }
@@ -121,7 +121,6 @@ public class EntityNuclearBombPrimed extends Entity {
     }
 
     private boolean hasRadiationSuit(Player player) {
-
         return HazmatLike.hasCompleteHazmat(player, EnumLevelRadiation.LOW);
     }
 
@@ -132,7 +131,7 @@ public class EntityNuclearBombPrimed extends Entity {
 
     @Override
     protected void addAdditionalSaveData(CompoundTag tag) {
-        tag.putShort("Fuse", (short) this.getFuse());
+        tag.putShort("Fuse",(short) this.getFuse());
     }
 
     @Override

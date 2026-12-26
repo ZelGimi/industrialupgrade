@@ -1,6 +1,5 @@
 package com.denfop.integration.jei.dryer;
 
-
 import com.denfop.api.Recipes;
 import com.denfop.api.recipe.BaseFluidMachineRecipe;
 import net.minecraft.world.item.ItemStack;
@@ -10,7 +9,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class DryerHandler {
-
     private static final List<DryerHandler> recipes = new ArrayList<>();
     private final FluidStack input;
     private final ItemStack output;
@@ -42,15 +40,12 @@ public class DryerHandler {
         return recipe;
     }
 
-
     public static void initRecipes() {
         for (BaseFluidMachineRecipe container : Recipes.recipes.getRecipeFluid().getRecipeList("dryer")) {
-
             addRecipe(
                     container.input.getInputs().get(0),
                     container.getOutput().items.get(0)
             );
-
         }
     }
 
@@ -61,6 +56,4 @@ public class DryerHandler {
     public ItemStack getOutput() {
         return output;
     }
-
-
 }

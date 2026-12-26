@@ -1,6 +1,5 @@
 package com.denfop.integration.jei.gas_well;
 
-
 import com.denfop.blocks.FluidName;
 import com.denfop.utils.Localization;
 import net.minecraft.world.level.material.Fluid;
@@ -9,11 +8,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class GasWellHandler {
-
     private static final List<GasWellHandler> recipes = new ArrayList<>();
     public final Fluid input;
     public final String output;
-
 
     public GasWellHandler(Fluid input, String output) {
         this.input = input;
@@ -60,6 +57,4 @@ public class GasWellHandler {
                 Localization.translate("quarry.guide.gas_well7")
         );
     }
-
-
 }

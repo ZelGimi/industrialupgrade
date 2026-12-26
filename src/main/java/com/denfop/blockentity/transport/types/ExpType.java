@@ -1,6 +1,5 @@
 package com.denfop.blockentity.transport.types;
 
-
 import com.denfop.Constants;
 import com.denfop.blocks.SubEnum;
 import net.minecraft.resources.ResourceLocation;
@@ -15,11 +14,9 @@ public enum ExpType implements SubEnum, ICableItem {
     private static final Map<String, ExpType> nameMap = new HashMap<>();
 
     static {
-
         for (ExpType type : values) {
             nameMap.put(type.getName(), type);
         }
-
     }
 
     public final int maxInsulation;
@@ -67,7 +64,6 @@ public enum ExpType implements SubEnum, ICableItem {
     public String getMainPath() {
         return "expcable";
     }
-
 
     @Override
     public ResourceLocation getRecourse() {

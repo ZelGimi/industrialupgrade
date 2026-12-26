@@ -13,8 +13,6 @@ public class BigHitboxEntity extends Entity {
     public BigHitboxEntity(EntityType<? extends BigHitboxEntity> type, Level level) {
         super(type, level);
         this.noPhysics = false;
-
-
     }
 
     @Override
@@ -29,7 +27,6 @@ public class BigHitboxEntity extends Entity {
 
     @Override
     protected void defineSynchedData() {
-
     }
 
     public void setAabb(AABB aabb) {
@@ -38,17 +35,14 @@ public class BigHitboxEntity extends Entity {
 
     @Override
     public void tick() {
-
     }
 
     @Override
     protected void readAdditionalSaveData(CompoundTag pCompound) {
-
     }
 
     @Override
     protected void addAdditionalSaveData(CompoundTag pCompound) {
-
     }
 
     @Override
@@ -64,6 +58,4 @@ public class BigHitboxEntity extends Entity {
         }
         return box;
     }
-
-
 }

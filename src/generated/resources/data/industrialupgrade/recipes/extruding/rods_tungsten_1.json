@@ -1,0 +1,20 @@
+{
+  "type": "industrialupgrade:extruding",
+  "inputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "forge:plates/tungsten",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "tag",
+      "amount": 3,
+      "id": "forge:rods/tungsten",
+      "toFluidRecipe": false
+    }
+  ]
+}

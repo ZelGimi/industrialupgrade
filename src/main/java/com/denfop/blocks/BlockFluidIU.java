@@ -19,7 +19,6 @@ import net.minecraftforge.fluids.capability.IFluidHandler;
 import org.jetbrains.annotations.NotNull;
 
 public class BlockFluidIU extends LiquidBlock implements IFluidBlock {
-
     public BlockFluidIU(java.util.function.Supplier<? extends FlowingFluid> p_54694, Properties p_54695_) {
         super(p_54694, p_54695_);
     }
@@ -33,15 +32,15 @@ public class BlockFluidIU extends LiquidBlock implements IFluidBlock {
                 item.setSecondsOnFire(5);
                 item.discard();
             }
-        if (!(entity instanceof LivingEntity)) return;
-
+        if (!(entity instanceof LivingEntity))
+            return;
 
         if (fluid == FluidName.fluidcoolant.getInstance().get() || fluid == FluidName.fluidnitrogen.getInstance().get()) {
             ((LivingEntity) entity).addEffect(new MobEffectInstance(IUPotion.frostbite, 200, 0));
         }
 
-
-        if (!fluid.getFluidType().canDrownIn((LivingEntity) entity) && entity instanceof Player player && isFullySubmerged(player, fluid)) {
+        if (!fluid.getFluidType().canDrownIn((LivingEntity) entity) && entity instanceof Player player && isFullySubmerged(player,
+                fluid)) {
             if (!HazmatLike.hasCompleteHazmat(player)) {
                 player.addEffect(new MobEffectInstance(IUPotion.poison_gas, 200, 0));
             }
@@ -51,24 +50,20 @@ public class BlockFluidIU extends LiquidBlock implements IFluidBlock {
                 entity.hurt(level.damageSources().lava(), 2.0F);
                 entity.setSecondsOnFire(15);
             }
-
         }
     }
 
     private boolean isFullySubmerged(Player player, Fluid fluid) {
-
         double eyeY = player.getEyeY();
-
 
         BlockPos eyeBlockPos = BlockPos.containing(player.getX(), eyeY, player.getZ());
 
-
         BlockState state = player.level().getBlockState(eyeBlockPos);
 
-
-        if (!state.getFluidState().isSource()) return false;
-        if (!state.getFluidState().getType().equals(fluid)) return false;
-
+        if (!state.getFluidState().isSource())
+            return false;
+        if (!state.getFluidState().getType().equals(fluid))
+            return false;
 
         return state.getFluidState().getHeight(player.level(), eyeBlockPos) + eyeBlockPos.getY() >= eyeY;
     }
@@ -79,7 +74,8 @@ public class BlockFluidIU extends LiquidBlock implements IFluidBlock {
     }
 
     @Override
-    public @NotNull FluidStack drain(Level level, BlockPos pos, IFluidHandler.FluidAction action) {
+    public @NotNull
+    FluidStack drain(Level level, BlockPos pos, IFluidHandler.FluidAction action) {
         return FluidStack.EMPTY;
     }
 

@@ -17,17 +17,17 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.Mth;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
 import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.energy.IEnergyStorage;
 
 import java.io.IOException;
 import java.util.*;
 
 public class Energy extends AbstractComponent {
-
     public final boolean fullEnergy;
     public final double defaultCapacity;
     public final BufferEnergy buffer;
@@ -47,10 +47,9 @@ public class Energy extends AbstractComponent {
     public boolean limit;
     public double limit_amount = 0;
 
-    Map<BlockPos, IEnergyStorage> energyStorageMap = new HashMap<>();
-
+    public boolean isMultiSource = false;
+    public List<BlockPos> posList = new ArrayList<>();
     private ChunkPos chunkPos;
-
 
     public Energy(BlockEntityInventory parent, double capacity) {
         this(parent, capacity, Collections.emptySet(), Collections.emptySet(), 1);
@@ -101,7 +100,6 @@ public class Energy extends AbstractComponent {
 
         this.multiSource = false;
         this.sourcePackets = 1;
-
 
         this.sinkDirections = sinkDirections == null ? Collections.emptySet() : new HashSet<>(sinkDirections);
         this.sourceDirections = sourceDirections == null ? Collections.emptySet() : new HashSet<>(sourceDirections);
@@ -189,7 +187,6 @@ public class Energy extends AbstractComponent {
         return this;
     }
 
-
     public void readFromNbt(CompoundTag nbt) {
         this.buffer.storage = nbt.getDouble("storage");
         this.limit_amount = nbt.getDouble("limit_amount");
@@ -202,24 +199,46 @@ public class Energy extends AbstractComponent {
 
         return ret;
     }
-
+    public List<EnergyNetDelegate> energyNetDelegates = new ArrayList<>();
     public void onLoaded() {
+        BlockPos parent = this.parent.getBlockPos();
+        this.posList.clear();
+        AABB aabb = this.parent.getAabb(true);
+        int minX = Mth.floor(aabb.minX);
+        int minY = Mth.floor(aabb.minY);
+        int minZ = Mth.floor(aabb.minZ);
 
+        int maxX = Mth.ceil(aabb.maxX);
+        int maxY = Mth.ceil(aabb.maxY);
+        int maxZ = Mth.ceil(aabb.maxZ);
 
+        for (int x = minX; x < maxX; x++) {
+            for (int y = minY; y < maxY; y++) {
+                for (int z = minZ; z < maxZ; z++) {
+                    if (x == 0 && y == 0 && z == 0) {
+                        continue;
+                    }
+
+                    posList.add(parent.offset(x, y, z));
+                }
+            }
+        }
+        this.isMultiSource = !posList.isEmpty();
         assert this.delegate == null;
 
         if (!this.parent.getLevel().isClientSide) {
             if (!(this.sinkDirections.isEmpty() && this.sourceDirections.isEmpty())) {
                 this.createDelegate();
                 MinecraftForge.EVENT_BUS.post(new EnergyTileLoadEvent(this.parent.getLevel(), this.delegate));
+                for (EnergyNetDelegate energyNetDelegate : this.energyNetDelegates)
+                    MinecraftForge.EVENT_BUS.post(new EnergyTileLoadEvent(this.parent.getLevel(), energyNetDelegate));
             }
             this.loaded = true;
         }
-
     }
 
     public int getComparatorValue() {
-        return Math.min((int) (this.buffer.storage * 15.0 / this.buffer.capacity), 15);
+        return Math.min((int)(this.buffer.storage * 15.0 / this.buffer.capacity), 15);
     }
 
     public void setLimit(final boolean limit) {
@@ -236,20 +255,36 @@ public class Energy extends AbstractComponent {
                 } else if (this.sourceDirections.isEmpty()) {
                     this.delegate = new EnergyNetDelegateSink(this);
                 } else {
-
                     this.delegate = new EnergyNetDelegateDual(this);
                 }
             } else {
                 this.delegate = new EnergyNetDelegateMultiDual(this);
             }
 
-
+            if (!this.posList.isEmpty()) {
+                this.energyNetDelegates.clear();
+                for (BlockPos pos : posList)
+                    if (!this.multiSource) {
+                        if (this.sinkDirections.isEmpty()) {
+                            this.energyNetDelegates.add(new EnergyNetDelegateSource(this, pos));
+                        } else if (this.sourceDirections.isEmpty()) {
+                            this.energyNetDelegates.add(new EnergyNetDelegateSink(this, pos));
+                        } else {
+                            this.energyNetDelegates.add(new EnergyNetDelegateDual(this, pos));
+                        }
+                    } else {
+                        this.energyNetDelegates.add(new EnergyNetDelegateMultiDual(this, pos));
+                    }
+            }
         }
     }
 
     public void onUnloaded() {
         if (this.delegate != null) {
             MinecraftForge.EVENT_BUS.post(new EnergyTileUnLoadEvent(this.parent.getLevel(), this.delegate));
+            for (EnergyNetDelegate energyNetDelegate : this.energyNetDelegates)
+                MinecraftForge.EVENT_BUS.post(new EnergyTileUnLoadEvent(this.parent.getLevel(), energyNetDelegate));
+            energyNetDelegates.clear();
             this.delegate = null;
         }
         this.loaded = false;
@@ -277,13 +312,11 @@ public class Energy extends AbstractComponent {
     }
 
     public void onNetworkUpdate(CustomPacketBuffer is) throws IOException {
-
         this.buffer.capacity = is.readDouble();
         this.buffer.storage = is.readDouble();
         limit_amount = is.readDouble();
         this.buffer.sourceTier = is.readInt();
         this.buffer.sinkTier = is.readInt();
-
     }
 
     public double getDefaultCapacity() {
@@ -432,15 +465,15 @@ public class Energy extends AbstractComponent {
         if (this.multiSource) {
             this.sourcePackets = number;
         }
-
     }
 
     public void setDirections(Set<Direction> sinkDirections, Set<Direction> sourceDirections) {
         if (this.delegate != null) {
-
-            assert !this.parent.getLevel().isClientSide;
+            assert!this.parent.getLevel().isClientSide;
 
             MinecraftForge.EVENT_BUS.post(new EnergyTileUnLoadEvent(this.parent.getLevel(), this.delegate));
+            for (EnergyNetDelegate energyNetDelegate : this.energyNetDelegates)
+                MinecraftForge.EVENT_BUS.post(new EnergyTileUnLoadEvent(this.parent.getLevel(), energyNetDelegate));
         }
 
         this.sinkDirections = sinkDirections;
@@ -454,22 +487,22 @@ public class Energy extends AbstractComponent {
             this.delegate.sourceDirections = sourceDirections;
             this.delegate.sinkDirections = sinkDirections;
 
-            assert !this.parent.getLevel().isClientSide;
+            assert!this.parent.getLevel().isClientSide;
             delegate.energyConductorMap.clear();
-            delegate.getValidReceivers().clear();
+            delegate.validReceivers.clear();
             MinecraftForge.EVENT_BUS.post(new EnergyTileLoadEvent(this.parent.getLevel(), this.delegate));
+            for (EnergyNetDelegate energyNetDelegate : this.energyNetDelegates)
+                MinecraftForge.EVENT_BUS.post(new EnergyTileLoadEvent(this.parent.getLevel(), energyNetDelegate));
         }
-
-
     }
-
 
     public void setDirections(List<Direction> sinkDirections, List<Direction> sourceDirections) {
         if (this.delegate != null) {
-
-            assert !this.parent.getLevel().isClientSide;
+            assert!this.parent.getLevel().isClientSide;
 
             MinecraftForge.EVENT_BUS.post(new EnergyTileUnLoadEvent(this.parent.getLevel(), this.delegate));
+            for (EnergyNetDelegate energyNetDelegate : this.energyNetDelegates)
+                MinecraftForge.EVENT_BUS.post(new EnergyTileUnLoadEvent(this.parent.getLevel(), energyNetDelegate));
         }
 
         this.sinkDirections = new HashSet<>(sinkDirections);
@@ -480,16 +513,14 @@ public class Energy extends AbstractComponent {
             this.createDelegate();
         }
         if (this.delegate != null) {
-
             this.delegate.sourceDirections = new HashSet<>(sourceDirections);
             this.delegate.sinkDirections = new HashSet<>(sinkDirections);
             delegate.energyConductorMap.clear();
-            delegate.getValidReceivers().clear();
-            assert !this.parent.getLevel().isClientSide;
+            assert!this.parent.getLevel().isClientSide;
             MinecraftForge.EVENT_BUS.post(new EnergyTileLoadEvent(this.parent.getLevel(), this.delegate));
+            for (EnergyNetDelegate energyNetDelegate : this.energyNetDelegates)
+                MinecraftForge.EVENT_BUS.post(new EnergyTileLoadEvent(this.parent.getLevel(), energyNetDelegate));
         }
-
-
     }
 
     public Set<Direction> getSourceDirs() {
@@ -503,7 +534,4 @@ public class Energy extends AbstractComponent {
     public EnergyTile getDelegate() {
         return this.delegate;
     }
-
-
 }
-

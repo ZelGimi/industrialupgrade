@@ -9,8 +9,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityGeothermalCasing extends BlockEntityMultiBlockElement implements ICasing {
-
-
     public BlockEntityGeothermalCasing(BlockPos pos, BlockState state) {
         super(BlockGeothermalPumpEntity.geothermal_casing, pos, state);
     }
@@ -24,5 +22,4 @@ public class BlockEntityGeothermalCasing extends BlockEntityMultiBlockElement im
     public BlockTileEntity getBlock() {
         return IUItem.geothermalpump.getBlock(getTeBlock());
     }
-
 }

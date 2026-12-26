@@ -14,11 +14,9 @@ public enum SteamType implements SubEnum, ICableItem {
     private static final Map<String, SteamType> nameMap = new HashMap<>();
 
     static {
-
         for (SteamType type : values) {
             nameMap.put(type.getName(), type);
         }
-
     }
 
     public final int maxInsulation;
@@ -48,7 +46,6 @@ public enum SteamType implements SubEnum, ICableItem {
     public String getName() {
         return this.name() + "_spipe";
     }
-
 
     public int getId() {
         return this.ordinal();

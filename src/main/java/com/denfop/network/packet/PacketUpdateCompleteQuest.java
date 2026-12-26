@@ -8,13 +8,10 @@ import net.minecraft.world.entity.player.Player;
 import java.util.UUID;
 
 public class PacketUpdateCompleteQuest implements IPacket {
-
     public PacketUpdateCompleteQuest() {
-
     }
 
     public PacketUpdateCompleteQuest(Player player, String tab, String quest) {
-        GuideBookCore.instance.remove(player.getUUID(), tab, quest);
         CustomPacketBuffer customPacketBuffer = new CustomPacketBuffer();
         customPacketBuffer.writeByte(getId());
         customPacketBuffer.writeUUID(player.getUUID());
@@ -33,15 +30,19 @@ public class PacketUpdateCompleteQuest implements IPacket {
         final UUID uuid = customPacketBuffer.readUUID();
         String tab = customPacketBuffer.readString();
         String quest = customPacketBuffer.readString();
-        if (entityPlayer.getUUID().equals(uuid)) {
-            ExperienceUtils.addPlayerXP(entityPlayer, 20);
-            GuideBookCore.instance.remove(uuid, tab, quest);
-        }
+        if (!(entityPlayer instanceof net.minecraft.server.level.ServerPlayer player) || !player.getUUID().equals(uuid))
+            return;
+        if (player.getServer() == null)
+            return;
+        Runnable action = () -> com.denfop.api.guidebook.QuestProgress.request(player, tab, quest);
+        if (player.getServer().isSameThread())
+            action.run();
+        else
+            player.getServer().execute(action);
     }
 
     @Override
     public EnumTypePacket getPacketType() {
         return EnumTypePacket.CLIENT;
     }
-
 }

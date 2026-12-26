@@ -17,7 +17,6 @@ import java.util.List;
 import java.util.Map;
 
 public final class ApiaryStructureHelper {
-
     private ApiaryStructureHelper() {
     }
 
@@ -51,7 +50,6 @@ public final class ApiaryStructureHelper {
             return;
         }
 
-
         final Bee preferredBee = selectedBees.get(0);
         final Map.Entry<Integer, Bee> resolved = resolveBeeEntry(preferredBee);
 
@@ -59,7 +57,6 @@ public final class ApiaryStructureHelper {
             populateApiaryWithBee(apiary, resolved.getKey(), resolved.getValue(), random);
             return;
         }
-
 
         for (Bee bee : selectedBees) {
             final Map.Entry<Integer, Bee> entry = resolveBeeEntry(bee);
@@ -69,7 +66,6 @@ public final class ApiaryStructureHelper {
             }
         }
 
-
         populateStarterApiary(apiary, random);
     }
 
@@ -78,12 +74,10 @@ public final class ApiaryStructureHelper {
             return null;
         }
 
-
         final Bee directBee = BeeNetwork.instance.getBeeMap().get(bee.getId());
         if (directBee != null) {
             return Map.entry(bee.getId(), directBee);
         }
-
 
         for (Map.Entry<Integer, Bee> entry : BeeNetwork.instance.getBeeMap().entrySet()) {
             final Bee value = entry.getValue();
@@ -125,13 +119,13 @@ public final class ApiaryStructureHelper {
         jarNbt.putInt("swarm", swarm);
 
         final CompoundTag tileNbt = new CompoundTag();
-        tileNbt.putByte("bee_id", (byte) beeId);
+        tileNbt.putByte("bee_id",(byte) beeId);
         tileNbt.putLong("id_queen", random.nextLong());
         tileNbt.put("stack", jar.serializeNBT());
 
-        final int attackBeeCount = (int) (swarm * (BlockEntityApiary.percentAttackBee / 100.0));
-        final int doctorBeeCount = (int) (swarm * (BlockEntityApiary.percentDoctorBee / 100.0));
-        final int workersBeeCount = (int) (swarm * (BlockEntityApiary.percentWorkersBee / 100.0));
+        final int attackBeeCount = (int)(swarm * (BlockEntityApiary.percentAttackBee / 100.0));
+        final int doctorBeeCount = (int)(swarm * (BlockEntityApiary.percentDoctorBee / 100.0));
+        final int workersBeeCount = (int)(swarm * (BlockEntityApiary.percentWorkersBee / 100.0));
         final int buildersBeeCount = Math.max(0, swarm - (attackBeeCount + doctorBeeCount + workersBeeCount));
 
         final ListTag bees = new ListTag();

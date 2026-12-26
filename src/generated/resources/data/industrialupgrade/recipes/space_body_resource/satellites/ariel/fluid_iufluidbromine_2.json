@@ -1,0 +1,15 @@
+{
+  "type": "industrialupgrade:body_resource",
+  "body": "ariel",
+  "chance": 80,
+  "inputs": [
+    {
+      "type": "fluid",
+      "amount": 2000,
+      "id": "industrialupgrade:iufluidbromine"
+    }
+  ],
+  "maxChance": 100,
+  "percent": 80,
+  "roverType": "rocket"
+}

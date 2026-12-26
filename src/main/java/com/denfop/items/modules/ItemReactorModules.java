@@ -80,39 +80,53 @@ public class ItemReactorModules<T extends Enum<T> & SubEnum> extends ItemMain<T>
         double vent = craftingTypes.vent - 1;
         double componentVent = craftingTypes.componentVent - 1;
         if (generation > 0) {
-            info.add(Component.literal(Localization.translate("reactor.generation_plus") + ((int) (craftingTypes.generation * 100) - 100) + "%"));
+            info.add(Component.literal(Localization.translate("reactor.generation_plus") + ((int)(craftingTypes.generation * 100)
+                    - 100) + "%"));
         } else if (generation < 0) {
-            info.add(Component.literal(Localization.translate("reactor.generation_minus") + (100 - (int) (craftingTypes.generation * 100)) + "%"));
+            info.add(Component.literal(Localization.translate("reactor.generation_minus") + (100 - (int)(craftingTypes.generation * 100))
+                    + "%"));
         }
         if (radiation > 0) {
-            info.add(Component.literal(Localization.translate("reactor.radiation_plus") + ((int) (craftingTypes.radiation * 100) - 100) + "%"));
+            info.add(Component.literal(Localization.translate("reactor.radiation_plus") + ((int)(craftingTypes.radiation * 100)
+                    - 100) + "%"));
         } else if (radiation < 0) {
-            info.add(Component.literal(Localization.translate("reactor.radiation_minus") + (100 - (int) (craftingTypes.radiation * 100)) + "%"));
+            info.add(Component.literal(Localization.translate("reactor.radiation_minus") + (100 - (int)(craftingTypes.radiation * 100))
+                    + "%"));
         }
         if (vent > 0) {
-            info.add(Component.literal(Localization.translate("reactor.vent_plus") + ((int) (craftingTypes.vent * 100) - 100) + "%"));
+            info.add(Component.literal(Localization.translate("reactor.vent_plus") + ((int)(craftingTypes.vent * 100)
+                    - 100) + "%"));
         } else if (vent < 0) {
-            info.add(Component.literal(Localization.translate("reactor.vent_minus") + (100 - (int) (craftingTypes.vent * 100)) + "%"));
+            info.add(Component.literal(Localization.translate("reactor.vent_minus") + (100 - (int)(craftingTypes.vent * 100))
+                    + "%"));
         }
         if (stableHeat > 0) {
-            info.add(Component.literal(Localization.translate("reactor.stableheat_plus") + ((int) (craftingTypes.stableHeat * 100) - 100) + "%"));
+            info.add(Component.literal(Localization.translate("reactor.stableheat_plus") + ((int)(craftingTypes.stableHeat * 100)
+                    - 100) + "%"));
         } else if (stableHeat < 0) {
-            info.add(Component.literal(Localization.translate("reactor.stableheat_minus") + (100 - (int) (craftingTypes.stableHeat * 100)) + "%"));
+            info.add(Component.literal(Localization.translate("reactor.stableheat_minus") + (100 - (int)(craftingTypes.stableHeat * 100))
+                    + "%"));
         }
         if (capacitor > 0) {
-            info.add(Component.literal(Localization.translate("reactor.capacitor_plus") + ((int) (craftingTypes.capacitor * 100) - 100) + "%"));
+            info.add(Component.literal(Localization.translate("reactor.capacitor_plus") + ((int)(craftingTypes.capacitor * 100)
+                    - 100) + "%"));
         } else if (capacitor < 0) {
-            info.add(Component.literal(Localization.translate("reactor.capacitor_minus") + (100 - (int) (craftingTypes.capacitor * 100)) + "%"));
+            info.add(Component.literal(Localization.translate("reactor.capacitor_minus") + (100 - (int)(craftingTypes.capacitor * 100))
+                    + "%"));
         }
         if (componentVent > 0) {
-            info.add(Component.literal(Localization.translate("reactor.componentvent_plus") + ((int) (craftingTypes.componentVent * 100) - 100) + "%"));
+            info.add(Component.literal(Localization.translate("reactor.componentvent_plus") + ((int)(craftingTypes.componentVent * 100)
+                    - 100) + "%"));
         } else if (componentVent < 0) {
-            info.add(Component.literal(Localization.translate("reactor.componentvent_minus") + (100 - (int) (craftingTypes.componentVent * 100)) + "%"));
+            info.add(Component.literal(Localization.translate("reactor.componentvent_minus") + (100 - (int)(craftingTypes
+                    .componentVent * 100)) + "%"));
         }
         if (exchanger > 0) {
-            info.add(Component.literal(Localization.translate("reactor.exchanger_plus") + ((int) (craftingTypes.exchanger * 100) - 100) + "%"));
+            info.add(Component.literal(Localization.translate("reactor.exchanger_plus") + ((int)(craftingTypes.exchanger * 100)
+                    - 100) + "%"));
         } else if (exchanger < 0) {
-            info.add(Component.literal(Localization.translate("reactor.exchanger_minus") + (100 - (int) (craftingTypes.exchanger * 100)) + "%"));
+            info.add(Component.literal(Localization.translate("reactor.exchanger_minus") + (100 - (int)(craftingTypes.exchanger * 100))
+                    + "%"));
         }
     }
 
@@ -215,5 +229,4 @@ public class ItemReactorModules<T extends Enum<T> & SubEnum> extends ItemMain<T>
             return ordinal();
         }
     }
-
 }

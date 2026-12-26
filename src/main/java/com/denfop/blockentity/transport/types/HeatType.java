@@ -20,11 +20,9 @@ public enum HeatType implements SubEnum, ICableItem {
     private static final Map<String, HeatType> nameMap = new HashMap<>();
 
     static {
-
         for (HeatType type : values) {
             nameMap.put(type.getName(), type);
         }
-
     }
 
     public final int maxInsulation;
@@ -55,7 +53,6 @@ public enum HeatType implements SubEnum, ICableItem {
         return this.name() + "_pipes";
     }
 
-
     public int getId() {
         return this.ordinal();
     }
@@ -74,7 +71,6 @@ public enum HeatType implements SubEnum, ICableItem {
     public String getMainPath() {
         return "pipes";
     }
-
 
     @Override
     public ResourceLocation getRecourse() {

@@ -1,6 +1,5 @@
 package com.denfop.integration.jei.itemdivider;
 
-
 import com.denfop.integration.jei.JeiIngredientHelper;
 import com.denfop.integration.jei.IJeiVariantRecipe;
 import com.denfop.api.Recipes;
@@ -13,15 +12,13 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class ItemDividerHandler implements IJeiVariantRecipe {
-
     private static final List<ItemDividerHandler> recipes = new ArrayList<>();
-    
+
     private List<List<ItemStack>> inputVariants = new ArrayList<>();
 private final ItemStack input;
     private final ItemStack output;
     private final FluidStack inputFluid;
     private final FluidStack outputFluid;
-
 
     public ItemDividerHandler(ItemStack input, ItemStack output, FluidStack inputFluid, FluidStack outputFluid) {
         this.input = input;
@@ -36,7 +33,6 @@ private final ItemStack input;
         }
         return recipes;
     }
-
 
     public static ItemDividerHandler getRecipe(ItemStack is) {
         if (is == null || is.isEmpty()) {
@@ -57,13 +53,10 @@ private final ItemStack input;
             FluidStack inputFluid = baseFluidMachineRecipe.output_fluid.get(0);
             FluidStack outputFluid = baseFluidMachineRecipe.output_fluid.get(1);
 
-
             JeiIngredientHelper.attachInputVariants(addRecipe(input, output,
                     inputFluid, outputFluid
             ), baseMachineRecipe);
         }
-
-
     }
 
     private static ItemDividerHandler addRecipe(
@@ -80,7 +73,6 @@ private final ItemStack input;
         return recipe;
     }
 
-
     public ItemStack getInput() {
         return input;
     }
@@ -96,8 +88,6 @@ private final ItemStack input;
     public FluidStack getOutputFluid() {
         return outputFluid;
     }
-
-
 
     @Override
     public void setInputVariants(final List<List<ItemStack>> inputVariants) {

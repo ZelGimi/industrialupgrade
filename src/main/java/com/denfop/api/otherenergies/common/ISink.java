@@ -3,7 +3,6 @@ package com.denfop.api.otherenergies.common;
 import java.util.List;
 
 public interface ISink extends IAcceptor {
-
     double getDemanded();
 
     void receivedEnergy(double var2);

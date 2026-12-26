@@ -16,7 +16,6 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 public final class IntroVersionCheckService {
-
     private static final String MOD_ID = Constants.MOD_ID;
     private static final String RAW_URL_PATTERN =
             "https://raw.githubusercontent.com/ZelGimi/industrialupgrade/%s/version.txt";

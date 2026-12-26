@@ -4,7 +4,6 @@ import com.denfop.blockentity.base.BlockEntityElectrolyzer;
 import net.minecraft.world.entity.player.Player;
 
 public class ContainerMenuElectrolyzer extends ContainerMenuFullInv<BlockEntityElectrolyzer> {
-
     public ContainerMenuElectrolyzer(Player entityPlayer, BlockEntityElectrolyzer tileEntity1) {
         super(entityPlayer, tileEntity1, 202);
         this.addSlotToContainer(new SlotInvSlot(tileEntity1.fluidSlot1, 0, 15, 8));
@@ -18,8 +17,5 @@ public class ContainerMenuElectrolyzer extends ContainerMenuFullInv<BlockEntityE
         }
         this.addSlotToContainer(new SlotInvSlot(tileEntity1.cathodeslot, 0, 40, 27));
         this.addSlotToContainer(new SlotInvSlot(tileEntity1.anodeslot, 0, 40, 101));
-
     }
-
-
 }

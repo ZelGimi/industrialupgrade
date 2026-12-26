@@ -11,7 +11,6 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
 
 public class ScreenSingleFluidAdapter<T extends ContainerMenuSingleFluidAdapter> extends ScreenMain<ContainerMenuSingleFluidAdapter> {
-
     public final ContainerMenuSingleFluidAdapter container;
 
     public ScreenSingleFluidAdapter(ContainerMenuSingleFluidAdapter container1) {
@@ -36,11 +35,10 @@ public class ScreenSingleFluidAdapter<T extends ContainerMenuSingleFluidAdapter>
                     @Override
                     public double getBar() {
                         return container.base.getProgress();
-                    }
-                })
+            }
+        })
         ));
     }
-
 
     protected void drawBackgroundAndTitle(GuiGraphics poseStack, float partialTicks, int mouseX, int mouseY) {
         this.bindTexture();
@@ -55,19 +53,14 @@ public class ScreenSingleFluidAdapter<T extends ContainerMenuSingleFluidAdapter>
         }
         bindTexture(getTexture());
 
-
         int xoffset = guiLeft;
         int yoffset = guiTop;
 
-
         String name = Localization.translate(this.container.base.getName());
         this.drawXCenteredString(poseStack, this.imageWidth / 2 + 15, 5, name, 4210752, false);
-
     }
-
 
     public ResourceLocation getTexture() {
         return new ResourceLocation(Constants.TEXTURES, "textures/gui/guimachine.png");
     }
-
 }

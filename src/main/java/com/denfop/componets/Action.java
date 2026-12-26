@@ -4,7 +4,6 @@ import com.denfop.api.sound.AudioFixer;
 import com.denfop.blockentity.base.BlockEntityInventory;
 
 public class Action {
-
     private final int tick;
     private final TypeAction typeAction;
     private final TypeLoad typeLoad;
@@ -23,7 +22,6 @@ public class Action {
         if (this.inventory.getLevel().getGameTime() % tick == 0) {
             if (typeAction == TypeAction.AUDIO && this.param.length > 0) {
                 ((AudioFixer) this.inventory).initiate((Integer) param[0]);
-
             }
         }
     }
@@ -31,6 +29,4 @@ public class Action {
     public boolean needAction(TypeLoad typeLoad) {
         return typeLoad == this.typeLoad;
     }
-
 }
-

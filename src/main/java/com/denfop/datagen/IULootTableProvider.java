@@ -24,10 +24,10 @@ import java.util.function.Consumer;
 import java.util.function.Supplier;
 
 public class IULootTableProvider implements DataProvider {
-
     private static final Logger LOGGER = LogUtils.getLogger();
 
-    private final List<Pair<Supplier<Consumer<BiConsumer<ResourceLocation, LootTable.Builder>>>, LootContextParamSet>> industrialSubProviders =
+    private final List<Pair<Supplier<Consumer<BiConsumer<ResourceLocation, LootTable.Builder>>>, LootContextParamSet>> industrialSubProviders
+            =
             ImmutableList.of(
                     Pair.of(IUChestLoot::new, LootContextParamSets.CHEST)
             );
@@ -42,7 +42,8 @@ public class IULootTableProvider implements DataProvider {
     public CompletableFuture<?> run(CachedOutput output) {
         Map<ResourceLocation, LootTable> tables = Maps.newHashMap();
 
-        for (Pair<Supplier<Consumer<BiConsumer<ResourceLocation, LootTable.Builder>>>, LootContextParamSet> pair : industrialSubProviders) {
+        for (Pair<Supplier<Consumer<BiConsumer<ResourceLocation, LootTable.Builder>>>, LootContextParamSet> pair
+                : industrialSubProviders) {
             Supplier<Consumer<BiConsumer<ResourceLocation, LootTable.Builder>>> supplier = pair.getFirst();
             LootContextParamSet paramSet = pair.getSecond();
 
@@ -67,12 +68,12 @@ public class IULootTableProvider implements DataProvider {
                     @Nullable
                     @Override
                     @SuppressWarnings("unchecked")
-                    public <T> T getElement(LootDataId<T> id) {
+                    public<T> T getElement(LootDataId<T> id) {
                         return id.type() == LootDataType.TABLE
                                 ? (T) tables.get(id.location())
                                 : null;
-                    }
-                }
+            }
+        }
         );
 
         Multimap<String, String> problems = validationContext.getProblems();
@@ -96,7 +97,7 @@ public class IULootTableProvider implements DataProvider {
                                     LootDataType.TABLE.parser().toJsonTree(table),
                                     path
                             );
-                        })
+        })
                         .toArray(CompletableFuture[]::new)
         );
     }

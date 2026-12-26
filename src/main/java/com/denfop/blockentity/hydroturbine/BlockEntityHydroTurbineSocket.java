@@ -10,14 +10,12 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityHydroTurbineSocket extends BlockEntityMultiBlockElement implements ISocket {
-
     private final Energy energy;
 
     public BlockEntityHydroTurbineSocket(BlockPos pos, BlockState state) {
         super(BlockHydroTurbineEntity.hydro_turbine_socket, pos, state);
         this.energy = this.addComponent(Energy.asBasicSource(this, 2000000, 14));
     }
-
 
     @Override
     public MultiBlockEntity getTeBlock() {
@@ -33,5 +31,4 @@ public class BlockEntityHydroTurbineSocket extends BlockEntityMultiBlockElement 
     public Energy getEnergy() {
         return energy;
     }
-
 }

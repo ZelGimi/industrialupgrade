@@ -1,6 +1,5 @@
 package com.denfop.api.space.dimension;
 
-
 import com.denfop.api.space.dimension.worldgen.*;
 import com.denfop.datagen.ConfiguredFeaturesGen;
 import com.denfop.datagen.DamageTypes;
@@ -12,7 +11,6 @@ import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 
 public final class SpaceDatagenRegistryBuilder {
-
     private SpaceDatagenRegistryBuilder() {
     }
 

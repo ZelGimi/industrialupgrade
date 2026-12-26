@@ -82,5 +82,4 @@ public class ItemVerySmallDust<T extends Enum<T> & SubEnum> extends ItemMain<T> 
             return this.ID;
         }
     }
-
 }

@@ -1,6 +1,5 @@
 package com.denfop.items.energy;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.utils.ElectricItem;
@@ -24,8 +23,10 @@ public class ItemTreetapEnergy extends ItemEnergyTool {
         BlockPos pos = context.getClickedPos();
         BlockState state = world.getBlockState(pos);
         Block block = state.getBlock();
-        if (block == IUItem.rubWood.getBlock().get() && ElectricItem.manager.canUse(context.getItemInHand(), this.operationEnergyCost)) {
-            if (ItemTreetap.attemptExtract(context.getPlayer(), world, pos, context.getClickedFace(), state, null)) {
+        if (block == IUItem.rubWood.getBlock().get() && ElectricItem.manager.canUse(context.getItemInHand(),
+                this.operationEnergyCost)) {
+            if (ItemTreetap.attemptExtract(context.getPlayer(), world, pos, context.getClickedFace(), state,
+                    null)) {
                 if (!world.isClientSide) {
                     ElectricItem.manager.use(context.getItemInHand(), this.operationEnergyCost, context.getPlayer());
                 }
@@ -34,8 +35,10 @@ public class ItemTreetapEnergy extends ItemEnergyTool {
             } else {
                 return InteractionResult.FAIL;
             }
-        } else if (block == IUItem.tropicalRubWood.getBlock().get() && ElectricItem.manager.canUse(context.getItemInHand(), this.operationEnergyCost)) {
-            if (ItemTreetap.attemptTropicalExtract(context.getPlayer(), world, pos, context.getClickedFace(), state, null)) {
+        } else if (block == IUItem.tropicalRubWood.getBlock().get() && ElectricItem.manager.canUse(context.getItemInHand(),
+                this.operationEnergyCost)) {
+            if (ItemTreetap.attemptTropicalExtract(context.getPlayer(), world, pos, context.getClickedFace(),
+                    state, null)) {
                 if (!world.isClientSide) {
                     ElectricItem.manager.use(context.getItemInHand(), this.operationEnergyCost, context.getPlayer());
                 }
@@ -44,8 +47,10 @@ public class ItemTreetapEnergy extends ItemEnergyTool {
             } else {
                 return InteractionResult.FAIL;
             }
-        } else if (block == IUItem.swampRubWood.getBlock().get() && ElectricItem.manager.canUse(context.getItemInHand(), this.operationEnergyCost)) {
-            if (ItemTreetap.attemptSwampExtract(context.getPlayer(), world, pos, context.getClickedFace(), state, null)) {
+        } else if (block == IUItem.swampRubWood.getBlock().get() && ElectricItem.manager.canUse(context.getItemInHand(),
+                this.operationEnergyCost)) {
+            if (ItemTreetap.attemptSwampExtract(context.getPlayer(), world, pos, context.getClickedFace(),
+                    state, null)) {
                 if (!world.isClientSide) {
                     ElectricItem.manager.use(context.getItemInHand(), this.operationEnergyCost, context.getPlayer());
                 }

@@ -1,7 +1,5 @@
 package com.denfop.blockentity.base;
 
-
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.blockentity.MultiBlockEntity;
@@ -55,8 +53,6 @@ import java.util.Set;
 
 public class BlockEntityFisher extends BlockEntityElectricMachine
         implements IUpgradableBlock, IManufacturerBlock {
-
-
     public final int energyconsume;
     public final InventoryFisher inputslot;
     private final SoilPollutionComponent pollutionSoil;
@@ -71,13 +67,16 @@ public class BlockEntityFisher extends BlockEntityElectricMachine
     private LootPool listPool;
 
     public BlockEntityFisher(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismDouble("fishing_machine_energy_storage", 10000.0D), 14, 9, BlockBaseMachine2Entity.fisher, pos, state);
+        super(ModConfig.mechanismDouble("fishing_machine_energy_storage", 10000.0D), 14, 9, BlockBaseMachine2Entity.fisher,
+                pos, state);
         this.progress = 0;
         this.energyconsume = ModConfig.mechanismInt("fishing_machine_energy_use", 100);
         this.checkwater = false;
         this.inputslot = new InventoryFisher(this);
-        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("fishing_machine_soil_pollution_amount", 0.05D)));
-        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("fishing_machine_air_pollution_amount", 0.1D)));
+        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("fishing_machine_soil_pollution_amount",
+                0.05D)));
+        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("fishing_machine_air_pollution_amount",
+                0.1D)));
     }
 
     @Override
@@ -88,7 +87,6 @@ public class BlockEntityFisher extends BlockEntityElectricMachine
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     @Override
@@ -133,11 +131,11 @@ public class BlockEntityFisher extends BlockEntityElectricMachine
             tooltip.add(Localization.translate("press.lshift"));
         }
         if (Keyboard.isKeyDown(Keyboard.KEY_LSHIFT)) {
-            tooltip.add(Localization.translate("iu.machines_work_energy") + this.energyconsume + Localization.translate("iu" +
+            tooltip.add(Localization.translate("iu.machines_work_energy") + this.energyconsume + Localization.translate("iu"
+                    +
                     ".machines_work_energy_type_eu"));
         }
         super.addInformation(stack, tooltip);
-
     }
 
     private boolean checkwater() {
@@ -164,7 +162,7 @@ public class BlockEntityFisher extends BlockEntityElectricMachine
             return;
         }
         checkwater = checkwater();
-        this.player = new FakePlayerSpawner(getWorld());
+        this.player = FakePlayerSpawner.playerSpawner == null ? new FakePlayerSpawner(getWorld()) : FakePlayerSpawner.playerSpawner;
         this.energyFishHook = new FishingHook(player, getWorld(), 0, 0);
         this.lootcontext$builder = new LootParams.Builder((ServerLevel) this.getWorld());
         this.table = this.getWorld().getServer().getLootData().getLootTable(BuiltInLootTables.FISHING);
@@ -172,7 +170,6 @@ public class BlockEntityFisher extends BlockEntityElectricMachine
     }
 
     public void updateEntityServer() {
-
         super.updateEntityServer();
         if (this.getActive() && this.getLevel().getGameTime() % 5 == 0) {
             ParticleUtils.spawnFishingMachineParticles(this.getLevel(), pos, this.getLevel().random);
@@ -197,8 +194,6 @@ public class BlockEntityFisher extends BlockEntityElectricMachine
                         initiate(0);
                     }
                     progress += this.level;
-
-
                 } else {
                     if (this.getActive()) {
                         initiate(2);
@@ -225,7 +220,8 @@ public class BlockEntityFisher extends BlockEntityElectricMachine
                 lootcontext$builder
                         .withLuck((float) k)
                         .withParameter(LootContextParams.THIS_ENTITY, energyFishHook)
-                        .withParameter(LootContextParams.KILLER_ENTITY, this.player).withParameter(LootContextParams.TOOL, stack).withParameter(LootContextParams.ORIGIN, new Vec3(pos1.getX(), pos1.getY(), pos1.getZ()));
+                        .withParameter(LootContextParams.KILLER_ENTITY, this.player).withParameter(LootContextParams.TOOL,
+                        stack).withParameter(LootContextParams.ORIGIN, new Vec3(pos1.getX(), pos1.getY(), pos1.getZ()));
 
                 List<ItemStack> list = new ArrayList<>();
                 this.table.getRandomItems(lootcontext$builder.create(LootContextParamSets.FISHING), list::add);
@@ -240,16 +236,14 @@ public class BlockEntityFisher extends BlockEntityElectricMachine
                 RandomSource rand;
                 if (!((stack.getItem() instanceof EnergyItem))) {
                     if (this.inputslot.get(0).getDamageValue() > -1) {
-
                         rand = this.getWorld().random;
                         if (rand.nextInt(1 + m) == 0 && damage > -1) {
                             this.inputslot.get(0).setDamageValue(this.inputslot.get(0).getDamageValue() + 1);
                         }
-
-
                     }
 
-                    if (this.inputslot.get(0).getDamageValue() >= this.inputslot.get(0).getMaxDamage() && damage > -1) {
+                    if (this.inputslot.get(0).getDamageValue() >= this.inputslot.get(0).getMaxDamage() && damage >
+                            -1) {
                         this.inputslot.consume(1);
                     }
                 } else {
@@ -305,7 +299,8 @@ public class BlockEntityFisher extends BlockEntityElectricMachine
         super.readFromNBT(nbttagcompound);
         this.progress = nbttagcompound.getInt("progress");
 
-        this.level = nbttagcompound.contains("level") ? Math.max(1, Math.min(10, nbttagcompound.getInt("level"))) : 1;
+        this.level = nbttagcompound.contains("level") ? Math.max(1, Math.min(10, nbttagcompound.getInt("level")))
+                : 1;
     }
 
     public CompoundTag writeToNBT(CompoundTag nbttagcompound) {
@@ -318,14 +313,14 @@ public class BlockEntityFisher extends BlockEntityElectricMachine
     }
 
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player entityPlayer, ContainerMenuBase<? extends CustomWorldContainer> isAdmin) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player entityPlayer,
+            ContainerMenuBase<? extends CustomWorldContainer> isAdmin) {
         return new ScreenFisher((ContainerMenuFisher) isAdmin);
     }
 
     public ContainerMenuFisher getGuiContainer(Player entityPlayer) {
         return new ContainerMenuFisher(entityPlayer, this);
     }
-
 
     @Override
     public Set<UpgradableProperty> getUpgradableProperties() {
@@ -338,5 +333,4 @@ public class BlockEntityFisher extends BlockEntityElectricMachine
     public SoundEvent getSound() {
         return EnumSound.fisher.getSoundEvent();
     }
-
 }

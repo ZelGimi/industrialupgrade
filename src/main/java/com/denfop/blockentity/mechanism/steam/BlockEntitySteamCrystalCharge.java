@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism.steam;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.Recipes;
@@ -43,8 +42,6 @@ import java.util.List;
 
 public class BlockEntitySteamCrystalCharge extends BlockEntityElectricMachine implements
         IUpdateTick, IUpdatableTileEvent, IHasRecipe {
-
-
     public final InventoryRecipes inputSlotA;
     public final ComponentSteamEnergy steam;
     public final double defaultEnergyConsume;
@@ -62,11 +59,13 @@ public class BlockEntitySteamCrystalCharge extends BlockEntityElectricMachine im
     protected short progress;
 
     public BlockEntitySteamCrystalCharge(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismDouble("steam_crystal_charger_energy_storage", 0.0D), 1, 1, BlockBaseMachine3Entity.steam_crystal_charge, pos, state);
+        super(ModConfig.mechanismDouble("steam_crystal_charger_energy_storage", 0.0D), 1, 1, BlockBaseMachine3Entity.steam_crystal_charge,
+                pos, state);
         Recipes.recipes.addInitRecipes(this);
 
         this.progress = 0;
-        this.defaultEnergyConsume = this.energyConsume = ModConfig.mechanismInt("steam_crystal_charger_energy_use", 1);
+        this.defaultEnergyConsume = this.energyConsume = ModConfig.mechanismInt("steam_crystal_charger_energy_use",
+                1);
         this.defaultOperationLength = this.operationLength = 200;
         this.defaultTier = 1;
         this.defaultEnergyStorage = 100;
@@ -74,13 +73,11 @@ public class BlockEntitySteamCrystalCharge extends BlockEntityElectricMachine im
         this.inputSlotA = new InventoryRecipes(this, "charger", this);
         this.ampere = this.addComponent(ComponentBaseEnergy.asBasicSink(EnergyType.AMPERE, this, 4000));
 
-
-        this.fluidTank = fluids.addTank("fluidTank6", 4000, Inventory.TypeItemSlot.NONE, Fluids.fluidPredicate(
+        this.fluidTank = fluids.addTank("fluidTank6", 4000, Inventory.TypeItemSlot.INPUT, Fluids.fluidPredicate(
                 FluidName.fluidsteam.getInstance().get()
         ));
         this.steam = this.addComponent(ComponentSteamEnergy.asBasicSink(this, 4000));
         this.steam.setFluidTank(fluidTank);
-
     }
 
     public static void addRecipe(ItemStack container, ItemStack output) {
@@ -92,8 +89,6 @@ public class BlockEntitySteamCrystalCharge extends BlockEntityElectricMachine im
                         new RecipeOutput(null, output)
                 )
         );
-
-
     }
 
     @Override
@@ -101,28 +96,23 @@ public class BlockEntitySteamCrystalCharge extends BlockEntityElectricMachine im
         return EnumSound.steam.getSoundEvent();
     }
 
-
     public void addInformation(ItemStack stack, List<String> tooltip) {
         if (!Keyboard.isKeyDown(Keyboard.KEY_LSHIFT)) {
             tooltip.add(Localization.translate("press.lshift"));
         }
         if (Keyboard.isKeyDown(Keyboard.KEY_LSHIFT)) {
-
         }
         super.addInformation(stack, tooltip);
-
     }
 
     public ContainerMenuSteamCharger getGuiContainer(final Player var1) {
         return new ContainerMenuSteamCharger(var1, this);
-
     }
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
-
-
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenSteamCharger((ContainerMenuSteamCharger) menu);
     }
 
@@ -130,7 +120,6 @@ public class BlockEntitySteamCrystalCharge extends BlockEntityElectricMachine im
     public void init() {
         addRecipe(new ItemStack(Items.REDSTONE, 1), new ItemStack(IUItem.charged_redstone.getItem(), 1));
         addRecipe(new ItemStack(Items.QUARTZ, 1), new ItemStack(IUItem.charged_quartz.getItem(), 1));
-
     }
 
     @Override
@@ -145,7 +134,6 @@ public class BlockEntitySteamCrystalCharge extends BlockEntityElectricMachine im
 
     @Override
     public void onUpdate() {
-
     }
 
     public void onLoaded() {
@@ -154,14 +142,11 @@ public class BlockEntitySteamCrystalCharge extends BlockEntityElectricMachine im
             inputSlotA.load();
             this.getOutput();
         }
-
-
     }
 
     public void readFromNBT(CompoundTag nbttagcompound) {
         super.readFromNBT(nbttagcompound);
         this.progress = nbttagcompound.getShort("progress");
-
     }
 
     public CompoundTag writeToNBT(CompoundTag nbttagcompound) {
@@ -178,7 +163,6 @@ public class BlockEntitySteamCrystalCharge extends BlockEntityElectricMachine im
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     @Override
@@ -210,10 +194,10 @@ public class BlockEntitySteamCrystalCharge extends BlockEntityElectricMachine im
     public void updateEntityServer() {
         super.updateEntityServer();
 
-
         if (this.output != null && !this.inputSlotA.isEmpty() && this.outputSlot.canAdd(this.output
                 .getRecipe()
-                .getOutput().items) && ampere.canUseEnergy(20) && this.inputSlotA.continue_process(this.output) && this.steam.canUseEnergy(
+                .getOutput().items) && ampere.canUseEnergy(20) && this.inputSlotA.continue_process(this.output)
+                && this.steam.canUseEnergy(
                 energyConsume)) {
             if (!this.getActive()) {
                 setActive(true);
@@ -221,7 +205,7 @@ public class BlockEntitySteamCrystalCharge extends BlockEntityElectricMachine im
             if (this.progress == 0) {
                 initiate(0);
             }
-            this.progress = (short) (this.progress + 1);
+            this.progress = (short)(this.progress + 1);
             this.steam.useEnergy(energyConsume);
             double k = this.progress;
 
@@ -245,10 +229,7 @@ public class BlockEntitySteamCrystalCharge extends BlockEntityElectricMachine im
                 setActive(false);
             }
         }
-
-
     }
-
 
     public void operate() {
         for (int i = 0; i < 1; i++) {
@@ -266,9 +247,7 @@ public class BlockEntitySteamCrystalCharge extends BlockEntityElectricMachine im
         this.outputSlot.addAll(this.output.getRecipe().getOutput().items);
     }
 
-
     public double getProgress() {
         return this.guiProgress;
     }
-
 }

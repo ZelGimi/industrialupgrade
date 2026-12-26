@@ -7,7 +7,6 @@ import com.denfop.blockentity.panels.entity.BlockEntityMiniPanels;
 import net.minecraft.world.item.ItemStack;
 
 public class InventoryStorageMiniPanels extends Inventory {
-
     private final BlockEntityMiniPanels tile;
 
     public InventoryStorageMiniPanels(final BlockEntityMiniPanels base) {
@@ -28,5 +27,4 @@ public class InventoryStorageMiniPanels extends Inventory {
         SolarEnergySystem.system.recalculation(this.tile, EnumTypeParts.CAPACITY);
         return content;
     }
-
 }

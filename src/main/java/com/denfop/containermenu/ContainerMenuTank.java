@@ -4,7 +4,6 @@ import com.denfop.blockentity.base.BlockEntityLiquedTank;
 import net.minecraft.world.entity.player.Player;
 
 public class ContainerMenuTank extends ContainerMenuFullInv<BlockEntityLiquedTank> {
-
     public ContainerMenuTank(Player entityPlayer, BlockEntityLiquedTank tileEntity1) {
         super(entityPlayer, tileEntity1, 166);
         addSlotToContainer(new SlotInvSlot(tileEntity1.outputSlot, 0, 125, 59));
@@ -15,6 +14,4 @@ public class ContainerMenuTank extends ContainerMenuFullInv<BlockEntityLiquedTan
             addSlotToContainer(new SlotInvSlot(tileEntity1.upgradeSlot, i, 152, 8 + i * 18));
         }
     }
-
-
 }

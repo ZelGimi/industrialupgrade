@@ -1,6 +1,5 @@
 package com.denfop.integration.jei.synthesis;
 
-
 import com.denfop.integration.jei.JeiIngredientHelper;
 import com.denfop.integration.jei.IJeiVariantRecipe;
 import com.denfop.api.Recipes;
@@ -11,9 +10,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class SynthesisHandler implements IJeiVariantRecipe {
-
     private static final List<SynthesisHandler> recipes = new ArrayList<>();
-    
+
     private List<List<ItemStack>> inputVariants = new ArrayList<>();
 private final int percent;
     private final ItemStack input, input1, output;
@@ -34,7 +32,8 @@ private final int percent;
         return recipes;
     }
 
-    public static SynthesisHandler addRecipe(ItemStack input, ItemStack input1, ItemStack output, int percent, BaseMachineRecipe container) {
+    public static SynthesisHandler addRecipe(ItemStack input, ItemStack input1, ItemStack output, int percent,
+            BaseMachineRecipe container) {
         SynthesisHandler recipe = new SynthesisHandler(input, input1, output, percent, container);
         if (recipes.contains(recipe)) {
             return null;
@@ -63,37 +62,32 @@ private final int percent;
                     container.getOutput().items.get(0),
                     container.getOutput().metadata.getInt("percent"), container
             ), container);
-
-
         }
-
     }
 
     public BaseMachineRecipe getContainer() {
         return container;
     }
 
-    public ItemStack getInput() { // Получатель входного предмета рецепта.
+    public ItemStack getInput() {
         return input;
     }
 
-    public ItemStack getInput1() { // Получатель входного предмета рецепта.
+    public ItemStack getInput1() {
         return input1;
     }
 
-    public ItemStack getOutput() { // Получатель выходного предмета рецепта.
+    public ItemStack getOutput() {
         return output.copy();
     }
 
-    public int getPercent() { // Получатель выходного предмета рецепта.
+    public int getPercent() {
         return percent;
     }
 
     public boolean matchesInput(ItemStack is) {
         return true;
     }
-
-
 
     @Override
     public void setInputVariants(final List<List<ItemStack>> inputVariants) {

@@ -20,7 +20,6 @@ public class ItemBlockNuclearBomb extends ItemBlockCore<BlockNuclearBomb.Type> {
 
     public String getDescriptionId() {
         if (this.nameItem == null) {
-
             this.nameItem = "block.industrialupgrade.nuclear_bomb";
         }
 
@@ -31,6 +30,5 @@ public class ItemBlockNuclearBomb extends ItemBlockCore<BlockNuclearBomb.Type> {
     public void appendHoverText(ItemStack pStack, @Nullable Level pLevel, List<Component> pTooltip, TooltipFlag pFlag) {
         super.appendHoverText(pStack, pLevel, pTooltip, pFlag);
         pTooltip.add(Component.literal(Localization.translate("iu.nuclear_bomb.info")));
-
     }
 }

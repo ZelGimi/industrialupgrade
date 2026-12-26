@@ -1,0 +1,28 @@
+{
+  "type": "small",
+  "colors": [],
+  "deposit_meta": 13,
+  "enabled": true,
+  "heavy_ore": {
+    "id": "industrialupgrade:heavyore/todorokite",
+    "meta": 13
+  },
+  "inputs": [
+    {
+      "chance": 66,
+      "id": "industrialupgrade:baseore/manganese",
+      "meta": 13
+    },
+    {
+      "chance": 17,
+      "id": "industrialupgrade:baseore/magnesium",
+      "meta": 5
+    },
+    {
+      "chance": 17,
+      "id": "industrialupgrade:baseore/aluminium",
+      "meta": 1
+    }
+  ],
+  "meta": 13
+}

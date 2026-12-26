@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.Recipes;
@@ -38,15 +37,16 @@ import java.util.Set;
 
 import static com.denfop.register.RegisterOreDictionary.*;
 
-public class BlockEntityElectricRefractoryFurnace extends BlockEntityBasePlasticPlateCreator implements IUpdateTick, IHasRecipe {
-
+public class BlockEntityElectricRefractoryFurnace extends BlockEntityBasePlasticPlateCreator implements IUpdateTick,
+        IHasRecipe {
     public final Inventory input_slot;
     public final HeatComponent heat;
     private final SoilPollutionComponent pollutionSoil;
     private final AirPollutionComponent pollutionAir;
 
     public BlockEntityElectricRefractoryFurnace(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismInt("electric_refractory_furnace_energy_per_tick", 1), ModConfig.mechanismInt("electric_refractory_furnace_operation_length", 200), 1, BlockBaseMachine3Entity.electric_refractory_furnace, pos, state);
+        super(ModConfig.mechanismInt("electric_refractory_furnace_energy_per_tick", 1), ModConfig.mechanismInt("electric_refractory_furnace_operation_length",
+                200), 1, BlockBaseMachine3Entity.electric_refractory_furnace, pos, state);
         this.heat = this.addComponent(HeatComponent.asBasicSink(this, 1000));
         this.inputSlotA = new InventoryRecipes(this, "elec_refractory_furnace", this, this.fluidTank);
         fluidTank.setTypeItemSlot(Inventory.TypeItemSlot.INPUT);
@@ -75,8 +75,10 @@ public class BlockEntityElectricRefractoryFurnace extends BlockEntityBasePlastic
                 return EnumTypeSlot.RECIPE_SCHEDULE;
             }
         };
-        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("electric_refractory_furnace_soil_pollution_amount", 0.25D)));
-        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("electric_refractory_furnace_air_pollution_amount", 0.5D)));
+        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("electric_refractory_furnace_soil_pollution_amount",
+                0.25D)));
+        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("electric_refractory_furnace_air_pollution_amount",
+                0.5D)));
     }
 
     @Override
@@ -102,21 +104,20 @@ public class BlockEntityElectricRefractoryFurnace extends BlockEntityBasePlastic
             Recipes.recipes.addRecipe("elec_refractory_furnace", new BaseMachineRecipe(new Input(
                     new FluidStack(FluidName.fluidfluorhyd.getInstance().get(), 2),
                     input.getInput("forge:crushed/" + s)
-            ), new RecipeOutput(nbt, Recipes.inputFactory.getInput("forge:raw_ingots/" + s).getInputs().get(0))));
+            ), new RecipeOutput(nbt, Recipes.inputFactory.getInput("forge:raw_ingots/" + s))));
             Recipes.recipes.addRecipe("elec_refractory_furnace", new BaseMachineRecipe(new Input(
                     new FluidStack(FluidName.fluidfluorhyd.getInstance().get(), 2),
                     input.getInput("forge:dusts/" + s)
-            ), new RecipeOutput(nbt, Recipes.inputFactory.getInput("forge:raw_ingots/" + s).getInputs().get(0))));
+            ), new RecipeOutput(nbt, Recipes.inputFactory.getInput("forge:raw_ingots/" + s))));
 
             Recipes.recipes.addRecipe("elec_refractory_furnace", new BaseMachineRecipe(new Input(
                     new FluidStack(FluidName.fluidnitricacid.getInstance().get(), 5),
                     input.getInput("forge:crushed/" + s)
-            ), new RecipeOutput(nbt, Recipes.inputFactory.getInput("forge:raw_ingots/" + s).getInputs().get(0))));
+            ), new RecipeOutput(nbt, Recipes.inputFactory.getInput("forge:raw_ingots/" + s))));
             Recipes.recipes.addRecipe("elec_refractory_furnace", new BaseMachineRecipe(new Input(
                     new FluidStack(FluidName.fluidnitricacid.getInstance().get(), 5),
                     input.getInput("forge:dusts/" + s)
-            ), new RecipeOutput(nbt, Recipes.inputFactory.getInput("forge:raw_ingots/" + s).getInputs().get(0))));
-
+            ), new RecipeOutput(nbt, Recipes.inputFactory.getInput("forge:raw_ingots/" + s))));
         }
 
         for (String s : list_baseore1) {
@@ -128,21 +129,20 @@ public class BlockEntityElectricRefractoryFurnace extends BlockEntityBasePlastic
             Recipes.recipes.addRecipe("elec_refractory_furnace", new BaseMachineRecipe(new Input(
                     new FluidStack(FluidName.fluidfluorhyd.getInstance().get(), 2),
                     input.getInput("forge:crushed/" + s)
-            ), new RecipeOutput(nbt, Recipes.inputFactory.getInput("forge:raw_ingots/" + s).getInputs().get(0))));
+            ), new RecipeOutput(nbt, Recipes.inputFactory.getInput("forge:raw_ingots/" + s))));
             Recipes.recipes.addRecipe("elec_refractory_furnace", new BaseMachineRecipe(new Input(
                     new FluidStack(FluidName.fluidfluorhyd.getInstance().get(), 2),
                     input.getInput("forge:dusts/" + s)
-            ), new RecipeOutput(nbt, Recipes.inputFactory.getInput("forge:raw_ingots/" + s).getInputs().get(0))));
+            ), new RecipeOutput(nbt, Recipes.inputFactory.getInput("forge:raw_ingots/" + s))));
 
             Recipes.recipes.addRecipe("elec_refractory_furnace", new BaseMachineRecipe(new Input(
                     new FluidStack(FluidName.fluidnitricacid.getInstance().get(), 5),
                     input.getInput("forge:crushed/" + s)
-            ), new RecipeOutput(nbt, Recipes.inputFactory.getInput("forge:raw_ingots/" + s).getInputs().get(0))));
+            ), new RecipeOutput(nbt, Recipes.inputFactory.getInput("forge:raw_ingots/" + s))));
             Recipes.recipes.addRecipe("elec_refractory_furnace", new BaseMachineRecipe(new Input(
                     new FluidStack(FluidName.fluidnitricacid.getInstance().get(), 5),
                     input.getInput("forge:dusts/" + s)
-            ), new RecipeOutput(nbt, Recipes.inputFactory.getInput("forge:raw_ingots/" + s).getInputs().get(0))));
-
+            ), new RecipeOutput(nbt, Recipes.inputFactory.getInput("forge:raw_ingots/" + s))));
         }
         for (String s : standardList) {
             if (Recipes.inputFactory.getInput("forge:raw_ingots/" + s).getInputs().isEmpty()) {
@@ -153,23 +153,21 @@ public class BlockEntityElectricRefractoryFurnace extends BlockEntityBasePlastic
             Recipes.recipes.addRecipe("elec_refractory_furnace", new BaseMachineRecipe(new Input(
                     new FluidStack(FluidName.fluidfluorhyd.getInstance().get(), 2),
                     input.getInput("forge:crushed/" + s)
-            ), new RecipeOutput(nbt, Recipes.inputFactory.getInput("forge:raw_ingots/" + s).getInputs().get(0))));
+            ), new RecipeOutput(nbt, Recipes.inputFactory.getInput("forge:raw_ingots/" + s))));
             Recipes.recipes.addRecipe("elec_refractory_furnace", new BaseMachineRecipe(new Input(
                     new FluidStack(FluidName.fluidfluorhyd.getInstance().get(), 2),
                     input.getInput("forge:dusts/" + s)
-            ), new RecipeOutput(nbt, Recipes.inputFactory.getInput("forge:raw_ingots/" + s).getInputs().get(0))));
+            ), new RecipeOutput(nbt, Recipes.inputFactory.getInput("forge:raw_ingots/" + s))));
 
             Recipes.recipes.addRecipe("elec_refractory_furnace", new BaseMachineRecipe(new Input(
                     new FluidStack(FluidName.fluidnitricacid.getInstance().get(), 5),
                     input.getInput("forge:crushed/" + s)
-            ), new RecipeOutput(nbt, Recipes.inputFactory.getInput("forge:raw_ingots/" + s).getInputs().get(0))));
+            ), new RecipeOutput(nbt, Recipes.inputFactory.getInput("forge:raw_ingots/" + s))));
             Recipes.recipes.addRecipe("elec_refractory_furnace", new BaseMachineRecipe(new Input(
                     new FluidStack(FluidName.fluidnitricacid.getInstance().get(), 5),
                     input.getInput("forge:dusts/" + s)
-            ), new RecipeOutput(nbt, Recipes.inputFactory.getInput("forge:raw_ingots/" + s).getInputs().get(0))));
-
+            ), new RecipeOutput(nbt, Recipes.inputFactory.getInput("forge:raw_ingots/" + s))));
         }
-
     }
 
     public MultiBlockEntity getTeBlock() {
@@ -180,13 +178,11 @@ public class BlockEntityElectricRefractoryFurnace extends BlockEntityBasePlastic
         return IUItem.basemachine2.getBlock(getTeBlock());
     }
 
-
     public int gaugeLiquidScaled(int i) {
         return this.getFluidTank().getFluidAmount() <= 0
                 ? 0
                 : this.getFluidTank().getFluidAmount() * i / this.getFluidTank().getCapacity();
     }
-
 
     @Override
     public ContainerMenuElectricRefractoryFurnace getGuiContainer(final Player entityPlayer) {
@@ -195,12 +191,10 @@ public class BlockEntityElectricRefractoryFurnace extends BlockEntityBasePlastic
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
-
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenElectricRefractoryFurnace((ContainerMenuElectricRefractoryFurnace) menu);
-
     }
-
 
     @Override
     public SoundEvent getSound() {
@@ -220,7 +214,6 @@ public class BlockEntityElectricRefractoryFurnace extends BlockEntityBasePlastic
 
     @Override
     public void onUpdate() {
-
     }
 
     @Override
@@ -232,5 +225,4 @@ public class BlockEntityElectricRefractoryFurnace extends BlockEntityBasePlastic
     public void setRecipeOutput(final MachineRecipe output) {
         this.output = output;
     }
-
 }

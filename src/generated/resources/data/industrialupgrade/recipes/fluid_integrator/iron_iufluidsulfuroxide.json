@@ -1,0 +1,44 @@
+{
+  "type": "industrialupgrade:fluid_integrator",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 4,
+      "id": "industrialupgrade:heavyore/pyrite",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "fluid",
+      "amount": 1100,
+      "id": "industrialupgrade:iufluidoxygen",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 4,
+      "id": "industrialupgrade:heavyore/pyrite",
+      "toFluidRecipe": true
+    },
+    {
+      "type": "fluid",
+      "amount": 1100,
+      "id": "industrialupgrade:iufluidoxygen",
+      "toFluidRecipe": true
+    }
+  ],
+  "isFluidRecipe": true,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 10,
+      "id": "industrialupgrade:smalldust/iron",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "fluid",
+      "amount": 800,
+      "id": "industrialupgrade:iufluidsulfuroxide",
+      "toFluidRecipe": true
+    }
+  ]
+}

@@ -16,12 +16,9 @@ import javax.annotation.Nonnull;
 import java.util.Map;
 
 public class ItemStackVeinSensor extends ItemStackInventory {
-
-
     public final ItemStack itemStack1;
     private final Map<Integer, Map<Vector2, DataOres>> map;
     public Vector2 vector;
-
 
     public ItemStackVeinSensor(
             Player player, ItemStack stack, final Map<Integer, Map<Vector2, DataOres>> map,
@@ -45,7 +42,6 @@ public class ItemStackVeinSensor extends ItemStackInventory {
         super.save();
     }
 
-
     public ContainerMenuBase<ItemStackVeinSensor> getGuiContainer(Player player) {
         return new ContainerMenuVeinSensor(player, this);
     }
@@ -55,12 +51,9 @@ public class ItemStackVeinSensor extends ItemStackInventory {
         return new ScreenVeinSensor((ContainerMenuVeinSensor) isAdmin, itemStack1);
     }
 
-
     @Override
     public void addInventorySlot(final Inventory var1) {
-
     }
-
 
     public ItemStack get(int index) {
         return this.inventory[index];
@@ -71,7 +64,6 @@ public class ItemStackVeinSensor extends ItemStackInventory {
             throw new IllegalArgumentException("invalid array size");
         } else {
             System.arraycopy(backup, 0, this.inventory, 0, this.inventory.length);
-
         }
     }
 
@@ -83,7 +75,6 @@ public class ItemStackVeinSensor extends ItemStackInventory {
     public boolean hasCustomName() {
         return false;
     }
-
 
     protected ItemStack[] backup() {
         ItemStack[] ret = new ItemStack[this.inventory.length];
@@ -112,6 +103,4 @@ public class ItemStackVeinSensor extends ItemStackInventory {
     public int getStackSizeLimit() {
         return 64;
     }
-
-
 }

@@ -1,0 +1,76 @@
+package com.denfop.events;
+
+import com.denfop.Constants;
+import com.denfop.items.ItemToolCrafting;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.ItemStack;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.event.AnvilUpdateEvent;
+
+@Mod.EventBusSubscriber(modid = Constants.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
+public final class CraftingToolAnvilRepair {
+    private CraftingToolAnvilRepair() {}
+
+    @SubscribeEvent
+    public static void onAnvilUpdate(AnvilUpdateEvent event) {
+        ItemStack left = event.getLeft();
+        ItemStack right = event.getRight();
+        if (!event.getOutput().isEmpty() || !(left.getItem() instanceof ItemToolCrafting tool)
+                || !tool.hasAnvilRepairMaterial() || !left.isDamageableItem()
+                || right.isEmpty() || left.getDamageValue() <= 0)
+            return;
+
+        int max = left.getMaxDamage();
+        int damage = left.getDamageValue();
+        int units = 0;
+        int work;
+        if (tool.isValidRepairItem(left, right)) {
+            int perUnit = Math.max(1, max / 4);
+            while (damage > 0 && units < right.getCount()) {
+                damage = Math.max(0, damage - perUnit);
+                units++;
+            }
+            work = units;
+        } else if (right.is(left.getItem()) && right.isDamageableItem()) {
+            if (right.isEnchanted())
+                return;
+            int remaining = Math.max(0, right.getMaxDamage() - right.getDamageValue());
+            damage = Math.max(0, damage - remaining - max * 12 / 100);
+            units = 1;
+            work = 2;
+        } else {
+            return;
+        }
+        if (damage >= left.getDamageValue() || units <= 0)
+            return;
+
+        ItemStack result = left.copy();
+        result.setCount(1);
+        result.setDamageValue(damage);
+        String name = event.getName();
+        if (name != null) {
+            if (name.isBlank()) {
+                if (result.hasCustomHoverName()) {
+                    result.resetHoverName();
+                    work++;
+                }
+            } else if (!name.equals(result.getHoverName().getString())) {
+                result.setHoverName(Component.literal(name));
+                work++;
+            }
+        }
+        int leftPenalty = Math.max(0, left.getBaseRepairCost());
+        int rightPenalty = Math.max(0, right.getBaseRepairCost());
+        long total = (long) leftPenalty + rightPenalty + work;
+        if (total >= 40 && !event.getPlayer().getAbilities().instabuild) {
+            event.setCanceled(true);
+            return;
+        }
+        int nextPenalty = (int) Math.min(Integer.MAX_VALUE, 2L * Math.max(leftPenalty, rightPenalty) + 1L);
+        result.setRepairCost(nextPenalty);
+        event.setCost((int) Math.min(Integer.MAX_VALUE, total));
+        event.setMaterialCost(units);
+        event.setOutput(result);
+    }
+}

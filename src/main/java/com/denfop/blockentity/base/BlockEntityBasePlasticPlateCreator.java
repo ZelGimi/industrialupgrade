@@ -1,6 +1,5 @@
 package com.denfop.blockentity.base;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.api.blockentity.MultiBlockEntity;
 import com.denfop.api.recipe.InventoryOutput;
@@ -28,7 +27,6 @@ import java.util.Set;
 
 public abstract class BlockEntityBasePlasticPlateCreator extends BlockEntityElectricLiquidTankInventory
         implements IUpgradableBlock {
-
     public final InventoryFluidByList fluidSlot;
 
     public final InventoryOutput outputSlot1;
@@ -44,8 +42,10 @@ public abstract class BlockEntityBasePlasticPlateCreator extends BlockEntityElec
     public InventoryRecipes inputSlotA;
     public MachineRecipe output;
 
-    public BlockEntityBasePlasticPlateCreator(int energyPerTick, int length, int aDefaultTier, MultiBlockEntity block, BlockPos pos, BlockState state) {
-        super(energyPerTick * length, 1, ModConfig.mechanismInt("base_plastic_plate_creator_tank_capacity", 12), Fluids.fluidPredicate(FluidName.fluidoxygen.getInstance().get()), block, pos, state);
+    public BlockEntityBasePlasticPlateCreator(int energyPerTick, int length, int aDefaultTier, MultiBlockEntity block,
+            BlockPos pos, BlockState state) {
+        super(energyPerTick * length, 1, ModConfig.mechanismInt("base_plastic_plate_creator_tank_capacity",
+                12), Fluids.fluidPredicate(FluidName.fluidoxygen.getInstance().get()), block, pos, state);
         this.upgradeSlot = new InventoryUpgrade(this, 4);
         this.outputSlot1 = new InventoryOutput(this, 1);
         this.fluidSlot = new InventoryFluidByList(this, 1, FluidName.fluidoxygen.getInstance().get());
@@ -58,7 +58,6 @@ public abstract class BlockEntityBasePlasticPlateCreator extends BlockEntityElec
         this.componentProcess.setHasTank(true);
         this.componentProcess.setSlotOutput(outputSlot);
         this.componentUpgrades = this.addComponent(new ComponentUpgrade(this, TypeUpgrade.INSTANT, TypeUpgrade.STACK));
-
     }
 
     public static int applyModifier(int base, int extra, double multiplier) {
@@ -68,8 +67,6 @@ public abstract class BlockEntityBasePlasticPlateCreator extends BlockEntityElec
 
     public void readFromNBT(CompoundTag nbttagcompound) {
         super.readFromNBT(nbttagcompound);
-
-
     }
 
     public void addInformation(ItemStack stack, List<String> tooltip) {
@@ -77,12 +74,12 @@ public abstract class BlockEntityBasePlasticPlateCreator extends BlockEntityElec
             tooltip.add(Localization.translate("press.lshift"));
         }
         if (Keyboard.isKeyDown(Keyboard.KEY_LSHIFT)) {
-            tooltip.add(Localization.translate("iu.machines_work_energy") + this.componentProcess.getEnergyConsume() + Localization.translate(
+            tooltip.add(Localization.translate("iu.machines_work_energy") + this.componentProcess.getEnergyConsume()
+                    + Localization.translate(
                     "iu.machines_work_energy_type_eu"));
             tooltip.add(Localization.translate("iu.machines_work_length") + this.componentProcess.getDefaultOperationLength());
         }
         super.addInformation(stack, tooltip);
-
     }
 
     public CompoundTag writeToNBT(CompoundTag nbttagcompound) {
@@ -94,12 +91,10 @@ public abstract class BlockEntityBasePlasticPlateCreator extends BlockEntityElec
         super.onLoaded();
         inputSlotA.load();
         this.getOutput();
-
     }
 
     public void onUnloaded() {
         super.onUnloaded();
-
     }
 
     @Override
@@ -120,15 +115,12 @@ public abstract class BlockEntityBasePlasticPlateCreator extends BlockEntityElec
                 this.outputSlot1.add(output1.getValue());
             }
         }
-
     }
-
 
     public MachineRecipe getOutput() {
         this.output = this.inputSlotA.process();
         return this.output;
     }
-
 
     public double getEnergy() {
         return this.energy.getEnergy();
@@ -147,6 +139,4 @@ public abstract class BlockEntityBasePlasticPlateCreator extends BlockEntityElec
                 UpgradableProperty.EnergyStorage, UpgradableProperty.ItemExtract, UpgradableProperty.ItemInput
         );
     }
-
-
 }

@@ -1,6 +1,5 @@
 package com.denfop.blockentity.smeltery;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.Recipes;
@@ -41,8 +40,8 @@ import java.util.stream.Collectors;
 
 ;
 
-public class BlockEntitySmelteryController extends BlockEntityMultiBlockBase implements IController, IHasRecipe, IUpdatableTileEvent {
-
+public class BlockEntitySmelteryController extends BlockEntityMultiBlockBase implements IController, IHasRecipe,
+        IUpdatableTileEvent {
     public static Map<List<FluidStack>, FluidStack> mapRecipes = new HashMap<>();
     public static Map<FluidStack, List<FluidStack>> mapRecipes1 = new HashMap<>();
     private final FluidHandlerRecipe[] fluidManager;
@@ -65,8 +64,10 @@ public class BlockEntitySmelteryController extends BlockEntityMultiBlockBase imp
             this.fluidManager[i] = new FluidHandlerRecipe("smeltery");
         }
         Recipes.recipes.addInitRecipes(this);
-        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("smeltery_controller_soil_pollution_amount", 0.4D)));
-        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("smeltery_controller_air_pollution_amount", 0.25D)));
+        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("smeltery_controller_soil_pollution_amount",
+                0.4D)));
+        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("smeltery_controller_air_pollution_amount",
+                0.25D)));
     }
 
     public FluidTank getFirstTank() {
@@ -92,7 +93,6 @@ public class BlockEntitySmelteryController extends BlockEntityMultiBlockBase imp
                         BlockEntitySmelteryController controller = (BlockEntitySmelteryController) this.getMain();
                         casting.getFluid_handler().load();
                         this.casting.getFluid_handler().getOutput(controller.getFirstTank());
-
                     }
                 } else if (damage == 497) {
                     this.casting.getFluid_handler().setName("gear_casting");
@@ -100,18 +100,15 @@ public class BlockEntitySmelteryController extends BlockEntityMultiBlockBase imp
                         BlockEntitySmelteryController controller = (BlockEntitySmelteryController) this.getMain();
                         casting.getFluid_handler().load();
                         casting.getFluid_handler().getOutput(controller.getFirstTank());
-
                     }
                 } else {
                     casting.getFluid_handler().load();
                 }
-
             }
             this.casting.getFluid_handler().setOutput(null);
             if (this.list.isEmpty()) {
                 this.firstTank = null;
             }
-
         }
         if (var2 == -1) {
             List<FluidTank> fluidTanks = new ArrayList<>();
@@ -127,13 +124,12 @@ public class BlockEntitySmelteryController extends BlockEntityMultiBlockBase imp
                         boolean hasFluid2 = !fluid2.isEmpty() && fluid2.getAmount() > 0;
                         if (hasFluid1 && !hasFluid2) {
                             return -1;
-                        } else if (!hasFluid1 && hasFluid2) {
+                } else if (!hasFluid1 && hasFluid2) {
                             return 1;
-                        }
-
+                }
 
                         return 0;
-                    })
+            })
                     .collect(Collectors.toList());
 
             cycle:
@@ -179,13 +175,12 @@ public class BlockEntitySmelteryController extends BlockEntityMultiBlockBase imp
                         boolean hasFluid2 = !fluid2.isEmpty() && fluid2.getAmount() > 0;
                         if (hasFluid1 && !hasFluid2) {
                             return -1;
-                        } else if (!hasFluid1 && hasFluid2) {
+                } else if (!hasFluid1 && hasFluid2) {
                             return 1;
-                        }
-
+                }
 
                         return 0;
-                    })
+            })
                     .collect(Collectors.toList());
 
             cycle:
@@ -206,7 +201,6 @@ public class BlockEntitySmelteryController extends BlockEntityMultiBlockBase imp
                         this.fluidManager[0].drainFluid(mapRecipes.getKey(), fluidTanks1.get(list.get(0)));
                         break;
                     }
-
                 }
             }
         } else if (var2 == -2) {
@@ -214,63 +208,75 @@ public class BlockEntitySmelteryController extends BlockEntityMultiBlockBase imp
             for (ITank tank : listTank) {
                 fluidTanks.add(tank.getTank());
             }
+
             final List<FluidTank> fluidTanks1 = fluidTanks.stream()
                     .sorted((tank1, tank2) -> {
-                        FluidStack fluid1 = tank1.getFluid();
-                        FluidStack fluid2 = tank2.getFluid();
+                        boolean hasFluid1 = !tank1.getFluid().isEmpty() && tank1.getFluidAmount() > 0;
+                        boolean hasFluid2 = !tank2.getFluid().isEmpty() && tank2.getFluidAmount() > 0;
 
-                        boolean hasFluid1 = !fluid1.isEmpty() && fluid1.getAmount() > 0;
-                        boolean hasFluid2 = !fluid2.isEmpty() && fluid2.getAmount() > 0;
-                        if (hasFluid1 && !hasFluid2) {
-                            return -1;
-                        } else if (!hasFluid1 && hasFluid2) {
-                            return 1;
-                        }
-
-
+                        if (hasFluid1 && !hasFluid2)
+                    return -1;
+                        if (!hasFluid1 && hasFluid2)
+                    return 1;
                         return 0;
-                    })
+            })
                     .collect(Collectors.toList());
 
-            cycle:
-            for (Map.Entry<List<FluidStack>, FluidStack> mapRecipes : mapRecipes.entrySet()) {
-                if (mapRecipes.getKey().size() == list.size()) {
-                    if (this.fluidManager[0].canFillFluid(mapRecipes.getValue())) {
-                        Map<Integer, FluidStack> fluidStackMap = new HashMap<>();
-                        for (FluidStack fluidStack : mapRecipes.getKey()) {
-                            boolean canDrain = false;
-                            for (Integer integer : this.list) {
-                                FluidTank tank = fluidTanks1.get(integer);
-                                canDrain = fluidManager[0].hasFluid(fluidStack, tank);
-                                if (canDrain) {
-                                    fluidStackMap.put(integer, fluidStack);
-                                    break;
-                                }
-                            }
-                            if (!canDrain) {
-                                continue cycle;
-                            }
+            boolean crafted;
+
+            do {
+                crafted = false;
+
+                recipeLoop:
+                for (Map.Entry<List<FluidStack>, FluidStack> recipe : mapRecipes.entrySet()) {
+                    if (recipe.getKey().size() != list.size())
+                        continue;
+
+                    if (!fluidManager[0].canFillFluid(recipe.getValue()))
+                        continue;
+
+                    List<Map.Entry<FluidTank, FluidStack>> drains = new ArrayList<>();
+                    Set<Integer> used = new HashSet<>();
+
+                    for (FluidStack need : recipe.getKey()) {
+                        boolean found = false;
+
+                        for (Integer index : list) {
+                            if (used.contains(index))
+                                continue;
+
+                            FluidTank tank = fluidTanks1.get(index);
+
+                            if (tank.getFluid().isEmpty())
+                                continue;
+
+                            if (!need.isFluidEqual(tank.getFluid()))
+                                continue;
+
+                            if (tank.getFluidAmount() < need.getAmount())
+                                continue;
+
+                            drains.add(Map.entry(tank, need));
+                            used.add(index);
+                            found = true;
+                            break;
                         }
-                        cycle2:
-                        while (true) {
-                            if (!fluidStackMap.isEmpty()) {
-                                fluidStackMap.forEach((integer, fluidStack) -> fluidManager[0].drainFluid(
-                                        fluidStack,
-                                        fluidTanks1.get(integer)
-                                ));
-                                this.fluidManager[0].fillFluid(mapRecipes.getValue());
-                                for (Map.Entry<Integer, FluidStack> entry : fluidStackMap.entrySet()) {
-                                    if (fluidTanks1.get(entry.getKey()).getFluidAmount() < entry.getValue().getAmount()) {
-                                        break cycle2;
-                                    }
-                                }
-                            } else {
-                                break;
-                            }
+
+                        if (!found) {
+                            continue recipeLoop;
                         }
                     }
+
+                    for (Map.Entry<FluidTank, FluidStack> drain : drains) {
+                        drain.getKey().drain(drain.getValue().getAmount(), IFluidHandler.FluidAction.EXECUTE);
+                    }
+
+                    fluidManager[0].fillFluid(recipe.getValue());
+
+                    crafted = true;
+                    break;
                 }
-            }
+            } while (crafted);
         } else if (var2 == -4) {
             List<FluidTank> fluidTanks = new ArrayList<>();
             for (ITank tank : listTank) {
@@ -285,13 +291,12 @@ public class BlockEntitySmelteryController extends BlockEntityMultiBlockBase imp
                         boolean hasFluid2 = !fluid2.isEmpty() && fluid2.getAmount() > 0;
                         if (hasFluid1 && !hasFluid2) {
                             return -1;
-                        } else if (!hasFluid1 && hasFluid2) {
+                } else if (!hasFluid1 && hasFluid2) {
                             return 1;
-                        }
-
+                }
 
                         return 0;
-                    })
+            })
                     .collect(Collectors.toList());
             if (!fluidTanks1.get(list.get(0)).getFluid().isEmpty()) {
                 fluidTanks1.get(list.get(0)).drain(Integer.MAX_VALUE, IFluidHandler.FluidAction.EXECUTE);
@@ -303,7 +308,6 @@ public class BlockEntitySmelteryController extends BlockEntityMultiBlockBase imp
     public void readFromNBT(final CompoundTag nbttagcompound) {
         super.readFromNBT(nbttagcompound);
         work = nbttagcompound.getBoolean("work");
-
     }
 
     @Override
@@ -383,10 +387,10 @@ public class BlockEntitySmelteryController extends BlockEntityMultiBlockBase imp
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenSmelteryController((ContainerMenuSmelteryController) menu);
     }
-
 
     @Override
     public void updateEntityServer() {
@@ -420,7 +424,6 @@ public class BlockEntitySmelteryController extends BlockEntityMultiBlockBase imp
                         }
                     }
                 }
-
             }
             int i = 0;
             if (this.casting != null && !casting.getInputSlotB().isEmpty()) {
@@ -437,21 +440,18 @@ public class BlockEntitySmelteryController extends BlockEntityMultiBlockBase imp
                                     boolean hasFluid1 = !fluid1.isEmpty() && fluid1.getAmount() > 0;
                                     boolean hasFluid2 = !fluid2.isEmpty() && fluid2.getAmount() > 0;
 
-
                                     if (hasFluid1 && !hasFluid2) {
                                         return -1;
-                                    } else if (!hasFluid1 && hasFluid2) {
+                            } else if (!hasFluid1 && hasFluid2) {
                                         return 1;
-                                    }
-
+                            }
 
                                     return 0;
-                                })
+                        })
                                 .toList().get(this.list.get(0));
                         this.prevIndex = this.list.get(0);
                     }
                 }
-
 
                 if ((casting.getFluid_handler().output() == null && this.getFirstTank() != null && this
                         .getFirstTank()
@@ -468,7 +468,8 @@ public class BlockEntitySmelteryController extends BlockEntityMultiBlockBase imp
                 }
                 if (casting.getFluid_handler().output() != null && casting.getOutputSlot().canAdd(casting.getFluid_handler()
                         .output()
-                        .getOutput().items) && casting.getFluid_handler().canOperate1(this.getFirstTank()) && fuel >= 1) {
+                        .getOutput().items) && casting.getFluid_handler().canOperate1(this.getFirstTank())
+                        && fuel >= 1) {
                     work = true;
                     casting.getProgress().addProgress();
                     fuel = 1;
@@ -487,10 +488,7 @@ public class BlockEntitySmelteryController extends BlockEntityMultiBlockBase imp
                         casting.getFluid_handler().checkOutput(this.getFirstTank());
                         work = false;
                     }
-
                 } else {
-
-
                     if (casting.getFluid_handler().output() == null) {
                         casting.getProgress().setProgress((short) 0);
                     }
@@ -520,8 +518,9 @@ public class BlockEntitySmelteryController extends BlockEntityMultiBlockBase imp
                     }
                     if (furnace.getRecipeOutput() != null && !furnace.getInvSlot().isEmpty() && furnace
                             .getInvSlot()
-                            .continue_process(furnace.getRecipeOutput()) && this.fluidManager[i].output() != null && this.fluidManager[i].canFillFluid1() && (fuel >= 1 || fuel1 >= 1)) {
-                        furnace.getComponent().addProgress(0, (short) (fuel1 > 0 ? 2 : 1));
+                            .continue_process(furnace.getRecipeOutput()) && this.fluidManager[i].output() != null
+                            && this.fluidManager[i].canFillFluid1() && (fuel >= 1 || fuel1 >= 1)) {
+                        furnace.getComponent().addProgress(0,(short)(fuel1 > 0 ? 2 : 1));
                         if (!furnace.isActive()) {
                             furnace.setActive(true);
                         }
@@ -554,7 +553,6 @@ public class BlockEntitySmelteryController extends BlockEntityMultiBlockBase imp
                             }
                             work = false;
                         }
-
                     } else {
                         if (furnace.isActive()) {
                             furnace.setActive(false);
@@ -563,7 +561,6 @@ public class BlockEntitySmelteryController extends BlockEntityMultiBlockBase imp
                     i++;
                 } else {
                     i++;
-
                 }
             }
             this.setActive(work);
@@ -592,8 +589,6 @@ public class BlockEntitySmelteryController extends BlockEntityMultiBlockBase imp
             }
             this.casting = null;
         }
-
-
     }
 
     @Override
@@ -650,7 +645,6 @@ public class BlockEntitySmelteryController extends BlockEntityMultiBlockBase imp
                     BlockEntitySmelteryController controller = (BlockEntitySmelteryController) this.getMain();
                     casting.getFluid_handler().load();
                     this.casting.getFluid_handler().getOutput(controller.getFirstTank());
-
                 }
             } else if (damage == 497) {
                 this.casting.getFluid_handler().setName("gear_casting");
@@ -658,12 +652,10 @@ public class BlockEntitySmelteryController extends BlockEntityMultiBlockBase imp
                     BlockEntitySmelteryController controller = (BlockEntitySmelteryController) this.getMain();
                     casting.getFluid_handler().load();
                     casting.getFluid_handler().getOutput(controller.getFirstTank());
-
                 }
             } else {
                 casting.getFluid_handler().load();
             }
-
         }
     }
 
@@ -679,7 +671,6 @@ public class BlockEntitySmelteryController extends BlockEntityMultiBlockBase imp
 
     @Override
     public void usingBeforeGUI() {
-
     }
 
     @Override
@@ -691,7 +682,6 @@ public class BlockEntitySmelteryController extends BlockEntityMultiBlockBase imp
     public BlockTileEntity getBlock() {
         return IUItem.smeltery.getBlock(getTeBlock());
     }
-
 
     @Override
     public void init() {
@@ -852,5 +842,4 @@ public class BlockEntitySmelteryController extends BlockEntityMultiBlockBase imp
                 90
         ));
     }
-
 }

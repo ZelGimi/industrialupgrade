@@ -59,6 +59,55 @@ public class ItemVeinSensor<T extends Enum<T> & SubEnum> extends ItemMain<T> imp
     public static final Map<String, Integer> ORE_INDEX_MAP = new HashMap<>();
     public static Map<BlockState, Integer> dataColors = new HashMap<>();
 
+
+    public static final int PACKED_ORE_VOXEL_KEY = Integer.MIN_VALUE;
+
+
+    public static boolean isPackedOreVoxelKey(Vector2 key) {
+        return key != null && key.getX() == PACKED_ORE_VOXEL_KEY;
+    }
+
+
+    public static int unpackOreVoxelLocalX(Vector2 key) {
+        return (key.getZ() >>> 4) & 15;
+    }
+
+
+    public static int unpackOreVoxelLocalZ(Vector2 key) {
+        return key.getZ() & 15;
+    }
+
+
+    public static int unpackOreVoxelY(Vector2 key) {
+        return (short) (key.getZ() >> 8);
+    }
+
+    private static Vector2 packOreVoxelKey(int localX, int worldY, int localZ) {
+        if (worldY < Short.MIN_VALUE || worldY > Short.MAX_VALUE) {
+            throw new IllegalArgumentException("World Y is outside the packed sensor range: " + worldY);
+        }
+        int packed = ((worldY & 0xFFFF) << 8) | ((localX & 15) << 4) | (localZ & 15);
+        return new Vector2(PACKED_ORE_VOXEL_KEY, packed);
+    }
+
+    private static Integer resourceIdFor(BlockState state) {
+        if (state == null) return null;
+
+
+        for (Map.Entry<Integer, BlockState> entry : WorldBaseGen.blockStateMap.entrySet()) {
+            if (state.equals(entry.getValue())) return entry.getKey();
+        }
+
+        Integer id = WorldBaseGen.idToblockStateMap.get(state.getBlock());
+        if (id != null) return id;
+
+
+        for (Map.Entry<Integer, BlockState> entry : WorldBaseGen.blockStateMap.entrySet()) {
+            BlockState registered = entry.getValue();
+            if (registered != null && registered.getBlock() == state.getBlock()) return entry.getKey();
+        }
+        return null;
+    }
     static {
         ORE_INDEX_MAP.put("magnetite", 0);
         ORE_INDEX_MAP.put("calaverite", 1);
@@ -100,25 +149,44 @@ public class ItemVeinSensor<T extends Enum<T> & SubEnum> extends ItemMain<T> imp
     }
 
     public static Map<Vector2, DataOres> getDataChunk(ChunkAccess chunk) {
+        Map<Vector2, DataOres> map = new HashMap<>(512);
+        BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
+        int minBuildHeight = chunk.getMinBuildHeight();
+        int chunkMinX = chunk.getPos().x << 4;
+        int chunkMinZ = chunk.getPos().z << 4;
 
-        Map<Vector2, DataOres> map = new HashMap<>();
-        for (int x = chunk.getPos().x * 16; x < chunk.getPos().x * 16 + 16; x++) {
-            for (int z = chunk.getPos().z * 16; z < chunk.getPos().z * 16 + 16; z++) {
-                for (int y = 0; y < chunk.getHeight(Heightmap.Types.WORLD_SURFACE, x, z); y++) {
-                    BlockState blockState = chunk.getBlockState(new BlockPos(x, y, z));
-                    int color = getOreColor(blockState);
-                    Vector2 vector2 = new Vector2(x, z);
-                    if (color != 0xFFFFFFFF) {
-                        if (!map.containsKey(vector2)) {
-                            map.put(vector2, new DataOres(blockState, color));
-                        } else {
-                            map.replace(vector2, new DataOres(blockState, color));
-                        }
-                    } else {
+        for (int localX = 0; localX < 16; localX++) {
+            int worldX = chunkMinX + localX;
+            for (int localZ = 0; localZ < 16; localZ++) {
+                int worldZ = chunkMinZ + localZ;
+                Vector2 columnKey = new Vector2(worldX, worldZ);
+                int surfaceY = chunk.getHeight(Heightmap.Types.WORLD_SURFACE, worldX, worldZ);
+                DataOres fallbackColumnData = null;
+                DataOres highestOreColumnData = null;
+
+                for (int y = minBuildHeight; y < surfaceY; y++) {
+                    cursor.set(worldX, y, worldZ);
+                    BlockState state = chunk.getBlockState(cursor);
+
+                    if (fallbackColumnData == null) {
+                        int mapColor = state.getMapColor(chunk.getWorldForge(), cursor).col | 0xFF000000;
+                        fallbackColumnData = new DataOres(state, mapColor);
+                    }
+
+                    int oreColor = getOreColor(state);
+                    if (oreColor == 0xFFFFFFFF) continue;
+
+                    highestOreColumnData = new DataOres(state, oreColor | 0xFF000000);
 
 
+                    if (resourceIdFor(state) != null) {
+                        map.put(packOreVoxelKey(localX, y, localZ),
+                                new DataOres(state, oreColor | 0xFF000000));
                     }
                 }
+
+                DataOres columnData = highestOreColumnData != null ? highestOreColumnData : fallbackColumnData;
+                if (columnData != null) map.put(columnKey, columnData);
             }
         }
         return map;
@@ -432,20 +500,12 @@ public class ItemVeinSensor<T extends Enum<T> & SubEnum> extends ItemMain<T> imp
     }
 
     public CustomWorldContainer getInventory(Player player, ItemStack stack) {
-        Map<Integer, Map<Vector2, DataOres>> map = new HashMap<>();
-        ChunkPos pos = new ChunkPos(new BlockPos((int) player.getX(), (int) player.getY(), (int) player.getZ()));
-        ChunkPos pos2 = new ChunkPos(pos.x - 4, pos.z - 4);
-        int i = 0;
-        for (int x = -4; x < 5; x++) {
-            for (int z = -4; z < 5; z++) {
-                ChunkPos chunkPos = new ChunkPos(pos.x + x, pos.z + z);
-                LevelChunk chunk = player.level().getChunk(chunkPos.x, chunkPos.z);
-                Map<Vector2, DataOres> map1 = getDataChunk(chunk);
-                map.put(i, map1);
-                i++;
-            }
-        }
-        return new ItemStackVeinSensor(player, stack, map, new Vector2(pos2.x * 16, pos2.z * 16));
+        // The scanner display is populated incrementally by ScreenVeinSensor on
+        // the client. Its data was never sent by the server menu in this protocol.
+        // Keep the same 27x27 origin and menu registration; no chunk reads here.
+        ChunkPos center = new ChunkPos(player.blockPosition());
+        return new ItemStackVeinSensor(player, stack, new HashMap<>(),
+                new Vector2((center.x - 13) * 16, (center.z - 13) * 16));
     }
 
     @Override
@@ -480,7 +540,7 @@ public class ItemVeinSensor<T extends Enum<T> & SubEnum> extends ItemMain<T> imp
         tooltip.add(Component.translatable("iu.sensor.info"));
 
         tooltip.add(Component.translatable("iu.scanner_ore.info4"));
-        tooltip.add(Component.literal(Localization.translate("iu.vein_sensor.info7") + com.denfop.utils.ModUtils.cleanComponentString(KeyboardClient.changemode.getKey().getDisplayName().getString()) + Localization.translate(
+        tooltip.add(Component.literal(Localization.translate("iu.vein_sensor.info7") + KeyboardClient.changemode.getKey().getDisplayName().getString() + Localization.translate(
                 "iu.changemode_rcm")));
 
         tooltip.add(Component.translatable("iu.vein_sensor.info8"));
@@ -531,10 +591,12 @@ public class ItemVeinSensor<T extends Enum<T> & SubEnum> extends ItemMain<T> imp
                             }
                         }
 
+                        final int searchRadius = 16;
+                        boolean found = false;
                         ChunkPos chunkPos1 = new ChunkPos(BlockPos.containing(player.position()));
                         Set<ChunkPos> chunkPosList = new HashSet<>();
-                        for (int x = -16; x < 17; x++)
-                            for (int z = -16; z < 17; z++) {
+                        for (int x = -searchRadius; x <= searchRadius; x++)
+                            for (int z = -searchRadius; z <= searchRadius; z++) {
                                 chunkPosList.add(new ChunkPos(chunkPos1.x + x, chunkPos1.z + z));
                             }
                         for (ChunkPos chunkPos : chunkPosList) {
@@ -546,11 +608,12 @@ public class ItemVeinSensor<T extends Enum<T> & SubEnum> extends ItemMain<T> imp
                             if (tuple != null) {
 
                                 VeinType veinType = veinTypeMap.get(tuple.getB());
-                                if (veinTypes.contains(veinType.getId())) {
+                                if (veinType != null && veinTypes.contains(veinType.getId())) {
+                                    found = true;
                                     final String s = Localization.translate("deposists.jei1") + (veinType.getHeavyOre() != null ?
-                                            com.denfop.utils.ModUtils.cleanComponentString(new ItemStack(veinType.getHeavyOre().getBlock(), 1).getDisplayName().getString()) :
-                                            com.denfop.utils.ModUtils.cleanComponentString(new ItemStack(veinType.getOres().get(0).getBlock().getBlock(), 1
-                                            ).getDisplayName().getString()));
+                                            new ItemStack(veinType.getHeavyOre().getBlock(), 1).getHoverName().getString() :
+                                            new ItemStack(veinType.getOres().get(0).getBlock().getBlock(), 1
+                                            ).getHoverName().getString());
                                     IUCore.proxy.messagePlayer(
                                             player,
                                             Component.literal(
@@ -561,6 +624,9 @@ public class ItemVeinSensor<T extends Enum<T> & SubEnum> extends ItemMain<T> imp
                                     );
                                 }
                             }
+                        }
+                        if (!found && !world.isClientSide) {
+                            player.displayClientMessage(Component.translatable("iu.vein_sensor.search_not_found", searchRadius), false);
                         }
                     }
                     return InteractionResultHolder.success(player.getItemInHand(hand));

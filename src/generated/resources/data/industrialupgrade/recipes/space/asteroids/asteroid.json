@@ -1,0 +1,19 @@
+{
+  "type": "industrialupgrade:asteroid_add",
+  "amount": 500,
+  "angle": 0,
+  "colonies": false,
+  "distance": 0.0,
+  "level": "second",
+  "maxLocation": 2.0,
+  "minLocation": 1.8,
+  "name": "asteroid",
+  "rotation": 1.0,
+  "size": 1.0,
+  "star": "sun",
+  "system": "solarsystem",
+  "temperature": -108,
+  "texture": "industrialupgrade:textures/planet/asteroid.png",
+  "time": 0.5,
+  "type_body": "neutral"
+}

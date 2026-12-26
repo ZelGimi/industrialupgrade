@@ -16,7 +16,6 @@ public class ItemResearchLens<T extends Enum<T> & SubEnum> extends ItemMain<T> {
 
     public static EnumTypeUpgrade getType(int meta) {
         return EnumTypeUpgrade.getFromID(meta);
-
     }
 
     @Override
@@ -59,5 +58,4 @@ public class ItemResearchLens<T extends Enum<T> & SubEnum> extends ItemMain<T> {
             return this.ID;
         }
     }
-
 }

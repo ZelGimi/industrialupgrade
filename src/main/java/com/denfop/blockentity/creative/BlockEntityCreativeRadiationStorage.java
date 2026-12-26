@@ -11,7 +11,8 @@ import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityCreativeRadiationStorage extends BlockEntityRadiationStorage {
     public BlockEntityCreativeRadiationStorage(BlockPos pos, BlockState state) {
-        super(Math.pow(10, 24), EnumTypeStyle.PERFECT, BlockCreativeBlocksEntity.creative_radiation_storage, pos, state);
+        super(Math.pow(10, 24), EnumTypeStyle.PERFECT, BlockCreativeBlocksEntity.creative_radiation_storage,
+                pos, state);
     }
 
     @Override

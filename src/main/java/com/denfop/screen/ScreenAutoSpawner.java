@@ -12,7 +12,6 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
 
 public class ScreenAutoSpawner<T extends ContainerMenuAutoSpawner> extends ScreenIndustrialUpgrade<ContainerMenuAutoSpawner> {
-
     public final ContainerMenuAutoSpawner container;
 
     public ScreenAutoSpawner(ContainerMenuAutoSpawner container1) {
@@ -43,29 +42,28 @@ public class ScreenAutoSpawner<T extends ContainerMenuAutoSpawner> extends Scree
                 );
             }
         }
-        int exp = (int) (34 * this.container.base.exp.getEnergy() / this.container.base.exp.getCapacity());
+        int exp = (int)(34 * this.container.base.exp.getEnergy() / this.container.base.exp.getCapacity());
         exp = Math.min(exp, 34);
         if (exp > 0) {
             drawTexturedModalRect(poseStack, xoffset + 94, yoffset + 80, 216, 35, exp, 2);
         }
         int energy =
-                (int) (34 * this.container.base.energy.getEnergy() / this.container.base.energy.getCapacity());
+                (int)(34 * this.container.base.energy.getEnergy() / this.container.base.energy.getCapacity());
         energy = Math.min(energy, 34);
         if (energy > 0) {
             drawTexturedModalRect(poseStack, xoffset + 134, yoffset + 75, 216, 43, energy, 2);
         }
-        int energy2 = (int) (34 * this.container.base.energy2 / this.container.base.maxEnergy2);
+        int energy2 = (int)(34 * this.container.base.energy2 / this.container.base.maxEnergy2);
         energy2 = Math.min(energy2, 34);
         if (energy2 > 0) {
             drawTexturedModalRect(poseStack, xoffset + 134, yoffset + 88, 216, 39, energy2, 2);
         }
-
-
     }
 
     protected void drawForegroundLayer(GuiGraphics poseStack, int par1, int par2) {
         super.drawForegroundLayer(poseStack, par1, par2);
-        poseStack.drawString(Minecraft.getInstance().font, ModUtils.getString(ExperienceUtils.getLevelForExperience((int) this.container.base.exp.getEnergy())),
+        poseStack.drawString(Minecraft.getInstance().font, ModUtils.getString(ExperienceUtils.getLevelForExperience((int) this
+                .container.base.exp.getEnergy())),
                 66, 77, ModUtils.convertRGBcolorToInt(13, 229, 34), false
         );
         new TooltipWidget(
@@ -102,16 +100,14 @@ public class ScreenAutoSpawner<T extends ContainerMenuAutoSpawner> extends Scree
                     33 + i * 35,
                     3, 63 + (i * 35) - (33 + i * 35)
             ).withTooltip(Localization.translate("gui.MolecularTransformer.progress") +
-                    ": " + ModUtils.getString(progress1) + "%" + (!container.base.description_mobs[i].isEmpty() ? (
+                    ": " + ModUtils.getString(progress1) + "%" + (!container.base.description_mobs[i].isEmpty()
+                    ? (
                     "\n" + container.base.description_mobs[i]) : "")).drawForeground(
                     poseStack, par1,
                     par2
             );
-
-
         }
     }
-
 
     public String getName() {
         return Localization.translate("iu.blockSpawner.name");
@@ -121,5 +117,4 @@ public class ScreenAutoSpawner<T extends ContainerMenuAutoSpawner> extends Scree
     public ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/GuiAutoSpawner.png".toLowerCase());
     }
-
 }

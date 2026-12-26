@@ -26,18 +26,18 @@ import java.util.List;
 import java.util.Locale;
 
 public class BlockResource<T extends Enum<T> & SubEnum> extends BlockCore<T> implements IBlockTag {
-
-
     public BlockResource(T[] elements, T element, DataBlock<T, ? extends BlockCore<T>, ? extends ItemBlockCore<T>> dataBlock) {
-
-        super(element == Type.tempered_glass ? Properties.of().mapColor(MapColor.STONE).noOcclusion().destroyTime(3f).explosionResistance(5F).sound(SoundType.STONE).requiresCorrectToolForDrops() : Properties.of().mapColor(MapColor.STONE).destroyTime(3f).explosionResistance(5F).sound(SoundType.STONE).requiresCorrectToolForDrops(), elements, element, dataBlock);
+        super(element == Type.tempered_glass ? Properties.of().mapColor(MapColor.STONE).noOcclusion().destroyTime(3f).explosionResistance(5F)
+                .sound(SoundType.STONE).requiresCorrectToolForDrops() : Properties.of().mapColor(MapColor.STONE).destroyTime(3f)
+                .explosionResistance(5F).sound(SoundType.STONE).requiresCorrectToolForDrops(), elements, element,
+                dataBlock);
 
         BlockTagsProvider.list.add(this);
-
     }
 
     @Override
-    public List<ItemStack> getDrops(@NotNull Level world, @NotNull BlockPos pos, @NotNull BlockState state, int fortune) {
+    public List<ItemStack> getDrops(@NotNull Level world, @NotNull BlockPos pos, @NotNull BlockState state,
+            int fortune) {
         if (this.getElement().getId() != 10)
             return super.getDrops(world, pos, state, fortune);
         else {
@@ -53,33 +53,35 @@ public class BlockResource<T extends Enum<T> & SubEnum> extends BlockCore<T> imp
         return getElement().getId();
     }
 
-
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> p_49915_) {
-
     }
 
     @Override
-    public <T extends Enum<T> & SubEnum> BlockState getStateForPlacement(T element, BlockPlaceContext context) {
+    public<T extends Enum<T> & SubEnum> BlockState getStateForPlacement(T element, BlockPlaceContext context) {
         return this.stateDefinition.any();
     }
 
     @Override
-    public <T extends Enum<T> & SubEnum> void fillItemCategory(CreativeModeTab p40569, NonNullList<ItemStack> p40570, T element) {
+    public<T extends Enum<T> & SubEnum> void fillItemCategory(CreativeModeTab p40569, NonNullList<ItemStack> p40570,
+            T element) {
         if (this.getElement().canAddToTab())
             p40570.add(new ItemStack(this.stateDefinition.any().getBlock()));
     }
 
     public float getShadeBrightness(BlockState p_48731_, BlockGetter p_48732_, BlockPos p_48733_) {
-        return this.getElement() == Type.tempered_glass ? 1.0F : super.getShadeBrightness(p_48731_, p_48732_, p_48733_);
+        return this.getElement() == Type.tempered_glass ? 1.0F : super.getShadeBrightness(p_48731_, p_48732_,
+                p_48733_);
     }
 
     public boolean propagatesSkylightDown(BlockState p_48740_, BlockGetter p_48741_, BlockPos p_48742_) {
-        return this.getElement() == Type.tempered_glass ? true : super.propagatesSkylightDown(p_48740_, p_48741_, p_48742_);
+        return this.getElement() == Type.tempered_glass ? true : super.propagatesSkylightDown(p_48740_, p_48741_,
+                p_48742_);
     }
 
     public boolean skipRendering(BlockState p_53972_, BlockState p_53973_, Direction p_53974_) {
-        return this.getElement() == Type.tempered_glass ? (p_53973_.is(this) || super.skipRendering(p_53972_, p_53973_, p_53974_)) : super.skipRendering(p_53972_, p_53973_, p_53974_);
+        return this.getElement() == Type.tempered_glass ? (p_53973_.is(this) || super.skipRendering(p_53972_,
+                p_53973_, p_53974_)) : super.skipRendering(p_53972_, p_53973_, p_53974_);
     }
 
     @Override
@@ -158,6 +160,5 @@ public class BlockResource<T extends Enum<T> & SubEnum> extends BlockCore<T> imp
         public boolean canAddToTab() {
             return this != copper_block;
         }
-
     }
 }

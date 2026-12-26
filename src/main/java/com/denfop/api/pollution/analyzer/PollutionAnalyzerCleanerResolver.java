@@ -15,7 +15,6 @@ import java.util.Locale;
 import java.util.Optional;
 
 public final class PollutionAnalyzerCleanerResolver {
-
     private static final int MAX_LEVEL = 10;
 
     private static final ResourceLocation[] AIR_CANDIDATES = new ResourceLocation[]{
@@ -70,7 +69,7 @@ public final class PollutionAnalyzerCleanerResolver {
 
         String displayName = detected != null
                 ? detected.getName()
-                : normalizeName(com.denfop.utils.ModUtils.cleanComponentString(stack.getHoverName().getString()), "Air Cleaner");
+                : normalizeName(stack.getHoverName().getString(), "Air Cleaner");
 
         return new PollutionAnalyzerCleanerOption(
                 "air",
@@ -122,7 +121,7 @@ public final class PollutionAnalyzerCleanerResolver {
 
         String displayName = detected != null
                 ? detected.getName()
-                : normalizeName(com.denfop.utils.ModUtils.cleanComponentString(stack.getHoverName().getString()), "Soil Cleaner");
+                : normalizeName(stack.getHoverName().getString(), "Soil Cleaner");
 
         return new PollutionAnalyzerCleanerOption(
                 "soil",
@@ -142,7 +141,7 @@ public final class PollutionAnalyzerCleanerResolver {
 
     private static CleanerPlan buildPlan(double required, double base, double perLevel, int maxLevel) {
         double safeBase = Math.max(0.0001D, base);
-        int copies = Math.max(1, (int) Math.ceil(required / safeBase));
+        int copies = Math.max(1,(int) Math.ceil(required / safeBase));
 
         int singleLevel;
         if (required <= base) {

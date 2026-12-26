@@ -7,7 +7,6 @@ import javax.annotation.Nullable;
 import java.util.Objects;
 
 public class MatterRecipe {
-
     private final ItemStack stack;
     int COMPARE_DAMAGE = 1;
     int COMPARE_NBT = 2;
@@ -51,8 +50,6 @@ public class MatterRecipe {
     }
 
     public boolean isEqualNbt(@Nullable ItemStack left, @Nullable ItemStack right) {
-
-
         if (!areItemStackTagsEqual(left, right)) {
             if (left.hasTag() && !right.hasTag() && left.getTag().isEmpty()) {
                 return true;
@@ -67,8 +64,6 @@ public class MatterRecipe {
     }
 
     public boolean isEqual(@Nullable ItemStack left, @Nullable ItemStack right, int flags) {
-
-
         if (left.getItem() != right.getItem()) {
             return false;
         }
@@ -143,7 +138,8 @@ public class MatterRecipe {
     }
 
     public boolean can() {
-        return this.can && (this.aer != 0 || this.aqua != 0 || this.earth != 0 || this.nether != 0 || this.sun != 0 || this.night != 0 || this.matter != 0 || this.end != 0);
+        return this.can && (this.aer != 0 || this.aqua != 0 || this.earth != 0 || this.nether != 0 || this.sun != 0
+                || this.night != 0 || this.matter != 0 || this.end != 0);
     }
 
     public ItemStack getStack() {
@@ -181,5 +177,4 @@ public class MatterRecipe {
     public void addNight(double night) {
         this.night += night;
     }
-
 }

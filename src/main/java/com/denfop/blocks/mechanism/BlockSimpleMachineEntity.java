@@ -27,7 +27,6 @@ public enum BlockSimpleMachineEntity implements MultiBlockEntity {
     recycler_iu(BlockEntityRecycler.class, 5),
     generator_matter(BlockEntityMatter.class, 6);
 
-
     private final Class<? extends BlockEntityBase> teClass;
     private final int itemMeta;
     int idBlock;
@@ -40,8 +39,6 @@ public enum BlockSimpleMachineEntity implements MultiBlockEntity {
     BlockSimpleMachineEntity(final Class<? extends BlockEntityBase> teClass, final int itemMeta) {
         this.teClass = teClass;
         this.itemMeta = itemMeta;
-
-
     }
 
     ;
@@ -61,9 +58,9 @@ public enum BlockSimpleMachineEntity implements MultiBlockEntity {
         }
         if (this.getTeClass() != null) {
             try {
-                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO, defaultState);
+                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO,
+                        defaultState);
             } catch (Exception e) {
-
             }
         }
     }
@@ -88,7 +85,6 @@ public enum BlockSimpleMachineEntity implements MultiBlockEntity {
         return "simplemachine";
     }
 
-
     @Override
     public String getName() {
         return this.name();
@@ -98,7 +94,6 @@ public enum BlockSimpleMachineEntity implements MultiBlockEntity {
     public int getId() {
         return this.itemMeta;
     }
-
 
     @Override
     public boolean hasItem() {
@@ -112,7 +107,6 @@ public enum BlockSimpleMachineEntity implements MultiBlockEntity {
 
     @Override
     public boolean hasActive() {
-        // TODO Auto-generated method stub
         return true;
     }
 

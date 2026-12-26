@@ -1,6 +1,5 @@
 package com.denfop.utils;
 
-
 import net.minecraft.client.Minecraft;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
@@ -12,7 +11,6 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
 public class RetraceDiggingUtils {
-
     public static BlockHitResult retrace(Player player) {
         return retrace(player, getBlockReachDistance(player));
     }
@@ -46,8 +44,9 @@ public class RetraceDiggingUtils {
         float f6 = f3 * f4;
         float f7 = f2 * f4;
         double d0 = player.getBlockReach();
-        Vec3 vec31 = vec3.add((double) f6 * d0, (double) f5 * d0, (double) f7 * d0);
-        return player.level().clip(new ClipContext(vec3, vec31, ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, player));
+        Vec3 vec31 = vec3.add((double) f6 * d0,(double) f5 * d0,(double) f7 * d0);
+        return player.level().clip(new ClipContext(vec3, vec31, ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE,
+                player));
     }
 
     public static Vec3 getStartVec(Player player) {
@@ -62,8 +61,7 @@ public class RetraceDiggingUtils {
     public static Vec3 getEndVec(Player player, double reach) {
         Vec3 headVec = getCorrectedHeadVec(player);
         Vec3 lookVec = player.getLookAngle();
-        headVec.add((float) (lookVec.x * reach), (float) (lookVec.y * reach), (float) (lookVec.z * reach));
+        headVec.add((float)(lookVec.x * reach),(float)(lookVec.y * reach),(float)(lookVec.z * reach));
         return headVec;
     }
-
 }

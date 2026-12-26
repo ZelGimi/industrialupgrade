@@ -25,8 +25,8 @@ import java.util.List;
 
 @OnlyIn(Dist.CLIENT)
 public class ScreenMagnet<T extends ContainerMenuMagnet> extends ScreenMain<ContainerMenuMagnet> {
-
-    private static final ResourceLocation background = new ResourceLocation(Constants.TEXTURES, "textures/gui/GUIBags.png".toLowerCase());
+    private static final ResourceLocation background = new ResourceLocation(Constants.TEXTURES, "textures/gui/GUIBags.png"
+            .toLowerCase());
     private final String name;
     int index = 0;
 
@@ -56,11 +56,11 @@ public class ScreenMagnet<T extends ContainerMenuMagnet> extends ScreenMain<Cont
                 return true;
             }
 
-
             @Override
             public List<String> getToolTip() {
                 CompoundTag nbt = ModUtils.nbt(container.base.itemStack1);
-                return Collections.singletonList(!nbt.getBoolean("white") ? Localization.translate("iu.blacklist_tube") : Localization.translate("iu.whitelist_tube"));
+                return Collections.singletonList(!nbt.getBoolean("white") ? Localization.translate("iu.blacklist_tube")
+                        : Localization.translate("iu.whitelist_tube"));
             }
         });
     }
@@ -72,13 +72,11 @@ public class ScreenMagnet<T extends ContainerMenuMagnet> extends ScreenMain<Cont
         int yMin = (this.height - this.imageHeight) / 2;
         int x = mouseX - xMin;
         int y = mouseY - yMin;
-
-
     }
 
     protected void drawForegroundLayer(GuiGraphics poseStack, int par1, int par2) {
         super.drawForegroundLayer(poseStack, par1, par2);
-        draw(poseStack, this.name, (this.imageWidth - this.getStringWidth(this.name)) / 2, 35, 0);
+        draw(poseStack, this.name,(this.imageWidth - this.getStringWidth(this.name)) / 2, 35, 0);
     }
 
     protected void drawBackgroundAndTitle(GuiGraphics poseStack, float partialTicks, int mouseX, int mouseY) {
@@ -90,7 +88,8 @@ public class ScreenMagnet<T extends ContainerMenuMagnet> extends ScreenMain<Cont
         int col;
         for (col = 0; col < slots; ++col) {
             for (int col1 = 0; col1 < 9; ++col1) {
-                this.drawTexturedModalRect(poseStack, this.guiLeft + 7 + col1 * 18, this.getGuiTop() + 23 + col * 18, 176, 0, 18, 18);
+                this.drawTexturedModalRect(poseStack, this.guiLeft + 7 + col1 * 18, this.getGuiTop() + 23 + col * 18,
+                        176, 0, 18, 18);
             }
         }
         CompoundTag tagCompound = ModUtils.nbt(this.container.base.itemStack1);
@@ -106,9 +105,7 @@ public class ScreenMagnet<T extends ContainerMenuMagnet> extends ScreenMain<Cont
         }
     }
 
-
     protected ResourceLocation getTexture() {
         return background;
     }
-
 }

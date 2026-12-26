@@ -21,10 +21,7 @@ public class DataSimpleBlock<E extends Block, F extends BlockItem> {
     private final RegistryObject<E> block;
     private RegistryObject<F> itemBlock;
 
-
     public DataSimpleBlock(Class<E> blockClass, Class<F> itemClass, String mainPath, String name) {
-
-
         try {
             Constructor<E> constructor = (Constructor<E>) blockClass.getConstructors()[0];
             Supplier<? extends E> supplier = () -> {
@@ -45,11 +42,9 @@ public class DataSimpleBlock<E extends Block, F extends BlockItem> {
             }
             this.block = ret;
             registerBlockItem(ret, itemClass, mainPath, name);
-
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
-
     }
 
     private void registerBlockItem(RegistryObject<E> block, Class<F> itemClass, String mainPath, String name) {
@@ -75,7 +70,6 @@ public class DataSimpleBlock<E extends Block, F extends BlockItem> {
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
-
     }
 
     public RegistryObject<E> getBlock() {
@@ -94,40 +88,6 @@ public class DataSimpleBlock<E extends Block, F extends BlockItem> {
         return block.get().defaultBlockState();
     }
 
-/*    private void registerBlockItem(T type, RegistryObject<E> block, Class<F> itemClass) {
-        int indexMax = 0;
-        Map<T, RegistryObject<F>> map = new HashMap<>();
-
-        try {
-            Constructor<F> constructor = (Constructor<F>) itemClass.getConstructors()[0];
-            Supplier<? extends F> supplier = () -> {
-                try {
-                    return constructor.newInstance(block.get(), type);
-                } catch (InstantiationException | IllegalAccessException | InvocationTargetException e) {
-                    throw new RuntimeException(e);
-                }
-            };
-
-            final ResourceLocation key = new ResourceLocation(IUCore.MODID, type.getMainPath() + "/" + type.getSerializedName());
-            if (indexMax < type.getId())
-                indexMax = type.getId();
-
-            RegistryObject<F> ret = RegistryObject.create(key, ITEMS.getRegistryKey(), IUCore.MODID);
-            var entries = ((DeferredRegisterAccessor) ITEMS).getEntries();
-            if (entries.putIfAbsent(ret, supplier) != null) {
-                throw new IllegalArgumentException("Duplicate registration " + type);
-            }
-            map.put(type, ret);
-        } catch (Exception e) {
-            throw new RuntimeException(e);
-        }
-
-        registryObjectList = new ArrayList<>(Collections.nCopies(indexMax + 1, null));
-        for (Map.Entry<T, RegistryObject<F>> entry : map.entrySet()) {
-            registryObjectList.set(entry.getKey().getId(), entry.getValue());
-        }
-    }*/
-
     public F getItem() {
         return itemBlock.get();
     }
@@ -135,6 +95,4 @@ public class DataSimpleBlock<E extends Block, F extends BlockItem> {
     public ItemStack getItemStack() {
         return new ItemStack(itemBlock.get());
     }
-
-
 }

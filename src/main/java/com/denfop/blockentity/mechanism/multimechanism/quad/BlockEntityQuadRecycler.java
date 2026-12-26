@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism.multimechanism.quad;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.blockentity.MultiBlockEntity;
@@ -15,17 +14,19 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityQuadRecycler extends BlockEntityMultiMachine {
-
     private final SoilPollutionComponent pollutionSoil;
     private final AirPollutionComponent pollutionAir;
 
     public BlockEntityQuadRecycler(BlockPos pos, BlockState state) {
         super(
                 EnumMultiMachine.QUAD_RECYCLER.usagePerTick,
-                EnumMultiMachine.QUAD_RECYCLER.lenghtOperation, BlockMoreMachine1Entity.quad_recycler, pos, state
+                EnumMultiMachine.QUAD_RECYCLER.lenghtOperation, BlockMoreMachine1Entity.quad_recycler, pos,
+                state
         );
-        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("perfect_recycler_soil_pollution_amount", 0.025D)));
-        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("perfect_recycler_air_pollution_amount", 0.05D)));
+        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("perfect_recycler_soil_pollution_amount",
+                0.025D)));
+        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("perfect_recycler_air_pollution_amount",
+                0.05D)));
     }
 
     public MultiBlockEntity getTeBlock() {
@@ -41,7 +42,6 @@ public class BlockEntityQuadRecycler extends BlockEntityMultiMachine {
             super.initiate(soundEvent);
         }
     }
-
 
     @Override
     public EnumMultiMachine getMachine() {
@@ -59,6 +59,4 @@ public class BlockEntityQuadRecycler extends BlockEntityMultiMachine {
     public String getInterruptSoundFile() {
         return "Machines/InterruptOne.ogg";
     }
-
-
 }

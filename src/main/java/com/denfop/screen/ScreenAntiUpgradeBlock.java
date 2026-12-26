@@ -20,7 +20,6 @@ import java.util.Iterator;
 import java.util.List;
 
 public class ScreenAntiUpgradeBlock<T extends ContainerMenuAntiUpgrade> extends ScreenMain<ContainerMenuAntiUpgrade> {
-
     public final ContainerMenuAntiUpgrade container;
 
     public ScreenAntiUpgradeBlock(ContainerMenuAntiUpgrade container1) {
@@ -31,7 +30,6 @@ public class ScreenAntiUpgradeBlock<T extends ContainerMenuAntiUpgrade> extends 
                 new WidgetDefault<>(new ComponentSoundButton(this.container.base, 10, this.container.base))
         ));
         this.addWidget(new ButtonWidget(this, 8, 30, 50, 20, container1.base, 0, Localization.translate("button.need_mod")));
-
     }
 
     public void handleUpgradeTooltip(int mouseX, int mouseY) {
@@ -70,7 +68,6 @@ public class ScreenAntiUpgradeBlock<T extends ContainerMenuAntiUpgrade> extends 
         }
     }
 
-
     @Override
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guiantiupgrade.png");
@@ -95,7 +92,8 @@ public class ScreenAntiUpgradeBlock<T extends ContainerMenuAntiUpgrade> extends 
         this.bindTexture();
         this.drawTexturedModalRect(poseStack, this.guiLeft, this.guiTop, 0, 0, this.imageWidth, this.imageHeight);
         String name = Localization.translate(this.container.base.getName());
-        this.drawXCenteredString(poseStack, this.imageWidth / 2, 1, net.minecraft.network.chat.Component.nullToEmpty(name), 4210752, false);
+        this.drawXCenteredString(poseStack, this.imageWidth / 2, 1, net.minecraft.network.chat.Component.nullToEmpty(name),
+                4210752, false);
     }
 
     protected void drawGuiContainerBackgroundLayer(GuiGraphics poseStack, float f, int x, int y) {
@@ -109,12 +107,11 @@ public class ScreenAntiUpgradeBlock<T extends ContainerMenuAntiUpgrade> extends 
         bindTexture(new ResourceLocation(Constants.MOD_ID, "textures/gui/infobutton.png"));
         drawTexturedModalRect(poseStack, xoffset + 3, yoffset + 3, 0, 0, 10, 10);
         bindTexture(getTexture());
-        int chargeLevel = (int) (14.0F * this.container.base.getChargeLevel());
+        int chargeLevel = (int)(14.0F * this.container.base.getChargeLevel());
         if (chargeLevel > 0) {
             drawTexturedModalRect(poseStack, xoffset + 25, yoffset + 57 + 14 - chargeLevel, 176, 14 - chargeLevel,
                     14, chargeLevel
             );
-
         }
         if (progress > 0) {
             drawTexturedModalRect(poseStack,
@@ -130,38 +127,37 @@ public class ScreenAntiUpgradeBlock<T extends ContainerMenuAntiUpgrade> extends 
             final List<ItemStack> list = UpgradeSystem.system.getListStack(this.container.base.input.get(0));
             final List<UpgradeModificator> list1 = UpgradeSystem.system.getListModifications(this.container.base.input.get(0));
             for (int i = 0; i < list1.size(); i++) {
-
                 drawTexturedModalRect(poseStack, xoffset + 149, yoffset + 10 + 18 * i, 200,
                         88, 18, 18
                 );
-
             }
             int i = 0;
             RenderSystem.setShaderColor(1F, 1, 1F, 1);
             if (this.container.base.index <= 3) {
-                drawTexturedModalRect(poseStack, xoffset + 70, yoffset + 8 + 18 * this.container.base.index, 200,
+                drawTexturedModalRect(poseStack, xoffset + 70, yoffset + 8 + 18 * this.container.base.index,
+                        200,
                         11 + 18 * this.container.base.index, 18, 18
                 );
             } else {
-                drawTexturedModalRect(poseStack, xoffset + 149, yoffset + 10 + 18 * (this.container.base.index - 4), 200,
+                drawTexturedModalRect(poseStack, xoffset + 149, yoffset + 10 + 18 * (this.container.base.index
+                        - 4), 200,
                         10 + 18, 18, 18
                 );
             }
             for (ItemStack stack : list) {
-
                 if (stack.isEmpty()) {
                     i++;
                     continue;
                 }
                 if (i < 4) {
-                    new ItemStackWidget(this, 71, 9 + i * 18, () -> stack).drawBackground(poseStack, guiLeft, guiTop);
-                }else{
-                    new ItemStackWidget(this, 150, 11+ (i - 4) * 18, () -> stack).drawBackground(poseStack, guiLeft, guiTop);
+                    new ItemStackWidget(this, 71, 9 + i * 18,() -> stack).drawBackground(poseStack, guiLeft,
+                            guiTop);
+                } else {
+                    new ItemStackWidget(this, 150, 11 + (i - 4) * 18,() -> stack).drawBackground(poseStack,
+                            guiLeft, guiTop);
                 }
                 i++;
-
             }
         }
     }
-
 }

@@ -22,19 +22,16 @@ import java.util.List;
 import java.util.Locale;
 
 public class BlockOre<T extends Enum<T> & SubEnum> extends BlockCore<T> implements IBlockTag {
-
-
     public BlockOre(T[] elements, T element, DataBlock<T, ? extends BlockCore<T>, ? extends ItemBlockCore<T>> dataBlock) {
-        super(Properties.of().mapColor(MapColor.STONE).destroyTime(1f).explosionResistance(5F).sound(SoundType.STONE).requiresCorrectToolForDrops(), elements, element, dataBlock);
+        super(Properties.of().mapColor(MapColor.STONE).destroyTime(1f).explosionResistance(5F).sound(SoundType.STONE).requiresCorrectToolForDrops(),
+                elements, element, dataBlock);
         BlockTagsProvider.list.add(this);
-
     }
 
     @Override
     public int getMetaFromState(BlockState state) {
         return getElement().getId();
     }
-
 
     public List<ItemStack> getDrops(final Level world, final BlockPos pos, final BlockState state, final int fortune) {
         NonNullList<ItemStack> ret = NonNullList.create();
@@ -61,12 +58,13 @@ public class BlockOre<T extends Enum<T> & SubEnum> extends BlockCore<T> implemen
     }
 
     @Override
-    public <T extends Enum<T> & SubEnum> BlockState getStateForPlacement(T element, BlockPlaceContext context) {
+    public<T extends Enum<T> & SubEnum> BlockState getStateForPlacement(T element, BlockPlaceContext context) {
         return this.stateDefinition.any();
     }
 
     @Override
-    public <T extends Enum<T> & SubEnum> void fillItemCategory(CreativeModeTab p40569, NonNullList<ItemStack> p40570, T element) {
+    public<T extends Enum<T> & SubEnum> void fillItemCategory(CreativeModeTab p40569, NonNullList<ItemStack> p40570,
+            T element) {
         p40570.add(new ItemStack(this.stateDefinition.any().getBlock()));
     }
 
@@ -139,7 +137,5 @@ public class BlockOre<T extends Enum<T> & SubEnum> extends BlockCore<T> implemen
         public int getLight() {
             return 0;
         }
-
-
     }
 }

@@ -7,7 +7,6 @@ import net.minecraftforge.fluids.FluidStack;
 import java.util.List;
 
 public class UpgradeSlot implements VirtualSlot {
-
     private final ItemStackUpgradeModules itemStacks;
 
     public UpgradeSlot(ItemStackUpgradeModules itemStacks) {
@@ -43,6 +42,4 @@ public class UpgradeSlot implements VirtualSlot {
     public boolean canPlaceVirtualItem(int index, ItemStack stack) {
         return true;
     }
-
-
 }

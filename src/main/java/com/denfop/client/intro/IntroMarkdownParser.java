@@ -6,7 +6,6 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 public class IntroMarkdownParser {
-
     private static final Pattern IMAGE_PATTERN = Pattern.compile("!\\[(.*?)]\\((.*?)\\)", Pattern.DOTALL);
     private static final Pattern HEADING_PATTERN = Pattern.compile("^(#{1,6})\\s+(.*)$");
     private static final Pattern BULLET_PATTERN = Pattern.compile("^[-*+]\\s+(.*)$");

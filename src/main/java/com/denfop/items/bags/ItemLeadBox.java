@@ -153,7 +153,8 @@ public class ItemLeadBox extends Item implements IItemStackInventory, IItemTab {
         if (!Screen.hasShiftDown()) {
             tooltip.add(Component.translatable("press.lshift"));
         } else {
-            tooltip.add(Component.translatable("iu.changemode_key").append(Component.translatable("iu.changemode_rcm1")).append(" + SHIFT"));
+            tooltip.add(Component.translatable("iu.changemode_key").append(Component.translatable("iu.changemode_rcm1"))
+                    .append(" + SHIFT"));
         }
         super.appendHoverText(stack, world, tooltip, flag);
     }
@@ -174,14 +175,7 @@ public class ItemLeadBox extends Item implements IItemStackInventory, IItemTab {
     @Nonnull
     public InteractionResultHolder<ItemStack> use(@Nonnull Level world, @Nonnull Player player, @Nonnull InteractionHand hand) {
         ItemStack stack = ModUtils.get(player, hand);
-       /* if (world.isClientSide) {
-            try {
-                Optional<MenuScreens.ScreenConstructor<ContainerBase<?>, ?>> factory = MenuScreens.getScreenFactory(Register.inventory_container.get(), Minecraft.getInstance(), 0, Component.translatable("iu"));
-                factory.get().create(getInventory(player,stack).getGuiContainer(player),player.getInventory(), Component.translatable(""));
-            }catch (Exception e){
-                e.printStackTrace();
-            }
-        }*/
+
         if (!world.isClientSide && !player.isShiftKeyDown()) {
             save(stack, player);
 
@@ -190,11 +184,10 @@ public class ItemLeadBox extends Item implements IItemStackInventory, IItemTab {
             growingBuffer.writeByte(1);
 
             growingBuffer.flip();
-            NetworkHooks.openScreen((ServerPlayer) player, getInventory(player, player.getItemInHand(hand)), buf -> buf.writeBytes(growingBuffer));
-
+            NetworkHooks.openScreen((ServerPlayer) player, getInventory(player, player.getItemInHand(hand)),
+                    buf -> buf.writeBytes(growingBuffer));
 
             return InteractionResultHolder.success(player.getItemInHand(hand));
-
         } else if (!world.isClientSide && player.isShiftKeyDown()) {
             CompoundTag nbt = ModUtils.nbt(stack);
             boolean rod = !nbt.getBoolean("rod");

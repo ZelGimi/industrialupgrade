@@ -1,10 +1,10 @@
 package com.denfop.network.packet;
 
-
 import com.denfop.IUCore;
 import com.denfop.api.storage.autocrafting.AutoCraftSystem;
 import com.denfop.api.storage.autocrafting.AutoCraftSystemVisual;
 import com.denfop.api.storage.autocrafting.SameStack;
+import com.denfop.blockentity.storage.BlockEntityCraftMonitor;
 import com.denfop.blockentity.storage.BlockEntityFluidMonitor;
 import com.denfop.blockentity.storage.BlockEntityMonitor;
 import com.denfop.blockentity.storage.BlockEntityPatternMonitor;
@@ -18,11 +18,8 @@ import java.io.IOException;
 import java.util.UUID;
 
 public class PacketAddAutoCraft implements IPacket {
-
     public PacketAddAutoCraft() {
-
     }
-
 
     public PacketAddAutoCraft(Player player, BlockPos pos, SameStack stack) {
         CustomPacketBuffer customPacketBuffer = new CustomPacketBuffer();
@@ -60,6 +57,12 @@ public class PacketAddAutoCraft implements IPacket {
                 AutoCraftSystem autocraft = controller.network.createAutoCraft(visual);
                 controller.network.addAutoCraft(autocraft);
             }
+            if (entityPlayer.level().getBlockEntity(pos) instanceof BlockEntityCraftMonitor controller && controller.network != null) {
+                SameStack stack = SameStack.readFromNBT((CompoundTag) DecoderHandler.decode(customPacketBuffer));
+                AutoCraftSystemVisual visual = controller.network.createAutoCraftVisual(stack);
+                AutoCraftSystem autocraft = controller.network.createAutoCraft(visual);
+                controller.network.addAutoCraft(autocraft);
+            }
             if (entityPlayer.level().getBlockEntity(pos) instanceof BlockEntityFluidMonitor controller && controller.network != null) {
                 SameStack stack = SameStack.readFromNBT((CompoundTag) DecoderHandler.decode(customPacketBuffer));
                 AutoCraftSystemVisual visual = controller.network.createAutoCraftVisual(stack);
@@ -69,13 +72,10 @@ public class PacketAddAutoCraft implements IPacket {
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
-
 
     @Override
     public EnumTypePacket getPacketType() {
         return EnumTypePacket.CLIENT;
     }
 }
-

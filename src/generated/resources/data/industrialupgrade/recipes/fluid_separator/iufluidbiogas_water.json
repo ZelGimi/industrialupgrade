@@ -1,0 +1,26 @@
+{
+  "type": "industrialupgrade:fluid_separator",
+  "inputs": [
+    {
+      "type": "fluid",
+      "amount": 500,
+      "id": "industrialupgrade:iufluidacetic_acid",
+      "toFluidRecipe": true
+    }
+  ],
+  "isFluidRecipe": true,
+  "outputs": [
+    {
+      "type": "fluid",
+      "amount": 350,
+      "id": "industrialupgrade:iufluidbiogas",
+      "toFluidRecipe": true
+    },
+    {
+      "type": "fluid",
+      "amount": 150,
+      "id": "minecraft:water",
+      "toFluidRecipe": true
+    }
+  ]
+}

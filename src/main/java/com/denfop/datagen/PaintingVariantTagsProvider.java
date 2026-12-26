@@ -12,8 +12,8 @@ import net.minecraft.world.entity.decoration.PaintingVariant;
 import java.util.concurrent.CompletableFuture;
 
 public class PaintingVariantTagsProvider extends TagsProvider<PaintingVariant> {
-
-    public PaintingVariantTagsProvider(PackOutput pOutput, CompletableFuture<HolderLookup.Provider> pProvider, @org.jetbrains.annotations.Nullable net.minecraftforge.common.data.ExistingFileHelper existingFileHelper) {
+    public PaintingVariantTagsProvider(PackOutput pOutput, CompletableFuture<HolderLookup.Provider> pProvider,
+            @org.jetbrains.annotations.Nullable net.minecraftforge.common.data.ExistingFileHelper existingFileHelper) {
         super(pOutput, Registries.PAINTING_VARIANT, pProvider, Constants.MOD_ID, existingFileHelper);
     }
 

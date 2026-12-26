@@ -28,7 +28,8 @@ public class ItemAlloysDust<T extends Enum<T> & SubEnum> extends ItemMain<T> imp
 
     @Override
     public String[] getTags() {
-        return new String[]{"forge:dusts/" + getElement().getName().replace("_alloy", "").replace("_", ""), "forge:dusts"};
+        return new String[]{"forge:dusts/" + getElement().getName().replace("_alloy", "").replace("_", ""),
+                    "forge:dusts"};
     }
 
     protected String getOrCreateDescriptionId() {

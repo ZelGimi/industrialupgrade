@@ -5,7 +5,6 @@ import com.denfop.api.space.SpaceInit;
 import com.denfop.api.space.SpaceNet;
 
 public final class SpaceBootstrap {
-
     private static volatile boolean initialized = false;
 
     private SpaceBootstrap() {

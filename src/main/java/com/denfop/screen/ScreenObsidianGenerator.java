@@ -15,7 +15,6 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
 public class ScreenObsidianGenerator<T extends ContainerMenuObsidianGenerator> extends ScreenMain<ContainerMenuObsidianGenerator> {
-
     public final ContainerMenuObsidianGenerator container;
 
     public ScreenObsidianGenerator(ContainerMenuObsidianGenerator container1) {
@@ -32,7 +31,6 @@ public class ScreenObsidianGenerator<T extends ContainerMenuObsidianGenerator> e
         ));
     }
 
-
     protected void drawBackgroundAndTitle(GuiGraphics poseStack, float partialTicks, int mouseX, int mouseY) {
         this.bindTexture();
         this.drawTexturedModalRect(poseStack, this.guiLeft(), this.guiTop(), 0, 0, this.imageWidth, this.imageHeight);
@@ -42,7 +40,7 @@ public class ScreenObsidianGenerator<T extends ContainerMenuObsidianGenerator> e
         super.drawGuiContainerBackgroundLayer(poseStack, f, x, y);
         bindTexture(getTexture());
 
-        int progress = (int) (32 * this.container.base.getProgress());
+        int progress = (int)(32 * this.container.base.getProgress());
         int xoffset = (this.width - this.imageWidth) / 2;
         int yoffset = (this.height - this.imageHeight) / 2;
 
@@ -50,8 +48,8 @@ public class ScreenObsidianGenerator<T extends ContainerMenuObsidianGenerator> e
             drawTexturedModalRect(poseStack, xoffset + 88, yoffset + 40, 177, 41, progress, 19);
         }
         String name = Localization.translate(this.container.base.getName());
-        this.drawXCenteredString(poseStack, this.imageWidth / 2 + 15, 5, net.minecraft.network.chat.Component.literal(name), 4210752, false);
-
+        this.drawXCenteredString(poseStack, this.imageWidth / 2 + 15, 5, net.minecraft.network.chat.Component.literal(name),
+                4210752, false);
     }
 
     public String getName() {
@@ -61,5 +59,4 @@ public class ScreenObsidianGenerator<T extends ContainerMenuObsidianGenerator> e
     public ResourceLocation getTexture() {
         return new ResourceLocation(Constants.TEXTURES, "textures/gui/GuiObsidianGenerator.png".toLowerCase());
     }
-
 }

@@ -36,7 +36,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class SatelliteAssemblerCategory extends ScreenMain implements IRecipeCategory<SatelliteAssemblerHandler> {
-
     private final IDrawableStatic bg;
     private final ContainerMenuSatelliteAssembler container1;
     private final ScreenWidget progress_bar;
@@ -48,7 +47,8 @@ public class SatelliteAssemblerCategory extends ScreenMain implements IRecipeCat
     public SatelliteAssemblerCategory(
             IGuiHelper guiHelper, JeiInform jeiInform
     ) {
-        super(((BlockEntitySatelliteAssembler) BlockBaseMachine3Entity.satellite_assembler.getDummyTe()).getGuiContainer(Minecraft.getInstance().player));
+        super(((BlockEntitySatelliteAssembler) BlockBaseMachine3Entity.satellite_assembler.getDummyTe()).getGuiContainer(Minecraft
+                .getInstance().player));
         bg = guiHelper.createDrawable(new ResourceLocation(Constants.MOD_ID, "textures/gui/common3" +
                         ".png"), 3, 3, 240,
                 170
@@ -82,7 +82,6 @@ public class SatelliteAssemblerCategory extends ScreenMain implements IRecipeCat
         return Localization.translate(JEICompat.getBlockStack(BlockBaseMachine3Entity.satellite_assembler).getDescriptionId());
     }
 
-
     @Nonnull
     @Override
     public IDrawable getBackground() {
@@ -90,7 +89,8 @@ public class SatelliteAssemblerCategory extends ScreenMain implements IRecipeCat
     }
 
     @Override
-    public void draw(SatelliteAssemblerHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX, double mouseY) {
+    public void draw(SatelliteAssemblerHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack,
+            double mouseX, double mouseY) {
         progress++;
         if (this.energy < 100) {
             energy++;
@@ -119,21 +119,15 @@ public class SatelliteAssemblerCategory extends ScreenMain implements IRecipeCat
         final List<ItemStack> inputs = recipe.getInput();
         int i = 0;
         for (; i < inputs.size(); i++) {
-            builder.addSlot(RecipeIngredientRole.INPUT, list.get(i).getJeiX(), list.get(i).getJeiY()).addItemStack(inputs.get(i));
-
-
+            builder.addSlot(RecipeIngredientRole.INPUT, list.get(i).getJeiX(), list.get(i).getJeiY()).addItemStack(inputs
+                    .get(i));
         }
 
         final SlotInvSlot outputSlot = container1.findClassSlot(InventoryOutput.class);
         builder.addSlot(RecipeIngredientRole.OUTPUT, outputSlot.getJeiX(), outputSlot.getJeiY()).addItemStack(recipe.output);
-
-
     }
-
 
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/common3.png");
     }
-
-
 }

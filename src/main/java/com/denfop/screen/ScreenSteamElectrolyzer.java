@@ -15,7 +15,6 @@ import java.util.Iterator;
 import java.util.List;
 
 public class ScreenSteamElectrolyzer<T extends ContainerMenuSteamElectrolyzer> extends ScreenMain<ContainerMenuSteamElectrolyzer> {
-
     private static final ResourceLocation background;
 
     static {
@@ -57,11 +56,10 @@ public class ScreenSteamElectrolyzer<T extends ContainerMenuSteamElectrolyzer> e
         this.addComponent(new ScreenWidget(this, 13, 20, EnumTypeComponent.STEAM_FLUID,
                 new WidgetDefault<>(this.container.base.steam)
         ));
-
     }
 
     public void handleUpgradeTooltip(int mouseX, int mouseY) {
-        if (mouseX >= 3 && mouseX <= 13 && mouseY >= 3 && mouseY <= 13) {
+        if (mouseX >= 3 && mouseX < 13 && mouseY >= 3 && mouseY < 13) {
             List<String> text = new ArrayList<>();
             text.add(Localization.translate("steam_machine.info"));
             List<String> compatibleUpgrades = new ArrayList<>();
@@ -82,7 +80,6 @@ public class ScreenSteamElectrolyzer<T extends ContainerMenuSteamElectrolyzer> e
     protected void drawForegroundLayer(GuiGraphics poseStack, int par1, int par2) {
         super.drawForegroundLayer(poseStack, par1, par2);
 
-
         handleUpgradeTooltip(par1, par2);
     }
 
@@ -94,15 +91,11 @@ public class ScreenSteamElectrolyzer<T extends ContainerMenuSteamElectrolyzer> e
     protected void drawBackgroundAndTitle(GuiGraphics poseStack, float partialTicks, int mouseX, int mouseY) {
         this.bindTexture();
         this.drawTexturedModalRect(poseStack, this.guiLeft, this.guiTop, 0, 0, this.imageWidth, this.imageHeight);
-
-
     }
 
     protected void drawGuiContainerBackgroundLayer(GuiGraphics poseStack, float f, int x, int y) {
         super.drawGuiContainerBackgroundLayer(poseStack, f, x, y);
         bindTexture(new ResourceLocation("industrialupgrade", "textures/gui/infobutton.png"));
         this.drawTexturedRect(poseStack, 3.0D, 3.0D, 10.0D, 10.0D, 0.0D, 0.0D);
-
     }
-
 }

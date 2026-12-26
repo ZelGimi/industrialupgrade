@@ -1,6 +1,5 @@
 package com.denfop.api.energy;
 
-
 import com.denfop.api.energy.interfaces.Dual;
 import com.denfop.api.energy.interfaces.EnergySource;
 import com.denfop.api.energy.networking.Path;
@@ -11,7 +10,6 @@ import java.util.List;
 import java.util.Objects;
 
 public class EnergyTick {
-
     private final EnergySource source;
     private final boolean isAdv;
     private final boolean isDual;
@@ -20,7 +18,6 @@ public class EnergyTick {
     private EnergySource advSource = null;
     private List<Path> energyPaths;
     private int hash;
-
 
     public EnergyTick(EnergySource source, List<Path> list) {
         this.source = source;
@@ -50,7 +47,6 @@ public class EnergyTick {
                 this.advSource.setPastEnergy(this.advSource.getPerEnergy());
             } else if (this.isDual && (this.advSource.isSource())) {
                 ((Dual) this.advSource).setPastEnergy1(((Dual) this.advSource).getPerEnergy1());
-
             }
         }
     }
@@ -114,5 +110,4 @@ public class EnergyTick {
     public void setConductors(final List<Integer> conductors) {
         this.conductors = conductors;
     }
-
 }

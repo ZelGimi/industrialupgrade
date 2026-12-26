@@ -33,7 +33,7 @@ public class ItemWaterRod<T extends Enum<T> & SubEnum> extends ItemMain<T> {
     public boolean getLevel(int level, int damage) {
         if (level == 10 && damage == 10) {
             return true;
-        } else if (level == 9 && damage == 9) {
+        } else if (level == 11 && damage == 9) {
             return true;
         } else {
             return level - 1 == damage;

@@ -9,7 +9,6 @@ import net.minecraft.world.item.ItemStack;
 import static com.denfop.register.InitMultiBlockSystem.advGraphiteReactorMultiBlock;
 
 public class MultiBlockAdvGraphiteReactor {
-
     public static void init() {
         advGraphiteReactorMultiBlock.add(advGraphiteReactorMultiBlock.getPos(), IGraphiteReactor.class,
                 new ItemStack(IUItem.graphite_reactor.getItem(1)),
@@ -252,5 +251,4 @@ public class MultiBlockAdvGraphiteReactor {
             }
         }
     }
-
 }

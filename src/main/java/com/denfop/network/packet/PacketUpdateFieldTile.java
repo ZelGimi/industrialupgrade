@@ -14,9 +14,7 @@ import net.minecraftforge.network.PacketDistributor;
 import java.io.IOException;
 
 public class PacketUpdateFieldTile implements IPacket {
-
     public PacketUpdateFieldTile() {
-
     }
 
     public PacketUpdateFieldTile(BlockEntityBase te, String field, Object o) {
@@ -62,15 +60,12 @@ public class PacketUpdateFieldTile implements IPacket {
             Level world = entityPlayer.level();
             if (world != null) {
                 apply(pos, world, bytes);
-
             }
         }
-
     }
 
     @Override
     public EnumTypePacket getPacketType() {
         return EnumTypePacket.SERVER;
     }
-
 }

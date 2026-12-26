@@ -10,7 +10,6 @@ import java.util.List;
 import java.util.function.IntConsumer;
 
 public class PresetColorScrollWidget extends AbstractWidget {
-
     private static final int SWATCH = 16;
     private static final int GAP = 4;
     private static final int VISIBLE_ROWS = 2;
@@ -22,9 +21,9 @@ public class PresetColorScrollWidget extends AbstractWidget {
     private int scrollRow;
 
     public PresetColorScrollWidget(int x, int y, int width, int height,
-                                   List<Integer> colors,
-                                   int selectedColor,
-                                   IntConsumer callback) {
+            List<Integer> colors,
+            int selectedColor,
+            IntConsumer callback) {
         super(x, y, width, height, Component.empty());
         this.colors = colors;
         this.selectedColor = selectedColor & 0xFFFFFF;
@@ -37,9 +36,10 @@ public class PresetColorScrollWidget extends AbstractWidget {
 
     @Override
     protected void renderWidget(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-        ColorPickerRenderUtil.drawInsetPanel(graphics, this.getX(), this.getY(), this.width, this.height, 0xFF11161D, 0xFF2D3542);
+        ColorPickerRenderUtil.drawInsetPanel(graphics, this.getX(), this.getY(), this.width, this.height, 0xFF11161D,
+                0xFF2D3542);
 
-        int cols = Math.max(1, (this.width - 8) / (SWATCH + GAP));
+        int cols = Math.max(1,(this.width - 8) / (SWATCH + GAP));
         int totalRows = (int) Math.ceil(this.colors.size() / (double) cols);
         int maxScroll = Math.max(0, totalRows - VISIBLE_ROWS);
         this.scrollRow = Mth.clamp(this.scrollRow, 0, maxScroll);
@@ -90,7 +90,7 @@ public class PresetColorScrollWidget extends AbstractWidget {
             return false;
         }
 
-        int cols = Math.max(1, (this.width - 8) / (SWATCH + GAP));
+        int cols = Math.max(1,(this.width - 8) / (SWATCH + GAP));
         int startIndex = this.scrollRow * cols;
 
         int localX = (int) mouseX - (this.getX() + 4);
@@ -132,7 +132,7 @@ public class PresetColorScrollWidget extends AbstractWidget {
             return false;
         }
 
-        int cols = Math.max(1, (this.width - 8) / (SWATCH + GAP));
+        int cols = Math.max(1,(this.width - 8) / (SWATCH + GAP));
         int totalRows = (int) Math.ceil(this.colors.size() / (double) cols);
         int maxScroll = Math.max(0, totalRows - VISIBLE_ROWS);
 

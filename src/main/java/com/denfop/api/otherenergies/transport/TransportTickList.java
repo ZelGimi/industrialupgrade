@@ -3,7 +3,6 @@ package com.denfop.api.otherenergies.transport;
 import java.util.ArrayList;
 
 public class TransportTickList<T extends TransportTick<ITransportSource, Path>> extends ArrayList<T> {
-
     @Override
     public boolean contains(final Object o) {
         if (o instanceof ITransportSource) {
@@ -46,5 +45,4 @@ public class TransportTickList<T extends TransportTick<ITransportSource, Path>> 
         }
         return null;
     }
-
 }

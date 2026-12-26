@@ -8,7 +8,6 @@ import com.denfop.containermenu.ContainerMenuCowFarm;
 import net.minecraft.resources.ResourceLocation;
 
 public class ScreenCowFarm<T extends ContainerMenuCowFarm> extends ScreenMain<ContainerMenuCowFarm> {
-
     public ScreenCowFarm(ContainerMenuCowFarm guiContainer) {
         super(guiContainer);
         this.addComponent(new ScreenWidget(this, 18, 20, EnumTypeComponent.ENERGY_WEIGHT,
@@ -16,10 +15,8 @@ public class ScreenCowFarm<T extends ContainerMenuCowFarm> extends ScreenMain<Co
         ));
     }
 
-
     @Override
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine.png");
     }
-
 }

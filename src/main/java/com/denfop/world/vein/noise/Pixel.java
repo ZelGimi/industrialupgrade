@@ -10,4 +10,3 @@ class Pixel {
         this.dist = dist;
     }
 }
-

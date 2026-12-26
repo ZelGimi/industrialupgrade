@@ -24,7 +24,6 @@ import net.minecraft.resources.ResourceLocation;
 import javax.annotation.Nonnull;
 
 public class AntiUpgradeBlockCategory extends ScreenMain implements IRecipeCategory<AntiUpgradeBlockHandler> {
-
     private final IDrawableStatic bg;
 
     JeiInform jeiInform;
@@ -32,15 +31,15 @@ public class AntiUpgradeBlockCategory extends ScreenMain implements IRecipeCateg
     public AntiUpgradeBlockCategory(
             final IGuiHelper guiHelper, JeiInform jeiInform
     ) {
-
-        super(((BlockEntityAdvOilRefiner) BlockAdvRefinerEntity.adv_refiner.getDummyTe()).getGuiContainer(Minecraft.getInstance().player));
+        super(((BlockEntityAdvOilRefiner) BlockAdvRefinerEntity.adv_refiner.getDummyTe()).getGuiContainer(Minecraft.getInstance()
+                .player));
         this.jeiInform = jeiInform;
         this.title = net.minecraft.network.chat.Component.literal(getTitles());
-        bg = guiHelper.createDrawable(new ResourceLocation(Constants.MOD_ID, "textures/gui/guiantiupgrade.png"), 3, 3, 140,
+        bg = guiHelper.createDrawable(new ResourceLocation(Constants.MOD_ID, "textures/gui/guiantiupgrade.png"),
+                3, 3, 140,
                 80
         );
     }
-
 
     @Override
     public RecipeType<AntiUpgradeBlockHandler> getRecipeType() {
@@ -51,7 +50,6 @@ public class AntiUpgradeBlockCategory extends ScreenMain implements IRecipeCateg
     public Component getTitle() {
         return title;
     }
-
 
     @Nonnull
     @Override
@@ -75,13 +73,9 @@ public class AntiUpgradeBlockCategory extends ScreenMain implements IRecipeCateg
     public void setRecipe(IRecipeLayoutBuilder builder, AntiUpgradeBlockHandler recipes, IFocusGroup focuses) {
         JeiIngredientHelper.addInputSlot(builder, RecipeIngredientRole.INPUT, 102, 31, recipes, 0, recipes.getInput());
         builder.addSlot(RecipeIngredientRole.OUTPUT, 89, 59).addItemStack(recipes.getOutput());
-
     }
-
 
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guiantiupgrade_jei.png");
     }
-
-
 }

@@ -34,7 +34,6 @@ import java.lang.reflect.Array;
 import java.util.*;
 
 public class DecoderHandler {
-
     private static final Map<Class<?>, EncodedType> classToTypeCache =
             Collections.synchronizedMap(new IdentityHashMap<>());
 
@@ -46,7 +45,7 @@ public class DecoderHandler {
         }
     }
 
-    public static <T> T decode(CustomPacketBuffer is, Class<T> clazz) throws IOException {
+    public static<T> T decode(CustomPacketBuffer is, Class<T> clazz) throws IOException {
         EncodedType type = typeFromClass(clazz);
         if (type.threadSafe) {
             return (T) decode(is, type);
@@ -60,7 +59,6 @@ public class DecoderHandler {
         return decode(is, type);
     }
 
-
     private static EncodedType typeFromId(int id) {
         if (id >= 0 && id < EncodedType.types.length) {
             return EncodedType.types[id];
@@ -68,7 +66,6 @@ public class DecoderHandler {
             throw new IllegalArgumentException("invalid type id: " + id);
         }
     }
-
 
     private static Class<?> box(Class<?> clazz) {
         if (clazz == Byte.TYPE) {
@@ -128,7 +125,6 @@ public class DecoderHandler {
                 if (ret != null) {
                     return ret;
                 } else {
-
                     EncodedType[] var3 = EncodedType.types;
 
                     for (EncodedType type : var3) {
@@ -139,7 +135,6 @@ public class DecoderHandler {
                     }
 
                     throw new IllegalStateException("unmatched " + cls);
-
                 }
             }
         }
@@ -152,7 +147,6 @@ public class DecoderHandler {
             throw new RuntimeException("Missing type from the class path expected by network: " + type, var2);
         }
     }
-
 
     public static Block getBlock(ResourceLocation loc) {
         Block ret = BuiltInRegistries.BLOCK.get(loc);
@@ -188,7 +182,6 @@ public class DecoderHandler {
                 } else {
                     array = new Object[len];
                 }
-
 
                 if (!anyTypeMismatch) {
                     if (isEnum) {
@@ -352,12 +345,7 @@ public class DecoderHandler {
                 return new RecipeInfo(is);
             case Radiation:
                 return new Radiation(is);
-          /*  case PlayerStreakInfo:
-                return new PlayerStreakInfo((NBTTagCompound) decode(is));
 
-            case FAKE_PLANET:
-                String planet = is.readString();
-                return new FakePlanet(new FakePlayer(((NBTTagCompound) decode(is))), planet);*/
             case World:
 
                 return IUCore.proxy.getWorld(is.readResourceKey(Registries.DIMENSION));
@@ -367,8 +355,7 @@ public class DecoderHandler {
         }
     }
 
-    public static <T> T getValue(Object decoded) {
+    public static<T> T getValue(Object decoded) {
         return (T) decoded;
     }
-
 }

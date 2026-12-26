@@ -11,7 +11,6 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
 
 public class ScreenShield<T extends ContainerMenuShield> extends ScreenMain<ContainerMenuShield> {
-
     public ScreenShield(ContainerMenuShield guiContainer) {
         super(guiContainer);
         this.componentList.add(new ScreenWidget(this, 30, 50, EnumTypeComponent.ACCEPT,
@@ -37,7 +36,6 @@ public class ScreenShield<T extends ContainerMenuShield> extends ScreenMain<Cont
         ));
     }
 
-
     @Override
     protected void drawForegroundLayer(GuiGraphics poseStack, final int par1, final int par2) {
         super.drawForegroundLayer(poseStack, par1, par2);
@@ -55,6 +53,4 @@ public class ScreenShield<T extends ContainerMenuShield> extends ScreenMain<Cont
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine.png");
     }
-
-
 }

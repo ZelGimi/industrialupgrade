@@ -1,6 +1,5 @@
 package com.denfop.api.otherenergies.pressure;
 
-
 import com.denfop.api.otherenergies.common.InfoTile;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -10,7 +9,6 @@ import java.util.List;
 import java.util.Map;
 
 public interface IPressureTile {
-
     BlockPos getPos();
 
     BlockEntity getTile();
@@ -30,5 +28,4 @@ public interface IPressureTile {
     int getHashCodeSource();
 
     void setHashCodeSource(int hashCode);
-
 }

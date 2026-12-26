@@ -9,11 +9,11 @@ import net.minecraft.util.Mth;
 import java.util.List;
 
 public final class IntroDrawUtil {
-
     private IntroDrawUtil() {
     }
 
-    public static void drawPanel(GuiGraphics guiGraphics, int x, int y, int width, int height, int fillColor, int borderColor) {
+    public static void drawPanel(GuiGraphics guiGraphics, int x, int y, int width, int height, int fillColor,
+            int borderColor) {
         guiGraphics.fill(x, y, x + width, y + height, fillColor);
         guiGraphics.fill(x, y, x + width, y + 1, borderColor);
         guiGraphics.fill(x, y + height - 1, x + width, y + height, borderColor);

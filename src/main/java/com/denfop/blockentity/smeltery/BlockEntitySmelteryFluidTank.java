@@ -11,7 +11,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.fluids.capability.templates.FluidTank;
 
 public class BlockEntitySmelteryFluidTank extends BlockEntityMultiBlockElement implements ITank {
-
     private final Fluids fluids;
     private final Fluids.InternalFluidTank fluidTank;
 
@@ -32,7 +31,6 @@ public class BlockEntitySmelteryFluidTank extends BlockEntityMultiBlockElement i
         return true;
     }
 
-
     @Override
     public MultiBlockEntity getTeBlock() {
         return BlockSmelteryEntity.smeltery_tank;
@@ -47,5 +45,4 @@ public class BlockEntitySmelteryFluidTank extends BlockEntityMultiBlockElement i
     public FluidTank getTank() {
         return fluidTank;
     }
-
 }

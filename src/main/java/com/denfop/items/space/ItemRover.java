@@ -33,7 +33,6 @@ import java.util.List;
 import java.util.Map;
 
 public class ItemRover extends ItemFluidContainer implements IRoversItem, EnergyItem, IItemTab {
-
     private final EnumRoversLevel enumRoversLevel;
     private final EnumTypeRovers typeRovers;
     private final String name;
@@ -56,7 +55,6 @@ public class ItemRover extends ItemFluidContainer implements IRoversItem, Energy
         this.enumRoversLevel = enumRoversLevel;
         this.typeRovers = typeRovers;
         BaseSpaceUpgradeSystem.list.add(() -> SpaceUpgradeSystem.system.addRecipe(this, EnumTypeUpgrade.values()));
-
     }
 
     @Override
@@ -110,7 +108,6 @@ public class ItemRover extends ItemFluidContainer implements IRoversItem, Energy
     public double getMaxEnergy(final ItemStack var1) {
         return maxEnergy;
     }
-
 
     @Override
     public short getTierItem(final ItemStack var1) {
@@ -167,5 +164,4 @@ public class ItemRover extends ItemFluidContainer implements IRoversItem, Energy
     public List<EnumTypeUpgrade> getUpgradeModules() {
         return upgrades;
     }
-
 }

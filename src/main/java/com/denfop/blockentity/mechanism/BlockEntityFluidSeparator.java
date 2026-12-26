@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.Recipes;
@@ -51,7 +50,6 @@ import java.util.List;
 import java.util.Set;
 
 public class BlockEntityFluidSeparator extends BlockEntityElectricMachine implements IUpgradableBlock, IHasRecipe {
-
     public final FluidHandlerRecipe fluid_handler;
     public final Fluids.InternalFluidTank fluidTank2;
     public final Fluids.InternalFluidTank fluidTank1;
@@ -72,21 +70,23 @@ public class BlockEntityFluidSeparator extends BlockEntityElectricMachine implem
     protected double guiProgress;
 
     public BlockEntityFluidSeparator(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismDouble("fluid_separator_energy_storage", 100.0D), 1, 3, BlockBaseMachine3Entity.fluid_separator, pos, state);
+        super(ModConfig.mechanismDouble("fluid_separator_energy_storage", 100.0D), 1, 3, BlockBaseMachine3Entity.fluid_separator,
+                pos, state);
         this.progress = 0;
-        this.defaultEnergyConsume = this.energyConsume = ModConfig.mechanismInt("fluid_separator_energy_use", 1);
+        this.defaultEnergyConsume = this.energyConsume = ModConfig.mechanismInt("fluid_separator_energy_use",
+                1);
         this.defaultOperationLength = this.operationLength = 100;
         this.defaultTier = 1;
         this.defaultEnergyStorage = 100;
 
-        this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("fluid_separator_soil_pollution_amount", 0.1D)));
-        this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("fluid_separator_air_pollution_amount", 0.1D)));
+        this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("fluid_separator_soil_pollution_amount",
+                0.1D)));
+        this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("fluid_separator_air_pollution_amount",
+                0.1D)));
         Fluids fluids = this.addComponent(new Fluids(this));
         this.fluidTank1 = fluids.addTank("fluidTank1", 12 * 1000, Inventory.TypeItemSlot.INPUT);
 
-
         this.fluidTank2 = fluids.addTank("fluidTank2", 12 * 1000, Inventory.TypeItemSlot.OUTPUT);
-
 
         this.fluidTank3 = fluids.addTank("fluidTank3", 12 * 1000, Inventory.TypeItemSlot.OUTPUT);
         this.fluid_handler = new FluidHandlerRecipe("fluid_separator", fluids);
@@ -102,7 +102,6 @@ public class BlockEntityFluidSeparator extends BlockEntityElectricMachine implem
         this.fluidSlot2.setTypeFluidSlot(InventoryFluid.TypeFluidSlot.OUTPUT);
         this.fluidSlot3.setTypeFluidSlot(InventoryFluid.TypeFluidSlot.OUTPUT);
         Recipes.recipes.getRecipeFluid().addInitRecipes(this);
-
     }
 
     public static int applyModifier(int base, int extra, double multiplier) {
@@ -145,13 +144,11 @@ public class BlockEntityFluidSeparator extends BlockEntityElectricMachine implem
                         350
                 ), new FluidStack(net.minecraft.world.level.material.Fluids.WATER, 150))
         ));
-
     }
 
     public void readFromNBT(CompoundTag nbttagcompound) {
         super.readFromNBT(nbttagcompound);
         this.progress = nbttagcompound.getShort("progress");
-
     }
 
     public CompoundTag writeToNBT(CompoundTag nbttagcompound) {
@@ -168,7 +165,6 @@ public class BlockEntityFluidSeparator extends BlockEntityElectricMachine implem
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     @Override
@@ -192,9 +188,7 @@ public class BlockEntityFluidSeparator extends BlockEntityElectricMachine implem
             tooltip.add(Localization.translate("iu.machines_work_length") + this.defaultOperationLength);
         }
         super.addInformation(stack, tooltip);
-
     }
-
 
     public double getProgress() {
         return this.guiProgress;
@@ -210,7 +204,6 @@ public class BlockEntityFluidSeparator extends BlockEntityElectricMachine implem
 
     public void onUnloaded() {
         super.onUnloaded();
-
     }
 
     public void updateEntityServer() {
@@ -257,8 +250,8 @@ public class BlockEntityFluidSeparator extends BlockEntityElectricMachine implem
             }
         }
 
-
-        if (this.fluid_handler.output() != null && this.se.getEnergy() >= 5 && this.fluid_handler.canOperate() && this.fluid_handler.canFillFluid() && this.energy.canUseEnergy(
+        if (this.fluid_handler.output() != null && this.se.getEnergy() >= 5 && this.fluid_handler.canOperate()
+                && this.fluid_handler.canFillFluid() && this.energy.canUseEnergy(
                 energyConsume)) {
             if (!this.getActive()) {
                 setActive(true);
@@ -267,7 +260,7 @@ public class BlockEntityFluidSeparator extends BlockEntityElectricMachine implem
                 initiate(0);
             }
             this.se.useEnergy(5);
-            this.progress = (short) (this.progress + 1);
+            this.progress = (short)(this.progress + 1);
             this.energy.useEnergy(energyConsume);
             double k = this.progress;
 
@@ -292,7 +285,6 @@ public class BlockEntityFluidSeparator extends BlockEntityElectricMachine implem
         if (this.upgradeSlot.tickNoMark()) {
             setOverclockRates();
         }
-
     }
 
     public void setOverclockRates() {
@@ -325,7 +317,6 @@ public class BlockEntityFluidSeparator extends BlockEntityElectricMachine implem
         this.fluid_handler.fillFluid();
     }
 
-
     public MultiBlockEntity getTeBlock() {
         return BlockBaseMachine3Entity.fluid_separator;
     }
@@ -340,7 +331,8 @@ public class BlockEntityFluidSeparator extends BlockEntityElectricMachine implem
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenFluidSeparator((ContainerMenuFluidSeparator) menu);
     }
 
@@ -350,6 +342,4 @@ public class BlockEntityFluidSeparator extends BlockEntityElectricMachine implem
                 UpgradableProperty.FluidInput
         );
     }
-
-
 }

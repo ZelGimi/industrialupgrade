@@ -26,7 +26,6 @@ import net.minecraftforge.fluids.FluidStack;
 import org.joml.Matrix4f;
 
 public class PatternItemRenderer extends BlockEntityWithoutLevelRenderer {
-
     public static final PatternItemRenderer INSTANCE = new PatternItemRenderer(
             Minecraft.getInstance().getBlockEntityRenderDispatcher(),
             Minecraft.getInstance().getEntityModels()
@@ -38,12 +37,11 @@ public class PatternItemRenderer extends BlockEntityWithoutLevelRenderer {
 
     @Override
     public void renderByItem(ItemStack stack,
-                             ItemDisplayContext displayContext,
-                             PoseStack poseStack,
-                             MultiBufferSource buffer,
-                             int packedLight,
-                             int packedOverlay) {
-
+            ItemDisplayContext displayContext,
+            PoseStack poseStack,
+            MultiBufferSource buffer,
+            int packedLight,
+            int packedOverlay) {
         Minecraft mc = Minecraft.getInstance();
         ItemRenderer itemRenderer = mc.getItemRenderer();
 
@@ -56,97 +54,238 @@ public class PatternItemRenderer extends BlockEntityWithoutLevelRenderer {
 
         if (Screen.hasShiftDown()) {
             ItemStack previewItem = patternItem.getPreviewStack(stack);
-            if (!previewItem.isEmpty() && !(previewItem.getItem() instanceof ItemPattern)) {
+
+            if (!previewItem.isEmpty()
+                    && !(previewItem.getItem() instanceof ItemPattern)) {
                 renderStack = previewItem;
             } else {
                 FluidStack previewFluid = patternItem.getPreviewFluid(stack);
+
                 if (!previewFluid.isEmpty()) {
                     renderFluid = previewFluid.copy();
                 }
             }
         }
 
-        if (!renderStack.isEmpty() && renderStack.getItem() != stack.getItem()) {
-            BakedModel model = itemRenderer.getModel(renderStack, mc.level, null, 0);
+        if (!renderStack.isEmpty()
+                && renderStack.getItem() != stack.getItem()) {
+            BakedModel model = itemRenderer.getModel(
+                    renderStack,
+                    mc.level,
+                    null,
+                    0
+            );
 
             poseStack.pushPose();
-            Lighting.setupForFlatItems();
-            poseStack.translate(0.5F, 0.5F, 0.0F);
 
-            itemRenderer.render(
-                    renderStack,
-                    ItemDisplayContext.GUI,
-                    false,
-                    poseStack,
-                    buffer,
-                    packedLight,
-                    OverlayTexture.NO_OVERLAY,
-                    model
+            Lighting.setupForFlatItems();
+
+            MultiBufferSource.BufferSource itemBuffer =
+                    MultiBufferSource.immediate(
+                    Tesselator.getInstance().getBuilder()
             );
-            poseStack.popPose();
+
+            try {
+                poseStack.translate(
+                        0.5F,
+                        0.5F,
+                        0.0F
+                );
+
+                itemRenderer.render(
+                        renderStack,
+                        ItemDisplayContext.GUI,
+                        false,
+                        poseStack,
+                        itemBuffer,
+                        packedLight,
+                        OverlayTexture.NO_OVERLAY,
+                        model
+                );
+
+                itemBuffer.endBatch();
+            } finally {
+                poseStack.popPose();
+
+                Lighting.setupFor3DItems();
+
+                RenderSystem.setShaderColor(
+                        1.0F,
+                        1.0F,
+                        1.0F,
+                        1.0F
+                );
+
+                RenderSystem.disableBlend();
+            }
 
             int count = renderStack.getCount();
-            if (count > 1 && displayContext != ItemDisplayContext.GROUND) {
-                drawTextOverlay(String.valueOf(count), mc, poseStack, buffer, packedLight, false);
+
+            if (count > 1
+                    && displayContext != ItemDisplayContext.GROUND) {
+                drawTextOverlay(
+                        String.valueOf(count),
+                        mc,
+                        poseStack,
+                        buffer,
+                        packedLight,
+                        false
+                );
             }
+
             return;
         }
 
         if (!renderFluid.isEmpty()) {
             poseStack.pushPose();
-            Lighting.setupForFlatItems();
 
+            try {
+                poseStack.translate(
+                        0.0F,
+                        1.0F,
+                        0.01F
+                );
 
-            poseStack.translate(0.0F, 1.0F, 0.01F);
-            poseStack.scale(1.0F, -1.0F, 1.0F);
+                poseStack.scale(
+                        1.0F,
+                        -1.0F,
+                        1.0F
+                );
 
-            renderFluidInGui(renderFluid, poseStack, buffer, packedLight);
-            poseStack.popPose();
-            if (displayContext != ItemDisplayContext.GROUND)
-                drawTextOverlay(renderFluid.getAmount() + "mb", mc, poseStack, buffer, packedLight, true);
+                renderFluidInGui(
+                        renderFluid,
+                        poseStack,
+                        packedLight
+                );
+            } finally {
+                poseStack.popPose();
+
+                Lighting.setupFor3DItems();
+
+                RenderSystem.setShaderColor(
+                        1.0F,
+                        1.0F,
+                        1.0F,
+                        1.0F
+                );
+
+                RenderSystem.disableBlend();
+            }
+
+            if (displayContext != ItemDisplayContext.GROUND) {
+                drawTextOverlay(
+                        renderFluid.getAmount() + "mb",
+                        mc,
+                        poseStack,
+                        buffer,
+                        packedLight,
+                        true
+                );
+            }
         }
     }
 
     private void drawTextOverlay(String text,
-                                 Minecraft mc,
-                                 PoseStack poseStack,
-                                 MultiBufferSource buffer,
-                                 int packedLight, boolean fluid) {
+            Minecraft mc,
+            PoseStack poseStack,
+            MultiBufferSource buffer,
+            int packedLight,
+            boolean fluid) {
         Font font = mc.font;
 
         poseStack.pushPose();
-        poseStack.translate(0.9, 0.25, 1);
-        poseStack.mulPose(Axis.XP.rotationDegrees(180));
-        poseStack.scale(0.025F, 0.025F, 1F);
 
-        Matrix4f matrix4f = poseStack.last().pose();
-        float bgOpacity = mc.options.getBackgroundOpacity(0);
-        int bgColor = (int) (bgOpacity * 255.0F) << 24;
-        float x = (float) (-font.width(text) / 2);
-        if (fluid) {
-            x -= 13.5f;
+        try {
+            poseStack.translate(
+                    0.9D,
+                    0.25D,
+                    1.0D
+            );
+
+            poseStack.mulPose(
+                    Axis.XP.rotationDegrees(180.0F)
+            );
+
+            poseStack.scale(
+                    0.025F,
+                    0.025F,
+                    1.0F
+            );
+
+            Matrix4f matrix4f =
+                    poseStack.last().pose();
+
+            float bgOpacity =
+                    mc.options.getBackgroundOpacity(0.0F);
+
+            int bgColor =
+                    (int)(bgOpacity * 255.0F) << 24;
+
+            float x =
+                    (float)(-font.width(text) / 2);
+
+            if (fluid) {
+                x -= 13.5F;
+            }
+
+            font.drawInBatch(
+                    text,
+                    x,
+                    0.0F,
+                    553648127,
+                    false,
+                    matrix4f,
+                    buffer,
+                    Font.DisplayMode.NORMAL,
+                    bgColor,
+                    packedLight
+            );
+
+            font.drawInBatch(
+                    text,
+                    x,
+                    0.0F,
+                    -1,
+                    false,
+                    matrix4f,
+                    buffer,
+                    Font.DisplayMode.NORMAL,
+                    0,
+                    packedLight
+            );
+        } finally {
+            poseStack.popPose();
         }
-        font.drawInBatch(text, x, 0.0F, 553648127, false, matrix4f, buffer, Font.DisplayMode.NORMAL, bgColor, packedLight);
-        font.drawInBatch(text, x, 0.0F, -1, false, matrix4f, buffer, Font.DisplayMode.NORMAL, 0, packedLight);
-
-        poseStack.popPose();
     }
 
     private void renderFluidInGui(FluidStack fluidStack,
-                                  PoseStack poseStack,
-                                  MultiBufferSource buffer,
-                                  int packedLight) {
+            PoseStack poseStack,
+            int packedLight) {
         Minecraft mc = Minecraft.getInstance();
 
-        IClientFluidTypeExtensions fluidExtensions = IClientFluidTypeExtensions.of(fluidStack.getFluid());
-        ResourceLocation stillTexture = fluidExtensions.getStillTexture(fluidStack);
+        IClientFluidTypeExtensions fluidExtensions =
+                IClientFluidTypeExtensions.of(
+                fluidStack.getFluid()
+        );
+
+        ResourceLocation stillTexture =
+                fluidExtensions.getStillTexture(
+                fluidStack
+        );
 
         if (stillTexture == null) {
             return;
         }
 
-        TextureAtlasSprite sprite = mc.getTextureAtlas(InventoryMenu.BLOCK_ATLAS).apply(stillTexture);
-        int tint = fluidExtensions.getTintColor(fluidStack);
+        TextureAtlasSprite sprite =
+                mc.getTextureAtlas(
+                InventoryMenu.BLOCK_ATLAS
+        ).apply(stillTexture);
+
+        int tint =
+                fluidExtensions.getTintColor(
+                fluidStack
+        );
 
         int a = (tint >> 24) & 0xFF;
         int r = (tint >> 16) & 0xFF;
@@ -157,27 +296,130 @@ public class PatternItemRenderer extends BlockEntityWithoutLevelRenderer {
             a = 255;
         }
 
-        Matrix4f matrix = poseStack.last().pose();
+        Matrix4f matrix =
+                poseStack.last().pose();
 
-        RenderSystem.setShader(GameRenderer::getPositionTexColorShader);
-        BufferBuilder buffer1 = Tesselator.getInstance().getBuilder();
-        buffer1.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
-        addVertex(buffer1, matrix, 0, 0, 0, sprite.getU0(), sprite.getV0(), r, g, b, a, packedLight);
-        addVertex(buffer1, matrix, 0, 16, 0, sprite.getU0(), sprite.getV1(), r, g, b, a, packedLight);
-        addVertex(buffer1, matrix, 16, 16, 0, sprite.getU1(), sprite.getV1(), r, g, b, a, packedLight);
-        addVertex(buffer1, matrix, 16, 0, 0, sprite.getU1(), sprite.getV0(), r, g, b, a, packedLight);
-        BufferUploader.drawWithShader(buffer1.end());
+        RenderSystem.enableBlend();
+        RenderSystem.defaultBlendFunc();
+
+        RenderSystem.setShader(
+                GameRenderer::getPositionTexColorShader
+        );
+
+        RenderSystem.setShaderTexture(
+                0,
+                InventoryMenu.BLOCK_ATLAS
+        );
+
+        RenderSystem.setShaderColor(
+                1.0F,
+                1.0F,
+                1.0F,
+                1.0F
+        );
+
+        BufferBuilder builder =
+                Tesselator.getInstance().getBuilder();
+
+        builder.begin(
+                VertexFormat.Mode.QUADS,
+                DefaultVertexFormat.POSITION_TEX_COLOR
+        );
+
+        addVertex(
+                builder,
+                matrix,
+                0,
+                0,
+                0,
+                sprite.getU0(),
+                sprite.getV0(),
+                r,
+                g,
+                b,
+                a
+        );
+
+        addVertex(
+                builder,
+                matrix,
+                0,
+                16,
+                0,
+                sprite.getU0(),
+                sprite.getV1(),
+                r,
+                g,
+                b,
+                a
+        );
+
+        addVertex(
+                builder,
+                matrix,
+                16,
+                16,
+                0,
+                sprite.getU1(),
+                sprite.getV1(),
+                r,
+                g,
+                b,
+                a
+        );
+
+        addVertex(
+                builder,
+                matrix,
+                16,
+                0,
+                0,
+                sprite.getU1(),
+                sprite.getV0(),
+                r,
+                g,
+                b,
+                a
+        );
+
+        BufferUploader.drawWithShader(
+                builder.end()
+        );
+
+        RenderSystem.disableBlend();
+
+        RenderSystem.setShaderColor(
+                1.0F,
+                1.0F,
+                1.0F,
+                1.0F
+        );
     }
 
     private void addVertex(VertexConsumer consumer,
-                           Matrix4f matrix,
-                           float x, float y, float z,
-                           float u, float v,
-                           int r, int g, int b, int a,
-                           int packedLight) {
-        consumer.vertex(matrix, x / 16.0F, y / 16.0F, z)
+            Matrix4f matrix,
+            float x,
+            float y,
+            float z,
+            float u,
+            float v,
+            int r,
+            int g,
+            int b,
+            int a) {
+        consumer.vertex(
+                matrix,
+                x / 16.0F,
+                y / 16.0F,
+                z
+        )
                 .uv(u, v)
-                .color(r, g, b, a)
+                .color(
+                r,
+                g,
+                b,
+                a
+        )
                 .endVertex();
     }
 }

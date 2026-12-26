@@ -22,7 +22,6 @@ import javax.annotation.Nonnull;
 import java.util.Set;
 
 public enum BlockCoolPipeEntity implements MultiBlockEntity, MultiBlockItem {
-
     cool(BlockEntityCoolPipe.class, 0),
     cool1(BlockEntityCool1Pipe.class, 1),
     cool2(BlockEntityCool2Pipe.class, 2),
@@ -30,7 +29,6 @@ public enum BlockCoolPipeEntity implements MultiBlockEntity, MultiBlockItem {
     cool4(BlockEntityCool4Pipe.class, 4),
 
     ;
-
 
     static String[] name = {"itempipes", "itempipes1", "itempipes2", "itempipes3", "itempipes4",};
     private final Class<? extends BlockEntityBase> teClass;
@@ -47,8 +45,6 @@ public enum BlockCoolPipeEntity implements MultiBlockEntity, MultiBlockItem {
     BlockCoolPipeEntity(final Class<? extends BlockEntityBase> teClass, final int itemMeta) {
         this.teClass = teClass;
         this.itemMeta = itemMeta;
-
-
     }
 
     public int getIDBlock() {
@@ -66,9 +62,9 @@ public enum BlockCoolPipeEntity implements MultiBlockEntity, MultiBlockItem {
         }
         if (this.teClass != null) {
             try {
-                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO, defaultState);
+                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO,
+                        defaultState);
             } catch (Exception e) {
-
             }
         }
     }
@@ -108,7 +104,6 @@ public enum BlockCoolPipeEntity implements MultiBlockEntity, MultiBlockItem {
         return this.name();
     }
 
-
     @Override
     public String getMainPath() {
         return "wiring";
@@ -118,7 +113,6 @@ public enum BlockCoolPipeEntity implements MultiBlockEntity, MultiBlockItem {
     public int getId() {
         return this.itemMeta;
     }
-
 
     @Override
     public boolean hasItem() {
@@ -168,11 +162,8 @@ public enum BlockCoolPipeEntity implements MultiBlockEntity, MultiBlockItem {
         return this.dummyTe;
     }
 
-
     @Override
     public boolean hasUniqueRender(ItemStack var1) {
         return true;
     }
-
-
 }

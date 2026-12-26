@@ -103,5 +103,4 @@ public class ItemRawIngot<T extends Enum<T> & SubEnum> extends ItemMain<T> imple
             return this.ID;
         }
     }
-
 }

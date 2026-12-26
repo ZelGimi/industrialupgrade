@@ -9,8 +9,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityGasWellDrill extends BlockEntityMultiBlockElement implements IDrill {
-
-
     public BlockEntityGasWellDrill(BlockPos pos, BlockState state) {
         super(BlockGasWellEntity.gas_well_drill, pos, state);
     }
@@ -24,5 +22,4 @@ public class BlockEntityGasWellDrill extends BlockEntityMultiBlockElement implem
     public BlockTileEntity getBlock() {
         return IUItem.gas_well.getBlock(getTeBlock());
     }
-
 }

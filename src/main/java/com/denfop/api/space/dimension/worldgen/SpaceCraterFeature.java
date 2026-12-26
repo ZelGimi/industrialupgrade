@@ -9,7 +9,6 @@ import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 
 public class SpaceCraterFeature extends Feature<SpaceFormationFeatureConfig> {
-
     public SpaceCraterFeature(final Codec<SpaceFormationFeatureConfig> codec) {
         super(codec);
     }
@@ -30,8 +29,10 @@ public class SpaceCraterFeature extends Feature<SpaceFormationFeatureConfig> {
         final int radius = Mth.nextInt(random, cfg.maxRadius() + 3, cfg.maxRadius() + 9);
         final int depth = Math.max(4, radius / 2);
 
-        SpaceFeatureUtils.carveSphere(level, center, radius, depth, radius, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), state -> !state.isAir());
-        SpaceFeatureUtils.paintShell(level, center, radius + 1, depth + 1, radius + 1, cfg.secondary(), state -> true);
+        SpaceFeatureUtils.carveSphere(level, center, radius, depth, radius, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(),
+                state -> !state.isAir());
+        SpaceFeatureUtils.paintShell(level, center, radius + 1, depth + 1, radius + 1, cfg.secondary(), state
+                -> true);
 
         final int rimRadius = radius + 3;
         for (int dx = -rimRadius; dx <= rimRadius; dx++) {

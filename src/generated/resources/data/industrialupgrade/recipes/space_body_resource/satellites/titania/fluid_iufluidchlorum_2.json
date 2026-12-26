@@ -1,0 +1,15 @@
+{
+  "type": "industrialupgrade:body_resource",
+  "body": "titania",
+  "chance": 80,
+  "inputs": [
+    {
+      "type": "fluid",
+      "amount": 2000,
+      "id": "industrialupgrade:iufluidchlorum"
+    }
+  ],
+  "maxChance": 100,
+  "percent": 80,
+  "roverType": "rocket"
+}

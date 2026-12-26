@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.blockentity.MultiBlockEntity;
@@ -11,10 +10,9 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityPhotonicReplicator extends BlockEntityBaseReplicator {
-
-
     public BlockEntityPhotonicReplicator(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismDouble("photonic_replicator_efficiency", 0.7D), BlocksPhotonicMachine.photonic_replicator, pos, state);
+        super(ModConfig.mechanismDouble("photonic_replicator_efficiency", 0.7D), BlocksPhotonicMachine.photonic_replicator,
+                pos, state);
     }
 
     @Override
@@ -29,5 +27,4 @@ public class BlockEntityPhotonicReplicator extends BlockEntityBaseReplicator {
     public BlockTileEntity getBlock() {
         return IUItem.pho_machine.getBlock(getTeBlock().getId());
     }
-
 }

@@ -19,7 +19,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class ItemStackRelocator extends ItemStackInventory {
-
     public final ItemStack itemStack1;
     private final boolean sneaking;
     public List<Point> points = new ArrayList<>();
@@ -47,7 +46,6 @@ public class ItemStackRelocator extends ItemStackInventory {
     @Override
     public void readContainer(final CustomPacketBuffer buffer) {
         super.readContainer(buffer);
-
     }
 
     public ContainerMenuBase<ItemStackRelocator> getGuiContainer(Player player) {
@@ -65,12 +63,9 @@ public class ItemStackRelocator extends ItemStackInventory {
         return new ScreenRelocator(isAdmin);
     }
 
-
     @Override
     public void addInventorySlot(final Inventory var1) {
-
     }
-
 
     @Nonnull
     public String getName() {
@@ -81,10 +76,7 @@ public class ItemStackRelocator extends ItemStackInventory {
         return false;
     }
 
-
     public int getStackSizeLimit() {
         return 64;
     }
-
-
 }

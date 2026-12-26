@@ -4,7 +4,6 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 
 public final class SpaceProjectionHelper {
-
     private SpaceProjectionHelper() {
     }
 
@@ -28,14 +27,14 @@ public final class SpaceProjectionHelper {
         double z2 = y * sinP + z1 * cosP;
 
         double cameraZ = z2 + camera.getDistance();
-        return new CameraSpacePoint((float) x1, (float) y2, (float) cameraZ);
+        return new CameraSpacePoint((float) x1,(float) y2,(float) cameraZ);
     }
 
     public static ProjectedPoint project(Vec3 world,
-                                         SpaceMapCamera camera,
-                                         float centerX,
-                                         float centerY,
-                                         float focalLength) {
+            SpaceMapCamera camera,
+            float centerX,
+            float centerY,
+            float focalLength) {
         CameraSpacePoint cam = worldToCamera(world, camera);
         if (cam.z <= 1.0f) {
             return new ProjectedPoint(0, 0, cam.z, false, 0);
@@ -48,9 +47,9 @@ public final class SpaceProjectionHelper {
     }
 
     public static float projectRadius(float worldRadius,
-                                      Vec3 world,
-                                      SpaceMapCamera camera,
-                                      float focalLength) {
+            Vec3 world,
+            SpaceMapCamera camera,
+            float focalLength) {
         CameraSpacePoint cam = worldToCamera(world, camera);
         if (cam.z <= 1.0f) {
             return 0.0f;

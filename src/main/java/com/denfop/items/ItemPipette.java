@@ -1,6 +1,5 @@
 package com.denfop.items;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUCore;
 import com.denfop.tabs.IItemTab;
@@ -24,10 +23,8 @@ import org.jetbrains.annotations.Nullable;
 import java.util.List;
 
 public class ItemPipette extends ItemFluidContainer implements IItemTab {
-
     public ItemPipette() {
         super(10000, ModConfig.itemInt("pipette_capacity", 1));
-
     }
 
     @Override
@@ -40,7 +37,6 @@ public class ItemPipette extends ItemFluidContainer implements IItemTab {
     public CreativeModeTab getItemCategory() {
         return IUCore.ItemTab;
     }
-
 
     @Override
     public void fillItemCategory(CreativeModeTab p_41391_, NonNullList<ItemStack> p_41392_) {
@@ -57,20 +53,15 @@ public class ItemPipette extends ItemFluidContainer implements IItemTab {
             FluidStack fluid = handler.getFluidInTank(0);
 
             if (!fluid.isEmpty()) {
-
                 handler.drain(fluid.getAmount(), IFluidHandler.FluidAction.EXECUTE);
                 return InteractionResultHolder.success(player.getItemInHand(hand));
             }
-
         }
 
         return InteractionResultHolder.pass(player.getItemInHand(hand));
     }
 
-
     public boolean canfill(Fluid fluid) {
         return true;
     }
-
-
 }

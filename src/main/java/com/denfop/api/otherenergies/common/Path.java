@@ -6,8 +6,6 @@ import net.minecraft.core.Direction;
 import java.util.ArrayList;
 
 public class Path {
-
-
     final ISink target;
     final Direction targetDirection;
     public ArrayList<ConductorInfo> conductorList = new ArrayList<>();
@@ -22,12 +20,10 @@ public class Path {
             if (this.target.getTick() != tick) {
                 this.target.addTick(tick);
                 this.target.setPastEnergy(this.target.getPerEnergy());
-
             }
             this.target.addPerEnergy(adding);
         }
     }
-
 
     public ISink getSink() {
         return target;

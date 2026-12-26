@@ -7,7 +7,6 @@ import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.network.chat.Component;
 
 public class PollutionAnalyzerButton extends AbstractWidget {
-
     private final PressAction pressAction;
     private final int accentColor;
     private boolean selected;
@@ -47,16 +46,21 @@ public class PollutionAnalyzerButton extends AbstractWidget {
         int textColor = this.active ? 0xFFF1F7FF : 0xFF7E8A9A;
 
         graphics.fill(this.getX(), this.getY(), this.getX() + this.width, this.getY() + this.height, outer);
-        graphics.fill(this.getX() + 1, this.getY() + 1, this.getX() + this.width - 1, this.getY() + this.height - 1, innerBottom);
-        graphics.fill(this.getX() + 2, this.getY() + 2, this.getX() + this.width - 2, this.getY() + this.height / 2, innerTop);
+        graphics.fill(this.getX() + 1, this.getY() + 1, this.getX() + this.width - 1, this.getY() + this.height
+                - 1, innerBottom);
+        graphics.fill(this.getX() + 2, this.getY() + 2, this.getX() + this.width - 2, this.getY() + this.height / 2,
+                innerTop);
 
-        graphics.fill(this.getX() + 3, this.getY() + this.height - 5, this.getX() + this.width - 3, this.getY() + this.height - 2,
+        graphics.fill(this.getX() + 3, this.getY() + this.height - 5, this.getX() + this.width - 3, this.getY()
+                + this.height - 2,
                 0xFF000000 | (accentColor & 0xFFFFFF));
 
         if (selected) {
-            graphics.fill(this.getX() + 2, this.getY() + 2, this.getX() + this.width - 2, this.getY() + 4, 0x60FFFFFF);
+            graphics.fill(this.getX() + 2, this.getY() + 2, this.getX() + this.width - 2, this.getY() + 4,
+                    0x60FFFFFF);
         } else if (hovered) {
-            graphics.fill(this.getX() + 2, this.getY() + 2, this.getX() + this.width - 2, this.getY() + 4, 0x30FFFFFF);
+            graphics.fill(this.getX() + 2, this.getY() + 2, this.getX() + this.width - 2, this.getY() + 4,
+                    0x30FFFFFF);
         }
 
         graphics.drawCenteredString(

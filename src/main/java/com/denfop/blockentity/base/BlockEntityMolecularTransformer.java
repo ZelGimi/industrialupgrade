@@ -1,6 +1,5 @@
 package com.denfop.blockentity.base;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.Recipes;
@@ -52,7 +51,6 @@ import static net.minecraft.world.item.ItemDisplayContext.GROUND;
 
 public class BlockEntityMolecularTransformer extends BlockEntityElectricMachine implements
         IUpdatableTileEvent, IUpdateTick, IHasRecipe, IIsMolecular {
-
     public double[] energyShare;
     public boolean queue;
     public byte redstoneMode;
@@ -77,7 +75,8 @@ public class BlockEntityMolecularTransformer extends BlockEntityElectricMachine 
     private BakedModel[] transformedModel;
 
     public BlockEntityMolecularTransformer(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismDouble("molecular_transformer_energy_storage", 0.0D), 14, 0, BlockMolecularEntity.molecular, pos, state);
+        super(ModConfig.mechanismDouble("molecular_transformer_energy_storage", 0.0D), 14, 0, BlockMolecularEntity.molecular,
+                pos, state);
         this.queue = false;
         this.redstoneMode = 0;
         this.outputSlot = new InventoryOutput[4];
@@ -126,7 +125,6 @@ public class BlockEntityMolecularTransformer extends BlockEntityElectricMachine 
                 "molecular",
                 new BaseMachineRecipe(new Input(input.getInput(stack)), new RecipeOutput(nbt, stack1))
         );
-
     }
 
     public MultiBlockEntity getTeBlock() {
@@ -142,10 +140,7 @@ public class BlockEntityMolecularTransformer extends BlockEntityElectricMachine 
     }
 
     public void init() {
-
-
         addrecipe(new ItemStack(Items.WITHER_SKELETON_SKULL, 1), new ItemStack(Items.NETHER_STAR, 1), 4000000D);
-
 
         addrecipe(
                 new ItemStack(IUItem.nuclear_res.getItem(ItemNuclearResource.Types.plutonium)),
@@ -155,12 +150,12 @@ public class BlockEntityMolecularTransformer extends BlockEntityElectricMachine 
 
         addrecipe("forge:ingots/Spinel", new ItemStack(IUItem.iuingot.getStack(5), 1), 2500000);
 
-        addrecipe(new ItemStack(IUItem.photoniy.getItem()), new ItemStack(IUItem.photoniy_ingot.getItem()), 12000000D);
+        addrecipe(new ItemStack(IUItem.photoniy.getItem()), new ItemStack(IUItem.photoniy_ingot.getItem()),
+                12000000D);
 
         addrecipe(new ItemStack(Blocks.NETHERRACK), new ItemStack(Items.GUNPOWDER, 2), 70000D);
 
         addrecipe(new ItemStack(Blocks.SAND), new ItemStack(Blocks.GRAVEL, 1), 45000D);
-
 
         addrecipe("forge:ingots/Iridium", new ItemStack(IUItem.core.getStack(0), 1), 1500D);
 
@@ -180,13 +175,12 @@ public class BlockEntityMolecularTransformer extends BlockEntityElectricMachine 
 
         addrecipe(new ItemStack(IUItem.core.getStack(7), 4), new ItemStack(IUItem.core.getStack(8)), 900000000D);
 
-        addrecipe(new ItemStack(IUItem.core.getStack(8), 4), new ItemStack(IUItem.core.getStack(9)), 2700000000D);
-        addrecipe(new ItemStack(IUItem.core.getStack(9), 4), new ItemStack(IUItem.core.getStack(10)), 4500000000D);
+        addrecipe(new ItemStack(IUItem.core.getStack(8), 3), new ItemStack(IUItem.core.getStack(9)), 2700000000D);
+        addrecipe(new ItemStack(IUItem.core.getStack(9), 3), new ItemStack(IUItem.core.getStack(10)), 4500000000D);
 
-        addrecipe(new ItemStack(IUItem.core.getStack(10), 4), new ItemStack(IUItem.core.getStack(11)), 9000000000D);
-        addrecipe(new ItemStack(IUItem.core.getStack(11), 4), new ItemStack(IUItem.core.getStack(12)), 12000000000D);
-        addrecipe(new ItemStack(IUItem.core.getStack(12), 4), new ItemStack(IUItem.core.getStack(13)), 21000000000D);
-
+        addrecipe(new ItemStack(IUItem.core.getStack(10), 3), new ItemStack(IUItem.core.getStack(11)), 9000000000D);
+        addrecipe(new ItemStack(IUItem.core.getStack(11), 3), new ItemStack(IUItem.core.getStack(12)), 12000000000D);
+        addrecipe(new ItemStack(IUItem.core.getStack(12), 3), new ItemStack(IUItem.core.getStack(13)), 21000000000D);
 
         addrecipe(new ItemStack(IUItem.crafting_elements.getStack(649), 8), new ItemStack(IUItem.crafting_elements.getStack(645)),
                 20000000D
@@ -212,8 +206,6 @@ public class BlockEntityMolecularTransformer extends BlockEntityElectricMachine 
                 new ItemStack(IUItem.photoniy.getItem()),
                 1450000D
         );
-
-
     }
 
     public List<Double> getTime(int i) {
@@ -244,11 +236,9 @@ public class BlockEntityMolecularTransformer extends BlockEntityElectricMachine 
             redstoneMode = (byte) DecoderHandler.decode(customPacketBuffer);
             differenceenergy = (double) DecoderHandler.decode(customPacketBuffer);
             perenergy = (double) DecoderHandler.decode(customPacketBuffer);
-
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     @Override
@@ -304,7 +294,6 @@ public class BlockEntityMolecularTransformer extends BlockEntityElectricMachine 
             EncoderHandler.encode(packet, redstoneMode);
             EncoderHandler.encode(packet, energy, false);
             EncoderHandler.encode(packet, output_stack);
-
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -324,7 +313,6 @@ public class BlockEntityMolecularTransformer extends BlockEntityElectricMachine 
             output_stack = (ItemStack[]) DecoderHandler.decode(customPacketBuffer);
             for (int i = 0; i < Objects.requireNonNull(output_stack).length; i++) {
                 if (!output_stack[i].isEmpty()) {
-
                     this.bakedModel[i] = Minecraft.getInstance().getItemRenderer().getModel(
                             output_stack[i],
                             this.getWorld(),
@@ -362,7 +350,6 @@ public class BlockEntityMolecularTransformer extends BlockEntityElectricMachine 
         }
         this.queue = nbttagcompound.getBoolean("queue");
         this.redstoneMode = nbttagcompound.getByte("redstoneMode");
-
     }
 
     public CompoundTag writeToNBT(CompoundTag nbttagcompound) {
@@ -374,11 +361,11 @@ public class BlockEntityMolecularTransformer extends BlockEntityElectricMachine 
             nbttagcompound.putDouble("energySlots" + i, this.energySlots[i]);
         }
         return nbttagcompound;
-
     }
 
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player entityPlayer, ContainerMenuBase<? extends CustomWorldContainer> isAdmin) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player entityPlayer,
+            ContainerMenuBase<? extends CustomWorldContainer> isAdmin) {
         return new ScreenMolecularTransformer((ContainerMenuBaseMolecular) isAdmin);
     }
 
@@ -387,14 +374,14 @@ public class BlockEntityMolecularTransformer extends BlockEntityElectricMachine 
             return;
         }
         if (event == 0) {
-            this.redstoneMode = (byte) (this.redstoneMode + 1);
+            this.redstoneMode = (byte)(this.redstoneMode + 1);
             if (this.redstoneMode >= 8) {
                 this.redstoneMode = 0;
             }
             new PacketUpdateFieldTile(this, "redstoneMode", this.redstoneMode);
         }
         if (event == -1) {
-            this.redstoneMode = (byte) (this.redstoneMode - 1);
+            this.redstoneMode = (byte)(this.redstoneMode - 1);
             if (this.redstoneMode < 0) {
                 this.redstoneMode = 7;
             }
@@ -427,11 +414,11 @@ public class BlockEntityMolecularTransformer extends BlockEntityElectricMachine 
     }
 
     public void operateOnce(int i, List<ItemStack> processResult) {
-
         this.inputSlot[i].consume();
         this.outputSlot[i].addAll(processResult);
         this.energySlots[i] = 0;
-        if (!this.inputSlot[i].continue_process(this.output[i]) || !this.outputSlot[i].canAdd(output[i].getRecipe().output.items)) {
+        if (!this.inputSlot[i].continue_process(this.output[i]) || !this.outputSlot[i].canAdd(output[i].getRecipe().output
+                .items)) {
             getOutput(i);
         }
         setOverclockRates();
@@ -443,12 +430,11 @@ public class BlockEntityMolecularTransformer extends BlockEntityElectricMachine 
             this.outputSlot[index].addAll(processResult);
         }
         this.energySlots[index] = 0;
-        if (!this.inputSlot[index].continue_process(this.output[index]) || !this.outputSlot[index].canAdd(output[index].getRecipe().output.items)) {
+        if (!this.inputSlot[index].continue_process(this.output[index]) || !this.outputSlot[index].canAdd(output[index]
+                .getRecipe().output.items)) {
             getOutput(index);
         }
         setOverclockRates();
-
-
     }
 
     @Override
@@ -502,11 +488,9 @@ public class BlockEntityMolecularTransformer extends BlockEntityElectricMachine 
             this.setOverclockRates();
             new PacketUpdateFieldTile(this, "redstoneMode", this.redstoneMode);
         }
-
     }
 
     public void updateField(String name, CustomPacketBuffer is) {
-
         if (name.equals("redstoneMode")) {
             try {
                 this.redstoneMode = (byte) DecoderHandler.decode(is);
@@ -572,7 +556,6 @@ public class BlockEntityMolecularTransformer extends BlockEntityElectricMachine 
                     this.energySlots[i] = 0;
                 }
             } else {
-
                 if (inputSlot[i].isEmpty() || !this.inputSlot[i].continue_proccess(this.outputSlot[i])) {
                     this.maxEnergySlots[i] = 0;
                     this.energySlots[i] = 0;
@@ -601,7 +584,6 @@ public class BlockEntityMolecularTransformer extends BlockEntityElectricMachine 
             }
         }
         this.energy.setCapacity(newStorage);
-
     }
 
     public void updateEntityServer() {
@@ -644,11 +626,9 @@ public class BlockEntityMolecularTransformer extends BlockEntityElectricMachine 
                     this.guiProgress[i] = 0;
                     setActive(false);
                 }
-
             } else {
                 if (output != null && this.inputSlot[i].continue_proccess(this.outputSlot[i])) {
                     active = true;
-
 
                     int size;
                     ItemStack output1 = this.output[i].getRecipe().output.items.get(0);
@@ -665,7 +645,6 @@ public class BlockEntityMolecularTransformer extends BlockEntityElectricMachine 
                         this.setOverclockRates();
                     }
 
-
                     this.guiProgress[i] = (Math.ceil(this.energySlots[i]) / this.maxEnergySlots[i]);
 
                     if (this.guiProgress[i] >= 1) {
@@ -678,7 +657,6 @@ public class BlockEntityMolecularTransformer extends BlockEntityElectricMachine 
                     }
                     setActive(false);
                 }
-
             }
             if (getActive() && output == null) {
                 setActive(false);
@@ -690,7 +668,6 @@ public class BlockEntityMolecularTransformer extends BlockEntityElectricMachine 
             }
             setActive(true);
             setOverclockRates();
-
         }
         for (int ii = 0; ii < maxAmount; ii++) {
             if (!this.outputSlot[ii].isEmpty() && this.getWorld().getGameTime() % 10 == 0) {
@@ -722,7 +699,7 @@ public class BlockEntityMolecularTransformer extends BlockEntityElectricMachine 
             for (int i = 0; i < size; i++) {
                 double need = maxEnergySlots[i] - energySlots[i];
                 if (need > 0) {
-                    energyShare[i] = Math.max(Math.min(minEnergyPerSlot, need), (inputEnergy * need / totalNeed));
+                    energyShare[i] = Math.max(Math.min(minEnergyPerSlot, need),(inputEnergy * need / totalNeed));
                     energySlots[i] += energyShare[i];
                     inputEnergy -= energyShare[i];
                 }
@@ -737,12 +714,9 @@ public class BlockEntityMolecularTransformer extends BlockEntityElectricMachine 
                 }
             }
         }
-
-
     }
 
     public MachineRecipe getOutput(int i) {
-
         this.output[i] = this.inputSlot[i].process();
         if (this.output[i] != null) {
             output_stack[i] = this.output[i].getRecipe().output.items.get(0);
@@ -757,14 +731,12 @@ public class BlockEntityMolecularTransformer extends BlockEntityElectricMachine 
         return Math.min(this.guiProgress[i], 1);
     }
 
-
     public String getStartSoundFile() {
         return "Machines/molecular.ogg";
     }
 
     @Override
     public void onUpdate() {
-
         for (int i = 0; i < 4; i++) {
             if (this.inputSlot[i].get(0).getItem() instanceof EnchantedBookItem) {
                 this.need = true;
@@ -805,12 +777,10 @@ public class BlockEntityMolecularTransformer extends BlockEntityElectricMachine 
         }
         new PacketUpdateFieldTile(this, "output", this.output_stack);
         this.setOverclockRates();
-
     }
 
     @Override
     public SoundEvent getSound() {
         return EnumSound.molecular.getSoundEvent();
     }
-
 }

@@ -23,16 +23,17 @@ import net.minecraft.resources.ResourceLocation;
 import javax.annotation.Nonnull;
 
 public class WaterRotorUpgradeCategory extends ScreenMain implements IRecipeCategory<WaterRotorUpgradeHandler> {
-
     private final IDrawableStatic bg;
     JeiInform jeiInform;
 
     public WaterRotorUpgradeCategory(
             IGuiHelper guiHelper, JeiInform jeiInform
     ) {
-        super(((BlockEntityUpgradeMachineFactory) BlockBaseMachine3Entity.upgrade_machine.getDummyTe()).getGuiContainer(Minecraft.getInstance().player));
+        super(((BlockEntityUpgradeMachineFactory) BlockBaseMachine3Entity.upgrade_machine.getDummyTe()).getGuiContainer(Minecraft
+                .getInstance().player));
 
-        bg = guiHelper.createDrawable(new ResourceLocation(Constants.MOD_ID, "textures/gui/guirotorsupgrade_jei" +
+        bg = guiHelper.createDrawable(new ResourceLocation(Constants.MOD_ID, "textures/gui/guirotorsupgrade_jei"
+                +
                         ".png"), 5, 5, 140,
                 80
         );
@@ -51,13 +52,11 @@ public class WaterRotorUpgradeCategory extends ScreenMain implements IRecipeCate
         return Localization.translate(ItemStackHelper.fromData(IUItem.basemachine2, 1, 44).getDescriptionId());
     }
 
-
     @Nonnull
     @Override
     public IDrawable getBackground() {
         return bg;
     }
-
 
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, WaterRotorUpgradeHandler recipe, IFocusGroup focuses) {
@@ -68,6 +67,4 @@ public class WaterRotorUpgradeCategory extends ScreenMain implements IRecipeCate
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guirotorsupgrade_jei.png");
     }
-
-
 }

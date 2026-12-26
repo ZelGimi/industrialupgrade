@@ -15,11 +15,9 @@ import java.util.Iterator;
 import java.util.List;
 
 public class ScreenWirelessMineralQuarry<T extends ContainerMenuWirelessMineralQuarry> extends ScreenMain<ContainerMenuWirelessMineralQuarry> {
-
-
     public ScreenWirelessMineralQuarry(ContainerMenuWirelessMineralQuarry guiContainer) {
         super(guiContainer);
-        this.addComponent(new ScreenWidget(this, 10, (this.imageHeight - 80) / 2,
+        this.addComponent(new ScreenWidget(this, 10,(this.imageHeight - 80) / 2,
                 EnumTypeComponent.ENERGY,
                 new WidgetDefault<>((this.container.base).energy)
         ));
@@ -57,7 +55,7 @@ public class ScreenWirelessMineralQuarry<T extends ContainerMenuWirelessMineralQ
                 int colmax = vein.getMaxCol();
                 boolean isOil = vein.getType() == Type.OIL;
                 String name_vein;
-                name_vein = com.denfop.utils.ModUtils.cleanComponentString(this.container.base.itemStacks.get(j).getDisplayName().getString());
+                name_vein = this.container.base.itemStacks.get(j).getHoverName().getString();
                 j++;
                 new TooltipWidget(this, 130, 8 + i * 18, 18, 18)
                         .withTooltip(name_vein + " " + col + (isOil ? "mb" : "") + "/" + colmax + (
@@ -71,16 +69,16 @@ public class ScreenWirelessMineralQuarry<T extends ContainerMenuWirelessMineralQ
     }
 
     @Override
-    protected void drawGuiContainerBackgroundLayer(GuiGraphics poseStack, final float partialTicks, final int mouseX, final int mouseY) {
+    protected void drawGuiContainerBackgroundLayer(GuiGraphics poseStack, final float partialTicks, final int mouseX,
+            final int mouseY) {
         super.drawGuiContainerBackgroundLayer(poseStack, partialTicks, mouseX, mouseY);
         this.bindTexture();
         for (int i = 0, j = 0; i < 4; i++) {
             if (!this.container.base.invslot.get(i).isEmpty() && j < this.container.base.veinList.size()) {
-
                 final int finalJ = j;
                 ItemStack stack = this.container.base.itemStacks.get(finalJ);
                 stack.setCount(1);
-                new ItemStackWidget(this, 130, 8 + i * 18, () -> stack).drawBackground(poseStack,
+                new ItemStackWidget(this, 130, 8 + i * 18,() -> stack).drawBackground(poseStack,
                         guiLeft,
                         guiTop
                 );
@@ -95,5 +93,4 @@ public class ScreenWirelessMineralQuarry<T extends ContainerMenuWirelessMineralQ
     public ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine.png");
     }
-
 }

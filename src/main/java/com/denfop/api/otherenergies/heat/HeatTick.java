@@ -5,7 +5,6 @@ import java.util.List;
 import java.util.Objects;
 
 public class HeatTick<T, E> {
-
     private final T source;
     LinkedList<IHeatConductor> conductors = new LinkedList<>();
     private List<E> energyPaths;
@@ -13,7 +12,6 @@ public class HeatTick<T, E> {
     public HeatTick(T source, List<E> list) {
         this.source = source;
         this.energyPaths = list;
-
     }
 
     public LinkedList<IHeatConductor> getConductors() {
@@ -28,7 +26,6 @@ public class HeatTick<T, E> {
         return source;
     }
 
-
     @Override
     public boolean equals(final Object o) {
         if (this == o) {
@@ -40,7 +37,6 @@ public class HeatTick<T, E> {
         HeatTick that = (HeatTick) o;
         return source == that.source;
     }
-
 
     @Override
     public int hashCode() {
@@ -54,6 +50,4 @@ public class HeatTick<T, E> {
     public void setList(final List<E> energyPaths) {
         this.energyPaths = energyPaths;
     }
-
-
 }

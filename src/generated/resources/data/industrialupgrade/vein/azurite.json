@@ -1,0 +1,31 @@
+{
+  "type": "small",
+  "colors": [],
+  "deposit_meta": 7,
+  "enabled": true,
+  "heavy_ore": {
+    "id": "industrialupgrade:heavyore/azurite",
+    "meta": 7
+  },
+  "inputs": [
+    {
+      "chance": 55,
+      "id": "minecraft:copper_ore",
+      "meta": 0
+    },
+    {
+      "chance": 23,
+      "id": "minecraft:lapis_ore",
+      "meta": 0
+    },
+    {
+      "chance": 21,
+      "id": "minecraft:redstone_ore",
+      "meta": 0,
+      "properties": {
+        "lit": "false"
+      }
+    }
+  ],
+  "meta": 7
+}

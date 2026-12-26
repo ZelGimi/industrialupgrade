@@ -8,7 +8,6 @@ import com.denfop.containermenu.ContainerMenuEnchanterBooks;
 import net.minecraft.resources.ResourceLocation;
 
 public class ScreenEnchanterBooks<T extends ContainerMenuEnchanterBooks> extends ScreenMain<ContainerMenuEnchanterBooks> {
-
     public ScreenEnchanterBooks(ContainerMenuEnchanterBooks guiContainer) {
         super(guiContainer);
         this.addComponent(new ScreenWidget(this, 130, 55, EnumTypeComponent.ENERGY,
@@ -23,10 +22,8 @@ public class ScreenEnchanterBooks<T extends ContainerMenuEnchanterBooks> extends
         ));
     }
 
-
     @Override
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine.png");
     }
-
 }

@@ -14,14 +14,11 @@ import java.util.Collections;
 import java.util.List;
 
 public class BlockEntityAdvSolarGenerator extends BlockEntitySolarGeneratorEnergy {
-
     public static final double cof = 2;
     private static final List<AABB> aabbs = Collections.singletonList(new AABB(-0.1, 0.0D, 0, 1.1, 1.0D, 1));
 
     public BlockEntityAdvSolarGenerator(BlockPos pos, BlockState state) {
-
         super(cof, BlockAdvSolarEnergyEntity.adv_se_gen, pos, state);
-
     }
 
     public MultiBlockEntity getTeBlock() {
@@ -37,9 +34,7 @@ public class BlockEntityAdvSolarGenerator extends BlockEntitySolarGeneratorEnerg
         return EnumTypeStyle.ADVANCED;
     }
 
-
     public List<AABB> getAabbs(boolean forCollision) {
         return aabbs;
     }
-
 }

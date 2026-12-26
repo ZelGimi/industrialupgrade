@@ -4,7 +4,6 @@ import com.denfop.blockentity.mechanism.BlockEntityBrewingPlant;
 import net.minecraft.world.entity.player.Player;
 
 public class ContainerMenuBrewingPlant extends ContainerMenuFullInv<BlockEntityBrewingPlant> {
-
     public ContainerMenuBrewingPlant(final Player player, final BlockEntityBrewingPlant base) {
         super(player, base);
         this.addSlotToContainer(new SlotInvSlot(base.inputSlotA, 0, 20, 35));
@@ -17,6 +16,4 @@ public class ContainerMenuBrewingPlant extends ContainerMenuFullInv<BlockEntityB
                 0, -20, 84
         ));
     }
-
-
 }

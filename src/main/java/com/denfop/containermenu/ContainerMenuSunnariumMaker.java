@@ -5,7 +5,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.Slot;
 
 public class ContainerMenuSunnariumMaker extends ContainerMenuFullInv<BlockEntitySunnariumMaker> {
-
     public ContainerMenuSunnariumMaker(Player entityPlayer, BlockEntitySunnariumMaker tileEntity1) {
         this(entityPlayer, tileEntity1, 167, 152, 8);
     }
@@ -70,10 +69,8 @@ public class ContainerMenuSunnariumMaker extends ContainerMenuFullInv<BlockEntit
         }
 
         for (col = 0; col < 9; ++col) {
-            this.addSlotToContainer(new Slot(entityPlayer.getInventory(), col, xStart + col * 18, height + -25));
+            this.addSlotToContainer(new Slot(entityPlayer.getInventory(), col, xStart + col * 18, height +
+                    -25));
         }
-
     }
-
-
 }

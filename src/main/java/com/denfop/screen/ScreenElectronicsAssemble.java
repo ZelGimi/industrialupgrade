@@ -20,11 +20,9 @@ import java.util.List;
 
 @OnlyIn(Dist.CLIENT)
 public class ScreenElectronicsAssemble<T extends ContainerMenuElectronicsAssembler> extends ScreenMain<ContainerMenuElectronicsAssembler> {
-
     public final ContainerMenuElectronicsAssembler container;
     int pointer;
     int prevPointer;
-
 
     boolean hover;
 
@@ -34,7 +32,6 @@ public class ScreenElectronicsAssemble<T extends ContainerMenuElectronicsAssembl
         super(container1);
         this.container = container1;
         this.componentList.clear();
-
     }
 
     @Override
@@ -45,7 +42,7 @@ public class ScreenElectronicsAssemble<T extends ContainerMenuElectronicsAssembl
     }
 
     public void handleUpgradeTooltip(int mouseX, int mouseY) {
-        if (mouseX >= 3 && mouseX <= 13 && mouseY >= 3 && mouseY <= 13) {
+        if (mouseX >= 3 && mouseX < 13 && mouseY >= 3 && mouseY < 13) {
             List<String> text = new ArrayList<>();
             text.add(Localization.translate("electronics_assembler.info"));
             List<String> compatibleUpgrades = new ArrayList<>();
@@ -110,14 +107,11 @@ public class ScreenElectronicsAssemble<T extends ContainerMenuElectronicsAssembl
                 prevPointer = 1;
             }
 
-
             if (prevPointer == 0) {
                 pointer++;
             } else {
                 pointer--;
             }
-
-
         }
     }
 
@@ -127,7 +121,7 @@ public class ScreenElectronicsAssemble<T extends ContainerMenuElectronicsAssembl
         super.drawGuiContainerBackgroundLayer(poseStack, f, x, y);
 
         bindTexture(getTexture());
-        int progress = (int) (34.0F * this.container.base.componentProgress.getBar());
+        int progress = (int)(34.0F * this.container.base.componentProgress.getBar());
         this.drawTexturedModalRect(poseStack, this.guiLeft + 85, this.guiTop + 24, 177, 1, progress, 20);
         if (hover) {
             this.drawTexturedModalRect(poseStack, this.guiLeft + 7, this.guiTop + 62, 177, 32, 12, 12);
@@ -150,15 +144,15 @@ public class ScreenElectronicsAssemble<T extends ContainerMenuElectronicsAssembl
                 if (i == 3) {
                     y1 = 172;
                 }
-                this.drawTexturedModalRect(poseStack, this.guiLeft + 20 + k, this.guiTop + 66, 1 + k, y1, 1, 4);
+                this.drawTexturedModalRect(poseStack, this.guiLeft + 20 + k, this.guiTop + 66, 1 + k, y1, 1,
+                        4);
                 k++;
             }
-            this.drawTexturedModalRect(poseStack, this.guiLeft + pointer - 1, this.guiTop + 68, 177, 25, 4, 4);
-
+            this.drawTexturedModalRect(poseStack, this.guiLeft + pointer - 1, this.guiTop + 68, 177, 25, 4,
+                    4);
         }
         bindTexture(new ResourceLocation("industrialupgrade", "textures/gui/infobutton.png"));
         this.drawTexturedRect(poseStack, 3.0D, 3.0D, 10.0D, 10.0D, 0.0D, 0.0D);
-
     }
 
     public String getName() {
@@ -168,5 +162,4 @@ public class ScreenElectronicsAssemble<T extends ContainerMenuElectronicsAssembl
     public ResourceLocation getTexture() {
         return new ResourceLocation(Constants.TEXTURES, "textures/gui/guielectronicsassemble.png");
     }
-
 }

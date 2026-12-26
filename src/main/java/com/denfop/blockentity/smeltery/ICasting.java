@@ -7,7 +7,6 @@ import com.denfop.componets.ComponentProgress;
 import com.denfop.inventory.Inventory;
 
 public interface ICasting extends IMultiElement {
-
     ComponentProgress getProgress();
 
     FluidHandlerRecipe getFluid_handler();
@@ -15,5 +14,4 @@ public interface ICasting extends IMultiElement {
     InventoryOutput getOutputSlot();
 
     Inventory getInputSlotB();
-
 }

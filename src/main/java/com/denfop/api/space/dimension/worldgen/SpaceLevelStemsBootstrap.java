@@ -13,7 +13,6 @@ import net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator;
 import net.minecraft.world.level.levelgen.NoiseGeneratorSettings;
 
 public final class SpaceLevelStemsBootstrap {
-
     private SpaceLevelStemsBootstrap() {
     }
 

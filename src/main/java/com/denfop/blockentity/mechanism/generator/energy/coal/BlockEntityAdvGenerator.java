@@ -29,7 +29,6 @@ import java.io.IOException;
 import java.util.List;
 
 public class BlockEntityAdvGenerator extends BlockEntityBaseGenerator implements IType {
-
     public final Inventory fuelSlot = new Inventory(this, Inventory.TypeItemSlot.INPUT, 1) {
         @Override
         public boolean canPlaceItem(final int index, final ItemStack stack) {
@@ -39,10 +38,10 @@ public class BlockEntityAdvGenerator extends BlockEntityBaseGenerator implements
 
     private final double coef;
 
-
     public int itemFuelTime = 0;
 
-    public BlockEntityAdvGenerator(double coef, int maxstorage, int tier, MultiBlockEntity multiTileBlock, BlockPos pos, BlockState state) {
+    public BlockEntityAdvGenerator(double coef, int maxstorage, int tier, MultiBlockEntity multiTileBlock,
+            BlockPos pos, BlockState state) {
         super(
                 coef * (double) Math.round(10.0F * 1),
                 tier,
@@ -57,7 +56,6 @@ public class BlockEntityAdvGenerator extends BlockEntityBaseGenerator implements
         if (this.getActive()) {
             ModUtils.showFlames(this.getWorld(), this.getBlockPos(), this.getFacing());
         }
-
     }
 
     @Override
@@ -68,7 +66,6 @@ public class BlockEntityAdvGenerator extends BlockEntityBaseGenerator implements
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     @Override
@@ -89,7 +86,6 @@ public class BlockEntityAdvGenerator extends BlockEntityBaseGenerator implements
         if (Keyboard.isKeyDown(Keyboard.KEY_LSHIFT)) {
             tooltip.add(Localization.translate("iu.info_upgrade_energy") + this.coef);
         }
-
 
         super.addInformation(stack, tooltip);
     }
@@ -112,7 +108,6 @@ public class BlockEntityAdvGenerator extends BlockEntityBaseGenerator implements
     }
 
     public boolean gainFuel() {
-
         int fuelValue = this.consumeFuel() / 4;
         if (fuelValue == 0) {
             return false;
@@ -123,10 +118,8 @@ public class BlockEntityAdvGenerator extends BlockEntityBaseGenerator implements
         }
     }
 
-
     public ItemStack consume(int amount) {
         ItemStack ret = ItemStack.EMPTY;
-
 
         ItemStack stack = this.fuelSlot.get(0);
         if (!stack.isEmpty() && (ModUtils.getSize(stack) == 1 || !stack.getItem().hasCraftingRemainingItem(stack))) {
@@ -135,7 +128,8 @@ public class BlockEntityAdvGenerator extends BlockEntityBaseGenerator implements
             if (ModUtils.getSize(stack) == currentAmount) {
                 if (stack.getItem().hasCraftingRemainingItem(stack)) {
                     ItemStack container = stack.getItem().getCraftingRemainingItem(stack);
-                    if (container.isEmpty() && container.isDamageableItem() && DamageHandler.getDamage(container) > DamageHandler.getMaxDamage(
+                    if (container.isEmpty() && container.isDamageableItem() && DamageHandler.getDamage(container) > DamageHandler
+                            .getMaxDamage(
                             container)) {
                         container = ItemStack.EMPTY;
                     }
@@ -151,25 +145,24 @@ public class BlockEntityAdvGenerator extends BlockEntityBaseGenerator implements
             ret = ModUtils.setSize(stack, currentAmount);
         }
 
-
         return ret;
     }
 
     public int gaugeStorageScaled(int i) {
-        return (int) (this.energy.getEnergy() * (double) i / this.energy.getCapacity());
+        return (int)(this.energy.getEnergy() * (double) i / this.energy.getCapacity());
     }
 
     public double getEnergy() {
         return this.energy.getEnergy();
     }
 
-
     public ContainerMenuGenerator getGuiContainer(Player entityPlayer) {
         return new ContainerMenuGenerator(entityPlayer, this);
     }
 
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player entityPlayer, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player entityPlayer,
+            ContainerMenuBase<? extends CustomWorldContainer> menu) {
         return new ScreenGenerator((ContainerMenuGenerator) menu);
     }
 
@@ -180,7 +173,6 @@ public class BlockEntityAdvGenerator extends BlockEntityBaseGenerator implements
     public String getOperationSoundFile() {
         return "Generators/GeneratorLoop.ogg";
     }
-
 
     public void readFromNBT(CompoundTag nbt) {
         super.readFromNBT(nbt);
@@ -193,10 +185,8 @@ public class BlockEntityAdvGenerator extends BlockEntityBaseGenerator implements
         return nbt;
     }
 
-
     @Override
     public EnumTypeStyle getStyle() {
         return EnumTypeStyle.DEFAULT;
     }
-
 }

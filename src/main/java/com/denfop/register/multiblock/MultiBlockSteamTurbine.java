@@ -8,7 +8,6 @@ import net.minecraft.world.item.ItemStack;
 import static com.denfop.register.InitMultiBlockSystem.SteamTurbineMultiBlock;
 
 public class MultiBlockSteamTurbine {
-
     public static void init() {
         SteamTurbineMultiBlock.add(SteamTurbineMultiBlock.getPos(), IController.class,
                 new ItemStack(IUItem.steam_turbine.getItem(5)),
@@ -140,5 +139,4 @@ public class MultiBlockSteamTurbine {
             }
         }
     }
-
 }

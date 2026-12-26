@@ -1,6 +1,5 @@
 package com.denfop.integration.jei.macerator;
 
-
 import com.denfop.api.Recipes;
 import com.denfop.api.recipe.BaseMachineRecipe;
 import com.denfop.integration.jei.IJeiVariantRecipe;
@@ -11,7 +10,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class MaceratorHandler implements IJeiVariantRecipe {
-
     private static final List<MaceratorHandler> recipes = new ArrayList<>();
 
     private List<List<ItemStack>> inputVariants = new ArrayList<>();
@@ -54,7 +52,6 @@ public class MaceratorHandler implements IJeiVariantRecipe {
 
     public static void initRecipes() {
         for (BaseMachineRecipe container : Recipes.recipes.getRecipeList("macerator")) {
-
             try {
                 JeiIngredientHelper.attachInputVariants(addRecipe(
                         container.input.getInputs().get(0).getInputs().get(0),
@@ -63,7 +60,6 @@ public class MaceratorHandler implements IJeiVariantRecipe {
             } catch (Exception e) {
                 System.out.println(e.getMessage());
             }
-
         }
     }
 
@@ -75,14 +71,13 @@ public class MaceratorHandler implements IJeiVariantRecipe {
         return input;
     }
 
-    public ItemStack getOutput() { // Получатель выходного предмета рецепта.
+    public ItemStack getOutput() {
         return output.copy();
     }
 
     public boolean matchesInput(ItemStack is) {
         return is.getItem() == input.getItem();
     }
-
 
     @Override
     public void setInputVariants(final List<List<ItemStack>> inputVariants) {

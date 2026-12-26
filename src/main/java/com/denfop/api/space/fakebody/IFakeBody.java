@@ -10,8 +10,7 @@ import java.util.List;
 import java.util.UUID;
 
 public interface IFakeBody {
-
-    boolean matched(IBody body);
+    boolean matched(String body);
 
     SpaceOperation getSpaceOperation();
 
@@ -27,12 +26,11 @@ public interface IFakeBody {
 
     List<IBaseResource> getResource();
 
-    IData getData();
+    double getData();
 
     void addBaseResource(IBaseResource baseResource);
 
-    IBody getBody();
+    String getBody();
 
     void resetAuto();
-
 }

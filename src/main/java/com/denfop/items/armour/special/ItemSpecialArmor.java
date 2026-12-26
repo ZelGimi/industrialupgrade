@@ -1,6 +1,5 @@
 package com.denfop.items.armour.special;
 
-
 import com.denfop.Constants;
 import com.denfop.IUCore;
 import com.denfop.IUItem;
@@ -69,7 +68,6 @@ import static net.minecraftforge.common.ForgeMod.SWIM_SPEED;
 
 public class ItemSpecialArmor extends ArmorItem implements ISpecialArmor, IItemStackInventory, EnergyItem,
         UpgradeItem, IItemTab {
-
     protected final Map<MobEffect, Integer> potionRemovalCost = new IdentityHashMap<>();
     private final List<EnumCapability> listCapability;
     private final double maxCharge;
@@ -109,16 +107,17 @@ public class ItemSpecialArmor extends ArmorItem implements ISpecialArmor, IItemS
             }
         }
 
-
         switch (getEquipmentSlot()) {
             case HEAD:
-                IUCore.runnableListAfterRegisterItem.add(() -> UpgradeSystem.system.addRecipe(this, EnumUpgrades.HELMET.list));
+                IUCore.runnableListAfterRegisterItem.add(() -> UpgradeSystem.system.addRecipe(this, EnumUpgrades.HELMET
+                        .list));
                 break;
             case CHEST:
                 IUCore.runnableListAfterRegisterItem.add(() -> UpgradeSystem.system.addRecipe(this, EnumUpgrades.BODY.list));
                 break;
             case LEGS:
-                IUCore.runnableListAfterRegisterItem.add(() -> UpgradeSystem.system.addRecipe(this, EnumUpgrades.LEGGINGS.list));
+                IUCore.runnableListAfterRegisterItem.add(() -> UpgradeSystem.system.addRecipe(this, EnumUpgrades.LEGGINGS
+                        .list));
                 break;
             case FEET:
                 IUCore.runnableListAfterRegisterItem.add(() -> UpgradeSystem.system.addRecipe(this, EnumUpgrades.BOOTS.list));
@@ -139,7 +138,6 @@ public class ItemSpecialArmor extends ArmorItem implements ISpecialArmor, IItemS
 
             case FEET:
                 return EnumUpgrades.BOOTS.list;
-
         }
         return EnumUpgrades.HELMET.list;
     }
@@ -150,7 +148,6 @@ public class ItemSpecialArmor extends ArmorItem implements ISpecialArmor, IItemS
             return new ItemStackLegsBags(player, stack);
         else
             return new ItemStackStreakSettings(player, stack);
-
     }
 
     protected String getOrCreateDescriptionId() {
@@ -180,8 +177,7 @@ public class ItemSpecialArmor extends ArmorItem implements ISpecialArmor, IItemS
     }
 
     public int getBarWidth(ItemStack stack) {
-
-        return 13 - (int) (13.0F * Math.min(
+        return 13 - (int)(13.0F * Math.min(
                 Math.max(
                         1 - ElectricItem.manager.getCharge(stack) / ElectricItem.manager.getMaxCharge(stack),
                         0.0
@@ -189,7 +185,6 @@ public class ItemSpecialArmor extends ArmorItem implements ISpecialArmor, IItemS
                 1.0
         ));
     }
-
 
     public EnumTypeArmor getArmor() {
         return armor;
@@ -208,7 +203,6 @@ public class ItemSpecialArmor extends ArmorItem implements ISpecialArmor, IItemS
             MinecraftForge.EVENT_BUS.post(new EventItemLoad(world, this, itemStack));
         }
     }
-
 
     public String getArmorTexture(ItemStack stack, Entity entity, EquipmentSlot slot, String type) {
         int suffix = (this.getEquipmentSlot() == EquipmentSlot.LEGS) ? 2 : 1;
@@ -231,14 +225,14 @@ public class ItemSpecialArmor extends ArmorItem implements ISpecialArmor, IItemS
         } else {
             return Constants.TEXTURES + ":textures/armor/" + this.armor.name().toLowerCase() + "_2.png";
         }
-
     }
-
 
     @SubscribeEvent
     public void Potion(LivingEvent.LivingTickEvent event) {
-        if (!(event.getEntity() instanceof Player player)) return;
-        if (player.level().isClientSide) return;
+        if (!(event.getEntity() instanceof Player player))
+            return;
+        if (player.level().isClientSide)
+            return;
 
         CompoundTag nbtData = player.getPersistentData();
         ItemStack boots = player.getInventory().armor.get(0);
@@ -250,19 +244,16 @@ public class ItemSpecialArmor extends ArmorItem implements ISpecialArmor, IItemS
 
         if (hasStepCap) {
             if (!nbtData.getBoolean("stepHeight")) {
-
                 nbtData.putBoolean("stepHeight", true);
                 player.getAttribute(ForgeMod.STEP_HEIGHT_ADDITION.get()).setBaseValue(1F);
             }
         } else {
             if (nbtData.getBoolean("stepHeight")) {
-
                 nbtData.putBoolean("stepHeight", false);
                 player.getAttribute(ForgeMod.STEP_HEIGHT_ADDITION.get()).setBaseValue(0F);
             }
         }
     }
-
 
     public void use(ItemStack itemStack, double amount) {
         ElectricItem.manager.discharge(itemStack, amount, 2147483647, true, false, false);
@@ -276,18 +267,17 @@ public class ItemSpecialArmor extends ArmorItem implements ISpecialArmor, IItemS
         return false;
     }
 
-
     public void moveRelative(Player player, float strafe, float up, float forward, float friction) {
         float f = strafe * strafe + up * up + forward * forward;
         if (f >= 1.0E-4F) {
             f = Mth.sqrt(f);
-            if (f < 1.0F) f = 1.0F;
+            if (f < 1.0F)
+                f = 1.0F;
             f = friction / f;
             strafe = strafe * f;
             up = up * f;
             forward = forward * f;
             if (player.isInWater() || player.isInLava()) {
-
                 strafe = strafe * (float) player.getAttribute(SWIM_SPEED.get()).getValue();
                 up = up * (float) player.getAttribute(SWIM_SPEED.get()).getValue();
                 forward = forward * (float) player.getAttribute(SWIM_SPEED.get()).getValue();
@@ -295,7 +285,8 @@ public class ItemSpecialArmor extends ArmorItem implements ISpecialArmor, IItemS
             float f1 = Mth.sin(player.getYRot() * 0.017453292F);
             float f2 = Mth.cos(player.getYRot() * 0.017453292F);
             Vec3 deltaMovement = player.getDeltaMovement();
-            player.setDeltaMovement(new Vec3(deltaMovement.x + (strafe * f2 - forward * f1), deltaMovement.y + up, deltaMovement.z + (forward * f2 + strafe * f1)));
+            player.setDeltaMovement(new Vec3(deltaMovement.x + (strafe * f2 - forward * f1), deltaMovement.y
+                    + up, deltaMovement.z + (forward * f2 + strafe * f1)));
         }
     }
 
@@ -347,7 +338,6 @@ public class ItemSpecialArmor extends ArmorItem implements ISpecialArmor, IItemS
     }
 
     public void onArmorTick(ItemStack itemStack, @Nonnull Level world, @Nonnull Player player) {
-
         boolean Nightvision;
         boolean jetpack;
         CompoundTag nbtData = ModUtils.nbt(itemStack);
@@ -356,13 +346,11 @@ public class ItemSpecialArmor extends ArmorItem implements ISpecialArmor, IItemS
         int resistance = (UpgradeSystem.system.hasModules(EnumInfoUpgradeModules.RESISTANCE, itemStack) ?
                 UpgradeSystem.system.getModules(EnumInfoUpgradeModules.RESISTANCE, itemStack).number : 0);
 
-
         int repaired = (UpgradeSystem.system.hasModules(EnumInfoUpgradeModules.REPAIRED, itemStack) ?
                 UpgradeSystem.system.getModules(EnumInfoUpgradeModules.REPAIRED, itemStack).number : 0);
         if (UpgradeSystem.system.hasModules(EnumInfoUpgradeModules.INVISIBILITY, itemStack)) {
             player.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 300));
         }
-
 
         if (repaired != 0) {
             if (world.getGameTime() % 80 == 0) {
@@ -379,13 +367,11 @@ public class ItemSpecialArmor extends ArmorItem implements ISpecialArmor, IItemS
             player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 300, resistance));
         }
 
-
         switch (this.getEquipmentSlot()) {
             case HEAD:
                 List<MobEffectInstance> effects = new ArrayList<>(player.getActiveEffects());
 
                 for (MobEffectInstance effect : effects) {
-
                     Integer cost = potionRemovalCost.get(effect.getEffect());
                     if (cost != null) {
                         cost = cost * (effect.getAmplifier() + 1);
@@ -411,7 +397,7 @@ public class ItemSpecialArmor extends ArmorItem implements ISpecialArmor, IItemS
                     }
                 }
                 if (!world.isClientSide() && toggleTimer > 0) {
-                    toggleTimer = (byte) (toggleTimer - 1);
+                    toggleTimer = (byte)(toggleTimer - 1);
                     nbtData.putByte("toggleTimer", toggleTimer);
                 }
 
@@ -428,13 +414,12 @@ public class ItemSpecialArmor extends ArmorItem implements ISpecialArmor, IItemS
                         if (skylight > 8) {
                             IUCore.proxy.removePotion(player, MobEffects.NIGHT_VISION);
                             if (with) {
-                                player.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 100, 0, true, true));
-
+                                player.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 100, 0, true,
+                                        true));
                             }
                         } else {
                             if (with) {
                                 IUCore.proxy.removePotion(player, MobEffects.BLINDNESS);
-
                             }
                             player.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 300, 0));
                         }
@@ -443,7 +428,8 @@ public class ItemSpecialArmor extends ArmorItem implements ISpecialArmor, IItemS
                     }
                     ret = true;
                 }
-                if (this.listCapability.contains(EnumCapability.FOOD) && ElectricItem.manager.canUse(itemStack, 1000.0D) && player
+                if (this.listCapability.contains(EnumCapability.FOOD) && ElectricItem.manager.canUse(itemStack,
+                        1000.0D) && player
                         .getFoodData()
                         .needsFood()) {
                     int slot = -1;
@@ -471,13 +457,11 @@ public class ItemSpecialArmor extends ArmorItem implements ISpecialArmor, IItemS
                     player.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 300));
                 }
 
-
                 break;
             case CHEST:
 
                 if (nbtData.getBoolean("jetpack")) {
                     player.fallDistance = 0.0F;
-
 
                     nbtData.putBoolean("jump", false);
                     nbtData.putBoolean("canFly", false);
@@ -632,7 +616,7 @@ public class ItemSpecialArmor extends ArmorItem implements ISpecialArmor, IItemS
                 }
 
                 if (!world.isClientSide() && toggleTimer > 0) {
-                    toggleTimer = (byte) (toggleTimer - 1);
+                    toggleTimer = (byte)(toggleTimer - 1);
                     nbtData.putByte("toggleTimer", toggleTimer);
                 }
 
@@ -644,13 +628,12 @@ public class ItemSpecialArmor extends ArmorItem implements ISpecialArmor, IItemS
                 break;
             case LEGS:
 
-
                 if (this.listCapability.contains(EnumCapability.SPEED) && ElectricItem.manager.canUse(
                         itemStack,
                         1000.0D
                 ) && (player.onGround() || player.isInWater()) && player.isSprinting()) {
                     byte speedTicker = nbtData.getByte("speedTicker");
-                    speedTicker = (byte) (speedTicker + 1);
+                    speedTicker = (byte)(speedTicker + 1);
                     if (speedTicker >= 10) {
                         speedTicker = 0;
                         ElectricItem.manager.use(itemStack, 1000.0D, null);
@@ -664,7 +647,7 @@ public class ItemSpecialArmor extends ArmorItem implements ISpecialArmor, IItemS
                             player.getDeltaMovement().add(0, 0.10000000149011612D, 0);
                         }
                     }
-                    moveRelative(player, 0.0F, (float) 0, 1.0F, (float) (speed));
+                    moveRelative(player, 0.0F,(float) 0, 1.0F,(float)(speed));
                 }
                 if (this.listCapability.contains(EnumCapability.BAGS)) {
                     if (IUCore.keyboard.isLeggingsMode(player) && IUCore.keyboard.isBootsMode(player) && toggleTimer == 0) {
@@ -676,9 +659,8 @@ public class ItemSpecialArmor extends ArmorItem implements ISpecialArmor, IItemS
                             growingBuffer.writeByte(2);
 
                             growingBuffer.flip();
-                            NetworkHooks.openScreen((ServerPlayer) player, getInventory(player, itemStack), buf -> buf.writeBytes(growingBuffer));
-
-
+                            NetworkHooks.openScreen((ServerPlayer) player, getInventory(player, itemStack),
+                                    buf -> buf.writeBytes(growingBuffer));
                         }
                     }
                 }
@@ -699,7 +681,8 @@ public class ItemSpecialArmor extends ArmorItem implements ISpecialArmor, IItemS
                             nbtData.putBoolean("magnet", magnet);
                         }
                     }
-                    if (IUCore.keyboard.isLeggingsMode(player) && IUCore.keyboard.isSaveModeKeyDown(player) && toggleTimer == 0) {
+                    if (IUCore.keyboard.isLeggingsMode(player) && IUCore.keyboard.isSaveModeKeyDown(player)
+                            && toggleTimer == 0) {
                         toggleTimer = 10;
                         if (!world.isClientSide()) {
                             int mode = ModUtils.NBTGetInteger(itemStack, "mode1");
@@ -712,7 +695,8 @@ public class ItemSpecialArmor extends ArmorItem implements ISpecialArmor, IItemS
                             if (!world.isClientSide())
                                 IUCore.proxy.messagePlayer(
                                         player,
-                                        ChatFormatting.GREEN + Localization.translate("message.text.mode") + ": "
+                                        ChatFormatting.GREEN + Localization.translate("message.text.mode")
+                                        + ": "
                                                 + Localization.translate("message.magnet.mode." + mode)
                                 );
                         }
@@ -721,12 +705,13 @@ public class ItemSpecialArmor extends ArmorItem implements ISpecialArmor, IItemS
                     if (mode != 0) {
                         int radius = 11;
                         AABB axisalignedbb = new AABB(player.getX() - radius, player.getY() - radius,
-                                player.getZ() - radius, player.getX() + radius, player.getY() + radius, player.getZ() + radius
+                                player.getZ() - radius, player.getX() + radius, player.getY() + radius, player.getZ()
+                                + radius
                         );
                         if (world instanceof ServerLevel) {
                             LevelEntityGetter<Entity> list1 = ((ServerLevel) world).getEntities();
                             List<Entity> list = Lists.newArrayList();
-                            list1.get(axisalignedbb, (p_151522_) -> {
+                            list1.get(axisalignedbb,(p_151522_) -> {
                                 if (p_151522_ instanceof ItemEntity) {
                                     list.add(p_151522_);
                                 }
@@ -737,8 +722,8 @@ public class ItemSpecialArmor extends ArmorItem implements ISpecialArmor, IItemS
                                     ItemEntity item = (ItemEntity) entityinlist;
                                     if (ElectricItem.manager.canUse(itemStack, 200)) {
                                         if (mode == 1) {
-
-                                            item.moveTo(player.getX(), player.getY(), player.getZ(), 0.0F, 0.0F);
+                                            item.moveTo(player.getX(), player.getY(), player.getZ(), 0.0F,
+                                                    0.0F);
                                             if (!player.level().isClientSide) {
                                                 ((ServerPlayer) player).connection.send(new ClientboundTeleportEntityPacket(item));
                                             }
@@ -746,17 +731,17 @@ public class ItemSpecialArmor extends ArmorItem implements ISpecialArmor, IItemS
                                             ElectricItem.manager.use(itemStack, 200, null);
                                             ret1 = true;
                                         } else if (mode == 2) {
-                                            boolean xcoord = item.getX() + 2 >= player.getX() && item.getX() - 2 <= player.getX();
-                                            boolean zcoord = item.getZ() + 2 >= player.getZ() && item.getZ() - 2 <= player.getZ();
+                                            boolean xcoord = item.getX() + 2 >= player.getX() && item.getX()
+                                                    - 2 <= player.getX();
+                                            boolean zcoord = item.getZ() + 2 >= player.getZ() && item.getZ()
+                                                    - 2 <= player.getZ();
 
                                             if (!xcoord && !zcoord) {
                                                 item.moveTo(player.getX(), player.getY() - 1, player.getZ());
                                                 item.setPickUpDelay(10);
                                             }
-
                                         }
                                     }
-
                                 }
                             }
                             if (ret1) {
@@ -768,10 +753,9 @@ public class ItemSpecialArmor extends ArmorItem implements ISpecialArmor, IItemS
 
                 if (UpgradeSystem.system.hasModules(EnumInfoUpgradeModules.SPEED, itemStack)) {
                     player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 300));
-
                 }
                 if (!world.isClientSide() && toggleTimer > 0) {
-                    toggleTimer = (byte) (toggleTimer - 1);
+                    toggleTimer = (byte)(toggleTimer - 1);
                     nbtData.putByte("toggleTimer", toggleTimer);
                 }
                 break;
@@ -789,16 +773,16 @@ public class ItemSpecialArmor extends ArmorItem implements ISpecialArmor, IItemS
                         nbtData.putBoolean("wasOnGround", player.onGround());
                     }
                     if (ElectricItem.manager.canUse(itemStack, 4000.0D) && player.onGround()) {
-
                         this.jumpCharge = 1.0F;
                     }
                     if (player.getDeltaMovement().y >= 0.0D && this.jumpCharge > 0.0F && !player.isInWater()) {
                         if (IUCore.keyboard.isJumpKeyDown(player) && IUCore.keyboard.isBootsMode(player)) {
                             Vec3 deltaMovement = player.getDeltaMovement();
                             if (this.jumpCharge == 1.0F) {
-                                player.setDeltaMovement(new Vec3(deltaMovement.x * 3.5D, deltaMovement.y + this.jumpCharge * 0.6F, deltaMovement.z * 3.5D));
+                                player.setDeltaMovement(new Vec3(deltaMovement.x * 3.5D, deltaMovement.y + this.jumpCharge * 0.6F,
+                                        deltaMovement.z * 3.5D));
                             }
-                            this.jumpCharge = (float) (this.jumpCharge * 0.75D);
+                            this.jumpCharge = (float)(this.jumpCharge * 0.75D);
                         } else if (this.jumpCharge < 1.0F) {
                             this.jumpCharge = 0.0F;
                         }
@@ -806,12 +790,9 @@ public class ItemSpecialArmor extends ArmorItem implements ISpecialArmor, IItemS
                 }
 
                 if (UpgradeSystem.system.hasModules(EnumInfoUpgradeModules.JUMP, itemStack)) {
-
-
                     player.addEffect(new MobEffectInstance(MobEffects.JUMP, 300));
                 }
                 break;
-
         }
 
         if (ret) {
@@ -819,22 +800,10 @@ public class ItemSpecialArmor extends ArmorItem implements ISpecialArmor, IItemS
         }
     }
 
-
     public void save(ItemStack stack, Player player) {
-     /*   final NBTTagCompound nbt = ModUtils.nbt(stack);
-        nbt.setBoolean("open", true);
-        nbt.setInteger("slot_inventory", player.inventory.currentItem);*/
     }
 
     public boolean onDroppedByPlayer(@Nonnull ItemStack stack, Player player) {
-     /*   if (!player.getEntityWorld().isRemote && !ModUtils.isEmpty(stack) && player.openContainer instanceof ContainerBags) {
-            ItemStackBags toolbox = ((ContainerBags) player.openContainer).base;
-            if (toolbox.isThisContainer(stack)) {
-                toolbox.saveAsThrown(stack);
-                player.closeScreen();
-            }
-        }
-*/
         return true;
     }
 
@@ -847,11 +816,9 @@ public class ItemSpecialArmor extends ArmorItem implements ISpecialArmor, IItemS
             info.add(Component.literal(Localization.translate("iu.fly") + " " + ModUtils.Boolean(nbtData.getBoolean("jetpack"))));
         }
 
-
         if (!KeyboardIU.isKeyDown(InputConstants.KEY_LSHIFT)) {
             info.add(Component.literal(Localization.translate("press.lshift")));
         }
-
 
         if (KeyboardIU.isKeyDown(InputConstants.KEY_LSHIFT)) {
             boolean with = this.listCapability.contains(EnumCapability.NIGHT_VISION_WITH);
@@ -861,7 +828,8 @@ public class ItemSpecialArmor extends ArmorItem implements ISpecialArmor, IItemS
                 info.add(Component.literal(Localization.translate("iu.special_armor_speed")));
             }
             if (with || without || auto) {
-                info.add(Component.literal(Localization.translate("iu.special_armor_nightvision") + com.denfop.utils.ModUtils.cleanComponentString(KeyboardClient.armormode.getKey().getDisplayName().getString())));
+                info.add(Component.literal(Localization.translate("iu.special_armor_nightvision") + KeyboardClient.armormode
+                        .getKey().getDisplayName().getString()));
                 if (with) {
                     info.add(Component.literal(Localization.translate("iu.special_armor_nightvision_1")));
                 }
@@ -873,7 +841,9 @@ public class ItemSpecialArmor extends ArmorItem implements ISpecialArmor, IItemS
                 }
             }
             if (this.listCapability.contains(EnumCapability.BIG_JUMP)) {
-                info.add(Component.literal(Localization.translate("iu.special armor big jump") + com.denfop.utils.ModUtils.cleanComponentString(InputConstants.getKey(InputConstants.KEY_SPACE, InputConstants.KEY_SPACE).getDisplayName().getString()) + " + " + com.denfop.utils.ModUtils.cleanComponentString(KeyboardClient.bootsmode.getKey().getDisplayName().getString())));
+                info.add(Component.literal(Localization.translate("iu.special armor big jump") + InputConstants.getKey(InputConstants
+                        .KEY_SPACE, InputConstants.KEY_SPACE).getDisplayName().getString() + " + " + KeyboardClient.bootsmode
+                        .getKey().getDisplayName().getString()));
             }
             if (this.listCapability.contains(EnumCapability.AUTO_JUMP)) {
                 info.add(Component.literal(Localization.translate("iu.special_armor_auto_jump")));
@@ -891,7 +861,6 @@ public class ItemSpecialArmor extends ArmorItem implements ISpecialArmor, IItemS
                         .append(KeyboardClient.leggingsmode.getKey().getDisplayName()));
                 final CompoundTag nbt = ModUtils.nbt(itemStack);
                 if (nbt.contains("bag")) {
-
                     List<BagsDescription> list = new ArrayList<>();
                     final CompoundTag nbt1 = nbt.getCompound("bag");
                     int size = nbt1.getInt("size");
@@ -907,11 +876,12 @@ public class ItemSpecialArmor extends ArmorItem implements ISpecialArmor, IItemS
             }
             if (this.listCapability.contains(EnumCapability.FLY) || this.listCapability.contains(EnumCapability.JETPACK_FLY)) {
                 info.add(Component.literal(Localization.translate("iu.fly_need")));
-                info.add(Component.literal(Localization.translate("iu.changemode_fly") + com.denfop.utils.ModUtils.cleanComponentString(KeyboardClient.flymode.getKey().getDisplayName().getString())));
+                info.add(Component.literal(Localization.translate("iu.changemode_fly") + KeyboardClient.flymode.getKey()
+                        .getDisplayName().getString()));
             }
             if (this.listCapability.contains(EnumCapability.VERTICAL_FLY)) {
-
-                info.add(Component.literal(Localization.translate("iu.vertical") + com.denfop.utils.ModUtils.cleanComponentString(KeyboardClient.verticalmode.getKey().getDisplayName().getString())));
+                info.add(Component.literal(Localization.translate("iu.vertical") + KeyboardClient.verticalmode.getKey()
+                        .getDisplayName().getString()));
             }
             if (this.listCapability.contains(EnumCapability.FOOD)) {
                 info.add(Component.translatable(Localization.translate("iu.food_mode_helmet")));
@@ -932,11 +902,15 @@ public class ItemSpecialArmor extends ArmorItem implements ISpecialArmor, IItemS
                         minutes = time.get(1);
                         seconds = time.get(2);
                     }
-                    String time1 = hours > 0 ? ModUtils.getString(hours) + Localization.translate("iu.hour") + "" : "";
-                    String time2 = minutes > 0 ? ModUtils.getString(minutes) + Localization.translate("iu.minutes") + "" : "";
-                    String time3 = seconds > 0 ? ModUtils.getString(seconds) + Localization.translate("iu.seconds") + "" : "";
+                    String time1 = hours > 0 ? ModUtils.getString(hours) + Localization.translate("iu.hour")
+                            + "" : "";
+                    String time2 = minutes > 0 ? ModUtils.getString(minutes) + Localization.translate("iu.minutes")
+                            + "" : "";
+                    String time3 = seconds > 0 ? ModUtils.getString(seconds) + Localization.translate("iu.seconds")
+                            + "" : "";
 
-                    info.add(Component.literal(Localization.translate("iu.timetoend") + time1 + time2 + time3 + " " + Localization.translate(
+                    info.add(Component.literal(Localization.translate("iu.timetoend") + time1 + time2 + time3
+                            + " " + Localization.translate(
                             "iu.jetpack_fly_chestplate_2")));
                 }
                 if (reTimer > 0) {
@@ -949,20 +923,27 @@ public class ItemSpecialArmor extends ArmorItem implements ISpecialArmor, IItemS
                         minutes = time.get(1);
                         seconds = time.get(2);
                     }
-                    String time1 = hours > 0 ? ModUtils.getString(hours) + Localization.translate("iu.hour") + "" : "";
-                    String time2 = minutes > 0 ? ModUtils.getString(minutes) + Localization.translate("iu.minutes") + "" : "";
-                    String time3 = seconds > 0 ? ModUtils.getString(seconds) + Localization.translate("iu.seconds") + "" : "";
+                    String time1 = hours > 0 ? ModUtils.getString(hours) + Localization.translate("iu.hour")
+                            + "" : "";
+                    String time2 = minutes > 0 ? ModUtils.getString(minutes) + Localization.translate("iu.minutes")
+                            + "" : "";
+                    String time3 = seconds > 0 ? ModUtils.getString(seconds) + Localization.translate("iu.seconds")
+                            + "" : "";
 
-                    info.add(Component.translatable(Localization.translate("iu.timetoend") + time1 + time2 + time3 + " " + Localization.translate(
+                    info.add(Component.translatable(Localization.translate("iu.timetoend") + time1 + time2
+                            + time3 + " " + Localization.translate(
                             "iu.jetpack_fly_chestplate_1")));
                 }
             }
             if (itemStack.getItem() == IUItem.spectral_chestplate.getItem()) {
-                info.add(Component.literal(Localization.translate("iu.streak") + com.denfop.utils.ModUtils.cleanComponentString(KeyboardClient.streakmode.getKey().getDisplayName().getString())));
+                info.add(Component.literal(Localization.translate("iu.streak") + KeyboardClient.streakmode.getKey().getDisplayName()
+                        .getString()));
             }
             if (this.listCapability.contains(EnumCapability.MAGNET)) {
-                info.add(Component.literal(Localization.translate("iu.magnet_mode") + com.denfop.utils.ModUtils.cleanComponentString(KeyboardClient.changemode.getKey().getDisplayName().getString()) + " + " + com.denfop.utils.ModUtils.cleanComponentString(KeyboardClient.leggingsmode.getKey().getDisplayName().getString())));
-                info.add(Component.literal(Localization.translate("iu.changemode_key") + com.denfop.utils.ModUtils.cleanComponentString(KeyboardClient.leggingsmode.getKey().getDisplayName().getString()) + " + " + com.denfop.utils.ModUtils.cleanComponentString(KeyboardClient.savemode.getKey().getDisplayName().getString())));
+                info.add(Component.literal(Localization.translate("iu.magnet_mode") + KeyboardClient.changemode.getKey()
+                        .getDisplayName().getString() + " + " + KeyboardClient.leggingsmode.getKey().getDisplayName().getString()));
+                info.add(Component.literal(Localization.translate("iu.changemode_key") + KeyboardClient.leggingsmode.getKey()
+                        .getDisplayName().getString() + " + " + KeyboardClient.savemode.getKey().getDisplayName().getString()));
                 int mode = ModUtils.NBTGetInteger(itemStack, "mode1");
                 if (mode > 2 || mode < 0) {
                     mode = 0;
@@ -973,12 +954,9 @@ public class ItemSpecialArmor extends ArmorItem implements ISpecialArmor, IItemS
                                 + Localization.translate("message.magnet.mode." + mode)
                 ));
             }
-
-
         }
         ModUtils.mode(itemStack, info);
     }
-
 
     public boolean useJetpack(Player player) {
         ItemStack jetpack = player.getInventory().armor.get(2);
@@ -992,12 +970,11 @@ public class ItemSpecialArmor extends ArmorItem implements ISpecialArmor, IItemS
             dropPercentage = 0.05F;
 
             if (this.getCharge(jetpack) / this.getMaxEnergy(jetpack) <= (double) dropPercentage) {
-                power = (float) ((double) power * (this.getCharge(jetpack) / (this.getMaxEnergy(jetpack) * (double) dropPercentage)));
+                power = (float)((double) power * (this.getCharge(jetpack) / (this.getMaxEnergy(jetpack) * (double) dropPercentage)));
             }
 
             if (IUCore.keyboard.isForwardKeyDown(player)) {
                 float retruster = 0.15F;
-
 
                 retruster += 0.15F;
 
@@ -1008,24 +985,22 @@ public class ItemSpecialArmor extends ArmorItem implements ISpecialArmor, IItemS
             }
 
             int worldHeight = player.level().getHeight();
-            int maxFlightHeight = electric ? (int) ((float) worldHeight / 1.28F) : worldHeight;
+            int maxFlightHeight = electric ? (int)((float) worldHeight / 1.28F) : worldHeight;
             double y = player.getY();
-            if (y > (double) (maxFlightHeight - 25)) {
+            if (y > (double)(maxFlightHeight - 25)) {
                 if (y > (double) maxFlightHeight) {
                     y = maxFlightHeight;
                 }
 
-                power = (float) ((double) power * (((double) maxFlightHeight - y) / 25.0D));
+                power = (float)((double) power * (((double) maxFlightHeight - y) / 25.0D));
             }
 
             Vec3 affectedMotion = player.getDeltaMovement();
 
-            double moveY = Math.min(affectedMotion.y + (double) (power * 0.2F), 0.6000000238418579D);
+            double moveY = Math.min(affectedMotion.y + (double)(power * 0.2F), 0.6000000238418579D);
             player.setDeltaMovement(affectedMotion.x, moveY, affectedMotion.z);
 
-
             int consume = 2;
-
 
             consume += 6;
 
@@ -1051,7 +1026,8 @@ public class ItemSpecialArmor extends ArmorItem implements ISpecialArmor, IItemS
                         EnumInfoUpgradeModules.FALLING_DAMAGE,
                         armor
                 ) ?
-                        UpgradeSystem.system.getModules(EnumInfoUpgradeModules.FALLING_DAMAGE, armor).number : 0) * 0.25);
+                        UpgradeSystem.system.getModules(EnumInfoUpgradeModules.FALLING_DAMAGE, armor).number
+                        : 0) * 0.25);
 
                 if (energyCost <= ElectricItem.manager.getCharge(armor)) {
                     ElectricItem.manager.discharge(armor, energyCost, 2147483647, true, false, false);
@@ -1065,7 +1041,6 @@ public class ItemSpecialArmor extends ArmorItem implements ISpecialArmor, IItemS
             }
         }
     }
-
 
     @Override
     public boolean canProvideEnergy(final ItemStack var1) {
@@ -1099,7 +1074,7 @@ public class ItemSpecialArmor extends ArmorItem implements ISpecialArmor, IItemS
             int protect = (UpgradeSystem.system.hasModules(EnumInfoUpgradeModules.PROTECTION, armor) ?
                     UpgradeSystem.system.getModules(EnumInfoUpgradeModules.PROTECTION, armor).number : 0);
 
-            int energyPerDamage = (int) (this.armor.getDamageEnergy() - this.armor.getDamageEnergy() * 0.2 * protect);
+            int energyPerDamage = (int)(this.armor.getDamageEnergy() - this.armor.getDamageEnergy() * 0.2 * protect);
             int damageLimit = 2147483647;
             if (energyPerDamage > 0) {
                 damageLimit = (int) Math.min(
@@ -1113,8 +1088,8 @@ public class ItemSpecialArmor extends ArmorItem implements ISpecialArmor, IItemS
         double absorptionRatio = getBaseAbsorptionRatio();
         int protect = (UpgradeSystem.system.hasModules(EnumInfoUpgradeModules.PROTECTION, armor) ?
                 UpgradeSystem.system.getModules(EnumInfoUpgradeModules.PROTECTION, armor).number : 0);
-        int energyPerDamage = (int) (this.armor.getDamageEnergy() - this.armor.getDamageEnergy() * 0.2 * protect);
-        int damageLimit = (int) ((energyPerDamage > 0)
+        int energyPerDamage = (int)(this.armor.getDamageEnergy() - this.armor.getDamageEnergy() * 0.2 * protect);
+        int damageLimit = (int)((energyPerDamage > 0)
                 ? (25.0D * ElectricItem.manager.getCharge(armor) / energyPerDamage)
                 : 0.0D);
         return new ArmorProperties(10, absorptionRatio, damageLimit, this);
@@ -1123,7 +1098,6 @@ public class ItemSpecialArmor extends ArmorItem implements ISpecialArmor, IItemS
     public boolean getIsRepairable(ItemStack par1ItemStack, ItemStack par2ItemStack) {
         return false;
     }
-
 
     public int getArmorDisplay(Player player, @Nonnull ItemStack armor, int slot) {
         return ElectricItem.manager.getCharge(armor) >= this.armor.getDamageEnergy()
@@ -1145,7 +1119,6 @@ public class ItemSpecialArmor extends ArmorItem implements ISpecialArmor, IItemS
         return 1;
     }
 
-
     @Override
     public void damageArmor(
             final LivingEntity entity,
@@ -1166,7 +1139,6 @@ public class ItemSpecialArmor extends ArmorItem implements ISpecialArmor, IItemS
                 false
         );
     }
-
 
     @Override
     public void fillItemCategory(CreativeModeTab p_41391_, NonNullList<ItemStack> items) {

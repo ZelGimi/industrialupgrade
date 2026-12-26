@@ -1,0 +1,23 @@
+{
+  "type": "industrialupgrade:defaultcollector",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "minecraft:diamond",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "minecraft:emerald",
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "need": 0.25
+  }
+}

@@ -77,7 +77,6 @@ public class ItemQuantumSaber extends Item implements EnergyItem, UpgradeItem, I
         this.damage1 = damage;
         IUCore.proxy.addProperties(this);
         runnableListAfterRegisterItem.add(() -> UpgradeSystem.system.addRecipe(this, EnumUpgrades.SABERS.list));
-
     }
 
     private static boolean isActive(ItemStack stack) {
@@ -117,11 +116,9 @@ public class ItemQuantumSaber extends Item implements EnergyItem, UpgradeItem, I
         return pBlock.is(Blocks.COBWEB);
     }
 
-    /**
-     * Gets a map of item attribute modifiers, used by ItemSword to increase hit damage.
-     */
     public Multimap<Attribute, AttributeModifier> getDefaultAttributeModifiers(EquipmentSlot pEquipmentSlot) {
-        return pEquipmentSlot == EquipmentSlot.MAINHAND ? getAttributeModifiers(EquipmentSlot.MAINHAND, new ItemStack(this)) : super.getDefaultAttributeModifiers(pEquipmentSlot);
+        return pEquipmentSlot == EquipmentSlot.MAINHAND ? getAttributeModifiers(EquipmentSlot.MAINHAND, new ItemStack(this))
+                : super.getDefaultAttributeModifiers(pEquipmentSlot);
     }
 
     protected String getOrCreateDescriptionId() {
@@ -150,7 +147,6 @@ public class ItemQuantumSaber extends Item implements EnergyItem, UpgradeItem, I
     @Override
     public float getItemProperty(ItemStack stack, ClientLevel world, LivingEntity entityIn, int p174679, String property) {
         return ModUtils.nbt(stack).getBoolean("active") ? 1.0F : 0.0F;
-
     }
 
     @Override
@@ -183,7 +179,6 @@ public class ItemQuantumSaber extends Item implements EnergyItem, UpgradeItem, I
         int saberenergy = (UpgradeSystem.system.hasModules(EnumInfoUpgradeModules.SABERENERGY, itemStack) ?
                 UpgradeSystem.system.getModules(EnumInfoUpgradeModules.SABERENERGY, itemStack).number : 0);
 
-
         if (!ElectricItem.manager.use(itemStack, amount - amount * 0.15 * saberenergy, entity)) {
             CompoundTag nbtData = ModUtils.nbt(itemStack);
             nbtData.putBoolean("active", false);
@@ -199,8 +194,6 @@ public class ItemQuantumSaber extends Item implements EnergyItem, UpgradeItem, I
     }
 
     protected void removeAudioSource() {
-
-
     }
 
     @Override
@@ -238,12 +231,15 @@ public class ItemQuantumSaber extends Item implements EnergyItem, UpgradeItem, I
             List<Component> tooltip,
             TooltipFlag flagIn
     ) {
+        tooltip.add(Component.translatable(ModUtils.nbt(stack).getInt("attackMode") == 0 ? "iu.saber.mode.single"
+                : "iu.saber.mode.area"));
         if (!Screen.hasShiftDown()) {
             tooltip.add(Component.translatable("press.lshift"));
         } else {
             tooltip.add(Component.translatable("iu.changemode_key")
                     .append(KeyboardClient.changemode.getKey().getDisplayName())
                     .append(Component.translatable("iu.changemode_rcm")));
+            tooltip.add(Component.translatable("iu.saber.mode.use"));
         }
 
         super.appendHoverText(stack, worldIn, tooltip, flagIn);
@@ -256,18 +252,20 @@ public class ItemQuantumSaber extends Item implements EnergyItem, UpgradeItem, I
         } else {
             int saberdamage = UpgradeSystem.system.hasModules(EnumInfoUpgradeModules.SABER_DAMAGE, stack) ?
                     UpgradeSystem.system.getModules(EnumInfoUpgradeModules.SABER_DAMAGE, stack).number : 0;
-            int dmg = (int) (damage1 + damage1 * 0.15 * saberdamage);
+            int dmg = (int)(damage1 + damage1 * 0.15 * saberdamage);
 
             if (ElectricItem.manager.canUse(stack, 400.0D)) {
                 CompoundTag nbtData = ModUtils.nbt(stack);
                 if (nbtData.getBoolean("active")) {
-                    dmg = (int) (activedamage + activedamage * 0.15 * saberdamage);
+                    dmg = (int)(activedamage + activedamage * 0.15 * saberdamage);
                 }
             }
 
             ImmutableMultimap.Builder<Attribute, AttributeModifier> builder = ImmutableMultimap.builder();
-            builder.put(Attributes.ATTACK_SPEED, new AttributeModifier(BASE_ATTACK_SPEED_UUID, "Tool modifier", 2, AttributeModifier.Operation.ADDITION));
-            builder.put(Attributes.ATTACK_DAMAGE, new AttributeModifier(BASE_ATTACK_DAMAGE_UUID, "Tool modifier", dmg, AttributeModifier.Operation.ADDITION));
+            builder.put(Attributes.ATTACK_SPEED, new AttributeModifier(BASE_ATTACK_SPEED_UUID, "Tool modifier",
+                    2, AttributeModifier.Operation.ADDITION));
+            builder.put(Attributes.ATTACK_DAMAGE, new AttributeModifier(BASE_ATTACK_DAMAGE_UUID, "Tool modifier",
+                    dmg, AttributeModifier.Operation.ADDITION));
 
             return builder.build();
         }
@@ -292,11 +290,10 @@ public class ItemQuantumSaber extends Item implements EnergyItem, UpgradeItem, I
         }
         if (ticker % 16 == 0 && entity instanceof ServerPlayer) {
             if (slot < 9) {
-                drainSaber(itemStack, 64.0D, (ServerPlayer) entity);
+                drainSaber(itemStack, 64.0D,(ServerPlayer) entity);
             } else if (ticker % 64 == 0) {
-                drainSaber(itemStack, 16.0D, (ServerPlayer) entity);
+                drainSaber(itemStack, 16.0D,(ServerPlayer) entity);
             }
-
         }
     }
 
@@ -332,18 +329,18 @@ public class ItemQuantumSaber extends Item implements EnergyItem, UpgradeItem, I
                 target.addEffect(new MobEffectInstance(MobEffects.HUNGER, 60));
             }
             if (source instanceof ServerPlayer) {
-                new PacketSoundPlayer(getRandomSwingSound(), (Player) source);
+                new PacketSoundPlayer(getRandomSwingSound(),(Player) source);
             }
 
             int saberdamage = UpgradeSystem.system.hasModules(EnumInfoUpgradeModules.SABER_DAMAGE, stack) ?
                     UpgradeSystem.system.getModules(EnumInfoUpgradeModules.SABER_DAMAGE, stack).number : 0;
-            int dmg = (int) (damage1 + damage1 * 0.15 * saberdamage);
+            int dmg = (int)(damage1 + damage1 * 0.15 * saberdamage);
             int attackMode = nbtData.getInt("attackMode");
 
             if (ElectricItem.manager.canUse(stack, 400.0D)) {
                 CompoundTag nbtData1 = ModUtils.nbt(stack);
                 if (nbtData1.getBoolean("active")) {
-                    dmg = (int) (activedamage + activedamage * 0.15 * saberdamage);
+                    dmg = (int)(activedamage + activedamage * 0.15 * saberdamage);
                 }
                 if (attackMode != 0) {
                     areaAttack(stack, target, source, 2, dmg);
@@ -360,7 +357,7 @@ public class ItemQuantumSaber extends Item implements EnergyItem, UpgradeItem, I
         );
         for (LivingEntity entity : entities) {
             if (entity != source && entity != target) {
-                entity.hurt(source.damageSources().playerAttack((Player) source), (float) damage);
+                entity.hurt(source.damageSources().playerAttack((Player) source),(float) damage);
             }
         }
     }
@@ -374,8 +371,7 @@ public class ItemQuantumSaber extends Item implements EnergyItem, UpgradeItem, I
     }
 
     public int getBarWidth(ItemStack stack) {
-
-        return 13 - (int) (13.0F * Math.min(
+        return 13 - (int)(13.0F * Math.min(
                 Math.max(
                         1 - ElectricItem.manager.getCharge(stack) / ElectricItem.manager.getMaxCharge(stack),
                         0.0

@@ -1,0 +1,78 @@
+{
+  "type": "industrialupgrade:upgrade_machine",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:crafting_elements/crafting_140_element",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:crafting_elements/crafting_233_element",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:crafting_elements/crafting_140_element",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "empty",
+      "amount": 1,
+      "id": "minecraft:air",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:upgradekitmachine/upgradepanelkitmachine2",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "empty",
+      "amount": 1,
+      "id": "minecraft:air",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:crafting_elements/crafting_140_element",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "empty",
+      "amount": 1,
+      "id": "minecraft:air",
+      "toFluidRecipe": false
+    },
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:crafting_elements/crafting_140_element",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:upgradekitmachine/upgradepanelkitmachine2",
+      "nbt": {
+        "input": {
+          "Count": 1,
+          "id": "industrialupgrade:basemachine/imp_gen"
+        },
+        "output": {
+          "Count": 1,
+          "id": "industrialupgrade:basemachine/per_gen"
+        }
+      },
+      "toFluidRecipe": false
+    }
+  ]
+}

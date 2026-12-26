@@ -23,7 +23,6 @@ import java.util.stream.Collectors;
 
 @OnlyIn(Dist.CLIENT)
 public class ScreenAgriculturalAnalyzer<T extends ContainerMenuAgriculturalAnalyzer> extends ScreenMain<ContainerMenuAgriculturalAnalyzer> {
-
     private static ResourceLocation background = new ResourceLocation(Constants.TEXTURES, "textures/gui/guicropanalyzer.png");
     private final String name;
     private int prevText;
@@ -40,7 +39,7 @@ public class ScreenAgriculturalAnalyzer<T extends ContainerMenuAgriculturalAnaly
     }
 
     public void handleUpgradeTooltip(int mouseX, int mouseY) {
-        if (mouseX >= 3 && mouseX <= 13 && mouseY >= 3 && mouseY <= 13) {
+        if (mouseX >= 3 && mouseX < 13 && mouseY >= 3 && mouseY < 13) {
             List<String> text = new ArrayList<>();
             text.add(Localization.translate("iu.crop.info"));
             List<String> compatibleUpgrades = new ArrayList<>();
@@ -58,9 +57,9 @@ public class ScreenAgriculturalAnalyzer<T extends ContainerMenuAgriculturalAnaly
         }
     }
 
-
     @Override
-    protected void drawGuiContainerBackgroundLayer(GuiGraphics poseStack, final float partialTicks, final int mouseX, final int mouseY) {
+    protected void drawGuiContainerBackgroundLayer(GuiGraphics poseStack, final float partialTicks, final int mouseX,
+            final int mouseY) {
         super.drawGuiContainerBackgroundLayer(poseStack, partialTicks, mouseX, mouseY);
         bindTexture(new ResourceLocation("industrialupgrade", "textures/gui/infobutton.png"));
         this.drawTexturedRect(poseStack, 3.0D, 3.0D, 10.0D, 10.0D, 0.0D, 0.0D);
@@ -69,7 +68,8 @@ public class ScreenAgriculturalAnalyzer<T extends ContainerMenuAgriculturalAnaly
     protected void drawForegroundLayer(GuiGraphics poseStack, int par1, int par2) {
         super.drawForegroundLayer(poseStack, par1, par2);
         handleUpgradeTooltip(par1, par2);
-        poseStack.drawString(Minecraft.getInstance().font, this.name, (this.imageWidth - this.getStringWidth(this.name)) / 2 - 10, 4, 0, false);
+        poseStack.drawString(Minecraft.getInstance().font, this.name,(this.imageWidth - this.getStringWidth(this.name)) / 2
+                - 10, 4, 0, false);
         if (!this.container.base.get(0).isEmpty() && this.container.base.genome == null) {
             ModUtils.nbt(this.container.base.get(0)).putBoolean("analyzed", true);
             this.container.base.genome = new Genome(this.container.base.get(0));
@@ -89,7 +89,7 @@ public class ScreenAgriculturalAnalyzer<T extends ContainerMenuAgriculturalAnaly
             int canvasHeight = 112;
 
             float scale = 0.5f;
-            int maxWidth = (int) (canvasWidth / scale);
+            int maxWidth = (int)(canvasWidth / scale);
             double lineHeight = (font.lineHeight * 0.5);
             int x = canvasX;
             double y = canvasY;
@@ -97,7 +97,8 @@ public class ScreenAgriculturalAnalyzer<T extends ContainerMenuAgriculturalAnaly
             List<String> lines = wrapTextWithNewlines(text, maxWidth);
 
             for (String line : lines) {
-                if (y + lineHeight > canvasY + canvasHeight) break;
+                if (y + lineHeight > canvasY + canvasHeight)
+                    break;
 
                 pose.pushPose();
                 pose.translate(x, y, 0);
@@ -113,27 +114,37 @@ public class ScreenAgriculturalAnalyzer<T extends ContainerMenuAgriculturalAnaly
     private String getInformationFromCrop() {
         Crop crop = container.base.crop;
         List<String> namesBiomes = new ArrayList<>();
-        crop.getBiomes().forEach(biomeKey -> namesBiomes.add(Localization.translate("biome." + biomeKey.location().getNamespace() + "." + biomeKey.location().getPath())));
+        crop.getBiomes().forEach(biomeKey -> namesBiomes.add(Localization.translate("biome." + biomeKey.location().getNamespace()
+                + "." + biomeKey.location().getPath())));
 
         return
-                Localization.translate("iu.crop_analyzer.name") + Localization.translate("crop." + crop.getName()) + "\n"
-                        + Localization.translate("iu.crop_analyzer.grow_time") + (new Timer(crop.getMaxTick() / 20)).getDisplay() + "\n"
+                Localization.translate("iu.crop_analyzer.name") + Localization.translate("crop." + crop.getName())
+                + "\n"
+                        + Localization.translate("iu.crop_analyzer.grow_time") + (new Timer(crop.getMaxTick() / 20)).getDisplay()
+                + "\n"
                         + Localization.translate("iu.crop_analyzer.yield") + crop.getYield() + "\n"
-                        + Localization.translate("iu.crop_analyzer.drop") + com.denfop.utils.ModUtils.cleanComponentString(crop.getDrops().get(0).getDisplayName().getString()) + "\n"
-                        + Localization.translate("iu.crop_analyzer.soil") + com.denfop.utils.ModUtils.cleanComponentString(crop.getSoil().getStack().getDisplayName().getString()) + "\n"
+                        + Localization.translate("iu.crop_analyzer.drop") + crop.getDrops().get(0).getHoverName().getString()
+                + "\n"
+                        + Localization.translate("iu.crop_analyzer.soil") + crop.getSoil().getStack().getHoverName().getString()
+                + "\n"
                         + Localization.translate("iu.crop_analyzer.daytime") + (crop.isSun() ? Localization.translate(
                         "iu.space_yes") : Localization.translate("iu.space_no")) + "\n"
                         + Localization.translate("iu.crop_analyzer.nighttime") + (crop.isNight() ? Localization.translate(
                         "iu.space_yes") : Localization.translate("iu.space_no")) + "\n"
                         + Localization.translate("iu.crop_analyzer.grow_speed") + crop.getGrowthSpeed() + "t \n"
-                        + Localization.translate("iu.crop_analyzer.min_light_level") + crop.getLightLevel() + "\n"
-                        + Localization.translate("iu.crop_analyzer.max_soil_pollution") + crop.getSoilRequirements().name() + "\n"
-                        + Localization.translate("iu.crop_analyzer.max_air_pollution") + crop.getAirRequirements().name() + "\n"
+                        + Localization.translate("iu.crop_analyzer.min_light_level") + crop.getLightLevel()
+                + "\n"
+                        + Localization.translate("iu.crop_analyzer.max_soil_pollution") + crop.getSoilRequirements().name()
+                + "\n"
+                        + Localization.translate("iu.crop_analyzer.max_air_pollution") + crop.getAirRequirements().name()
+                + "\n"
                         + Localization.translate("iu.crop_analyzer.max_radiation_pollution") + crop
                         .getRadiationRequirements()
                         .name() + "\n"
-                        + Localization.translate("iu.crop_analyzer.chance_weed") + (100 - crop.getChanceWeed()) + "%" + "\n"
-                        + Localization.translate("iu.crop_analyzer.pest_resistance") + crop.getPestResistance() + "%" + "\n"
+                        + Localization.translate("iu.crop_analyzer.chance_weed") + (100 - crop.getChanceWeed())
+                + "%" + "\n"
+                        + Localization.translate("iu.crop_analyzer.pest_resistance") + crop.getPestResistance()
+                + "%" + "\n"
                         + Localization.translate("iu.crop_analyzer.ignore_soil") + (crop.isIgnoreSoil() ? Localization.translate(
                         "iu.space_yes") : Localization.translate("iu.space_no")) + "\n"
                         + Localization.translate("iu.crop_analyzer.weather_resistance") + (crop.getWeatherResistance() == 0
@@ -155,18 +166,14 @@ public class ScreenAgriculturalAnalyzer<T extends ContainerMenuAgriculturalAnaly
                         : (crop.getWaterRequirement() + " blocks")) + "\n"
                         + Localization.translate("iu.crop_analyzer.biomes") + namesBiomes.stream()
                         .collect(Collectors.joining(", "));
-
-
     }
 
     protected void drawBackgroundAndTitle(GuiGraphics poseStack, float partialTicks, int mouseX, int mouseY) {
         this.bindTexture();
         this.drawTexturedModalRect(poseStack, this.guiLeft, this.guiTop, 0, 0, this.imageWidth, this.imageHeight);
-
     }
 
     protected ResourceLocation getTexture() {
         return background;
     }
-
 }

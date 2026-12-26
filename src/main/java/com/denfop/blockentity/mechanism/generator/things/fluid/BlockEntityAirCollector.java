@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism.generator.things.fluid;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.blockentity.MultiBlockEntity;
@@ -55,7 +54,6 @@ import java.util.List;
 import java.util.Set;
 
 public class BlockEntityAirCollector extends BlockEntityElectricMachine implements IUpgradableBlock, IManufacturerBlock {
-
     public final Fluids fluids;
     public final InventoryUpgrade upgradeSlot;
     public final InventoryDrainTank[] containerslot;
@@ -63,9 +61,15 @@ public class BlockEntityAirCollector extends BlockEntityElectricMachine implemen
     private int levelBlock;
     private boolean work;
     private ChunkPos chunkpos;
+    private final long[] airVisualTicks = {Long.MIN_VALUE, Long.MIN_VALUE, Long.MIN_VALUE, Long.MIN_VALUE};
+
+    public long getAirVisualTick(int channel) {
+        return airVisualTicks[channel];
+    }
 
     public BlockEntityAirCollector(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismDouble("air_separation_unit_energy_storage", 5000.0D), 1, 3, BlockBaseMachine3Entity.aircollector, pos, state);
+        super(ModConfig.mechanismDouble("air_separation_unit_energy_storage", 5000.0D), 1, 3, BlockBaseMachine3Entity.aircollector,
+                pos, state);
         this.fluidTank = new FluidTank[3];
         this.fluids = this.addComponent(new Fluids(this));
         Fluid[] name1 = new Fluid[]{
@@ -96,7 +100,8 @@ public class BlockEntityAirCollector extends BlockEntityElectricMachine implemen
 
         this.upgradeSlot = new InventoryUpgrade(this, 4);
         this.levelBlock = 0;
-        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("air_collector_soil_pollution_amount", 0.1D)));
+        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("air_collector_soil_pollution_amount",
+                0.1D)));
     }
 
     public static int getAirPurificationPerCycle(int level) {
@@ -169,6 +174,21 @@ public class BlockEntityAirCollector extends BlockEntityElectricMachine implemen
 
     @Override
     public void updateField(final String name, final CustomPacketBuffer is) {
+        if ("iu_air_visual_v1".equals(name)) {
+            try {
+                int mask = (Integer) DecoderHandler.decode(is);
+                if (level != null && level.isClientSide) {
+                    for (int i = 0; i < airVisualTicks.length; i++) {
+                        if ((mask & (1 << i)) != 0) {
+                            airVisualTicks[i] = level.getGameTime();
+                        }
+                    }
+                }
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+            return;
+        }
         super.updateField(name, is);
         if (name.equals("work")) {
             try {
@@ -215,18 +235,18 @@ public class BlockEntityAirCollector extends BlockEntityElectricMachine implemen
         }
         if (Keyboard.isKeyDown(Keyboard.KEY_LSHIFT)) {
             tooltip.add(Localization.translate("iu.machines_work_energy") + 5 + Localization.translate("iu.machines_work_energy_type_eu"));
-            tooltip.add(Localization.translate("iu.aircollector.info", 20) + com.denfop.utils.ModUtils.cleanComponentString(new FluidStack(
+            tooltip.add(Localization.translate("iu.aircollector.info", 20) + new FluidStack(
                     FluidName.fluidnitrogen.getInstance().get(),
                     1
-            ).getDisplayName().getString()));
-            tooltip.add(Localization.translate("iu.aircollector.info", 60) + com.denfop.utils.ModUtils.cleanComponentString(new FluidStack(
+            ).getDisplayName().getString());
+            tooltip.add(Localization.translate("iu.aircollector.info", 60) + new FluidStack(
                     FluidName.fluidoxygen.getInstance().get(),
                     1
-            ).getDisplayName().getString()));
-            tooltip.add(Localization.translate("iu.aircollector.info", 120) + com.denfop.utils.ModUtils.cleanComponentString(new FluidStack(
+            ).getDisplayName().getString());
+            tooltip.add(Localization.translate("iu.aircollector.info", 120) + new FluidStack(
                     FluidName.fluidcarbondioxide.getInstance().get(),
                     1
-            ).getDisplayName().getString()));
+            ).getDisplayName().getString());
         }
         super.addInformation(stack, tooltip);
     }
@@ -259,7 +279,8 @@ public class BlockEntityAirCollector extends BlockEntityElectricMachine implemen
     @Override
     public void readFromNBT(final CompoundTag nbttagcompound) {
         super.readFromNBT(nbttagcompound);
-        this.levelBlock = Math.max(0, Math.min(10, nbttagcompound.contains("level") ? nbttagcompound.getInt("level") : nbttagcompound.getInt("levelMech")));
+        this.levelBlock = Math.max(0, Math.min(10, nbttagcompound.contains("level") ? nbttagcompound.getInt("level")
+                : nbttagcompound.getInt("levelMech")));
     }
 
     @Override
@@ -313,6 +334,7 @@ public class BlockEntityAirCollector extends BlockEntityElectricMachine implemen
 
     public void updateEntityServer() {
         super.updateEntityServer();
+        int visualMask = 0;
 
         if (this.level.getGameTime() % 60 == 0 && this.energy.getEnergy() > (5 + 5 * this.levelBlock)) {
             ChunkLevel chunkLevel = PollutionManager.pollutionManager.getChunkLevelAir(chunkpos);
@@ -324,10 +346,12 @@ public class BlockEntityAirCollector extends BlockEntityElectricMachine implemen
                 );
 
                 if (co2Amount > 0 && chunkLevel.removePollution(cleanAmount)) {
-                    fluidTank[2].fill(
+                    if (fluidTank[2].fill(
                             new FluidStack(FluidName.fluidcarbondioxide.getInstance().get(), co2Amount),
                             IFluidHandler.FluidAction.EXECUTE
-                    );
+                    ) > 0) {
+                        visualMask |= 12;
+                    }
                     this.work = true;
                     this.energy.useEnergy(5 + 5 * this.levelBlock);
                 }
@@ -351,37 +375,43 @@ public class BlockEntityAirCollector extends BlockEntityElectricMachine implemen
 
             if (this.level.getGameTime() % 20 == 0) {
                 if (fluidTank[0].getFluidAmount() + 1 <= fluidTank[0].getCapacity()) {
-                    fluidTank[0].fill(
+                    if (fluidTank[0].fill(
                             new FluidStack(
                                     FluidName.fluidnitrogen.getInstance().get(),
                                     Math.min(1 + this.levelBlock, fluidTank[0].getCapacity() - fluidTank[0].getFluidAmount())
                             ),
                             IFluidHandler.FluidAction.EXECUTE
-                    );
+                    ) > 0) {
+                        visualMask |= 1;
+                    }
                 }
 
                 if (this.level.getGameTime() % 60 == 0) {
                     if (fluidTank[1].getFluidAmount() + 1 <= fluidTank[1].getCapacity()) {
-                        fluidTank[1].fill(
+                        if (fluidTank[1].fill(
                                 new FluidStack(
                                         FluidName.fluidoxygen.getInstance().get(),
                                         Math.min(1 + this.levelBlock, fluidTank[1].getCapacity() - fluidTank[1].getFluidAmount())
                                 ),
                                 IFluidHandler.FluidAction.EXECUTE
-                        );
+                        ) > 0) {
+                            visualMask |= 2;
+                        }
                         work = true;
                     }
                 }
 
                 if (this.level.getGameTime() % 120 == 0) {
                     if (fluidTank[2].getFluidAmount() + 1 <= fluidTank[2].getCapacity()) {
-                        fluidTank[2].fill(
+                        if (fluidTank[2].fill(
                                 new FluidStack(
                                         FluidName.fluidcarbondioxide.getInstance().get(),
                                         Math.min(1 + this.levelBlock, fluidTank[2].getCapacity() - fluidTank[2].getFluidAmount())
                                 ),
                                 IFluidHandler.FluidAction.EXECUTE
-                        );
+                        ) > 0) {
+                            visualMask |= 4;
+                        }
                         work = true;
                     }
                 }
@@ -395,6 +425,10 @@ public class BlockEntityAirCollector extends BlockEntityElectricMachine implemen
         } else {
             this.initiate(0);
             this.setActive(true);
+        }
+
+        if (visualMask != 0) {
+            new PacketUpdateFieldTile(this, "iu_air_visual_v1", visualMask);
         }
 
         if (this.upgradeSlot.tickNoMark()) {

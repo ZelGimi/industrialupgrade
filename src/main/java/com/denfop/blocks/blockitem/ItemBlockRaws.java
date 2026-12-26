@@ -19,7 +19,6 @@ public class ItemBlockRaws extends ItemBlockCore<BlockRaws.Type> implements IIte
         return this;
     }
 
-
     @Override
     public String[] getTags() {
         String name = getElement().getName();

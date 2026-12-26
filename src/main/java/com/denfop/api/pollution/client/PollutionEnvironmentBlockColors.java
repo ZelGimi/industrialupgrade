@@ -11,7 +11,6 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraftforge.client.event.RegisterColorHandlersEvent;
 
 public final class PollutionEnvironmentBlockColors {
-
     private static final ThreadLocal<BlockPos.MutableBlockPos> MUTABLE_SAMPLE_POS =
             ThreadLocal.withInitial(BlockPos.MutableBlockPos::new);
     public static final BlockColor WATER_PLANT_HANDLER = (state, getter, pos, tintIndex) -> {
@@ -77,10 +76,10 @@ public final class PollutionEnvironmentBlockColors {
                                 polluted,
                                 local.getRadiationInfluence() * 0.95F
                         );
-                    }
+            }
 
                     return polluted;
-                }
+        }
         );
     };
     private static final BlockColor FOLIAGE_HANDLER = (state, getter, pos, tintIndex) -> {
@@ -139,10 +138,10 @@ public final class PollutionEnvironmentBlockColors {
                                 polluted,
                                 local.getRadiationInfluence() * 1.00F
                         );
-                    }
+            }
 
                     return polluted;
-                }
+        }
         );
     };
 

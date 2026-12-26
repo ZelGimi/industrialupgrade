@@ -1,6 +1,5 @@
 package com.denfop.integration.jei.molecular;
 
-
 import com.denfop.integration.jei.JeiIngredientHelper;
 import com.denfop.integration.jei.IJeiVariantRecipe;
 import com.denfop.Constants;
@@ -14,9 +13,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class MolecularTransformerHandler implements IJeiVariantRecipe {
-
     private static final List<MolecularTransformerHandler> recipes = new ArrayList<>();
-    
+
     private List<List<ItemStack>> inputVariants = new ArrayList<>();
 public final String inputText;
     public final String outputText;
@@ -30,14 +28,15 @@ public final String inputText;
         this.energy = energy;
         String inputText = null;
         if (!this.input.isEmpty()) {
-            inputText = com.denfop.utils.ModUtils.cleanComponentString(input.getDisplayName().getString());
+            inputText = input.getHoverName().getString();
         }
 
         this.inputText = Localization.translate("gui.MolecularTransformer.input") + ": " + inputText;
 
         this.outputText =
-                Localization.translate("gui.MolecularTransformer.output") + ": " + com.denfop.utils.ModUtils.cleanComponentString(output.getDisplayName().getString());
-        this.totalEU = String.format("%s %s %s", Localization.translate("gui.MolecularTransformer.energyPerOperation") + ":",
+                Localization.translate("gui.MolecularTransformer.output") + ": " + output.getHoverName().getString();
+        this.totalEU = String.format("%s %s %s", Localization.translate("gui.MolecularTransformer.energyPerOperation")
+                + ":",
                 ModUtils.getString(energy),
                 Localization.translate(Constants.ABBREVIATION + ".generic.text.EF")
         );
@@ -76,29 +75,24 @@ public final String inputText;
             JeiIngredientHelper.attachInputVariants(addRecipe(container.input.getInputs().get(0).getInputs().get(0),
                     container.getOutput().items.get(0), container.getOutput().metadata.getDouble("energy")
             ), container);
-
-
         }
     }
 
-
-    public ItemStack getInput() { // Получатель входного предмета рецепта.
+    public ItemStack getInput() {
         return input;
     }
 
-    public ItemStack getOutput() { // Получатель выходного предмета рецепта.
+    public ItemStack getOutput() {
         return output.copy();
     }
 
-    public double getEnergy() { // Получатель выходного предмета рецепта.
+    public double getEnergy() {
         return energy;
     }
 
     public boolean matchesInput(ItemStack is) {
         return is.getItem() == input.getItem();
     }
-
-
 
     @Override
     public void setInputVariants(final List<List<ItemStack>> inputVariants) {

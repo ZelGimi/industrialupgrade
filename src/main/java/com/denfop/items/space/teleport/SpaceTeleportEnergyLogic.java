@@ -3,14 +3,13 @@ package com.denfop.items.space.teleport;
 import com.denfop.api.space.*;
 
 public final class SpaceTeleportEnergyLogic {
-
     public static final double DEFAULT_MAX_CHARGE = 2_000_000D;
     public static final double DEFAULT_CRITICAL_CHARGE = 150_000D;
 
-    private static final double MOON_MAX_STAY_SECONDS = 2.5D * 60D * 60D;     // 2:30
-    private static final double MARS_MAX_STAY_SECONDS = 2.0D * 60D * 60D;     // 2:00
-    private static final double FAR_SOLAR_MAX_STAY_SECONDS = 15D * 60D;        // 0:15
-    private static final double DEEP_SYSTEM_MIN_STAY_SECONDS = 5D * 60D;       // 0:05
+    private static final double MOON_MAX_STAY_SECONDS = 2.5D * 60D * 60D;
+    private static final double MARS_MAX_STAY_SECONDS = 2.0D * 60D * 60D;
+    private static final double FAR_SOLAR_MAX_STAY_SECONDS = 15D * 60D;
+    private static final double DEEP_SYSTEM_MIN_STAY_SECONDS = 5D * 60D;
 
     private static final double FALLBACK_EARTH_DISTANCE = 4.1D;
     private static final double FALLBACK_MARS_DISTANCE = 3.3D;
@@ -122,12 +121,13 @@ public final class SpaceTeleportEnergyLogic {
         }
 
         double seconds = (currentCharge - criticalCharge) / drainPerSecond;
-        return Math.max(0L, (long) Math.floor(seconds * 20.0D));
+        return Math.max(0L,(long) Math.floor(seconds * 20.0D));
     }
 
     public static double getTeleportCost(final IBody body, final double baseCost) {
         double minCost = Math.max(1.0D, baseCost);
-        double normalized = clamp(getLocalDistanceUnits(body) / Math.max(1.0D, getFurthestSolarUnits()), 0.0D, 1.0D);
+        double normalized = clamp(getLocalDistanceUnits(body) / Math.max(1.0D, getFurthestSolarUnits()), 0.0D,
+                1.0D);
 
         double solarCost = minCost + (MAX_SOLAR_TELEPORT_COST - minCost) * Math.pow(normalized, 1.15D);
         double extraSystemCost = getSystemDistanceUnits(body) * 18_000D;

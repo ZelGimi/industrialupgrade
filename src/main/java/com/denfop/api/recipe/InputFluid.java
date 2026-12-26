@@ -1,6 +1,5 @@
 package com.denfop.api.recipe;
 
-
 import com.denfop.api.Recipes;
 import com.denfop.recipe.IInputItemStack;
 import com.denfop.recipe.InputItemStack;
@@ -16,7 +15,6 @@ import java.util.Collections;
 import java.util.List;
 
 public class InputFluid implements IInputFluid {
-
     private final List<FluidStack> inputsfluid;
     private IInputItemStack stack = null;
 
@@ -62,14 +60,14 @@ public class InputFluid implements IInputFluid {
             }
         }
 
-
         IInputItemStack stack = null;
         if (tag.contains("Stack", Tag.TAG_COMPOUND)) {
             stack = InputItemStack.create(tag.getCompound("Stack"));
         }
 
         InputFluid inputFluid = new InputFluid(fluids);
-        if (stack != null) inputFluid.setStack(stack);
+        if (stack != null)
+            inputFluid.setStack(stack);
 
         return inputFluid;
     }
@@ -105,6 +103,4 @@ public class InputFluid implements IInputFluid {
     private void setStack(IInputItemStack stack) {
         this.stack = stack;
     }
-
-
 }

@@ -1,0 +1,56 @@
+{
+  "bee_combine": false,
+  "biome_groups": [
+    "biome"
+  ],
+  "chance": 5,
+  "combine": true,
+  "drops": [
+    {
+      "count": 1,
+      "item": "industrialupgrade:smalldust/magnesium"
+    }
+  ],
+  "growth_speed": 1.0,
+  "growth_ticks": 5000,
+  "ignore_soil": false,
+  "incompatible": [],
+  "light": 10,
+  "name": "magnesium_diamond",
+  "night": false,
+  "parents": [
+    "industrialupgrade:diamond_island",
+    "industrialupgrade:tulip_pink",
+    "industrialupgrade:beet"
+  ],
+  "pest_resistance": 70,
+  "planting_items": [],
+  "render": 1,
+  "seed_count": 1,
+  "soil": "magnesium",
+  "stage_count": 4,
+  "stages": [
+    {
+      "model": 1,
+      "texture": "industrialupgrade:block/crop/magnesium_diamond_0"
+    },
+    {
+      "model": 1,
+      "texture": "industrialupgrade:block/crop/magnesium_diamond_1"
+    },
+    {
+      "model": 1,
+      "texture": "industrialupgrade:block/crop/magnesium_diamond_2"
+    },
+    {
+      "model": 1,
+      "texture": "industrialupgrade:block/crop/magnesium_diamond_3"
+    }
+  ],
+  "sun": true,
+  "texture_base": "industrialupgrade:blocks/crop/magnesium_diamond",
+  "water_requirement": 1,
+  "weather_resistance": 0,
+  "weed_chance": 60,
+  "yield": 1
+}

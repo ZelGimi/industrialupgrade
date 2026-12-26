@@ -48,8 +48,8 @@ import java.util.List;
 import static com.denfop.register.InitMultiBlockSystem.SteamTurbineMultiBlock;
 import static com.denfop.render.windgenerator.WindGeneratorRenderer.rotorModels;
 
-public class BlockEntityBaseSteamTurbineController extends BlockEntityMultiBlockBase implements IController, IUpdatableTileEvent {
-
+public class BlockEntityBaseSteamTurbineController extends BlockEntityMultiBlockBase implements IController,
+        IUpdatableTileEvent {
     private final int blocLevel;
     public List<IExchanger> listExchanger = new ArrayList<>();
     public List<ICoolant> listCoolant = new ArrayList<>();
@@ -93,14 +93,13 @@ public class BlockEntityBaseSteamTurbineController extends BlockEntityMultiBlock
         return listExchanger;
     }
 
-
     public float getAngle() {
         if (this.getWorld().dimension() != Level.OVERWORLD) {
             return 0;
         }
         if (this.work && this.phase > 0) {
             final long k = (System.currentTimeMillis() - this.lastcheck);
-            this.angle += Math.max(0.025, (float) ((float) k * this.phase * this.enumSteamPhase.ordinal() / 500D));
+            this.angle += Math.max(0.025,(float)((float) k * this.phase * this.enumSteamPhase.ordinal() / 500D));
             this.angle = this.angle % 360;
         }
 
@@ -201,8 +200,8 @@ public class BlockEntityBaseSteamTurbineController extends BlockEntityMultiBlock
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
-
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenBaseSteamTurbineController((ContainerMenuBaseSteamTurbineController) menu);
     }
 
@@ -278,7 +277,6 @@ public class BlockEntityBaseSteamTurbineController extends BlockEntityMultiBlock
                     }
                 }
 
-
                 for (ISteamBlade steamBlade : rod.getRods()) {
                     ResourceLocation rotorRL = steamBlade.getTexture();
                     ScreenIndustrialUpgrade.bindTexture(rotorRL);
@@ -298,7 +296,8 @@ public class BlockEntityBaseSteamTurbineController extends BlockEntityMultiBlock
                         poseStack.mulPose(Axis.XP.rotationDegrees(90.0F));
                     }
 
-                    model.renderToBuffer(poseStack, consumer, packedLight, OverlayTexture.NO_OVERLAY, 1, 1, 1, 1);
+                    model.renderToBuffer(poseStack, consumer, packedLight, OverlayTexture.NO_OVERLAY, 1, 1,
+                            1, 1);
                 }
                 poseStack.popPose();
             }
@@ -372,7 +371,6 @@ public class BlockEntityBaseSteamTurbineController extends BlockEntityMultiBlock
         if (this.phase > this.enumSteamPhase.getMax()) {
             this.phase = this.enumSteamPhase.getMax();
         }
-
     }
 
     private void recalculatePhase() {
@@ -401,7 +399,6 @@ public class BlockEntityBaseSteamTurbineController extends BlockEntityMultiBlock
                 new PacketUpdateFieldTile(this, "enumSteamPhase", enumSteamPhase.ordinal());
             }
         }
-
     }
 
     @Override
@@ -427,9 +424,9 @@ public class BlockEntityBaseSteamTurbineController extends BlockEntityMultiBlock
     public CompoundTag writeToNBT(CompoundTag nbttagcompound) {
         nbttagcompound = super.writeToNBT(nbttagcompound);
         nbttagcompound.putBoolean("work", work);
-        nbttagcompound.putByte("enumSteamPhase", (byte) enumSteamPhase.ordinal());
-        nbttagcompound.putByte("stableenumSteamPhase", (byte) stableenumSteamPhase.ordinal());
-        nbttagcompound.putShort("phase", (short) phase);
+        nbttagcompound.putByte("enumSteamPhase",(byte) enumSteamPhase.ordinal());
+        nbttagcompound.putByte("stableenumSteamPhase",(byte) stableenumSteamPhase.ordinal());
+        nbttagcompound.putShort("phase",(short) phase);
         return nbttagcompound;
     }
 
@@ -445,8 +442,6 @@ public class BlockEntityBaseSteamTurbineController extends BlockEntityMultiBlock
     @Override
     public void updateInfo() {
         iRodListMap.forEach(IRod::updateBlades);
-
-
     }
 
     @Override
@@ -526,8 +521,6 @@ public class BlockEntityBaseSteamTurbineController extends BlockEntityMultiBlock
 
     @Override
     public void updateAfterAssembly() {
-
-
         List<BlockPos> pos1 = this
                 .getMultiBlockStucture()
                 .getPosFromClass(this.getFacing(), this.getBlockPos(),
@@ -610,7 +603,8 @@ public class BlockEntityBaseSteamTurbineController extends BlockEntityMultiBlock
         if (isFull) {
             iRodListMap.clear();
             for (int i = 0; i < 9; i++) {
-                BlockEntityMultiBlockElement multiBlockElement = (BlockEntityMultiBlockElement) this.getWorld().getBlockEntity(packetBuffer.readBlockPos());
+                BlockEntityMultiBlockElement multiBlockElement = (BlockEntityMultiBlockElement) this.getWorld().getBlockEntity(packetBuffer
+                        .readBlockPos());
                 packetBuffer.readShort();
                 multiBlockElement.readPacket(packetBuffer);
                 iRodListMap.add((IRod) multiBlockElement);
@@ -627,7 +621,5 @@ public class BlockEntityBaseSteamTurbineController extends BlockEntityMultiBlock
 
     @Override
     public void usingBeforeGUI() {
-
     }
-
 }

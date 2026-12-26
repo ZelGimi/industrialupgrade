@@ -12,7 +12,6 @@ import net.minecraftforge.energy.IEnergyStorage;
 import java.util.*;
 
 public class EnergyForge implements EnergyTile {
-
     protected final Map<Direction, IEnergyStorage> storages;
     private final BlockPos pos;
     private final boolean isClientSide;
@@ -25,7 +24,8 @@ public class EnergyForge implements EnergyTile {
         this.pos = blockEntity.getBlockPos();
         this.isClientSide = blockEntity.getLevel().isClientSide;
         for (Direction direction : Direction.values()) {
-            storages.put(direction, blockEntity.getCapability(ForgeCapabilities.ENERGY, direction).orElse(new EnergyStorage(0, 0, 0, 0)));
+            storages.put(direction, blockEntity.getCapability(ForgeCapabilities.ENERGY, direction).orElse(new EnergyStorage(0,
+                    0, 0, 0)));
         }
     }
 
@@ -88,6 +88,5 @@ public class EnergyForge implements EnergyTile {
 
     @Override
     public void setHashCodeSource(int hashCode) {
-
     }
 }

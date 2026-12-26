@@ -52,7 +52,6 @@ import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
 public class BlockEntityMiniPanels extends BlockEntityInventory implements ISolarTile {
-
     public final InventoryStorageMiniPanels invSlotStorage;
     public final InventoryOutputMiniPanels invSlotOutput;
     public final ComponentTimer timer;
@@ -102,7 +101,8 @@ public class BlockEntityMiniPanels extends BlockEntityInventory implements ISola
             }
         };
         this.pollution = this.addComponent(new ComponentPollution(this));
-        this.timer = this.addComponent(new ComponentTimer(this, new Timer(3, 0, 0), new Timer(2, 30, 0), new Timer(2, 0, 0)));
+        this.timer = this.addComponent(new ComponentTimer(this, new Timer(3, 0, 0), new Timer(2, 30, 0), new Timer(2,
+                0, 0)));
         this.pollution.setTimer(timer);
     }
 
@@ -113,8 +113,6 @@ public class BlockEntityMiniPanels extends BlockEntityInventory implements ISola
         info.add(Localization.translate("iu.minipanel.info3"));
 
         if (this.getWorld() != null) {
-
-
             if (this.level.isDay()) {
                 info.add(Localization.translate("supsolpans.iu.GenerationDay.tooltip") + " "
                         + ModUtils.getString(this.generating) + " EF/t ");
@@ -132,8 +130,6 @@ public class BlockEntityMiniPanels extends BlockEntityInventory implements ISola
                     + ModUtils.getString(this.component.storage) + " EF ");
             info.add(Localization.translate("iu.tier") + ModUtils.getString(this.component.getSourceTier()));
         }
-
-
     }
 
     public MultiBlockEntity getTeBlock() {
@@ -145,9 +141,7 @@ public class BlockEntityMiniPanels extends BlockEntityInventory implements ISola
     }
 
     public List<AABB> getAabbs(boolean forCollision) {
-
         return Collections.singletonList(new AABB(0.0D, 0.0D, 0.0D, 1.0D, 0.9375D, 1.0D));
-
     }
 
     @Override
@@ -170,7 +164,6 @@ public class BlockEntityMiniPanels extends BlockEntityInventory implements ISola
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     @Override
@@ -200,7 +193,6 @@ public class BlockEntityMiniPanels extends BlockEntityInventory implements ISola
     public void setCapacity(final double capacity) {
         this.component.setCapacity(capacity);
     }
-
 
     public CustomPacketBuffer writePacket() {
         final CustomPacketBuffer packet = super.writePacket();
@@ -259,7 +251,6 @@ public class BlockEntityMiniPanels extends BlockEntityInventory implements ISola
             case NONE:
                 this.generating = 0;
                 break;
-
         }
         this.generating *= coefpollution * experimental_generating();
     }
@@ -269,7 +260,6 @@ public class BlockEntityMiniPanels extends BlockEntityInventory implements ISola
             this.sunCoef = EnergyNetGlobal.instance.getSunCoefficient(this.level);
         }
         return this.sunCoef.getCoef();
-
     }
 
     @Override
@@ -277,7 +267,8 @@ public class BlockEntityMiniPanels extends BlockEntityInventory implements ISola
         super.onLoaded();
         if (!level.isClientSide) {
             this.biome = this.level.getBiome(this.pos);
-            this.canRain = (this.biome.get().getPrecipitationAt(this.pos) == Biome.Precipitation.RAIN || this.biome.get().getModifiedClimateSettings().downfall() > 0.0F);
+            this.canRain = (this.biome.get().getPrecipitationAt(this.pos) == Biome.Precipitation.RAIN || this.biome.get()
+                    .getModifiedClimateSettings().downfall() > 0.0F);
             this.hasSky = this.level.dimensionType().hasSkyLight();
             updateVisibility();
             SolarEnergySystem.system.calculateCores(this);
@@ -296,7 +287,8 @@ public class BlockEntityMiniPanels extends BlockEntityInventory implements ISola
         this.rain = this.wetBiome && (this.level.isRaining() || this.level.isThundering());
         this.sunIsUp = this.level.isDay();
         this.skyIsVisible = this.level.canSeeSky(this.pos.above()) &&
-                this.level.getBlockState(this.pos.above()).getMapColor(level, pos.above()) == MapColor.NONE &&
+                this.level.getBlockState(this.pos.above()).getMapColor(level, pos.above()) == MapColor.NONE
+                &&
                 !this.noSunWorld;
 
         if (!this.skyIsVisible) {
@@ -308,7 +300,6 @@ public class BlockEntityMiniPanels extends BlockEntityInventory implements ISola
             } else {
                 this.activeState = BlockEntitySolarPanel.GenerationState.RAINDAY;
             }
-
         }
         if (!this.sunIsUp && this.skyIsVisible) {
             if (!(rain)) {
@@ -323,9 +314,7 @@ public class BlockEntityMiniPanels extends BlockEntityInventory implements ISola
         if (this.level.dimension() == Level.NETHER) {
             this.activeState = BlockEntitySolarPanel.GenerationState.NETHER;
         }
-
     }
-
 
     @Override
     public CompoundTag writeToNBT(final CompoundTag nbt) {
@@ -389,7 +378,6 @@ public class BlockEntityMiniPanels extends BlockEntityInventory implements ISola
 
     @Override
     public void setBonus(final EnumTypeParts typeBonus, final double bonus) {
-
         switch (typeBonus) {
             case OUTPUT:
                 this.component.setBonusProdution(bonus);
@@ -433,7 +421,6 @@ public class BlockEntityMiniPanels extends BlockEntityInventory implements ISola
         } else {
             this.listStable.add(index, enumStateList);
         }
-
     }
 
     @Override
@@ -458,10 +445,10 @@ public class BlockEntityMiniPanels extends BlockEntityInventory implements ISola
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenMiniPanel((ContainerMenuMiniPanels) menu);
     }
-
 
     public enum EnumState {
         STABLE,
@@ -469,5 +456,4 @@ public class BlockEntityMiniPanels extends BlockEntityInventory implements ISola
         NORMAL,
         EMPTY
     }
-
 }

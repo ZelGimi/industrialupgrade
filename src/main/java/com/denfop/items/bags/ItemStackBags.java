@@ -21,12 +21,10 @@ import javax.annotation.Nonnull;
 import java.util.*;
 
 public class ItemStackBags extends ItemStackInventory {
-
     public final int inventorySize;
     public final ItemStack itemStack1;
     public final ItemStack[] list;
     private final double coef;
-
 
     public ItemStackBags(Player player, ItemStack stack, int inventorySize) {
         super(player, stack, inventorySize);
@@ -48,13 +46,11 @@ public class ItemStackBags extends ItemStackInventory {
         }
         this.coef = 1D - (UpgradeSystem.system.hasModules(EnumInfoUpgradeModules.ENERGY, stack) ?
                 UpgradeSystem.system.getModules(EnumInfoUpgradeModules.ENERGY, stack).number * 0.25D : 0);
-
     }
 
     @Override
     public ItemStack getItem(int slot) {
         return slot >= inventorySize ? this.list[slot - inventorySize] : this.inventory[slot];
-
     }
 
     public void save() {
@@ -76,7 +72,7 @@ public class ItemStackBags extends ItemStackInventory {
                 for (idx = 0; idx < this.list.length; ++idx) {
                     if (!ModUtils.isEmpty(this.list[idx])) {
                         CompoundTag nbt = new CompoundTag();
-                        nbt.putByte("Slot", (byte) idx);
+                        nbt.putByte("Slot",(byte) idx);
                         this.list[idx].save(nbt);
                         contentList.add(nbt);
                     }
@@ -99,7 +95,6 @@ public class ItemStackBags extends ItemStackInventory {
                         this.player.getInventory().setItem(idx, this.containerStack);
                     }
                 }
-
             }
         }
     }
@@ -163,7 +158,7 @@ public class ItemStackBags extends ItemStackInventory {
         for (int i = 0; i < this.inventory.length; ++i) {
             if (!ModUtils.isEmpty(this.inventory[i])) {
                 CompoundTag nbt = new CompoundTag();
-                nbt.putByte("Slot", (byte) i);
+                nbt.putByte("Slot",(byte) i);
                 this.inventory[i].save(nbt);
                 contentList.add(nbt);
             }
@@ -173,14 +168,11 @@ public class ItemStackBags extends ItemStackInventory {
         this.clear();
     }
 
-
     private boolean addWithoutSave(List<ItemStack> stacks, boolean simulate) {
-
         if (stacks != null && !stacks.isEmpty()) {
             final CompoundTag nbt = ModUtils.nbt(this.itemStack1);
             boolean white = nbt.getBoolean("white");
             for (ItemStack stack : stacks) {
-
                 boolean can = false;
                 if (white) {
                     for (ItemStack stack1 : this.list) {
@@ -224,7 +216,6 @@ public class ItemStackBags extends ItemStackInventory {
                                         if (!simulate) {
                                             this.get(i).grow(stack.getCount());
                                             stack.setCount(0);
-
                                         }
                                         return true;
                                     }
@@ -239,7 +230,6 @@ public class ItemStackBags extends ItemStackInventory {
         return true;
     }
 
-
     public boolean addWithoutSave(ItemStack stack) {
         if (stack == null) {
             throw new NullPointerException("null ItemStack");
@@ -247,7 +237,6 @@ public class ItemStackBags extends ItemStackInventory {
             return this.addWithoutSave(Collections.singletonList(stack), false);
         }
     }
-
 
     public void putWithoutSave(int index, ItemStack content) {
         if (ModUtils.isEmpty(content)) {
@@ -297,12 +286,9 @@ public class ItemStackBags extends ItemStackInventory {
         }
     }
 
-
     @Override
     public void addInventorySlot(final Inventory var1) {
-
     }
-
 
     @OnlyIn(Dist.CLIENT)
     @Override
@@ -314,7 +300,6 @@ public class ItemStackBags extends ItemStackInventory {
     public ContainerMenuBags getGuiContainer(Player player) {
         return new ContainerMenuBags(player, this);
     }
-
 
     public ItemStack get(int index) {
         return this.inventory[index];
@@ -361,7 +346,6 @@ public class ItemStackBags extends ItemStackInventory {
             throw new IllegalArgumentException("invalid array size");
         } else {
             System.arraycopy(backup, 0, this.inventory, 0, this.inventory.length);
-
         }
     }
 
@@ -373,7 +357,6 @@ public class ItemStackBags extends ItemStackInventory {
     public boolean hasCustomName() {
         return false;
     }
-
 
     public int add(Collection<ItemStack> stacks) {
         return this.add(stacks, false);
@@ -429,13 +412,11 @@ public class ItemStackBags extends ItemStackInventory {
 
     private boolean add(List<ItemStack> stacks, boolean simulate) {
         if (stacks != null && !stacks.isEmpty()) {
-
             for (ItemStack stack : stacks) {
                 for (int i = 0; i < this.inventory.length; i++) {
                     if (this.get(i) == null || this.get(i).isEmpty()) {
                         if (!simulate) {
                             this.put(i, stack.copy());
-
                         }
                         return true;
                     } else {
@@ -451,7 +432,6 @@ public class ItemStackBags extends ItemStackInventory {
                                             stack.getTag().equals(this.get(i).getTag())) {
                                         if (!simulate) {
                                             this.get(i).grow(stack.getCount());
-
                                         }
                                         return true;
                                     }
@@ -531,5 +511,4 @@ public class ItemStackBags extends ItemStackInventory {
             return 0;
         }
     }
-
 }

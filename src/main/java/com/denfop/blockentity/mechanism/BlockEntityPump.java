@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.api.blockentity.MultiBlockEntity;
 import com.denfop.api.container.CustomWorldContainer;
@@ -41,7 +40,6 @@ import java.util.List;
 import java.util.Set;
 
 public class BlockEntityPump extends BlockEntityElectricLiquidTankInventory implements IUpgradableBlock, IType {
-
     public final int defaultTier;
     public final double defaultEnergyStorage;
     public final double defaultEnergyConsume;
@@ -68,7 +66,7 @@ public class BlockEntityPump extends BlockEntityElectricLiquidTankInventory impl
         this.defaultOperationLength = this.operationLength = operationLength;
         this.defaultTier = 1;
         this.defaultEnergyStorage = this.operationLength;
-        componentProgress = this.addComponent(new ComponentProgress(this, 1, (short) operationLength));
+        componentProgress = this.addComponent(new ComponentProgress(this, 1,(short) operationLength));
 
         this.fluidTank.setTypeItemSlot(Inventory.TypeItemSlot.OUTPUT);
     }
@@ -85,8 +83,6 @@ public class BlockEntityPump extends BlockEntityElectricLiquidTankInventory impl
     @Override
     public void readContainerPacket(final CustomPacketBuffer customPacketBuffer) {
         super.readContainerPacket(customPacketBuffer);
-
-
     }
 
     @Override
@@ -106,14 +102,11 @@ public class BlockEntityPump extends BlockEntityElectricLiquidTankInventory impl
             tooltip.add(Localization.translate("iu.machines_work_length") + this.defaultOperationLength);
         }
         super.addInformation(stack, tooltip);
-
     }
-
 
     public void updateEntityServer() {
         super.updateEntityServer();
         if (this.energy.canUseEnergy((this.energyConsume))) {
-
             if (componentProgress.getProgress() < componentProgress.getMaxValue()) {
                 componentProgress.addProgress(0);
                 this.energy.useEnergy(energyConsume);
@@ -136,14 +129,10 @@ public class BlockEntityPump extends BlockEntityElectricLiquidTankInventory impl
             }
         }
 
-
         if (this.upgradeSlot.tickNoMark()) {
             setUpgradestat();
         }
-
-
     }
-
 
     public boolean canoperate() {
         return this.operate(true);
@@ -174,7 +163,6 @@ public class BlockEntityPump extends BlockEntityElectricLiquidTankInventory impl
             }
         }
 
-
         return canOperate;
     }
 
@@ -204,19 +192,17 @@ public class BlockEntityPump extends BlockEntityElectricLiquidTankInventory impl
         return ret;
     }
 
-
     public void onLoaded() {
         super.onLoaded();
         if (!getWorld().isClientSide) {
             this.setUpgradestat();
         }
-
     }
-
 
     public void setUpgradestat() {
         double previousProgress = componentProgress.getBar();
-        double stackOpLen = ((double) this.defaultOperationLength + (double) this.upgradeSlot.extraProcessTime) * 64.0D * this.upgradeSlot.processTimeMultiplier;
+        double stackOpLen = ((double) this.defaultOperationLength + (double) this.upgradeSlot.extraProcessTime) * 64.0D * this
+                .upgradeSlot.processTimeMultiplier;
         this.operationsPerTick = (int) Math.min(Math.ceil(64.0D / stackOpLen), 2.147483647E9D);
         this.operationLength = (int) Math.round(stackOpLen * (double) this.operationsPerTick / 64.0D);
         this.energyConsume = applyModifier(this.defaultEnergyConsume, this.upgradeSlot.extraEnergyDemand, 1);
@@ -230,8 +216,8 @@ public class BlockEntityPump extends BlockEntityElectricLiquidTankInventory impl
             this.operationLength = 1;
         }
         componentProgress.setMaxValue((short) operationLength);
-        componentProgress.setProgress((short) ((int) Math.floor(previousProgress * (double) this.operationLength + 0.1D)));
-
+        componentProgress.setProgress((short)((int) Math.floor(previousProgress * (double) this.operationLength
+                + 0.1D)));
     }
 
     public double getEnergy() {
@@ -247,16 +233,15 @@ public class BlockEntityPump extends BlockEntityElectricLiquidTankInventory impl
         }
     }
 
-
     public ContainerMenuPump getGuiContainer(Player entityPlayer) {
         return new ContainerMenuPump(entityPlayer, this);
     }
 
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player entityPlayer, ContainerMenuBase<? extends CustomWorldContainer> isAdmin) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player entityPlayer,
+            ContainerMenuBase<? extends CustomWorldContainer> isAdmin) {
         return new ScreenPump((ContainerMenuPump) isAdmin);
     }
-
 
     public Set<UpgradableProperty> getUpgradableProperties() {
         return EnumSet.of(
@@ -267,7 +252,6 @@ public class BlockEntityPump extends BlockEntityElectricLiquidTankInventory impl
         );
     }
 
-
     @Override
     public EnumTypeStyle getStyle() {
         return null;
@@ -277,5 +261,4 @@ public class BlockEntityPump extends BlockEntityElectricLiquidTankInventory impl
     public SoundEvent getSound() {
         return EnumSound.PumpOp.getSoundEvent();
     }
-
 }

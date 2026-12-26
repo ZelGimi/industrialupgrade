@@ -9,7 +9,6 @@ import com.denfop.utils.Localization;
 import net.minecraft.resources.ResourceLocation;
 
 public class ScreenAmpereStorage<T extends ContainerMenuAmpereStorage> extends ScreenMain<ContainerMenuAmpereStorage> {
-
     public ContainerMenuAmpereStorage container;
     public String name;
 
@@ -23,12 +22,8 @@ public class ScreenAmpereStorage<T extends ContainerMenuAmpereStorage> extends S
         ));
     }
 
-
     @Override
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/gui_amperestorage.png");
-
     }
-
-
 }

@@ -1,7 +1,6 @@
 package com.denfop.api.widget;
 
 public interface ITypeSlot {
-
     default EnumTypeSlot getTypeSlot() {
         return null;
     }
@@ -9,5 +8,4 @@ public interface ITypeSlot {
     default EnumTypeSlot getTypeSlot(int slotid) {
         return getTypeSlot();
     }
-
 }

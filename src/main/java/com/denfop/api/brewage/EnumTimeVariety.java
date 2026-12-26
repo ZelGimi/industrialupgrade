@@ -1,7 +1,6 @@
 package com.denfop.api.brewage;
 
 public enum EnumTimeVariety {
-
     BREW(0),
     YOUNGSTER(0.5),
     BEER(2),

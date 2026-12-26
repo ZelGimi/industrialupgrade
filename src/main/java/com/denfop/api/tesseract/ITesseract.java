@@ -9,7 +9,6 @@ import net.minecraft.world.level.Level;
 import java.util.List;
 
 public interface ITesseract {
-
     Channel getChannel(int channel);
 
     Level getWorld();
@@ -25,5 +24,4 @@ public interface ITesseract {
     Fluids.InternalFluidTank getTank();
 
     Inventory getSlotItem();
-
 }

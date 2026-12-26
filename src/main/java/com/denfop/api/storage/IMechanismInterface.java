@@ -5,7 +5,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.entity.BlockEntity;
 
 public interface IMechanismInterface extends Interface {
-
     BlockEntity getBlockEntity(Direction direction);
 
     InterfaceSide getSides(PatternStack patternStack);

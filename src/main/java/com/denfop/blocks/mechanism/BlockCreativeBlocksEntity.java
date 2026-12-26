@@ -29,7 +29,6 @@ public enum BlockCreativeBlocksEntity implements MultiBlockEntity {
 
     ;
 
-
     private final Class<? extends BlockEntityBase> teClass;
     private final int itemMeta;
     private final Rarity rarity;
@@ -40,7 +39,6 @@ public enum BlockCreativeBlocksEntity implements MultiBlockEntity {
 
     BlockCreativeBlocksEntity(final Class<? extends BlockEntityBase> teClass, final int itemMeta) {
         this(teClass, itemMeta, Rarity.UNCOMMON);
-
     }
 
     ;
@@ -49,8 +47,6 @@ public enum BlockCreativeBlocksEntity implements MultiBlockEntity {
         this.teClass = teClass;
         this.itemMeta = itemMeta;
         this.rarity = rarity;
-
-
     }
 
     ;
@@ -70,9 +66,9 @@ public enum BlockCreativeBlocksEntity implements MultiBlockEntity {
         }
         if (this.getTeClass() != null) {
             try {
-                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO, defaultState);
+                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO,
+                        defaultState);
             } catch (Exception e) {
-
             }
         }
     }
@@ -97,7 +93,6 @@ public enum BlockCreativeBlocksEntity implements MultiBlockEntity {
         return "creative_blocks";
     }
 
-
     @Override
     public String getName() {
         return this.name();
@@ -107,7 +102,6 @@ public enum BlockCreativeBlocksEntity implements MultiBlockEntity {
     public int getId() {
         return this.itemMeta;
     }
-
 
     @Override
     public boolean hasItem() {
@@ -156,6 +150,4 @@ public enum BlockCreativeBlocksEntity implements MultiBlockEntity {
     public BlockEntityBase getDummyTe() {
         return this.dummyTe;
     }
-
-
 }

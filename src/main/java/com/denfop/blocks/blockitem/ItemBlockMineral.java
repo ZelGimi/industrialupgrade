@@ -17,7 +17,6 @@ public class ItemBlockMineral extends ItemBlockCore<BlockMineral.Type> implement
         return this;
     }
 
-
     @Override
     public String[] getTags() {
         return new String[]{"forge:ores/" + getElement().getName().toLowerCase(), "forge:ores"};

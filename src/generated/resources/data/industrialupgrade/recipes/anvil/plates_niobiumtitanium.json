@@ -1,0 +1,20 @@
+{
+  "type": "industrialupgrade:anvil",
+  "inputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "forge:ingots/niobiumtitanium",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "forge:plates/niobiumtitanium",
+      "toFluidRecipe": false
+    }
+  ]
+}

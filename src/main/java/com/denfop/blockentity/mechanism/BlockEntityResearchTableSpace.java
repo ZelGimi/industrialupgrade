@@ -54,17 +54,21 @@ import java.util.stream.Collectors;
 
 public class BlockEntityResearchTableSpace extends BlockEntityInventory implements IResearchTable {
     private static final List<AABB> aabbs = Collections.singletonList(new AABB(0.0, 0.0, 0.0, 2.0, 2.0, 1.5));
-    private static final List<AABB> aabbs_east = Collections.singletonList(new AABB(0.0, 0.0, -1.0, 1.0, 2.0, 1.0));
-    private static final List<AABB> aabbs_south = Collections.singletonList(new AABB(0.0, 0.0, 0.0, 2.0, 2.0, 1.0));
-    private static final List<AABB> aabbs_west = Collections.singletonList(new AABB(0.0, 0.0, 0.0, 1.0, 2.0, 2.0));
-    private static final List<AABB> aabbs_north = Collections.singletonList(new AABB(-1.0, 0.0, 0.0, 1.0, 2.0, 1.0));
+    private static final List<AABB> aabbs_east = Collections.singletonList(new AABB(0.0, 0.0, -1.0, 1.0, 2.0,
+            1.0));
+    private static final List<AABB> aabbs_south = Collections.singletonList(new AABB(0.0, 0.0, 0.0, 2.0, 2.0,
+            1.0));
+    private static final List<AABB> aabbs_west = Collections.singletonList(new AABB(0.0, 0.0, 0.0, 1.0, 2.0,
+            2.0));
+    private static final List<AABB> aabbs_north = Collections.singletonList(new AABB(-1.0, 0.0, 0.0, 1.0, 2.0,
+            1.0));
     public final Inventory slotLens;
     public Map<IBody, SpaceOperation> map;
     public List<SpaceOperation> fakeBodySpaceOperationMap;
     public EnumLevels level;
     public int timer;
-    public Map<IBody, Data> dataMap;
-    public Map<IBody, SpaceOperation> operationMap;
+    public Map<String, Double> dataMap;
+    public Map<String, SpaceOperation> operationMap;
     public IBody body;
     public IFakeBody fakeBody;
     public IColony colony;
@@ -91,9 +95,9 @@ public class BlockEntityResearchTableSpace extends BlockEntityInventory implemen
                 if (this.get(0).isEmpty()) {
                     BlockEntityResearchTableSpace.this.level = EnumLevels.NONE;
                 } else {
-                    BlockEntityResearchTableSpace.this.level = EnumLevels.values()[((SubEnum) ((ItemResearchLens) this.get(0).getItem()).getElement()).getId()];
+                    BlockEntityResearchTableSpace.this.level = EnumLevels.values()[((SubEnum)((ItemResearchLens) this.get(0)
+                            .getItem()).getElement()).getId()];
                 }
-
             }
 
             public ItemStack set(int index, ItemStack content) {
@@ -129,8 +133,8 @@ public class BlockEntityResearchTableSpace extends BlockEntityInventory implemen
             this.dataMap = SpaceNet.instance.getFakeSpaceSystem().getDataFromUUID(this.player);
 
             for (IBody body : SpaceNet.instance.getBodyMap().values()) {
-                if (!this.dataMap.containsKey(body)) {
-                    this.dataMap.put(body, new Data(this.player, body));
+                if (!this.dataMap.containsKey(body.getName())) {
+                    this.dataMap.put(body.getName(), 0.0);
                 }
             }
         }
@@ -144,7 +148,6 @@ public class BlockEntityResearchTableSpace extends BlockEntityInventory implemen
             MinecraftForge.EVENT_BUS.post(new ResearchTableLoadEvent(this.getWorld(), this));
             this.added = false;
         }
-
     }
 
     public void readContainerPacket(CustomPacketBuffer customPacketBuffer) {
@@ -157,8 +160,7 @@ public class BlockEntityResearchTableSpace extends BlockEntityInventory implemen
 
             for (Tag nbtbase : tagList) {
                 CompoundTag tagCompound = (CompoundTag) nbtbase;
-                Data data = new Data(tagCompound);
-                this.dataMap.put(data.getBody(), data);
+                this.dataMap.put(tagCompound.getString("body"), tagCompound.getDouble("data"));
             }
         } catch (IOException var9) {
             throw new RuntimeException(var9);
@@ -174,25 +176,25 @@ public class BlockEntityResearchTableSpace extends BlockEntityInventory implemen
         }
 
         int sizeSpaceBodyInformation = customPacketBuffer.readInt();
-        Map<IBody, SpaceOperation> information = this.getSpaceBody();
+        Map<String, SpaceOperation> information = this.getSpaceBody();
         information.clear();
 
         for (int i = 0; i < sizeSpaceBodyInformation; ++i) {
-            IBody body1 = SpaceNet.instance.getBodyFromName(customPacketBuffer.readString());
+            String body1 = customPacketBuffer.readString();
             boolean auto = customPacketBuffer.readBoolean();
             EnumOperation operation = EnumOperation.getID(customPacketBuffer.readInt());
-            information.put(body1, new SpaceOperation(body1, operation, auto));
+            information.put(body1, new SpaceOperation(operation, auto));
         }
-
     }
 
     public CustomPacketBuffer writeContainerPacket() {
         CustomPacketBuffer customPacketBuffer = super.writeContainerPacket();
         ListTag tagList = new ListTag();
         customPacketBuffer.writeUUID(this.player);
-        for (Map.Entry<IBody, Data> iBodyDataEntry : this.dataMap.entrySet()) {
-            Map.Entry<IBody, Data> entry = iBodyDataEntry;
-            CompoundTag nbt = (entry.getValue()).writeNBT();
+        for (Map.Entry<String, Double> iBodyDataEntry : this.dataMap.entrySet()) {
+            CompoundTag nbt = new CompoundTag();
+            nbt.putString("body", iBodyDataEntry.getKey());
+            nbt.putDouble("data", iBodyDataEntry.getValue());
             tagList.add(nbt);
         }
 
@@ -208,7 +210,8 @@ public class BlockEntityResearchTableSpace extends BlockEntityInventory implemen
         customPacketBuffer.writeBoolean(this.colony != null);
         if (this.colony != null) {
             customPacketBuffer.writeBytes(this.colony.writePacket());
-            List<Sends> sends = SpaceNet.instance.getColonieNet().getSendsFromUUID(this.player).stream().filter((sends1) -> sends1.getBody() == this.colony.getBody()).toList();
+            List<Sends> sends = SpaceNet.instance.getColonieNet().getSendsFromUUID(this.player).stream().filter((sends1)
+                    -> sends1.getBody() == this.colony.getBody()).toList();
             InfoSends infoSends = new InfoSends();
 
             for (Sends send : sends) {
@@ -220,8 +223,8 @@ public class BlockEntityResearchTableSpace extends BlockEntityInventory implemen
 
         customPacketBuffer.writeInt(this.getSpaceBody().keySet().size());
 
-        for (Map.Entry<IBody, SpaceOperation> iBodySpaceOperationEntry : this.getSpaceBody().entrySet()) {
-            customPacketBuffer.writeString(iBodySpaceOperationEntry.getKey().getName());
+        for (Map.Entry<String, SpaceOperation> iBodySpaceOperationEntry : this.getSpaceBody().entrySet()) {
+            customPacketBuffer.writeString(iBodySpaceOperationEntry.getKey());
             customPacketBuffer.writeBoolean(iBodySpaceOperationEntry.getValue().getAuto());
             customPacketBuffer.writeInt(iBodySpaceOperationEntry.getValue().getOperation().ordinal());
         }
@@ -230,7 +233,8 @@ public class BlockEntityResearchTableSpace extends BlockEntityInventory implemen
     }
 
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenResearchTableSpace((ContainerMenuResearchTableSpace) menu);
     }
 
@@ -250,7 +254,7 @@ public class BlockEntityResearchTableSpace extends BlockEntityInventory implemen
 
         if (this.timer == 0) {
             if (this.body != null || this.fakeBody != null) {
-                new PacketUpdateFakeBody(this, (IFakeBody) null);
+                new PacketUpdateFakeBody(this,(IFakeBody) null);
             }
 
             this.body = null;
@@ -277,7 +281,8 @@ public class BlockEntityResearchTableSpace extends BlockEntityInventory implemen
                             this.colony = null;
                         }
                     } else {
-                        List<Sends> list1 = SpaceNet.instance.getColonieNet().getSendsFromUUID(this.player).stream().filter((sends1) -> sends1.getBody() == this.colony.getBody()).collect(Collectors.toList());
+                        List<Sends> list1 = SpaceNet.instance.getColonieNet().getSendsFromUUID(this.player).stream().filter((sends1)
+                                -> sends1.getBody() == this.colony.getBody()).collect(Collectors.toList());
                         this.sends = new InfoSends();
 
                         for (Sends send : list1) {
@@ -294,10 +299,11 @@ public class BlockEntityResearchTableSpace extends BlockEntityInventory implemen
                     }
                 }
 
-                List<IFakeBody> list2 = SpaceNet.instance.getFakeSpaceSystem().getBodyMap().computeIfAbsent(this.player, (k) -> new LinkedList());
+                List<IFakeBody> list2 = SpaceNet.instance.getFakeSpaceSystem().getBodyMap().computeIfAbsent(this.player,
+                        (k) -> new LinkedList());
 
                 for (IFakeBody fakeBody : list2) {
-                    if (fakeBody.matched(this.body)) {
+                    if (fakeBody.matched(this.body.getName())) {
                         this.fakeBody = fakeBody;
                         new PacketUpdateFakeBody(this, this.fakeBody);
                         find = true;
@@ -307,13 +313,12 @@ public class BlockEntityResearchTableSpace extends BlockEntityInventory implemen
 
                 if (!find) {
                     this.fakeBody = null;
-                    new PacketUpdateFakeBody(this, (IFakeBody) null);
+                    new PacketUpdateFakeBody(this,(IFakeBody) null);
                 }
             } else {
                 this.colony = null;
             }
         }
-
     }
 
     public void onPlaced(ItemStack stack, LivingEntity placer, Direction facing) {
@@ -324,7 +329,6 @@ public class BlockEntityResearchTableSpace extends BlockEntityInventory implemen
             else
                 this.player = ((Player) placer).getGameProfile().getId();
         }
-
     }
 
     public List<AABB> getAabbs(boolean forCollision) {
@@ -348,7 +352,7 @@ public class BlockEntityResearchTableSpace extends BlockEntityInventory implemen
         return nbtTagCompound;
     }
 
-    public Map<IBody, SpaceOperation> getSpaceBody() {
+    public Map<String, SpaceOperation> getSpaceBody() {
         if (this.operationMap == null) {
             this.operationMap = SpaceNet.instance.getFakeSpaceSystem().getSpaceTable(this.player);
         }

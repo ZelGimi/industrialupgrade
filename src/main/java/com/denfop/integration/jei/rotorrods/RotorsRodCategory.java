@@ -37,7 +37,6 @@ import javax.annotation.Nonnull;
 import java.util.List;
 
 public class RotorsRodCategory extends ScreenMain implements IRecipeCategory<RotorsRodHandler> {
-
     private final IDrawableStatic bg;
     private final ContainerMenuRodManufacturer container1;
     private final ScreenWidget progress_bar;
@@ -47,7 +46,8 @@ public class RotorsRodCategory extends ScreenMain implements IRecipeCategory<Rot
     public RotorsRodCategory(
             IGuiHelper guiHelper, JeiInform jeiInform
     ) {
-        super(((BlockEntityRodManufacturer) BlockBaseMachine3Entity.rods_manufacturer.getDummyTe()).getGuiContainer(Minecraft.getInstance().player));
+        super(((BlockEntityRodManufacturer) BlockBaseMachine3Entity.rods_manufacturer.getDummyTe()).getGuiContainer(Minecraft
+                .getInstance().player));
         bg = guiHelper.createDrawable(new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine" +
                         ".png"), 3, 3, 140,
                 77
@@ -61,18 +61,16 @@ public class RotorsRodCategory extends ScreenMain implements IRecipeCategory<Rot
         this.container1 = (ContainerMenuRodManufacturer) this.getContainer();
         this.componentList.add(slots);
         progress_bar = new ScreenWidget(this, 70, 36, EnumTypeComponent.PROCESS,
-                new WidgetDefault<>(new ComponentProgress(null, 1, (short) container1.base.defaultOperationLength))
+                new WidgetDefault<>(new ComponentProgress(null, 1,(short) container1.base.defaultOperationLength))
         );
         this.componentList.add(progress_bar);
     }
-
 
     @Nonnull
     @Override
     public String getTitles() {
         return Localization.translate(ItemStackHelper.fromData(IUItem.basemachine2, 1, 21).getDescriptionId());
     }
-
 
     @Nonnull
     @Override
@@ -81,7 +79,8 @@ public class RotorsRodCategory extends ScreenMain implements IRecipeCategory<Rot
     }
 
     @Override
-    public void draw(RotorsRodHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX, double mouseY) {
+    public void draw(RotorsRodHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX,
+            double mouseY) {
         progress++;
 
         double xScale = progress / 100D;
@@ -98,14 +97,12 @@ public class RotorsRodCategory extends ScreenMain implements IRecipeCategory<Rot
         final List<SlotInvSlot> slots1 = container1.findClassSlots(InventoryRecipes.class);
         int i = 0;
         for (; i < recipe.getInputs().length; i++) {
-            JeiIngredientHelper.addInputSlot(builder, RecipeIngredientRole.INPUT, slots1.get(i).getJeiX(), slots1.get(i).getJeiY(), recipe, i, recipe.getInputs()[i]);
-
-
+            JeiIngredientHelper.addInputSlot(builder, RecipeIngredientRole.INPUT, slots1.get(i).getJeiX(),
+                    slots1.get(i).getJeiY(), recipe, i, recipe.getInputs()[i]);
         }
 
         final SlotInvSlot outputSlot = container1.findClassSlot(InventoryOutput.class);
         builder.addSlot(RecipeIngredientRole.OUTPUT, outputSlot.getJeiX(), outputSlot.getJeiY()).addItemStack(recipe.getOutput());
-
     }
 
     @Override
@@ -116,6 +113,4 @@ public class RotorsRodCategory extends ScreenMain implements IRecipeCategory<Rot
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guirotorrods.png");
     }
-
-
 }

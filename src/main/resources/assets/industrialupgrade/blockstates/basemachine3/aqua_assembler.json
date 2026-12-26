@@ -16,22 +16,22 @@
       "y": 90
     },
     "facing=north,type=aqua_assembler_active": {
-      "model": "industrialupgrade:block/basemachine/water_collector"
+      "model": "industrialupgrade:block/animation/elemental/water/static"
     },
     "facing=south,type=aqua_assembler_active": {
-      "model": "industrialupgrade:block/basemachine/water_collector",
+      "model": "industrialupgrade:block/animation/elemental/water/static",
       "y": 180
     },
     "facing=west,type=aqua_assembler_active": {
-      "model": "industrialupgrade:block/basemachine/water_collector",
+      "model": "industrialupgrade:block/animation/elemental/water/static",
       "y": 270
     },
     "facing=east,type=aqua_assembler_active": {
-      "model": "industrialupgrade:block/basemachine/water_collector",
+      "model": "industrialupgrade:block/animation/elemental/water/static",
       "y": 90
     },
     "facing=up,type=aqua_assembler_active": {
-      "model": "industrialupgrade:block/basemachine/water_collector",
+      "model": "industrialupgrade:block/animation/elemental/water/static",
       "x": 270
     },
     "facing=down,type=aqua_assembler": {
@@ -39,7 +39,7 @@
       "x": 90
     },
     "facing=down,type=aqua_assembler_active": {
-      "model": "industrialupgrade:block/basemachine/water_collector",
+      "model": "industrialupgrade:block/animation/elemental/water/static",
       "x": 90
     },
     "facing=up,type=aqua_assembler": {

@@ -7,7 +7,6 @@ import net.minecraft.world.level.levelgen.structure.Structure;
 import java.util.Optional;
 
 public class ProfessionHamletStructure extends Structure {
-
     public static final Codec<ProfessionHamletStructure> CODEC = simpleCodec(ProfessionHamletStructure::new);
 
     public ProfessionHamletStructure(final StructureSettings settings) {

@@ -14,11 +14,9 @@ public enum BioType implements SubEnum, ICableItem {
     private static final Map<String, BioType> nameMap = new HashMap<>();
 
     static {
-
         for (BioType type : values) {
             nameMap.put(type.getName(), type);
         }
-
     }
 
     public final int maxInsulation;
@@ -48,7 +46,6 @@ public enum BioType implements SubEnum, ICableItem {
     public String getName() {
         return this.name() + "_bpipe";
     }
-
 
     public int getId() {
         return this.ordinal();

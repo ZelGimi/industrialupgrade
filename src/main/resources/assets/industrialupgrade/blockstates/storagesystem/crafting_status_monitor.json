@@ -1,0 +1,50 @@
+{
+  "variants": {
+    "facing=north,type=crafting_status_monitor": {
+      "model": "industrialupgrade:block/storagesystem/crafting_status_monitor"
+    },
+    "facing=east,type=crafting_status_monitor": {
+      "model": "industrialupgrade:block/storagesystem/crafting_status_monitor",
+      "y": 90
+    },
+    "facing=south,type=crafting_status_monitor": {
+      "model": "industrialupgrade:block/storagesystem/crafting_status_monitor",
+      "y": 180
+    },
+    "facing=west,type=crafting_status_monitor": {
+      "model": "industrialupgrade:block/storagesystem/crafting_status_monitor",
+      "y": 270
+    },
+    "facing=down,type=crafting_status_monitor": {
+      "model": "industrialupgrade:block/storagesystem/crafting_status_monitor",
+      "x": 90
+    },
+    "facing=up,type=crafting_status_monitor": {
+      "model": "industrialupgrade:block/storagesystem/crafting_status_monitor",
+      "x": 270
+    },
+    "facing=north,type=crafting_status_monitor_active": {
+      "model": "industrialupgrade:block/storagesystem/crafting_status_monitor_active"
+    },
+    "facing=east,type=crafting_status_monitor_active": {
+      "model": "industrialupgrade:block/storagesystem/crafting_status_monitor_active",
+      "y": 90
+    },
+    "facing=south,type=crafting_status_monitor_active": {
+      "model": "industrialupgrade:block/storagesystem/crafting_status_monitor_active",
+      "y": 180
+    },
+    "facing=west,type=crafting_status_monitor_active": {
+      "model": "industrialupgrade:block/storagesystem/crafting_status_monitor_active",
+      "y": 270
+    },
+    "facing=down,type=crafting_status_monitor_active": {
+      "model": "industrialupgrade:block/storagesystem/crafting_status_monitor_active",
+      "x": 90
+    },
+    "facing=up,type=crafting_status_monitor_active": {
+      "model": "industrialupgrade:block/storagesystem/crafting_status_monitor_active",
+      "x": 270
+    }
+  }
+}

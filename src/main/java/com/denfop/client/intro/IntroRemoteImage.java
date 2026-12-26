@@ -7,7 +7,6 @@ import java.util.List;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 public class IntroRemoteImage {
-
     private final String source;
     private final AtomicBoolean started = new AtomicBoolean(false);
     private volatile State state = State.IDLE;

@@ -1,6 +1,5 @@
 package com.denfop.api.widget;
 
-
 import com.denfop.screen.ScreenIndustrialUpgrade;
 import com.denfop.utils.Localization;
 import net.minecraft.client.gui.GuiGraphics;
@@ -15,7 +14,6 @@ import java.util.List;
 import static com.denfop.api.widget.TankWidget.getSafeFluidSprite;
 
 public class FluidDefaultWidget extends ScreenWidget {
-
     private final FluidStack fluid;
 
     public FluidDefaultWidget(ScreenIndustrialUpgrade<?> gui, int x, int y, FluidStack fluid) {
@@ -23,7 +21,6 @@ public class FluidDefaultWidget extends ScreenWidget {
 
         this.fluid = fluid;
     }
-
 
     @Override
     public void drawForeground(GuiGraphics poseStack, final int mouseX, final int mouseY) {
@@ -33,7 +30,6 @@ public class FluidDefaultWidget extends ScreenWidget {
                 String tooltip = this.getTooltipProvider().get();
                 if (tooltip != null && !tooltip.isEmpty()) {
                     lines = this.getToolTipOnlyName();
-
                 }
             }
 
@@ -41,7 +37,6 @@ public class FluidDefaultWidget extends ScreenWidget {
                 this.gui.drawTooltip(mouseX, mouseY, lines);
             }
         }
-
     }
 
     public void drawBackground(GuiGraphics poseStack, int mouseX, int mouseY) {
@@ -106,5 +101,4 @@ public class FluidDefaultWidget extends ScreenWidget {
 
         return ret;
     }
-
 }

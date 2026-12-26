@@ -9,7 +9,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityImpSolarDestiller extends BlockEntityBaseSolarDestiller {
-
     public BlockEntityImpSolarDestiller(BlockPos pos, BlockState state) {
         super(EnumTypeStyle.IMPROVED, BlockBaseMachine3Entity.imp_solar_destiller, pos, state);
     }
@@ -21,5 +20,4 @@ public class BlockEntityImpSolarDestiller extends BlockEntityBaseSolarDestiller 
     public BlockTileEntity getBlock() {
         return IUItem.basemachine2.getBlock(getTeBlock());
     }
-
 }

@@ -1,7 +1,6 @@
 package com.denfop.client.intro;
 
 public class IntroAddonEntry {
-
     private final String name;
     private final String subtitle;
     private final String iconSource;

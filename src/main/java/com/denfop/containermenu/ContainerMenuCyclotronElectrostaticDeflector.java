@@ -4,7 +4,6 @@ import com.denfop.blockentity.cyclotron.BlockEntityCyclotronElectrostaticDeflect
 import net.minecraft.world.entity.player.Player;
 
 public class ContainerMenuCyclotronElectrostaticDeflector extends ContainerMenuFullInv<BlockEntityCyclotronElectrostaticDeflector> {
-
     public ContainerMenuCyclotronElectrostaticDeflector(
             BlockEntityCyclotronElectrostaticDeflector tileEntityGeothermalExchanger,
             Player var1
@@ -12,5 +11,4 @@ public class ContainerMenuCyclotronElectrostaticDeflector extends ContainerMenuF
         super(tileEntityGeothermalExchanger, var1);
         this.addSlotToContainer(new SlotInvSlot(tileEntityGeothermalExchanger.getOutputSlot(), 0, 81, 45));
     }
-
 }

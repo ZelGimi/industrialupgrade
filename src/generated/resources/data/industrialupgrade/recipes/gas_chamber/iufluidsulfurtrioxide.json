@@ -1,0 +1,26 @@
+{
+  "type": "industrialupgrade:gas_chamber",
+  "inputs": [
+    {
+      "type": "fluid",
+      "amount": 200,
+      "id": "industrialupgrade:iufluidsulfuroxide",
+      "toFluidRecipe": true
+    },
+    {
+      "type": "fluid",
+      "amount": 100,
+      "id": "industrialupgrade:iufluidoxygen",
+      "toFluidRecipe": true
+    }
+  ],
+  "isFluidRecipe": true,
+  "outputs": [
+    {
+      "type": "fluid",
+      "amount": 200,
+      "id": "industrialupgrade:iufluidsulfurtrioxide",
+      "toFluidRecipe": true
+    }
+  ]
+}

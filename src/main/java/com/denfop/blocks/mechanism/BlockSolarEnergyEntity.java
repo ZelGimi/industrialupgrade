@@ -22,11 +22,9 @@ import javax.annotation.Nonnull;
 import java.util.Set;
 
 public enum BlockSolarEnergyEntity implements MultiBlockEntity, MultiBlockItem {
-
     se_gen(BlockEntitySolarGenerator.class, 0),
 
     ;
-
 
     private final Class<? extends BlockEntityBase> teClass;
     private final int itemMeta;
@@ -38,7 +36,6 @@ public enum BlockSolarEnergyEntity implements MultiBlockEntity, MultiBlockItem {
 
     BlockSolarEnergyEntity(final Class<? extends BlockEntityBase> teClass, final int itemMeta) {
         this(teClass, itemMeta, Rarity.UNCOMMON);
-
     }
 
     ;
@@ -47,8 +44,6 @@ public enum BlockSolarEnergyEntity implements MultiBlockEntity, MultiBlockItem {
         this.teClass = teClass;
         this.itemMeta = itemMeta;
         this.rarity = rarity;
-
-
     }
 
     ;
@@ -68,9 +63,9 @@ public enum BlockSolarEnergyEntity implements MultiBlockEntity, MultiBlockItem {
         }
         if (this.getTeClass() != null) {
             try {
-                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO, defaultState);
+                this.dummyTe = (BlockEntityBase) this.teClass.getConstructors()[0].newInstance(BlockPos.ZERO,
+                        defaultState);
             } catch (Exception e) {
-
             }
         }
     }
@@ -105,7 +100,6 @@ public enum BlockSolarEnergyEntity implements MultiBlockEntity, MultiBlockItem {
         return this.itemMeta;
     }
 
-
     @Override
     public boolean hasItem() {
         return true;
@@ -118,7 +112,6 @@ public enum BlockSolarEnergyEntity implements MultiBlockEntity, MultiBlockItem {
 
     @Override
     public boolean hasActive() {
-        // TODO Auto-generated method stub
         return false;
     }
 
@@ -159,5 +152,4 @@ public enum BlockSolarEnergyEntity implements MultiBlockEntity, MultiBlockItem {
     public boolean hasUniqueRender(final ItemStack itemStack) {
         return false;
     }
-
 }

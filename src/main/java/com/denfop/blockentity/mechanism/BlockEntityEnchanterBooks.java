@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.Recipes;
@@ -43,7 +42,6 @@ import java.util.Set;
 
 public class BlockEntityEnchanterBooks extends BlockEntityElectricMachine implements IUpgradableBlock, IUpdateTick,
         IHasRecipe, IUpdatableTileEvent {
-
     public final InventoryUpgrade upgradeSlot;
     public final ComponentUpgradeSlots componentUpgrade;
     public final ComponentProgress componentProgress;
@@ -53,15 +51,18 @@ public class BlockEntityEnchanterBooks extends BlockEntityElectricMachine implem
     public MachineRecipe output;
 
     public BlockEntityEnchanterBooks(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismDouble("enchanting_machine_energy_storage", 400.0D), 1, 1, BlockBaseMachine3Entity.enchanter_books, pos, state);
+        super(ModConfig.mechanismDouble("enchanting_machine_energy_storage", 400.0D), 1, 1, BlockBaseMachine3Entity.enchanter_books,
+                pos, state);
         Recipes.recipes.addInitRecipes(this);
         this.upgradeSlot = new InventoryUpgrade(this, 4);
         this.componentUpgrade = this.addComponent(new ComponentUpgradeSlots(this, upgradeSlot));
         this.componentProgress = this.addComponent(new ComponentProgress(this, 1,
                 (short) 400
         ));
-        this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("enchanting_machine_soil_pollution_amount", 0.1D)));
-        this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("enchanting_machine_air_pollution_amount", 0.1D)));
+        this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("enchanting_machine_soil_pollution_amount",
+                0.1D)));
+        this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("enchanting_machine_air_pollution_amount",
+                0.1D)));
         this.inputSlotA = new InventoryRecipes(this, "enchanter_books", this);
         this.componentProcess = this.addComponent(new ComponentProcess(this, 400, 1));
         this.componentProcess.setHasAudio(false);
@@ -76,12 +77,12 @@ public class BlockEntityEnchanterBooks extends BlockEntityElectricMachine implem
             tooltip.add(Localization.translate("press.lshift"));
         }
         if (Keyboard.isKeyDown(Keyboard.KEY_LSHIFT)) {
-            tooltip.add(Localization.translate("iu.machines_work_energy") + this.componentProcess.getEnergyConsume() + Localization.translate(
+            tooltip.add(Localization.translate("iu.machines_work_energy") + this.componentProcess.getEnergyConsume()
+                    + Localization.translate(
                     "iu.machines_work_energy_type_eu"));
             tooltip.add(Localization.translate("iu.machines_work_length") + this.componentProcess.getDefaultOperationLength());
         }
         super.addInformation(stack, tooltip);
-
     }
 
     @Override
@@ -100,7 +101,8 @@ public class BlockEntityEnchanterBooks extends BlockEntityElectricMachine implem
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenEnchanterBooks((ContainerMenuEnchanterBooks) menu);
     }
 
@@ -121,10 +123,14 @@ public class BlockEntityEnchanterBooks extends BlockEntityElectricMachine implem
         addRecipe1(new ItemStack(Blocks.DIAMOND_BLOCK, 4), Enchantments.MOB_LOOTING, 2, 800);
         addRecipe1(new ItemStack(Blocks.DIAMOND_BLOCK, 8), Enchantments.MOB_LOOTING, 3, 1200);
         addRecipe(new ItemStack(Blocks.EMERALD_BLOCK, 10), Enchantments.SILK_TOUCH, 1, 600);
-        addRecipe(new ItemStack(IUItem.crafting_elements.getStack(282), 4), Enchantments.ALL_DAMAGE_PROTECTION, 1, 300);
-        addRecipe1(new ItemStack(IUItem.crafting_elements.getStack(282), 16), Enchantments.ALL_DAMAGE_PROTECTION, 2, 500);
-        addRecipe1(new ItemStack(IUItem.crafting_elements.getStack(282), 32), Enchantments.ALL_DAMAGE_PROTECTION, 3, 900);
-        addRecipe1(new ItemStack(IUItem.crafting_elements.getStack(282), 64), Enchantments.ALL_DAMAGE_PROTECTION, 4, 1200);
+        addRecipe(new ItemStack(IUItem.crafting_elements.getStack(282), 4), Enchantments.ALL_DAMAGE_PROTECTION,
+                1, 300);
+        addRecipe1(new ItemStack(IUItem.crafting_elements.getStack(282), 16), Enchantments.ALL_DAMAGE_PROTECTION,
+                2, 500);
+        addRecipe1(new ItemStack(IUItem.crafting_elements.getStack(282), 32), Enchantments.ALL_DAMAGE_PROTECTION,
+                3, 900);
+        addRecipe1(new ItemStack(IUItem.crafting_elements.getStack(282), 64), Enchantments.ALL_DAMAGE_PROTECTION,
+                4, 1200);
         addRecipe(new ItemStack(Blocks.ICE, 4), Enchantments.FROST_WALKER, 1, 300);
         addRecipe1(new ItemStack(Blocks.ICE, 16), Enchantments.FROST_WALKER, 2, 500);
         addRecipe(new ItemStack(Blocks.SLIME_BLOCK, 4), Enchantments.THORNS, 1, 500);
@@ -169,7 +175,6 @@ public class BlockEntityEnchanterBooks extends BlockEntityElectricMachine implem
 
     @Override
     public void onUpdate() {
-
     }
 
     public void addRecipe(ItemStack stack, Enchantment enchantments, int lvl, int exp) {
@@ -186,7 +191,6 @@ public class BlockEntityEnchanterBooks extends BlockEntityElectricMachine implem
                         new RecipeOutput(nbt, enchantedBook))
 
         );
-
     }
 
     public void addRecipe1(ItemStack stack, Enchantment enchantments, int lvl, int exp) {
@@ -207,7 +211,6 @@ public class BlockEntityEnchanterBooks extends BlockEntityElectricMachine implem
                         new RecipeOutput(nbt, enchantedBook1)
                 )
         );
-
     }
 
     @Override
@@ -239,14 +242,8 @@ public class BlockEntityEnchanterBooks extends BlockEntityElectricMachine implem
     public void onLoaded() {
         super.onLoaded();
         if (!level.isClientSide) {
-
             inputSlotA.load();
             this.getOutput();
-
-
         }
-
-
     }
-
 }

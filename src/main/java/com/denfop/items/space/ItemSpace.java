@@ -106,5 +106,4 @@ public class ItemSpace<T extends Enum<T> & SubEnum> extends ItemMain<T> {
             return this.ID;
         }
     }
-
 }

@@ -9,7 +9,6 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.Item;
 
 public abstract class ItemMain<T extends Enum<T> & SubEnum> extends Item implements IItemTab {
-
     private final T element;
     protected String nameItem;
 
@@ -42,6 +41,4 @@ public abstract class ItemMain<T extends Enum<T> & SubEnum> extends Item impleme
 
         return this.nameItem;
     }
-
-
 }

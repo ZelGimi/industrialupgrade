@@ -10,7 +10,6 @@ import net.minecraftforge.fluids.IFluidTank;
 import java.util.Collections;
 
 public class InventoryTank extends InventoryFluid implements ITypeSlot {
-
     public final IFluidTank tank;
 
     public InventoryTank(
@@ -38,7 +37,4 @@ public class InventoryTank extends InventoryFluid implements ITypeSlot {
         FluidStack fs = this.tank.getFluid();
         return fs.isEmpty() ? null : Collections.singletonList(fs.getFluid());
     }
-
-
 }
-

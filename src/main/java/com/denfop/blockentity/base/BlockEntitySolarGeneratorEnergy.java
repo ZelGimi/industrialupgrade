@@ -37,7 +37,6 @@ import java.util.List;
 
 public class BlockEntitySolarGeneratorEnergy extends BlockEntityInventory implements
         IUpdatableTileEvent, IType {
-
     public final InventoryGenSunarrium input;
     public final InventoryOutput outputSlot;
     public final ItemStack itemstack = new ItemStack(IUItem.sunnarium.getItemFromMeta(4), 1);
@@ -77,7 +76,6 @@ public class BlockEntitySolarGeneratorEnergy extends BlockEntityInventory implem
         return 1;
     }
 
-
     @Override
     public void addInformation(final ItemStack stack, final List<String> tooltip) {
         if (!Keyboard.isKeyDown(Keyboard.KEY_LSHIFT)) {
@@ -87,10 +85,8 @@ public class BlockEntitySolarGeneratorEnergy extends BlockEntityInventory implem
             tooltip.add(Localization.translate("iu.solarium_energy.info"));
             tooltip.add(Localization.translate("iu.solarium_generator.info"));
             tooltip.add(Localization.translate("iu.info_upgrade_energy") + this.cof);
-
         }
         super.addInformation(stack, tooltip);
-
     }
 
     @Override
@@ -102,7 +98,6 @@ public class BlockEntitySolarGeneratorEnergy extends BlockEntityInventory implem
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     @Override
@@ -116,7 +111,6 @@ public class BlockEntitySolarGeneratorEnergy extends BlockEntityInventory implem
         }
         return packet;
     }
-
 
     public CustomPacketBuffer writePacket() {
         final CustomPacketBuffer packet = super.writePacket();
@@ -148,7 +142,6 @@ public class BlockEntitySolarGeneratorEnergy extends BlockEntityInventory implem
         EnergyNet advEnergyNet = EnergyNetGlobal.instance;
         this.sunCoef = advEnergyNet.getSunCoefficient(this.getWorld());
         updateVisibility();
-
     }
 
     public void updateVisibility() {
@@ -162,7 +155,6 @@ public class BlockEntitySolarGeneratorEnergy extends BlockEntityInventory implem
     }
 
     public void updateEntityServer() {
-
         super.updateEntityServer();
         if (this.getWorld().getGameTime() % 80 == 0) {
             updateVisibility();
@@ -178,33 +170,25 @@ public class BlockEntitySolarGeneratorEnergy extends BlockEntityInventory implem
                 }
             }
         }
-
-
     }
 
     public void energy() {
-
-
         if (this.sunIsUp) {
             this.generation = this.sunCoef.getCoef() * 30 * this.cof * (1 + coef_day);
             this.sunenergy.addEnergy(this.generation);
         } else if (this.update_night > 0) {
-
             this.generation = this.sunCoef.getCoef() * 30 * this.cof * (this.update_night - 1) * (1 + this.coef_night);
             this.sunenergy.addEnergy(this.generation);
-
         }
-
     }
-
 
     public ContainerMenuSolarGeneratorEnergy getGuiContainer(Player entityPlayer) {
         return new ContainerMenuSolarGeneratorEnergy(entityPlayer, this);
     }
 
-
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player entityPlayer, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player entityPlayer,
+            ContainerMenuBase<? extends CustomWorldContainer> menu) {
         return new ScreenSolarGeneratorEnergy((ContainerMenuSolarGeneratorEnergy) menu);
     }
 
@@ -217,5 +201,4 @@ public class BlockEntitySolarGeneratorEnergy extends BlockEntityInventory implem
     public EnumTypeStyle getStyle() {
         return EnumTypeStyle.DEFAULT;
     }
-
 }

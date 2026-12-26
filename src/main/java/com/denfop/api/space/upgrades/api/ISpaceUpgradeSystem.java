@@ -10,12 +10,9 @@ import net.minecraft.world.level.Level;
 import java.util.List;
 
 public interface ISpaceUpgradeSystem {
-
-
     int getRemaining(ItemStack item);
 
     boolean hasInMap(ItemStack stack);
-
 
     List<SpaceUpgradeItemInform> getInformation(ItemStack item);
 
@@ -24,7 +21,6 @@ public interface ISpaceUpgradeSystem {
     boolean hasModules(EnumTypeUpgrade module, ItemStack item);
 
     void updateListFromNBT(final IRoversItem item, ItemStack stack);
-
 
     void setInformation(final IRoversItem item, List<EnumTypeUpgrade> lst, ItemStack stack);
 
@@ -39,5 +35,4 @@ public interface ISpaceUpgradeSystem {
     boolean shouldUpdate(final EnumTypeUpgrade type, final ItemStack stack1);
 
     List<String> getAvailableUpgrade(IRoversItem iUpgradeItem, ItemStack stack);
-
 }

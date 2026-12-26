@@ -17,7 +17,6 @@ import net.minecraftforge.fluids.FluidStack;
 import java.util.*;
 
 public final class SpaceResourceIntrospector {
-
     private SpaceResourceIntrospector() {
     }
 

@@ -11,7 +11,6 @@ import com.denfop.network.packet.CustomPacketBuffer;
 import net.minecraft.nbt.CompoundTag;
 
 public class StorageBuilding extends Building implements IColonyStorage {
-
     boolean work;
     IStorage storage;
     byte energy;
@@ -148,6 +147,4 @@ public class StorageBuilding extends Building implements IColonyStorage {
     public int getPeople() {
         return peoples;
     }
-
-
 }

@@ -1,12 +1,10 @@
 package com.denfop.api.space;
 
-
 import net.minecraft.resources.ResourceLocation;
 
 import java.util.List;
 
 public interface ISatellite extends IBody {
-
     ResourceLocation getResource();
 
     List<IBaseResource> getResources();
@@ -26,5 +24,4 @@ public interface ISatellite extends IBody {
     boolean hasOxygen();
 
     boolean canHaveColonies();
-
 }

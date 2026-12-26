@@ -1,7 +1,6 @@
 package com.denfop.api.pollution.utils;
 
 public class Vec2f {
-
     public final int x;
     public final int y;
 

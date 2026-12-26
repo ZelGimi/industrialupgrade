@@ -13,7 +13,6 @@ import java.util.Iterator;
 import java.util.List;
 
 public class ScreenFacadeBlock<T extends ContainerMenuFacadeBlock> extends ScreenMain<ContainerMenuFacadeBlock> {
-
     public ScreenFacadeBlock(final ContainerMenuFacadeBlock container) {
         super(container);
         this.addWidget(new ButtonWidget(this, 5, 40, 60, 15, container.base, 0, Localization.translate("button.write")));
@@ -27,7 +26,6 @@ public class ScreenFacadeBlock<T extends ContainerMenuFacadeBlock> extends Scree
                 1,
                 Localization.translate("facademechanism_button")
         ));
-
     }
 
     @Override
@@ -52,20 +50,18 @@ public class ScreenFacadeBlock<T extends ContainerMenuFacadeBlock> extends Scree
     }
 
     @Override
-    protected void drawGuiContainerBackgroundLayer(GuiGraphics poseStack, final float partialTicks, final int mouseX, final int mouseY) {
+    protected void drawGuiContainerBackgroundLayer(GuiGraphics poseStack, final float partialTicks, final int mouseX,
+            final int mouseY) {
         super.drawGuiContainerBackgroundLayer(poseStack, partialTicks, mouseX, mouseY);
         int h = guiLeft;
         int k = guiTop;
         bindTexture(new ResourceLocation(Constants.MOD_ID, "textures/gui/infobutton.png"));
         drawTexturedModalRect(poseStack, h + 3, k + 3, 0, 0, 10, 10);
         bindTexture(getTexture());
-
     }
-
 
     @Override
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine.png");
     }
-
 }

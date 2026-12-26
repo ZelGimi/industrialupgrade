@@ -1,0 +1,23 @@
+{
+  "type": "small",
+  "colors": [],
+  "deposit_meta": 31,
+  "enabled": true,
+  "heavy_ore": {
+    "id": "industrialupgrade:mineral/celestine",
+    "meta": 11
+  },
+  "inputs": [
+    {
+      "chance": 70,
+      "id": "industrialupgrade:baseore2/strontium",
+      "meta": 12
+    },
+    {
+      "chance": 30,
+      "id": "industrialupgrade:baseore2/barium",
+      "meta": 1
+    }
+  ],
+  "meta": 11
+}

@@ -35,10 +35,10 @@ public class ItemDeplanner extends Item implements IItemTab {
     }
 
     @Override
-    public void appendHoverText(ItemStack pStack, @Nullable Level pLevel, List<Component> pTooltipComponents, TooltipFlag pIsAdvanced) {
+    public void appendHoverText(ItemStack pStack, @Nullable Level pLevel, List<Component> pTooltipComponents,
+            TooltipFlag pIsAdvanced) {
         super.appendHoverText(pStack, pLevel, pTooltipComponents, pIsAdvanced);
         pTooltipComponents.add(Component.literal(Localization.translate("iu.deplanner.info")));
-
     }
 
     @Override
@@ -66,7 +66,6 @@ public class ItemDeplanner extends Item implements IItemTab {
 
     @Override
     public InteractionResult onItemUseFirst(ItemStack stack, UseOnContext context) {
-
         Player player = context.getPlayer();
         Level world = context.getLevel();
         BlockPos pos = context.getClickedPos();
@@ -87,22 +86,22 @@ public class ItemDeplanner extends Item implements IItemTab {
                         continue;
                     }
 
-
                     pos1 = switch (((BlockEntityMultiBlockBase) mainMultiBlock).getFacing()) {
                         case NORTH -> new BlockPos(entry.getKey().getX(), entry.getKey().getY(), entry.getKey().getZ());
                         case EAST ->
                                 new BlockPos(entry.getKey().getZ() * -1, entry.getKey().getY(), entry.getKey().getX());
                         case WEST ->
-                                new BlockPos(entry.getKey().getZ(), entry.getKey().getY(), entry.getKey().getX() * -1);
+                                new BlockPos(entry.getKey().getZ(), entry.getKey().getY(), entry.getKey().getX() *
+                                -1);
                         case SOUTH ->
-                                new BlockPos(entry.getKey().getX() * -1, entry.getKey().getY(), entry.getKey().getZ() * -1);
+                                new BlockPos(entry.getKey().getX() * -1, entry.getKey().getY(), entry.getKey().getZ() *
+                                -1);
                         default -> throw new IllegalStateException("Unexpected value: ");
                     };
                     BlockEntityBase block = (BlockEntityBase) world.getBlockEntity(pos.offset(pos1));
                     itemStackList.add(block.getPickBlock(null, null));
                     world.removeBlockEntity(pos.offset(pos1));
                     world.setBlock(pos.offset(pos1), Blocks.AIR.defaultBlockState(), 3);
-
                 }
                 itemStackList.add(mainMultiBlock.getMultiBlockStucture().ItemStackMap.get(BlockPos.ZERO).copy());
 
@@ -112,7 +111,8 @@ public class ItemDeplanner extends Item implements IItemTab {
 
                 if (!world.isClientSide) {
                     for (ItemStack stack1 : itemStackList) {
-                        ItemEntity entityItem = new ItemEntity(world, player.getX(), player.getY(), player.getZ(), stack1);
+                        ItemEntity entityItem = new ItemEntity(world, player.getX(), player.getY(), player.getZ(),
+                                stack1);
                         entityItem.setPickUpDelay(0);
                         world.addFreshEntity(entityItem);
                     }
@@ -123,6 +123,4 @@ public class ItemDeplanner extends Item implements IItemTab {
 
         return InteractionResult.PASS;
     }
-
-
 }

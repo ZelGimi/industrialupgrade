@@ -35,7 +35,6 @@ import java.util.Arrays;
 import java.util.List;
 
 public class PositronConverterCategory extends ScreenMain implements IRecipeCategory<PositronConverterHandler> {
-
     private final IDrawableStatic bg;
     private final ContainerMenuPositronsConverter container1;
     private final ScreenWidget progress_bar;
@@ -45,7 +44,8 @@ public class PositronConverterCategory extends ScreenMain implements IRecipeCate
     public PositronConverterCategory(
             IGuiHelper guiHelper, JeiInform jeiInform
     ) {
-        super(((BlockEntityPositronConverter) BlockBaseMachine3Entity.positronconverter.getDummyTe()).getGuiContainer(Minecraft.getInstance().player));
+        super(((BlockEntityPositronConverter) BlockBaseMachine3Entity.positronconverter.getDummyTe()).getGuiContainer(Minecraft
+                .getInstance().player));
         bg = guiHelper.createDrawable(new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine" +
                         ".png"), 5, 5, 140,
                 75
@@ -63,7 +63,6 @@ public class PositronConverterCategory extends ScreenMain implements IRecipeCate
         );
         this.componentList.add(progress_bar);
     }
-
 
     @Nonnull
     @Override
@@ -83,7 +82,8 @@ public class PositronConverterCategory extends ScreenMain implements IRecipeCate
     }
 
     @Override
-    public void draw(PositronConverterHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX, double mouseY) {
+    public void draw(PositronConverterHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack,
+            double mouseX, double mouseY) {
         progress++;
         double xScale = progress / 100D;
         if (xScale >= 1) {
@@ -107,15 +107,12 @@ public class PositronConverterCategory extends ScreenMain implements IRecipeCate
         final List<ItemStack> inputs = Arrays.asList(recipe.input1, recipe.input2);
         int i = 0;
         for (; i < inputs.size(); i++) {
-            builder.addSlot(RecipeIngredientRole.INPUT, slots1.get(i).getJeiX(), slots1.get(i).getJeiY()).addItemStack(inputs.get(i));
-
+            builder.addSlot(RecipeIngredientRole.INPUT, slots1.get(i).getJeiX(), slots1.get(i).getJeiY()).addItemStack(inputs
+                    .get(i));
         }
     }
-
 
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine.png");
     }
-
-
 }

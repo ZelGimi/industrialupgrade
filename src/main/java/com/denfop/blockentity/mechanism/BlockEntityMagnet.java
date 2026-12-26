@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.blockentity.MultiBlockEntity;
@@ -47,7 +46,6 @@ import java.io.IOException;
 import java.util.List;
 
 public class BlockEntityMagnet extends BlockEntityElectricMachine implements IUpdatableTileEvent {
-
     public final SlotInfo slot;
     private final ComponentVisibleArea visible;
     public int energyconsume;
@@ -61,7 +59,8 @@ public class BlockEntityMagnet extends BlockEntityElectricMachine implements IUp
     private ChunkPos chunkPos;
 
     public BlockEntityMagnet(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismDouble("magnet_energy_storage", 100000.0D), 14, 24, BlockBaseMachine1Entity.magnet, pos, state);
+        super(ModConfig.mechanismDouble("magnet_energy_storage", 100000.0D), 14, 24, BlockBaseMachine1Entity.magnet,
+                pos, state);
         this.energyconsume = ModConfig.mechanismInt("magnet_energy_per_item", 1000);
         this.player = "";
         this.work = true;
@@ -88,7 +87,6 @@ public class BlockEntityMagnet extends BlockEntityElectricMachine implements IUp
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     @Override
@@ -120,8 +118,6 @@ public class BlockEntityMagnet extends BlockEntityElectricMachine implements IUp
                 tooltip.add(Localization.translate("iu.item.tooltip.PowerTier", energy.getSinkTier()));
             }
         }
-
-
     }
 
     public MultiBlockEntity getTeBlock() {
@@ -139,7 +135,6 @@ public class BlockEntityMagnet extends BlockEntityElectricMachine implements IUp
             Player player = (Player) placer;
             this.player = player.getName().getString();
 
-
             for (int x = this.pos.getX() - this.x; x <= this.pos.getX() + this.x; x++) {
                 for (int y = this.pos.getY() - this.y; y <= this.pos.getY() + this.y; y++) {
                     for (int z = this.pos.getZ() - this.z; z <= this.pos.getZ() + this.z; z++) {
@@ -150,6 +145,9 @@ public class BlockEntityMagnet extends BlockEntityElectricMachine implements IUp
                             if (tileEntity instanceof BlockEntityAntiMagnet) {
                                 BlockEntityAntiMagnet tile = (BlockEntityAntiMagnet) tileEntity;
                                 if (!tile.player.equals(this.player)) {
+                                    if (this.work) {
+                                        tile.sendBlockingVisual(this.getBlockPos());
+                                    }
                                     this.work = false;
                                 }
                             }
@@ -157,8 +155,6 @@ public class BlockEntityMagnet extends BlockEntityElectricMachine implements IUp
                     }
                 }
             }
-
-
         }
     }
 
@@ -190,7 +186,6 @@ public class BlockEntityMagnet extends BlockEntityElectricMachine implements IUp
                     if (stack1.is(stack.getItem())) {
                         return true;
                     }
-
                 }
                 return false;
             }
@@ -200,7 +195,6 @@ public class BlockEntityMagnet extends BlockEntityElectricMachine implements IUp
                 if (stack1.is(stack.getItem())) {
                     return false;
                 }
-
             }
         }
         return true;
@@ -234,7 +228,6 @@ public class BlockEntityMagnet extends BlockEntityElectricMachine implements IUp
                 if (!list.contains(chunk)) {
                     list.add(chunk);
                 }
-
             }
         }
         visible.aabb = axisalignedbb;
@@ -244,7 +237,8 @@ public class BlockEntityMagnet extends BlockEntityElectricMachine implements IUp
         List<ItemEntity> list = Lists.newArrayList();
         LevelEntityGetter<Entity> list1 = ((ServerLevel) level).getEntities();
 
-        this.list.forEach(chunk -> list1.get(axisalignedbb.move((chunk.getPos().x - chunkPos.x) * 16, 0, (chunk.getPos().z - chunkPos.z) * 16), (p_151522_) -> {
+        this.list.forEach(chunk -> list1.get(axisalignedbb.move((chunk.getPos().x - chunkPos.x) * 16, 0,(chunk.getPos()
+                .z - chunkPos.z) * 16),(p_151522_) -> {
             if (p_151522_ instanceof ItemEntity && axisalignedbb.contains(p_151522_.position())) {
                 list.add((ItemEntity) p_151522_);
             }
@@ -254,7 +248,6 @@ public class BlockEntityMagnet extends BlockEntityElectricMachine implements IUp
     }
 
     public void updateEntityServer() {
-
         super.updateEntityServer();
         if (!this.work) {
             return;
@@ -264,10 +257,8 @@ public class BlockEntityMagnet extends BlockEntityElectricMachine implements IUp
         }
         boolean ret = false;
         if (this.getWorld().getGameTime() % ModConfig.mechanismInt("magnet_work_interval_ticks", 4) == 0) {
-
             List<ItemEntity> list = getEntitiesWithinAABB();
             for (ItemEntity item : list) {
-
                 if (!item.isRemoved()) {
                     if (this.energy.canUseEnergy(energyconsume)) {
                         ItemStack stack = item.getItem();
@@ -279,19 +270,14 @@ public class BlockEntityMagnet extends BlockEntityElectricMachine implements IUp
                             this.outputSlot.add(stack);
                             ret = true;
                         }
-
-
                     }
                 }
-
             }
         }
         if (getWorld().getGameTime() % 10 == 0 && !ret && getActive()) {
             setActive(false);
             initiate(2);
         }
-
-
     }
 
     @Override
@@ -327,20 +313,17 @@ public class BlockEntityMagnet extends BlockEntityElectricMachine implements IUp
         }
     }
 
-
     public double getEnergy() {
         return this.energy.getEnergy();
     }
 
-
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player entityPlayer, ContainerMenuBase<? extends CustomWorldContainer> isAdmin) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player entityPlayer,
+            ContainerMenuBase<? extends CustomWorldContainer> isAdmin) {
         return new ScreenMagnet((ContainerMenuMagnet) isAdmin);
     }
 
     public ContainerMenuMagnet getGuiContainer(Player entityPlayer) {
         return new ContainerMenuMagnet(entityPlayer, this);
     }
-
-
 }

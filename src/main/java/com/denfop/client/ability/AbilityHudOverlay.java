@@ -1,9 +1,11 @@
 package com.denfop.client.ability;
 
+import com.denfop.IUCore;
 import com.denfop.ability.AbilityClientState;
 import com.denfop.ability.AbilityManager;
 import com.denfop.ability.EnumPlayerAbility;
 import com.denfop.ability.IPlayerAbility;
+import com.denfop.config.ModConfig;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.BufferBuilder;
 import com.mojang.blaze3d.vertex.BufferUploader;
@@ -21,7 +23,6 @@ import net.minecraftforge.client.gui.overlay.ForgeGui;
 import net.minecraftforge.client.gui.overlay.IGuiOverlay;
 
 public final class AbilityHudOverlay implements IGuiOverlay {
-
     public static final AbilityHudOverlay INSTANCE = new AbilityHudOverlay();
 
     private static final int PANEL_WIDTH = 188;
@@ -44,7 +45,6 @@ public final class AbilityHudOverlay implements IGuiOverlay {
 
     private static final int SCREEN_MARGIN_RIGHT = 16;
     private static final int SCREEN_MARGIN_BOTTOM = 16;
-
 
     private static float HUD_SCALE = 0.5F;
 
@@ -71,7 +71,8 @@ public final class AbilityHudOverlay implements IGuiOverlay {
         if (mc.player == null || mc.options.hideGui) {
             return;
         }
-
+        if (!ModConfig.COMMON.abilityAllow.get() || !ModConfig.COMMON.abilityAllowRender.get())
+            return;
         final ItemStack stack = mc.player.getMainHandItem();
         if (stack.isEmpty()) {
             return;
@@ -198,7 +199,8 @@ public final class AbilityHudOverlay implements IGuiOverlay {
         guiGraphics.pose().popPose();
     }
 
-    private static void drawPanelShadow(final GuiGraphics guiGraphics, final int x, final int y, final int w, final int h) {
+    private static void drawPanelShadow(final GuiGraphics guiGraphics, final int x, final int y, final int w,
+            final int h) {
         guiGraphics.fill(x - 7, y - 7, x + w + 7, y + h + 7, 0x18000000);
         guiGraphics.fill(x - 4, y - 4, x + w + 4, y + h + 4, 0x26000000);
         guiGraphics.fill(x - 2, y - 2, x + w + 2, y + h + 2, 0x36000000);
@@ -287,10 +289,12 @@ public final class AbilityHudOverlay implements IGuiOverlay {
             final String readyText
     ) {
         drawScaledLeftText(guiGraphics, tr("iu.ability.label.cooldown"), x, y, 56, 0xFF97A5B7);
-        drawScaledLeftText(guiGraphics, cooldownText, x + 58, y, 56, cooldownText.equals(readyText) ? accent : 0xFFF2D39A);
+        drawScaledLeftText(guiGraphics, cooldownText, x + 58, y, 56, cooldownText.equals(readyText) ? accent
+                : 0xFFF2D39A);
 
         drawScaledLeftText(guiGraphics, tr("iu.ability.label.food"), x, y + 14, 56, 0xFF97A5B7);
-        drawScaledLeftText(guiGraphics, tr("iu.ability.label.food_range"), x + 58, y + 14, 56, lowFood ? 0xFFFF8B8B : 0xFFE9EEF5);
+        drawScaledLeftText(guiGraphics, tr("iu.ability.label.food_range"), x + 58, y + 14, 56, lowFood ? 0xFFFF8B8B
+                : 0xFFE9EEF5);
 
         drawScaledLeftText(guiGraphics, tr("iu.ability.label.key"), x, y + 28, 56, 0xFF97A5B7);
         drawScaledLeftText(guiGraphics, tr("iu.ability.label.activate_key"), x + 58, y + 28, 56, accent);
@@ -381,11 +385,12 @@ public final class AbilityHudOverlay implements IGuiOverlay {
 
             final float part = Mth.clamp(filledSegments - i, 0.0F, 1.0F);
             if (part > 0.0F) {
-                final int fillWidth = Math.max(1, Math.min(currentSegmentWidth, (int) Math.ceil(currentSegmentWidth * part)));
+                final int fillWidth = Math.max(1, Math.min(currentSegmentWidth,(int) Math.ceil(currentSegmentWidth * part)));
                 final int fillColor = withScaledAlpha(accent, 0.88F + 0.12F * glow);
 
                 guiGraphics.fill(sx, y + 1, sx + fillWidth, y + h - 1, fillColor);
-                guiGraphics.fill(sx, y + 1, Math.min(ex, sx + fillWidth), y + 2, withScaledAlpha(0xFFFFFFFF, 0.18F));
+                guiGraphics.fill(sx, y + 1, Math.min(ex, sx + fillWidth), y + 2, withScaledAlpha(0xFFFFFFFF,
+                        0.18F));
             }
 
             cursorX = ex + spacing;
@@ -462,7 +467,7 @@ public final class AbilityHudOverlay implements IGuiOverlay {
         }
 
         final float endAngle = startAngleDeg + 360.0F * clamped;
-        final int segments = Math.max(18, (int) (90.0F * clamped));
+        final int segments = Math.max(18,(int)(90.0F * clamped));
 
         final float a = ((color >> 24) & 255) / 255.0F;
         final float r = ((color >> 16) & 255) / 255.0F;
@@ -484,8 +489,10 @@ public final class AbilityHudOverlay implements IGuiOverlay {
             final float cos = Mth.cos(radians);
             final float sin = Mth.sin(radians);
 
-            buffer.vertex(matrix, centerX + cos * outerRadius, centerY + sin * outerRadius, 0.0F).color(r, g, b, a).endVertex();
-            buffer.vertex(matrix, centerX + cos * innerRadius, centerY + sin * innerRadius, 0.0F).color(r, g, b, a).endVertex();
+            buffer.vertex(matrix, centerX + cos * outerRadius, centerY + sin * outerRadius, 0.0F).color(r,
+                    g, b, a).endVertex();
+            buffer.vertex(matrix, centerX + cos * innerRadius, centerY + sin * innerRadius, 0.0F).color(r,
+                    g, b, a).endVertex();
         }
 
         BufferUploader.drawWithShader(buffer.end());
@@ -586,16 +593,14 @@ public final class AbilityHudOverlay implements IGuiOverlay {
 
     private static int multiplyColor(final int color, final float factor) {
         final int a = (color >> 24) & 255;
-        final int r = Mth.clamp((int) (((color >> 16) & 255) * factor), 0, 255);
-        final int g = Mth.clamp((int) (((color >> 8) & 255) * factor), 0, 255);
-        final int b = Mth.clamp((int) ((color & 255) * factor), 0, 255);
+        final int r = Mth.clamp((int)(((color >> 16) & 255) * factor), 0, 255);
+        final int g = Mth.clamp((int)(((color >> 8) & 255) * factor), 0, 255);
+        final int b = Mth.clamp((int)((color & 255) * factor), 0, 255);
         return (a << 24) | (r << 16) | (g << 8) | b;
     }
 
     private static int withScaledAlpha(final int color, final float scale) {
-        final int alpha = Mth.clamp((int) (((color >> 24) & 255) * scale), 0, 255);
+        final int alpha = Mth.clamp((int)(((color >> 24) & 255) * scale), 0, 255);
         return (alpha << 24) | (color & 0x00FFFFFF);
     }
 }
-
-

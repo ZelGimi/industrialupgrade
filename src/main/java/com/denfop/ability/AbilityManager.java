@@ -1,5 +1,6 @@
 package com.denfop.ability;
 
+import com.denfop.config.ModConfig;
 import com.denfop.network.packet.PacketSyncAbilityCooldowns;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -17,7 +18,6 @@ import java.util.EnumMap;
 import java.util.Map;
 
 public final class AbilityManager {
-
     private AbilityManager() {
     }
 
@@ -36,11 +36,13 @@ public final class AbilityManager {
         float f6 = f3 * f4;
         float f7 = f2 * f4;
         double d0 = pPlayer.getBlockReach();
-        Vec3 vec31 = vec3.add((double) f6 * d0, (double) f5 * d0, (double) f7 * d0);
+        Vec3 vec31 = vec3.add((double) f6 * d0,(double) f5 * d0,(double) f7 * d0);
         return pLevel.clip(new ClipContext(vec3, vec31, ClipContext.Block.OUTLINE, pFluidMode, pPlayer));
     }
 
     public static void handleActivationPacket(final ServerPlayer player) {
+        if (!ModConfig.COMMON.abilityAllow.get())
+            return;
         if (player == null || !player.isAlive()) {
             return;
         }
@@ -94,7 +96,8 @@ public final class AbilityManager {
         if (amount <= 0) {
             return;
         }
-
+        if (!ModConfig.COMMON.abilityAllowUseFood.get())
+            return;
         final int currentFood = player.getFoodData().getFoodLevel();
         final float currentSaturation = player.getFoodData().getSaturationLevel();
 

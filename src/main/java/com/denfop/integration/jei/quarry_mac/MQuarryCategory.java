@@ -23,7 +23,6 @@ import net.minecraft.world.item.ItemStack;
 import javax.annotation.Nonnull;
 
 public class MQuarryCategory extends ScreenMain implements IRecipeCategory<MQuarryHandler> {
-
     private final IDrawableStatic bg;
     JeiInform jeiInform;
     private int energy = 0;
@@ -31,8 +30,10 @@ public class MQuarryCategory extends ScreenMain implements IRecipeCategory<MQuar
     public MQuarryCategory(
             IGuiHelper guiHelper, JeiInform jeiInform
     ) {
-        super(((BlockEntityLaserPolisher) BlockBaseMachine3Entity.laser_polisher.getDummyTe()).getGuiContainer1(Minecraft.getInstance().player));
-        bg = guiHelper.createDrawable(new ResourceLocation(Constants.MOD_ID, "textures/gui/guiquantumquerry.png"), 3, 3, 160,
+        super(((BlockEntityLaserPolisher) BlockBaseMachine3Entity.laser_polisher.getDummyTe()).getGuiContainer1(Minecraft
+                .getInstance().player));
+        bg = guiHelper.createDrawable(new ResourceLocation(Constants.MOD_ID, "textures/gui/guiquantumquerry.png"),
+                3, 3, 160,
                 80
         );
         this.jeiInform = jeiInform;
@@ -50,26 +51,21 @@ public class MQuarryCategory extends ScreenMain implements IRecipeCategory<MQuar
         return Localization.translate(ItemStackHelper.fromData(IUItem.machines, 1, 8).getDescriptionId());
     }
 
-
     @Nonnull
     @Override
     public IDrawable getBackground() {
         return bg;
     }
 
-
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, MQuarryHandler recipe, IFocusGroup focuses) {
         builder.addSlot(RecipeIngredientRole.INPUT, 8, 21).addItemStack(new ItemStack(IUItem.analyzermodule.getItem()));
         builder.addSlot(RecipeIngredientRole.INPUT, 32, 12).addItemStack(recipe.getOutput());
-        builder.addSlot(RecipeIngredientRole.INPUT, 8, 39).addItemStack(ItemStackHelper.fromData(IUItem.module9, 1, 14));
-
+        builder.addSlot(RecipeIngredientRole.INPUT, 8, 39).addItemStack(ItemStackHelper.fromData(IUItem.module9,
+                1, 14));
     }
-
 
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guiquantumquerry.png");
     }
-
-
 }

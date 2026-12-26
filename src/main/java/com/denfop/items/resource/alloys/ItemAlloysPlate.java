@@ -26,7 +26,8 @@ public class ItemAlloysPlate<T extends Enum<T> & SubEnum> extends ItemMain<T> im
 
     @Override
     public String[] getTags() {
-        return new String[]{"forge:plates/" + getElement().getName().replace("_alloy", "").replace("_", ""), "forge:plates"};
+        return new String[]{"forge:plates/" + getElement().getName().replace("_alloy", "").replace("_", ""),
+                    "forge:plates"};
     }
 
     public enum Types implements SubEnum {
@@ -90,5 +91,4 @@ public class ItemAlloysPlate<T extends Enum<T> & SubEnum> extends ItemMain<T> im
             return this.ID;
         }
     }
-
 }

@@ -15,7 +15,6 @@ import net.minecraft.resources.ResourceLocation;
 import java.util.Collections;
 
 public class ScreenElectricRefractoryFurnace<T extends ContainerMenuElectricRefractoryFurnace> extends ScreenMain<ContainerMenuElectricRefractoryFurnace> {
-
     public final ContainerMenuElectricRefractoryFurnace container;
 
     public ScreenElectricRefractoryFurnace(ContainerMenuElectricRefractoryFurnace container1) {
@@ -46,11 +45,11 @@ public class ScreenElectricRefractoryFurnace<T extends ContainerMenuElectricRefr
                         Collections.singletonList(this.container.base.input_slot)
                 ))
         ));
-        this.addComponent(new ScreenWidget(this, 58, 35, EnumTypeComponent.ENERGY, new WidgetDefault<>(this.container.base.energy)));
+        this.addComponent(new ScreenWidget(this, 58, 35, EnumTypeComponent.ENERGY, new WidgetDefault<>(this.container.base
+                .energy)));
 
         this.addWidget(TankWidget.createNormal(this, 6, 5, container.base.fluidTank));
     }
-
 
     protected void drawGuiContainerBackgroundLayer(GuiGraphics poseStack, float f, int x, int y) {
         super.drawGuiContainerBackgroundLayer(poseStack, f, x, y);
@@ -60,9 +59,7 @@ public class ScreenElectricRefractoryFurnace<T extends ContainerMenuElectricRefr
         this.drawTexturedRect(poseStack, 3.0D, 3.0D, 10.0D, 10.0D, 0.0D, 0.0D);
     }
 
-
     public ResourceLocation getTexture() {
         return new ResourceLocation(Constants.TEXTURES, "textures/gui/guimachine.png");
     }
-
 }

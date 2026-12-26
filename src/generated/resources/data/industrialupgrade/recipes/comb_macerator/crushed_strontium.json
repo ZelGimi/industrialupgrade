@@ -1,0 +1,20 @@
+{
+  "type": "industrialupgrade:comb_macerator",
+  "inputs": [
+    {
+      "type": "tag",
+      "amount": 1,
+      "id": "forge:raw_materials/strontium",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "tag",
+      "amount": 3,
+      "id": "forge:crushed/strontium",
+      "toFluidRecipe": false
+    }
+  ]
+}

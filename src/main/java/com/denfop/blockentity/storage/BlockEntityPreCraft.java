@@ -41,8 +41,6 @@ import java.util.List;
 import java.util.Locale;
 
 public class BlockEntityPreCraft extends BlockEntityInventory implements PreCraft, IUpdatableTileEvent {
-
-
     public final InventoryPreCraft inputItems;
     private final ComponentBaseEnergy energy;
     public StorageNetwork network;
@@ -59,10 +57,10 @@ public class BlockEntityPreCraft extends BlockEntityInventory implements PreCraf
                 return stack;
             }
         };
-
     }
     @Override
-    public @NotNull <T> LazyOptional<T> getCapability(@NotNull Capability<T> cap, @Nullable Direction facing) {
+    public @NotNull
+    <T> LazyOptional<T> getCapability(@NotNull Capability<T> cap, @Nullable Direction facing) {
         if (ForgeCapabilities.ITEM_HANDLER == cap)
             return LazyOptional.empty();
         return super.getCapability(cap, facing);
@@ -110,8 +108,6 @@ public class BlockEntityPreCraft extends BlockEntityInventory implements PreCraf
     @Override
     public void updateEntityServer() {
         super.updateEntityServer();
-
-
     }
 
     public void updateCraft() {
@@ -125,7 +121,6 @@ public class BlockEntityPreCraft extends BlockEntityInventory implements PreCraf
                 SameStack sameStack = this.inputItems.sameStackList.get(i);
 
                 if (sameStack.isItem() || sameStack.isFluid()) {
-
                     SameStack copy = sameStack.copyWithFluid();
                     copy.setAmount(this.inputItems.integerList.get(i));
                     sameStackList.add(copy);
@@ -141,14 +136,11 @@ public class BlockEntityPreCraft extends BlockEntityInventory implements PreCraf
 
     @Override
     public ContainerPreCraft getGuiContainer(Player var1) {
-
         return new ContainerPreCraft(this, var1);
     }
 
     @Override
     public void updateTileServer(Player var1, double var2) {
-
-
     }
 
     @Override
@@ -161,7 +153,6 @@ public class BlockEntityPreCraft extends BlockEntityInventory implements PreCraf
     @Override
     public void readContainerPacket(CustomPacketBuffer customPacketBuffer) {
         super.readContainerPacket(customPacketBuffer);
-
     }
 
     @Override
@@ -174,11 +165,11 @@ public class BlockEntityPreCraft extends BlockEntityInventory implements PreCraf
     @Override
     public void readFromNBT(CompoundTag nbtTagCompound) {
         super.readFromNBT(nbtTagCompound);
-
     }
 
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player entityPlayer, ContainerMenuBase<? extends CustomWorldContainer> isAdmin) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player entityPlayer,
+            ContainerMenuBase<? extends CustomWorldContainer> isAdmin) {
         return new ScreenPreCraft((ContainerPreCraft) isAdmin);
     }
 

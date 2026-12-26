@@ -8,7 +8,6 @@ import net.minecraft.world.level.Level;
 import java.util.Map;
 
 public interface IGlobalNet {
-
     ITile getSubTile(Level var1, BlockPos var2);
 
     void addTile(Level var1, ITile var2);
@@ -26,5 +25,4 @@ public interface IGlobalNet {
     void TickEnd(ResourceKey<Level> id);
 
     NodeStats getNodeStats(ITile delegate, Level world);
-
 }

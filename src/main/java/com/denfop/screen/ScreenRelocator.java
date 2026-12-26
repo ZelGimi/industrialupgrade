@@ -23,8 +23,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class ScreenRelocator<T extends ContainerMenuBase<ItemStackRelocator>> extends ScreenMain<ContainerMenuBase<ItemStackRelocator>> {
-
-
     private int value;
 
     public ScreenRelocator(ContainerMenuBase<ItemStackRelocator> guiContainer) {
@@ -36,14 +34,14 @@ public class ScreenRelocator<T extends ContainerMenuBase<ItemStackRelocator>> ex
             container.base.points = new ArrayList<>(RelocatorNetwork.instance.getPoints(guiContainer.base.player));
             value = 0;
         }
-
     }
 
     @Override
     public boolean mouseScrolled(double d, double d2, double d3) {
-        ScrollDirection scrollDirection = d3 != 0.0 ? (d3 < 0.0 ? ScrollDirection.down : ScrollDirection.up) : ScrollDirection.stopped;
-        int mouseX = (int) (d - this.guiLeft);
-        int mouseY = (int) (d2 - this.guiTop);
+        ScrollDirection scrollDirection = d3 != 0.0 ? (d3 < 0.0 ? ScrollDirection.down : ScrollDirection.up)
+                : ScrollDirection.stopped;
+        int mouseX = (int)(d - this.guiLeft);
+        int mouseY = (int)(d2 - this.guiTop);
         if (mouseX >= 7 && mouseY >= 18 && mouseX <= 168 && mouseY <= 78) {
             if (scrollDirection == ScrollDirection.up) {
                 value--;
@@ -83,7 +81,6 @@ public class ScreenRelocator<T extends ContainerMenuBase<ItemStackRelocator>> ex
         }
     }
 
-
     @Override
     protected void drawForegroundLayer(GuiGraphics poseStack, final int par1, final int par2) {
         super.drawForegroundLayer(poseStack, par1, par2);
@@ -103,14 +100,14 @@ public class ScreenRelocator<T extends ContainerMenuBase<ItemStackRelocator>> ex
     }
 
     @Override
-    protected void drawGuiContainerBackgroundLayer(GuiGraphics poseStack, final float partialTicks, final int mouseX, final int mouseY) {
+    protected void drawGuiContainerBackgroundLayer(GuiGraphics poseStack, final float partialTicks, final int mouseX,
+            final int mouseY) {
         super.drawGuiContainerBackgroundLayer(poseStack, partialTicks, mouseX, mouseY);
         this.bindTexture();
         poseStack.blit(currentTexture, this.getGuiLeft(), this.getGuiTop(), 0, 0, this.getXSize(), this.getYSize());
         String name = Localization.translate(this.container.base.itemStack1.getDescriptionId());
         int textWidth = this.getStringWidth(name);
         float scale = 1.0f;
-
 
         if (textWidth > 120) {
             scale = 120f / textWidth;
@@ -120,13 +117,12 @@ public class ScreenRelocator<T extends ContainerMenuBase<ItemStackRelocator>> ex
         pose.pushPose();
         pose.scale(scale, scale, 1.0f);
 
-
         int centerX = this.guiLeft + this.imageWidth / 2;
-        int textX = (int) ((centerX / scale) - (textWidth / 2.0f));
-        int textY = (int) ((this.guiTop + 8) / scale);
+        int textX = (int)((centerX / scale) - (textWidth / 2.0f));
+        int textY = (int)((this.guiTop + 8) / scale);
 
-
-        poseStack.drawString(Minecraft.getInstance().font, name, textX, textY, ModUtils.convertRGBcolorToInt(255, 255, 255), false);
+        poseStack.drawString(Minecraft.getInstance().font, name, textX, textY, ModUtils.convertRGBcolorToInt(255,
+                255, 255), false);
         pose.scale(1 / scale, 1 / scale, 1);
 
         pose.popPose();
@@ -134,12 +130,10 @@ public class ScreenRelocator<T extends ContainerMenuBase<ItemStackRelocator>> ex
         List<Point> pointList = container.base.points;
         for (int i = 4 * value; i < Math.min(4 + 4 * value, pointList.size()); i++) {
             drawTexturedModalRect(poseStack, guiLeft + 8, guiTop + 19 + 15 * (i % 4), 8, 171, 160, 14);
-
         }
     }
 
     public ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guirelocator.png");
     }
-
 }

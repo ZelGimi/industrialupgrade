@@ -1,7 +1,6 @@
 package com.denfop.api.space;
 
 public class MiniAsteroid {
-
     private final float size;
     private final float rotationSpeed;
     private float x;
@@ -9,7 +8,6 @@ public class MiniAsteroid {
     private float z;
 
     public MiniAsteroid(float size, float x, float y, float z, float rotationSpeed) {
-
         this.size = size;
         this.x = x;
         this.y = y;
@@ -48,5 +46,4 @@ public class MiniAsteroid {
     public void setY(final float y) {
         this.y = y;
     }
-
 }

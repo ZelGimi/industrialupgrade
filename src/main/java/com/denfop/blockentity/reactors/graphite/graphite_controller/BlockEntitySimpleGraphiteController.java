@@ -8,7 +8,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntitySimpleGraphiteController extends BlockEntityGraphiteController {
-
     public BlockEntitySimpleGraphiteController(BlockPos pos, BlockState state) {
         super(0, BlocksGraphiteReactors.graphite_graphite_controller, pos, state);
     }
@@ -22,5 +21,4 @@ public class BlockEntitySimpleGraphiteController extends BlockEntityGraphiteCont
     public BlockTileEntity getBlock() {
         return IUItem.graphite_reactor.getBlock(getTeBlock());
     }
-
 }

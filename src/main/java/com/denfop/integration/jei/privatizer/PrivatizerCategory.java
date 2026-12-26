@@ -32,7 +32,6 @@ import javax.annotation.Nonnull;
 import java.util.List;
 
 public class PrivatizerCategory extends ScreenMain implements IRecipeCategory<PrivatizerHandler> {
-
     private final IDrawableStatic bg;
     private final ContainerMenuPrivatizer container1;
     private final JeiInform jeiInform;
@@ -40,10 +39,12 @@ public class PrivatizerCategory extends ScreenMain implements IRecipeCategory<Pr
     public PrivatizerCategory(
             IGuiHelper guiHelper, JeiInform jeiInform
     ) {
-        super(((BlockEntityPrivatizer) BlockBaseMachine3Entity.privatizer.getDummyTe()).getGuiContainer(Minecraft.getInstance().player));
+        super(((BlockEntityPrivatizer) BlockBaseMachine3Entity.privatizer.getDummyTe()).getGuiContainer(Minecraft.getInstance()
+                .player));
         this.jeiInform = jeiInform;
         this.title = net.minecraft.network.chat.Component.literal(getTitles());
-        bg = guiHelper.createDrawable(new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine.png"), 3, 3, 169,
+        bg = guiHelper.createDrawable(new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine.png"),
+                3, 3, 169,
                 75
         );
         this.componentList.clear();
@@ -65,7 +66,6 @@ public class PrivatizerCategory extends ScreenMain implements IRecipeCategory<Pr
         return Localization.translate(ItemStackHelper.fromData(IUItem.basemachine2, 1, 2).getDescriptionId());
     }
 
-
     @Nonnull
     @Override
     public IDrawable getBackground() {
@@ -73,23 +73,22 @@ public class PrivatizerCategory extends ScreenMain implements IRecipeCategory<Pr
     }
 
     @Override
-    public void draw(PrivatizerHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX, double mouseY) {
+    public void draw(PrivatizerHandler recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics stack, double mouseX,
+            double mouseY) {
         this.slots.drawBackground(stack, 0, 0);
     }
 
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, PrivatizerHandler recipe, IFocusGroup focuses) {
         final List<SlotInvSlot> slots1 = container1.getSlots();
-        builder.addSlot(RecipeIngredientRole.INPUT, slots1.get(0).getJeiX(), slots1.get(0).getJeiY()).addItemStack(new ItemStack(IUItem.module7.getStack(0), 1));
+        builder.addSlot(RecipeIngredientRole.INPUT, slots1.get(0).getJeiX(), slots1.get(0).getJeiY()).addItemStack(new ItemStack(IUItem
+                .module7.getStack(0), 1));
 
-        builder.addSlot(RecipeIngredientRole.INPUT, slots1.get(1).getJeiX(), slots1.get(1).getJeiY()).addItemStack(recipe.getOutput());
-
+        builder.addSlot(RecipeIngredientRole.INPUT, slots1.get(1).getJeiX(), slots1.get(1).getJeiY()).addItemStack(recipe
+                .getOutput());
     }
-
 
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guiprivatizer_jei.png");
     }
-
-
 }

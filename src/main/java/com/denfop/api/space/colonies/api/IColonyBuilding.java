@@ -5,7 +5,6 @@ import com.denfop.network.packet.CustomPacketBuffer;
 import net.minecraft.nbt.CompoundTag;
 
 public interface IColonyBuilding {
-
     CustomPacketBuffer writePacket(CustomPacketBuffer customPacketBuffer);
 
     CompoundTag writeTag(CompoundTag tag);
@@ -23,5 +22,4 @@ public interface IColonyBuilding {
     byte getId();
 
     int getPeople();
-
 }

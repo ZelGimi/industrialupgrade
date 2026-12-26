@@ -1,10 +1,8 @@
 package com.denfop.api.reactors;
 
-
 import net.minecraft.world.item.ItemStack;
 
 public interface IReactorItem {
-
     EnumTypeComponent getType();
 
     default double getRadiation() {

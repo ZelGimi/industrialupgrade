@@ -12,7 +12,6 @@ import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 
 public final class SpaceBodyProfiles {
-
     private static final Map<String, SpaceDimensionProfile> CACHE = new ConcurrentHashMap<>();
     private static final Map<String, Optional<SpaceDimensionProfile>> DIMENSION_PATH_CACHE = new ConcurrentHashMap<>();
 
@@ -41,7 +40,8 @@ public final class SpaceBodyProfiles {
         }
 
         final boolean asteroidField = mode == SpaceGenerationMode.ASTEROID_FIELD || body.isAsteroid();
-        float atmosphereDensity = asteroidField ? 0.0F : (body.pressure() ? 0.85F : (body.oxygen() ? 0.45F : 0.02F));
+        float atmosphereDensity = asteroidField ? 0.0F : (body.pressure() ? 0.85F : (body.oxygen() ? 0.45F
+                : 0.02F));
         boolean atmosphere = atmosphereDensity > 0.03F;
         Vec3 sky = switch (mode) {
             case VOLCANIC -> new Vec3(0.64D, 0.38D, 0.18D);
@@ -105,10 +105,12 @@ public final class SpaceBodyProfiles {
                 !asteroidField && mode != SpaceGenerationMode.NONE && mode != SpaceGenerationMode.VOLCANIC,
                 !asteroidField && mode != SpaceGenerationMode.NONE,
                 !asteroidField && !terrain.fluids().isEmpty(),
-                !asteroidField && (mode == SpaceGenerationMode.VOLCANIC || mode == SpaceGenerationMode.CRYO_CHEMICAL || mode == SpaceGenerationMode.ICY_SHELL),
+                !asteroidField && (mode == SpaceGenerationMode.VOLCANIC || mode == SpaceGenerationMode.CRYO_CHEMICAL
+                || mode == SpaceGenerationMode.ICY_SHELL),
                 !asteroidField && mode == SpaceGenerationMode.VOLCANIC,
                 !asteroidField && mode != SpaceGenerationMode.NONE,
-                !asteroidField && (mode == SpaceGenerationMode.AIRLESS_CRATERED || mode == SpaceGenerationMode.DUSTY_DESERT || mode == SpaceGenerationMode.VOLCANIC),
+                !asteroidField && (mode == SpaceGenerationMode.AIRLESS_CRATERED || mode == SpaceGenerationMode.DUSTY_DESERT
+                || mode == SpaceGenerationMode.VOLCANIC),
                 !asteroidField && mode == SpaceGenerationMode.VOLCANIC,
                 asteroidField,
                 craterRarity(body, mode),
@@ -132,9 +134,11 @@ public final class SpaceBodyProfiles {
             case "mars" -> SpaceGenerationMode.DUSTY_DESERT;
             case "asteroid", "asteroids" -> SpaceGenerationMode.ASTEROID_FIELD;
             case "moon", "phobos", "deimos", "charon", "proteus", "ceres" -> SpaceGenerationMode.AIRLESS_CRATERED;
-            case "europe", "europa", "ganymede", "callisto", "enceladus", "rhea", "tethys", "titania", "oberon", "ariel" ->
+            case "europe", "europa", "ganymede", "callisto", "enceladus", "rhea", "tethys", "titania", "oberon",
+                    "ariel" ->
                     SpaceGenerationMode.ICY_SHELL;
-            case "titan", "dione", "mimas", "umbriel", "miranda", "triton", "pluto", "eris", "makemake", "haumea" ->
+            case "titan", "dione", "mimas", "umbriel", "miranda", "triton", "pluto", "eris", "makemake", "haumea"
+                    ->
                     SpaceGenerationMode.CRYO_CHEMICAL;
             default -> body.isAsteroid()
                     ? SpaceGenerationMode.ASTEROID_FIELD

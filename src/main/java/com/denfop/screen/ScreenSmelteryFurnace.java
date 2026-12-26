@@ -9,11 +9,9 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
 
 public class ScreenSmelteryFurnace<T extends ContainerMenuSmelteryFurnace> extends ScreenMain<ContainerMenuSmelteryFurnace> {
-
     public ScreenSmelteryFurnace(ContainerMenuSmelteryFurnace guiContainer) {
         super(guiContainer);
         this.componentList.clear();
-
     }
 
     @Override
@@ -25,25 +23,26 @@ public class ScreenSmelteryFurnace<T extends ContainerMenuSmelteryFurnace> exten
     }
 
     @Override
-    protected void drawBackgroundAndTitle(GuiGraphics poseStack, final float partialTicks, final int mouseX, final int mouseY) {
+    protected void drawBackgroundAndTitle(GuiGraphics poseStack, final float partialTicks, final int mouseX,
+            final int mouseY) {
         this.bindTexture();
         this.drawTexturedModalRect(poseStack, this.guiLeft, this.guiTop, 0, 0, this.imageWidth, this.imageHeight);
     }
 
     @Override
-    protected void drawGuiContainerBackgroundLayer(GuiGraphics poseStack, final float partialTicks, final int mouseX, final int mouseY) {
+    protected void drawGuiContainerBackgroundLayer(GuiGraphics poseStack, final float partialTicks, final int mouseX,
+            final int mouseY) {
         super.drawGuiContainerBackgroundLayer(poseStack, partialTicks, mouseX, mouseY);
         this.bindTexture();
         RenderSystem.setShaderColor(1, 1, 1, 1);
-        drawTexturedModalRect(poseStack, this.guiLeft + 45, guiTop + 63, 176, 0, (int) (this.getContainer().base.progress.getBar() * 80),
+        drawTexturedModalRect(poseStack, this.guiLeft + 45, guiTop + 63, 176, 0,(int)(this.getContainer().base.progress
+                .getBar() * 80),
                 20
         );
-
     }
 
     @Override
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guismeltery_furnace.png");
     }
-
 }

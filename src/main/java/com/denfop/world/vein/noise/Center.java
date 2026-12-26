@@ -12,7 +12,6 @@ class Center {
         this.y = y;
     }
 
-
     public static ArrayList<Center> generateCenters(int maxCenters, double minDist, int width, int height) {
         Random rnd = new Random();
         double cell = minDist;
@@ -34,14 +33,15 @@ class Center {
             double cx = rnd.nextDouble() * width;
             double cy = rnd.nextDouble() * height;
 
-            int gx = (int) (cx / cell);
-            int gy = (int) (cy / cell);
+            int gx = (int)(cx / cell);
+            int gy = (int)(cy / cell);
 
             boolean ok = true;
 
             for (int ix = gx - 1; ix <= gx + 1; ix++) {
                 for (int iy = gy - 1; iy <= gy + 1; iy++) {
-                    if (ix < 0 || iy < 0 || ix >= gridW || iy >= gridH) continue;
+                    if (ix < 0 || iy < 0 || ix >= gridW || iy >= gridH)
+                        continue;
 
                     for (Center c : grid[ix][iy]) {
                         double dx = cx - c.x;
@@ -51,9 +51,11 @@ class Center {
                             break;
                         }
                     }
-                    if (!ok) break;
+                    if (!ok)
+                        break;
                 }
-                if (!ok) break;
+                if (!ok)
+                    break;
             }
 
             if (ok) {
@@ -66,5 +68,4 @@ class Center {
 
         return new ArrayList<>(centers);
     }
-
 }

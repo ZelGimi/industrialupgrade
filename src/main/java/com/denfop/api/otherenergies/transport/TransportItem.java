@@ -5,7 +5,6 @@ import java.util.Arrays;
 import java.util.List;
 
 public class TransportItem<T> {
-
     private List<T> list = new ArrayList<>();
     private List<Integer> list1 = new ArrayList<>();
 

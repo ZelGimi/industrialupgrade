@@ -9,7 +9,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityPhotonicDestiller extends BlockEntityBaseSolarDestiller {
-
     public BlockEntityPhotonicDestiller(BlockPos pos, BlockState state) {
         super(EnumTypeStyle.PHOTONIC, BlocksPhotonicMachine.photonic_destiller, pos, state);
     }
@@ -21,5 +20,4 @@ public class BlockEntityPhotonicDestiller extends BlockEntityBaseSolarDestiller 
     public BlockTileEntity getBlock() {
         return IUItem.pho_machine.getBlock(getTeBlock().getId());
     }
-
 }

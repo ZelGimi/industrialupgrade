@@ -8,7 +8,6 @@ import com.denfop.containermenu.ContainerMenuTreeBreaker;
 import net.minecraft.resources.ResourceLocation;
 
 public class ScreenTreeBreaker<T extends ContainerMenuTreeBreaker> extends ScreenMain<ContainerMenuTreeBreaker> {
-
     public ScreenTreeBreaker(ContainerMenuTreeBreaker guiContainer) {
         super(guiContainer);
         this.addComponent(new ScreenWidget(this, 98, 65, EnumTypeComponent.ENERGY_WEIGHT,
@@ -16,10 +15,8 @@ public class ScreenTreeBreaker<T extends ContainerMenuTreeBreaker> extends Scree
         ));
     }
 
-
     @Override
     protected ResourceLocation getTexture() {
         return new ResourceLocation(Constants.MOD_ID, "textures/gui/guimachine.png");
     }
-
 }

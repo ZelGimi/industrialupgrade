@@ -10,13 +10,10 @@ import java.util.LinkedList;
 import java.util.List;
 
 public class StorageEnergyNetDelegateSink extends EnergyNetDelegate implements ISink, IConductor {
-
-
     List<ISource> systemTicks = new LinkedList<>();
 
     ConductorInfo conductorInfo;
     InfoCable infoCable;
-
 
     public StorageEnergyNetDelegateSink(ComponentBaseEnergy baseEnergy) {
         super(baseEnergy);
@@ -98,7 +95,6 @@ public class StorageEnergyNetDelegateSink extends EnergyNetDelegate implements I
 
     @Override
     public void removeConductor() {
-
     }
 
     @Override

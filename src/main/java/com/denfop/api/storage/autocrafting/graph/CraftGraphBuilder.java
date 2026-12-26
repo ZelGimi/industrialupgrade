@@ -16,12 +16,13 @@ public class CraftGraphBuilder {
     private final AtomicInteger nextId = new AtomicInteger(0);
 
     public static String getNodeTitle(SameStack stack) {
-        if (stack == null) return "Empty";
+        if (stack == null)
+            return "Empty";
         if (stack.isItem()) {
-            return com.denfop.utils.ModUtils.cleanComponentString(stack.getStack().getHoverName().getString());
+            return stack.getStack().getHoverName().getString();
         }
         if (stack.isFluid()) {
-            return com.denfop.utils.ModUtils.cleanComponentString(stack.getFluidStack().getDisplayName().getString());
+            return stack.getFluidStack().getDisplayName().getString();
         }
         return "Unknown";
     }
@@ -38,12 +39,14 @@ public class CraftGraphBuilder {
         CraftGraph graph = new CraftGraph();
         Map<String, Integer> createdNodes = new HashMap<>();
         Deque<String> recursionPath = new ArrayDeque<>();
-        int rootId = buildNodeRecursive(graph, target.copy(), target.getAmount(), 0, createdNodes, recursionPath, true);
+        int rootId = buildNodeRecursive(graph, target.copy(), target.getAmount(), 0, createdNodes, recursionPath,
+                true);
         graph.setRootNodeId(rootId);
         return graph;
     }
 
-    private int buildNodeRecursive(CraftGraph graph, SameStack target, int requiredAmount, int depth, Map<String, Integer> createdNodes, Deque<String> recursionPath, boolean root) {
+    private int buildNodeRecursive(CraftGraph graph, SameStack target, int requiredAmount, int depth, Map<String,
+            Integer> createdNodes, Deque<String> recursionPath, boolean root) {
         String logicalKey = makeLogicalKey(target, depth, root);
         Integer existing = createdNodes.get(logicalKey);
         if (existing != null) {
@@ -86,7 +89,8 @@ public class CraftGraphBuilder {
             for (SameStack input : match.getA().inputs()) {
                 SameStack childTarget = input.copy();
                 int childRequired = input.getAmount() * crafts;
-                int childId = buildNodeRecursive(graph, childTarget, childRequired, depth + 1, createdNodes, recursionPath, false);
+                int childId = buildNodeRecursive(graph, childTarget, childRequired, depth + 1, createdNodes,
+                        recursionPath, false);
                 graph.addEdge(new CraftEdge(node.getId(), childId));
             }
             recursionPath.pop();
@@ -102,7 +106,8 @@ public class CraftGraphBuilder {
     }
 
     private String makeStackKey(SameStack stack) {
-        if (stack == null) return "null";
+        if (stack == null)
+            return "null";
         return stack.getKey() + "|" + stack.getTag();
     }
 
@@ -125,18 +130,22 @@ public class CraftGraphBuilder {
     private Tuple<PatternStack, SameStack> findPatternFor(SameStack stack) {
         if (stack.isItem()) {
             List<PatternStack> list = patternCacheItem.get(BuiltInRegistries.ITEM.getKey(stack.getStack().getItem()).toString());
-            if (list == null) return null;
+            if (list == null)
+                return null;
             for (PatternStack ps : list) {
                 for (SameStack out : ps.output()) {
-                    if (out.isItem() && out.getStack().is(stack.getStack().getItem()) && ModUtils.compareNbt(out.getStack().getTag(), stack.getStack().getTag(), true)) {
+                    if (out.isItem() && out.getStack().is(stack.getStack().getItem()) && ModUtils.compareNbt(out.getStack()
+                            .getTag(), stack.getStack().getTag(), true)) {
                         return new Tuple<>(ps, out);
                     }
                 }
             }
         }
         if (stack.isFluid()) {
-            List<PatternStack> list = patternCacheFluid.get(BuiltInRegistries.FLUID.getKey(stack.getFluidStack().getFluid()).toString());
-            if (list == null) return null;
+            List<PatternStack> list = patternCacheFluid.get(BuiltInRegistries.FLUID.getKey(stack.getFluidStack().getFluid())
+                    .toString());
+            if (list == null)
+                return null;
             for (PatternStack ps : list) {
                 for (SameStack out : ps.output()) {
                     if (out.isFluid() && out.getFluidStack().isFluidEqual(stack.getFluidStack())) {

@@ -10,9 +10,7 @@ import static com.denfop.api.bee.genetics.EnumGenetic.*;
 import static com.denfop.api.bee.genetics.GeneticsManager.enumGeneticListMap;
 import static com.denfop.api.bee.genetics.GeneticsManager.geneticTraitsMap;
 
-
 public enum GeneticTraits {
-
     SOIL_I(SOIL, LevelPollution.MEDIUM, null),
     SOIL_II(SOIL, LevelPollution.HIGH, SOIL_I),
     SOIL_III(SOIL, LevelPollution.VERY_HIGH, SOIL_II),
@@ -106,7 +104,7 @@ public enum GeneticTraits {
         return prev;
     }
 
-    public <T> T getValue(Class<T> type) {
+    public<T> T getValue(Class<T> type) {
         return type.cast(value);
     }
 

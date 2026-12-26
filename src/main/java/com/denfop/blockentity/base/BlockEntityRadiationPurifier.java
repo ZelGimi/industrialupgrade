@@ -1,6 +1,5 @@
 package com.denfop.blockentity.base;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.blockentity.MultiBlockEntity;
@@ -37,8 +36,6 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class BlockEntityRadiationPurifier extends BlockEntityElectricMachine {
-
-
     public EnumTypeAudio typeAudio = EnumTypeAudio.OFF;
     public EnumTypeAudio[] valuesAudio = EnumTypeAudio.values();
     public Radiation radiation;
@@ -47,9 +44,12 @@ public class BlockEntityRadiationPurifier extends BlockEntityElectricMachine {
     private ItemStack stack;
 
     public BlockEntityRadiationPurifier(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismDouble("radiation_purifier_energy_storage", 50000.0D), 14, 1, BlockBaseMachine3Entity.radiation_purifier, pos, state);
-        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("radiation_purifier_soil_pollution_amount", 0.15D)));
-        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("radiation_purifier_air_pollution_amount", 0.15D)));
+        super(ModConfig.mechanismDouble("radiation_purifier_energy_storage", 50000.0D), 14, 1, BlockBaseMachine3Entity.radiation_purifier,
+                pos, state);
+        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("radiation_purifier_soil_pollution_amount",
+                0.15D)));
+        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("radiation_purifier_air_pollution_amount",
+                0.15D)));
     }
 
     @Override
@@ -62,7 +62,7 @@ public class BlockEntityRadiationPurifier extends BlockEntityElectricMachine {
         final BlockEntity tile = this.getWorld().getBlockEntity(neighborPos);
         boolean can = tile instanceof BlockEntitySoilAnalyzer;
         if (!booleanMap.containsKey(neighborPos) && can) {
-            booleanMap.put(neighborPos, (BlockEntitySoilAnalyzer) tile);
+            booleanMap.put(neighborPos,(BlockEntitySoilAnalyzer) tile);
         } else if (!can) {
             booleanMap.remove(neighborPos);
         }
@@ -77,7 +77,7 @@ public class BlockEntityRadiationPurifier extends BlockEntityElectricMachine {
                 final BlockEntity tile = this.getWorld().getBlockEntity(pos1);
                 boolean can = tile instanceof BlockEntitySoilAnalyzer;
                 if (!booleanMap.containsKey(pos1) && can) {
-                    booleanMap.put(pos1, (BlockEntitySoilAnalyzer) tile);
+                    booleanMap.put(pos1,(BlockEntitySoilAnalyzer) tile);
                 } else if (!can) {
                     booleanMap.remove(pos1);
                 }
@@ -90,7 +90,6 @@ public class BlockEntityRadiationPurifier extends BlockEntityElectricMachine {
         super.loadBeforeFirstUpdate();
         this.radiation = RadiationSystem.rad_system.getMap().get(this.getWorld().getChunkAt(this.pos).getPos());
         stack = new ItemStack(IUItem.crafting_elements.getStack(443), 1);
-
     }
 
     public MultiBlockEntity getTeBlock() {
@@ -103,12 +102,9 @@ public class BlockEntityRadiationPurifier extends BlockEntityElectricMachine {
 
     public void onUnloaded() {
         super.onUnloaded();
-
     }
 
-
     public void updateEntityServer() {
-
         super.updateEntityServer();
         if (this.getWorld().getGameTime() % 20 == 0) {
             this.radiation = RadiationSystem.rad_system.getMap().get(new ChunkPos(this.pos));
@@ -133,7 +129,6 @@ public class BlockEntityRadiationPurifier extends BlockEntityElectricMachine {
                 this.setActive(false);
             }
         }
-
     }
 
     @Override
@@ -168,10 +163,10 @@ public class BlockEntityRadiationPurifier extends BlockEntityElectricMachine {
         return new ContainerMenuRadiationPurifier(this, entityPlayer);
     }
 
-
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenRadiationPurifier((ContainerMenuRadiationPurifier) menu);
     }
 
@@ -179,5 +174,4 @@ public class BlockEntityRadiationPurifier extends BlockEntityElectricMachine {
     public SoundEvent getSound() {
         return EnumSound.radiation.getSoundEvent();
     }
-
 }

@@ -1,0 +1,20 @@
+{
+  "type": "industrialupgrade:polymerizer",
+  "inputs": [
+    {
+      "type": "fluid",
+      "amount": 900,
+      "id": "industrialupgrade:iufluidacetylene",
+      "toFluidRecipe": true
+    }
+  ],
+  "isFluidRecipe": true,
+  "outputs": [
+    {
+      "type": "fluid",
+      "amount": 300,
+      "id": "industrialupgrade:iufluidbenzene",
+      "toFluidRecipe": true
+    }
+  ]
+}

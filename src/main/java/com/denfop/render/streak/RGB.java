@@ -1,7 +1,6 @@
 package com.denfop.render.streak;
 
 public class RGB {
-
     private short red;
     private short blue;
     private short green;
@@ -35,5 +34,4 @@ public class RGB {
     public void setRed(final short red) {
         this.red = red;
     }
-
 }

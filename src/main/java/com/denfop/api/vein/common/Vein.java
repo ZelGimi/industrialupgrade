@@ -1,11 +1,11 @@
 package com.denfop.api.vein.common;
 
 import com.denfop.network.packet.CustomPacketBuffer;
+import net.minecraft.core.RegistryAccess;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.ChunkPos;
 
 public interface Vein {
-
     int getMeta();
 
     void setMeta(int meta);
@@ -39,4 +39,18 @@ public interface Vein {
     void setFind(boolean find);
 
     boolean isOldMineral();
+
+    default VeinSize getSize() {
+        return VeinSize.MEDIUM;
+    }
+
+    default void setSize(VeinSize size) {
+    }
+
+    default int getFieldKey() {
+        return -1;
+    }
+
+    default void setFieldKey(int fieldKey) {
+    }
 }

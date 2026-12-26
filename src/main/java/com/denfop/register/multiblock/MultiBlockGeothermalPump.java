@@ -8,7 +8,6 @@ import net.minecraft.world.item.ItemStack;
 import static com.denfop.register.InitMultiBlockSystem.GeoThermalPumpMultiBlock;
 
 public class MultiBlockGeothermalPump {
-
     public static void init() {
         GeoThermalPumpMultiBlock.add(GeoThermalPumpMultiBlock.getPos(), IController.class,
                 new ItemStack(IUItem.geothermalpump.getItem(0)),
@@ -76,5 +75,4 @@ public class MultiBlockGeothermalPump {
                 Direction.SOUTH
         );
     }
-
 }

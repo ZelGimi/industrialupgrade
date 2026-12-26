@@ -18,7 +18,6 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
 public class BlockEntityBaseReCirculationPump extends BlockEntityMultiBlockElement implements IRecirculationPump {
-
     private final int levels;
     private final Inventory slot;
     private int power;
@@ -30,7 +29,8 @@ public class BlockEntityBaseReCirculationPump extends BlockEntityMultiBlockEleme
         this.slot = new Inventory(this, Inventory.TypeItemSlot.INPUT, 1) {
             @Override
             public boolean canPlaceItem(final int index, final ItemStack stack) {
-                return stack.getItem() instanceof ItemsPumps && ((ItemsPumps) stack.getItem()).getLevel() <= ((BlockEntityBaseReCirculationPump) this.base).getBlockLevel();
+                return stack.getItem() instanceof ItemsPumps && ((ItemsPumps) stack.getItem()).getLevel() <= ((BlockEntityBaseReCirculationPump) this
+                        .base).getBlockLevel();
             }
 
             @Override
@@ -44,6 +44,7 @@ public class BlockEntityBaseReCirculationPump extends BlockEntityMultiBlockEleme
                         ((BlockEntityBaseReCirculationPump) this.base).setEnergy(((ItemsPumps) content.getItem()).getEnergy());
                         ((BlockEntityBaseReCirculationPump) this.base).setPower(((ItemsPumps) content.getItem()).getPower());
                     }
+                    BlockEntityBaseReCirculationPump.this.setChanged();
                 }
                 return content;
             }
@@ -54,12 +55,11 @@ public class BlockEntityBaseReCirculationPump extends BlockEntityMultiBlockEleme
     public void updateEntityServer() {
         super.updateEntityServer();
         if (this.getWorld().getGameTime() % 20 == 0) {
-            if (!this.getSlot().get(0).isEmpty() && ((ItemsPumps) this.getSlot().get(0).getItem()).getBarWidth(this
-                    .getSlot()
-                    .get(0)) == 0) {
-                this.getSlot().set(0, ItemStack.EMPTY);
+            ItemStack stack = this.slot.get(0);
+            if (!stack.isEmpty() && stack.getItem() instanceof ItemsPumps item
+                    && item.getCustomDamage(stack) >= item.getMaxCustomDamage(stack)) {
+                this.slot.set(0, ItemStack.EMPTY);
             }
-
         }
     }
 
@@ -67,14 +67,17 @@ public class BlockEntityBaseReCirculationPump extends BlockEntityMultiBlockEleme
     public void onLoaded() {
         super.onLoaded();
         if (!this.getWorld().isClientSide) {
+            ItemStack stack = this.slot.get(0);
+            if (!stack.isEmpty() && stack.getItem() instanceof ItemsPumps item
+                    && item.getCustomDamage(stack) >= item.getMaxCustomDamage(stack)) {
+                this.slot.set(0, ItemStack.EMPTY);
+            }
             if (this.getSlot().get(0).isEmpty()) {
                 this.setEnergy(0);
                 this.setPower(0);
             } else {
-
                 this.setEnergy(((ItemsPumps) this.getSlot().get(0).getItem()).getEnergy());
                 this.setPower(((ItemsPumps) this.getSlot().get(0).getItem()).getPower());
-
             }
         }
     }
@@ -86,7 +89,8 @@ public class BlockEntityBaseReCirculationPump extends BlockEntityMultiBlockEleme
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenReCirculationPump((ContainerMenuReCirculationPump) menu);
     }
 
@@ -119,5 +123,4 @@ public class BlockEntityBaseReCirculationPump extends BlockEntityMultiBlockEleme
     public Inventory getSlot() {
         return slot;
     }
-
 }

@@ -52,7 +52,6 @@ public class ItemUpgradePanelKit<T extends Enum<T> & SubEnum> extends ItemMain<T
             return InteractionResult.PASS;
         }
 
-
         int meta = getElement().getId();
         BlockEntity blockEntity = world.getBlockEntity(pos);
 
@@ -71,12 +70,9 @@ public class ItemUpgradePanelKit<T extends Enum<T> & SubEnum> extends ItemMain<T
             EnumSolarPanelsKit kit1 = EnumSolarPanelsKit.getFromID(meta);
             BlockState state = world.getBlockState(pos);
 
-
             world.removeBlock(pos, false);
 
-
             state.getBlock().destroy(world, pos, state);
-
 
             AABB area = new AABB(pos.offset(-1, -1, -1), pos.offset(1, 1, 1));
             List<ItemEntity> items = world.getEntitiesOfClass(ItemEntity.class, area);
@@ -84,19 +80,17 @@ public class ItemUpgradePanelKit<T extends Enum<T> & SubEnum> extends ItemMain<T
                 item.discard();
             }
 
-
             ItemStack stack1 = new ItemStack(kit1.solarpanel_new.block.getItem(kit1.solarpanel_new.meta), 1);
 
             ItemEntity itemEntity = new ItemEntity(world, player.getX(), player.getY(), player.getZ(), stack1);
             world.addFreshEntity(itemEntity);
 
-
             List<ItemStack> dropList = tile.getDrop();
             for (ItemStack drop : dropList) {
-                ItemEntity dropEntity = new ItemEntity(world, player.getX(), player.getY(), player.getZ(), drop);
+                ItemEntity dropEntity = new ItemEntity(world, player.getX(), player.getY(), player.getZ(),
+                        drop);
                 world.addFreshEntity(dropEntity);
             }
-
 
             stack.shrink(1);
 
@@ -134,7 +128,6 @@ public class ItemUpgradePanelKit<T extends Enum<T> & SubEnum> extends ItemMain<T
         upgradepanelkit11(11),
         upgradepanelkit12(12),
         upgradepanelkit13(13),
-
 
         ;
 
@@ -180,7 +173,6 @@ public class ItemUpgradePanelKit<T extends Enum<T> & SubEnum> extends ItemMain<T
         GRAVITON(EnumSolarPanels.GRAVITON_SOLAR_PANEL, 12, true),
         QUARK(EnumSolarPanels.QUARK_SOLAR_PANEL, 13, true),
 
-
         ;
 
         public final int item_meta;
@@ -200,7 +192,6 @@ public class ItemUpgradePanelKit<T extends Enum<T> & SubEnum> extends ItemMain<T
         public static void registerkit() {
             for (EnumSolarPanelsKit machine : EnumSolarPanelsKit.values()) {
                 IUItem.map1.put(machine.item_meta, machine.solarpanel_new);
-
             }
         }
     }

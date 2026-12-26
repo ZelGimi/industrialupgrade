@@ -21,7 +21,8 @@ public record SpaceDimensionProfile(
         ResourceKey<NoiseGeneratorSettings> baseNoiseSettings,
         float gravity,
         long dayLength,
-        @Nullable Long fixedTime,
+        @Nullable
+        Long fixedTime,
         boolean natural,
         boolean hasSkyLight,
         boolean hasCeiling,
@@ -64,8 +65,10 @@ public record SpaceDimensionProfile(
         int cavityRarity,
         int shaftRarity,
         int lavaTubeRarity,
-        @Nullable AmbientParticleSettings ambientParticle,
-        @Nullable Music music
+        @Nullable
+        AmbientParticleSettings ambientParticle,
+        @Nullable
+        Music music
 ) {
     public static SpaceDimensionProfile none(final SpaceBodyRef body, final SpaceTerrainPalette terrain, final ResourceLocation effects) {
         return new SpaceDimensionProfile(

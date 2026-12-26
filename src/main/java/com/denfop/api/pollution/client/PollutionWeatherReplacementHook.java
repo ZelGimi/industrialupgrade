@@ -3,7 +3,6 @@ package com.denfop.api.pollution.client;
 import net.minecraft.client.Minecraft;
 
 public final class PollutionWeatherReplacementHook {
-
     private PollutionWeatherReplacementHook() {
     }
 

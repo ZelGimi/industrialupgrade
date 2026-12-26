@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism.multimechanism.triple;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.blockentity.MultiBlockEntity;
@@ -15,17 +14,19 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityTripleCutting extends BlockEntityMultiMachine {
-
     private final SoilPollutionComponent pollutionSoil;
     private final AirPollutionComponent pollutionAir;
 
     public BlockEntityTripleCutting(BlockPos pos, BlockState state) {
         super(
                 EnumMultiMachine.TRIPLE_Cutting.usagePerTick,
-                EnumMultiMachine.TRIPLE_Cutting.lenghtOperation, BlockMoreMachine2Entity.triple_cutting, pos, state
+                EnumMultiMachine.TRIPLE_Cutting.lenghtOperation, BlockMoreMachine2Entity.triple_cutting, pos,
+                state
         );
-        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("advanced_cutting_machine_soil_pollution_amount", 0.05D)));
-        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("advanced_cutting_machine_air_pollution_amount", 0.075D)));
+        this.pollutionSoil = this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("advanced_cutting_machine_soil_pollution_amount",
+                0.05D)));
+        this.pollutionAir = this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("advanced_cutting_machine_air_pollution_amount",
+                0.075D)));
     }
 
     public MultiBlockEntity getTeBlock() {
@@ -51,6 +52,4 @@ public class BlockEntityTripleCutting extends BlockEntityMultiMachine {
     public String getInterruptSoundFile() {
         return "Machines/InterruptOne.ogg";
     }
-
-
 }

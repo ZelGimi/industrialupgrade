@@ -14,7 +14,6 @@ import java.util.List;
 public class DepositsComponentProvider implements IBlockComponentProvider {
     public static final DepositsComponentProvider INSTANCE = new DepositsComponentProvider();
 
-
     @Override
     public ResourceLocation getUid() {
         return new ResourceLocation(Constants.MOD_ID, "deposists_provider_blockentity");

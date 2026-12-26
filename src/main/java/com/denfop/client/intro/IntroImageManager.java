@@ -20,7 +20,6 @@ import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
 
 public class IntroImageManager {
-
     private static final int TILE_SIZE = 256;
 
     private final Map<String, IntroRemoteImage> cache = new ConcurrentHashMap<>();

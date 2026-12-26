@@ -4,9 +4,7 @@ import com.denfop.blockentity.mechanism.radiation_storage.BlockEntityRadiationSt
 import net.minecraft.world.entity.player.Player;
 
 public class ContainerMenuRadiationStorage extends ContainerMenuFullInv<BlockEntityRadiationStorage> {
-
     public ContainerMenuRadiationStorage(Player entityPlayer, BlockEntityRadiationStorage tileEntityRadiationStorage) {
         super(entityPlayer, tileEntityRadiationStorage, 166);
     }
-
 }

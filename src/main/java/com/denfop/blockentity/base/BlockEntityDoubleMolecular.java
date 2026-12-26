@@ -1,6 +1,5 @@
 package com.denfop.blockentity.base;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.Recipes;
@@ -50,10 +49,8 @@ import java.util.List;
 
 import static net.minecraft.world.item.ItemDisplayContext.GROUND;
 
-
 public class BlockEntityDoubleMolecular extends BlockEntityElectricMachine implements
         IUpdatableTileEvent, IUpdateTick, IHasRecipe, IIsMolecular {
-
     public boolean need;
     public MachineRecipe output;
     public List<Double> time;
@@ -75,7 +72,8 @@ public class BlockEntityDoubleMolecular extends BlockEntityElectricMachine imple
     private BakedModel transformedModel;
 
     public BlockEntityDoubleMolecular(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismDouble("advanced_molecular_transformer_energy_storage", 0.0D), 14, 1, BlockDoubleMolecularTransfomerEntity.double_transformer, pos, state);
+        super(ModConfig.mechanismDouble("advanced_molecular_transformer_energy_storage", 0.0D), 14, 1, BlockDoubleMolecularTransfomerEntity
+                .double_transformer, pos, state);
         this.progress = 0;
         this.time = new ArrayList<>();
         this.queue = false;
@@ -182,8 +180,6 @@ public class BlockEntityDoubleMolecular extends BlockEntityElectricMachine imple
     }
 
     public void init() {
-
-
         addrecipe(
                 new ItemStack(IUItem.module_schedule.getItem(), 1),
                 PotionUtils.setPotion(new ItemStack(Items.POTION), Potions.LONG_REGENERATION),
@@ -511,13 +507,15 @@ public class BlockEntityDoubleMolecular extends BlockEntityElectricMachine imple
         );
         addrecipe(
                 new ItemStack(IUItem.module_schedule.getItem(), 1),
-                EnchantedBookItem.createForEnchantment(new EnchantmentInstance(Enchantments.PROJECTILE_PROTECTION, 1)),
+                EnchantedBookItem.createForEnchantment(new EnchantmentInstance(Enchantments.PROJECTILE_PROTECTION,
+                1)),
                 new ItemStack(IUItem.upgrademodule.getStack(33)),
                 1500000
         );
         addrecipe(
                 new ItemStack(IUItem.module_schedule.getItem(), 1),
-                EnchantedBookItem.createForEnchantment(new EnchantmentInstance(Enchantments.FALL_PROTECTION, 1)),
+                EnchantedBookItem.createForEnchantment(new EnchantmentInstance(Enchantments.FALL_PROTECTION,
+                1)),
                 new ItemStack(IUItem.upgrademodule.getStack(34)),
                 1500000
         );
@@ -581,7 +579,6 @@ public class BlockEntityDoubleMolecular extends BlockEntityElectricMachine imple
         return new ContainerMenuBaseDoubleMolecular(entityPlayer, this);
     }
 
-
     public CustomPacketBuffer writePacket() {
         final CustomPacketBuffer packet = super.writePacket();
         try {
@@ -628,7 +625,6 @@ public class BlockEntityDoubleMolecular extends BlockEntityElectricMachine imple
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     @Override
@@ -657,11 +653,9 @@ public class BlockEntityDoubleMolecular extends BlockEntityElectricMachine imple
     public void readFromNBT(CompoundTag nbttagcompound) {
         super.readFromNBT(nbttagcompound);
 
-
         this.redstoneMode = nbttagcompound.getByte("redstoneMode");
         this.queue = nbttagcompound.getBoolean("queue");
         this.progress = nbttagcompound.getDouble("progress");
-
     }
 
     public void onLoaded() {
@@ -671,9 +665,7 @@ public class BlockEntityDoubleMolecular extends BlockEntityElectricMachine imple
             this.setOverclockRates();
             this.onUpdate();
             new PacketUpdateFieldTile(this, "redstoneMode", this.redstoneMode);
-
         }
-
     }
 
     @Override
@@ -687,7 +679,6 @@ public class BlockEntityDoubleMolecular extends BlockEntityElectricMachine imple
         nbttagcompound.putDouble("progress", this.progress);
         nbttagcompound.putBoolean("queue", this.queue);
         return nbttagcompound;
-
     }
 
     @OnlyIn(Dist.CLIENT)
@@ -695,17 +686,16 @@ public class BlockEntityDoubleMolecular extends BlockEntityElectricMachine imple
         return new ScreenDoubleMolecularTransformer((ContainerMenuBaseDoubleMolecular) isAdmin);
     }
 
-
     public void updateTileServer(Player player, double event) {
         if (event == 0) {
-            this.redstoneMode = (byte) (this.redstoneMode + 1);
+            this.redstoneMode = (byte)(this.redstoneMode + 1);
             if (this.redstoneMode >= 8) {
                 this.redstoneMode = 0;
             }
             new PacketUpdateFieldTile(this, "redstoneMode", this.redstoneMode);
         }
         if (event == -1) {
-            this.redstoneMode = (byte) (this.redstoneMode - 1);
+            this.redstoneMode = (byte)(this.redstoneMode - 1);
             if (this.redstoneMode < 0) {
                 this.redstoneMode = 7;
             }
@@ -718,11 +708,9 @@ public class BlockEntityDoubleMolecular extends BlockEntityElectricMachine imple
             }
             this.setOverclockRates();
         }
-
     }
 
     public void updateField(String name, CustomPacketBuffer is) {
-
         if (name.equals("redstoneMode")) {
             try {
                 this.redstoneMode = (byte) DecoderHandler.decode(is);
@@ -855,8 +843,6 @@ public class BlockEntityDoubleMolecular extends BlockEntityElectricMachine imple
     }
 
     public void setOverclockRates() {
-
-
         MachineRecipe output = getOutput();
 
         this.output = output;
@@ -870,11 +856,9 @@ public class BlockEntityDoubleMolecular extends BlockEntityElectricMachine imple
                 this.energy.setCapacity(0);
             }
         } else {
-
             if (inputSlot.isEmpty()) {
                 this.energy.setCapacity(0);
             } else if (output != null) {
-
                 int size;
                 int size2;
                 ItemStack output1 = this.output.getRecipe().output.items.get(0);
@@ -894,8 +878,6 @@ public class BlockEntityDoubleMolecular extends BlockEntityElectricMachine imple
                 this.energy.setCapacity(0);
             }
         }
-
-
     }
 
     public void updateEntityServer() {
@@ -917,15 +899,12 @@ public class BlockEntityDoubleMolecular extends BlockEntityElectricMachine imple
                         ItemStack stack = this.inputSlot.get(1).copy();
                         stack.setCount(count);
                         this.inputSlot.set(0, stack);
-
                     }
                 }
             }
-
         }
         if (!queue) {
             if (output != null && this.outputSlot.canAdd(output.getRecipe().output.items)) {
-
                 this.differenceenergy = this.energy.getEnergy() - this.perenergy;
                 this.perenergy = this.energy.getEnergy();
                 if (!this.getActive()) {
@@ -933,7 +912,6 @@ public class BlockEntityDoubleMolecular extends BlockEntityElectricMachine imple
                     setActive(true);
                     setOverclockRates();
                 }
-
 
                 this.progress = this.energy.getEnergy();
                 double k = this.progress;
@@ -954,7 +932,6 @@ public class BlockEntityDoubleMolecular extends BlockEntityElectricMachine imple
                 this.energy.setCapacity(0);
                 setActive(false);
             }
-
         } else {
             if (output != null && this.outputSlot.canAdd(output.getRecipe().output.items)) {
                 if (!this.getActive()) {
@@ -983,7 +960,6 @@ public class BlockEntityDoubleMolecular extends BlockEntityElectricMachine imple
                 if (!is) {
                     size = this.output.getRecipe().input.getInputs().get(1).getInputs().get(0).getCount();
                     size2 = this.output.getRecipe().input.getInputs().get(0).getInputs().get(0).getCount();
-
                 }
                 size = (int) Math.floor((float) this.inputSlot.get(0).getCount() / size);
                 size2 = (int) Math.floor((float) this.inputSlot.get(1).getCount() / size2);
@@ -1031,7 +1007,6 @@ public class BlockEntityDoubleMolecular extends BlockEntityElectricMachine imple
     }
 
     public MachineRecipe getOutput() {
-
         this.output = this.inputSlot.process();
         if (this.output != null) {
             output_stack = this.output.getRecipe().output.items.get(0);
@@ -1046,11 +1021,9 @@ public class BlockEntityDoubleMolecular extends BlockEntityElectricMachine imple
         return Math.min(this.guiProgress, 1);
     }
 
-
     public String getStartSoundFile() {
         return "Machines/molecular.ogg";
     }
-
 
     @Override
     public void onUpdate() {
@@ -1083,12 +1056,10 @@ public class BlockEntityDoubleMolecular extends BlockEntityElectricMachine imple
 
         new PacketUpdateFieldTile(this, "output", this.output_stack);
         this.setOverclockRates();
-
     }
 
     @Override
     public int getMode() {
         return this.redstoneMode;
     }
-
 }

@@ -1,6 +1,5 @@
 package com.denfop.integration.jei.squeezer;
 
-
 import com.denfop.IUItem;
 import com.denfop.blocks.FluidName;
 import net.minecraft.world.item.ItemStack;
@@ -11,7 +10,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class SqueezerHandler {
-
     private static final List<SqueezerHandler> recipes = new ArrayList<>();
     private final ItemStack input;
     private final FluidStack output;
@@ -43,7 +41,6 @@ public class SqueezerHandler {
         return recipe;
     }
 
-
     public static void initRecipes() {
         addRecipe(
                 new ItemStack(IUItem.rawLatex.getItem()),
@@ -70,6 +67,4 @@ public class SqueezerHandler {
     public FluidStack getOutput() {
         return output;
     }
-
-
 }

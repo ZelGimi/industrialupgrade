@@ -6,13 +6,13 @@ import com.denfop.api.recipe.BaseMachineRecipe;
 import com.denfop.api.recipe.Input;
 import com.denfop.api.recipe.RecipeOutput;
 import com.denfop.recipe.IInputHandler;
+import com.denfop.recipe.IInputItemStack;
 import com.denfop.utils.ModUtils;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
 
 public class OreWashingRecipe {
-
     public static void init() {
         addrecipe(0, null);
         addrecipe(1, new ItemStack(Blocks.SAND));
@@ -36,7 +36,8 @@ public class OreWashingRecipe {
                 "forge:purifiedcrushed/Iron",
                 new ItemStack(IUItem.smallGoldDust.getItem(), 2)
         );
-        addrecipe("forge:crushed/Tin", "forge:purifiedcrushed/Tin", new ItemStack(IUItem.smallTinDust.getItem(), 2
+        addrecipe("forge:crushed/Tin", "forge:purifiedcrushed/Tin", new ItemStack(IUItem.smallTinDust.getItem(),
+                2
         ));
         addrecipe("forge:crushed/Gold", "forge:purifiedcrushed/Gold",
                 new ItemStack(IUItem.smallGoldDust.getItem(), 2)
@@ -59,7 +60,6 @@ public class OreWashingRecipe {
         addrecipe("forge:crushed/Cadmium", "forge:purifiedcrushed/Cadmium",
                 new ItemStack(IUItem.smalldust.getStack(18), 1)
         );
-
 
         addrecipe(28, new ItemStack(IUItem.smalldust.getStack(26), 2));
         addrecipe(29, new ItemStack(IUItem.smalldust.getStack(27), 2));
@@ -116,7 +116,6 @@ public class OreWashingRecipe {
             stack = new ItemStack[3];
         } else {
             stack = new ItemStack[2];
-
         }
         stack[0] = new ItemStack(IUItem.purifiedcrushed.getStack(meta), 1);
         stack[1] = IUItem.stoneDust;
@@ -138,17 +137,16 @@ public class OreWashingRecipe {
 
     public static void addrecipe(String input, String purifiedcrushed, ItemStack output) {
         final IInputHandler input1 = Recipes.inputFactory;
-        ItemStack[] stack;
+        IInputItemStack[] stack;
         if (output != null) {
-            stack = new ItemStack[3];
+            stack = new IInputItemStack[3];
         } else {
-            stack = new ItemStack[2];
-
+            stack = new IInputItemStack[2];
         }
-        stack[0] = input1.getInput(purifiedcrushed).getInputs().get(0);
-        stack[1] = IUItem.stoneDust;
+        stack[0] = input1.getInput(purifiedcrushed);
+        stack[1] = input1.getInput(IUItem.stoneDust);
         if (output != null) {
-            stack[2] = output;
+            stack[2] = input1.getInput(output);
         }
         CompoundTag nbt = ModUtils.nbt();
         nbt.putInt("amount", 1000);
@@ -162,5 +160,4 @@ public class OreWashingRecipe {
                 )
         );
     }
-
 }

@@ -1,0 +1,23 @@
+{
+  "type": "industrialupgrade:antiupgradeblock",
+  "inputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:bags/imp_iu_bags",
+      "toFluidRecipe": false
+    }
+  ],
+  "isFluidRecipe": false,
+  "outputs": [
+    {
+      "type": "item",
+      "amount": 1,
+      "id": "industrialupgrade:upgrademodules/upgrademodule40",
+      "toFluidRecipe": false
+    }
+  ],
+  "params": {
+    "mode_module": "bags"
+  }
+}

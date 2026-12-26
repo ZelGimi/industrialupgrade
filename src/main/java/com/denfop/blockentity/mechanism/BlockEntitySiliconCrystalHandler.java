@@ -1,6 +1,5 @@
 package com.denfop.blockentity.mechanism;
 
-
 import com.denfop.config.ModConfig;
 import com.denfop.IUItem;
 import com.denfop.api.Recipes;
@@ -45,7 +44,6 @@ import java.util.Set;
 
 public class BlockEntitySiliconCrystalHandler extends BlockEntityElectricMachine implements
         IUpgradableBlock, IUpdateTick, IUpdatableTileEvent, IHasRecipe, IManufacturerBlock {
-
     public final ComponentTimer timer;
     public final InventoryRecipes inputSlotA;
     public final Inventory flintSlot;
@@ -55,7 +53,8 @@ public class BlockEntitySiliconCrystalHandler extends BlockEntityElectricMachine
     private int levelBlock;
 
     public BlockEntitySiliconCrystalHandler(BlockPos pos, BlockState state) {
-        super(ModConfig.mechanismDouble("crystal_grower_energy_storage", 1000.0D), 1, 1, BlockBaseMachine3Entity.silicon_crystal_handler, pos, state);
+        super(ModConfig.mechanismDouble("crystal_grower_energy_storage", 1000.0D), 1, 1, BlockBaseMachine3Entity.silicon_crystal_handler,
+                pos, state);
         Recipes.recipes.addInitRecipes(this);
         inputSlotA = new InventoryRecipes(this, "silicon_recipe", this);
 
@@ -72,8 +71,10 @@ public class BlockEntitySiliconCrystalHandler extends BlockEntityElectricMachine
                 return stack.is(IUEventHandler.coalDustTag);
             }
         };
-        this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("crystal_grower_soil_pollution_amount", 0.1D)));
-        this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("crystal_grower_air_pollution_amount", 0.1D)));
+        this.addComponent(new SoilPollutionComponent(this, ModConfig.mechanismDouble("crystal_grower_soil_pollution_amount",
+                0.1D)));
+        this.addComponent(new AirPollutionComponent(this, ModConfig.mechanismDouble("crystal_grower_air_pollution_amount",
+                0.1D)));
         this.levelBlock = 0;
     }
 
@@ -107,7 +108,6 @@ public class BlockEntitySiliconCrystalHandler extends BlockEntityElectricMachine
         this.col = customPacketBuffer.readInt();
     }
 
-
     @Override
     public void init() {
         final IInputHandler input = com.denfop.api.Recipes.inputFactory;
@@ -123,7 +123,6 @@ public class BlockEntitySiliconCrystalHandler extends BlockEntityElectricMachine
         );
     }
 
-
     @Override
     public BlockTileEntity getBlock() {
         return IUItem.basemachine2.getBlock(getTeBlock());
@@ -136,7 +135,6 @@ public class BlockEntitySiliconCrystalHandler extends BlockEntityElectricMachine
 
     @Override
     public void onUpdate() {
-
     }
 
     public void onLoaded() {
@@ -146,8 +144,6 @@ public class BlockEntitySiliconCrystalHandler extends BlockEntityElectricMachine
             this.getOutput();
             this.setUpgradestat();
         }
-
-
     }
 
     @Override
@@ -157,10 +153,10 @@ public class BlockEntitySiliconCrystalHandler extends BlockEntityElectricMachine
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<? extends CustomWorldContainer> menu) {
+    public ScreenIndustrialUpgrade<ContainerMenuBase<? extends CustomWorldContainer>> getGui(Player var1, ContainerMenuBase<
+            ? extends CustomWorldContainer> menu) {
         return new ScreenSiliconCrystalHandler((ContainerMenuSiliconCrystalHandler) menu);
     }
-
 
     @Override
     public void updateEntityServer() {
@@ -191,7 +187,6 @@ public class BlockEntitySiliconCrystalHandler extends BlockEntityElectricMachine
         }
         this.setActive(true);
         if (!this.timer.isCanWork()) {
-
             this.timer.setCanWork(true);
         }
         if (this.getWorld().getGameTime() % 80 == 0) {
@@ -208,11 +203,9 @@ public class BlockEntitySiliconCrystalHandler extends BlockEntityElectricMachine
         }
     }
 
-
     public void setUpgradestat() {
         this.energy.setSinkTier(this.tier + this.upgradeSlot.extraTier);
     }
-
 
     @Override
     public MachineRecipe getRecipeOutput() {
@@ -254,7 +247,6 @@ public class BlockEntitySiliconCrystalHandler extends BlockEntityElectricMachine
         }
     }
 
-
     public List<ItemStack> getWrenchDrops(Player player, int fortune) {
         List<ItemStack> ret = super.getWrenchDrops(player, fortune);
         if (this.levelBlock != 0) {
@@ -267,7 +259,8 @@ public class BlockEntitySiliconCrystalHandler extends BlockEntityElectricMachine
     @Override
     public void readFromNBT(final CompoundTag nbttagcompound) {
         super.readFromNBT(nbttagcompound);
-        this.levelBlock = Math.max(0, Math.min(10, nbttagcompound.contains("level") ? nbttagcompound.getInt("level") : nbttagcompound.getInt("levelMech")));
+        this.levelBlock = Math.max(0, Math.min(10, nbttagcompound.contains("level") ? nbttagcompound.getInt("level")
+                : nbttagcompound.getInt("levelMech")));
     }
 
     @Override
@@ -279,6 +272,4 @@ public class BlockEntitySiliconCrystalHandler extends BlockEntityElectricMachine
                 UpgradableProperty.ItemInput
         );
     }
-
-
 }

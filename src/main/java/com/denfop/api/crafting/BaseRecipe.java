@@ -24,7 +24,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class BaseRecipe extends ShapedRecipe {
-
     private final ItemStack output;
     private final int[][] inputIndex;
 
@@ -42,8 +41,10 @@ public class BaseRecipe extends ShapedRecipe {
     private final List<PartRecipe> partRecipe;
     private final RecipeGrid recipeGrid;
 
-    public BaseRecipe(ResourceLocation id, String group, CraftingBookCategory category, ItemStack output, RecipeGrid recipeGrid, List<PartRecipe> partRecipe) {
-        super(id, group, category, recipeGrid.isHasTwoX() ? 2 : 3, recipeGrid.isHasTwoY() ? 2 : 3, NonNullList.create(), output);
+    public BaseRecipe(ResourceLocation id, String group, CraftingBookCategory category, ItemStack output, RecipeGrid recipeGrid,
+            List<PartRecipe> partRecipe) {
+        super(id, group, category, recipeGrid.isHasTwoX() ? 2 : 3, recipeGrid.isHasTwoY() ? 2 : 3, NonNullList.create(),
+                output);
         this.output = output;
         this.size = recipeGrid.getGrids().size();
         this.minX = recipeGrid.isHasTwoX() ? 2 : 3;
@@ -95,7 +96,8 @@ public class BaseRecipe extends ShapedRecipe {
     }
 
     public BaseRecipe(ItemStack output, RecipeGrid recipeGrid, List<PartRecipe> partRecipe) {
-        super(ResourceLocation.tryParse("minecraft:minecraft"), "", CraftingBookCategory.MISC, recipeGrid.isHasTwoX() ? 2 : 3, recipeGrid.isHasTwoY() ? 2 : 3, NonNullList.create(), output);
+        super(ResourceLocation.tryParse("minecraft:minecraft"), "", CraftingBookCategory.MISC, recipeGrid.isHasTwoX()
+                ? 2 : 3, recipeGrid.isHasTwoY() ? 2 : 3, NonNullList.create(), output);
         this.output = output;
         this.size = recipeGrid.getGrids().size();
         this.minX = recipeGrid.isHasTwoX() ? 2 : 3;
@@ -156,7 +158,8 @@ public class BaseRecipe extends ShapedRecipe {
             List<PartRecipe> partRecipes = new ArrayList<>();
             int size = (int) customPacketBuffer.readInt();
             for (int i = 0; i < size; i++) {
-                partRecipes.add(new PartRecipe((String) DecoderHandler.decode(customPacketBuffer), InputItemStack.create((CompoundTag) DecoderHandler.decode(customPacketBuffer))));
+                partRecipes.add(new PartRecipe((String) DecoderHandler.decode(customPacketBuffer), InputItemStack.create((CompoundTag) DecoderHandler
+                        .decode(customPacketBuffer))));
             }
             return new BaseRecipe(id, group, CraftingBookCategory.values()[category], output, grid, partRecipes);
         } catch (IOException e) {
@@ -217,8 +220,8 @@ public class BaseRecipe extends ShapedRecipe {
         NonNullList<Ingredient> ingredients = NonNullList.create();
         for (int x = 0; x < 9; ++x) {
             if (this.inputIndex[0][x] != 0) {
-
-                ingredients.add(input[0][x].hasTag() ? Ingredient.of(input[0][x].getTag()) : Ingredient.of(input[0][x].getInputs().get(0)));
+                ingredients.add(input[0][x].hasTag() ? Ingredient.of(input[0][x].getTag()) : Ingredient.of(input[0][x].getInputs()
+                        .get(0)));
             } else {
                 ingredients.add(Ingredient.EMPTY);
             }
@@ -263,8 +266,12 @@ public class BaseRecipe extends ShapedRecipe {
                     if (this.inputIndex[this.index][this.inputIndexCraftingTable[i]] == 0 && offer.isEmpty()) {
                         continue;
                     }
-                    if (this.input[this.index][this.inputIndexCraftingTable[i]] instanceof InputOreDict && this.input[this.index][this.inputIndexCraftingTable[i]].hasTag() && this.input[this.index][this.inputIndexCraftingTable[i]].getInputs().isEmpty())
-                        this.input[this.index][this.inputIndexCraftingTable[i]] = new InputOreDict(this.input[this.index][this.inputIndexCraftingTable[i]].getTag(), this.input[this.index][this.inputIndexCraftingTable[i]].getAmount());
+                    if (this.input[this.index][this.inputIndexCraftingTable[i]] instanceof InputOreDict && this.input[this
+                            .index][this.inputIndexCraftingTable[i]].hasTag() && this.input[this.index][this.inputIndexCraftingTable[i]]
+                            .getInputs().isEmpty())
+                        this.input[this.index][this.inputIndexCraftingTable[i]] = new InputOreDict(this.input[this.index][this
+                                .inputIndexCraftingTable[i]].getTag(), this.input[this.index][this.inputIndexCraftingTable[i]]
+                                .getAmount());
 
                     if (!this.input[this.index][this.inputIndexCraftingTable[i]].matches(offer)) {
                         return ItemStack.EMPTY;
@@ -321,7 +328,6 @@ public class BaseRecipe extends ShapedRecipe {
                     if (!this.input[j][i].matches(offer)) {
                         return ItemStack.EMPTY;
                     }
-
                 }
             }
         }

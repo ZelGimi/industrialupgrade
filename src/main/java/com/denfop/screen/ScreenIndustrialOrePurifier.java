@@ -11,7 +11,6 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
 
 public class ScreenIndustrialOrePurifier<T extends ContainerMenuIndustrialOrePurifier> extends ScreenMain<ContainerMenuIndustrialOrePurifier> {
-
     public final ContainerMenuIndustrialOrePurifier container;
 
     public ScreenIndustrialOrePurifier(ContainerMenuIndustrialOrePurifier container1) {
@@ -31,11 +30,10 @@ public class ScreenIndustrialOrePurifier<T extends ContainerMenuIndustrialOrePur
                     @Override
                     public double getBar() {
                         return container.base.getProgress();
-                    }
-                })
+            }
+        })
         ));
     }
-
 
     protected void drawBackgroundAndTitle(GuiGraphics poseStack, float partialTicks, int mouseX, int mouseY) {
         this.bindTexture();
@@ -46,18 +44,14 @@ public class ScreenIndustrialOrePurifier<T extends ContainerMenuIndustrialOrePur
         super.drawGuiContainerBackgroundLayer(poseStack, f, x, y);
         bindTexture(getTexture());
 
-
         int xoffset = guiLeft;
         int yoffset = guiTop;
 
         String name = Localization.translate(this.container.base.getName());
         this.drawXCenteredString(poseStack, this.imageWidth / 2 + 15, 5, name, 4210752, false);
-
     }
-
 
     public ResourceLocation getTexture() {
         return new ResourceLocation(Constants.TEXTURES, "textures/gui/guimachine.png");
     }
-
 }
