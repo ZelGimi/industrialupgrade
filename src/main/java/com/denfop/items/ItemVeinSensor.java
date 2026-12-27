@@ -645,7 +645,7 @@ public class ItemVeinSensor<T extends Enum<T> & ISubEnum> extends ItemMain<T> im
                                     IUCore.proxy.messagePlayer(
                                             player,
                                             Component.literal(
-                                                    Localization.translate("iu.vein.worldgen.prediction") + " X: " + (chunkPos.getMinBlockX() + 16) +
+                                                    " X: " + (chunkPos.getMinBlockX() + 16) +
                                                             ", Z: " + (chunkPos.getMinBlockZ() + 16) +
                                                             " " + s
                                             ).getString()

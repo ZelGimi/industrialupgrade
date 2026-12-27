@@ -19,11 +19,7 @@ public class StarSerializer implements RecipeSerializer<StarRecipe> {
             Codec.STRING.fieldOf("texture").forGetter(recipe -> recipe.texturePath),
             Codec.INT.fieldOf("angle").forGetter(recipe -> recipe.angle),
             Codec.DOUBLE.fieldOf("size").forGetter(recipe -> recipe.size)
-    ).apply(instance,(name, systemStr, textureStr, angle, size) -> {
-        ResourceLocation texture = ResourceLocation.parse(textureStr);
-
-        return new StarRecipe(name, systemStr, textureStr, angle, size);
-    }));
+    ).apply(instance, StarRecipe::new));
     public static final StreamCodec<RegistryFriendlyByteBuf, StarRecipe> STREAM_CODEC =
             StreamCodec.composite(
                     ByteBufCodecs.STRING_UTF8, recipe -> recipe.name,
@@ -31,14 +27,7 @@ public class StarSerializer implements RecipeSerializer<StarRecipe> {
                     ByteBufCodecs.STRING_UTF8, recipe -> recipe.texturePath,
                     ByteBufCodecs.VAR_INT, recipe -> recipe.angle,
                     ByteBufCodecs.DOUBLE, recipe -> recipe.size,
-                    (name, systemStr, textureStr, angle, size) -> {
-                        ISystem system = SpaceNet.instance.getSystem().stream()
-                                .filter(s -> s.getName().equals(systemStr.toLowerCase()))
-                                .findFirst()
-                                .orElseThrow(() -> new IllegalArgumentException("System not found: " + systemStr));
-
-                        return new StarRecipe(name, systemStr, textureStr, angle, size);
-    }
+                    StarRecipe::new
             );
 
     @Override

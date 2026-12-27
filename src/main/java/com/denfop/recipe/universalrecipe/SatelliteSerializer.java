@@ -29,13 +29,7 @@ public class SatelliteSerializer implements RecipeSerializer<SatelliteRecipe> {
             Codec.DOUBLE.fieldOf("time").forGetter(s -> s.time),
             Codec.DOUBLE.fieldOf("size").forGetter(s -> s.size),
             Codec.DOUBLE.fieldOf("rotation").forGetter(s -> s.rotation)
-    ).apply(instance,(name, systemStr, textureStr, level, planetStr, temperature, pressure, distance, type,
-            oxygen, colonies, angle, time, size, rotation) -> {
-        ResourceLocation texture = ResourceLocation.parse(textureStr);
-
-        return new SatelliteRecipe(name, systemStr, textureStr, level, planetStr, temperature, pressure, distance,
-                type, oxygen, colonies, angle, time, size, rotation);
-    }));
+    ).apply(instance, SatelliteRecipe::new));
 
     public static final StreamCodec<RegistryFriendlyByteBuf, SatelliteRecipe> STREAM_CODEC =
             StreamCodec.of(

@@ -13,14 +13,12 @@ public class SystemSerializer implements RecipeSerializer<SystemRecipe> {
     public static final MapCodec<SystemRecipe> MAP_CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
             Codec.STRING.fieldOf("name").forGetter(SystemRecipe::getName),
             Codec.INT.fieldOf("distance").forGetter(SystemRecipe::getDistanceFromStar)
-    ).apply(instance,(name, distanceFromStar) -> new SystemRecipe(name, distanceFromStar)));
+    ).apply(instance, SystemRecipe::new));
     public static final StreamCodec<RegistryFriendlyByteBuf, SystemRecipe> STREAM_CODEC =
             StreamCodec.composite(
                     ByteBufCodecs.STRING_UTF8, SystemRecipe::getName,
                     ByteBufCodecs.VAR_INT, SystemRecipe::getDistanceFromStar,
-                    (name, distanceFromStar) -> {
-                        return new SystemRecipe(name, distanceFromStar);
-    }
+                    SystemRecipe::new
             );
 
     @Override

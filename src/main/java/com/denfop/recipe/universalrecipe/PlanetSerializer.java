@@ -38,10 +38,8 @@ public class PlanetSerializer implements RecipeSerializer<PlanetRecipe> {
             Codec.DOUBLE.fieldOf("rotation").forGetter(p -> p.rotation),
             Codec.STRING.optionalFieldOf("ring", "").forGetter(p -> p.ring == null ? "" : p.ring.name())
     ).apply(instance,(name, systemStr, textureStr, levelStr, starStr, temp, pressure, distance, typeStr, oxygen,
-            colonies, angle, time, size, rotation, ring) -> {
-        return new PlanetRecipe(name, systemStr, textureStr, levelStr, starStr, temp, pressure, distance, typeStr,
-                oxygen, colonies, angle, time, size, rotation, PlanetRecipe.parseRing(ring));
-    }));
+            colonies, angle, time, size, rotation, ring) -> new PlanetRecipe(name, systemStr, textureStr, levelStr, starStr, temp, pressure, distance, typeStr,
+                    oxygen, colonies, angle, time, size, rotation, PlanetRecipe.parseRing(ring))));
     public static final StreamCodec<RegistryFriendlyByteBuf, PlanetRecipe> STREAM_CODEC =
             StreamCodec.of(
                     (buf, recipe) -> {

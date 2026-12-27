@@ -30,12 +30,7 @@ public class AsteroidSerializer implements RecipeSerializer<AsteroidRecipe> {
             Codec.DOUBLE.fieldOf("minLocation").forGetter(a -> a.minLocation),
             Codec.DOUBLE.fieldOf("maxLocation").forGetter(a -> a.maxLocation),
             Codec.INT.fieldOf("amount").forGetter(a -> a.amount)
-    ).apply(instance,(name, systemStr, textureStr, level, starStr, temperature, distance, type, colonies, angle,
-            time, size, rotation, minLocation, maxLocation, amount) -> {
-        return new AsteroidRecipe(name, systemStr, textureStr, level, starStr, temperature, distance, type,
-                colonies, angle,
-                time, size, rotation, minLocation, maxLocation, amount);
-    }));
+    ).apply(instance, AsteroidRecipe::new));
     public static final StreamCodec<RegistryFriendlyByteBuf, AsteroidRecipe> STREAM_CODEC =
             StreamCodec.of(
                     (buf, recipe) -> {

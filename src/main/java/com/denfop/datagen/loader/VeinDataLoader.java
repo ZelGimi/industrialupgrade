@@ -117,11 +117,55 @@ public class VeinDataLoader extends SimpleJsonResourceReloadListener {
         IUCore.LOGGER.info("[IU/Veins] Prepared {} definitions", next.size());
     }
 
+    private static JsonObject adaptLegacyDefinition(ResourceLocation key, JsonObject source) {
+        JsonObject json = source.deepCopy();
+        if (!json.has("enabled"))
+            json.addProperty("enabled", true);
+
+        JsonElement deposit = json.get("deposit");
+        if (deposit != null && deposit.isJsonArray()) {
+            JsonArray deposits = deposit.getAsJsonArray();
+            if (deposits.size() == 0)
+                throw new IllegalArgumentException("deposit array must not be empty");
+
+            for (JsonElement element : deposits)
+                readState(element.getAsJsonObject());
+            if (deposits.size() > 1) {
+                IUCore.LOGGER.warn("[IU/Veins] {}: legacy deposit array has multiple blocks; using the first as before",
+                        key);
+            }
+            json.add("deposit", deposits.get(0).deepCopy());
+            deposit = json.get("deposit");
+        }
+        if (deposit != null && deposit.isJsonObject()) {
+            if (!json.has("type"))
+                json.addProperty("type", "small");
+            if (!json.has("meta"))
+                json.addProperty("meta", 0);
+            if (!json.has("deposit_meta"))
+                json.addProperty("deposit_meta", 0);
+        }
+        for (JsonElement element : GsonHelper.getAsJsonArray(json, "inputs")) {
+            JsonObject ore = element.getAsJsonObject();
+            if (!ore.has("chance"))
+                ore.addProperty("chance", 100);
+            if (!ore.has("meta"))
+                ore.addProperty("meta", 0);
+        }
+
+        for (JsonElement element : GsonHelper.getAsJsonArray(json, "colors")) {
+            JsonObject color = element.getAsJsonObject();
+            if (!color.has("color"))
+                color.addProperty("color", 0xFAFFFFFF);
+        }
+        return json;
+    }
+
     private static Map<ResourceLocation, JsonObject> normalizeDefinitions(Map<ResourceLocation, JsonElement> map) {
         Map<ResourceLocation, JsonObject> next = new TreeMap<>();
         for (var entry : map.entrySet()) {
             try {
-                JsonObject json = entry.getValue().getAsJsonObject();
+                JsonObject json = adaptLegacyDefinition(entry.getKey(), entry.getValue().getAsJsonObject());
                 if (entry.getKey().getNamespace().equals(Constants.MOD_ID) && entry.getKey().getPath().matches("builtin/\\d{2}_.*"))
                     throw new IllegalArgumentException("Obsolete numbered vein path; use vein/<name>.json: "
                             + entry.getKey());
