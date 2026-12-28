@@ -1,5 +1,11 @@
 package com.denfop.api.space.dimension.client;
 
+import net.neoforged.neoforge.client.event.ExtractLevelRenderStateEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.api.distmarker.Dist;
+import net.minecraft.util.context.ContextKey;
+import com.denfop.api.space.dimension.SpaceBodyProfiles;
 import com.denfop.Constants;
 import com.denfop.api.space.EnumRing;
 import com.denfop.api.space.IBody;
@@ -29,6 +35,7 @@ import org.joml.Vector3f;
 
 import java.util.*;
 
+@EventBusSubscriber(modid = Constants.MOD_ID, value = Dist.CLIENT)
 public final class SpaceSkyRenderer implements CustomSkyboxRenderer {
 
     private static final RenderPipeline COLOR_PIPELINE =
@@ -73,7 +80,7 @@ public final class SpaceSkyRenderer implements CustomSkyboxRenderer {
     private static final double TWO_PI = Math.PI * 2.0D;
     private static final double REMOTE_SATELLITE_ORBIT_SCALE = 0.18D;
 
-    static void registerPipelines(RegisterRenderPipelinesEvent event) {
+    public static void registerPipelines(RegisterRenderPipelinesEvent event) {
         event.registerPipeline(COLOR_PIPELINE);
         event.registerPipeline(TEXTURE_PIPELINE);
     }
@@ -97,7 +104,7 @@ public final class SpaceSkyRenderer implements CustomSkyboxRenderer {
     @Override
     public boolean renderSky(
             LevelRenderState level, SkyRenderState sky, Matrix4fc view, Runnable setupFog) {
-        State state = level.getRenderData(SpaceClientModEvents.SKY_STATE);
+        State state = level.getRenderData(SKY_STATE);
         if (state == null) return false;
 
         var matrices = RenderSystem.getModelViewStack();
@@ -829,4 +836,18 @@ public final class SpaceSkyRenderer implements CustomSkyboxRenderer {
             float angularRadiusDeg,
             EnumRing ringType,
             float ringTilt) {}
+    static final ContextKey<SpaceSkyRenderer.State> SKY_STATE =
+            new ContextKey<>(Identifier.fromNamespaceAndPath(Constants.MOD_ID, "space_sky_state"));
+
+
+    @SubscribeEvent
+    public static void extractSky(ExtractLevelRenderStateEvent event) {
+        Identifier dimension = event.getLevel().dimension().identifier();
+        SpaceDimensionProfile profile = dimension.getNamespace().equals(Constants.MOD_ID)
+                ? SpaceBodyProfiles.byDimensionPath(dimension.getPath()) : null;
+        float partial = event.getDeltaTracker().getGameTimeDeltaPartialTick(false);
+        event.getRenderState().setRenderData(SKY_STATE, profile == null ? null : extract(
+                profile, event.getLevel().getGameTime() + (double) partial, event.getCamera().position().y,
+                event.getRenderTick(), partial));
+    }
 }

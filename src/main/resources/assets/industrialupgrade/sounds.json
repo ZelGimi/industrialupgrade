@@ -763,5 +763,25 @@
         "stream" : false
       }
     ]
+  },
+  "teleport.charge": {
+    "sounds": [
+      "industrialupgrade:space/teleport/charge"
+    ]
+  },
+  "teleport.emergency": {
+    "sounds": [
+      "industrialupgrade:space/teleport/emergency"
+    ]
+  },
+  "teleport.transit": {
+    "sounds": [
+      "industrialupgrade:space/teleport/transit"
+    ]
+  },
+  "teleport.arrival": {
+    "sounds": [
+      "industrialupgrade:space/teleport/arrival"
+    ]
   }
 }

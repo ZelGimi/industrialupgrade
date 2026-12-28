@@ -760,8 +760,8 @@ public class ScreenCraftMonitor<T extends ContainerCraftMonitor>
     }
 
     private int getHoverIndex3x3(int mouseX, int mouseY, int baseX, int baseY) {
-        int x = mouseX - getGuiLeft();
-        int y = mouseY - getGuiTop();
+        int x = mouseX - leftPos;
+        int y = mouseY - topPos;
 
         if (x < baseX || y < baseY) {
             return -1;
@@ -877,12 +877,12 @@ public class ScreenCraftMonitor<T extends ContainerCraftMonitor>
             poseStack.blit(
                     RenderPipelines.GUI_TEXTURED,
                     currentTexture,
-                    this.getGuiLeft(),
-                    this.getGuiTop(),
+                    leftPos,
+                    topPos,
                     0,
                     0,
-                    this.getXSize(),
-                    this.getYSize(),
+                    imageWidth,
+                    imageHeight,
                     256,
                     256);
         }
@@ -1301,12 +1301,8 @@ public class ScreenCraftMonitor<T extends ContainerCraftMonitor>
                     if (graphHoveredNodeId != null) {
                         CraftNode node = craftGraph.getNode(graphHoveredNodeId);
                         if (node != null) {
-                            poseStack.setTooltipForNextFrame(
-                                    this.font,
-                                    craftGraphRenderer.buildTooltip(node),
-                                    Optional.empty(),
-                                    par1,
-                                    par2);
+                            this.drawComponentTooltip(
+                                    poseStack, par1, par2, craftGraphRenderer.buildTooltip(node));
                         }
                     }
                 }
@@ -2091,7 +2087,7 @@ public class ScreenCraftMonitor<T extends ContainerCraftMonitor>
             float textWidth = font.width(text) * scale;
 
             poseStack.pose().pushMatrix();
-            poseStack.pose().translate(getGuiLeft() + x + 15 - textWidth, getGuiTop() + y + 12);
+            poseStack.pose().translate(leftPos + x + 15 - textWidth, topPos + y + 12);
             poseStack.pose().scale(scale, scale);
             poseStack.text(font, text, 0, 0, 0xFFFFFFFF, true);
             poseStack.pose().popMatrix();
@@ -2412,7 +2408,7 @@ public class ScreenCraftMonitor<T extends ContainerCraftMonitor>
                 poseStack
                         .pose()
                         .translate(
-                                getGuiLeft() + 30 + ((visibleIndex % 9) * 18) + 12 - textWidth,
+                                leftPos + 30 + ((visibleIndex % 9) * 18) + 12 - textWidth,
                                 guiTop + 21 + ((visibleIndex / 9) * 18) + 9);
                 poseStack.pose().scale(scale, scale);
                 poseStack.text(font, s, 0, 0, 0xFFFFFFFF, true);

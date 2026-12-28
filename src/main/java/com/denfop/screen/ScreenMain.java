@@ -251,12 +251,12 @@ public abstract class ScreenMain<T extends ContainerMenuBase<? extends CustomWor
         poseStack.blit(
                 RenderPipelines.GUI_TEXTURED,
                 currentTexture,
-                this.getGuiLeft(),
-                this.getGuiTop(),
+                leftPos,
+                topPos,
                 0,
                 0,
-                this.getXSize(),
-                this.getYSize(),
+                imageWidth,
+                imageHeight,
                 256,
                 256);
         String name =
@@ -414,14 +414,14 @@ public abstract class ScreenMain<T extends ContainerMenuBase<? extends CustomWor
     private int bookMachineLeft() {
         int left = 0;
         for (var slot : container.slots)
-            if (slot.x >= -getXSize() && slot.x - 5 < 0) left = Math.min(left, slot.x - 10);
+            if (slot.x >= -imageWidth && slot.x - 5 < 0) left = Math.min(left, slot.x - 10);
         return left;
     }
 
     private int bookMachineRight() {
-        int right = getXSize();
+        int right = imageWidth;
         for (var slot : container.slots)
-            if (slot.x <= getXSize() * 2 && slot.x + 21 > getXSize())
+            if (slot.x <= imageWidth * 2 && slot.x + 21 > imageWidth)
                 right = Math.max(right, slot.x + 26);
         return right;
     }

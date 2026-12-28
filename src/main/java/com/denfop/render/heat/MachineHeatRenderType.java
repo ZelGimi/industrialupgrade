@@ -14,12 +14,8 @@ import net.minecraft.client.renderer.rendertype.RenderSetup;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.resources.Identifier;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RegisterRenderPipelinesEvent;
 
-@EventBusSubscriber(modid = Constants.MOD_ID, value = Dist.CLIENT)
 public final class MachineHeatRenderType {
     private static final Identifier SHADER = Identifier.fromNamespaceAndPath(Constants.MOD_ID, "core/machine_heat_overlay");
     private static final RenderPipeline PIPELINE = RenderPipelines.ENTITY_TRANSLUCENT_CULL.toBuilder()
@@ -41,7 +37,6 @@ public final class MachineHeatRenderType {
 
     private MachineHeatRenderType() {}
 
-    @SubscribeEvent
     public static void registerPipeline(RegisterRenderPipelinesEvent event) {
         event.registerPipeline(PIPELINE);
     }

@@ -7,20 +7,15 @@ import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.gui.render.pip.PictureInPictureRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.state.gui.pip.PictureInPictureRenderState;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RegisterPictureInPictureRenderersEvent;
 import org.joml.Matrix3x2f;
 
-@EventBusSubscriber(modid = Constants.MOD_ID, value = Dist.CLIENT)
 public final class VeinScannerPictureInPicture extends PictureInPictureRenderer<VeinScannerPictureInPicture.State> {
 
     private VeinScannerPictureInPicture(MultiBufferSource.BufferSource bufferSource) {
         super(bufferSource);
     }
 
-    @SubscribeEvent
     public static void register(RegisterPictureInPictureRenderersEvent event) {
         event.register(State.class, VeinScannerPictureInPicture::new);
     }

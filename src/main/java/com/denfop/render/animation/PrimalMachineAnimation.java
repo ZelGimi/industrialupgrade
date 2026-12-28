@@ -1,5 +1,6 @@
 package com.denfop.render.animation;
 
+import com.denfop.render.base.AnimationRenderer;
 import com.denfop.Constants;
 import com.denfop.blockentity.base.BlockEntityBase;
 import com.denfop.blockentity.mechanism.BlockEntityMacerator;
@@ -9,7 +10,6 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.block.dispatch.BlockStateModelPart;
-import net.minecraft.client.renderer.block.dispatch.Variant;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
@@ -17,17 +17,11 @@ import net.minecraft.client.renderer.feature.ModelFeatureRenderer.CrumblingOverl
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.client.resources.model.ModelBaker;
-import net.minecraft.client.resources.model.ModelDebugName;
-import net.minecraft.client.resources.model.SimpleModelWrapper;
-import net.minecraft.core.Direction;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.ModelEvent;
-import net.neoforged.neoforge.client.model.standalone.StandaloneModelKey;
-import net.neoforged.neoforge.client.model.standalone.UnbakedStandaloneModel;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Matrix4f;
 
@@ -37,7 +31,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.WeakHashMap;
 
-public final class PrimalMachineAnimation {
+public final class PrimalMachineAnimation extends AnimationRenderer {
     public enum Machine {
         COMPRESSOR,
         MACERATOR,
@@ -61,24 +55,28 @@ public final class PrimalMachineAnimation {
                         "rolling/right",
                         "rolling/left_rod",
                         "rolling/right_rod")) {
-            MODELS.put(name, new PartModel(name));
+            addPart(name);
         }
         for (String metal : METALS) {
-            MODELS.put("wire/" + metal, new PartModel("wire/" + metal));
-            MODELS.put("wire/" + metal + "_coat", new PartModel("wire/" + metal + "_coat"));
+            addPart("wire/" + metal);
+            addPart("wire/" + metal + "_coat");
         }
+    }
+
+    private static void addPart(String name) {
+        MODELS.put(name, new PartModel(Identifier.fromNamespaceAndPath(
+                Constants.MOD_ID, "block/animation/primal/" + name)));
     }
 
     private PrimalMachineAnimation() {}
 
     public static void registerModels(ModelEvent.RegisterStandalone event) {
-        for (PartModel model : MODELS.values()) event.register(model.key, model);
+        for (PartModel model : MODELS.values()) model.register(event);
     }
 
     public static void installModels(ModelEvent.ModifyBakingResult event) {
         for (PartModel model : MODELS.values()) {
-            var baked = event.getBakingResult().standaloneModels().get(model.key);
-            model.parts = baked == null ? List.of() : baked;
+            model.install(event);
         }
     }
 
@@ -90,15 +88,6 @@ public final class PrimalMachineAnimation {
 
     public static AABB bounds(BlockEntityBase tile) {
         return new AABB(tile.getBlockPos()).inflate(1, 2, 1);
-    }
-
-    public static float yaw(Direction facing) {
-        return switch (facing) {
-            case EAST -> -90;
-            case SOUTH -> 180;
-            case WEST -> 90;
-            default -> 0;
-        };
     }
 
     public static class State extends BlockEntityRenderState {
@@ -176,7 +165,7 @@ public final class PrimalMachineAnimation {
         }
 
         private void capture(PoseStack pose, String name) {
-            var models = MODELS.get(name).parts;
+            var models = MODELS.get(name).parts();
             if (!models.isEmpty())
                 parts.add(new PartPlacement(models, new Matrix4f(pose.last().pose())));
         }
@@ -247,39 +236,6 @@ public final class PrimalMachineAnimation {
     }
 
     private record PartPlacement(List<BlockStateModelPart> models, Matrix4f transform) {}
-
-    private static final class PartModel
-            implements UnbakedStandaloneModel<List<BlockStateModelPart>> {
-        private final Identifier model;
-        private final StandaloneModelKey<List<BlockStateModelPart>> key;
-        private volatile List<BlockStateModelPart> parts = List.of();
-
-        PartModel(String name) {
-            model =
-                    Identifier.fromNamespaceAndPath(
-                            Constants.MOD_ID, "block/animation/primal/" + name);
-            key = new StandaloneModelKey<>(model::toString);
-        }
-
-        @Override
-        public void resolveDependencies(Resolver resolver) {
-            resolver.markDependency(model);
-        }
-
-        @Override
-        public List<BlockStateModelPart> bake(ModelBaker baker, ModelDebugName debugName) {
-            var resolved = baker.getModel(model);
-            var textures = resolved.getTopTextureSlots();
-            return List.of(
-                    new SimpleModelWrapper(
-                            resolved.bakeTopGeometry(
-                                    textures,
-                                    baker,
-                                    Variant.SimpleModelState.DEFAULT.asModelState()),
-                            resolved.getTopAmbientOcclusion(),
-                            resolved.resolveParticleMaterial(textures, baker)));
-        }
-    }
 
     private static final class WireRenderer implements BlockEntityRenderer<BlockEntityBase, State> {
         WireRenderer(BlockEntityRendererProvider.Context context) {}

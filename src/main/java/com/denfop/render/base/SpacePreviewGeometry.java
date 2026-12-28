@@ -13,16 +13,12 @@ import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.rendertype.RenderSetup;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.resources.Identifier;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RegisterRenderPipelinesEvent;
 import org.joml.Matrix4f;
 
 import java.util.HashMap;
 import java.util.Map;
 
-@EventBusSubscriber(modid = Constants.MOD_ID, value = Dist.CLIENT)
 public final class SpacePreviewGeometry {
     private static final RenderPipeline CUBES = pipeline("space_preview_cube", VertexFormat.Mode.QUADS, true);
     private static final RenderPipeline RINGS = pipeline("space_preview_ring", VertexFormat.Mode.TRIANGLE_STRIP, false);
@@ -31,7 +27,6 @@ public final class SpacePreviewGeometry {
 
     private SpacePreviewGeometry() {}
 
-    @SubscribeEvent
     public static void registerPipelines(RegisterRenderPipelinesEvent event) {
         event.registerPipeline(CUBES);
         event.registerPipeline(RINGS);

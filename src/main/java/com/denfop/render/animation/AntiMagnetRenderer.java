@@ -23,7 +23,6 @@ public final class AntiMagnetRenderer implements BlockEntityRenderer<BlockEntity
 
     @Override
     public int getViewDistance() {
-        // The original antenna is now a moving part, so keep it at normal terrain distances.
         return 256;
     }
 

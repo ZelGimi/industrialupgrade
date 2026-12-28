@@ -34,11 +34,7 @@ public final class PlanetSerializer {
             Codec.DOUBLE.fieldOf("time").forGetter(p -> p.time),
             Codec.DOUBLE.fieldOf("size").forGetter(p -> p.size),
             Codec.DOUBLE.fieldOf("rotation").forGetter(p -> p.rotation)
-    ).apply(instance, (name, systemStr, textureStr, levelStr, starStr, temp, pressure, distance, typeStr, oxygen, colonies, angle, time, size, rotation) -> {
-
-
-        return new PlanetRecipe(name, systemStr, textureStr, levelStr, starStr, temp, pressure, distance, typeStr, oxygen, colonies, angle, time, size, rotation);
-    }));
+    ).apply(instance, (name, systemStr, textureStr, levelStr, starStr, temp, pressure, distance, typeStr, oxygen, colonies, angle, time, size, rotation) -> new PlanetRecipe(name, systemStr, textureStr, levelStr, starStr, temp, pressure, distance, typeStr, oxygen, colonies, angle, time, size, rotation)));
     public static final StreamCodec<RegistryFriendlyByteBuf, PlanetRecipe> STREAM_CODEC =
             StreamCodec.of(
                     (buf, recipe) -> {

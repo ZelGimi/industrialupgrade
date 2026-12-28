@@ -60,7 +60,6 @@ public class EventSpectralSuitEffect {
 
     @EventBusSubscriber(modid = Constants.MOD_ID, value = Dist.CLIENT)
     public static final class Registration {
-        @SubscribeEvent
         public static void registerPipeline(RegisterRenderPipelinesEvent event) {
             event.registerPipeline(PIPELINE);
         }

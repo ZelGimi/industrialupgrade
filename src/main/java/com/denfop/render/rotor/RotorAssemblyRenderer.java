@@ -1,5 +1,6 @@
 package com.denfop.render.rotor;
 
+import com.denfop.render.base.AnimationRenderer;
 import com.denfop.blockentity.base.BlockEntityBase;
 import com.denfop.blockentity.mechanism.BlockEntityRotorAssembler;
 import com.denfop.blockentity.mechanism.BlockEntityWaterRotorAssembler;
@@ -42,7 +43,7 @@ import java.util.Map;
 
 import static com.denfop.blockentity.mechanism.RotorAssemblyState.*;
 
-public final class RotorAssemblyRenderer implements BlockEntityRenderer<BlockEntityBase, RotorAssemblyRenderer.State> {
+public final class RotorAssemblyRenderer extends AnimationRenderer implements BlockEntityRenderer<BlockEntityBase, RotorAssemblyRenderer.State> {
     private static final List<String> PARTS = List.of("wind/left", "wind/right", "water/left", "water/right");
     private static final StandaloneModelKey<Map<String, List<BlockStateModelPart>>> MODEL_KEY =
             new StandaloneModelKey<>(() -> "industrialupgrade:rotor_assembly");
@@ -137,12 +138,7 @@ public final class RotorAssemblyRenderer implements BlockEntityRenderer<BlockEnt
                 : ((BlockEntityRotorAssembler) tile).rotorAssembly;
         state.progress = assembly.renderProgress(tile.getLevel().getGameTime(), partial);
         state.texture = assembly.itemId() == 0 ? null : texture(assembly.itemId());
-        state.yaw = switch (tile.getFacing()) {
-            case EAST -> -90F;
-            case SOUTH -> 180F;
-            case WEST -> 90F;
-            default -> 0F;
-        };
+        state.yaw = yaw(tile.getFacing());
     }
 
     @Override
@@ -158,7 +154,7 @@ public final class RotorAssemblyRenderer implements BlockEntityRenderer<BlockEnt
         float jaw = 0F;
         if (state.texture != null) for (int i=0;i<4;i++) {
             float phase = bladePhase(p,i);
-            jaw = Math.max(jaw, smooth((phase-.48F)/.24F) * (1F-smooth((phase-.80F)/.18F)));
+            jaw = Math.max(jaw, RotorAssemblyState.smooth((phase-.48F)/.24F) * (1F-RotorAssemblyState.smooth((phase-.80F)/.18F)));
         }
         drawJaw(water, "left", jaw*1.55F/16F, jaw, pose, collector, light);
         drawJaw(water, "right", -jaw*1.55F/16F, jaw, pose, collector, light);
@@ -166,11 +162,11 @@ public final class RotorAssemblyRenderer implements BlockEntityRenderer<BlockEnt
         Identifier texture = state.texture;
         if (texture != null) {
             var type = RenderTypes.entityCutout(texture);
-            float load = smooth(p/.13F);
-            float test = smooth((p-.84F)/.16F);
+            float load = RotorAssemblyState.smooth(p/.13F);
+            float test = RotorAssemblyState.smooth((p-.84F)/.16F);
             float rotation = 0F;
 
-            for (int i=1;i<4;i++) rotation += 90F*smooth(bladePhase(p,i)/.23F);
+            for (int i=1;i<4;i++) rotation += 90F*RotorAssemblyState.smooth(bladePhase(p,i)/.23F);
             rotation += 180F*test;
             pose.pushPose();
             pose.translate(.5, (5.8F + 3F*(1F-load) + 1.6F*test)/16F, .5);
@@ -179,7 +175,7 @@ public final class RotorAssemblyRenderer implements BlockEntityRenderer<BlockEnt
             for (int i=0;i<4;i++) {
                 float phase = bladePhase(p,i);
                 if (phase < .25F) continue;
-                float approach = smooth((phase-.25F)/.45F);
+                float approach = RotorAssemblyState.smooth((phase-.25F)/.45F);
                 pose.pushPose();
                 pose.mulPose(Axis.YP.rotationDegrees(-90F*i));
                 pose.translate((1.12F+1.12F*(1F-approach))/16F, .9F*(1F-approach)/16F, 0);

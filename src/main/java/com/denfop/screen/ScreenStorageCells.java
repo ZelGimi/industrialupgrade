@@ -35,7 +35,7 @@ public class ScreenStorageCells<T extends ContainerStorageCells> extends ScreenM
 
     protected void drawBackgroundAndTitle(GuiGraphicsExtractor poseStack, float partialTicks, int mouseX, int mouseY) {
         this.bindTexture();
-        poseStack.blit(RenderPipelines.GUI_TEXTURED, currentTexture, this.getGuiLeft(), this.getGuiTop(), 0, 0, this.getXSize(), this.getYSize(), 256, 256);
+        poseStack.blit(RenderPipelines.GUI_TEXTURED, currentTexture, leftPos, topPos, 0, 0, imageWidth, imageHeight, 256, 256);
     }
 
     protected void drawGuiContainerBackgroundLayer(GuiGraphicsExtractor poseStack, float f, int x, int y) {

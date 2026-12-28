@@ -5,9 +5,6 @@ import com.denfop.api.item.upgrade.UpgradeItemInform;
 import com.denfop.api.item.upgrade.UpgradeSystem;
 import com.denfop.api.pollution.radiation.Radiation;
 import com.denfop.api.pollution.radiation.RadiationSystem;
-import com.denfop.api.storage.StorageStack;
-import com.denfop.api.storage.cell.ItemStackCell;
-import com.denfop.api.storage.cell.TypeCell;
 import com.denfop.api.upgrades.IUpgradableBlock;
 import com.denfop.api.upgrades.IUpgradeItem;
 import com.denfop.api.upgrades.UpgradableProperty;
@@ -17,8 +14,6 @@ import com.denfop.datacomponent.DataComponentsInit;
 import com.denfop.items.EnumInfoUpgradeModules;
 import com.denfop.items.energy.instruments.EnumOperations;
 import com.denfop.items.energy.instruments.ItemEnergyInstruments;
-import com.denfop.items.storage.ItemCell;
-import com.denfop.items.storage.ItemGridTooltipComponent;
 import com.denfop.mixin.invoker.ParticleInvoker;
 import com.denfop.render.base.WorldOverlayRenderTypes;
 import com.denfop.utils.ModUtils;
@@ -29,7 +24,6 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.Tesselator;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.VertexFormat;
-import com.mojang.datafixers.util.Either;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.client.particle.SingleQuadParticle;
@@ -42,14 +36,11 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.FormattedText;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.inventory.tooltip.TooltipComponent;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.ClipContext;
@@ -66,11 +57,9 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.client.event.RenderGuiEvent;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
-import net.neoforged.neoforge.client.event.RenderTooltipEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
-import net.neoforged.neoforge.fluids.FluidStack;
 import org.joml.Matrix4f;
 
 import java.util.*;
@@ -108,32 +97,6 @@ public class TickHandler {
         Vec3 vec3 = p_41437_.getEyePosition();
         Vec3 vec31 = vec3.add(p_41437_.calculateViewVector(p_41437_.getXRot(), p_41437_.getYRot()).scale(p_41437_.blockInteractionRange()));
         return p_41436_.clip(new ClipContext(vec3, vec31, ClipContext.Block.OUTLINE, p_41438_, p_41437_));
-    }
-
-    private static int countTotalStacks(Map<String, List<StorageStack>> storageMap, ItemStack[] allStacks) {
-        int count = 0;
-
-        for (List<StorageStack> list : storageMap.values()) {
-            for (StorageStack storageStack : list) {
-                if (storageStack == null) {
-                    continue;
-                }
-                if (storageStack.getCount() <= 0) {
-                    continue;
-                }
-                int slot = storageStack.getSlot();
-                if (slot < 0 || slot >= allStacks.length) {
-                    continue;
-                }
-                ItemStack stored = allStacks[slot];
-                if (stored == null || stored.isEmpty()) {
-                    continue;
-                }
-                count++;
-            }
-        }
-
-        return count;
     }
 
     private static TagKey<Block> oreTag(String name) {
@@ -424,109 +387,6 @@ public class TickHandler {
             return ModUtils.convertRGBcolorToInt(202, 202, 202);
         }
         return 0xFFFFFFFF;
-    }
-
-    @SubscribeEvent
-    public void onGatherTooltipComponents(RenderTooltipEvent.GatherComponents event) {
-        ItemStack hoveredStack = event.getItemStack();
-        if (hoveredStack.isEmpty()) {
-            return;
-        }
-
-        if (!(hoveredStack.getItem() instanceof ItemCell cellItem)) {
-            return;
-        }
-
-        if (!Minecraft.getInstance().hasShiftDown()) {
-            return;
-        }
-        ItemStackCell cell = null;
-        try {
-            cell = cellItem.getCell(hoveredStack);
-        } catch (Exception e) {
-        }
-        ;
-        if (cell == null) {
-            return;
-        }
-        boolean isFluid = cell.getCellInfo().typeCell() == TypeCell.FLUID;
-        Map<String, List<StorageStack>> storageMap = cell.getStorageStack();
-        if (storageMap == null || storageMap.isEmpty()) {
-            return;
-        }
-
-        ItemStack[] allStacks = cell.getStacks();
-        FluidStack[] allFluids = cell.getFluids();
-
-
-        List<Either<FormattedText, TooltipComponent>> elements = event.getTooltipElements();
-
-        elements.add(Either.<FormattedText, TooltipComponent>left(Component.literal(" ")));
-        elements.add(Either.<FormattedText, TooltipComponent>left(Component.translatable("tooltip.iu.cell_contents")));
-
-        int maxLines = 81;
-        int shown = 0;
-
-        List<ItemGridTooltipComponent.Entry> entries = new ArrayList<>();
-
-        for (List<StorageStack> list : storageMap.values()) {
-            for (StorageStack storageStack : list) {
-                if (storageStack == null) {
-                    continue;
-                }
-
-                if (storageStack.getCount() <= 0) {
-                    continue;
-                }
-
-                int slot = storageStack.getSlot();
-                if (!isFluid) {
-                    if (slot < 0 || slot >= allStacks.length) {
-                        continue;
-                    }
-
-                    ItemStack stored = allStacks[slot];
-                    if (stored == null || stored.isEmpty()) {
-                        continue;
-                    }
-
-                    entries.add(new ItemGridTooltipComponent.EntryItem(stored.copy(), storageStack.getCount()));
-                } else {
-                    if (slot < 0 || slot >= allFluids.length) {
-                        continue;
-                    }
-
-                    FluidStack stored = allFluids[slot];
-                    if (stored == null || stored.isEmpty()) {
-                        continue;
-                    }
-
-                    entries.add(new ItemGridTooltipComponent.EntryFluid(stored.copy(), storageStack.getCount()));
-
-                }
-                shown++;
-
-                if (shown >= maxLines) {
-                    break;
-                }
-            }
-
-            if (shown >= maxLines) {
-                break;
-            }
-        }
-
-        if (!entries.isEmpty()) {
-            elements.add(Either.right(new ItemGridTooltipComponent(entries)));
-        }
-
-        int total = countTotalStacks(storageMap, allStacks);
-        int left = total - shown;
-        if (left > 0) {
-            elements.add(Either.<FormattedText, TooltipComponent>left(
-                    Component.translatable("tooltip.iu.more_stacks", left)
-            ));
-        }
     }
 
     private int getRadiationTier(Level world, ChunkPos chunkPos) {

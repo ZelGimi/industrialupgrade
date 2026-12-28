@@ -166,7 +166,7 @@ public class ScreenWindTurbine<T extends ContainerMenuWindTurbine> extends Scree
     @Override
     protected void drawBackgroundAndTitle(GuiGraphicsExtractor poseStack, float partialTicks, int mouseX, int mouseY) {
         this.bindTexture();
-        poseStack.blit(RenderPipelines.GUI_TEXTURED, currentTexture, this.getGuiLeft(), this.getGuiTop(), 0, 0, this.getXSize(), this.getYSize(), 256, 256);
+        poseStack.blit(RenderPipelines.GUI_TEXTURED, currentTexture, leftPos, topPos, 0, 0, imageWidth, imageHeight, 256, 256);
         String name = com.denfop.utils.ModUtils.cleanComponentString(this.container.base.getDisplayName().getString());
         int textWidth = this.getStringWidth(name);
         float scale = 1.0f;

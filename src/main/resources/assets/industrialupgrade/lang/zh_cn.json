@@ -10039,5 +10039,12 @@
   "iu.repair.material": "铁砧修复材料：%s",
   "iu.radiation.sound.on": "§7辐射声音：§a开启",
   "iu.radiation.sound.off": "§7辐射声音：§c关闭",
-  "iu.vein_sensor.search_not_found": "在 %s 个区块范围内未找到所选矿石的矿脉。"
+  "iu.vein_sensor.search_not_found": "在 %s 个区块范围内未找到所选矿石的矿脉。",
+  "iu.space.tp.v2.charge": "空间场充能",
+  "iu.space.tp.v2.dematerialize": "去物质化",
+  "iu.space.tp.v2.transit": "维度传输",
+  "iu.space.tp.v2.waiting": "等待目标维度",
+  "iu.space.tp.v2.arrival": "物质化",
+  "iu.space.tp.v2.return": "返回出发点",
+  "iu.space.tp.v2.emergency": "紧急返回"
 }

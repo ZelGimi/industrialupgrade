@@ -1,10 +1,8 @@
 package com.denfop.client.space;
 
-
 import com.denfop.items.space.teleport.SpaceTeleportFxType;
 import com.denfop.items.space.teleport.SpaceTeleportPhase;
 import com.denfop.items.space.teleport.SpaceTeleportReason;
-import net.minecraft.util.Mth;
 
 public final class SpaceTeleportClientState {
 
@@ -21,14 +19,9 @@ public final class SpaceTeleportClientState {
     private boolean itemPresent;
     private long syncReceivedAtMs;
 
-    private SpaceTeleportFxType fxType = SpaceTeleportFxType.NONE;
-    private int fxDurationTicks = 0;
-    private long fxStartedAtMs = 0L;
-    private String fxBodyName = "";
-    private boolean fxReverse;
+    private final TeleportAnimationTimeline timeline = new TeleportAnimationTimeline();
 
-    private SpaceTeleportClientState() {
-    }
+    private SpaceTeleportClientState() {}
 
     public void applySync(
             final boolean active,
@@ -39,8 +32,7 @@ public final class SpaceTeleportClientState {
             final double charge,
             final double maxCharge,
             final SpaceTeleportReason reason,
-            final boolean itemPresent
-    ) {
+            final boolean itemPresent) {
         this.active = active;
         this.phase = phase;
         this.bodyName = bodyName == null ? "" : bodyName;
@@ -50,21 +42,28 @@ public final class SpaceTeleportClientState {
         this.maxCharge = maxCharge;
         this.reason = reason;
         this.itemPresent = itemPresent;
-        this.syncReceivedAtMs = System.currentTimeMillis();
+        this.syncReceivedAtMs = TeleportAnimationTimeline.now();
 
-        if (!active && fxType == SpaceTeleportFxType.NONE) {
+        if (!active) timeline.cancelPreparation();
+        if (!active && timeline.type() == SpaceTeleportFxType.NONE) {
             this.phase = SpaceTeleportPhase.INACTIVE;
             this.reason = SpaceTeleportReason.NONE;
             this.bodyName = "";
         }
     }
 
-    public void startFx(final SpaceTeleportFxType type, final int durationTicks, final String bodyName, final boolean reverse) {
-        this.fxType = type;
-        this.fxDurationTicks = Math.max(1, durationTicks);
-        this.fxStartedAtMs = System.currentTimeMillis();
-        this.fxBodyName = bodyName == null ? "" : bodyName;
-        this.fxReverse = reverse;
+    public void startFx(
+            final SpaceTeleportFxType type,
+            final int durationTicks,
+            final String bodyName,
+            final boolean reverse) {
+        if (type == SpaceTeleportFxType.OBSERVER_CHARGE
+                || type == SpaceTeleportFxType.OBSERVER_ARRIVAL
+                || type == SpaceTeleportFxType.OBSERVER_CANCEL) {
+            TeleportClientEvents.observer(type, bodyName, durationTicks, reverse);
+            return;
+        }
+        timeline.signal(type, durationTicks, bodyName, reverse, TeleportAnimationTimeline.now());
     }
 
     public boolean isActive() {
@@ -99,7 +98,8 @@ public final class SpaceTeleportClientState {
         if (!active) {
             return 0L;
         }
-        long elapsedTicks = Math.max(0L, (System.currentTimeMillis() - syncReceivedAtMs) / 50L);
+        long elapsedTicks =
+                Math.max(0L, (TeleportAnimationTimeline.now() - syncReceivedAtMs) / 50L);
         return Math.max(0L, ticksUntilCritical - elapsedTicks);
     }
 
@@ -107,43 +107,44 @@ public final class SpaceTeleportClientState {
         if (!active || phase != SpaceTeleportPhase.RETURN_PREP) {
             return 0L;
         }
-        long elapsedTicks = Math.max(0L, (System.currentTimeMillis() - syncReceivedAtMs) / 50L);
+        long elapsedTicks =
+                Math.max(0L, (TeleportAnimationTimeline.now() - syncReceivedAtMs) / 50L);
         return Math.max(0L, countdownTicks - elapsedTicks);
     }
 
     public boolean hasFx() {
-        if (fxType == SpaceTeleportFxType.NONE) {
-            return false;
-        }
-        if (getFxProgress() >= 1F) {
-            fxType = SpaceTeleportFxType.NONE;
-            fxDurationTicks = 0;
-            fxStartedAtMs = 0L;
-            fxBodyName = "";
-            fxReverse = false;
-            return false;
-        }
-        return true;
+        timeline.update(TeleportAnimationTimeline.now());
+        return timeline.type() != SpaceTeleportFxType.NONE;
     }
 
     public float getFxProgress() {
-        if (fxType == SpaceTeleportFxType.NONE || fxDurationTicks <= 0) {
-            return 1F;
-        }
-        float totalMs = fxDurationTicks * 50F;
-        float elapsed = System.currentTimeMillis() - fxStartedAtMs;
-        return Mth.clamp(elapsed / totalMs, 0F, 1F);
+        return timeline.progress(TeleportAnimationTimeline.now());
     }
 
     public SpaceTeleportFxType getFxType() {
-        return fxType;
+        return timeline.type();
     }
 
     public boolean isFxReverse() {
-        return fxReverse;
+        return timeline.reverse();
     }
 
     public String getFxBodyName() {
-        return fxBodyName;
+        return timeline.body();
+    }
+
+    public TeleportAnimationTimeline timeline() {
+        return timeline;
+    }
+
+    public void reset() {
+        timeline.clear();
+        active = false;
+        phase = SpaceTeleportPhase.INACTIVE;
+        bodyName = "";
+        reason = SpaceTeleportReason.NONE;
+        ticksUntilCritical = countdownTicks = 0;
+        charge = maxCharge = 0;
+        itemPresent = false;
     }
 }

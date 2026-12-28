@@ -542,28 +542,6 @@ public class ScreenBook<T extends ContainerMenuBook> extends ScreenMain<Containe
     private boolean renderingQuestWindowTooltip;
 
     @Override
-    public void drawTooltip(GuiGraphicsExtractor graphics, int x, int y, ItemStack stack) {
-        if (!stack.isEmpty()) {
-            super.drawTooltip(graphics, x + (renderingQuestWindowTooltip ? this.guiLeft : 0),
-                    y + (renderingQuestWindowTooltip ? this.guiTop : 0), stack);
-        }
-    }
-
-    @Override
-    public void drawTooltipOnlyName(GuiGraphicsExtractor graphics, int x, int y,
-                                    ItemStack stack, List<String> lines) {
-        super.drawTooltipOnlyName(graphics, x + (renderingQuestWindowTooltip ? this.guiLeft : 0),
-                y + (renderingQuestWindowTooltip ? this.guiTop : 0), stack, lines);
-    }
-
-    @Override
-    public void drawTooltipOnlyName(GuiGraphicsExtractor graphics, int x, int y,
-                                    net.neoforged.neoforge.fluids.FluidStack stack, List<String> lines) {
-        super.drawTooltipOnlyName(graphics, x + (renderingQuestWindowTooltip ? this.guiLeft : 0),
-                y + (renderingQuestWindowTooltip ? this.guiTop : 0), stack, lines);
-    }
-
-    @Override
     public void drawTooltip(int x, int y, List<String> lines) {
         super.drawTooltip(x + (renderingQuestWindowTooltip ? this.guiLeft : 0),
                 y + (renderingQuestWindowTooltip ? this.guiTop : 0), lines);

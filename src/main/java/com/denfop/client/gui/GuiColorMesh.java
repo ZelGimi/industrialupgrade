@@ -12,16 +12,12 @@ import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.state.gui.GuiElementRenderState;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RegisterRenderPipelinesEvent;
 import org.joml.Matrix3x2f;
 import org.jspecify.annotations.Nullable;
 
 import java.util.Arrays;
 
-@EventBusSubscriber(modid = Constants.MOD_ID, value = Dist.CLIENT)
 public final class GuiColorMesh implements GuiElementRenderState {
     private static final RenderPipeline PIPELINE = RenderPipeline.builder(RenderPipelines.GUI_SNIPPET)
             .withLocation(Identifier.fromNamespaceAndPath(Constants.MOD_ID, "pipeline/gui_color_mesh"))
@@ -49,7 +45,6 @@ public final class GuiColorMesh implements GuiElementRenderState {
         color = new int[estimate];
     }
 
-    @SubscribeEvent
     public static void registerPipeline(RegisterRenderPipelinesEvent event) {
         event.registerPipeline(PIPELINE);
     }

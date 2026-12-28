@@ -186,7 +186,7 @@ public class ScreenSimulationReactors<T extends ContainerMenuSimulationReactors>
     @Override
     protected void drawBackgroundAndTitle(GuiGraphicsExtractor poseStack, final float partialTicks, final int mouseX, final int mouseY) {
         this.bindTexture();
-        poseStack.blit(RenderPipelines.GUI_TEXTURED, currentTexture, this.getGuiLeft(), this.getGuiTop(), 0, 0, this.getXSize(), this.getYSize(), 256, 256);
+        poseStack.blit(RenderPipelines.GUI_TEXTURED, currentTexture, leftPos, topPos, 0, 0, imageWidth, imageHeight, 256, 256);
 
     }
 

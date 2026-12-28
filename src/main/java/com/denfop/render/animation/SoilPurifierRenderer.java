@@ -105,7 +105,6 @@ public final class SoilPurifierRenderer implements BlockEntityRenderer<BlockEnti
             if (distance >= 24 * 24) {
                 return;
             }
-            // Local visual wave only, never a change to the affected chunk or its blocks.
             ElementalGeometry.ring(out, placement, .36 + phase * (1.15 + .5 * intensity), .025, 0, TAU,
                     24, .012, 0x58D775, (float) (.6 * intensity * pulse));
             for (int i = 0; i < 8; i++) {

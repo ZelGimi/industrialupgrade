@@ -39,7 +39,7 @@ public final class AbilityHudOverlay implements GuiLayer {
 
     private static float HUD_SCALE = 0.5F;
 
-    AbilityHudOverlay() {}
+    public AbilityHudOverlay() {}
 
     public static float getHudScale() {
         return HUD_SCALE;

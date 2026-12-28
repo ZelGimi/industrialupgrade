@@ -1,5 +1,6 @@
 package com.denfop.render.animation;
 
+import com.denfop.render.base.AnimationRenderer;
 import com.denfop.blockentity.base.BlockEntityBase;
 import com.denfop.blockentity.base.BlockEntityBaseWorldCollector;
 import com.denfop.blockentity.base.EnumTypeCollector;
@@ -40,7 +41,7 @@ import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.phys.AABB;
 
-public final class ElementalAssemblerRenderer
+public final class ElementalAssemblerRenderer extends AnimationRenderer
         implements BlockEntityRenderer<BlockEntityBase, ElementalAssemblerRenderer.State> {
     private static final String[] PARTS = {
         "air/core",
@@ -199,12 +200,7 @@ public final class ElementalAssemblerRenderer
         int light = state.lightCoords;
         int overlay = OverlayTexture.NO_OVERLAY;
         float yaw =
-                switch (state.facing) {
-                    case EAST -> -90;
-                    case SOUTH -> 180;
-                    case WEST -> 90;
-                    default -> 0;
-                };
+                yaw(state.facing);
         pose.pushPose();
         try {
             pose.translate(.5, .5, .5);

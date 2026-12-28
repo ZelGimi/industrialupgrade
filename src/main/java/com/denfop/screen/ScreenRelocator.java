@@ -109,7 +109,7 @@ public class ScreenRelocator<T extends ContainerMenuBase<ItemStackRelocator>> ex
     protected void drawGuiContainerBackgroundLayer(GuiGraphicsExtractor poseStack, final float partialTicks, final int mouseX, final int mouseY) {
         super.drawGuiContainerBackgroundLayer(poseStack, partialTicks, mouseX, mouseY);
         this.bindTexture();
-        poseStack.blit(RenderPipelines.GUI_TEXTURED, currentTexture, this.getGuiLeft(), this.getGuiTop(), 0, 0, this.getXSize(), this.getYSize(), 256, 256);
+        poseStack.blit(RenderPipelines.GUI_TEXTURED, currentTexture, leftPos, topPos, 0, 0, imageWidth, imageHeight, 256, 256);
         String name = Localization.translate(this.container.base.itemStack1.getItem().getDescriptionId());
         int textWidth = this.getStringWidth(name);
         float scale = 1.0f;

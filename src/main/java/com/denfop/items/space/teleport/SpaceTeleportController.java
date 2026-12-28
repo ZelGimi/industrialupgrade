@@ -352,6 +352,7 @@ public final class SpaceTeleportController {
         new PacketSpaceTeleportFx(player, SpaceTeleportFxType.OUTBOUND_TUNNEL, 14, body.getName(), false);
         if (!teleport(player, targetLevel, safe.get(), session)) {
             clearSession(player);
+            new PacketSpaceTeleportFx(player, SpaceTeleportFxType.NONE, 1, "", false);
             sendSync(player);
             message(player, "iu.space.tp.invalid_target");
             return;
@@ -397,6 +398,7 @@ public final class SpaceTeleportController {
 
         new PacketSpaceTeleportFx(player, SpaceTeleportFxType.RETURN_TUNNEL, 14, session.targetBodyName, true);
         if (!teleport(player, originLevel, safe.get(), session)) {
+            new PacketSpaceTeleportFx(player, SpaceTeleportFxType.NONE, 1, "", true);
             retryReturn(player, session);
             return;
         }
@@ -539,6 +541,7 @@ public final class SpaceTeleportController {
         long gameTime = player.level().getGameTime();
 
         if (session.phase == SpaceTeleportPhase.OUTBOUND_PREP) {
+            TeleportWorldFx.chargeTick(player, session, session.phaseEndGameTime - gameTime);
             if (gameTime >= session.phaseEndGameTime) {
                 finishOutbound(player, session);
             } else if (player.tickCount % 10 == 0) {
@@ -584,6 +587,7 @@ public final class SpaceTeleportController {
         }
 
         if (session.phase == SpaceTeleportPhase.RETURN_PREP) {
+            TeleportWorldFx.chargeTick(player, session, session.phaseEndGameTime - gameTime);
             if (gameTime >= session.phaseEndGameTime) {
                 finishReturn(player, session);
             } else if (player.tickCount % 5 == 0) {

@@ -112,7 +112,6 @@ public final class AirSeparationRenderer implements BlockEntityRenderer<BlockEnt
             collector.submitCustomGeometry(pose, EnvironmentalMachineParts.FAN, (placement, metal) -> {
                 PoseStack fanPose = new PoseStack();
                 fanPose.last().set(placement);
-                // Replace only the inner rotor visually; original housing and all other faces stay unchanged.
                 for (int i = 0; i < 8; i++) {
                     double a = TAU * i / 8 + Math.PI / 8;
                     double b = TAU * (i + 1) / 8 + Math.PI / 8;

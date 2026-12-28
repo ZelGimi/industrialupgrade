@@ -7,7 +7,10 @@ public enum SpaceTeleportFxType {
     ARRIVAL,
     RETURN_CHARGE,
     RETURN_TUNNEL,
-    RETURN_ARRIVAL;
+    RETURN_ARRIVAL,
+    OBSERVER_CHARGE,
+    OBSERVER_ARRIVAL,
+    OBSERVER_CANCEL;
 
     public static SpaceTeleportFxType byOrdinal(final int id) {
         SpaceTeleportFxType[] values = values();

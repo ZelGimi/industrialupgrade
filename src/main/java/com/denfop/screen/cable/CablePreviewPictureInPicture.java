@@ -22,9 +22,6 @@ import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.shapes.Shapes;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RegisterPictureInPictureRenderersEvent;
 import org.joml.Matrix3x2f;
 import org.jspecify.annotations.Nullable;
@@ -32,7 +29,6 @@ import org.jspecify.annotations.Nullable;
 import java.util.Map;
 import java.util.Set;
 
-@EventBusSubscriber(modid = Constants.MOD_ID, value = Dist.CLIENT)
 public final class CablePreviewPictureInPicture
         extends PictureInPictureRenderer<CablePreviewPictureInPicture.State> {
     private static final BlockDisplayContext BLOCK_CONTEXT = BlockDisplayContext.create();
@@ -43,7 +39,6 @@ public final class CablePreviewPictureInPicture
         super(buffers);
     }
 
-    @SubscribeEvent
     public static void register(RegisterPictureInPictureRenderersEvent event) {
         event.register(State.class, CablePreviewPictureInPicture::new);
     }

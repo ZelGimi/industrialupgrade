@@ -18,12 +18,7 @@ public final class StarSerializer {
             Codec.STRING.fieldOf("texture").forGetter(recipe -> recipe.texturePath),
             Codec.INT.fieldOf("angle").forGetter(recipe -> recipe.angle),
             Codec.DOUBLE.fieldOf("size").forGetter(recipe -> recipe.size)
-    ).apply(instance, (name, systemStr, textureStr, angle, size) -> {
-
-        Identifier texture = Identifier.parse(textureStr);
-
-        return new StarRecipe(name, systemStr, textureStr, angle, size);
-    }));
+    ).apply(instance, (name, systemStr, textureStr, angle, size) -> new StarRecipe(name, systemStr, textureStr, angle, size)));
     public static final StreamCodec<RegistryFriendlyByteBuf, StarRecipe> STREAM_CODEC =
             StreamCodec.composite(
                     ByteBufCodecs.STRING_UTF8, recipe -> recipe.name,

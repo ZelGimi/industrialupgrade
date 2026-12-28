@@ -1,5 +1,6 @@
 package com.denfop.render.animation;
 
+import com.denfop.render.base.AnimationRenderer;
 import com.denfop.Constants;
 import com.denfop.blockentity.base.BlockEntityBase;
 import com.denfop.blockentity.base.BlockEntityConverterSolidMatter;
@@ -11,8 +12,6 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 
 import net.minecraft.client.renderer.SubmitNodeCollector;
-import net.minecraft.client.renderer.block.dispatch.BlockStateModelPart;
-import net.minecraft.client.renderer.block.dispatch.Variant;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
@@ -22,9 +21,6 @@ import net.minecraft.client.renderer.item.ItemStackRenderState;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.client.resources.model.ModelBaker;
-import net.minecraft.client.resources.model.ModelDebugName;
-import net.minecraft.client.resources.model.SimpleModelWrapper;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.LightCoordsUtil;
@@ -33,22 +29,22 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.ModelEvent;
-import net.neoforged.neoforge.client.model.standalone.StandaloneModelKey;
-import net.neoforged.neoforge.client.model.standalone.UnbakedStandaloneModel;
 
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
-public final class EnergyMatterRenderer
+public final class EnergyMatterRenderer extends AnimationRenderer
         implements BlockEntityRenderer<BlockEntityBase, EnergyMatterRenderer.State> {
 
     private static final int[] NO_TINTS = new int[0];
     private static final int[] COLORS = {
         0xE2DED4, 0xFFD064, 0x62C5F1, 0xF17B4E, 0x8178D7, 0x9DC477, 0xCA9EFF, 0xB9E7E2
     };
-    private static final CoreModel SOLAR = new CoreModel("solar");
-    private static final CoreModel MATTER = new CoreModel("matter");
+    private static final PartModel SOLAR = new PartModel(Identifier.fromNamespaceAndPath(
+            Constants.MOD_ID, "block/animation/energy_matter/solar/core"));
+    private static final PartModel MATTER = new PartModel(Identifier.fromNamespaceAndPath(
+            Constants.MOD_ID, "block/animation/energy_matter/matter/core"));
     private final ItemModelResolver itemModels;
 
     public EnergyMatterRenderer(BlockEntityRendererProvider.Context context) {
@@ -56,13 +52,12 @@ public final class EnergyMatterRenderer
     }
 
     public static void registerModels(ModelEvent.RegisterStandalone event) {
-        for (CoreModel core : List.of(SOLAR, MATTER)) event.register(core.key, core);
+        for (PartModel core : List.of(SOLAR, MATTER)) core.register(event);
     }
 
     public static void installModels(ModelEvent.ModifyBakingResult event) {
-        for (CoreModel core : List.of(SOLAR, MATTER)) {
-            var baked = event.getBakingResult().standaloneModels().get(core.key);
-            core.parts = baked == null ? List.of() : baked;
+        for (PartModel core : List.of(SOLAR, MATTER)) {
+            core.install(event);
         }
     }
 
@@ -194,7 +189,7 @@ public final class EnergyMatterRenderer
                 pose.mulPose(Axis.YP.rotationDegrees((float) angle));
                 pose.scale(scale, scale, scale);
                 pose.translate(-.5, -centerY, -.5);
-                var parts = (state.solar ? SOLAR : MATTER).parts;
+                var parts = (state.solar ? SOLAR : MATTER).parts();
                 if (!parts.isEmpty()) {
                     collector.submitBlockModel(
                             pose,
@@ -280,39 +275,6 @@ public final class EnergyMatterRenderer
                         solar ? 0xFFF4B6 : 0xE5D8FF,
                         flash);
             }
-        }
-    }
-
-    private static final class CoreModel
-            implements UnbakedStandaloneModel<List<BlockStateModelPart>> {
-        private final Identifier model;
-        private final StandaloneModelKey<List<BlockStateModelPart>> key;
-        private volatile List<BlockStateModelPart> parts = List.of();
-
-        private CoreModel(String name) {
-            this.model =
-                    Identifier.fromNamespaceAndPath(
-                            Constants.MOD_ID, "block/animation/energy_matter/" + name + "/core");
-            this.key = new StandaloneModelKey<>(model::toString);
-        }
-
-        @Override
-        public void resolveDependencies(Resolver resolver) {
-            resolver.markDependency(model);
-        }
-
-        @Override
-        public List<BlockStateModelPart> bake(ModelBaker baker, ModelDebugName debugName) {
-            var resolved = baker.getModel(model);
-            var textures = resolved.getTopTextureSlots();
-            var quads =
-                    resolved.bakeTopGeometry(
-                            textures, baker, Variant.SimpleModelState.DEFAULT.asModelState());
-            return List.of(
-                    new SimpleModelWrapper(
-                            quads,
-                            resolved.getTopAmbientOcclusion(),
-                            resolved.resolveParticleMaterial(textures, baker)));
         }
     }
 
@@ -439,9 +401,5 @@ public final class EnergyMatterRenderer
         vertex(out, pose, x - dx, y - dy, z - dz, color, a);
     }
 
-    private static void vertex(
-            VertexConsumer out, PoseStack.Pose pose, double x, double y, double z, int c, int a) {
-        out.addVertex(pose.pose(), (float) x, (float) y, (float) z)
-                .setColor((c >> 16) & 255, (c >> 8) & 255, c & 255, a);
-    }
+
 }

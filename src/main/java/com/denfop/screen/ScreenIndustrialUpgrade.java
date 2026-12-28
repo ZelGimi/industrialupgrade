@@ -2,6 +2,7 @@ package com.denfop.screen;
 
 import net.minecraft.client.input.MouseButtonEvent;
 import com.denfop.Constants;
+import com.mojang.datafixers.util.Either;
 import com.denfop.api.container.CustomWorldContainer;
 import com.denfop.api.upgrades.IUpgradableBlock;
 import com.denfop.api.upgrades.IUpgradeItem;
@@ -40,6 +41,8 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.inventory.tooltip.TooltipComponent;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.TooltipFlag;
 import net.neoforged.neoforge.fluids.FluidStack;
 import org.jetbrains.annotations.NotNull;
@@ -388,8 +391,8 @@ public abstract class ScreenIndustrialUpgrade<
     @Override
     public void extractBackground(
             GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        this.guiLeft = this.getGuiLeft();
-        this.guiTop = this.getGuiTop();
+        this.guiLeft = leftPos;
+        this.guiTop = topPos;
         this.extractTransparentBackground(graphics);
     }
 
@@ -398,6 +401,7 @@ public abstract class ScreenIndustrialUpgrade<
             GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
         this.renderBg(graphics, partialTick, mouseX, mouseY);
         super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+        @SuppressWarnings({"deprecation", "removal"})
         Slot hovered = this.getSlotUnderMouse();
         if (hovered instanceof SlotInvSlot input
                 && input.inventory.hasItemList()
@@ -458,12 +462,12 @@ public abstract class ScreenIndustrialUpgrade<
         graphics.blit(
                 RenderPipelines.GUI_TEXTURED,
                 currentTexture,
-                this.getGuiLeft(),
-                this.getGuiTop(),
+                leftPos,
+                topPos,
                 0,
                 0,
-                this.getXSize(),
-                this.getYSize(),
+                imageWidth,
+                imageHeight,
                 256,
                 256);
         graphics.centeredText(font, this.title, this.imageWidth / 2, 6, 0xFF404040);
@@ -829,8 +833,8 @@ public abstract class ScreenIndustrialUpgrade<
         graphics.text(
                 font,
                 string,
-                this.getGuiLeft() + n,
-                this.getGuiTop() + n2,
+                leftPos + n,
+                topPos + n2,
                 legacyTextColor(n3),
                 false);
     }
@@ -855,8 +859,8 @@ public abstract class ScreenIndustrialUpgrade<
         graphics.text(
                 font,
                 component.getString(),
-                this.getGuiLeft() + n,
-                this.getGuiTop() + n2,
+                leftPos + n,
+                topPos + n2,
                 legacyTextColor(n3),
                 false);
     }
@@ -879,7 +883,7 @@ public abstract class ScreenIndustrialUpgrade<
 
     public void drawTooltip(GuiGraphicsExtractor poseStack, int x, int y, ItemStack stack) {
         assert !ModUtils.isEmpty(stack);
-        poseStack.setTooltipForNextFrame(font, stack, x, y);
+        poseStack.setTooltipForNextFrame(font, stack, x + guiLeft(), y + guiTop());
     }
 
     public void drawTooltipOnlyName(
@@ -890,7 +894,7 @@ public abstract class ScreenIndustrialUpgrade<
         List<Component> tooltipComponents = new ArrayList<>();
         tooltipComponents.add(stack.getHoverName());
         strings.forEach(s -> tooltipComponents.add(Component.literal(s)));
-        poseStack.setComponentTooltipForNextFrame(font, tooltipComponents, x, y);
+        drawItemTooltip(poseStack, x, y, stack, tooltipComponents);
     }
 
     public void drawTooltipOnlyName(
@@ -901,7 +905,12 @@ public abstract class ScreenIndustrialUpgrade<
         List<Component> tooltipComponents = new ArrayList<>();
         tooltipComponents.add(Component.literal(Localization.translate(stack.getDescriptionId())));
         strings.forEach(s -> tooltipComponents.add(Component.literal(s)));
-        poseStack.setComponentTooltipForNextFrame(font, tooltipComponents, x, y);
+        drawComponentTooltip(poseStack, x, y, tooltipComponents);
+    }
+
+    protected final void drawComponentTooltip(
+            GuiGraphicsExtractor graphics, int x, int y, List<Component> lines) {
+        graphics.setComponentTooltipForNextFrame(font, lines, x + guiLeft(), y + guiTop());
     }
 
     public void drawTooltip(int n, int n2, List<String> list) {
@@ -1100,11 +1109,22 @@ public abstract class ScreenIndustrialUpgrade<
                         Item.TooltipContext.of(Minecraft.getInstance().level),
                         container.player,
                         TooltipFlag.NORMAL);
-        tooltipComponents.add(components.get(0));
+        tooltipComponents.add(components.isEmpty() ? stack.getHoverName() : components.getFirst());
         strings.forEach(s -> tooltipComponents.add(Component.literal(s)));
         if (components.size() > 1)
             tooltipComponents.addAll(components.subList(1, components.size()));
-        poseStack.setComponentTooltipForNextFrame(font, tooltipComponents, x, y);
+        drawItemTooltip(poseStack, x, y, stack, tooltipComponents);
+    }
+
+    private void drawItemTooltip(
+            GuiGraphicsExtractor graphics, int x, int y, ItemStack stack, List<Component> lines) {
+        List<Either<FormattedText, TooltipComponent>> elements = new ArrayList<>();
+        for (Component line : lines) {
+            elements.add(Either.left(line));
+        }
+        stack.getTooltipImage().ifPresent(component -> elements.add(Either.right(component)));
+        graphics.setComponentTooltipFromElementsForNextFrame(
+                font, elements, x + guiLeft(), y + guiTop(), stack, stack.get(DataComponents.TOOLTIP_STYLE));
     }
 
     private static class Tooltip {

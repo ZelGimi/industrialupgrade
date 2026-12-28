@@ -29,15 +29,11 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RegisterPictureInPictureRenderersEvent;
 import org.joml.Matrix3x2f;
 import org.joml.Matrix4f;
 import org.jspecify.annotations.Nullable;
 
-@EventBusSubscriber(modid = Constants.MOD_ID, value = Dist.CLIENT)
 public final class MultiblockPreviewPictureInPicture
         extends PictureInPictureRenderer<MultiblockPreviewPictureInPicture.State> {
     private static final BlockDisplayContext BLOCK_CONTEXT = BlockDisplayContext.create();
@@ -51,7 +47,6 @@ public final class MultiblockPreviewPictureInPicture
         super(buffers);
     }
 
-    @SubscribeEvent
     public static void register(RegisterPictureInPictureRenderersEvent event) {
         event.register(State.class, MultiblockPreviewPictureInPicture::new);
     }

@@ -23,7 +23,6 @@ public class IntroClientEvents {
             KeyboardClient.CATEGORY
     );
 
-    @SubscribeEvent
     public static void registerKeys(RegisterKeyMappingsEvent event) {
         event.register(OPEN_INTRO);
     }

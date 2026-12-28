@@ -52,8 +52,8 @@ public class ScreenMultiMatter<T extends ContainerMenuMultiMatter> extends Scree
         int i = (int) mouseEvent.x();
         int j = (int) mouseEvent.y();
         super.onIndustrialClick(mouseEvent, doubleClick);
-        int xMin = (this.width - this.getXSize()) / 2;
-        int yMin = (this.height - this.getYSize()) / 2;
+        int xMin = (this.width - imageWidth) / 2;
+        int yMin = (this.height - imageHeight) / 2;
         int x = i - xMin;
         int y = j - yMin;
 
@@ -80,7 +80,7 @@ public class ScreenMultiMatter<T extends ContainerMenuMultiMatter> extends Scree
 
     protected void drawBackgroundAndTitle(GuiGraphicsExtractor poseStack, float partialTicks, int mouseX, int mouseY) {
         this.bindTexture();
-        this.drawTexturedModalRect(poseStack, this.guiLeft(), this.guiTop(), 0, 0, this.getXSize(), this.getYSize());
+        this.drawTexturedModalRect(poseStack, this.guiLeft(), this.guiTop(), 0, 0, imageWidth, imageHeight);
         String name = Localization.translate(this.container.base.getName());
         int textWidth = this.getStringWidth(name);
         float scale = 1.0f;
@@ -95,7 +95,7 @@ public class ScreenMultiMatter<T extends ContainerMenuMultiMatter> extends Scree
         pose.scale(scale, scale);
 
 
-        int centerX = this.guiLeft() + this.getXSize() / 2;
+        int centerX = this.guiLeft() + imageWidth / 2;
         int textX = (int) ((centerX / scale) - (textWidth / 2.0f));
         int textY = (int) ((this.guiTop() + 6) / scale);
 

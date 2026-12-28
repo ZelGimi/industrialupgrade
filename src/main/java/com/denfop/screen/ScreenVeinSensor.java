@@ -3332,8 +3332,8 @@ public class ScreenVeinSensor<T extends ContainerMenuVeinSensor>
     @Override
     protected void drawBackgroundAndTitle(
             GuiGraphicsExtractor graphics, float partialTicks, int mouseX, int mouseY) {
-        int x = this.getGuiLeft();
-        int y = this.getGuiTop();
+        int x = leftPos;
+        int y = topPos;
         int right = x + this.imageWidth;
         int bottom = y + this.imageHeight;
 
@@ -3494,7 +3494,7 @@ public class ScreenVeinSensor<T extends ContainerMenuVeinSensor>
     protected void drawForegroundLayer(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
         super.drawForegroundLayer(graphics, mouseX, mouseY);
         graphics.pose().pushMatrix();
-        graphics.pose().translate(-this.getGuiLeft(), -this.getGuiTop());
+        graphics.pose().translate(-leftPos, -topPos);
         try {
             renderChunkDetails(graphics);
             renderRightPanel(graphics);
@@ -7332,8 +7332,8 @@ public class ScreenVeinSensor<T extends ContainerMenuVeinSensor>
 
     private void renderFooter(GuiGraphicsExtractor graphics) {
         int y = footerY() + 5;
-        int x = this.getGuiLeft() + 10;
-        int right = this.getGuiLeft() + this.imageWidth - 10;
+        int x = leftPos + 10;
+        int right = leftPos + this.imageWidth - 10;
         String metrics =
                 String.format(
                         Locale.ROOT,
@@ -7801,7 +7801,7 @@ public class ScreenVeinSensor<T extends ContainerMenuVeinSensor>
                         mouseX,
                         mouseY,
                         resetButtonX(),
-                        this.getGuiTop() + 5,
+                        topPos + 5,
                         resetButtonWidth(),
                         20)
                 && button == 0) {
@@ -7812,7 +7812,7 @@ public class ScreenVeinSensor<T extends ContainerMenuVeinSensor>
                         mouseX,
                         mouseY,
                         statisticsButtonX(),
-                        this.getGuiTop() + 5,
+                        topPos + 5,
                         statisticsButtonWidth(),
                         20)
                 && button == 0) {
@@ -7830,7 +7830,7 @@ public class ScreenVeinSensor<T extends ContainerMenuVeinSensor>
                         mouseX,
                         mouseY,
                         refreshButtonX(),
-                        this.getGuiTop() + 5,
+                        topPos + 5,
                         refreshButtonWidth(),
                         20)
                 && button == 0) {
@@ -8440,11 +8440,11 @@ public class ScreenVeinSensor<T extends ContainerMenuVeinSensor>
     }
 
     private int originX() {
-        return this.getGuiLeft();
+        return leftPos;
     }
 
     private int originY() {
-        return this.getGuiTop();
+        return topPos;
     }
 
     private int mapPanelX() {

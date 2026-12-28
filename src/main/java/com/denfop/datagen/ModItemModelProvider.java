@@ -35,9 +35,6 @@ import java.util.stream.Stream;
 public class ModItemModelProvider extends ModelProvider {
     private static final String FLUID_LOADER = "industrialupgrade:fluid_container";
 
-    private static final Set<String> AUTHORED_DEFINITIONS = Set.of(
-            "storagesystem/quantity_monitor", "storagesystem/crafting_status_monitor",
-            "deposits2/deposits_redstone");
 
     public ModItemModelProvider(PackOutput output) {
         super(output, Constants.MOD_ID);
@@ -58,7 +55,7 @@ public class ModItemModelProvider extends ModelProvider {
         Item leaves = IUItem.leaves.getBlock().get().asItem();
         BuiltInRegistries.ITEM.stream().forEach(item -> {
             Identifier id = BuiltInRegistries.ITEM.getKey(item);
-            if (!Constants.MOD_ID.equals(id.getNamespace()) || AUTHORED_DEFINITIONS.contains(id.getPath())) {
+            if (!Constants.MOD_ID.equals(id.getNamespace())) {
                 return;
             }
             Identifier model = id.withPrefix("item/");

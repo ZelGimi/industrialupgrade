@@ -9,6 +9,7 @@ import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.data.AtlasIds;
 import net.minecraft.resources.Identifier;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.fluids.FluidStack;
 
@@ -18,11 +19,17 @@ public class ClientItemGridTooltipComponent implements ClientTooltipComponent {
 
     private static final int CELL_SIZE = 18;
     private static final int COLUMNS = 9;
+    private static final int TEXT_HEIGHT = 11;
 
     private final List<ItemGridTooltipComponent.Entry> entries;
+    private final Component title = Component.translatable("tooltip.iu.cell_contents");
+    private final Component overflow;
 
     public ClientItemGridTooltipComponent(ItemGridTooltipComponent component) {
         this.entries = component.entries();
+        this.overflow = component.hiddenEntries() > 0
+                ? Component.translatable("tooltip.iu.more_stacks", component.hiddenEntries())
+                : Component.empty();
     }
 
     private static String formatCount(long value) {
@@ -34,14 +41,25 @@ public class ClientItemGridTooltipComponent implements ClientTooltipComponent {
 
     @Override
     public int getHeight(Font font) {
-        int rows = Math.max(1, (int) Math.ceil(entries.size() / (double) COLUMNS));
-        return rows * CELL_SIZE;
+        return TEXT_HEIGHT + gridHeight() + (overflow.getString().isEmpty() ? 0 : TEXT_HEIGHT);
     }
 
     @Override
     public int getWidth(Font font) {
-        int columns = Math.min(COLUMNS, Math.max(1, entries.size()));
-        return columns * CELL_SIZE;
+        int gridWidth = Math.min(COLUMNS, entries.size()) * CELL_SIZE;
+        return Math.max(gridWidth, Math.max(font.width(title), font.width(overflow)));
+    }
+
+    private int gridHeight() {
+        return ((entries.size() + COLUMNS - 1) / COLUMNS) * CELL_SIZE;
+    }
+
+    @Override
+    public void extractText(GuiGraphicsExtractor graphics, Font font, int x, int y) {
+        graphics.text(font, title, x, y, 0xFFFFFFFF, true);
+        if (!overflow.getString().isEmpty()) {
+            graphics.text(font, overflow, x, y + TEXT_HEIGHT + gridHeight(), 0xFFFFFFFF, true);
+        }
     }
 
     @Override
@@ -53,7 +71,7 @@ public class ClientItemGridTooltipComponent implements ClientTooltipComponent {
             int row = i / COLUMNS;
 
             int drawX = x + col * CELL_SIZE;
-            int drawY = y + row * CELL_SIZE;
+            int drawY = y + TEXT_HEIGHT + row * CELL_SIZE;
 
             if (entry instanceof ItemGridTooltipComponent.EntryItem itemEntry) {
                 renderItemEntry(font, guiGraphics, drawX, drawY, itemEntry);

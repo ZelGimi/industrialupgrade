@@ -1,5 +1,6 @@
 package com.denfop.render.aerospace;
 
+import com.denfop.render.base.AnimationRenderer;
 import com.denfop.Constants;
 import com.denfop.IUItem;
 import com.denfop.blockentity.base.BlockEntityBase;
@@ -41,7 +42,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-public final class AerospaceAssemblyRenderer
+public final class AerospaceAssemblyRenderer extends AnimationRenderer
         implements BlockEntityRenderer<BlockEntityBase, AerospaceAssemblyRenderer.State> {
 
     private static final List<String> ASSEMBLERS = List.of("rocket", "satellite", "probe");
@@ -153,12 +154,7 @@ public final class AerospaceAssemblyRenderer
                         ? "rocket"
                         : tile instanceof BlockEntitySatelliteAssembler ? "satellite" : "probe";
         state.yaw =
-                switch (tile.getFacing()) {
-                    case EAST -> -90;
-                    case SOUTH -> 180;
-                    case WEST -> 90;
-                    default -> 0;
-                };
+                yaw(tile.getFacing());
         state.time = level.getGameTime() + AerospaceMotion.clamp(partialTicks);
         double distance = cameraPosition.distanceToSqr(Vec3.atCenterOf(tile.getBlockPos()));
         state.near = distance <= 24 * 24;
@@ -470,11 +466,6 @@ public final class AerospaceAssemblyRenderer
         }
     }
 
-    private static void vertex(
-            VertexConsumer out, PoseStack.Pose pose, double x, double y, double z, int c, int a) {
-        out.addVertex(pose.pose(), (float) x, (float) y, (float) z)
-                .setColor((c >> 16) & 255, (c >> 8) & 255, c & 255, a);
-    }
 
     public static final class State extends BlockEntityRenderState {
         private String kind = "rocket";

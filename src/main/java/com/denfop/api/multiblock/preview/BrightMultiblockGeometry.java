@@ -27,15 +27,11 @@ import net.minecraft.core.Direction;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.LightCoordsUtil;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RegisterRenderPipelinesEvent;
 
 import java.util.ArrayList;
 import java.util.List;
 
-@EventBusSubscriber(modid = Constants.MOD_ID, value = Dist.CLIENT)
 public final class BrightMultiblockGeometry {
     private static final Direction[] DIRECTIONS = Direction.values();
     private static final RenderPipeline OPAQUE_PIPELINE =
@@ -51,7 +47,6 @@ public final class BrightMultiblockGeometry {
     private final List<Face> opaque = new ArrayList<>();
     private final List<Face> translucent = new ArrayList<>();
 
-    @SubscribeEvent
     public static void registerPipelines(RegisterRenderPipelinesEvent event) {
         event.registerPipeline(OPAQUE_PIPELINE);
         event.registerPipeline(TRANSLUCENT_PIPELINE);

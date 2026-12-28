@@ -794,12 +794,12 @@ public class ScreenFluidMonitor<T extends ContainerFluidMonitor>
             poseStack.blit(
                     RenderPipelines.GUI_TEXTURED,
                     currentTexture,
-                    this.getGuiLeft(),
-                    this.getGuiTop(),
+                    leftPos,
+                    topPos,
                     0,
                     0,
-                    this.getXSize(),
-                    this.getYSize(),
+                    imageWidth,
+                    imageHeight,
                     256,
                     256);
         }
@@ -1216,12 +1216,8 @@ public class ScreenFluidMonitor<T extends ContainerFluidMonitor>
                     if (graphHoveredNodeId != null) {
                         CraftNode node = craftGraph.getNode(graphHoveredNodeId);
                         if (node != null) {
-                            poseStack.setTooltipForNextFrame(
-                                    this.font,
-                                    craftGraphRenderer.buildTooltip(node),
-                                    Optional.empty(),
-                                    par1,
-                                    par2);
+                            this.drawComponentTooltip(
+                                    poseStack, par1, par2, craftGraphRenderer.buildTooltip(node));
                         }
                     }
                 }
@@ -2317,7 +2313,7 @@ public class ScreenFluidMonitor<T extends ContainerFluidMonitor>
                 poseStack
                         .pose()
                         .translate(
-                                getGuiLeft() + 30 + ((visibleIndex % 9) * 18) + 12 - textWidth,
+                                leftPos + 30 + ((visibleIndex % 9) * 18) + 12 - textWidth,
                                 guiTop + 21 + ((visibleIndex / 9) * 18) + 9);
                 poseStack.pose().scale(scale, scale);
                 poseStack.text(font, s, 0, 0, 0xFFFFFFFF, true);

@@ -1,5 +1,6 @@
 package com.denfop.render.animation;
 
+import com.denfop.render.base.AnimationRenderer;
 import com.denfop.blockentity.mechanism.BlockEntityReactorSafetyDoom;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -14,7 +15,7 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.phys.Vec3;
 
-public final class ReactorSafetyDomeRenderer implements BlockEntityRenderer<BlockEntityReactorSafetyDoom, ReactorSafetyDomeRenderer.State> {
+public final class ReactorSafetyDomeRenderer extends AnimationRenderer implements BlockEntityRenderer<BlockEntityReactorSafetyDoom, ReactorSafetyDomeRenderer.State> {
     private static final Vec3 EMITTER = new Vec3(.5, 1.04, .5);
     private static final int TEAL = 0x37DECD;
     private static final int RADIATION = 0xA7EE69;
@@ -128,10 +129,6 @@ public final class ReactorSafetyDomeRenderer implements BlockEntityRenderer<Bloc
         });
     }
 
-    private static double smooth(double value) {
-        double t = Math.max(0, Math.min(1, value));
-        return t * t * (3 - 2 * t);
-    }
 
     private static Vec3 curve(Vec3 from, double u) {
         double h = Math.min(4, from.distanceTo(EMITTER) * .12);

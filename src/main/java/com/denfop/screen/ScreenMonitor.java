@@ -71,7 +71,6 @@ public class ScreenMonitor<T extends ContainerMonitor> extends ScreenMain<Contai
     AutoCraftSystemVisual autoCraftSystemVisual;
     SameStack canCreate;
     boolean hasCreateGraphScreen = false;
-    int hover = -1;
     boolean hasCreateCraftScreen = false;
     boolean hasCreateVisualCraftScreen = false;
     private double pointScroll1;
@@ -95,6 +94,10 @@ public class ScreenMonitor<T extends ContainerMonitor> extends ScreenMain<Contai
     private int maxValue1 = 0;
     private double dragAccumulator = 0;
     private ItemStack hoveredJeiStack = ItemStack.EMPTY;
+    private final List<StorageSlot> visibleStorage = new ArrayList<>();
+    private StorageSlot hoveredStorageSlot;
+
+    private record StorageSlot(SameStack entry, boolean craft) {}
 
     public ScreenMonitor(ContainerMonitor guiContainer) {
         super(guiContainer);
@@ -757,12 +760,12 @@ public class ScreenMonitor<T extends ContainerMonitor> extends ScreenMain<Contai
             poseStack.blit(
                     RenderPipelines.GUI_TEXTURED,
                     currentTexture,
-                    this.getGuiLeft(),
-                    this.getGuiTop(),
+                    leftPos,
+                    topPos,
                     0,
                     0,
-                    this.getXSize(),
-                    this.getYSize(),
+                    imageWidth,
+                    imageHeight,
                     256,
                     256);
         }
@@ -855,253 +858,22 @@ public class ScreenMonitor<T extends ContainerMonitor> extends ScreenMain<Contai
                                 .drawForeground(poseStack, par1, par2);
             }
         }
-        hover = -1;
-        if (canCreate == null) {
-            List<SameStack> stacks = this.container.base.network.getStacks();
-            List<SameStack> creatable = this.container.base.network.getStacksCanCreate();
-            List<Boolean> isCraft = new LinkedList<>();
-            String query = searchField != null ? searchField.getValue().trim().toLowerCase() : "";
-            TagKey<Item> key = null;
-            boolean searchModId = false;
-            String modId = "";
-            if (query.startsWith("#") && query.length() >= 2) {
-                key = TagKey.create(Registries.ITEM, Identifier.tryParse(query.substring(1)));
-            }
-            if (query.startsWith("@") && query.length() >= 2) {
-                searchModId = true;
-                modId = query.substring(1);
-            }
-            boolean searchActive = !query.isEmpty();
-
-            List<ItemStack> filtered = new LinkedList<>();
-            switch (this.viewMode) {
-                case 0 -> {
-                    for (SameStack s : stacks) {
-                        ItemStack stack = s.getStack();
-                        if (!searchActive
-                                || (key != null && stack.is(key))
-                                || (searchModId
-                                        && BuiltInRegistries.ITEM
-                                                .getKey(s.getStack().getItem())
-                                                .getNamespace()
-                                                .startsWith(modId))
-                                || ChatFormatting.stripFormatting(
-                                                com.denfop.utils.ModUtils.cleanComponentString(
-                                                                stack.getHoverName().getString())
-                                                        .toLowerCase())
-                                        .startsWith(query)) {
-                            filtered.add(stack);
-                            isCraft.add(false);
-                        }
-                    }
-                    for (SameStack s : creatable) {
-                        ItemStack stack = s.getStack();
-
-                        if (!searchActive
-                                || (key != null && stack.is(key))
-                                || (searchModId
-                                        && BuiltInRegistries.ITEM
-                                                .getKey(s.getStack().getItem())
-                                                .getNamespace()
-                                                .startsWith(modId))
-                                || ChatFormatting.stripFormatting(
-                                                com.denfop.utils.ModUtils.cleanComponentString(
-                                                                stack.getHoverName().getString())
-                                                        .toLowerCase())
-                                        .startsWith(query)) {
-                            filtered.add(stack);
-                            isCraft.add(true);
-                        }
-                    }
-                    break;
+        if (canCreate == null && hoveredStorageSlot != null) {
+            SameStack entry = hoveredStorageSlot.entry();
+            ItemStack stack = entry.getStack();
+            this.hoveredJeiStack = stack;
+            if (hoveredStorageSlot.craft()) {
+                this.drawTooltipOnlyName(poseStack, par1, par2, stack,
+                        List.of(Localization.translate("iu.monitor.can_create")));
+            } else {
+                int reserved = this.container.base.network.stacksMapCount
+                        .getOrDefault(BuiltInRegistries.ITEM.getKey(stack.getItem()).toString(), Map.of())
+                        .getOrDefault(entry, 0);
+                String count = Localization.translate("chance.ore") + entry.getAmount();
+                if (reserved > 0) {
+                    count += ", " + Localization.translate("iu.monitor.blocked") + reserved;
                 }
-                case 1 -> {
-                    for (SameStack s : stacks) {
-                        ItemStack stack = s.getStack();
-                        if (!searchActive
-                                || (key != null && stack.is(key))
-                                || (searchModId
-                                        && BuiltInRegistries.ITEM
-                                                .getKey(s.getStack().getItem())
-                                                .getNamespace()
-                                                .startsWith(modId))
-                                || ChatFormatting.stripFormatting(
-                                                com.denfop.utils.ModUtils.cleanComponentString(
-                                                                stack.getHoverName().getString())
-                                                        .toLowerCase())
-                                        .startsWith(query)) {
-                            filtered.add(stack);
-                            isCraft.add(false);
-                        }
-                    }
-                    break;
-                }
-                case 2 -> {
-                    for (SameStack s : stacks) {
-                        ItemStack stack = s.getStack();
-                        if (!searchActive
-                                || (key != null && stack.is(key))
-                                || (searchModId
-                                        && BuiltInRegistries.ITEM
-                                                .getKey(s.getStack().getItem())
-                                                .getNamespace()
-                                                .startsWith(modId))
-                                || ChatFormatting.stripFormatting(
-                                                com.denfop.utils.ModUtils.cleanComponentString(
-                                                                stack.getHoverName().getString())
-                                                        .toLowerCase())
-                                        .startsWith(query)) {
-                            PatternStack patternStack =
-                                    container.base.network.findPatternFor(stack);
-                            if (patternStack != null) {
-                                filtered.add(stack);
-                                isCraft.add(patternStack != null);
-                            }
-                        }
-                    }
-                    for (SameStack s : creatable) {
-                        ItemStack stack = s.getStack();
-                        if (!searchActive
-                                || (key != null && stack.is(key))
-                                || (searchModId
-                                        && BuiltInRegistries.ITEM
-                                                .getKey(s.getStack().getItem())
-                                                .getNamespace()
-                                                .startsWith(modId))
-                                || ChatFormatting.stripFormatting(
-                                                com.denfop.utils.ModUtils.cleanComponentString(
-                                                                stack.getHoverName().getString())
-                                                        .toLowerCase())
-                                        .startsWith(query)) {
-                            filtered.add(stack);
-                            PatternStack patternStack =
-                                    container.base.network.findPatternFor(stack);
-                            isCraft.add(patternStack != null);
-                        }
-                    }
-                }
-            }
-            List<Integer> order = new ArrayList<>();
-            for (int ii = 0; ii < filtered.size(); ii++) {
-                order.add(ii);
-            }
-
-            List<ItemStack> finalFiltered1 = filtered;
-            Comparator<Integer> comparator =
-                    Comparator.comparingInt(ii -> finalFiltered1.get(ii).getCount());
-
-            if (decreasing == 0) {
-                comparator = comparator.reversed();
-            }
-            Collator collator = Collator.getInstance(Minecraft.getInstance().getLocale());
-            collator.setStrength(Collator.PRIMARY);
-            if (decreasing == 2) {
-                List<ItemStack> finalFiltered2 = filtered;
-                comparator =
-                        Comparator.comparing(
-                                ii ->
-                                        com.denfop.utils.ModUtils.cleanComponentString(
-                                                finalFiltered2.get(ii).getHoverName().getString()),
-                                collator);
-            }
-
-            if (decreasing == 3) {
-                List<ItemStack> finalFiltered2 = filtered;
-                comparator =
-                        Comparator.comparing(
-                                ii ->
-                                        com.denfop.utils.ModUtils.cleanComponentString(
-                                                finalFiltered2.get(ii).getHoverName().getString()),
-                                collator.reversed());
-            }
-
-            order.sort(comparator);
-            List<ItemStack> sortedStacks = new ArrayList<>(filtered.size());
-            List<Boolean> sortedIsCraft = new ArrayList<>(isCraft.size());
-
-            for (int ii : order) {
-                sortedStacks.add(filtered.get(ii));
-                sortedIsCraft.add(isCraft.get(ii));
-            }
-
-            filtered.clear();
-            filtered.addAll(sortedStacks);
-
-            isCraft.clear();
-            isCraft.addAll(sortedIsCraft);
-
-            int totalSize = filtered.size();
-            int startIndex = value * 9;
-            int maxValue = 6;
-            if (this.container.base.sizeMode == 2) {
-                maxValue = 3;
-            }
-            if (this.container.base.sizeMode == 1) {
-                maxValue = 8;
-            }
-
-            int endIndex = Math.min(startIndex + maxValue * 9, totalSize);
-
-            for (int i = startIndex; i < endIndex; i++) {
-                ItemStack stack = filtered.get(i);
-                boolean craft = isCraft.get(i);
-                int visibleIndex = i - startIndex;
-
-                int x1 = 26 + ((visibleIndex % 9) * 18);
-                int x2 = x1 + 18;
-                int y1 = 18 + ((visibleIndex / 9) * 18);
-                int y2 = y1 + 18;
-                boolean inX = par1 >= x1 && par1 < x2;
-                boolean inY = par2 >= y1 && par2 < y2;
-
-                if (inX && inY) {
-                    hover = visibleIndex;
-                    this.hoveredJeiStack = stack;
-                    if (!craft) {
-                        SameStack sameStack = new SameStack(stack);
-                        Integer mapForCraft =
-                                this.container
-                                        .base
-                                        .network
-                                        .stacksMapCount
-                                        .getOrDefault(
-                                                BuiltInRegistries.ITEM
-                                                        .getKey(stack.getItem())
-                                                        .toString(),
-                                                new HashMap<>())
-                                        .getOrDefault(sameStack, 0);
-                        if (mapForCraft == 0) {
-                            this.drawTooltip(
-                                    poseStack,
-                                    par1,
-                                    par2,
-                                    stack,
-                                    Collections.singletonList(
-                                            Localization.translate("chance.ore")
-                                                    + String.valueOf(stack.getCount())));
-                        } else {
-                            this.drawTooltip(
-                                    poseStack,
-                                    par1,
-                                    par2,
-                                    stack,
-                                    Collections.singletonList(
-                                            Localization.translate("chance.ore")
-                                                    + String.valueOf(stack.getCount())
-                                                    + ", "
-                                                    + Localization.translate("iu.monitor.blocked")
-                                                    + mapForCraft));
-                        }
-                    } else
-                        this.drawTooltipOnlyName(
-                                poseStack,
-                                par1,
-                                par2,
-                                stack,
-                                Collections.singletonList(
-                                        Localization.translate("iu.monitor.can_create")));
-                    return;
-                }
+                this.drawTooltip(poseStack, par1, par2, stack, List.of(count));
             }
         }
         if (canCreate != null) {
@@ -1161,12 +933,8 @@ public class ScreenMonitor<T extends ContainerMonitor> extends ScreenMain<Contai
                     if (graphHoveredNodeId != null) {
                         CraftNode node = craftGraph.getNode(graphHoveredNodeId);
                         if (node != null) {
-                            poseStack.setTooltipForNextFrame(
-                                    this.font,
-                                    craftGraphRenderer.buildTooltip(node),
-                                    Optional.empty(),
-                                    par1,
-                                    par2);
+                            this.drawComponentTooltip(
+                                    poseStack, par1, par2, craftGraphRenderer.buildTooltip(node));
                         }
                     }
                 }
@@ -1521,207 +1289,17 @@ public class ScreenMonitor<T extends ContainerMonitor> extends ScreenMain<Contai
             return;
         }
 
-        List<SameStack> stacks = this.container.base.network.getStacks();
-        List<SameStack> creatable = this.container.base.network.getStacksCanCreate();
-
-        String query = searchField != null ? searchField.getValue().trim().toLowerCase() : "";
-        boolean searchActive = !query.isEmpty();
-        TagKey<Item> key = null;
-        boolean searchModId = false;
-        String modId = "";
-        if (query.startsWith("#") && query.length() >= 2) {
-            key = TagKey.create(Registries.ITEM, Identifier.tryParse(query.substring(1)));
-        }
-        if (query.startsWith("@") && query.length() >= 2) {
-            searchModId = true;
-            modId = query.substring(1);
-        }
-        List<ItemStack> filtered = new ArrayList<>();
-        List<Boolean> isCraft = new ArrayList<>();
-        switch (this.viewMode) {
-            case 0 -> {
-                for (SameStack s : stacks) {
-                    ItemStack stack = s.getStack();
-                    if (!searchActive
-                            || (key != null && stack.is(key))
-                            || (searchModId
-                                    && BuiltInRegistries.ITEM
-                                            .getKey(stack.getItem())
-                                            .getNamespace()
-                                            .startsWith(modId))
-                            || ChatFormatting.stripFormatting(
-                                            com.denfop.utils.ModUtils.cleanComponentString(
-                                                            stack.getHoverName().getString())
-                                                    .toLowerCase())
-                                    .startsWith(query)) {
-                        filtered.add(stack);
-                        isCraft.add(false);
-                    }
-                }
-                for (SameStack s : creatable) {
-                    ItemStack stack = s.getStack();
-                    if (!searchActive
-                            || (key != null && stack.is(key))
-                            || (searchModId
-                                    && BuiltInRegistries.ITEM
-                                            .getKey(stack.getItem())
-                                            .getNamespace()
-                                            .startsWith(modId))
-                            || ChatFormatting.stripFormatting(
-                                            com.denfop.utils.ModUtils.cleanComponentString(
-                                                            stack.getHoverName().getString())
-                                                    .toLowerCase())
-                                    .startsWith(query)) {
-                        filtered.add(stack);
-                        isCraft.add(true);
-                    }
-                }
-            }
-            case 1 -> {
-                for (SameStack s : stacks) {
-                    ItemStack stack = s.getStack();
-                    if (!searchActive
-                            || (key != null && stack.is(key))
-                            || (searchModId
-                                    && BuiltInRegistries.ITEM
-                                            .getKey(stack.getItem())
-                                            .getNamespace()
-                                            .startsWith(modId))
-                            || ChatFormatting.stripFormatting(
-                                            com.denfop.utils.ModUtils.cleanComponentString(
-                                                            stack.getHoverName().getString())
-                                                    .toLowerCase())
-                                    .startsWith(query)) {
-                        filtered.add(stack);
-                        isCraft.add(false);
-                    }
-                }
-            }
-            case 2 -> {
-                for (SameStack s : stacks) {
-                    ItemStack stack = s.getStack();
-                    if (!searchActive
-                            || (key != null && stack.is(key))
-                            || (searchModId
-                                    && BuiltInRegistries.ITEM
-                                            .getKey(stack.getItem())
-                                            .getNamespace()
-                                            .startsWith(modId))
-                            || ChatFormatting.stripFormatting(
-                                            com.denfop.utils.ModUtils.cleanComponentString(
-                                                            stack.getHoverName().getString())
-                                                    .toLowerCase())
-                                    .startsWith(query)) {
-                        PatternStack patternStack = container.base.network.findPatternFor(stack);
-                        if (patternStack != null) {
-                            filtered.add(stack);
-                            isCraft.add(patternStack != null);
-                        }
-                    }
-                }
-                for (SameStack s : creatable) {
-                    ItemStack stack = s.getStack();
-                    if (!searchActive
-                            || (key != null && stack.is(key))
-                            || (searchModId
-                                    && BuiltInRegistries.ITEM
-                                            .getKey(stack.getItem())
-                                            .getNamespace()
-                                            .startsWith(modId))
-                            || ChatFormatting.stripFormatting(
-                                            com.denfop.utils.ModUtils.cleanComponentString(
-                                                            stack.getHoverName().getString())
-                                                    .toLowerCase())
-                                    .startsWith(query)) {
-                        filtered.add(stack);
-                        isCraft.add(true);
-                    }
-                }
-            }
-        }
-
-        List<Integer> order = new ArrayList<>();
-        for (int ii = 0; ii < filtered.size(); ii++) {
-            order.add(ii);
-        }
-
-        List<ItemStack> finalFiltered1 = filtered;
-        Comparator<Integer> comparator =
-                Comparator.comparingInt(ii -> finalFiltered1.get(ii).getCount());
-
-        if (decreasing == 0) {
-            comparator = comparator.reversed();
-        }
-        Collator collator = Collator.getInstance(Minecraft.getInstance().getLocale());
-        collator.setStrength(Collator.PRIMARY);
-        if (decreasing == 2) {
-            List<ItemStack> finalFiltered2 = filtered;
-            comparator =
-                    Comparator.comparing(
-                            ii ->
-                                    com.denfop.utils.ModUtils.cleanComponentString(
-                                            finalFiltered2.get(ii).getHoverName().getString()),
-                            collator);
-        }
-
-        if (decreasing == 3) {
-            List<ItemStack> finalFiltered2 = filtered;
-            comparator =
-                    Comparator.comparing(
-                            ii ->
-                                    com.denfop.utils.ModUtils.cleanComponentString(
-                                            finalFiltered2.get(ii).getHoverName().getString()),
-                            collator.reversed());
-        }
-
-        order.sort(comparator);
-        List<ItemStack> sortedStacks = new ArrayList<>(filtered.size());
-        List<Boolean> sortedIsCraft = new ArrayList<>(isCraft.size());
-
-        for (int ii : order) {
-            sortedStacks.add(filtered.get(ii));
-            sortedIsCraft.add(isCraft.get(ii));
-        }
-
-        filtered.clear();
-        filtered.addAll(sortedStacks);
-
-        isCraft.clear();
-        isCraft.addAll(sortedIsCraft);
-        filtered = new ArrayList<>(filtered);
-        isCraft = new ArrayList<>(isCraft);
-        int totalSize = filtered.size();
-        int startIndex = value * 9;
-        int maxValue = 6;
-        if (this.container.base.sizeMode == 2) {
-            maxValue = 3;
-        }
-        if (this.container.base.sizeMode == 1) {
-            maxValue = 8;
-        }
-        int visibleSlots = maxValue * 9;
-
-        for (int visibleIndex = 0; visibleIndex < visibleSlots; visibleIndex++) {
-            int globalIndex = startIndex + visibleIndex;
-            if (globalIndex >= totalSize) break;
-
-            int x1 = 26 + ((visibleIndex % 9) * 18);
-            int x2 = x1 + 18;
-            int y1 = 17 + ((visibleIndex / 9) * 18);
-            int y2 = y1 + 18;
-
-            boolean inX = x >= x1 && x < x2;
-            boolean inY = y >= y1 && y < y2;
-
-            if (!(inX && inY)) continue;
+        for (int visibleIndex = 0; visibleIndex < visibleStorage.size(); visibleIndex++) {
+            if (!isOverStorageSlot(x, y, visibleIndex)) continue;
 
             boolean left = mouseKey.getValue() == 0;
             boolean right = mouseKey.getValue() == 1;
             boolean middle = mouseKey.getValue() == 2;
             boolean isShift = Keyboard.isKeyDown(Keyboard.KEY_LSHIFT);
             ItemStack carried = container.getCarried();
-            ItemStack stack = filtered.get(globalIndex);
-            boolean craft = isCraft.get(globalIndex);
+            StorageSlot slot = visibleStorage.get(visibleIndex);
+            ItemStack stack = slot.entry().getStack();
+            boolean craft = slot.craft();
 
             if (carried.isEmpty()) {
                 if (craft) {
@@ -1851,10 +1429,12 @@ public class ScreenMonitor<T extends ContainerMonitor> extends ScreenMain<Contai
                 return;
             }
         }
-        boolean inX = x >= 25 && x <= 186;
-
-        boolean inY = y >= 25 && y <= maxValue * 18 + 25;
-        if (inX && inY) {
+        int rows = switch (this.container.base.sizeMode) {
+            case 1 -> 8;
+            case 2 -> 3;
+            default -> 6;
+        };
+        if (x >= 25 && x < 25 + 9 * 18 && y >= 17 && y < 17 + rows * 18) {
             ItemStack carried = container.getCarried();
             ItemStack insert = carried.copy();
             boolean right = mouseKey.getValue() == 1;
@@ -1875,6 +1455,8 @@ public class ScreenMonitor<T extends ContainerMonitor> extends ScreenMain<Contai
     protected void drawGuiContainerBackgroundLayer(
             GuiGraphicsExtractor poseStack, float f, int x, int y) {
         super.drawGuiContainerBackgroundLayer(poseStack, f, x, y);
+        visibleStorage.clear();
+        hoveredStorageSlot = null;
 
         if (this.container.base.network == null) return;
         if (canCreate == null) {
@@ -2145,6 +1727,8 @@ public class ScreenMonitor<T extends ContainerMonitor> extends ScreenMain<Contai
             for (int i = startIndex; i < endIndex; i++) {
                 SameStack stack = filtered.get(i);
                 boolean craft = isCraft.get(i);
+                StorageSlot slot = new StorageSlot(stack, craft);
+                visibleStorage.add(slot);
 
                 int visibleIndex = i - startIndex;
                 int drawX = 26 + ((visibleIndex % 9) * 18);
@@ -2170,7 +1754,7 @@ public class ScreenMonitor<T extends ContainerMonitor> extends ScreenMain<Contai
                 poseStack
                         .pose()
                         .translate(
-                                getGuiLeft()
+                                leftPos
                                         + 30
                                         + ((visibleIndex % 9) * 18)
                                         + 12
@@ -2183,7 +1767,9 @@ public class ScreenMonitor<T extends ContainerMonitor> extends ScreenMain<Contai
 
                 poseStack.pose().popMatrix();
 
-                if (hover == visibleIndex) {
+                if (isOverStorageSlot(x - guiLeft(), y - guiTop(), visibleIndex)) {
+                    hoveredStorageSlot = slot;
+                    poseStack.nextStratum();
                     renderSlotHighlight(
                             poseStack, guiLeft + drawX, guiTop + drawY, 0, MONITOR_SLOT_HIGHLIGHT);
                 }
@@ -2413,6 +1999,12 @@ public class ScreenMonitor<T extends ContainerMonitor> extends ScreenMain<Contai
                 createButton.drawBackground(poseStack, guiLeft, guiTop);
             }
         }
+    }
+
+    private static boolean isOverStorageSlot(int mouseX, int mouseY, int index) {
+        int x = 25 + (index % 9) * 18;
+        int y = 17 + (index / 9) * 18;
+        return mouseX >= x && mouseX < x + 18 && mouseY >= y && mouseY < y + 18;
     }
 
     @Override

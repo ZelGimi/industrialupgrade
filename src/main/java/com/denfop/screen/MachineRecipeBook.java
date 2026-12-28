@@ -12,6 +12,8 @@ import com.denfop.recipe.InputFluidStack;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.fluids.FluidStack;
+import org.jetbrains.annotations.Nullable;
+
 import java.util.*;
 
 final class MachineRecipeBook {
@@ -70,11 +72,16 @@ final class MachineRecipeBook {
     private static final Map<String, CachedCategory> CATEGORY_CACHE = new HashMap<>();
     private static net.minecraft.world.item.crafting.RecipeManager cachedManager;
 
-    private static Category category(
+    @Nullable
+    static Category category(
             String name,
-            List<BaseMachineRecipe> items,
-            List<BaseFluidMachineRecipe> fluids,
+            @Nullable List<BaseMachineRecipe> itemRecipes,
+            List<BaseFluidMachineRecipe> fluidRecipes,
             net.minecraft.world.item.crafting.RecipeManager manager) {
+        List<BaseMachineRecipe> items = itemRecipes == null ? List.of() : List.copyOf(itemRecipes);
+        List<BaseFluidMachineRecipe> fluids = List.copyOf(fluidRecipes);
+        if (items.isEmpty() && fluids.isEmpty()) return null;
+
         if (cachedManager != manager) {
             CATEGORY_CACHE.clear();
             cachedManager = manager;
@@ -360,10 +367,12 @@ final class MachineRecipeBook {
         var server = Minecraft.getInstance().getSingleplayerServer();
         var manager = server == null ? null : server.getRecipeManager();
         for (String name : names) {
-            var items = List.copyOf(Recipes.recipes.getRecipeList(name));
-            var fluids = List.copyOf(Recipes.recipes.getRecipeFluid().getRecipeList(name));
-            if (!items.isEmpty() || !fluids.isEmpty())
-                categories.add(category(name, items, fluids, manager));
+            Category category = category(
+                    name,
+                    Recipes.recipes.getRecipeList(name),
+                    Recipes.recipes.getRecipeFluid().getRecipeList(name),
+                    manager);
+            if (category != null) categories.add(category);
         }
         return List.copyOf(categories);
     }

@@ -1,7 +1,7 @@
 package com.denfop.render.gascombiner;
 
+import com.denfop.render.base.AnimationRenderer;
 import com.denfop.blockentity.mechanism.BlockEntityGasCombiner;
-import com.denfop.blockentity.mechanism.GasCombinerVisualState;
 import com.denfop.blocks.mechanism.BlockBaseMachine3Entity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
@@ -38,7 +38,7 @@ import java.util.List;
 import java.util.HashMap;
 import java.util.Map;
 
-public final class GasCombinerRenderer
+public final class GasCombinerRenderer extends AnimationRenderer
         implements BlockEntityRenderer<BlockEntityGasCombiner, GasCombinerRenderer.State> {
     private static final List<String> PARTS = List.of("needle1", "needle2", "needle3", "needle4");
     private static final StandaloneModelKey<Map<String, List<BlockStateModelPart>>> MODEL_KEY =
@@ -155,12 +155,7 @@ public final class GasCombinerRenderer
         BlockEntityRenderer.super.extractRenderState(tile, state, partial, camera, breakProgress);
         var visual = tile.gasVisual;
         state.yaw =
-                switch (tile.getFacing()) {
-                    case EAST -> -90F;
-                    case SOUTH -> 180F;
-                    case WEST -> 90F;
-                    default -> 0F;
-                };
+                yaw(tile.getFacing());
         for (int i = 0; i < state.gauges.length; i++) state.gauges[i] = visual.gauge(i, partial);
         state.inlet = visual.inlet(partial);
         state.outlet = visual.outlet(partial);

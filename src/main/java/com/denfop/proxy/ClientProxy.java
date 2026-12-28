@@ -1,5 +1,27 @@
 package com.denfop.proxy;
 
+import com.denfop.blockentity.mechanism.BlockEntityPalletGenerator;
+import com.denfop.blockentity.mechanism.BlockEntityReactorSafetyDoom;
+import com.denfop.blockentity.storage.BlockEntityEntityStorageCells;
+import com.denfop.blocks.mechanism.BlockStorageSystemEntity;
+import com.denfop.render.storage.StorageDriveRenderer;
+import com.denfop.blockentity.base.BlockEntityAntiMagnet;
+import com.denfop.blockentity.mechanism.BlockEntityPurifierSoil;
+import com.denfop.blockentity.mechanism.generator.things.fluid.BlockEntityAirCollector;
+import com.denfop.render.animation.AirSeparationRenderer;
+import com.denfop.render.animation.SoilPurifierRenderer;
+import com.denfop.render.animation.AntiMagnetRenderer;
+import com.denfop.render.animation.RadioisotopeGeneratorRenderer;
+import com.denfop.render.animation.ReactorSafetyDomeRenderer;
+import com.denfop.blocks.FluidName;
+import com.denfop.register.FluidHandler;
+import net.minecraft.client.Camera;
+import net.minecraft.client.renderer.block.FluidModel;
+import net.minecraft.client.renderer.fog.FogData;
+import net.minecraft.client.renderer.fog.environment.FogEnvironment;
+import net.minecraft.client.resources.model.sprite.Material;
+import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
+import org.jspecify.annotations.Nullable;
 import com.denfop.Constants;
 import com.denfop.datagen.ModItemModelProvider;
 import com.denfop.register.Register;
@@ -155,6 +177,15 @@ import static com.denfop.register.Register.inventory_container;
 
 public class ClientProxy extends CommonProxy {
 
+    private static final IClientFluidTypeExtensions FLUID_FOG = new IClientFluidTypeExtensions() {
+        @Override
+        public void modifyFogRender(Camera camera, @Nullable FogEnvironment environment,
+                                    float renderDistance, float partialTick, FogData fog) {
+            fog.environmentalStart = 1.0F;
+            fog.environmentalEnd = 6.0F;
+        }
+    };
+
     List<IProperties> propertiesList = new ArrayList<>();
 
     public ClientProxy() {
@@ -169,40 +200,87 @@ public class ClientProxy extends CommonProxy {
 
         modEventBus.addListener(this::registerItemModels);
         modEventBus.addListener(this::registerModelLoaders);
-        modEventBus.addListener(CropStageModel::registerTemplates);
-        modEventBus.addListener(CropStageModel::install);
-        modEventBus.addListener(GasCombinerRenderer::registerModels);
-        modEventBus.addListener(GasCombinerRenderer::installModels);
-        modEventBus.addListener(GasCombinerRenderer::registerRenderers);
-        modEventBus.addListener(ElementalAssemblerRenderer::registerModels);
-        modEventBus.addListener(ElementalAssemblerRenderer::installModels);
-        modEventBus.addListener(ElementalAssemblerRenderer::registerRenderers);
-        modEventBus.addListener(com.denfop.render.animation.IndustrialVisualRegistration::register);
-        modEventBus.addListener(com.denfop.render.animation.EnvironmentalVisualRegistration::register);
-        modEventBus.addListener(RotorAssemblyRenderer::registerModels);
-        modEventBus.addListener(RotorAssemblyRenderer::installModels);
-        modEventBus.addListener(RotorAssemblyRenderer::registerRenderers);
-        modEventBus.addListener(AerospaceAssemblyRenderer::registerModels);
-        modEventBus.addListener(AerospaceAssemblyRenderer::installModels);
-        modEventBus.addListener(AerospaceAssemblyRenderer::registerRenderers);
-        modEventBus.addListener(EnergyMatterRenderer::registerModels);
-        modEventBus.addListener(EnergyMatterRenderer::installModels);
-        modEventBus.addListener(EnergyMatterRenderer::registerRenderers);
-        modEventBus.addListener(PrimalMachineAnimation::registerModels);
-        modEventBus.addListener(PrimalMachineAnimation::installModels);
-        modEventBus.addListener(PrimalMachineAnimation::registerRenderers);
-        modEventBus.addListener(MachineryRenderer::registerModels);
-        modEventBus.addListener(MachineryRenderer::installModels);
-        modEventBus.addListener(MachineryRenderer::registerRenderers);
         modEventBus.addListener(this::registerItemProperties);
         modEventBus.addListener(this::onRegisterGuiOverlays);
-        modEventBus.addListener(this::onRegisterBlockColors);
         modEventBus.addListener(this::registerClientExtensions);
         modEventBus.addListener(this::registerTooltipFactories);
+        modEventBus.addListener(this::registerStandaloneModels);
+        modEventBus.addListener(this::installBakedModels);
+        modEventBus.addListener(this::onRegisterCustomEnvironmentEffectRenderer);
+        modEventBus.addListener(this::onRegisterFluidModels);
+        modEventBus.addListener(this::onRegisterPictureInPictureRenderers);
+        modEventBus.addListener(this::onRegisterRenderPipelines);
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent.LoggingOut event) -> {
+            com.denfop.datagen.loader.SpeciesDataLoader.disconnectClient();
+            com.denfop.api.gassensor.GasSensorClientCache.clear();
+            com.denfop.client.vein.VeinSurveyClientCache.clear();
+        });
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.RenderGuiLayerEvent.Post event) -> com.denfop.api.gassensor.GasSensorOverlayRenderer.render(event.getGuiGraphics()));
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.RenderLevelStageEvent.AfterTranslucentBlocks event) -> com.denfop.api.gassensor.GasSensorOverlayRenderer.renderWorld(event));
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.RenderGuiEvent.Post event) -> com.denfop.client.vein.VeinSurveyCompassOverlayRenderer.render(event.getGuiGraphics()));
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.RenderLevelStageEvent.AfterTranslucentBlocks event) -> com.denfop.client.vein.VeinSurveyCompassOverlayRenderer.renderWorld(event));
         NeoForge.EVENT_BUS.register(this);
         NeoForge.EVENT_BUS.register(new EventAutoQuests());
 
         new GlobalRenderManager();
+    }
+
+    private void registerStandaloneModels(ModelEvent.RegisterStandalone event) {
+        CropStageModel.registerTemplates(event);
+        GasCombinerRenderer.registerModels(event);
+        ElementalAssemblerRenderer.registerModels(event);
+        RotorAssemblyRenderer.registerModels(event);
+        AerospaceAssemblyRenderer.registerModels(event);
+        EnergyMatterRenderer.registerModels(event);
+        PrimalMachineAnimation.registerModels(event);
+        MachineryRenderer.registerModels(event);
+    }
+
+    private void installBakedModels(ModelEvent.ModifyBakingResult event) {
+        CropStageModel.install(event);
+        GasCombinerRenderer.installModels(event);
+        ElementalAssemblerRenderer.installModels(event);
+        RotorAssemblyRenderer.installModels(event);
+        AerospaceAssemblyRenderer.installModels(event);
+        EnergyMatterRenderer.installModels(event);
+        PrimalMachineAnimation.installModels(event);
+        MachineryRenderer.installModels(event);
+    }
+
+    private void onRegisterCustomEnvironmentEffectRenderer(net.neoforged.neoforge.client.event.RegisterCustomEnvironmentEffectRendererEvent event) {
+        event.registerSkyboxRenderer(com.denfop.api.space.dimension.SpaceDimensionProfile.SKYBOX_RENDERER,
+                new com.denfop.api.space.dimension.client.SpaceSkyRenderer());
+    }
+
+    private void onRegisterFluidModels(net.neoforged.neoforge.client.event.RegisterFluidModelsEvent event) {
+        for (FluidName name : FluidName.values()) {
+            FluidHandler handler = name.getHandler();
+            if (handler == null) {
+                continue;
+            }
+            Material still = new Material(name.getTextureLocation(false));
+            Material flowing = new Material(name.getTextureLocation(true));
+            event.register(new FluidModel.Unbaked(still, flowing, still, null, null), handler.source, handler.flowing);
+        }
+    }
+
+    private void onRegisterPictureInPictureRenderers(net.neoforged.neoforge.client.event.RegisterPictureInPictureRenderersEvent event) {
+        com.denfop.api.multiblock.preview.MultiblockPreviewPictureInPicture.register(event);
+        com.denfop.screen.ScannerPreviewPictureInPicture.register(event);
+        com.denfop.screen.VeinScannerPictureInPicture.register(event);
+        com.denfop.screen.cable.CablePreviewPictureInPicture.register(event);
+    }
+
+    private void onRegisterRenderPipelines(net.neoforged.neoforge.client.event.RegisterRenderPipelinesEvent event) {
+        com.denfop.render.streak.EventSpectralSuitEffect.Registration.registerPipeline(event);
+        com.denfop.api.multiblock.preview.BrightMultiblockGeometry.registerPipelines(event);
+        com.denfop.api.space.dimension.client.SpaceSkyRenderer.registerPipelines(event);
+        com.denfop.client.gui.GuiColorMesh.registerPipeline(event);
+        com.denfop.client.space.TeleportPostProcessor.register(event);
+        com.denfop.render.base.SpacePreviewGeometry.registerPipelines(event);
+        com.denfop.render.base.WorldOverlayRenderTypes.registerPipelines(event);
+        com.denfop.render.heat.MachineHeatRenderType.registerPipeline(event);
+        com.denfop.render.streak.PlayerStreakPreviewRenderer.registerPipeline(event);
     }
 
     public void registerTooltipFactories(RegisterClientTooltipComponentFactoriesEvent event) {
@@ -210,6 +288,12 @@ public class ClientProxy extends CommonProxy {
     }
 
     public void registerClientExtensions(RegisterClientExtensionsEvent event) {
+        for (FluidName name : FluidName.values()) {
+            FluidHandler handler = name.getHandler();
+            if (handler != null) {
+                event.registerFluidType(FLUID_FOG, handler.getFluidType());
+            }
+        }
         Item[] armorItems = BuiltInRegistries.ITEM.stream()
                 .filter(IndustrialArmorItem.class::isInstance)
                 .toArray(Item[]::new);
@@ -226,13 +310,11 @@ public class ClientProxy extends CommonProxy {
     }
 
     public void onRegisterGuiOverlays(RegisterGuiLayersEvent event) {
+        event.registerAboveAll(Identifier.tryBuild(Constants.MOD_ID, "ability_hud"), new com.denfop.client.ability.AbilityHudOverlay());
+        com.denfop.client.space.SpaceTeleportClientOverlays.register(event);
         event.registerBelowAll(Identifier.fromNamespaceAndPath(Constants.MOD_ID, "pollution_visual_overlay"), PollutionScreenOverlay.INSTANCE);
     }
 
-
-    public void onRegisterBlockColors(RegisterColorHandlersEvent.BlockTintSources event) {
-        PollutionEnvironmentBlockColors.register(event);
-    }
 
     private Map<String, CropRegistryData.StageVisual> lastCropStages = Map.of();
 
@@ -274,6 +356,18 @@ public class ClientProxy extends CommonProxy {
     }
 
     public void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerBlockEntityRenderer((BlockEntityType<BlockEntityAirCollector>) (BlockEntityType<?>)
+                BlockBaseMachine3Entity.aircollector.getBlockType(), AirSeparationRenderer::new);
+        event.registerBlockEntityRenderer((BlockEntityType<BlockEntityPurifierSoil>) (BlockEntityType<?>)
+                BlockBaseMachine3Entity.purifier_soil.getBlockType(), SoilPurifierRenderer::new);
+        event.registerBlockEntityRenderer((BlockEntityType<BlockEntityAntiMagnet>) (BlockEntityType<?>)
+                BlockBaseMachine3Entity.antimagnet.getBlockType(), AntiMagnetRenderer::new);
+        event.registerBlockEntityRenderer((BlockEntityType<BlockEntityPalletGenerator>) (BlockEntityType<?>)
+                BlockBaseMachine3Entity.pallet_generator.getBlockType(), RadioisotopeGeneratorRenderer::new);
+        event.registerBlockEntityRenderer((BlockEntityType<BlockEntityReactorSafetyDoom>) (BlockEntityType<?>)
+                BlockBaseMachine3Entity.reactor_safety_doom.getBlockType(), ReactorSafetyDomeRenderer::new);
+        event.registerBlockEntityRenderer((BlockEntityType<BlockEntityEntityStorageCells>) (BlockEntityType<?>)
+                BlockStorageSystemEntity.storage_cells.getBlockType(), StorageDriveRenderer::new);
         com.denfop.render.storage.StorageDisplayRenderer.register(event);
         event.registerBlockEntityRenderer((BlockEntityType<? extends BlockEntityMiniSmeltery>)
                 IUItem.mini_smeltery.getBlock(BlockMiniSmelteryEntity.mini_smeltery).getValue().getBlockType(), RenderMiniSmeltery::new);
@@ -367,6 +461,13 @@ public class ClientProxy extends CommonProxy {
         event.registerBlockEntityRenderer((BlockEntityType<? extends BlockEntityLiquedTank>) IUItem.creativeBlock.getBlock(BlockCreativeBlocksEntity.creative_tank_storage).getValue().getBlockType(), TileEntityTankRender::new);
         event.registerBlockEntityRenderer((BlockEntityType<? extends BlockEntityAutoLatexCollector>) IUItem.basemachine2.getBlock(BlockBaseMachine3Entity.auto_latex_collector).getValue().getBlockType(), TileEntityRenderAutoLatexCollector::new);
         event.registerBlockEntityRenderer((BlockEntityType<? extends BlockEntityApiary>) IUItem.apiary.getBlock(BlockApiaryEntity.apiary).getValue().getBlockType(), TileEntityRenderApiary::new);
+        GasCombinerRenderer.registerRenderers(event);
+        ElementalAssemblerRenderer.registerRenderers(event);
+        RotorAssemblyRenderer.registerRenderers(event);
+        AerospaceAssemblyRenderer.registerRenderers(event);
+        EnergyMatterRenderer.registerRenderers(event);
+        PrimalMachineAnimation.registerRenderers(event);
+        MachineryRenderer.registerRenderers(event);
     }
 
     @SubscribeEvent
@@ -459,6 +560,7 @@ public class ClientProxy extends CommonProxy {
                 return biome.is(BiomeTags.IS_JUNGLE) ? 0xFF0C5220 : color(state);
             }
         }), IUItem.leaves.getBlock().get());
+        PollutionEnvironmentBlockColors.register(event);
     }
 
     public void registerMenu(RegisterMenuScreensEvent event) {
@@ -506,6 +608,8 @@ public class ClientProxy extends CommonProxy {
     }
 
     public void registerKeys(RegisterKeyMappingsEvent event) {
+        com.denfop.client.vein.VeinMaskDebugClientEvents.registerKeyMapping(event);
+        com.denfop.client.intro.IntroClientEvents.registerKeys(event);
         ((KeyboardClient) IUCore.keyboard).register(event);
     }
 

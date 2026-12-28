@@ -1,5 +1,6 @@
 package com.denfop.render.oilquarry;
 
+import com.denfop.render.base.AnimationRenderer;
 import com.denfop.Constants;
 import com.denfop.blockentity.base.BlockEntityBase;
 import com.denfop.blockentity.base.BlockEntityQuarryVein;
@@ -10,7 +11,6 @@ import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.block.dispatch.BlockStateModelPart;
-import net.minecraft.client.renderer.block.dispatch.Variant;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
@@ -18,9 +18,6 @@ import net.minecraft.client.renderer.feature.ModelFeatureRenderer.CrumblingOverl
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.client.resources.model.ModelBaker;
-import net.minecraft.client.resources.model.ModelDebugName;
-import net.minecraft.client.resources.model.SimpleModelWrapper;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
@@ -29,8 +26,6 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.ModelEvent;
-import net.neoforged.neoforge.client.model.standalone.StandaloneModelKey;
-import net.neoforged.neoforge.client.model.standalone.UnbakedStandaloneModel;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Matrix4f;
 
@@ -41,7 +36,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.WeakHashMap;
 
-public final class MachineryRenderer
+public final class MachineryRenderer extends AnimationRenderer
         implements BlockEntityRenderer<BlockEntityBase, MachineryRenderer.State> {
     private static final List<String> DRILL_PARTS =
             List.of("drive", "spindle", "middle", "tip", "rest");
@@ -70,7 +65,8 @@ public final class MachineryRenderer
     public MachineryRenderer(BlockEntityRendererProvider.Context context) {}
 
     private static void add(String path) {
-        MODELS.put(path, new PartModel(path));
+        MODELS.put(path, new PartModel(Identifier.fromNamespaceAndPath(
+            Constants.MOD_ID, "block/animation/machinery/" + path)));
     }
 
     private static MechanicalAnimationState.Quality readQuality() {
@@ -83,13 +79,12 @@ public final class MachineryRenderer
     }
 
     public static void registerModels(ModelEvent.RegisterStandalone event) {
-        for (PartModel model : MODELS.values()) event.register(model.key, model);
+        for (PartModel model : MODELS.values()) model.register(event);
     }
 
     public static void installModels(ModelEvent.ModifyBakingResult event) {
         for (PartModel model : MODELS.values()) {
-            var parts = event.getBakingResult().standaloneModels().get(model.key);
-            model.parts = parts == null ? List.of() : parts;
+            model.install(event);
         }
     }
 
@@ -212,12 +207,7 @@ public final class MachineryRenderer
         var pose = new PoseStack();
         var facing = tile.getFacing();
         float yaw =
-                switch (facing) {
-                    case EAST -> -90;
-                    case SOUTH -> 180;
-                    case WEST -> 90;
-                    default -> 0;
-                };
+                yaw(facing);
         pose.translate(.5, .5, .5);
         pose.mulPose(Axis.YP.rotationDegrees(yaw));
         if (facing == Direction.UP) pose.mulPose(Axis.XP.rotationDegrees(90));
@@ -340,7 +330,7 @@ public final class MachineryRenderer
     }
 
     private static void capture(State state, PoseStack pose, String name) {
-        var parts = MODELS.get(name).parts;
+        var parts = MODELS.get(name).parts();
         if (!parts.isEmpty())
             state.parts.add(new Placement(parts, new Matrix4f(pose.last().pose())));
     }
@@ -379,36 +369,5 @@ public final class MachineryRenderer
         }
     }
 
-    private static final class PartModel
-            implements UnbakedStandaloneModel<List<BlockStateModelPart>> {
-        private final Identifier model;
-        private final StandaloneModelKey<List<BlockStateModelPart>> key;
-        private volatile List<BlockStateModelPart> parts = List.of();
 
-        PartModel(String name) {
-            model =
-                    Identifier.fromNamespaceAndPath(
-                            Constants.MOD_ID, "block/animation/machinery/" + name);
-            key = new StandaloneModelKey<>(model::toString);
-        }
-
-        @Override
-        public void resolveDependencies(Resolver resolver) {
-            resolver.markDependency(model);
-        }
-
-        @Override
-        public List<BlockStateModelPart> bake(ModelBaker baker, ModelDebugName debugName) {
-            var resolved = baker.getModel(model);
-            var textures = resolved.getTopTextureSlots();
-            return List.of(
-                    new SimpleModelWrapper(
-                            resolved.bakeTopGeometry(
-                                    textures,
-                                    baker,
-                                    Variant.SimpleModelState.DEFAULT.asModelState()),
-                            resolved.getTopAmbientOcclusion(),
-                            resolved.resolveParticleMaterial(textures, baker)));
-        }
-    }
 }
