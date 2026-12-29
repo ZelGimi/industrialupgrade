@@ -1,120 +1,205 @@
-# Smeltery recipes
+---
+---
+# Smeltery Recipes Documentation
 
-Use `industrialupgrade:smeltery` for the main smeltery table, `industrialupgrade:smeltery_mix` for mixing, and `industrialupgrade:smeltery_separate` for separation. Copy the structure from the corresponding shipped file. Keep the entry-level flags that identify the item and fluid variants in the main table.
+This document explains how to define and add recipes for the **Smeltery** system using JSON configuration files.
 
-## Main smeltery table
+---
 
-`data/industrialupgrade/recipe/smeltery/aluminium_ingot_iufluidaluminium.json`
-
-Same JSON on both branches.
+## JSON Structure
 
 ```json
 {
   "type": "industrialupgrade:smeltery",
+  "operation": "<operation_type>",
   "inputs": [
     {
-      "type": "tag",
-      "amount": 1,
-      "id": "c:ingots/aluminium",
-      "toFluidRecipe": false
-    },
-    {
-      "type": "tag",
-      "amount": 1,
-      "id": "c:ingots/aluminium",
-      "toFluidRecipe": true
+      "type": "<item|fluid|tag>",
+      "id": "<namespace:id>",
+      "amount": <integer>
     }
   ],
-  "isFluidRecipe": true,
+  "outputs": [
+    {
+      "type": "<item|fluid|tag>",
+      "id": "<namespace:id>",
+      "amount": <integer>
+    }
+  ]
+}
+```
+
+### Fields
+
+* **operation** – Defines the recipe type.
+
+  * `furnace`
+  * `castings_ingot`
+  * `castings_gear`
+  * `mix`
+
+* **inputs** – A list of recipe inputs. Each input can be:
+
+  * `item` – Requires an item ID from the `item` registry.
+  * `fluid` – Requires a fluid ID from the `fluid` registry.
+  * `tag` – Requires an ore dictionary tag.
+
+* **outputs** – A list of recipe outputs. Same format as inputs.
+
+* **amount** – Stack size for items, or millibuckets (mB) for fluids.
+
+---
+
+## Recipe Types
+
+### 1. Furnace Recipe (`furnace`)
+
+Converts an **item input** into a **fluid output**.
+
+**Example:** Smelting Iron Ore into Molten Iron.
+
+```json
+{
+  "type": "industrialupgrade:smeltery",
+  "operation": "furnace",
+  "inputs": [
+    {
+      "type": "item",
+      "id": "minecraft:iron_ore",
+      "amount": 1
+    }
+  ],
+  "outputs": [
+    {
+      "type": "fluid",
+      "id": "iu:molten_iron",
+      "amount": 144
+    }
+  ]
+}
+```
+
+---
+
+### 2. Ingot Casting (`castings_ingot`)
+
+Casts a **fluid input** into an **item output (ingot)**.
+
+**Example:** Casting Molten Iron into Iron Ingot.
+
+```json
+{
+  "type": "industrialupgrade:smeltery",
+  "operation": "castings_ingot",
+  "inputs": [
+    {
+      "type": "fluid",
+      "id": "iu:molten_iron",
+      "amount": 144
+    }
+  ],
   "outputs": [
     {
       "type": "item",
-      "amount": 1,
-      "id": "industrialupgrade:itemingots/aluminium_ingot",
-      "toFluidRecipe": false
-    },
-    {
-      "type": "fluid",
-      "amount": 90,
-      "id": "industrialupgrade:iufluidaluminium",
-      "toFluidRecipe": true
+      "id": "minecraft:iron_ingot",
+      "amount": 1
     }
   ]
 }
 ```
 
-[26.1 source](https://github.com/ZelGimi/industrialupgrade/blob/26.1/src/generated/resources/data/industrialupgrade/recipe/smeltery/aluminium_ingot_iufluidaluminium.json) · [1.21.1 source](https://github.com/ZelGimi/industrialupgrade/blob/1.21.1-dev/src/generated/resources/data/industrialupgrade/recipe/smeltery/aluminium_ingot_iufluidaluminium.json)
+---
 
-## Mixing
+### 3. Gear Casting (`castings_gear`)
 
-`data/industrialupgrade/recipe/smeltery_mix/iufluidaluminiumbronze.json`
+Casts a **fluid input** into an **item output (gear)**.
 
-Same JSON on both branches.
+**Example:** Casting Molten Iron into Iron Gear.
 
 ```json
 {
-  "type": "industrialupgrade:smeltery_mix",
+  "type": "industrialupgrade:smeltery",
+  "operation": "castings_gear",
   "inputs": [
     {
       "type": "fluid",
-      "amount": 180,
-      "id": "industrialupgrade:iufluidaluminium",
-      "toFluidRecipe": true
-    },
-    {
-      "type": "fluid",
-      "amount": 90,
-      "id": "industrialupgrade:iufluidbronze",
-      "toFluidRecipe": true
+      "id": "iu:molten_iron",
+      "amount": 576
     }
   ],
-  "isFluidRecipe": true,
   "outputs": [
     {
-      "type": "fluid",
-      "amount": 90,
-      "id": "industrialupgrade:iufluidaluminiumbronze",
-      "toFluidRecipe": true
+      "type": "item",
+      "id": "iu:iron_gear",
+      "amount": 1
     }
   ]
 }
 ```
 
-[26.1 source](https://github.com/ZelGimi/industrialupgrade/blob/26.1/src/generated/resources/data/industrialupgrade/recipe/smeltery_mix/iufluidaluminiumbronze.json) · [1.21.1 source](https://github.com/ZelGimi/industrialupgrade/blob/1.21.1-dev/src/generated/resources/data/industrialupgrade/recipe/smeltery_mix/iufluidaluminiumbronze.json)
+---
 
-## Separation
+### 4. Fluid Mixing (`mix`)
 
-`data/industrialupgrade/recipe/smeltery_separate/iufluidarsenicum_iufluidgallium.json`
+Mixes **two or more fluid inputs** into a new **fluid output**.
 
-Same JSON on both branches.
+**Example:** Mixing Molten Copper and Molten Tin into Molten Bronze.
 
 ```json
 {
-  "type": "industrialupgrade:smeltery_separate",
+  "type": "industrialupgrade:smeltery",
+  "operation": "mix",
   "inputs": [
     {
       "type": "fluid",
-      "amount": 90,
-      "id": "industrialupgrade:iufluidarsenicum_gallium",
-      "toFluidRecipe": true
-    }
-  ],
-  "isFluidRecipe": true,
-  "outputs": [
-    {
-      "type": "fluid",
-      "amount": 180,
-      "id": "industrialupgrade:iufluidarsenicum",
-      "toFluidRecipe": true
+      "id": "iu:molten_copper",
+      "amount": 144
     },
     {
       "type": "fluid",
-      "amount": 90,
-      "id": "industrialupgrade:iufluidgallium",
-      "toFluidRecipe": true
+      "id": "iu:molten_tin",
+      "amount": 48
+    }
+  ],
+  "outputs": [
+    {
+      "type": "fluid",
+      "id": "iu:molten_bronze",
+      "amount": 192
     }
   ]
 }
 ```
 
-[26.1 source](https://github.com/ZelGimi/industrialupgrade/blob/26.1/src/generated/resources/data/industrialupgrade/recipe/smeltery_separate/iufluidarsenicum_iufluidgallium.json) · [1.21.1 source](https://github.com/ZelGimi/industrialupgrade/blob/1.21.1-dev/src/generated/resources/data/industrialupgrade/recipe/smeltery_separate/iufluidarsenicum_iufluidgallium.json)
+---
+
+## Notes
+
+* **144 mB** = 1 ingot (standard unit).
+* Tags can be used as inputs to generalize recipes.
+* Only valid combinations of `operation` + `inputs`/`outputs` will be registered.
+
+---
+
+## Template
+
+```json
+{
+  "type": "industrialupgrade:smeltery",
+  "operation": "<furnace|castings_ingot|castings_gear|mix>",
+  "inputs": [
+    {
+      "type": "<item|fluid|tag>",
+      "id": "<namespace:id>",
+      "amount": <integer>
+    }
+  ],
+  "outputs": [
+    {
+      "type": "<item|fluid|tag>",
+      "id": "<namespace:id>",
+      "amount": <integer>
+    }
+  ]
+}
+```
