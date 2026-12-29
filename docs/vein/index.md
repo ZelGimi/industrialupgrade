@@ -1,133 +1,62 @@
----
-description: Creating JSON Vein 
----
+# Veins and ore placement
 
-# Creating Vein 
+Vein definitions and ordinary ore placement have separate loaders and paths.
 
-This document describes how to create **custom ore veins** in IndustrialUpgrade using JSON files. These veins define where ores generate, their probabilities, colors, and associated deposit blocks.
+- `vein` defines Industrial Upgrade veins. `type` selects the vein kind. `inputs` identifies ores and their chances. The built-in format also includes fields such as `meta`, `deposit_meta`, `heavy_ore`, `colors` and `enabled`. Copy a file for the same vein kind when editing an existing vein.
+- `orespawn` controls ordinary ore placement. It identifies the replacement block, the ore block, height bounds, size bounds, per-chunk vein count bounds and chance. Test world-generation changes in newly generated chunks.
 
----
+## Vein example
 
-## Basic JSON Structure
+`data/industrialupgrade/vein/alfildit.json`
 
-Each vein is described in a JSON file located under the `data/modid/vein/` directory.
+Same JSON on both branches.
 
 ```json
 {
+  "type": "small",
+  "colors": [],
+  "deposit_meta": 9,
+  "enabled": true,
+  "heavy_ore": {
+    "id": "industrialupgrade:heavyore/alfildit",
+    "meta": 9
+  },
   "inputs": [
     {
-      "id": "minecraft:iron_ore",
-      "chance": 80
+      "chance": 50,
+      "id": "industrialupgrade:baseore/cobalt",
+      "meta": 4
     },
     {
-      "id": "minecraft:coal_ore",
-      "chance": 20
+      "chance": 50,
+      "id": "industrialupgrade:baseore/nickel",
+      "meta": 6
     }
   ],
-  "colors": [ // Additionally, not necessarily
-    {
-      "id": "minecraft:coal_ore",
-      "color": 16777215
-    },
-    {
-      "id": "minecraft:iron_ore",
-      "color": 13421772
-    }
-  ],
-  "deposit": [
-    {
-      "id": "minecraft:stone"
-    }
-  ]
+  "meta": 9
 }
 ```
 
----
+[26.1 source](https://github.com/ZelGimi/industrialupgrade/blob/26.1/src/generated/resources/data/industrialupgrade/vein/alfildit.json) · [1.21.1 source](https://github.com/ZelGimi/industrialupgrade/blob/1.21.1-dev/src/generated/resources/data/industrialupgrade/vein/alfildit.json)
 
-## Field Descriptions
+## Ore placement example
 
-### **`inputs`** *(List of Objects)*
-Defines which ores appear in the vein and their probability.
-- **`id`** *(string)* → Block ID of the ore (e.g., `minecraft:iron_ore`).
-- **`chance`** *(int, default = 100)* → Probability of this ore being selected when generating.
+`data/industrialupgrade/orespawn/aluminium.json`
 
-### **`colors`** *(List of Objects)*
-Defines vein coloring for the minimap or visualization systems in Vein Sencor.
-- **`id`** *(string)* → Block ID associated with this color.
-- **`color`** *(int, default = white)* → Integer RGBA color value (use converter if needed).
-
-### **`deposit`** *(List of Objects)*
-Defines which blocks make up the deposit around the ores.
-- **`id`** *(string)* → Block ID of the deposit material (e.g., `minecraft:stone`).
-
----
-
-## Example Vein JSON
+Same JSON on both branches.
 
 ```json
 {
-  "inputs": [
-    { "id": "minecraft:diamond_ore", "chance": 5 },
-    { "id": "minecraft:emerald_ore", "chance": 2 },
-    { "id": "minecraft:lapis_ore", "chance": 10 }
-  ],
-  "colors": [
-    { "id": "minecraft:diamond_ore", "color": 65535 },
-    { "id": "minecraft:emerald_ore", "color": 65280 },
-    { "id": "minecraft:lapis_ore", "color": 255 }
-  ],
-  "deposit": [
-    { "id": "minecraft:deepslate" }
-  ]
+  "replace_block": "minecraft:stone",
+  "min_height": 0,
+  "max_height": 56,
+  "min_vein_size": 3,
+  "max_vein_size": 7,
+  "min_veins_per_chunk": 10,
+  "max_veins_per_chunk": 20,
+  "chance": 0.8,
+  "ore_block": "industrialupgrade:baseore/aluminium"
 }
 ```
 
-This creates a vein that generates diamonds, emeralds, and lapis within stone or deepslate deposits.
-
----
-
-## Table of Parameters
-
-| Field       | Type    | Description |
-|-------------|---------|-------------|
-| `inputs`    | List    | Ores with probabilities. |
-| `id`        | String  | Block ID (ore/deposit). |
-| `chance`    | Int     | Probability (default 100). |
-| `colors`    | List    | Colors associated with blocks. |
-| `color`     | Int     | RGBA color as integer. |
-| `deposit`   | List    | Base blocks of the vein. |
-
----
-
-## Tips & Best Practices
-- Always include at least one **deposit** block (e.g., `minecraft:stone`).
-- Keep `chance` values balanced to avoid veins generating only rare ores.
-- Use contrasting `colors` for better visibility on minimaps.
-- Multiple JSON files can define multiple vein types.
-- Invalid IDs will cause the loader to throw an error.
-
----
-
-## Template
-
-```json
-{
-  "inputs": [
-    { "id": "minecraft:iron_ore", "chance": 70 },
-    { "id": "minecraft:coal_ore", "chance": 30 }
-  ],
-  "colors": [
-    { "id": "minecraft:stone", "color": 16777215 },
-    { "id": "minecraft:iron_ore", "color": 1234567 }
-  ],
-  "deposit": [
-    { "id": "minecraft:stone" }
-  ]
-}
-```
-
----
-
-## Conclusion
-By defining JSON files under `vein/`, players and modpack makers can create unique **ore veins** with custom probabilities, colors, and deposits. This system allows for flexible and immersive resource generation in IndustrialUpgrade.
-
+[26.1 source](https://github.com/ZelGimi/industrialupgrade/blob/26.1/src/main/resources/data/industrialupgrade/orespawn/aluminium.json) · [1.21.1 source](https://github.com/ZelGimi/industrialupgrade/blob/1.21.1-dev/src/main/resources/data/industrialupgrade/orespawn/aluminium.json)
