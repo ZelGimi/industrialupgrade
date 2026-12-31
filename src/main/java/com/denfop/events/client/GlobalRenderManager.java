@@ -149,6 +149,8 @@ public class GlobalRenderManager {
             return;
         }
 
+        CableFaceOverlay.render(event);
+
         if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_TRANSLUCENT_BLOCKS) {
             return;
         }
