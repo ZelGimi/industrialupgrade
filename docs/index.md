@@ -8,7 +8,7 @@ sidebar_position: 1
 
 Знайдіть механізм, перевірте крафт або відкрийте квест із книги мода.
 
-- <a href="/industrialupgrade/catalog/">Каталог предметів, блоків, крафтів і квестів</a>
+- <a href="/industrialupgrade/catalog/" target="_blank" rel="noopener noreferrer">Каталог предметів, блоків, крафтів і квестів</a>
 - [Вступ до документації](./intro.md)
 - [Налаштування рудних жил](./vein/index.md)
 - [Налаштування плавильні](./smeltery/index.md)

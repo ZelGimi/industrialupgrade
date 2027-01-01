@@ -13,7 +13,7 @@ export default {
     colorMode: { defaultMode: 'dark', disableSwitch: true },
     navbar: {title: 'Industrial Upgrade', items: [
       {to: '/docs/', label: 'Документація', position: 'left'},
-      {href: 'https://zelgimi.github.io/industrialupgrade/catalog/', label: 'Каталог і квести', position: 'left'},
+      {href: 'https://zelgimi.github.io/industrialupgrade/catalog/', label: 'Каталог і квести', target: '_blank', position: 'left'},
       {href: 'https://github.com/ZelGimi/industrialupgrade', label: 'GitHub', position: 'right'},
     ]},
   },
