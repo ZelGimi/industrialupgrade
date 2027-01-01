@@ -378,6 +378,6 @@ fetch(staticCatalog ? './catalog.json' : '/api/catalog').then(response=>{
 }).then(data=>{
   catalog=data;
   lookup=new Map(data.entries.map(x=>[x.id,x]));
-  document.querySelector('#version').textContent='Minecraft '+data.version+' · '+data.revision;
+  document.querySelector('#version').textContent='Коміт '+data.revision;
   render();
 }).catch(()=>view.replaceChildren(el('p','Не вдалося прочитати каталог.','error')));
