@@ -18,6 +18,7 @@ jobs:
           cache-dependency-path: package-lock.json
       - run: npm ci
       - run: tar -xzf catalog-data.tar.gz -C static
+      - run: cp catalog-ui/app.js catalog-ui/style.css static/catalog/
       - run: npm run build
       - name: Verify static site under repository path
         run: |
