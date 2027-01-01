@@ -1,55 +1,69 @@
-# Simple workflow for deploying static content to GitHub Pages
-name: Deploy to GitHub Pages
-
+name: Build wiki for GitHub Pages
 on:
-  # Runs on pushes targeting the default branch
   push:
-    branches: [ 'wiki' ]
-
-  # Allows you to run this workflow manually from the Actions tab
+    branches: [wiki]
   workflow_dispatch:
-
-# Sets the GITHUB_TOKEN permissions to allow deployment to GitHub Pages
 permissions:
   contents: read
-  pages: write
-  id-token: write
-
-# Allow one concurrent deployment
-concurrency:
-  group: 'pages'
-  cancel-in-progress: true
 
 jobs:
-  # Single deploy job since we're just deploying
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v3
-
-      - name: Set up Node
-        run: |
-          npm install
-        shell: bash
-
-      - name: Build
-        run: |
-          npm run build
-        shell: bash
-
-      - name: Setup Pages
-        uses: actions/configure-pages@v3
-
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
-          # Upload dist repository
-          path: './build'
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - run: npm ci
+      - run: tar -xzf catalog-data.tar.gz -C static
+      - run: npm run build
+      - name: Verify static site under repository path
+        run: |
+          mkdir "$RUNNER_TEMP/wiki-check"
+          ln -s "$PWD/build" "$RUNNER_TEMP/wiki-check/industrialupgrade"
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory "$RUNNER_TEMP/wiki-check" &
+          pid=$!
+          trap 'kill "$pid"' EXIT
+          base=http://127.0.0.1:8765/industrialupgrade
+          curl -fsS --retry 6 --retry-connrefused "$base/docs/" -o /tmp/wiki-docs.html
+          grep -q 'Документація Industrial Upgrade' /tmp/wiki-docs.html
+          grep -q '/industrialupgrade/catalog/' /tmp/wiki-docs.html
+          curl -fsS "$base/catalog/" -o /tmp/wiki-catalog.html
+          grep -q 'data-static' /tmp/wiki-catalog.html
+          export WIKI_TEST_URL="$base"
+          python3 - <<'PY'
+          from base64 import urlsafe_b64encode
+          import json, os, urllib.request
+          base = os.environ['WIKI_TEST_URL'] + '/catalog/'
+          def read(path):
+              with urllib.request.urlopen(base + path) as response:
+                  return response.read()
+          catalog = json.loads(read('catalog.json'))
+          assert catalog['entries'] and catalog['quests'] and catalog['addons']
+          def recipes(item):
+              name = urlsafe_b64encode(item.encode()).decode().rstrip('=')
+              return json.loads(read(f'recipes/{name}.json'))
+          assert any(r['data'].get('pattern') for r in recipes('industrialupgrade:wiring/pressure'))
+          assert any(r['data'].get('inputs') for r in recipes('minecraft:redstone'))
+          texture = next(entry['image'] for entry in catalog['entries'] if entry['image'])
+          assert read('texture/' + texture).startswith(b'\x89PNG\r\n\x1a\n')
+          PY
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: build
 
-      - name: Deploy to GitHub Pages
-        id: deployment
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
         uses: actions/deploy-pages@v4
